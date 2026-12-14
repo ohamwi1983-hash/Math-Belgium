@@ -8723,3 +8723,85 @@ clair et sombre (84 vues) : 0 « $ », 0 « [[ », 0 `.katex-error`, 0 formule d
 horizontal, 0 erreur console ; ateliers (7, dont celui de la 4e) : 1 028 vérifications (verdicts, textes interdits, aria,
 étiquettes SVG rognées, cibles ≥ 44 px, KaTeX dans le panneau, rotation au glisser), 0 échec. Captures :
 `scratchpad/vectorielle/cours/cap/`.
+
+## 5e (6h) — Géométrie analytique de l'espace (chantier COURS, 14/12/2026)
+
+Décisions du professeur (brief `scratchpad/analytique/brief-commun.md` et `brief-cours.md`) : **slug
+`geometrie-analytique-espace`**, titre « Géométrie analytique de l'espace », ajouté après « Géométrie vectorielle » dans
+`chaptersIndex.ts` (le coordinateur le place avant « Statistique à deux variables » à la fusion ; nouvel ordre du professeur :
+`chapterNumber` 9) ; base = le chapitre 4e « Géométrie analytique plane » passé à l'espace, plus les ajouts du manuel (chapitre
+« Géométrie analytique de l'espace », p. 360–420 : droites et plans, vecteur normal, matrices et déterminants, positions et
+distances, systèmes linéaires, Gauss, Cramer, interprétation géométrique, discussion) ; « déterminant » permis en 5e ;
+démonstrations complètes, en douceur, repliables (`exempleLibre` « Démonstration — … ») ; générateurs **56gen153–56gen176**
+construits en parallèle par les chantiers GÉNÉRATEURS A et B (cartes posées d'après la correspondance du brief, ids
+provisoires, le coordinateur ajuste). Fichiers : `5e-6h/geometrie-analytique-espace.ts` (en-tête, intro « Avant de commencer :
+des équations pour l'espace » — historique Lagrange ⁄ Monge ⁄ scanner, rappel avec liens nommés vers `4e/geometrie-dans-espace`,
+`5e-6h/geometrie-vectorielle`, `5e-6h/orthogonalite-espace` —, synthèse, formulaire, checklist, `forward` vers les coniques de
+6e, quiz 56gen176 en `recap.entrainement`) + `geometrie-analytique-espace/partie-{droites,plans,matrices,positions,systemes}.ts`
++ `geometrie-analytique-espace/figures.ts` (réexporte le moteur de la géométrie vectorielle + `planDansBoite`, `R3v`), lexique
+`lexiques/5e-6h/geometrie-analytique-espace.ts` (53 mots).
+- **20 points en 5 parties** : « Droites de l'espace » 1 `vecteur-directeur-droite`, 2 `equations-parametriques-droite`
+  (équation vectorielle, paramétriques), 3 `equations-cartesiennes-droite` (formes avec composante nulle) ; « Plans de
+  l'espace » 4 `equations-plan` (couple de vecteurs directeurs), 5 `equation-cartesienne-plan` (élimination des paramètres),
+  6 `vecteur-normal` (deux démonstrations), 7 `traces-plan` (plans et droites particuliers, forme x⁄a + y⁄b + z⁄c = 1,
+  application « épreuve de sélection » : section hexagonale du cube) ; « Matrices et déterminants » 8 `matrices-determinants`
+  (genre, ordre, déterminants d'ordre 2 et 3, règle de Sarrus), 9 `mineurs-cofacteurs` (développement démontré), 10
+  `proprietes-determinants` (démontrées à l'ordre 2 et 3), 11 `plan-par-determinant` ; « Positions et distances » 12
+  `parallelisme-orthogonalite` (deux tableaux, plans perpendiculaires démontrés), 13 `intersections` (point de percée, deux
+  droites, cerf-volant), 14 `distances` (formule de la distance au plan démontrée, tétraèdre régulier dans le cube), 15
+  `perpendiculaire-commune` (distance 3√5⁄5) ; « Systèmes d'équations linéaires » 16 `systemes-substitution` (systèmes
+  équivalents, « deux solutions ⇒ une infinité » démontré), 17 `methode-gauss` (matrice échelonnée, rectangulaires, historique
+  Neuf chapitres ⁄ Gauss et Pallas), 18 `regle-cramer` (démontrée à 2 et 3 équations), 19 `interpretation-geometrique` (droites
+  du plan, six positions de trois plans, deux tableaux), 20 `discussion-parametre` (Gauss et Cramer avec paramètre).
+  `utilise` (même année) : `geometrie-vectorielle#colinearite-alignement`, `#composantes`, `#coplanarite`,
+  `#norme-distance`, `#vecteurs-orthogonaux`, `orthogonalite-espace#droites-orthogonales`, `#droite-perpendiculaire-plan`,
+  `#plans-perpendiculaires`, `#distances`, `#perpendiculaire-commune` ; prérequis de 4e en liens nommés.
+- **Notations** : opérations sur les lignes écrites `L_2 \leftarrow L_2 - 2L_1` (lu « est remplacé par » : `\to` se lit
+  « tend vers ») ; déterminant écrit `\det A` ou `vmatrix` (jamais `|A|`, lu « valeur absolue de A ») ; limites du lecteur de
+  formules relevées : un triplet `(1\,;2\,;3)` est lu « le couple 1 ; 2 ; 3 », `a_{11}` « a indice 11 ».
+- **Ateliers** (`src/interactive/`, moteur `espace-commun.js` + `vectorielle-commun.js` + NOUVEAU `analytique-commun.js` :
+  plan et droite coupés par la boîte, produit vectoriel, écritures KaTeX de combinaisons, systèmes, distances simplifiées) :
+  `droite-espace-widget` (A, u⃗ et λ réglables : P = A + λu⃗, équations paramétriques et cartésiennes, u⃗ nul refusé),
+  `distance-point-plan-widget` (quatre plans, P réglable : pied Q, n⃗, distance simplifiée, P dans le plan),
+  `traces-plan-widget` (a, b, c, d : traces sur les axes et les plans de coordonnées, plans particuliers, a = b = c = 0),
+  `sarrus-widget` (2D : neuf termes en saisie libre jamais bloquée — « − », virgule, fraction —, diagonale par diagonale,
+  terme illisible signalé), `systeme-trois-plans-widget` (six positions de trois plans avec leur système, la méthode de Gauss et
+  la matrice échelonnée ; nature recalculée par le rang). **Piège évité de justesse** : le nom `trois-plans-widget` existait
+  déjà (atelier de la 4e « Géométrie dans l'espace ») ; un nouveau fichier du même nom l'écrasait et `InteractiveWidget.tsx`
+  avait deux clés identiques (TS1117) → atelier de la 4e restauré, le nouveau renommé `systeme-trois-plans-widget`. Avant de
+  créer un atelier, chercher son nom dans `InteractiveWidgetTag`.
+- **Formules longues coupées** en plusieurs `$…$` (outil jetable : coupe aux relations de premier niveau, puis aux « + » ⁄ « − »
+  de premier niveau si besoin, regroupement mesuré dans la vraie page ; à la main : |AB|² en carrés, démonstration de Cramer en
+  trois morceaux, un `\left…\right` retiré ; système et matrices augmentées de la discussion resserrés, `(2m{+}2)x_1 {+} …`,
+  `-m{-}7`) : 57 formules dépassaient 262 px à 390 px, 1 après (le système de l'énoncé discuté, 305 px, dans un énoncé
+  d'exemple large de 311 px : il tient). Mesure : `scripts/verif-analytique/cours-largeur-formules.mjs <base> [seuil]`.
+- **Figures** : moteur `figure3D` + `vectorPlane` ; aperçu sans build `scripts/verif-analytique/cours-apercu-figures.mjs`.
+  Étiquettes déplacées après aperçu (« A » sur la flèche de l'axe x, « π » sur « P », « β » collé à « γ »). Les trois
+  `vectorPlane` du point 19 sont signalés « y rogné » : faux positif du composant partagé (le « y » est posé à y = 12, sa boîte
+  de police dépasse de 1 px, la lettre est entière), commun aux figures de ce type.
+- **Français simple** : déclaré (thèmes `geometrie-analytique`, `espace`, `orthogonalite` et le NOUVEAU thème
+  `analytique-espace` de `vocabulaire-cours.json`). Piège : la recherche sans accents faisait trouver le mot « cote » (thème
+  `vecteurs-espace`) dans « côté » → thème retiré. Registres (par clé) : `ENONCES_DEMONSTRATION['geometrie-analytique-espace']`
+  (72 énoncés), `QUESTIONS_COMPREHENSION['geometrie-analytique-espace']` (20 questions), slug ajouté à
+  `CHAPITRES_ENONCES_VERIFIES`, `questionsFormules/niveau5e6h.ts` (24 questions).
+- **Cartes** : 56gen153–162 et 56gen165–174 dans les points, 56gen175 « Détective d'erreurs : géométrie analytique de l'espace »
+  au point 20 (comme 56gen94 ⁄ 56gen117), 56gen176 quiz vrai ⁄ faux dans la synthèse ; point 1 sans carte.
+- **Manuel — erreurs et choix** : p. 394, Gauss : ligne L₂ (0 ; −7 ; −6 | 9) fausse → (0 ; −19 ; −15 | 22) ; p. 401 « 2e cas :
+  −2m − 19 ≠ 0 » → « = 0 » ; p. 377 « 1 ″ i ″ p » ; p. 381 cases vides pour « − » ; p. 387 « plan ≠₁ » ; p. 396 a_{n1}, a_{n2}
+  pour a₃₁, a₃₂ ; p. 398 « α ∈ R » ; p. 382 renvoi « chapitre 9, exercice 2k » ; p. 413 ex. 17 d et f identiques ;
+  p. 383 synthèse 14, second cas laissé à « on pourrait montrer » → démontré par l'orthogonalité ; exploration 7 a) fausse
+  (direction (2a ; 2b ; 2c) normale, donc perpendiculaire) ; ex. 32 a ⁄ b à distances peu lisibles → 15 c ; ex. 1 b π₄
+  « derrière » ambigu, ex. 31 (usine, dépend de la photo), 23–25, 27, 28, 33 non repris. Nombres recalculés en fractions
+  exactes : `scratchpad/analytique/cours/calculs.py`. Textes et figures reformulés, aucune photo reprise.
+
+Vérifié (14/12/2026) : `tsc -b` OK ; `verifier-liens-chapitres` OK (169 liens nommés, 157 « utilise », 429 renvois à un
+point) ; `verifier-enonces-evaluation` OK (strict) ; `controle:lecture` OK (56 495 formules) et `test:lecture` 229 / 229 ;
+`controle:lisibilite` OK (11 086 mots, 1 259 phrases, 8,8 mots par phrase, 0 phrase > 25 mots, 0 mot de manuel, 53 mots du
+cours) ; `scripts/verif-analytique/cours-verif-texte.mjs` (2 182 chaînes, KaTeX strict, 0 problème) ; calculs du cours refaits
+en fractions exactes (tous justes) ; build complet OK (130 pages pré-rendues, dont 95 du guide). Playwright sur le build
+(`cours-verif-page.mjs`, `cours-verif-ateliers.mjs`, `cours-captures.mjs`) : carte, 20 points, Réviser, S'entraîner, feuille
+d'exercices, tiroirs ouverts, iPhone 13 et 1 280 px, clair et sombre (96 vues) : 0 « $ », 0 « [[ », 0 `.katex-error`, 0 formule
+débordante ou qui défile, 0 élément hors écran, 0 défilement horizontal, 0 erreur console ; ateliers (5) : 1 192 vérifications
+(valeurs calculées — P = A + λu⃗, distances 8⁄3, 2, 4⁄√3, traces (3 ; 2 ; 4), déterminants −9, 12, 7, 0, −33 après saisie de
+« −1⁄2 », nature des six positions de trois plans —, verdicts, textes interdits, aria, étiquettes SVG rognées, cibles ≥ 44 px,
+KaTeX dans le panneau, rotation au glisser), 0 échec. Captures : `scratchpad/analytique/cours/cap/`.

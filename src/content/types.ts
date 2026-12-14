@@ -294,6 +294,11 @@ export type InteractiveWidgetTag =
   | 'travail-force-widget'
   | 'produit-scalaire-projection-widget'
   | 'angle-vecteurs-espace-widget'
+  | 'droite-espace-widget'
+  | 'traces-plan-widget'
+  | 'distance-point-plan-widget'
+  | 'sarrus-widget'
+  | 'systeme-trois-plans-widget'
 
 export type IllustrationSpec =
   | { kind: 'machine' }

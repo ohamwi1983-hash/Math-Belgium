@@ -2683,6 +2683,122 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
       { cle: "l'Atomium", enonce: "L'Atomium est formé de neuf boules : huit ont leur centre aux sommets d'un cube posé sur un sommet (une diagonale est verticale), la neuvième est au centre du cube. a) Prouve que les centres des trois boules reliées à la boule du haut (sauf la boule centrale) sont dans un même plan horizontal. b) Prouve que les milieux des six tubes qui relient deux boules autres que celles de l'axe vertical sont dans un même plan." },
     ],
   },
+  'geometrie-analytique-espace': {
+  // 5e (6h), « Géométrie analytique de l'espace » (chantier COURS, 14/12/2026). Appariement PAR CLÉ — la clé est le badge du
+  // bloc `exemple` ou le label de l'`exempleLibre`. Sommets ABCDEFGH : E au-dessus de A, F de B, G de C, H de D.
+    'vecteur-directeur-droite': [
+      { cle: "quatre droites dans un parallélépipède", enonce: "$ABCDEFGH$ est un parallélépipède ($E$ au-dessus de $A$, $F$ de $B$, $G$ de $C$, $H$ de $D$). Sur quelle droite se trouve le point $P$ si : (1) $\\vec{AP} = \\lambda\\vec{AB}$ ; (2) $\\vec{AP} = \\lambda\\vec{AC}$ ; (3) $\\vec{AP} = \\vec{AE} + \\lambda\\vec{AC}$ ; (4) $\\vec{AP} = \\vec{AB} + \\lambda\\vec{BH}$ ? Justifie." },
+      { cle: "des points sur la diagonale [AG]", enonce: "$ABCDEFGH$ est un parallélépipède. Exprime $\\vec{AP}$ en fonction de $\\vec{AG}$ quand : (a) $P$ est le milieu de $[AG]$ ; (b) $P$ est sur $[AG]$, deux fois plus loin de $A$ que de $G$ ; (c) $P$ est sur la droite $(AG)$, trois fois plus loin de $G$ que de $A$ (deux cas)." },
+    ],
+    'equations-parametriques-droite': [
+      { cle: "la droite par deux points", enonce: "Écris l'équation vectorielle et des équations paramétriques de la droite $d$ qui passe par $A(2\\,;3\\,;9)$ et $B(4\\,;5\\,;2)$." },
+      { cle: "un point est-il sur la droite ?", enonce: "$d \\equiv \\begin{cases} x = 2 + 2\\lambda \\\\ y = 3 + 2\\lambda \\\\ z = 9 - 7\\lambda \\end{cases}$. Les points $M(-2\\,;-1\\,;23)$ et $N(6\\,;7\\,;-4)$ sont-ils sur $d$ ? Justifie." },
+      { cle: "une diagonale dans un repère", enonce: "Un repère est posé sur les arêtes d'un pavé $ABCDEFGH$ : $D(0\\,;0\\,;0)$, $A(1\\,;0\\,;0)$, $C(0\\,;2\\,;0)$ et $H(0\\,;0\\,;3)$ ($E$, $F$, $G$, $H$ au-dessus de $A$, $B$, $C$, $D$). Écris des équations paramétriques de la droite $(AG)$." },
+    ],
+    'equations-cartesiennes-droite': [
+      { cle: "les trois cas", enonce: "Écris des équations cartésiennes de la droite : (a) par $A(2\\,;-1\\,;3)$, de vecteur directeur $(-1\\,;2\\,;-1)$ ; (b) par $A(8\\,;3\\,;2)$, de vecteur directeur $(2\\,;0\\,;1)$ ; (c) par $A(2\\,;5\\,;-1)$ et $B(2\\,;5\\,;4)$." },
+      { cle: "éliminer λ dans un système", enonce: "Élimine le paramètre dans $\\begin{cases} x = 1 + \\lambda \\\\ y = -1 + 2\\lambda \\\\ z = 1 - \\lambda \\end{cases}$. Que décrivent les équations obtenues ?" },
+      { cle: "de cartésiennes à paramétriques", enonce: "Écris des équations paramétriques de la droite $d \\equiv \\begin{cases} 2x + 3y - z = 1 \\\\ x + y + z = 2 \\end{cases}$ et donne un vecteur directeur de $d$." },
+    ],
+    'equations-plan': [
+      { cle: "le plan par trois points", enonce: "Écris l'équation vectorielle et des équations paramétriques du plan qui passe par $A(1\\,;3\\,;7)$, $B(5\\,;2\\,;1)$ et $C(7\\,;8\\,;9)$. Vérifie d'abord que les trois points ne sont pas alignés." },
+      { cle: "des plans dans un pavé", enonce: "$OABCDEFG$ est un pavé droit ($O$ origine, $A$ sur $Ox$, $C$ sur $Oy$, $D$ sur $Oz$ ; $E$, $F$, $G$ au-dessus de $A$, $B$, $C$). Dans quel plan est le point $P$ si : (1) $\\vec{AP} = \\lambda\\vec{AB} + \\mu\\vec{OA}$ ; (2) $\\vec{AP} = \\lambda\\vec{AB} + \\mu\\vec{AE}$ ; (3) $\\vec{AP} = \\lambda\\vec{AE} + \\mu\\vec{OC}$ ?" },
+    ],
+    'equation-cartesienne-plan': [
+      { cle: "éliminer λ puis μ", enonce: "Trouve une équation cartésienne du plan $\\pi \\equiv \\begin{cases} x = 1 + 4\\lambda + 6\\mu \\\\ y = 3 - \\lambda + 5\\mu \\\\ z = 7 - 6\\lambda + 2\\mu \\end{cases}$ en éliminant les paramètres." },
+      { cle: "un paramètre disparaît vite", enonce: "Trouve une équation cartésienne du plan $\\pi \\equiv \\begin{cases} x = 1 + 2\\lambda + 5\\mu \\\\ y = 6 - \\lambda - 2\\mu \\\\ z = 7 + 3\\lambda \\end{cases}$." },
+      { cle: "un plan parallèle à un axe", enonce: "Le pavé $OABCDEFG$ a pour sommets $O(0\\,;0\\,;0)$, $A(2\\,;0\\,;0)$, $C(0\\,;3\\,;0)$ et $D(0\\,;0\\,;4)$ ($E$, $F$, $G$ au-dessus de $A$, $B$, $C$). Trouve une équation cartésienne du plan des points $P$ tels que $\\vec{AP} = \\lambda\\vec{AG} + \\mu\\vec{AE}$. Que remarques-tu ?" },
+      { cle: "ce système décrit-il une droite ?", enonce: "Le système $\\begin{cases} 2x - 4y + 3z - 1 = 0 \\\\ 3x - 6y + 4{,}5z + 7 = 0 \\end{cases}$ est-il un système d'équations cartésiennes d'une droite ? Justifie." },
+    ],
+    'vecteur-normal': [
+      { cle: "un point est dans le plan quand n · AP = 0", enonce: "Dans un repère orthonormé, le plan $\\pi$ passe par $A(x_A\\,;y_A\\,;z_A)$ et a pour vecteur normal $\\vec{n}(a\\,;b\\,;c)$. Démontre que $P(x\\,;y\\,;z)$ est dans $\\pi$ si et seulement si $a(x - x_A) + b(y - y_A) + c(z - z_A)$ $= 0$." },
+      { cle: "(a ; b ; c) est normal au plan ax + by + cz = d", enonce: "Démontre que, dans un repère orthonormé, toute équation $ax + by + cz = d$ avec $(a\\,;b\\,;c) \\neq (0\\,;0\\,;0)$ est l'équation d'un plan dont $(a\\,;b\\,;c)$ est un vecteur normal." },
+      { cle: "un point et un vecteur normal", enonce: "Écris une équation cartésienne du plan qui passe par $A(2\\,;5\\,;8)$, de vecteur normal $\\vec{n}(3\\,;9\\,;4)$." },
+      { cle: "le plan perpendiculaire à une droite", enonce: "$A(1\\,;2\\,;5)$, $B(3\\,;9\\,;1)$ et $C(-1\\,;1\\,;3)$. Trouve une équation du plan $\\pi$ perpendiculaire à $(AB)$ qui passe par $C$, puis dis si $D(1\\,;1\\,;4)$ et $E(3\\,;-1\\,;2)$ sont dans $\\pi$." },
+      { cle: "un vecteur normal à partir des équations paramétriques", enonce: "Trouve un vecteur normal et une équation cartésienne du plan $\\alpha \\equiv \\begin{cases} x = -2 + 4\\lambda + 2\\mu \\\\ y = 4 + 3\\lambda - \\mu \\\\ z = -5 - \\lambda + \\mu \\end{cases}$." },
+    ],
+    'traces-plan': [
+      { cle: "les traces de 4x + 6y + 3z = 12", enonce: "Représente le plan $\\pi \\equiv 4x + 6y + 3z = 12$ par ses traces sur les plans du repère." },
+      { cle: "un plan parallèle à l'axe Oy", enonce: "Représente le plan $\\pi \\equiv 4x + 3z = 12$. Explique pourquoi il est parallèle à un axe du repère." },
+      { cle: "un plan par trois points des axes", enonce: "Un plan $\\pi$ coupe les axes en $A(1\\,;0\\,;0)$, $B(0\\,;3\\,;0)$ et $C(0\\,;0\\,;-2)$. Vérifie que $x + \\dfrac{y}{3} - \\dfrac{z}{2} = 1$ est une équation de $\\pi$." },
+    ],
+    'matrices-determinants': [
+      { cle: "lire une matrice", enonce: "$A = \\begin{pmatrix} 4 & -2 & 0 & 3{,}5 \\\\ 4{,}2 & 3 & -4 & 7 \\\\ 0{,}25 & 0{,}5 & 1 & 2 \\end{pmatrix}$ et $B = \\begin{pmatrix} 1 & 2 & 0 \\\\ 0 & 3 & 2 \\\\ 1 & 0 & 4 \\end{pmatrix}$. Donne le genre de chaque matrice, puis les termes $a_{23}$ et $a_{14}$ de $A$." },
+      { cle: "un déterminant d'ordre 2", enonce: "Calcule $\\begin{vmatrix} 1 & 3 \\\\ 5 & 2 \\end{vmatrix}$." },
+      { cle: "la règle de Sarrus", enonce: "Calcule $\\begin{vmatrix} 3 & 0 & 1 \\\\ 4 & 2 & -1 \\\\ 2 & 1 & -2 \\end{vmatrix}$ par la règle de Sarrus." },
+      { cle: "si cela a un sens", enonce: "Calcule le déterminant de $A = \\begin{pmatrix} 3 & 2 \\\\ 1 & 4 \\end{pmatrix}$, $B = \\begin{pmatrix} 2 & 1 & 0 \\\\ 1 & 2 & 3 \\\\ 2 & 1 & 4 \\end{pmatrix}$ et $C = \\begin{pmatrix} 1 & 3 & 2 \\\\ 5 & 4 & 1 \\end{pmatrix}$, si cela a un sens." },
+    ],
+    'mineurs-cofacteurs': [
+      { cle: "deux mineurs, deux cofacteurs", enonce: "$A = \\begin{pmatrix} 2 & 6 & 3 \\\\ 1 & 4 & 1 \\\\ 0 & 5 & 1 \\end{pmatrix}$. Calcule le mineur et le cofacteur de $a_{22}$, puis de $a_{23}$." },
+      { cle: "développer suivant la première ligne", enonce: "Démontre qu'un déterminant d'ordre 3 est égal à la somme des produits des termes de sa première ligne par leurs cofacteurs." },
+      { cle: "développer suivant une colonne", enonce: "Calcule $\\begin{vmatrix} 2 & 6 & 3 \\\\ 1 & 4 & 1 \\\\ 0 & 5 & 1 \\end{vmatrix}$ en développant suivant la deuxième colonne, puis contrôle par la règle de Sarrus." },
+    ],
+    'proprietes-determinants': [
+      { cle: "les propriétés à l'ordre 2", enonce: "Démontre, pour un déterminant d'ordre 2 : permuter deux lignes change son signe ; multiplier une ligne par $r$ le multiplie par $r$ ; ajouter à une ligne un multiple de l'autre ne le change pas ; deux lignes proportionnelles le rendent nul." },
+      { cle: "les propriétés à l'ordre 3", enonce: "Démontre, pour un déterminant d'ordre 3, que deux lignes égales le rendent nul et qu'ajouter à une ligne un multiple d'une autre ligne ne le change pas." },
+      { cle: "créer des zéros avant de développer", enonce: "Calcule $\\begin{vmatrix} 4 & 3 & 5 \\\\ 1 & 2 & 3 \\\\ 2 & 1 & 2 \\end{vmatrix}$ en faisant d'abord apparaître des zéros dans une colonne." },
+      { cle: "sortir des facteurs", enonce: "Calcule $\\begin{vmatrix} 19 & 1 & 5 \\\\ 19 & -1 & 5 \\\\ 19 & 1 & -5 \\end{vmatrix}$ par la méthode la plus directe." },
+      { cle: "un déterminant nul sans calcul", enonce: "Montre, sans le développer, que $\\begin{vmatrix} a + d & a & 2 \\\\ b + 2d & b & 4 \\\\ c + 3d & c & 6 \\end{vmatrix} = 0$ pour tous réels $a$, $b$, $c$, $d$." },
+    ],
+    'plan-par-determinant': [
+      { cle: "le déterminant nul décrit le plan π", enonce: "Démontre que le plan par $A$, de vecteurs directeurs non parallèles $\\vec{u}$ et $\\vec{v}$, a pour équation $\\begin{vmatrix} x - x_A & x_u & x_v \\\\ y - y_A & y_u & y_v \\\\ z - z_A & z_u & z_v \\end{vmatrix} = 0$." },
+      { cle: "le plan par A, B, C avec un déterminant", enonce: "Trouve, à l'aide d'un déterminant, une équation cartésienne du plan par $A(1\\,;3\\,;7)$, $B(5\\,;2\\,;1)$ et $C(7\\,;8\\,;9)$." },
+      { cle: "vérifier d'abord que les points ne sont pas alignés", enonce: "Vérifie que $A(3\\,;-1\\,;2)$, $B(4\\,;-1\\,;-1)$ et $C(2\\,;0\\,;2)$ ne sont pas alignés, puis trouve une équation cartésienne du plan $(ABC)$ à l'aide d'un déterminant." },
+    ],
+    'parallelisme-orthogonalite': [
+      { cle: "plans perpendiculaires et vecteurs normaux", enonce: "Dans un repère orthonormé, démontre que les plans $ax + by + cz = d$ et $a'x + b'y + c'z = d'$ sont perpendiculaires si et seulement si $aa' + bb' + cc' = 0$." },
+      { cle: "plans parallèles, plans perpendiculaires", enonce: "Quelle est la position des plans : (a) $3x + 4{,}5y + 4z = 3$ et $6x + 9y + 8z = 1$ ; (b) $3x + 2y - z = 1$ et $-x + 4y + 5z = 0$ ? Justifie." },
+      { cle: "vrai ou faux ?", enonce: "Vrai ou faux ? Justifie. (1) La droite de vecteur directeur $(2a\\,;2b\\,;2c)$ est parallèle au plan $ax + by + cz = 0$. (2) La droite $\\begin{cases} x = 2 + \\lambda \\\\ y = -2\\lambda \\\\ z = -1 + 3\\lambda \\end{cases}$ est parallèle au plan $x + 2y + z = 3$. (3) La droite $\\dfrac{x - 1}{3} = \\dfrac{2y + 1}{2} = \\dfrac{2 - z}{3}$ perce le plan $2x - 3y + 4z = 7$." },
+      { cle: "trouver le paramètre m", enonce: "(a) Trouve $m$ pour que $d_1 \\equiv \\dfrac{x + 2}{3} = \\dfrac{y}{2} = z + 1$ et $d_2 \\equiv \\dfrac{x - 2}{2} = y + 2 = \\dfrac{z}{m}$ soient orthogonales. (b) Trouve $m$ pour que les plans $x + my - z + 5 = 0$ et $2mx - y + 2z = 0$ soient perpendiculaires." },
+      { cle: "trier huit plans", enonce: "Parmi $\\pi_1 \\equiv 2x - 3y + 5z = 7$, $\\pi_2 \\equiv -3x - y + 2z = 1$, $\\pi_3 \\equiv x - y - z = 2$, $\\pi_4 \\equiv x - 2z = 5$, $\\pi_5 \\equiv 2x - 5y + z = 3$, $\\pi_6 \\equiv 3x + y - 2z = 8$, $\\pi_7 \\equiv 2x - 4z + 3 = 0$ et $\\pi_8 \\equiv x + 2z = -3$, cite les plans parallèles et les plans perpendiculaires." },
+    ],
+    'intersections': [
+      { cle: "trouver un point de percée", enonce: "Trouve le point de percée de la droite $d \\equiv \\begin{cases} x = 3 - \\lambda \\\\ y = 2 + 4\\lambda \\\\ z = -1 + 2\\lambda \\end{cases}$ dans le plan $\\gamma \\equiv 4x - 3y + z - 1 = 0$." },
+      { cle: "une droite parallèle au plan", enonce: "La droite $d \\equiv \\begin{cases} x = -2 + 3\\lambda \\\\ y = 1 - 4\\lambda \\\\ z = -5 + 4\\lambda \\end{cases}$ et le plan $\\pi \\equiv 4x - 3y - 6z - 5 = 0$ ont-ils des points communs ? Justifie." },
+      { cle: "une droite donnée par deux plans", enonce: "Vérifie que la droite $d \\equiv \\begin{cases} 5x - 3y + 2z = 5 \\\\ 2x - y - z = 1 \\end{cases}$ est incluse dans le plan $\\pi \\equiv 4x - 3y + 7z = 7$." },
+      { cle: "sécantes ou gauches ?", enonce: "Donne la position des droites, et leur point commun s'il existe : (a) $d_1 \\equiv x - 1 = \\dfrac{y - 1}{2} = \\dfrac{z - 1}{3}$ et $d_2 \\equiv \\dfrac{x - 2}{2} = y - 3 = \\dfrac{z - 4}{4}$ ; (b) $d_1 \\equiv \\begin{cases} x = 3 + \\lambda \\\\ y = \\lambda \\\\ z = 1 + 3\\lambda \\end{cases}$ et $d_2 \\equiv \\begin{cases} x = -1 + \\mu \\\\ y = 2 - 2\\mu \\\\ z = 4 + 3\\mu \\end{cases}$." },
+    ],
+    'distances': [
+      { cle: "distance à un plan, par le pied de la perpendiculaire", enonce: "Calcule la distance du point $B(-2\\,;-4\\,;3)$ au plan $\\alpha \\equiv 2x - y + 2z + 3 = 0$ en cherchant le pied de la perpendiculaire au plan issue de $B$." },
+      { cle: "la formule de la distance à un plan", enonce: "Dans un repère orthonormé, démontre que la distance du point $P(x_P\\,;y_P\\,;z_P)$ au plan $ax + by + cz = d$ vaut $\\dfrac{|ax_P + by_P + cz_P - d|}{\\sqrt{a^2 + b^2 + c^2}}$." },
+      { cle: "avec la formule", enonce: "Calcule : (a) la distance de $A(0\\,;3\\,;2)$ au plan $z = 0$ ; (b) la distance de $B(-2\\,;-4\\,;3)$ au plan $2x - y + 2z + 3 = 0$ ; (c) la distance entre les plans parallèles $2x + 3y - z + 1 = 0$ et $2x + 3y - z - 5 = 0$." },
+      { cle: "distance à une droite", enonce: "Calcule la distance du point $A(1\\,;1\\,;1)$ à la droite $d \\equiv \\begin{cases} x = 11 + 2\\lambda \\\\ y = 18 + 5\\lambda \\\\ z = 4 - 2\\lambda \\end{cases}$." },
+      { cle: "dans un cube, sans repère puis avec", enonce: "Un cube $ABCDEFGH$ a des arêtes de longueur $2$ ($E$, $F$, $G$, $H$ au-dessus de $A$, $B$, $C$, $D$). $P$ est le centre de la face $EFGH$. Calcule la distance de $P$ à la droite $(AB)$." },
+    ],
+    'perpendiculaire-commune': [
+      { cle: "une perpendiculaire commune", enonce: "Trouve les pieds de la perpendiculaire commune et la distance des droites gauches $d_1 \\equiv \\dfrac{x + 2}{3} = \\dfrac{y}{2} = z + 1$ et $d_2 \\equiv \\begin{cases} x = 4 + 3\\mu \\\\ y = 1 - 2\\mu \\\\ z = -5 - 4\\mu \\end{cases}$." },
+    ],
+    'systemes-substitution': [
+      { cle: "substitution, une solution unique", enonce: "Résous par substitution $\\begin{cases} 3x_1 + 2x_2 + 3x_3 = -5 \\\\ 2x_1 - 5x_2 - 3x_3 = 4 \\\\ 2x_1 + 3x_2 - x_3 = 12 \\end{cases}$." },
+      { cle: "substitution, un système impossible", enonce: "Résous par substitution $\\begin{cases} 2x_1 - 5x_2 - 3x_3 = 4 \\\\ 3x_1 + 2x_2 + 3x_3 = -5 \\\\ 4x_1 + 9x_2 + 9x_3 = 12 \\end{cases}$." },
+      { cle: "substitution, une infinité de solutions", enonce: "Résous par substitution $\\begin{cases} 2x_1 - 2x_2 + 3x_3 = 3 \\\\ 3x_1 - 2x_2 - 3x_3 = 2 \\\\ -4x_1 + 2x_2 + 9x_3 = -1 \\end{cases}$." },
+      { cle: "trois fois la même équation", enonce: "Résous $\\begin{cases} 3x_1 + 2x_2 + \\tfrac{2}{3}x_3 = 2 \\\\ -9x_1 - 6x_2 - 2x_3 = -6 \\\\ -6x_1 - 4x_2 - \\tfrac{4}{3}x_3 = -4 \\end{cases}$." },
+      { cle: "deux solutions donnent une infinité de solutions", enonce: "Démontre que si un système d'équations linéaires à trois inconnues a deux solutions distinctes, il en a une infinité." },
+      { cle: "des ensembles de solutions possibles ?", enonce: "Ces ensembles peuvent-ils être l'ensemble des solutions d'un système linéaire à trois inconnues ? (a) $\\{(3\\,;4\\,;-2)\\}$ ; (b) $\\{(3\\,;4\\,;-2)\\,;(1\\,;6\\,;-1)\\}$ ; (c) $\\varnothing$ ; (d) tous les triplets de réels ; (e) le plan des points $(2\\lambda + 5\\mu\\,;2\\lambda + 3\\mu\\,;\\lambda + 4\\mu - 2)$ avec, en plus, le point $(12\\,;8\\,;7)$. Justifie." },
+    ],
+    'methode-gauss': [
+      { cle: "Gauss pas à pas", enonce: "Résous par la méthode de Gauss $\\begin{cases} x + y + z = 6 \\\\ 2x - y + 3z = 8 \\\\ 2x - 2y + z = -5 \\end{cases}$ et interprète géométriquement la solution." },
+      { cle: "Gauss, avec des coefficients moins simples", enonce: "Résous par la méthode de Gauss $\\begin{cases} 3x_1 + 2x_2 + 3x_3 = -5 \\\\ 2x_1 - 5x_2 - 3x_3 = 4 \\\\ 2x_1 + 3x_2 - x_3 = 12 \\end{cases}$." },
+      { cle: "Gauss, une infinité de solutions", enonce: "Résous par la méthode de Gauss $\\begin{cases} 2x_1 - 2x_2 + 3x_3 = 3 \\\\ 3x_1 - 2x_2 - 3x_3 = 2 \\\\ -4x_1 + 2x_2 + 9x_3 = -1 \\end{cases}$." },
+      { cle: "deux systèmes rectangulaires", enonce: "Résous (a) $\\begin{cases} 3x_1 - 2x_2 + 4x_3 = 1 \\\\ x_1 - 3x_2 + 5x_3 = -4 \\end{cases}$ et (b) $\\begin{cases} 3x_1 + 2x_2 = -1 \\\\ 2x_1 + x_2 = 5 \\\\ x_1 + x_2 = 3 \\end{cases}$." },
+    ],
+    'regle-cramer': [
+      { cle: "la règle de Cramer pour deux équations", enonce: "Soit $\\begin{cases} ax + by = e \\\\ cx + dy = f \\end{cases}$ avec $ad - cb \\neq 0$. Démontre que ce système a une seule solution, donnée par la règle de Cramer." },
+      { cle: "la règle de Cramer pour trois équations", enonce: "Démontre qu'un système de trois équations à trois inconnues dont la matrice des coefficients a un déterminant non nul a une seule solution, et que $x_1 = \\dfrac{\\det A_1}{\\det A}$." },
+      { cle: "Cramer pour deux inconnues", enonce: "Résous par la règle de Cramer $\\begin{cases} 2v + 3w = 3 \\\\ 4v + 5w = 4 \\end{cases}$." },
+      { cle: "Cramer pour trois inconnues", enonce: "Résous par la règle de Cramer $\\begin{cases} 3x_1 + 2x_2 + 3x_3 = -5 \\\\ 2x_1 - 5x_2 - 3x_3 = 4 \\\\ 2x_1 + 3x_2 - x_3 = 12 \\end{cases}$." },
+      { cle: "une solution unique ou non ?", enonce: "Avec le moins de calculs possible, dis si ces systèmes ont une solution unique. (a) $\\begin{cases} 2x + 2y + 3z = 1 \\\\ x + y + z = -1 \\\\ x + y + z = 7 \\end{cases}$ (b) $\\begin{cases} 5x - 2y + 3z = 6 \\\\ 4x - y + 2z = -5 \\end{cases}$ (c) $\\begin{cases} 3x - 2y + z = 1 \\\\ 36x - 24y + 12z = 12 \\\\ 2x - 7y - z = 2 \\end{cases}$ (d) $\\begin{cases} 5x - 4y + 2z = 3 \\\\ 4x + 2y - z = 9 \\\\ 2x + 3y - z = 2 \\end{cases}$" },
+    ],
+    'interpretation-geometrique': [
+      { cle: "quelle est l'intersection des trois plans ?", enonce: "Détermine l'intersection des trois plans et décris leur position : (a) $x + 2y + 4z = 1$, $3x - y + z = 2$, $-x + 5y + 7z = 4$ ; (b) $-x + 3y + z = 1$, $3x - 2y + 3z = -1$, $2x + y + 4z = 0$." },
+      { cle: "lire une matrice échelonnée", enonce: "En résolvant par la méthode de Gauss un système de trois plans, on obtient la matrice échelonnée $\\left(\\begin{array}{ccc|c} 1 & 3 & 2 & 6 \\\\ 0 & 3 & -4 & -1 \\\\ 0 & 0 & 0 & 0 \\end{array}\\right)$. Que peut-on dire de l'intersection des trois plans ?" },
+    ],
+    'discussion-parametre': [
+      { cle: "discuter un système de deux équations", enonce: "Discute, selon les valeurs du réel $m$, le système $\\begin{cases} mx_1 - x_2 = 1 \\\\ 2x_1 - 2x_2 = 4 \\end{cases}$." },
+      { cle: "discuter par la méthode de Gauss", enonce: "Discute, selon les valeurs du réel $m$, le système $\\begin{cases} x_1 + x_2 + 2x_3 = 1 \\\\ (2m + 2)x_1 + (2m + 1)x_2 + (3m - 3)x_3 = 4 \\\\ x_1 + 3x_2 - 3x_3 = 2m - 1 \\end{cases}$." },
+      { cle: "discuter par la règle de Cramer", enonce: "Discute, selon les valeurs du réel $m$, le système $\\begin{cases} x_1 + x_2 + mx_3 = 1 \\\\ x_1 + mx_2 + x_3 = m \\\\ mx_1 + x_2 + x_3 = m^2 \\end{cases}$." },
+    ],
+  },
   'geometrie-vectorielle': {
   // 5e (6h), « Géométrie vectorielle du plan et de l'espace » (chantier COURS, 13/12/2026). Appariement PAR CLÉ — la clé est le badge du
   // bloc `exemple` ou le label de l'`exempleLibre`. Sommets ABCDEFGH : E au-dessus de A, F de B, G de C, H de D.
@@ -2864,7 +2980,7 @@ export function apparierEnoncesDemonstration(chapitreSlug: string, section: Chap
 
 /** Chapitres dont l'appariement énoncé ↔ exemple est EXIGÉ complet au build (aucun énoncé orphelin,
  * aucun bloc sans énoncé). */
-export const CHAPITRES_ENONCES_VERIFIES = ['fonctions-reciproques-cyclometriques', 'fonctions-logarithmes', 'fonctions-exponentielles', 'primitives-integrales', 'caracteristiques-fonctions-reference', 'trigonometrie', 'equations-inequations-second-degre', 'statistique-descriptive', 'suites', 'limites-asymptotes', 'fonction-second-degre', 'cercle-trigonometrique-triangles', 'geometrie-dans-espace', 'calcul-vectoriel', 'geometrie-analytique-plane', 'derivees-applications', 'nombres-complexes', 'fonctions-composees', 'probabilites', 'analyse-combinatoire', 'variables-aleatoires', 'lieux-geometriques', 'coniques', 'statistique-deux-variables', 'nombres-reels-suites', 'fonctions-trigonometriques', 'limites-et-asymptotes', 'continuite', 'derivees-et-applications', 'statistique-a-deux-variables', 'equations-inequations-trigonometriques', 'orthogonalite-espace', 'geometrie-vectorielle']
+export const CHAPITRES_ENONCES_VERIFIES = ['fonctions-reciproques-cyclometriques', 'fonctions-logarithmes', 'fonctions-exponentielles', 'primitives-integrales', 'caracteristiques-fonctions-reference', 'trigonometrie', 'equations-inequations-second-degre', 'statistique-descriptive', 'suites', 'limites-asymptotes', 'fonction-second-degre', 'cercle-trigonometrique-triangles', 'geometrie-dans-espace', 'calcul-vectoriel', 'geometrie-analytique-plane', 'derivees-applications', 'nombres-complexes', 'fonctions-composees', 'probabilites', 'analyse-combinatoire', 'variables-aleatoires', 'lieux-geometriques', 'coniques', 'statistique-deux-variables', 'nombres-reels-suites', 'fonctions-trigonometriques', 'limites-et-asymptotes', 'continuite', 'derivees-et-applications', 'statistique-a-deux-variables', 'equations-inequations-trigonometriques', 'orthogonalite-espace', 'geometrie-vectorielle', 'geometrie-analytique-espace']
 
 /** Bloc de DÉMONSTRATION (« Démonstration — … », « Démonstration alternative — … ») : seuls ces
  * blocs alimentent le type « Formule + démonstration ». Les exemples résolus (calculs) ne sont plus
@@ -6524,6 +6640,129 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
       {
         enonce: "Pourquoi trois points non alignés, chacun à égale distance de $A$ et de $B$, suffisent-ils pour obtenir une droite perpendiculaire à $(AB)$ ?",
         corrige: "Ces trois points sont dans le plan médiateur de $[AB]$ : ils le déterminent. Ce plan est perpendiculaire à $(AB)$, donc toute droite qu'ils déterminent, incluse dans ce plan, est orthogonale à $(AB)$.",
+      },
+    ],
+  },
+  'geometrie-analytique-espace': {
+  // 5e (6h), « Géométrie analytique de l'espace » (chantier COURS, 14/12/2026).
+    'vecteur-directeur-droite': [
+      {
+        enonce: "Pourquoi une droite a-t-elle une infinité d'équations vectorielles ?",
+        corrige: "On peut partir de n'importe quel point de la droite et prendre n'importe quel multiple non nul d'un vecteur directeur. Seule la valeur du paramètre associée à chaque point change.",
+      },
+    ],
+    'equations-parametriques-droite': [
+      {
+        enonce: "Comment vérifie-t-on qu'un point est sur une droite donnée par des équations paramétriques ?",
+        corrige: "On trouve $\\lambda$ avec une coordonnée, puis on vérifie que ce même $\\lambda$ donne les deux autres coordonnées. S'il faut deux valeurs différentes de $\\lambda$, le point n'est pas sur la droite.",
+      },
+    ],
+    'equations-cartesiennes-droite': [
+      {
+        enonce: "Pourquoi faut-il deux équations cartésiennes pour décrire une droite de l'espace ?",
+        corrige: "Une seule équation $ax + by + cz = d$ décrit un plan. Une droite est l'intersection de deux plans non parallèles : il faut donc deux équations.",
+      },
+    ],
+    'equations-plan': [
+      {
+        enonce: "Pourquoi les deux vecteurs directeurs d'un plan ne doivent-ils pas être parallèles ?",
+        corrige: "S'ils étaient parallèles, $\\lambda\\vec{u} + \\mu\\vec{v}$ serait toujours un multiple de $\\vec{u}$ : on ne décrirait qu'une droite, pas un plan.",
+      },
+    ],
+    'equation-cartesienne-plan': [
+      {
+        enonce: "Pourquoi l'équation cartésienne d'un plan n'est-elle pas unique ?",
+        corrige: "Si on multiplie les deux côtés de l'équation par un même réel non nul, on obtient une équation vérifiée par les mêmes points : elle décrit le même plan.",
+      },
+    ],
+    'vecteur-normal': [
+      {
+        enonce: "Le vecteur $(a\\,;b\\,;c)$ est-il un vecteur directeur du plan $ax + by + cz = d$ ?",
+        corrige: "Non. C'est un vecteur normal : il est perpendiculaire au plan. Les vecteurs directeurs du plan sont orthogonaux à $(a\\,;b\\,;c)$.",
+      },
+    ],
+    'traces-plan': [
+      {
+        enonce: "Que peut-on dire du plan $4x + 3z = 12$, qui n'a pas de terme en $y$ ?",
+        corrige: "L'équation ne dit rien sur $y$ : si un point est dans le plan, tous les points obtenus en changeant son $y$ y sont aussi. Le plan est parallèle à l'axe $Oy$.",
+      },
+    ],
+    'matrices-determinants': [
+      {
+        enonce: "Pourquoi la règle de Sarrus ne sert-elle pas pour un déterminant d'ordre 4 ?",
+        corrige: "La règle de Sarrus ne vaut qu'à l'ordre 3 : elle donne exactement les six produits du déterminant d'ordre 3. À l'ordre 4, on développe suivant une ligne ou une colonne.",
+      },
+    ],
+    'mineurs-cofacteurs': [
+      {
+        enonce: "Pourquoi choisit-on de développer suivant une ligne ou une colonne qui contient des zéros ?",
+        corrige: "Un terme nul donne un produit nul : on n'a pas besoin de calculer son cofacteur. Il y a donc moins de déterminants d'ordre 2 à calculer.",
+      },
+    ],
+    'proprietes-determinants': [
+      {
+        enonce: "Pourquoi un déterminant qui a deux lignes égales est-il nul ?",
+        corrige: "Échanger ces deux lignes change le signe du déterminant, mais donne la même matrice. Donc $\\det A = -\\det A$, et $\\det A = 0$.",
+      },
+    ],
+    'plan-par-determinant': [
+      {
+        enonce: "Pourquoi le déterminant de l'équation d'un plan est-il nul pour un point $P$ du plan ?",
+        corrige: "Pour un point du plan, $\\vec{AP} = \\lambda\\vec{u} + \\mu\\vec{v}$ : la première colonne est une combinaison des deux autres, et un tel déterminant est nul.",
+      },
+    ],
+    'parallelisme-orthogonalite': [
+      {
+        enonce: "Une droite parallèle à un plan a-t-elle un vecteur directeur colinéaire au vecteur normal du plan ?",
+        corrige: "Non : son vecteur directeur est orthogonal au vecteur normal. S'il était colinéaire au vecteur normal, la droite serait perpendiculaire au plan.",
+      },
+    ],
+    'intersections': [
+      {
+        enonce: "Que signifie l'équation $0\\lambda = 14$ obtenue en coupant une droite et un plan ?",
+        corrige: "Aucune valeur de $\\lambda$ ne convient : la droite et le plan n'ont aucun point commun. La droite est parallèle au plan, sans être dedans.",
+      },
+    ],
+    'distances': [
+      {
+        enonce: "Pourquoi la distance d'un point à un plan se mesure-t-elle le long de la perpendiculaire ?",
+        corrige: "Pour tout autre point $M$ du plan, le triangle $PQM$ est rectangle en $Q$ : l'hypoténuse $[PM]$ est plus longue que $[PQ]$. La plus petite distance est donc $|PQ|$.",
+      },
+    ],
+    'perpendiculaire-commune': [
+      {
+        enonce: "Quelles conditions donnent les pieds $P_1$ et $P_2$ de la perpendiculaire commune à deux droites gauches ?",
+        corrige: "$P_1$ est sur $d_1$, $P_2$ est sur $d_2$, et $\\vec{P_1P_2}$ est orthogonal aux deux vecteurs directeurs : $\\vec{P_1P_2} \\cdot \\vec{u_1} = 0$ et $\\vec{P_1P_2} \\cdot \\vec{u_2} = 0$.",
+      },
+    ],
+    'systemes-substitution': [
+      {
+        enonce: "Pourquoi un système linéaire ne peut-il pas avoir exactement deux solutions ?",
+        corrige: "Si $X$ et $Y$ sont deux solutions, tous les triplets $X + t(Y - X)$ sont aussi des solutions : il y en a une infinité.",
+      },
+    ],
+    'methode-gauss': [
+      {
+        enonce: "Que conclure si la dernière ligne de la matrice échelonnée est $(0\\ \\ 0\\ \\ 0 \\mid 5)$ ?",
+        corrige: "Elle correspond à l'équation $0z = 5$, impossible. Le système n'a aucune solution : $S = \\varnothing$.",
+      },
+    ],
+    'regle-cramer': [
+      {
+        enonce: "Le système est-il impossible quand $\\det A = 0$ ?",
+        corrige: "Pas forcément. Il n'a pas de solution unique : il est impossible ou il a une infinité de solutions. La méthode de Gauss permet de trancher.",
+      },
+    ],
+    'interpretation-geometrique': [
+      {
+        enonce: "Que représente un système de trois équations à trois inconnues simplement indéterminé ?",
+        corrige: "Trois plans qui ont une droite commune. Deux d'entre eux peuvent être confondus.",
+      },
+    ],
+    'discussion-parametre': [
+      {
+        enonce: "Pourquoi faut-il étudier à part les valeurs du paramètre qui annulent $\\det A$ ?",
+        corrige: "Pour ces valeurs, la règle de Cramer ne s'applique pas : on ne peut pas diviser par $\\det A$. On remplace le paramètre et on résout le système obtenu.",
       },
     ],
   },

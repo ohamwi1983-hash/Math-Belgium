@@ -1176,4 +1176,162 @@ export const FORMULES_5E_6H: BanqueFormules = {
       },
     ],
   },
+  'geometrie-analytique-espace': {
+    'vecteur-directeur-droite': [
+      {
+        id: r`$\vec{AP} = \lambda\vec{u}$ : équation vectorielle d'une droite`,
+        enonce: r`Écris l'équation vectorielle de la droite $d$ qui passe par $A$, de vecteur directeur $\vec{u}$.`,
+        corrige: r`$d \equiv \vec{AP} = \lambda\vec{u}$, avec $\lambda \in \mathbb{R}$.`,
+      },
+    ],
+    'equations-parametriques-droite': [
+      {
+        id: r`Équations paramétriques d'une droite`,
+        enonce: r`Écris des équations paramétriques de la droite par $A(x_A\,;y_A\,;z_A)$, de vecteur directeur $\vec{u}(x_u\,;y_u\,;z_u)$.`,
+        corrige: r`$\begin{cases} x = x_A + \lambda x_u \\ y = y_A + \lambda y_u \\ z = z_A + \lambda z_u \end{cases}$ avec $\lambda \in \mathbb{R}$.`,
+      },
+    ],
+    'equations-cartesiennes-droite': [
+      {
+        id: r`Équations cartésiennes d'une droite`,
+        enonce: r`Écris des équations cartésiennes de la droite par $A$, de vecteur directeur $\vec{u}$, quand $x_u$, $y_u$ et $z_u$ ne sont pas nuls.`,
+        corrige: r`$\dfrac{x - x_A}{x_u} = \dfrac{y - y_A}{y_u} = \dfrac{z - z_A}{z_u}$.`,
+      },
+      {
+        id: r`Droite parallèle à l'axe Oz`,
+        enonce: r`Quelles sont les équations cartésiennes de la droite par $A$, de vecteur directeur $(0\,;0\,;z_u)$ ?`,
+        corrige: r`$x = x_A$ et $y = y_A$.`,
+      },
+    ],
+    'equations-plan': [
+      {
+        id: r`$\vec{AP} = \lambda\vec{u} + \mu\vec{v}$ : équation vectorielle d'un plan`,
+        enonce: r`Écris l'équation vectorielle du plan par $A$, de vecteurs directeurs non parallèles $\vec{u}$ et $\vec{v}$.`,
+        corrige: r`$\pi \equiv \vec{AP} = \lambda\vec{u} + \mu\vec{v}$, avec $\lambda, \mu \in \mathbb{R}$.`,
+      },
+      {
+        id: r`Équations paramétriques d'un plan`,
+        enonce: r`Écris des équations paramétriques du plan par $A$, de vecteurs directeurs $\vec{u}$ et $\vec{v}$.`,
+        corrige: r`$\begin{cases} x = x_A + \lambda x_u + \mu x_v \\ y = y_A + \lambda y_u + \mu y_v \\ z = z_A + \lambda z_u + \mu z_v \end{cases}$`,
+      },
+    ],
+    'equation-cartesienne-plan': [
+      {
+        id: r`$ax + by + cz = d$ : forme canonique`,
+        enonce: r`Quelle est la forme canonique de l'équation cartésienne d'un plan ? Quelle condition sur les coefficients ?`,
+        corrige: r`$ax + by + cz = d$, avec $(a\,;b\,;c) \neq (0\,;0\,;0)$.`,
+      },
+    ],
+    'vecteur-normal': [
+      {
+        id: r`Plan par un point et un vecteur normal`,
+        enonce: r`Dans un repère orthonormé, écris l'équation du plan par $A(x_A\,;y_A\,;z_A)$, de vecteur normal $\vec{n}(a\,;b\,;c)$.`,
+        corrige: r`$a(x - x_A) + b(y - y_A) + c(z - z_A) = 0$.`,
+      },
+      {
+        id: r`Vecteur normal au plan $ax + by + cz = d$`,
+        enonce: r`Donne un vecteur normal au plan $ax + by + cz = d$.`,
+        corrige: r`$\vec{n}(a\,;b\,;c)$ (repère orthonormé).`,
+      },
+    ],
+    'traces-plan': [
+      {
+        id: r`$\dfrac{x}{a} + \dfrac{y}{b} + \dfrac{z}{c} = 1$`,
+        enonce: r`Quel plan coupe les axes en $(a\,;0\,;0)$, $(0\,;b\,;0)$ et $(0\,;0\,;c)$, avec $a$, $b$, $c$ non nuls ?`,
+        corrige: r`$\dfrac{x}{a} + \dfrac{y}{b} + \dfrac{z}{c} = 1$.`,
+      },
+    ],
+    'matrices-determinants': [
+      {
+        id: r`Déterminant d'ordre 2`,
+        enonce: r`Que vaut $\begin{vmatrix} a & b \\ c & d \end{vmatrix}$ ?`,
+        corrige: r`$ad - cb$.`,
+      },
+      {
+        id: r`Règle de Sarrus`,
+        enonce: r`Explique la règle de Sarrus pour un déterminant d'ordre 3.`,
+        corrige: r`On recopie les deux premières colonnes à droite. On ajoute les produits des trois diagonales qui descendent et on retire ceux des trois diagonales qui montent.`,
+      },
+    ],
+    'mineurs-cofacteurs': [
+      {
+        id: r`Cofacteur de $a_{ij}$`,
+        enonce: r`Définis le cofacteur du terme $a_{ij}$ d'une matrice carrée.`,
+        corrige: r`C'est $(-1)^{i+j}$ fois le mineur de $a_{ij}$, le déterminant obtenu en supprimant la ligne $i$ et la colonne $j$.`,
+      },
+      {
+        id: r`Développer un déterminant`,
+        enonce: r`Comment calcule-t-on un déterminant avec les cofacteurs ?`,
+        corrige: r`On fait la somme des produits des termes d'une même ligne (ou colonne) par leurs cofacteurs.`,
+      },
+    ],
+    'proprietes-determinants': [
+      {
+        id: r`Propriétés des déterminants`,
+        enonce: r`Que devient un déterminant si on permute deux lignes ? si on multiplie une ligne par $r$ ? si on ajoute à une ligne un multiple d'une autre ?`,
+        corrige: r`Il change de signe ; il est multiplié par $r$ ; il ne change pas.`,
+      },
+    ],
+    'plan-par-determinant': [
+      {
+        id: r`Plan par un déterminant`,
+        enonce: r`Écris, avec un déterminant, l'équation du plan par $A$, de vecteurs directeurs $\vec{u}$ et $\vec{v}$.`,
+        corrige: r`$\begin{vmatrix} x - x_A & x_u & x_v \\ y - y_A & y_u & y_v \\ z - z_A & z_u & z_v \end{vmatrix} = 0$.`,
+      },
+    ],
+    'parallelisme-orthogonalite': [
+      {
+        id: r`Plans parallèles, plans perpendiculaires`,
+        enonce: r`À quelle condition les plans $ax + by + cz = d$ et $a'x + b'y + c'z = d'$ sont-ils parallèles ? perpendiculaires ?`,
+        corrige: r`Parallèles : $(a\,;b\,;c) = k\,(a'\,;b'\,;c')$. Perpendiculaires : $aa' + bb' + cc' = 0$.`,
+      },
+      {
+        id: r`Droite parallèle ou perpendiculaire à un plan`,
+        enonce: r`Une droite de vecteur directeur $\vec{u}$ et un plan de vecteur normal $\vec{n}$ : à quelle condition sont-ils parallèles ? perpendiculaires ?`,
+        corrige: r`Parallèles : $\vec{u} \cdot \vec{n} = 0$. Perpendiculaires : $\vec{u}$ et $\vec{n}$ colinéaires.`,
+      },
+    ],
+    'intersections': [
+      {
+        id: r`Point de percée`,
+        enonce: r`Comment calcule-t-on le point de percée d'une droite dans un plan ?`,
+        corrige: r`On remplace $x$, $y$, $z$ des équations paramétriques de la droite dans l'équation du plan, on trouve $\lambda$, puis le point.`,
+      },
+    ],
+    'distances': [
+      {
+        id: r`Distance d'un point à un plan`,
+        enonce: r`Donne la distance du point $P(x_P\,;y_P\,;z_P)$ au plan $ax + by + cz = d$ (repère orthonormé).`,
+        corrige: r`$\dfrac{|ax_P + by_P + cz_P - d|}{\sqrt{a^2 + b^2 + c^2}}$.`,
+      },
+    ],
+    'perpendiculaire-commune': [
+      {
+        id: r`Perpendiculaire commune`,
+        enonce: r`Quelles conditions donnent les pieds $P_1$, $P_2$ de la perpendiculaire commune à deux droites gauches ?`,
+        corrige: r`$\vec{P_1P_2} \cdot \vec{u_1} = 0$ et $\vec{P_1P_2} \cdot \vec{u_2} = 0$.`,
+      },
+    ],
+    'methode-gauss': [
+      {
+        id: r`Transformations élémentaires`,
+        enonce: r`Quelles transformations sur les lignes peut-on faire dans la méthode de Gauss ?`,
+        corrige: r`Multiplier une ligne par un réel non nul, lui ajouter un multiple d'une autre ligne, permuter deux lignes.`,
+      },
+    ],
+    'regle-cramer': [
+      {
+        id: r`$x_i = \dfrac{\det A_i}{\det A}$ : règle de Cramer`,
+        enonce: r`Énonce la règle de Cramer.`,
+        corrige: r`Si $\det A \neq 0$, le système a une seule solution : $x_i = \dfrac{\det A_i}{\det A}$, où $A_i$ est $A$ dont la colonne $i$ est remplacée par les termes indépendants.`,
+      },
+    ],
+    'interpretation-geometrique': [
+      {
+        id: r`Trois plans`,
+        enonce: r`Quelles sont les intersections possibles de trois plans, et les systèmes correspondants ?`,
+        corrige: r`Un point (solution unique), une droite (simplement indéterminé), un plan (doublement indéterminé) ou rien (impossible).`,
+      },
+    ],
+  },
 }
