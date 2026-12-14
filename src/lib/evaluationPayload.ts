@@ -196,6 +196,9 @@ export type IdGenerateurPilote =
   // --- 64gen35–42 (chantier GÉNÉRATEURS B, 6e (4h) « Calcul vectoriel dans l'espace », 14/12/2026 ; quiz 64gen42 : thèmes) ---
   | '64gen35' | '64gen36' | '64gen37' | '64gen38' | '64gen39' | '64gen40' | '64gen41'
   // --- fin 64gen35–42 ---
+  // --- 64gen49–56 (chantier GÉNÉRATEURS B, 6e (4h) « Géométrie analytique de l'espace », 14/12/2026 ; quiz 64gen56 : thèmes) ---
+  | '64gen49' | '64gen50' | '64gen51' | '64gen52' | '64gen53' | '64gen55'
+  // --- fin 64gen49–56 ---
 
 export type { GeneratorConfig }
 
@@ -590,6 +593,21 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'distance-norme', quizTheme: 'piegesClassiques', label: '' },
   { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'orthogonaux', quizTheme: 'orthogonaux', label: '' },
   // --- fin 64gen42 ---
+  // --- 64gen56 (chantier GÉNÉRATEURS B, 14/12/2026) : quiz vrai/faux 6e (4h) « Géométrie analytique de l'espace », banque propre
+  // `6e-4h/generateurs64/quizAnalytiqueEspace64/banque.ts`, `quizChapitre` omis (génération locale) ; ids de section du plan du COURS. ---
+  { chapitreSlug: 'analytique-espace', sectionId: 'vecteur-directeur', quizTheme: 'droites', label: '' },
+  { chapitreSlug: 'analytique-espace', sectionId: 'equations-droite', quizTheme: 'droites', label: '' },
+  { chapitreSlug: 'analytique-espace', sectionId: 'equations-plan', quizTheme: 'plans', label: '' },
+  { chapitreSlug: 'analytique-espace', sectionId: 'traces-plan', quizTheme: 'plans', label: '' },
+  { chapitreSlug: 'analytique-espace', sectionId: 'vecteur-normal', quizTheme: 'vecteurNormal', label: '' },
+  { chapitreSlug: 'analytique-espace', sectionId: 'droites-orthogonales', quizTheme: 'positions', label: '' },
+  { chapitreSlug: 'analytique-espace', sectionId: 'parallelisme-orthogonalite', quizTheme: 'positions', label: '' },
+  { chapitreSlug: 'analytique-espace', sectionId: 'intersection-deux-plans', quizTheme: 'troisPlans', label: '' },
+  { chapitreSlug: 'analytique-espace', sectionId: 'trois-plans', quizTheme: 'troisPlans', label: '' },
+  { chapitreSlug: 'analytique-espace', sectionId: 'methode-gauss', quizTheme: 'systemes', label: '' },
+  { chapitreSlug: 'analytique-espace', sectionId: 'interpretation-solutions', quizTheme: 'systemes', label: '' },
+  { chapitreSlug: 'analytique-espace', sectionId: 'interpretation-solutions', quizTheme: 'piegesClassiques', label: '' },
+  // --- fin 64gen56 ---
 ]
 
 export function generateursPourSection(chapitreSlug: string, sectionId: string): GeneratorConfig[] {

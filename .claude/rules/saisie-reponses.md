@@ -311,6 +311,9 @@ Pour un générateur NOUVEAU, le socle reste permis : il rend désormais les éc
   et par la dimension (toute paramétrisation équivalente est juste, pas seulement celle du corrigé).
   Les deux modes sont ADDITIFS dans le socle (`ecransTrigo.types.ts`, rendu `EtapeEcransTrigo.tsx`) : aucun autre générateur
   ne change.
+  Paramètres nommés autrement (14/12/2026, 6e (4h) 64gen49–56 : le manuel 4h écrit r et s) : champ facultatif
+  `parametres: ["r", "s"]` (noms KaTeX des boutons « Une infinité, en fonction de r (et s) ») ; absent : λ, μ. Le texte et la
+  lecture des champs passent par `6e-4h/commun64/parametresManuel64.ts` (r tapé → λ pour le lecteur partagé).
 - **Ensemble construit** : `mode: { type: "ensemble", prefixApercu, avecVide? }` → `EnsembleReelGuideBuilder` (« ℝ (tout) »,
   « ℝ (sauf) », « Intervalle(s) », « ∅ (vide) »), transmis comme le texte lu par `lireEnsemble` (`ui5e/ensembleGuideTexte.ts`).
   Bornes irrationnelles (√, π) : `exact: true` (bornes gardées telles qu'écrites). Vérification écrite pour l'écran
