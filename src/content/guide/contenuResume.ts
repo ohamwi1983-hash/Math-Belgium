@@ -5,16 +5,16 @@ import type { ResumeContenu } from './contenuTypes'
 export const CONTENU: ResumeContenu = {
  "chiffres": {
   "annees": 5,
-  "chapitres": 35,
-  "points": 320,
-  "exercices": 574,
-  "quiz": 29,
+  "chapitres": 36,
+  "points": 332,
+  "exercices": 586,
+  "quiz": 30,
   "ateliers": 293,
-  "exemples": 1160,
-  "demonstrations": 366,
-  "cartes": 1191,
-  "mots": 1946,
-  "figures": 658
+  "exemples": 1195,
+  "demonstrations": 370,
+  "cartes": 1234,
+  "mots": 1992,
+  "figures": 677
  },
  "annees": [
   {
@@ -288,6 +288,16 @@ export const CONTENU: ResumeContenu = {
      "exemples": 37,
      "cartes": 56,
      "mots": 72
+    },
+    {
+     "slug": "integrales-primitives",
+     "titre": "Intégrales et primitives",
+     "points": 12,
+     "exercices": 12,
+     "ateliers": 8,
+     "exemples": 35,
+     "cartes": 43,
+     "mots": 46
     }
    ]
   },

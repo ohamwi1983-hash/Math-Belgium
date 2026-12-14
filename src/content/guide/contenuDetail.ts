@@ -6760,6 +6760,218 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
    }
   ]
  },
+ "6e-4h/integrales-primitives": {
+  "points": [
+   {
+    "n": 1,
+    "id": "integrale-definie",
+    "titre": "Intégrale définie",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 2,
+    "id": "approximation",
+    "titre": "Rectangles et trapèzes",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "Plus n grandit, plus c’est précis",
+      "tag": "sommes-riemann-widget"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "id": "proprietes",
+    "titre": "Propriétés",
+    "exercices": [
+     {
+      "titre": "L’intégrale lue sur un graphique (aire signée)",
+      "code": "64gen20",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen20",
+      "externe": true
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 4,
+    "id": "primitive",
+    "titre": "Primitive",
+    "exercices": [
+     {
+      "titre": "Quelle primitive ? (condition initiale)",
+      "code": "64gen17",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen17",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Fais glisser la constante",
+      "tag": "famille-primitives-widget"
+     },
+     {
+      "nom": "Choisis la bonne courbe",
+      "tag": "condition-initiale-widget"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "id": "theoreme-fondamental",
+    "titre": "Théorème fondamental",
+    "exercices": [
+     {
+      "titre": "La fonction aire",
+      "code": "64gen18",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen18",
+      "externe": true
+     },
+     {
+      "titre": "Calculer des intégrales définies",
+      "code": "64gen19",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen19",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "La fonction aire",
+      "tag": "fonction-aire-widget"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "id": "primitives-usuelles",
+    "titre": "Primitives usuelles",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 7,
+    "id": "methodes",
+    "titre": "Autres méthodes",
+    "exercices": [
+     {
+      "titre": "Calcul de primitives",
+      "code": "64gen16",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen16",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Quel facteur dériver ?",
+      "tag": "ipp-choix-widget"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "id": "changement-bornes",
+    "titre": "Substitution et bornes",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 9,
+    "id": "aire-courbe",
+    "titre": "Aire sous une courbe",
+    "exercices": [
+     {
+      "titre": "Aires de formes réelles",
+      "code": "64gen23",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen23",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Intégrale ou aire ?",
+      "tag": "aire-signee-widget"
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "id": "aire-deux-courbes",
+    "titre": "Aire entre deux courbes",
+    "exercices": [
+     {
+      "titre": "Calcul d’aires par intégrale",
+      "code": "64gen22",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen22",
+      "externe": true
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 11,
+    "id": "volumes",
+    "titre": "Volumes de révolution",
+    "exercices": [
+     {
+      "titre": "Volumes de révolution",
+      "code": "64gen24",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen24",
+      "externe": true
+     },
+     {
+      "titre": "Contenance d’objets de révolution",
+      "code": "64gen25",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen25",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Fais tourner la surface",
+      "tag": "solide-revolution-widget"
+     }
+    ]
+   },
+   {
+    "n": 12,
+    "id": "applications",
+    "titre": "Applications",
+    "exercices": [
+     {
+      "titre": "Intégrales et primitives : problèmes",
+      "code": "64gen26",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen26",
+      "externe": true
+     },
+     {
+      "titre": "Le détective d’erreurs : intégrales et primitives",
+      "code": "64gen21",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen21",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Le rectangle de même aire",
+      "tag": "rectangle-valeur-moyenne-widget"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "titre": "Quiz vrai/faux : réviser tout le chapitre",
+    "code": "64gen27",
+    "competences": [
+     "Connaître"
+    ],
+    "href": "https://plateforme-maths.vercel.app/6e-4h/64gen27",
+    "externe": true
+   }
+  ]
+ },
  "6e-6h/fonctions-reciproques-cyclometriques": {
   "points": [
    {

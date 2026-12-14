@@ -869,6 +869,74 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
     { cle: 'base 1 ⁄ 2 et condition d’existence', enonce: "Résous l'inéquation $\\log_{\\frac{1}{2}}(2x - 1) > -2$." },
   ],
   },
+  // 6e (4h) — Intégrales et primitives (`src/content/chapters/6e-4h/integrales-primitives/`).
+  // Appariement PAR CLÉ (build strict : `CHAPITRES_ENONCES_VERIFIES`) — la clé est un morceau du label du bloc d'exemple.
+  // Démonstrations = celles du manuel 4h (∫ = F(b) − F(a), indépendance de la primitive, composées, par parties).
+  'integrales-primitives': {
+  'integrale-definie': [
+    { cle: 'encadrer une distance à partir de vitesses', enonce: "La vitesse d'une voiture, relevée toutes les 5 secondes, vaut 0, 10, 17, 22 puis 25 m/s (de $t = 0$ à $t = 20$ s) et augmente sans cesse. Encadre la distance parcourue pendant ces 20 secondes." },
+    { cle: 'encadrer l’aire sous y = x² entre 1 et 2', enonce: "En découpant $[1\\,;2]$ en 4 sous-intervalles de même longueur, encadre l'aire sous la courbe $y = x^2$ entre $x = 1$ et $x = 2$ par les rectangles inférieurs et supérieurs." },
+  ],
+  approximation: [
+    { cle: 'quatre méthodes pour l’aire sous y = x²', enonce: "Avec 4 sous-intervalles, calcule une valeur approchée de $\\int_1^2 x^2\\,dx$ par la méthode du point milieu, puis par la méthode des trapèzes." },
+    { cle: 'la distance de freinage d’un train', enonce: "Un train freine ; sa vitesse vaut $v(t) = 18 - 0{,}5t^2$ (en m/s) jusqu'à l'arrêt. Estime la distance parcourue avant l'arrêt par la méthode des trapèzes, avec des intervalles d'une seconde." },
+  ],
+  proprietes: [
+    { cle: 'calculer avec les propriétés', enonce: "On sait que $\\int_0^3 f(x)\\,dx = 5$ et $\\int_3^7 f(x)\\,dx = -2$. Calcule $\\int_0^7 f(x)\\,dx$, $\\int_7^3 f(x)\\,dx$ et $\\int_0^3 \\big(2f(x) + 1\\big)\\,dx$." },
+    { cle: 'une intégrale qui n’est pas une aire', enonce: "Sans primitive, calcule $\\int_1^6 (-x + 4)\\,dx$ à l'aide de figures simples, puis l'aire de la surface comprise entre la droite $y = -x + 4$, l'axe des abscisses et les droites $x = 1$ et $x = 6$. Compare." },
+  ],
+  primitive: [
+    { cle: 'reconnaître une primitive', enonce: "Justifie que $x^3 - 2x + 7$ est une primitive de $3x^2 - 2$, que $\\ln(5x)$ est une primitive de $\\dfrac{1}{x}$ sur $]0\\,;+\\infty[$ et que $\\sin x$ est une primitive de $\\cos x$." },
+    { cle: 'vérifier une primitive en dérivant', enonce: "Vérifie si $F$ est une primitive de $f$ : $F(x) = (2x^2 - 1)^3$ et $f(x) = 12x(2x^2 - 1)^2$ ; $F(x) = e^{-2x+3}$ et $f(x) = -2e^{-2x+3}$ ; $F(x) = \\dfrac{1}{2}\\sin(4x + 1)$ et $f(x) = \\cos(4x + 1)$." },
+    { cle: 'trois primitives à choisir', enonce: "Détermine la primitive $F$ de $f$ qui vérifie la condition donnée : $f(x) = 4x - 3$ et $F(2) = 1$ ; $f(x) = \\dfrac{3}{x}$ sur $]0\\,;+\\infty[$ et $F(e) = 5$ ; $f(x) = 2\\cos x$ et $F\\!\\left(\\dfrac{\\pi}{2}\\right) = 0$." },
+  ],
+  'theoreme-fondamental': [
+    { cle: 'Démonstration — une intégrale se calcule avec une primitive', enonce: "En admettant le théorème d'existence, démontre que si $F$ est une primitive de $f$ continue sur $[a\\,;b]$, alors $\\int_a^b f(t)\\,dt = F(b) - F(a)$." },
+    { cle: 'Démonstration — le résultat ne dépend pas de la primitive choisie', enonce: "Démontre que le nombre $F(b) - F(a)$ ne dépend pas de la primitive $F$ de $f$ choisie." },
+    { cle: 'calculer des intégrales définies', enonce: "Calcule $\\int_{-1}^{2} (3x^2 + 4x)\\,dx$, $\\int_0^{\\pi} \\sin x\\,dx$, $\\int_1^{e} \\dfrac{1}{x}\\,dx$ et $\\int_1^2 x^2\\,dx$." },
+  ],
+  'primitives-usuelles': [
+    { cle: 'primitives de fonctions usuelles', enonce: "Calcule $\\int x\\sqrt{x}\\,dx$, $\\int \\left(3\\cos x - \\dfrac{5}{x}\\right)dx$, $\\int (2x + 1)(x - 3)\\,dx$ et $\\int \\dfrac{x^2 + 1}{x - 2}\\,dx$." },
+    { cle: 'Démonstration — primitives des fonctions composées', enonce: "Soit $F$ une primitive de $f$. Démontre que $\\int f\\big(g(x)\\big) \\cdot g'(x)\\,dx = F\\big(g(x)\\big) + k$." },
+    { cle: 'reconnaître la forme d’une composée', enonce: "Calcule $\\int 3x^2 \\cos(x^3)\\,dx$ et $\\int \\dfrac{2x + 3}{x^2 + 3x - 1}\\,dx$." },
+    { cle: 'ajuster un facteur numérique', enonce: "Calcule, après ajustement numérique, $\\int \\dfrac{1}{(3x + 1)^2}\\,dx$ et $\\int x^2 e^{2x^3}\\,dx$." },
+  ],
+  methodes: [
+    { cle: 'une substitution t = x² + 1', enonce: "Calcule $\\int 2x\\sqrt{x^2 + 1}\\,dx$ par substitution." },
+    { cle: 'un changement de variable t = x − 2', enonce: "Calcule $\\int \\dfrac{x}{(x - 2)^2}\\,dx$ par un changement de variable." },
+    { cle: 'Démonstration — formule de l’intégration par parties', enonce: "Démontre, à partir de la dérivée d'un produit, que $\\int f(x) \\cdot g'(x)\\,dx = f(x) \\cdot g(x) - \\int f'(x) \\cdot g(x)\\,dx$." },
+    { cle: 'par parties pour x · sin x', enonce: "Calcule $\\int x\\sin x\\,dx$ par parties." },
+    { cle: 'le facteur 1 caché dans ln x', enonce: "Calcule $\\int \\ln x\\,dx$ sur $]0\\,;+\\infty[$ par parties." },
+    { cle: 'deux intégrations par parties qui se répondent', enonce: "Calcule $\\int e^x \\sin x\\,dx$." },
+  ],
+  'changement-bornes': [
+    { cle: 'deux méthodes pour la même intégrale', enonce: "Calcule $\\int_1^{e^2} \\dfrac{\\ln x}{x}\\,dx$ de deux manières : en revenant à la variable $x$, puis en adaptant les bornes." },
+    { cle: 'un changement de variable avec ses bornes', enonce: "Calcule $\\int_0^3 \\dfrac{x}{\\sqrt{x + 1}}\\,dx$ en posant $t = x + 1$." },
+  ],
+  'aire-courbe': [
+    { cle: 'une courbe au-dessus de l’axe', enonce: "Calcule l'aire de la surface comprise entre la parabole $y = -x^2 + 6x - 5$ et l'axe $Ox$." },
+    { cle: 'une courbe qui traverse l’axe', enonce: "Calcule l'aire de la surface comprise entre la courbe $y = x^2 - 1$, l'axe $Ox$ et les droites $x = 0$ et $x = 2$. Compare avec $\\int_0^2 (x^2 - 1)\\,dx$." },
+  ],
+  'aire-deux-courbes': [
+    { cle: 'une parabole et une droite', enonce: "Calcule l'aire de la surface limitée par la parabole $y = 4 - x^2$ et la droite $y = x + 2$." },
+    { cle: 'Archimède et les trois aires égales', enonce: "Vérifie que les courbes $y = x^2$ et $y = \\sqrt{x}$ partagent le carré de sommets $(0\\,;0)$, $(1\\,;0)$, $(1\\,;1)$ et $(0\\,;1)$ en trois parties de même aire." },
+    { cle: 'deux courbes qui se croisent trois fois', enonce: "Calcule l'aire de la surface limitée par les courbes $y = x^3$ et $y = x$." },
+  ],
+  volumes: [
+    { cle: 'retrouver le volume d’un cône', enonce: "Utilise le calcul intégral pour établir la formule du volume d'un cône droit de rayon $R$ et de hauteur $h$." },
+    { cle: 'retrouver le volume d’une boule', enonce: "Utilise le calcul intégral pour établir la formule du volume d'une boule de rayon $R$." },
+    { cle: 'un réservoir sphérique rempli en partie', enonce: "Un réservoir a la forme d'une boule de rayon 5 m. Calcule le volume d'eau qu'il contient quand l'eau monte jusqu'à 3 m du fond." },
+    { cle: 'un paraboloïde dans son cylindre', enonce: "Compare le volume engendré par la rotation de $y = 2\\sqrt{x}$ sur $[0\\,;4]$ autour de $Ox$ et celui du cylindre de rayon 4 et de hauteur 4." },
+  ],
+  applications: [
+    { cle: 'la valeur moyenne d’un stock', enonce: "Pendant 20 jours, le stock d'un magasin vaut $f(t) = \\dfrac{600}{t + 10}$ pièces au jour $t$. Calcule le stock moyen sur cette période." },
+    { cle: 'une distance de freinage', enonce: "Une voiture freine ; sa vitesse vaut $v(t) = 20 - 4t$ (en m/s). Calcule la distance qu'elle parcourt avant de s'arrêter." },
+    { cle: 'quelle décélération pour s’arrêter à temps', enonce: "Une moto roule à 15 m/s et doit pouvoir s'arrêter en 20 m au plus. Quelle décélération constante faut-il ?" },
+    { cle: 'étirer un ressort', enonce: "Une force de 60 N allonge un ressort de 2 cm. Calcule le travail nécessaire pour faire passer son allongement de 3 cm à 7 cm." },
+    { cle: 'du coût marginal au coût total', enonce: "Le coût marginal d'un produit vaut $C_m(q) = 3 - 0{,}002q$ et les frais fixes s'élèvent à 50 €. Détermine le coût total et le coût moyen de $q$ unités." },
+    { cle: 'le surplus des consommateurs', enonce: "La demande d'un bien est modélisée par $f(x) = 8e^{-0{,}5x}$ (prix en euros, quantité en milliers d'unités) et le prix du marché vaut 2 €. Calcule la valeur exacte du surplus des consommateurs." },
+  ],
+  },
   // Appariement PAR CLÉ (build strict : `CHAPITRES_ENONCES_VERIFIES`) — la clé est le badge (ou le
   // label, ou le début du contenu) du bloc d'exemple du cours (`src/content/chapters/6e-6h/fonctions-exponentielles.ts`).
   'fonctions-exponentielles': {
@@ -3099,7 +3167,7 @@ export function apparierEnoncesDemonstration(chapitreSlug: string, section: Chap
 
 /** Chapitres dont l'appariement énoncé ↔ exemple est EXIGÉ complet au build (aucun énoncé orphelin,
  * aucun bloc sans énoncé). */
-export const CHAPITRES_ENONCES_VERIFIES = ['fonctions-reciproques-cyclometriques', 'fonctions-exponentielles-logarithmes', 'fonctions-logarithmes', 'fonctions-exponentielles', 'primitives-integrales', 'caracteristiques-fonctions-reference', 'trigonometrie', 'equations-inequations-second-degre', 'statistique-descriptive', 'suites', 'limites-asymptotes', 'fonction-second-degre', 'cercle-trigonometrique-triangles', 'geometrie-dans-espace', 'calcul-vectoriel', 'geometrie-analytique-plane', 'derivees-applications', 'nombres-complexes', 'fonctions-composees', 'probabilites', 'analyse-combinatoire', 'variables-aleatoires', 'lieux-geometriques', 'coniques', 'statistique-deux-variables', 'nombres-reels-suites', 'fonctions-trigonometriques', 'limites-et-asymptotes', 'continuite', 'derivees-et-applications', 'statistique-a-deux-variables', 'equations-inequations-trigonometriques', 'orthogonalite-espace', 'geometrie-vectorielle', 'geometrie-analytique-espace']
+export const CHAPITRES_ENONCES_VERIFIES = ['fonctions-reciproques-cyclometriques', 'fonctions-exponentielles-logarithmes', 'integrales-primitives', 'fonctions-logarithmes', 'fonctions-exponentielles', 'primitives-integrales', 'caracteristiques-fonctions-reference', 'trigonometrie', 'equations-inequations-second-degre', 'statistique-descriptive', 'suites', 'limites-asymptotes', 'fonction-second-degre', 'cercle-trigonometrique-triangles', 'geometrie-dans-espace', 'calcul-vectoriel', 'geometrie-analytique-plane', 'derivees-applications', 'nombres-complexes', 'fonctions-composees', 'probabilites', 'analyse-combinatoire', 'variables-aleatoires', 'lieux-geometriques', 'coniques', 'statistique-deux-variables', 'nombres-reels-suites', 'fonctions-trigonometriques', 'limites-et-asymptotes', 'continuite', 'derivees-et-applications', 'statistique-a-deux-variables', 'equations-inequations-trigonometriques', 'orthogonalite-espace', 'geometrie-vectorielle', 'geometrie-analytique-espace']
 
 /** Bloc de DÉMONSTRATION (« Démonstration — … », « Démonstration alternative — … ») : seuls ces
  * blocs alimentent le type « Formule + démonstration ». Les exemples résolus (calculs) ne sont plus
@@ -5443,6 +5511,123 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
         enonce: "Pourquoi le sens d'une inégalité s'inverse-t-il quand la base est comprise entre 0 et 1 ?",
         corrige:
           "Pour $0 < a < 1$, $\\exp_a$ et $\\log_a$ sont strictement décroissantes : le plus grand nombre a la plus petite image. Passer d'une inégalité entre images à une inégalité entre nombres inverse donc le sens.",
+      },
+    ],
+  },
+  // 6e (4h) — Intégrales et primitives : questions « pourquoi », écrites à la main (14/12/2026).
+  'integrales-primitives': {
+    'integrale-definie': [
+      {
+        enonce: "Pourquoi l'aire sous la courbe d'une fonction croissante est-elle comprise entre la somme des rectangles inférieurs et celle des rectangles supérieurs ?",
+        corrige:
+          "Sur chaque sous-intervalle, le rectangle inférieur a pour hauteur le minimum de $f$ : il reste sous la courbe. Le rectangle supérieur a pour hauteur le maximum : il la dépasse. La surface sous la courbe contient donc les rectangles inférieurs et est contenue dans les rectangles supérieurs.",
+      },
+      {
+        enonce: "Pourquoi l'intégrale définie est-elle une limite ?",
+        corrige:
+          "Une somme de rectangles ne donne qu'une valeur approchée de l'aire. Plus les rectangles sont nombreux et fins, plus la valeur approchée est proche de l'aire. L'intégrale est le nombre dont ces sommes se rapprochent quand $n$ augmente sans fin.",
+      },
+    ],
+    approximation: [
+      {
+        enonce: "Pourquoi la méthode des trapèzes est-elle souvent plus précise que les rectangles « borne inférieure » ?",
+        corrige:
+          "Un trapèze relie les deux points de la courbe aux bornes du sous-intervalle : il suit la pente de la courbe. Un rectangle garde une seule hauteur sur tout le sous-intervalle. Pour une fonction croissante, il reste toujours sous la courbe.",
+      },
+    ],
+    proprietes: [
+      {
+        enonce: "Pourquoi une intégrale peut-elle être négative alors qu'une aire ne l'est jamais ?",
+        corrige:
+          "Sous l'axe des abscisses, les hauteurs $f(x)$ des rectangles sont négatives : les produits $f(x) \\cdot \\Delta x$ aussi. L'intégrale compte donc en négatif ce qui est sous l'axe. Une aire, elle, se mesure toujours en positif.",
+      },
+      {
+        enonce: "Pourquoi $\\int_a^b f(x)\\,dx = -\\int_b^a f(x)\\,dx$ ?",
+        corrige:
+          "Parcourir l'intervalle de $b$ vers $a$ change le signe de chaque largeur $\\Delta x$. Chaque terme de la somme change donc de signe, et la limite aussi.",
+      },
+    ],
+    primitive: [
+      {
+        enonce: "Pourquoi une fonction qui a une primitive en a-t-elle une infinité ?",
+        corrige:
+          "Si $F' = f$, alors $(F + k)' = F' + 0 = f$ pour tout réel $k$ : la dérivée d'une constante est nulle. Sur le graphique, faire glisser la courbe de $F$ vers le haut ou vers le bas ne change pas sa pente.",
+      },
+      {
+        enonce: "Pourquoi faut-il une condition comme $F(x_0) = y_0$ pour obtenir une seule primitive ?",
+        corrige:
+          "Toutes les primitives s'écrivent $F(x) + k$. La condition fixe la hauteur de la courbe en un point : l'équation $F(x_0) + k = y_0$ n'a qu'une solution $k$.",
+      },
+    ],
+    'theoreme-fondamental': [
+      {
+        enonce: "Pourquoi la fonction aire $A(x) = \\int_a^x f(t)\\,dt$ a-t-elle une pente égale à $f(x)$ ?",
+        corrige:
+          "Quand $x$ avance d'un petit pas $h$, l'aire augmente d'une bande fine, presque un rectangle de hauteur $f(x)$ et de largeur $h$. Le taux d'accroissement $\\dfrac{A(x+h) - A(x)}{h}$ est donc proche de $f(x)$, et de plus en plus quand $h$ devient petit.",
+      },
+      {
+        enonce: "Pourquoi peut-on oublier la constante $k$ quand on calcule $\\int_a^b f(x)\\,dx = F(b) - F(a)$ ?",
+        corrige:
+          "Avec $F + k$ au lieu de $F$, on calcule $\\big(F(b) + k\\big) - \\big(F(a) + k\\big)$ : la constante disparaît. Le résultat ne dépend pas de la primitive choisie.",
+      },
+    ],
+    'primitives-usuelles': [
+      {
+        enonce: "Pourquoi les primitives de $\\dfrac{1}{x}$ s'écrivent-elles $\\ln|x| + k$, et non $\\dfrac{x^0}{0} + k$ ?",
+        corrige:
+          "La formule $\\dfrac{x^{n+1}}{n+1}$ diviserait par 0 pour $n = -1$ : elle ne s'applique pas. Comme $(\\ln x)' = \\dfrac{1}{x}$ pour $x > 0$, on utilise le logarithme. La valeur absolue permet aussi de traiter $x < 0$.",
+      },
+      {
+        enonce: "Pourquoi peut-on ajuster un facteur numérique, mais pas un facteur qui contient $x$ ?",
+        corrige:
+          "Un nombre sort de l'intégrale : $\\int c \\cdot f(x)\\,dx = c \\int f(x)\\,dx$. On peut donc multiplier et diviser par un nombre sans rien changer. Une expression en $x$ ne sort pas de l'intégrale.",
+      },
+    ],
+    methodes: [
+      {
+        enonce: "Dans une intégration par parties, pourquoi choisit-on de dériver le facteur qui se simplifie ?",
+        corrige:
+          "La formule remplace $\\int f \\cdot g'\\,dx$ par $\\int f' \\cdot g\\,dx$. Si $f'$ est plus simple que $f$ (par exemple $x$ devient 1), la nouvelle intégrale est plus facile. Sinon, elle devient plus compliquée.",
+      },
+    ],
+    'changement-bornes': [
+      {
+        enonce: "Pourquoi faut-il changer les bornes quand on calcule une intégrale définie avec la nouvelle variable $t$ ?",
+        corrige:
+          "Les bornes $a$ et $b$ sont des valeurs de $x$. Avec une primitive écrite en $t$, il faut les valeurs de $t$ qui correspondent à $x = a$ et à $x = b$. Sinon, on mélange deux variables et le résultat est faux.",
+      },
+    ],
+    'aire-courbe': [
+      {
+        enonce: "Pourquoi faut-il découper l'intervalle aux racines de $f$ pour calculer une aire ?",
+        corrige:
+          "Sur les morceaux où $f$ est négative, l'intégrale est négative. Une seule intégrale de $a$ à $b$ ferait se compenser les morceaux au-dessus et en dessous de l'axe. En découpant aux racines, on additionne les aires de chaque morceau, toutes positives.",
+      },
+    ],
+    'aire-deux-courbes': [
+      {
+        enonce: "Pourquoi l'aire entre deux courbes se calcule-t-elle avec $f(x) - g(x)$ même si les courbes passent sous l'axe ?",
+        corrige:
+          "Chaque bande verticale fine a pour hauteur la distance entre les deux courbes, $f(x) - g(x)$ quand $f$ est au-dessus. Cette distance ne dépend pas de la position de l'axe.",
+      },
+    ],
+    volumes: [
+      {
+        enonce: "D'où viennent le $\\pi$ et le carré de la formule $V = \\pi\\int_a^b \\big(f(x)\\big)^2\\,dx$ ?",
+        corrige:
+          "On découpe le solide en cylindres fins d'épaisseur $\\Delta x$. Chacun a pour base un disque de rayon $f(x)$, donc d'aire $\\pi\\big(f(x)\\big)^2$. Le volume est la limite de la somme des volumes $\\pi\\big(f(x)\\big)^2 \\cdot \\Delta x$.",
+      },
+    ],
+    applications: [
+      {
+        enonce: "Pourquoi la valeur moyenne de $f$ sur $[a\\,;b]$ est-elle la hauteur d'un rectangle ?",
+        corrige:
+          "Le rectangle de base $b - a$ et de hauteur $\\dfrac{1}{b-a}\\int_a^b f(x)\\,dx$ a pour aire $\\int_a^b f(x)\\,dx$ : la même que la surface sous la courbe. C'est la hauteur qu'aurait $f$ si elle était constante, avec la même aire.",
+      },
+      {
+        enonce: "Pourquoi la distance parcourue est-elle l'aire sous la courbe de la vitesse ?",
+        corrige:
+          "Pendant un court instant $\\Delta t$, la vitesse change peu : la distance parcourue vaut à peu près $v(t) \\cdot \\Delta t$, l'aire d'un rectangle fin. En additionnant ces rectangles, on obtient l'aire sous la courbe de la vitesse.",
       },
     ],
   },
