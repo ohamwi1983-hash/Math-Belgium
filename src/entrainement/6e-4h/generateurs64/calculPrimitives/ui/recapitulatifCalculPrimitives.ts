@@ -2,7 +2,7 @@
 import type { EtatSessionCalculPrimitives, PhaseCalculPrimitives } from "../../../../6e-6h/moteur6e/typesCalculPrimitives";
 import { phasesPourExercice } from "../../../../6e-6h/moteur6e/typesCalculPrimitives";
 import type { EntreeRecapitulatif } from "../../../../6e-6h/ui6e/recapitulatif";
-import { LIBELLE_PHASE, formatReponseAttenduePhaseLatex } from "../../../../6e-6h/ui6e/formatCalculPrimitives";
+import { LIBELLE_PHASE, formatReponseAttenduePhaseLatex } from "./formatCalculPrimitives64";
 
 /**
  * Construit le récapitulatif des écrans déjà clos de l'exercice en cours. Réutilise

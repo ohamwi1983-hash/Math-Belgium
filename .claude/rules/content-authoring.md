@@ -411,8 +411,12 @@ Certains chapitres embarquent des Web Components JS vanilla portés depuis un ar
 (implémentation complète : `.claude/rules/interactive-widgets.md`). Côté fichier de contenu, deux
 kinds de `Block` :
 
-- `{ kind: 'atelier', tag, label, caption? }` — atelier libre "Manipule toi-même", sans notion de
-  correction ni de score, sans générateur `genN` équivalent (rien à lier en plus du widget).
+- `{ kind: 'atelier', tag, label, caption?, attributs? }` — atelier libre "Manipule toi-même", sans notion de
+  correction ni de score, sans générateur `genN` équivalent (rien à lier en plus du widget). `attributs`
+  (facultatif, typé `AttributsAtelier`) : attributs HTML posés sur le widget pour l'adapter à un chapitre sans le
+  copier — ex. 6e (4h) « Intégrales et primitives » : `attributs: { 'sans-rondelle': true }` sur
+  `solide-revolution-widget` (pas de préréglage « Rondelle »). Légende (`caption`) à accorder : elle ne doit pas
+  citer ce qui a été retiré. Mécanisme : `.claude/rules/interactive-widgets.md`, « Attributs d'un atelier ».
 - `{ kind: 'entrainement', ..., widgetTag? }` — extension additive de l'`entrainement` existant :
   un widget gradé serait monté AU-DESSUS de la description, dans `CarteEntrainement`, le lien
   "S'entraîner ↗" restant affiché en dessous. **Aucune carte ne s'en sert** : le portage de

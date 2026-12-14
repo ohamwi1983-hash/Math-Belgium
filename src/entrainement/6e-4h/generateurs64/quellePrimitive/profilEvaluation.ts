@@ -15,7 +15,7 @@
 import type { ProfilInstance } from "../../../export/genererFeuilleExercices";
 import type { ExerciceQuellePrimitive } from "./core/quellePrimitive.types";
 
-export const LIBELLE_CAS_QUELLE_PRIMITIVE = "Inclure un cas particulier (la primitive s'annule au point de la condition : C = b)";
+export const LIBELLE_CAS_QUELLE_PRIMITIVE = "Inclure un cas particulier (la primitive s'annule au point de la condition : k = b)";
 
 export function estRationnel(v: number): boolean {
   if (!Number.isFinite(v)) return false;

@@ -8,7 +8,8 @@
  * doit être refusée avec un message au gabarit (« … non reconnu… ne compte pas comme une tentative »), puis des réponses
  * quelconques jusqu'à la clôture de l'écran (réponse révélée), corrigé détaillé visible, « Écran suivant » ; « Je bloque »
  * ouvert ⁄ fermé dès qu'il apparaît. Contrôles à chaque étape : 0 erreur console, scrollWidth = largeur, 0 .katex-error,
- * 0 « $ », 0 NaN ⁄ undefined, figures jamais rognées, en-tête « 6e (4h) — Entraînement ». Quiz 64gen27 : un thème complet.
+ * 0 « $ », 0 NaN ⁄ undefined, figures jamais rognées, en-tête « 6e (4h) — Entraînement », jamais de constante d'intégration
+ * C (k en 6e (4h), 14/12/2026). Quiz 64gen27 : un thème complet.
  */
 import { mkdirSync } from 'node:fs'
 import { navigateur, serveur, contexte } from '../verif-projection/commun.mjs'
@@ -54,9 +55,14 @@ async function controle(page, ctx) {
       figureRognee: figs.some((f) => f.left < -1 || f.right > innerWidth + 1),
       entete: (document.querySelector('.app-eyebrow')?.textContent ?? '').trim(),
       vieux: /Chapitre \d|cours, point|rondelle|arctan|arcsin|cos\^2|cos²/.test(document.body.innerText),
+      // Constante d'intégration (14/12/2026) : k en 6e (4h), jamais C (C(q) coût, C_moy restent) — TeX des formules et texte.
+      constanteC:
+        [...document.querySelectorAll('main annotation[encoding="application/x-tex"]')].map((x) => x.textContent ?? '').find((t) => /\+\s*C(?![A-Za-z(′'_])|(?<![A-Za-z\\{])C\s*=|=\s*C(?![A-Za-z(′'_])/.test(t)) ??
+        txt.match(/(?:constante|lettre|isole[rz]?|en|de) C(?![\p{L}\d(′'_])/u)?.[0] ??
+        null,
     }
   })
-  if (r.sw > r.w + 1 || r.katex || r.dollar || r.nan || r.figureRognee || r.vieux || (r.entete && r.entete !== '6e (4h) — Entraînement')) defaut(`${ctx} ${JSON.stringify(r)}`)
+  if (r.sw > r.w + 1 || r.katex || r.dollar || r.nan || r.figureRognee || r.vieux || r.constanteC || (r.entete && r.entete !== '6e (4h) — Entraînement')) defaut(`${ctx} ${JSON.stringify(r)}`)
 }
 
 const carte = (page) => page.locator('main.card')

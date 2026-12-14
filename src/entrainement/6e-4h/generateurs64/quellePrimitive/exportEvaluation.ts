@@ -111,7 +111,7 @@ function bareme(e: ExerciceQuellePrimitive): BaremeExercice {
     })),
     erreursFrequentes: [{ texte: PIEGE_FINAL, cout: "−1,5" }, ...erreursFrequentesPrimitive(e.exerciceBase)].map((x) => ({ description: [t(x.texte)], cout: x.cout })),
     reponsesAcceptees: [
-      [t("C sous forme exacte, ou arrondi au centième")],
+      [t("k sous forme exacte, ou arrondi au centième")],
       [t("Toute écriture équivalente de F (développée, factorisée, logarithmes regroupés)")],
     ],
   };

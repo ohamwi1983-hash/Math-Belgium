@@ -1,5 +1,5 @@
 import { ADRESSE_SITE } from '../adresseSite'
-import type { Block, ChapterContent, ChapterSection, ExempleStep, IllustrationSpec, InteractiveWidgetTag } from '../../content/types'
+import type { Block, ChapterContent, ChapterSection, ExempleStep, AttributsAtelier, IllustrationSpec, InteractiveWidgetTag } from '../../content/types'
 import { textesBloc, titreCourt } from '../parcoursChapitre'
 import { generatorLink } from '../generatorLink'
 import { texteSansLiens } from '../lienChapitre'
@@ -87,7 +87,7 @@ export type Diapo =
     })
   | (Base & { type: 'libre'; label: string; demo: boolean; blocs: Block[]; debut: number; total: number })
   | (Base & { type: 'teste'; question: string; reponse: string; numero: number; nombre: number })
-  | (Base & { type: 'atelier'; tag: InteractiveWidgetTag; label: string; caption?: string })
+  | (Base & { type: 'atelier'; tag: InteractiveWidgetTag; attributs?: AttributsAtelier; label: string; caption?: string })
   | (Base & { type: 'entrainement'; titre: string; generatorId: string; description: string[]; where: string; lien: string; lienPublic: string })
   | (Base & { type: 'video'; titre: string; youtubeId?: string })
 
@@ -198,7 +198,7 @@ export function diaposEtape(section: ChapterSection, inclure: Inclusion[]): Diap
         break
       }
       case 'atelier':
-        if (avec('ateliers')) res.push({ type: 'atelier', cle, section, pas: 0, tag: b.tag, label: b.label, caption: b.caption, notes: b.caption ? [b.caption] : [] })
+        if (avec('ateliers')) res.push({ type: 'atelier', cle, section, pas: 0, tag: b.tag, attributs: b.attributs, label: b.label, caption: b.caption, notes: b.caption ? [b.caption] : [] })
         break
       case 'video':
         if (avec('videos'))

@@ -433,6 +433,8 @@ export const sectionsAiresVolumes: ChapterSection[] = [
       {
         kind: 'atelier',
         tag: 'solide-revolution-widget',
+        // Le manuel 4h ne fait tourner qu'une courbe : pas de préréglage « Rondelle » (deux courbes).
+        attributs: { 'sans-rondelle': true },
         label: 'Manipule toi-même — fais tourner la surface',
         caption:
           'Fais tourner la surface autour de l’axe des abscisses. Chaque tranche verticale devient un disque de rayon f(x). Déplace x pour voir l’aire de la tranche : le volume est la somme de toutes ces tranches. Les réglages tout prêts retrouvent le cône et la boule.',

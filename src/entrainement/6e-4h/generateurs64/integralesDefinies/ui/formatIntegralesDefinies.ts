@@ -20,7 +20,7 @@ import {
   primitiveLatexB,
   primitiveLatexC,
   primitiveLatexG,
-} from "../../../../6e-6h/ui6e/formatCalculPrimitives";
+} from "../../calculPrimitives/ui/formatCalculPrimitives64";
 
 /**
  * Couche ui (6e) — textes de consigne/aide + formatage LaTeX pour `6gen25`. **Écrans EMPRUNTÉS**
@@ -111,7 +111,7 @@ function egalValeurIntegrale(v: number, exacte: { latex: string; rationnel: bool
   if (!exacte || exacte.rationnel) return egalExactPuisApproche(v, 2);
   return `= ${exacte.latex} \\approx ${decimalLatex(v, 2)}`;
 }
-const RAPPEL_CONSTANTE: FragmentConsigne[] = [texte(" La constante "), latex("+C"), texte(" est facultative dans la primitive.")];
+const RAPPEL_CONSTANTE: FragmentConsigne[] = [texte(" La constante "), latex("+k"), texte(" est facultative dans la primitive.")];
 
 export function consigneGenerale(exercice: ExerciceIntegralesDefinies): FragmentConsigne[] {
   if (exercice.scenario === "simple") return [texte("Calcule une primitive F de f, puis évalue l'intégrale définie ci-dessous."), ...RAPPEL_CONSTANTE, ...precision(exercice)];
@@ -205,7 +205,7 @@ export function aideNiveau2(exercice: ExerciceIntegralesDefinies, phase: PhaseIn
     const fb = exerciceS.primitive.primitiveReference(exerciceS.b);
     const fa = exerciceS.primitive.primitiveReference(exerciceS.a);
     const val = (v: number) => valeurExacteLatex(v) ?? decimalLatex(v, 2);
-    return { texte: "Valeurs de la primitive (sans C) aux deux bornes — il reste à soustraire :", latex: `F(${b})=${val(fb)},\\qquad F(${a})=${val(fa)}` };
+    return { texte: "Valeurs de la primitive (sans k) aux deux bornes — il reste à soustraire :", latex: `F(${b})=${val(fb)},\\qquad F(${a})=${val(fa)}` };
   }
   if (phase === "valeurMoyenne") {
     const exerciceM = exercice as ExerciceIntegraleMoyenne;

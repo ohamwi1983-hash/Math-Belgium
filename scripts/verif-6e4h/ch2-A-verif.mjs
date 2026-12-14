@@ -8,7 +8,8 @@
  * tentative), puis des réponses fausses jusqu'à la réponse révélée (corrigé « comme au tableau » affiché, « Je bloque »
  * proposé après deux essais), « Écran suivant » jusqu'à « Nouvel exercice » ; choix fermés : une option. En-tête 6e (4h),
  * sous-titre du chapitre, sélecteur de variantes = catalogue réduit. Contrôles : 0 erreur console, scrollWidth = largeur,
- * 0 .katex-error, 0 « $ », 0 NaN / undefined, figures non rognées (SVG dans la carte).
+ * 0 .katex-error, 0 « $ », 0 NaN / undefined, figures non rognées (SVG dans la carte), jamais de constante d'intégration C
+ * (k en 6e (4h), 14/12/2026 : source TeX des formules et texte de l'écran).
  */
 import { mkdirSync } from 'node:fs'
 import { join } from 'node:path'
@@ -40,6 +41,8 @@ const b = await navigateur()
 const bilan = { parcours: 0, ecrans: 0, illisibles: 0, reveles: 0, corriges: 0, jeBloque: 0, aides: 0, defauts: [] }
 const defaut = (d) => (console.log('! ' + d), bilan.defauts.push(d))
 
+const C_CONSTANTE_TEX = /\+\s*C(?![A-Za-z(′'_])|(?<![A-Za-z\\{])C\s*=|=\s*C(?![A-Za-z(′'_])/
+
 async function controle(page, ctx) {
   const r = await page.evaluate(() => {
     const main = document.querySelector('main.card') ?? document.querySelector('main')
@@ -49,8 +52,12 @@ async function controle(page, ctx) {
       const r = s.getBoundingClientRect()
       return r.width > 40 && carte && (r.right > carte.right + 2 || r.left < carte.left - 2)
     }).length
-    return { sw: document.documentElement.scrollWidth, w: innerWidth, katex: document.querySelectorAll('.katex-error').length, dollar: /\$/.test(texte), nan: /NaN|undefined|\[object/.test(texte), rognes }
+    // Constante d'intégration (14/12/2026) : k en 6e (4h), jamais C — source TeX des formules et texte de l'écran.
+    const tex = [...(main?.querySelectorAll('annotation[encoding="application/x-tex"]') ?? [])].map((x) => x.textContent ?? '')
+    return { sw: document.documentElement.scrollWidth, w: innerWidth, katex: document.querySelectorAll('.katex-error').length, dollar: /\$/.test(texte), nan: /NaN|undefined|\[object/.test(texte), rognes, tex }
   })
+  const c = r.tex.find((t) => C_CONSTANTE_TEX.test(t)) ?? (await page.evaluate(() => (document.querySelector('main')?.innerText ?? '').match(/(?:constante|lettre|isole[rz]?|en|de) C(?![\p{L}\d(′'_])/u)?.[0] ?? null))
+  if (c) defaut(`${ctx} : constante d'intégration C (« ${c.slice(0, 80)} »)`)
   if (r.sw > r.w + 1) defaut(`${ctx} : scrollWidth ${r.sw} > ${r.w}`)
   if (r.katex) defaut(`${ctx} : ${r.katex} .katex-error`)
   if (r.dollar) defaut(`${ctx} : « $ » visible`)

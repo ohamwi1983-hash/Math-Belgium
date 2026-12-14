@@ -15,8 +15,9 @@ quels** dans `src/interactive/` (fichiers `.js` non typés, `allowJs: true` dans
 `tsconfig.app.json`) et montés via 2 nouveaux kinds de `Block` (`content/types.ts`, voir
 `.claude/rules/content-authoring.md` pour l'usage côté contenu) :
 
-- `{ kind: 'atelier', tag, label, caption? }` — atelier libre "Manipule toi-même", sans notion de
-  correction ni de score, sans générateur `genN` équivalent (rien à lier en plus du widget).
+- `{ kind: 'atelier', tag, label, caption?, attributs? }` — atelier libre "Manipule toi-même", sans notion de
+  correction ni de score, sans générateur `genN` équivalent (rien à lier en plus du widget). `attributs` : voir
+  « Attributs d'un atelier » ci-dessous.
 - `{ kind: 'entrainement', ..., widgetTag? }` — extension additive de l'`entrainement` existant :
   un widget gradé serait monté AU-DESSUS de la description, dans `CarteEntrainement`, le lien
   "S'entraîner ↗" restant affiché en dessous. **Aucune carte ne s'en sert** : les ports
@@ -95,3 +96,15 @@ recours), zoom jusqu'à ×3 — voir `chapter-components.md`, « Mode projection
 NOUVEL atelier** : mêmes règles que pour l'épinglage (figure principale dans une `<svg>`, aucun contrôle
 dans le conteneur direct de la figure) ; c'est ce qui permet la disposition côte à côte en classe. Pour l'export PowerPoint, son Shadow DOM est aplati
 (feuilles adoptées et `<style>` recopiés, `:host` → `[data-hote]`) avant d'être photographié.
+
+**Attributs d'un atelier (`attributs`, 14/12/2026)** — pour adapter UN atelier partagé à une année sans le copier :
+champ facultatif `attributs?: AttributsAtelier` du bloc `atelier` (`content/types.ts`, liste FERMÉE et typée : un nom
+n'y entre que si un widget le lit). `InteractiveWidget` (prop `attributs`) les pose sur l'élément juste après
+`document.createElement` (`true` = attribut booléen écrit vide), donc APRÈS le constructeur du Web Component : le widget
+les lit dans `attributeChangedCallback` (`static observedAttributes`), pas seulement dans son constructeur. Ils suivent
+le bloc partout où l'atelier est monté : page (`BlockRenderer`), panneau « Manipuler » (`PanneauModal`), diapo de
+projection (`diapos.ts` garde `attributs` dans la diapo `atelier`, `Diapo.tsx::ZoneAtelier`) et donc l'export
+PowerPoint (qui photographie la diapo). Sans `attributs`, rendu strictement identique à avant. Seul attribut à ce jour :
+`sans-rondelle` (`solide-revolution-widget`) — retire le préréglage « Rondelle » (deux courbes), que le manuel 6e (4h)
+ne fait pas (« Intégrales et primitives », point `volumes`) ; la 6e (6h) garde ses quatre préréglages. Le bouton
+gardé porte `data-preset` (`cone`, `paraboloide`, `boule`, `rondelle`).

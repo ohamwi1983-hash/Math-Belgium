@@ -16,7 +16,7 @@ import {
   latexValeur,
   typeErreur,
   valeursAttendues,
-} from "../../../../6e-6h/moteur6e/modeleDetectiveIntegrales";
+} from "../moteur/modeleDetectiveIntegrales64";
 
 /**
  * Textes de 6gen84 (écran ET papier : une seule source). Formules toujours en LaTeX, jamais au
@@ -96,7 +96,7 @@ export function lignesCopie(e: ExerciceDetectiveIntegrales): FragmentConsigne[][
 
 /** Une valeur, telle qu'on l'écrit dans une réponse (« Aire = 2 u.a. », « F(x) = … »). */
 export function valeurFragments(v: ValeurLigne): FragmentConsigne[] {
-  if (v.genre === "fonction") return [l(`${v.quantite} = ${v.latex}${v.avecC ? " + C" : ""}`)];
+  if (v.genre === "fonction") return [l(`${v.quantite} = ${v.latex}${v.avecC ? " + k" : ""}`)];
   const prefixe = v.prefixe.map((f) => (f.type === "texte" ? t(`${f.valeur} `) : l(`${f.valeur} ${latexValeur(v)}`)));
   const avecValeur = v.prefixe.some((f) => f.type === "latex") ? prefixe : [...prefixe, l(latexValeur(v))];
   return v.unite ? [...avecValeur, t(` ${v.unite}`)] : avecValeur;
@@ -182,9 +182,9 @@ function descriptionBrute(id: IdDescriptionIntegrales, e: ExerciceDetectiveInteg
     case "bornes":
       return [t("Les bornes sont inversées : "), l("\\int_a^b f(x)\\,dx = F(b) - F(a)"), t(", borne supérieure d'abord.")];
     case "constanteIsolee":
-      return [t("La constante est mal isolée : un terme qui change de membre change de signe, donc "), l("a + C = y_0 \\iff C = y_0 - a"), t(".")];
+      return [t("La constante est mal isolée : un terme qui change de membre change de signe, donc "), l("a + k = y_0 \\iff k = y_0 - a"), t(".")];
     case "constanteOubliee":
-      return [t("La constante d'intégration est oubliée : "), l(`v(t) = ${d.k === 1 ? "" : d.k}t^2 + C`), t(", et c'est la condition "), l(`v(0) = ${d.v}`), t(" qui fixe C.")];
+      return [t("La constante d'intégration est oubliée : "), l(`v(t) = ${d.k === 1 ? "" : d.k}t^2 + k`), t(", et c'est la condition "), l(`v(0) = ${d.v}`), t(" qui fixe k.")];
     // --- leurres (toujours faux pour la ligne visée) ---
     case "multiplierParA":
       return [t("Il fallait multiplier par le coefficient intérieur : une primitive de "), l("g(ax + b)"), t(" est "), l("a\\,G(ax + b)"), t(".")];
@@ -193,9 +193,9 @@ function descriptionBrute(id: IdDescriptionIntegrales, e: ExerciceDetectiveInteg
     case "developper":
       return [t("La règle de "), l("f(ax + b)"), t(" ne s'applique pas à une puissance : il fallait d'abord développer "), l(`(${d.a}x + ${d.b})^{${d.n}}`), t(".")];
     case "constanteIntegrale":
-      return [t("La constante C est oubliée dans la primitive : sans elle, l'intégrale ne peut pas être calculée.")];
+      return [t("La constante k est oubliée dans la primitive : sans elle, l'intégrale ne peut pas être calculée.")];
     case "signeCosFaux":
-      return [t("Le signe est faux : une primitive de "), l("\\cos(kx)"), t(" s'écrit avec "), l("-\\sin(kx)"), t(".")];
+      return [t("Le signe est faux : une primitive de "), l("\\cos(ax)"), t(" s'écrit avec "), l("-\\sin(ax)"), t(".")];
     case "deriveeInverse":
       return [t("Une primitive de "), l("\\dfrac{1}{x}"), t(" est "), l("-\\dfrac{1}{x^2}"), t(", et non un logarithme.")];
     case "pasDePrimitive":
@@ -211,7 +211,7 @@ function descriptionBrute(id: IdDescriptionIntegrales, e: ExerciceDetectiveInteg
     case "conditionSurf":
       return [t("La condition initiale porte sur f : elle se traduit par "), l("f(x_0) = y_0"), t(", et non par une équation sur F.")];
     case "constanteAbsente":
-      return [t("La constante C est oubliée dans la primitive générale.")];
+      return [t("La constante k est oubliée dans la primitive générale.")];
     case "valeurAbsolueGlobale":
       return [t("Il suffisait de prendre la valeur absolue de l'intégrale sur tout l'intervalle : "), l(`\\left|\\int_0^{${d.m}} \\ldots\\right|`), t(".")];
     case "deriveeAuLieu":
@@ -225,7 +225,7 @@ function descriptionBrute(id: IdDescriptionIntegrales, e: ExerciceDetectiveInteg
     case "volumeDeuxPi":
       return [t("Il fallait multiplier par "), l("2\\pi"), t(", la longueur d'un cercle de rayon 1.")];
     case "constanteBornes":
-      return [t("La constante C est oubliée : il fallait calculer "), l("(F(b) + C) - (F(a) + C)"), t(", qui ne donne pas le même résultat.")];
+      return [t("La constante k est oubliée : il fallait calculer "), l("(F(b) + k) - (F(a) + k)"), t(", qui ne donne pas le même résultat.")];
     case "decoupeRacines":
       return [t("Il fallait d'abord découper l'intervalle aux racines de f.")];
     case "valeurF":
@@ -249,7 +249,7 @@ const NOMS_COURTS: Partial<Record<IdDescriptionIntegrales, string>> = {
   volumeCarre: "carré oublié dans la formule du volume de révolution",
   volumePi: "facteur π oublié dans la formule du volume de révolution",
   bornes: "bornes inversées, F(a) − F(b)",
-  constanteIsolee: "constante C mal isolée",
+  constanteIsolee: "constante k mal isolée",
   constanteOubliee: "constante d'intégration oubliée",
 };
 
@@ -273,15 +273,15 @@ function aidesLigne(e: ExerciceDetectiveIntegrales): FragmentConsigne[][] {
 
 const AIDES_ERREUR: Record<TypeErreurIntegrales, FragmentConsigne[][]> = {
   affine: [
-    [t("Rappel du cours :"), l("\\int f(ax+b)\\,dx = \\dfrac{1}{a}F(ax+b) + C")],
+    [t("Rappel du cours :"), l("\\int f(ax+b)\\,dx = \\dfrac{1}{a}F(ax+b) + k")],
     [t("Dérive la primitive écrite par l'élève : retrouves-tu exactement la fonction de départ ?")],
   ],
   lnAbs: [
-    [t("Rappel du cours :"), l("\\int \\dfrac{1}{x}\\,dx = \\ln|x| + C")],
+    [t("Rappel du cours :"), l("\\int \\dfrac{1}{x}\\,dx = \\ln|x| + k")],
     [t("Regarde le signe des nombres placés dans le logarithme, sur l'intervalle de l'exercice.")],
   ],
   signe: [
-    [t("Rappel du cours :"), l("\\int \\cos(x)\\,dx = \\sin(x) + C \\qquad \\int \\sin(x)\\,dx = -\\cos(x) + C")],
+    [t("Rappel du cours :"), l("\\int \\cos(x)\\,dx = \\sin(x) + k \\qquad \\int \\sin(x)\\,dx = -\\cos(x) + k")],
     [t("Dérive la primitive écrite par l'élève et compare avec la fonction à intégrer.")],
   ],
   aire: [
@@ -297,8 +297,8 @@ const AIDES_ERREUR: Record<TypeErreurIntegrales, FragmentConsigne[][]> = {
     [t("Vérifie l'ordre des deux termes de la soustraction.")],
   ],
   constante: [
-    [t("Méthode du cours : on garde C dans la primitive générale, puis on résout en C l'équation :"), l("F(x_0) + C = y_0")],
-    [t("Vérifie que C est bien présente, puis comment elle est isolée.")],
+    [t("Méthode du cours : on garde k dans la primitive générale, puis on résout en k l'équation :"), l("F(x_0) + k = y_0")],
+    [t("Vérifie que k est bien présente, puis comment elle est isolée.")],
   ],
 };
 
@@ -307,37 +307,37 @@ function aidesCorrection(e: ExerciceDetectiveIntegrales): FragmentConsigne[][] {
   switch (e.scenario) {
     case "A1":
       return [
-        [t("Une primitive d'une composée affine :"), l("\\int \\cos(kx)\\,dx = \\dfrac{1}{k}\\sin(kx) + C")],
+        [t("Une primitive d'une composée affine :"), l("\\int \\cos(ax)\\,dx = \\dfrac{1}{a}\\sin(ax) + k")],
         [t("Calcule ensuite, avec cette primitive :"), l(`F\\left(\\frac{\\pi}{${2 * d.k!}}\\right) - F(0)`)],
       ];
     case "A2":
       return [
-        [t("Une primitive d'une puissance de ax + b :"), l("\\int (ax+b)^n\\,dx = \\dfrac{(ax+b)^{n+1}}{a(n+1)} + C")],
+        [t("Une primitive d'une puissance de ax + b :"), l("\\int (ax+b)^n\\,dx = \\dfrac{(ax+b)^{n+1}}{a(n+1)} + k")],
         [t("Calcule ensuite, avec cette primitive :"), l("F(1) - F(0)")],
       ];
     case "L1": {
       const { bas, haut } = bornesL1(e);
       return [
-        [t("Rappel du cours :"), l("\\int \\dfrac{c}{x}\\,dx = c\\ln|x| + C")],
+        [t("Rappel du cours :"), l("\\int \\dfrac{c}{x}\\,dx = c\\ln|x| + k")],
         [t("Calcule ensuite, puis simplifie avec les propriétés du logarithme :"), l(`F(${haut}) - F(${bas})`)],
       ];
     }
     case "L2":
       return [
-        [t("Rappel du cours :"), l("\\int \\dfrac{c}{x}\\,dx = c\\ln|x| + C")],
-        [t("Pose ensuite la condition initiale et résous en C :"), l(`F(${POINTS_L2[d.p!]}) = ${d.y}`)],
+        [t("Rappel du cours :"), l("\\int \\dfrac{c}{x}\\,dx = c\\ln|x| + k")],
+        [t("Pose ensuite la condition initiale et résous en k :"), l(`F(${POINTS_L2[d.p!]}) = ${d.y}`)],
       ];
     case "G1": {
       const { a, b } = bornesG1(e);
       return [
-        [t("Rappel du cours :"), l("\\int \\sin(x)\\,dx = -\\cos(x) + C")],
+        [t("Rappel du cours :"), l("\\int \\sin(x)\\,dx = -\\cos(x) + k")],
         [t("Calcule ensuite, avec les valeurs exactes du cosinus :"), l(`${d.c}\\left(-\\cos\\left(${b.l}\\right) + \\cos\\left(${a.l}\\right)\\right)`)],
       ];
     }
     case "G2":
       return [
-        [t("Rappel du cours :"), l("\\int \\cos(x)\\,dx = \\sin(x) + C")],
-        [t("Pose ensuite la condition initiale et résous en C :"), l(`${d.c}\\sin\\left(${POINTS_G2[d.j!]!.l}\\right) + C = ${d.y}`)],
+        [t("Rappel du cours :"), l("\\int \\cos(x)\\,dx = \\sin(x) + k")],
+        [t("Pose ensuite la condition initiale et résous en k :"), l(`${d.c}\\sin\\left(${POINTS_G2[d.j!]!.l}\\right) + k = ${d.y}`)],
       ];
     case "R1":
       return [
@@ -348,7 +348,7 @@ function aidesCorrection(e: ExerciceDetectiveIntegrales): FragmentConsigne[][] {
       const kx = d.k === 1 ? "x" : `${d.k}x`;
       return [
         [t("Les courbes se croisent en "), l(`x = ${d.k}`), t(" : découpe et intègre toujours « courbe du dessus moins courbe du dessous » :"), l(`\\int_0^{${d.k}} \\left(${kx} - x^2\\right)dx + \\int_{${d.k}}^{${d.m}} \\left(x^2 - ${kx}\\right)dx`)],
-        [t("Une primitive utile :"), l(`\\int \\left(${kx} - x^2\\right)dx = \\dfrac{${d.k === 1 ? "" : d.k}x^2}{2} - \\dfrac{x^3}{3} + C`)],
+        [t("Une primitive utile :"), l(`\\int \\left(${kx} - x^2\\right)dx = \\dfrac{${d.k === 1 ? "" : d.k}x^2}{2} - \\dfrac{x^3}{3} + k`)],
       ];
     }
     case "V1":
@@ -369,14 +369,14 @@ function aidesCorrection(e: ExerciceDetectiveIntegrales): FragmentConsigne[][] {
     case "C1": {
       const v = d.x! ** 3 + d.b! * d.x! * d.x!;
       return [
-        [t("Isole C : un terme qui change de membre change de signe :"), l(`${v} + C = ${d.y} \\iff C = ${d.y} - ${v < 0 ? `(${v})` : v}`)],
-        [t("Écris ensuite la primitive particulière, avec cette valeur de C :"), l(`F(x) = x^3 ${d.b! < 0 ? "-" : "+"} ${Math.abs(d.b!) === 1 ? "" : Math.abs(d.b!)}x^2 + C`)],
+        [t("Isole k : un terme qui change de membre change de signe :"), l(`${v} + k = ${d.y} \\iff k = ${d.y} - ${v < 0 ? `(${v})` : v}`)],
+        [t("Écris ensuite la primitive particulière, avec cette valeur de k :"), l(`F(x) = x^3 ${d.b! < 0 ? "-" : "+"} ${Math.abs(d.b!) === 1 ? "" : Math.abs(d.b!)}x^2 + k`)],
       ];
     }
     case "C2":
       return [
-        [t("Une primitive générale de l'accélération :"), l(`v(t) = ${d.k === 1 ? "" : d.k}t^2 + C`)],
-        [t("La condition initiale fixe C ; calcule ensuite la vitesse demandée :"), l(`v(0) = C = ${d.v}`)],
+        [t("Une primitive générale de l'accélération :"), l(`v(t) = ${d.k === 1 ? "" : d.k}t^2 + k`)],
+        [t("La condition initiale fixe k ; calcule ensuite la vitesse demandée :"), l(`v(0) = k = ${d.v}`)],
       ];
   }
 }
@@ -434,7 +434,7 @@ export function piege(e: ExerciceDetectiveIntegrales): FragmentConsigne[] {
 function piegeBrut(e: ExerciceDetectiveIntegrales): FragmentConsigne[] {
   switch (typeErreur(e)) {
     case "affine":
-      return [t("Pour une composée affine, divise par le coefficient de x : "), l("\\int f(ax+b)\\,dx = \\dfrac{1}{a}F(ax+b) + C"), t(" ; vérifie en dérivant.")];
+      return [t("Pour une composée affine, divise par le coefficient de x : "), l("\\int f(ax+b)\\,dx = \\dfrac{1}{a}F(ax+b) + k"), t(" ; vérifie en dérivant.")];
     case "lnAbs":
       return [t("Une primitive de "), l("\\dfrac{1}{x}"), t(" est "), l("\\ln|x|"), t(" : la valeur absolue la rend utilisable pour "), l("x < 0"), t(".")];
     case "signe":
@@ -446,6 +446,6 @@ function piegeBrut(e: ExerciceDetectiveIntegrales): FragmentConsigne[] {
     case "bornes":
       return [l("\\int_a^b f(x)\\,dx = F(b) - F(a)"), t(" : la borne supérieure d'abord ; une fonction positive a une intégrale positive.")];
     case "constante":
-      return [t("Garde C dans la primitive générale, puis isole-la correctement : "), l("F(x_0) + C = y_0 \\iff C = y_0 - F(x_0)"), t(".")];
+      return [t("Garde k dans la primitive générale, puis isole-la correctement : "), l("F(x_0) + k = y_0 \\iff k = y_0 - F(x_0)"), t(".")];
   }
 }

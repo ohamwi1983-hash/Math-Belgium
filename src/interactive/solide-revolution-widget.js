@@ -10,6 +10,13 @@
    * comme le composant SolidRevolution.tsx), un curseur x montre la
    * tranche (disque ou rondelle) et son aire. Fenêtre FIXE commune aux
    * quatre préréglages. Web Component (Shadow DOM).
+   *
+   * Attribut facultatif `sans-rondelle` (6e (4h), 14/12/2026 : le manuel 4h
+   * ne fait tourner qu'UNE courbe) : retire le préréglage « Rondelle » (deux
+   * courbes). Sans l'attribut, rien ne change (6e (6h)). Lu à la construction
+   * ET à chaque changement (`attributeChangedCallback`) : le montage pose
+   * l'attribut juste après `document.createElement`, donc après le
+   * constructeur.
    * ================================================================ */
 
   var LARGEUR = 420, HAUTEUR = 300;
@@ -153,19 +160,43 @@
       this._presetsZone = shadow.getElementById("presets");
       this._boutons = [];
       var self = this;
-      PRESETS.forEach(function (p, i) {
-        var b = document.createElement("button");
-        b.type = "button";
-        b.textContent = p.label;
-        b.addEventListener("click", function () { self._choisir(i); });
-        self._presetsZone.appendChild(b);
-        self._boutons.push(b);
-      });
+      this._construireBoutons();
       this._inputAngle.addEventListener("input", function () { self._angle = parseFloat(self._inputAngle.value); self._rendre(); });
       this._inputX.addEventListener("input", function () { self._x = parseFloat(self._inputX.value); self._rendre(); });
       this._reset.addEventListener("click", function () { self._choisir(DEFAUT_PRESET); self._angle = DEFAUT_ANGLE; self._inputAngle.value = String(DEFAUT_ANGLE); self._rendre(); });
       this._angle = DEFAUT_ANGLE;
       this._choisir(DEFAUT_PRESET);
+    }
+
+    static get observedAttributes() { return ["sans-rondelle"]; }
+
+    attributeChangedCallback() {
+      if (!this._presetsZone) return;
+      this._construireBoutons();
+      // Préréglage « Rondelle » affiché puis retiré : retour au préréglage par défaut.
+      if (this._iPreset !== undefined && !this._presetVisible(this._iPreset)) this._choisir(DEFAUT_PRESET);
+      else if (this._iPreset !== undefined) this._choisir(this._iPreset);
+    }
+
+    _presetVisible(i) {
+      return !(PRESETS[i].g && this.hasAttribute("sans-rondelle"));
+    }
+
+    /** Un bouton par préréglage visible ; `data-preset` garde l'indice dans PRESETS. */
+    _construireBoutons() {
+      var self = this;
+      this._presetsZone.replaceChildren();
+      this._boutons = [];
+      PRESETS.forEach(function (p, i) {
+        if (!self._presetVisible(i)) return;
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = p.label;
+        b.setAttribute("data-preset", p.id);
+        b.addEventListener("click", function () { self._choisir(i); });
+        self._presetsZone.appendChild(b);
+        self._boutons.push({ bouton: b, indice: i });
+      });
     }
 
     _choisir(i) {
@@ -175,7 +206,7 @@
       this._inputX.min = String(p.a);
       this._inputX.max = String(p.b);
       this._inputX.value = String(p.x0);
-      this._boutons.forEach(function (b, k) { b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+      this._boutons.forEach(function (e) { e.bouton.setAttribute("aria-pressed", e.indice === i ? "true" : "false"); });
       this._rendre();
     }
 

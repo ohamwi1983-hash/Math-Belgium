@@ -109,7 +109,7 @@ function BlocContenu({ block, enTiroir }: { block: Block; enTiroir?: boolean }) 
           <p className="atelier-label">
             <span aria-hidden="true">🛠️</span> {block.label}
           </p>
-          <InteractiveWidget tag={block.tag} />
+          <InteractiveWidget tag={block.tag} attributs={block.attributs} />
           {block.caption && <p className="atelier-caption">{block.caption}</p>}
         </div>
       )

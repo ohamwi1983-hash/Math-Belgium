@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { InteractiveWidgetTag } from '../../content/types'
+import type { AttributsAtelier, InteractiveWidgetTag } from '../../content/types'
 
 /** Charge (à la demande, `import()` dynamique) le module qui enregistre le Web Component
  * correspondant — l'ordre interne de chaque module gère lui-même ses propres dépendances
@@ -309,9 +309,23 @@ const REGISTER: Record<InteractiveWidgetTag, () => Promise<unknown>> = {
  */
 /** `sansEpingle` : pas d'épinglage de la figure (diapo du mode projection : l'atelier entier est mis à
  * l'échelle pour tenir dans la diapo, rien ne défile). */
-export function InteractiveWidget({ tag, figuresTactiles, panneau, sansEpingle }: { tag: InteractiveWidgetTag; figuresTactiles?: boolean; panneau?: boolean; sansEpingle?: boolean }) {
+export function InteractiveWidget({
+  tag,
+  attributs,
+  figuresTactiles,
+  panneau,
+  sansEpingle,
+}: {
+  tag: InteractiveWidgetTag
+  /** Attributs du bloc `atelier` (`AttributsAtelier`), posés sur l'élément juste après sa création. */
+  attributs?: AttributsAtelier
+  figuresTactiles?: boolean
+  panneau?: boolean
+  sansEpingle?: boolean
+}) {
   const hostRef = useRef<HTMLDivElement>(null)
   const [ready, setReady] = useState(false)
+  const cleAttributs = JSON.stringify(attributs ?? {})
 
   useEffect(() => {
     let cancelled = false
@@ -328,6 +342,7 @@ export function InteractiveWidget({ tag, figuresTactiles, panneau, sansEpingle }
     const host = hostRef.current
     if (!ready || !host) return
     const el = document.createElement(tag)
+    for (const [nom, valeur] of Object.entries(attributs ?? {})) if (valeur) el.setAttribute(nom, valeur === true ? '' : String(valeur))
     host.replaceChildren(el)
     const retirerEpingle = sansEpingle ? undefined : epinglerFigure(el, !!panneau)
     const retirerTactile = figuresTactiles ? figuresSansDefilement(el) : undefined
@@ -335,7 +350,8 @@ export function InteractiveWidget({ tag, figuresTactiles, panneau, sansEpingle }
       retirerEpingle?.()
       retirerTactile?.()
     }
-  }, [ready, tag, figuresTactiles, panneau, sansEpingle])
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `cleAttributs` résume `attributs` (objet littéral recréé à chaque rendu)
+  }, [ready, tag, cleAttributs, figuresTactiles, panneau, sansEpingle])
 
   return <div ref={hostRef} className="widget-host" />
 }

@@ -20,7 +20,7 @@ import { figureSurplusSvg, figureTrapezesSvg } from "../../ui6e/figureIntegrales
 import { volumeExactALatex } from "../../../../../6e-6h/ui6e/formatVolumesRevolution";
 import { crochet, lignesFin, lignesIntegralePoly, piL, polyL, q, qDepuis, qDiv, qL, qMul, qP, qPow, qSub, qVal, substituer } from "../../../../../6e-6h/ui6e/corrigeIntegrales1";
 import type { Poly, Q } from "../../../../../6e-6h/ui6e/corrigeIntegrales1";
-import { blocsVolumeA } from "../../../../../6e-6h/generateurs6e/volumesRevolution/corrigeDetaille";
+import { blocsVolumeA } from "../../../volumesRevolution/generateurs6e/volumesRevolution/corrigeDetaille";
 
 /**
  * Corrigé détaillé « comme au tableau » de `6gen29` (intégrales et primitives : problèmes) — règle
@@ -98,9 +98,9 @@ function contenuB(e: ExerciceFamilleB_Problemes, phase: PhaseIntegralesProblemes
       utilise: [t(`La vitesse est une primitive de l'accélération ${C7} ; la condition `), f("v(0)"), t(" fixe sa constante.")],
       calcul: [
         ligne(`v(t)=\\int(${a})\\,dt`, [f("v'(t)=a(t)")]),
-        ligne(`=${sans}+C_1`, [t("primitive de "), f("t"), t(" : "), f("\\dfrac{t^{2}}{2}")]),
-        ligne("v(0)=C_1", "on remplace t par 0"),
-        ligne(`C_1=${e.v0}`, [t("car "), f(`v(0)=${e.v0}`)]),
+        ligne(`=${sans}+k_1`, [t("primitive de "), f("t"), t(" : "), f("\\dfrac{t^{2}}{2}")]),
+        ligne("v(0)=k_1", "on remplace t par 0"),
+        ligne(`k_1=${e.v0}`, [t("car "), f(`v(0)=${e.v0}`)]),
         ligne(`v(t)=${vLatexB(e)}`),
       ],
     };
@@ -111,9 +111,9 @@ function contenuB(e: ExerciceFamilleB_Problemes, phase: PhaseIntegralesProblemes
       utilise: [t(`La position est une primitive de la vitesse ${C7} ; sa propre constante est fixée par `), f("x(0)"), t(".")],
       calcul: [
         ligne(`x(t)=\\int\\left(${vLatexB(e)}\\right)dt`, [f("x'(t)=v(t)")]),
-        ligne(`=${sans}+C_2`, "primitive terme à terme"),
-        ligne("x(0)=C_2", "on remplace t par 0"),
-        ligne(`C_2=${e.x0}`, [t("car "), f(`x(0)=${e.x0}`)]),
+        ligne(`=${sans}+k_2`, "primitive terme à terme"),
+        ligne("x(0)=k_2", "on remplace t par 0"),
+        ligne(`k_2=${e.x0}`, [t("car "), f(`x(0)=${e.x0}`)]),
         ligne(`x(t)=${xLatexB(e)}`),
       ],
       piege: "Réutiliser la constante de v(t) pour x(t) : chaque intégration introduit sa propre constante.",
@@ -178,9 +178,9 @@ function contenuD(e: ExerciceFamilleD_Problemes, phase: PhaseIntegralesProblemes
       utilise: [t("Le coût total est la primitive du coût marginal qui vaut "), f("C(0)"), t(` en 0 ${C7}.`)],
       calcul: [
         ligne(`C(q)=\\int\\left(${e.a}-${b}q\\right)dq`, [f("C'(q)=f(q)")]),
-        ligne(`=${e.a}q-${fractionLatex(e.bNum, 2 * e.bDen)}q^2+K`, [t("primitive de "), f("q"), t(" : "), f("\\dfrac{q^{2}}{2}")]),
-        ligne("C(0)=K", "on remplace q par 0"),
-        ligne(`K=${e.F0}`, "coût fixe"),
+        ligne(`=${e.a}q-${fractionLatex(e.bNum, 2 * e.bDen)}q^2+k`, [t("primitive de "), f("q"), t(" : "), f("\\dfrac{q^{2}}{2}")]),
+        ligne("C(0)=k", "on remplace q par 0"),
+        ligne(`k=${e.F0}`, "coût fixe"),
         ligne(`C(q)=${C}`),
       ],
     };
@@ -339,7 +339,7 @@ function contenuG(e: ExerciceFamilleG_Problemes, phase: PhaseIntegralesProblemes
       calcul: [
         ligne(`${r}^2-(y-${r})^2=${r * r}-\\left(y^2-${2 * r}y+${r * r}\\right)`, [f("(a-b)^2=a^2-2ab+b^2")]),
         ligne(`=${polyL(p, "y")}`, "on réduit"),
-        ligne(`\\int\\left(${polyL(p, "y")}\\right)dy=${r}y^2-\\dfrac{y^3}{3}+C`, [t("primitive de "), f("y^{n}"), t(" : "), f("\\dfrac{y^{n+1}}{n+1}")]),
+        ligne(`\\int\\left(${polyL(p, "y")}\\right)dy=${r}y^2-\\dfrac{y^3}{3}+k`, [t("primitive de "), f("y^{n}"), t(" : "), f("\\dfrac{y^{n+1}}{n+1}")]),
       ],
     };
   }

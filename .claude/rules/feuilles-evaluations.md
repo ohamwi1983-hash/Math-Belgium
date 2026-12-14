@@ -7361,3 +7361,30 @@ point n) ». Condition de coplanarité écrite JUSTE (u⃗, v⃗ non colinéaire
   variante, passes juste ⁄ fausse ⁄ illisible, quiz : un thème complet) ; `ch3-B-documents.mjs` (documents réels, 680 ⁄ 820 ⁄
   1 280 px) ; `ch3-B-panneau.ts` (branchements) et `ch3-B-panneau.mjs` (panneau `/evaluation` sur un build de test avec un
   chapitre FACTICE temporaire, jamais commité).
+## 6e (4h), « Intégrales et primitives » — constante d'intégration k (64gen16–64gen27, 14/12/2026)
+
+Décision du professeur : comme le manuel et le cours 4h, la constante d'intégration s'écrit **k**, jamais C, dans tout ce
+que l'élève ou le professeur voit (énoncés, consignes, aides, corrigés, messages, « ex : … », récapitulatifs, feuille,
+évaluation, corrigé, grille, Word, quiz, détective). La 6e (6h) garde C (`git diff` vide sur `6e-6h/`).
+- **Textes des copies 4h** écrits directement en k (corrigés, `formatQuellePrimitive` : « k = », « F(x) (avec la valeur de
+  k) = », « isole k » ; détective ; banque du quiz ; 64gen26 : « + k₁ », « + k₂ » (cinématique), « + k » au lieu de « + K »
+  (coût total, C(q) reste le coût)).
+- **Textes repris tels quels de 6gen23** (`6e-6h/ui6e/formatCalculPrimitives.ts`, partagé) : passent par
+  `commun64/constanteK.ts::constanteK` (« + C » → « + k », rien d'autre) dans le répartiteur
+  `calculPrimitives/ui/formatCalculPrimitives64.ts` (consigne générale, consignes, données, état, champs, aides, réponses
+  attendues) ; `formatQuellePrimitive`, `formatIntegralesDefinies` et le récapitulatif importent ce répartiteur, plus le
+  module 6h.
+- **Détective 64gen21** : `moteur/modeleDetectiveIntegrales64.ts` et `moteur/verificationDetectiveIntegrales64.ts` sont des
+  COPIES 4h (lignes de copie, corrections, « k = », valeurs `k` à 0 dans la vérification) ; mêmes tirages et valeurs.
+- **Jamais deux sens de k dans un exercice** : fonction constante « c → cx », « ∫ c dx = cx », « primitive de c : cx »
+  (64gen16, 64gen24) ; coefficient de l'IPP qui reboucle « I = … − m I ⟹ (1 + m) I » ; détective « ∫ cos(ax) dx =
+  (1/a) sin(ax) + k » ; quiz « ∫ c·f = c·∫ f », paraboloïde « c√x ». La raideur k du ressort (64gen26 famille C, quiz Hooke)
+  RESTE k : aucune constante d'intégration n'y apparaît. Identifiants internes gardés (« C-egal-b », familles « C — … »).
+- **Saisie** : « F(x) + k », « F(x)+k », « F(x)+C », « + K » et sans constante acceptés là où une primitive est demandée —
+  déjà par `verificationCalculPrimitives.ts::retirerConstanteIntegration` (6h, `[CcKk]`, inchangé) pour 64gen16 ⁄ 17 ⁄ 19 ; détective :
+  `c` ET `k` valent 0 dans une ligne « une primitive ». 64gen17, écran final : la lettre k (ou C) laissée dans F(x) est
+  refusée avec « Dans F(x), remplace la lettre k par la valeur que tu as trouvée. ».
+- **Contrôle** : `node scripts/verif-6e4h/ch2-constante-k.mjs [N]` (500 tirages par générateur + N ⁄ 5 par variante :
+  adaptateur papier, fonctions d'écran, corrigés, détective, banque du quiz ; échec sur une constante C, un K, ou deux sens
+  de k dans une même sortie ; saisies « + k ⁄ + C ⁄ sans » acceptées) ; `ch2-A-pur` ⁄ `ch2-B-collecteur` comparent copie et
+  original après `memeConstante` (C ⁄ k ⁄ K, c ⁄ k, a ⁄ k ramenés à un même jeton).

@@ -2,7 +2,7 @@
 import type { EtapeCorrection, FragmentConsigne, LigneCalcul } from "../../../export/genererFeuilleExercices";
 import { calcul, latex, ligne, lignesDepuisChaine, piege as lignePiege, resultat, texte, utilise, verification } from "../../../export/corrigeTableau";
 import type { ExerciceDetectiveIntegrales } from "../../../6e-6h/core6e/detectiveIntegrales.types";
-import { bornesG1, bornesL1, correction, descriptionCorrecte, fonctionLatex, indiceLigneFausse, parN, valeursAttendues } from "../../../6e-6h/moteur6e/modeleDetectiveIntegrales";
+import { bornesG1, bornesL1, correction, descriptionCorrecte, fonctionLatex, indiceLigneFausse, parN, valeursAttendues } from "./moteur/modeleDetectiveIntegrales64";
 import { constat, descriptionFragments, piege, souderPonctuation, valeurFragments } from "./ui/formatDetectiveIntegrales";
 import { lignesDepuisJustification } from "../../../6e-6h/ui6e/corrigeIntegrales2";
 import { COURS_AIRES_64 as COURS_AIRES, COURS_CONDITION_INITIALE_64 as COURS_CONDITION_INITIALE, COURS_INTEGRALE_DEFINIE_64 as COURS_INTEGRALES, COURS_PRIMITIVES_INT_64 as COURS_PRIMITIVES, COURS_PROBLEMES_INT_64 as COURS_PROBLEMES, COURS_VOLUMES_64 as COURS_VOLUMES } from "../../commun64/coursPoints64";
@@ -92,10 +92,10 @@ function lignesControle(e: E): LigneCalcul[] {
     }
     case "C1": {
       const v = d.x! ** 3 + d.b! * d.x! * d.x!;
-      return [ligne(`${v}+C=${d.y}`, "condition initiale"), ligne(`C=${d.y}-${parN(v)}`, `on retire ${v} des deux membres`.replace(/-/, "−")), ligne(`=${d.y! - v}`), ligne(`${d.y! - v}\\neq ${d.y! + v}`, "valeur de la copie")];
+      return [ligne(`${v}+k=${d.y}`, "condition initiale"), ligne(`k=${d.y}-${parN(v)}`, `on retire ${v} des deux membres`.replace(/-/, "−")), ligne(`=${d.y! - v}`), ligne(`${d.y! - v}\\neq ${d.y! + v}`, "valeur de la copie")];
     }
     case "C2":
-      return [ligne(`v(t)=${cc(d.k!, "t^2")}+C`, "primitive de l'accélération, à une constante près"), ligne(`v(0)=C`, "valeur en 0"), ligne(`=${d.v}`, "donnée de l'énoncé, ignorée par la copie")];
+      return [ligne(`v(t)=${cc(d.k!, "t^2")}+k`, "primitive de l'accélération, à une constante près"), ligne(`v(0)=k`, "valeur en 0"), ligne(`=${d.v}`, "donnée de l'énoncé, ignorée par la copie")];
   }
 }
 

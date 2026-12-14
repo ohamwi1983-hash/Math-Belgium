@@ -86,9 +86,9 @@ function toleranceRelative(v: number): number {
   return Math.max(TOLERANCE, 1e-4 * Math.abs(v));
 }
 
-/** La saisie contient-elle encore la lettre C (constante non remplacée) ? */
+/** La saisie contient-elle encore la lettre de la constante (k en 6e (4h), C toléré comme ailleurs) non remplacée ? */
 function contientConstanteLitterale(texte: string): boolean {
-  return /(^|[^a-z])c($|[^a-z])/i.test(texte);
+  return /(^|[^a-z])[ck]($|[^a-z])/i.test(texte);
 }
 
 /** Écran final (nouveau) — voir en-tête de fichier. `valeurs=[C, F(x)]`. F(x) n'est comparé que sur
@@ -132,7 +132,7 @@ export function diagnostiquerEcranFinal(exercice: ExerciceQuellePrimitive, valeu
  * des écrans empruntés (valeur absolue oubliée). */
 export function messageSpecifiqueQuellePrimitive(exercice: ExerciceQuellePrimitive, phase: PhaseQuellePrimitive, valeurs: string[]): string | null {
   if (phase === "final") {
-    return contientConstanteLitterale(valeurs[1] ?? "") ? "Dans F(x), remplace la lettre C par la valeur que tu as trouvée." : null;
+    return contientConstanteLitterale(valeurs[1] ?? "") ? "Dans F(x), remplace la lettre k par la valeur que tu as trouvée." : null;
   }
   return messageSpecifiqueEcran(exercice.exerciceBase, phase, valeurs);
 }

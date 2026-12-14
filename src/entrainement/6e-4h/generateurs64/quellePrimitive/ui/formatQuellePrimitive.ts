@@ -20,7 +20,7 @@ import {
   primitiveLatexB,
   primitiveLatexC,
   primitiveLatexG,
-} from "../../../../6e-6h/ui6e/formatCalculPrimitives";
+} from "../../calculPrimitives/ui/formatCalculPrimitives64";
 
 /** Texte brut mêlé à du LaTeX inline court — mêmes fragments que `formatCalculPrimitives.ts`
  * (importés en tant que type seulement ; `texte`/`latex` restent dupliqués ici à dessein,
@@ -114,9 +114,9 @@ function conditionLatex(exercice: ExerciceQuellePrimitive): string {
 export function consigneGeneraleQuellePrimitive(): FragmentConsigne[] {
   return [
     texte("Détermine la primitive F de f qui vérifie la condition initiale ci-dessous. Écris d'abord la primitive générale, avec sa constante "),
-    latex("C"),
+    latex("k"),
     texte(", puis utilise la condition initiale pour trouver "),
-    latex("C"),
+    latex("k"),
     texte("."),
   ];
 }
@@ -131,15 +131,15 @@ export function consigneEcranQuellePrimitive(exercice: ExerciceQuellePrimitive, 
       texte("Remplace x par "),
       latex(aLatex(exercice)),
       texte(" dans "),
-      latex("F(x)+C"),
+      latex("F(x)+k"),
       texte(", pose l'égalité avec "),
       latex(`${exercice.b}`),
       texte(" et isole "),
-      latex("C"),
+      latex("k"),
       texte(" (valeur exacte ou arrondie au centième). Écris ensuite "),
       latex("F(x)"),
       texte(" en remplaçant "),
-      latex("C"),
+      latex("k"),
       texte(" par sa valeur."),
     ];
   }
@@ -162,7 +162,7 @@ function etatActuelChaineEmpruntee(exerciceBase: ExerciceBaseQuellePrimitive): s
 
 export function etatActuelQuellePrimitive(exercice: ExerciceQuellePrimitive, phase: PhaseQuellePrimitive): string[] | null {
   if (!estPhaseBase(phase)) {
-    return [...etatActuelChaineEmpruntee(exercice.exerciceBase), `F(x)=${primitiveLatexBase(exercice.exerciceBase)}+C`, conditionLatex(exercice)];
+    return [...etatActuelChaineEmpruntee(exercice.exerciceBase), `F(x)=${primitiveLatexBase(exercice.exerciceBase)}+k`, conditionLatex(exercice)];
   }
   return etatActuelBase(exercice.exerciceBase, phase);
 }
@@ -170,8 +170,8 @@ export function etatActuelQuellePrimitive(exercice: ExerciceQuellePrimitive, pha
 export function champsQuellePrimitive(exercice: ExerciceQuellePrimitive, phase: PhaseQuellePrimitive): ChampDef[] {
   if (!estPhaseBase(phase)) {
     return [
-      { label: "C =", placeholder: "ex : 7−ln(9)" },
-      { label: "F(x) (avec la valeur de C) =", placeholder: "ex : 9x^7+7−ln(9)" },
+      { label: "k =", placeholder: "ex : 7−ln(9)" },
+      { label: "F(x) (avec la valeur de k) =", placeholder: "ex : 9x^7+7−ln(9)" },
     ];
   }
   return champsEcranBase(exercice.exerciceBase, phase);
@@ -179,7 +179,7 @@ export function champsQuellePrimitive(exercice: ExerciceQuellePrimitive, phase: 
 
 export function aideNiveau1QuellePrimitive(exercice: ExerciceQuellePrimitive, phase: PhaseQuellePrimitive): AideAvecLatex {
   if (!estPhaseBase(phase)) {
-    return { texte: "Condition initiale à traduire en équation d'inconnue C :", latex: `F(${aLatex(exercice)})=${exercice.b}\\quad\\Longleftrightarrow\\quad \\Big[\\,${primitiveLatexBase(exercice.exerciceBase)}+C\\,\\Big]_{x=${aLatex(exercice)}}=${exercice.b}` };
+    return { texte: "Condition initiale à traduire en équation d'inconnue k :", latex: `F(${aLatex(exercice)})=${exercice.b}\\quad\\Longleftrightarrow\\quad \\Big[\\,${primitiveLatexBase(exercice.exerciceBase)}+k\\,\\Big]_{x=${aLatex(exercice)}}=${exercice.b}` };
   }
   return aideNiveau1Base(exercice.exerciceBase, phase);
 }
@@ -188,7 +188,7 @@ export function aideNiveau2QuellePrimitive(exercice: ExerciceQuellePrimitive, ph
   if (!estPhaseBase(phase)) {
     const valeurF = exercice.exerciceBase.primitiveReference(exercice.a);
     const valeurLatex = valeurExacteLatex(valeurF) ?? decimalLatex(valeurF, 3);
-    return { texte: "Valeur de la primitive (sans C) en ce point — il reste à isoler C :", latex: `${valeurLatex}+C=${exercice.b}` };
+    return { texte: "Valeur de la primitive (sans k) en ce point — il reste à isoler k :", latex: `${valeurLatex}+k=${exercice.b}` };
   }
   return aideNiveau2Base(exercice.exerciceBase, phase);
 }
@@ -210,7 +210,7 @@ export function formatReponseAttenduePhaseLatexQuellePrimitive(exercice: Exercic
   if (!estPhaseBase(phase)) {
     const c = cAttendu(exercice);
     const { terme, exact } = termeAdditifC(c);
-    return [`C ${egalExactPuisApproche(c, 2)}`, `F(x)${exact ? "=" : "\\approx "}${primitiveLatexBase(exercice.exerciceBase)}${terme}`];
+    return [`k ${egalExactPuisApproche(c, 2)}`, `F(x)${exact ? "=" : "\\approx "}${primitiveLatexBase(exercice.exerciceBase)}${terme}`];
   }
   return formatReponseAttenduePhaseLatexBase(exercice.exerciceBase, phase);
 }

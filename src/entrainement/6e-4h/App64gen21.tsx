@@ -5,8 +5,8 @@ import type { ExerciceDetectiveIntegrales, IdDescriptionIntegrales } from "../6e
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceDetectiveIntegrales } from "./generateurs64/detectiveIntegrales";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 import { NOMBRE_ECRANS, activerAide, demarrer, ecranSuivant, soumettre, tentativesMaxEcran, type EtatDetectiveIntegrales } from "./generateurs64/detectiveIntegrales/moteur/sessionDetectiveIntegrales";
-import { diagnostiquerCorrection, verifierDescription, verifierLigne, type StatutChamp } from "../6e-6h/moteur6e/verificationDetectiveIntegrales";
-import { SCENARIOS, descriptionCorrecte, indiceLigneFausse, valeursAttendues } from "../6e-6h/moteur6e/modeleDetectiveIntegrales";
+import { diagnostiquerCorrection, verifierDescription, verifierLigne, type StatutChamp } from "./generateurs64/detectiveIntegrales/moteur/verificationDetectiveIntegrales64";
+import { SCENARIOS, descriptionCorrecte, indiceLigneFausse, valeursAttendues } from "./generateurs64/detectiveIntegrales/moteur/modeleDetectiveIntegrales64";
 import { expressionLibreVersLatex } from "../6e-6h/ui/formatExpressionLatex";
 import {
   CONSIGNE_GENERALE,
@@ -99,7 +99,7 @@ function saisieEcrite(e: ExerciceDetectiveIntegrales, textes: string[]): ReactNo
     <ul style={{ margin: 0, paddingLeft: "1.2em" }}>
       {valeursAttendues(e).map((v, i) => {
         const s = latexSaisie(textes[i] ?? "");
-        if (v.genre === "fonction") return <li key={i}><Katex expression={`${v.quantite} = ${s}${v.avecC ? " + C" : ""}`} /></li>;
+        if (v.genre === "fonction") return <li key={i}><Katex expression={`${v.quantite} = ${s}${v.avecC ? " + k" : ""}`} /></li>;
         return (
           <li key={i}>
             <RenduFragments fragments={v.prefixe.map((f) => (f.type === "texte" ? { ...f, valeur: `${f.valeur} ` } : f))} /> <Katex expression={s} />

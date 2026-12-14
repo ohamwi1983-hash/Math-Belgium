@@ -69,7 +69,7 @@ function jTerme(terme: TermeDeveloppe): FragmentConsigne[] {
     case "expX":
       return [t("primitive de "), f("e^{x}"), t(" : "), f("e^{x}")];
     case "constante":
-      return [t("primitive de "), f("k"), t(" : "), f("kx")];
+      return [t("primitive de "), f("c"), t(" : "), f("cx")];
     default:
       return [t("primitive de "), f("x^{n}"), t(" : "), f("\\dfrac{x^{n+1}}{n+1}")];
   }
@@ -82,7 +82,7 @@ function lignesPrimitive(dev: TermeDeveloppe[], integrande: string): LigneCalcul
     const corps = fx.startsWith("-") ? `\\left(${fx}\\right)` : `${fx}\\,`;
     return ligne(`\\int${fx.startsWith("-") ? "" : " "}${corps}dx=${sommePrimitiveVolumeLatex([terme])}`, jTerme(terme));
   });
-  lignes.push(ligne(`\\int ${integrande}\\,dx=${sommePrimitiveVolumeLatex(dev)}+C`, "on additionne (linéarité)"));
+  lignes.push(ligne(`\\int ${integrande}\\,dx=${sommePrimitiveVolumeLatex(dev)}+k`, "on additionne (linéarité)"));
   return lignes;
 }
 
