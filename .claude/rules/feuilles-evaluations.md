@@ -7204,3 +7204,53 @@ l'identique par A et B), ligne du chapitre dans `chapitresFonctionnels.ts`.
   « abc » = `parse_error` sur chaque champ ; exemples « ex : » jamais justes), `ch2-A-verif.mjs` (Playwright, chaque variante),
   `ch2-A-documents.mjs` (documents réels), `ch2-A-panneau.mjs` (panneau 6e + 4H, avec un chapitre factice temporaire tant que
   le chapitre du chantier COURS n'est pas fusionné).
+## 6e (4h), « Intégrales et primitives » — 64gen22–64gen27 (chantier GÉNÉRATEURS B, 14/12/2026)
+
+COPIES SÉPARÉES de générateurs 6e (6h) (même méthode que 64gen9–15 : fichiers propres au générateur source copiés sous
+`6e-4h/generateurs64/<nom>/`, même arborescence relative, imports réécrits, le partagé IMPORTÉ ; les 6gen d'origine ne
+changent pas — `git diff` : 0 fichier de `6e-6h/` modifié). En-tête « 6e (4h) — Entraînement », sous-titre « Intégrales et
+primitives ». Renvois au cours des corrigés par NOTION (`commun64/coursPointsIntegrales64.ts` : « (cours : calcul
+d'aires) », « (cours : volume d'un solide de révolution) », « (cours : applications des intégrales) », « (cours : approcher
+une intégrale) »), jamais « (cours, point n) ». Quand le dossier d'un générateur 6h est PARTAGÉ (6gen26 `calculAires/` :
+ses polynômes servent à 6gen27 ; 6gen27 `volumesRevolution/` : ses familles servent à 6gen28 et 6gen29), l'`index.ts` (catalogue + tirage libre),
+l'adaptateur et le corrigé sont copiés de force (`inclure` de l'outil de copie) et les familles restent IMPORTÉES.
+
+- **64gen22** ← 6gen26 « Calcul d'aires par intégrale » : A (exponentielle, 1 ⁄ x, cosinus ; bornes données), B parabole
+  (bornes = racines), C (trois racines, découper et sommer), D bornes données ⁄ à trouver — ex. 19, 20, 21, 22, 23. Retirées :
+  B « cubique à racine double », D « paramètre m ». Écart voulu : les écrans « racines » (copie
+  `calculAires/components6e/EtapeRacinesCalculAires.tsx`) refusent une saisie illisible SANS tentative (prop `diagnostiquer`) —
+  en 6gen26 (et 6gen27 B ⁄ C), « 12abc » compte comme une réponse fausse (défaut de l'original, non corrigé en 6e (6h)).
+- **64gen23** : NON utilisé. 6gen81 « Aires de formes réelles » (mur à fronton et peinture, vitrail, volume d'un canal ⁄
+  tunnel, coût d'une parcelle) ne pose aucune des questions de l'ex. 33 (pont : ouverture ≤ tiers de la façade, hauteur
+  moyenne) ; seule l'étape « parabole d'un arc retrouvée depuis ses cotes, puis son aire » est commune.
+- **64gen24** ← 6gen27 « Volumes de révolution » : A polynomiale (droite y = ax + b : cylindre, cône, tronc de cône),
+  A exponentielle (a·eˣ + b), D (paraboloïde k√x et son cylindre) — ex. 24, 25 b, 34, 38 b. Retirées : A trigonométrique
+  (cos² linéarisé), B (parabole tournée entre ses racines), C (rondelles). Écart voulu : la consigne de l'écran 1 de A ne cite
+  plus cos²x = (1 + cos 2x) ⁄ 2 (`volumesRevolution/ui6e/consigneVolumes64.ts`, enveloppe de la consigne 6h partagée).
+- **64gen25** ← 6gen83 « Contenance d'objets de révolution » : verre (profil racine ; transferts « hauteur du liquide » et
+  « comparer » avec un verre conique) et pot (tronc de cône ; « hauteur du liquide ») — ex. 34, 35, 25. Retirés : vase,
+  tonneau, flacon ; transfert « nombre de récipients ». Ajustements : `TRANSFERTS_PAR_OBJET` réduit ; le mot « rondelles »
+  retiré (consigne papier, aide 2 du modèle → « limite d'une somme de fins cylindres », piège du corrigé) ; l'exemple du champ
+  « t = » n'est plus jamais la bonne réponse (« ex : 5,3 » était jugé juste quand t ≈ 5,3 : défaut de 6gen83).
+- **64gen26** ← 6gen29 « Problèmes » : A trapèzes (synthèse 2, ex. 26 b), B « évaluer » (a → v → x, ex. 26, 27), C ressort (un ou
+  deux intervalles, ex. 29), D coût marginal (ex. 28 a), E valeur moyenne en contexte (ex. 30, 31), F surplus (ex. 32), G
+  soustraction ⁄ Archimède ⁄ calotte (ex. 38 c, 35, 36 b). Retirée : B « résoudre x(t) = cible ». Ajustements de la copie : G
+  « soustraction » sans pièce a·cos x ; E sans intégrale nulle (la moyenne valait alors l'intégrale : l'oubli de la division
+  était jugé juste) ; G « calotte » sans h = 1,5·r (le piège πh³ ⁄ 3 y vaut la bonne réponse) — deux défauts de 6gen29, non
+  corrigés en 6e (6h). Les familles de 6gen80 « Accumuler une grandeur » ne sont PAS reprises (aucune ne correspond aux
+  ex. 26–32). Regroupement papier : aucun (6gen29 n'en a pas).
+- **64gen27** ← 6gen67 quiz vrai ⁄ faux : banque TRIÉE `quizIntegrales/…/banqueChapitre.ts` (6 thèmes dans l'ordre du cours,
+  183 affirmations, 97 vraies ; source annotée sur chacune) ; retirés : thème « longueur d'arc », arcfonctions, cos²,
+  substitution trigonométrique, paramètre m, parité, théorème de la moyenne, rondelles, sections S(x), « primitive définie
+  avant l'intégrale » ; `nombreExercices` = taille réelle du thème. `QUIZ_THEMES_EVALUATION_PILOTE` + `banquesVraiFaux.ts`.
+- **Branchements** (blocs « 64gen22–27 ») : `registry.ts` (`CH_64_INTEGRALES`, identique à celle du chantier A),
+  `EVALUATION_ADAPTER_REGISTRY_64` (`versionPapier`), `IdGenerateurPilote`, `generateursPilote.ts` (sections `aire-courbe`,
+  `volumes`, `applications`), `regroupementsPapier.ts` (64gen22 = 6gen26, 64gen24 = 6gen27), `chapitresFonctionnels.ts`
+  (`integrales-primitives`).
+- **Vérifications** (`scripts/verif-6e4h/ch2-B-*`) : `ch2-B-collecteur.ts` (500 tirages libres + 250 par variante : familles
+  gardées seulement et toutes tirées, `?code=` reproductible, instance = original à graine et variante égales, sorties papier =
+  adaptateur original aux écarts voulus près, KaTeX strict, réponses recalculées à part — Simpson, racines, formules — et jugées
+  justes, pièges refusés, illisibles → `parse_error`, exemples « ex : … » jamais justes, banque du quiz) ; `ch2-B-parcours.mjs`
+  (Playwright, 390 px clair et 1 280 px sombre, un `?code=` par variante) ; `ch2-B-documents.mjs` (documents réels du
+  panneau, 680 ⁄ 820 ⁄ 1 280 px) ; `ch2-B-panneau.ts` (branchements) et `ch2-B-panneau.mjs` (panneau `/evaluation`, sur un
+  build de test avec un chapitre FACTICE temporaire, jamais commité). « Je bloque » : non vérifiable sans le chapitre du COURS.

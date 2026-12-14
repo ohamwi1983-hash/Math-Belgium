@@ -614,4 +614,11 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'integrales-primitives', sectionId: 'proprietes', generatorId: '64gen20', label: "L'intégrale lue sur un graphique (64gen20)", processus: 2 },
   { chapitreSlug: 'integrales-primitives', sectionId: 'applications', generatorId: '64gen21', label: "Détective d'erreurs : intégrales et primitives (64gen21)", processus: 3 },
   // --- fin 64gen16–21 ---
+  // --- 64gen22–27 (chantier GÉNÉRATEURS B, 6e (4h) « Intégrales et primitives », 14/12/2026 ; quiz 64gen27 :
+  // QUIZ_THEMES_EVALUATION_PILOTE). Ids de section du plan du COURS (brief commun). ---
+  { chapitreSlug: 'integrales-primitives', sectionId: 'aire-courbe', generatorId: '64gen22', label: "Calcul d'aires par intégrale (64gen22)", processus: 2 },
+  { chapitreSlug: 'integrales-primitives', sectionId: 'volumes', generatorId: '64gen24', label: 'Volumes de révolution (64gen24)', processus: 2 },
+  { chapitreSlug: 'integrales-primitives', sectionId: 'volumes', generatorId: '64gen25', label: "Contenance d'objets de révolution (64gen25)", processus: 3 },
+  { chapitreSlug: 'integrales-primitives', sectionId: 'applications', generatorId: '64gen26', label: 'Intégrales : problèmes (64gen26)', processus: 3 },
+  // --- fin 64gen22–27 ---
 ]
