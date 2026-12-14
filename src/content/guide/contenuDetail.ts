@@ -7030,8 +7030,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Coordonnées d'un point de l'espace",
       "code": "64gen28",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen28",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen28"
      }
     ],
     "ateliers": [
@@ -7056,26 +7058,34 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Somme de vecteurs dans un parallélépipède",
       "code": "64gen29",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen29",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen29"
      },
      {
       "titre": "Placer un point dans un cube",
       "code": "64gen30",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen30",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen30"
      },
      {
       "titre": "Parallélogramme dans l'espace",
       "code": "64gen31",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen31",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen31"
      },
      {
       "titre": "Décomposer un vecteur dans un parallélépipède",
       "code": "64gen35",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen35",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen35"
      }
     ],
     "ateliers": [
@@ -7105,8 +7115,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Combinaison de vecteurs de l'espace",
       "code": "64gen33",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen33",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen33"
      }
     ],
     "ateliers": []
@@ -7119,26 +7131,34 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Point défini par une relation vectorielle",
       "code": "64gen32",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen32",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen32"
      },
      {
       "titre": "Milieu d’un segment",
       "code": "64gen34",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen34",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen34"
      },
      {
       "titre": "Vecteurs colinéaires, points alignés",
       "code": "64gen38",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen38",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen38"
      },
      {
       "titre": "Points coplanaires, vecteurs coplanaires",
       "code": "64gen39",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen39",
-      "externe": true
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/6e-4h/64gen39"
      }
     ],
     "ateliers": []
@@ -7151,14 +7171,18 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Norme et distance dans l'espace",
       "code": "64gen36",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen36",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen36"
      },
      {
       "titre": "Avions : vecteurs-positions",
       "code": "64gen37",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen37",
-      "externe": true
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/6e-4h/64gen37"
      }
     ],
     "ateliers": []
@@ -7171,14 +7195,18 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Vecteurs orthogonaux",
       "code": "64gen40",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen40",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen40"
      },
      {
       "titre": "Détective d’erreurs : calcul vectoriel dans l’espace",
       "code": "64gen41",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen41",
-      "externe": true
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/6e-4h/64gen41"
      }
     ],
     "ateliers": []
@@ -7191,8 +7219,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     "competences": [
      "Connaître"
     ],
-    "href": "https://plateforme-maths.vercel.app/6e-4h/64gen42",
-    "externe": true
+    "href": "/entrainement/6e-4h/64gen42"
    }
   ]
  },
