@@ -12,7 +12,7 @@ import { curseur, tex, styleKatex, ligne, nb, CSS_VECTORIELLE } from './vectorie
 
 var EC = window.EspaceCommun
 var SVGNS = 'http://www.w3.org/2000/svg'
-var LARG = 340, HAUT = 220
+var LARG = 340, HAUT = 236
 var XA = 170, YA = 186, U = 26
 
 var TEMPLATE = document.createElement('template')

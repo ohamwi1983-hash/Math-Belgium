@@ -40,7 +40,7 @@ class CoplanairesWidget extends HTMLElement {
     sh.appendChild(TEMPLATE.content.cloneNode(true))
     this._sh = sh
     this._svg = sh.getElementById('svg')
-    this._vue = { cav: false, fuite: 30, yaw: 24, pitch: 18 }
+    this._vue = { cav: false, fuite: 30, yaw: 0, pitch: 15 }
     this._defauts()
   }
 
@@ -61,7 +61,7 @@ class CoplanairesWidget extends HTMLElement {
     })
     sh.getElementById('rendre').addEventListener('click', function () { self._rendreCoplanaire(); self._majCurseurs(); rendre() })
     sh.getElementById('reset').addEventListener('click', function () {
-      self._defauts(); self._vue.cav = false; self._vue.yaw = 24; self._vue.pitch = 18; self._majCurseurs(); rendre()
+      self._defauts(); self._vue.cav = false; self._vue.yaw = 0; self._vue.pitch = 15; self._majCurseurs(); rendre()
     })
     this._majCurseurs()
     this._rendre()
@@ -98,7 +98,7 @@ class CoplanairesWidget extends HTMLElement {
     var c = 1.75
     var coin = function (p, q) { return EC.add(EC.mul(p * c, Us), EC.mul(q * c, Vs)) }
     scene.polys.push({ pts: [coin(-1, -1), coin(1, -1), coin(1, 1), coin(-1, 1)], cls: 'plan' })
-    var fl = [{ a: O, b: Us, cls: 'v1', nom: 'u⃗', etiq: 'etiq-v1' }, { a: O, b: Vs, cls: 'v2', nom: 'v⃗', etiq: 'etiq-v2' }]
+    var fl = [{ a: O, b: Us, cls: 'v1', nom: 'u⃗', etiq: 'etiq-v1' }, { a: O, b: Vs, cls: 'v2', nom: 'v⃗', etiq: 'etiq-v2', decalage: -14 }]
     var nul = w.every(function (k) { return k === 0 })
     if (a.coplanaires && !nul) {
       var Ru = EC.mul(a.r, Us)

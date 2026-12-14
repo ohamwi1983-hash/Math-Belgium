@@ -12,7 +12,7 @@ import { curseur, tex, styleKatex, ligne, nb, poserTexte, CSS_VECTORIELLE } from
 
 var EC = window.EspaceCommun
 var SVGNS = 'http://www.w3.org/2000/svg'
-var LARG = 340, HAUT = 230
+var LARG = 340, HAUT = 244
 var X0 = 150, Y0 = 170 // point d'application
 var PX_N = 1.25 // pixels par newton
 var PX_M = 18 // pixels par mètre

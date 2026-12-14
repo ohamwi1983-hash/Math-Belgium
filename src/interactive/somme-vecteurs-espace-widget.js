@@ -44,8 +44,8 @@ class SommeVecteursEspaceWidget extends HTMLElement {
   }
 
   _defauts() {
-    this._u = [2, 1, 0]
-    this._v = [0, 1, 2]
+    this._u = [0, 2, 1]
+    this._v = [1, -1, 2]
     this._k = 1.5
     this._op = 'bout'
   }
@@ -102,13 +102,14 @@ class SommeVecteursEspaceWidget extends HTMLElement {
     } else if (op === 'bout') {
       fl.push({ a: O, b: U, cls: 'v1', nom: 'u⃗', etiq: 'etiq-v1' }, { a: U, b: W, cls: 'v2', nom: 'v⃗', etiq: 'etiq-v2' })
     } else if (op === 'diff') {
-      fl.push({ a: O, b: U, cls: 'v1', nom: 'u⃗', etiq: 'etiq-v1' }, { a: U, b: W, cls: 'v5', nom: '−v⃗', etiq: 'etiq-v5' })
+      fl.push({ a: O, b: U, cls: 'v1', nom: 'u⃗', etiq: 'etiq-v1', decalage: -13 }, { a: U, b: W, cls: 'v5', nom: '−v⃗', etiq: 'etiq-v5' })
       fl.push({ a: O, b: V, cls: 'v2', nom: 'v⃗', etiq: 'etiq-v2', position: 0.7 })
     } else {
       fl.push({ a: O, b: U, cls: 'vx', nom: 'u⃗', etiq: 'etiq-v1', decalage: -13 })
     }
     var nomW = op === 'k' ? 'k·u⃗' : op === 'diff' ? 'u⃗ − v⃗' : 'u⃗ + v⃗'
-    fl.push({ a: O, b: W, cls: 'v3', nom: nomW, etiq: 'etiq-v3', position: 0.62, decalage: -15 })
+    // u − v : étiquette de l'autre côté, pour ne pas croiser celle de u (au-dessus de u)
+    fl.push({ a: O, b: W, cls: 'v3', nom: nomW, etiq: 'etiq-v3', position: 0.62, decalage: op === 'diff' ? 16 : -15 })
     var rendu = EC.dessiner(this._svg, this._vue, scene, LARG, HAUT)
     dessinerFleches(this._svg, rendu.P2, fl.filter(function (f) { return EC.dot(EC.sub(f.b, f.a), EC.sub(f.b, f.a)) > 1e-9 }))
 
