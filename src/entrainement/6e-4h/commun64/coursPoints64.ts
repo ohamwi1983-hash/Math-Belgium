@@ -9,3 +9,5 @@ export const COURS_CROISSANCE_64 = "(cours : croissance exponentielle)";
 export const COURS_PROPRIETES_LOG_64 = "(cours : propriétés des logarithmes)";
 export const COURS_ECHELLES_64 = "(cours : échelle logarithmique)";
 export const COURS_SEMILOG_64 = "(cours : repère semi-logarithmique)";
+export const COURS_EQUATIONS_64 = "(cours : équations exponentielles et logarithmiques)";
+export const COURS_INEQUATIONS_64 = "(cours : inéquations)";

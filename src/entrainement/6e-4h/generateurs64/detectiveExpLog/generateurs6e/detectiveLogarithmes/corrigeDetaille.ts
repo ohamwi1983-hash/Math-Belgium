@@ -5,7 +5,7 @@ import type { ExerciceDetectiveLogarithmes } from "../../core6e/detectiveLogarit
 import { BASES_B2, TABLE_B1, TABLE_D1, TABLE_K1, TABLE_K2, affine, descriptionCorrecte, ePuissance, indiceLigneFausse, logBase, parN, signe, typeErreur, valeursAttendues } from "../../moteur6e/modeleDetectiveLogarithmes";
 import { rat, ratLatex } from "../../../../../6e-6h/moteur6e/modeleDetectiveIntegrales";
 import { descriptionFragments, piege, valeurFragments } from "../../ui6e/formatDetectiveLogarithmes";
-import { COURS_DERIVEE, COURS_EQUATIONS, COURS_INEQUATIONS, COURS_PROPRIETES } from "../../../../../6e-6h/ui6e/corrigeLogarithmes2";
+import { COURS_DERIVEES_64 as COURS_DERIVEE, COURS_EQUATIONS_64 as COURS_EQUATIONS, COURS_INEQUATIONS_64 as COURS_INEQUATIONS, COURS_PROPRIETES_LOG_64 as COURS_PROPRIETES } from "../../../../commun64/coursPoints64";
 
 /**
  * Corrigé détaillé « comme au tableau » de `6gen88` (le détective d'erreurs : logarithmes) — règle

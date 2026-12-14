@@ -531,7 +531,7 @@ function scenarioD(e: E): CopieDetective {
       lignes: [ligne(`${quot ? `\\dfrac{${X}^{${n}}}{${A}^{${X}}}` : `${A}^{${X}}-${X}^{${n}}`}\\approx ${sciL(vX)}`, quot ? "le quotient est déjà presque nul" : "la différence est déjà énorme et positive")],
     },
     corrigeB: {
-      utilise: [t("Règle de dominance du cours (point 1), valable quel que soit l'exposant "), l("n"), t(".")],
+      utilise: [t("Règle de dominance du cours, valable quel que soit l'exposant "), l("n"), t(".")],
       lignes: [ligne(`${lim}\\dfrac{x^{${n}}}{${A}^{x}}=0`, [l(`${A}>1`)])],
     },
     corrigeC: quot

@@ -1,6 +1,6 @@
 /**
  * 64gen15 — banque du quiz vrai ⁄ faux « Fonctions exponentielles et logarithmes » (6e (4h)). Copie TRIÉE des banques
- * de 6gen65 (exponentielles) et 6gen66 (logarithmes) : 15 thèmes de la matière 4h, 517 affirmations (265 vraies),
+ * de 6gen65 (exponentielles) et 6gen66 (logarithmes) : 15 thèmes de la matière 4h, 516 affirmations (264 vraies),
  * chacune annotée de sa source (« 6gen65 thème#indice »). Affirmations reprises telles quelles (« L'Hôpital » écrit
  * « l'Hospital », comme le manuel), jamais réécrites ni recalculées.
  *
@@ -598,14 +598,12 @@ export const BANQUE_QUIZ_EXP_LOG_64: Record<ThemeQuiz64, QuestionVraiFaux[]> = {
     // 6gen65 graphiquesDeriveeExponentielles#34
     {"enonce": [{"type": "texte", "valeur": "Si "}, {"type": "latex", "valeur": "f'"}, {"type": "texte", "valeur": " est une constante non nulle, le graphique de "}, {"type": "latex", "valeur": "f"}, {"type": "texte", "valeur": " est une droite horizontale."}], "reponse": false, "justification": [{"type": "texte", "valeur": "Une dérivée constante non nulle correspond à une droite de pente non nulle, donc oblique ; c'est une dérivée nulle qui donne une droite horizontale."}]},
   ],
-  // Graphique de la dérivée (logarithmes) — 34 affirmations (18 vraies) ; sources : L:graphiqueDeriveeLogarithme
+  // Graphique de la dérivée (logarithmes) — 33 affirmations (17 vraies) ; sources : L:graphiqueDeriveeLogarithme
   graphiqueDeriveeLogarithme: [
     // 6gen66 graphiqueDeriveeLogarithme#0
     {"enonce": [{"type": "texte", "valeur": "Si "}, {"type": "latex", "valeur": "f'(x)\\geq0"}, {"type": "texte", "valeur": " sur un intervalle, alors "}, {"type": "latex", "valeur": "f"}, {"type": "texte", "valeur": " est croissante sur cet intervalle."}], "reponse": true, "justification": [{"type": "texte", "valeur": "C'est le lien fondamental entre le signe de la dérivée et le sens de variation de la fonction."}]},
     // 6gen66 graphiqueDeriveeLogarithme#1
     {"enonce": [{"type": "texte", "valeur": "Si "}, {"type": "latex", "valeur": "f'(x)\\geq0"}, {"type": "texte", "valeur": " sur un intervalle, alors "}, {"type": "latex", "valeur": "f"}, {"type": "texte", "valeur": " est décroissante sur cet intervalle."}], "reponse": false, "justification": [{"type": "texte", "valeur": "Une dérivée positive ou nulle signifie que "}, {"type": "latex", "valeur": "f"}, {"type": "texte", "valeur": " est croissante, pas décroissante."}]},
-    // 6gen66 graphiqueDeriveeLogarithme#2
-    {"enonce": [{"type": "texte", "valeur": "Un changement de signe de "}, {"type": "latex", "valeur": "f'"}, {"type": "texte", "valeur": " correspond à un extremum de "}, {"type": "latex", "valeur": "f"}, {"type": "texte", "valeur": "."}], "reponse": true, "justification": [{"type": "texte", "valeur": "Quand la dérivée change de signe, la fonction cesse de croître pour décroître (ou l'inverse) : c'est exactement la définition d'un extremum."}]},
     // 6gen66 graphiqueDeriveeLogarithme#3
     {"enonce": [{"type": "texte", "valeur": "Un signe constant de "}, {"type": "latex", "valeur": "f'"}, {"type": "texte", "valeur": " sur tout un intervalle garantit que "}, {"type": "latex", "valeur": "f"}, {"type": "texte", "valeur": " possède un extremum quelque part sur cet intervalle."}], "reponse": false, "justification": [{"type": "texte", "valeur": "C'est l'inverse : un signe CONSTANT de "}, {"type": "latex", "valeur": "f'"}, {"type": "texte", "valeur": " signifie que "}, {"type": "latex", "valeur": "f"}, {"type": "texte", "valeur": " ne change jamais de sens de variation, donc n'a AUCUN extremum sur cet intervalle."}]},
     // 6gen66 graphiqueDeriveeLogarithme#4
