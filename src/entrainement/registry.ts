@@ -704,4 +704,18 @@ export const ENTRAINEMENT_REGISTRY: Record<string, EntrainementEntry> = {
   '56gen179': entree(CH_56_ORTHOGONALITE, () => import('./5e-6h/App56gen179').then((m) => ({ default: m.App56gen179 }))),
   '56gen180': entree(CH_56_VECTORIELLE, () => import('./5e-6h/App56gen180').then((m) => ({ default: m.App56gen180 }))),
   // --- fin 56gen177–180 ---
+  // --- 5e (6h), « Géométrie analytique de l'espace » (14/12/2026) : 56gen165–176, matrices, déterminants, systèmes (chantier GÉNÉRATEURS B) ---
+  '56gen165': entree(CH_56_ANALYTIQUE_ESPACE, () => import('./5e-6h/App56gen165').then((m) => ({ default: m.App56gen165 }))),
+  '56gen166': entree(CH_56_ANALYTIQUE_ESPACE, () => import('./5e-6h/App56gen166').then((m) => ({ default: m.App56gen166 }))),
+  '56gen167': entree(CH_56_ANALYTIQUE_ESPACE, () => import('./5e-6h/App56gen167').then((m) => ({ default: m.App56gen167 }))),
+  '56gen168': entree(CH_56_ANALYTIQUE_ESPACE, () => import('./5e-6h/App56gen168').then((m) => ({ default: m.App56gen168 }))),
+  '56gen169': entree(CH_56_ANALYTIQUE_ESPACE, () => import('./5e-6h/App56gen169').then((m) => ({ default: m.App56gen169 }))),
+  '56gen170': entree(CH_56_ANALYTIQUE_ESPACE, () => import('./5e-6h/App56gen170').then((m) => ({ default: m.App56gen170 }))),
+  '56gen171': entree(CH_56_ANALYTIQUE_ESPACE, () => import('./5e-6h/App56gen171').then((m) => ({ default: m.App56gen171 }))),
+  '56gen172': entree(CH_56_ANALYTIQUE_ESPACE, () => import('./5e-6h/App56gen172').then((m) => ({ default: m.App56gen172 }))),
+  '56gen173': entree(CH_56_ANALYTIQUE_ESPACE, () => import('./5e-6h/App56gen173').then((m) => ({ default: m.App56gen173 }))),
+  '56gen174': entree(CH_56_ANALYTIQUE_ESPACE, () => import('./5e-6h/App56gen174').then((m) => ({ default: m.App56gen174 }))),
+  '56gen175': entree(CH_56_ANALYTIQUE_ESPACE, () => import('./5e-6h/App56gen175').then((m) => ({ default: m.App56gen175 }))), // détective d'erreurs
+  '56gen176': entree(CH_56_ANALYTIQUE_ESPACE, () => import('./5e-6h/App56gen176').then((m) => ({ default: m.App56gen176 }))), // quiz vrai/faux
+  // --- fin 56gen165–176 ---
 }

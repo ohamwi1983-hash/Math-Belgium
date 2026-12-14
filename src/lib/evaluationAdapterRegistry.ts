@@ -1133,6 +1133,32 @@ EVALUATION_ADAPTER_REGISTRY_56['56gen179'] = versionPapier(adaptateur56gen179) a
 EVALUATION_ADAPTER_REGISTRY_56['56gen180'] = versionPapier(adaptateur56gen180) as unknown as AdaptateurFeuilleExercices<never>
 // --- fin 56gen177–180 ---
 
+// --- 5e (6h) — « Géométrie analytique de l'espace » (14/12/2026) : 56gen165–56gen175 (chantier GÉNÉRATEURS B, socle d'écrans,
+// `commun56/adaptateurEcrans56.ts`) ; le quiz 56gen176 passe par `QUIZ_THEMES_EVALUATION_PILOTE` (evaluationPayload.ts). ---
+import { adaptateurEvaluationLectureMatrice as adaptateur56gen165 } from '../entrainement/5e-6h/generateurs56/lectureMatrice/exportEvaluation'
+import { adaptateurEvaluationDeterminantCalcul as adaptateur56gen166 } from '../entrainement/5e-6h/generateurs56/determinantCalcul/exportEvaluation'
+import { adaptateurEvaluationCofacteurs as adaptateur56gen167 } from '../entrainement/5e-6h/generateurs56/cofacteurs/exportEvaluation'
+import { adaptateurEvaluationProprietesDeterminants as adaptateur56gen168 } from '../entrainement/5e-6h/generateurs56/proprietesDeterminants/exportEvaluation'
+import { adaptateurEvaluationPlanDeterminant as adaptateur56gen169 } from '../entrainement/5e-6h/generateurs56/planDeterminant/exportEvaluation'
+import { adaptateurEvaluationGauss as adaptateur56gen170 } from '../entrainement/5e-6h/generateurs56/gaussLignes/exportEvaluation'
+import { adaptateurEvaluationCramer as adaptateur56gen171 } from '../entrainement/5e-6h/generateurs56/regleCramer/exportEvaluation'
+import { adaptateurEvaluationSolutionUnique as adaptateur56gen172 } from '../entrainement/5e-6h/generateurs56/solutionUnique/exportEvaluation'
+import { adaptateurEvaluationInterpretation as adaptateur56gen173 } from '../entrainement/5e-6h/generateurs56/interpretationSystemes/exportEvaluation'
+import { adaptateurEvaluationDiscussion as adaptateur56gen174 } from '../entrainement/5e-6h/generateurs56/discussionSystemes/exportEvaluation'
+import { adaptateurEvaluationDetectiveAnalytique as adaptateur56gen175 } from '../entrainement/5e-6h/generateurs56/detectiveAnalytique/exportEvaluation'
+EVALUATION_ADAPTER_REGISTRY_56['56gen165'] = versionPapier(adaptateur56gen165) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen166'] = versionPapier(adaptateur56gen166) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen167'] = versionPapier(adaptateur56gen167) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen168'] = versionPapier(adaptateur56gen168) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen169'] = versionPapier(adaptateur56gen169) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen170'] = versionPapier(adaptateur56gen170) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen171'] = versionPapier(adaptateur56gen171) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen172'] = versionPapier(adaptateur56gen172) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen173'] = versionPapier(adaptateur56gen173) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen174'] = versionPapier(adaptateur56gen174) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen175'] = versionPapier(adaptateur56gen175) as unknown as AdaptateurFeuilleExercices<never>
+// --- fin 56gen165–176 ---
+
 /** Lookup unique par `generatorId`, tous chantiers portés confondus — `evaluationLocal.ts` n'a pas
  * à savoir quel chantier a produit quel générateur. Chaque adaptateur reçoit ici son
  * `regroupement` a), b), c) (`export/regroupementsPapier.ts`, découpe de son énoncé papier — déjà

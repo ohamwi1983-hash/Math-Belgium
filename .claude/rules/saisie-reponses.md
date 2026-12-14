@@ -288,6 +288,29 @@ Pour un générateur NOUVEAU, le socle reste permis : il rend désormais les éc
   - `affine` — expression du premier degré (« x = » en fonction de λ, « n₁ • n₂ = » en fonction de m), comparée
     coefficient par coefficient ; `direction` — vecteur directeur ⁄ normal (trois champs côte à côte), tout multiple non
     nul juste ; `pointDe` — un point quelconque d'un ensemble (droite, plan).
+- **Grille de MATRICE** (14/12/2026, 56gen165–175, « Géométrie analytique de l'espace ») : `saisie: { type: "matrice", lignes,
+  colonnes, barre?, etiquettesLignes?, nomsColonnes?, fixes? }` — composant partagé NOUVEAU
+  `entrainement/components/GrilleMatrice.tsx` : une case par terme (`type="text"`, frappe libre, `normaliserSigneMoins`), entre
+  deux grandes parenthèses, barre verticale avant le terme indépendant (`barre` = nombre de colonnes avant elle), étiquette KaTeX
+  de ligne à gauche (« L_2 → »), cases `fixes` déjà remplies et grisées (le 0 d'une ligne déjà échelonnée) ; cases de 44 à
+  72 px, police 16 px (mesuré à 390 px : ≥ 64 × 44 px), chaque case nommée (`aria-label` : ligne et colonne). « Valider » grisé
+  tant qu'une case est vide. Chaîne transmise : les cases ligne par ligne, séparées par `SEPARATEUR_CASES` (`\u001f`,
+  `encoderCases` / `decoderCases` du contrat). Message d'illisible au gabarit (« Nombre non reconnu dans une case : écris un
+  nombre dans chaque case, par exemple −3, 13/7 ou 2,5. Cette saisie ne compte pas comme une tentative. »). Pas d'exemple
+  « ex : » dans les cases (une grille de placeholders brouille la matrice) : rappel `aideSaisie` sous la grille (« Une case par
+  nombre : un entier, une fraction comme 13/7 ou un décimal comme −2,5. »). Gauss ligne par ligne (56gen170) : un champ « L_2 → » pour l'OPÉRATION (« 3L2 − 2L1 », aperçu
+  KaTeX, toute écriture équivalente α·L₂ + β·L₁ avec α ≠ 0 acceptée), puis une grille d'UNE ligne pour la nouvelle ligne.
+- **Ensemble des solutions d'un SYSTÈME** (14/12/2026) : `saisie: { type: "ensembleSolutions", inconnues, formes, placeholders,
+  apercu?, aideSaisie? }` — composant partagé NOUVEAU `entrainement/components/EnsembleSolutionsSysteme.tsx`, construction GUIDÉE
+  (comme `EnsembleReelGuideBuilder`, jamais l'ensemble tapé en entier) : boutons de forme « Un seul triplet » (« couple » à deux
+  inconnues), « Aucune solution (S = ∅) », « Une infinité, en fonction de λ », « … de λ et μ » (`formes` : celles que le
+  chapitre a vues), puis UN champ par inconnue (« x = », « y = », « z = » en `field-row-trois`), expressions affines en λ ⁄ μ
+  (« lambda », « l », « mu », « µ » acceptés, rappel sous les champs ; placeholders « ex : 13/7 », « ex : 7 − 13λ »,
+  « ex : 7 − 13λ + μ »), aperçu KaTeX « S = {(…) | λ ∈ ℝ} ». Chaîne transmise :
+  forme puis les champs, séparés par `SEPARATEUR_CASES` (`FORME_VIDE` = « vide »). Jugement : par SUBSTITUTION dans le système
+  et par la dimension (toute paramétrisation équivalente est juste, pas seulement celle du corrigé).
+  Les deux modes sont ADDITIFS dans le socle (`ecransTrigo.types.ts`, rendu `EtapeEcransTrigo.tsx`) : aucun autre générateur
+  ne change.
 - **Ensemble construit** : `mode: { type: "ensemble", prefixApercu, avecVide? }` → `EnsembleReelGuideBuilder` (« ℝ (tout) »,
   « ℝ (sauf) », « Intervalle(s) », « ∅ (vide) »), transmis comme le texte lu par `lireEnsemble` (`ui5e/ensembleGuideTexte.ts`).
   Bornes irrationnelles (√, π) : `exact: true` (bornes gardées telles qu'écrites). Vérification écrite pour l'écran

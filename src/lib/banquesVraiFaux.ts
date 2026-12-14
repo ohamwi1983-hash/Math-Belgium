@@ -50,6 +50,9 @@ const CHARGEURS: Record<string, () => Promise<BanqueBrute>> = {
   'orthogonalite-espace': () => import('../entrainement/5e-6h/generateurs56/quizOrthogonalite/banque').then((m) => m.BANQUE_QUIZ_ORTHOGONALITE),
   // 56gen152 (chantier GÉNÉRATEURS B, 13/12/2026)
   'geometrie-vectorielle': () => import('../entrainement/5e-6h/generateurs56/quizProduitScalaire/banque').then((m) => m.BANQUE_QUIZ_PRODUIT_SCALAIRE),
+  // --- 56gen176 (chantier GÉNÉRATEURS B, 14/12/2026) ---
+  'geometrie-analytique-espace': () => import('../entrainement/5e-6h/generateurs56/quizAnalytiqueEspace/banque').then((m) => m.BANQUE_QUIZ_ANALYTIQUE_ESPACE),
+  // --- fin 56gen165–176 ---
   'derivees-et-applications': () => import('../entrainement/5e-6h/generateurs56/quizDeriveesApplications/banque').then((m) => m.BANQUE_QUIZ_DERIVEES_ET_APPLICATIONS),
   'statistique-a-deux-variables': () => import('../entrainement/5e-6h/generateurs56/quizStatDeuxVariables/banque').then((m) => m.BANQUE_QUIZ_STATISTIQUE_A_DEUX_VARIABLES),
   // 6e (6h)

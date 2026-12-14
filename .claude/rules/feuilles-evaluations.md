@@ -6953,3 +6953,96 @@ lignes suivantes en découlent (erreur propagée, jamais une seconde erreur). Va
   `documents.mjs` (documents réels du panneau : évaluations 2 séries interdite ⁄ autorisée, aménagées, corrigés, grilles,
   feuilles ; 72 documents, 140 contrôles, 216 mesures — 680 px en impression, 820 et 1 280 px à l'écran —, 0 débordement,
   0 `.katex-error`).
+
+## 5e (6h), « Géométrie analytique de l'espace » — 56gen165–56gen176 (chantier GÉNÉRATEURS B, 14/12/2026)
+
+- **Convention** : celle de 56gen126–152 (`5e-6h/App56genN.tsx` sur le socle `AppEcransTrigo`, code dans
+  `5e-6h/generateurs56/<nom>/` : `index.ts` + DÉCOMPOSITION en tête, `etapes.ts`, `definition.ts`, `exportEvaluation.ts`).
+  En-tête « 5e (6h) — Entraînement » ⁄ « Géométrie analytique de l'espace » ; chapitre `geometrie-analytique-espace`
+  (`CH_56_ANALYTIQUE_ESPACE`, même constante que le chantier A). Lignes de registre en blocs commentés « 56gen165–176 » :
+  `registry.ts`, `chapitresFonctionnels.ts`, `EVALUATION_ADAPTER_REGISTRY_56` (56gen165–175, `versionPapier`), union
+  `IdGenerateurPilote`, `generateursPilote.ts`, `QUIZ_THEMES_EVALUATION_PILOTE` (56gen176), `banquesVraiFaux.ts`,
+  `REGROUPEMENTS`. **Ids de section PROVISOIRES** (plan du COURS inconnu au moment du chantier, à ajuster à la fusion) :
+  `matrices`, `determinants`, `proprietes-determinants`, `equation-plan-determinant`, `methode-gauss`, `regle-cramer`,
+  `systemes-lineaires`, `interpretation-geometrique`, `discussion-systeme` ; quiz : `equations-droite`, `equations-plan`,
+  `vecteur-normal`, `parallelisme-orthogonalite` en plus.
+- **« Étapes en données »** `generateurs56/communSystemes/` (module commun, NOUVEAU) : `rationnel.ts` (rationnels exacts),
+  `polynome.ts` (lecteur EXACT de polynômes : x, y, z, λ ⁄ lambda ⁄ l, μ ⁄ mu ⁄ µ, m, L1…L3, produit implicite, indices
+  Unicode), `matrices.ts` (déterminant, mineur, cofacteur, Sarrus, Gauss de RÉFÉRENCE — α > 0, coefficients premiers entre
+  eux —, écritures KaTeX `matriceL`, `systemeL`, `equationL`…), `etapes.ts` (une étape = consigne, saisie, aides, réponse,
+  récapitulatif, corrigé ; `definitionSysteme` en fait une `DefinitionEcrans` ; saisies : nombres, existence, choix (message
+  ciblé jamais sur la bonne option), matrice, opération de Gauss + nouvelle ligne, ensemble des solutions, expression en m,
+  équation de plan à un facteur près, liste), `resolution.ts` (remontée d'un système échelonné, inconnues libres λ puis μ).
+  Écran = papier = corrigé : mêmes fonctions.
+- **Socle (ajouts purs)** : modes `matrice` et `ensembleSolutions` (`ecransTrigo.types.ts`, `EtapeEcransTrigo.tsx`),
+  composants NOUVEAUX `entrainement/components/GrilleMatrice.tsx` et `EnsembleSolutionsSysteme.tsx` — voir
+  `saisie-reponses.md`, « Grille de MATRICE » et « Ensemble des solutions d'un SYSTÈME ».
+- **56gen165 « Lire et écrire une matrice »** : `genre` (genre p × n, un terme a_ij, la place d'un nombre), `termeGeneral`
+  (grille p × n depuis a_ij = …), `systeme` (grille 3 × 4 à barre depuis des équations écrites dans le désordre : membres
+  échangés, inconnue absente).
+- **56gen166 « Déterminant d'ordre 2, règle de Sarrus »** : `ordre2`, `sarrus` (somme descendante, somme montante, |A|),
+  `sens` (deux matrices, carrée ou non tiré une fois sur deux pour CHACUNE : « N'existe pas ⁄ Existe » puis la valeur).
+- **56gen167 « Mineurs, cofacteurs, développement »** : `cofacteur` (mineur, cofacteur ; signe « − » plus souvent),
+  `developpement` (ordre 3) et `ordre4` : la rangée la plus pratique est UNIQUE par construction (deux zéros à l'ordre 3,
+  trois à l'ordre 4, aucune autre rangée n'en a autant) — choix de la rangée, cofacteur du seul terme non nul, |A|.
+  **Piège corrigé (14/12/2026)** : les zéros étaient placés par `sort(() => Math.random() − 0.5)` — le résultat d'un tri à
+  comparateur aléatoire DÉPEND DU MOTEUR (Node et Chromium donnaient deux matrices différentes pour le même `?code=`, Safari
+  aurait pu en donner une troisième) ; remplacé par le mélange de Fisher-Yates (`melanger`). Contrôle : 1 480 instances
+  (40 graines × variante, 56gen165–175) identiques en Node et dans Chromium. **À ne jamais réutiliser** dans un générateur.
+- **56gen168 « Propriétés des déterminants »** : `sansCalcul` (propriété — rangée nulle, deux rangées proportionnelles, une
+  rangée combinaison des deux autres, aucune — puis |A| ; une seule propriété s'applique, cherchée par orientation),
+  `transformation` (|A| donné ; |B| et |C| obtenus par permutation, multiplication d'une rangée, de toute la matrice (r³),
+  ajout d'un multiple d'une autre rangée).
+- **56gen169 « Équation d'un plan par un déterminant »** : `troisPoints` (AB⃗, AC⃗, cofacteurs a b c, équation) et `vecteurs`
+  (a b c, équation) ; équation tapée jugée à un facteur non nul près ; placeholder = équation lisible et FAUSSE de l'instance.
+- **56gen170 « Méthode de Gauss, ligne par ligne »** (décision du professeur) : pour chaque opération, l'élève ÉCRIT
+  l'opération (« L₂ → 3L₂ − 2L₁ », toute combinaison α·L_i + β·L_j avec α ≠ 0 qui annule le terme est acceptée) puis remplit
+  la nouvelle ligne (jugée pour SON opération) ; l'écran suivant repart de la ligne de référence. Puis l'ensemble S construit
+  (substitution) et l'interprétation (choix). Familles `unique`, `simple`, `double`, `impossible` (trois plans),
+  `rectangulaire` (deux équations, trois inconnues : droite 70 %, plan 15 %, vide 15 %), `troisDroites` (trois équations, deux
+  inconnues : point ⁄ vide). Groupe à verdict `groupe_systeme_3x3` (unique, simple, double, impossible). Corrigé : la
+  combinaison des lignes sur une ligne, « = » la nouvelle ligne sur la suivante (d'un seul tenant, elle sortait de la page).
+- **56gen171 « Règle de Cramer »** : `deux` (|A|, |A₁|, |A₂|, puis le couple, fractions exactes) et `trois` (solution entière).
+  Corrigé de Sarrus (56gen166, 56gen171) : produits descendants sur toute la largeur, « = » leur somme, de même pour les
+  montants, puis |A| = … − (…) (d'un seul tenant, la ligne sortait de la page, surtout dans un groupe a), b), c)).
+- **56gen172 « Solution unique ou non ? »** : `systeme` (même membre de gauche, deux équations, multiple, « 0 = 0 », |A| ≠ 0,
+  |A| = 0 : verdict puis raison) et `ensemble` (ensembles possibles ou non, dont plan ∪ point DU plan — possible — et réunion de
+  deux droites ; verdict puis nature ⁄ raison). Énoncé : ensemble écrit SANS `\left…\right` (`ensembleSecable`) pour que la
+  ligne se coupe après « + », « ∈ », « ∪ ».
+- **56gen173 « Interprétation géométrique d'un système »** : `deuxDroites` (position — choix — puis ensemble des points
+  communs construit) ; `troisPlans` (matrice échelonnée DONNÉE, nature de l'intersection puis configuration parmi sept :
+  point, droite (plans distincts ⁄ deux confondus), plan, vide (droites parallèles deux à deux ⁄ deux plans parallèles ⁄ trois
+  plans parallèles) ; « aucun point commun ⇒ parallèles » est le piège visé).
+- **56gen174 « Discuter un système avec un paramètre »** : `deux` (|A| du 1er degré en m, une valeur) et `trois` (|A| du
+  2e degré, deux racines entières) ; |A| tapé (polynôme en m comparé exactement, aperçu), valeurs (« Aucune ⁄ Au moins une
+  valeur »), nature pour chaque valeur (choix). Coefficient monôme écrit « 2mx » (sans parenthèses), binôme « (m − 1)z ».
+- **56gen175 « Détective d'erreurs : géométrie analytique de l'espace »** (mécanique de 56gen94 ⁄ 56gen117 : copie, ligne
+  fausse, type d'erreur, correction) : dix variantes, une par erreur — vecteur normal pris pour directeur, (a ; b ; c) pris pour
+  un point, élimination qui reprend deux fois le même groupe d'équations (synthèse 7), distance sans valeur absolue, sans la
+  racine, Sarrus avec les produits montants ajoutés, cofacteur sans (−1)^(i+j), Gauss sans le terme indépendant, « 0z = 0 »
+  conclu impossible, Cramer avec |A| = 0. Niveau CONSTANT (3 · 8 min, `sansCharge`) ; ligne fausse tirée en dernier, hors
+  `forme` ; `groupe_erreur`. Copie de la distance : produits déjà effectués (« −16 − 8 + 1 − 12 ») pour tenir dans une colonne.
+- **56gen176 « Vrai ou faux : géométrie analytique de l'espace »** — mécanique de 56gen152, banque propre de 104
+  affirmations (neuf thèmes : droites, plans, vecteur normal, positions relatives, matrices, déterminants, systèmes, Cramer,
+  pièges ; 11 ou 12 par thème, au plus 7 d'une même réponse), vérification rapide seulement ; contrôle
+  `scripts/verif-analytique/B-quiz.ts`.
+- **Regroupement a), b), c)** (`REGROUPEMENTS`, bloc « 56gen165–176 ») : 56gen165 `termeGeneral` et `systeme`, 56gen166
+  `ordre2` et `sarrus`, 56gen167 `developpement` ⁄ `ordre4`, 56gen168 `sansCalcul`, 56gen169, 56gen170 (ligne « système de
+  matrice … »), 56gen171, 56gen172, 56gen173 `deuxDroites`, 56gen174. Seuls : 56gen165 `genre`, 56gen166 `sens`, 56gen167
+  `cofacteur` (valeurs propres à l'instance dans la consigne), 56gen168 `transformation`, 56gen173 `troisPlans` (données
+  longues), 56gen175 (copie d'élève).
+- **Niveaux et durées** (mesurés, constants par variante sauf le tirage libre) : 165 1–2 · 4–5 min ; 166 ordre2 1 · 4,
+  sarrus 2 · 8, sens 2 · 6 ; 167 cofacteur 1 · 6, développement ⁄ ordre4 2 · 7 ; 168 sansCalcul 3 · 6, transformation 2 · 6 ;
+  169 troisPoints 2 · 10, vecteurs 1 · 6 ; 170 unique 3 · 11, simple ⁄ impossible ⁄ troisDroites 4 · 11, double 4 · 9,
+  rectangulaire 3 · 7 ; 171 2 · 10–12 ; 172 3 · 6 ; 173 3 · 5–6 ; 174 4 · 8–10 ; 175 3 · 8.
+- **Vérifications** (outils gardés dans `scripts/verif-analytique/B-*`) : `B-solveurs.ts` (réponses recalculées
+  indépendamment, fractions BigInt, trois styles d'écriture), `B-collecteur.ts` (tirages, KaTeX strict, égalités du corrigé,
+  `?code=`, verdicts), `B-reponses.ts` + `B-verif.mjs` (Playwright, iPhone 13 clair et 1 280 px sombre : passes juste, fausse,
+  illisible, aides, grilles ≥ 64 × 44 px), `B-quiz.ts`. Documents réels (évaluation 2 séries interdite ⁄ autorisée, deux
+  colonnes, aménagée, corrigé, grille, Word, feuille une et deux colonnes) : 0 débordement ni formule coupée à 680 ⁄ 820 ⁄
+  1 280 px, 0 `.katex-error`. Mesuré (14/12/2026) : collecteur 300 tirages par variante — 14 700 tirages, 127 164 écrans
+  jugés, 450 816 formules KaTeX, ≈ 19 700 égalités du corrigé, 0 anomalie ; Playwright 148 parcours, 370 écrans validés
+  justes, 74 passes fausses (écran clos, réponse révélée), 58 illisibles (message au gabarit, aucune tentative), 0 erreur
+  console, 0 défaut ; quiz : chaque thème ouvert, trois affirmations répondues.
+- **Générateurs 4e** : aucun repris par B (matrices, déterminants et systèmes 3 × 3 sont nouveaux en 5e) ; les générateurs 4e
+  de géométrie analytique (droites, plans) relèvent du chantier A.
