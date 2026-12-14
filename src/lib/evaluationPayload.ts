@@ -193,6 +193,9 @@ export type IdGenerateurPilote =
   // --- 64gen22–27 (chantier GÉNÉRATEURS B, 6e (4h) « Intégrales et primitives », 14/12/2026 ; quiz 64gen27 : thèmes) ---
   | '64gen22' | '64gen24' | '64gen25' | '64gen26'
   // --- fin 64gen22–27 ---
+  // --- 64gen35–42 (chantier GÉNÉRATEURS B, 6e (4h) « Calcul vectoriel dans l'espace », 14/12/2026 ; quiz 64gen42 : thèmes) ---
+  | '64gen35' | '64gen36' | '64gen37' | '64gen38' | '64gen39' | '64gen40' | '64gen41'
+  // --- fin 64gen35–42 ---
 
 export type { GeneratorConfig }
 
@@ -574,6 +577,19 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'integrales-primitives', sectionId: 'volumes', quizTheme: 'volumesRevolution', label: '' },
   { chapitreSlug: 'integrales-primitives', sectionId: 'applications', quizTheme: 'integralesProblemes', label: '' },
   // --- fin 64gen27 ---
+  // --- 64gen42 (chantier GÉNÉRATEURS B, 14/12/2026) : quiz vrai/faux 6e (4h) « Calcul vectoriel dans l'espace », banque propre
+  // `6e-4h/generateurs64/quizVecteursEspace64/banque.ts`, `quizChapitre` omis (génération locale) ; ids de section du plan du COURS. ---
+  { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'repere', quizTheme: 'repere', label: '' },
+  { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'distance-origine', quizTheme: 'distances', label: '' },
+  { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'vecteurs', quizTheme: 'vecteurs', label: '' },
+  { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'colineaires-coplanaires', quizTheme: 'colineaires', label: '' },
+  { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'colineaires-coplanaires', quizTheme: 'coplanaires', label: '' },
+  { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'composantes', quizTheme: 'composantes', label: '' },
+  { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'composantes-ab-milieu', quizTheme: 'composantes', label: '' },
+  { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'distance-norme', quizTheme: 'distances', label: '' },
+  { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'distance-norme', quizTheme: 'piegesClassiques', label: '' },
+  { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'orthogonaux', quizTheme: 'orthogonaux', label: '' },
+  // --- fin 64gen42 ---
 ]
 
 export function generateursPourSection(chapitreSlug: string, sectionId: string): GeneratorConfig[] {

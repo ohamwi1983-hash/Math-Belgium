@@ -631,4 +631,14 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'integrales-primitives', sectionId: 'volumes', generatorId: '64gen25', label: "Contenance d'objets de révolution (64gen25)", processus: 3 },
   { chapitreSlug: 'integrales-primitives', sectionId: 'applications', generatorId: '64gen26', label: 'Intégrales : problèmes (64gen26)', processus: 3 },
   // --- fin 64gen22–27 ---
+  // --- 64gen35–42 (chantier GÉNÉRATEURS B, 6e (4h) « Calcul vectoriel dans l'espace », 14/12/2026 ; quiz 64gen42 :
+  // QUIZ_THEMES_EVALUATION_PILOTE). Ids de section du plan du COURS (brief du chapitre). ---
+  { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'composantes', generatorId: '64gen35', label: 'Décomposer un vecteur dans un parallélépipède (64gen35)', processus: 2 },
+  { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'distance-norme', generatorId: '64gen36', label: "Norme et distance dans l'espace (64gen36)", processus: 2 },
+  { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'distance-norme', generatorId: '64gen37', label: 'Avions et tour de contrôle : vecteurs-positions (64gen37)', processus: 3 },
+  { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'colineaires-coplanaires', generatorId: '64gen38', label: 'Vecteurs colinéaires, points alignés (64gen38)', processus: 2 },
+  { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'colineaires-coplanaires', generatorId: '64gen39', label: 'Points coplanaires, vecteurs coplanaires (64gen39)', processus: 3 },
+  { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'orthogonaux', generatorId: '64gen40', label: 'Vecteurs orthogonaux et paramètres (64gen40)', processus: 2 },
+  { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'orthogonaux', generatorId: '64gen41', label: "Détective d'erreurs : calcul vectoriel dans l'espace (64gen41)", processus: 3 },
+  // --- fin 64gen35–42 ---
 ]

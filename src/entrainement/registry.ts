@@ -776,4 +776,15 @@ export const ENTRAINEMENT_REGISTRY: Record<string, EntrainementEntry> = {
   '64gen33': entree(CH_64_VECTEURS_ESPACE, () => import('./6e-4h/App64gen33').then((m) => ({ default: m.App64gen33 }))), // ← 56gen133 combinaison de vecteurs
   '64gen34': entree(CH_64_VECTEURS_ESPACE, () => import('./6e-4h/App64gen34').then((m) => ({ default: m.App64gen34 }))), // ← 56gen139 milieu d'un segment
   // --- fin 64gen28–34 ---
+  // --- 64gen35–42 : 6e (4h), « Calcul vectoriel dans l'espace » (chantier GÉNÉRATEURS B, 14/12/2026) — copies séparées de
+  // générateurs 5e (6h) réduites aux familles du manuel 4h (jamais « produit scalaire ») ---
+  '64gen35': entree(CH_64_VECTEURS_ESPACE, () => import('./6e-4h/App64gen35').then((m) => ({ default: m.App64gen35 }))), // ← 56gen140 (décomposer un vecteur)
+  '64gen36': entree(CH_64_VECTEURS_ESPACE, () => import('./6e-4h/App64gen36').then((m) => ({ default: m.App64gen36 }))), // ← 56gen138 (norme et distance)
+  '64gen37': entree(CH_64_VECTEURS_ESPACE, () => import('./6e-4h/App64gen37').then((m) => ({ default: m.App64gen37 }))), // ← 56gen142 (avions et tour de contrôle)
+  '64gen38': entree(CH_64_VECTEURS_ESPACE, () => import('./6e-4h/App64gen38').then((m) => ({ default: m.App64gen38 }))), // ← 56gen136 (colinéaires, alignés)
+  '64gen39': entree(CH_64_VECTEURS_ESPACE, () => import('./6e-4h/App64gen39').then((m) => ({ default: m.App64gen39 }))), // ← 56gen137 (coplanaires)
+  '64gen40': entree(CH_64_VECTEURS_ESPACE, () => import('./6e-4h/App64gen40').then((m) => ({ default: m.App64gen40 }))), // ← 56gen148 (vecteurs orthogonaux)
+  '64gen41': entree(CH_64_VECTEURS_ESPACE, () => import('./6e-4h/App64gen41').then((m) => ({ default: m.App64gen41 }))), // ← 56gen180 (détective d'erreurs)
+  '64gen42': entree(CH_64_VECTEURS_ESPACE, () => import('./6e-4h/App64gen42').then((m) => ({ default: m.App64gen42 }))), // ← 56gen152 (quiz vrai/faux, banque propre)
+  // --- fin 64gen35–42 ---
 }
