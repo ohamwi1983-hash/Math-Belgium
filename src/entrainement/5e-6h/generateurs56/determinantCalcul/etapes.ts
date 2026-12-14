@@ -97,7 +97,7 @@ export function etapesDC(e: E): EtapeS[] {
     aide2: { texte: [t("Les trois produits : "), l(s.desc.map(produitL).join("\\;;\\;")), t(" ; additionne-les.")] },
     reponse: [l(`${sommeProduitsL(s.desc)}=${sD}`)],
     recap: [t("Somme descendante : "), l(`${sD}`)],
-    corrige: [utilise(undefined, [t("Règle de Sarrus : on recopie les deux premières colonnes à droite.")]), calcul(undefined, [ligne(`${sommeProduitsL(s.desc)}=${sommeL(D)}`, "produits descendants"), ligne(`=${sD}`)])],
+    corrige: [utilise(undefined, [t("Règle de Sarrus : on recopie les deux premières colonnes à droite.")]), calcul(undefined, [ligne(sommeProduitsL(s.desc), "produits descendants"), ligne(`=${sommeL(D)}`), ligne(`=${sD}`)])],
   };
   const e2: EtapeS = {
     id: "mont",
@@ -108,7 +108,7 @@ export function etapesDC(e: E): EtapeS[] {
     aide2: { texte: [t("Les trois produits : "), l(s.mont.map(produitL).join("\\;;\\;")), t(" ; additionne-les.")] },
     reponse: [l(`${sommeProduitsL(s.mont)}=${sM}`)],
     recap: [t("Somme montante : "), l(`${sM}`)],
-    corrige: [calcul(undefined, [ligne(`${sommeProduitsL(s.mont)}=${sommeL(M)}`, "produits montants"), ligne(`=${sM}`)])],
+    corrige: [calcul(undefined, [ligne(sommeProduitsL(s.mont), "produits montants"), ligne(`=${sommeL(M)}`), ligne(`=${sM}`)])],
   };
   const e3: EtapeS = {
     id: "det",
@@ -130,7 +130,9 @@ function lignesSarrus(A: Mat, nom: string) {
   const sM = s.mont.map(produit).reduce((a, b) => a + b, 0);
   // Produits descendants, puis montants, chacun sur sa ligne : « |A| = (descendants) − (montants) » d'un seul tenant sortait de
   // la page.
-  return [ligne(`${sommeProduitsL(s.desc)}=${sD}`, "produits descendants"), ligne(`${sommeProduitsL(s.mont)}=${sM}`, "produits montants"), ligne(`|${nom}|=${sD}-${signe(sM)}`, "règle de Sarrus"), ligne(`=${sD - sM}`)];
+  // Produits sur toute la largeur, leur somme sur la ligne suivante ; justifications courtes (la colonne de droite prenait la
+  // place des produits).
+  return [ligne(sommeProduitsL(s.desc), "descendants"), ligne(`=${sD}`), ligne(sommeProduitsL(s.mont), "montants"), ligne(`=${sM}`), ligne(`|${nom}|=${sD}-${signe(sM)}`, "Sarrus"), ligne(`=${sD - sM}`)];
 }
 
 export function reponseBreve(e: E): Frag[] {

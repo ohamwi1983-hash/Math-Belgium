@@ -6865,7 +6865,8 @@ l'alignement du papier à sa relation (`.katex-error`), et « ∃ c ∈ ]a ; b[ 
   inconnues : point ⁄ vide). Groupe à verdict `groupe_systeme_3x3` (unique, simple, double, impossible). Corrigé : la
   combinaison des lignes sur une ligne, « = » la nouvelle ligne sur la suivante (d'un seul tenant, elle sortait de la page).
 - **56gen171 « Règle de Cramer »** : `deux` (|A|, |A₁|, |A₂|, puis le couple, fractions exactes) et `trois` (solution entière).
-  Corrigé de Sarrus en quatre lignes (produits descendants, produits montants, |A|, valeur).
+  Corrigé de Sarrus (56gen166, 56gen171) : produits descendants sur toute la largeur, « = » leur somme, de même pour les
+  montants, puis |A| = … − (…) (d'un seul tenant, la ligne sortait de la page, surtout dans un groupe a), b), c)).
 - **56gen172 « Solution unique ou non ? »** : `systeme` (même membre de gauche, deux équations, multiple, « 0 = 0 », |A| ≠ 0,
   |A| = 0 : verdict puis raison) et `ensemble` (ensembles possibles ou non, dont plan ∪ point DU plan — possible — et réunion de
   deux droites ; verdict puis nature ⁄ raison). Énoncé : ensemble écrit SANS `\left…\right` (`ensembleSecable`) pour que la
@@ -6901,6 +6902,9 @@ l'alignement du papier à sa relation (`.katex-error`), et « ∃ c ∈ ]a ; b[ 
   `?code=`, verdicts), `B-reponses.ts` + `B-verif.mjs` (Playwright, iPhone 13 clair et 1 280 px sombre : passes juste, fausse,
   illisible, aides, grilles ≥ 64 × 44 px), `B-quiz.ts`. Documents réels (évaluation 2 séries interdite ⁄ autorisée, deux
   colonnes, aménagée, corrigé, grille, Word, feuille une et deux colonnes) : 0 débordement ni formule coupée à 680 ⁄ 820 ⁄
-  1 280 px, 0 `.katex-error`.
+  1 280 px, 0 `.katex-error`. Mesuré (14/12/2026) : collecteur 300 tirages par variante — 14 700 tirages, 127 164 écrans
+  jugés, 450 816 formules KaTeX, ≈ 19 700 égalités du corrigé, 0 anomalie ; Playwright 148 parcours, 370 écrans validés
+  justes, 74 passes fausses (écran clos, réponse révélée), 58 illisibles (message au gabarit, aucune tentative), 0 erreur
+  console, 0 défaut ; quiz : chaque thème ouvert, trois affirmations répondues.
 - **Générateurs 4e** : aucun repris par B (matrices, déterminants et systèmes 3 × 3 sont nouveaux en 5e) ; les générateurs 4e
   de géométrie analytique (droites, plans) relèvent du chantier A.
