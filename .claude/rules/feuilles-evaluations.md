@@ -6740,5 +6740,19 @@ l'alignement du papier à sa relation (`.katex-error`), et « ∃ c ∈ ]a ; b[ 
   definition, colinearite, coplanarite, norme, decompositionGeometrique, comparaison, applications — à ajuster à la fusion). Pas de
   `REGROUPEMENTS`. Profils sans cas particulier (aucun cas « bidon » tiré : vecteurs jamais nuls, au plus une composante nulle) ;
   verdicts hors de la `forme` et des critères.
-- **Vérifié** (outils `scripts/verif-vectorielle/generateursA-*` : solveurs indépendants, collecteur, Playwright) : voir le rapport
-  du chantier (collecteur 300 tirages par variante et libres, Playwright iPhone 13 ⁄ 1 280 px, documents réels).
+- **Vérifié** (outils `scripts/verif-vectorielle/generateursA-*` ; les `.ts` se lancent après `esbuild --bundle --platform=node
+  --alias:@src=src`) : collecteur 300 tirages par variante + 300 libres (13 800 tirages, 30 009 écrans) — réponses RECALCULÉES par
+  des solveurs indépendants (`generateursA-solveurs.ts` : Cramer pour r et s, rapports pour k, classement des triangles et des
+  parallélogrammes, chemins dans le solide) et écrites de plusieurs façons (fractions, virgule, « − », √ ⁄ sqrt, « km »), chaque champ
+  modifié refusé, « abc » illisible, exemple du placeholder lisible et jamais juste, aucun message ciblé ni « approchée » sur une
+  réponse juste, ?code= rejoué identique, 599 841 formules KaTeX strictes, 46 857 égalités numériques du corrigé vérifiées, aucune
+  majuscule d'insistance : 0 anomalie. Verdicts (2 000 tirages) : 134 égaux ⁄ opposés ⁄ aucun 35 ⁄ 31 ⁄ 34 % ; 136 colinéaires 51 %,
+  non colinéaires par la cote 54 % ; 137 coplanaires 52 % ; 138 natures 19–21 % chacune, solutions 2 ⁄ 1 ⁄ 0 70 ⁄ 16 ⁄ 14 % ; 141
+  oui ⁄ ABDC ⁄ décalé 50 ⁄ 24 ⁄ 26 %, natures 25 % chacune. Playwright (build de test, iPhone 13 clair au toucher et 1 280 px sombre,
+  deux `?code=` par variante) : 124 parcours, 221 écrans justes validés (désignation touchée, existence, liste, choix), 62 passes
+  fausses (écran clos, réponse révélée), 54 passes illisibles (message au gabarit, aucune tentative), aides à deux niveaux ouvertes,
+  cibles des points 54–57 px : 0 défaut (0 erreur console, scrollWidth = largeur, 0 `.katex-error`, 0 « $ », figures et champs jamais
+  rognés). « Je bloque » : n'apparaît qu'avec la carte du générateur dans le chapitre (chantier COURS, non fusionné ici).
+  Documents réels (serveur Vite de contrôle, `construirePlan` → `genererDocumentsDepuisPlan`, toutes les variantes : évaluation
+  2 séries calculatrice interdite ⁄ autorisée + aménagée + corrigé + grille + Word copie ⁄ corrigé ⁄ grille ; feuille une et deux
+  colonnes) : 20 HTML, 0 débordement ni formule coupée à 680 ⁄ 820 ⁄ 1 280 px, 0 `.katex-error`. Build complet : vert.
