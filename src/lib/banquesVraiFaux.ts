@@ -48,6 +48,8 @@ const CHARGEURS: Record<string, () => Promise<BanqueBrute>> = {
   'limites-et-asymptotes': () => import('../entrainement/5e-6h/generateurs56/quizLimitesAsymptotes/banque').then((m) => m.BANQUE_QUIZ_LIMITES_ET_ASYMPTOTES),
   continuite: () => import('../entrainement/5e-6h/generateurs56/quizContinuite/banque').then((m) => m.BANQUE_QUIZ_CONTINUITE),
   'orthogonalite-espace': () => import('../entrainement/5e-6h/generateurs56/quizOrthogonalite/banque').then((m) => m.BANQUE_QUIZ_ORTHOGONALITE),
+  // 56gen152 (chantier GÉNÉRATEURS B, 13/12/2026)
+  'geometrie-vectorielle': () => import('../entrainement/5e-6h/generateurs56/quizProduitScalaire/banque').then((m) => m.BANQUE_QUIZ_PRODUIT_SCALAIRE),
   'derivees-et-applications': () => import('../entrainement/5e-6h/generateurs56/quizDeriveesApplications/banque').then((m) => m.BANQUE_QUIZ_DERIVEES_ET_APPLICATIONS),
   'statistique-a-deux-variables': () => import('../entrainement/5e-6h/generateurs56/quizStatDeuxVariables/banque').then((m) => m.BANQUE_QUIZ_STATISTIQUE_A_DEUX_VARIABLES),
   // 6e (6h)

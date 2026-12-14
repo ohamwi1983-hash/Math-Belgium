@@ -6,7 +6,7 @@ import { figure3D, aretesPave, pave, sommetsPave, add, mul, type V3 } from './fi
  * Manuel : exploration 10 p. 337, synthèse 9 p. 346, exercices 13, 25, 26 b, 27, 32 a, 33 et 34 a p. 350–358
  * (reformulés). Les exercices 34 b–d et 35 (Atomium) sont traités sans vecteurs dans « Orthogonalité dans l'espace » :
  * renvoi par lien nommé. Base : 4e « Calcul vectoriel », points « orthogonalité » (Pythagore généralisé) et
- * « applications » (résultante, équilibre de trois forces), ici en trois dimensions. Cartes (provisoires) : 56gen148,
+ * « applications » (résultante, équilibre de trois forces), ici en trois dimensions. Cartes : 56gen149,
  * 56gen151 (point 16).
  */
 
@@ -237,19 +237,19 @@ export const sectionsApplications: ChapterSection[] = [
       },
       {
         kind: 'entrainement',
-        title: 'Al Kashi par le produit scalaire',
-        generatorId: '56gen148',
-        description: ['Calcule les côtés et les angles d\'un triangle donné par ses sommets, dans le plan ou dans l\'espace. Utilise le produit scalaire et le théorème d\'Al Kashi.'],
+        title: "Théorème d'Al Kashi",
+        generatorId: '56gen149',
+        description: ["Calcule un côté ou un angle d'un triangle avec le théorème d'Al Kashi, ou l'intensité de la force totale de deux forces."],
         chantier: '5e-6h',
-        whereLabel: '5e (6h) → « 148. Al Kashi par le produit scalaire »',
+        whereLabel: "5e (6h) → « 149. Théorème d'Al Kashi »",
       },
       {
         kind: 'entrainement',
-        title: 'Forces : somme et équilibre',
+        title: "Équilibre de forces dans l'espace",
         generatorId: '56gen151',
-        description: ['Calcule la force totale de deux forces, puis la force qui équilibre les deux autres, en composantes et en intensité.'],
+        description: ["Trouve la force qui équilibre deux autres forces dans l'espace (lustre, anneau) : ses composantes, puis son intensité."],
         chantier: '5e-6h',
-        whereLabel: '5e (6h) → « 151. Forces : somme et équilibre »',
+        whereLabel: "5e (6h) → « 151. Équilibre de forces dans l'espace »",
       },
     ],
   },

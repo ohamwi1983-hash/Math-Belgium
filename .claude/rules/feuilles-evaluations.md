@@ -6670,3 +6670,62 @@ l'alignement du papier à sa relation (`.katex-error`), et « ∃ c ∈ ]a ; b[ 
 - **56gen130 « Vrai ou faux : orthogonalité dans l'espace »** — mécanique de 56gen81, banque propre de 95 affirmations (sept thèmes :
   droites orthogonales, droite ⊥ plan, plans ⊥, perpendiculaire commune, distances, plan médiateur, pièges ; 12 à 16 par
   thème), propriétés de l'exercice 2 (a–k) et leurs fausses variantes, vérification rapide seulement.
+
+## 5e (6h), « Géométrie vectorielle du plan et de l'espace » — 56gen143–56gen152 (chantier GÉNÉRATEURS B, 13/12/2026)
+
+- **Convention** : celle de 56gen126–130 (`5e-6h/App56genN.tsx` sur le socle `AppEcransTrigo`, code dans
+  `5e-6h/generateurs56/<nom>/` : `index.ts` + DÉCOMPOSITION en tête, `format.ts`, `definition.ts`, `corrigeDetaille.ts`,
+  `profil.ts` (module LÉGER, lu par l'appli et l'adaptateur), `exportEvaluation.ts` sur `commun56/adaptateurEcrans56.ts`).
+  En-tête « 5e (6h) — Entraînement » ⁄ « Géométrie vectorielle du plan et de l'espace » ; chapitre `geometrie-vectorielle`
+  (`CH_56_VECTORIELLE`, même constante que le chantier A — à dédoublonner). Registres : `registry.ts`,
+  `EVALUATION_ADAPTER_REGISTRY_56` (56gen143–151, `versionPapier`), union `IdGenerateurPilote`, `generateursPilote.ts`,
+  `QUIZ_THEMES_EVALUATION_PILOTE` (56gen152), `banquesVraiFaux.ts`, `chapitresFonctionnels.ts`. **Ids de section
+  PROVISOIRES** (plan du COURS inconnu au moment du chantier) : `produit-scalaire`, `projection-orthogonale`,
+  `produit-scalaire-composantes`, `angle-deux-vecteurs`, `orthogonalite`, `al-kashi`, `travail-force`,
+  `proprietes-produit-scalaire` — à ajuster à la fusion. Pas de `REGROUPEMENTS` (énoncés à figure ou à données propres).
+- **Module commun** `generateurs56/communProduitScalaire/` : `index.ts` (vecteurs du plan ⁄ de l'espace, valeurs exactes
+  (p ⁄ q)·√m `Rad` — cosinus des angles remarquables, normes —, lecture `lireNombreV` : unités « ° », « J », « N »
+  retirées, milliers espacés ; `statutExact` (10⁻⁹), `statutArrondi` (écart ≤ une demi-unité du rang demandé : l'arrondi
+  et toute valeur plus précise sont justes), `estApprochee` (décimal proche d'une valeur exacte → message SANS tentative),
+  `lireExpression` (expression en k ou m comparée en trois valeurs ; sans `nettoyer56`, qui retirait un « m » final pris
+  pour une unité), `champsComposantes` (un champ par composante « x_{\overrightarrow{AB}} = », comme la 4e)) et
+  `figures.ts` (deux vecteurs de même origine et leur angle ; quadrillage ; triangle équilatéral, cube et tétraèdre
+  régulier en perspective cavalière à 30° avec figure touchable `FigureSommets` ; plan incliné ; pointes de flèche en
+  polygones, jamais de `<marker>` à identifiant ; fond blanc ; deux vecteurs portés par la même droite décalés de 6 px).
+- **Notation** : produit scalaire u⃗ • v⃗ (`\bullet`, comme le manuel), g = 9,81 N/kg écrit dans chaque énoncé qui
+  utilise le poids.
+- **56gen143 « Produit scalaire : la définition »** (expl. 6–7, synth. 4, ex. 16 a–b) : `remarquable` (signe puis valeur
+  exacte ; 90° = cas particulier facultatif `angle-droit`), `quelconque` (signe puis centième), `angle` (cos θ fraction
+  puis θ au dixième, « L'angle existe ⁄ n'existe pas » comme 5gen4), `cauchySchwarz` (même écran, impossible une fois sur
+  deux). Profil `exacte` ⁄ `calculatrice` ; `calculatriceIndispensable` : quelconque, angle.
+- **56gen144 « Produit scalaire par projection »** (synth. 5, ex. 16 c) : quadrillage, un vecteur horizontal (ou vertical)
+  et un oblique ; longueur de la projection, sens (choix), produit. Corrigé avec la figure annotée (projetés en
+  pointillé). Jamais de vecteurs perpendiculaires.
+- **56gen145 « Produit scalaire dans une figure »** (ex. 12, 14, 15) : triangle équilatéral (13 gabarits), cube (15),
+  tétraèdre régulier (13), côté 2 à 6 ; méthode de l'ANGLE (angle en degrés puis valeur exacte k·a²) ou du PROJETÉ (désigné
+  en touchant la figure, mode `sommets`, puis valeur). Chaque gabarit recalculé en coordonnées par le collecteur (angle
+  remarquable, pied nommé, égalités de vecteurs des aides). `forme` = méthode.
+- **56gen146 « Produit scalaire par les composantes »** (synth. 6, ex. 16 d, 17) : `plan`, `espace` (produit puis
+  normes exactes), `points` (composantes de AB⃗, de CD⃗, puis le produit), `pointDroite` (AB⃗ • AB⃗, t, coordonnées de
+  E ; ex. 17 b 2).
+- **56gen147 « Angle entre deux vecteurs »** (synth. 7, ex. 18 a) : `plan`, `espace`, `triangle` (angle en un sommet d'un
+  triangle de l'espace) ; produit, normes, angle au dixième ; aigu ⁄ obtus tirés à parts égales ; `calcul: calculatrice`.
+- **56gen148 « Vecteurs orthogonaux et paramètres »** (RECOPIE 3D de gen25 ; synth. 8, ex. 8, 19, 20 b) : `test` (produit
+  puis verdict), `parametre1` (expression en k ou m avec aperçu, puis la valeur ; paramètre dans un point une fois sur
+  trois), `parametre2` (expression, puis « Aucune valeur ⁄ Au moins une valeur » + un champ par valeur ; deux solutions
+  55 %, double 15 %, aucune 30 %), `triangle` (trois produits, puis rectangle en A, B, C ou pas). Verdicts jamais cas
+  particulier.
+- **56gen149 « Théorème d'Al Kashi »** (synth. 9, ex. 18 b) : `cote` (a² puis a ; exacts si l'angle vaut 60° ou 120°),
+  `angle` (cos fraction puis angle), `coordonnees` (trois longueurs exactes puis angle), `resultante` (RECOPIE de gen29
+  écrite avec le produit scalaire : F⃗₁ • F⃗₂ puis ‖F⃗₁ + F⃗₂‖, signe « + »).
+- **56gen150 « Travail d'une force »** (expl. 5, ex. 6, 29 c, 30) : `angle` (nature puis W ; tracteur, cheval, chariot
+  retenu, freins, plateau porté : 90° une fois sur dix), `poids` (P puis W, monte-charge ⁄ funiculaire), `pente` (angle
+  90° ± α puis W ; train, luge, funiculaire), `composantes` (W = F⃗ • d⃗ puis nature).
+- **56gen151 « Équilibre de forces dans l'espace »** (RECOPIE 3D de gen90 ; ex. 29 a–b) : lustre à trois câbles ou anneau
+  tenu par trois cordes ; composantes de F⃗₃ = −(F⃗₁ + F⃗₂), puis intensité au dixième.
+- **56gen152 « Vrai ou faux : produit scalaire »** — mécanique de 56gen130, banque propre de 102 affirmations (neuf thèmes :
+  nombre ou vecteur (ex. 5), définition et signe, projection, propriétés 10.13, repère orthonormé, orthogonalité,
+  Al Kashi, travail, pièges ; 11 ou 12 par thème), vérification rapide seulement.
+- **Générateurs 4e de « Calcul vectoriel » repris par B** : gen25 (→ 56gen148), gen29 (→ famille `resultante` de 56gen149),
+  gen90 (→ 56gen151), gen64 (le quiz 4e : remplacé par 56gen152, centré sur le produit scalaire ; le calcul vectoriel de
+  base est au chantier A). Les autres 4e sont au chantier A.

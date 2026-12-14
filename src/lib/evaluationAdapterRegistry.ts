@@ -1048,6 +1048,26 @@ EVALUATION_ADAPTER_REGISTRY_56['56gen126'] = versionPapier(adaptateur56gen126) a
 EVALUATION_ADAPTER_REGISTRY_56['56gen127'] = versionPapier(adaptateur56gen127) as unknown as AdaptateurFeuilleExercices<never>
 EVALUATION_ADAPTER_REGISTRY_56['56gen128'] = versionPapier(adaptateur56gen128) as unknown as AdaptateurFeuilleExercices<never>
 EVALUATION_ADAPTER_REGISTRY_56['56gen129'] = versionPapier(adaptateur56gen129) as unknown as AdaptateurFeuilleExercices<never>
+// 5e (6h) — « Géométrie vectorielle du plan et de l'espace » (13/12/2026) : 56gen143–56gen151 (chantier GÉNÉRATEURS B, socle
+// d'écrans, `commun56/adaptateurEcrans56.ts`) ; le quiz 56gen152 passe par `QUIZ_THEMES_EVALUATION_PILOTE` (evaluationPayload.ts).
+import { adaptateurEvaluationPsDefinition as adaptateur56gen143 } from '../entrainement/5e-6h/generateurs56/psDefinition/exportEvaluation'
+import { adaptateurEvaluationPsProjection as adaptateur56gen144 } from '../entrainement/5e-6h/generateurs56/psProjection/exportEvaluation'
+import { adaptateurEvaluationPsFigures as adaptateur56gen145 } from '../entrainement/5e-6h/generateurs56/psFigures/exportEvaluation'
+import { adaptateurEvaluationPsComposantes as adaptateur56gen146 } from '../entrainement/5e-6h/generateurs56/psComposantes/exportEvaluation'
+import { adaptateurEvaluationAngleVecteurs as adaptateur56gen147 } from '../entrainement/5e-6h/generateurs56/angleVecteurs/exportEvaluation'
+import { adaptateurEvaluationOrthogonaliteParametres as adaptateur56gen148 } from '../entrainement/5e-6h/generateurs56/orthogonaliteParametres/exportEvaluation'
+import { adaptateurEvaluationAlKashi as adaptateur56gen149 } from '../entrainement/5e-6h/generateurs56/alKashi/exportEvaluation'
+import { adaptateurEvaluationTravailForce as adaptateur56gen150 } from '../entrainement/5e-6h/generateurs56/travailForce/exportEvaluation'
+import { adaptateurEvaluationEquilibreEspace as adaptateur56gen151 } from '../entrainement/5e-6h/generateurs56/equilibreForcesEspace/exportEvaluation'
+EVALUATION_ADAPTER_REGISTRY_56['56gen143'] = versionPapier(adaptateur56gen143) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen144'] = versionPapier(adaptateur56gen144) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen145'] = versionPapier(adaptateur56gen145) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen146'] = versionPapier(adaptateur56gen146) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen147'] = versionPapier(adaptateur56gen147) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen148'] = versionPapier(adaptateur56gen148) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen149'] = versionPapier(adaptateur56gen149) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen150'] = versionPapier(adaptateur56gen150) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen151'] = versionPapier(adaptateur56gen151) as unknown as AdaptateurFeuilleExercices<never>
 
 /** Lookup unique par `generatorId`, tous chantiers portés confondus — `evaluationLocal.ts` n'a pas
  * à savoir quel chantier a produit quel générateur. Chaque adaptateur reçoit ici son

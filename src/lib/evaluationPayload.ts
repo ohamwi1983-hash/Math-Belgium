@@ -167,6 +167,8 @@ export type IdGenerateurPilote =
   | '56gen109' | '56gen110' | '56gen111' | '56gen112' | '56gen113' | '56gen114' | '56gen115' | '56gen116' | '56gen117'
   | '56gen119' | '56gen120' | '56gen121' | '56gen122' | '56gen123' | '56gen124' | '56gen125'
   | '56gen126' | '56gen127' | '56gen128' | '56gen129'
+  // 56gen143–151 (chantier GÉNÉRATEURS B, « Géométrie vectorielle du plan et de l'espace », 13/12/2026)
+  | '56gen143' | '56gen144' | '56gen145' | '56gen146' | '56gen147' | '56gen148' | '56gen149' | '56gen150' | '56gen151'
 
 export type { GeneratorConfig }
 
@@ -314,7 +316,7 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'calcul-vectoriel', sectionId: 'multiplicationReperes', quizTheme: 'combinaisonLineaire', label: '', quizChapitre: 6 },
   { chapitreSlug: 'calcul-vectoriel', sectionId: 'multiplicationGeometrique', quizTheme: 'constructionGraphique', label: '', quizChapitre: 6 },
   { chapitreSlug: 'calcul-vectoriel', sectionId: 'colinearite', quizTheme: 'colinearite', label: '', quizChapitre: 6 },
-  { chapitreSlug: 'calcul-vectoriel', sectionId: 'orthogonalite', quizTheme: 'orthogonalite', label: 'Orthogonalité et Pythagore généralisé', quizChapitre: 6 },
+  { chapitreSlug: 'calcul-vectoriel', sectionId: 'vecteurs-orthogonaux', quizTheme: 'orthogonalite', label: 'Orthogonalité et Pythagore généralisé', quizChapitre: 6 },
   { chapitreSlug: 'calcul-vectoriel', sectionId: 'orthogonalite', quizTheme: 'quadrilateresConstructions', label: 'Quadrilatères et constructions', quizChapitre: 6 },
   { chapitreSlug: 'calcul-vectoriel', sectionId: 'norme', quizTheme: 'normeDistance', label: '', quizChapitre: 6 },
   { chapitreSlug: 'calcul-vectoriel', sectionId: 'chasles', quizTheme: 'chasles', label: '', quizChapitre: 6 },
@@ -464,6 +466,17 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'orthogonalite-espace', sectionId: 'perpendiculaire-commune', quizTheme: 'perpendiculaireCommune', label: '' },
   { chapitreSlug: 'orthogonalite-espace', sectionId: 'distances', quizTheme: 'distances', label: '' },
   { chapitreSlug: 'orthogonalite-espace', sectionId: 'plan-mediateur', quizTheme: 'planMediateur', label: '' },
+  // 5e (6h), « Géométrie vectorielle du plan et de l'espace » : quiz 56gen152 (chantier GÉNÉRATEURS B, 13/12/2026), thèmes de
+  // la partie « produit scalaire ». Ids de section du plan du cours (ajustés à la fusion).
+  { chapitreSlug: 'geometrie-vectorielle', sectionId: 'produit-scalaire', quizTheme: 'nombreOuVecteur', label: '' },
+  { chapitreSlug: 'geometrie-vectorielle', sectionId: 'produit-scalaire', quizTheme: 'definition', label: '' },
+  { chapitreSlug: 'geometrie-vectorielle', sectionId: 'projection-orthogonale', quizTheme: 'projection', label: '' },
+  { chapitreSlug: 'geometrie-vectorielle', sectionId: 'proprietes-produit-scalaire', quizTheme: 'proprietes', label: '' },
+  { chapitreSlug: 'geometrie-vectorielle', sectionId: 'produit-scalaire-composantes', quizTheme: 'composantes', label: '' },
+  { chapitreSlug: 'geometrie-vectorielle', sectionId: 'vecteurs-orthogonaux', quizTheme: 'orthogonalite', label: '' },
+  { chapitreSlug: 'geometrie-vectorielle', sectionId: 'vecteurs-orthogonaux', quizTheme: 'piegesClassiques', label: '' },
+  { chapitreSlug: 'geometrie-vectorielle', sectionId: 'al-kashi', quizTheme: 'alKashi', label: '' },
+  { chapitreSlug: 'geometrie-vectorielle', sectionId: 'travail-force', quizTheme: 'travail', label: '' },
   // 5e (6h), « Dérivées et applications » : quiz 56gen101 (chantier D2, 07/12/2026), thèmes reliés aux points du chapitre
   // (dix thèmes de la 4h, dix nouveaux).
   { chapitreSlug: 'derivees-et-applications', sectionId: 'nombre-derive', quizTheme: 'calculParDefinition', label: '' },

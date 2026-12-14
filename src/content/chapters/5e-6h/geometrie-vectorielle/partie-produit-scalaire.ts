@@ -7,8 +7,8 @@ import { figure3D, aretesPave, aretesPolyedre, pave, sommetsPave, milieu, add, m
  * p. 348–358 (reformulés ; erreurs du manuel corrigées : 10.11 « u·v = 0⃗ » → le nombre 0 ; Cauchy-Schwarz avec la valeur
  * absolue ; ex. 8 d « ‖u‖²·‖v‖² » → « ‖u‖² + ‖v‖² » ; ex. 16 a « AB et CD » → « AB et AC » ; ex. 17 c, données
  * incohérentes → normes 3, 4, 5). Base : 4e « Calcul vectoriel », point « orthogonalité » (produit scalaire nul), ici
- * fusionné avec 10.18–10.19. Cartes (provisoires, ajustées à la fusion avec GÉNÉRATEURS B) : 56gen149 (point 9), 56gen143
- * (10), 56gen144 (11), 56gen145 (13), 56gen146 (14), 56gen147 (15).
+ * fusionné avec 10.18–10.19. Cartes : 56gen150 (point 9), 56gen143
+ * (10), 56gen144 et 56gen145 (11), 56gen146 (13), 56gen147 (14), 56gen148 (15).
  */
 
 const R = String.raw
@@ -348,11 +348,11 @@ export const sectionsProduitScalaire: ChapterSection[] = [
       },
       {
         kind: 'entrainement',
-        title: 'Travail d\'une force',
-        generatorId: '56gen149',
-        description: ['Calcule le travail d\'une force (moteur, résistant ou nul), la composante efficace, ou le travail du poids sur une pente.'],
+        title: "Travail d'une force",
+        generatorId: '56gen150',
+        description: ["Calcule le travail d'une force (moteur, résistant ou nul), le travail du poids, ou le travail sur une pente."],
         chantier: '5e-6h',
-        whereLabel: '5e (6h) → « 149. Travail d\'une force »',
+        whereLabel: "5e (6h) → « 150. Travail d'une force »",
       },
     ],
   },
@@ -441,11 +441,11 @@ export const sectionsProduitScalaire: ChapterSection[] = [
       },
       {
         kind: 'entrainement',
-        title: 'Produit scalaire : définition',
+        title: 'Produit scalaire : la définition',
         generatorId: '56gen143',
-        description: ['Calcule un produit scalaire à partir des normes et de l\'angle, retrouve un angle, ou dis si le résultat est un nombre ou un vecteur.'],
+        description: ["Calcule un produit scalaire à partir des normes et de l'angle, retrouve un angle, ou dis si les données sont possibles."],
         chantier: '5e-6h',
-        whereLabel: '5e (6h) → « 143. Produit scalaire : définition »',
+        whereLabel: '5e (6h) → « 143. Produit scalaire : la définition »',
       },
     ],
   },
@@ -572,9 +572,17 @@ export const sectionsProduitScalaire: ChapterSection[] = [
         kind: 'entrainement',
         title: 'Produit scalaire par projection',
         generatorId: '56gen144',
-        description: ['Calcule un produit scalaire par projection orthogonale, sur un quadrillage ou sur une figure : triangle équilatéral, cube, tétraèdre régulier.'],
+        description: ['Calcule un produit scalaire par projection orthogonale sur un quadrillage : longueur de la projection, sens, puis produit.'],
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 144. Produit scalaire par projection »',
+      },
+      {
+        kind: 'entrainement',
+        title: 'Produit scalaire dans une figure',
+        generatorId: '56gen145',
+        description: ["Calcule un produit scalaire dans un triangle équilatéral, un cube ou un tétraèdre régulier : par l'angle ou en touchant le projeté sur la figure."],
+        chantier: '5e-6h',
+        whereLabel: '5e (6h) → « 145. Produit scalaire dans une figure »',
       },
     ],
   },
@@ -805,11 +813,11 @@ export const sectionsProduitScalaire: ChapterSection[] = [
       },
       {
         kind: 'entrainement',
-        title: 'Produit scalaire avec les composantes',
-        generatorId: '56gen145',
-        description: ['Calcule un produit scalaire dans un repère orthonormé du plan ou de l\'espace, à partir de composantes ou de points.'],
+        title: 'Produit scalaire par les composantes',
+        generatorId: '56gen146',
+        description: ["Calcule un produit scalaire dans un repère orthonormé du plan ou de l'espace, à partir de composantes ou de points."],
         chantier: '5e-6h',
-        whereLabel: '5e (6h) → « 145. Produit scalaire avec les composantes »',
+        whereLabel: '5e (6h) → « 146. Produit scalaire par les composantes »',
       },
     ],
   },
@@ -907,10 +915,10 @@ export const sectionsProduitScalaire: ChapterSection[] = [
       {
         kind: 'entrainement',
         title: 'Angle entre deux vecteurs',
-        generatorId: '56gen146',
-        description: ['Calcule l\'angle entre deux vecteurs du plan ou de l\'espace, ou les angles d\'un triangle donné par ses sommets.'],
+        generatorId: '56gen147',
+        description: ["Calcule l'angle entre deux vecteurs du plan ou de l'espace, ou un angle d'un triangle donné par ses sommets."],
         chantier: '5e-6h',
-        whereLabel: '5e (6h) → « 146. Angle entre deux vecteurs »',
+        whereLabel: '5e (6h) → « 147. Angle entre deux vecteurs »',
       },
     ],
   },
@@ -1051,10 +1059,10 @@ export const sectionsProduitScalaire: ChapterSection[] = [
       {
         kind: 'entrainement',
         title: 'Vecteurs orthogonaux et paramètres',
-        generatorId: '56gen147',
-        description: ['Teste l\'orthogonalité de deux vecteurs du plan ou de l\'espace. Ou trouve la valeur d\'un paramètre pour qu\'ils soient orthogonaux (équation du premier ou du second degré).'],
+        generatorId: '56gen148',
+        description: ["Teste l'orthogonalité de deux vecteurs du plan ou de l'espace. Ou trouve la valeur d'un paramètre pour qu'ils soient orthogonaux (équation du premier ou du second degré)."],
         chantier: '5e-6h',
-        whereLabel: '5e (6h) → « 147. Vecteurs orthogonaux et paramètres »',
+        whereLabel: '5e (6h) → « 148. Vecteurs orthogonaux et paramètres »',
       },
     ],
   },

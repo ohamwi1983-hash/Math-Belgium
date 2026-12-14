@@ -527,4 +527,15 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'orthogonalite-espace', sectionId: 'droite-perpendiculaire-plan', generatorId: '56gen127', label: 'Droite perpendiculaire à un plan ? (56gen127)', processus: 2 },
   { chapitreSlug: 'orthogonalite-espace', sectionId: 'plans-perpendiculaires', generatorId: '56gen128', label: 'Plans perpendiculaires (56gen128)', processus: 2 },
   { chapitreSlug: 'orthogonalite-espace', sectionId: 'distances', generatorId: '56gen129', label: 'Distances dans un cube (56gen129)', processus: 3 },
+  // 5e (6h), « Géométrie vectorielle du plan et de l'espace » (13/12/2026) : 56gen143–151 (chantier GÉNÉRATEURS B ; quiz 56gen152 :
+  // QUIZ_THEMES_EVALUATION_PILOTE). Ids de section du plan du cours (ajustés à la fusion).
+  { chapitreSlug: 'geometrie-vectorielle', sectionId: 'produit-scalaire', generatorId: '56gen143', label: 'Produit scalaire : la définition (56gen143)', processus: 2 },
+  { chapitreSlug: 'geometrie-vectorielle', sectionId: 'projection-orthogonale', generatorId: '56gen144', label: 'Produit scalaire par projection (56gen144)', processus: 2 },
+  { chapitreSlug: 'geometrie-vectorielle', sectionId: 'projection-orthogonale', generatorId: '56gen145', label: 'Produit scalaire dans une figure (56gen145)', processus: 3 },
+  { chapitreSlug: 'geometrie-vectorielle', sectionId: 'produit-scalaire-composantes', generatorId: '56gen146', label: 'Produit scalaire par les composantes (56gen146)', processus: 2 },
+  { chapitreSlug: 'geometrie-vectorielle', sectionId: 'angle-vecteurs', generatorId: '56gen147', label: 'Angle entre deux vecteurs (56gen147)', processus: 2 },
+  { chapitreSlug: 'geometrie-vectorielle', sectionId: 'vecteurs-orthogonaux', generatorId: '56gen148', label: 'Vecteurs orthogonaux et paramètres (56gen148)', processus: 2 },
+  { chapitreSlug: 'geometrie-vectorielle', sectionId: 'al-kashi', generatorId: '56gen149', label: "Théorème d'Al Kashi (56gen149)", processus: 2 },
+  { chapitreSlug: 'geometrie-vectorielle', sectionId: 'travail-force', generatorId: '56gen150', label: "Travail d'une force (56gen150)", processus: 3 },
+  { chapitreSlug: 'geometrie-vectorielle', sectionId: 'al-kashi', generatorId: '56gen151', label: "Équilibre de forces dans l'espace (56gen151)", processus: 3 },
 ]
