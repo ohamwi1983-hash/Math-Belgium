@@ -1675,3 +1675,8 @@ REGROUPEMENTS["64gen6"] = {
 REGROUPEMENTS["64gen7"] = REGROUPEMENTS["6gen7"];
 REGROUPEMENTS["64gen8"] = REGROUPEMENTS["6gen16"];
 // --- fin 64gen1–8 ---
+// --- 64gen9–16 (chantier GÉNÉRATEURS B, 6e (4h) « Fonctions exponentielles et logarithmes », 14/12/2026) : les copies
+// reprennent le regroupement de leur générateur 6e (6h) (mêmes énoncés papier) ; 64gen10 réunit ceux de 6gen8 et 6gen20. ---
+REGROUPEMENTS["64gen9"] = REGROUPEMENTS["6gen6"]!;
+REGROUPEMENTS["64gen10"] = { ...REGROUPEMENTS["6gen8"]!, formes: [...REGROUPEMENTS["6gen8"]!.formes, ...REGROUPEMENTS["6gen20"]!.formes] };
+// --- fin 64gen9–16 ---

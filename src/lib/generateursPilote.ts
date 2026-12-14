@@ -597,4 +597,13 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'derivees', generatorId: '64gen7', label: 'Domaine et dérivée : exponentielles (64gen7)', processus: 2 },
   { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'derivees', generatorId: '64gen8', label: 'Domaine et dérivée : logarithmes (64gen8)', processus: 2 },
   // --- fin 64gen1–8 ---
+  // --- 64gen9–16 (chantier GÉNÉRATEURS B, 6e (4h) « Fonctions exponentielles et logarithmes », 14/12/2026 ; quiz 64gen15 :
+  // QUIZ_THEMES_EVALUATION_PILOTE). Ids de section PROVISOIRES, pris dans le plan du chantier COURS (le coordinateur les aligne). ---
+  { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'hospital', generatorId: '64gen9', label: "Limites et règle de l'Hospital (64gen9)", processus: 2 },
+  { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'derivees', generatorId: '64gen10', label: 'Graphique de la fonction dérivée (64gen10)', processus: 2 },
+  { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'problemes', generatorId: '64gen11', label: 'Problèmes de croissance exponentielle (64gen11)', processus: 3 },
+  { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'echelles', generatorId: '64gen12', label: 'Échelles logarithmiques (64gen12)', processus: 3 },
+  { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'echelles', generatorId: '64gen13', label: 'Linéariser des données (64gen13)', processus: 3 },
+  { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'equations', generatorId: '64gen14', label: "Détective d'erreurs : exponentielles et logarithmes (64gen14)", processus: 3 },
+  // --- fin 64gen9–16 ---
 ]

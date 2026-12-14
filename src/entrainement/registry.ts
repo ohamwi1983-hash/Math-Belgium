@@ -732,4 +732,13 @@ export const ENTRAINEMENT_REGISTRY: Record<string, EntrainementEntry> = {
   '64gen7': entree(CH_64_EXPO_LOG, () => import('./6e-4h/App64gen7').then((m) => ({ default: m.App64gen7 }))), // ← 6gen7 domaine et dérivée, exponentielles
   '64gen8': entree(CH_64_EXPO_LOG, () => import('./6e-4h/App64gen8').then((m) => ({ default: m.App64gen8 }))), // ← 6gen16 domaine et dérivée, logarithmes
   // --- fin 64gen1–8 ---
+  // --- 64gen9–16 : 6e (4h), « Fonctions exponentielles et logarithmes » (chantier GÉNÉRATEURS B, 14/12/2026) — copies séparées de générateurs 6e (6h) ---
+  '64gen9': entree(CH_64_EXPO_LOG, () => import('./6e-4h/App64gen9').then((m) => ({ default: m.App64gen9 }))), // ← 6gen6 (limites, règle de l'Hospital)
+  '64gen10': entree(CH_64_EXPO_LOG, () => import('./6e-4h/App64gen10').then((m) => ({ default: m.App64gen10 }))), // ← 6gen8 + 6gen20 (graphique de la dérivée)
+  '64gen11': entree(CH_64_EXPO_LOG, () => import('./6e-4h/App64gen11').then((m) => ({ default: m.App64gen11 }))), // ← 6gen12 (problèmes de croissance)
+  '64gen12': entree(CH_64_EXPO_LOG, () => import('./6e-4h/App64gen12').then((m) => ({ default: m.App64gen12 }))), // ← 6gen90 (échelles logarithmiques)
+  '64gen13': entree(CH_64_EXPO_LOG, () => import('./6e-4h/App64gen13').then((m) => ({ default: m.App64gen13 }))), // ← 6gen89 (linéariser des données)
+  '64gen14': entree(CH_64_EXPO_LOG, () => import('./6e-4h/App64gen14').then((m) => ({ default: m.App64gen14 }))), // ← 6gen144 + 6gen88 (détective d'erreurs)
+  '64gen15': entree(CH_64_EXPO_LOG, () => import('./6e-4h/App64gen15').then((m) => ({ default: m.App64gen15 }))), // ← 6gen65 + 6gen66 (quiz vrai/faux)
+  // --- fin 64gen9–16 ---
 }

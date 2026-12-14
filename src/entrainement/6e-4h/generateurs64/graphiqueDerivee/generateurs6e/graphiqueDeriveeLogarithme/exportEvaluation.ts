@@ -1,0 +1,155 @@
+// Copie 6e (4h) de `src/entrainement/6e-6h/generateurs6e/graphiqueDeriveeLogarithme/exportEvaluation.ts` (64gen10, « Fonctions exponentielles et logarithmes »).
+import type { ExerciceGraphiqueDeriveeLogarithme } from "../../core6e/graphiqueDeriveeLogarithme.types";
+import type {
+  AdaptateurFeuilleExercices, EnoncePapier,
+  BaremeExercice,
+  BlocCorrection,
+  FragmentConsigne,
+  SectionExercice,
+} from "../../../../../export/genererFeuilleExercices";
+import type { CriteresDifficulte } from "../../../../../export/genererFeuilleExercices";
+import { etapesDuCorrige } from "../../../../../export/niveauDifficulte";
+import { latex, texte } from "../../../../../export/fragmentsDocx";
+import { construireSvgFonction } from "../../../../../export/svgGraph";
+import {
+  calculerViewBoxFonction,
+  calculerViewBoxGraphique,
+  evaluerCandidat,
+  evaluerFonction,
+  formatDeriveeCorrecteLatex,
+  formatFonctionLatex,
+  type ViewBoxGraphiqueDeriveeLogarithme,
+} from "../../ui6e/formatGraphiqueDeriveeLogarithme";
+import { correctionDetailleeGraphiqueDeriveeLog as correctionDetailleeGraphiqueDeriveeLogarithme } from "./corrigeDetaille";
+import { CATALOGUE_FAMILLES, construireAvecFamilleId, genererExerciceGraphiqueDeriveeLogarithme } from "./index";
+
+const LETTRES = "ABCD";
+
+/**
+ * Adaptateur `AdaptateurFeuilleExercices<ExerciceGraphiqueDeriveeLogarithme>` pour `6gen20`
+ * (Graphique de la dérivée, fonctions logarithmes) — feuille d'évaluation, même patron que
+ * `generateurs6e/graphiquesDeriveeExponentielles/exportEvaluation.ts` (6gen8) : QCM graphique réel
+ * (`export/svgGraph.ts::construireSvgFonction`), grille lettrée A→D construite localement.
+ *
+ * Même ordre que l'appli : a) choisir le graphique de f' à partir du GRAPHIQUE de f (imprimé en
+ * tête, couleur distincte), b) calculer f'(x) pour confirmer.
+ */
+
+const COULEUR_FONCTION = "#c2410c";
+
+function construireSvgFonctionF(exercice: ExerciceGraphiqueDeriveeLogarithme): string {
+  return `<div class="grille-graphes-cyclo">${construireSvgFonction((x) => evaluerFonction(exercice, x), calculerViewBoxFonction(exercice), { lettre: "f", couleurCourbe: COULEUR_FONCTION })}</div>`;
+}
+
+function construireGrilleSvgCandidats(exercice: ExerciceGraphiqueDeriveeLogarithme, viewBox: ViewBoxGraphiqueDeriveeLogarithme, indexCorrectAAfficher?: number): string {
+  const svgs = exercice.candidats
+    .map((_, i) =>
+      construireSvgFonction((x) => evaluerCandidat(exercice, i, x), viewBox, {
+        lettre: LETTRES[i] ?? String(i + 1),
+        estCorrect: indexCorrectAAfficher === i,
+      }),
+    )
+    .join("");
+  return `<div class="grille-graphes-cyclo">${svgs}</div>`;
+}
+
+function construireEnonceGraphiqueDeriveeLogarithme(exercice: ExerciceGraphiqueDeriveeLogarithme): SectionExercice {
+  const viewBox = calculerViewBoxGraphique(exercice);
+  return {
+    enteteFragments: [texte("On considère la fonction "), latex(formatFonctionLatex(exercice)), texte(", dont le graphique est donné (f), et quatre graphiques A à D.")],
+    enteteHtml: construireSvgFonctionF(exercice) + construireGrilleSvgCandidats(exercice, viewBox),
+    questions: [
+      { consigne: [texte("En lisant le graphique de f (variations, extremums, pentes), indique lequel des graphiques A à D représente f'(x). Justifie.")], reponse: { type: "lignes", nombre: 3 } },
+      { consigne: [texte("Calcule f'(x) et vérifie qu'elle confirme ton choix.")], reponse: { type: "lignes", nombre: 3 } },
+    ],
+  };
+}
+
+function construireCorrectionGraphiqueDeriveeLogarithme(exercice: ExerciceGraphiqueDeriveeLogarithme): BlocCorrection[] {
+  const viewBox = calculerViewBoxGraphique(exercice);
+  const lettreCorrecte = LETTRES[exercice.indexCorrect] ?? String(exercice.indexCorrect + 1);
+  return [
+    { type: "paragraphe", fragments: [texte(`a) Réponse : le graphique ${lettreCorrecte}.`)] },
+    { type: "html", html: construireGrilleSvgCandidats(exercice, viewBox, exercice.indexCorrect) },
+    { type: "paragraphe", fragments: [texte("b) "), latex(formatDeriveeCorrecteLatex(exercice))] },
+  ];
+}
+
+// ============================================================================
+// Feuille d'exercices / évaluation enrichies — difficulté, réponse brève, corrigé détaillé, barème,
+// Toutes les valeurs viennent de l'instance (mêmes fonctions que l'appli).
+// ============================================================================
+
+
+
+
+function lettreCorrecte(exercice: ExerciceGraphiqueDeriveeLogarithme): string {
+  return LETTRES[exercice.indexCorrect] ?? String(exercice.indexCorrect + 1);
+}
+
+
+const REGLE_DERIVATION: Record<ExerciceGraphiqueDeriveeLogarithme["famille"], { nom: string; formule: string }> = {
+  A: { nom: "règle du quotient", formule: "\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}" },
+  B: { nom: "règle du produit", formule: "(uv)'=u'v+uv'" },
+  C: { nom: "règle du produit (pour x·ln(x))", formule: "(uv)'=u'v+uv'" },
+};
+
+/** Critères du niveau de difficulté (grille commune, `export/niveauDifficulte.ts`) : méthode et
+ * piège jugés par variante (analyse des cinq chapitres), étapes lues sur le corrigé détaillé. */
+function criteresDifficulte(e: ExerciceGraphiqueDeriveeLogarithme): CriteresDifficulte {
+  return { ...etapesDuCorrige(correctionDetailleeGraphiqueDeriveeLogarithme(e)), methode: 1, piege: 0 };
+}
+
+function reponseBreveGraphiqueDeriveeLogarithme(exercice: ExerciceGraphiqueDeriveeLogarithme): FragmentConsigne[] {
+  return [texte(`a) graphique ${lettreCorrecte(exercice)} ; b) `), latex(formatDeriveeCorrecteLatex(exercice))];
+}
+
+function baremeGraphiqueDeriveeLogarithme(exercice: ExerciceGraphiqueDeriveeLogarithme): BaremeExercice {
+  const erreurs: BaremeExercice["erreursFrequentes"] = [{ description: [texte("Choisir le graphique de signe opposé (confondre croissance de f et signe de f')")], cout: "0 pt sur le choix" }];
+  if (exercice.famille === "A") {
+    erreurs.push({ description: [texte("Règle du quotient mal appliquée (oubli du carré x² au dénominateur)")], cout: "−1" });
+    if (!exercice.baseEstE) erreurs.push({ description: [texte("Oublier le facteur "), latex(`\\dfrac{1}{\\ln(${exercice.base})}`), texte(" de la dérivée de "), latex(`\\log_{${exercice.base}}(x)`)], cout: "−1" });
+  } else if (exercice.famille === "B") {
+    erreurs.push({ description: [texte("Oublier un des deux termes de la règle du produit")], cout: "−1" });
+  } else {
+    erreurs.push({ description: [texte(exercice.p === 0 ? "Écrire (x·ln(x))' = ln(x) en oubliant le terme 1" : "Oublier la dérivée du terme en x")], cout: "−1" });
+  }
+  return {
+    reponseFinale: [texte(`Graphique ${lettreCorrecte(exercice)} ; `), latex(formatDeriveeCorrecteLatex(exercice))],
+    criteres: [
+      { sousQuestion: "a", critere: [texte("Lit les variations (et l'extremum) de f sur son graphique")], points: 1 },
+      { sousQuestion: "a", critere: [texte(`Choisit le graphique ${lettreCorrecte(exercice)} en justifiant par le signe de f'`)], points: 1 },
+      { sousQuestion: "b", critere: [texte(`Applique la ${REGLE_DERIVATION[exercice.famille].nom}`)], points: 1 },
+      { sousQuestion: "b", critere: [texte("Obtient f'(x) simplifiée")], points: 1 },
+    ],
+    erreursFrequentes: erreurs,
+    reponsesAcceptees: [[texte("Toute écriture développée équivalente de f'(x)")]],
+  };
+}
+
+/** Énoncé PAPIER (feuille d'exercices, évaluation) : l'énoncé et la consigne globale seulement.
+ * Les sous-questions de `construireEnonce` sont les étapes d'apprentissage du générateur
+ * interactif : sur papier, elles passent dans le corrigé (voir `EnoncePapier`). */
+function enoncePapierGraphiqueDeriveeLogarithme(exercice: ExerciceGraphiqueDeriveeLogarithme): EnoncePapier {
+  const { enteteFragments, enteteHtml } = construireEnonceGraphiqueDeriveeLogarithme(exercice);
+  return {
+    section: { enteteFragments, enteteHtml, questions: [{ consigne: [texte("Indique lequel des graphiques A à D représente f'(x) et justifie à partir du graphique de f, puis confirme ton choix en calculant f'(x).")] }] },
+    etapesParQuestion: [["a", "b"]],
+    reponseBreve: [texte(`graphique ${lettreCorrecte(exercice)} ; `), latex(formatDeriveeCorrecteLatex(exercice))],
+  };
+}
+
+export const adaptateurEvaluationGraphiqueDeriveeLogarithme: AdaptateurFeuilleExercices<ExerciceGraphiqueDeriveeLogarithme> = {
+  titreDocument: "Graphique de la dérivée (fonctions logarithmes) — Évaluation",
+  nomFichierBase: "graphique-derivee-logarithme",
+  genererInstance: genererExerciceGraphiqueDeriveeLogarithme,
+  catalogueVariantes: CATALOGUE_FAMILLES,
+  genererInstanceAvecVariante: (id) => construireAvecFamilleId(id as Parameters<typeof construireAvecFamilleId>[0]),
+  construireEnonce: construireEnonceGraphiqueDeriveeLogarithme,
+  construireCorrection: construireCorrectionGraphiqueDeriveeLogarithme,
+  criteresDifficulte,
+  reponseBreve: reponseBreveGraphiqueDeriveeLogarithme,
+  correctionDetaillee: correctionDetailleeGraphiqueDeriveeLogarithme,
+  bareme: baremeGraphiqueDeriveeLogarithme,
+  enoncePapier: enoncePapierGraphiqueDeriveeLogarithme,
+};

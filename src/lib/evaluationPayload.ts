@@ -181,6 +181,9 @@ export type IdGenerateurPilote =
   // --- fin 56gen165–176 ---
   // 64gen1–8 : 6e (4h), « Fonctions exponentielles et logarithmes », copies de générateurs de la 6e (6h) (GÉNÉRATEURS A, 14/12/2026)
   | '64gen1' | '64gen2' | '64gen3' | '64gen4' | '64gen5' | '64gen6' | '64gen7' | '64gen8'
+  // --- 64gen9–16 (chantier GÉNÉRATEURS B, 6e (4h) « Fonctions exponentielles et logarithmes », 14/12/2026 ; quiz 64gen15 : thèmes) ---
+  | '64gen9' | '64gen10' | '64gen11' | '64gen12' | '64gen13' | '64gen14'
+  // --- fin 64gen9–16 ---
 
 export type { GeneratorConfig }
 
@@ -535,6 +538,24 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'statistique-a-deux-variables', sectionId: 'droite-moindres-carres', quizTheme: 'moindresCarres', label: '' },
   { chapitreSlug: 'statistique-a-deux-variables', sectionId: 'covariance-et-correlation', quizTheme: 'correlation', label: '' },
   { chapitreSlug: 'statistique-a-deux-variables', sectionId: 'interpreter-la-liaison', quizTheme: 'interpreter', label: '' },
+  // --- 64gen15 (chantier GÉNÉRATEURS B, 14/12/2026) : quiz vrai/faux 6e (4h), banque `6e-4h/generateurs64/quizExpLog/…/banqueChapitre.ts`,
+  // `quizChapitre` omis (génération locale) ; ids de section PROVISOIRES (plan du chantier COURS). ---
+  { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'exponentielle', quizTheme: 'puissancesNombreE', label: '' },
+  { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'croissance-exponentielle', quizTheme: 'modeleExponentiel', label: '' },
+  { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'proprietes', quizTheme: 'proprietesLogarithme', label: '' },
+  { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'equations', quizTheme: 'equationsExponentielles', label: '' },
+  { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'equations', quizTheme: 'equationsExpLog', label: '' },
+  { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'derivees', quizTheme: 'domaineDeriveeExponentielles', label: '' },
+  { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'derivees', quizTheme: 'domaineDeriveeLogarithme', label: '' },
+  { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'derivees', quizTheme: 'graphiquesDeriveeExponentielles', label: '' },
+  { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'derivees', quizTheme: 'graphiqueDeriveeLogarithme', label: '' },
+  { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'graphique-logarithme', quizTheme: 'parametresGraphiques', label: '' },
+  { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'hospital', quizTheme: 'limitesHospital', label: '' },
+  { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'problemes', quizTheme: 'exponentiellesProblemes', label: '' },
+  { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'echelles', quizTheme: 'logarithmesProblemes', label: '' },
+  { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'inequations', quizTheme: 'inequationsExponentielles', label: '' },
+  { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'inequations', quizTheme: 'inequationsLogarithme', label: '' },
+  // --- fin 64gen15 ---
 ]
 
 export function generateursPourSection(chapitreSlug: string, sectionId: string): GeneratorConfig[] {

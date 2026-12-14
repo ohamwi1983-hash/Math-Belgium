@@ -7112,3 +7112,44 @@ générateurs 6e (6h) d'origine ne changent pas.
   actif, 64gen1–8 listés avec leurs variantes (groupe à verdict de 64gen6 compris). Le texte du panneau « Sont fonctionnels… »
   compte désormais cinq niveaux. « Je bloque » n'apparaît qu'avec les exemples du cours : non vérifiable sans le chapitre du
   chantier COURS.
+## 6e (4h), « Fonctions exponentielles et logarithmes » — 64gen9–64gen15 (chantier GÉNÉRATEURS B, 14/12/2026)
+
+COPIES SÉPARÉES de générateurs 6e (6h) (décision du professeur : aucun nouveau générateur, moins de familles, seulement
+ce que le manuel 4h demande ; les 6gen d'origine ne changent pas — `git diff` : 0 fichier de `6e-6h/` modifié).
+
+- **Convention de dossier** : appli `src/entrainement/6e-4h/App64genN.tsx` ; fichiers PROPRES au générateur source (graphe
+  des imports : utilisés par lui seul) copiés sous `6e-4h/generateurs64/<nom>/`, même arborescence relative qu'en 6e-6h
+  (`core6e/`, `moteur6e/`, `ui6e/`, `components6e/`, `generateurs6e/<famille>/`), imports réécrits ; tout ce que plusieurs
+  générateurs 6h partagent (types, moteurs, composants, `RecapitulatifPanel`, `Katex`…) reste IMPORTÉ de `6e-6h/`. Chaque
+  fichier copié porte en tête « Copie 6e (4h) de `…` » ; l'`index.ts` copié porte la décomposition (familles gardées et
+  retirées, exercices du manuel). En-tête « 6e (4h) — Entraînement », sous-titre « Fonctions exponentielles et
+  logarithmes » (jamais « Chapitre n »), « l'Hospital » (orthographe du manuel). Renvois au cours des corrigés : par NOTION
+  (`commun64/coursPoints64.ts` : « (cours : limites et règle de l'Hospital) »…), jamais « (cours, point n) » du chapitre 6h.
+- **Deux générateurs réunis** (64gen10, 64gen14) : appli mixte (`commun64/AppMixte64.tsx` pour deux applis faites sur
+  mesure ; `5e-6h/commun56/AppMixte56.tsx` IMPORTÉE pour appli + socle d'écrans) ; les applis copiées reçoivent `premier` et
+  `controle` (props facultatives) ; instances du second côté marquées `cote64: "B"` (`commun64/cote.ts`) ; papier :
+  `commun64/adaptateurMixte64.ts` (aiguillage d'`adaptateurMixte` de la 5e (6h) + tirage libre des DEUX côtés, le même que
+  l'appli : un `?code=` libre rouvre le même exercice). Identifiants du catalogue uniques (64gen10 : « exp-A », « log-C »…).
+- **64gen9** ← 6gen6 « Limites et règle de l'Hospital » : A (limite directe : k^{g(x)} en ±∞, e^{N(x)/x^s} en 0±), C
+  (xʳ et e^{±xˢ}, produit ⁄ quotient), H (Hospital 0/0) — ex. 12, 27. Retirées B, I, J, K, L, N. Ajustement : aide et
+  corrigé de C par la règle de l'Hospital (une application puis simplification) au lieu des « croissances comparées ».
+- **64gen10** ← 6gen8 (A a·x·eˣ, C (e^{kx}+e^{−kx})/2) + 6gen20 (A k·log_a(x)/x, C k·x·ln x) — ex. 28 (exactement ses quatre
+  fonctions). Retirées 6gen8 B, D et 6gen20 B.
+- **64gen11** ← 6gen12 : A, B, C, E, F, G (ex. 3, 4 c, 30, 31, 33–36, 38–41, 43) ; retirée D (asymptote non nulle).
+- **64gen12** ← 6gen90 : db-sources, db-reduire, db-combien, db-comparer, seisme-energie, seisme-magnitude, ph-comparer
+  (ex. 14, 19, 44, 46 ; log E = 4,8 + 1,5 M) ; retirées seisme-amplitude, ph-diluer, etoiles-eclat, etoiles-magnitude.
+- **64gen13** ← 6gen89 : les trois variantes (semilog, loglog, choisir — ex. 45, 47, 48).
+- **64gen14** ← 6gen88 (huit erreurs sur les logarithmes) + 6gen144 (sept sur huit : `dominance` retirée, règle 6h).
+- **64gen15** ← 6gen65 + 6gen66 : banque TRIÉE `generateurs64/quizExpLog/…/banqueChapitre.ts` (15 thèmes, 516 affirmations,
+  264 vraies ; source annotée sur chaque affirmation ; retirés : hyperboliques, études de fonction, arcfonctions, dérivation
+  logarithmique, 1^∞, dominance ⁄ croissances comparées, démonstrations « par l'absurde », un doublon) ;
+  `QUIZ_THEMES_EVALUATION_PILOTE` + `banquesVraiFaux.ts` (chapitre `fonctions-exponentielles-logarithmes`).
+- **Branchements** (blocs « 64gen9–16 ») : `registry.ts` (`CH_64_EXPO_LOG`, `LEVEL_LABELS['6e-4h']`),
+  `EVALUATION_ADAPTER_REGISTRY_64` (`versionPapier`), union `IdGenerateurPilote`, `generateursPilote.ts` (ids de section
+  PROVISOIRES du plan du chantier COURS : hospital, derivees, problemes, echelles, equations), `regroupementsPapier.ts`
+  (64gen9 = 6gen6 ; 64gen10 = 6gen8 + 6gen20), année : `'6e|4H'`, `LEVELSLUG_FONCTIONNEL_6E_4H`, `LEVELSLUGS_GENERATION_LOCALE`.
+- **Vérifications** (`scripts/verif-6e4h/genB-*`) : `genB-collecteur.ts` (500 tirages libres + 250 par variante : familles
+  gardées seulement, `?code=` reproductible, KaTeX strict de toutes les sorties papier, réponses recalculées à part et jugées
+  justes par la vérification de l'écran, réponse modifiée refusée, illisible → `parse_error`, quiz) ; `genB-parcours.mjs`
+  (Playwright, 390 px clair et 1 280 px sombre, un `?code=` par variante, parcours complet) ; `genB-documents.mjs` (documents
+  réels du panneau, 680 ⁄ 820 ⁄ 1 280 px).

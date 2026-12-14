@@ -1179,6 +1179,25 @@ EVALUATION_ADAPTER_REGISTRY_6E['64gen7'] = versionPapier(adaptateur64gen7) as un
 EVALUATION_ADAPTER_REGISTRY_6E['64gen8'] = versionPapier(adaptateur64gen8) as unknown as AdaptateurFeuilleExercices<never>
 // --- fin 64gen1–8 ---
 
+// --- 64gen9–16 : 6e (4h), « Fonctions exponentielles et logarithmes » (chantier GÉNÉRATEURS B, 14/12/2026) — copies
+// séparées de générateurs 6e (6h), adaptateurs copiés (`6e-4h/generateurs64/…`), même `versionPapier` ; 64gen10 et 64gen14
+// réunissent deux générateurs (`commun64/adaptateurMixte64.ts`) ; le quiz 64gen15 passe par `QUIZ_THEMES_EVALUATION_PILOTE`. ---
+import { adaptateurEvaluationLimitesExponentielles64 as adaptateur64gen9 } from '../entrainement/6e-4h/generateurs64/limitesHospital/generateurs6e/limitesExponentielles/exportEvaluation'
+import { adaptateur64gen10 } from '../entrainement/6e-4h/generateurs64/graphiqueDerivee/exportEvaluation64'
+import { adaptateurEvaluationExponentiellesProblemes64 as adaptateur64gen11 } from '../entrainement/6e-4h/generateurs64/problemesCroissance/generateurs6e/exponentiellesProblemes/exportEvaluation'
+import { adaptateurEvaluationEchellesLogarithmiques64 as adaptateur64gen12 } from '../entrainement/6e-4h/generateurs64/echellesLogarithmiques/generateurs6e/echellesLogarithmiques/exportEvaluation'
+import { adaptateurEvaluationLinearisationDonnees64 as adaptateur64gen13 } from '../entrainement/6e-4h/generateurs64/linearisationDonnees/generateurs6e/linearisationDonnees/exportEvaluation'
+import { adaptateur64gen14 } from '../entrainement/6e-4h/generateurs64/detectiveExpLog/exportEvaluation64'
+export const EVALUATION_ADAPTER_REGISTRY_64: Record<string, AdaptateurFeuilleExercices<never>> = {
+  '64gen9': versionPapier(adaptateur64gen9) as unknown as AdaptateurFeuilleExercices<never>,
+  '64gen10': versionPapier(adaptateur64gen10) as unknown as AdaptateurFeuilleExercices<never>,
+  '64gen11': versionPapier(adaptateur64gen11) as unknown as AdaptateurFeuilleExercices<never>,
+  '64gen12': versionPapier(adaptateur64gen12) as unknown as AdaptateurFeuilleExercices<never>,
+  '64gen13': versionPapier(adaptateur64gen13) as unknown as AdaptateurFeuilleExercices<never>,
+  '64gen14': versionPapier(adaptateur64gen14) as unknown as AdaptateurFeuilleExercices<never>,
+}
+// --- fin 64gen9–16 ---
+
 /** Lookup unique par `generatorId`, tous chantiers portés confondus — `evaluationLocal.ts` n'a pas
  * à savoir quel chantier a produit quel générateur. Chaque adaptateur reçoit ici son
  * `regroupement` a), b), c) (`export/regroupementsPapier.ts`, découpe de son énoncé papier — déjà
@@ -1189,5 +1208,6 @@ export const EVALUATION_ADAPTER_REGISTRY: Record<string, AdaptateurFeuilleExerci
     ...EVALUATION_ADAPTER_REGISTRY_5E,
     ...EVALUATION_ADAPTER_REGISTRY_6E,
     ...EVALUATION_ADAPTER_REGISTRY_56,
+    ...EVALUATION_ADAPTER_REGISTRY_64,
   }).map(([id, adaptateur]) => [id, avecRegroupement(id, adaptateur)]),
 )
