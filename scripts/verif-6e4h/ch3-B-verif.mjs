@@ -31,7 +31,7 @@ if (CAP) mkdirSync(CAP, { recursive: true })
 // Outil des réponses justes (TypeScript → CommonJS).
 const tmp = mkdtempSync(join(tmpdir(), 'ch3B-'))
 const REP = join(tmp, 'reponses.cjs')
-execFileSync(join(RACINE, 'node_modules/.bin/esbuild'), [join(ICI, 'ch3-B-reponses.ts'), '--bundle', '--platform=node', `--alias:@src=${join(RACINE, 'src')}`, '--define:import.meta.env.DEV=false', `--outfile=${REP}`, '--log-level=error'])
+execFileSync(join(RACINE, 'node_modules/.bin/esbuild'), [join(ICI, 'ch3-B-reponses.ts'), '--bundle', '--platform=node', `--alias:@src=${join(RACINE, 'src')}`, '--define:import.meta.env.DEV=false', `--outfile=${REP}`, '--log-level=error', '--loader:.css=empty', '--loader:.woff2=empty', '--loader:.woff=empty', '--loader:.ttf=empty', '--loader:.svg=text', '--loader:.png=empty'])
 const reponses = (id, codes, style) => JSON.parse(execFileSync('node', [REP, id, codes.join(','), String(style)], { encoding: 'utf8' }))
 
 const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ'
@@ -285,7 +285,7 @@ for (const [nom, opts, theme, mobile] of [
       const lab = await page.locator('.progress-label').innerText().catch(() => '')
       if (q === 0 && !/\/ 12/.test(lab)) bilan.defauts.push(`${nom}/64gen42 dénominateur « ${lab} »`)
       const enonce = await carte(page).innerText()
-      vus.add(enonce.split('\n').slice(0, 2).join(' '))
+      vus.add(enonce)
       await carte(page).getByRole('button', { name: q % 2 ? 'Faux' : 'Vrai', exact: true }).click()
       await carte(page).getByRole('button', { name: 'Valider' }).click()
       await page.waitForTimeout(120)

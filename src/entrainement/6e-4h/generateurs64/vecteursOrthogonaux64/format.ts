@@ -23,7 +23,7 @@ export const vL = (e: E) => flecheL(e.noms[1]);
 /** Indice d'un vecteur dans le critère : « u » pour u⃗, « AB » pour AB⃗ (comme le manuel : x_u x_v + y_u y_v + z_u z_v). */
 const ind = (nom: string) => (nom.length === 1 ? nom : `{${nom}}`);
 /** Somme des produits des composantes, écrite avec ses lettres : « x_ux_v+y_uy_v+z_uz_v ». */
-export const psL = (e: E) => ["x", "y", "z"].map((c) => `${c}_${ind(e.noms[0])}${c}_${ind(e.noms[1])}`).join("+");
+export const psL = (e: E) => ["x", "y", "z"].map((c) => `${c}_${ind(e.noms[0])}\\,${c}_${ind(e.noms[1])}`).join("+");
 export const colPolyL = (c: Poly[], lettre: string) => `\\begin{pmatrix}${c.map((p) => polyL(p, lettre)).join("\\\\")}\\end{pmatrix}`;
 const coordPoly = (nom: string, c: Poly[], lettre: string) => `${nom}(${c.map((p) => polyL(p, lettre)).join("\\,;\\,")})`;
 export const produitL = (e: E) => polyL(e.produit, L(e));
