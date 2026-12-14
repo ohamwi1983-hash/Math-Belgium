@@ -6773,7 +6773,16 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     "n": 2,
     "id": "approximation",
     "titre": "Rectangles et trapèzes",
-    "exercices": [],
+    "exercices": [
+     {
+      "titre": "Intégrales et primitives : problèmes",
+      "code": "64gen26",
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/6e-4h/64gen26"
+     }
+    ],
     "ateliers": [
      {
       "nom": "Plus n grandit, plus c’est précis",
@@ -6789,8 +6798,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "L’intégrale lue sur un graphique (aire signée)",
       "code": "64gen20",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen20",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen20"
      }
     ],
     "ateliers": []
@@ -6803,8 +6814,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Quelle primitive ? (condition initiale)",
       "code": "64gen17",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen17",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen17"
      }
     ],
     "ateliers": [
@@ -6826,14 +6839,18 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "La fonction aire",
       "code": "64gen18",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen18",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen18"
      },
      {
-      "titre": "Calculer des intégrales définies",
+      "titre": "Intégrales définies et valeur moyenne",
       "code": "64gen19",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen19",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen19"
      }
     ],
     "ateliers": [
@@ -6847,7 +6864,16 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     "n": 6,
     "id": "primitives-usuelles",
     "titre": "Primitives usuelles",
-    "exercices": [],
+    "exercices": [
+     {
+      "titre": "Calcul de primitives",
+      "code": "64gen16",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen16"
+     }
+    ],
     "ateliers": []
    },
    {
@@ -6858,8 +6884,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Calcul de primitives",
       "code": "64gen16",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen16",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen16"
      }
     ],
     "ateliers": [
@@ -6873,7 +6901,16 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     "n": 8,
     "id": "changement-bornes",
     "titre": "Substitution et bornes",
-    "exercices": [],
+    "exercices": [
+     {
+      "titre": "Intégrales définies et valeur moyenne",
+      "code": "64gen19",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen19"
+     }
+    ],
     "ateliers": []
    },
    {
@@ -6882,10 +6919,12 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     "titre": "Aire sous une courbe",
     "exercices": [
      {
-      "titre": "Aires de formes réelles",
-      "code": "64gen23",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen23",
-      "externe": true
+      "titre": "Calcul d’aires par intégrale",
+      "code": "64gen22",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen22"
      }
     ],
     "ateliers": [
@@ -6903,8 +6942,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Calcul d’aires par intégrale",
       "code": "64gen22",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen22",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen22"
      }
     ],
     "ateliers": []
@@ -6917,14 +6958,18 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Volumes de révolution",
       "code": "64gen24",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen24",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen24"
      },
      {
       "titre": "Contenance d’objets de révolution",
       "code": "64gen25",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen25",
-      "externe": true
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/6e-4h/64gen25"
      }
     ],
     "ateliers": [
@@ -6942,14 +6987,18 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Intégrales et primitives : problèmes",
       "code": "64gen26",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen26",
-      "externe": true
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/6e-4h/64gen26"
      },
      {
       "titre": "Le détective d’erreurs : intégrales et primitives",
       "code": "64gen21",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen21",
-      "externe": true
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/6e-4h/64gen21"
      }
     ],
     "ateliers": [
@@ -6967,8 +7016,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     "competences": [
      "Connaître"
     ],
-    "href": "https://plateforme-maths.vercel.app/6e-4h/64gen27",
-    "externe": true
+    "href": "/entrainement/6e-4h/64gen27"
    }
   ]
  },
