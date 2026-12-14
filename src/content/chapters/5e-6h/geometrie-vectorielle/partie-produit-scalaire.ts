@@ -65,8 +65,8 @@ const figPlanDeuxVecteurs = figure3D({
   ],
   points: [{ p: [0.8, 0.7, 0.26], nom: 'O', dx: -16, dy: 6 }],
   etiquettes: [
-    { p: [4.2, 1.1, 0.41], texte: 'u⃗', ton: 'accent', dx: 6, dy: 4 },
-    { p: [2.2, 2.8, 1.05], texte: 'v⃗', ton: 'good', dx: 6, dy: -2 },
+    { p: [4.2, 1.1, 0.41], texte: 'u', ton: 'accent', dx: 6, dy: 4 },
+    { p: [2.2, 2.8, 1.05], texte: 'v', ton: 'good', dx: 6, dy: -2 },
     { p: [1.3, 1.1, 0.4], texte: 'θ', dx: 10, dy: -2 },
     { p: [0.2, 0.2, 0], texte: 'π', ton: 'plan', dx: 2, dy: -4 },
   ],
@@ -149,7 +149,8 @@ const figCubeProduit = figure3D({
     { de: CU2.A, a: CU2.G, ton: 'good', fleche: true },
   ],
   anglesDroits: [{ sommet: CU2.C, u: [-1, -1, 0], v: [0, 0, 1], taille: 0.3 }],
-  points: sommetsPave(CU2),
+  // F et D écartés de la diagonale (AG)
+  points: sommetsPave(CU2).map((p) => (p.nom === 'F' || p.nom === 'D' ? { ...p, dx: 6, dy: -6 } : p)),
   caption: R`$(GC)$ est perpendiculaire à la base, donc à $(AC)$ : le projeté de $G$ sur $(AC)$ est $C$. Ainsi $\vec{AC} \cdot \vec{AG} = \vec{AC} \cdot \vec{AC}$`,
 })
 
@@ -320,7 +321,7 @@ export const sectionsProduitScalaire: ChapterSection[] = [
         blocks: [
           {
             kind: 'para',
-            text: R`Un funiculaire hisse une cabine de $1{,}5$ tonne le long d'une pente de $30^\circ$, pour un dénivelé de $120$ m. Le câble tire parallèlement à la pente, avec une force qui compense la composante du poids le long de la pente : $F = m g \sin 30^\circ = 1\,500 \cdot 9{,}81 \cdot 0{,}5 = 7\,357{,}5$ N.`,
+            text: R`Un funiculaire hisse une cabine de $1{,}5$ tonne le long d'une pente de $30^\circ$, pour un dénivelé de $120$ m. Le câble tire parallèlement à la pente, avec une force qui compense la composante du poids le long de la pente : $F = m g \sin 30^\circ$ $= 1\,500 \cdot 9{,}81 \cdot 0{,}5$ $= 7\,357{,}5$ N.`,
           },
           {
             kind: 'para',
@@ -486,11 +487,11 @@ export const sectionsProduitScalaire: ChapterSection[] = [
         blocks: [
           {
             kind: 'para',
-            text: R`Soit $\theta$ l'angle $\widehat{BAC}$. **Angle aigu.** Le triangle $AEC$ est rectangle en $E$, donc $|AE| = |AC| \cdot \cos\theta$. $E$ est du même côté de $A$ que $B$. Alors $\vec{AB} \cdot \vec{AC} = |AB| \cdot |AC| \cdot \cos\theta = |AB| \cdot |AE|$.`,
+            text: R`Soit $\theta$ l'angle $\widehat{BAC}$. **Angle aigu.** Le triangle $AEC$ est rectangle en $E$, donc $|AE| = |AC| \cdot \cos\theta$. $E$ est du même côté de $A$ que $B$. Alors $\vec{AB} \cdot \vec{AC} = |AB| \cdot |AC| \cdot \cos\theta$ $= |AB| \cdot |AE|$.`,
           },
           {
             kind: 'para',
-            text: R`**Angle obtus.** Dans le triangle $AEC$, rectangle en $E$, l'angle en $A$ vaut $180^\circ - \theta$. Donc $|AE| = |AC| \cdot \cos(180^\circ - \theta) = -|AC| \cdot \cos\theta$. Alors $\vec{AB} \cdot \vec{AC} = |AB| \cdot |AC| \cdot \cos\theta = -|AB| \cdot |AE|$.`,
+            text: R`**Angle obtus.** Dans le triangle $AEC$, rectangle en $E$, l'angle en $A$ vaut $180^\circ - \theta$. Donc $|AE| = |AC| \cdot \cos(180^\circ - \theta)$ $= -|AC| \cdot \cos\theta$. Alors $\vec{AB} \cdot \vec{AC} = |AB| \cdot |AC| \cdot \cos\theta$ $= -|AB| \cdot |AE|$.`,
           },
           {
             kind: 'para',
@@ -550,7 +551,7 @@ export const sectionsProduitScalaire: ChapterSection[] = [
           { kind: 'illustration', illustration: figTetraedre },
           {
             kind: 'para',
-            text: R`$\vec{AB} \cdot \vec{BC} = 2 \cdot 2 \cdot \cos 120^\circ = -2$. Ensuite, $\vec{AC} \cdot \vec{BS} = \vec{AC} \cdot (\vec{AS} - \vec{AB}) = \vec{AC} \cdot \vec{AS} - \vec{AC} \cdot \vec{AB} = 2 - 2 = 0$. Deux arêtes opposées sont donc orthogonales.`,
+            text: R`$\vec{AB} \cdot \vec{BC} = 2 \cdot 2 \cdot \cos 120^\circ = -2$. Ensuite, $\vec{AC} \cdot \vec{BS} = \vec{AC} \cdot (\vec{AS} - \vec{AB})$ $= \vec{AC} \cdot \vec{AS} - \vec{AC} \cdot \vec{AB}$ $= 2 - 2$ $= 0$. Deux arêtes opposées sont donc orthogonales.`,
           },
           {
             kind: 'para',
@@ -631,7 +632,7 @@ export const sectionsProduitScalaire: ChapterSection[] = [
           },
           {
             kind: 'para',
-            text: R`**Cauchy-Schwarz** : un cosinus est toujours entre $-1$ et $1$, donc $|\cos\theta| \leq 1$. D'où $|\vec{u} \cdot \vec{v}| = \|\vec{u}\| \cdot \|\vec{v}\| \cdot |\cos\theta| \leq \|\vec{u}\| \cdot \|\vec{v}\|$. L'égalité a lieu quand $\theta = 0^\circ$ ou $180^\circ$, autrement dit pour des vecteurs colinéaires.`,
+            text: R`**Cauchy-Schwarz** : un cosinus est toujours entre $-1$ et $1$, donc $|\cos\theta| \leq 1$. D'où $|\vec{u} \cdot \vec{v}| = \|\vec{u}\| \cdot \|\vec{v}\| \cdot |\cos\theta|$ $\leq \|\vec{u}\| \cdot \|\vec{v}\|$. L'égalité a lieu quand $\theta = 0^\circ$ ou $180^\circ$, autrement dit pour des vecteurs colinéaires.`,
           },
         ],
       },
@@ -645,11 +646,11 @@ export const sectionsProduitScalaire: ChapterSection[] = [
           },
           {
             kind: 'para',
-            text: R`**Premier cas** : $k > 0$. $k\vec{v}$ a le même sens que $\vec{v}$, donc il fait le même angle $\theta$ avec $\vec{w}$. Sa norme vaut $k\|\vec{v}\|$. Donc $(k\vec{v}) \cdot \vec{w} = k\|\vec{v}\| \cdot \|\vec{w}\| \cdot \cos\theta = k(\vec{v} \cdot \vec{w})$.`,
+            text: R`**Premier cas** : $k > 0$. $k\vec{v}$ a le même sens que $\vec{v}$, donc il fait le même angle $\theta$ avec $\vec{w}$. Sa norme vaut $k\|\vec{v}\|$. Donc $(k\vec{v}) \cdot \vec{w} = k\|\vec{v}\| \cdot \|\vec{w}\| \cdot \cos\theta$ $= k(\vec{v} \cdot \vec{w})$.`,
           },
           {
             kind: 'para',
-            text: R`**Second cas** : $k < 0$. $k\vec{v}$ a le sens contraire de $\vec{v}$. Il fait avec $\vec{w}$ l'angle $180^\circ - \theta$, et sa norme vaut $-k\|\vec{v}\|$. Or $\cos(180^\circ - \theta) = -\cos\theta$. Donc $(k\vec{v}) \cdot \vec{w} = (-k)\|\vec{v}\| \cdot \|\vec{w}\| \cdot (-\cos\theta) = k(\vec{v} \cdot \vec{w})$.`,
+            text: R`**Second cas** : $k < 0$. $k\vec{v}$ a le sens contraire de $\vec{v}$. Il fait avec $\vec{w}$ l'angle $180^\circ - \theta$, et sa norme vaut $-k\|\vec{v}\|$. Or $\cos(180^\circ - \theta) = -\cos\theta$. Donc $(k\vec{v}) \cdot \vec{w}$ $= (-k)\|\vec{v}\| \cdot \|\vec{w}\| \cdot (-\cos\theta)$ $= k(\vec{v} \cdot \vec{w})$.`,
           },
         ],
       },
@@ -671,7 +672,7 @@ export const sectionsProduitScalaire: ChapterSection[] = [
           },
           {
             kind: 'para',
-            text: R`Donc $\vec{u} \cdot (\vec{v} + \vec{w}) = (b + c)\,|OA|^2 = b\,|OA|^2 + c\,|OA|^2 = \vec{u} \cdot \vec{v} + \vec{u} \cdot \vec{w}$.`,
+            text: R`Donc $\vec{u} \cdot (\vec{v} + \vec{w}) = (b + c)\,|OA|^2$ $= b\,|OA|^2 + c\,|OA|^2$ $= \vec{u} \cdot \vec{v} + \vec{u} \cdot \vec{w}$.`,
           },
         ],
       },
@@ -681,7 +682,7 @@ export const sectionsProduitScalaire: ChapterSection[] = [
         items: [
           R`$(\vec{u} + \vec{v})^2 = \vec{u}^{\,2} + 2\,\vec{u} \cdot \vec{v} + \vec{v}^{\,2}$, soit $\|\vec{u} + \vec{v}\|^2 = \|\vec{u}\|^2 + 2\,\vec{u} \cdot \vec{v} + \|\vec{v}\|^2$.`,
           R`$(\vec{u} - \vec{v})^2 = \vec{u}^{\,2} - 2\,\vec{u} \cdot \vec{v} + \vec{v}^{\,2}$.`,
-          R`$(\vec{u} + \vec{v}) \cdot (\vec{u} - \vec{v}) = \vec{u}^{\,2} - \vec{v}^{\,2} = \|\vec{u}\|^2 - \|\vec{v}\|^2$.`,
+          R`$(\vec{u} + \vec{v}) \cdot (\vec{u} - \vec{v}) = \vec{u}^{\,2} - \vec{v}^{\,2}$ $= \|\vec{u}\|^2 - \|\vec{v}\|^2$.`,
         ],
       },
       {
@@ -690,7 +691,7 @@ export const sectionsProduitScalaire: ChapterSection[] = [
         blocks: [
           {
             kind: 'para',
-            text: R`Par distributivité, deux fois : $(\vec{u} + \vec{v}) \cdot (\vec{u} + \vec{v}) = \vec{u} \cdot \vec{u} + \vec{u} \cdot \vec{v} + \vec{v} \cdot \vec{u} + \vec{v} \cdot \vec{v}$.`,
+            text: R`Par distributivité, deux fois : $(\vec{u} + \vec{v}) \cdot (\vec{u} + \vec{v})$ $= \vec{u} \cdot \vec{u} + \vec{u} \cdot \vec{v}$ $+ \vec{v} \cdot \vec{u} + \vec{v} \cdot \vec{v}$.`,
           },
           {
             kind: 'para',
@@ -698,7 +699,7 @@ export const sectionsProduitScalaire: ChapterSection[] = [
           },
           {
             kind: 'para',
-            text: R`On en tire deux façons d'écrire le produit scalaire avec des normes : $\vec{u} \cdot \vec{v} = \dfrac{1}{2}\left(\|\vec{u} + \vec{v}\|^2 - \|\vec{u}\|^2 - \|\vec{v}\|^2\right) = \dfrac{1}{2}\left(\|\vec{u}\|^2 + \|\vec{v}\|^2 - \|\vec{v} - \vec{u}\|^2\right)$.`,
+            text: R`On en tire deux façons d'écrire le produit scalaire avec des normes : $\vec{u} \cdot \vec{v} = \dfrac{1}{2}\left(\|\vec{u} + \vec{v}\|^2 - \|\vec{u}\|^2 - \|\vec{v}\|^2\right)$ $= \dfrac{1}{2}\left(\|\vec{u}\|^2 + \|\vec{v}\|^2 - \|\vec{v} - \vec{u}\|^2\right)$.`,
           },
         ],
       },
@@ -707,8 +708,8 @@ export const sectionsProduitScalaire: ChapterSection[] = [
         badge: 'trois vecteurs de somme nulle',
         formula: R`Trois vecteurs vérifient $\vec{u} + \vec{v} + \vec{w} = \vec{0}$, avec $\|\vec{u}\| = 3$, $\|\vec{v}\| = 4$ et $\|\vec{w}\| = 5$. Calcule $\vec{u} \cdot \vec{v} + \vec{v} \cdot \vec{w} + \vec{w} \cdot \vec{u}$.`,
         steps: [
-          { tag: 'carré scalaire de la somme', text: R`$(\vec{u} + \vec{v} + \vec{w})^2 = \vec{u}^{\,2} + \vec{v}^{\,2} + \vec{w}^{\,2} + 2(\vec{u} \cdot \vec{v} + \vec{v} \cdot \vec{w} + \vec{w} \cdot \vec{u})$` },
-          { tag: 'la somme est nulle', text: R`$0 = 9 + 16 + 25 + 2(\vec{u} \cdot \vec{v} + \vec{v} \cdot \vec{w} + \vec{w} \cdot \vec{u})$` },
+          { tag: 'carré scalaire de la somme', text: R`$(\vec{u} + \vec{v} + \vec{w})^2 = \vec{u}^{\,2} + \vec{v}^{\,2} + \vec{w}^{\,2}$ $+ 2(\vec{u} \cdot \vec{v} + \vec{v} \cdot \vec{w} + \vec{w} \cdot \vec{u})$` },
+          { tag: 'la somme est nulle', text: R`$0 = 9 + 16 + 25$ $+ 2(\vec{u} \cdot \vec{v} + \vec{v} \cdot \vec{w} + \vec{w} \cdot \vec{u})$` },
         ],
         result: { tag: 'résultat', text: R`$\vec{u} \cdot \vec{v} + \vec{v} \cdot \vec{w} + \vec{w} \cdot \vec{u} = -25$` },
       },
@@ -769,7 +770,7 @@ export const sectionsProduitScalaire: ChapterSection[] = [
           },
           {
             kind: 'para',
-            text: R`Les six produits croisés contiennent $\vec{i} \cdot \vec{j}$, $\vec{j} \cdot \vec{k}$ ou $\vec{k} \cdot \vec{i}$ : ils valent $0$. Il reste $x_u x_v\,\vec{i} \cdot \vec{i} + y_u y_v\,\vec{j} \cdot \vec{j} + z_u z_v\,\vec{k} \cdot \vec{k} = x_u x_v + y_u y_v + z_u z_v$. Dans le plan, sans $\vec{k}$, il reste $x_u x_v + y_u y_v$.`,
+            text: R`Les six produits croisés contiennent $\vec{i} \cdot \vec{j}$, $\vec{j} \cdot \vec{k}$ ou $\vec{k} \cdot \vec{i}$ : ils valent $0$. Il reste $x_u x_v\,\vec{i} \cdot \vec{i} + y_u y_v\,\vec{j} \cdot \vec{j}$ $+ z_u z_v\,\vec{k} \cdot \vec{k}$ $= x_u x_v + y_u y_v + z_u z_v$. Dans le plan, sans $\vec{k}$, il reste $x_u x_v + y_u y_v$.`,
           },
         ],
       },
@@ -786,7 +787,7 @@ export const sectionsProduitScalaire: ChapterSection[] = [
         formula: R`Calcule $\vec{u} \cdot \vec{v}$ pour $\vec{u}\begin{pmatrix} 3 \\ 1 \end{pmatrix}$ et $\vec{v}\begin{pmatrix} 2 \\ 3 \end{pmatrix}$, puis pour $\vec{u}\begin{pmatrix} 1 \\ -1 \\ 2 \end{pmatrix}$ et $\vec{v}\begin{pmatrix} 2 \\ 3 \\ -1 \end{pmatrix}$, enfin pour $\vec{u}\begin{pmatrix} -1 \\ 3 \\ 0 \end{pmatrix}$ et $\vec{v}\begin{pmatrix} 1 \\ -5 \\ 2 \end{pmatrix}$.`,
         steps: [
           { tag: 'dans le plan', text: R`$3 \cdot 2 + 1 \cdot 3 = 9$` },
-          { tag: 'dans l\'espace', text: R`$1 \cdot 2 + (-1) \cdot 3 + 2 \cdot (-1) = 2 - 3 - 2 = -3$` },
+          { tag: 'dans l\'espace', text: R`$1 \cdot 2 + (-1) \cdot 3 + 2 \cdot (-1)$ $= 2 - 3 - 2$ $= -3$` },
           { tag: 'dans l\'espace', text: R`$-1 - 15 + 0 = -16$` },
         ],
         result: { tag: 'résultat', text: R`$9$ ; $-3$ ; $-16$` },
@@ -822,7 +823,7 @@ export const sectionsProduitScalaire: ChapterSection[] = [
     partie: 'Le produit scalaire',
     essentiel: [
       R`Pour deux vecteurs non nuls, $\cos\theta = \dfrac{\vec{u} \cdot \vec{v}}{\|\vec{u}\| \cdot \|\vec{v}\|}$.`,
-      R`Dans un repère orthonormé de l'espace : $\cos\theta = \dfrac{x_u x_v + y_u y_v + z_u z_v}{\sqrt{x_u^2 + y_u^2 + z_u^2} \cdot \sqrt{x_v^2 + y_v^2 + z_v^2}}$, puis $\theta$ à la calculatrice, en degrés.`,
+      R`Dans un repère orthonormé de l'espace : $\cos\theta =$ $\dfrac{x_u x_v + y_u y_v + z_u z_v}{\sqrt{x_u^2 + y_u^2 + z_u^2} \cdot \sqrt{x_v^2 + y_v^2 + z_v^2}}$, puis $\theta$ à la calculatrice, en degrés.`,
     ],
     enTroisPhrases: [
       R`Le produit scalaire donne l'angle entre deux vecteurs.`,
@@ -845,7 +846,7 @@ export const sectionsProduitScalaire: ChapterSection[] = [
         items: [
           R`$\cos\theta = \dfrac{\vec{u} \cdot \vec{v}}{\|\vec{u}\| \cdot \|\vec{v}\|}$.`,
           R`**Dans le plan** (repère orthonormé) : $\cos\theta = \dfrac{x_u x_v + y_u y_v}{\sqrt{x_u^2 + y_u^2} \cdot \sqrt{x_v^2 + y_v^2}}$.`,
-          R`**Dans l'espace** (repère orthonormé) : $\cos\theta = \dfrac{x_u x_v + y_u y_v + z_u z_v}{\sqrt{x_u^2 + y_u^2 + z_u^2} \cdot \sqrt{x_v^2 + y_v^2 + z_v^2}}$.`,
+          R`**Dans l'espace** (repère orthonormé) : $\cos\theta =$ $\dfrac{x_u x_v + y_u y_v + z_u z_v}{\sqrt{x_u^2 + y_u^2 + z_u^2} \cdot \sqrt{x_v^2 + y_v^2 + z_v^2}}$.`,
         ],
       },
       {
@@ -854,7 +855,7 @@ export const sectionsProduitScalaire: ChapterSection[] = [
         formula: R`Calcule l'angle entre $\vec{u}\begin{pmatrix} 3 \\ 1 \end{pmatrix}$ et $\vec{v}\begin{pmatrix} 2 \\ 3 \end{pmatrix}$.`,
         steps: [
           { tag: 'produit scalaire et normes', text: R`$\vec{u} \cdot \vec{v} = 9$, $\|\vec{u}\| = \sqrt{10}$, $\|\vec{v}\| = \sqrt{13}$` },
-          { tag: 'cosinus', text: R`$\cos\theta = \dfrac{9}{\sqrt{10} \cdot \sqrt{13}} = \dfrac{9}{\sqrt{130}} \approx 0{,}7894$` },
+          { tag: 'cosinus', text: R`$\cos\theta = \dfrac{9}{\sqrt{10} \cdot \sqrt{13}}$ $= \dfrac{9}{\sqrt{130}}$ $\approx 0{,}7894$` },
         ],
         result: { tag: 'résultat', text: R`$\theta \approx 37{,}87^\circ$` },
       },
@@ -876,9 +877,9 @@ export const sectionsProduitScalaire: ChapterSection[] = [
         steps: [
           { tag: 'composantes', text: R`$\vec{AB}\begin{pmatrix} 2 \\ 2 \\ -1 \end{pmatrix}$, $\vec{AC}\begin{pmatrix} -1 \\ 3 \\ 2 \end{pmatrix}$, $\vec{BC}\begin{pmatrix} -3 \\ 1 \\ 3 \end{pmatrix}$` },
           { tag: 'longueurs', text: R`$|AB| = 3$, $|AC| = \sqrt{14} \approx 3{,}74$, $|BC| = \sqrt{19} \approx 4{,}36$` },
-          { tag: 'angle en A', text: R`$\cos\widehat{A} = \dfrac{\vec{AB} \cdot \vec{AC}}{3\sqrt{14}} = \dfrac{-2 + 6 - 2}{3\sqrt{14}} = \dfrac{2}{3\sqrt{14}}$, donc $\widehat{A} \approx 79{,}74^\circ$` },
-          { tag: 'angle en B', text: R`$\cos\widehat{B} = \dfrac{\vec{BA} \cdot \vec{BC}}{3\sqrt{19}} = \dfrac{6 - 2 + 3}{3\sqrt{19}} = \dfrac{7}{3\sqrt{19}}$, donc $\widehat{B} \approx 57{,}64^\circ$` },
-          { tag: 'angle en C', text: R`$\widehat{C} \approx 180^\circ - 79{,}74^\circ - 57{,}64^\circ = 42{,}62^\circ$` },
+          { tag: 'angle en A', text: R`$\cos\widehat{A} = \dfrac{\vec{AB} \cdot \vec{AC}}{3\sqrt{14}}$ $= \dfrac{-2 + 6 - 2}{3\sqrt{14}}$ $= \dfrac{2}{3\sqrt{14}}$, donc $\widehat{A} \approx 79{,}74^\circ$` },
+          { tag: 'angle en B', text: R`$\cos\widehat{B} = \dfrac{\vec{BA} \cdot \vec{BC}}{3\sqrt{19}}$ $= \dfrac{6 - 2 + 3}{3\sqrt{19}}$ $= \dfrac{7}{3\sqrt{19}}$, donc $\widehat{B} \approx 57{,}64^\circ$` },
+          { tag: 'angle en C', text: R`$\widehat{C} \approx 180^\circ - 79{,}74^\circ - 57{,}64^\circ$ $= 42{,}62^\circ$` },
         ],
         result: { tag: 'résultat', text: R`$\widehat{A} \approx 79{,}74^\circ$, $\widehat{B} \approx 57{,}64^\circ$, $\widehat{C} \approx 42{,}62^\circ$` },
       },
@@ -923,7 +924,7 @@ export const sectionsProduitScalaire: ChapterSection[] = [
     partie: 'Le produit scalaire',
     essentiel: [
       R`Deux vecteurs sont **orthogonaux** exactement quand leur produit scalaire est nul : $\vec{u} \perp \vec{v} \iff \vec{u} \cdot \vec{v} = 0$. Le vecteur nul est orthogonal à tous les vecteurs.`,
-      R`Dans un repère orthonormé de l'espace : $\vec{u} \perp \vec{v} \iff x_u x_v + y_u y_v + z_u z_v = 0$.`,
+      R`Dans un repère orthonormé de l'espace : $\vec{u} \perp \vec{v} \iff x_u x_v + y_u y_v + z_u z_v$ $= 0$.`,
     ],
     enTroisPhrases: [
       R`Deux vecteurs **orthogonaux** forment un angle droit.`,
@@ -945,7 +946,7 @@ export const sectionsProduitScalaire: ChapterSection[] = [
         label: 'Vecteurs orthogonaux',
         items: [
           R`Deux vecteurs $\vec{u}$ et $\vec{v}$ du plan ou de l'espace sont **orthogonaux** exactement quand $\vec{u} \cdot \vec{v} = 0$. On note $\vec{u} \perp \vec{v}$.`,
-          R`Dans un repère orthonormé de l'espace : $\vec{u} \perp \vec{v} \iff x_u x_v + y_u y_v + z_u z_v = 0$.`,
+          R`Dans un repère orthonormé de l'espace : $\vec{u} \perp \vec{v} \iff x_u x_v + y_u y_v + z_u z_v$ $= 0$.`,
         ],
       },
       {
@@ -987,7 +988,7 @@ export const sectionsProduitScalaire: ChapterSection[] = [
         formula: R`Montre que $\vec{v}\begin{pmatrix} 2 \\ 5 \end{pmatrix}$ est orthogonal à $\vec{u}\begin{pmatrix} 5 \\ -2 \end{pmatrix}$. Puis trouve tous les vecteurs du plan orthogonaux à $\vec{u}$.`,
         steps: [
           { tag: 'test', text: R`$5 \cdot 2 + (-2) \cdot 5 = 0$ : orthogonaux` },
-          { tag: 'cas général', text: R`$\begin{pmatrix} x \\ y \end{pmatrix} \perp \vec{u} \iff 5x - 2y = 0 \iff y = \dfrac{5}{2}x$, soit $\begin{pmatrix} x \\ y \end{pmatrix} = \dfrac{x}{2}\begin{pmatrix} 2 \\ 5 \end{pmatrix}$` },
+          { tag: 'cas général', text: R`$\begin{pmatrix} x \\ y \end{pmatrix} \perp \vec{u} \iff 5x - 2y$ $= 0$ $\iff y$ $= \dfrac{5}{2}x$, soit $\begin{pmatrix} x \\ y \end{pmatrix} = \dfrac{x}{2}\begin{pmatrix} 2 \\ 5 \end{pmatrix}$` },
         ],
         result: { tag: 'résultat', text: R`les vecteurs orthogonaux à $\vec{u}$ sont les $k\begin{pmatrix} 2 \\ 5 \end{pmatrix}$, $k$ réel : on échange les composantes et on change un signe` },
       },
@@ -996,8 +997,8 @@ export const sectionsProduitScalaire: ChapterSection[] = [
         badge: 'orthogonaux avec un paramètre',
         formula: R`Pour quelles valeurs de $k$ les vecteurs $\vec{u}\begin{pmatrix} 3k+1 \\ 2 \\ k \end{pmatrix}$ et $\vec{v}\begin{pmatrix} 2k^2 \\ 2k+1 \\ 2 \end{pmatrix}$ sont-ils orthogonaux ?`,
         steps: [
-          { tag: 'écrire la condition', text: R`$(3k+1) \cdot 2k^2 + 2(2k+1) + 2k = 6k^3 + 2k^2 + 6k + 2 = 0$` },
-          { tag: 'mettre en évidence', text: R`$2k^2(3k + 1) + 2(3k + 1) = 2(3k + 1)(k^2 + 1) = 0$` },
+          { tag: 'écrire la condition', text: R`$(3k+1) \cdot 2k^2 + 2(2k+1) + 2k$ $= 6k^3 + 2k^2 + 6k + 2$ $= 0$` },
+          { tag: 'mettre en évidence', text: R`$2k^2(3k + 1) + 2(3k + 1)$ $= 2(3k + 1)(k^2 + 1)$ $= 0$` },
           { tag: 'produit nul', text: R`$k^2 + 1 > 0$ ne s'annule jamais, donc $3k + 1 = 0$` },
         ],
         result: { tag: 'résultat', text: R`$k = -\dfrac{1}{3}$` },
@@ -1090,7 +1091,7 @@ export const formulaireGroupesProduitScalaire: FormulaireGroupe[] = [
     formulas: [
       { text: R`$\vec{u} \cdot \vec{v} = x_u x_v + y_u y_v + z_u z_v$`, condition: R`dans le plan, sans $z_u z_v$` },
       { text: R`$\cos\theta = \dfrac{\vec{u} \cdot \vec{v}}{\|\vec{u}\| \cdot \|\vec{v}\|}$` },
-      { text: R`$\vec{u} \perp \vec{v} \iff x_u x_v + y_u y_v + z_u z_v = 0$`, condition: 'vecteurs orthogonaux' },
+      { text: R`$\vec{u} \perp \vec{v} \iff x_u x_v + y_u y_v + z_u z_v$ $= 0$`, condition: 'vecteurs orthogonaux' },
     ],
   },
 ]

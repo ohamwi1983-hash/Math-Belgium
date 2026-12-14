@@ -144,17 +144,17 @@ const figTroisVecteurs = figure3D({
   segments: [
     ...aretesPolyedre([O0, U, s1, Vv, W, add(U, W), s2, add(Vv, W)], [[0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]]).map((s) => ({ ...s, ton: 'faint' as const })),
     { de: O0, a: U, ton: 'good', fleche: true },
-    { de: O0, a: Vv, ton: 'attn', fleche: true },
+    { de: O0, a: Vv, ton: 'ink', fleche: true },
     { de: O0, a: W, ton: 'bad', fleche: true },
     { de: O0, a: s1, ton: 'faint', pointille: true },
     { de: O0, a: s2, ton: 'accent', fleche: true },
   ],
   points: [{ p: O0, nom: 'O', dx: -16, dy: 6 }],
   etiquettes: [
-    { p: [1.2, 0, 0.15], texte: 'u⃗', ton: 'good', dx: -4, dy: 16 },
-    { p: [0.2, 0.9, 0], texte: 'v⃗', dx: -16, dy: 0 },
-    { p: [0.15, 0.1, 0.85], texte: 'w⃗', ton: 'bad', dx: -18, dy: 0 },
-    { p: s2, texte: 'u⃗ + v⃗ + w⃗', ton: 'accent', dx: 6, dy: -4 },
+    { p: [1.2, 0, 0.15], texte: 'u', ton: 'good', dx: -4, dy: 16 },
+    { p: [0.2, 0.9, 0], texte: 'v', dx: -16, dy: 0 },
+    { p: [0.15, 0.1, 0.85], texte: 'w', ton: 'bad', dx: -18, dy: 0 },
+    { p: s2, texte: 'u + v + w', ton: 'accent', dx: 6, dy: -4 },
   ],
   caption: R`$\vec{u}$, $\vec{v}$ et $\vec{w}$ partent de $O$ et ne sont pas dans un même plan. Leur somme est la diagonale du parallélépipède construit sur eux`,
 })
@@ -472,11 +472,11 @@ export const sectionsEspace: ChapterSection[] = [
           },
           {
             kind: 'para',
-            text: R`D'un côté, $(\vec{u} + \vec{v}) + \vec{w} = (\vec{AB} + \vec{BC}) + \vec{CD} = \vec{AC} + \vec{CD} = \vec{AD}$, par Chasles deux fois.`,
+            text: R`D'un côté, $(\vec{u} + \vec{v}) + \vec{w} = (\vec{AB} + \vec{BC}) + \vec{CD}$ $= \vec{AC} + \vec{CD}$ $= \vec{AD}$, par Chasles deux fois.`,
           },
           {
             kind: 'para',
-            text: R`De l'autre, $\vec{u} + (\vec{v} + \vec{w}) = \vec{AB} + (\vec{BC} + \vec{CD}) = \vec{AB} + \vec{BD} = \vec{AD}$. Les deux sommes donnent le même vecteur $\vec{AD}$.`,
+            text: R`De l'autre, $\vec{u} + (\vec{v} + \vec{w}) = \vec{AB} + (\vec{BC} + \vec{CD})$ $= \vec{AB} + \vec{BD}$ $= \vec{AD}$. Les deux sommes donnent le même vecteur $\vec{AD}$.`,
           },
           {
             kind: 'para',
@@ -531,7 +531,7 @@ export const sectionsEspace: ChapterSection[] = [
           },
           {
             kind: 'para',
-            text: R`D'autre part, $\vec{FC} = \vec{FB} + \vec{BC} = \vec{EA} + \vec{AD} = \vec{ED}$. Donc $\vec{BA} + \vec{DB} + \vec{BF} = \vec{DE} = -\vec{FC}$. Les deux vecteurs sont opposés, donc colinéaires : ils sont parallèles.`,
+            text: R`D'autre part, $\vec{FC} = \vec{FB} + \vec{BC}$ $= \vec{EA} + \vec{AD}$ $= \vec{ED}$. Donc $\vec{BA} + \vec{DB} + \vec{BF} = \vec{DE} = -\vec{FC}$. Les deux vecteurs sont opposés, donc colinéaires : ils sont parallèles.`,
           },
         ],
       },

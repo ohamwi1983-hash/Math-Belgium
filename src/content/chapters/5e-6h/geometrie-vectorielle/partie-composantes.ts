@@ -82,14 +82,16 @@ const figGravite = figure3D({
   caption: R`le centre de gravité $G$ est aux deux tiers de la médiane $[AM']$ en partant de $A$ : $\vec{AG} = \dfrac{2}{3}\vec{AM'}$`,
 })
 
-/** Plan (ABC) et le point D tel que AD = r·AB + s·AC. */
-const PA: V3 = [0.6, 0.6, 0]
-const PB: V3 = [2.6, 0.9, 0]
-const PC: V3 = [1.3, 2.6, 0]
+/** Plan (ABC) et le point D tel que AD = r·AB + s·AC. Le plan est un peu incliné vers l'arrière (pl), pour se lire
+ * en vraie grandeur ou presque. */
+const pl = (u: number, v: number): V3 => [u, 0.5 * v, 0.85 * v]
+const PA: V3 = pl(0.6, 0.6)
+const PB: V3 = pl(2.6, 0.9)
+const PC: V3 = pl(1.3, 2.6)
 const PP = add(PA, mul(1.5, sub(PB, PA)))
 const PD = add(PP, mul(0.7, sub(PC, PA)))
 const figCoplanaires = figure3D({
-  plans: [{ pts: [[0, 0, 0], [5, 0, 0], [5, 3.6, 0], [0, 3.6, 0]] }],
+  plans: [{ pts: [pl(0, 0), pl(5, 0), pl(5, 3.6), pl(0, 3.6)] }],
   segments: [
     { de: PA, a: PB, ton: 'good', fleche: true },
     { de: PA, a: PC, ton: 'bad', fleche: true },
@@ -104,7 +106,7 @@ const figCoplanaires = figure3D({
     { p: PP, nom: 'P', dx: 4, dy: 16 },
     { p: PD, nom: 'D', ton: 'accent', dx: 7, dy: -6 },
   ],
-  etiquettes: [{ p: [0.2, 0.25, 0], texte: 'π', ton: 'plan', dx: 2, dy: -4 }],
+  etiquettes: [{ p: pl(4.5, 3.1), texte: 'π', ton: 'plan', dx: -4, dy: 4 }],
   caption: R`$\vec{AD} = \vec{AP} + \vec{PD}$ avec $\vec{AP} = r\vec{AB}$ et $\vec{PD} = s\vec{AC}$ : ici $r = 1{,}5$ et $s = 0{,}7$. Le point $D$ reste dans le plan $\pi = (ABC)$`,
 })
 
@@ -229,7 +231,7 @@ export const sectionsComposantes: ChapterSection[] = [
           },
           {
             kind: 'para',
-            text: R`Isole $x_M$ : $x_M = x_A + \dfrac{1}{2}x_B - \dfrac{1}{2}x_A = \dfrac{x_A + x_B}{2}$. Le même calcul sur la deuxième et la troisième composante donne $y_M$ et $z_M$.`,
+            text: R`Isole $x_M$ : $x_M = x_A + \dfrac{1}{2}x_B - \dfrac{1}{2}x_A$ $= \dfrac{x_A + x_B}{2}$. Le même calcul sur la deuxième et la troisième composante donne $y_M$ et $z_M$.`,
           },
         ],
       },
@@ -244,11 +246,11 @@ export const sectionsComposantes: ChapterSection[] = [
           { kind: 'illustration', illustration: figGravite },
           {
             kind: 'para',
-            text: R`Pour la première composante : $x_G - x_A = \dfrac{2}{3}\left(\dfrac{x_B + x_C}{2} - x_A\right) = \dfrac{x_B + x_C}{3} - \dfrac{2}{3}x_A$.`,
+            text: R`Pour la première composante : $x_G - x_A = \dfrac{2}{3}\left(\dfrac{x_B + x_C}{2} - x_A\right)$ $= \dfrac{x_B + x_C}{3} - \dfrac{2}{3}x_A$.`,
           },
           {
             kind: 'para',
-            text: R`Donc $x_G = x_A - \dfrac{2}{3}x_A + \dfrac{x_B + x_C}{3} = \dfrac{x_A + x_B + x_C}{3}$. De même pour $y_G$ et $z_G$ : les coordonnées de $G$ sont les moyennes des coordonnées des trois sommets.`,
+            text: R`Donc $x_G = x_A - \dfrac{2}{3}x_A + \dfrac{x_B + x_C}{3}$ $= \dfrac{x_A + x_B + x_C}{3}$. De même pour $y_G$ et $z_G$ : les coordonnées de $G$ sont les moyennes des coordonnées des trois sommets.`,
           },
         ],
       },
@@ -258,7 +260,7 @@ export const sectionsComposantes: ChapterSection[] = [
         formula: R`On donne $A(2\,;0\,;1)$, $B(-1\,;3\,;4)$ et $C(5\,;3\,;-2)$. Calcule le centre de gravité $G$ du triangle $ABC$, puis le point $D$ tel que $ABCD$ soit un parallélogramme.`,
         steps: [
           { tag: 'centre de gravité', text: R`$x_G = \dfrac{2 - 1 + 5}{3} = 2$, $y_G = \dfrac{0 + 3 + 3}{3} = 2$, $z_G = \dfrac{1 + 4 - 2}{3} = 1$` },
-          { tag: 'parallélogramme', text: R`$ABCD$ parallélogramme $\iff \vec{AB} = \vec{DC} \iff D = A + C - B$, composante par composante` },
+          { tag: 'parallélogramme', text: R`$ABCD$ parallélogramme $\iff \vec{AB}$ $= \vec{DC}$ $\iff D$ $= A + C - B$, composante par composante` },
           { tag: 'calculer', text: R`$x_D = 2 + 5 + 1 = 8$, $y_D = 0 + 3 - 3 = 0$, $z_D = 1 - 2 - 4 = -5$` },
         ],
         result: { tag: 'résultat', text: R`$G(2\,;2\,;1)$ et $D(8\,;0\,;-5)$. Contrôle : $\vec{AB}$ et $\vec{DC}$ valent tous deux $\begin{pmatrix} -3 \\ 3 \\ 3 \end{pmatrix}$` },
@@ -311,7 +313,7 @@ export const sectionsComposantes: ChapterSection[] = [
     partie: 'Calculer avec les composantes',
     essentiel: [
       R`Dans un repère orthonormé de l'espace, $\|\vec{u}\| = \sqrt{x_u^2 + y_u^2 + z_u^2}$ : c'est Pythagore, deux fois.`,
-      R`La distance entre $A$ et $B$ est la norme de $\vec{AB}$ : $|AB| = \sqrt{(x_B-x_A)^2 + (y_B-y_A)^2 + (z_B-z_A)^2}$.`,
+      R`La distance entre $A$ et $B$ est la norme de $\vec{AB}$ : $|AB|^2 = (x_B-x_A)^2$ $+ (y_B-y_A)^2$ $+ (z_B-z_A)^2$.`,
     ],
     enTroisPhrases: [
       R`La **norme** d'un vecteur est sa longueur.`,
@@ -333,7 +335,7 @@ export const sectionsComposantes: ChapterSection[] = [
         label: 'Norme et distance dans un repère orthonormé de l\'espace',
         items: [
           R`$\|\vec{u}\| = \sqrt{x_u^2 + y_u^2 + z_u^2}$.`,
-          R`$|AB| = \|\vec{AB}\| = \sqrt{(x_B-x_A)^2 + (y_B-y_A)^2 + (z_B-z_A)^2}$.`,
+          R`$|AB| = \|\vec{AB}\|$, donc $|AB|^2 = (x_B-x_A)^2$ $+ (y_B-y_A)^2$ $+ (z_B-z_A)^2$. On prend ensuite la racine carrée.`,
         ],
       },
       {
@@ -354,7 +356,7 @@ export const sectionsComposantes: ChapterSection[] = [
           },
           {
             kind: 'para',
-            text: R`Pythagore, une deuxième fois : $|OP|^2 = |OP'|^2 + z^2 = x^2 + y^2 + z^2$. D'où $\|\vec{u}\| = \sqrt{x^2 + y^2 + z^2}$.`,
+            text: R`Pythagore, une deuxième fois : $|OP|^2 = |OP'|^2 + z^2$ $= x^2 + y^2 + z^2$. D'où $\|\vec{u}\| = \sqrt{x^2 + y^2 + z^2}$.`,
           },
           { kind: 'illustration', illustration: figPythagore },
         ],
@@ -364,8 +366,8 @@ export const sectionsComposantes: ChapterSection[] = [
         badge: 'la diagonale d\'un parallélépipède',
         formula: R`Dans le parallélépipède $OABCDEFG$ du point [[#repere-espace]], calcule $|OE|$ et $|OF|$, avec $E(2\,;0\,;3)$ et $F(2\,;4\,;3)$.`,
         steps: [
-          { tag: 'OE', text: R`$|OE| = \sqrt{2^2 + 0^2 + 3^2} = \sqrt{13} \approx 3{,}61$` },
-          { tag: 'OF', text: R`$|OF| = \sqrt{2^2 + 4^2 + 3^2} = \sqrt{29} \approx 5{,}39$` },
+          { tag: 'OE', text: R`$|OE| = \sqrt{2^2 + 0^2 + 3^2}$ $= \sqrt{13}$ $\approx 3{,}61$` },
+          { tag: 'OF', text: R`$|OF| = \sqrt{2^2 + 4^2 + 3^2}$ $= \sqrt{29}$ $\approx 5{,}39$` },
         ],
         result: { tag: 'résultat', text: R`$|OE| = \sqrt{13}$ (diagonale d'une face) et $|OF| = \sqrt{29}$ (diagonale du pavé)` },
       },
@@ -375,7 +377,7 @@ export const sectionsComposantes: ChapterSection[] = [
         formula: R`Reprends les deux avions : $\begin{pmatrix} 1 \\ 4 \\ 0{,}7 \end{pmatrix}$ et $\begin{pmatrix} 5 \\ 6 \\ 4{,}2 \end{pmatrix}$, en km. Calcule la distance de chaque avion à la tour, puis la distance entre les deux avions.`,
         steps: [
           { tag: 'premier avion', text: R`$\sqrt{1 + 16 + 0{,}49} = \sqrt{17{,}49} \approx 4{,}18$ km` },
-          { tag: 'second avion', text: R`$\sqrt{25 + 36 + 17{,}64} = \sqrt{78{,}64} \approx 8{,}87$ km` },
+          { tag: 'second avion', text: R`$\sqrt{25 + 36 + 17{,}64}$ $= \sqrt{78{,}64} \approx 8{,}87$ km` },
           { tag: 'entre les deux', text: R`le vecteur qui les relie vaut $\begin{pmatrix} 4 \\ 2 \\ 3{,}5 \end{pmatrix}$, de norme $\sqrt{16 + 4 + 12{,}25} = \sqrt{32{,}25} \approx 5{,}68$ km` },
         ],
         result: { tag: 'résultat', text: R`environ $4{,}18$ km, $8{,}87$ km et $5{,}68$ km` },
@@ -519,11 +521,11 @@ export const sectionsComposantes: ChapterSection[] = [
           { kind: 'illustration', illustration: figAlignes },
           {
             kind: 'para',
-            text: R`Note $\vec{a} = \vec{AB}$, $\vec{d} = \vec{AD}$ et $\vec{e} = \vec{AE}$. Alors $\vec{AE} = \vec{e}$, $\vec{AB} = \vec{a}$ et $\vec{AG} = \vec{a} + \vec{d} + \vec{e}$. Le centre de gravité est la « moyenne » des sommets : $\vec{AK} = \dfrac{1}{3}(\vec{AE} + \vec{AB} + \vec{AG}) = \dfrac{1}{3}(2\vec{a} + \vec{d} + 2\vec{e})$.`,
+            text: R`Note $\vec{a} = \vec{AB}$, $\vec{d} = \vec{AD}$ et $\vec{e} = \vec{AE}$. Alors $\vec{AE} = \vec{e}$, $\vec{AB} = \vec{a}$ et $\vec{AG} = \vec{a} + \vec{d} + \vec{e}$. Le centre de gravité est la « moyenne » des sommets : $\vec{AK} = \dfrac{1}{3}(\vec{AE} + \vec{AB} + \vec{AG})$ $= \dfrac{1}{3}(2\vec{a} + \vec{d} + 2\vec{e})$.`,
           },
           {
             kind: 'para',
-            text: R`D'un côté, $\vec{DF} = \vec{DA} + \vec{AF} = -\vec{d} + \vec{a} + \vec{e}$. De l'autre, $\vec{DK} = \vec{DA} + \vec{AK} = -\vec{d} + \dfrac{1}{3}(2\vec{a} + \vec{d} + 2\vec{e}) = \dfrac{2}{3}(\vec{a} - \vec{d} + \vec{e})$.`,
+            text: R`D'un côté, $\vec{DF} = \vec{DA} + \vec{AF} = -\vec{d} + \vec{a} + \vec{e}$. De l'autre, $\vec{DK} = \vec{DA} + \vec{AK}$ $= -\vec{d} + \dfrac{1}{3}(2\vec{a} + \vec{d} + 2\vec{e})$ $= \dfrac{2}{3}(\vec{a} - \vec{d} + \vec{e})$.`,
           },
           {
             kind: 'para',
@@ -541,7 +543,7 @@ export const sectionsComposantes: ChapterSection[] = [
           },
           {
             kind: 'para',
-            text: R`$\vec{AB} = \vec{MB} - \vec{MA} = \dfrac{1}{5}(\vec{MQ} - \vec{MN}) = \dfrac{1}{5}\vec{NQ}$. De même, $\vec{DC} = \vec{PC} - \vec{PD} = \dfrac{1}{5}(\vec{PQ} - \vec{PN}) = \dfrac{1}{5}\vec{NQ}$.`,
+            text: R`$\vec{AB} = \vec{MB} - \vec{MA}$ $= \dfrac{1}{5}(\vec{MQ} - \vec{MN})$ $= \dfrac{1}{5}\vec{NQ}$. De même, $\vec{DC} = \vec{PC} - \vec{PD}$ $= \dfrac{1}{5}(\vec{PQ} - \vec{PN})$ $= \dfrac{1}{5}\vec{NQ}$.`,
           },
           {
             kind: 'para',
@@ -744,9 +746,9 @@ export const formulaireGroupesComposantes: FormulaireGroupe[] = [
       { text: R`$\vec{AB}\begin{pmatrix} x_B-x_A \\ y_B-y_A \\ z_B-z_A \end{pmatrix}$`, condition: '« arrivée moins départ »' },
       { text: R`$\vec{u}+\vec{v} = \begin{pmatrix} x_u+x_v \\ y_u+y_v \\ z_u+z_v \end{pmatrix}$ et $k \cdot \vec{u} = \begin{pmatrix} k x_u \\ k y_u \\ k z_u \end{pmatrix}$` },
       { text: R`$M\left(\dfrac{x_A+x_B}{2}\,;\dfrac{y_A+y_B}{2}\,;\dfrac{z_A+z_B}{2}\right)$`, condition: R`milieu de $[AB]$` },
-      { text: R`$G\left(\dfrac{x_A+x_B+x_C}{3}\,;\dfrac{y_A+y_B+y_C}{3}\,;\dfrac{z_A+z_B+z_C}{3}\right)$`, condition: R`centre de gravité du triangle $ABC$` },
+      { text: R`$x_G = \dfrac{x_A+x_B+x_C}{3}$, $y_G = \dfrac{y_A+y_B+y_C}{3}$, $z_G = \dfrac{z_A+z_B+z_C}{3}$`, condition: R`centre de gravité du triangle $ABC$` },
       { text: R`$\|\vec{u}\| = \sqrt{x_u^2+y_u^2+z_u^2}$`, condition: 'repère orthonormé' },
-      { text: R`$|AB| = \sqrt{(x_B-x_A)^2+(y_B-y_A)^2+(z_B-z_A)^2}$` },
+      { text: R`$|AB|^2 = (x_B-x_A)^2$ $+ (y_B-y_A)^2$ $+ (z_B-z_A)^2$`, condition: 'puis la racine carrée' },
     ],
   },
   {

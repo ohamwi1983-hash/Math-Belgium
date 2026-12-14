@@ -8,7 +8,7 @@
  * vers l'arrière) et l'angle θ. Travail W = F·d·cos θ, verdict moteur ⁄
  * résistant ⁄ nul. Fenêtre FIXE (échelles fixes en N et en m).
  * ================================================================ */
-import { curseur, tex, styleKatex, ligne, nb, CSS_VECTORIELLE } from './vectorielle-commun.js'
+import { curseur, tex, styleKatex, ligne, nb, poserTexte, CSS_VECTORIELLE } from './vectorielle-commun.js'
 
 var EC = window.EspaceCommun
 var SVGNS = 'http://www.w3.org/2000/svg'
@@ -54,8 +54,7 @@ function texte(svg, x, y, s, cls, ancre) {
   e.setAttribute('x', x.toFixed(1)); e.setAttribute('y', y.toFixed(1))
   e.setAttribute('text-anchor', ancre || 'middle')
   e.setAttribute('class', 'etiq ' + (cls || ''))
-  e.textContent = s
-  svg.appendChild(e)
+  poserTexte(svg, e, s)
 }
 
 class TravailForceWidget extends HTMLElement {

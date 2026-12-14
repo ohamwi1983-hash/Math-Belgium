@@ -5,16 +5,16 @@ import type { ResumeContenu } from './contenuTypes'
 export const CONTENU: ResumeContenu = {
  "chiffres": {
   "annees": 4,
-  "chapitres": 32,
-  "points": 268,
-  "exercices": 509,
-  "quiz": 26,
-  "ateliers": 282,
-  "exemples": 1012,
-  "demonstrations": 325,
-  "cartes": 1003,
-  "mots": 1768,
-  "figures": 601
+  "chapitres": 33,
+  "points": 285,
+  "exercices": 530,
+  "quiz": 27,
+  "ateliers": 288,
+  "exemples": 1062,
+  "demonstrations": 349,
+  "cartes": 1064,
+  "mots": 1821,
+  "figures": 621
  },
  "annees": [
   {
@@ -252,6 +252,16 @@ export const CONTENU: ResumeContenu = {
      "exemples": 21,
      "cartes": 26,
      "mots": 31
+    },
+    {
+     "slug": "geometrie-vectorielle",
+     "titre": "Géométrie vectorielle du plan et de l'espace",
+     "points": 17,
+     "exercices": 21,
+     "ateliers": 7,
+     "exemples": 50,
+     "cartes": 61,
+     "mots": 53
     }
    ]
   },

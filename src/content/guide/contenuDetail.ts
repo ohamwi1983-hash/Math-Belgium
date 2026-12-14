@@ -5690,6 +5690,309 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
    }
   ]
  },
+ "5e-6h/geometrie-vectorielle": {
+  "points": [
+   {
+    "n": 1,
+    "id": "repere-espace",
+    "titre": "Repère de l'espace",
+    "exercices": [
+     {
+      "titre": "Repère de l'espace : lire et placer des points",
+      "code": "56gen131",
+      "href": "https://plateforme-maths.vercel.app/5e-6h/56gen131",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Placer un point dans l'espace",
+      "tag": "repere-espace-widget"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "id": "vecteurs-espace",
+    "titre": "Vecteurs de l'espace",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 3,
+    "id": "somme-chasles",
+    "titre": "Somme et Chasles",
+    "exercices": [
+     {
+      "titre": "Somme de vecteurs dans un cube",
+      "code": "56gen141",
+      "href": "https://plateforme-maths.vercel.app/5e-6h/56gen141",
+      "externe": true
+     },
+     {
+      "titre": "Réduire une somme de vecteurs (Chasles)",
+      "code": "56gen134",
+      "href": "https://plateforme-maths.vercel.app/5e-6h/56gen134",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Additionner des vecteurs dans l'espace",
+      "tag": "somme-vecteurs-espace-widget"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "id": "produit-reel",
+    "titre": "Multiplier par un réel",
+    "exercices": [
+     {
+      "titre": "Placer un point défini par une relation (cube)",
+      "code": "56gen142",
+      "href": "https://plateforme-maths.vercel.app/5e-6h/56gen142",
+      "externe": true
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 5,
+    "id": "composantes",
+    "titre": "Les composantes",
+    "exercices": [
+     {
+      "titre": "Composantes et combinaisons de vecteurs",
+      "code": "56gen133",
+      "href": "https://plateforme-maths.vercel.app/5e-6h/56gen133",
+      "externe": true
+     },
+     {
+      "titre": "Relation vectorielle : trouver un point",
+      "code": "56gen132",
+      "href": "https://plateforme-maths.vercel.app/5e-6h/56gen132",
+      "externe": true
+     },
+     {
+      "titre": "Milieu et centre de gravité",
+      "code": "56gen138",
+      "href": "https://plateforme-maths.vercel.app/5e-6h/56gen138",
+      "externe": true
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 6,
+    "id": "norme-distance",
+    "titre": "Norme et distance",
+    "exercices": [
+     {
+      "titre": "Norme d'un vecteur et distance dans l'espace",
+      "code": "56gen137",
+      "href": "https://plateforme-maths.vercel.app/5e-6h/56gen137",
+      "externe": true
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 7,
+    "id": "colinearite-alignement",
+    "titre": "Colinéaires et alignés",
+    "exercices": [
+     {
+      "titre": "Colinéarité et points alignés dans l'espace",
+      "code": "56gen135",
+      "href": "https://plateforme-maths.vercel.app/5e-6h/56gen135",
+      "externe": true
+     },
+     {
+      "titre": "Vecteurs directeurs d'une droite de l'espace",
+      "code": "56gen140",
+      "href": "https://plateforme-maths.vercel.app/5e-6h/56gen140",
+      "externe": true
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 8,
+    "id": "coplanarite",
+    "titre": "Coplanarité",
+    "exercices": [
+     {
+      "titre": "Points et vecteurs coplanaires",
+      "code": "56gen136",
+      "href": "https://plateforme-maths.vercel.app/5e-6h/56gen136",
+      "externe": true
+     },
+     {
+      "titre": "Décomposer un vecteur de l'espace",
+      "code": "56gen139",
+      "href": "https://plateforme-maths.vercel.app/5e-6h/56gen139",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Trois vecteurs coplanaires ou non ?",
+      "tag": "coplanaires-widget"
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "id": "travail-force",
+    "titre": "Travail d'une force",
+    "exercices": [
+     {
+      "titre": "Travail d'une force",
+      "code": "56gen149",
+      "href": "https://plateforme-maths.vercel.app/5e-6h/56gen149",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Le travail d'une force",
+      "tag": "travail-force-widget"
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "id": "produit-scalaire",
+    "titre": "Produit scalaire",
+    "exercices": [
+     {
+      "titre": "Produit scalaire : définition",
+      "code": "56gen143",
+      "href": "https://plateforme-maths.vercel.app/5e-6h/56gen143",
+      "externe": true
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 11,
+    "id": "projection-orthogonale",
+    "titre": "Par projection",
+    "exercices": [
+     {
+      "titre": "Produit scalaire par projection",
+      "code": "56gen144",
+      "href": "https://plateforme-maths.vercel.app/5e-6h/56gen144",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Le produit scalaire par projection",
+      "tag": "produit-scalaire-projection-widget"
+     }
+    ]
+   },
+   {
+    "n": 12,
+    "id": "proprietes-produit-scalaire",
+    "titre": "Propriétés",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 13,
+    "id": "produit-scalaire-composantes",
+    "titre": "Avec les composantes",
+    "exercices": [
+     {
+      "titre": "Produit scalaire avec les composantes",
+      "code": "56gen145",
+      "href": "https://plateforme-maths.vercel.app/5e-6h/56gen145",
+      "externe": true
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 14,
+    "id": "angle-vecteurs",
+    "titre": "Angle de deux vecteurs",
+    "exercices": [
+     {
+      "titre": "Angle entre deux vecteurs",
+      "code": "56gen146",
+      "href": "https://plateforme-maths.vercel.app/5e-6h/56gen146",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Le produit scalaire avec les composantes",
+      "tag": "angle-vecteurs-espace-widget"
+     }
+    ]
+   },
+   {
+    "n": 15,
+    "id": "vecteurs-orthogonaux",
+    "titre": "Vecteurs orthogonaux",
+    "exercices": [
+     {
+      "titre": "Vecteurs orthogonaux et paramètres",
+      "code": "56gen147",
+      "href": "https://plateforme-maths.vercel.app/5e-6h/56gen147",
+      "externe": true
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 16,
+    "id": "al-kashi",
+    "titre": "Théorème d'Al Kashi",
+    "exercices": [
+     {
+      "titre": "Al Kashi par le produit scalaire",
+      "code": "56gen148",
+      "href": "https://plateforme-maths.vercel.app/5e-6h/56gen148",
+      "externe": true
+     },
+     {
+      "titre": "Forces : somme et équilibre",
+      "code": "56gen151",
+      "href": "https://plateforme-maths.vercel.app/5e-6h/56gen151",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "La somme de deux forces",
+      "tag": "resultante-vecteurs-widget"
+     }
+    ]
+   },
+   {
+    "n": 17,
+    "id": "applications-geometriques",
+    "titre": "Démontrer en géométrie",
+    "exercices": [],
+    "ateliers": []
+   }
+  ],
+  "quiz": [
+   {
+    "titre": "Vrai ou faux : géométrie vectorielle",
+    "code": "56gen152",
+    "competences": [
+     "Connaître"
+    ],
+    "href": "https://plateforme-maths.vercel.app/5e-6h/56gen152",
+    "externe": true
+   }
+  ]
+ },
  "6e-6h/fonctions-reciproques-cyclometriques": {
   "points": [
    {

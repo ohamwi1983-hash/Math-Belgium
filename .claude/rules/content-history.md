@@ -8655,3 +8655,56 @@ Réviser, S'entraîner, feuille d'exercices, tiroirs ouverts, iPhone 13 et 1 280
 étiquettes SVG rognées, cibles ≥ 44 px, KaTeX dans le panneau, rotation au glisser et au clavier), 0 échec. Piège corrigé
 au passage : les règles `svg{…}` d'`EspaceCommun.CSS` (fond, bordure) cachaient le radicande des `\sqrt` KaTeX dans le
 Shadow DOM — neutralisées par `.katex svg{…}` dans `CSS_ORTHO`. Captures : `scratchpad/orthogonalite/cours/cap/`.
+
+## 5e (6h) — Géométrie vectorielle du plan et de l'espace (chantier COURS, 13/12/2026)
+
+Décisions du professeur (brief `scratchpad/vectorielle/brief-commun.md` et `brief-cours.md`) : **slug `geometrie-vectorielle`**,
+titre « Géométrie vectorielle du plan et de l'espace », placé EN DERNIER dans `LEVELS` (5e-6h, `chapterNumber` 9, après
+« Orthogonalité dans l'espace ») ; base = le chapitre 4e « Calcul vectoriel » passé à TROIS composantes, plus les ajouts du
+manuel (chapitre « Géométrie vectorielle », p. 328–359 : repère de l'espace, travail d'une force, produit scalaire 10.10–10.19,
+Cauchy-Schwarz, Al Kashi, applications) ; démonstrations complètes, en douceur, repliables (`exempleLibre` « Démonstration — … ») ;
+générateurs **56gen131–56gen152** construits en parallèle par les chantiers GÉNÉRATEURS A et B (cartes posées ici d'après la
+correspondance de `brief-generateurs.md`, le coordinateur ajuste). Fichiers : `5e-6h/geometrie-vectorielle.ts` (en-tête, intro
+« Avant de commencer : du plan à l'espace » avec liens nommés vers `4e/calcul-vectoriel`, `4e/geometrie-dans-espace` et
+`5e-6h/orthogonalite-espace`, synthèse, formulaire, checklist, `forward` vers les lieux géométriques et les complexes de 6e, quiz
+en `recap.entrainement`) + `geometrie-vectorielle/partie-{espace,composantes,produit-scalaire,applications}.ts` +
+`geometrie-vectorielle/figures.ts` (réexporte le moteur `orthogonalite-espace/figures.ts` + `R3`, `axesRepere`,
+`paveCoordonnees`), lexique `lexiques/5e-6h/geometrie-vectorielle.ts` (53 mots).
+- **17 points en 4 parties** : « L'espace, comme le plan » 1 `repere-espace` (repère orthonormé, cote, plans de coordonnées,
+  projeté sur le sol, pavé OABCDEFG (2 ; 4 ; 3) ; historique avions ⁄ Hamilton ⁄ Grassmann ⁄ Maxwell), 2 `vecteurs-espace`,
+  3 `somme-chasles`, 4 `produit-reel` ; « Calculer avec les composantes » 5 `composantes` (milieu, centre de gravité),
+  6 `norme-distance`, 7 `colinearite-alignement`, 8 `coplanarite` (combinaison r·u + s·v, linéairement dépendants, cube d'arête 4 :
+  HIBJ losange plan, aire 8√6) ; « Le produit scalaire » 9 `travail-force` (moteur ⁄ résistant ⁄ nul, composante efficace, joule ;
+  funiculaire, train), 10 `produit-scalaire` (définition par l'angle), 11 `projection-orthogonale`, 12
+  `proprietes-produit-scalaire` (symétrie, associativité mixte, distributivité, carré scalaire, Cauchy-Schwarz démontré),
+  13 `produit-scalaire-composantes` (démontré par distributivité et associativité mixte dans la base orthonormée i, j, k :
+  neuf produits, six nuls), 14
+  `angle-vecteurs` (méthane 109,47°), 15 `vecteurs-orthogonaux` ; « Al Kashi et applications » 16 `al-kashi` (historique
+  al-Kashi, force totale de deux forces R = 70 N, triangle A 79,74° ⁄ B 57,64° ⁄ C 42,62°), 17 `applications-geometriques`
+  (théorème de la médiane, demi-cercle, MA·MB = 0, hauteurs concourantes, cos(a − b) par le produit scalaire, (EJ) ⊥ (HFI) dans
+  le cube ; ex. 34 b–d et 35 renvoyés par lien nommé à « Orthogonalité dans l'espace »). `utilise` (même année seulement) :
+  `orthogonalite-espace#droite-perpendiculaire-plan`, `#droites-orthogonales`, `fonctions-trigonometriques#sinus-cosinus`.
+- **Ateliers** (`src/interactive/`, moteur 3D `espace-commun.js` + `orthogonalite-commun.js` + NOUVEAU module partagé
+  `vectorielle-commun.js` : axes gradués, flèches de vecteurs, arcs d'angle, curseurs, nombres « − » et virgule, racines
+  simplifiées, colonnes KaTeX, `poserTexte` — flèche de vecteur DESSINÉE au-dessus d'une lettre suivie de « ⃗ » : les polices
+  du site n'ont pas ce caractère combinant, il s'affichait en carré vide) : `repere-espace-widget` (point P par trois curseurs,
+  pavé, projeté, |OP|), `somme-vecteurs-espace-widget` (bout à bout, parallélogramme, différence, k·u), `coplanaires-widget`
+  (u(2 ; 1 ; 0), v(0 ; 1 ; 2), w réglable : coplanaires ⟺ x − 2y + z = 0, plan dessiné, r et s), `travail-force-widget` (2D :
+  F, d, θ ; moteur ⁄ nul ⁄ résistant), `produit-scalaire-projection-widget` (2D : projeté E de C sur (AB), définition et
+  projection côte à côte), `angle-vecteurs-espace-widget` (u, v réglables ; orthogonaux ⁄ colinéaires ⁄ aigu ⁄ obtus ;
+  exemples dont le méthane) ; point 16 : `resultante-vecteurs-widget` de la 4e réutilisé. Fenêtres FIXES, figure seule dans sa
+  `<svg>`, cibles ≥ 44 px, clavier ; aucun numéro de point écrit dans un atelier.
+- **Figures** : moteur `figure3D` de l'orthogonalité (cavalière 30° du cours, cadrage automatique) + `vectorPlane` isotrope
+  (16/15). Piège relevé : la flèche combinante « ⃗ » (U+20D7) dans une étiquette de `planeSketch` s'affiche en carré vide
+  (Fraunces ⁄ Work Sans ne l'ont pas) — étiquettes des figures en lettres seules (« u + v + w », « F₁ »), la légende KaTeX
+  porte la notation vectorielle ; les `vectorPlane` gardent `vectorLabel` (flèche dessinée). Aperçu sans build :
+  `scripts/verif-vectorielle/cours-apercu-figures.mjs`.
+- **Français simple** : déclaré (thèmes `vecteurs`, `espace` et le NOUVEAU thème `vecteurs-espace` de `vocabulaire-cours.json`).
+  Registres (par clé) : `ENONCES_DEMONSTRATION['geometrie-vectorielle']` (74 énoncés), `QUESTIONS_COMPREHENSION['geometrie-vectorielle']`
+  (34 questions), slug ajouté à `CHAPITRES_ENONCES_VERIFIES` (mode strict), `questionsFormules/niveau5e6h.ts` (24 questions).
+- **Manuel — erreurs et choix** : 10.11 écrit « u·v = 0⃗ » (un VECTEUR) pour un produit scalaire nul → le nombre 0 ; 10.13 (5)
+  Cauchy-Schwarz sans valeur absolue (|u·v| ≤ ‖u‖·‖v‖) ; ex. 8 d ‖u + v‖² = ‖u‖²·‖v‖² → « + » ; ex. 13 a ⁄ b signes « − » perdus ;
+  ex. 16 a « AB et CD » → « AB et AC » ; ex. 17 c données incohérentes (‖w‖ = 5 > ‖u‖ + ‖v‖ = 3 avec w = −(u + v)) → normes 3, 4,
+  5 (résultat −25) ; ex. 19 d ambigu (quels u, v ?) → vecteurs propres au cours ; 10.9 définition imprécise pour u, v colinéaires ;
+  ex. 30 « pente de 2 % » prise comme dénivelé ≈ 50 m (exact 49,99 m, travail ≈ −883 MJ) ; g = 9,81 N⁄kg partout. Nombres
+  recalculés : `scratchpad/vectorielle/cours/calculs.py`. Textes et figures reformulés, aucune photo reprise.

@@ -38,6 +38,31 @@ export function ajouterAxes(scene, b, graduations) {
   scene.points.push({ X: [0, 0, 0], nom: 'O', cls: 'pt', r: 2.6, etiq: 'etiq etiq-n', decalage: 13 })
 }
 
+/**
+ * Écrit `s` dans le <text> `e` (déjà muni de ses attributs) et l'ajoute à `svg`. Une lettre suivie de la flèche
+ * combinante « ⃗ » (U+20D7) reçoit une petite flèche DESSINÉE au-dessus : les polices du site n'ont pas ce
+ * caractère (il s'affichait en carré vide). La flèche prend la couleur de l'étiquette (classe `fl-etiq`).
+ */
+export function poserTexte(svg, e, s) {
+  var marques = [], net = ''
+  for (var i = 0; i < s.length; i++) {
+    if (s[i] === '\u20d7') { if (net.length) marques.push(net.length - 1) } else net += s[i]
+  }
+  e.textContent = net
+  svg.appendChild(e)
+  marques.forEach(function (k) {
+    var r
+    try { r = e.getExtentOfChar(k) } catch { return }
+    if (!r || !r.width) return
+    var x1 = r.x + r.width * 0.2 + 1.5, x2 = r.x + r.width + 1.5, y = r.y + r.height * 0.18
+    var f = document.createElementNS(SVGNS, 'path')
+    f.setAttribute('d', 'M' + x1.toFixed(1) + ' ' + y.toFixed(1) + 'H' + x2.toFixed(1) + 'M' + (x2 - 3).toFixed(1) + ' ' + (y - 2.4).toFixed(1) + 'L' + x2.toFixed(1) + ' ' + y.toFixed(1) + 'L' + (x2 - 3).toFixed(1) + ' ' + (y + 2.4).toFixed(1))
+    f.setAttribute('class', 'fl-etiq ' + (e.getAttribute('class') || ''))
+    svg.appendChild(f)
+  })
+  return e
+}
+
 /** Flèches de vecteurs, dessinées APRÈS `EC.dessiner` (P2 = projection écran rendue par le moteur). */
 export function dessinerFleches(svg, P2, fleches) {
   fleches.forEach(function (f) {
@@ -60,8 +85,7 @@ export function dessinerFleches(svg, P2, fleches) {
       e.setAttribute('y', (my + ux * off + 5).toFixed(1))
       e.setAttribute('text-anchor', 'middle')
       e.setAttribute('class', 'etiq ' + (f.etiq || ''))
-      e.textContent = f.nom
-      svg.appendChild(e)
+      poserTexte(svg, e, f.nom)
     }
   })
 }
@@ -146,6 +170,8 @@ export var CSS_VECTORIELLE =
   '.v5{stroke:var(--bad,#b23a3a);stroke-width:3;stroke-linecap:round;} .pointe.v5{fill:var(--bad,#b23a3a);}' +
   '.vx{stroke:var(--accent,#b65c1f);stroke-width:2;stroke-dasharray:6 5;stroke-linecap:round;} .pointe.vx{fill:var(--accent,#b65c1f);}' +
   '.arc{stroke:var(--plan,#5b4ea3);stroke-width:1.8;fill:none;}' +
+  '.fl-etiq{fill:none !important;stroke:var(--ink,#1b2a3a);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;}' +
+  '.fl-etiq.etiq-v1{stroke:var(--accent-ink,#7a3212);}.fl-etiq.etiq-v2{stroke:var(--good,#2f7a4f);}.fl-etiq.etiq-v3{stroke:var(--sky-ink,#1f4e7d);}.fl-etiq.etiq-v4{stroke:var(--plan-ink,#443a80);}.fl-etiq.etiq-v5{stroke:var(--bad,#b23a3a);}' +
   '.etiq-v1{fill:var(--accent-ink,#7a3212);font-style:italic;}' +
   '.etiq-v2{fill:var(--good,#2f7a4f);font-style:italic;}' +
   '.etiq-v3{fill:var(--sky-ink,#1f4e7d);font-style:italic;}' +

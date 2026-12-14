@@ -50,10 +50,10 @@ const figEquilibre = figure3D({
   ],
   points: [{ p: O, nom: 'L', dx: 8, dy: 4 }],
   etiquettes: [
-    { p: F1, texte: 'F⃗₁', ton: 'bad', dx: 6, dy: 4 },
-    { p: F2, texte: 'F⃗₂', ton: 'good', dx: 6, dy: 0 },
-    { p: F3, texte: 'F⃗₃', ton: 'accent', dx: -22, dy: -2 },
-    { p: add(F1, F2), texte: 'F⃗₁ + F⃗₂', dx: 6, dy: 8 },
+    { p: F1, texte: 'F₁', ton: 'bad', dx: 6, dy: 4 },
+    { p: F2, texte: 'F₂', ton: 'good', dx: 6, dy: 0 },
+    { p: F3, texte: 'F₃', ton: 'accent', dx: -22, dy: -2 },
+    { p: add(F1, F2), texte: 'F₁ + F₂', dx: 6, dy: 8 },
   ],
   caption: R`à l'équilibre, $\vec{F_3}$ est l'opposée de $\vec{F_1} + \vec{F_2}$ (en pointillés)`,
 })
@@ -159,7 +159,7 @@ export const sectionsApplications: ChapterSection[] = [
           },
           {
             kind: 'para',
-            text: R`Élève les deux côtés au carré scalaire : $\vec{BC}^{\,2} = (\vec{AC} - \vec{AB})^2 = \vec{AC}^{\,2} - 2\,\vec{AB} \cdot \vec{AC} + \vec{AB}^{\,2}$.`,
+            text: R`Élève les deux côtés au carré scalaire : $\vec{BC}^{\,2} = (\vec{AC} - \vec{AB})^2$ $= \vec{AC}^{\,2} - 2\,\vec{AB} \cdot \vec{AC} + \vec{AB}^{\,2}$.`,
           },
           {
             kind: 'para',
@@ -183,7 +183,7 @@ export const sectionsApplications: ChapterSection[] = [
         steps: [
           { tag: 'côtés', text: R`$c = |AB| = 3$, $b = |AC| = \sqrt{14}$, $a = |BC| = \sqrt{19}$` },
           { tag: 'produit scalaire', text: R`$\vec{AB} \cdot \vec{AC} = -2 + 6 - 2 = 2$, autrement dit $bc\cos\widehat{A} = 2$` },
-          { tag: 'Al Kashi', text: R`$b^2 + c^2 - 2bc\cos\widehat{A} = 14 + 9 - 2 \cdot 2 = 19$` },
+          { tag: 'Al Kashi', text: R`$b^2 + c^2 - 2bc\cos\widehat{A} = 14 + 9 - 2 \cdot 2$ $= 19$` },
         ],
         result: { tag: 'résultat', text: R`on retrouve bien $a^2 = 19$ : le calcul des côtés et celui de l'angle sont cohérents` },
       },
@@ -198,7 +198,7 @@ export const sectionsApplications: ChapterSection[] = [
         blocks: [
           {
             kind: 'para',
-            text: R`$R^2 = \|\vec{F_1} + \vec{F_2}\|^2 = F_1^2 + 2\,\vec{F_1} \cdot \vec{F_2} + F_2^2 = F_1^2 + F_2^2 + 2F_1F_2\cos\theta$.`,
+            text: R`$R^2 = \|\vec{F_1} + \vec{F_2}\|^2$ $= F_1^2 + 2\,\vec{F_1} \cdot \vec{F_2} + F_2^2$ $= F_1^2 + F_2^2 + 2F_1F_2\cos\theta$.`,
           },
           {
             kind: 'para',
@@ -211,7 +211,7 @@ export const sectionsApplications: ChapterSection[] = [
         badge: 'force totale de deux forces',
         formula: R`Deux forces de $50$ N et de $30$ N s'exercent sur un même objet et font un angle de $60^\circ$. Calcule la norme de leur somme.`,
         steps: [
-          { tag: 'carré scalaire', text: R`$R^2 = 50^2 + 30^2 + 2 \cdot 50 \cdot 30 \cdot \cos 60^\circ = 2\,500 + 900 + 1\,500 = 4\,900$` },
+          { tag: 'carré scalaire', text: R`$R^2$ $= 50^2 + 30^2 + 2 \cdot 50 \cdot 30 \cdot \cos 60^\circ$ $= 2\,500 + 900 + 1\,500$ $= 4\,900$` },
         ],
         result: { tag: 'résultat', text: R`$R = 70$ N` },
       },
@@ -230,7 +230,7 @@ export const sectionsApplications: ChapterSection[] = [
         steps: [
           { tag: 'condition d\'équilibre', text: R`$\vec{F_1} + \vec{F_2} + \vec{F_3} = \vec{0}$, donc $\vec{F_3} = -(\vec{F_1} + \vec{F_2})$` },
           { tag: 'composantes', text: R`$\vec{F_1} + \vec{F_2}\begin{pmatrix} -60 \\ 40 \\ -70 \end{pmatrix}$, donc $\vec{F_3}\begin{pmatrix} 60 \\ -40 \\ 70 \end{pmatrix}$` },
-          { tag: 'intensité', text: R`$\|\vec{F_3}\| = \sqrt{3\,600 + 1\,600 + 4\,900} = \sqrt{10\,100} \approx 100{,}5$ N` },
+          { tag: 'intensité', text: R`$\|\vec{F_3}\| = \sqrt{3\,600 + 1\,600 + 4\,900}$ $= \sqrt{10\,100}$ $\approx 100{,}5$ N` },
         ],
         result: { tag: 'résultat', text: R`$\vec{F_3}\begin{pmatrix} 60 \\ -40 \\ 70 \end{pmatrix}$, d'intensité environ $100{,}5$ N` },
         illustration: figEquilibre,
@@ -300,7 +300,7 @@ export const sectionsApplications: ChapterSection[] = [
           },
           {
             kind: 'para',
-            text: R`**Produit** : $\vec{AB} \cdot \vec{AC} = \vec{AM}^{\,2} - \vec{MB}^{\,2} = |AM|^2 - \dfrac{|BC|^2}{4}$, car $|MB| = \dfrac{|BC|}{2}$.`,
+            text: R`**Produit** : $\vec{AB} \cdot \vec{AC} = \vec{AM}^{\,2} - \vec{MB}^{\,2}$ $= |AM|^2 - \dfrac{|BC|^2}{4}$, car $|MB| = \dfrac{|BC|}{2}$.`,
           },
           {
             kind: 'para',
@@ -308,7 +308,7 @@ export const sectionsApplications: ChapterSection[] = [
           },
           {
             kind: 'para',
-            text: R`**Différence des carrés** : $|AB|^2 - |AC|^2 = (\vec{AB} - \vec{AC}) \cdot (\vec{AB} + \vec{AC}) = \vec{CB} \cdot 2\vec{AM} = 2\,\vec{MA} \cdot \vec{BC}$.`,
+            text: R`**Différence des carrés** : $|AB|^2 - |AC|^2$ $= (\vec{AB} - \vec{AC}) \cdot (\vec{AB} + \vec{AC})$ $= \vec{CB} \cdot 2\vec{AM}$ $= 2\,\vec{MA} \cdot \vec{BC}$.`,
           },
         ],
       },
@@ -323,7 +323,7 @@ export const sectionsApplications: ChapterSection[] = [
           { kind: 'illustration', illustration: figDemiCercle },
           {
             kind: 'para',
-            text: R`$\vec{AP} = \vec{v} - \vec{u}$ et $\vec{BP} = \vec{v} + \vec{u}$. Donc $\vec{AP} \cdot \vec{BP} = (\vec{v} - \vec{u}) \cdot (\vec{v} + \vec{u}) = \|\vec{v}\|^2 - \|\vec{u}\|^2 = 0$.`,
+            text: R`$\vec{AP} = \vec{v} - \vec{u}$ et $\vec{BP} = \vec{v} + \vec{u}$. Donc $\vec{AP} \cdot \vec{BP} = (\vec{v} - \vec{u}) \cdot (\vec{v} + \vec{u})$ $= \|\vec{v}\|^2 - \|\vec{u}\|^2$ $= 0$.`,
           },
           {
             kind: 'para',
@@ -341,7 +341,7 @@ export const sectionsApplications: ChapterSection[] = [
           },
           {
             kind: 'para',
-            text: R`Donc $\vec{MA} \cdot \vec{MB} = \vec{MI}^{\,2} - \vec{IA}^{\,2} = |MI|^2 - |IA|^2$. Ce produit est nul exactement quand $|MI| = |IA|$.`,
+            text: R`Donc $\vec{MA} \cdot \vec{MB} = \vec{MI}^{\,2} - \vec{IA}^{\,2}$ $= |MI|^2 - |IA|^2$. Ce produit est nul exactement quand $|MI| = |IA|$.`,
           },
           {
             kind: 'para',
@@ -363,7 +363,7 @@ export const sectionsApplications: ChapterSection[] = [
           },
           {
             kind: 'para',
-            text: R`Alors $\vec{AH} \cdot \vec{BC} = \vec{AH} \cdot (\vec{AC} - \vec{AB}) = \vec{AB} \cdot \vec{AC} - \vec{AC} \cdot \vec{AB} = 0$. Donc $(AH)$ est perpendiculaire à $(BC)$ : c'est la troisième hauteur. Les trois hauteurs passent par $H$.`,
+            text: R`Alors $\vec{AH} \cdot \vec{BC} = \vec{AH} \cdot (\vec{AC} - \vec{AB})$ $= \vec{AB} \cdot \vec{AC} - \vec{AC} \cdot \vec{AB}$ $= 0$. Donc $(AH)$ est perpendiculaire à $(BC)$ : c'est la troisième hauteur. Les trois hauteurs passent par $H$.`,
           },
         ],
       },
@@ -426,7 +426,7 @@ export const sectionsApplications: ChapterSection[] = [
           },
           {
             kind: 'para',
-            text: R`Fixe un point $O$ et insère-le partout : $\vec{MA} = \vec{MO} + \vec{OA}$, et de même pour les autres. On obtient $\vec{v} = (4 + 3 - 5 - 2)\vec{MO} + 4\vec{OA} + 3\vec{OB} - 5\vec{OC} - 2\vec{OD}$.`,
+            text: R`Fixe un point $O$ et insère-le partout : $\vec{MA} = \vec{MO} + \vec{OA}$, et de même pour les autres. On obtient $\vec{v} = (4 + 3 - 5 - 2)\vec{MO}$ $+ 4\vec{OA} + 3\vec{OB} - 5\vec{OC} - 2\vec{OD}$.`,
           },
           {
             kind: 'para',
