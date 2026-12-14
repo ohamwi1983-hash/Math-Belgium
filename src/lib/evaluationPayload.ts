@@ -184,6 +184,9 @@ export type IdGenerateurPilote =
   // --- 64gen9–16 (chantier GÉNÉRATEURS B, 6e (4h) « Fonctions exponentielles et logarithmes », 14/12/2026 ; quiz 64gen15 : thèmes) ---
   | '64gen9' | '64gen10' | '64gen11' | '64gen12' | '64gen13' | '64gen14'
   // --- fin 64gen9–16 ---
+  // --- 64gen22–27 (chantier GÉNÉRATEURS B, 6e (4h) « Intégrales et primitives », 14/12/2026 ; quiz 64gen27 : thèmes) ---
+  | '64gen22' | '64gen24' | '64gen25' | '64gen26'
+  // --- fin 64gen22–27 ---
 
 export type { GeneratorConfig }
 
@@ -556,6 +559,15 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'inequations', quizTheme: 'inequationsExponentielles', label: '' },
   { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'inequations', quizTheme: 'inequationsLogarithme', label: '' },
   // --- fin 64gen15 ---
+  // --- 64gen27 (chantier GÉNÉRATEURS B, 14/12/2026) : quiz vrai/faux 6e (4h) « Intégrales et primitives », banque
+  // `6e-4h/generateurs64/quizIntegrales/…/banqueChapitre.ts`, `quizChapitre` omis (génération locale) ; ids de section du plan du COURS. ---
+  { chapitreSlug: 'integrales-primitives', sectionId: 'theoreme-fondamental', quizTheme: 'integralesDefinies', label: '' },
+  { chapitreSlug: 'integrales-primitives', sectionId: 'primitive', quizTheme: 'quellePrimitive', label: '' },
+  { chapitreSlug: 'integrales-primitives', sectionId: 'primitives-usuelles', quizTheme: 'calculPrimitives', label: '' },
+  { chapitreSlug: 'integrales-primitives', sectionId: 'aire-courbe', quizTheme: 'calculAires', label: '' },
+  { chapitreSlug: 'integrales-primitives', sectionId: 'volumes', quizTheme: 'volumesRevolution', label: '' },
+  { chapitreSlug: 'integrales-primitives', sectionId: 'applications', quizTheme: 'integralesProblemes', label: '' },
+  // --- fin 64gen27 ---
 ]
 
 export function generateursPourSection(chapitreSlug: string, sectionId: string): GeneratorConfig[] {

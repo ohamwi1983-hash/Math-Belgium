@@ -79,6 +79,9 @@ const CH_6E_CONIQUES: ChapitreInfo = { chantier: '6e-6h', chapitreSlug: 'conique
 // 6e (4h) (14/12/2026) : chapitre « Fonctions exponentielles et logarithmes » — 64gen1–8 (GÉNÉRATEURS A) et 64gen9–16
 // (GÉNÉRATEURS B) : même constante, créée à l'identique par les deux chantiers.
 export const CH_64_EXPO_LOG: ChapitreInfo = { chantier: '6e-4h', chapitreSlug: 'fonctions-exponentielles-logarithmes', chapitreTitle: 'Fonctions exponentielles et logarithmes' }
+// 6e (4h), chapitre « Intégrales et primitives » (14/12/2026) — 64gen16–21 (GÉNÉRATEURS A) et 64gen22–27 (GÉNÉRATEURS B) :
+// même constante, créée à l'identique par les deux chantiers.
+export const CH_64_INTEGRALES: ChapitreInfo = { chantier: '6e-4h', chapitreSlug: 'integrales-primitives', chapitreTitle: 'Intégrales et primitives' }
 const CH_4E_CARACTERISTIQUES_FONCTIONS_REFERENCE: ChapitreInfo = { chantier: '4e', chapitreSlug: 'caracteristiques-fonctions-reference', chapitreTitle: "Caractéristiques d'une fonction et fonctions de référence" }
 const CH_4E_STATISTIQUE_DESCRIPTIVE: ChapitreInfo = { chantier: '4e', chapitreSlug: 'statistique-descriptive', chapitreTitle: 'Statistique descriptive à une variable' }
 const CH_4E_CERCLE_TRIGONOMETRIQUE_TRIANGLES: ChapitreInfo = { chantier: '4e', chapitreSlug: 'cercle-trigonometrique-triangles', chapitreTitle: 'Cercle trigonométrique & triangles quelconques' }
@@ -741,4 +744,13 @@ export const ENTRAINEMENT_REGISTRY: Record<string, EntrainementEntry> = {
   '64gen14': entree(CH_64_EXPO_LOG, () => import('./6e-4h/App64gen14').then((m) => ({ default: m.App64gen14 }))), // ← 6gen144 + 6gen88 (détective d'erreurs)
   '64gen15': entree(CH_64_EXPO_LOG, () => import('./6e-4h/App64gen15').then((m) => ({ default: m.App64gen15 }))), // ← 6gen65 + 6gen66 (quiz vrai/faux)
   // --- fin 64gen9–16 ---
+
+  // --- 64gen22–27 : 6e (4h), « Intégrales et primitives » (chantier GÉNÉRATEURS B, 14/12/2026) — copies séparées de générateurs
+  // 6e (6h) ; 64gen23 non utilisé (6gen81 « Aires de formes réelles » ne colle pas à l'ex. 33 du manuel) ---
+  '64gen22': entree(CH_64_INTEGRALES, () => import('./6e-4h/App64gen22').then((m) => ({ default: m.App64gen22 }))), // ← 6gen26 (calcul d'aires)
+  '64gen24': entree(CH_64_INTEGRALES, () => import('./6e-4h/App64gen24').then((m) => ({ default: m.App64gen24 }))), // ← 6gen27 (volumes de révolution)
+  '64gen25': entree(CH_64_INTEGRALES, () => import('./6e-4h/App64gen25').then((m) => ({ default: m.App64gen25 }))), // ← 6gen83 (contenance d'objets)
+  '64gen26': entree(CH_64_INTEGRALES, () => import('./6e-4h/App64gen26').then((m) => ({ default: m.App64gen26 }))), // ← 6gen29 (problèmes)
+  '64gen27': entree(CH_64_INTEGRALES, () => import('./6e-4h/App64gen27').then((m) => ({ default: m.App64gen27 }))), // ← 6gen67 (quiz vrai/faux)
+  // --- fin 64gen22–27 ---
 }

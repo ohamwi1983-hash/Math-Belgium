@@ -606,4 +606,11 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'echelles', generatorId: '64gen13', label: 'Linéariser des données (64gen13)', processus: 3 },
   { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'equations', generatorId: '64gen14', label: "Détective d'erreurs : exponentielles et logarithmes (64gen14)", processus: 3 },
   // --- fin 64gen9–16 ---
+  // --- 64gen22–27 (chantier GÉNÉRATEURS B, 6e (4h) « Intégrales et primitives », 14/12/2026 ; quiz 64gen27 :
+  // QUIZ_THEMES_EVALUATION_PILOTE). Ids de section du plan du COURS (brief commun). ---
+  { chapitreSlug: 'integrales-primitives', sectionId: 'aire-courbe', generatorId: '64gen22', label: "Calcul d'aires par intégrale (64gen22)", processus: 2 },
+  { chapitreSlug: 'integrales-primitives', sectionId: 'volumes', generatorId: '64gen24', label: 'Volumes de révolution (64gen24)', processus: 2 },
+  { chapitreSlug: 'integrales-primitives', sectionId: 'volumes', generatorId: '64gen25', label: "Contenance d'objets de révolution (64gen25)", processus: 3 },
+  { chapitreSlug: 'integrales-primitives', sectionId: 'applications', generatorId: '64gen26', label: 'Intégrales : problèmes (64gen26)', processus: 3 },
+  // --- fin 64gen22–27 ---
 ]

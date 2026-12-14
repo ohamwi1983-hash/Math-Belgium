@@ -1680,3 +1680,8 @@ REGROUPEMENTS["64gen8"] = REGROUPEMENTS["6gen16"];
 REGROUPEMENTS["64gen9"] = REGROUPEMENTS["6gen6"]!;
 REGROUPEMENTS["64gen10"] = { ...REGROUPEMENTS["6gen8"]!, formes: [...REGROUPEMENTS["6gen8"]!.formes, ...REGROUPEMENTS["6gen20"]!.formes] };
 // --- fin 64gen9–16 ---
+// --- 64gen22–27 (chantier GÉNÉRATEURS B, 6e (4h) « Intégrales et primitives », 14/12/2026) : les copies reprennent le
+// regroupement de leur générateur 6e (6h) (mêmes énoncés papier) ; 6gen29 et 6gen83 n'en ont pas. ---
+REGROUPEMENTS["64gen22"] = REGROUPEMENTS["6gen26"]!;
+REGROUPEMENTS["64gen24"] = REGROUPEMENTS["6gen27"]!;
+// --- fin 64gen22–27 ---
