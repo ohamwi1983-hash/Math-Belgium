@@ -8191,6 +8191,7 @@ générateurs **56gen75–56gen81** construits en parallèle par le chantier GÉ
   0 `.katex-error`, 0 formule qui défile (`data-deborde`, 12 formules coupées en plusieurs `$…$`), 0 étiquette SVG rognée,
   0 défilement horizontal, 0 erreur console, les 7 cartes 56gen75–81 présentes, cibles des ateliers ≥ 44 px. Captures relues :
   `scratchpad/c56-continuite/cours/cap/`.
+- **56gen177 « Détective d'erreurs : continuité »** (chantier DÉTECTIVES, 14/12/2026) : carte ajoutée à la fin du point 5 (`valeurs-intermediaires`, après 56gen79), description en français simple ; huit types d'erreur (continuité en a sans a ∈ dom f, limites égales mais ≠ f(a), paramètre et division par m, forme 0 ⁄ 0 mal factorisée, δ = |m|·ε, Bolzano sans continuité, f(a)·f(b) > 0 pris pour « aucun zéro », dichotomie qui garde la mauvaise moitié). Rien d'autre changé au cours. Détail : `feuilles-evaluations.md`, « 5e (6h) — Détective d'erreurs 56gen177–56gen180 ».
 
 ## 5e (6h), Chapitre 5 — Dérivées et applications : squelette et plan des chantiers (coordinateur C56D, 06/12/2026)
 
@@ -8563,6 +8564,7 @@ pré-rendues). Aperçu construit, iPhone 13 et 1280 px, clair et sombre, carte +
 d'exercices, tiroirs ouverts (48 vues) : 0 « $ », 0 « [[ », 0 erreur KaTeX, 0 formule débordante, 0 défilement horizontal,
 0 erreur console. Ateliers : les deux nouveaux sans défaut ; les ateliers 4h repris gardent leurs cibles < 44 px et le
 chevauchement « t (min) » de `seuil-grande-roue` (antérieurs, non modifiés ici).
+- **56gen178 « Détective d'erreurs : équations trigonométriques »** (chantier DÉTECTIVES, 14/12/2026) : carte ajoutée à la fin du point 8 (`extremums-sinusoide`, après 56gen121), description en français simple ; huit types d'erreur des points 2, 4, 5, 7 et 8 (seconde famille de l'autre fonction, 2kπ non divisé, période de la tangente, tan A = −tan B, division par cos x, cos 2x mal écrit, mauvais arc, maximum quand A < 0). Rien d'autre changé au cours. Détail : `feuilles-evaluations.md`, « 5e (6h) — Détective d'erreurs 56gen177–56gen180 ».
 
 ## 5e (6h) — Orthogonalité dans l'espace (chantier COURS, 13/12/2026)
 
@@ -8655,6 +8657,7 @@ Réviser, S'entraîner, feuille d'exercices, tiroirs ouverts, iPhone 13 et 1 280
 étiquettes SVG rognées, cibles ≥ 44 px, KaTeX dans le panneau, rotation au glisser et au clavier), 0 échec. Piège corrigé
 au passage : les règles `svg{…}` d'`EspaceCommun.CSS` (fond, bordure) cachaient le radicande des `\sqrt` KaTeX dans le
 Shadow DOM — neutralisées par `.katex svg{…}` dans `CSS_ORTHO`. Captures : `scratchpad/orthogonalite/cours/cap/`.
+- **56gen179 « Détective d'erreurs : orthogonalité dans l'espace »** (chantier DÉTECTIVES, 14/12/2026) : carte ajoutée à la fin du point 7 (`plan-mediateur`, après l'exemple « Pour aller plus loin — l'Atomium » ; ajout en fin de blocs, rangs des blocs précédents inchangés), description en français simple ; sept types d'erreur des points 1, 2, 4, 5, 6 et 7. Rien d'autre changé au cours. Détail : `feuilles-evaluations.md`, « 5e (6h) — Détective d'erreurs 56gen177–56gen180 ».
 
 ## 5e (6h) — Géométrie vectorielle du plan et de l'espace (chantier COURS, 13/12/2026)
 
@@ -8805,3 +8808,5 @@ débordante ou qui défile, 0 élément hors écran, 0 défilement horizontal, 0
 (valeurs calculées — P = A + λu⃗, distances 8⁄3, 2, 4⁄√3, traces (3 ; 2 ; 4), déterminants −9, 12, 7, 0, −33 après saisie de
 « −1⁄2 », nature des six positions de trois plans —, verdicts, textes interdits, aria, étiquettes SVG rognées, cibles ≥ 44 px,
 KaTeX dans le panneau, rotation au glisser), 0 échec. Captures : `scratchpad/analytique/cours/cap/`.
+
+- **56gen180 « Détective d'erreurs : géométrie vectorielle »** (chantier DÉTECTIVES, 14/12/2026) : carte ajoutée à la fin du point 17 (`applications-geometriques`, dernier point du chapitre ; ajout en fin de blocs), description en français simple ; huit types d'erreur des points 5 à 16 (« origine − extrémité », cote oubliée, colinéarité sur deux composantes, troisième équation de coplanarité, travail avec sin θ, angle en B avec AB, orthogonalité testée comme une colinéarité, signe d'Al Kashi). Rien d'autre changé au cours. Détail : `feuilles-evaluations.md`, « 5e (6h) — Détective d'erreurs 56gen177–56gen180 ».

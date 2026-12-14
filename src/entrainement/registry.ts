@@ -698,4 +698,10 @@ export const ENTRAINEMENT_REGISTRY: Record<string, EntrainementEntry> = {
   '56gen162': entree(CH_56_ANALYTIQUE_ESPACE, () => import('./5e-6h/App56gen162').then((m) => ({ default: m.App56gen162 }))),
   '56gen163': entree(CH_56_ANALYTIQUE_ESPACE, () => import('./5e-6h/App56gen163').then((m) => ({ default: m.App56gen163 }))),
   '56gen164': entree(CH_56_ANALYTIQUE_ESPACE, () => import('./5e-6h/App56gen164').then((m) => ({ default: m.App56gen164 }))),
+  // --- 56gen177–180 : « Détective d'erreurs » de quatre chapitres de la 5e (6h) (chantier DÉTECTIVES, 14/12/2026) ---
+  '56gen177': entree(CH_56_CONTINUITE, () => import('./5e-6h/App56gen177').then((m) => ({ default: m.App56gen177 }))),
+  '56gen178': entree(CH_56_EQUATIONS_TRIGO, () => import('./5e-6h/App56gen178').then((m) => ({ default: m.App56gen178 }))),
+  '56gen179': entree(CH_56_ORTHOGONALITE, () => import('./5e-6h/App56gen179').then((m) => ({ default: m.App56gen179 }))),
+  '56gen180': entree(CH_56_VECTORIELLE, () => import('./5e-6h/App56gen180').then((m) => ({ default: m.App56gen180 }))),
+  // --- fin 56gen177–180 ---
 }

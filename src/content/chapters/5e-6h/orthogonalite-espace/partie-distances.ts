@@ -478,6 +478,16 @@ export const sectionsDistances: ChapterSection[] = [
           { kind: 'para', text: R`Les six milieux sont donc dans le plan médiateur de la diagonale. Ce plan est perpendiculaire à la diagonale verticale, et il passe par la boule centrale : c'est un plan horizontal.` },
         ],
       },
+      {
+        kind: 'entrainement',
+        title: 'Détective d’erreurs : orthogonalité dans l’espace',
+        generatorId: '56gen179',
+        description: [
+          'Le raisonnement d’un élève dans un cube contient une seule ligne fausse. Trouve-la, nomme l’erreur, puis corrige-la. L’erreur peut être une seule droite pour montrer qu’une droite est perpendiculaire à un plan. Ce peut être deux droites gauches dites parallèles, ou dites orthogonales sans preuve. Ou encore deux plans dits perpendiculaires sans raison, ou une distance mesurée sur une mauvaise droite. Ou un point en trop dans le plan médiateur.',
+        ],
+        chantier: '5e-6h',
+        whereLabel: '5e (6h) → « 179. Détective d’erreurs : orthogonalité dans l’espace »',
+      },
     ],
   },
 ]

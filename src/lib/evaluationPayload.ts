@@ -173,6 +173,8 @@ export type IdGenerateurPilote =
   | '56gen143' | '56gen144' | '56gen145' | '56gen146' | '56gen147' | '56gen148' | '56gen149' | '56gen150' | '56gen151'
   // 56gen153–164 : « Géométrie analytique de l'espace », droites et plans de l'espace (GÉNÉRATEURS A)
   | '56gen153' | '56gen154' | '56gen155' | '56gen156' | '56gen157' | '56gen158' | '56gen159' | '56gen160' | '56gen161' | '56gen162' | '56gen163' | '56gen164'
+  // 56gen177–180 : « Détective d'erreurs » (continuité, équations trigonométriques, orthogonalité, géométrie vectorielle ; 14/12/2026)
+  | '56gen177' | '56gen178' | '56gen179' | '56gen180'
 
 export type { GeneratorConfig }
 

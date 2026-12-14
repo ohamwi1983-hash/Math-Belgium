@@ -444,6 +444,16 @@ export const sectionsInequations: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: "5e (6h) → « 121. Extremums d'une fonction sinusoïdale »",
       },
+      {
+        kind: 'entrainement',
+        title: 'Détective d’erreurs : équations trigonométriques',
+        generatorId: '56gen178',
+        description: [
+          'La résolution d’un élève contient une seule ligne fausse. Trouve-la, nomme l’erreur, puis donne les bonnes solutions. L’erreur peut être une famille de solutions fausse, un 2kπ pas divisé ou la période de la tangente. Ce peut être aussi un signe « − » oublié, une division par cos x ou une formule de cos 2x fausse. Ou encore le mauvais arc dans une inéquation, ou un maximum mal placé quand A est négatif.',
+        ],
+        chantier: '5e-6h',
+        whereLabel: '5e (6h) → « 178. Détective d’erreurs : équations trigonométriques »',
+      },
     ],
   },
 ]

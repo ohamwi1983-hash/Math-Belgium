@@ -1121,6 +1121,18 @@ EVALUATION_ADAPTER_REGISTRY_56['56gen162'] = versionPapier(adaptateur56gen162) a
 EVALUATION_ADAPTER_REGISTRY_56['56gen163'] = versionPapier(adaptateur56gen163) as unknown as AdaptateurFeuilleExercices<never>
 EVALUATION_ADAPTER_REGISTRY_56['56gen164'] = versionPapier(adaptateur56gen164) as unknown as AdaptateurFeuilleExercices<never>
 
+// --- 56gen177–180 : « Détective d'erreurs » (chantier DÉTECTIVES, 14/12/2026) — socle `communDetective56`, groupe à verdict
+// `groupe_erreur`, niveau et durée constants (`sansCharge`). ---
+import { adaptateurEvaluationDetectiveContinuite as adaptateur56gen177 } from '../entrainement/5e-6h/generateurs56/detectiveContinuite/exportEvaluation'
+import { adaptateurEvaluationDetectiveEquationsTrigo as adaptateur56gen178 } from '../entrainement/5e-6h/generateurs56/detectiveEquationsTrigo/exportEvaluation'
+import { adaptateurEvaluationDetectiveOrthogonalite as adaptateur56gen179 } from '../entrainement/5e-6h/generateurs56/detectiveOrthogonalite/exportEvaluation'
+import { adaptateurEvaluationDetectiveVectorielle as adaptateur56gen180 } from '../entrainement/5e-6h/generateurs56/detectiveVectorielle/exportEvaluation'
+EVALUATION_ADAPTER_REGISTRY_56['56gen177'] = versionPapier(adaptateur56gen177) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen178'] = versionPapier(adaptateur56gen178) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen179'] = versionPapier(adaptateur56gen179) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen180'] = versionPapier(adaptateur56gen180) as unknown as AdaptateurFeuilleExercices<never>
+// --- fin 56gen177–180 ---
+
 /** Lookup unique par `generatorId`, tous chantiers portés confondus — `evaluationLocal.ts` n'a pas
  * à savoir quel chantier a produit quel générateur. Chaque adaptateur reçoit ici son
  * `regroupement` a), b), c) (`export/regroupementsPapier.ts`, découpe de son énoncé papier — déjà

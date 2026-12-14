@@ -566,4 +566,10 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'distances', generatorId: '56gen162', label: "Distance d'un point à un plan (56gen162)", processus: 2 },
   { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'distances', generatorId: '56gen163', label: "Distance d'un point à une droite (56gen163)", processus: 2 },
   { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'distances', generatorId: '56gen164', label: "Perpendiculaire commune de deux droites gauches (56gen164)", processus: 3 },
+  // --- 56gen177–180 : « Détective d'erreurs » (chantier DÉTECTIVES, 14/12/2026), carte dans le dernier point de chaque chapitre ---
+  { chapitreSlug: 'continuite', sectionId: 'valeurs-intermediaires', generatorId: '56gen177', label: "Détective d'erreurs : continuité (56gen177)", processus: 3 },
+  { chapitreSlug: 'equations-inequations-trigonometriques', sectionId: 'extremums-sinusoide', generatorId: '56gen178', label: "Détective d'erreurs : équations trigonométriques (56gen178)", processus: 3 },
+  { chapitreSlug: 'orthogonalite-espace', sectionId: 'plan-mediateur', generatorId: '56gen179', label: "Détective d'erreurs : orthogonalité dans l'espace (56gen179)", processus: 3 },
+  { chapitreSlug: 'geometrie-vectorielle', sectionId: 'applications-geometriques', generatorId: '56gen180', label: "Détective d'erreurs : géométrie vectorielle (56gen180)", processus: 3 },
+  // --- fin 56gen177–180 ---
 ]
