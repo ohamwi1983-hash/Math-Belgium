@@ -4413,6 +4413,14 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
        "Appliquer"
       ],
       "href": "/entrainement/5e-6h/56gen121"
+     },
+     {
+      "titre": "Détective d’erreurs : équations trigonométriques",
+      "code": "56gen178",
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/5e-6h/56gen178"
      }
     ],
     "ateliers": [
@@ -4942,6 +4950,14 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
        "Appliquer"
       ],
       "href": "/entrainement/5e-6h/56gen79"
+     },
+     {
+      "titre": "Détective d’erreurs : continuité",
+      "code": "56gen177",
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/5e-6h/56gen177"
      }
     ],
     "ateliers": [
@@ -5503,7 +5519,16 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     "n": 7,
     "id": "plan-mediateur",
     "titre": "Plan médiateur",
-    "exercices": [],
+    "exercices": [
+     {
+      "titre": "Détective d’erreurs : orthogonalité dans l’espace",
+      "code": "56gen179",
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/5e-6h/56gen179"
+     }
+    ],
     "ateliers": [
      {
       "nom": "Le plan médiateur",
@@ -5858,7 +5883,16 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     "n": 17,
     "id": "applications-geometriques",
     "titre": "Démontrer en géométrie",
-    "exercices": [],
+    "exercices": [
+     {
+      "titre": "Détective d’erreurs : géométrie vectorielle",
+      "code": "56gen180",
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/5e-6h/56gen180"
+     }
+    ],
     "ateliers": []
    }
   ],
@@ -5870,6 +5904,387 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      "Connaître"
     ],
     "href": "/entrainement/5e-6h/56gen152"
+   }
+  ]
+ },
+ "5e-6h/geometrie-analytique-espace": {
+  "points": [
+   {
+    "n": 1,
+    "id": "vecteur-directeur-droite",
+    "titre": "Équation vectorielle",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 2,
+    "id": "equations-parametriques-droite",
+    "titre": "Équations paramétriques",
+    "exercices": [
+     {
+      "titre": "Équations d'une droite de l'espace",
+      "code": "56gen153",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-6h/56gen153"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Une droite de l'espace",
+      "tag": "droite-espace-widget"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "id": "equations-cartesiennes-droite",
+    "titre": "Équations cartésiennes",
+    "exercices": [
+     {
+      "titre": "Droite donnée par deux plans",
+      "code": "56gen154",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-6h/56gen154"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 4,
+    "id": "equations-plan",
+    "titre": "Équations d'un plan",
+    "exercices": [
+     {
+      "titre": "Équations d'un plan",
+      "code": "56gen155",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-6h/56gen155"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 5,
+    "id": "equation-cartesienne-plan",
+    "titre": "Équation cartésienne",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 6,
+    "id": "vecteur-normal",
+    "titre": "Vecteur normal",
+    "exercices": [
+     {
+      "titre": "Plan et vecteur normal",
+      "code": "56gen156",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-6h/56gen156"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Vecteur normal et distance au plan",
+      "tag": "distance-point-plan-widget"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "id": "traces-plan",
+    "titre": "Traces d'un plan",
+    "exercices": [
+     {
+      "titre": "Plans et droites particuliers",
+      "code": "56gen157",
+      "competences": [
+       "Connaître"
+      ],
+      "href": "/entrainement/5e-6h/56gen157"
+     },
+     {
+      "titre": "Traces d'un plan",
+      "code": "56gen158",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-6h/56gen158"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Les traces d'un plan",
+      "tag": "traces-plan-widget"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "id": "matrices-determinants",
+    "titre": "Matrices et déterminants",
+    "exercices": [
+     {
+      "titre": "Lire et écrire une matrice",
+      "code": "56gen165",
+      "competences": [
+       "Connaître"
+      ],
+      "href": "/entrainement/5e-6h/56gen165"
+     },
+     {
+      "titre": "Déterminant d'ordre 2, règle de Sarrus",
+      "code": "56gen166",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-6h/56gen166"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "La règle de Sarrus pas à pas",
+      "tag": "sarrus-widget"
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "id": "mineurs-cofacteurs",
+    "titre": "Mineurs et cofacteurs",
+    "exercices": [
+     {
+      "titre": "Mineurs, cofacteurs, développement",
+      "code": "56gen167",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-6h/56gen167"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 10,
+    "id": "proprietes-determinants",
+    "titre": "Propriétés des déterminants",
+    "exercices": [
+     {
+      "titre": "Propriétés des déterminants",
+      "code": "56gen168",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-6h/56gen168"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 11,
+    "id": "plan-par-determinant",
+    "titre": "Plan par un déterminant",
+    "exercices": [
+     {
+      "titre": "Équation d'un plan par un déterminant",
+      "code": "56gen169",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-6h/56gen169"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 12,
+    "id": "parallelisme-orthogonalite",
+    "titre": "Parallèles et orthogonaux",
+    "exercices": [
+     {
+      "titre": "Deux plans : parallèles, perpendiculaires",
+      "code": "56gen159",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-6h/56gen159"
+     },
+     {
+      "titre": "Deux droites de l'espace",
+      "code": "56gen161",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-6h/56gen161"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 13,
+    "id": "intersections",
+    "titre": "Point de percée",
+    "exercices": [
+     {
+      "titre": "Droite et plan : point de percée, parallélisme",
+      "code": "56gen160",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-6h/56gen160"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 14,
+    "id": "distances",
+    "titre": "Distances",
+    "exercices": [
+     {
+      "titre": "Distance d'un point à un plan",
+      "code": "56gen162",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-6h/56gen162"
+     },
+     {
+      "titre": "Distance d'un point à une droite",
+      "code": "56gen163",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-6h/56gen163"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 15,
+    "id": "perpendiculaire-commune",
+    "titre": "Perpendiculaire commune",
+    "exercices": [
+     {
+      "titre": "Perpendiculaire commune de deux droites gauches",
+      "code": "56gen164",
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/5e-6h/56gen164"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 16,
+    "id": "systemes-substitution",
+    "titre": "Systèmes et substitution",
+    "exercices": [
+     {
+      "titre": "Solution unique ou non ?",
+      "code": "56gen172",
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/5e-6h/56gen172"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 17,
+    "id": "methode-gauss",
+    "titre": "Méthode de Gauss",
+    "exercices": [
+     {
+      "titre": "Méthode de Gauss, ligne par ligne",
+      "code": "56gen170",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-6h/56gen170"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 18,
+    "id": "regle-cramer",
+    "titre": "Règle de Cramer",
+    "exercices": [
+     {
+      "titre": "Règle de Cramer",
+      "code": "56gen171",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-6h/56gen171"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 19,
+    "id": "interpretation-geometrique",
+    "titre": "Interprétation géométrique",
+    "exercices": [
+     {
+      "titre": "Interprétation géométrique d'un système",
+      "code": "56gen173",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-6h/56gen173"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Trois plans et leurs points communs",
+      "tag": "systeme-trois-plans-widget"
+     }
+    ]
+   },
+   {
+    "n": 20,
+    "id": "discussion-parametre",
+    "titre": "Discuter un système",
+    "exercices": [
+     {
+      "titre": "Discuter un système avec un paramètre",
+      "code": "56gen174",
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/5e-6h/56gen174"
+     },
+     {
+      "titre": "Détective d'erreurs : géométrie analytique de l'espace",
+      "code": "56gen175",
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/5e-6h/56gen175"
+     }
+    ],
+    "ateliers": []
+   }
+  ],
+  "quiz": [
+   {
+    "titre": "Vrai ou faux : géométrie analytique de l'espace",
+    "code": "56gen176",
+    "competences": [
+     "Connaître"
+    ],
+    "href": "/entrainement/5e-6h/56gen176"
    }
   ]
  },
