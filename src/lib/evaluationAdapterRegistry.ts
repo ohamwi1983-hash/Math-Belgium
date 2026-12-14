@@ -1048,6 +1048,32 @@ EVALUATION_ADAPTER_REGISTRY_56['56gen126'] = versionPapier(adaptateur56gen126) a
 EVALUATION_ADAPTER_REGISTRY_56['56gen127'] = versionPapier(adaptateur56gen127) as unknown as AdaptateurFeuilleExercices<never>
 EVALUATION_ADAPTER_REGISTRY_56['56gen128'] = versionPapier(adaptateur56gen128) as unknown as AdaptateurFeuilleExercices<never>
 EVALUATION_ADAPTER_REGISTRY_56['56gen129'] = versionPapier(adaptateur56gen129) as unknown as AdaptateurFeuilleExercices<never>
+// 5e (6h) — « Géométrie vectorielle du plan et de l'espace » (13/12/2026) : 56gen131–142, calcul vectoriel dans l'espace
+// (GÉNÉRATEURS A ; socle d'écrans, étapes en données `communVectorielle/etapes.ts`, `commun56/adaptateurEcrans56.ts`).
+import { adaptateurEvaluationCoordonneesEspace as adaptateur56gen131 } from '../entrainement/5e-6h/generateurs56/coordonneesEspace/exportEvaluation'
+import { adaptateurEvaluationPointRelation as adaptateur56gen132 } from '../entrainement/5e-6h/generateurs56/pointRelation/exportEvaluation'
+import { adaptateurEvaluationCombinaisonVecteurs3D as adaptateur56gen133 } from '../entrainement/5e-6h/generateurs56/combinaisonVecteurs3D/exportEvaluation'
+import { adaptateurEvaluationSommeSolide as adaptateur56gen134 } from '../entrainement/5e-6h/generateurs56/sommeSolide/exportEvaluation'
+import { adaptateurEvaluationPointCube as adaptateur56gen135 } from '../entrainement/5e-6h/generateurs56/pointCube/exportEvaluation'
+import { adaptateurEvaluationColinearite3D as adaptateur56gen136 } from '../entrainement/5e-6h/generateurs56/colinearite3D/exportEvaluation'
+import { adaptateurEvaluationCoplanarite as adaptateur56gen137 } from '../entrainement/5e-6h/generateurs56/coplanarite/exportEvaluation'
+import { adaptateurEvaluationNormeDistance3D as adaptateur56gen138 } from '../entrainement/5e-6h/generateurs56/normeDistance3D/exportEvaluation'
+import { adaptateurEvaluationMilieuGravite as adaptateur56gen139 } from '../entrainement/5e-6h/generateurs56/milieuGravite/exportEvaluation'
+import { adaptateurEvaluationDecompositionCube as adaptateur56gen140 } from '../entrainement/5e-6h/generateurs56/decompositionCube/exportEvaluation'
+import { adaptateurEvaluationParallelogrammeEspace as adaptateur56gen141 } from '../entrainement/5e-6h/generateurs56/parallelogrammeEspace/exportEvaluation'
+import { adaptateurEvaluationPositionsAvions as adaptateur56gen142 } from '../entrainement/5e-6h/generateurs56/positionsAvions/exportEvaluation'
+EVALUATION_ADAPTER_REGISTRY_56['56gen131'] = versionPapier(adaptateur56gen131) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen132'] = versionPapier(adaptateur56gen132) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen133'] = versionPapier(adaptateur56gen133) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen134'] = versionPapier(adaptateur56gen134) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen135'] = versionPapier(adaptateur56gen135) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen136'] = versionPapier(adaptateur56gen136) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen137'] = versionPapier(adaptateur56gen137) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen138'] = versionPapier(adaptateur56gen138) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen139'] = versionPapier(adaptateur56gen139) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen140'] = versionPapier(adaptateur56gen140) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen141'] = versionPapier(adaptateur56gen141) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen142'] = versionPapier(adaptateur56gen142) as unknown as AdaptateurFeuilleExercices<never>
 // 5e (6h) — « Géométrie vectorielle du plan et de l'espace » (13/12/2026) : 56gen143–56gen151 (chantier GÉNÉRATEURS B, socle
 // d'écrans, `commun56/adaptateurEcrans56.ts`) ; le quiz 56gen152 passe par `QUIZ_THEMES_EVALUATION_PILOTE` (evaluationPayload.ts).
 import { adaptateurEvaluationPsDefinition as adaptateur56gen143 } from '../entrainement/5e-6h/generateurs56/psDefinition/exportEvaluation'

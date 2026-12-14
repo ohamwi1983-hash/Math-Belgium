@@ -14,7 +14,7 @@ const R = String.raw
  * trois composantes, plus ce que le manuel ajoute (repère de l'espace, points et vecteurs coplanaires, travail d'une force,
  * produit scalaire, Al Kashi) ; démonstrations complètes, en douceur, repliables. 17 points en quatre parties (un fichier
  * par partie, `geometrie-vectorielle/partie-*.ts`). Générateurs 56gen131–56gen152 construits en parallèle par les chantiers
- * GÉNÉRATEURS A et B (cartes posées d'après la correspondance du brief, à ajuster à la fusion ; quiz 56gen152 dans la
+ * GÉNÉRATEURS A et B (cartes alignées sur les vrais générateurs à la fusion ; quiz 56gen152 dans la
  * synthèse). Six ateliers nouveaux (`repere-espace-widget`, `somme-vecteurs-espace-widget`, `coplanaires-widget`,
  * `travail-force-widget`, `produit-scalaire-projection-widget`, `angle-vecteurs-espace-widget`) + réemploi de
  * `resultante-vecteurs-widget` (4e). Figures 3D : moteur de « Orthogonalité dans l'espace » (`figures.ts`, cavalière 30°).

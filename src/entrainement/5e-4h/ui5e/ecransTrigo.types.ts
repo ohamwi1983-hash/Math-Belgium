@@ -98,9 +98,11 @@ export type SaisieChamp =
     };
 
 /** Ce que l'élève désigne en touchant des points : une droite (2 points), un plan (3 points), un point (1). */
-export type NatureDesignation = "droite" | "plan" | "point";
+/** « vecteur » (5e (6h), « Géométrie vectorielle », 56gen134) : deux points DANS L'ORDRE (origine puis extrémité), tracé
+ * en flèche ; ajout pur, les trois autres natures ne changent pas. */
+export type NatureDesignation = "droite" | "plan" | "point" | "vecteur";
 
-export const POINTS_PAR_NATURE: Record<NatureDesignation, number> = { droite: 2, plan: 3, point: 1 };
+export const POINTS_PAR_NATURE: Record<NatureDesignation, number> = { droite: 2, plan: 3, point: 1, vecteur: 2 };
 
 /** Figure à points touchables : le SVG de base (le même que l'énoncé et le papier) et, dans SON repère (viewBox
  * `largeur` × `hauteur`), la position de chaque point nommé. `droite` / `plan` : tracé de ce qui est désigné (droite
@@ -118,8 +120,8 @@ export interface FigureSommets {
  * majuscules, une par point ; `null` si un caractère n'est pas une lettre (saisie illisible). */
 export function lireNomsDesignation(texte: string): string[] | null {
   const t = (texte ?? "")
-    .replace(/\b(droite|plan|point|sommet)\b/gi, "")
-    .replace(/[\s()[\]{},;.\-–—]/g, "");
+    .replace(/\b(droite|plan|point|sommet|vecteur)\b/gi, "")
+    .replace(/[\s()[\]{},;.\-–—→\u20d7]/g, "");
   if (t === "") return null;
   if (!/^[A-Za-z]+$/.test(t)) return null;
   return t.toUpperCase().split("");
@@ -127,9 +129,9 @@ export function lireNomsDesignation(texte: string): string[] | null {
 
 /** « Droite AG », « Plan BDE », « Point O » — ce que l'élève a désigné, écrit en clair à côté du champ. */
 export function libelleDesignation(nature: NatureDesignation, noms: string[]): string {
-  const debut = nature === "droite" ? "Droite" : nature === "plan" ? "Plan" : "Point";
+  const debut = nature === "droite" ? "Droite" : nature === "plan" ? "Plan" : nature === "vecteur" ? "Vecteur" : "Point";
   const manque = POINTS_PAR_NATURE[nature] - noms.length;
-  if (noms.length === 0) return `${debut} : touche ${nature === "point" ? "un point" : `${POINTS_PAR_NATURE[nature]} points`} sur la figure`;
+  if (noms.length === 0) return `${debut} : touche ${nature === "point" ? "un point" : nature === "vecteur" ? "l'origine, puis l'extrémité," : `${POINTS_PAR_NATURE[nature]} points`} sur la figure`;
   return manque > 0 ? `${debut} ${noms.join("")}… (encore ${manque} point${manque > 1 ? "s" : ""})` : `${debut} ${noms.join("")}`;
 }
 
@@ -156,7 +158,14 @@ export interface LigneIntervalle {
 }
 
 export type ModeEcran =
-  | { type: "champs"; champs: ChampEcran[]; symboles?: { label: string; options: { id: string; latex: string }[] } }
+  | {
+      type: "champs";
+      champs: ChampEcran[];
+      symboles?: { label: string; options: { id: string; latex: string }[] };
+      /** Champs simples CÔTE À CÔTE (`field-row field-row-wrap`, comme `DeuxChampsVecteurs` du 4e) : les trois composantes
+       * d'un vecteur, les trois coordonnées d'un point de l'espace (5e (6h), 56gen131–142). Absent : un champ par ligne. */
+      enLigne?: boolean;
+    }
   /** Ensemble CONSTRUIT (`EnsembleReelGuideBuilder` : « ℝ (tout) », « ℝ (sauf) », « Intervalle(s) », « ∅ (vide) »),
    * jamais tapé (lot 2 de la saisie) ; transmis comme le texte lu par `lireEnsemble` (`ensembleGuideTexte.ts`). */
   | {

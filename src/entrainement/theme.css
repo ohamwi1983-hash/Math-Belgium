@@ -1400,6 +1400,12 @@
   flex-wrap: wrap;
 }
 
+/* Trois composantes ⁄ coordonnées de l'espace (5e (6h), 56gen131–142, mode `enLigne` du socle d'écrans) : une par ligne
+ * sur téléphone (« x_M = [   ] », étiquette à gauche, comme les champs seuls), côte à côte dès 640 px (règle suivante). */
+.entrainement .field-row-trois > * {
+  flex: 1 1 100%;
+}
+
 @media (min-width: 640px) {
   .entrainement .field-row > * {
     flex: 0 1 160px;

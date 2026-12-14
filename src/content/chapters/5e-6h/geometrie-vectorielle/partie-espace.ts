@@ -7,7 +7,7 @@ import { figure3D, aretesPave, aretesPolyedre, pave, sommetsPave, milieu, add, s
  * p. 328–329, explorations 1 à 3 p. 330–331, synthèses 1 et 2 (10.1 à 10.6) p. 338–340, exercices 1 et 2 p. 347
  * (reformulés). Base : le chapitre 4e « Calcul vectoriel » (définition, opposé, multiplication par un réel, somme,
  * Chasles), repris dans l'espace. Sommets d'un cube ou d'un pavé : ABCDEFGH comme en 4e (E au-dessus de A, F de B,
- * G de C, H de D). Cartes : 56gen131 (point 1), 56gen141 et 56gen134 (point 3), 56gen142 (point 4) — liste
+ * G de C, H de D). Cartes : 56gen131 (point 1), 56gen134 et 56gen141 (point 3), 56gen135 (point 4) — liste
  * provisoire, ajustée à la fusion avec les chantiers GÉNÉRATEURS.
  */
 
@@ -310,11 +310,11 @@ export const sectionsEspace: ChapterSection[] = [
       },
       {
         kind: 'entrainement',
-        title: 'Repère de l\'espace : lire et placer des points',
+        title: "Coordonnées d'un point de l'espace",
         generatorId: '56gen131',
-        description: ['Lis les coordonnées des sommets d\'un pavé posé dans un repère de l\'espace. Place un point donné par ses coordonnées. Repère les points des axes et des plans de coordonnées.'],
+        description: ["Lis les coordonnées d'un sommet sur la figure du repère. Calcule celles d'un milieu, puis une distance exacte."],
         chantier: '5e-6h',
-        whereLabel: '5e (6h) → « 131. Repère de l\'espace : lire et placer des points »',
+        whereLabel: "5e (6h) → « 131. Coordonnées d'un point de l'espace »",
       },
     ],
   },
@@ -546,19 +546,19 @@ export const sectionsEspace: ChapterSection[] = [
       },
       {
         kind: 'entrainement',
-        title: 'Somme de vecteurs dans un cube',
-        generatorId: '56gen141',
-        description: ['Sur un cube ou un parallélépipède, écris une somme de vecteurs comme un seul vecteur nommé par deux sommets. Remplace par des vecteurs égaux, puis applique Chasles.'],
+        title: 'Somme de vecteurs dans un parallélépipède',
+        generatorId: '56gen134',
+        description: ['Sur un parallélépipède, écris une somme de vecteurs comme un seul vecteur. Touche ses deux sommets sur la figure.'],
         chantier: '5e-6h',
-        whereLabel: '5e (6h) → « 141. Somme de vecteurs dans un cube »',
+        whereLabel: '5e (6h) → « 134. Somme de vecteurs dans un parallélépipède »',
       },
       {
         kind: 'entrainement',
-        title: 'Réduire une somme de vecteurs (Chasles)',
-        generatorId: '56gen134',
-        description: ['Réduis une expression vectorielle nommée par des points, sans figure : retourne, réordonne, télescope, regroupe les coefficients.'],
+        title: "Parallélogramme dans l'espace",
+        generatorId: '56gen141',
+        description: ["Trouve le quatrième sommet d'un parallélogramme avec AB = DC. Puis dis quelle est sa nature."],
         chantier: '5e-6h',
-        whereLabel: '5e (6h) → « 134. Réduire une somme de vecteurs (Chasles) »',
+        whereLabel: "5e (6h) → « 141. Parallélogramme dans l'espace »",
       },
     ],
   },
@@ -633,11 +633,11 @@ export const sectionsEspace: ChapterSection[] = [
       },
       {
         kind: 'entrainement',
-        title: 'Placer un point défini par une relation (cube)',
-        generatorId: '56gen142',
-        description: ['Sur un cube ou un parallélépipède, transforme une relation vectorielle. Désigne ensuite le point qu\'elle définit : un sommet, le milieu d\'une arête ou le centre d\'une face.'],
+        title: 'Placer un point dans un cube',
+        generatorId: '56gen135',
+        description: ['Dans un cube, suis une relation vectorielle pas à pas. Touche le point atteint, puis le point M.'],
         chantier: '5e-6h',
-        whereLabel: '5e (6h) → « 142. Placer un point défini par une relation »',
+        whereLabel: '5e (6h) → « 135. Placer un point dans un cube »',
       },
     ],
   },

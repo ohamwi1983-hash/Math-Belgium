@@ -167,6 +167,8 @@ export type IdGenerateurPilote =
   | '56gen109' | '56gen110' | '56gen111' | '56gen112' | '56gen113' | '56gen114' | '56gen115' | '56gen116' | '56gen117'
   | '56gen119' | '56gen120' | '56gen121' | '56gen122' | '56gen123' | '56gen124' | '56gen125'
   | '56gen126' | '56gen127' | '56gen128' | '56gen129'
+  // 56gen131–142 : « Géométrie vectorielle du plan et de l'espace », calcul vectoriel dans l'espace (GÉNÉRATEURS A)
+  | '56gen131' | '56gen132' | '56gen133' | '56gen134' | '56gen135' | '56gen136' | '56gen137' | '56gen138' | '56gen139' | '56gen140' | '56gen141' | '56gen142'
   // 56gen143–151 (chantier GÉNÉRATEURS B, « Géométrie vectorielle du plan et de l'espace », 13/12/2026)
   | '56gen143' | '56gen144' | '56gen145' | '56gen146' | '56gen147' | '56gen148' | '56gen149' | '56gen150' | '56gen151'
 

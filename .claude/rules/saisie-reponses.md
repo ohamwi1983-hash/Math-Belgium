@@ -266,6 +266,12 @@ Pour un générateur NOUVEAU, le socle reste permis : il rend désormais les éc
     point inconnu, nombre de points incomplet, même point deux fois = illisible, SANS tentative ; trois points alignés = faux).
     Placeholder « ex : … » = une désignation lisible et FAUSSE, tirée pour l'instance. La figure de l'énoncé n'est pas
     répétée sur un écran de désignation (`figure(e, phase)` rend `null`). Papier : la figure et « nomme les droites… ».
+- **Champs côte à côte** (13/12/2026, 56gen131–142) : `mode: { type: "champs", …, enLigne: true }` — les champs simples dans un
+  `field-row field-row-wrap` (comme `DeuxChampsVecteurs` du 4e) : trois composantes ⁄ coordonnées de l'espace (`field-row-trois` :
+  une par ligne sur téléphone, côte à côte dès 640 px), r et s, a, b, c. Absent : un champ par ligne (rien ne change ailleurs).
+- **Désigner un VECTEUR** (13/12/2026, 56gen134) : `saisie: { type: "sommets", nature: "vecteur" }` — deux points DANS L'ORDRE
+  (origine puis extrémité), flèche tracée sur la figure, « Vecteur AG » écrit dessous ; « vecteur AG », « →AG » acceptés dans la
+  case. Ajout pur : droite, plan, point inchangés.
 - **Ensemble construit** : `mode: { type: "ensemble", prefixApercu, avecVide? }` → `EnsembleReelGuideBuilder` (« ℝ (tout) »,
   « ℝ (sauf) », « Intervalle(s) », « ∅ (vide) »), transmis comme le texte lu par `lireEnsemble` (`ui5e/ensembleGuideTexte.ts`).
   Bornes irrationnelles (√, π) : `exact: true` (bornes gardées telles qu'écrites). Vérification écrite pour l'écran
