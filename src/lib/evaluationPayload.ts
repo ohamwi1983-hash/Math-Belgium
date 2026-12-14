@@ -171,6 +171,9 @@ export type IdGenerateurPilote =
   | '56gen131' | '56gen132' | '56gen133' | '56gen134' | '56gen135' | '56gen136' | '56gen137' | '56gen138' | '56gen139' | '56gen140' | '56gen141' | '56gen142'
   // 56gen143–151 (chantier GÉNÉRATEURS B, « Géométrie vectorielle du plan et de l'espace », 13/12/2026)
   | '56gen143' | '56gen144' | '56gen145' | '56gen146' | '56gen147' | '56gen148' | '56gen149' | '56gen150' | '56gen151'
+  // --- 56gen165–175 (chantier GÉNÉRATEURS B, « Géométrie analytique de l'espace », 14/12/2026 ; quiz 56gen176 : thèmes) ---
+  | '56gen165' | '56gen166' | '56gen167' | '56gen168' | '56gen169' | '56gen170' | '56gen171' | '56gen172' | '56gen173' | '56gen174' | '56gen175'
+  // --- fin 56gen165–176 ---
 
 export type { GeneratorConfig }
 
@@ -479,6 +482,18 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'geometrie-vectorielle', sectionId: 'vecteurs-orthogonaux', quizTheme: 'piegesClassiques', label: '' },
   { chapitreSlug: 'geometrie-vectorielle', sectionId: 'al-kashi', quizTheme: 'alKashi', label: '' },
   { chapitreSlug: 'geometrie-vectorielle', sectionId: 'travail-force', quizTheme: 'travail', label: '' },
+  // --- 56gen165–176 : quiz 56gen176 (chantier GÉNÉRATEURS B, « Géométrie analytique de l'espace », 14/12/2026). Ids de section
+  // PROVISOIRES (plan du cours inconnu au moment du chantier, ajustés à la fusion). ---
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'equations-droite', quizTheme: 'droites', label: '' },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'equations-plan', quizTheme: 'plans', label: '' },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'vecteur-normal', quizTheme: 'vecteurNormal', label: '' },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'parallelisme-orthogonalite', quizTheme: 'positions', label: '' },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'matrices', quizTheme: 'matrices', label: '' },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'determinants', quizTheme: 'determinants', label: '' },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'methode-gauss', quizTheme: 'systemes', label: '' },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'regle-cramer', quizTheme: 'cramer', label: '' },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'interpretation-geometrique', quizTheme: 'piegesClassiques', label: '' },
+  // --- fin 56gen165–176 ---
   // 5e (6h), « Dérivées et applications » : quiz 56gen101 (chantier D2, 07/12/2026), thèmes reliés aux points du chapitre
   // (dix thèmes de la 4h, dix nouveaux).
   { chapitreSlug: 'derivees-et-applications', sectionId: 'nombre-derive', quizTheme: 'calculParDefinition', label: '' },

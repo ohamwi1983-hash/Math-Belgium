@@ -95,7 +95,58 @@ export type SaisieChamp =
       type: "sommets";
       nature: NatureDesignation;
       figure: FigureSommets;
-    };
+    }
+  | SaisieMatrice
+  | SaisieEnsembleSolutions;
+
+/**
+ * GRILLE DE MATRICE (5e (6h), « Géométrie analytique de l'espace », 56gen165–176, 14/12/2026 — ajout pur) : un champ par
+ * terme, rangés en lignes et colonnes entre deux grandes parenthèses, une barre verticale avant la colonne des termes
+ * indépendants (`barre`) ; composant partagé `entrainement/components/GrilleMatrice.tsx`. Frappe jamais bloquée (seul
+ * `normaliserSigneMoins`). Chaîne transmise : les cases, ligne par ligne, jointes par `SEPARATEUR_CASES`
+ * (`encoderCases` ⁄ `decoderCases`) ; `null` tant qu'une case est vide.
+ */
+export interface SaisieMatrice {
+  type: "matrice";
+  lignes: number;
+  colonnes: number;
+  /** Barre verticale APRÈS la colonne d'indice `barre - 1` (matrice d'un système : `barre = colonnes - 1`). */
+  barre?: number;
+  /** Étiquettes KaTeX à gauche des lignes (« L_1 », « L_2 »…) ; absent : aucune. */
+  etiquettesLignes?: string[];
+  /** Nom des cases pour le lecteur d'écran (« coefficient de x »…), par colonne ; défaut « colonne j ». */
+  nomsColonnes?: string[];
+  /** Cases DONNÉES (non modifiables), ligne par ligne : `null` = case à remplir. */
+  fixes?: (string | null)[][];
+}
+
+/**
+ * ENSEMBLE DES SOLUTIONS d'un système, construit (jamais tapé en entier — `saisie-reponses.md`, A-6) : boutons « Un seul
+ * triplet » ⁄ « Aucune solution » ⁄ « Une infinité, en fonction de λ » ⁄ « … de λ et μ », puis un champ par inconnue
+ * (« x = », « y = », « z = ») ; aperçu KaTeX de S. Composant partagé `entrainement/components/EnsembleSolutionsSysteme.tsx`
+ * (56gen165–176, 14/12/2026 — ajout pur). Chaîne transmise : `forme` puis les champs, joints par `SEPARATEUR_CASES`
+ * (`FORME_VIDE` seul pour « Aucune solution ») ; vérifiée par SUBSTITUTION par le générateur, jamais par le texte.
+ */
+export interface SaisieEnsembleSolutions {
+  type: "ensembleSolutions";
+  /** Inconnues en KaTeX (« x », « y », « z » ; « x_1 »…). */
+  inconnues: string[];
+  /** Formes proposées (dans l'ordre des boutons). */
+  formes: FormeEnsembleSolutions[];
+  /** Exemple de chaque forme (« ex : 13/7 », « ex : 7 − 13λ »). */
+  placeholders: Partial<Record<FormeEnsembleSolutions, string>>;
+  /** Aperçu KaTeX de S d'après les champs (`null` : rien — saisie illisible). */
+  apercu?: (forme: FormeEnsembleSolutions, champs: string[]) => string | null;
+  /** Rappel de syntaxe sous les champs (« λ s'écrit aussi lambda… »). */
+  aideSaisie?: string;
+}
+
+export type FormeEnsembleSolutions = "unique" | "vide" | "lambda" | "lambdaMu";
+export const FORME_VIDE = "vide";
+/** Séparateur des cases d'une grille ⁄ des champs d'un ensemble (jamais tapé : caractère de contrôle). */
+export const SEPARATEUR_CASES = "\u001f";
+export const encoderCases = (cases: string[]): string => cases.join(SEPARATEUR_CASES);
+export const decoderCases = (texte: string): string[] => (texte ?? "").split(SEPARATEUR_CASES);
 
 /** Ce que l'élève désigne en touchant des points : une droite (2 points), un plan (3 points), un point (1). */
 /** « vecteur » (5e (6h), « Géométrie vectorielle », 56gen134) : deux points DANS L'ORDRE (origine puis extrémité), tracé

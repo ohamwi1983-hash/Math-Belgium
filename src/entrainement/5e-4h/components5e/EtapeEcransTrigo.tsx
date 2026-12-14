@@ -4,9 +4,11 @@ import { Katex } from "../components/Katex";
 import { ApercuExpressionLatex } from "../components/ApercuExpressionLatex";
 import type { StatutVerification } from "../moteur/statutVerification";
 import { formatMessageErreur } from "../ui/messageErreur";
-import type { AideEcran, ChampEcran, Frag, LigneIntervalle, ModeEcran, SaisieChamp, TableauDonnees } from "../ui5e/ecransTrigo.types";
-import { decoderLigne, encoderLigne, libelleDesignation, lireNomsDesignation, POINTS_PAR_NATURE, VALEUR_VIDE } from "../ui5e/ecransTrigo.types";
+import type { AideEcran, ChampEcran, FormeEnsembleSolutions, Frag, LigneIntervalle, ModeEcran, SaisieChamp, TableauDonnees } from "../ui5e/ecransTrigo.types";
+import { decoderLigne, encoderCases, encoderLigne, FORME_VIDE, libelleDesignation, lireNomsDesignation, POINTS_PAR_NATURE, VALEUR_VIDE } from "../ui5e/ecransTrigo.types";
 import { DesignationSommets } from "../../components/DesignationSommets";
+import { GrilleMatrice } from "../../components/GrilleMatrice";
+import { EnsembleSolutionsSysteme } from "../../components/EnsembleSolutionsSysteme";
 import { ValidationEcran } from "../../components/ValidationEcran";
 import type { ValidationEtapeProps } from "../../components/ValidationEcran";
 import { normaliserSigneMoins } from "../../../lib/normaliserSaisie";
@@ -150,6 +152,18 @@ function valeurSaisie(s: SaisieChamp, etat: EtatSaisie): string | null {
   }
   if (s.type === "boutons") return etat.choix;
   if (s.type === "sommets") return etat.lignes[0].trim() || null;
+  // Grille de matrice (56gen165–176) : toutes les cases remplies (cases données comprises), jointes ligne par ligne.
+  if (s.type === "matrice") {
+    const cases = Array.from({ length: s.lignes * s.colonnes }, (_, k) => s.fixes?.[Math.floor(k / s.colonnes)]?.[k % s.colonnes] ?? (etat.lignes[k] ?? "").trim());
+    return cases.some((c) => c === "") ? null : encoderCases(cases);
+  }
+  // Ensemble des solutions construit (56gen165–176) : forme choisie, puis un champ par inconnue.
+  if (s.type === "ensembleSolutions") {
+    if (etat.choix === null) return null;
+    if (etat.choix === FORME_VIDE) return FORME_VIDE;
+    const champs = s.inconnues.map((_, k) => (etat.lignes[k] ?? "").trim());
+    return champs.some((c) => c === "") ? null : encoderCases([etat.choix, ...champs]);
+  }
   if (etat.choix === "plus") return s.plus ?? SIGNE_PLUS;
   if (etat.choix === "moins") return s.moins ?? SIGNE_MOINS;
   if (etat.choix === "nexiste" && s.nExistePas) return s.nExistePas;
@@ -602,6 +616,75 @@ export function EtapeEcransTrigo({
     );
   }
 
+  /** Grille de matrice (56gen165–176) : « étiquette » au-dessus, un champ par terme (`components/GrilleMatrice.tsx`). */
+  function rendreMatrice(champ: ChampEcran, k: number, s: Extract<SaisieChamp, { type: "matrice" }>) {
+    const etat = etats[k];
+    const i = k + decalage;
+    return (
+      <div key={k} data-champ={k} className="field">
+        {champ.apercuLatex && !gele && <ApercuPropre latex={champ.apercuLatex(etat.lignes.join("\u001f"))} />}
+        {champ.labelLatex && (
+          <p className="field-label field-label-minuscule" style={{ margin: "4px 0 0" }}>
+            <Etiquette champ={champ} />
+          </p>
+        )}
+        <GrilleMatrice
+          label={champ.label}
+          lignes={s.lignes}
+          colonnes={s.colonnes}
+          barre={s.barre}
+          etiquettesLignes={s.etiquettesLignes}
+          nomsColonnes={s.nomsColonnes}
+          fixes={s.fixes}
+          cases={etat.lignes}
+          erreur={faux(i)}
+          desactive={gele}
+          onEntree={valider}
+          onChange={(j, v) =>
+            changerEtat(k, (x) => {
+              const lignes = Array.from({ length: s.lignes * s.colonnes }, (_, m) => x.lignes[m] ?? "");
+              lignes[j] = v;
+              return { ...x, lignes };
+            })
+          }
+        />
+        {aideSous(champ)}
+      </div>
+    );
+  }
+
+  /** Ensemble des solutions construit (56gen165–176) : forme par boutons, puis un champ par inconnue
+   * (`components/EnsembleSolutionsSysteme.tsx`). */
+  function rendreEnsembleSolutions(champ: ChampEcran, k: number, s: Extract<SaisieChamp, { type: "ensembleSolutions" }>) {
+    const etat = etats[k];
+    const i = k + decalage;
+    return (
+      <div key={k} data-champ={k}>
+        <EnsembleSolutionsSysteme
+          label={champ.label}
+          inconnues={s.inconnues}
+          formes={s.formes}
+          placeholders={s.placeholders}
+          forme={etat.choix as FormeEnsembleSolutions | null}
+          champs={etat.lignes}
+          apercu={s.apercu}
+          aideSaisie={s.aideSaisie}
+          erreur={faux(i)}
+          desactive={gele}
+          onEntree={valider}
+          onForme={(f) => changerEtat(k, (x) => ({ ...x, choix: f }))}
+          onChamp={(j, v) =>
+            changerEtat(k, (x) => {
+              const lignes = s.inconnues.map((_, m) => x.lignes[m] ?? "");
+              lignes[j] = v;
+              return { ...x, lignes };
+            })
+          }
+        />
+      </div>
+    );
+  }
+
   /** Limite (comme 5gen20) : limite finie tapée, +∞ / −∞ / « la limite n'existe pas » par boutons. Taper vide le
    * bouton choisi ; choisir un bouton vide le champ (jamais de ∞ inséré dans le champ). */
   function rendreLimite(champ: ChampEcran, k: number, s: Extract<SaisieChamp, { type: "limite" }>) {
@@ -718,6 +801,8 @@ export function EtapeEcransTrigo({
               if (s?.type === "existence") return rendreExistence(champ, k, s);
               if (s?.type === "limite") return rendreLimite(champ, k, s);
               if (s?.type === "boutons") return rendreBoutons(champ, k, s);
+              if (s?.type === "matrice") return rendreMatrice(champ, k, s);
+              if (s?.type === "ensembleSolutions") return rendreEnsembleSolutions(champ, k, s);
               return rendreChampSimple(champ, k);
             });
             // Champs côte à côte (coordonnées d'un point, composantes d'un vecteur : `DeuxChampsVecteurs` du 4e) — opt-in.

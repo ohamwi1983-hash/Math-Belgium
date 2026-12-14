@@ -552,4 +552,18 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'geometrie-vectorielle', sectionId: 'al-kashi', generatorId: '56gen149', label: "Théorème d'Al Kashi (56gen149)", processus: 2 },
   { chapitreSlug: 'geometrie-vectorielle', sectionId: 'travail-force', generatorId: '56gen150', label: "Travail d'une force (56gen150)", processus: 3 },
   { chapitreSlug: 'geometrie-vectorielle', sectionId: 'al-kashi', generatorId: '56gen151', label: "Équilibre de forces dans l'espace (56gen151)", processus: 3 },
+  // --- 56gen165–175 (chantier GÉNÉRATEURS B, « Géométrie analytique de l'espace », 14/12/2026 ; quiz 56gen176 :
+  // QUIZ_THEMES_EVALUATION_PILOTE). Ids de section PROVISOIRES (plan du cours inconnu), ajustés à la fusion. ---
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'matrices', generatorId: '56gen165', label: "Lire et écrire une matrice (56gen165)", processus: 1 },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'determinants', generatorId: '56gen166', label: "Déterminant d'ordre 2, règle de Sarrus (56gen166)", processus: 2 },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'determinants', generatorId: '56gen167', label: "Mineurs, cofacteurs, développement (56gen167)", processus: 2 },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'proprietes-determinants', generatorId: '56gen168', label: "Propriétés des déterminants (56gen168)", processus: 2 },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'equation-plan-determinant', generatorId: '56gen169', label: "Équation d'un plan par un déterminant (56gen169)", processus: 2 },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'methode-gauss', generatorId: '56gen170', label: "Méthode de Gauss, ligne par ligne (56gen170)", processus: 2 },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'regle-cramer', generatorId: '56gen171', label: "Règle de Cramer (56gen171)", processus: 2 },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'systemes-lineaires', generatorId: '56gen172', label: "Solution unique ou non ? (56gen172)", processus: 3 },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'interpretation-geometrique', generatorId: '56gen173', label: "Interprétation géométrique d'un système (56gen173)", processus: 2 },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'discussion-systeme', generatorId: '56gen174', label: "Discuter un système avec un paramètre (56gen174)", processus: 3 },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'discussion-systeme', generatorId: '56gen175', label: "Détective d'erreurs : géométrie analytique de l'espace (56gen175)", processus: 3 },
+  // --- fin 56gen165–176 ---
 ]
