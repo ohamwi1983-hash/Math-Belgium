@@ -62,6 +62,8 @@ export const CH_56_EQUATIONS_TRIGO: ChapitreInfo = { chantier: '5e-6h', chapitre
 export const CH_56_ORTHOGONALITE: ChapitreInfo = { chantier: '5e-6h', chapitreSlug: 'orthogonalite-espace', chapitreTitle: "Orthogonalité dans l'espace" }
 // 56gen131–142 (GÉNÉRATEURS A) et 56gen143–152 (GÉNÉRATEURS B) : même constante, créée à l'identique par les deux chantiers.
 export const CH_56_VECTORIELLE: ChapitreInfo = { chantier: '5e-6h', chapitreSlug: 'geometrie-vectorielle', chapitreTitle: "Géométrie vectorielle du plan et de l'espace" }
+// 56gen153–164 (GÉNÉRATEURS A) et 56gen165–176 (GÉNÉRATEURS B) : même constante, créée à l'identique par les deux chantiers.
+export const CH_56_ANALYTIQUE_ESPACE: ChapitreInfo = { chantier: '5e-6h', chapitreSlug: 'geometrie-analytique-espace', chapitreTitle: "Géométrie analytique de l'espace" }
 const CH_5E_STATISTIQUE_DEUX_VARIABLES: ChapitreInfo = { chantier: '5e-4h', chapitreSlug: 'statistique-deux-variables', chapitreTitle: 'Statistique à deux variables' }
 const CH_6E_FONCTIONS_RECIPROQUES_CYCLOMETRIQUES: ChapitreInfo = { chantier: '6e-6h', chapitreSlug: 'fonctions-reciproques-cyclometriques', chapitreTitle: 'Fonctions réciproques & cyclométriques' }
 const CH_6E_FONCTIONS_EXPONENTIELLES: ChapitreInfo = { chantier: '6e-6h', chapitreSlug: 'fonctions-exponentielles', chapitreTitle: 'Fonctions exponentielles' }
@@ -683,4 +685,17 @@ export const ENTRAINEMENT_REGISTRY: Record<string, EntrainementEntry> = {
   '56gen150': entree(CH_56_VECTORIELLE, () => import('./5e-6h/App56gen150').then((m) => ({ default: m.App56gen150 }))),
   '56gen151': entree(CH_56_VECTORIELLE, () => import('./5e-6h/App56gen151').then((m) => ({ default: m.App56gen151 }))),
   '56gen152': entree(CH_56_VECTORIELLE, () => import('./5e-6h/App56gen152').then((m) => ({ default: m.App56gen152 }))),
+  // --- 5e (6h), « Géométrie analytique de l'espace » (14/12/2026) : 56gen153–164, droites et plans de l'espace (GÉNÉRATEURS A) ---
+  '56gen153': entree(CH_56_ANALYTIQUE_ESPACE, () => import('./5e-6h/App56gen153').then((m) => ({ default: m.App56gen153 }))),
+  '56gen154': entree(CH_56_ANALYTIQUE_ESPACE, () => import('./5e-6h/App56gen154').then((m) => ({ default: m.App56gen154 }))),
+  '56gen155': entree(CH_56_ANALYTIQUE_ESPACE, () => import('./5e-6h/App56gen155').then((m) => ({ default: m.App56gen155 }))),
+  '56gen156': entree(CH_56_ANALYTIQUE_ESPACE, () => import('./5e-6h/App56gen156').then((m) => ({ default: m.App56gen156 }))),
+  '56gen157': entree(CH_56_ANALYTIQUE_ESPACE, () => import('./5e-6h/App56gen157').then((m) => ({ default: m.App56gen157 }))),
+  '56gen158': entree(CH_56_ANALYTIQUE_ESPACE, () => import('./5e-6h/App56gen158').then((m) => ({ default: m.App56gen158 }))),
+  '56gen159': entree(CH_56_ANALYTIQUE_ESPACE, () => import('./5e-6h/App56gen159').then((m) => ({ default: m.App56gen159 }))),
+  '56gen160': entree(CH_56_ANALYTIQUE_ESPACE, () => import('./5e-6h/App56gen160').then((m) => ({ default: m.App56gen160 }))),
+  '56gen161': entree(CH_56_ANALYTIQUE_ESPACE, () => import('./5e-6h/App56gen161').then((m) => ({ default: m.App56gen161 }))),
+  '56gen162': entree(CH_56_ANALYTIQUE_ESPACE, () => import('./5e-6h/App56gen162').then((m) => ({ default: m.App56gen162 }))),
+  '56gen163': entree(CH_56_ANALYTIQUE_ESPACE, () => import('./5e-6h/App56gen163').then((m) => ({ default: m.App56gen163 }))),
+  '56gen164': entree(CH_56_ANALYTIQUE_ESPACE, () => import('./5e-6h/App56gen164').then((m) => ({ default: m.App56gen164 }))),
 }

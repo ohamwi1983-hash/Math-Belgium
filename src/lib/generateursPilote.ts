@@ -552,4 +552,18 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'geometrie-vectorielle', sectionId: 'al-kashi', generatorId: '56gen149', label: "Théorème d'Al Kashi (56gen149)", processus: 2 },
   { chapitreSlug: 'geometrie-vectorielle', sectionId: 'travail-force', generatorId: '56gen150', label: "Travail d'une force (56gen150)", processus: 3 },
   { chapitreSlug: 'geometrie-vectorielle', sectionId: 'al-kashi', generatorId: '56gen151', label: "Équilibre de forces dans l'espace (56gen151)", processus: 3 },
+  // 5e (6h), « Géométrie analytique de l'espace » (14/12/2026) : 56gen153–164 (GÉNÉRATEURS A). Ids de section PROVISOIRES
+  // (plan du chantier COURS inconnu au moment du chantier) — à ajuster à la fusion.
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'droites', generatorId: '56gen153', label: "Équations d'une droite de l'espace (56gen153)", processus: 2 },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'droites', generatorId: '56gen154', label: "Droite donnée par deux plans (56gen154)", processus: 2 },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'plans', generatorId: '56gen155', label: "Équations d'un plan (56gen155)", processus: 2 },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'vecteur-normal', generatorId: '56gen156', label: "Plan et vecteur normal (56gen156)", processus: 2 },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'plans-droites-particuliers', generatorId: '56gen157', label: "Plans et droites particuliers (56gen157)", processus: 1 },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'traces', generatorId: '56gen158', label: "Traces d'un plan (56gen158)", processus: 2 },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'parallelisme-orthogonalite', generatorId: '56gen159', label: "Deux plans : parallèles, perpendiculaires (56gen159)", processus: 2 },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'point-de-percee', generatorId: '56gen160', label: "Droite et plan : point de percée, parallélisme (56gen160)", processus: 2 },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'positions-droites', generatorId: '56gen161', label: "Deux droites de l'espace (56gen161)", processus: 2 },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'distances', generatorId: '56gen162', label: "Distance d'un point à un plan (56gen162)", processus: 2 },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'distances', generatorId: '56gen163', label: "Distance d'un point à une droite (56gen163)", processus: 2 },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'distances', generatorId: '56gen164', label: "Perpendiculaire commune de deux droites gauches (56gen164)", processus: 3 },
 ]
