@@ -35,6 +35,7 @@ import { orthogonaliteEspace } from './chapters/5e-6h/orthogonalite-espace'
 import { geometrieVectorielle } from './chapters/5e-6h/geometrie-vectorielle'
 import { geometrieAnalytiqueEspace } from './chapters/5e-6h/geometrie-analytique-espace'
 import { fonctionsExponentiellesLogarithmes } from './chapters/6e-4h/fonctions-exponentielles-logarithmes'
+import { integralesPrimitives } from './chapters/6e-4h/integrales-primitives'
 
 export interface LevelEntry {
   slug: string
@@ -46,7 +47,7 @@ const NIVEAUX_BRUTS: LevelEntry[] = [
   { slug: '4e', label: '4e', chapters: [fonctionSecondDegre, equationsInequationsSecondDegre, caracteristiquesFonctionsReference, statistiqueDescriptive, cercleTrigonometriqueTriangles, calculVectoriel, geometrieAnalytiquePlane, geometrieDansEspace] },
   { slug: '5e-4h', label: '5e (4h)', chapters: [fonctionsComposees, trigonometrie, suites, limitesAsymptotes, deriveesApplications, statistiqueDeuxVariables] },
   { slug: '5e-6h', label: '5e (6h)', chapters: [nombresReelsSuites, fonctionsTrigonometriques, equationsInequationsTrigonometriques, limitesEtAsymptotes, continuite, deriveesEtApplications, orthogonaliteEspace, geometrieVectorielle, geometrieAnalytiqueEspace, statistiqueADeuxVariables] },
-  { slug: '6e-4h', label: '6e (4h)', chapters: [fonctionsExponentiellesLogarithmes] },
+  { slug: '6e-4h', label: '6e (4h)', chapters: [fonctionsExponentiellesLogarithmes, integralesPrimitives] },
   { slug: '6e-6h', label: '6e (6h)', chapters: [fonctionsReciproquesCyclometriques, fonctionsExponentielles, fonctionsLogarithmes, primitivesIntegrales, nombresComplexes, probabilites, analyseCombinatoire, variablesAleatoires, lieuxGeometriques, coniques] },
 ]
 

@@ -8885,3 +8885,56 @@ KaTeX dans le panneau, rotation au glisser), 0 échec. Captures : `scratchpad/an
     `scripts/verif-6e4h/cours-verif-annees.mjs` (professeur simulé : `/suivi`, `/suivi/plan`, `/entrainer`, `/profil`,
     `/carnet/classes`, `/espace/preparer` à 390 ⁄ 1 280 px : années dans l'ordre 4e, 5e (4h), 5e (6h), 6e (4h), 6e (6h), 0
     défilement, 0 erreur console) ; les 13 ateliers ouverts un à un, 0 erreur.
+
+- **6e (4h), Chapitre 2 — Intégrales et primitives** (`6e-4h/integrales-primitives`, chantier COURS, 14/12/2026) : écrit
+  d'après le manuel 4h (introduction, explorations 1–5, synthèses 1–11, exercices 1–38 ; p. 82–84 « Outils numériques »
+  non fournies), en partant de `6e-6h/primitives-integrales` (inchangé ; slug DIFFÉRENT, les registres sont indexés par
+  slug). Fichiers : `chapters/6e-4h/integrales-primitives.ts` (en-tête, « Avant de commencer », formulaire, synthèse) et
+  quatre parties `…/partie-{integrale,primitives,aires-volumes,applications}.ts` ; lexique
+  `lexiques/6e-4h/integrales-primitives.ts` (46 mots). Constante notée **k** (manuel) ; les ateliers repris la nomment C,
+  leur légende le dit.
+  - **Plan = ordre de la synthèse** (12 points, 4 parties) : « L'intégrale définie » 1 `integrale-definie` (sommes de
+    rectangles, encadrement, limite, notation de Leibniz, variable muette ; explorations 2–3), 2 `approximation`
+    (borne inférieure ⁄ supérieure ⁄ point milieu, trapèzes ; train v = 18 − 0,5t²), 3 `proprietes` (a–f, Chasles, aire
+    signée) ; « Les primitives » 4 `primitive` (F′ = f, famille F + k, intégrale indéfinie, condition F(x₀) = y₀),
+    5 `theoreme-fondamental` (fonction aire, théorème d'existence ADMIS, F(b) − F(a), crochets, lire F sur f), 6
+    `primitives-usuelles` (deux tableaux, ajustement numérique, division euclidienne), 7 `methodes` (substitution,
+    changement de variable, intégration par parties), 8 `changement-bornes` (revenir à x ou adapter les bornes) ;
+    « Aires et volumes » 9 `aire-courbe`, 10 `aire-deux-courbes`, 11 `volumes` (somme de cylindres → π∫f²) ;
+    « Applications » 12 `applications` (valeur moyenne, distance ⁄ vitesse, ressort, coûts, surplus ; exercices
+    « Transférer »).
+  - **Démonstrations = celles du manuel 4h seulement** (4, `exempleLibre` « Démonstration — … ») : ∫ₐᵇ f = F(b) − F(a)
+    (par la fonction aire), indépendance de la primitive, primitives des fonctions composées (depuis (F∘g)′),
+    intégration par parties (depuis la dérivée d'un produit). Théorème d'existence admis (explication en mots).
+  - **Retiré de la version 6h** : longueur d'un arc, retrouver un paramètre, comparer ⁄ encadrer sans calculer, parité,
+    théorème de la moyenne démontré, démonstration de la fonction aire, aire de plus de deux courbes (point de
+    bascule), méthode des rondelles, aire du disque et tronc de cône démontrés, arctan ⁄ arcsin, éléments simples,
+    puissances de sin et cos, taux net, distance avec |v|, a → v → x en deux étapes, Lorenz ⁄ Gini, vidéos. Repris :
+    textes en français facile (rembobiner la vidéo, glissement vertical, fonction aire, « Toujours vérifier »),
+    figures redessinées en `curvePlot` ⁄ `solidRevolution` (aucune photo du manuel), 8 ateliers 6h tels quels
+    (`sommes-riemann-widget`, `famille-primitives-widget`, `condition-initiale-widget`, `fonction-aire-widget`,
+    `ipp-choix-widget`, `aire-signee-widget`, `solide-revolution-widget`, `rectangle-valeur-moyenne-widget`), aucun
+    atelier nouveau.
+  - **Encarts** : 6 « Le sais-tu ? » (Riemann 1854, Newton ⁄ Leibniz, Barrow 1670, Archimède et la parabole, Kepler
+    1613 ⁄ 1615, Oresme vers 1350) et 5 « À quoi ça sert ? » (aire sous la courbe d'un médicament par les trapèzes,
+    position à partir de la vitesse, compteur d'eau = F(b) − F(a), énergie de panneaux solaires 14,4 kWh, pièce tournée
+    sur un tour) ; images déjà présentes seulement.
+  - **Cartes « S'entraîner »** (`chantier: '6e-4h'`, ids prévus, à aligner par le coordinateur) : 64gen20 (point 3),
+    64gen17 (4), 64gen18 et 64gen19 (5), 64gen16 (7), 64gen23 (9), 64gen22 (10), 64gen24 et 64gen25 (11), 64gen26 et
+    64gen21 détective (12), quiz 64gen27 dans la synthèse.
+  - **Erreurs du manuel non recopiées** : p. 76, exemple 4 (primitive de x + 3 + 11⁄(x − 3) : x²⁄2 + 3x + 11 ln|x − 3| + k,
+    le manuel écrit x² ; exemple remplacé par (x² + 1)⁄(x − 2)) ; ex. 37 (pas d'« hyperboloïde », exercice non repris
+    dans le cours). Nombres recalculés : `scratchpad/6e4h/ch2/cours/calculs.py` (114 vérifications).
+  - **Registres** : `ENONCES_DEMONSTRATION['integrales-primitives']` (39 énoncés par clé, slug dans
+    `CHAPITRES_ENONCES_VERIFIES`), `QUESTIONS_COMPREHENSION[…]` (18 questions), `questionsFormules/niveau6e4h.ts` (13
+    questions) ; français simple déclaré (thèmes `derivees`, `integrales`).
+  - **Vérifications (14/12/2026)** : `npm run build` complet (134 pages pré-rendues, dont 97 du guide : +1 chapitre et +1
+    fiche de contenu ; 36 liens de chapitres dans l'accueil pré-rendu ; lisibilité, liens, énoncés, aides OK) ;
+    `controle:lecture` OK ; `scripts/verif-6e4h/ch2-cours-verif-texte.mjs` (1 907 chaînes, KaTeX strict, champs bruts,
+    contenus interdits — hyperboloïde, rondelles, longueur d'arc, Lorenz, arcfonctions, « + C » : 0 problème) ;
+    `scripts/verif-6e4h/ch2-cours-verif-page.mjs` (carte, 12 points, Réviser, S'entraîner à 390 ⁄ 1 280 px, clair ⁄ sombre :
+    64 vues, 0 `$`, 0 `[[`, 0 erreur KaTeX, 0 formule qui déborde — 53 formules longues coupées en plusieurs `$…$`,
+    continuation « $ {}+ … $ » pour garder l'espace d'un « + » binaire (jamais « ${} » dans un `String.raw` :
+    interpolation) —, 0 étiquette rognée, 0 défilement, 0 erreur console ; accueil sans choix et 6e (4h) choisie,
+    « Reprendre », recherche « primitive » → chapitre) ; `scripts/verif-6e4h/ch2-cours-verif-ateliers.mjs` (les 8
+    ateliers ouverts un à un, 4 réglages : 32 ouvertures, 0 NaN ⁄ « $ », 0 erreur).

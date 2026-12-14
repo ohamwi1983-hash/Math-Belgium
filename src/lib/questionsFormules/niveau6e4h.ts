@@ -3,8 +3,8 @@ import type { BanqueFormules } from './types'
 const r = String.raw
 
 /**
- * Questions « Formule » de 6e (4h) — voir `types.ts`. Un seul chapitre pour l'instant, « Fonctions exponentielles et
- * logarithmes » (14/12/2026) : une entrée par point où une formule est enseignée (`id` de section du chapitre), dans
+ * Questions « Formule » de 6e (4h) — voir `types.ts`. Chapitres « Fonctions exponentielles et logarithmes » et « Intégrales et primitives »
+ * (14/12/2026) : une entrée par point où une formule est enseignée (`id` de section du chapitre), dans
  * l'ordre du cours, avec les notations du manuel 4h ($\exp_a$, $\log_a$, $\ln$, règle de l'Hospital).
  */
 export const FORMULES_6E_4H: BanqueFormules = {
@@ -155,6 +155,97 @@ export const FORMULES_6E_4H: BanqueFormules = {
         id: r`$a^u < a^v$ : sens gardé si $a > 1$, inversé si $0 < a < 1$`,
         enonce: r`Complète $a^u < a^v \iff \ldots$ et, pour $u, v > 0$, $\log_a u < \log_a v \iff \ldots$, d'abord si $a > 1$, puis si $0 < a < 1$.`,
         corrige: r`Si $a > 1$ : $u < v$ dans les deux cas (sens gardé). Si $0 < a < 1$ : $u > v$ dans les deux cas (sens inversé).`,
+      },
+    ],
+  },
+  'integrales-primitives': {
+    'integrale-definie': [
+      {
+        id: r`$\int_a^b f(x)\,dx = \lim\limits_{n \to +\infty} \big(f(a_1) + \ldots + f(a_n)\big) \cdot \Delta x$`,
+        enonce: r`Comment définit-on l'intégrale définie $\int_a^b f(x)\,dx$ d'une fonction continue sur $[a\,;b]$ ? Que représente-t-elle si $f$ est positive ?`,
+        corrige: r`C'est la limite, quand $n \to +\infty$, de la somme $f(a_1) \cdot \Delta x + \ldots + f(a_n) \cdot \Delta x$, avec $\Delta x = \dfrac{b-a}{n}$. Si $f \geq 0$, c'est l'aire sous la courbe entre $x = a$ et $x = b$.`,
+      },
+    ],
+    approximation: [
+      {
+        id: r`$\dfrac{1}{2}\big(f(x_i) + f(x_{i+1})\big) \cdot \Delta x$`,
+        enonce: r`Dans la méthode des trapèzes, quelle quantité additionne-t-on pour chaque sous-intervalle $[x_i\,;x_{i+1}]$ ?`,
+        corrige: r`L'aire du trapèze : $\dfrac{1}{2}\big(f(x_i) + f(x_{i+1})\big) \cdot \Delta x$.`,
+      },
+    ],
+    proprietes: [
+      {
+        id: r`$\int_a^b f(x)\,dx = \int_a^c f(x)\,dx + \int_c^b f(x)\,dx$`,
+        enonce: r`Énonce la relation de Chasles pour les intégrales, puis complète : $\int_a^a f(x)\,dx = \ldots$ et $\int_b^a f(x)\,dx = \ldots$`,
+        corrige: r`$\int_a^b f(x)\,dx = \int_a^c f(x)\,dx + \int_c^b f(x)\,dx$ ; $\int_a^a f(x)\,dx = 0$ ; $\int_b^a f(x)\,dx = -\int_a^b f(x)\,dx$.`,
+      },
+    ],
+    primitive: [
+      {
+        id: r`$\int f(x)\,dx = F(x) + k$`,
+        enonce: r`Qu'est-ce qu'une primitive $F$ d'une fonction $f$ ? Comment s'écrit l'intégrale indéfinie de $f$ ?`,
+        corrige: r`$F' = f$. L'intégrale indéfinie est l'ensemble des primitives : $\int f(x)\,dx = F(x) + k$, avec $k$ réel.`,
+      },
+    ],
+    'theoreme-fondamental': [
+      {
+        id: r`$\int_a^b f(x)\,dx = [F(x)]_a^b = F(b) - F(a)$`,
+        enonce: r`Si $f$ est continue sur $[a\,;b]$, que vaut la dérivée de $A(x) = \int_a^x f(t)\,dt$ ? Comment calcule-t-on $\int_a^b f(x)\,dx$ avec une primitive $F$ de $f$ ?`,
+        corrige: r`$A'(x) = f(x)$ (théorème d'existence) ; $\int_a^b f(x)\,dx = [F(x)]_a^b = F(b) - F(a)$.`,
+      },
+    ],
+    'primitives-usuelles': [
+      {
+        id: r`$\int x^n\,dx = \dfrac{x^{n+1}}{n+1} + k$ ; $\int \dfrac{1}{x}\,dx = \ln|x| + k$`,
+        enonce: r`Donne les primitives de $x^n$ (pour $n \neq -1$), de $\dfrac{1}{x}$, de $e^x$, de $\sin x$ et de $\cos x$.`,
+        corrige: r`$\dfrac{x^{n+1}}{n+1} + k$ ; $\ln|x| + k$ ; $e^x + k$ ; $-\cos x + k$ ; $\sin x + k$.`,
+      },
+      {
+        id: r`$\int f\big(g(x)\big) \cdot g'(x)\,dx = F\big(g(x)\big) + k$`,
+        enonce: r`Si $F$ est une primitive de $f$, que vaut $\int f\big(g(x)\big) \cdot g'(x)\,dx$ ? Donne les primitives de $u' u^n$ ($n \neq -1$) et de $\dfrac{u'}{u}$.`,
+        corrige: r`$F\big(g(x)\big) + k$ ; $\dfrac{u^{n+1}}{n+1} + k$ ; $\ln|u| + k$.`,
+      },
+    ],
+    methodes: [
+      {
+        id: r`$\int f(x) \cdot g'(x)\,dx = f(x) \cdot g(x) - \int f'(x) \cdot g(x)\,dx$`,
+        enonce: r`Écris la formule de l'intégration par parties.`,
+        corrige: r`$\int f(x) \cdot g'(x)\,dx = f(x) \cdot g(x) - \int f'(x) \cdot g(x)\,dx$.`,
+      },
+    ],
+    'changement-bornes': [
+      {
+        id: r`$t = g(x)$ : bornes $g(a)$ et $g(b)$`,
+        enonce: r`On calcule $\int_a^b f\big(g(x)\big) \cdot g'(x)\,dx$ en posant $t = g(x)$ et en adaptant les bornes. Quelles sont les nouvelles bornes, et quelle intégrale obtient-on ?`,
+        corrige: r`Les bornes deviennent $g(a)$ et $g(b)$ : $\int_a^b f\big(g(x)\big) \cdot g'(x)\,dx = \int_{g(a)}^{g(b)} f(t)\,dt$.`,
+      },
+    ],
+    'aire-courbe': [
+      {
+        id: r`$\mathcal{A} = \int_a^b f(x)\,dx$ si $f \geq 0$ ; $\mathcal{A} = -\int_a^b f(x)\,dx$ si $f \leq 0$`,
+        enonce: r`Comment calcule-t-on l'aire de la surface limitée par la courbe de $f$, l'axe $Ox$ et les droites $x = a$ et $x = b$, si $f \geq 0$ puis si $f \leq 0$ sur $[a\,;b]$ ?`,
+        corrige: r`Si $f \geq 0$ : $\mathcal{A} = \int_a^b f(x)\,dx$. Si $f \leq 0$ : $\mathcal{A} = -\int_a^b f(x)\,dx$. Si $f$ change de signe, on découpe aux racines.`,
+      },
+    ],
+    'aire-deux-courbes': [
+      {
+        id: r`$\mathcal{A} = \int_a^b \big(f(x) - g(x)\big)\,dx$`,
+        enonce: r`Si $f(x) \geq g(x)$ sur $[a\,;b]$, comment calcule-t-on l'aire de la surface comprise entre les deux courbes et les droites $x = a$ et $x = b$ ?`,
+        corrige: r`$\mathcal{A} = \int_a^b \big(f(x) - g(x)\big)\,dx$.`,
+      },
+    ],
+    volumes: [
+      {
+        id: r`$V = \pi \int_a^b \big(f(x)\big)^2\,dx$`,
+        enonce: r`Donne le volume du solide engendré par la rotation autour de l'axe $Ox$ de la surface limitée par $y = f(x)$, l'axe $Ox$ et les droites $x = a$ et $x = b$.`,
+        corrige: r`$V = \pi \int_a^b \big(f(x)\big)^2\,dx$.`,
+      },
+    ],
+    applications: [
+      {
+        id: r`valeur moyenne $= \dfrac{1}{b-a}\int_a^b f(x)\,dx$`,
+        enonce: r`Donne la formule de la valeur moyenne d'une fonction $f$ sur l'intervalle $[a\,;b]$.`,
+        corrige: r`$\dfrac{1}{b-a}\int_a^b f(x)\,dx$.`,
       },
     ],
   },
