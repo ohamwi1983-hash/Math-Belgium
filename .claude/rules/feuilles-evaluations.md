@@ -7254,3 +7254,60 @@ l'adaptateur et le corrigé sont copiés de force (`inclure` de l'outil de copie
   (Playwright, 390 px clair et 1 280 px sombre, un `?code=` par variante) ; `ch2-B-documents.mjs` (documents réels du
   panneau, 680 ⁄ 820 ⁄ 1 280 px) ; `ch2-B-panneau.ts` (branchements) et `ch2-B-panneau.mjs` (panneau `/evaluation`, sur un
   build de test avec un chapitre FACTICE temporaire, jamais commité). « Je bloque » : non vérifiable sans le chapitre du COURS.
+
+## 6e (4h), « Calcul vectoriel dans l'espace » — 64gen35–64gen42 (chantier GÉNÉRATEURS B, 14/12/2026)
+
+COPIES SÉPARÉES de générateurs 5e (6h) du chapitre « Géométrie vectorielle du plan et de l'espace » (fichiers propres au
+générateur copiés sous `6e-4h/generateurs64/<nom>64/`, imports réécrits vers le partagé IMPORTÉ : socle `AppEcransTrigo`,
+`communVectorielle`, `communProduitScalaire` (outils de calcul seulement), `communDetective56`, `commun56/adaptateurEcrans56`) ;
+les 56gen d'origine ne changent pas (`git diff bf8389fd -- src/entrainement/5e-6h src/entrainement/6e-6h` vide). En-tête
+« 6e (4h) — Entraînement », sous-titre « Calcul vectoriel dans l'espace », espace insécable avant « : » dans les titres.
+**Jamais « produit scalaire »** (ni u⃗ • v⃗) : le manuel 4h écrit le critère x_u x_v + y_u y_v + z_u z_v = 0 (3.12, démontré par
+Pythagore) ; les copies disent « somme des produits des composantes », notée x_ux_v+y_uy_v+z_uz_v (ou S_A, S_B, S_C aux sommets
+d'un triangle, définies dans la consigne). Renvois au cours par NOTION (`commun64/coursPointsVecteurs64.ts`), jamais « (cours,
+point n) ». Condition de coplanarité écrite JUSTE (u⃗, v⃗ non colinéaires ; A, B, C non alignés ; r et s peuvent être nuls).
+
+- **64gen35** ← 56gen140 « Décomposer un vecteur dans un parallélépipède » : `depuisA`, `deuxPoints` gardées (lecture inverse de
+  l'ex. 4 — u⃗ = AB⃗, v⃗ = AD⃗, t⃗ = AE⃗ — et des ex. 2, 3 b ; Chasles « en passant par A », ex. 14 b). Instance = original.
+- **64gen36** ← 56gen138 « Norme et distance dans l'espace » : `distance`, `norme`, `triangle` (ex. 12 b, 13 b–c) gardées ;
+  `origine` AJOUTÉE par petit ajustement de `distance` (|OP| en un écran, ex. 1 d, 3.1) ; `parametre` retirée (aucun exercice).
+  Message d'illisible des carrés remis au gabarit (« un entier comme 107 » → « un nombre entier, par exemple 107 » : écart de
+  56gen138, non corrigé en 5e (6h)).
+- **64gen37** ← 56gen142 « Avions et tour de contrôle : vecteurs-positions » : `avions` gardée (exploration 5) avec un écran
+  AJOUTÉ « distance du premier avion à la tour » (question c de l'exploration), entre la position et le vecteur ; `drone`
+  retirée. Quatre écrans, 1 point chacun.
+- **64gen38** ← 56gen136 « Vecteurs colinéaires, points alignés » : `vecteurs`, `alignes` (ex. 5 a), `parametre` (ex. 10 a ;
+  « colinéaires » au lieu de « parallèles ») ; `directeur` retirée (le manuel 4h ne parle pas de vecteur directeur).
+- **64gen39** ← 56gen137 « Points coplanaires, vecteurs coplanaires » : `vecteurs` gardée ; `parametre` (valeur de m pour D dans
+  le plan ABC) AJUSTÉE en `points` : mêmes données et mêmes écrans AB, AC, r et s, puis un écran VERDICT (ex. 12 a, 13 a, 14 c)
+  au lieu de m. Verdict tiré une fois sur deux AVANT les nombres (non coplanaires : la coordonnée de contrôle de D décalée).
+- **64gen40** ← 56gen148 « Vecteurs orthogonaux et paramètres » : `test` (ex. 9 a), `parametre1` (ex. 10 b, lettre dans un
+  point une fois sur trois), `triangle` (angle droit, ex. 13 b) ; `parametre2` (second degré) retirée. Tous les textes
+  réécrits sans « produit scalaire » (`format.ts`, `corrigeDetaille.ts`).
+- **64gen41** ← 56gen180 « Détective d'erreurs : calcul vectoriel dans l'espace » : `ordreAB`, `coteOubliee`, `colineariteDeux`,
+  `coplanariteTroisieme`, `orthoParColinearite` (critère x_ux_v+… au lieu de « u⃗·v⃗ », renvois par notion) ; retirées :
+  `travailSinus`, `angleSupplementaire`, `alKashiSigne`. Niveau et durée constants (3 · 8).
+- **64gen42** ← 56gen152 (mécanique) quiz vrai ⁄ faux : la banque de 56gen152 portait sur le produit scalaire ; banque PROPRE
+  `quizVecteursEspace64/banque.ts` (8 thèmes dans l'ordre de la synthèse — repère, distances et norme, vecteurs, colinéaires,
+  coplanaires, composantes et milieu, orthogonaux, pièges —, 99 affirmations, 58 vraies, 12 ou 13 par thème ; reprises de
+  56gen152 réécrites sans produit scalaire) ; `nombreExercices` = taille réelle du thème.
+- **Écartés** : 56gen143–147 (produit scalaire, angle), 56gen149 (Al Kashi), 56gen150 (travail), 56gen151 (équilibre de forces).
+  **Non couverts** (pas de nouveau générateur sans l'accord du professeur) : ex. 9 b (w⃗ orthogonal à u⃗ ET à v⃗ : système en a
+  et b), ex. 12 b ⁄ 13 c en entier (aire d'une section : les longueurs sont dans 64gen36, pas l'aire), ex. 14 d (droites
+  parallèles à un plan).
+- **Branchements** (blocs « 64gen35–42 ») : `registry.ts` (`CH_64_VECTEURS_ESPACE`, identique à celle du chantier A),
+  `EVALUATION_ADAPTER_REGISTRY_64` (`versionPapier`), `IdGenerateurPilote`, `generateursPilote.ts` (sections du plan du COURS :
+  `composantes`, `distance-norme`, `colineaires-coplanaires`, `orthogonaux`), `QUIZ_THEMES_EVALUATION_PILOTE` (thèmes du quiz
+  sur `repere`, `distance-origine`, `vecteurs`, `colineaires-coplanaires`, `composantes`, `composantes-ab-milieu`,
+  `distance-norme`, `orthogonaux`), `banquesVraiFaux.ts`, `chapitresFonctionnels.ts` (`calcul-vectoriel-espace`). Pas de
+  `REGROUPEMENTS` (les 56gen n'en ont pas).
+- **Vérifications** (`scripts/verif-6e4h/ch3-B-*`) : `ch3-B-collecteur.ts` + `ch3-B-solveurs.ts` (500 tirages libres + 500 par
+  variante : familles gardées seulement et toutes tirées, `?code=` reproductible, instance = original 5e (6h) à graine et
+  variante égales quand la famille n'a pas changé, réponses recalculées par des solveurs indépendants — Cramer et déterminant
+  pour la coplanarité, rapports pour k, classement des triangles, somme des produits pour l'orthogonalité — écrites de
+  plusieurs façons et jugées justes, champ modifié refusé, « abc » → `parse_error` au gabarit, exemples jamais justes, KaTeX
+  strict, égalités du corrigé, 0 « scalaire » ; banque du quiz : KaTeX, doublons, équilibre, affirmations chiffrées
+  recalculées) ; `ch3-B-reponses.ts` + `ch3-B-verif.mjs` (Playwright, iPhone 13 clair et 1 280 px sombre, deux `?code=` par
+  variante, passes juste ⁄ fausse ⁄ illisible, quiz : un thème complet) ; `ch3-B-documents.mjs` (documents réels, 680 ⁄ 820 ⁄
+  1 280 px) ; `ch3-B-panneau.ts` (branchements) et `ch3-B-panneau.mjs` (panneau `/evaluation` sur un build de test avec un
+  chapitre FACTICE temporaire, jamais commité).
