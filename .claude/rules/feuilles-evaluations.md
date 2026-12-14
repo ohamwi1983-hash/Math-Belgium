@@ -7046,3 +7046,69 @@ lignes suivantes en découlent (erreur propagée, jamais une seconde erreur). Va
   console, 0 défaut ; quiz : chaque thème ouvert, trois affirmations répondues.
 - **Générateurs 4e** : aucun repris par B (matrices, déterminants et systèmes 3 × 3 sont nouveaux en 5e) ; les générateurs 4e
   de géométrie analytique (droites, plans) relèvent du chantier A.
+
+## 6e (4h), « Fonctions exponentielles et logarithmes » — 64gen1–64gen8 (chantier GÉNÉRATEURS A, 14/12/2026)
+
+Décision du professeur (14/12/2026) : pour la nouvelle année 6e (4h), **pas de nouveau générateur** — des COPIES SÉPARÉES
+(nouveaux fichiers, ids `64genN`) de générateurs de la 6e (6h), **réduites aux familles que le manuel 4h demande**. Les
+générateurs 6e (6h) d'origine ne changent pas.
+
+- **Convention de dossier** : appli `src/entrainement/6e-4h/App64genN.tsx`, code propre dans
+  `src/entrainement/6e-4h/generateurs64/<nom>/` (générateur `index.ts` + familles, `core/`, `moteur/`, `ui/`, `composants/`,
+  corrigé, adaptateur `exportEvaluation.ts`, profil quand il était propre au générateur). Copie FAITE par l'outil
+  `copier.mjs` (dossier de travail `6e4h/generateurs-A`) : fermeture des imports de l'appli et de l'adaptateur dans
+  `6e-6h/`, seuls les fichiers EXCLUSIFS au générateur sont copiés (imports relatifs réécrits, en-tête « Copie 6e (4h) de
+  `…` ») ; tout ce que plusieurs générateurs partagent (`components6e`, `core6e/*.types` partagés, profils
+  `profilsEvaluation{Exponentielles,Logarithmes}.ts`, lectures, `RecapitulatifPanel`, socle `AppEcransTrigo`…) est IMPORTÉ.
+  En-tête des applis : « 6e (4h) — Entraînement », sous-titre « Fonctions exponentielles et logarithmes » (jamais de
+  numéro de chapitre). Familles retirées : enlevées du CATALOGUE et du tirage libre ; leur code reste (branches mortes,
+  ids hors catalogue) pour ne pas toucher aux types partagés.
+- **Registres** : `registry.ts` (`CH_64_EXPO_LOG`, `LEVEL_LABELS['6e-4h']`, bloc « 64gen1–8 »),
+  `evaluationAdapterRegistry.ts` (bloc `EVALUATION_ADAPTER_REGISTRY_6E['64genN'] = versionPapier(…)`), `evaluationPayload.ts`
+  (`'6e|4H': '6e-4h'`, ids dans `IdGenerateurPilote`), `chapitresFonctionnels.ts` (`LEVELSLUG_FONCTIONNEL_6E_4H`, chapitre
+  `fonctions-exponentielles-logarithmes`), `evaluationLocal.ts` (`LEVELSLUGS_GENERATION_LOCALE` : génération locale,
+  aucune page plateforme-maths), `generateursPilote.ts` (sections du cours), `regroupementsPapier.ts` (découpes reprises des
+  originaux). Profils `calcul` gardés tels quels (calculatrice des élèves de 6e (4h) non précisée : à revoir si ce n'est
+  pas la Casio Graph Math+ de la 6e (6h)).
+- **Générateurs** (source ← familles gardées ; exercices du manuel 4h) :
+  - `64gen1` ← 6gen154 « Graphe de la réciproque » : croissante, décroissante ; **écran « pentes » retiré** (dérivée de la
+    réciproque, pas au manuel 4h) : papier à trois questions (point A′, domaine et image, graphe), barème 1 + 2 + 1, figure
+    sans tangente, corrigé sans l'étape d. Ex. 1 a. La famille « injectivité » de 6gen1 n'est PAS reprise (autre moteur,
+    écran « bijection » hors programme 4h) : l'ex. 1 b (expression de la réciproque, est-ce une fonction ?) reste sans
+    générateur.
+  - `64gen2` ← 6gen146 « Puissances à exposant réel sans calculatrice » : simplifier, inverse ; « comparer » retirée.
+    Ex. 4 b, 16 (réécrire une base comme puissance).
+  - `64gen3` ← 6gen148 « Lire une courbe exponentielle » : droite, gauche (tout). Ex. 2, 4 c, 5, 9, 17.
+  - `64gen4` ← 6gen13 « Propriétés du logarithme » : les 5 combinaisons SANS changement de base (C(4,3) + C(4,4)) ; 10
+    retirées. Ex. 20 a, 21 b. 6gen86 (comparer / encadrer) non repris : autre moteur, ses familles ne sont pas au manuel 4h.
+  - `64gen5` ← 6gen14 « Équations exponentielles et logarithmiques » : A à E ; G « toujours vrai / faux » retirée. Ex. 16,
+    22, 23, 24. Seul écart d'écran voulu : les écrans « liste » (valeurs de t, de x, solutions de E,
+    `composants/EtapeListeEquationsExpLog.tsx`) refusent une valeur illisible SANS tentative (message au gabarit, même lecteur
+    `evaluerValeurExponentielle` que la vérification, prop `diagnostiquer`) — en 6gen14, « abc » comptait comme une réponse
+    fausse (défaut de l'original, trouvé par `A-verif.mjs`, NON corrigé en 6e (6h) : à reprendre si le professeur le demande).
+  - `64gen6` ← 6gen10 + 6gen15 « Inéquations exponentielles et logarithmiques », UN générateur fait de deux copies :
+    `App64gen6Expo` (A, B, C-f, D-constant, D-variable ; C-k et E retirées) et `App64gen6Log` (A, B direct, C produit /
+    quotient, base > 1 et < 1 ; B racine, D, E, F retirées). Ex. 49, 50. Appli `App64gen6.tsx` sur
+    `6e-4h/commun64/AppDeuxCopies64.tsx` (comme `AppMixte56`, mais deux applis copiées pilotées par `premier` /
+    `controle` : « Nouvel exercice » et variante remontés à la parente, catalogue complet dans le sélecteur) ; tirage et
+    `?code=` dans `generateurs64/inequations/index.ts` (catalogue concaténé, exponentielle puis logarithmique, ids
+    d'origine ; libre : une chance sur deux ; `estInequationLog` = présence de `ceEcran1`) ; adaptateur
+    `generateurs64/inequations/exportEvaluation.ts` = `adaptateurMixte` (5e (6h)) des deux adaptateurs copiés. Regroupement :
+    formes de 6gen10 et de 6gen15 (deux consignes, deux groupes).
+  - `64gen7` ← 6gen7 « Domaine et dérivée : exponentielles » : A à E ; F (arccos) retirée. Ex. 25, 26.
+  - `64gen8` ← 6gen16 « Domaine et dérivée : logarithmes » : A à E ; F (arcsin, hyperboliques) et G (dérivation
+    logarithmique) retirées. Ex. 25, 26. (6gen7 et 6gen16 ont deux moteurs distincts : deux générateurs.)
+- **Vérifications** (`scripts/verif-6e4h/`) : `A-pur.mjs` (tests purs, esbuild) — 500 tirages libres par générateur : seules
+  les familles gardées sortent, toutes sortent ; copie = original (même graine → même instance ET mêmes sorties papier :
+  énoncé, énoncé papier, corrigé, barème, réponse brève, critères, profil) sur 100 graines par variante gardée — la copie
+  hérite donc des mesures de l'original (réponses, écritures, `parse_error`, exemples hors tirages) ; KaTeX strict de toutes
+  les formules papier ; `?code=` libre et par variante (fonctions de l'appli = celles de l'adaptateur) ; 64gen1 : réponses
+  recalculées (A′, domaine et image échangés, graphe), réponses fausses, « abc » illisible, exemples jamais justes, aucune
+  « pente / tangente » sur papier, barème = 4. `A-documents.mjs` — documents réels (évaluation 2 séries + aménagée +
+  corrigé + grille + Word, feuille + aménagée) par générateur, toutes variantes, 0 débordement à 680 / 820 / 1 280 px.
+  `A-verif.mjs` (Playwright, build de test) — chaque variante par `?code=` à 390 px clair et 1 280 px sombre, tous les écrans
+  parcourus (aides, « abc », réponses fausses jusqu'à la réponse révélée et le corrigé, « Je bloque »), en-tête 6e (4h),
+  sélecteur = catalogue réduit, 0 erreur console. `A-panneau.mjs` (build de test, faux client) — `/evaluation`, 6e + 4H : chapitre
+  actif, 64gen1–8 listés avec leurs variantes (groupe à verdict de 64gen6 compris). Le texte du panneau « Sont fonctionnels… »
+  compte désormais cinq niveaux. « Je bloque » n'apparaît qu'avec les exemples du cours : non vérifiable sans le chapitre du
+  chantier COURS.

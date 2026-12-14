@@ -2,7 +2,7 @@
  * Compétences (processus) d'un générateur : 1 Connaître, 2 Appliquer, 3 Transférer — mêmes valeurs que le
  * panneau des évaluations (`GENERATEURS_EVALUATION_PILOTE`, processus absent = 2) ; un quiz vrai / faux absent
  * de la table relève de Connaître. Couleurs : jetons `--procN` (`.claude/rules/feuilles-evaluations.md`,
- * « Couleurs des compétences »). Les identifiants de générateurs sont uniques sur tout le site (gen / 5gen /
+ * « Couleurs des compétences »). Les identifiants de générateurs sont uniques sur tout le site (gen / 5gen / 64gen /
  * 56gen / 6gen) : la recherche se fait sur l'identifiant seul.
  */
 import { GENERATEURS_EVALUATION_PILOTE } from './generateursPilote'

@@ -1159,6 +1159,26 @@ EVALUATION_ADAPTER_REGISTRY_56['56gen174'] = versionPapier(adaptateur56gen174) a
 EVALUATION_ADAPTER_REGISTRY_56['56gen175'] = versionPapier(adaptateur56gen175) as unknown as AdaptateurFeuilleExercices<never>
 // --- fin 56gen165–176 ---
 
+// --- 6e (4h), « Fonctions exponentielles et logarithmes » (14/12/2026) : 64gen1–8, copies séparées de générateurs de la 6e (6h)
+// réduites aux familles du manuel 4h (GÉNÉRATEURS A). Rangés avec la 6e (6h) : même `versionPapier`, mêmes tournures d'écran.
+import { adaptateurEvaluationGrapheReciproque as adaptateur64gen1 } from '../entrainement/6e-4h/generateurs64/grapheReciproque/exportEvaluation'
+import { adaptateurEvaluationPuissancesSansCalculatrice as adaptateur64gen2 } from '../entrainement/6e-4h/generateurs64/puissancesSansCalculatrice/exportEvaluation'
+import { adaptateurEvaluationLireCourbeExpo as adaptateur64gen3 } from '../entrainement/6e-4h/generateurs64/lireCourbeExponentielle/exportEvaluation'
+import { adaptateurEvaluationProprietesLogarithme as adaptateur64gen4 } from '../entrainement/6e-4h/generateurs64/proprietesLogarithme/exportEvaluation'
+import { adaptateurEvaluationEquationsExpLog as adaptateur64gen5 } from '../entrainement/6e-4h/generateurs64/equationsExpLog/exportEvaluation'
+import { adaptateurEvaluationInequations64 as adaptateur64gen6 } from '../entrainement/6e-4h/generateurs64/inequations/exportEvaluation'
+import { adaptateurEvaluationDomaineDeriveeExponentielles as adaptateur64gen7 } from '../entrainement/6e-4h/generateurs64/domaineDeriveeExponentielles/exportEvaluation'
+import { adaptateurEvaluationDomaineDeriveeLogarithme as adaptateur64gen8 } from '../entrainement/6e-4h/generateurs64/domaineDeriveeLogarithme/exportEvaluation'
+EVALUATION_ADAPTER_REGISTRY_6E['64gen1'] = versionPapier(adaptateur64gen1) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_6E['64gen2'] = versionPapier(adaptateur64gen2) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_6E['64gen3'] = versionPapier(adaptateur64gen3) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_6E['64gen4'] = versionPapier(adaptateur64gen4) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_6E['64gen5'] = versionPapier(adaptateur64gen5) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_6E['64gen6'] = versionPapier(adaptateur64gen6) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_6E['64gen7'] = versionPapier(adaptateur64gen7) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_6E['64gen8'] = versionPapier(adaptateur64gen8) as unknown as AdaptateurFeuilleExercices<never>
+// --- fin 64gen1–8 ---
+
 /** Lookup unique par `generatorId`, tous chantiers portés confondus — `evaluationLocal.ts` n'a pas
  * à savoir quel chantier a produit quel générateur. Chaque adaptateur reçoit ici son
  * `regroupement` a), b), c) (`export/regroupementsPapier.ts`, découpe de son énoncé papier — déjà

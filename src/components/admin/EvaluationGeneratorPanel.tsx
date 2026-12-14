@@ -2925,7 +2925,7 @@ export function EvaluationGeneratorPanel({
       </section>
       {!verrouille && (
         <p className="admin-eval-intro">
-          Sont fonctionnels : tous les chapitres de 4e, de 5e (4h), de 5e (6h) et de 6e (6h). Pour ces quatre niveaux, la génération se fait désormais directement ici (aucune redirection), vrai/faux
+          Sont fonctionnels : tous les chapitres de 4e, de 5e (4h), de 5e (6h), de 6e (4h) et de 6e (6h). Pour ces cinq niveaux, la génération se fait désormais directement ici (aucune redirection), vrai/faux
           compris — sauf « Fonctions réciproques et cyclométriques » dont la banque vrai/faux reste sur plateforme-maths.
         </p>
       )}

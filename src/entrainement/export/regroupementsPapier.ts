@@ -1661,3 +1661,17 @@ REGROUPEMENTS["56gen174"] = {
   ],
 };
 // --- fin 56gen165–176 ---
+// --- 6e (4h), « Fonctions exponentielles et logarithmes » (14/12/2026) : 64gen1–8 (GÉNÉRATEURS A). Copies de générateurs
+// de la 6e (6h) : mêmes énoncés papier que leurs originaux, donc mêmes découpes. 64gen1 (← 6gen154, vraies questions) et
+// 64gen2 (← 6gen146) ne se regroupaient pas en 6e (6h) : rien. 64gen6 réunit les découpes de 6gen10 (« Résous chaque
+// inéquation. ») et de 6gen15 (« Résous chaque inéquation logarithmique. ») — deux consignes, donc deux groupes.
+REGROUPEMENTS["64gen3"] = REGROUPEMENTS["6gen148"];
+REGROUPEMENTS["64gen4"] = REGROUPEMENTS["6gen13"];
+REGROUPEMENTS["64gen5"] = REGROUPEMENTS["6gen14"];
+REGROUPEMENTS["64gen6"] = {
+  formes: [...REGROUPEMENTS["6gen10"].formes, ...REGROUPEMENTS["6gen15"].formes],
+  precisions: { ...REGROUPEMENTS["6gen10"].precisions, ...REGROUPEMENTS["6gen15"].precisions },
+};
+REGROUPEMENTS["64gen7"] = REGROUPEMENTS["6gen7"];
+REGROUPEMENTS["64gen8"] = REGROUPEMENTS["6gen16"];
+// --- fin 64gen1–8 ---

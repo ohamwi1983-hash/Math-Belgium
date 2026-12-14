@@ -586,4 +586,15 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'discussion-parametre', generatorId: '56gen174', label: "Discuter un système avec un paramètre (56gen174)", processus: 3 },
   { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'discussion-parametre', generatorId: '56gen175', label: "Détective d'erreurs : géométrie analytique de l'espace (56gen175)", processus: 3 },
   // --- fin 56gen165–176 ---
+  // --- 64gen1–8 : 6e (4h), « Fonctions exponentielles et logarithmes » (GÉNÉRATEURS A, 14/12/2026), copies de générateurs de la
+  // 6e (6h). Ids de section PROVISOIRES (brouillon du chantier COURS) — le coordinateur les aligne sur le plan du cours. ---
+  { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'injective', generatorId: '64gen1', label: 'Graphe de la réciproque (64gen1)', processus: 2 },
+  { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'exponentielle', generatorId: '64gen2', label: 'Puissances à exposant réel sans calculatrice (64gen2)', processus: 1 },
+  { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'graphique-exponentielle', generatorId: '64gen3', label: 'Lire une courbe exponentielle (64gen3)', processus: 2 },
+  { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'proprietes', generatorId: '64gen4', label: 'Propriétés du logarithme (64gen4)', processus: 2 },
+  { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'equations', generatorId: '64gen5', label: 'Équations exponentielles et logarithmiques (64gen5)', processus: 2 },
+  { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'inequations', generatorId: '64gen6', label: 'Inéquations exponentielles et logarithmiques (64gen6)', processus: 2 },
+  { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'derivees', generatorId: '64gen7', label: 'Domaine et dérivée : exponentielles (64gen7)', processus: 2 },
+  { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'derivees', generatorId: '64gen8', label: 'Domaine et dérivée : logarithmes (64gen8)', processus: 2 },
+  // --- fin 64gen1–8 ---
 ]
