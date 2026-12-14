@@ -791,6 +791,15 @@ export const ENTRAINEMENT_REGISTRY: Record<string, EntrainementEntry> = {
   '64gen42': entree(CH_64_VECTEURS_ESPACE, () => import('./6e-4h/App64gen42').then((m) => ({ default: m.App64gen42 }))), // ← 56gen152 (quiz vrai/faux, banque propre)
   // --- fin 64gen35–42 ---
 
+  // --- 64gen43–48 : 6e (4h), « Géométrie analytique de l'espace » (chantier GÉNÉRATEURS A, 14/12/2026) — copies séparées de
+  // générateurs 5e (6h) (56gen153–158), réduites et ajustées aux exercices du manuel 4h, paramètres r, s, k du manuel ---
+  '64gen43': entree(CH_64_ANALYTIQUE_ESPACE, () => import('./6e-4h/App64gen43').then((m) => ({ default: m.App64gen43 }))), // ← 56gen153 équations d'une droite
+  '64gen44': entree(CH_64_ANALYTIQUE_ESPACE, () => import('./6e-4h/App64gen44').then((m) => ({ default: m.App64gen44 }))), // ← 56gen154 droite donnée par deux plans
+  '64gen45': entree(CH_64_ANALYTIQUE_ESPACE, () => import('./6e-4h/App64gen45').then((m) => ({ default: m.App64gen45 }))), // ← 56gen155 équations d'un plan (sans déterminant)
+  '64gen46': entree(CH_64_ANALYTIQUE_ESPACE, () => import('./6e-4h/App64gen46').then((m) => ({ default: m.App64gen46 }))), // ← 56gen156 plan et vecteur normal
+  '64gen47': entree(CH_64_ANALYTIQUE_ESPACE, () => import('./6e-4h/App64gen47').then((m) => ({ default: m.App64gen47 }))), // ← 56gen157 plans et droites particuliers
+  '64gen48': entree(CH_64_ANALYTIQUE_ESPACE, () => import('./6e-4h/App64gen48').then((m) => ({ default: m.App64gen48 }))), // ← 56gen158 traces d'un plan
+  // --- fin 64gen43–48 ---
   // --- 64gen49–56 : 6e (4h), « Géométrie analytique de l'espace » (chantier GÉNÉRATEURS B, 14/12/2026) — copies séparées de
   // générateurs 5e (6h) réduites aux familles du manuel 4h (paramètres r, s ; jamais déterminant, Cramer, distance, « produit
   // scalaire »). 64gen54 (← 56gen172 « solution unique ou non ? ») non fait : il repose sur le déterminant. ---

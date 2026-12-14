@@ -624,6 +624,15 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'composantes', generatorId: '64gen33', label: "Combinaison de vecteurs de l'espace (64gen33)", processus: 2 },
   { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'composantes-ab-milieu', generatorId: '64gen34', label: "Milieu d'un segment (64gen34)", processus: 2 },
   // --- fin 64gen28–34 ---
+  // --- 64gen43–48 (chantier GÉNÉRATEURS A, 6e (4h) « Géométrie analytique de l'espace », 14/12/2026) : ids de section du
+  // plan du COURS (brief du chapitre 4). ---
+  { chapitreSlug: 'analytique-espace', sectionId: 'equations-droite', generatorId: '64gen43', label: "Équations d'une droite de l'espace (64gen43)", processus: 2 },
+  { chapitreSlug: 'analytique-espace', sectionId: 'intersection-deux-plans', generatorId: '64gen44', label: 'Droite donnée par deux plans (64gen44)', processus: 2 },
+  { chapitreSlug: 'analytique-espace', sectionId: 'equations-plan', generatorId: '64gen45', label: "Équations d'un plan (64gen45)", processus: 2 },
+  { chapitreSlug: 'analytique-espace', sectionId: 'vecteur-normal', generatorId: '64gen46', label: 'Plan et vecteur normal (64gen46)', processus: 2 },
+  { chapitreSlug: 'analytique-espace', sectionId: 'traces-plan', generatorId: '64gen47', label: 'Plans et droites particuliers (64gen47)', processus: 1 },
+  { chapitreSlug: 'analytique-espace', sectionId: 'traces-plan', generatorId: '64gen48', label: "Traces d'un plan (64gen48)", processus: 2 },
+  // --- fin 64gen43–48 ---
   // --- 64gen22–27 (chantier GÉNÉRATEURS B, 6e (4h) « Intégrales et primitives », 14/12/2026 ; quiz 64gen27 :
   // QUIZ_THEMES_EVALUATION_PILOTE). Ids de section du plan du COURS (brief commun). ---
   { chapitreSlug: 'integrales-primitives', sectionId: 'aire-courbe', generatorId: '64gen22', label: "Calcul d'aires par intégrale (64gen22)", processus: 2 },
