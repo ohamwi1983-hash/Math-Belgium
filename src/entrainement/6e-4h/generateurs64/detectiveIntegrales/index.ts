@@ -1,6 +1,6 @@
 // Copie 6e (4h) de `6e-6h/generateurs6e/detectiveIntegrales/index.ts` (64gen21 ← 6gen84, chantier GÉNÉRATEURS A du chapitre 2, 14/12/2026) — copiée pour que les deux années puissent diverger.
 import type { ExerciceDetectiveIntegrales, IdDescriptionIntegrales, IdScenarioIntegrales, TypeErreurIntegrales } from "../../../6e-6h/core6e/detectiveIntegrales.types";
-import { SCENARIOS_PAR_TYPE, descriptionCorrecte } from "../../../6e-6h/moteur6e/modeleDetectiveIntegrales";
+import { SCENARIOS_PAR_TYPE, descriptionCorrecte } from "./moteur/modeleDetectiveIntegrales64";
 
 /**
  * Générateur de « Le détective d'erreurs : intégrales et primitives » (6gen84). Tout le hasard
@@ -136,7 +136,7 @@ export const CATALOGUE_VARIANTES: { id: TypeErreurIntegrales; label: string }[] 
   { id: "aire", label: "Aire sans découper aux racines" },
   { id: "volume", label: "Volume sans π ou sans le carré" },
   { id: "bornes", label: "Bornes inversées : F(a) − F(b)" },
-  { id: "constante", label: "Constante C oubliée ou mal calculée" },
+  { id: "constante", label: "Constante k oubliée ou mal calculée" },
 ];
 
 export function construireAvecVariante(id: string): ExerciceDetectiveIntegrales {

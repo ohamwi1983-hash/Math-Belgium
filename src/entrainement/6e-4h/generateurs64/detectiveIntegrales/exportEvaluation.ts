@@ -13,7 +13,7 @@ import { etapesDuCorrige } from "../../../export/niveauDifficulte";
 import { latex, texte } from "../../../export/fragmentsDocx";
 import { fragmentsVersHtml } from "../../../export/genererFeuilleExercicesHtml";
 import type { ExerciceDetectiveIntegrales } from "../../../6e-6h/core6e/detectiveIntegrales.types";
-import { indiceLigneFausse, valeursAttendues } from "../../../6e-6h/moteur6e/modeleDetectiveIntegrales";
+import { indiceLigneFausse, valeursAttendues } from "./moteur/modeleDetectiveIntegrales64";
 import { CONSIGNE_GENERALE, consignesEcrans, enonceExercice, lignesCopie, nomErreur, valeurFragments } from "./ui/formatDetectiveIntegrales";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceDetectiveIntegrales } from "./index";
 import { profilDetectiveIntegrales, LIBELLE_CAS_DETECTIVE_INTEGRALES } from "./profil";

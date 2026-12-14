@@ -1,7 +1,7 @@
 // Copie 6e (4h) de `6e-6h/generateurs6e/detectiveIntegrales/profil.ts` (64gen21 ← 6gen84, chantier GÉNÉRATEURS A du chapitre 2, 14/12/2026) — copiée pour que les deux années puissent diverger.
 import type { ProfilInstance } from "../../../export/genererFeuilleExercices";
 import type { ExerciceDetectiveIntegrales } from "../../../6e-6h/core6e/detectiveIntegrales.types";
-import { SCENARIOS } from "../../../6e-6h/moteur6e/modeleDetectiveIntegrales";
+import { SCENARIOS } from "./moteur/modeleDetectiveIntegrales64";
 
 /**
  * Profil d'instance de 6gen84 pour le TIRAGE ÉQUILIBRÉ des évaluations (`.claude/rules/

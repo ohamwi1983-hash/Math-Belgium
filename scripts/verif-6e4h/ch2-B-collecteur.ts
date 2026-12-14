@@ -85,7 +85,19 @@ const ECARTS_VOULUS: [RegExp, string][] = [
   [/disques ou rondelles, quel profil/g, "quel profil, quelle formule"],
   [/Prendre des rondelles entre le profil extérieur et f : /g, "Utiliser le profil extérieur g (avec [g(x)]² − [f(x)]²) : "],
 ];
-const sansCours = (s: string) => ECARTS_VOULUS.reduce((acc, [re, r]) => acc.replace(re, r), s);
+/** Constante d'intégration (14/12/2026) : C en 6e (6h), k en 6e (4h) (« + k », « k = … », « k_1 », coût « + k » au lieu
+ * de « + K ») ; la fonction constante « k → kx » ⁄ « ∫ k dx = kx » s'écrit c en 4h, le coefficient de cos(kx) (détective)
+ * a. Ces lettres sont ramenées à un même jeton des deux côtés avant de comparer copie et original. */
+function memeConstante(t: string): string {
+  return t
+    .replace(/\\\\int [ck]\\\\,dx=[ck]x/g, "INTCST")
+    .replace(/(?<![\p{L}\\])[ck]\\\\to [ck]x/gu, "CSTTO")
+    .replace(/"valeur":"[ck]"\},\{"type":"texte","valeur":" : "\},\{"type":"latex","valeur":"[ck]x"/g, "CSTPRIM")
+    .replace(/\\\\(cos|sin)\([ak]x\)/g, "\\\\$1(Ax)")
+    .replace(/\\\\dfrac\{1\}\{[ak]\}/g, "\\\\dfrac{1}{A}")
+    .replace(/(?<![\p{L}\\])[CkK](?![\p{L}\d(′'])/gu, "κ");
+}
+const sansCours = (s: string) => memeConstante(ECARTS_VOULUS.reduce((acc, [re, r]) => acc.replace(re, r), s));
 
 // ---------------- outils indépendants ----------------
 function simpson(f: (x: number) => number, a: number, b: number, n = 2000): number {
@@ -535,3 +547,4 @@ for (const t of THEMES_QUIZ_INTEGRALES_64) {
 console.log(`64gen27 : ${THEMES_QUIZ_INTEGRALES_64.length} thèmes, ${total} affirmations, ${vraies} vraies (${((100 * vraies) / total).toFixed(1)} %)`);
 console.log(JSON.stringify(compte, null, 1));
 console.log(anomalies.length ? anomalies.join("\n") : "0 anomalie");
+process.exit(anomalies.length ? 1 : 0);

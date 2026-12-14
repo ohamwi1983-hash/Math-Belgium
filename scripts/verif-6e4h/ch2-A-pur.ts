@@ -8,7 +8,7 @@
  *    sorties papier à la normalisation près des renvois au cours et des textes retouchés ; `?code=` d'une variante ;
  * 3. réponses RECALCULÉES ICI (formules du cours, indépendantes du code du générateur) :
  *    - 64gen16 ⁄ 64gen17 : primitive tapée (syntaxe élève) d'après les paramètres, jugée juste par l'écran final (avec
- *      et sans « + C ») ; la même plus x jugée fausse ; F′ = f vérifiée par dérivée numérique ; 64gen17 : C = b − F(a) ;
+ *      et sans « + C », avec « + k ») ; la même plus x jugée fausse ; F′ = f vérifiée par dérivée numérique ; 64gen17 : C = b − F(a) ;
  *    - 64gen19 : intégrale (et valeur moyenne) par la méthode de Simpson, tapée en décimal, jugée juste ; modifiée de 0,5
  *      jugée fausse ;
  *    - tous : « abc » = `parse_error` (sans tentative) sur chaque écran à champs ; exemple « ex : … » de chaque champ
@@ -93,9 +93,24 @@ function sorties(a: A, x: any) {
     profil: a.profilInstance?.(x),
   };
 }
-/** Normalisation des retouches voulues (renvois au cours, textes 4h) avant de comparer à l'original. */
-function normaliser(t: string): string {
+/** Constante d'intégration (14/12/2026) : C en 6e (6h), k en 6e (4h) (« + k », « k = … », « k_1 », coût « + k » au lieu
+ * de « + K ») ; la fonction constante « k → kx » ⁄ « ∫ k dx = kx » s'écrit c en 4h, le coefficient de cos(kx) (détective)
+ * a. Ces lettres sont ramenées à un même jeton des deux côtés avant de comparer copie et original. Le HTML KaTeX déjà
+ * rendu (copie d'élève du détective, `enteteHtml`) est réduit à son texte : la largeur d'un glyphe k ≠ C y change les
+ * styles (`margin-right`, hauteur de ligne). */
+function memeConstante(t: string): string {
   return t
+    .replace(/<[^<>]*>/g, " ")
+    .replace(/\\\\int [ck]\\\\,dx=[ck]x/g, "INTCST")
+    .replace(/(?<![\p{L}\\])[ck]\\\\to [ck]x/gu, "CSTTO")
+    .replace(/"valeur":"[ck]"\},\{"type":"texte","valeur":" : "\},\{"type":"latex","valeur":"[ck]x"/g, "CSTPRIM")
+    .replace(/\\\\(cos|sin)\([ak]x\)/g, "\\\\$1(Ax)")
+    .replace(/\\\\dfrac\{1\}\{[ak]\}/g, "\\\\dfrac{1}{A}")
+    .replace(/(?<![\p{L}\\])[CkK](?![\p{L}\d(′'])/gu, "κ");
+}
+/** Normalisation des retouches voulues (renvois au cours, textes 4h, constante k) avant de comparer à l'original. */
+function normaliser(t: string): string {
+  return memeConstante(t)
     .replace(/(id=\\"|#)([a-zA-Z_-]+?)\d+/g, "$1$2N")
     .replace(/\(cours[^)]*\)/g, "(cours)")
     .replace(/Pour u, priorité au logarithme, puis (à la fonction cyclométrique, )?au polynôme/g, "Pour u, priorité au logarithme, puis au polynôme")
@@ -257,7 +272,7 @@ const CAS: Cas[] = [
       const fin = ph[ph.length - 1];
       const tape = primitiveTapee(e);
       if (!tape || /ARCTAN|HORS/.test(tape)) return signaler(id, `famille sans formule : ${fam16(e)}`);
-      for (const r of [tape, `${tape}+C`]) if (diag16(e, fin, [r]) !== "correct") signaler(id, `${fam16(e)} : primitive recalculée « ${r} » jugée ${diag16(e, fin, [r])}`);
+      for (const r of [tape, `${tape}+C`, `${tape} + k`]) if (diag16(e, fin, [r]) !== "correct") signaler(id, `${fam16(e)} : primitive recalculée « ${r} » jugée ${diag16(e, fin, [r])}`);
       if (diag16(e, fin, [`${tape}+x`]) === "correct") signaler(id, `${fam16(e)} : primitive + x jugée juste`);
       inc("réponses recalculées");
       for (const p of ph) controleChamps(`${id} ${fam16(e)} ${p}`, champs16(e, p), (v) => diag16(e, p, v));

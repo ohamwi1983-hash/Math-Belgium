@@ -3,7 +3,7 @@ import { useState } from "react";
 import type { ReactNode } from "react";
 import type { FragmentConsigne } from "../../../../export/genererFeuilleExercices";
 import type { ValeurLigne } from "../../../../6e-6h/core6e/detectiveIntegrales.types";
-import type { StatutChamp } from "../../../../6e-6h/moteur6e/verificationDetectiveIntegrales";
+import type { StatutChamp } from "../moteur/verificationDetectiveIntegrales64";
 import { BlocAides, type PropsAides } from "../../../../4e/components/EtapesDetectiveErreurs";
 import { ApercuExpressionLatex } from "../../../../6e-6h/components/ApercuExpressionLatex";
 import { Katex } from "../../../../6e-6h/components/Katex";
@@ -54,7 +54,7 @@ export function EtapeCorrectionDetectiveIntegrales({ consigne, valeurs, aideSais
   function champ(i: number, v: ValeurLigne): ReactNode {
     const erronee = !fige && statuts !== null && statuts[i] !== "correct";
     const avant = v.genre === "nombre" ? <RenduFragments fragments={v.prefixe} /> : <Katex expression={`${v.quantite} =`} />;
-    const apres = v.genre === "nombre" ? (v.unite ? <span style={{ whiteSpace: "nowrap" }}>{v.unite}</span> : null) : v.avecC ? <Katex expression="+\,C" /> : null;
+    const apres = v.genre === "nombre" ? (v.unite ? <span style={{ whiteSpace: "nowrap" }}>{v.unite}</span> : null) : v.avecC ? <Katex expression="+\,k" /> : null;
     return (
       <div style={{ display: "grid", gap: 6 }}>
         <ApercuExpressionLatex texte={textes[i]!.replace(/√\s*(\d+)/g, "rac($1)").replace(/√\(/g, "rac(")} />
@@ -105,7 +105,7 @@ export function EtapeCorrectionDetectiveIntegrales({ consigne, valeurs, aideSais
           </button>
           {nonComptee === "parse_error" && (
             <p className="alert-error" role="alert">
-              Valeur non reconnue : écris un nombre exact ou une expression, par exemple 13/7, ln(5) − 1 ou 3x^2 + C (parenthèses, x ou t, pi, ln, rac). Cette saisie ne compte pas comme une tentative.
+              Valeur non reconnue : écris un nombre exact ou une expression, par exemple 13/7, ln(5) − 1 ou 3x^2 + k (parenthèses, x ou t, pi, ln, rac). Cette saisie ne compte pas comme une tentative.
             </p>
           )}
           {nonComptee === "approchee" && (

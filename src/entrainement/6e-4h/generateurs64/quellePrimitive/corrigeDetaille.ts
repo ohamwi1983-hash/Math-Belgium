@@ -18,7 +18,7 @@ import { etapesPhasePrimitive } from "../calculPrimitives/corrigeDetaille";
  * Partagé par l'adaptateur papier et `App6gen24.tsx`.
  */
 
-export const PIEGE_FINAL_QUELLE_PRIMITIVE = "Fixer C à 0 dans la primitive générale, ou remplacer x par a dans f au lieu de F.";
+export const PIEGE_FINAL_QUELLE_PRIMITIVE = "Fixer k à 0 dans la primitive générale, ou remplacer x par a dans f au lieu de F.";
 const LETTRES = "abcdefghij";
 
 function etapeFinale(e: ExerciceQuellePrimitive, sq: string): EtapeCorrection[] {
@@ -28,27 +28,27 @@ function etapeFinale(e: ExerciceQuellePrimitive, sq: string): EtapeCorrection[] 
   const sub = substituer(P, aL);
   const valE = exact(val);
   const Cv = e.b - val;
-  const lignes: LigneCalcul[] = [ligne(`F(x)=${P}+C`, "primitive générale (étape précédente)"), ligne(`F(${aL})=${sub}+C`, [texte("on remplace x par "), latex(aL)])];
+  const lignes: LigneCalcul[] = [ligne(`F(x)=${P}+k`, "primitive générale (étape précédente)"), ligne(`F(${aL})=${sub}+k`, [texte("on remplace x par "), latex(aL)])];
   let gauche = sub;
   if (valE !== null && valE !== sub) {
-    lignes.push(ligne(valE === "0" ? "=C" : `=${valE}+C`, "on calcule"));
+    lignes.push(ligne(valE === "0" ? "=k" : `=${valE}+k`, "on calcule"));
     gauche = valE;
   } else if (valE === null) {
-    lignes.push(ligne(`\\approx ${decimalLatex(val, 3)}+C`, "valeur approchée"));
+    lignes.push(ligne(`\\approx ${decimalLatex(val, 3)}+k`, "valeur approchée"));
   }
-  if (gauche === "0") lignes.push(ligne(`C=${e.b}`, [texte("condition "), latex(`F(${aL})=${e.b}`)]));
+  if (gauche === "0") lignes.push(ligne(`k=${e.b}`, [texte("condition "), latex(`F(${aL})=${e.b}`)]));
   else if (valE === null) {
     // F(a) sans forme exacte courte : on isole C directement (une ligne « F(a) + C = b » serait trop longue).
-    lignes.push(ligne(`C=${e.b}-${par(gauche)}`, [texte("condition "), latex(`F(${aL})=${e.b}`), texte(" : on isole C")]));
+    lignes.push(ligne(`k=${e.b}-${par(gauche)}`, [texte("condition "), latex(`F(${aL})=${e.b}`), texte(" : on isole k")]));
     lignes.push(...lignesFin(Cv, null, "on calcule"));
   } else {
-    lignes.push(ligne(`${gauche}+C=${e.b}`, [texte("condition "), latex(`F(${aL})=${e.b}`)]));
-    lignes.push(ligne(`C=${e.b}-${par(gauche)}`, "on isole C"));
+    lignes.push(ligne(`${gauche}+k=${e.b}`, [texte("condition "), latex(`F(${aL})=${e.b}`)]));
+    lignes.push(ligne(`k=${e.b}-${par(gauche)}`, "on isole k"));
     lignes.push(...lignesFin(Cv, null, "on calcule"));
   }
   const reponse = formatReponseAttenduePhaseLatexQuellePrimitive(e, "final");
   const etapes: EtapeCorrection[] = [
-    utilise(sq, [texte(`La condition initiale fixe la constante ${COURS_CONDITION_INITIALE_64} : on remplace x par `), latex(aL), texte(" dans la primitive générale "), latex("F(x)+C"), texte(", on égale à "), latex(`${e.b}`), texte(" et on isole "), latex("C"), texte(".")]),
+    utilise(sq, [texte(`La condition initiale fixe la constante ${COURS_CONDITION_INITIALE_64} : on remplace x par `), latex(aL), texte(" dans la primitive générale "), latex("F(x)+k"), texte(", on égale à "), latex(`${e.b}`), texte(" et on isole "), latex("k"), texte(".")]),
     calcul(sq, lignes),
     resultat(sq, [latex(reponse.join(",\\quad "))]),
   ];
