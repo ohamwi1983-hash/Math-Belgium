@@ -7153,3 +7153,50 @@ ce que le manuel 4h demande ; les 6gen d'origine ne changent pas — `git diff` 
   justes par la vérification de l'écran, réponse modifiée refusée, illisible → `parse_error`, quiz) ; `genB-parcours.mjs`
   (Playwright, 390 px clair et 1 280 px sombre, un `?code=` par variante, parcours complet) ; `genB-documents.mjs` (documents
   réels du panneau, 680 ⁄ 820 ⁄ 1 280 px).
+
+## 6e (4h), « Intégrales et primitives » — 64gen16–21 (chantier GÉNÉRATEURS A, 14/12/2026)
+
+COPIES SÉPARÉES de générateurs 6e (6h), même méthode que 64gen1–8 (outil `copier.mjs`, en-tête « Copie 6e (4h) de `…` »,
+appli « 6e (4h) — Entraînement », sous-titre « Intégrales et primitives », jamais « Chapitre n ») ; les 6gen d'origine ne
+changent pas (`git diff` : 0 fichier de `6e-6h/`). Constante `CH_64_INTEGRALES` (slug `integrales-primitives`, créée à
+l'identique par A et B), ligne du chapitre dans `chapitresFonctionnels.ts`.
+
+- **Constructeurs restreints PARTAGÉS par 64gen16, 17, 19** : `6e-4h/generateurs64/calculPrimitives/` — `familles/A.ts`
+  (termes de la somme : k, xⁿ, 1/x, eˣ, aˣ, cos x ; arctan ⁄ arcsin retirés), `familles/B.ts` (g(u) = uⁿ, 1/u, eᵘ, cos u, sin u ;
+  arctan ⁄ arcsin retirés), `familles/D.ts` (D3 : ln x seul), `index.ts` (catalogue et tirage 4h), `corrigeDetaille.ts`
+  (renvois par notion), `ui/formatCalculPrimitives64.ts` (textes de 6gen23 réexportés, sauf l'écran « choix de u et dv » de
+  l'intégration par parties : plus de « fonction cyclométrique »). Les familles C, F sont IMPORTÉES de 6e-6h (constructeurs
+  granulaires C1, C4, F_tan).
+- **64gen16** ← 6gen23 « Calcul de primitives » : A (directe, diviser une fraction, diviser x·√x), B (composée, ajustement
+  numérique), C1 (x·√(ax+b)), C4 (u = eˣ + 1), D1–D5 (par parties : polynôme × trigo, deux fois polynôme × exp, ln x, cyclique
+  eᵏˣ·sin ⁄ cos — ex. 14 e —, piège aˣ·eˣ), F « tan x » (ex. 13 p). Retirées : C2, C3, E, F (angle double, pythagoricienne,
+  puissances impaires), G (éléments simples — G2 « fraction impropre » fait la division euclidienne du manuel, ex. 17 e, n, mais
+  enchaîne deux écrans « décomposition en éléments simples » ⁄ « coefficient A » que le manuel 4h ne fait pas : non reprise).
+  Tirage : familles A, B, C, D deux parts, F une part. Ex. 10, 12, 13, 14, 15, 17.
+- **64gen17** ← 6gen24 « Quelle primitive ? (condition initiale) » : A et B (restreintes) ; C, G retirées. Ex. 11. CORRIGÉ dans
+  la copie (`moteur/verificationQuellePrimitive.ts`) : 6gen24 retenait les 16 premiers points sûrs de [−8 ; 8] AVANT de les
+  filtrer par l'intervalle de validité — sur ]1/2 ; +∞[ (ln|2x − 1|…), F(x) n'était plus comparé du tout (« abc » accepté dès
+  que C était juste) ; l'intervalle filtre désormais d'abord. Défaut NON corrigé en 6gen24.
+- **64gen18** ← 6gen78 « La fonction aire » : les cinq variantes (valeurs par aires signées, sens de variation, extremums,
+  A′ = f pente et tangente, reconnaître le graphique de A). Synthèse 5, ex. 9, 16. Pas de famille rectangles ⁄ trapèzes.
+- **64gen19** ← 6gen25 « Intégrales définies et valeur moyenne » : scénario « simple » (A, B, C1, C4 — C : synthèse 8,
+  intégrale définie par changement de variable, sans exercice au manuel) et « valeur moyenne » (A, B) ; scénario
+  « paramètre » retiré (le manuel 4h ne le fait pas ; `parametre.ts` non copié). Ex. 18, 30.
+- **64gen20** ← 6gen77 « L'intégrale lue sur un graphique » : les six variantes (calcul, aire ou intégrale, additivité et bornes
+  inversées ; avec ou sans portion de disque). Ex. 3, 4, 5, 6. CORRIGÉ dans la copie : l'exemple « ex : 7/2 − π » pouvait être
+  la bonne réponse (quart de disque de rayon 2) → « ex : 13/7 − π/3 » (jamais tiré). NON corrigé en 6gen77.
+- **64gen21** ← 6gen84 Détective d'erreurs : les sept types d'erreur (toutes dans la matière 4h) ; « méthode des disques »
+  → « formule du volume de révolution » (vocabulaire du manuel 4h).
+- **Renvois au cours** : `commun64/coursPoints64.ts` (bloc « 64gen16–21 » : calcul de primitives, primitives et intégrale
+  indéfinie, intégrale définie et ses propriétés, théorème fondamental, calcul d'aires, volume d'un solide de révolution,
+  applications), jamais « (cours, point n) » du chapitre 6h.
+- **Branchements** (blocs « 64gen16–21 ») : `registry.ts`, `EVALUATION_ADAPTER_REGISTRY_6E` (`versionPapier`), union
+  `IdGenerateurPilote`, `generateursPilote.ts` (sections du plan du COURS : `primitives-usuelles`, `primitive`,
+  `theoreme-fondamental` ×2, `proprietes`, `applications`), `regroupementsPapier.ts` (découpes de 6gen23, 24, 25, 77).
+- **Vérifications** (`scripts/verif-6e4h/ch2-A-*`) : `ch2-A-pur.mjs` (500 tirages par générateur + 100 par variante : familles
+  gardées seulement, `?code=`, KaTeX strict, rien de hors 4h sur le papier ; copie = original variante par variante à la
+  normalisation près des renvois ; réponses RECALCULÉES (primitives tapées d'après les formules du cours et jugées justes avec
+  et sans « + C », F′ = f par dérivée numérique, C = b − F(a), intégrales par Simpson ET par F(b) − F(a) tapé en forme exacte) ;
+  « abc » = `parse_error` sur chaque champ ; exemples « ex : » jamais justes), `ch2-A-verif.mjs` (Playwright, chaque variante),
+  `ch2-A-documents.mjs` (documents réels), `ch2-A-panneau.mjs` (panneau 6e + 4H, avec un chapitre factice temporaire tant que
+  le chapitre du chantier COURS n'est pas fusionné).

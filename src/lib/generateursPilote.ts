@@ -606,4 +606,12 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'echelles', generatorId: '64gen13', label: 'Linéariser des données (64gen13)', processus: 3 },
   { chapitreSlug: 'fonctions-exponentielles-logarithmes', sectionId: 'equations', generatorId: '64gen14', label: "Détective d'erreurs : exponentielles et logarithmes (64gen14)", processus: 3 },
   // --- fin 64gen9–16 ---
+  // --- 64gen16–21 (chantier GÉNÉRATEURS A, 6e (4h) « Intégrales et primitives », 14/12/2026) : ids de section du plan du COURS. ---
+  { chapitreSlug: 'integrales-primitives', sectionId: 'primitives-usuelles', generatorId: '64gen16', label: 'Calcul de primitives (64gen16)', processus: 2 },
+  { chapitreSlug: 'integrales-primitives', sectionId: 'primitive', generatorId: '64gen17', label: 'Quelle primitive ? Condition initiale (64gen17)', processus: 2 },
+  { chapitreSlug: 'integrales-primitives', sectionId: 'theoreme-fondamental', generatorId: '64gen18', label: 'La fonction aire (64gen18)', processus: 2 },
+  { chapitreSlug: 'integrales-primitives', sectionId: 'theoreme-fondamental', generatorId: '64gen19', label: 'Intégrales définies et valeur moyenne (64gen19)', processus: 2 },
+  { chapitreSlug: 'integrales-primitives', sectionId: 'proprietes', generatorId: '64gen20', label: "L'intégrale lue sur un graphique (64gen20)", processus: 2 },
+  { chapitreSlug: 'integrales-primitives', sectionId: 'applications', generatorId: '64gen21', label: "Détective d'erreurs : intégrales et primitives (64gen21)", processus: 3 },
+  // --- fin 64gen16–21 ---
 ]

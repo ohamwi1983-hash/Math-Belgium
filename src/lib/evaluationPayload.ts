@@ -184,6 +184,9 @@ export type IdGenerateurPilote =
   // --- 64gen9–16 (chantier GÉNÉRATEURS B, 6e (4h) « Fonctions exponentielles et logarithmes », 14/12/2026 ; quiz 64gen15 : thèmes) ---
   | '64gen9' | '64gen10' | '64gen11' | '64gen12' | '64gen13' | '64gen14'
   // --- fin 64gen9–16 ---
+  // --- 64gen16–21 (chantier GÉNÉRATEURS A, 6e (4h) « Intégrales et primitives », 14/12/2026) ---
+  | '64gen16' | '64gen17' | '64gen18' | '64gen19' | '64gen20' | '64gen21'
+  // --- fin 64gen16–21 ---
 
 export type { GeneratorConfig }
 

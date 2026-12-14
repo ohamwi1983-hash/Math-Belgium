@@ -79,6 +79,10 @@ const CH_6E_CONIQUES: ChapitreInfo = { chantier: '6e-6h', chapitreSlug: 'conique
 // 6e (4h) (14/12/2026) : chapitre « Fonctions exponentielles et logarithmes » — 64gen1–8 (GÉNÉRATEURS A) et 64gen9–16
 // (GÉNÉRATEURS B) : même constante, créée à l'identique par les deux chantiers.
 export const CH_64_EXPO_LOG: ChapitreInfo = { chantier: '6e-4h', chapitreSlug: 'fonctions-exponentielles-logarithmes', chapitreTitle: 'Fonctions exponentielles et logarithmes' }
+// --- 64gen16–21 (GÉNÉRATEURS A, chapitre 2, 14/12/2026) : constante créée À L'IDENTIQUE par les chantiers A (64gen16–21) et
+// B (64gen22–27) du chapitre « Intégrales et primitives » (le coordinateur dédoublonne). ---
+export const CH_64_INTEGRALES: ChapitreInfo = { chantier: '6e-4h', chapitreSlug: 'integrales-primitives', chapitreTitle: 'Intégrales et primitives' }
+// --- fin 64gen16–21 ---
 const CH_4E_CARACTERISTIQUES_FONCTIONS_REFERENCE: ChapitreInfo = { chantier: '4e', chapitreSlug: 'caracteristiques-fonctions-reference', chapitreTitle: "Caractéristiques d'une fonction et fonctions de référence" }
 const CH_4E_STATISTIQUE_DESCRIPTIVE: ChapitreInfo = { chantier: '4e', chapitreSlug: 'statistique-descriptive', chapitreTitle: 'Statistique descriptive à une variable' }
 const CH_4E_CERCLE_TRIGONOMETRIQUE_TRIANGLES: ChapitreInfo = { chantier: '4e', chapitreSlug: 'cercle-trigonometrique-triangles', chapitreTitle: 'Cercle trigonométrique & triangles quelconques' }
@@ -741,4 +745,13 @@ export const ENTRAINEMENT_REGISTRY: Record<string, EntrainementEntry> = {
   '64gen14': entree(CH_64_EXPO_LOG, () => import('./6e-4h/App64gen14').then((m) => ({ default: m.App64gen14 }))), // ← 6gen144 + 6gen88 (détective d'erreurs)
   '64gen15': entree(CH_64_EXPO_LOG, () => import('./6e-4h/App64gen15').then((m) => ({ default: m.App64gen15 }))), // ← 6gen65 + 6gen66 (quiz vrai/faux)
   // --- fin 64gen9–16 ---
+  // --- 64gen16–21 : 6e (4h), « Intégrales et primitives » (chantier GÉNÉRATEURS A, 14/12/2026) — copies séparées de générateurs
+  // 6e (6h), réduites aux familles du manuel 4h ---
+  '64gen16': entree(CH_64_INTEGRALES, () => import('./6e-4h/App64gen16').then((m) => ({ default: m.App64gen16 }))), // ← 6gen23 calcul de primitives
+  '64gen17': entree(CH_64_INTEGRALES, () => import('./6e-4h/App64gen17').then((m) => ({ default: m.App64gen17 }))), // ← 6gen24 quelle primitive ? (condition initiale)
+  '64gen18': entree(CH_64_INTEGRALES, () => import('./6e-4h/App64gen18').then((m) => ({ default: m.App64gen18 }))), // ← 6gen78 la fonction aire
+  '64gen19': entree(CH_64_INTEGRALES, () => import('./6e-4h/App64gen19').then((m) => ({ default: m.App64gen19 }))), // ← 6gen25 intégrales définies et valeur moyenne
+  '64gen20': entree(CH_64_INTEGRALES, () => import('./6e-4h/App64gen20').then((m) => ({ default: m.App64gen20 }))), // ← 6gen77 l'intégrale lue sur un graphique
+  '64gen21': entree(CH_64_INTEGRALES, () => import('./6e-4h/App64gen21').then((m) => ({ default: m.App64gen21 }))), // ← 6gen84 détective d'erreurs
+  // --- fin 64gen16–21 ---
 }
