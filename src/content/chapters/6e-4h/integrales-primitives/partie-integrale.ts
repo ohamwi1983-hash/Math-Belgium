@@ -364,6 +364,14 @@ export const sectionsIntegrale: ChapterSection[] = [
           caption: R`Quatre trapèzes sous les mesures de concentration : leur aire totale vaut 19 mg·h/L.`,
         }],
       },
+      {
+        kind: 'entrainement',
+        title: 'Intégrales et primitives : problèmes',
+        generatorId: '64gen26',
+        description: ['Choisis la famille « trapèzes » : à partir de mesures, approche une intégrale par une somme d’aires de trapèzes, puis interprète le résultat.'],
+        chantier: '6e-4h',
+        whereLabel: '6e (4h) → « 2. Intégrales et primitives »',
+      },
     ],
   },
   {

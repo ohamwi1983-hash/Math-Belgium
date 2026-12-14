@@ -213,7 +213,7 @@ export const sectionsApplications: ChapterSection[] = [
         kind: 'entrainement',
         title: 'Intégrales et primitives : problèmes',
         generatorId: '64gen26',
-        description: ['Résous un problème en contexte (vitesse et distance, valeur moyenne, coûts, volumes) : repère d’abord ce qu’il faut additionner, puis calcule l’intégrale et donne l’unité.'],
+        description: ['Résous un problème en contexte : vitesse et distance, ressort, valeur moyenne, coûts, surplus ou volume. Repère ce qu’il faut additionner, calcule l’intégrale et donne l’unité.'],
         chantier: '6e-4h',
         whereLabel: '6e (4h) → « 2. Intégrales et primitives »',
       },
