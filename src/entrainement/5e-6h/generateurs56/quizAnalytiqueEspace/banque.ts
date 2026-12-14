@@ -9,7 +9,8 @@
  *
  * Règle `.claude/rules/quiz-generators.md` : VÉRIFICATION RAPIDE (reconnaître une propriété, lire un coefficient, un
  * produit de deux nombres, remplacer un point dans une équation simple), jamais un calcul à plusieurs étapes. Chaque
- * affirmation chiffrée a été recalculée (collecteur du chantier, `scripts/verif-analytique/B-quiz.ts`).
+ * affirmation chiffrée a été recalculée à la main ; `scripts/verif-analytique/B-quiz.ts` contrôle le KaTeX, les doublons et
+ * l'équilibre vrai / faux de chaque thème (104 affirmations, 11 ou 12 par thème, au plus 7 d'une même réponse).
  *
  * Notation : chaînes `RichText` — `$…$` = KaTeX en ligne. Français simple : phrases courtes.
  */
@@ -38,9 +39,9 @@ export const BANQUE_QUIZ_ANALYTIQUE_ESPACE: Record<VarianteQuizAnalytiqueEspace,
     { enonce: "Toute équation $ax+by+cz=d$, avec a, b, c non tous nuls, est l'équation d'un plan.", reponse: true, justification: "C'est la réciproque vue en synthèse (forme canonique)." },
     { enonce: "L'équation $0x+0y+0z=5$ est l'équation d'un plan.", reponse: false, justification: "a, b et c sont tous nuls : aucun point ne la vérifie." },
     { enonce: "Le point $(1\\,;1\\,;4)$ appartient au plan $x+y+z=6$.", reponse: true, justification: "$1+1+4=6$." },
-    { enonce: "Le plan $z=2$ est parallèle au plan $Oxy$.", reponse: true, justification: "Tous ses points ont la même cote 2." },
+    { enonce: "Le plan $z=2$ est parallèle au plan $Oxz$.", reponse: false, justification: "Tous ses points ont la même cote 2 : il est parallèle au plan $Oxy$, pas au plan $Oxz$." },
     { enonce: "Le plan $4x+3z=12$ est parallèle à l'axe $Oy$.", reponse: true, justification: "Le coefficient de y est nul : le vecteur $\\begin{pmatrix}0\\\\1\\\\0\\end{pmatrix}$ est un vecteur directeur du plan." },
-    { enonce: "Le plan $4x+6y+3z=12$ coupe l'axe $Ox$ au point $(3\\,;0\\,;0)$.", reponse: true, justification: "Avec y = z = 0 : 4x = 12, x = 3." },
+    { enonce: "Le plan $4x+6y+3z=12$ coupe l'axe $Oy$ au point $(0\\,;3\\,;0)$.", reponse: false, justification: "Avec x = z = 0 : 6y = 12, donc y = 2 : le point est $(0\\,;2\\,;0)$." },
     { enonce: "Le plan $4x+6y+3z=12$ coupe l'axe $Oy$ au point $(0\\,;6\\,;0)$.", reponse: false, justification: "Avec x = z = 0 : 6y = 12, y = 2." },
     { enonce: "Une équation $\\begin{vmatrix}x-x_A&x_u&x_v\\\\y-y_A&y_u&y_v\\\\z-z_A&z_u&z_v\\end{vmatrix}=0$ décrit le plan passant par A, de vecteurs directeurs $\\vec{u}$ et $\\vec{v}$ non parallèles.", reponse: true, justification: "La première colonne est une combinaison des deux autres : le déterminant est nul." },
   ],
@@ -50,7 +51,7 @@ export const BANQUE_QUIZ_ANALYTIQUE_ESPACE: Record<VarianteQuizAnalytiqueEspace,
     { enonce: "Le vecteur normal $\\vec{n}$ au plan π signifie que $\\vec{n}$ est un vecteur directeur d'une droite parallèle à π.", reponse: false, justification: "Il est vecteur directeur d'une droite perpendiculaire à π." },
     { enonce: "Un vecteur normal à un plan est orthogonal à tous les vecteurs directeurs de ce plan.", reponse: true, justification: "C'est la définition (synthèse 13)." },
     { enonce: "Le vecteur $\\begin{pmatrix}2\\\\-1\\\\3\\end{pmatrix}$ est normal au plan $2x-y+3z=7$.", reponse: true, justification: "Ce sont les coefficients de x, y et z." },
-    { enonce: "Le vecteur $\\begin{pmatrix}-4\\\\2\\\\-6\\end{pmatrix}$ est normal au plan $2x-y+3z=7$.", reponse: true, justification: "C'est −2 fois $\\begin{pmatrix}2\\\\-1\\\\3\\end{pmatrix}$ : un multiple non nul d'un vecteur normal est normal." },
+    { enonce: "Le vecteur $\\begin{pmatrix}4\\\\2\\\\6\\end{pmatrix}$ est normal au plan $2x-y+3z=7$.", reponse: false, justification: "Ce n'est pas un multiple de $\\begin{pmatrix}2\\\\-1\\\\3\\end{pmatrix}$ : le double serait $\\begin{pmatrix}4\\\\-2\\\\6\\end{pmatrix}$." },
     { enonce: "Le plan passant par $A(2\\,;5\\,;8)$ et de vecteur normal $\\begin{pmatrix}3\\\\9\\\\4\\end{pmatrix}$ a pour équation $3x+9y+4z=83$.", reponse: true, justification: "$3\\cdot 2+9\\cdot 5+4\\cdot 8=6+45+32=83$ (exemple du manuel)." },
     { enonce: "Le plan passant par $A(1\\,;0\\,;2)$ et de vecteur normal $\\begin{pmatrix}1\\\\1\\\\1\\end{pmatrix}$ a pour équation $x+y+z=0$.", reponse: false, justification: "Le membre de droite vaut $1+0+2=3$ : $x+y+z=3$." },
     { enonce: "Si $\\vec{n}$ est normal à π, alors un point P appartient à π si et seulement si $\\vec{n}\\bullet\\overrightarrow{AP}=0$ (A point de π).", reponse: true, justification: "C'est la conséquence vue en synthèse 14." },
@@ -65,7 +66,7 @@ export const BANQUE_QUIZ_ANALYTIQUE_ESPACE: Record<VarianteQuizAnalytiqueEspace,
     { enonce: "Une droite est parallèle à un plan si son vecteur directeur est orthogonal à un vecteur normal du plan.", reponse: true, justification: "Le vecteur directeur est alors un vecteur directeur du plan." },
     { enonce: "Une droite est perpendiculaire à un plan si son vecteur directeur est un multiple d'un vecteur normal du plan.", reponse: true, justification: "Un vecteur normal est directeur de toute droite perpendiculaire au plan." },
     { enonce: "La droite de vecteur directeur $\\begin{pmatrix}2\\\\4\\\\-2\\end{pmatrix}$ est perpendiculaire au plan $x+2y-z=0$.", reponse: true, justification: "Le vecteur directeur est 2 fois le vecteur normal $\\begin{pmatrix}1\\\\2\\\\-1\\end{pmatrix}$." },
-    { enonce: "La droite de vecteur directeur $\\begin{pmatrix}1\\\\-2\\\\3\\end{pmatrix}$ est parallèle au plan $x+2y+z=3$.", reponse: true, justification: "$1\\cdot 1+2\\cdot(-2)+1\\cdot 3=0$ : le vecteur directeur est orthogonal au vecteur normal (manuel, exploration 7 b)." },
+    { enonce: "La droite de vecteur directeur $\\begin{pmatrix}1\\\\-2\\\\3\\end{pmatrix}$ est parallèle au plan $x+2y-z=3$.", reponse: false, justification: "$1\\cdot 1+2\\cdot(-2)+(-1)\\cdot 3=-6\\neq 0$ : le vecteur directeur n'est pas orthogonal au vecteur normal, la droite coupe le plan." },
     { enonce: "Si deux droites de l'espace ne sont pas parallèles, elles sont sécantes.", reponse: false, justification: "Elles peuvent être gauches (ni parallèles, ni sécantes)." },
     { enonce: "Deux droites orthogonales de l'espace sont toujours sécantes.", reponse: false, justification: "Deux droites orthogonales peuvent être gauches." },
     { enonce: "Deux plans perpendiculaires ont des vecteurs normaux orthogonaux.", reponse: true, justification: "Dans un repère orthonormé : $aa'+bb'+cc'=0$." },
@@ -117,7 +118,7 @@ export const BANQUE_QUIZ_ANALYTIQUE_ESPACE: Record<VarianteQuizAnalytiqueEspace,
     { enonce: "Si $|A|\\neq 0$, le système a une solution unique.", reponse: true, justification: "C'est un système de Cramer." },
     { enonce: "Dans la règle de Cramer, $|A_1|$ s'obtient en remplaçant la première ligne de A par les termes indépendants.", reponse: false, justification: "On remplace la première colonne (celle de $x_1$)." },
     { enonce: "Règle de Cramer : $x_i=\\dfrac{|A_i|}{|A|}$.", reponse: true, justification: "Formule 11.13." },
-    { enonce: "Pour $\\begin{cases}2v+3w=3\\\\4v+5w=4\\end{cases}$, $|A|=-2$.", reponse: true, justification: "$2\\cdot 5-4\\cdot 3=-2$ (exemple du manuel)." },
+    { enonce: "Pour $\\begin{cases}2v+3w=3\\\\4v+5w=4\\end{cases}$, $|A|=22$.", reponse: false, justification: "$|A|=2\\cdot 5-4\\cdot 3=-2$ : on SOUSTRAIT le second produit (exemple du manuel)." },
     { enonce: "Deux droites du plan dont le système a $|A|\\neq 0$ sont sécantes.", reponse: true, justification: "Solution unique : un seul point commun." },
     { enonce: "Le système $\\begin{cases}2x+3y=1\\\\4x+6y=2\\end{cases}$ représente deux droites parallèles distinctes.", reponse: false, justification: "La seconde équation est le double de la première : les droites sont confondues." },
     { enonce: "Si un système de trois équations à trois inconnues est simplement indéterminé, les trois plans ont une droite commune.", reponse: true, justification: "Une inconnue libre : l'ensemble des solutions est une droite." },
@@ -135,6 +136,7 @@ export const BANQUE_QUIZ_ANALYTIQUE_ESPACE: Record<VarianteQuizAnalytiqueEspace,
     { enonce: "Le point $(a\\,;b\\,;c)$ appartient toujours au plan $ax+by+cz=d$.", reponse: false, justification: "$(a\\,;b\\,;c)$ est un vecteur normal, pas un point du plan." },
     { enonce: "« $0x_3=0$ » montre que le système est impossible.", reponse: false, justification: "Cette équation est toujours vraie : $x_3$ est libre." },
     { enonce: "Si $|A|=0$, on ne peut pas appliquer la règle de Cramer.", reponse: true, justification: "On abandonne la règle et on étudie le système autrement." },
+    { enonce: "Le cofacteur de $a_{12}$ est l'opposé de son mineur.", reponse: true, justification: "Le signe vaut $(-1)^{1+2}=-1$." },
     { enonce: "Le mineur de $a_{12}$ s'obtient en supprimant la ligne 2 et la colonne 1.", reponse: false, justification: "On supprime la ligne 1 et la colonne 2 (la ligne et la colonne de $a_{12}$)." },
   ],
 };

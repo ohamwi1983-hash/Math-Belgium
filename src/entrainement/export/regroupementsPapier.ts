@@ -1581,3 +1581,83 @@ REGROUPEMENTS["56gen124"] = {
   formes: [{ motif: re(String.raw`On considère l'équation (?<ligne>${M})\.\n(?<c>Résous cette équation .+)`), consigne: (g) => chaque(g.c?.replace("son premier membre", "le premier membre"), "cette équation", "chaque équation") }],
 };
 REGROUPEMENTS["56gen125"] = { formes: [{ motif: re(String.raw`On considère l'inéquation (?<ligne>${M})\.\n(?<c>Résous cette inéquation .+)`), consigne: (g) => chaque(g.c, "cette inéquation", "chaque inéquation") }] };
+// --- 56gen165–176 (chantier GÉNÉRATEURS B, 5e (6h), « Géométrie analytique de l'espace », 14/12/2026). Les données (matrice,
+// système, points, droites, ensemble) vont dans la LIGNE, la consigne est commune. Laissés seuls : 56gen165 « genre » (terme et
+// nombre propres à l'instance dans la consigne), 56gen168 « transformation » et 56gen173 « trois plans » (données longues
+// propres à l'instance), 56gen175 (détective : copie d'élève). ---
+REGROUPEMENTS["56gen165"] = {
+  formes: [
+    {
+      motif: re(String.raw`La matrice \$A=\(a_\{ij\}\)\$ est de genre (?<g>\S+ × \S+) et son terme général est (?<t>${M})\.\nÉcris la matrice A\.`),
+      consigne: "Écris chaque matrice $A=(a_{ij})$, de genre et de terme général donnés.",
+      ligne: (g) => `genre ${g.g}, ${g.t}`,
+    },
+    { motif: re(String.raw`On donne le système (?<ligne>${M}) \(inconnues x, y et z\)\.\nÉcris la matrice de ce système\.`), consigne: "Écris la matrice de chaque système (inconnues x, y et z)." },
+  ],
+};
+REGROUPEMENTS["56gen166"] = {
+  formes: [
+    { motif: re(String.raw`On donne la matrice (?<ligne>${M})\.\nCalcule le déterminant de A\.`), consigne: "Calcule le déterminant de chaque matrice." },
+    { motif: re(String.raw`On donne la matrice (?<ligne>${M})\.\nCalcule le déterminant de A par la règle de Sarrus\.`), consigne: "Calcule le déterminant de chaque matrice par la règle de Sarrus." },
+  ],
+};
+REGROUPEMENTS["56gen167"] = {
+  formes: [{ motif: re(String.raw`On donne la matrice (?<ligne>${M})\.\nCalcule \$\|A\|\$ en développant selon la rangée la plus pratique\.`), consigne: "Calcule le déterminant de chaque matrice en développant selon la rangée la plus pratique." }],
+};
+REGROUPEMENTS["56gen168"] = {
+  formes: [
+    {
+      motif: re(String.raw`On donne la matrice (?<ligne>${M})\.\nCalcule \$\|A\|\$ par la méthode la plus directe ; si une propriété permet de conclure sans calcul, cite-la\.`),
+      consigne: "Calcule le déterminant de chaque matrice par la méthode la plus directe ; si une propriété permet de conclure sans calcul, cite-la.",
+    },
+  ],
+};
+REGROUPEMENTS["56gen169"] = {
+  formes: [
+    {
+      motif: re(String.raw`Dans un repère de l'espace, on donne les points (?<ligne>${M}, ${M} et ${M}), non alignés\.\nÉcris une équation cartésienne du plan π = \(ABC\) à l'aide d'un déterminant, sous la forme ax \+ by \+ cz = d\.`),
+      consigne: "Dans un repère de l'espace, pour chaque triplet de points non alignés, écris une équation cartésienne du plan π = (ABC) à l'aide d'un déterminant, sous la forme ax + by + cz = d.",
+    },
+    {
+      motif: re(String.raw`Dans un repère de l'espace, le plan π comprend le point (?<a>${M}) et a pour vecteurs directeurs (?<u>${M}) et (?<v>${M})\.\nÉcris une équation cartésienne du plan π à l'aide d'un déterminant, sous la forme ax \+ by \+ cz = d\.`),
+      consigne: "Dans un repère de l'espace, chaque plan π comprend le point A et a pour vecteurs directeurs $\\vec{u}$ et $\\vec{v}$. Écris une équation cartésienne de chaque plan à l'aide d'un déterminant, sous la forme ax + by + cz = d.",
+      ligne: (g) => `${g.a}, ${g.u} et ${g.v}`,
+    },
+  ],
+};
+REGROUPEMENTS["56gen170"] = {
+  formes: [
+    {
+      motif: re(String.raw`On donne le système (?<s>${M}) et sa matrice (?<m>${M})\.\nRésous ce système par la méthode de Gauss \(écris chaque opération sur les lignes\), puis interprète géométriquement la solution\.`),
+      consigne: "Résous chaque système par la méthode de Gauss (écris chaque opération sur les lignes), puis interprète géométriquement la solution.",
+      ligne: (g) => `${g.s} de matrice ${g.m}`,
+    },
+  ],
+};
+REGROUPEMENTS["56gen171"] = { formes: [{ motif: re(String.raw`On donne le système (?<ligne>${M})\.\nRésous ce système par la règle de Cramer\.`), consigne: "Résous chaque système par la règle de Cramer." }] };
+REGROUPEMENTS["56gen172"] = {
+  formes: [
+    { motif: re(String.raw`On donne le système (?<ligne>${M})\.\nCe système a-t-il une solution unique \? Réponds avec un minimum de calculs et justifie\.`), consigne: "Chaque système a-t-il une solution unique ? Réponds avec un minimum de calculs et justifie." },
+    {
+      motif: re(String.raw`On donne l'ensemble (?<ligne>${M})\.\nCet ensemble peut-il être l'ensemble des solutions d'un système d'équations linéaires à trois inconnues \? Justifie\.`),
+      consigne: "Chaque ensemble peut-il être l'ensemble des solutions d'un système d'équations linéaires à trois inconnues ? Justifie.",
+    },
+  ],
+};
+REGROUPEMENTS["56gen173"] = {
+  formes: [
+    {
+      motif: re(String.raw`Dans un repère du plan, on donne les droites (?<ligne>${M} et ${M})\.\nDétermine la position relative des droites d₁ et d₂ et l'ensemble de leurs points communs\.`),
+      consigne: "Dans un repère du plan, détermine, dans chaque cas, la position relative des droites d₁ et d₂ et l'ensemble de leurs points communs.",
+    },
+  ],
+};
+REGROUPEMENTS["56gen174"] = {
+  formes: [
+    {
+      motif: re(String.raw`On donne le système (?<ligne>${M}), où m est un paramètre réel\.\nDiscute ce système en fonction de m : pour quelles valeurs de m a-t-il une solution unique \? Que se passe-t-il pour les autres valeurs \?`),
+      consigne: "Discute chaque système en fonction du paramètre réel m : pour quelles valeurs de m a-t-il une solution unique ? Que se passe-t-il pour les autres valeurs ?",
+    },
+  ],
+};
+// --- fin 56gen165–176 ---

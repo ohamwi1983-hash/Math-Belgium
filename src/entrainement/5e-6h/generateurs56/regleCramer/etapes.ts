@@ -15,7 +15,10 @@ function lignesDet(nom: string, M: number[][]): string[] {
   const v = det(M);
   if (M.length === 2) return [`${nom}=${detL(M)}=${signe(M[0][0])}\\cdot ${signe(M[1][1])}-${signe(M[1][0])}\\cdot ${signe(M[0][1])}=${v}`];
   const s = sarrus(M);
-  return [`${nom}=${detL(M)}`, `=${sommeProduitsL(s.desc)}-\\left(${sommeProduitsL(s.mont)}\\right)`, `=${v}`];
+  const sD = s.desc.map((p) => p.reduce((a, b) => a * b, 1)).reduce((a, b) => a + b, 0);
+  const sM = s.mont.map((p) => p.reduce((a, b) => a * b, 1)).reduce((a, b) => a + b, 0);
+  // Produits descendants et montants chacun sur sa ligne (d'un seul tenant, la ligne sortait de la page).
+  return [`${nom}=${detL(M)}`, `${sommeProduitsL(s.desc)}=${sD}`, `${sommeProduitsL(s.mont)}=${sM}`, `${nom}=${sD}-${signe(sM)}=${v}`];
 }
 
 export function donnees(e: E): Frag[] {

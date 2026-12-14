@@ -62,7 +62,8 @@ function etapeOperation(e: E, s: EtapeGaussRef, k: number, total: number): Etape
     recap: [l(operationL(o)), t(" : "), l(ligneMatL(nouvelle, nn))],
     corrige: [
       utilise(undefined, [t(`Pour annuler le terme en ${nomVar[o.colonne]} : `), l(operationL(o)), t(", car "), l(`${o.alpha}\\cdot ${signe(a)}${o.beta < 0 ? "-" : "+"}${Math.abs(o.beta)}\\cdot ${signe(b)}=0`), t(".")]),
-      calcul(undefined, [ligne(`${calculLigneL(s)}=${ligneMatL(nouvelle, nn)}`, "même opération sur le terme indépendant")]),
+      // Deux lignes : la combinaison (pleine largeur), puis « = » la nouvelle ligne — sur une seule, elle sortait de la page.
+      calcul(undefined, [ligne(calculLigneL(s)), ligne(`=${ligneMatL(nouvelle, nn)}`, "même opération sur le terme indépendant")]),
       resultat(undefined, [l(matriceL(s.apres, nn))]),
       ...(k === 0 ? [piege(undefined, [t("Appliquer l'opération à toute la ligne, terme indépendant compris.")])] : []),
     ],

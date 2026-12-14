@@ -14,6 +14,8 @@ function membreL(l: [number, number][], vs: string[]): string {
   l.forEach(([a, c], j) => {
     if (a === 0 && c === 0) return;
     if (c === 0) s += termeL(a, vs[j], s === "");
+    // Monôme en m (« 2mx », « -mz ») : sans parenthèses ; binôme : « (m-1)z ».
+    else if (a === 0) s += termeL(c, `m${vs[j]}`, s === "");
     else s += `${s === "" ? "" : "+"}(${exprL([a, c])})${vs[j]}`;
   });
   return s === "" ? "0" : s;

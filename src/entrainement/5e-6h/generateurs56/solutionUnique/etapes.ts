@@ -37,6 +37,11 @@ export function ensembleSU(e: E): string {
   return parts.join("\\cup ");
 }
 
+/** Même ensemble, écrit SANS \\left…\\right (accolades, parenthèses et « | » ordinaires) : KaTeX peut alors couper la ligne
+ * après un « + », un « ∈ » ou un « ∪ » — un plan réuni à un point débordait d'une colonne de la feuille en deux colonnes. */
+export const ensembleSecable = (e: E) =>
+  ensembleSU(e).replace(/\\;\\middle\|\\;/g, "\\mid ").replace(/\\left\\\{|\\right\\\}/g, (m) => (m.includes("left") ? "\\{" : "\\}")).replace(/\\left\(/g, "(").replace(/\\right\)/g, ")");
+
 const RAISONS: Record<CasSysteme, string> = {
   memeGauche: "Deux équations ont le même membre de gauche, mais des seconds membres différents.",
   deuxEquations: "Il y a moins d'équations que d'inconnues.",
@@ -63,7 +68,7 @@ const natureEnsemble = (c: CasEnsemble): keyof typeof NATURES => (c === "planPoi
 
 export function donnees(e: E): Frag[] {
   if (e.famille === "systeme") return [t("On donne le système "), l(systemeL(e.A, e.b, VARS3)), t(".")];
-  return [t("On donne l'ensemble "), l(ensembleSU(e)), t(".")];
+  return [t("On donne l'ensemble "), l(ensembleSecable(e)), t(".")];
 }
 export function consignePapier(e: E): Frag[] {
   if (e.famille === "systeme") return [t("Ce système a-t-il une solution unique ? Réponds avec un minimum de calculs et justifie.")];

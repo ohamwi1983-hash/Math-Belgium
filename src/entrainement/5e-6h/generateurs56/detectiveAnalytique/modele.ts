@@ -103,7 +103,8 @@ function construireCopie(e: E): Copie {
       const N = Math.round(Math.sqrt(S));
       const dist = q(Math.abs(num), N);
       const piL = `\\pi\\equiv ${equationL(e.n, VARS3, e.d)}`;
-      const subst = `${a}\\cdot ${signe(e.P[0])}+${signe(b)}\\cdot ${signe(e.P[1])}+${signe(cc)}\\cdot ${signe(e.P[2])}-${signe(e.d)}`;
+      // Produits déjà effectués (« -16-8+1-12 ») : la ligne de la copie tient dans une colonne de la feuille en deux colonnes.
+      const subst = [a * e.P[0], b * e.P[1], cc * e.P[2], -e.d].map((x, i) => (i > 0 && x >= 0 ? `+${x}` : `${x}`)).join("");
       const donnees: Frag[] = [t("Données : "), l(pt("P", e.P)), t(" et "), l(piL), t(".")];
       let s: ReturnType<typeof avec>;
       let refaite: Frag[];

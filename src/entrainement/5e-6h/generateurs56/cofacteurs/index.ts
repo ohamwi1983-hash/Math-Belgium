@@ -17,7 +17,7 @@
  * - Vérification : entiers exacts ; rangée = celle qui a le plus de zéros (unique par construction).
  */
 import type { Mat } from "../communSystemes";
-import { det, ent, entNonNul, parmi, selonPoids } from "../communSystemes";
+import { det, ent, entNonNul, melanger, parmi, selonPoids } from "../communSystemes";
 
 export type FamilleCF = "cofacteur" | "developpement" | "ordre4";
 export const CATALOGUE_VARIANTES: { id: FamilleCF; label: string }[] = [
@@ -65,7 +65,9 @@ function construire(f: FamilleCF): ExerciceCF {
     // Un seul terme non nul dans la rangée choisie (ordre 3 : deux zéros ; ordre 4 : trois) — chaque autre rangée n'a
     // qu'un zéro au plus : la rangée la plus pratique est unique.
     const nz = f === "ordre4" ? 3 : 2;
-    const zeros = [...termes].sort(() => Math.random() - 0.5).slice(0, nz);
+    // Mélange de Fisher-Yates (jamais `sort` avec un comparateur aléatoire : son résultat dépend du moteur JavaScript, et un
+    // `?code=` imprimé dans Chrome rouvrirait un autre exercice dans Safari).
+    const zeros = melanger(termes).slice(0, nz);
     for (const [a, b] of zeros) A[a][b] = 0;
     if (f === "ordre4") for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) if (Math.abs(A[a][b]) > 3) A[a][b] = entNonNul(-3, 3);
     // Rangée la plus pratique UNIQUE : aucune autre rangée n'a autant de zéros.
