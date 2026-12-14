@@ -158,10 +158,20 @@ export const sectionsDerivees: ChapterSection[] = [
       },
       {
         kind: 'entrainement',
-        title: 'Dérivées des exponentielles et des logarithmes',
+        title: 'Domaine et dérivée de fonctions exponentielles',
         generatorId: '64gen7',
         description: [
-          'Dérive des fonctions avec eˣ, aˣ, ln x et logₐ x, en utilisant la règle de la chaîne, et précise le domaine.',
+          'Donne le domaine, puis dérive des fonctions avec eˣ ou aˣ, en utilisant la règle de la chaîne.',
+        ],
+        chantier: '6e-4h',
+        whereLabel: '6e (4h) → « 1. Fonctions exponentielles et logarithmes »',
+      },
+      {
+        kind: 'entrainement',
+        title: 'Domaine et dérivée de fonctions logarithmes',
+        generatorId: '64gen8',
+        description: [
+          'Donne le domaine, puis dérive des fonctions avec ln x ou logₐ x, en utilisant la règle de la chaîne.',
         ],
         chantier: '6e-4h',
         whereLabel: '6e (4h) → « 1. Fonctions exponentielles et logarithmes »',

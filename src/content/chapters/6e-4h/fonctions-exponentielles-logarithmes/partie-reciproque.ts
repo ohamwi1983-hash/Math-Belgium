@@ -338,10 +338,10 @@ export const sectionsReciproque: ChapterSection[] = [
       },
       {
         kind: 'entrainement',
-        title: 'Réciproque d’une fonction',
+        title: 'Graphique de la réciproque',
         generatorId: '64gen1',
         description: [
-          'Dis si une fonction est injective, trace ou reconnais le graphique de sa réciproque, puis trouve son expression en permutant x et y.',
+          'Reconnais le graphique de la réciproque grâce à la symétrie par rapport à la droite y = x. Place le point A′, puis donne le domaine et l’ensemble image de la réciproque.',
         ],
         chantier: '6e-4h',
         whereLabel: '6e (4h) → « 1. Fonctions exponentielles et logarithmes »',
