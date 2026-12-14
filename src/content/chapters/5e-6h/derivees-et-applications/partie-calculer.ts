@@ -741,6 +741,21 @@ export const sectionsCalculer: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 103. Dériver une composée : racines, puissances et trigonométrie »',
       },
+      {
+        kind: 'application',
+        titre: 'À quelle vitesse un cycliste gagne-t-il de l\'altitude ?',
+        domaines: ['Sport', 'Physique'],
+        text:
+          'Un cycliste grimpe un col. Son altitude $h$ dépend de la distance $x$ parcourue sur la route. ' +
+          'Cette distance dépend elle-même du temps $t$. L\'altitude est donc une fonction composée du temps : ' +
+          '$h(x(t))$. Sa dérivée donne la vitesse à laquelle il monte : $h\'(x(t)) \\cdot x\'(t)$. ' +
+          'Ici, $h\'(x)$ est la pente de la route et $x\'(t)$ la vitesse sur la route. ' +
+          'Sur une pente de 8 %, à $5$ m/s, il monte de $0{,}08 \\times 5 = 0{,}4$ m chaque seconde. ' +
+          'En une heure, cela fait $0{,}4 \\times 3\\,600 = 1\\,440$ m. ' +
+          'Les entraîneurs appellent cette valeur la **VAM**, la vitesse ascensionnelle moyenne, en mètres par heure. ' +
+          'Elle permet de comparer deux montées de pentes différentes. ' +
+          'Un grimpeur plus lent sur une route plus raide peut monter plus vite en altitude.',
+      },
     ],
   },
 ]

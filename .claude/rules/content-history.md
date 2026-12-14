@@ -15,6 +15,7 @@ paths:
   `evaluationAdapterRegistry.ts` avec `versionPapier`, `evaluationPayload.ts`, processus 1 / 2 / 3).
   Descriptions de carte en Unicode (f∘g, ∞), jamais de `$…$`. Détail : `.claude/rules/feuilles-evaluations.md`,
   « 5e ch. 1, lot G ».
+  - **Encarts, second lot (14/12/2026)** : +1 « À quoi ça sert ? » au point 2 (`decomposer`, bon de réduction avant ⁄ après la TVA : $f\circ g \ne g\circ f$), ajouté en fin de point (aucun rang décalé).
 - **4e, Chapitre 1 — La fonction du second degré** (`fonction-second-degre`) : migré en intégralité
   depuis l'artifact d'origine. A nécessité, découverts en cours de migration (absents du schéma
   initial) : les kinds `list`, `signTable`, `illustrationGroup`, `video`, et les deux kinds
@@ -65,6 +66,7 @@ paths:
   (`registry.ts`, `evaluationAdapterRegistry.ts` avec `versionPapier`, `evaluationPayload.ts`,
   processus 2 / 3 / 2). Notation du cours : a(x − x_S)² + y_S, S(x_S ; y_S), im f ; aucun « Δ ».
   Détail papier : `.claude/rules/feuilles-evaluations.md`, « 4e ch. 1, lot H ».
+  - **Encarts, second lot (14/12/2026)** : +1 « À quoi ça sert ? » au point 1 (`etudier`, distance d'arrêt $d(v)=v+\frac{v^2}{14}$, avec figure `curvePlot`), ajouté en fin de point.
 - **4e, Chapitre 2 — Équations et inéquations du second degré** (`equations-inequations-second-degre`) :
   chapitre déjà en place (5 techniques de résolution, tableau de signes, signe d'un produit,
   fractions rationnelles, inconnue au dénominateur, inéquations rationnelles — souvent plus complet
@@ -124,6 +126,7 @@ paths:
     tracée jusqu'aux bords du cadre (plus un vecteur borné).
   - `angleArcs.tone` élargi à `'attn' | 'tip'` (déjà supportés par le rendu, seul le type les
     excluait) — nécessaire pour l'arc orange de l'angle avec Ox (section pente/angle).
+  - **Encarts, second lot (14/12/2026)** : +1 « Le sais-tu ? » au point 4 (`relations`, cinquième postulat d'Euclide, Lobatchevski 1829, Bolyai 1832 ; portrait `euclid.jpg` réutilisé) et +1 « À quoi ça sert ? » au point 3 (`caracteristiques`, panneau de pente « 10 % » ⟶ $\tan\theta$), en fin de point.
 
   Deux corrections trouvées en inspectant les captures Playwright (pas visibles en relisant le
   code seul) : dans la figure de construction de la parabole au compas, les labels verbeux "point
@@ -513,6 +516,7 @@ paths:
   couvercle, cubique retirée ; 5gen33 centaines ; 5gen34 kW ; 5gen30 nœuds ; banque « Formule » : tangente de
   pente donnée, tangente par un point extérieur. Cours inchangé. Détail : `.claude/rules/feuilles-evaluations.md`,
   « 5e ch. 5 (lots B, C, D, 5gen25–35) ».
+  - **Encarts, second lot (14/12/2026)** : +1 « À quoi ça sert ? » au point 1 (`definition-derivee`, radar fixe ⁄ radar-tronçon : nombre dérivé contre taux d'accroissement), en fin de point.
 
 - **5e (4h), Chapitre 4 — Limites et asymptotes** (`limites-asymptotes`) : enrichi depuis une
   version plus ancienne du même artifact `plateforme-maths` (5e/4h) ; aucune section n'a dû être
@@ -634,6 +638,7 @@ paths:
   de page), récapitulatif et checklist dans l'ordre corrigé, `0` `.katex-error`, aucun `$...$` non
   résolu ; re-rendu des 22 chapitres du site sans régression. `tsc -b`/`npm run build`/`npm run lint`
   propres.
+  - **Encarts, second lot (14/12/2026)** : +3 « Le sais-tu ? » (`chasles` : Michel Chasles et le faussaire Vrain-Lucas, portrait `chasles.jpg` ; `relation` : Möbius et le calcul barycentrique de 1827, `mobius.jpg` ; `applications` : Stevin 1586, Newton et Varignon 1687) et +3 « À quoi ça sert ? » (`chasles` : navigation à l'estime, figure `vectorPlane` ; `multiplicationReperes` : zoom à deux doigts ; `norme` : podomètre et norme de l'accélération), tous en fin de point.
 
 - **4e, Chapitre 7 — Géométrie analytique plane** (`geometrie-analytique-plane`, `chapterNumber: 7` —
   seule fois où le numéro annoncé par l'utilisateur correspondait déjà au `chapterNumber` réel) :
@@ -703,6 +708,7 @@ paths:
   Vérifié par rendu navigateur réel (13 titres de section dans l'ordre attendu, `0` `.katex-error`,
   aucun `$...$` ni astérisque isolé non résolu, illustration du cône de vision capturée à l'écran) ;
   re-rendu des 22 chapitres du site sans régression. `tsc -b`/`npm run build`/`npm run lint` propres.
+  - **Encarts, second lot (14/12/2026)** : +2 « Le sais-tu ? » (`deux-plans` : théorème de Desargues, publié par Bosse en 1648 ; `ombre` : Ératosthène et les rayons parallèles) et +2 « À quoi ça sert ? » (`determiner-plan` : problème des trois points des géologues ; `parallelisme` : niveau à bulle posé en croix), en fin de point, sans image (aucun portrait authentique de Desargues ni d'Ératosthène).
 
 - **5e (4h), Chapitre 2 — Trigonométrie** (`trigonometrie`) : section « Arcs et secteurs » enrichie
   d'un grand diagramme du cercle trigonométrique à 16 angles (les 4 quadrants, en radians ET en
@@ -1633,6 +1639,7 @@ paths:
   contenu). `0` erreur console, `0` `^`/`$`/`NaN`/`Infinity`/`undefined` isolé (scan des 3
   `shadowRoot`). `tsc -p tsconfig.app.json --noEmit`/`oxlint`/`npm run build` propres ; sitewide
   `regress_all.mjs` sur les 23 chapitres : `0` erreur, `0` `NaN`, `0` `$` isolé.
+  - **Encarts, second lot (14/12/2026)** : +1 « Le sais-tu ? » au point 4 (`derivee` : Grégoire de Saint-Vincent 1647 et Sarasa 1649, l'aire sous l'hyperbole est un logarithme ; portrait `saint-vincent.jpg`, Rijksmuseum, CC0), en fin de point.
 
 - **Retour utilisateur sur les 14 widgets auto-conçus (5 chapitres) : flèches d'axes manquantes,
   axe vertical parfois absent, axes qui bougent avec la courbe, demi-droite solution non
@@ -8113,6 +8120,8 @@ les 400 instances « population », réponses justes acceptées 400 / 400), `tsc
 Playwright sur le build (1 280 px clair et iPhone 13 sombre, dsf 3) : 6h — d ⁄ k dans curseurs, aria, formules et légendes ;
 4h — p partout, rendu inchangé ; 0 erreur console, 0 `.katex-error`. Captures relues : `scratchpad/c56-limites/lettre/`.
 
+
+**Encarts, second lot (14/12/2026)** : +1 « Le sais-tu ? » au point 4 (`limites-infinies` : John Wallis et le signe $\infty$, 1655 ; portrait `wallis.jpg`) et +2 « À quoi ça sert ? » (`rationnelles-reel` : kayak contre le courant, asymptote verticale ; `rationnelles-infini` : mise au point d'un appareil photo, $p'=\frac{fp}{p-f}$, asymptote horizontale), avec figures `curvePlot`, en fin de point.
 ## 5e (6h), Chapitre 4 — Continuité (chantier COURS, 06/12/2026)
 
 Décisions du professeur (06/12/2026, brief `scratchpad/c56-continuite/brief-commun.md`) : **slug `continuite`** (libre sur
@@ -8453,6 +8462,8 @@ console ; les 27 générateurs 56gen82–108 ouverts DEPUIS LEUR CARTE (titre de
 54 saisies illisibles sans tentative, 19 réponses fausses « tentative 1/3 »), 0 défaut ; ateliers `demi-tangentes`,
 `lagrange-rolle`, `newton-raphson` ouverts dans leur panneau sans erreur. Captures relues : `scratchpad/c56-derivees/integ/`.
 
+
+**Encarts, second lot (14/12/2026)** : +3 « À quoi ça sert ? » (`equation-tangente` : raccord parabolique de deux pentes de route, figure `curvePlot` ; `derivee-composee` : VAM d'un cycliste ; `lagrange-croissance` : radar-tronçon et théorème de Lagrange), en fin de point.
 ## 5e (6h) — Statistique à deux variables : copie de la 4h (08/12/2026)
 
 Décision du professeur (08/12/2026) : comparer avec la 5e (4h) et, s'il n'y a rien à ajouter, copier son contenu. Comparaison

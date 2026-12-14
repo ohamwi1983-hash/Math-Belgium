@@ -374,6 +374,23 @@ export const geometrieDansEspace: ChapterContent = {
           chantier: '4e',
           whereLabel: '4e → « 133. Lire un solide en perspective : vocabulaire et positions »',
         },
+        {
+          kind: 'application',
+          titre: 'Retrouver une couche de roche avec trois forages',
+          domaines: ['Géologie', 'Mines et forages'],
+          text:
+            'Sous nos pieds, les roches forment des couches. ' +
+            'Sur une petite zone, une couche est presque plate, mais souvent penchée : ' +
+            'on la voit comme un morceau de plan. ' +
+            'Pour la trouver, les géologues creusent des forages, des trous étroits et verticaux. ' +
+            'Un forage indique la profondeur où il touche la couche : cela donne un point de la couche. ' +
+            'Deux forages ne suffisent pas. Une infinité de plans passent par deux points. ' +
+            'Avec trois forages qui ne sont pas alignés, on a trois points non alignés. ' +
+            'Ils fixent un seul plan, comme dans ce point. ' +
+            'Les géologues en déduisent de quel côté la couche descend, et de combien. ' +
+            'Ils prévoient ensuite à quelle profondeur un quatrième forage la touchera. ' +
+            'On appelle cela le **problème des trois points**.',
+        },
       ],
     },
 
@@ -909,6 +926,20 @@ export const geometrieDansEspace: ChapterContent = {
           chantier: '4e',
           whereLabel: '4e → « 134. Intersection de deux plans par parallélisme »',
         },
+        {
+          kind: 'historique',
+          titre: 'Trois points alignés, grâce à deux plans',
+          text:
+            'Le Lyonnais **Girard Desargues** (1591–1661) est architecte et ingénieur. ' +
+            'Il cherche des règles sûres pour dessiner en perspective. ' +
+            'Son théorème le plus célèbre paraît en 1648, dans un livre de son ami le graveur Abraham Bosse. ' +
+            'Voici l\'idée, dans l\'espace. Deux triangles ABC et A′B′C′ sont posés dans deux plans sécants. ' +
+            'Les droites (AA′), (BB′) et (CC′) passent par un même point. ' +
+            'Alors les côtés (AB) et (A′B′) se coupent, (BC) et (B′C′) aussi, (AC) et (A′C′) aussi. ' +
+            'Les trois points obtenus sont toujours alignés. Pourquoi ? Chacun est dans les deux plans à la fois. ' +
+            'Il est donc sur leur droite d\'intersection, comme dans ce point. ' +
+            'Desargues a aussi démontré le même résultat pour deux triangles dessinés dans un seul plan.',
+        },
       ],
     },
 
@@ -1213,6 +1244,22 @@ export const geometrieDansEspace: ChapterContent = {
           ],
           chantier: '4e',
           whereLabel: '4e → « 103. Démontrer un parallélisme »',
+        },
+        {
+          kind: 'application',
+          titre: 'Poser un sol bien horizontal avec un niveau',
+          domaines: ['Construction', 'Bricolage'],
+          text:
+            'Un carreleur doit poser un sol bien horizontal. Il pose son **niveau à bulle** sur la dalle. ' +
+            'Si la bulle est au centre, la droite le long du niveau est horizontale. ' +
+            'Elle est donc parallèle au plan horizontal. Mais une seule droite ne suffit pas : ' +
+            'la dalle peut encore pencher dans l\'autre sens. ' +
+            'Le carreleur tourne alors son niveau et le pose en croix. ' +
+            'Il vérifie ainsi deux droites **sécantes** de la dalle. ' +
+            'Si toutes les deux sont horizontales, le plan de la dalle est parallèle au plan horizontal. ' +
+            'C\'est le critère de ce point. Deux droites parallèles ne suffiraient pas : ' +
+            'la dalle pourrait pencher entre elles. Certains niveaux ont une bulle ronde, dans une petite fiole. ' +
+            'Ils contrôlent les deux directions d\'un seul coup.',
         },
       ],
     },
@@ -2473,6 +2520,23 @@ export const geometrieDansEspace: ChapterContent = {
           ],
           chantier: '4e',
           whereLabel: '4e → « 106. Ombre à la lampe : projection centrale »',
+        },
+        {
+          kind: 'historique',
+          titre: 'Mesurer la Terre avec deux ombres',
+          text:
+            'Vers 240 avant J.-C., **Ératosthène** dirige la grande bibliothèque d\'Alexandrie, en Égypte. ' +
+            'Il apprend un fait curieux sur Syène (aujourd\'hui Assouan), plus au sud. ' +
+            'Là-bas, à midi, le jour le plus long de l\'année, un bâton vertical n\'a pas d\'ombre. ' +
+            'Le même jour, à Alexandrie, un bâton vertical a une ombre. ' +
+            'Ératosthène fait la même hypothèse que toi dans ce point : les rayons du Soleil sont parallèles. ' +
+            'À Alexandrie, ces rayons font avec le bâton un angle d\'un cinquantième de tour, environ $7{,}2^\\circ$. ' +
+            'Les deux bâtons pointent vers le centre de la Terre. ' +
+            'Ce même angle sépare donc les deux villes, vu du centre de la Terre. ' +
+            'Le tour de la Terre vaut alors $50$ fois la distance entre les deux villes : ' +
+            '$50 \\times 5\\,000 = 250\\,000$ stades. On ne connaît pas la longueur exacte de son stade. ' +
+            'Son résultat est proche des $40\\,000$ km réels. ' +
+            'Ce récit nous vient de Cléomède, un auteur grec qui écrit bien plus tard.',
         },
       ],
     },

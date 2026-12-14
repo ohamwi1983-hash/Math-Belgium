@@ -184,6 +184,21 @@ export const deriveesApplications: ChapterContent = {
           chantier: '5e-4h',
           whereLabel: '5e (4h) → « 26. Calculer f′(a) par la définition »',
         },
+        {
+          kind: 'application',
+          titre: 'Radar fixe ou radar-tronçon ?',
+          domaines: ['Sécurité routière', 'Physique'],
+          text:
+            'Un radar fixe mesure ta vitesse à un instant précis. ' +
+            'C\'est presque la vitesse instantanée, le nombre dérivé de ta position. ' +
+            'Un **radar-tronçon** fait autrement. Une caméra note l\'heure où tu entres sur un tronçon de route. ' +
+            'Une autre caméra note l\'heure où tu en sors. L\'ordinateur divise la distance par la durée. ' +
+            'Il calcule un taux d\'accroissement : la pente d\'une sécante, comme dans ce point. ' +
+            'Par exemple, $5$ km en $2{,}5$ minutes, c\'est $\\dfrac{5}{2{,}5} = 2$ km par minute, soit $120$ km/h. ' +
+            'Freiner juste devant une caméra ne sert à rien : c\'est la moyenne qui compte. ' +
+            'Et si ta moyenne vaut $120$ km/h, ta vitesse a forcément atteint $120$ km/h au moins une fois. ' +
+            'Sinon, tu serais resté tout le temps plus lent, et ta moyenne aussi.',
+        },
       ],
     },
     {

@@ -2274,6 +2274,27 @@ export const fonctionsLogarithmes: ChapterContent = {
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 87. Tangentes aux courbes logarithmiques »',
         },
+        {
+          kind: 'historique',
+          titre: 'Deux savants flamands trouvent un logarithme sous une hyperbole',
+          text:
+            '**Grégoire de Saint-Vincent** (1584–1667) est né à Bruges. ' +
+            'Ce jésuite enseigne les mathématiques à Anvers, à Louvain, puis à Gand. ' +
+            'En 1647, il publie à Anvers un très gros livre de géométrie, l\'« Opus geometricum ». ' +
+            'Il y étudie l\'aire sous l\'hyperbole $y = \\dfrac{1}{x}$. Il découvre une régularité étonnante. ' +
+            'L\'aire entre $1$ et $2$ est la même qu\'entre $2$ et $4$, ou entre $4$ et $8$. ' +
+            'Quand on multiplie les bornes par un même nombre, on ajoute toujours la même aire. ' +
+            'En 1649, son ancien élève **Alphonse Antoine de Sarasa**, né à Nieuport, fait le lien. ' +
+            'Cette aire change les produits en sommes, comme un logarithme ! ' +
+            'Aujourd\'hui, on le comprend grâce à ce point : $(\\ln x)\' = \\dfrac{1}{x}$. ' +
+            'Avec les intégrales, on montre que l\'aire sous $\\dfrac{1}{x}$, entre $1$ et $x$, vaut $\\ln x$.',
+          image: {
+            src: '/images/historique/saint-vincent.jpg',
+            alt: 'Portrait gravé de Grégoire de Saint-Vincent, de profil, dans un médaillon ovale',
+            caption:
+              'Grégoire de Saint-Vincent, gravure de Gerard de Groos (Rijksmuseum, Amsterdam, CC0). Domaine public.',
+          },
+        },
       ],
     },
     {
