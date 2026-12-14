@@ -28,6 +28,17 @@
 import type { Vec } from "../communProduitScalaire";
 import { entier, entierNonNul, moins, parmi, scal, selonPoids, vec } from "../communProduitScalaire";
 
+/** Mélange de Fisher–Yates : toujours le même nombre de tirages, donc le même exercice pour un `?code=` dans tous les
+ *  navigateurs (`sort(() => Math.random() − 0,5)` en consommait un nombre propre au moteur JavaScript). */
+function melangerFY<T>(t: readonly T[]): T[] {
+  const r = [...t];
+  for (let i = r.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [r[i], r[j]] = [r[j]!, r[i]!];
+  }
+  return r;
+}
+
 export type FamilleOP = "test" | "parametre1" | "parametre2" | "triangle";
 
 export const CATALOGUE_VARIANTES: { id: FamilleOP; label: string }[] = [
@@ -149,7 +160,7 @@ function construireParametre1(): ExerciceOP {
     const u = aleatoire();
     const v: Poly[] = vp(aleatoire());
     const nb = Math.random() < 0.5 ? 1 : 2;
-    const pos = [0, 1, 2].sort(() => Math.random() - 0.5).slice(0, nb);
+    const pos = melangerFY([0, 1, 2]).slice(0, nb);
     for (const i of pos) v[i] = [entier(-4, 4), entierNonNul(-3, 3)];
     const uP = vp(u);
     const [U, V] = Math.random() < 0.5 ? [uP, v] : [v, uP];
@@ -189,7 +200,7 @@ function construireParametre2(): ExerciceOP {
     const u: Poly[] = [[0, 1], cst(p), cst(q)];
     const v: Poly[] = [[b, a], cst(c), cst(d)];
     // La lettre peut aussi être dans une autre composante : on permute les rangs.
-    const perm = [0, 1, 2].sort(() => Math.random() - 0.5);
+    const perm = melangerFY([0, 1, 2]);
     const U = perm.map((i) => u[i]);
     const V = perm.map((i) => v[i]);
     const produit = produitPoly(U, V);

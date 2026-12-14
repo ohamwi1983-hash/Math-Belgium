@@ -28,6 +28,17 @@ import type { Droite, Scene, V3 } from "../communOrthogonalite";
 import { P, SOMMETS, add, creerScene, memePoint, mul, parmi, selonPoids, sub, v3 } from "../communOrthogonalite";
 import { COULEURS, construireFigure } from "../communOrthogonalite/figure";
 
+/** Mélange de Fisher–Yates : toujours le même nombre de tirages, donc le même exercice pour un `?code=` dans tous les
+ *  navigateurs (`sort(() => Math.random() − 0,5)` en consommait un nombre propre au moteur JavaScript). */
+function melangerFY<T>(t: readonly T[]): T[] {
+  const r = [...t];
+  for (let i = r.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [r[i], r[j]] = [r[j]!, r[i]!];
+  }
+  return r;
+}
+
 export type FamilleDC = "pointPlan" | "pointDroite" | "droites";
 
 export const CATALOGUE_VARIANTES: { id: FamilleDC; label: string }[] = [
@@ -243,7 +254,7 @@ const COTE = 6;
 const CANON = creerScene([COTE, COTE, COTE]);
 
 function symetrieAleatoire(): (p: V3) => V3 {
-  const perm = [0, 1, 2].sort(() => Math.random() - 0.5);
+  const perm = melangerFY([0, 1, 2]);
   const signes = [0, 1, 2].map(() => (Math.random() < 0.5 ? 1 : -1));
   const c = COTE / 2;
   return (p) => {
