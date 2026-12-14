@@ -721,7 +721,7 @@ export function EtapeEcransTrigo({
               return rendreChampSimple(champ, k);
             });
             // Champs côte à côte (coordonnées d'un point, composantes d'un vecteur : `DeuxChampsVecteurs` du 4e) — opt-in.
-            return mode.enLigne ? <div className="field-row field-row-wrap">{rendus}</div> : rendus;
+            return mode.enLigne ? <div className={`field-row field-row-wrap${mode.champs.length === 3 ? " field-row-trois" : ""}`}>{rendus}</div> : rendus;
           })()}
         </div>
       )}

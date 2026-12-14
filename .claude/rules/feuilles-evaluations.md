@@ -6670,3 +6670,75 @@ l'alignement du papier à sa relation (`.katex-error`), et « ∃ c ∈ ]a ; b[ 
 - **56gen130 « Vrai ou faux : orthogonalité dans l'espace »** — mécanique de 56gen81, banque propre de 95 affirmations (sept thèmes :
   droites orthogonales, droite ⊥ plan, plans ⊥, perpendiculaire commune, distances, plan médiateur, pièges ; 12 à 16 par
   thème), propriétés de l'exercice 2 (a–k) et leurs fausses variantes, vérification rapide seulement.
+
+## 5e (6h), « Géométrie vectorielle du plan et de l'espace » — 56gen131–56gen142 (chantier GÉNÉRATEURS A, 13/12/2026)
+
+- **Décision du professeur** : « les 4e passés en 3D » — NOUVEAUX fichiers 56genN (les générateurs de 4e ne changent pas),
+  vecteurs à trois composantes, figure en perspective cavalière à 30° quand il y en a une. Partage : A = calcul vectoriel dans
+  l'espace (56gen131–142), B = produit scalaire (56gen143–152). Chapitre `geometrie-vectorielle` (`CH_56_VECTORIELLE`, créée à
+  l'identique par A et B ; chapitre et cartes : chantier COURS).
+- **Socle « étapes en données »** (`generateurs56/communVectorielle/`) : chaque exercice est une liste d'`EtapeV` (consigne,
+  saisie, vérification, deux aides, réponse, récapitulatif, corrigé « comme au tableau » de l'étape) ; `definitionEtapes` en tire
+  la `DefinitionEcrans` du socle (`AppEcransTrigo`) — écran, `?code=`, papier (`commun56/adaptateurEcrans56.ts`) et corrigé lisent
+  la même source. Saisies : `triplet` (coordonnées ⁄ composantes, trois champs côte à côte), `nombres` (a, b, c ; r, s ; carrés),
+  `exact` (√, décimal proche refusé sans tentative), `existence` (« N'existe pas ⁄ Existe », comme 5gen4), `liste` (« Aucune
+  valeur ⁄ Au moins une valeur », « + Ajouter une valeur »), `choix` (jugé ✗ ⁄ ✓), `designation` (point ou VECTEUR touché sur la
+  figure). Briques partagées `briques.ts` (composantes AB = B − A, k·u, point d'arrivée, norme exacte) ; lecture `lireNombreV`
+  (fraction, virgule, « − », √ ⁄ sqrt ⁄ rac, préfixe « x = », unité finale tolérée ; toute autre lettre ou « 3 4 » = illisible —
+  `lireNombre56` lisait « 3x » comme 0) ; écritures `nbL` (demis en décimal « 2,5 » comme le manuel, tiers en fraction),
+  `racineL` (√q simplifiée), `colL`. Figure du repère `repere.ts` (axes Ox vers l'avant, Oy, Oz, graduations, pavé aux arêtes
+  parallèles aux axes ; sans axes : trièdre d'orientation dans un coin) ; cube ⁄ pavé : `communOrthogonalite/figure.ts`.
+- **Exemples des champs** : « ex : 13/7 » (un septième n'est jamais une coordonnée tirée : demis et tiers seulement), « ex : 3√7 ou
+  3sqrt(7) » (√63 : 63 = 8·7 + 7 n'est la somme de trois carrés ni de trois quarts de carrés — aucune distance entre points à
+  coordonnées entières ou demi-entières), « ex : 107 » (carrés de côtés ≤ 108, 107 jamais atteint), « ex : 13,071 » ⁄ « ex : 1071 »
+  (distances arrondies). Contrôlés par le collecteur (jamais justes, toujours lisibles).
+- **Générateurs** (source 4e ou nouveau ; écrans ; niveau · durée mesurés sur 300 tirages par variante) :
+  - **56gen131 « Coordonnées d'un point de l'espace »** — NOUVEAU (expl. 1–2, synth. 1, ex. 9, 21 a). `origine` : pavé OABCDEFG sur
+    les axes (fig. 2 du manuel) ; `decale` : pavé ABCDEFGH ailleurs, un sommet connu. Écrans : sommet, milieu d'une diagonale,
+    distance exacte. Pièges : x et y échangés (Ox vient vers nous), cote oubliée, écarts au lieu des coordonnées, sens des axes.
+    3 · 8 (origine), 4 · 8 (décalé).
+  - **56gen132 « Point défini par une relation vectorielle »** ← gen20, gen21. `translation` (1 écran), `symetrique` (AB, A′ = B + AB),
+    `relation` (« AM = k·BC » ou « BM = k·AC », ex. 10 b : BC, k·BC, M ; k ∈ {±1, ±2, ±3, ±½, 3⁄2}). 1 · 4, 2 · 6, 3 · 8.
+  - **56gen133 « Combinaison de vecteurs de l'espace »** ← gen22 (+ ex. 10 a). `points` (u = AB, v = CD, αu + βv ; ½ avec des
+    composantes paires), `parentheses` (réduire en a·u + b·v + c·w, un vecteur répété, « − » devant une parenthèse ; puis
+    composantes). 2 · 6–8.
+  - **56gen134 « Somme de vecteurs dans un parallélépipède »** ← gen27 (ex. 1, 2 a). Cube ou pavé, somme de trois vecteurs (au moins un
+    à remplacer par un vecteur égal), résultat DÉSIGNÉ (origine puis extrémité ; tout représentant accepté). `somme` (deux premiers,
+    puis les trois), `comparer` (ex. 1 b : égaux ⁄ opposés ⁄ ni l'un ni l'autre, tiré au tiers ; piège constant). Corrigé : « XY = PQ :
+    XYQP est un parallélogramme », Chasles. 2 · 6, 3 · 6.
+  - **56gen135 « Placer un point dans un cube »** ← gen23 (ex. 2 b : AM = CG + ½FG). Cube d'arête 6 (internes), quatre points nommés et
+    DÉFINIS dans l'énoncé (milieux d'arêtes, centres de faces, centre), dont des leurres d'erreurs typiques ; deux directions
+    distinctes. Écrans : point atteint après le premier terme, puis M (désignés). 3 · 6.
+  - **56gen136 « Vecteurs colinéaires, points alignés »** ← gen24, gen129. `vecteurs`, `alignes` (AB, CD ⁄ AC, puis k « N'existe pas ⁄
+    Existe » — verdict tiré une fois sur deux, non colinéaires : la cote décalée une fois sur deux), `parametre` (ex. 20 a : CD, k, m),
+    `directeur` (AB, puis le vecteur directeur parmi quatre : la cote, deux composantes échangées, un signe). 3–4 · 6–8.
+  - **56gen137 « Points coplanaires, vecteurs coplanaires »** — NOUVEAU (10.8, 10.9, ex. 3 c, 11 b). `parametre` (AB, AC, r et s par
+    deux composantes, m), `vecteurs` (r et s par x et y, puis le verdict : la troisième composante décide, tiré une fois sur deux).
+    4 · 10, 3 · 6.
+  - **56gen138 « Norme et distance dans l'espace »** ← gen26. `distance` (AB, |AB|), `norme`, `triangle` (les trois carrés, nature :
+    quelconque, isocèle, rectangle, rectangle isocèle, équilatéral — au cinquième ; sommet de l'angle particulier au hasard),
+    `parametre` (|AB| = N : (m − a)², puis les valeurs de m ; deux ⁄ une ⁄ aucune solution 70 ⁄ 15 ⁄ 15, tiré AVANT les nombres).
+    1 · 4–6, 3 · 6, 4 · 8.
+  - **56gen139 « Milieu et centre de gravité »** (ex. 4, 9 a, 11 a). `milieu`, `extremite` (AM, B = A + 2AM), `gravite` (I milieu de [BC],
+    G), `sommet` (C = 3G − A − B). 1–3 · 4–6.
+  - **56gen140 « Décomposer un vecteur dans un parallélépipède »** ← gen82 (remarque de 10.9). Points en plus aux demi-arêtes, AM =
+    a·AB + b·AD + c·AE (`depuisA`) ou AI, AJ puis IJ = AJ − AI (`deuxPoints`). 2 · 4, 4 · 10.
+  - **56gen141 « Parallélogramme dans l'espace »** ← gen84 (synth. 2, ex. 21–22). `verifier` (AB, DC, verdict : oui ½, ABDC ¼ — l'ordre des
+    lettres —, D décalé ¼), `nature` (D = A + BC, |AB|² et |AD|², |AC|² et |BD|², nature au quart : rectangle reconnu par ses
+    diagonales égales, sans produit scalaire). 4 · 8–10.
+  - **56gen142 « Avions et drone : vecteurs-positions »** ← gen86 (expl. 4 et 8 e). `avions` (position en km, altitude donnée en m ;
+    vecteur du premier au second ; distance au mètre près), `drone` (somme de cinq déplacements en m, distance à la base). Profil
+    `calcul: 'calculatrice'`, `calculatriceIndispensable`. 5 · 9, 4 · 7.
+- **Écartés (4e → 5e (6h))** : gen25 orthogonalité, gen29 ⁄ gen90 applications physiques, gen64 quiz → chantier B (produit scalaire,
+  quiz du chapitre) ; gen28 comparaison (lecture de longueur ⁄ direction ⁄ sens sur un quadrillage : sans objet sur une perspective)
+  ; gen83 construire une somme au quadrillage (plan ; la somme dans l'espace est 56gen134) ; gen85 démontrer avec des vecteurs
+  (écrans de rédaction plane ; l'alignement et le parallélogramme dans l'espace sont 56gen136, 56gen141) ; gen87 rivière, gen88
+  terrains, gen89 viser une cible (intrinsèquement plans, ne servent pas le chapitre) ; gen91 détective (non repris) ; gen130 Chasles
+  sans figure (indépendant de la dimension : la 4e suffit).
+- **Branchements** : `registry.ts` (bloc « 56gen131–142 »), `chapitresFonctionnels.ts`, `EVALUATION_ADAPTER_REGISTRY_56`
+  (`versionPapier`), union `IdGenerateurPilote`, `generateursPilote.ts` (ids de section PROVISOIRES : repere, composantes, chasles,
+  definition, colinearite, coplanarite, norme, decompositionGeometrique, comparaison, applications — à ajuster à la fusion). Pas de
+  `REGROUPEMENTS`. Profils sans cas particulier (aucun cas « bidon » tiré : vecteurs jamais nuls, au plus une composante nulle) ;
+  verdicts hors de la `forme` et des critères.
+- **Vérifié** (outils `scripts/verif-vectorielle/generateursA-*` : solveurs indépendants, collecteur, Playwright) : voir le rapport
+  du chantier (collecteur 300 tirages par variante et libres, Playwright iPhone 13 ⁄ 1 280 px, documents réels).

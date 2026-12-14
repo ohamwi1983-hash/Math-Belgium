@@ -117,7 +117,7 @@ function etapesParametre(e: E): EtapeV[] {
   const eqL = `(${mMoinsA(a)})^{2}+${qp(ecarts[0])}^{2}+${qp(ecarts[1])}^{2}=${e.N}^{2}`;
   const s1: EtapeV = {
     id: "carre",
-    libelle: `Valeur de (m − a)²`,
+    libelle: "Le carré qui contient m",
     consigne: [t("Écris "), l(`|AB|^{2}=${e.N}^{2}`), t(" et isole le carré qui contient m : calcule "), l(`(${mMoinsA(a)})^{2}`), t(".")],
     saisie: {
       type: "nombres",

@@ -62,7 +62,7 @@ export function etapesAV(e: E): EtapeV[] {
         ],
       },
       aide1: { texte: [t("Première composante : le déplacement vers l'est (négatif vers l'ouest) ; deuxième : vers le nord (négatif vers le sud) ; troisième : l'altitude. Les trois dans la même unité, le kilomètre.")] },
-      aide2: { texte: [t("L'altitude "), t(mT(Math.round(p.z * 1000))), t(" vaut "), l(`${km(p.z)}\\text{ km}`), t(".")] },
+      aide2: { texte: [t("Ouest et sud donnent une composante négative. Pour l'altitude, 1 km = 1 000 m : divise le nombre de mètres par 1 000.")] },
       reponse: [l(`\\overrightarrow{OP_1}${colL(p)}`)],
       recap: [l(`\\overrightarrow{OP_1}${colL(p)}`)],
       corrige: [

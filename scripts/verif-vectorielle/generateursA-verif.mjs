@@ -50,7 +50,7 @@ const GENS = { '56gen131': 2, '56gen132': 3, '56gen133': 2, '56gen134': 2, '56ge
 const srv = await serveur(BUILD)
 const BASE = commun.BASE
 const b = await navigateur()
-const bilan = { parcours: 0, ecrans: 0, faux: 0, illisibles: 0, jeBloque: 0, defauts: [], cibles: [] }
+const bilan = { parcours: 0, ecrans: 0, faux: 0, illisibles: 0, jeBloque: 0, jeBloqueSansCours: 0, defauts: [], cibles: [] }
 const carte = (page) => page.locator('main.card')
 
 async function controle(page, ctx) {
@@ -95,7 +95,7 @@ async function toucher(page, nom, mobile) {
   else await page.mouse.click(boite.x + boite.width / 2, boite.y + boite.height / 2)
   await page.waitForTimeout(40)
 }
-const bouton = (page, nom) => carte(page).getByRole('button', { name: nom }).filter({ visible: true }).first()
+const bouton = (page, nom) => carte(page).getByRole('button', { name: nom, exact: typeof nom === 'string' }).filter({ visible: true }).first()
 
 /** Saisit une réponse (juste ou fausse) selon le type d'écran. */
 async function repondre(page, plan, valeurs, mobile, ctx) {
@@ -218,8 +218,10 @@ for (const [nom, opts, theme, mobile] of [
               const inverse = plan.type === 'existence' ? (plan.valeurs[0] === '\u0003nexistepas' ? '999' : '\u0003nexistepas') : plan.valeurs[0] === '\u0003aucune' ? '999' : '\u0003aucune'
               await repondre(page, plan, { valeurs: [inverse] }, mobile, ctxE)
               await valider(page, ctxE)
-              for (let t = 0; t < 2 && plan.type === 'liste' && inverse === '999'; t++) {
+              // Liste : « Aucune valeur » faux compte comme une tentative sur trois (mode `liste` du socle).
+              for (let t = 0; t < 2 && plan.type === 'liste'; t++) {
                 if ((await carte(page).getByRole('button', { name: 'Valider' }).filter({ visible: true }).count()) === 0) break
+                if (inverse === '999') await carte(page).locator('input[type=text]').first().fill(`99${7 - t}`)
                 await valider(page, ctxE)
               }
             } else {
@@ -233,7 +235,9 @@ for (const [nom, opts, theme, mobile] of [
                 if (t === 1) {
                   const jb = await page.getByRole('button', { name: /Je bloque/ }).filter({ visible: true }).count()
                   if (jb) bilan.jeBloque++
-                  else bilan.defauts.push(`${ctxE} « Je bloque » absent après deux essais`)
+                  // « Je bloque » n'apparaît que si le chapitre du cours pose la carte du générateur (chantier COURS) :
+                  // compté à part tant que le chapitre n'est pas fusionné.
+                  else bilan.jeBloqueSansCours++
                 }
               }
             }
@@ -269,6 +273,6 @@ for (const [nom, opts, theme, mobile] of [
 await b.close()
 srv.close()
 const c = bilan.cibles
-console.log(`${bilan.parcours} parcours, ${bilan.ecrans} écrans validés justes, ${bilan.faux} passes fausses (« Je bloque » vu ${bilan.jeBloque} fois), ${bilan.illisibles} passes illisibles ; cibles des points : ${c.length ? `${Math.min(...c).toFixed(0)} à ${Math.max(...c).toFixed(0)} px` : '—'} ; ${bilan.defauts.length} défaut(s)`)
+console.log(`${bilan.parcours} parcours, ${bilan.ecrans} écrans validés justes, ${bilan.faux} passes fausses (« Je bloque » vu ${bilan.jeBloque} fois, absent faute de carte du cours ${bilan.jeBloqueSansCours} fois), ${bilan.illisibles} passes illisibles ; cibles des points : ${c.length ? `${Math.min(...c).toFixed(0)} à ${Math.max(...c).toFixed(0)} px` : '—'} ; ${bilan.defauts.length} défaut(s)`)
 for (const d of bilan.defauts.slice(0, 80)) console.log(' - ' + d)
 process.exit(bilan.defauts.length ? 1 : 0)

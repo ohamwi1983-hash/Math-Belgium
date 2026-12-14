@@ -106,12 +106,13 @@ function construire(famille: FamilleND): ExerciceND {
     return { ...base, famille, A, B, C, nature };
   }
   // parametre : B a une coordonnée inconnue m ; |AB| = N. Deux solutions (70 %), une (15 %), aucune (15 %).
+  // Le cas est tiré UNE fois, avant les nombres (sinon les cas faciles à construire l'emportent).
+  const cas = selonPoids(["deux", "une", "aucune"], [70, 15, 15]);
   for (;;) {
     const A = pointAleatoire(4);
     const axe = parmi([0, 1, 2]);
     const autres = [0, 1, 2].filter((i) => i !== axe).map(() => entNonNul(-4, 4));
     const somme = autres[0] ** 2 + autres[1] ** 2;
-    const cas = selonPoids(["deux", "une", "aucune"], [70, 15, 15]);
     let N: number;
     let solutions: number[];
     const a = [A.x, A.y, A.z][axe];

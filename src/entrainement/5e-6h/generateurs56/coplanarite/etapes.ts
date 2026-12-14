@@ -56,7 +56,7 @@ function etapeRS(e: E, a: number[], b: number[], cible: number[], axes: number[]
     recap: [l(`r=${nbL(e.r)},\\ s=${nbL(e.s)}`)],
     corrige: [
       utilise(undefined, [l(`${nc}=r\\,${na}+s\\,${nb}`), t(` : on écrit l'égalité des composantes ${LET[axes[0]]} et ${LET[axes[1]]}.`)]),
-      calcul(undefined, [ligne(`\\begin{cases}${eqs[0]}\\\\${eqs[1]}\\end{cases}`), ligne(`r=${nbL(e.r)}\\quad s=${nbL(e.s)}`, "par substitution ou par combinaison")]),
+      calcul(undefined, [ligne(`{\\begin{cases}${eqs[0]}\\\\${eqs[1]}\\end{cases}}`), ligne(`r=${nbL(e.r)}\\quad s=${nbL(e.s)}`, "par substitution ou par combinaison")]),
       resultat(undefined, [l(`r=${nbL(e.r)}`), t(" et "), l(`s=${nbL(e.s)}`)]),
     ],
   };
