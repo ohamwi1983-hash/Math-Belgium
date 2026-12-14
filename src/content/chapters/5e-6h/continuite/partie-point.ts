@@ -490,12 +490,6 @@ export const sectionsPoint: ChapterSection[] = [
           'Cherche la valeur qui supprime le saut, puis compare-la avec la solution de l’équation.',
       },
       {
-        kind: 'application',
-        titre: "Un chauffage qui saute, une température qui glisse",
-        text: R`Un thermostat allume le chauffage quand la pièce descend sous $19$ °C. Il l'éteint quand elle dépasse $21$ °C. La puissance du radiateur fait donc des sauts : $0$ watt, puis $1\,500$ watts d'un coup, puis de nouveau $0$. Comme fonction du temps, elle est discontinue à chaque déclic. La température de la pièce, elle, ne saute jamais. Pour la changer, il faut chauffer ou refroidir beaucoup d'air et de murs, et cela prend du temps. La température est une fonction continue du temps. Grâce à l'écart entre $19$ °C et $21$ °C, le chauffage ne s'allume pas et ne s'éteint pas sans arrêt.`,
-        domaines: ['Chauffage', 'Physique'],
-      },
-      {
         kind: 'entrainement',
         title: 'Continue en a ?',
         generatorId: '56gen75',
@@ -514,6 +508,12 @@ export const sectionsPoint: ChapterSection[] = [
         ],
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 76. Rendre f continue : le paramètre »',
+      },
+      {
+        kind: 'application',
+        titre: "Un chauffage qui saute, une température qui glisse",
+        text: R`Un thermostat allume le chauffage quand la pièce descend sous $19$ °C. Il l'éteint quand elle dépasse $21$ °C. La puissance du radiateur fait donc des sauts : $0$ watt, puis $1\,500$ watts d'un coup, puis de nouveau $0$. Comme fonction du temps, elle est discontinue à chaque déclic. La température de la pièce, elle, ne saute jamais. Pour la changer, il faut chauffer ou refroidir beaucoup d'air et de murs, et cela prend du temps. La température est une fonction continue du temps. Grâce à l'écart entre $19$ °C et $21$ °C, le chauffage ne s'allume pas et ne s'éteint pas sans arrêt.`,
+        domaines: ['Chauffage', 'Physique'],
       },
     ],
   },
@@ -847,12 +847,6 @@ export const sectionsPoint: ChapterSection[] = [
         ],
       },
       {
-        kind: 'application',
-        titre: "La marge d'erreur d'une usine",
-        text: R`Une usine découpe des carreaux carrés de $20$ cm de côté. Leur aire doit valoir $400$ cm², à $1$ cm² près : c'est la marge $\varepsilon = 1$. Quelle erreur sur le côté la machine peut-elle se permettre ? C'est la question du critère : trouver $\delta$. Si le côté vaut $20 + h$, l'aire vaut $400 + 40h + h^2$. Avec $|h| < 0{,}02$, l'écart d'aire est inférieur à $40 \times 0{,}02 + 0{,}02^2 = 0{,}8004$, donc à $1$. Ainsi $\delta = 0{,}02$ cm, soit $0{,}2$ mm, convient. Les ingénieurs appellent ce $\delta$ une **tolérance**. Ils l'écrivent sur le plan de chaque pièce. La machine doit couper au moins aussi précisément.`,
-        domaines: ['Industrie', 'Contrôle qualité'],
-      },
-      {
         kind: 'entrainement',
         title: 'Trouver δ pour ε',
         generatorId: '56gen80',
@@ -861,6 +855,12 @@ export const sectionsPoint: ChapterSection[] = [
         ],
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 80. Trouver δ pour ε »',
+      },
+      {
+        kind: 'application',
+        titre: "La marge d'erreur d'une usine",
+        text: R`Une usine découpe des carreaux carrés de $20$ cm de côté. Leur aire doit valoir $400$ cm², à $1$ cm² près : c'est la marge $\varepsilon = 1$. Quelle erreur sur le côté la machine peut-elle se permettre ? C'est la question du critère : trouver $\delta$. Si le côté vaut $20 + h$, l'aire vaut $400 + 40h + h^2$. Avec $|h| < 0{,}02$, l'écart d'aire est inférieur à $40 \times 0{,}02 + 0{,}02^2 = 0{,}8004$, donc à $1$. Ainsi $\delta = 0{,}02$ cm, soit $0{,}2$ mm, convient. Les ingénieurs appellent ce $\delta$ une **tolérance**. Ils l'écrivent sur le plan de chaque pièce. La machine doit couper au moins aussi précisément.`,
+        domaines: ['Industrie', 'Contrôle qualité'],
       },
     ],
   },

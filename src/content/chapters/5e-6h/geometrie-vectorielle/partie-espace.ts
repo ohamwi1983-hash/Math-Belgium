@@ -545,17 +545,6 @@ export const sectionsEspace: ChapterSection[] = [
           'Les composantes de la somme se calculent une par une (point [[#composantes]]).',
       },
       {
-        kind: 'historique',
-        titre: "Pourquoi « relation de Chasles » ?",
-        text: R`**Michel Chasles** (1793–1880) est un géomètre français. En 1846, la Sorbonne, à Paris, crée pour lui un cours de géométrie supérieure. Ses livres de géométrie ont fait connaître cette relation dans les pays francophones. C'est pourquoi elle porte son nom en France et en Belgique. Ailleurs, elle n'a pas de nom de personne. En anglais, on dit simplement qu'on additionne les vecteurs « bout à bout ». L'idée est celle d'un trajet. Aller de $A$ à $B$, puis de $B$ à $C$, revient à aller de $A$ à $C$.`,
-      },
-      {
-        kind: 'application',
-        titre: "Le vent pousse l'avion de côté",
-        text: R`Un avion vole à $800$ km/h par rapport à l'air, vers le nord. Mais l'air lui-même bouge : un vent souffle vers l'est à $60$ km/h. En une heure, l'avion avance de $800$ km vers le nord dans l'air. Pendant ce temps, l'air l'emporte de $60$ km vers l'est. Son déplacement par rapport au sol est la somme des deux vecteurs, mis bout à bout : c'est la relation de Chasles. Pour arriver au bon endroit, le pilote vise donc un peu vers l'ouest. Les ordinateurs de bord font cette addition sans arrêt, avec trois composantes quand l'avion monte ou descend.`,
-        domaines: ['Aviation', 'Navigation'],
-      },
-      {
         kind: 'entrainement',
         title: 'Somme de vecteurs dans un parallélépipède',
         generatorId: '56gen134',
@@ -570,6 +559,17 @@ export const sectionsEspace: ChapterSection[] = [
         description: ["Trouve le quatrième sommet d'un parallélogramme avec AB = DC. Puis dis quelle est sa nature."],
         chantier: '5e-6h',
         whereLabel: "5e (6h) → « 141. Parallélogramme dans l'espace »",
+      },
+      {
+        kind: 'historique',
+        titre: "Pourquoi « relation de Chasles » ?",
+        text: R`**Michel Chasles** (1793–1880) est un géomètre français. En 1846, la Sorbonne, à Paris, crée pour lui un cours de géométrie supérieure. Ses livres de géométrie ont fait connaître cette relation dans les pays francophones. C'est pourquoi elle porte son nom en France et en Belgique. Ailleurs, elle n'a pas de nom de personne. En anglais, on dit simplement qu'on additionne les vecteurs « bout à bout ». L'idée est celle d'un trajet. Aller de $A$ à $B$, puis de $B$ à $C$, revient à aller de $A$ à $C$.`,
+      },
+      {
+        kind: 'application',
+        titre: "Le vent pousse l'avion de côté",
+        text: R`Un avion vole à $800$ km/h par rapport à l'air, vers le nord. Mais l'air lui-même bouge : un vent souffle vers l'est à $60$ km/h. En une heure, l'avion avance de $800$ km vers le nord dans l'air. Pendant ce temps, l'air l'emporte de $60$ km vers l'est. Son déplacement par rapport au sol est la somme des deux vecteurs, mis bout à bout : c'est la relation de Chasles. Pour arriver au bon endroit, le pilote vise donc un peu vers l'ouest. Les ordinateurs de bord font cette addition sans arrêt, avec trois composantes quand l'avion monte ou descend.`,
+        domaines: ['Aviation', 'Navigation'],
       },
     ],
   },

@@ -397,12 +397,6 @@ export const sectionsEquations: ChapterSection[] = [
         text: R`**Zéros d'une fonction.** Les zéros de $f(x) = \sin\left(2x - \dfrac{\pi}{6}\right) + \dfrac{1}{2}$ sont $x = k\pi$ et $x = \dfrac{2\pi}{3} + k\pi$. Ceux de $g(x) = \tan\left(-x + \dfrac{2\pi}{3}\right)$, définie pour $x \neq \dfrac{\pi}{6} + k\pi$, sont $x = \dfrac{2\pi}{3} + k\pi$. Enfin, $\sin(2x + 1) = \sin(3x - 2)$ donne $x = 3 + 2k\pi$ ou $x = \dfrac{1 + \pi}{5} + \dfrac{2k\pi}{5}$.`,
       },
       {
-        kind: 'application',
-        titre: "À quelle heure le Soleil se lève-t-il ?",
-        text: R`La durée du jour se calcule avec une équation trigonométrique. Pendant la journée, le Soleil semble tourner de $15^\circ$ par heure autour de l'axe de la Terre. À Bruxelles, la latitude vaut environ $50{,}8^\circ$. Au début de l'été, le Soleil est à $23{,}4^\circ$ au-dessus du plan de l'équateur. Les astronomes montrent que l'angle $H$ parcouru entre le lever et midi vérifie $\cos H = -\tan 50{,}8^\circ \cdot \tan 23{,}4^\circ \approx -0{,}53$. Le cercle trigonométrique donne $H \approx 122^\circ$. Le jour dure donc environ $\dfrac{2 \times 122}{15} \approx 16{,}3$ heures. En hiver, le même calcul donne moins de $8$ heures. En réalité, l'air courbe la lumière : on voit le Soleil quelques minutes plus tôt et plus tard.`,
-        domaines: ['Astronomie', 'Météo'],
-      },
-      {
         kind: 'entrainement',
         title: 'Équations trigonométriques trig(ax+b)=k',
         generatorId: '56gen119',
@@ -411,6 +405,12 @@ export const sectionsEquations: ChapterSection[] = [
         ],
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 119. Équations trigonométriques trig(ax+b)=k »',
+      },
+      {
+        kind: 'application',
+        titre: "À quelle heure le Soleil se lève-t-il ?",
+        text: R`La durée du jour se calcule avec une équation trigonométrique. Pendant la journée, le Soleil semble tourner de $15^\circ$ par heure autour de l'axe de la Terre. À Bruxelles, la latitude vaut environ $50{,}8^\circ$. Au début de l'été, le Soleil est à $23{,}4^\circ$ au-dessus du plan de l'équateur. Les astronomes montrent que l'angle $H$ parcouru entre le lever et midi vérifie $\cos H = -\tan 50{,}8^\circ \cdot \tan 23{,}4^\circ \approx -0{,}53$. Le cercle trigonométrique donne $H \approx 122^\circ$. Le jour dure donc environ $\dfrac{2 \times 122}{15} \approx 16{,}3$ heures. En hiver, le même calcul donne moins de $8$ heures. En réalité, l'air courbe la lumière : on voit le Soleil quelques minutes plus tôt et plus tard.`,
+        domaines: ['Astronomie', 'Météo'],
       },
     ],
   },
@@ -788,12 +788,6 @@ export const sectionsEquations: ChapterSection[] = [
         text: R`**Pour t'entraîner.** $\sin x + \sqrt{3}\cos x = \sqrt{2}$ : $r = 2$, $\theta = \dfrac{\pi}{3}$, donc $x = -\dfrac{\pi}{12} + 2k\pi$ ou $x = \dfrac{5\pi}{12} + 2k\pi$. $2\sin x + 5\cos x = -3$ : $r = \sqrt{29}$, $\theta \approx 1{,}1903$, donc $x \approx -1{,}7812 + 2k\pi$ ou $x \approx 2{,}5422 + 2k\pi$.`,
       },
       {
-        kind: 'application',
-        titre: "Dans un circuit électrique, 4 V et 3 V font 5 V",
-        text: R`Dans une prise, le courant change de sens sans arrêt. Il traverse une bobine puis une résistance, l'une après l'autre. La tension aux bornes de la résistance vaut $u_1 = 3\sin x$, en volts, où $x$ grandit avec le temps. Dans la bobine, la tension est décalée d'un quart de tour : $u_2 = 4\cos x$. La tension totale vaut $u = 4\cos x + 3\sin x$. Avec $r = \sqrt{4^2 + 3^2} = 5$, on l'écrit $u = 5\sin(x + \theta)$, avec $\tan\theta = \dfrac{4}{3}$, soit $\theta \approx 53^\circ$. Les maximums des deux tensions n'arrivent pas en même temps. La tension totale monte donc jusqu'à $5$ V, et pas jusqu'à $4 + 3 = 7$ V. Un électricien qui additionnerait les deux maximums se tromperait.`,
-        domaines: ['Électricité', 'Physique'],
-      },
-      {
         kind: 'entrainement',
         title: 'a·cos x + b·sin x = c',
         generatorId: '56gen124',
@@ -802,6 +796,12 @@ export const sectionsEquations: ChapterSection[] = [
         ],
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 124. a·cos x + b·sin x = c »',
+      },
+      {
+        kind: 'application',
+        titre: "Dans un circuit électrique, 4 V et 3 V font 5 V",
+        text: R`Dans une prise, le courant change de sens sans arrêt. Il traverse une bobine puis une résistance, l'une après l'autre. La tension aux bornes de la résistance vaut $u_1 = 3\sin x$, en volts, où $x$ grandit avec le temps. Dans la bobine, la tension est décalée d'un quart de tour : $u_2 = 4\cos x$. La tension totale vaut $u = 4\cos x + 3\sin x$. Avec $r = \sqrt{4^2 + 3^2} = 5$, on l'écrit $u = 5\sin(x + \theta)$, avec $\tan\theta = \dfrac{4}{3}$, soit $\theta \approx 53^\circ$. Les maximums des deux tensions n'arrivent pas en même temps. La tension totale monte donc jusqu'à $5$ V, et pas jusqu'à $4 + 3 = 7$ V. Un électricien qui additionnerait les deux maximums se tromperait.`,
+        domaines: ['Électricité', 'Physique'],
       },
     ],
   },

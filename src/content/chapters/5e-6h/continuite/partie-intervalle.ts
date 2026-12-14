@@ -522,6 +522,16 @@ export const sectionsIntervalle: ChapterSection[] = [
           'Rond plein : la valeur de la fonction. Rond vide : une valeur jamais atteinte.',
       },
       {
+        kind: 'entrainement',
+        title: 'La partie entière',
+        generatorId: '56gen77',
+        description: [
+          'Calcule E(x) pour des réels positifs, négatifs, π ou une racine. Résous E(x) = k ou E(2x − 1) = k, puis étudie la continuité de E ou de D en un réel.',
+        ],
+        chantier: '5e-6h',
+        whereLabel: '5e (6h) → « 77. La partie entière »',
+      },
+      {
         kind: 'historique',
         titre: "Des crochets de Gauss au « plancher » des informaticiens",
         text: R`En 1798, le Français **Adrien-Marie Legendre** utilise la partie entière dans un livre sur les nombres. Il l'appelle déjà « partie entière ». En 1808, l'Allemand **Carl Friedrich Gauss** l'écrit avec des crochets : $[x]$. Cette notation reste longtemps la plus courante. En 1962, l'informaticien canadien **Kenneth Iverson** propose deux nouveaux noms. Le « plancher » $\lfloor x \rfloor$ est notre $E(x)$. Le « plafond » $\lceil x \rceil$ est le plus petit entier supérieur ou égal à $x$. Les langages de programmation utilisent aujourd'hui ces deux mots anglais : floor et ceiling.`,
@@ -536,16 +546,6 @@ export const sectionsIntervalle: ChapterSection[] = [
         titre: "Des escaliers sur ton écran",
         text: R`Un écran est une grille de petits carrés lumineux : les pixels. Pour dessiner une droite penchée, l'ordinateur calcule pour chaque colonne $x$ la hauteur exacte $y$. Elle n'est souvent pas entière. Mais l'ordinateur ne peut allumer qu'un pixel entier. Il prend donc une partie entière, souvent $E(y + 0{,}5)$ pour arrondir à l'entier le plus proche. La droite devient un petit escalier. On voit bien ces marches sur les vieux jeux vidéo. Les écrans modernes les cachent : ils ajoutent des pixels de couleur intermédiaire au bord des marches.`,
         domaines: ['Informatique', 'Jeux vidéo'],
-      },
-      {
-        kind: 'entrainement',
-        title: 'La partie entière',
-        generatorId: '56gen77',
-        description: [
-          'Calcule E(x) pour des réels positifs, négatifs, π ou une racine. Résous E(x) = k ou E(2x − 1) = k, puis étudie la continuité de E ou de D en un réel.',
-        ],
-        chantier: '5e-6h',
-        whereLabel: '5e (6h) → « 77. La partie entière »',
       },
     ],
   },

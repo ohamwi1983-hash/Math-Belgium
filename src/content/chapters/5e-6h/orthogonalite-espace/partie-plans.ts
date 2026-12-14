@@ -377,6 +377,7 @@ export const sectionsPlans: ChapterSection[] = [
           { kind: 'para', text: R`**Étape 2.** De la même façon, $n \subset \beta$. Ainsi $n$ est dans $\alpha$ et dans $\beta$ : c'est leur droite commune $m$. Donc $m \perp \gamma$.` },
         ],
       },
+      carte128,
       {
         kind: 'historique',
         titre: "Monge dessine l'espace sur deux plans perpendiculaires",
@@ -393,7 +394,6 @@ export const sectionsPlans: ChapterSection[] = [
         text: R`Pour poser du carrelage au mur, on utilise souvent un laser en croix. L'appareil projette deux nappes de lumière : un plan horizontal et un plan vertical. Sur le mur, elles dessinent une croix, avec un trait horizontal et un trait vertical. Comment l'appareil trouve-t-il la verticale ? Dans beaucoup de modèles, les lasers sont fixés sur un petit pendule, qui pend comme un fil à plomb. Le plan vertical contient donc une droite verticale, perpendiculaire au plan horizontal. Par définition, les deux nappes de lumière sont des plans perpendiculaires. Les carreaux posés le long des traits sont alors bien d'équerre.`,
         domaines: ['Construction', 'Bricolage'],
       },
-      carte128,
     ],
   },
 

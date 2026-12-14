@@ -643,6 +643,7 @@ export const sectionsDroites: ChapterSection[] = [
           { kind: 'para', text: R`**Cas 2 :** $P$ **est dans le plan** $\alpha$. La perpendiculaire $p$ à $\alpha$ en $P$ est orthogonale à $d$. La seconde droite $q$ est perpendiculaire à $d$ et passe par $P$. Si $q$ est différente de $p$, les deux droites se coupent en $P$. Par le critère, $d$ est perpendiculaire au plan $(p, q)$.` },
         ],
       },
+      carte127,
       {
         kind: 'historique',
         titre: "Euclide et les deux droites qui suffisent",
@@ -660,7 +661,6 @@ export const sectionsDroites: ChapterSection[] = [
         text: R`Pour planter un poteau de clôture bien droit, un niveau à bulle posé sur une seule face ne suffit pas. Le poteau peut encore pencher dans l'autre direction, comme la porte de Boris. Les poseurs utilisent donc un niveau spécial, qui s'accroche au coin du poteau. Il porte deux fioles à bulle, sur deux faces à angle droit. La première vérifie que le poteau ne penche ni à gauche ni à droite. La seconde vérifie qu'il ne penche ni en avant ni en arrière. Le poteau fait alors un angle droit avec deux droites horizontales sécantes : les directions des deux faces. D'après le critère, il est perpendiculaire au sol horizontal.`,
         domaines: ['Construction', 'Bricolage'],
       },
-      carte127,
     ],
   },
 
