@@ -1094,6 +1094,32 @@ EVALUATION_ADAPTER_REGISTRY_56['56gen148'] = versionPapier(adaptateur56gen148) a
 EVALUATION_ADAPTER_REGISTRY_56['56gen149'] = versionPapier(adaptateur56gen149) as unknown as AdaptateurFeuilleExercices<never>
 EVALUATION_ADAPTER_REGISTRY_56['56gen150'] = versionPapier(adaptateur56gen150) as unknown as AdaptateurFeuilleExercices<never>
 EVALUATION_ADAPTER_REGISTRY_56['56gen151'] = versionPapier(adaptateur56gen151) as unknown as AdaptateurFeuilleExercices<never>
+// 5e (6h) — « Géométrie analytique de l'espace » (14/12/2026) : 56gen153–164, droites et plans de l'espace (GÉNÉRATEURS A ;
+// socle d'écrans, étapes en données `communAnalytique/etapes.ts`, `commun56/adaptateurEcrans56.ts`).
+import { adaptateurEvaluationEquationsDroite3D as adaptateur56gen153 } from '../entrainement/5e-6h/generateurs56/equationsDroite3D/exportEvaluation'
+import { adaptateurEvaluationDroiteDeuxPlans as adaptateur56gen154 } from '../entrainement/5e-6h/generateurs56/droiteDeuxPlans/exportEvaluation'
+import { adaptateurEvaluationEquationsPlan as adaptateur56gen155 } from '../entrainement/5e-6h/generateurs56/equationsPlan/exportEvaluation'
+import { adaptateurEvaluationPlanVecteurNormal as adaptateur56gen156 } from '../entrainement/5e-6h/generateurs56/planVecteurNormal/exportEvaluation'
+import { adaptateurEvaluationEnsemblesParticuliers as adaptateur56gen157 } from '../entrainement/5e-6h/generateurs56/ensemblesParticuliers/exportEvaluation'
+import { adaptateurEvaluationTracesPlan as adaptateur56gen158 } from '../entrainement/5e-6h/generateurs56/tracesPlan/exportEvaluation'
+import { adaptateurEvaluationDeuxPlans as adaptateur56gen159 } from '../entrainement/5e-6h/generateurs56/deuxPlans/exportEvaluation'
+import { adaptateurEvaluationDroitePlan as adaptateur56gen160 } from '../entrainement/5e-6h/generateurs56/droitePlan/exportEvaluation'
+import { adaptateurEvaluationDeuxDroites3D as adaptateur56gen161 } from '../entrainement/5e-6h/generateurs56/deuxDroites3D/exportEvaluation'
+import { adaptateurEvaluationDistancePointPlan as adaptateur56gen162 } from '../entrainement/5e-6h/generateurs56/distancePointPlan/exportEvaluation'
+import { adaptateurEvaluationDistancePointDroite as adaptateur56gen163 } from '../entrainement/5e-6h/generateurs56/distancePointDroite/exportEvaluation'
+import { adaptateurEvaluationPerpendiculaireCommune as adaptateur56gen164 } from '../entrainement/5e-6h/generateurs56/perpendiculaireCommune/exportEvaluation'
+EVALUATION_ADAPTER_REGISTRY_56['56gen153'] = versionPapier(adaptateur56gen153) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen154'] = versionPapier(adaptateur56gen154) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen155'] = versionPapier(adaptateur56gen155) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen156'] = versionPapier(adaptateur56gen156) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen157'] = versionPapier(adaptateur56gen157) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen158'] = versionPapier(adaptateur56gen158) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen159'] = versionPapier(adaptateur56gen159) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen160'] = versionPapier(adaptateur56gen160) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen161'] = versionPapier(adaptateur56gen161) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen162'] = versionPapier(adaptateur56gen162) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen163'] = versionPapier(adaptateur56gen163) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_56['56gen164'] = versionPapier(adaptateur56gen164) as unknown as AdaptateurFeuilleExercices<never>
 
 /** Lookup unique par `generatorId`, tous chantiers portés confondus — `evaluationLocal.ts` n'a pas
  * à savoir quel chantier a produit quel générateur. Chaque adaptateur reçoit ici son
