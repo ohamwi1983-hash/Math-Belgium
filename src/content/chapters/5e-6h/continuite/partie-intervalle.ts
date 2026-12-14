@@ -915,6 +915,16 @@ export const sectionsIntervalle: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 79. Dichotomie »',
       },
+      {
+        kind: 'entrainement',
+        title: 'Détective d’erreurs : continuité',
+        generatorId: '56gen177',
+        description: [
+          'La résolution d’un élève contient une seule ligne fausse. Trouve-la, nomme l’erreur, puis corrige la fin de la résolution. L’erreur peut venir de la continuité en a : f(a) oublié, ou différent des limites. Elle peut venir d’un paramètre, d’une forme 0 sur 0 ou du choix de δ. Ou encore de Bolzano mal utilisé, ou d’une dichotomie qui garde la mauvaise moitié.',
+        ],
+        chantier: '5e-6h',
+        whereLabel: '5e (6h) → « 177. Détective d’erreurs : continuité »',
+      },
     ],
   },
 ]

@@ -4767,6 +4767,14 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
        "Appliquer"
       ],
       "href": "/entrainement/5e-6h/56gen79"
+     },
+     {
+      "titre": "Détective d’erreurs : continuité",
+      "code": "56gen177",
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/5e-6h/56gen177"
      }
     ],
     "ateliers": [
@@ -5554,6 +5562,14 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
        "Appliquer"
       ],
       "href": "/entrainement/5e-6h/56gen121"
+     },
+     {
+      "titre": "Détective d’erreurs : équations trigonométriques",
+      "code": "56gen178",
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/5e-6h/56gen178"
      }
     ],
     "ateliers": [
@@ -5670,7 +5686,16 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     "n": 7,
     "id": "plan-mediateur",
     "titre": "Plan médiateur",
-    "exercices": [],
+    "exercices": [
+     {
+      "titre": "Détective d’erreurs : orthogonalité dans l’espace",
+      "code": "56gen179",
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/5e-6h/56gen179"
+     }
+    ],
     "ateliers": [
      {
       "nom": "Le plan médiateur",
@@ -6025,7 +6050,16 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     "n": 17,
     "id": "applications-geometriques",
     "titre": "Démontrer en géométrie",
-    "exercices": [],
+    "exercices": [
+     {
+      "titre": "Détective d’erreurs : géométrie vectorielle",
+      "code": "56gen180",
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/5e-6h/56gen180"
+     }
+    ],
     "ateliers": []
    }
   ],

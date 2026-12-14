@@ -434,6 +434,16 @@ export const sectionsApplications: ChapterSection[] = [
           },
         ],
       },
+      {
+        kind: 'entrainement',
+        title: 'Détective d’erreurs : géométrie vectorielle',
+        generatorId: '56gen180',
+        description: [
+          'La résolution d’un élève contient une seule ligne fausse. Trouve-la, nomme l’erreur, puis corrige la fin de la résolution. L’erreur peut être un vecteur calculé « origine moins extrémité », une cote oubliée ou un test fait sur deux composantes seulement. Ce peut être aussi le sinus dans le travail d’une force, ou un angle en B calculé avec le mauvais vecteur. Ou encore une orthogonalité testée comme une colinéarité, ou un signe faux dans Al Kashi.',
+        ],
+        chantier: '5e-6h',
+        whereLabel: '5e (6h) → « 180. Détective d’erreurs : géométrie vectorielle »',
+      },
     ],
   },
 ]

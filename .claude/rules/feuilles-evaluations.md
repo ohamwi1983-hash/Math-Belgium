@@ -6815,3 +6815,59 @@ l'alignement du papier à sa relation (`.katex-error`), et « ∃ c ∈ ]a ; b[ 
 - **Générateurs 4e de « Calcul vectoriel » repris par B** : gen25 (→ 56gen148), gen29 (→ famille `resultante` de 56gen149),
   gen90 (→ 56gen151), gen64 (le quiz 4e : remplacé par 56gen152, centré sur le produit scalaire ; le calcul vectoriel de
   base est au chantier A). Les autres 4e sont au chantier A.
+
+## 5e (6h) — Détective d'erreurs 56gen177–56gen180 (chantier DÉTECTIVES, 14/12/2026)
+
+Quatre « Détective d'erreurs » (processus 3 TRANSFÉRER), un par chapitre, mécanique de 56gen94 ⁄ 56gen117 : une copie
+d'élève de quelques lignes, UNE seule ligne fausse (position tirée : ≈ 25 % pour chacune des quatre places possibles), les
+lignes suivantes en découlent (erreur propagée, jamais une seconde erreur). Variantes = types d'erreur (`groupe_erreur`).
+
+- **Socle commun** `5e-6h/generateurs56/communDetective56/` : `index.ts` (`ScenarioDetective` : énoncé, tableau ⁄ figure,
+  trois lignes justes d'avance dont `av` (0 à 3) sont gardées, ligne fausse, lignes propagées, règle du cours, correction ;
+  `outilsDetective(spec)` → copie, définition d'écrans, corrigé détaillé, adaptateur papier), `ecriture.ts` (écriture
+  LaTeX des polynômes, intervalles, coefficients sans « 1m »), `saisie.ts` (liste « Aucune valeur ⁄ Au moins une valeur » +
+  un champ par valeur, lecture d'un nombre avec unité). Un dossier par générateur : `index.ts` (DÉCOMPOSITION en tête,
+  catalogue, tirage), `modele.ts` (scénarios), `definition.ts`, `exportEvaluation.ts` ; appli `5e-6h/App56gen17x.tsx`
+  sur le socle `AppEcransTrigo` (crochet `window.__debug56genN` en dev ou `?dev=1`).
+- **Écrans** (toujours trois, le nombre d'écrans ne trahit rien) : (1) « Quelle ligne est fausse ? » (choix parmi les
+  lignes, une tentative) ; (2) « Quelle erreur a été commise à la ligne k ? » (quatre descriptions, la bonne + trois
+  erreurs voisines, une tentative ; message ciblé du choix faux) ; (3) « Corrige la résolution à partir de la ligne k » :
+  SAISIE (trois tentatives, valeur de la copie → message ciblé, illisible → sans tentative, au gabarit) ou, pour une
+  erreur de raisonnement, « Corrige la conclusion de l'élève » (choix, une tentative). Aides à deux niveaux, jamais la
+  réponse. Corrigé « comme au tableau » : la ligne refaite ≠ la copie, blocs « Ligne k » ; une transformation par ligne de
+  calcul (`eclaterLigneCalcul` du socle : « , », « ; », `\quad`, « ou », ⟺ ⁄ ⇒ ouvrent une ligne, chaîne longue coupée en
+  « A = B », « = C »), pour tenir à 390 px.
+- **56gen177 « continuité »** (`detectiveContinuite`, `CH_56_CONTINUITE`, point 5 `valeurs-intermediaires`) :
+  `domaineOublie`, `pointIsole`, `parametreDivision` (liste des m, « Aucune ⁄ Au moins une valeur »), `factorisation`
+  (k = a − r), `epsilonDelta` (tout 0 < δ ≤ ε ⁄ |m| est juste), `bolzanoSansContinuite`, `produitPositif`, `dichotomie`
+  (a₃ et b₃ côte à côte).
+- **56gen178 « équations trigonométriques »** (`detectiveEquationsTrigo`, `CH_56_EQUATIONS_TRIGO`, point 8
+  `extremums-sinusoide`) : `secondeFamille`, `periodeNonDivisee`, `tangentePeriode`, `tanMoins`, `divisionCos`,
+  `duplicationFausse` (cos 2x, quatre formes), `inequationArc` (x₁, x₂ exacts « ex : 3π/7 ou 3pi/7 », lus modulo 2π),
+  `extremumNegatif`. Solutions = une SÉRIE par ligne (outils de `communEquationsTrigo` : découpage libre, kπ = 2kπ ∪ π + 2kπ).
+- **56gen179 « orthogonalité dans l'espace »** (`detectiveOrthogonalite`, `CH_56_ORTHOGONALITE`, point 7 `plan-mediateur`,
+  figure du cube de `communOrthogonalite`) : `uneSeuleDroite` (désigner une droite du plan, sécante à la première et ⟂ d,
+  au TOUCHER), `parallelesEspace`, `gauchesOrthogonales` (cinq positions), `plansSansDroite`, `distanceOblique` (longueur
+  exacte « ex : 4√7 ou 4sqrt(7) », unité cm), `perpendiculaireCommune`, `planMediateur` (désigner le plan par trois
+  sommets). Configurations canoniques renommées par une des 48 symétries du cube (noms rangés : « (BD) », « carré ABCD »).
+- **56gen180 « géométrie vectorielle »** (`detectiveVectorielle`, `CH_56_VECTORIELLE`, point 17
+  `applications-geometriques`) : `ordreAB` (trois composantes côte à côte), `coteOubliee` (|AB| exact), `colineariteDeux`,
+  `coplanariteTroisieme`, `travailSinus` (W à l'unité, J), `angleSupplementaire` (angle au dixième, °),
+  `orthoParColinearite` (m en fraction), `alKashiSigne` (a au dixième, cm). Valeur trop arrondie : message sans tentative.
+- **Niveau constant** : `criteresDifficulte` {3 étapes, méthode 1, piège 0, nombres 0, `sansCharge`} → niveau 3 · 8 min
+  pour toutes les variantes ; `profilInstance` = { forme: variante }.
+- **Branchements** (blocs commentés « 56gen177–180 ») : `registry.ts`, `EVALUATION_ADAPTER_REGISTRY_56` (`versionPapier`),
+  union `IdGenerateurPilote`, `generateursPilote.ts`. Papier : énoncé, figure ⁄ tableau, « Copie de l'élève : » (lignes
+  numérotées, marge rouge), « Une seule ligne de cette résolution est fausse… Trouve-la, explique l'erreur et corrige la
+  résolution. » ; corrigé = ligne, erreur, correction.
+- **Vérifications** (`scripts/verif-detectives/`) : `collecteur.ts` + `solveurs.ts` (solveurs indépendants ; 500 tirages
+  par variante = 15 500 tirages, 1 036 182 formules KaTeX strictes, 37 950 réponses justes acceptées, 28 325 fausses
+  refusées, 10 500 valeurs de la copie refusées avec leur message, 14 000 saisies illisibles sans tentative, exemples des
+  placeholders jamais justes, `?code=` reproductible, 0 anomalie) ; `attentes.ts` → `verif-generateurs.mjs` (Playwright,
+  iPhone 13 clair au toucher et 1 280 px sombre, trois `?code=` par variante : parcours juste avec aides, illisible,
+  deux essais faux puis « Je bloque » au bon point, conclusion fausse close, corrigé déplié ; 186 parcours, 353 écrans
+  validés, 44 saisies illisibles sans tentative, 44 « Je bloque » au bon point, 441 contrôles de page — 0 erreur console,
+  0 débordement ; sur téléphone, la feuille « Aide » se ferme avant de toucher la figure, comme le ferait l'élève) ; `documents-navigateur.ts` →
+  `documents.mjs` (documents réels du panneau : évaluations 2 séries interdite ⁄ autorisée, aménagées, corrigés, grilles,
+  feuilles ; 72 documents, 140 contrôles, 216 mesures — 680 px en impression, 820 et 1 280 px à l'écran —, 0 débordement,
+  0 `.katex-error`).
