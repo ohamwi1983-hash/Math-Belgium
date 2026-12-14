@@ -633,7 +633,7 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   // --- fin 64gen22–27 ---
   // --- 64gen35–42 (chantier GÉNÉRATEURS B, 6e (4h) « Calcul vectoriel dans l'espace », 14/12/2026 ; quiz 64gen42 :
   // QUIZ_THEMES_EVALUATION_PILOTE). Ids de section du plan du COURS (brief du chapitre). ---
-  { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'composantes', generatorId: '64gen35', label: 'Décomposer un vecteur dans un parallélépipède (64gen35)', processus: 2 },
+  { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'vecteurs', generatorId: '64gen35', label: 'Décomposer un vecteur dans un parallélépipède (64gen35)', processus: 2 },
   { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'distance-norme', generatorId: '64gen36', label: "Norme et distance dans l'espace (64gen36)", processus: 2 },
   { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'distance-norme', generatorId: '64gen37', label: 'Avions et tour de contrôle : vecteurs-positions (64gen37)', processus: 3 },
   { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'colineaires-coplanaires', generatorId: '64gen38', label: 'Vecteurs colinéaires, points alignés (64gen38)', processus: 2 },
