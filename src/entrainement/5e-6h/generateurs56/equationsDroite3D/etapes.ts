@@ -31,8 +31,8 @@ function etapeLambda(e: E): EtapeA {
       type: "nombres",
       champs: [{ label: "Valeur de λ", labelLatex: "\\lambda=", placeholder: EX_COMPOSANTE, attendu: lx }],
       candidats: [
-        { valeurs: [-lx], message: "Attention au signe : isole λ dans x_P = x_A + λ·x_u (λ = (x_P − x_A) ÷ x_u)." },
-        { valeurs: [u.x / (e.P.x - A.x || 1)], message: "Le rapport est pris à l'envers : λ = (x_P − x_A) ÷ x_u." },
+        { valeurs: [-lx], message: "Attention au signe : λ est l'abscisse de P moins celle de A, divisée par la première composante du vecteur directeur." },
+        { valeurs: [u.x / (e.P.x - A.x || 1)], message: "Le rapport est pris à l'envers : divise l'écart des abscisses (celle de P moins celle de A) par la première composante du vecteur directeur." },
       ],
     },
     aide1: { texte: [t("P est sur d s'il existe un réel λ qui vérifie les trois équations à la fois. Commence par la première : remplace x par l'abscisse de P.")] },

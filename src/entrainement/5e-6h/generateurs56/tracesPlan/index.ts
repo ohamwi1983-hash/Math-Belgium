@@ -51,7 +51,14 @@ function construire(famille: FamilleTP): ExerciceTP {
     const zeros = zerosTires;
     // Sur Ox (qui vient vers nous), |p| ≤ 4 : un long demi-axe négatif traverserait le dessin des deux autres axes.
     const inter: (number | null)[] = [entNonNul(-4, 4), entNonNul(-6, 6), entNonNul(-6, 6)];
-    const idxZero = [0, 1, 2].sort(() => Math.random() - 0.5).slice(0, zeros);
+    // Mélange de Fisher-Yates (nombre de tirages fixe) : un tri à comparateur aléatoire consomme un nombre de tirages
+    // propre au moteur JavaScript, et le même ?code= donnerait un autre exercice dans un autre navigateur.
+    const ordre = [0, 1, 2];
+    for (let j = 2; j > 0; j--) {
+      const r = Math.floor(Math.random() * (j + 1));
+      [ordre[j], ordre[r]] = [ordre[r], ordre[j]];
+    }
+    const idxZero = ordre.slice(0, zeros);
     for (const i of idxZero) inter[i] = null;
     const presents = inter.filter((x): x is number => x !== null).map(Math.abs);
     const M = presents.reduce(ppcm, 1);

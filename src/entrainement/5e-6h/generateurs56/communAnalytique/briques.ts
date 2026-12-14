@@ -12,7 +12,7 @@ import { add, affineParamL, AXES, cartDroiteL, colL, comps, deuxPlansDeDroite, d
 
 /** Exemples des champs, HORS des tirages (coefficients ≤ 9 en valeur absolue, jamais 13 ni 50). */
 export const EX_PLAN = "ex : 13x − 2y + 7z = 50";
-export const EX_DROITE: [string, string] = ["ex : (x − 13)/2 = (y + 7)/5", "ex : x + 13z = 50"];
+export const EX_DROITE: [string, string] = ["ex : (x − 13)/2 = (y + 7)/5", "ex : 11x + 13z = 200"];
 export const EX_PARAM: [string, string, string] = ["ex : 7 − 13λ", "ex : −5 + 13λ", "ex : 13λ"];
 export const EX_PARAM_PLAN: [string, string, string] = ["ex : 7 + 13λ − 2μ", "ex : −5 + 13μ", "ex : 13λ + μ"];
 export const EX_COMPOSANTE = "ex : 13/7";
@@ -28,6 +28,9 @@ const CANDIDATS_PARAM: [string, number, number][] = [
   ["13", 13, 0],
   ["−11", -11, 0],
 ];
+/** Noms grecs écrits en texte : le point final ne part pas seul à la ligne après une formule KaTeX. */
+const NOMS_TEXTE: Record<string, string> = { "\\pi": "π", "\\alpha": "α", "\\beta": "β", "\\gamma": "γ" };
+
 export function exemplesParam(dr: DroiteE): [string, string, string] {
   const A = comps(dr.A);
   const u = comps(dr.u);
@@ -106,7 +109,7 @@ export function etapeEquationPlan(
   return {
     id,
     libelle: o.libelle ?? "Équation cartésienne",
-    consigne: o.consigne ?? [t("Écris une équation cartésienne du plan "), l(nom), t(".")],
+    consigne: o.consigne ?? (NOMS_TEXTE[nom] ? [t(`Écris une équation cartésienne du plan ${NOMS_TEXTE[nom]}.`)] : [t("Écris une équation cartésienne du plan "), l(nom), t(".")]),
     saisie: { type: "equation", vars: ["x", "y", "z"], label: `Équation du plan ${nom}`, labelLatex: `${nom}\\equiv`, placeholder: EX_PLAN, attendu: eq(plan), leurres: (o.leurres ?? []).map(([p, m]) => [eq(p), m]), illisible: ILLISIBLE_A.plan("13x − 2y + 7z = 50") },
     aide1: { texte: o.aide1, ...(o.aide1Latex ? { latex: o.aide1Latex } : {}) },
     aide2: { texte: o.aide2 },

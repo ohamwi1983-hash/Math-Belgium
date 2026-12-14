@@ -6815,3 +6815,85 @@ l'alignement du papier à sa relation (`.katex-error`), et « ∃ c ∈ ]a ; b[ 
 - **Générateurs 4e de « Calcul vectoriel » repris par B** : gen25 (→ 56gen148), gen29 (→ famille `resultante` de 56gen149),
   gen90 (→ 56gen151), gen64 (le quiz 4e : remplacé par 56gen152, centré sur le produit scalaire ; le calcul vectoriel de
   base est au chantier A). Les autres 4e sont au chantier A.
+
+## 5e (6h), « Géométrie analytique de l'espace » — 56gen153–56gen164 (chantier GÉNÉRATEURS A, 14/12/2026)
+
+- **Décision du professeur** : les générateurs 4e de « Géométrie analytique plane » qui ont un sens dans l'espace, passés en
+  3D (NOUVEAUX fichiers 56genN, la 4e ne change pas), plus des nouveaux. Partage : A = droites et plans (56gen153–164), B =
+  matrices, déterminants, systèmes, quiz (56gen165–176). Chapitre `geometrie-analytique-espace` (`CH_56_ANALYTIQUE_ESPACE`,
+  créée à l'identique par A et B ; chapitre et cartes : chantier COURS).
+- **Socle** `generateurs56/communAnalytique/` : `etapes.ts` (`definitionEtapesA` : les saisies du socle vectoriel passent par
+  `communVectorielle/etapes.ts::definitionEtapes`, INCHANGÉ ; saisies propres `equation`, `droiteCart`, `parametriques`,
+  `parametriquesPlan`, `affine`, `direction`, `pointDe` — voir `saisie-reponses.md`, « Équations de plans et de droites »),
+  `lineaire.ts` (lecture du premier degré, aperçu KaTeX de ce qui est tapé), `index.ts` (plan = vecteur normal + second
+  membre, droite = point + vecteur ; écritures du manuel : « π ≡ 2x − 3y + z = 5 », paramétriques en accolade, cartésiennes
+  « (x − 2)/3 = (y + 1)/2 = (z − 3)/(−1) » et cas à composante nulle), `briques.ts` (étapes partagées : paramétriques,
+  cartésiennes, équation de plan, vecteur directeur ⁄ normal, milieu, appartenance à un plan, distance exacte ; exemples des
+  champs paramétriques choisis POUR L'INSTANCE), `figure.ts` (repère en perspective cavalière à 30°, plans teintés, droites,
+  pointillés de lecture). Tous les tirages sont construits À REBOURS (point d'intersection, pied, paramètre choisis d'abord) ;
+  verdicts tirés AVANT la boucle de rejet.
+- **Corrigé** : une ligne de calcul est alignée sur son premier « = » — un système (`cases`) dans une ligne de calcul est mis
+  entre accolades (`{\begin{cases}…\end{cases}}`), sinon il est coupé (`.katex-error`). Le collecteur rend séparément les deux
+  morceaux de chaque ligne.
+- **Générateurs** (source 4e ou nouveau ; écrans ; niveau · durée mesurés) :
+  - **56gen153 « Équations d'une droite de l'espace »** ← gen42 (synth. 1–3, expl. 2 e, ex. 7 série 1). `pointVecteur`
+    (paramétriques, cartésiennes) 1 · 6 ; `deuxPoints` (vecteur directeur, paramétriques, cartésiennes) 3 · 8 ;
+    `composanteNulle` (une ou deux composantes nulles : coordonnée fixe) 3 · 6 ; `appartient` (λ par la première équation,
+    verdict ½ – ½) 3 · 6.
+  - **56gen154 « Droite donnée par deux plans »** — NOUVEAU (synth. 4 et 12, ex. 7 série 2, 2 c). `systeme` (z = λ : x puis y
+    en fonction de λ, vecteur directeur ; leurres = vecteurs normaux) 4 · 8 ; `planRepere` (d = Oxy ∩ π : un point, un vecteur
+    directeur, paramétriques) 4 · 8 ; `orthogonale` (par M ⊥ π : vecteur directeur, paramétriques, cartésiennes) 3 · 8.
+  - **56gen155 « Équations d'un plan »** — NOUVEAU (synth. 5–7, 11, expl. 3, ex. 10). `pointVecteurs` (paramétriques,
+    cartésienne) 2 · 6 ; `troisPoints` (AB, AC, cartésienne) 3 · 8 ; `parametriquesVersCart` (cartésienne, D ∈ π ? ½ – ½)
+    3 · 6 ; `paralleleDroite` (BC, cartésienne) 2 · 6. Aide 2 = le déterminant posé pour l'instance ; leurre « signe du
+    cofacteur de la deuxième ligne ».
+  - **56gen156 « Plan et vecteur normal »** — recopie de l'idée de gen45 ⁄ gen46 (synth. 13–14, expl. 5, ex. 10 série 2, 11,
+    16 k). `pointNormal` (équation, D ∈ π ?), `perpendiculaireDroite`, `parallelePlan`, `normalParam` (vecteur normal, équation)
+    2 · 6 ; `mediateur` (milieu, vecteur normal, équation) 3 · 8. Vecteur normal jamais parallèle à un axe en `normalParam`
+    (l'exemple « 13/7 » y serait juste).
+  - **56gen157 « Plans et droites particuliers »** — NOUVEAU (expl. 4, ex. 1). `lire` (nature — quatre descriptions, jamais une
+    autre vraie ; un point parmi quatre, l'ordre x ⁄ y échangé en leurre) 2 · 5 ; `ecrire` (plan x = k, droite à deux
+    coordonnées fixes) 2 · 6 ; `figure` (le plan ou la droite dessiné, équation parmi quatre ; droite dessinée à au moins 0,8
+    unité de l'axe parallèle, pointillés jusqu'aux axes) 2 · 3.
+  - **56gen158 « Traces d'un plan »** — NOUVEAU (synth. 15, expl. 6, ex. 3). `axes` (x, y, z des points d'intersection —
+    « N'existe pas ⁄ Existe », trois écrans toujours ; trace sur un plan du repère) 3 · 10 ; `depuisTraces` (x/p + y/q + z/r = 1,
+    D ∈ π ?) 3 · 6. Figure des traces dans le corrigé (et l'énoncé de `depuisTraces`) ; |p| ≤ 4 sur Ox.
+  - **56gen159 « Deux plans : parallèles, perpendiculaires »** ← gen45, gen95 (synth. 16–18, ex. 13, 15 b). `position`
+    (parallèles ⁄ confondus ⁄ sécants ¼ ⁄ ¼ ⁄ ½, puis perpendiculaires ? — 60 % des sécants) 2 · 6 ; `parametrePerp` (n₁ • n₂ en
+    fonction de m, m) 2 · 6 ; `parametrePara` (k, valeurs de m — aucune une fois sur trois) 3 · 6.
+  - **56gen160 « Droite et plan : point de percée, parallélisme »** ← gen48, gen95 (synth. 16, 17, 19, expl. 7, ex. 12, 14,
+    20). `percee` (λ, I) 2 · 6 ; `deuxPoints` (AB, λ, I) 3 · 8 ; `position` (u • n, sécante ⁄ parallèle ⁄ incluse au tiers)
+    3 · 6 ; `parametre` (m, strictement parallèle ou incluse ½ – ½) 3 · 6.
+  - **56gen161 « Deux droites de l'espace »** ← gen48, gen95, gen97 (expl. 7 c, ex. 12 d, f, 15 a). `position` (vecteurs
+    colinéaires ?, position : sécantes ⁄ gauches ⁄ parallèles ⁄ confondues 3 ⁄ 3 ⁄ 2 ⁄ 1) 3 · 6 ; `intersection` (λ et μ, I)
+    2 · 6 ; `orthogonales` (u₁ • u₂ en fonction de m, m) 2 · 6 ; `drones` (trajectoires sécantes ⁄ parallèles ⁄ gauches,
+    collision ? — collision ⁄ croisement ⁄ gauches ⁄ parallèles 30 ⁄ 30 ⁄ 25 ⁄ 15) 3 · 6.
+  - **56gen162 « Distance d'un point à un plan »** ← gen47, gen96 (synth. 19 a, ex. 4 b, 16). `projection` (paramétriques de
+    la perpendiculaire, λ, Q, distance) 3 · 10 ; `formule` (numérateur signé, distance) 1 · 6 ; `paralleles` (un point de α,
+    distance) 2 · 6 ; `symetrique` (Q, P′) 2 · 6.
+  - **56gen163 « Distance d'un point à une droite »** ← gen47, gen96 (synth. 19 b, expl. 8 d, ex. 16 d–g). `plan` (plan ⊥ d
+    par P, λ, Q, distance) 3 · 10 ; `symetrique` (Q, P′) 2 · 6.
+  - **56gen164 « Perpendiculaire commune de deux droites gauches »** — NOUVEAU (ex. 15 c, 32). Six écrans : PQ • u₁ = 0 et
+    PQ • u₂ = 0 tapées en λ et μ (à un facteur près), λ et μ, P, Q, distance. 6 · 16 (méthode 2).
+- **Écartés (4e → 5e (6h))** : gen43 lecture graphique, gen44 construction, gen132 « lire une droite » (lecture sur un
+  quadrillage plan : sans objet en perspective — la lecture dans l'espace est 56gen157 `figure`) ; gen46 caractéristiques
+  (pente, ordonnée à l'origine, angle avec Ox : notions du plan ; le vecteur normal est 56gen156) ; gen49, gen50, gen92, gen93,
+  gen98 (cercle), gen51–53 (parabole), gen54, gen131 (lieux), gen94 (droites remarquables d'un triangle : géométrie plane) —
+  propres au plan, hors du chapitre ; gen65 quiz → chantier B (56gen176) ; gen99 détective (non repris).
+- **Branchements** : `registry.ts` (bloc « 56gen153–164 »), `chapitresFonctionnels.ts`, `EVALUATION_ADAPTER_REGISTRY_56`
+  (`versionPapier`), union `IdGenerateurPilote`, `generateursPilote.ts` (ids de section PROVISOIRES : droites, plans,
+  vecteur-normal, plans-droites-particuliers, traces, parallelisme-orthogonalite, point-de-percee, positions-droites,
+  distances — à ajuster à la fusion). Pas de `REGROUPEMENTS`. Profils sans cas particulier ; verdicts hors de la `forme`.
+- **Même `?code=`, même exercice partout** : jamais de `.sort(() => Math.random() - 0.5)` dans un tirage — le nombre
+  d'appels du comparateur dépend du moteur JavaScript (mesuré le 14/12/2026 : 536 tirages dans Node, 499 dans Chromium pour
+  les mêmes 199 tris), donc la suite du tirage diverge (56gen158 : énoncé de Chromium ≠ corrigé calculé dans Node). Mélange
+  de Fisher-Yates (nombre de tirages fixe). Même défaut, non corrigé ici (hors plage), dans `orthogonaliteParametres` et
+  `distancesCube`.
+- **Vérifications** (`scripts/verif-analytique/generateursA-*`) : `generateursA-collecteur.ts` (300 tirages par variante +
+  libre, soit 15 300 : 38 247 écrans, 61 209 réponses justes en plusieurs écritures acceptées, champs modifiés refusés,
+  « abc » → `parse_error`, exemples « ex : … » jamais justes, aperçus KaTeX et lignes de calcul coupées au « = » rendues en
+  `strict`, 28 124 égalités du corrigé recalculées, comptes des verdicts ; 0 anomalie) avec les solveurs indépendants de
+  `generateursA-solveurs.ts` ; `generateursA-verif.mjs <build> [captures]` (Playwright, iPhone 13 clair et 1280 px sombre,
+  toutes les variantes : réponses justes, passe fausse, saisie illisible, aides, défauts mesurés — `PORT_VERIF` si le port
+  est pris) ; `generateursA-documents.mjs` (pipeline papier DANS le navigateur — serveur vite de dev — : évaluation 2 séries,
+  version aménagée, feuille, Word copie ⁄ corrigé ⁄ grille ; débordements mesurés contre le conteneur A4, pas la fenêtre).

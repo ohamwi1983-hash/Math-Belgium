@@ -21,7 +21,7 @@ for (const code of codes.split(",")) {
     }
     if (m.type !== "champs") continue;
     const s = m.champs[0].saisie;
-    plan[p] = { type: s?.type ?? "champs", valeurs: juste, exemples: m.champs.map((c) => c.placeholder.replace(/^ex : /, "")), exemple: m.champs[0].placeholder.replace(/^ex : /, "") };
+    plan[p] = { type: s?.type ?? "champs", valeurs: juste, exemples: m.champs.map((c) => c.placeholder.replace(/^ex : /, "").split(" ou ")[0]), exemple: m.champs[0].placeholder.replace(/^ex : /, "").split(" ou ")[0] };
   }
   sortie[code] = plan;
 }

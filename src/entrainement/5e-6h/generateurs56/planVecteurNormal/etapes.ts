@@ -38,8 +38,8 @@ function etapeEquation(e: E, nomPoint: string): EtapeA {
     aide2: [t("Ici, le vecteur normal est "), l(vecColL("n", e.n)), t(" et le point est "), l(pointL(nomPoint, e.A)), t(" : remplace a, b, c et les coordonnées du point.")],
     utilise: [l(`P\\in\\pi\\iff\\vec{n}\\bullet\\overrightarrow{${nomPoint}P}=0`), t(".")],
     calculs: lignes,
-    leurres: [[faux, "Le second membre a le mauvais signe : développe a(x − x_A) + … = 0 avec soin (−a·x_A passe de l'autre côté avec un « + »)."]],
-    piege: [t("x − x_A : si x_A est négatif, on obtient x + …")],
+    leurres: [[faux, "Le second membre a le mauvais signe : après le développement, le nombre seul change de signe en passant de l'autre côté du « = »."]],
+    piege: [l("x-x_A"), t(" : si "), l("x_A"), t(" est négatif, on obtient "), l("x+\\dots"), t(".")],
   });
 }
 

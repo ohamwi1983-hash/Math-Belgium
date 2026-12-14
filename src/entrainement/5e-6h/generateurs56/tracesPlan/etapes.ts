@@ -107,7 +107,7 @@ function etapeTrace(e: E): EtapeA {
     id: "trace",
     libelle: `Trace sur ${PLAN_NOM[k]}`,
     consigne: [t(`Écris des équations cartésiennes de la trace de π sur le plan ${PLAN_NOM[k]} (la droite d'intersection) : deux équations, une par case.`)],
-    saisie: { type: "droiteCart", A: e.A, u: e.u, placeholders: ["ex : (x − 13)/2 = (y + 7)/5", "ex : x + 13z = 50"] },
+    saisie: { type: "droiteCart", A: e.A, u: e.u, placeholders: ["ex : (x − 13)/2 = (y + 7)/5", "ex : 11x + 13z = 200"] },
     aide1: { texte: [t("La trace est l'intersection de π et du plan du repère : ses points vérifient les deux équations.")] },
     aide2: { texte: [t(`Le plan ${PLAN_NOM[k]} a pour équation ${AXES[k]} = 0 ; remplace ${AXES[k]} par 0 dans l'équation de π.`)] },
     reponse: [l(sys)],
