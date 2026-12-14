@@ -28,6 +28,7 @@ export const LEVEL_LABELS: Record<string, string> = {
   '4e': '4e',
   '5e-4h': '5e (4h)',
   '5e-6h': '5e (6h)',
+  '6e-4h': '6e (4h)',
   '6e-6h': '6e (6h)',
 }
 
@@ -65,6 +66,7 @@ export const CH_56_VECTORIELLE: ChapitreInfo = { chantier: '5e-6h', chapitreSlug
 // 56gen153–164 (GÉNÉRATEURS A) et 56gen165–176 (GÉNÉRATEURS B) : même constante, créée à l'identique par les deux chantiers.
 export const CH_56_ANALYTIQUE_ESPACE: ChapitreInfo = { chantier: '5e-6h', chapitreSlug: 'geometrie-analytique-espace', chapitreTitle: "Géométrie analytique de l'espace" }
 const CH_5E_STATISTIQUE_DEUX_VARIABLES: ChapitreInfo = { chantier: '5e-4h', chapitreSlug: 'statistique-deux-variables', chapitreTitle: 'Statistique à deux variables' }
+export const CH_64_EXPO_LOG: ChapitreInfo = { chantier: '6e-4h', chapitreSlug: 'fonctions-exponentielles-logarithmes', chapitreTitle: 'Fonctions exponentielles et logarithmes' }
 const CH_6E_FONCTIONS_RECIPROQUES_CYCLOMETRIQUES: ChapitreInfo = { chantier: '6e-6h', chapitreSlug: 'fonctions-reciproques-cyclometriques', chapitreTitle: 'Fonctions réciproques & cyclométriques' }
 const CH_6E_FONCTIONS_EXPONENTIELLES: ChapitreInfo = { chantier: '6e-6h', chapitreSlug: 'fonctions-exponentielles', chapitreTitle: 'Fonctions exponentielles' }
 const CH_6E_FONCTIONS_LOGARITHMES: ChapitreInfo = { chantier: '6e-6h', chapitreSlug: 'fonctions-logarithmes', chapitreTitle: 'Fonctions logarithmes' }
@@ -718,4 +720,13 @@ export const ENTRAINEMENT_REGISTRY: Record<string, EntrainementEntry> = {
   '56gen175': entree(CH_56_ANALYTIQUE_ESPACE, () => import('./5e-6h/App56gen175').then((m) => ({ default: m.App56gen175 }))), // détective d'erreurs
   '56gen176': entree(CH_56_ANALYTIQUE_ESPACE, () => import('./5e-6h/App56gen176').then((m) => ({ default: m.App56gen176 }))), // quiz vrai/faux
   // --- fin 56gen165–176 ---
+  // --- 64gen9–16 : 6e (4h), « Fonctions exponentielles et logarithmes » (chantier GÉNÉRATEURS B, 14/12/2026) — copies séparées de générateurs 6e (6h) ---
+  '64gen9': entree(CH_64_EXPO_LOG, () => import('./6e-4h/App64gen9').then((m) => ({ default: m.App64gen9 }))), // ← 6gen6 (limites, règle de l'Hospital)
+  '64gen10': entree(CH_64_EXPO_LOG, () => import('./6e-4h/App64gen10').then((m) => ({ default: m.App64gen10 }))), // ← 6gen8 + 6gen20 (graphique de la dérivée)
+  '64gen11': entree(CH_64_EXPO_LOG, () => import('./6e-4h/App64gen11').then((m) => ({ default: m.App64gen11 }))), // ← 6gen12 (problèmes de croissance)
+  '64gen12': entree(CH_64_EXPO_LOG, () => import('./6e-4h/App64gen12').then((m) => ({ default: m.App64gen12 }))), // ← 6gen90 (échelles logarithmiques)
+  '64gen13': entree(CH_64_EXPO_LOG, () => import('./6e-4h/App64gen13').then((m) => ({ default: m.App64gen13 }))), // ← 6gen89 (linéariser des données)
+  '64gen14': entree(CH_64_EXPO_LOG, () => import('./6e-4h/App64gen14').then((m) => ({ default: m.App64gen14 }))), // ← 6gen144 + 6gen88 (détective d'erreurs)
+  '64gen15': entree(CH_64_EXPO_LOG, () => import('./6e-4h/App64gen15').then((m) => ({ default: m.App64gen15 }))), // ← 6gen65 + 6gen66 (quiz vrai/faux)
+  // --- fin 64gen9–16 ---
 }

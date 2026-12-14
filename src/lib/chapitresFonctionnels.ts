@@ -17,6 +17,8 @@ export const LEVELSLUG_FONCTIONNEL_5E = '5e-4h'
 /** 5e (6h) : aucune page d'évaluation chez plateforme-maths (niveau créé directement dans ce dépôt) —
  * génération des feuilles et évaluations LOCALE seulement (`evaluationLocal.ts`). */
 export const LEVELSLUG_FONCTIONNEL_5E_6H = '5e-6h'
+/** 6e (4h) (14/12/2026) : comme la 5e (6h), génération des feuilles et évaluations LOCALE seulement. */
+export const LEVELSLUG_FONCTIONNEL_6E_4H = '6e-4h'
 
 /** Numéro de chapitre — utilisé UNIQUEMENT pour départager les banques vrai/faux d'une page
  * d'évaluation qui en sert plusieurs (`AppEvaluation6e.tsx` : 2 chapitres ; `AppEvaluation4e.tsx` :
@@ -64,7 +66,8 @@ const CHAPITRES_FONCTIONNELS: { levelSlug: string; chapitreSlug: string }[] = [
   { levelSlug: LEVELSLUG_FONCTIONNEL_5E_6H, chapitreSlug: 'orthogonalite-espace' }, // générateurs 56gen126–130 (13/12/2026)
   { levelSlug: LEVELSLUG_FONCTIONNEL_5E_6H, chapitreSlug: 'geometrie-vectorielle' }, // générateurs 56gen131–142 (A) et 56gen143–152 (B), 13/12/2026
   { levelSlug: LEVELSLUG_FONCTIONNEL_5E_6H, chapitreSlug: 'geometrie-analytique-espace' }, // générateurs 56gen153–164 (A) et 56gen165–176 (B), 14/12/2026
-  { levelSlug: LEVELSLUG_FONCTIONNEL_5E_6H, chapitreSlug: 'statistique-a-deux-variables' }, // copie de la 4h, générateurs 56gen109–118 (08/12/2026)
+  { levelSlug: LEVELSLUG_FONCTIONNEL_5E_6H, chapitreSlug: 'statistique-a-deux-variables' },
+  { levelSlug: LEVELSLUG_FONCTIONNEL_6E_4H, chapitreSlug: 'fonctions-exponentielles-logarithmes' }, // 6e (4h) : 64gen1–8 (A) et 64gen9–16 (B), 14/12/2026 // copie de la 4h, générateurs 56gen109–118 (08/12/2026)
 ]
 
 export function estChapitreFonctionnel(levelSlug: string | null, chapitreSlug: string): boolean {

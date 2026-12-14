@@ -66,6 +66,9 @@ const CHARGEURS: Record<string, () => Promise<BanqueBrute>> = {
   'variables-aleatoires': () => import('../entrainement/6e-6h/generateurs6e/quizVariablesAleatoires/banque').then((m) => m.BANQUE_QUIZ_VARIABLES_ALEATOIRES),
   'lieux-geometriques': () => import('../entrainement/6e-6h/generateurs6e/quizLieuxGeometriques/banque').then((m) => m.BANQUE_QUIZ_LIEUX_GEOMETRIQUES),
   coniques: () => import('../entrainement/6e-6h/generateurs6e/quizConiques/banque').then((m) => m.BANQUE_QUIZ_CONIQUES),
+  // --- 64gen15 (chantier GÉNÉRATEURS B, 14/12/2026) : 6e (4h), banque triée des quiz 6gen65 + 6gen66 ---
+  'fonctions-exponentielles-logarithmes': () => import('../entrainement/6e-4h/generateurs64/quizExpLog/generateurs6e/quizFonctionsExponentielles/banqueChapitre').then((m) => m.BANQUE_QUIZ_EXP_LOG_64),
+  // --- fin 64gen15 ---
 }
 
 /** Même découpage que `parseRichText` (evaluationPayload.ts) : `$…$` → latex, `**gras**` aplati. */
