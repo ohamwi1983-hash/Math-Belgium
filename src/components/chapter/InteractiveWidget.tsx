@@ -294,6 +294,11 @@ const REGISTER: Record<InteractiveWidgetTag, () => Promise<unknown>> = {
   'travail-force-widget': () => import('../../interactive/register-travail-force-widget.js'),
   'produit-scalaire-projection-widget': () => import('../../interactive/register-produit-scalaire-projection-widget.js'),
   'angle-vecteurs-espace-widget': () => import('../../interactive/register-angle-vecteurs-espace-widget.js'),
+  'droite-espace-widget': () => import('../../interactive/register-droite-espace-widget.js'),
+  'traces-plan-widget': () => import('../../interactive/register-traces-plan-widget.js'),
+  'distance-point-plan-widget': () => import('../../interactive/register-distance-point-plan-widget.js'),
+  'sarrus-widget': () => import('../../interactive/register-sarrus-widget.js'),
+  'systeme-trois-plans-widget': () => import('../../interactive/register-systeme-trois-plans-widget.js'),
 }
 
 /**

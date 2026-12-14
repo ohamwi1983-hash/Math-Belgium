@@ -165,6 +165,11 @@
       "chapitre": "5e-6h/geometrie-vectorielle",
       "themes": ["vecteurs", "espace", "vecteurs-espace"],
       "exceptions": []
+    },
+    {
+      "chapitre": "5e-6h/geometrie-analytique-espace",
+      "themes": ["geometrie-analytique", "espace", "orthogonalite", "analytique-espace"],
+      "exceptions": []
     }
   ]
 }

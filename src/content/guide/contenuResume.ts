@@ -5,16 +5,16 @@ import type { ResumeContenu } from './contenuTypes'
 export const CONTENU: ResumeContenu = {
  "chiffres": {
   "annees": 4,
-  "chapitres": 33,
-  "points": 285,
-  "exercices": 531,
-  "quiz": 27,
-  "ateliers": 288,
-  "exemples": 1062,
-  "demonstrations": 349,
-  "cartes": 1064,
-  "mots": 1821,
-  "figures": 621
+  "chapitres": 34,
+  "points": 305,
+  "exercices": 553,
+  "quiz": 28,
+  "ateliers": 293,
+  "exemples": 1123,
+  "demonstrations": 360,
+  "cartes": 1135,
+  "mots": 1874,
+  "figures": 638
  },
  "annees": [
   {
@@ -261,6 +261,16 @@ export const CONTENU: ResumeContenu = {
      "ateliers": 7,
      "exemples": 50,
      "cartes": 61,
+     "mots": 53
+    },
+    {
+     "slug": "geometrie-analytique-espace",
+     "titre": "Géométrie analytique de l'espace",
+     "points": 20,
+     "exercices": 22,
+     "ateliers": 5,
+     "exemples": 61,
+     "cartes": 71,
      "mots": 53
     }
    ]
