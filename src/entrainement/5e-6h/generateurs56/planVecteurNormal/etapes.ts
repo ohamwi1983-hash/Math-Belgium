@@ -33,10 +33,10 @@ function etapeEquation(e: E, nomPoint: string): EtapeA {
   const lignes = lignesPointNormal(e.A, e.n);
   const faux = { n: e.n, d: -dot(e.n, e.A) };
   return etapeEquationPlan("cart", "\\pi", e.plan, {
-    aide1: [t("P(x ; y ; z) est dans π quand "), l(`\\vec{n}\\bullet\\overrightarrow{${nomPoint}P}=0`), t(" (11.8) :")],
+    aide1: [t("P(x ; y ; z) est dans π quand "), l(`\\vec{n}\\bullet\\overrightarrow{${nomPoint}P}=0`), t(" :")],
     aide1Latex: "a(x-x_A)+b(y-y_A)+c(z-z_A)=0",
     aide2: [t("Ici, le vecteur normal est "), l(vecColL("n", e.n)), t(" et le point est "), l(pointL(nomPoint, e.A)), t(" : remplace a, b, c et les coordonnées du point.")],
-    utilise: [l(`P\\in\\pi\\iff\\vec{n}\\bullet\\overrightarrow{${nomPoint}P}=0`), t(" (11.8).")],
+    utilise: [l(`P\\in\\pi\\iff\\vec{n}\\bullet\\overrightarrow{${nomPoint}P}=0`), t(".")],
     calculs: lignes,
     leurres: [[faux, "Le second membre a le mauvais signe : développe a(x − x_A) + … = 0 avec soin (−a·x_A passe de l'autre côté avec un « + »)."]],
     piege: [t("x − x_A : si x_A est négatif, on obtient x + …")],
@@ -48,7 +48,7 @@ function etapeNormale(e: E): EtapeA {
   if (e.famille === "perpendiculaireDroite")
     return etapeDirection("normal", {
       ...base,
-      aide1: [t("Un plan perpendiculaire à une droite a pour vecteur normal un vecteur directeur de cette droite (synth. 17).")],
+      aide1: [t("Un plan perpendiculaire à une droite a pour vecteur normal un vecteur directeur de cette droite.")],
       aide2: [t("Dans les équations paramétriques de d, les coefficients de λ sont les composantes d'un vecteur directeur.")],
       utilise: [t("π ⊥ d : un vecteur directeur de d est normal à π.")],
       calculs: [`d\\equiv ${paramDroiteL({ A: e.B, u: e.u })}\\ \\Rightarrow\\ ${vecColL("n", e.n)}`],
@@ -57,8 +57,8 @@ function etapeNormale(e: E): EtapeA {
   if (e.famille === "parallelePlan")
     return etapeDirection("normal", {
       ...base,
-      aide1: [t("Deux plans parallèles ont les mêmes vecteurs normaux (synth. 16).")],
-      aide2: [t("Dans l'équation "), l("ax+by+cz=d"), t(" de π′, le vecteur "), l("(a\\,;b\\,;c)"), t(" est normal (11.9).")],
+      aide1: [t("Deux plans parallèles ont les mêmes vecteurs normaux.")],
+      aide2: [t("Dans l'équation "), l("ax+by+cz=d"), t(" de π′, le vecteur "), l("(a\\,;b\\,;c)"), t(" est normal.")],
       utilise: [t("π ∥ π′ : un vecteur normal de π′ est normal à π.")],
       calculs: [`\\pi'\\equiv ${eqPlanL(e.plan2)}\\ \\Rightarrow\\ ${vecColL("n", e.n)}`],
     });
@@ -78,7 +78,7 @@ function etapeNormale(e: E): EtapeA {
     aide1: [t("Un vecteur normal "), l("\\vec{n}(a\\,;b\\,;c)"), t(" est orthogonal aux deux vecteurs directeurs : "), l("\\vec{n}\\bullet\\vec{u}=0"), t(" et "), l("\\vec{n}\\bullet\\vec{v}=0"), t(". On choisit une des trois inconnues (par exemple c) et on calcule les deux autres.")],
     aide2: [t("Les vecteurs directeurs sont les coefficients de λ et de μ. Résous "), l(sys), t(".")],
     utilise: [t("Vecteurs directeurs "), l(vecColL("u", e.u)), t(" et "), l(vecColL("v", e.v)), t(" ; "), l("\\vec{n}\\perp\\vec{u}"), t(" et "), l("\\vec{n}\\perp\\vec{v}"), t(".")],
-    calculs: [sys, `${vecColL("n", c)}${maxAbs(c) !== maxAbs(e.n) ? `\\ \\text{ou}\\ ${vecColL("n", e.n)}` : ""}`],
+    calculs: [`{${sys}}`, `${vecColL("n", c)}${maxAbs(c) !== maxAbs(e.n) ? `\\ \\text{ou}\\ ${vecColL("n", e.n)}` : ""}`],
     leurres: [
       [e.u, "C'est un vecteur directeur du plan (les coefficients de λ) : un vecteur normal lui est orthogonal."],
       [e.v, "C'est un vecteur directeur du plan (les coefficients de μ) : un vecteur normal lui est orthogonal."],

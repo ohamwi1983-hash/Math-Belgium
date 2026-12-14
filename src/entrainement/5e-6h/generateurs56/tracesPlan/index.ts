@@ -49,7 +49,8 @@ function construire(famille: FamilleTP): ExerciceTP {
   const zerosTires = famille === "depuisTraces" ? 0 : selonPoids([0, 1, 2], [70, 20, 10]);
   for (;;) {
     const zeros = zerosTires;
-    const inter: (number | null)[] = [entNonNul(-6, 6), entNonNul(-6, 6), entNonNul(-6, 6)];
+    // Sur Ox (qui vient vers nous), |p| ≤ 4 : un long demi-axe négatif traverserait le dessin des deux autres axes.
+    const inter: (number | null)[] = [entNonNul(-4, 4), entNonNul(-6, 6), entNonNul(-6, 6)];
     const idxZero = [0, 1, 2].sort(() => Math.random() - 0.5).slice(0, zeros);
     for (const i of idxZero) inter[i] = null;
     const presents = inter.filter((x): x is number => x !== null).map(Math.abs);

@@ -151,7 +151,7 @@ export function etapesDP(e: E): EtapeA[] {
     consigne: [t("Donne les composantes d'un vecteur directeur "), l("\\vec{u}"), t(" de d.")],
     aide1: [t("Une droite perpendiculaire à un plan a pour vecteur directeur un vecteur normal de ce plan.")],
     aide2: [t("Dans l'équation "), l(`ax+by+cz=d`), t(", le vecteur "), l("(a\\,;b\\,;c)"), t(" est normal au plan.")],
-    utilise: [t("d ⊥ π : un vecteur normal de π est un vecteur directeur de d (synth. 17).")],
+    utilise: [t("d ⊥ π : un vecteur normal de π est un vecteur directeur de d.")],
     calculs: [`\\pi\\equiv ${eqPlanL(e.p1)}\\ \\Rightarrow\\ ${vecColL("n", e.p1.n)}`],
     leurres: [],
   });

@@ -32,7 +32,7 @@ function etapeDistanceFormule(e: E, P: { x: number; y: number; z: number }, nomP
     libelle: "La distance",
     consigne: [t("Calcule la distance.")],
     dist2: e.dist2,
-    aide1: [t("Distance d'un point à un plan (ex. 4 b) :")],
+    aide1: [t("Distance d'un point à un plan :")],
     aide1Latex: formuleL,
     aide2: [t("Le numérateur est la valeur absolue de ce que tu as calculé ; au dénominateur, la norme de "), l(vecColL("n", plan.n)), t(".")],
     utilise: [l(formuleL)],
@@ -83,7 +83,7 @@ export function etapesDPP(e: E): EtapeA[] {
       aide1: [t("La distance d'un point à un plan est la distance de ce point à sa projection orthogonale :")],
       aide1Latex: "|PQ|=\\sqrt{(x_P-x_Q)^2+(y_P-y_Q)^2+(z_P-z_Q)^2}",
       aide2: [t("Calcule les trois écarts entre "), l(pointL("P", e.P)), t(" et "), l(pointL("Q", e.Q)), t(", puis leurs carrés.")],
-      utilise: [t("dist(P ; π) = |PQ| (synth. 19 a).")],
+      utilise: [t("dist(P ; π) = |PQ|.")],
       lignes: [`|PQ|=\\sqrt{${AXES.map((_, i) => `${qp(comps(e.P)[i] - comps(e.Q)[i])}^2`).join("+")}}=\\sqrt{${nbL(e.dist2)}}=${racineL(e.dist2)}`],
     });
     return [param, lam, Q, dist];

@@ -168,7 +168,7 @@ function etapePoint(e: E): EtapeA {
     aide2: { texte: [t("Pour chaque point, remplace x, y et z dans "), l(ensembleL(e.ens)), t(". L'ordre des coordonnées est x, y, z.")] },
     reponse: [l(pointL(`P_${e.bonPoint + 1}`, bon))],
     recap: [l(pointL(`P_${e.bonPoint + 1}`, bon))],
-    corrige: [calcul(undefined, [ligne(`${pointL(`P_${e.bonPoint + 1}`, bon)}\\ :\\ ${ensembleL(e.ens).replace(/x/g, `(${nbL(bon.x)})`).replace(/y/g, `(${nbL(bon.y)})`).replace(/z/g, `(${nbL(bon.z)})`)}`, "vérifié")]), resultat(undefined, [l(pointL(`P_${e.bonPoint + 1}`, bon)), t(" appartient à l'ensemble.")])],
+    corrige: [calcul(undefined, [ligne(`${pointL(`P_${e.bonPoint + 1}`, bon)}\\ :\\ {${ensembleL(e.ens).replace(/x/g, `(${nbL(bon.x)})`).replace(/y/g, `(${nbL(bon.y)})`).replace(/z/g, `(${nbL(bon.z)})`)}}`, "vérifié")]), resultat(undefined, [l(pointL(`P_${e.bonPoint + 1}`, bon)), t(" appartient à l'ensemble.")])],
   };
 }
 

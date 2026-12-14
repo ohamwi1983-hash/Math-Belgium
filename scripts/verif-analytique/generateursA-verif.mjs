@@ -1,0 +1,279 @@
+/*
+ * Vérification Playwright des générateurs 56gen153–56gen164 (5e (6h), « Géométrie analytique de l'espace », chantier
+ * GÉNÉRATEURS A, 14/12/2026) — copie adaptée de `scripts/verif-vectorielle/generateursA-verif.mjs`. Build de test :
+ *   NODE_ENV=development VITE_SUPABASE_URL=… npx vite build --mode test --outDir <build>
+ *   node scripts/verif-analytique/generateursA-verif.mjs <build> [dossier des captures]
+ * Passe fausse des champs : l'EXEMPLE de chaque champ (lisible et jamais juste : contrôlé par le collecteur).
+ * Réponses justes : recalculées en Node par `generateursA-solveurs.ts` (indépendants des étapes) pour chaque `?code=`
+ * (outil `generateursA-reponses.ts`, compilé ici par esbuild).
+ * iPhone 13 clair (toucher, dsf 2) et 1 280 px sombre ; chaque variante ouverte par deux codes : passe JUSTE (champs côte à
+ * côte, existence, liste, choix, désignation en TOUCHANT la figure — vecteur : origine puis extrémité), une passe
+ * « illisible » sur le premier écran à champs (message au gabarit, aucune tentative comptée), une passe « fausse »
+ * (trois essais : « Je bloque » apparaît après deux, réponse révélée), aides ouvertes (deux niveaux). Contrôles : 0 erreur
+ * console, scrollWidth = largeur, 0 .katex-error, 0 « $ », 0 NaN, figure jamais rognée, cibles ≥ 44 px.
+ */
+import { mkdirSync, mkdtempSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { tmpdir } from 'node:os'
+import { join, dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { devices } from 'playwright'
+import { navigateur, serveur } from '../verif-projection/commun.mjs'
+import * as commun from '../verif-projection/commun.mjs'
+
+const ICI = dirname(fileURLToPath(import.meta.url))
+const RACINE = join(ICI, '..', '..')
+const BUILD = process.argv[2]
+const CAP = process.argv[3] ?? null
+const SEUL = process.env.SEUL ?? null
+if (CAP) mkdirSync(CAP, { recursive: true })
+
+// Outil des réponses justes (TypeScript → CommonJS).
+const tmp = mkdtempSync(join(tmpdir(), 'anaA-'))
+const REP = join(tmp, 'reponses.cjs')
+execFileSync(join(RACINE, 'node_modules/.bin/esbuild'), [join(ICI, 'generateursA-reponses.ts'), '--bundle', '--platform=node', `--alias:@src=${join(RACINE, 'src')}`, '--define:import.meta.env.DEV=false', `--outfile=${REP}`, '--log-level=error'])
+const reponses = (id, codes, style) => JSON.parse(execFileSync('node', [REP, id, codes.join(','), String(style)], { encoding: 'utf8' }))
+
+const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ'
+function encoderCode(graine, vi) {
+  const v = vi === null ? 0 : vi + 1
+  let valeur = (graine & 0x7fffff) * 32 + v
+  let code = ''
+  for (let i = 0; i < 6; i++) {
+    code = ALPHABET[valeur % 32] + code
+    valeur = Math.floor(valeur / 32)
+  }
+  return code
+}
+/** Nombre de variantes par générateur. */
+const GENS = { '56gen153': 4, '56gen154': 3, '56gen155': 4, '56gen156': 5, '56gen157': 3, '56gen158': 2, '56gen159': 3, '56gen160': 4, '56gen161': 4, '56gen162': 4, '56gen163': 2, '56gen164': 1 }
+
+const srv = await serveur(BUILD)
+const BASE = commun.BASE
+const b = await navigateur()
+const bilan = { parcours: 0, ecrans: 0, faux: 0, illisibles: 0, jeBloque: 0, jeBloqueSansCours: 0, defauts: [], cibles: [] }
+const carte = (page) => page.locator('main.card')
+
+async function controle(page, ctx) {
+  const r = await page.evaluate(() => {
+    const main = document.querySelector('main')
+    const figs = [...document.querySelectorAll('main svg')].map((s) => s.getBoundingClientRect()).filter((x) => x.width > 150)
+    return {
+      sw: document.documentElement.scrollWidth,
+      w: innerWidth,
+      katex: document.querySelectorAll('.katex-error').length,
+      dollar: (main?.innerText ?? '').includes('$'),
+      nan: /NaN|undefined|Infinity|\[object/.test(main?.innerText ?? ''),
+      figureRognee: figs.some((f) => f.left < -1 || f.right > innerWidth + 1),
+      champsRognes: [...document.querySelectorAll('main input[type=text]')].some((i) => i.getBoundingClientRect().right > innerWidth + 1),
+    }
+  })
+  if (r.sw > r.w + 1 || r.katex || r.dollar || r.nan || r.figureRognee || r.champsRognes) bilan.defauts.push(`${ctx} ${JSON.stringify(r)}`)
+}
+async function valider(page, ctx) {
+  const btn = carte(page).getByRole('button', { name: 'Valider' }).filter({ visible: true }).first()
+  if (await btn.isDisabled()) {
+    bilan.defauts.push(`${ctx} « Valider » grisé`)
+    throw new Error('grise')
+  }
+  await btn.click()
+  await page.waitForTimeout(140)
+}
+async function suivant(page) {
+  const btn = page.getByRole('button', { name: /Écran suivant|Nouvel exercice/ }).filter({ visible: true })
+  if ((await btn.count()) === 0) return false
+  await btn.first().click()
+  await page.waitForTimeout(140)
+  return true
+}
+async function toucher(page, nom, mobile) {
+  const cible = carte(page).locator(`svg [aria-label^="sommet ${nom}"], svg [aria-label^="point ${nom}"]`).first()
+  await cible.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+  await page.waitForTimeout(120)
+  const boite = await cible.boundingBox()
+  if (!boite) throw new Error(`point ${nom} introuvable`)
+  if (mobile) await page.touchscreen.tap(boite.x + boite.width / 2, boite.y + boite.height / 2)
+  else await page.mouse.click(boite.x + boite.width / 2, boite.y + boite.height / 2)
+  await page.waitForTimeout(40)
+}
+const bouton = (page, nom) => carte(page).getByRole('button', { name: nom, exact: typeof nom === 'string' }).filter({ visible: true }).first()
+
+/** Saisit une réponse (juste ou fausse) selon le type d'écran. */
+async function repondre(page, plan, valeurs, mobile, ctx) {
+  const inputs = carte(page).locator('input[type=text]')
+  if (plan.type === 'choix') {
+    await carte(page).locator('.options-grid button').nth(valeurs.option).click()
+    return
+  }
+  if (plan.type === 'sommets') {
+    const v = valeurs.valeurs[0]
+    await inputs.first().click()
+    for (const n of v.split('')) await toucher(page, n, mobile)
+    const lu = await inputs.first().inputValue()
+    if (lu !== v) bilan.defauts.push(`${ctx} désignation « ${lu} » au lieu de « ${v} »`)
+    return
+  }
+  if (plan.type === 'existence') {
+    const v = valeurs.valeurs[0]
+    if (v === '\u0003nexistepas') {
+      await bouton(page, "N'existe pas").click()
+      return
+    }
+    await bouton(page, 'Existe').click()
+    await inputs.first().fill(v)
+    return
+  }
+  if (plan.type === 'liste') {
+    const v = valeurs.valeurs[0]
+    if (v === '\u0003aucune') {
+      await bouton(page, 'Aucune valeur').click()
+      return
+    }
+    await bouton(page, 'Au moins une valeur').click()
+    const morceaux = v.split(' ; ')
+    for (let i = 0; i < morceaux.length; i++) {
+      if (i > 0) await bouton(page, /Ajouter une valeur/).click()
+      await carte(page).locator('input[type=text]').nth(i).fill(morceaux[i])
+    }
+    return
+  }
+  const n = await inputs.count()
+  for (let i = 0; i < n; i++) await inputs.nth(i).fill(valeurs.valeurs[i] ?? '')
+}
+
+for (const [nom, opts, theme, mobile] of [
+  ['iphone', { ...devices['iPhone 13'], deviceScaleFactor: 2 }, 'light', true],
+  ['pc', { viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 }, 'dark', false],
+]) {
+  const ctx = await b.newContext({ ...opts, colorScheme: theme })
+  const page = await ctx.newPage()
+  const erreurs = []
+  page.on('pageerror', (e) => erreurs.push(String(e)))
+  page.on('console', (m) => m.type() === 'error' && !/favicon|manifest|service worker|sw\.js|Failed to load resource|supabase/i.test(m.text()) && erreurs.push(m.text()))
+  for (const [id, nv] of Object.entries(GENS)) {
+    if (SEUL && id !== SEUL) continue
+    for (let vi = 0; vi < nv; vi++) {
+      const codes = [0, 1].map((k) => encoderCode(7000 + vi * 97 + k * 31 + (nom === 'pc' ? 13 : 0), vi))
+      const plans = reponses(id, codes, nom === 'pc' ? 1 : 0)
+      for (const [k, code] of codes.entries()) {
+        await page.goto(`${BASE}/entrainement/5e-6h/${id}?code=${code}&dev=1`, { waitUntil: 'networkidle' })
+        await page.waitForTimeout(350)
+        const c0 = `${nom}/${id}/v${vi}/${code}`
+        bilan.parcours++
+        await controle(page, `${c0}/accueil`)
+        let illisibleFait = false
+        let fausseFaite = false
+        for (let garde = 0; garde < 9; garde++) {
+          const phase = await page.evaluate((cle) => window[cle]?.phase ?? null, `__debug${id}`)
+          if (!phase) {
+            bilan.defauts.push(`${c0} pas de crochet debug`)
+            break
+          }
+          const plan = plans[code][phase]
+          const ctxE = `${c0}/${phase}`
+          if (!plan) {
+            bilan.defauts.push(`${ctxE} pas de plan`)
+            break
+          }
+          if (plan.type === 'sommets' && garde < 3) {
+            const larg = await carte(page).locator('svg[aria-label^="Figure : touche"]').first().boundingBox()
+            if (larg) bilan.cibles.push(((2 * 30) / 400) * larg.width)
+          }
+          const champsSimples = plan.type === 'champs'
+          // Passe « illisible » : premier écran à champs simples du premier code.
+          if (!illisibleFait && k === 0 && champsSimples) {
+            illisibleFait = true
+            const champs = carte(page).locator('input[type=text]')
+            const n = await champs.count()
+            for (let i = 0; i < n; i++) await champs.nth(i).fill('A1?')
+            await valider(page, ctxE)
+            const msg = await carte(page).locator('.alert-error').first().innerText().catch(() => '')
+            if (!/ne compte pas comme une tentative/.test(msg)) bilan.defauts.push(`${ctxE} illisible : « ${msg} »`)
+            else bilan.illisibles++
+            if (/tentative \d/.test(await carte(page).innerText())) bilan.defauts.push(`${ctxE} illisible compté comme une tentative`)
+            if (CAP && vi === 0) await page.screenshot({ path: `${CAP}/${id}-${nom}-illisible.png`, fullPage: true })
+            for (let i = 0; i < n; i++) await champs.nth(i).fill('')
+          }
+          // Aides (deux niveaux) sur le premier écran.
+          if (garde === 0 && k === 0) {
+            for (let a = 0; a < 2; a++) {
+              const aide = carte(page).getByRole('button', { name: /Aide/ }).filter({ visible: true }).first()
+              if (await aide.count()) {
+                await aide.click().catch(() => {})
+                await page.waitForTimeout(80)
+              }
+            }
+            await controle(page, `${ctxE}/aides`)
+            if (CAP && vi === 0) await page.screenshot({ path: `${CAP}/${id}-${nom}-aides.png`, fullPage: true })
+            const fermer = page.getByRole('button', { name: 'Fermer' }).filter({ visible: true })
+            if (await fermer.count()) await fermer.first().click()
+          }
+          // Passe « fausse » : second code, deuxième écran (ou premier s'il n'y en a qu'un).
+          if (k === 1 && !fausseFaite && (garde === 1 || Object.keys(plans[code]).length === 1)) {
+            fausseFaite = true
+            bilan.faux++
+            if (plan.type === 'choix') {
+              await carte(page).locator('.options-grid button').nth(plan.fausse).click()
+              await valider(page, ctxE)
+            } else if (plan.type === 'existence' || plan.type === 'liste') {
+              const inverse = plan.type === 'existence' ? (plan.valeurs[0] === '\u0003nexistepas' ? '999' : '\u0003nexistepas') : plan.valeurs[0] === '\u0003aucune' ? '999' : '\u0003aucune'
+              await repondre(page, plan, { valeurs: [inverse] }, mobile, ctxE)
+              await valider(page, ctxE)
+              // Liste : « Aucune valeur » faux compte comme une tentative sur trois (mode `liste` du socle).
+              for (let t = 0; t < 2 && plan.type === 'liste'; t++) {
+                if ((await carte(page).getByRole('button', { name: 'Valider' }).filter({ visible: true }).count()) === 0) break
+                if (inverse === '999') await carte(page).locator('input[type=text]').first().fill(`99${7 - t}`)
+                await valider(page, ctxE)
+              }
+            } else {
+              for (let t = 0; t < 3; t++) {
+                if ((await carte(page).getByRole('button', { name: 'Valider' }).filter({ visible: true }).count()) === 0) break
+                const faux = plan.type === 'sommets' ? { valeurs: [plan.exemple] } : { valeurs: plan.exemples }
+                if (plan.type === 'sommets') {
+                  await carte(page).locator('input[type=text]').first().fill(plan.exemple)
+                } else await repondre(page, plan, faux, mobile, ctxE)
+                await valider(page, ctxE)
+                if (t === 1) {
+                  const jb = await page.getByRole('button', { name: /Je bloque/ }).filter({ visible: true }).count()
+                  if (jb) bilan.jeBloque++
+                  // « Je bloque » n'apparaît que si le chapitre du cours pose la carte du générateur (chantier COURS) :
+                  // compté à part tant que le chapitre n'est pas fusionné.
+                  else bilan.jeBloqueSansCours++
+                }
+              }
+            }
+            const txt = (await carte(page).innerText()) + (await page.locator('body').innerText())
+            if (!/(Écran suivant|Nouvel exercice|Un autre exercice)/.test(txt)) bilan.defauts.push(`${ctxE} passe fausse : écran non clos`)
+            if (CAP && nom === 'iphone' && vi === 0) await page.screenshot({ path: `${CAP}/${id}-iphone-revele.png`, fullPage: true })
+            await controle(page, `${ctxE}/faux`)
+            if (await page.getByRole('button', { name: /Nouvel exercice|Un autre exercice/ }).filter({ visible: true }).count()) break
+            if (!(await suivant(page))) break
+            continue
+          }
+          if (CAP && k === 0 && vi === 0 && garde === 0) await page.screenshot({ path: `${CAP}/${id}-${nom}-ecran1.png`, fullPage: true })
+          await repondre(page, plan, plan, mobile, ctxE)
+          try {
+            await valider(page, ctxE)
+          } catch {
+            break
+          }
+          bilan.ecrans++
+          const txt = await carte(page).innerText()
+          if ((await carte(page).locator('.alert-error').count()) || /Ce n'était pas le bon choix|Incorrect/.test(txt)) bilan.defauts.push(`${ctxE} réponse juste refusée ${JSON.stringify(plan.valeurs ?? plan.option)} — ${txt.slice(0, 160).replace(/\n/g, ' ')}`)
+          await controle(page, ctxE)
+          if (CAP && k === 0 && vi === 0) await page.screenshot({ path: `${CAP}/${id}-${nom}-${phase}.png`, fullPage: true })
+          if (await page.getByRole('button', { name: /Nouvel exercice|Un autre exercice/ }).filter({ visible: true }).count()) break
+          if (!(await suivant(page))) break
+        }
+      }
+    }
+  }
+  if (erreurs.length) bilan.defauts.push(`${nom} erreurs console : ${erreurs.slice(0, 5).join(' | ')}`)
+  await ctx.close()
+}
+await b.close()
+srv.close()
+const c = bilan.cibles
+console.log(`${bilan.parcours} parcours, ${bilan.ecrans} écrans validés justes, ${bilan.faux} passes fausses (« Je bloque » vu ${bilan.jeBloque} fois, absent faute de carte du cours ${bilan.jeBloqueSansCours} fois), ${bilan.illisibles} passes illisibles ; cibles des points : ${c.length ? `${Math.min(...c).toFixed(0)} à ${Math.max(...c).toFixed(0)} px` : '—'} ; ${bilan.defauts.length} défaut(s)`)
+for (const d of bilan.defauts.slice(0, 80)) console.log(' - ' + d)
+process.exit(bilan.defauts.length ? 1 : 0)

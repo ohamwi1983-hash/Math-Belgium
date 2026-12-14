@@ -272,6 +272,22 @@ Pour un générateur NOUVEAU, le socle reste permis : il rend désormais les éc
 - **Désigner un VECTEUR** (13/12/2026, 56gen134) : `saisie: { type: "sommets", nature: "vecteur" }` — deux points DANS L'ORDRE
   (origine puis extrémité), flèche tracée sur la figure, « Vecteur AG » écrit dessous ; « vecteur AG », « →AG » acceptés dans la
   case. Ajout pur : droite, plan, point inchangés.
+- **Équations de plans et de droites, équations paramétriques** (14/12/2026, 56gen153–164, « Géométrie analytique de
+  l'espace ») : saisies propres du module `generateurs56/communAnalytique/etapes.ts` (étapes en données ; le socle vectoriel
+  `communVectorielle/etapes.ts` est appelé tel quel pour les autres saisies), lecture `communAnalytique/lineaire.ts`
+  (premier degré : fractions, virgule, « − », produit implicite « 3(x − 2) », division par un nombre seulement, préfixe
+  « π ≡ » retiré ; λ s'écrit « l » ou « lambda », μ « mu » ; lettre inconnue ou terme non linéaire = illisible) — rien dans
+  le socle d'écrans : de simples champs avec un aperçu KaTeX propre (`apercuLatex`, ce qui est tapé mis en forme) :
+  - `equation` — UNE équation tapée en entier (« π ≡ » à gauche, « ex : 13x − 2y + 7z = 50 »), jugée À UN FACTEUR NON NUL
+    PRÈS (forme développée, « 3(x − 2) + … = 0 », membres échangés) ; mêmes règles pour une condition en λ et μ ;
+  - `droiteCart` — équations cartésiennes d'une droite = DEUX champs « (1) », « (2) », une équation par champ (« (x − 2)/3 =
+    (y + 1)/2 », « x = 2 ») ; chacune juste si son plan contient la droite, les deux non proportionnelles ;
+  - `parametriques` ⁄ `parametriquesPlan` — « x = », « y = », « z = » en fonction de λ (et μ), un champ par coordonnée ;
+    justes pour TOUT point de la droite ⁄ du plan et TOUT vecteur directeur (multiple, autre couple) ; exemples choisis
+    POUR L'INSTANCE (`exemplesParam`) : jamais une réponse juste une fois tapés dans leur champ ;
+  - `affine` — expression du premier degré (« x = » en fonction de λ, « n₁ • n₂ = » en fonction de m), comparée
+    coefficient par coefficient ; `direction` — vecteur directeur ⁄ normal (trois champs côte à côte), tout multiple non
+    nul juste ; `pointDe` — un point quelconque d'un ensemble (droite, plan).
 - **Ensemble construit** : `mode: { type: "ensemble", prefixApercu, avecVide? }` → `EnsembleReelGuideBuilder` (« ℝ (tout) »,
   « ℝ (sauf) », « Intervalle(s) », « ∅ (vide) »), transmis comme le texte lu par `lireEnsemble` (`ui5e/ensembleGuideTexte.ts`).
   Bornes irrationnelles (√, π) : `exact: true` (bornes gardées telles qu'écrites). Vérification écrite pour l'écran

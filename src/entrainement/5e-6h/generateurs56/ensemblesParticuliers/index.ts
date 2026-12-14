@@ -118,7 +118,20 @@ function ensembleAleatoire(pourFigure: boolean): Ensemble {
   const libre = parmi([0, 1, 2]);
   const [i, j] = [0, 1, 2].filter((x) => x !== libre);
   if (!pourFigure && Math.random() < 0.2) return { genre: "droite", fixes: [[i, 0], [j, 0]] };
-  return { genre: "droite", fixes: [[i, pourFigure ? parmi([1, 2, 3]) : entNonNul(-4, 4)], [j, pourFigure ? parmi([1, 2, 3]) : ent(-4, 4)]] };
+  if (!pourFigure) return { genre: "droite", fixes: [[i, entNonNul(-4, 4)], [j, ent(-4, 4)]] };
+  // Figure : la droite dessinée ne doit pas se confondre avec l'axe qui lui est parallèle (perspective cavalière à 30°,
+  // coefficient 0,5) — écart à l'écran d'au moins 0,8 unité, sinon un autre couple de valeurs.
+  for (;;) {
+    const a = parmi([1, 2, 3]);
+    const b = parmi([1, 2, 3]);
+    const q = [0, 0, 0];
+    q[i] = a;
+    q[j] = b;
+    const P = { x: q[1] - 0.25 * Math.sqrt(3) * q[0], y: -q[2] + 0.25 * q[0] };
+    const e = [{ x: -0.25 * Math.sqrt(3), y: 0.25 }, { x: 1, y: 0 }, { x: 0, y: -1 }][libre];
+    const ecart = Math.abs(P.x * e.y - P.y * e.x) / Math.hypot(e.x, e.y);
+    if (ecart >= 0.8) return { genre: "droite", fixes: [[i, a], [j, b]] };
+  }
 }
 
 /** Un point de l'ensemble (coordonnées entières) et trois points qui n'en sont pas (dont l'ordre x ⁄ y échangé). */

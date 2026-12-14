@@ -13,6 +13,7 @@ import type { AdaptateurFeuilleExercices } from "@src/entrainement/export/genere
 import { avecGraine } from "@src/entrainement/export/codeExercice";
 import { niveauEtDuree } from "@src/entrainement/export/niveauDifficulte";
 import { versionPapier } from "@src/entrainement/export/consignePapier";
+import { decouperLigneCalcul } from "@src/entrainement/export/corrigeTableau";
 import { NEXISTE_PAS, AUCUNE } from "@src/entrainement/5e-6h/generateurs56/communVectorielle/etapes";
 
 import { GENS } from "./generateursA-solveurs";
@@ -185,7 +186,16 @@ function controler<E>(g: Gen<E>) {
       parcourir(id, papier);
       const corr = ad.correctionDetaillee?.(e) ?? [];
       parcourir(id, corr);
-      for (const c of corr) for (const lc of c.calcul ?? []) verifierEgalites(id, lc.latex);
+      for (const c of corr)
+        for (const lc of c.calcul ?? []) {
+          verifierEgalites(id, lc.latex);
+          // Le corrigé aligne chaque ligne sur son premier « = » : les deux morceaux doivent rester du KaTeX valide.
+          const { gauche, droite } = decouperLigneCalcul(lc.latex);
+          if (droite !== null) {
+            verifierLatex(`${id} (gauche)`, gauche || "{}");
+            verifierLatex(`${id} (droite)`, `{}${droite}`);
+          }
+        }
       const nd = niveauEtDuree(ad, e);
       if (nd) {
         niveaux[nom] ??= {};

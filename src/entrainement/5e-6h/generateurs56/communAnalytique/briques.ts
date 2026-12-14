@@ -89,7 +89,7 @@ export function etapeCartDroite(id: string, nom: string, dr: DroiteE, o: { libel
     recap: [l(`${nom}\\equiv ${cartDroiteL(dr)}`)],
     corrige: [
       utilise(undefined, [t("On élimine λ entre les équations paramétriques"), t(nuls.length ? " ; une composante nulle du vecteur directeur donne une coordonnée fixe." : ".")]),
-      calcul(undefined, [ligne(`${nom}\\equiv ${cartDroiteL(dr)}`), ligne(`\\text{ou encore }\\begin{cases}${eqPlanL(p1)}\\\\${eqPlanL(p2)}\\end{cases}`)]),
+      calcul(undefined, [ligne(`${nom}\\equiv ${cartDroiteL(dr)}`), ligne(`\\text{ou encore }{\\begin{cases}${eqPlanL(p1)}\\\\${eqPlanL(p2)}\\end{cases}}`)]),
       resultat(undefined, [l(`${nom}\\equiv ${cartDroiteL(dr)}`)]),
       piege(undefined, [t("Une droite de l'espace a deux équations cartésiennes (une seule équation en x, y, z décrit un plan) ; jamais de division par une composante nulle.")]),
     ],

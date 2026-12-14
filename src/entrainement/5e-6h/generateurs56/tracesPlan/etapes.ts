@@ -49,7 +49,6 @@ export function figureTraces(e: E): string {
     negatifs: [neg[0], neg[1], neg[2]],
     plans: [{ pts, couleur: COULEURS_PLANS[0], nom: "π" }],
     points: presents.map((i) => ({ nom: NOMS[i], p: surAxe(i, inter[i]!), couleur: "#c2255c", dx: i === 1 ? 4 : -14, dy: i === 1 ? -14 : i === 2 ? 2 : 10 })),
-    toutesGraduations: true,
     aria: "Le plan π représenté par ses traces sur les plans du repère",
   });
 }
@@ -130,7 +129,7 @@ export function etapesTP(e: E): EtapeA[] {
     aide1: [t("Trois points non alignés : tu peux calculer deux vecteurs directeurs et un vecteur normal. Plus vite : vérifie que les trois points satisfont une équation de la forme")],
     aide1Latex: "\\dfrac{x}{p}+\\dfrac{y}{q}+\\dfrac{z}{r}=1",
     aide2: [t("Ici, les points d'intersection sont A, B et C sur les axes : lis p, q et r dans leurs coordonnées.")],
-    utilise: [t("Le plan qui coupe les axes en (p ; 0 ; 0), (0 ; q ; 0), (0 ; 0 ; r) a pour équation "), l("\\dfrac{x}{p}+\\dfrac{y}{q}+\\dfrac{z}{r}=1"), t(" (ex. 3).")],
+    utilise: [t("Le plan qui coupe les axes en (p ; 0 ; 0), (0 ; q ; 0), (0 ; 0 ; r) a pour équation "), l("\\dfrac{x}{p}+\\dfrac{y}{q}+\\dfrac{z}{r}=1"), t(".")],
     calculs: [segL, eqPlanL(e.plan)],
     leurres: [[{ n: v3(p, q, r), d: 1 }, "Les fractions sont à l'envers : c'est x/p (et non p·x) qui vaut 1 au point (p ; 0 ; 0)."]],
     piege: [t("Le second membre vaut 1 ; les points sur les axes vérifient l'équation (contrôle).")],

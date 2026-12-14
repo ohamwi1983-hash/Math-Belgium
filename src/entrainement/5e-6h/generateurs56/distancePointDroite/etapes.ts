@@ -21,7 +21,7 @@ export function consignePapier(e: E): Frag[] {
 function etapePlan(e: E): EtapeA {
   return etapeEquationPlan("plan", "\\pi", e.plan, {
     consigne: [t("Écris une équation cartésienne du plan π mené par P perpendiculairement à d.")],
-    aide1: [t("Un plan perpendiculaire à d a pour vecteur normal un vecteur directeur de d (synth. 17) ; il passe par P.")],
+    aide1: [t("Un plan perpendiculaire à d a pour vecteur normal un vecteur directeur de d ; il passe par P.")],
     aide1Latex: "a(x-x_P)+b(y-y_P)+c(z-z_P)=0",
     aide2: [t("Le vecteur directeur de d est "), l(vecColL("u", e.dr.u)), t(" (coefficients de λ) ; le point est "), l(pointL("P", e.P)), t(".")],
     utilise: [t("π ⊥ d : "), l(vecColL("u", e.dr.u)), t(" est normal à π ; P ∈ π.")],
@@ -42,7 +42,7 @@ export function etapesDPD(e: E): EtapeA[] {
       aide1: [t("La distance d'un point à une droite est la distance de ce point à sa projection orthogonale :")],
       aide1Latex: "|PQ|=\\sqrt{(x_P-x_Q)^2+(y_P-y_Q)^2+(z_P-z_Q)^2}",
       aide2: [t("Calcule les trois écarts entre "), l(pointL("P", e.P)), t(" et "), l(pointL("Q", e.Q)), t(", puis leurs carrés.")],
-      utilise: [t("dist(P ; d) = |PQ| (synth. 19 b).")],
+      utilise: [t("dist(P ; d) = |PQ|.")],
       lignes: [`|PQ|=\\sqrt{${AXES.map((_, i) => `${qp(comps(e.P)[i] - comps(e.Q)[i])}^2`).join("+")}}=\\sqrt{${nbL(e.dist2)}}=${racineL(e.dist2)}`],
     });
     return [etapePlan(e), lam, Q, dist];

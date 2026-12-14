@@ -133,7 +133,7 @@ function etapePosition(e: E): EtapeA {
     reponse: [t(`${LIB[e.position]}.`)],
     recap: [t(LIB[e.position])],
     corrige: [
-      utilise(undefined, [t("d ∥ π ⟺ "), l("\\vec{u}\\bullet\\vec{n}=0"), t(" (synth. 16).")]),
+      utilise(undefined, [t("d ∥ π ⟺ "), l("\\vec{u}\\bullet\\vec{n}=0"), t(".")]),
       calcul(undefined, ps === 0 ? [ligne(`\\vec{u}\\bullet\\vec{n}=0`), ligne(`${pointL("A", e.dr.A)}\\ :\\ ${nbL(val)}${val === e.plan.d ? "=" : "\\neq "}${nbL(e.plan.d)}`, "A dans π ?")] : [ligne(`\\vec{u}\\bullet\\vec{n}=${nbL(ps)}\\neq 0`)]),
       resultat(undefined, [t(`d est ${LIB[e.position].toLowerCase()}.`)]),
       piege(undefined, [t("u • n = 0 signifie d parallèle à π (et non perpendiculaire) ; d ⊥ π quand u est colinéaire à n.")]),

@@ -77,7 +77,7 @@ function etapePosition(e: E): EtapeA {
     reponse: [t(`${LIB_POS[e.position]}.`)],
     recap: [t(LIB_POS[e.position])],
     corrige: [
-      utilise(undefined, [t("π₁ ∥ π₂ ⟺ leurs vecteurs normaux sont colinéaires (synth. 18).")]),
+      utilise(undefined, [t("π₁ ∥ π₂ ⟺ leurs vecteurs normaux sont colinéaires.")]),
       calcul(undefined, [ligne(`${vecColL("n_1", n1)},\\ ${vecColL("n_2", n2)}`), ...(k !== null ? [ligne(`${vecColL("n_2", n2)}=${nbL(k)}\\cdot${vecColL("n_1", n1)}`), ligne(`${nbL(k)}\\cdot ${qp(e.p1.d)}=${nbL(k * e.p1.d)}${k * e.p1.d === e.p2.d ? "" : `\\neq ${nbL(e.p2.d)}`}`, "seconds membres")] : [ligne(`\\dfrac{${nbL(n2.x)}}{${nbL(n1.x)}},\\ \\dfrac{${nbL(n2.y)}}{${nbL(n1.y)}},\\ \\dfrac{${nbL(n2.z)}}{${nbL(n1.z)}}\\ \\text{ne sont pas tous égaux}`)])]),
       resultat(undefined, [t(`Les plans sont ${LIB_POS[e.position].toLowerCase()}.`)]),
       piege(undefined, [t("Le parallélisme se lit sur les coefficients de x, y et z ; les seconds membres ne servent qu'à distinguer parallèles distincts et confondus.")]),
@@ -103,7 +103,7 @@ function etapePerp(e: E): EtapeA {
       messages: { oui: "Le produit scalaire des vecteurs normaux n'est pas nul : les plans ne sont pas perpendiculaires.", non: "Le produit scalaire des vecteurs normaux est nul : les plans sont perpendiculaires." },
       explication: e.perpendiculaires ? "Le produit scalaire des vecteurs normaux est nul." : "Le produit scalaire des vecteurs normaux n'est pas nul.",
     },
-    aide1: { texte: [t("Dans un repère orthonormé, deux plans sont perpendiculaires quand leurs vecteurs normaux sont orthogonaux : "), l("aa'+bb'+cc'=0"), t(" (synth. 18).")] },
+    aide1: { texte: [t("Dans un repère orthonormé, deux plans sont perpendiculaires quand leurs vecteurs normaux sont orthogonaux : "), l("aa'+bb'+cc'=0"), t(".")] },
     aide2: { texte: [t("Calcule "), l(`\\vec{n_1}\\bullet\\vec{n_2}`), t(" avec "), l(vecColL("n_1", n1)), t(" et "), l(vecColL("n_2", n2)), t(".")] },
     reponse: [t(e.perpendiculaires ? "Oui." : "Non.")],
     recap: [t(e.perpendiculaires ? "π₁ ⊥ π₂" : "π₁ non ⊥ π₂")],
