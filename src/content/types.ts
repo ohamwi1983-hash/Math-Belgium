@@ -5,6 +5,17 @@
  * complet dans `src/interactive/`, monté via `InteractiveWidget`, voir `components/chapter/
  * InteractiveWidget.tsx`). Liste fermée — un nouveau widget porté ajoute son propre module
  * `register-*.js` et sa propre entrée ici, jamais une chaîne libre. */
+/**
+ * Attributs facultatifs d'un atelier (`Block` `atelier`, champ `attributs`), posés tels quels sur le Web
+ * Component par `InteractiveWidget` (`true` = attribut booléen, écrit vide). Liste FERMÉE : un attribut
+ * n'existe ici que si un widget le lit (`observedAttributes`).
+ * - `sans-rondelle` (`solide-revolution-widget`) : retire le préréglage « Rondelle » (deux courbes) — 6e (4h),
+ *   dont le manuel ne fait tourner qu'une courbe ; la 6e (6h) garde l'atelier complet.
+ */
+export type AttributsAtelier = {
+  'sans-rondelle'?: true
+}
+
 export type InteractiveWidgetTag =
   | 'parabole-widget'
   | 'transformations-widget'
@@ -1305,6 +1316,9 @@ export type Block =
       tag: InteractiveWidgetTag
       label: string
       caption?: string
+      /** Attributs HTML posés sur l'élément de l'atelier (même montage partout : page, panneau, diapo de
+       * projection, export PowerPoint). Liste fermée, voir `AttributsAtelier`. Absent : l'atelier tel quel. */
+      attributs?: AttributsAtelier
     }
   | {
       kind: 'video'

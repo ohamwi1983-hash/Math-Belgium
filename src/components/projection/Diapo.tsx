@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import type { ChapterContent, InteractiveWidgetTag } from '../../content/types'
+import type { AttributsAtelier, ChapterContent, InteractiveWidgetTag } from '../../content/types'
 import type { Diapo as DonneesDiapo } from '../../lib/projection/diapos'
 import { ModeLiensChapitre, RichText } from '../Math'
 import { texteSansLiens } from '../../lib/lienChapitre'
@@ -276,7 +276,7 @@ function corps(d: DonneesDiapo, chapter: ChapterContent, pas: number, mode: Mode
               </button>
             )}
           </div>
-          <ZoneAtelier tag={d.tag} monte={mode === 'direct' || mode === 'export'} />
+          <ZoneAtelier tag={d.tag} attributs={d.attributs} monte={mode === 'direct' || mode === 'export'} />
         </>
       )
     case 'entrainement':
@@ -423,7 +423,7 @@ function LecteurVideo({ id, titre, mode }: { id?: string; titre: string; mode: M
 
 /** Atelier monté en direct ; sa disposition (telle quelle ou figure à côté des réglages) et son zoom sont
  * choisis par `disposerAtelier` pour donner la plus grande figure possible dans la zone. */
-function ZoneAtelier({ tag, monte }: { tag: InteractiveWidgetTag; monte: boolean }) {
+function ZoneAtelier({ tag, attributs, monte }: { tag: InteractiveWidgetTag; attributs?: AttributsAtelier; monte: boolean }) {
   const zone = useRef<HTMLDivElement>(null)
   const place = useRef<HTMLDivElement>(null)
   const hote = useRef<HTMLDivElement>(null)
@@ -440,7 +440,7 @@ function ZoneAtelier({ tag, monte }: { tag: InteractiveWidgetTag; monte: boolean
         {monte ? (
           <div ref={place} className="diapo-atelier-place">
             <div ref={hote} className="diapo-atelier-hote">
-              <InteractiveWidget tag={tag} figuresTactiles sansEpingle />
+              <InteractiveWidget tag={tag} attributs={attributs} figuresTactiles sansEpingle />
             </div>
           </div>
         ) : (
