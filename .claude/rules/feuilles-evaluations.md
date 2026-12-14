@@ -7179,14 +7179,18 @@ l'identique par A et B), ligne du chapitre dans `chapitresFonctionnels.ts`.
   que C était juste) ; l'intervalle filtre désormais d'abord. Défaut NON corrigé en 6gen24.
 - **64gen18** ← 6gen78 « La fonction aire » : les cinq variantes (valeurs par aires signées, sens de variation, extremums,
   A′ = f pente et tangente, reconnaître le graphique de A). Synthèse 5, ex. 9, 16. Pas de famille rectangles ⁄ trapèzes.
+  CORRIGÉ dans la copie (NON corrigé en 6gen78) : placeholders « ex. 3/2 ou −2 », « ex. −3/2 », « ex. 2x − 1/2 » (forme
+  « ex. » et valeurs souvent justes : aires en demi-unités) → « ex : 13/7 » (« ex : 13/7 − π/3 » avec un demi-disque),
+  « ex : −13/7 », « ex : 9x − 13/7 » ; message d'illisible remis au gabarit (aucune tentative, comme avant).
 - **64gen19** ← 6gen25 « Intégrales définies et valeur moyenne » : scénario « simple » (A, B, C1, C4 — C : synthèse 8,
   intégrale définie par changement de variable, sans exercice au manuel) et « valeur moyenne » (A, B) ; scénario
   « paramètre » retiré (le manuel 4h ne le fait pas ; `parametre.ts` non copié). Ex. 18, 30.
 - **64gen20** ← 6gen77 « L'intégrale lue sur un graphique » : les six variantes (calcul, aire ou intégrale, additivité et bornes
   inversées ; avec ou sans portion de disque). Ex. 3, 4, 5, 6. CORRIGÉ dans la copie : l'exemple « ex : 7/2 − π » pouvait être
-  la bonne réponse (quart de disque de rayon 2) → « ex : 13/7 − π/3 » (jamais tiré). NON corrigé en 6gen77.
+  la bonne réponse (quart de disque de rayon 2) → « ex : 13/7 − π/3 » (jamais tiré) ; message d'illisible au gabarit
+  (« Nombre non reconnu : écris une valeur exacte, par exemple 13/7 − π/3 … »). NON corrigé en 6gen77.
 - **64gen21** ← 6gen84 Détective d'erreurs : les sept types d'erreur (toutes dans la matière 4h) ; « méthode des disques »
-  → « formule du volume de révolution » (vocabulaire du manuel 4h).
+  → « formule du volume de révolution » (vocabulaire du manuel 4h) ; messages d'illisible ⁄ de valeur approchée au gabarit.
 - **Renvois au cours** : `commun64/coursPoints64.ts` (bloc « 64gen16–21 » : calcul de primitives, primitives et intégrale
   indéfinie, intégrale définie et ses propriétés, théorème fondamental, calcul d'aires, volume d'un solide de révolution,
   applications), jamais « (cours, point n) » du chapitre 6h.

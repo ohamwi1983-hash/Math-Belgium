@@ -114,6 +114,20 @@ async function parcourir(page, ctx, capture) {
       // choix fermé, ensemble construit ou écran sans champ texte : une option, puis Valider
       const options = carte.locator('.options-grid button:visible, .options-grid-compact button:visible, button.toggle:visible')
       if (await options.count()) await options.first().click().catch(() => {})
+      // écrans propres aux copies du chapitre 2 : une rangée « croissante ⁄ décroissante » par intervalle (64gen18), lignes de
+      // la copie « Ligne n » puis descriptions de l'erreur (64gen21) — une réponse par rangée, puis Valider.
+      if (!(await valider.isEnabled().catch(() => false))) {
+        const rangees = carte.locator('main button:visible', { hasText: /croissante/ }).filter({ hasNotText: /décroissante/ })
+        for (let k = 0; k < (await rangees.count()); k++) await rangees.nth(k).click().catch(() => {})
+      }
+      if (!(await valider.isEnabled().catch(() => false))) {
+        const boutons = carte.locator('main button:visible').filter({ hasNotText: /^\s*(Aide|Valider|Écouter|Écran suivant|Lire ligne par ligne|Nouvel exercice|Fermer|Je bloque)/ })
+        for (let k = 0; k < (await boutons.count()) && !(await valider.isEnabled().catch(() => false)); k++) {
+          const t = (await boutons.nth(k).innerText().catch(() => '')).trim()
+          if (!t || /variante|^\?$|^Aa$/.test(t)) continue
+          await boutons.nth(k).click().catch(() => {})
+        }
+      }
       const vide = carte.getByRole('button', { name: /∅|vide/ }).first()
       if (!(await valider.isEnabled().catch(() => false)) && (await vide.isVisible().catch(() => false))) await vide.click().catch(() => {})
       for (let essai = 0; essai < 4 && !(await suivant.isVisible().catch(() => false)); essai++) {

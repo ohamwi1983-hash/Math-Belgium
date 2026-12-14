@@ -105,12 +105,12 @@ export function EtapeCorrectionDetectiveIntegrales({ consigne, valeurs, aideSais
           </button>
           {nonComptee === "parse_error" && (
             <p className="alert-error" role="alert">
-              Une valeur n'est pas lisible : vérifie l'écriture (parenthèses, x ou t, pi, ln, rac). Aucune tentative n'est comptée.
+              Valeur non reconnue : écris un nombre exact ou une expression, par exemple 13/7, ln(5) − 1 ou 3x^2 + C (parenthèses, x ou t, pi, ln, rac). Cette saisie ne compte pas comme une tentative.
             </p>
           )}
           {nonComptee === "approchee" && (
             <p className="alert-error" role="alert">
-              C'est une valeur approchée : donne la valeur exacte (fraction, ln, pi, rac). Aucune tentative n'est comptée.
+              C'est une valeur approchée : on demande la valeur exacte (fraction, ln, pi, rac). Cette saisie ne compte pas comme une tentative.
             </p>
           )}
           {nonComptee === null && tentativesUtilisees > 0 && (

@@ -220,7 +220,8 @@ function controleChamps(id: string, champs: { placeholder: string }[], diag: (v:
     const r = diag(v);
     const s = Array.isArray(r) ? r[i] : r;
     if (s !== "parse_error") signaler(id, `« abc » dans le champ ${i} jugé ${s}`);
-    const ex = (champs[i].placeholder ?? "").replace(/^ex : /, "");
+    const ex = (champs[i].placeholder ?? "").replace(/^ex ?[.:] ?/, "");
+    if (/^ex\./.test(champs[i].placeholder ?? "")) signaler(id, `placeholder « ${champs[i].placeholder} » (forme « ex. »)`);
     if (!ex || ex === champs[i].placeholder) continue;
     const w = [...vide];
     w[i] = ex;

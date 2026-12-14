@@ -52,7 +52,9 @@ export interface LigneChoix {
 export const t = (valeur: string): FragmentConsigne => ({ type: "texte", valeur });
 export const l = (valeur: string): FragmentConsigne => ({ type: "latex", valeur });
 
-export const MESSAGE_SAISIE_ILLISIBLE = "Écriture non reconnue — vérifie ta saisie (parenthèses, opérateurs, virgule décimale). Aucune tentative n'est décomptée.";
+// 6e (4h) — message remis au gabarit des générateurs du professeur (6gen78 : « Écriture non reconnue — vérifie ta saisie… »,
+// non modifié en 6e (6h)).
+export const MESSAGE_SAISIE_ILLISIBLE = "Écriture non reconnue : écris un nombre exact, par exemple 13/7 ou 1 − π/3, ou, pour la tangente, une expression en x, par exemple 9x − 13/7. Cette saisie ne compte pas comme une tentative.";
 
 // ============================================================================
 // Écriture des nombres.
@@ -199,7 +201,9 @@ export function consigneEcran(e: ExerciceFonctionAire, phase: PhaseFonctionAire)
 }
 
 export function champsEcran(e: ExerciceFonctionAire, phase: PhaseFonctionAire): ChampDef[] {
-  const exemple = aContientPi(e) ? "ex. 3/2 ou 1 − π/4" : "ex. 3/2 ou −2";
+  // 6e (4h) — CORRIGÉ dans la copie (NON corrigé en 6gen78) : « ex. 3/2 ou −2 » (forme « ex. » et valeurs qui sont souvent
+  // la bonne réponse : les aires sont des multiples de 1/2). Septièmes, tiers et π/3 ne sortent jamais.
+  const exemple = aContientPi(e) ? "ex : 13/7 − π/3" : "ex : 13/7";
   switch (phase) {
     case "aires":
       return intervallesAires(e).map(([u, v]) => ({ label: [l(`\\displaystyle ${integraleLatex(u, v)}`)], placeholder: exemple }));
@@ -210,11 +214,11 @@ export function champsEcran(e: ExerciceFonctionAire, phase: PhaseFonctionAire): 
     case "valeursExt":
       return extremumsA(e).map((m) => ({ label: [l(aLatex(m.x)), t(m.nature === "max" ? " (maximum local)" : " (minimum local)")], placeholder: exemple }));
     case "pentes":
-      return e.points.map((p) => ({ label: [l(`A'(${nombreLatex(p)})`)], placeholder: "ex. −3/2" }));
+      return e.points.map((p) => ({ label: [l(`A'(${nombreLatex(p)})`)], placeholder: "ex : −13/7" }));
     case "tangente":
       return [
         { label: [l(aLatex(e.points[0]))], placeholder: exemple },
-        { label: [t("Tangente : "), l("y=")], placeholder: "ex. 2x − 1/2" },
+        { label: [t("Tangente : "), l("y=")], placeholder: "ex : 9x − 13/7" },
       ];
     default:
       return [];

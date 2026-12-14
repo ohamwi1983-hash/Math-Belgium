@@ -153,7 +153,7 @@ export function EtapeIntegraleGraphique({
           </button>
           {erreurLecture && (
             <p className="alert-error" role="alert">
-              {formatMessageErreur(tentativesUtilisees, tentativesMax, "parse_error")} Exemples : 7/2, −3, 2π, 5/2 − π/4.
+              Nombre non reconnu : écris une valeur exacte, par exemple 13/7 − π/3 (fraction, π si nécessaire). Cette saisie ne compte pas comme une tentative.
             </p>
           )}
           {montrerErreurs && (
