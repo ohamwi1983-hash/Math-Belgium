@@ -7388,3 +7388,72 @@ que l'élève ou le professeur voit (énoncés, consignes, aides, corrigés, mes
   adaptateur papier, fonctions d'écran, corrigés, détective, banque du quiz ; échec sur une constante C, un K, ou deux sens
   de k dans une même sortie ; saisies « + k ⁄ + C ⁄ sans » acceptées) ; `ch2-A-pur` ⁄ `ch2-B-collecteur` comparent copie et
   original après `memeConstante` (C ⁄ k ⁄ K, c ⁄ k, a ⁄ k ramenés à un même jeton).
+## 6e (4h), « Géométrie analytique de l'espace » — 64gen43–48 (chantier GÉNÉRATEURS A, 14/12/2026)
+
+COPIES SÉPARÉES de générateurs **5e (6h)** (« Géométrie analytique de l'espace », 56gen153–158 ; socle « étapes en données »
+`5e-6h/generateurs56/communAnalytique/` IMPORTÉ tel quel — saisies `equation`, `droiteCart`, `parametriques`,
+`parametriquesPlan`, `affine`, `direction`, `pointDe` —, `commun56/adaptateurEcrans56.ts` et socle d'écrans `AppEcransTrigo`) :
+seuls les dossiers propres à chaque générateur (`index.ts`, `etapes.ts`, `definition.ts`, `exportEvaluation.ts`) sont copiés
+sous `6e-4h/generateurs64/<nom>64/`, en-tête « Copie 6e (4h) de `…` », imports réécrits ; appli `App64genN.tsx` « 6e (4h) —
+Entraînement », sous-titre « Géométrie analytique de l'espace ». Les 56gen d'origine ne changent pas (`git diff 9c248fb6 --
+src/entrainement/5e-6h src/entrainement/6e-6h` vide). Constante `CH_64_ANALYTIQUE_ESPACE` (slug `analytique-espace`, créée à
+l'identique par A et B), ligne du chapitre dans `chapitresFonctionnels.ts`.
+- **Notation du manuel 4h** : paramètres **r** (droite par un point et un vecteur directeur), **k** (droite AB définie par deux
+  points : 64gen43 `deuxPoints`), **r et s** (plan), jamais λ ⁄ μ ; plans du repère **xOy, yOz, xOz** (5e (6h) : Oxy…) ;
+  « π ≡ … », « d ≡ … ». Les textes écrits dans les copies le sont directement ; ceux des briques PARTAGÉES de la 5e (6h)
+  (`communAnalytique/briques.ts` et `etapes.ts` : consignes, aides, corrigés, rappels de saisie, messages d'illisible et
+  messages ciblés, exemples « ex : 7 − 13λ ») passent par `commun64/parametresManuel64.ts::avecParametresManuel` (enveloppe de
+  la `DefinitionEcrans` : rappels « λ s'écrit l ou lambda » remplacés, puis λ → r ⁄ k et μ → s ; dans une formule la lettre est
+  écrite `{r}`, jamais collée à une commande ; vérification, phases et figure inchangées) — même principe que `constanteK.ts`
+  (chapitre « Intégrales et primitives »). Saisie : la lecture du premier degré connaît déjà r, s, k, t (`PARAMS`) ; λ ⁄ μ
+  tapés restent acceptés.
+- **Jamais** « produit scalaire », « n • AP », « déterminant », « cofacteur », « mineur », « Cramer », « Sarrus », « médiateur »,
+  « distance » : « n est orthogonal à AP », « la somme des produits des composantes est nulle » (relation entre les composantes
+  de vecteurs orthogonaux du manuel). **Équation cartésienne d'un plan SANS déterminant** (64gen45,
+  `etapeEquationParVecteurs64`) : aide 1 = éliminer r et s, ou chercher un vecteur normal n(a ; b ; c) orthogonal aux deux
+  vecteurs directeurs ; aide 2 = ce système posé pour l'instance ; corrigé = le système, une inconnue choisie (celle dont la
+  composante de n n'est pas nulle), les deux autres, les deux vérifications, a(x − x_A) + … = 0 ; leurres = un vecteur
+  directeur pris pour normal (le leurre « cofacteur » de 56gen155 est retiré).
+- **64gen43** ← 56gen153 « Équations d'une droite de l'espace » : `pointVecteur` (ex. 10 s1 a, s3 b), `deuxPoints` (ex. 2,
+  10 s2, s3 c ; paramètre k), `composanteNulle` (ex. 1 c, 2 b, 10 s1 c–e) gardées, tirage identique ; `droiteParallele`
+  AJOUTÉE (petit ajustement de `pointVecteur`, ex. 10 s1 b : vecteur directeur lu sur d′ en équations cartésiennes, leurre =
+  le point de d′) ; `appartient` RETIRÉE, ajustée en `pointDeDroite` (ex. 3 a–b : r lu sur la coordonnée donnée — ou valeur
+  commune des rapports, étiquette = le rapport —, puis le point). 1–4 · 6–8 min.
+- **64gen44** ← 56gen154 « Droite donnée par deux plans » : `systeme` (pose z = r, ex. 15 a), `planRepere` (ex. 10 s3 a),
+  `orthogonale` (ex. 10 s3 d) gardées ; `pointsConnus` AJOUTÉE (ajustement de `systeme`, ex. 3 c : points A, B, C d'abscisse,
+  d'ordonnée, de cote données — trois écrans « nombres » en ligne, leurre « valeurs échangées » ; u_x, u_y ≠ 0). Calcul
+  « n • u » du corrigé de `planRepere` réécrit en somme des produits des composantes. 3–4 · 8 min.
+- **64gen45** ← 56gen155 « Équations d'un plan » : `pointVecteurs` (ex. 11 s1 e), `troisPoints` (ex. 4, 11 s1 d),
+  `parametriquesVersCart` (ex. 4 b) gardées, tirage identique ; `paralleleDroite` RETIRÉE, ajustée en `paralleleAxe`
+  (ex. 11 s1 a–b : « comprenant l'axe Ox et passant par P » ⁄ « par A et B, parallèle à l'axe Oy » ; écrans OP ou AB, puis
+  l'équation) ; `pointsDuPlan` AJOUTÉE (ajustement de l'écran d'appartenance, ex. 5 a : cote de A, abscisse de B, ordonnée de
+  C). 2–3 · 6–8 min.
+- **64gen46** ← 56gen156 « Plan et vecteur normal » : `pointNormal` (ex. 11 s2 a), `perpendiculaireDroite` (ex. 11 s2 b),
+  `parallelePlan` (ex. 11 s1 c) gardées, tirage identique ; `mediateur` RETIRÉE, ajustée en `orthogonalAB` (ex. 11 s2 c : plan
+  par A orthogonal à AB, l'écran « milieu » disparaît) ; `normalParam` RETIRÉE (aucun exercice). 2 · 6 min.
+- **64gen47** ← 56gen157 « Plans et droites particuliers » : `lire`, `ecrire`, `figure` gardées (ex. 1, 9), tirage et papier
+  identiques au nom des plans du repère près. 2 · 3–6 min.
+- **64gen48** ← 56gen158 « Traces d'un plan » : `axes` (ex. 6 a), `depuisTraces` (ex. 6 b) gardées, tirage et papier
+  identiques (plans du repère) ; `associer` AJOUTÉE (ex. 13 : figure des traces de `depuisTraces`, graduations écrites, une
+  équation parmi quatre — mêmes nombres sur d'autres axes, signes opposés, fractions à l'envers px + qy + rz = 1 ;
+  intersections 1 à 4, un ou deux coefficients nuls une fois sur trois). 3 · 3–10 min.
+- **Exercices du manuel non couverts par 64gen43–48** (pas de nouveau générateur sans l'accord du professeur) : ex. 1 a (équations
+  des plans et des axes du repère — cas k = 0 de `lire` seulement), ex. 4 a (vérifier que trois points ne sont pas alignés :
+  64gen38), ex. 5 b (deux points d'un plan, puis un vecteur directeur), ex. 6 c (intersections de x/a + y/b + z/c = 1, en
+  lettres), ex. 12 (valeurs de m, a, b pour qu'un point appartienne à un plan ⁄ une droite), ex. 7–8 (vrai ⁄ faux : quiz du
+  chantier B). Ex. 14–18, 24–28 : chantier B.
+- **Branchements** (blocs « 64gen43–48 ») : `registry.ts`, `EVALUATION_ADAPTER_REGISTRY_6E` (`versionPapier`), union
+  `IdGenerateurPilote`, `generateursPilote.ts` (sections du plan du COURS : `equations-droite`, `intersection-deux-plans`,
+  `equations-plan`, `vecteur-normal`, `traces-plan` ×2), `chapitresFonctionnels.ts`. Pas de `REGROUPEMENTS` (les originaux n'en
+  ont pas). Verdicts (D ∈ π, bonne option) hors de la `forme`.
+- **Vérifications** (`scripts/verif-6e4h/ch4-A-*`) : `ch4-A-pur.mjs` + `ch4-A-solveurs.ts` (500 tirages par variante + 500
+  libres par générateur : familles gardées seulement et toutes tirées, `?code=` encodé ⁄ décodé ⁄ rejoué, COPIE = ORIGINAL à
+  graine égale pour les familles au tirage inchangé — instance, et papier pour 64gen47 ⁄ 48 —, réponses RECALCULÉES par des
+  solveurs indépendants et écrites de plusieurs façons — autre point, multiple, facteur, paramètre r ⁄ k ⁄ s ⁄ t ⁄ λ —, champ
+  modifié, « abc » = `parse_error` au gabarit, exemples « ex : … » jamais justes, aperçus KaTeX, KaTeX strict, lignes du corrigé
+  coupées au « = », commande KaTeX sans barre oblique, égalités du corrigé, 0 mot interdit) ; `ch4-A-verif.mjs` +
+  `ch4-A-reponses.ts` (Playwright, iPhone 13 clair au toucher et 1 280 px sombre, deux `?code=` par variante, passes juste ⁄
+  fausse ⁄ illisible, aides ; `?code=` encodés comme `codeExercice.ts` — graine × 64 + variante : les scripts Playwright des
+  chapitres précédents, recopiés, multiplient par 32 et ouvrent donc d'autres variantes que celles annoncées, défaut des outils
+  non corrigé hors de cette plage) ; `ch4-A-documents.mjs` (documents réels, 680 ⁄ 820 ⁄ 1 280 px) ; `ch4-A-panneau.mjs` (panneau 6e
+  + 4H, build de test avec un chapitre FACTICE temporaire, jamais commité).

@@ -85,6 +85,9 @@ export const CH_64_INTEGRALES: ChapitreInfo = { chantier: '6e-4h', chapitreSlug:
 // 6e (4h), chapitre « Calcul vectoriel dans l'espace » (14/12/2026) — 64gen28–34 (GÉNÉRATEURS A) et 64gen35–42 (GÉNÉRATEURS B) :
 // même constante, créée à l'identique par les deux chantiers.
 export const CH_64_VECTEURS_ESPACE: ChapitreInfo = { chantier: '6e-4h', chapitreSlug: 'calcul-vectoriel-espace', chapitreTitle: "Calcul vectoriel dans l'espace" }
+// 6e (4h), chapitre « Géométrie analytique de l'espace » (14/12/2026) — 64gen43–48 (GÉNÉRATEURS A) et 64gen49–56 (GÉNÉRATEURS B) :
+// même constante, créée à l'identique par les deux chantiers.
+export const CH_64_ANALYTIQUE_ESPACE: ChapitreInfo = { chantier: '6e-4h', chapitreSlug: 'analytique-espace', chapitreTitle: "Géométrie analytique de l'espace" }
 const CH_4E_CARACTERISTIQUES_FONCTIONS_REFERENCE: ChapitreInfo = { chantier: '4e', chapitreSlug: 'caracteristiques-fonctions-reference', chapitreTitle: "Caractéristiques d'une fonction et fonctions de référence" }
 const CH_4E_STATISTIQUE_DESCRIPTIVE: ChapitreInfo = { chantier: '4e', chapitreSlug: 'statistique-descriptive', chapitreTitle: 'Statistique descriptive à une variable' }
 const CH_4E_CERCLE_TRIGONOMETRIQUE_TRIANGLES: ChapitreInfo = { chantier: '4e', chapitreSlug: 'cercle-trigonometrique-triangles', chapitreTitle: 'Cercle trigonométrique & triangles quelconques' }
@@ -787,4 +790,14 @@ export const ENTRAINEMENT_REGISTRY: Record<string, EntrainementEntry> = {
   '64gen41': entree(CH_64_VECTEURS_ESPACE, () => import('./6e-4h/App64gen41').then((m) => ({ default: m.App64gen41 }))), // ← 56gen180 (détective d'erreurs)
   '64gen42': entree(CH_64_VECTEURS_ESPACE, () => import('./6e-4h/App64gen42').then((m) => ({ default: m.App64gen42 }))), // ← 56gen152 (quiz vrai/faux, banque propre)
   // --- fin 64gen35–42 ---
+
+  // --- 64gen43–48 : 6e (4h), « Géométrie analytique de l'espace » (chantier GÉNÉRATEURS A, 14/12/2026) — copies séparées de
+  // générateurs 5e (6h) (56gen153–158), réduites et ajustées aux exercices du manuel 4h, paramètres r, s, k du manuel ---
+  '64gen43': entree(CH_64_ANALYTIQUE_ESPACE, () => import('./6e-4h/App64gen43').then((m) => ({ default: m.App64gen43 }))), // ← 56gen153 équations d'une droite
+  '64gen44': entree(CH_64_ANALYTIQUE_ESPACE, () => import('./6e-4h/App64gen44').then((m) => ({ default: m.App64gen44 }))), // ← 56gen154 droite donnée par deux plans
+  '64gen45': entree(CH_64_ANALYTIQUE_ESPACE, () => import('./6e-4h/App64gen45').then((m) => ({ default: m.App64gen45 }))), // ← 56gen155 équations d'un plan (sans déterminant)
+  '64gen46': entree(CH_64_ANALYTIQUE_ESPACE, () => import('./6e-4h/App64gen46').then((m) => ({ default: m.App64gen46 }))), // ← 56gen156 plan et vecteur normal
+  '64gen47': entree(CH_64_ANALYTIQUE_ESPACE, () => import('./6e-4h/App64gen47').then((m) => ({ default: m.App64gen47 }))), // ← 56gen157 plans et droites particuliers
+  '64gen48': entree(CH_64_ANALYTIQUE_ESPACE, () => import('./6e-4h/App64gen48').then((m) => ({ default: m.App64gen48 }))), // ← 56gen158 traces d'un plan
+  // --- fin 64gen43–48 ---
 }
