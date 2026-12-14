@@ -7082,7 +7082,10 @@ générateurs 6e (6h) d'origine ne changent pas.
   - `64gen4` ← 6gen13 « Propriétés du logarithme » : les 5 combinaisons SANS changement de base (C(4,3) + C(4,4)) ; 10
     retirées. Ex. 20 a, 21 b. 6gen86 (comparer / encadrer) non repris : autre moteur, ses familles ne sont pas au manuel 4h.
   - `64gen5` ← 6gen14 « Équations exponentielles et logarithmiques » : A à E ; G « toujours vrai / faux » retirée. Ex. 16,
-    22, 23, 24.
+    22, 23, 24. Seul écart d'écran voulu : les écrans « liste » (valeurs de t, de x, solutions de E,
+    `composants/EtapeListeEquationsExpLog.tsx`) refusent une valeur illisible SANS tentative (message au gabarit, même lecteur
+    `evaluerValeurExponentielle` que la vérification, prop `diagnostiquer`) — en 6gen14, « abc » comptait comme une réponse
+    fausse (défaut de l'original, trouvé par `A-verif.mjs`, NON corrigé en 6e (6h) : à reprendre si le professeur le demande).
   - `64gen6` ← 6gen10 + 6gen15 « Inéquations exponentielles et logarithmiques », UN générateur fait de deux copies :
     `App64gen6Expo` (A, B, C-f, D-constant, D-variable ; C-k et E retirées) et `App64gen6Log` (A, B direct, C produit /
     quotient, base > 1 et < 1 ; B racine, D, E, F retirées). Ex. 49, 50. Appli `App64gen6.tsx` sur
@@ -7105,4 +7108,7 @@ générateurs 6e (6h) d'origine ne changent pas.
   corrigé + grille + Word, feuille + aménagée) par générateur, toutes variantes, 0 débordement à 680 / 820 / 1 280 px.
   `A-verif.mjs` (Playwright, build de test) — chaque variante par `?code=` à 390 px clair et 1 280 px sombre, tous les écrans
   parcourus (aides, « abc », réponses fausses jusqu'à la réponse révélée et le corrigé, « Je bloque »), en-tête 6e (4h),
-  sélecteur = catalogue réduit, 0 erreur console.
+  sélecteur = catalogue réduit, 0 erreur console. `A-panneau.mjs` (build de test, faux client) — `/evaluation`, 6e + 4H : chapitre
+  actif, 64gen1–8 listés avec leurs variantes (groupe à verdict de 64gen6 compris). Le texte du panneau « Sont fonctionnels… »
+  compte désormais cinq niveaux. « Je bloque » n'apparaît qu'avec les exemples du cours : non vérifiable sans le chapitre du
+  chantier COURS.
