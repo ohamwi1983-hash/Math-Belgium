@@ -151,12 +151,12 @@ export function EtapeCorrectionDetectiveLogarithmes({ consigne, valeurs, aideSai
           </button>
           {nonComptee === "parse_error" && (
             <p className="alert-error" role="alert">
-              Une valeur n'est pas lisible : vérifie l'écriture (parenthèses, x, e, ln, « ; » entre les solutions). Aucune tentative n'est comptée.
+              {/* 6e (4h) : message remis au gabarit des saisies (`.claude/rules/saisie-reponses.md`, A-0.5). */}Valeur non reconnue : écris une valeur exacte, par exemple 7/2, e^2 ou ln(5) (« ; » entre les solutions). Cette saisie ne compte pas comme une tentative.
             </p>
           )}
           {nonComptee === "approchee" && (
             <p className="alert-error" role="alert">
-              C'est une valeur approchée : donne la valeur exacte (fraction, e, ln). Aucune tentative n'est comptée.
+              C'est une valeur approchée : on demande la valeur exacte (fraction, e, ln). Cette saisie ne compte pas comme une tentative.
             </p>
           )}
           {nonComptee === null && tentativesUtilisees > 0 && (

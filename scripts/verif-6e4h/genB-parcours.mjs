@@ -129,7 +129,7 @@ async function parcourir(page, id, ctx, cap) {
       derniereCle = cle
     }
     await jeBloque(page, ctx)
-    const champs = carte(page).locator('input[type=text]:visible, textarea:visible')
+    const champs = carte(page).locator('input[type=text]:visible, input:not([type]):visible, textarea:visible')
     const n = await champs.count()
     if (n > 0 && !illisibleTeste) {
       illisibleTeste = true
@@ -161,6 +161,9 @@ async function parcourir(page, id, ctx, cap) {
       if (await bt.count()) await bt.nth(pas % Math.min(2, await bt.count())).click().catch(() => {})
     }
     if (ng === 0 && (await options.count()) > 0) await options.first().click().catch(() => {})
+    // Choix par boutons radio (descriptions de l'erreur du détective) : un par groupe.
+    const radios = carte(page).locator('input[type=radio]:visible')
+    if ((await radios.count()) > 0 && (await carte(page).locator('input[type=radio]:checked').count()) === 0) await radios.nth(pas % 2).check({ force: true }).catch(() => {})
     const valider = await visibleBouton(page, /^Valider/)
     log(pas, 'champs', n, 'options', await options.count(), 'valider', !!valider && !(await valider.isDisabled()))
     if (valider && !(await valider.isDisabled())) {
@@ -174,7 +177,7 @@ async function parcourir(page, id, ctx, cap) {
     let clique = false
     for (let i = 0; i < k; i++) {
       const t = ((await autres.nth(i).textContent()) ?? '').trim()
-      if (/^Aide|Fermer|Je bloque|Écouter|Revoir|Lire ligne|Voir comment/.test(t)) continue
+      if (/^Aide|Fermer|Je bloque|Écouter|Revoir|Lire ligne|Voir comment|Énoncé/.test(t)) continue
       log(pas, 'clic', t)
       await autres.nth(i).click().catch(() => {})
       clique = true
@@ -194,11 +197,12 @@ async function parcourir(page, id, ctx, cap) {
 for (const mode of [
   { nom: 'tel-clair', largeur: 390, hauteur: 844, sombre: false, toucher: true },
   { nom: 'large-sombre', largeur: 1280, hauteur: 800, sombre: true, toucher: false },
-]) {
-  const { ctx, page, erreurs } = await contexte(b, mode)
-  ctx.setDefaultTimeout(4000)
+].filter((m) => !process.env.MODE || m.nom === process.env.MODE)) {
   for (const [id, nv] of Object.entries(VARIANTES)) {
     if (SEUL && id !== SEUL) continue
+    // Un contexte par générateur (mémoire du navigateur bornée).
+    const { ctx, page, erreurs } = await contexte(b, mode)
+    ctx.setDefaultTimeout(4000)
     for (let v = -1; v < nv; v++) {
       if (process.env.VAR && String(v) !== process.env.VAR) continue
       const c = code(4242 + v * 17, v < 0 ? null : v)
@@ -216,7 +220,11 @@ for (const mode of [
         erreurs.length = 0
       }
     }
+    await ctx.close()
   }
+  if (SEUL && SEUL !== '64gen15') continue
+  const { ctx, page, erreurs } = await contexte(b, mode)
+  ctx.setDefaultTimeout(4000)
   // Quiz : un thème complet.
   await page.goto(`${BASE}/entrainement/6e-4h/64gen15`)
   await page.waitForSelector('main.card')
