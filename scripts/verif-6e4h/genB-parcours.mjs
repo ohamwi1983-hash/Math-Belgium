@@ -30,6 +30,9 @@ function code(graine, idx) {
   }
   return c
 }
+const DEBUG = !!process.env.DEBUG
+const SEUL = process.env.SEUL ?? null
+const log = (...a) => DEBUG && console.log(...a)
 const VARIANTES = { '64gen9': 3, '64gen10': 4, '64gen11': 6, '64gen12': 7, '64gen13': 3, '64gen14': 15 }
 
 const bilan = { parcours: 0, ecrans: 0, controles: 0, illisiblesRefuses: 0, illisiblesAbsents: 0, aides: 0, corriges: 0, jeBloque: 0, defauts: [] }
@@ -65,7 +68,11 @@ async function ouvrirAides(page, ctx) {
   for (let k = 0; k < 2; k++) {
     const aide = await visibleBouton(page, /^Aide/)
     if (!aide || (await aide.isDisabled())) break
-    await aide.click()
+    const ok = await aide.click().then(() => true, () => false)
+    if (!ok) {
+      await page.keyboard.press('Escape')
+      break
+    }
     await page.waitForTimeout(120)
     bilan.aides++
     // Sur téléphone, l'aide peut s'ouvrir dans une feuille : la refermer.
@@ -81,7 +88,7 @@ async function ouvrirAides(page, ctx) {
 async function jeBloque(page, ctx) {
   const jb = page.getByRole('button', { name: /^Je bloque/ }).filter({ visible: true })
   if (!(await jb.count())) return
-  await jb.first().click()
+  if (!(await jb.first().click().then(() => true, () => false))) return
   await page.waitForTimeout(250)
   bilan.jeBloque++
   await controle(page, `${ctx} je-bloque`)
@@ -95,8 +102,15 @@ async function parcourir(page, id, ctx, cap) {
   let illisibleTeste = false
   let derniereCle = ''
   for (let pas = 0; pas < 80; pas++) {
+    const fin = page.getByRole('button', { name: /^Un autre exercice$/ }).filter({ visible: true })
+    if (await fin.count()) {
+      await controle(page, `${ctx} fin d'exercice`)
+      if (cap) await page.screenshot({ path: `${cap}-fin.png`, fullPage: true })
+      return true
+    }
     const suivant = (await visibleBouton(page, /^Écran suivant$/)) ?? (await visibleBouton(page, /^Nouvel exercice$/))
     if (suivant) {
+      log(pas, 'suivant', await suivant.textContent())
       bilan.ecrans++
       const corrige = await page.locator('main').getByText(/Corrigé|Correction/).count()
       if (corrige) bilan.corriges++
@@ -104,7 +118,7 @@ async function parcourir(page, id, ctx, cap) {
       if (cap && bilan.ecrans % 3 === 1) await page.screenshot({ path: `${cap}-ecran${pas}.png`, fullPage: true })
       const nom = (await suivant.textContent()).trim()
       if (nom === 'Nouvel exercice') return true
-      await suivant.click()
+      await suivant.click().catch(() => {})
       await page.waitForTimeout(200)
       illisibleTeste = false
       continue
@@ -122,7 +136,7 @@ async function parcourir(page, id, ctx, cap) {
       for (let i = 0; i < n; i++) await champs.nth(i).fill('12abc')
       const v = await visibleBouton(page, /^Valider/)
       if (v && !(await v.isDisabled())) {
-        await v.click()
+        await v.click().catch(() => {})
         await page.waitForTimeout(180)
         const msg = await page.locator('main').getByText(/non reconnu|ne compte pas comme une tentative/).count()
         msg ? bilan.illisiblesRefuses++ : bilan.illisiblesAbsents++
@@ -137,13 +151,20 @@ async function parcourir(page, id, ctx, cap) {
     }
     // Choix fermés : un bouton d'option non choisi (grilles d'options, vrai / faux, boutons de limite).
     const options = carte(page).locator('.options-grid button:visible, .options-grid-compact button:visible, [role=radiogroup] button:visible, .choix-graphiques button:visible, button.graphe-option:visible')
-    if ((await options.count()) > 0) {
-      const enfonces = await carte(page).locator('.options-grid button.toggle-active:visible, .options-grid-compact button.toggle-active:visible').count()
-      if (!enfonces || n === 0) await options.first().click().catch(() => {})
+    // Un choix par GROUPE d'options (un écran peut en avoir plusieurs : limites du numérateur et du dénominateur).
+    const groupes = carte(page).locator('.options-grid:visible, .options-grid-compact:visible, [role=radiogroup]:visible')
+    const ng = await groupes.count()
+    for (let g = 0; g < ng; g++) {
+      const grp = groupes.nth(g)
+      if (await grp.locator('button.toggle-active, [aria-pressed=true], [aria-checked=true]').count()) continue
+      const bt = grp.locator('button:visible:not([disabled])')
+      if (await bt.count()) await bt.nth(pas % Math.min(2, await bt.count())).click().catch(() => {})
     }
+    if (ng === 0 && (await options.count()) > 0) await options.first().click().catch(() => {})
     const valider = await visibleBouton(page, /^Valider/)
+    log(pas, 'champs', n, 'options', await options.count(), 'valider', !!valider && !(await valider.isDisabled()))
     if (valider && !(await valider.isDisabled())) {
-      await valider.click()
+      await valider.click().catch(() => {})
       await page.waitForTimeout(180)
       continue
     }
@@ -153,12 +174,14 @@ async function parcourir(page, id, ctx, cap) {
     let clique = false
     for (let i = 0; i < k; i++) {
       const t = ((await autres.nth(i).textContent()) ?? '').trim()
-      if (/^Aide|Fermer|Je bloque|Écouter/.test(t)) continue
+      if (/^Aide|Fermer|Je bloque|Écouter|Revoir|Lire ligne|Voir comment/.test(t)) continue
+      log(pas, 'clic', t)
       await autres.nth(i).click().catch(() => {})
       clique = true
       break
     }
     await page.waitForTimeout(150)
+    if (DEBUG && !clique) await page.screenshot({ path: '/tmp/claude-0/-home-user-Math-Belgium/66a25a49-cb49-5a35-985a-94043bdae42d/scratchpad/6e4h/generateurs-B/dbg.png', fullPage: true })
     if (!clique) {
       defaut(`${ctx} bloqué (aucune action) pas ${pas}`)
       return false
@@ -173,17 +196,20 @@ for (const mode of [
   { nom: 'large-sombre', largeur: 1280, hauteur: 800, sombre: true, toucher: false },
 ]) {
   const { ctx, page, erreurs } = await contexte(b, mode)
+  ctx.setDefaultTimeout(4000)
   for (const [id, nv] of Object.entries(VARIANTES)) {
+    if (SEUL && id !== SEUL) continue
     for (let v = -1; v < nv; v++) {
+      if (process.env.VAR && String(v) !== process.env.VAR) continue
       const c = code(4242 + v * 17, v < 0 ? null : v)
       const url = `${BASE}/entrainement/6e-4h/${id}?code=${c}`
-      await page.goto(url)
+      await page.goto(url).catch(() => {})
       await page.waitForSelector('main.card', { timeout: 20000 }).catch(() => defaut(`${id} ${c} : page non chargée`))
       await page.waitForTimeout(400)
       const ctxt = `${mode.nom} ${id} ${v < 0 ? 'libre' : `v${v}`} (${c})`
       await controle(page, `${ctxt} ouverture`)
       if (CAP && (v === -1 || v === 0)) await page.screenshot({ path: `${CAP}/${id}-${mode.nom}-${v < 0 ? 'libre' : 'v0'}.png`, fullPage: true })
-      const ok = await parcourir(page, id, ctxt, CAP && v === 0 ? `${CAP}/${id}-${mode.nom}` : null)
+      const ok = await parcourir(page, id, ctxt, CAP && v === 0 ? `${CAP}/${id}-${mode.nom}` : null).catch((e) => (defaut(`${ctxt} exception ${String(e).slice(0, 160)}`), false))
       if (ok) bilan.parcours++
       if (erreurs.length) {
         defaut(`${ctxt} console : ${erreurs.join(' | ').slice(0, 300)}`)
