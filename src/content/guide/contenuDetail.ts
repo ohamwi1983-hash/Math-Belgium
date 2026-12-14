@@ -7223,6 +7223,167 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
    }
   ]
  },
+ "6e-4h/probabilite": {
+  "points": [
+   {
+    "n": 1,
+    "id": "experience-aleatoire",
+    "titre": "Expérience et événements",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 2,
+    "id": "operations-evenements",
+    "titre": "Ou, et, indépendants",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 3,
+    "id": "frequence-probabilite",
+    "titre": "Fréquence et probabilité",
+    "exercices": [
+     {
+      "titre": "Fréquence et probabilité",
+      "code": "64gen58",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen58",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "La fréquence se stabilise",
+      "tag": "stabilisation-frequences-widget"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "id": "proprietes",
+    "titre": "Propriétés",
+    "exercices": [
+     {
+      "titre": "Indépendants ou incompatibles ?",
+      "code": "64gen60",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen60",
+      "externe": true
+     },
+     {
+      "titre": "Quand l'intuition se trompe",
+      "code": "64gen65",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen65",
+      "externe": true
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 5,
+    "id": "equiprobabilite",
+    "titre": "Équiprobabilité",
+    "exercices": [
+     {
+      "titre": "Probabilités géométriques",
+      "code": "64gen62",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen62",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "La grille des 36 couples",
+      "tag": "deux-des-widget"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "id": "arbre-pondere",
+    "titre": "Arbre pondéré",
+    "exercices": [
+     {
+      "titre": "Tirages et arbres",
+      "code": "64gen61",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen61",
+      "externe": true
+     },
+     {
+      "titre": "Probabilités : problèmes",
+      "code": "64gen64",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen64",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "La fiabilité d’un montage",
+      "tag": "fiabilite-montage-widget"
+     },
+     {
+      "nom": "L’arbre des tirages",
+      "tag": "arbre-tirages-widget"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "id": "venn-tableau",
+    "titre": "Venn et tableau",
+    "exercices": [
+     {
+      "titre": "Probabilités et ensembles",
+      "code": "64gen57",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen57",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Le diagramme et le tableau",
+      "tag": "venn-double-entree-widget"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "id": "probabilite-conditionnelle",
+    "titre": "Probabilité conditionnelle",
+    "exercices": [
+     {
+      "titre": "Conditionnement et indépendance",
+      "code": "64gen63",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen63",
+      "externe": true
+     },
+     {
+      "titre": "Arbre, tableau, effectifs",
+      "code": "64gen59",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen59",
+      "externe": true
+     },
+     {
+      "titre": "Détective d'erreurs : probabilité",
+      "code": "64gen66",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen66",
+      "externe": true
+     }
+    ],
+    "ateliers": []
+   }
+  ],
+  "quiz": [
+   {
+    "titre": "Quiz vrai/faux : réviser tout le chapitre",
+    "code": "64gen67",
+    "competences": [
+     "Connaître"
+    ],
+    "href": "https://plateforme-maths.vercel.app/6e-4h/64gen67",
+    "externe": true
+   }
+  ]
+ },
  "6e-6h/fonctions-reciproques-cyclometriques": {
   "points": [
    {

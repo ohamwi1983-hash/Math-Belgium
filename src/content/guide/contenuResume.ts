@@ -5,16 +5,16 @@ import type { ResumeContenu } from './contenuTypes'
 export const CONTENU: ResumeContenu = {
  "chiffres": {
   "annees": 5,
-  "chapitres": 37,
-  "points": 340,
-  "exercices": 600,
-  "quiz": 31,
+  "chapitres": 38,
+  "points": 348,
+  "exercices": 611,
+  "quiz": 32,
   "ateliers": 293,
-  "exemples": 1230,
-  "demonstrations": 374,
-  "cartes": 1264,
-  "mots": 2013,
-  "figures": 689
+  "exemples": 1271,
+  "demonstrations": 376,
+  "cartes": 1294,
+  "mots": 2049,
+  "figures": 696
  },
  "annees": [
   {
@@ -308,6 +308,16 @@ export const CONTENU: ResumeContenu = {
      "exemples": 35,
      "cartes": 30,
      "mots": 21
+    },
+    {
+     "slug": "probabilite",
+     "titre": "Probabilité",
+     "points": 8,
+     "exercices": 11,
+     "ateliers": 5,
+     "exemples": 41,
+     "cartes": 30,
+     "mots": 36
     }
    ]
   },
