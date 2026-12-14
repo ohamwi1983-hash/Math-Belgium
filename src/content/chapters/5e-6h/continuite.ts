@@ -19,7 +19,7 @@ const R = String.raw
 export const continuite: ChapterContent = {
   level: '5e (6h)',
   levelSlug: '5e-6h',
-  chapterNumber: 4,
+  chapterNumber: 5,
   title: 'Continuité',
   slug: 'continuite',
   lede:

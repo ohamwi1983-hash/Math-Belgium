@@ -25,7 +25,7 @@ const R = String.raw
 export const geometrieVectorielle: ChapterContent = {
   level: '5e (6h)',
   levelSlug: '5e-6h',
-  chapterNumber: 9,
+  chapterNumber: 8,
   title: 'Géométrie vectorielle du plan et de l\'espace',
   slug: 'geometrie-vectorielle',
   lede:

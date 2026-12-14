@@ -22,7 +22,7 @@ const R = String.raw
 export const equationsInequationsTrigonometriques: ChapterContent = {
   level: '5e (6h)',
   levelSlug: '5e-6h',
-  chapterNumber: 7,
+  chapterNumber: 3,
   title: 'Équations et inéquations trigonométriques',
   slug: 'equations-inequations-trigonometriques',
   lede:

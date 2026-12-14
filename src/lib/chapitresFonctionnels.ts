@@ -57,13 +57,13 @@ const CHAPITRES_FONCTIONNELS: { levelSlug: string; chapitreSlug: string }[] = [
   { levelSlug: LEVELSLUG_FONCTIONNEL_6E, chapitreSlug: 'coniques' },
   { levelSlug: LEVELSLUG_FONCTIONNEL_5E_6H, chapitreSlug: 'nombres-reels-suites' },
   { levelSlug: LEVELSLUG_FONCTIONNEL_5E_6H, chapitreSlug: 'fonctions-trigonometriques' }, // activé par le chantier D1 (02/12/2026)
+  { levelSlug: LEVELSLUG_FONCTIONNEL_5E_6H, chapitreSlug: 'equations-inequations-trigonometriques' }, // générateurs 56gen119–125 (08/12/2026)
   { levelSlug: LEVELSLUG_FONCTIONNEL_5E_6H, chapitreSlug: 'limites-et-asymptotes' }, // activé par le chantier D1 (04/12/2026)
   { levelSlug: LEVELSLUG_FONCTIONNEL_5E_6H, chapitreSlug: 'continuite' }, // activé par le chantier GÉNÉRATEURS (06/12/2026)
   { levelSlug: LEVELSLUG_FONCTIONNEL_5E_6H, chapitreSlug: 'derivees-et-applications' }, // activé par le chantier D1 (07/12/2026)
-  { levelSlug: LEVELSLUG_FONCTIONNEL_5E_6H, chapitreSlug: 'statistique-a-deux-variables' }, // copie de la 4h, générateurs 56gen109–118 (08/12/2026)
-  { levelSlug: LEVELSLUG_FONCTIONNEL_5E_6H, chapitreSlug: 'equations-inequations-trigonometriques' }, // générateurs 56gen119–125 (08/12/2026)
   { levelSlug: LEVELSLUG_FONCTIONNEL_5E_6H, chapitreSlug: 'orthogonalite-espace' }, // générateurs 56gen126–130 (13/12/2026)
   { levelSlug: LEVELSLUG_FONCTIONNEL_5E_6H, chapitreSlug: 'geometrie-vectorielle' }, // générateurs 56gen131–142 (A) et 56gen143–152 (B), 13/12/2026
+  { levelSlug: LEVELSLUG_FONCTIONNEL_5E_6H, chapitreSlug: 'statistique-a-deux-variables' }, // copie de la 4h, générateurs 56gen109–118 (08/12/2026)
 ]
 
 export function estChapitreFonctionnel(levelSlug: string | null, chapitreSlug: string): boolean {

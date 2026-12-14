@@ -79,7 +79,7 @@ const nuageAnscombe = (s: { xs: number[]; ys: number[]; titre: string }): Illust
 export const statistiqueADeuxVariables: ChapterContent = {
   level: '5e (6h)',
   levelSlug: '5e-6h',
-  chapterNumber: 6,
+  chapterNumber: 10,
   title: 'Statistique à deux variables',
   slug: 'statistique-a-deux-variables',
   lexique: lexiqueStatistiqueADeuxVariables,

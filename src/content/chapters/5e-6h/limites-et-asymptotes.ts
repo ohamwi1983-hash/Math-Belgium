@@ -24,7 +24,7 @@ import { lexiqueLimitesEtAsymptotes } from '../../lexiques/5e-6h/limites-et-asym
 export const limitesEtAsymptotes: ChapterContent = {
   level: '5e (6h)',
   levelSlug: '5e-6h',
-  chapterNumber: 3,
+  chapterNumber: 4,
   title: 'Limites et asymptotes',
   slug: 'limites-et-asymptotes',
   lede:

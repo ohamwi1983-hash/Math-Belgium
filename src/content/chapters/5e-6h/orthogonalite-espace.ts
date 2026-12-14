@@ -21,7 +21,7 @@ const R = String.raw
 export const orthogonaliteEspace: ChapterContent = {
   level: '5e (6h)',
   levelSlug: '5e-6h',
-  chapterNumber: 8,
+  chapterNumber: 7,
   title: 'Orthogonalité dans l\'espace',
   slug: 'orthogonalite-espace',
   lede:

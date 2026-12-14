@@ -27,7 +27,7 @@ const R = String.raw
 export const deriveesEtApplications: ChapterContent = {
   level: '5e (6h)',
   levelSlug: '5e-6h',
-  chapterNumber: 5,
+  chapterNumber: 6,
   title: 'Dérivées et applications',
   slug: 'derivees-et-applications',
   lede:
