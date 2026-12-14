@@ -139,6 +139,9 @@ export interface SaisieEnsembleSolutions {
   apercu?: (forme: FormeEnsembleSolutions, champs: string[]) => string | null;
   /** Rappel de syntaxe sous les champs (« λ s'écrit aussi lambda… »). */
   aideSaisie?: string;
+  /** Noms KaTeX des deux paramètres dans les boutons de forme (défaut « \\lambda », « \\mu ») — ajout pur du 14/12/2026
+   * pour 6e (4h), 64gen49–56 : le manuel 4h écrit r et s. */
+  parametres?: [string, string];
 }
 
 export type FormeEnsembleSolutions = "unique" | "vide" | "lambda" | "lambdaMu";

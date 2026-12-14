@@ -669,6 +669,7 @@ export function EtapeEcransTrigo({
           champs={etat.lignes}
           apercu={s.apercu}
           aideSaisie={s.aideSaisie}
+          parametres={s.parametres}
           erreur={faux(i)}
           desactive={gele}
           onEntree={valider}

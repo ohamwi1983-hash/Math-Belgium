@@ -1692,3 +1692,8 @@ REGROUPEMENTS["64gen20"] = REGROUPEMENTS["6gen77"]!;
 REGROUPEMENTS["64gen22"] = REGROUPEMENTS["6gen26"]!;
 REGROUPEMENTS["64gen24"] = REGROUPEMENTS["6gen27"]!;
 // --- fin 64gen22–27 ---
+// --- 64gen49–56 (chantier GÉNÉRATEURS B, 6e (4h) « Géométrie analytique de l'espace », 14/12/2026) : 64gen52 a le même énoncé
+// papier que 56gen170 (système et sa matrice dans la ligne) ; 56gen173 ne se regroupait qu'en « deux droites » (famille retirée de
+// 64gen53) ; 56gen159–161 et 56gen175 n'en ont pas. ---
+REGROUPEMENTS["64gen52"] = REGROUPEMENTS["56gen170"]!;
+// --- fin 64gen49–56 ---

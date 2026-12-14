@@ -641,4 +641,13 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'orthogonaux', generatorId: '64gen40', label: 'Vecteurs orthogonaux et paramètres (64gen40)', processus: 2 },
   { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'orthogonaux', generatorId: '64gen41', label: "Détective d'erreurs : calcul vectoriel dans l'espace (64gen41)", processus: 3 },
   // --- fin 64gen35–42 ---
+  // --- 64gen49–56 (chantier GÉNÉRATEURS B, 6e (4h) « Géométrie analytique de l'espace », 14/12/2026 ; quiz 64gen56 :
+  // QUIZ_THEMES_EVALUATION_PILOTE). Ids de section du plan du COURS (brief du chapitre). ---
+  { chapitreSlug: 'analytique-espace', sectionId: 'parallelisme-orthogonalite', generatorId: '64gen49', label: 'Deux plans : parallèles, perpendiculaires (64gen49)', processus: 2 },
+  { chapitreSlug: 'analytique-espace', sectionId: 'parallelisme-orthogonalite', generatorId: '64gen50', label: 'Droite et plan : point de percée, parallélisme (64gen50)', processus: 2 },
+  { chapitreSlug: 'analytique-espace', sectionId: 'droites-orthogonales', generatorId: '64gen51', label: "Deux droites de l'espace (64gen51)", processus: 2 },
+  { chapitreSlug: 'analytique-espace', sectionId: 'methode-gauss', generatorId: '64gen52', label: 'Méthode de Gauss, ligne par ligne (64gen52)', processus: 2 },
+  { chapitreSlug: 'analytique-espace', sectionId: 'trois-plans', generatorId: '64gen53', label: "Interprétation géométrique d'un système (64gen53)", processus: 2 },
+  { chapitreSlug: 'analytique-espace', sectionId: 'interpretation-solutions', generatorId: '64gen55', label: "Détective d'erreurs : géométrie analytique de l'espace (64gen55)", processus: 3 },
+  // --- fin 64gen49–56 ---
 ]

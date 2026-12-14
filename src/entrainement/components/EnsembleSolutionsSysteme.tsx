@@ -24,6 +24,8 @@ interface Props {
   champs: string[];
   apercu?: (forme: FormeEnsembleSolutions, champs: string[]) => string | null;
   aideSaisie?: string;
+  /** Noms KaTeX des paramètres (défaut λ, μ ; 6e (4h) : r, s — ajout pur du 14/12/2026, 64gen49–56). */
+  parametres?: [string, string];
   erreur: boolean;
   desactive: boolean;
   onForme: (f: FormeEnsembleSolutions) => void;
@@ -31,7 +33,7 @@ interface Props {
   onEntree: () => void;
 }
 
-function libelleForme(f: FormeEnsembleSolutions, n: number): ReactNode {
+function libelleForme(f: FormeEnsembleSolutions, n: number, [p1, p2]: [string, string]): ReactNode {
   if (f === "unique") return n === 2 ? "Un seul couple" : "Un seul triplet";
   if (f === "vide") return (
     <>
@@ -40,17 +42,17 @@ function libelleForme(f: FormeEnsembleSolutions, n: number): ReactNode {
   );
   if (f === "lambda") return (
     <>
-      Une infinité, en fonction de <Katex expression="\lambda" />
+      Une infinité, en fonction de <Katex expression={p1} />
     </>
   );
   return (
     <>
-      Une infinité, en fonction de <Katex expression="\lambda" /> et <Katex expression="\mu" />
+      Une infinité, en fonction de <Katex expression={p1} /> et <Katex expression={p2} />
     </>
   );
 }
 
-export function EnsembleSolutionsSysteme({ label, inconnues, formes, placeholders, forme, champs, apercu, aideSaisie, erreur, desactive, onForme, onChamp, onEntree }: Props) {
+export function EnsembleSolutionsSysteme({ label, inconnues, formes, placeholders, forme, champs, apercu, aideSaisie, parametres = ["\\lambda", "\\mu"], erreur, desactive, onForme, onChamp, onEntree }: Props) {
   const latexApercu = forme && forme !== "vide" && apercu && champs.every((c) => (c ?? "").trim() !== "") ? apercu(forme, champs) : null;
   return (
     <div data-champ-ensemble="">
@@ -65,7 +67,7 @@ export function EnsembleSolutionsSysteme({ label, inconnues, formes, placeholder
             onClick={() => onForme(f)}
             style={{ whiteSpace: "normal", textAlign: "left", justifyContent: "flex-start", minHeight: 44 }}
           >
-            <span>{libelleForme(f, inconnues.length)}</span>
+            <span>{libelleForme(f, inconnues.length, parametres)}</span>
           </button>
         ))}
       </div>

@@ -7388,3 +7388,77 @@ que l'élève ou le professeur voit (énoncés, consignes, aides, corrigés, mes
   adaptateur papier, fonctions d'écran, corrigés, détective, banque du quiz ; échec sur une constante C, un K, ou deux sens
   de k dans une même sortie ; saisies « + k ⁄ + C ⁄ sans » acceptées) ; `ch2-A-pur` ⁄ `ch2-B-collecteur` comparent copie et
   original après `memeConstante` (C ⁄ k ⁄ K, c ⁄ k, a ⁄ k ramenés à un même jeton).
+
+## 6e (4h), « Géométrie analytique de l'espace » — 64gen49–64gen56 (chantier GÉNÉRATEURS B, 14/12/2026)
+
+COPIES SÉPARÉES de générateurs 5e (6h) du chapitre « Géométrie analytique de l'espace » (fichiers propres au générateur
+copiés sous `6e-4h/generateurs64/<nom>64/`, imports réécrits vers le partagé IMPORTÉ : socle `AppEcransTrigo`,
+`communAnalytique`, `communSystemes`, `communVectorielle`, `commun56/adaptateurEcrans56`) ; les 56gen d'origine ne changent pas
+(`git diff 9c248fb6 -- src/entrainement/5e-6h src/entrainement/6e-6h` vide). En-tête « 6e (4h) — Entraînement », sous-titre
+« Géométrie analytique de l'espace », espace insécable avant « : » dans les titres. Chapitre `analytique-espace`
+(`CH_64_ANALYTIQUE_ESPACE`, identique à celle du chantier A). Jamais « produit scalaire », « déterminant », « Cramer »,
+« mineur », « cofacteur », « Sarrus », distance ni discussion avec paramètre dans ce que voit l'élève ou le professeur :
+deux plans perpendiculaires ⟺ **aa′ + bb′ + cc′ = 0** (manuel, synthèse 8), droite ∥ plan ⟺ **x_u x_n + y_u y_n + z_u z_n = 0**,
+droites orthogonales ⟺ **x_{u₁}x_{u₂} + y_{u₁}y_{u₂} + z_{u₁}z_{u₂} = 0**. Renvois au cours par NOTION
+(`commun64/coursPointsAnalytique64.ts`, bloc « 64gen49–56 »).
+- **Paramètres r et s du manuel** (`commun64/parametresManuel64.ts`, nouveau) : les modules partagés de la 5e (6h) écrivent λ, μ
+  (remontée d'un système, ensemble des solutions, lecteur de polynômes). Comme `constanteK.ts` au chapitre 2, `avecParametresManuel`
+  enveloppe la `DefinitionEcrans` : SORTIE réécrite (λ → r, μ → s, en texte et en KaTeX, rappels « λ s'écrit lambda » remplacés),
+  ENTRÉE relue (r ⁄ R tapé seul → λ, s ⁄ S → μ ; « lambda », « l », « mu » restent acceptés) ; `fragsManuel` pour les fragments
+  du papier, `profond` pour la copie du détective. Les copies écrites ici (64gen50, 64gen51) écrivent r, s directement (k pour
+  la droite AB, comme le manuel). **Socle (ajout pur)** : `SaisieEnsembleSolutions.parametres?: [string, string]` (noms KaTeX des
+  boutons « Une infinité, en fonction de … », défaut λ, μ), passé par `EtapeEcransTrigo` à `components/EnsembleSolutionsSysteme.tsx`
+  — aucun autre générateur ne change.
+- **64gen49** ← 56gen159 « Deux plans : parallèles, perpendiculaires » : `position` (ex. 14), `parametrePerp` (ex. 17 b),
+  `parametrePara` (ex. 16 c) — toutes gardées, textes en aa′ + bb′ + cc′. Instance = original (même graine, même variante).
+- **64gen50** ← 56gen160 « Droite et plan : point de percée, parallélisme » : `percee` (ex. 15 b, 16 a ; paramètre r),
+  `deuxPoints` (ex. 15 c ; paramètre k), `position` (ex. 16 a–b) ; `parametre` RETIRÉE (aucun exercice). Le tirage propre à la
+  famille retirée reste fait (même graine → même instance que l'original pour les trois familles gardées).
+- **Piège trouvé (même `?code=`, même exercice partout)** : pour garder la suite des tirages de l'original quand une famille
+  est retirée, le tirage propre à cette famille reste fait — mais un appel NU (`Math.random();`, `selonPoids(…);` sans
+  utiliser le résultat) est RETIRÉ par le minifieur du build de production (fonction réputée sans effet) : Node et le site
+  tiraient alors deux instances différentes pour le même code (Playwright : réponses justes refusées en 64gen50). Le résultat
+  est donc utilisé dans une condition (`if (!(Math.random() >= 0)) throw …`). Vérifié : mêmes instances dans Node et dans le
+  build de test. Outils de vérification : le codage d'un `?code=` réécrit dans un script doit être celui de
+  `export/codeExercice.ts` (6 bits de variante, × 64) — `ch3-B-verif.mjs` multiplie par 32 (une graine impaire y devient un
+  tirage libre) ; corrigé dans `ch4-B-verif.mjs`.
+- **64gen51** ← 56gen161 « Deux droites de l'espace » : `position` (ex. 15 e–g), `intersection` (ex. 15 d ; r et s),
+  `orthogonales` (ex. 17 a ; corrigé avec la ligne développée) ; `drones` RETIRÉE (aucun exercice). Instance = original.
+- **64gen52** ← 56gen170 « Méthode de Gauss, ligne par ligne » : `unique`, `simple`, `double`, `impossible` (synthèses 11–12,
+  exploration 7, ex. 18) ; `rectangulaire` et `troisDroites` RETIRÉES (le manuel 4h ne résout par Gauss que des systèmes 3 × 3) ;
+  mêmes flèches « L₂ ← … » que la 5e (6h) ; inconnues libres r (et s) ; interprétation « trois plans » seule ; `forme`
+  « systeme3x3 », groupe `groupe_systeme_3x3` ; `REGROUPEMENTS["64gen52"] = REGROUPEMENTS["56gen170"]`. Instance = original.
+- **64gen53** ← 56gen173 « Interprétation géométrique d'un système » : `troisPlans` seule (matrice échelonnée donnée, nature,
+  puis les sept configurations des figures du manuel, synthèse 10) ; `deuxDroites` RETIRÉE (droites du PLAN par |A|). Instance =
+  original pour `troisPlans` ; plus de regroupement (56gen173 ne regroupait que « deux droites »).
+- **64gen54** ← 56gen172 « Solution unique ou non ? » : **NON FAIT** — la famille `systeme` repose sur |A| (cas `detNonNul`,
+  `detNul` : 48 % des tirages et le seul verdict « oui ») : sans déterminant, le verdict serait toujours « non » ; la famille
+  `ensemble` (ensembles de solutions possibles) n'a aucun équivalent dans le manuel 4h (synthèse 12 et ex. 18 font résoudre puis
+  interpréter). Id laissé libre.
+- **64gen55** ← 56gen175 « Détective d'erreurs : géométrie analytique de l'espace » : `normalDirecteur`, `elimination` (r et s,
+  synthèse 3), `gaussIndependant`, `zeroImpossible` ; retirées : `pointNormal`, `distanceAbsolue`, `distanceRacine` (distance),
+  `sarrusSigne`, `cofacteurSigne`, `cramerNul`. Leurres = les trois autres erreurs. Niveau et durée constants (3 · 8 min).
+  Règle de chaque erreur précédée de sa notion (« Méthode de Gauss (cours : méthode de Gauss) : … »).
+- **64gen56** ← 56gen176 (mécanique) quiz vrai ⁄ faux : banque PROPRE `quizAnalytiqueEspace64/banque.ts`, 7 thèmes dans l'ordre de
+  la synthèse (droites ; plans et traces ; vecteur normal ; parallélisme et orthogonalité ; intersection de plans et trois plans ;
+  Gauss et interprétation ; pièges), 84 affirmations (12 par thème, 41 vraies, au plus 7 d'une même réponse) ; sources : ex. 7
+  (a, b, c) et 8 (a à i) du manuel, reprises de 56gen176 réécrites (sans matrice comme objet, déterminant, Cramer, distance).
+- **Écartés d'office** : 56gen162–164 (distances, perpendiculaire commune), 56gen165–169 (matrices, déterminants), 56gen171
+  (Cramer), 56gen174 (discussion avec paramètre). **Problèmes à trois inconnues (ex. 24–28)** : aucun générateur du site (toutes
+  années) ne mène d'un énoncé à un système 3 × 3 — à décider par le professeur.
+- **Branchements** (blocs « 64gen49–56 ») : `registry.ts`, `EVALUATION_ADAPTER_REGISTRY_64` (`versionPapier`),
+  `IdGenerateurPilote`, `generateursPilote.ts` (sections du COURS : `parallelisme-orthogonalite` 49, 50 ; `droites-orthogonales`
+  51 ; `methode-gauss` 52 ; `trois-plans` 53 ; `interpretation-solutions` 55), `QUIZ_THEMES_EVALUATION_PILOTE` (12 lignes, sept
+  thèmes sur les douze sections sauf `problemes`), `banquesVraiFaux.ts`, `chapitresFonctionnels.ts` (`analytique-espace`),
+  `REGROUPEMENTS` (64gen52).
+- **Niveaux et durées** (mesurés, 500 tirages par variante) : 49 position ⁄ parametrePerp 2 · 6, parametrePara 3 · 6 ; 50 percee
+  2 · 6, deuxPoints 3 · 8, position 3 · 6 ; 51 position 3 · 6, intersection ⁄ orthogonales 2 · 6 ; 52 unique 3 · 11,
+  simple ⁄ impossible 4 · 11, double 4 · 9 ; 53 3 · 5 ; 55 3 · 8.
+- **Vérifications** (`scripts/verif-6e4h/ch4-B-*`) : `ch4-B-collecteur.ts` + `ch4-B-solveurs.ts` (500 tirages libres + 500 par
+  variante : familles gardées seulement et toutes tirées, `?code=` reproductible, instance = original, réponses recalculées par
+  des solveurs indépendants — Gauss-Jordan en fractions pour les systèmes et les configurations de trois plans, opérations de Gauss
+  NON réduites, ensembles écrits en r ⁄ s ⁄ R —, champ modifié refusé, « abc » → `parse_error` au gabarit, exemples jamais justes,
+  KaTeX strict, égalités du corrigé, 0 mot interdit (λ, μ, scalaire, déterminant…) ; quiz : KaTeX, doublons, équilibre, 20
+  affirmations chiffrées recalculées) ; `ch4-B-reponses.ts` + `ch4-B-verif.mjs` (Playwright, iPhone 13 clair et 1 280 px sombre,
+  boutons de l'ensemble en r et s) ; `ch4-B-documents.mjs` (documents réels, 680 ⁄ 820 ⁄ 1 280 px) ; `ch4-B-panneau.ts` (branchements)
+  et `ch4-B-panneau.mjs` (panneau `/evaluation` sur un build de test avec un chapitre FACTICE temporaire, jamais commité).

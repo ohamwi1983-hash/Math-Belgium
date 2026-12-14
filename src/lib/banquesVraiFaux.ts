@@ -75,6 +75,9 @@ const CHARGEURS: Record<string, () => Promise<BanqueBrute>> = {
   // --- 64gen42 (chantier GÉNÉRATEURS B, 14/12/2026) : 6e (4h), banque propre du quiz « Calcul vectoriel dans l'espace » ---
   'calcul-vectoriel-espace': () => import('../entrainement/6e-4h/generateurs64/quizVecteursEspace64/banque').then((m) => m.BANQUE_QUIZ_VECTEURS_ESPACE_64),
   // --- fin 64gen42 ---
+  // --- 64gen56 (chantier GÉNÉRATEURS B, 14/12/2026) : 6e (4h), banque propre du quiz « Géométrie analytique de l'espace » ---
+  'analytique-espace': () => import('../entrainement/6e-4h/generateurs64/quizAnalytiqueEspace64/banque').then((m) => m.BANQUE_QUIZ_ANALYTIQUE_ESPACE_64),
+  // --- fin 64gen56 ---
 }
 
 /** Même découpage que `parseRichText` (evaluationPayload.ts) : `$…$` → latex, `**gras**` aplati. */
