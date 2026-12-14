@@ -1,82 +1,117 @@
 /**
- * Paramètres du MANUEL 6e (4h) dans les copies du chapitre « Géométrie analytique de l'espace » (64gen43–48, chantier
- * GÉNÉRATEURS A, 14/12/2026). Le manuel 4h écrit les équations paramétriques avec **r** (droite par un point et un vecteur
- * directeur : « d ≡ x = x_A + r·x_u … »), **k** (droite définie par deux points : « AB ≡ x = x_A + k(x_B − x_A) … ») et
- * **r, s** (plan : « π ≡ x = x_A + r·x_u + s·x_v … »). Les briques PARTAGÉES de la 5e (6h)
- * (`5e-6h/generateurs56/communAnalytique/briques.ts` et `etapes.ts`, inchangées) écrivent λ et μ : leurs textes passent par
- * `parametresManuel` avant d'être montrés en 6e (4h) — la 5e (6h) garde λ et μ. Même principe que `constanteK.ts`
- * (chapitre « Intégrales et primitives » : « + C » → « + k »).
+ * Paramètres du manuel 4h (6e (4h), « Géométrie analytique de l'espace », chantier GÉNÉRATEURS B du 14/12/2026,
+ * 64gen49–56). Les modules PARTAGÉS de la 5e (6h) (`generateurs56/communAnalytique`, `generateurs56/communSystemes` : remontée
+ * d'un système échelonné, ensemble des solutions, lecture des polynômes) écrivent les paramètres λ et μ ; le manuel 4h écrit
+ * **r et s** (« On attribue une valeur r à l'une des inconnues… », équations paramétriques « x = x_A + r x_u »). Ces modules
+ * ne changent pas (la 5e (6h) garde λ, μ) : comme `constanteK.ts` au chapitre 2, on RÉÉCRIT ce que voit l'élève ou le
+ * professeur, et on relit ce qu'il tape.
  *
- * Réécritures (rien d'autre n'est touché) :
- * - les rappels de saisie et messages qui expliquent comment TAPER λ ⁄ μ (« λ s'écrit l ou lambda ») sont remplacés par
- *   leur version r ⁄ s (ou k) ;
- * - puis λ (et la commande KaTeX `\lambda`) → la lettre de la droite (r ou k), μ (et `\mu`) → s. Dans une formule, la
- *   lettre est écrite entre accolades (`{r}`) : « \cdot\lambda » devient « \cdot{r} », jamais « \cdotr ».
- *
- * La SAISIE n'a rien à changer : la lecture du premier degré (`communAnalytique/lineaire.ts`) reconnaît déjà r, s, k et t
- * comme paramètres (`PARAMS`) ; λ ⁄ μ tapés (« l », « lambda », « mu ») restent acceptés.
+ * - SORTIE (`versManuel`) : λ → r, μ → s (texte et KaTeX : `\lambda`, `\mu`), après avoir remplacé les rappels de saisie
+ *   propres à λ ⁄ μ (« λ s'écrit lambda… ») par leur version en r, s.
+ * - ENTRÉE (`depuisManuel`) : la lettre r (R) tapée seule → λ, s (S) → μ, pour que les lecteurs partagés (qui ne
+ *   connaissent que λ ⁄ « l » ⁄ « lambda » et μ ⁄ « mu ») la comprennent ; « lambda », « l », « mu » restent acceptés.
+ * - `avecParametresManuel(def)` enveloppe une `DefinitionEcrans` entière (écran, `?code=`, papier, corrigé) ; les boutons
+ *   de l'ensemble des solutions reçoivent `parametres: ["r", "s"]` (ajout pur du socle).
+ * Seules les copies 64gen49–56 s'en servent (aucun autre générateur ne change).
  */
-import type { DefinitionEcrans } from "../../5e-4h/ui5e/ecransTrigo.types";
+import type { AideEcran, ChampEcran, DefinitionEcrans, Frag, ModeEcran, SaisieChamp } from "../../5e-4h/ui5e/ecransTrigo.types";
 
-/** Lettre du paramètre d'une droite : r (point et vecteur directeur), k (droite AB définie par deux points). */
-export type LettreDroite = "r" | "k";
+/** Rappels de saisie propres à λ, μ (modules partagés) → leur version r, s. */
+const PHRASES: [RegExp | string, string][] = [
+  ["Saisie : λ peut s'écrire lambda (ou l), μ peut s'écrire mu ; par exemple 7 − 13lambda.", "Saisie : une expression en r (et en s), par exemple 7 − 13r."],
+  ["Saisie : λ s'écrit l (ou lambda), μ s'écrit mu ; k ou t conviennent aussi.", "Saisie : une expression en r et en s, par exemple 7 + 13r − 2s."],
+  ["Saisie : λ s'écrit l (ou lambda) ; k ou t conviennent aussi.", "Saisie : une expression en r, par exemple 7 − 13r."],
+  [/ \((?:λ|μ)[^()]*s'écrit[^()]*\)/g, ""],
+];
 
-const AIDE_PLAN_56 = "Saisie : λ s'écrit l (ou lambda), μ s'écrit mu ; k ou t conviennent aussi.";
-const AIDE_DROITE_56 = "Saisie : λ s'écrit l (ou lambda) ; k ou t conviennent aussi.";
-
-/** Rappel de saisie (sous le dernier champ) d'une coordonnée en fonction du paramètre d'une droite. */
-export const aideParametreDroite = (L: LettreDroite) => `Saisie : le paramètre s'écrit ${L} ; ${L === "r" ? "k" : "r"} ou t conviennent aussi.`;
-/** Rappel de saisie d'une coordonnée en fonction des deux paramètres d'un plan. */
-export const AIDE_PARAMETRES_PLAN = "Saisie : les deux paramètres s'écrivent r et s.";
-
-/** Réécrit λ ⁄ μ d'un texte (ou d'une formule KaTeX) de la 5e (6h) avec les paramètres du manuel 4h. */
-export function parametresManuel(texte: string, L: LettreDroite = "r"): string {
-  if (!/[λμµ]|\\lambda|\\mu/.test(texte)) return texte;
-  return texte
-    .replace(AIDE_PLAN_56, AIDE_PARAMETRES_PLAN)
-    .replace(AIDE_DROITE_56, aideParametreDroite(L))
-    .replace(" (λ s'écrit l ou lambda)", "")
-    .replace(" (λ s'écrit l, μ s'écrit mu)", "")
-    .replace(/\\lambda(?![a-zA-Z])/g, `{${L}}`)
-    .replace(/λ/g, L)
-    .replace(/\\mu(?![a-zA-Z])/g, "{s}")
+/** Texte ou KaTeX vu par l'élève : λ → r, μ → s. */
+export function versManuel(s: string): string {
+  let t = s;
+  for (const [a, b] of PHRASES) t = typeof a === "string" ? t.split(a).join(b) : t.replace(a, b);
+  return t
+    .replace(/\\lambda(?![a-zA-Z])/g, "r")
+    .replace(/\\mu(?![a-zA-Z])/g, "s")
+    .replace(/λ/g, "r")
     .replace(/[μµ]/g, "s");
 }
 
-/** Même réécriture sur toutes les chaînes d'une valeur (fragments, champs d'écran, aides, corrigé) ; les fonctions (aperçu
- * KaTeX de ce qui est tapé, figure touchable) passent telles quelles. Rend une copie. */
-export function parametresManuelProfond<T>(x: T, L: LettreDroite = "r"): T {
-  if (typeof x === "string") return parametresManuel(x, L) as T;
-  if (Array.isArray(x)) return x.map((y) => parametresManuelProfond(y, L)) as T;
-  if (x && typeof x === "object") return Object.fromEntries(Object.entries(x).map(([k, v]) => [k, typeof v === "function" ? v : parametresManuelProfond(v, L)])) as T;
+/** Saisie de l'élève : r ⁄ s isolés (jamais dans un mot) → λ ⁄ μ, lus par les modules partagés. */
+export function depuisManuel(s: string): string {
+  return (s ?? "").replace(/(?<![A-Za-zÀ-ÿ])[rR](?![A-Za-zÀ-ÿ])/g, "λ").replace(/(?<![A-Za-zÀ-ÿ])[sS](?![A-Za-zÀ-ÿ])/g, "μ");
+}
+
+/** Réécrit toutes les chaînes d'une valeur (fragments, corrigé, objets) ; les fonctions sont gardées. */
+export function profond<T>(x: T): T {
+  if (typeof x === "string") return versManuel(x) as unknown as T;
+  if (Array.isArray(x)) return x.map((y) => profond(y)) as unknown as T;
+  if (x && typeof x === "object") {
+    const r: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(x as Record<string, unknown>)) r[k] = typeof v === "function" ? v : profond(v);
+    return r as T;
+  }
   return x;
 }
 
-/**
- * `DefinitionEcrans` d'une copie 6e (4h) : tout ce que voient l'élève et le professeur (écran, `?code=`, papier, corrigé)
- * passe par `parametresManuel`. La vérification (`diagnostiquer`), les phases et la figure ne changent pas.
- * `lettre` : lettre du paramètre d'une droite pour l'exercice (k pour une droite définie par deux points).
- */
-export function avecParametresManuel<E>(def: DefinitionEcrans<E, string>, lettre: (e: E) => LettreDroite = () => "r"): DefinitionEcrans<E, string> {
-  const m = <T>(e: E, x: T): T => parametresManuelProfond(x, lettre(e));
+export const fragsManuel = (f: Frag[]): Frag[] => profond(f);
+
+function saisieManuel(s: SaisieChamp): SaisieChamp {
+  if (s.type === "ensembleSolutions") {
+    const apercu = s.apercu;
+    return {
+      ...s,
+      placeholders: profond(s.placeholders),
+      ...(s.aideSaisie ? { aideSaisie: versManuel(s.aideSaisie) } : {}),
+      ...(apercu ? { apercu: (f, champs) => { const r = apercu(f, champs.map(depuisManuel)); return r === null ? null : versManuel(r); } } : {}),
+      parametres: ["r", "s"],
+    };
+  }
+  return profond(s);
+}
+
+function champManuel(c: ChampEcran): ChampEcran {
+  const apercuLatex = c.apercuLatex;
   return {
-    ...def,
-    mode: (e, p) => m(e, def.mode(e, p)),
-    libelle: (e, p) => m(e, def.libelle(e, p)),
-    consigneGenerale: (e) => m(e, def.consigneGenerale(e)),
-    consigne: (e, p) => m(e, def.consigne(e, p)),
-    ...(def.consigneEcran ? { consigneEcran: (e: E, p: string) => m(e, def.consigneEcran!(e, p)) } : {}),
-    ...(def.approchee ? { approchee: (e: E, p: string, v: string[]) => m(e, def.approchee!(e, p, v)) } : {}),
-    ...(def.aReprendre ? { aReprendre: (e: E, p: string, v: string[]) => m(e, def.aReprendre!(e, p, v)) } : {}),
-    ...(def.explicationChoix ? { explicationChoix: (e: E, p: string) => m(e, def.explicationChoix!(e, p)) } : {}),
-    ...(def.copie ? { copie: (e: E, p: string) => m(e, def.copie!(e, p)) } : {}),
-    ...(def.apercuEnonce ? { apercuEnonce: (e: E) => m(e, def.apercuEnonce!(e)) } : {}),
-    aide1: (e, p) => m(e, def.aide1(e, p)),
-    aide2: (e, p) => m(e, def.aide2(e, p)),
-    piege: (e, p, v) => m(e, def.piege(e, p, v)),
-    messageIllisible: (e, p) => m(e, def.messageIllisible(e, p)),
-    reponseAttendue: (e, p) => m(e, def.reponseAttendue(e, p)),
-    recap: (e, p) => m(e, def.recap(e, p)),
-    correction: (e) => m(e, def.correction(e)),
+    ...c,
+    label: versManuel(c.label),
+    ...(c.labelLatex !== undefined ? { labelLatex: versManuel(c.labelLatex) } : {}),
+    placeholder: versManuel(c.placeholder),
+    ...(c.aideSaisie ? { aideSaisie: versManuel(c.aideSaisie) } : {}),
+    ...(apercuLatex ? { apercuLatex: (t: string) => { const r = apercuLatex(depuisManuel(t)); return r === null ? null : versManuel(r); } } : {}),
+    ...(c.saisie ? { saisie: saisieManuel(c.saisie) } : {}),
+  };
+}
+
+function modeManuel(m: ModeEcran): ModeEcran {
+  if (m.type === "champs") return { ...m, champs: m.champs.map(champManuel), ...(m.symboles ? { symboles: profond(m.symboles) } : {}) };
+  if (m.type === "choix") return { ...m, options: profond(m.options) };
+  return m;
+}
+
+const aide = (a: AideEcran): AideEcran => profond(a);
+
+/** `DefinitionEcrans` avec les paramètres du manuel (r, s) : sorties réécrites, saisies relues. */
+export function avecParametresManuel<E, P extends string>(d: DefinitionEcrans<E, P>): DefinitionEcrans<E, P> {
+  const v = (x: string[]) => x.map(depuisManuel);
+  return {
+    ...d,
+    mode: (e, p) => modeManuel(d.mode(e, p)),
+    libelle: (e, p) => versManuel(d.libelle(e, p)),
+    consigneGenerale: (e) => profond(d.consigneGenerale(e)),
+    consigne: (e, p) => profond(d.consigne(e, p)),
+    ...(d.consigneEcran ? { consigneEcran: (e: E, p: P) => profond(d.consigneEcran!(e, p)) } : {}),
+    ...(d.approchee ? { approchee: (e: E, p: P, x: string[]) => { const r = d.approchee!(e, p, v(x)); return r === null ? null : versManuel(r); } } : {}),
+    aide1: (e, p) => aide(d.aide1(e, p)),
+    aide2: (e, p) => { const a = d.aide2(e, p); return a ? aide(a) : null; },
+    diagnostiquer: (e, p, x) => d.diagnostiquer(e, p, v(x)),
+    ...(d.aReprendre ? { aReprendre: (e: E, p: P, x: string[]) => { const r = d.aReprendre!(e, p, v(x)); return r ? profond(r) : null; } } : {}),
+    piege: (e, p, x) => { const r = d.piege(e, p, v(x)); return r ? profond(r) : null; },
+    messageIllisible: (e, p) => versManuel(d.messageIllisible(e, p)),
+    reponseAttendue: (e, p) => profond(d.reponseAttendue(e, p)),
+    recap: (e, p) => profond(d.recap(e, p)),
+    ...(d.explicationChoix ? { explicationChoix: (e: E, p: P) => versManuel(d.explicationChoix!(e, p)) } : {}),
+    ...(d.copie ? { copie: (e: E, p: P) => { const c = d.copie!(e, p); return c ? { ...c, lignes: profond(c.lignes) } : null; } } : {}),
+    ...(d.tableau ? { tableau: (e: E) => profond(d.tableau!(e)) } : {}),
+    correction: (e) => profond(d.correction(e)),
+    ...(d.apercuEnonce ? { apercuEnonce: (e: E) => profond(d.apercuEnonce!(e)) } : {}),
   };
 }

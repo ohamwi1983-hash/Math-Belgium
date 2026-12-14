@@ -7402,10 +7402,11 @@ l'identique par A et B), ligne du chapitre dans `chapitresFonctionnels.ts`.
   points : 64gen43 `deuxPoints`), **r et s** (plan), jamais λ ⁄ μ ; plans du repère **xOy, yOz, xOz** (5e (6h) : Oxy…) ;
   « π ≡ … », « d ≡ … ». Les textes écrits dans les copies le sont directement ; ceux des briques PARTAGÉES de la 5e (6h)
   (`communAnalytique/briques.ts` et `etapes.ts` : consignes, aides, corrigés, rappels de saisie, messages d'illisible et
-  messages ciblés, exemples « ex : 7 − 13λ ») passent par `commun64/parametresManuel64.ts::avecParametresManuel` (enveloppe de
-  la `DefinitionEcrans` : rappels « λ s'écrit l ou lambda » remplacés, puis λ → r ⁄ k et μ → s ; dans une formule la lettre est
-  écrite `{r}`, jamais collée à une commande ; vérification, phases et figure inchangées) — même principe que `constanteK.ts`
-  (chapitre « Intégrales et primitives »). Saisie : la lecture du premier degré connaît déjà r, s, k, t (`PARAMS`) ; λ ⁄ μ
+  messages ciblés, exemples « ex : 7 − 13λ ») passent par l'enveloppe de la `DefinitionEcrans`
+  `commun64/parametresManuel64.ts::avecParametresManuel` (fichier du chantier B, repris À L'IDENTIQUE : λ → r, μ → s à
+  l'affichage, r ⁄ s tapés relus λ ⁄ μ) ; pour la droite AB de 64gen43 (lettre k), `commun64/parametresDroiteK64.ts`
+  (`avecParametresLettre` : enveloppe de B pour r ⁄ s, réécriture λ → k sinon, la lettre écrite `{k}` dans une formule pour ne
+  jamais se coller à une commande KaTeX) — même principe que `constanteK.ts` (chapitre « Intégrales et primitives »). λ ⁄ μ
   tapés restent acceptés.
 - **Jamais** « produit scalaire », « n • AP », « déterminant », « cofacteur », « mineur », « Cramer », « Sarrus », « médiateur »,
   « distance » : « n est orthogonal à AP », « la somme des produits des composantes est nulle » (relation entre les composantes

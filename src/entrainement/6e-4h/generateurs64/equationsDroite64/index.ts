@@ -4,7 +4,7 @@
  * manuel 4h : synthèses 1 et 2 (vecteur directeur 4.1 ; équation vectorielle, équations paramétriques, équations
  * cartésiennes canoniques, cas d'une composante nulle), exercices 1 c, 2, 3 a–b, 10 séries 1 à 3). Copie de 56gen153
  * (5e (6h)). Paramètres du manuel : r pour une droite donnée par un point et un vecteur directeur, k pour la droite AB
- * définie par deux points (« AB ≡ x = x_A + k(x_B − x_A) … »), jamais λ (`commun64/parametresManuel64.ts`).
+ * définie par deux points (« AB ≡ x = x_A + k(x_B − x_A) … »), jamais λ (`commun64/parametresManuel64.ts` du chantier B pour r, `commun64/parametresDroiteK64.ts` pour k).
  *
  * Familles :
  * - `pointVecteur` GARDÉE (ex. 10 série 1 a, série 3 b) ; `deuxPoints` GARDÉE (ex. 2, 10 séries 2 et 3 c ; paramètre k) ;

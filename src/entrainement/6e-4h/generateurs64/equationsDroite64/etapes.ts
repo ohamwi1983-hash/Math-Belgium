@@ -4,10 +4,10 @@ import { calcul, ligne, piege, resultat, utilise } from "../../../export/corrige
 import type { EtapeA } from "../../../5e-6h/generateurs56/communAnalytique/etapes";
 import { EX_COMPOSANTE, etapeCartDroite, etapeDirection, etapeParamDroite } from "../../../5e-6h/generateurs56/communAnalytique/briques";
 import { add, AXES, cartDroiteL, comps, ecartL, l, mul, nbL, paramDroiteL, pointL, qp, sub, t, vecColL } from "../../../5e-6h/generateurs56/communAnalytique";
-import type { LettreDroite } from "../../commun64/parametresManuel64";
+import type { LettreDroite } from "../../commun64/parametresDroiteK64";
 import type { ExerciceED64 } from "./index";
 
-/** Couche C de `64gen43`. Les textes des briques partagées (λ) passent par `avecParametresManuel` (définition). */
+/** Couche C de `64gen43`. Les textes des briques partagées (λ) passent par `avecParametresLettre` (définition). */
 type E = ExerciceED64;
 
 const NOM_COORD = ["abscisse", "ordonnée", "cote"];
