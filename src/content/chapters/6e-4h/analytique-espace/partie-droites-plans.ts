@@ -639,7 +639,7 @@ export const sectionsDroitesPlans: ChapterSection[] = [
     essentiel: [
       R`Un **vecteur normal** à un plan est un vecteur non nul orthogonal à tout vecteur de ce plan.`,
       R`Le plan par $A(x_A\,;y_A\,;z_A)$, de vecteur normal $\vec{n}\begin{pmatrix} a \\ b \\ c \end{pmatrix}$, a pour équation $a(x - x_A) + b(y - y_A)$ $+ c(z - z_A) = 0$.`,
-      R`Dans l'autre sens, $(a\,;b\,;c)$ est un vecteur normal au plan $ax + by + cz + d = 0$.`,
+      R`Le vecteur $(a\,;b\,;c)$ est normal au plan $ax + by + cz + d = 0$.`,
     ],
     enTroisPhrases: [
       R`Un **vecteur normal** est orthogonal à tous les vecteurs du plan.`,
@@ -703,14 +703,6 @@ export const sectionsDroitesPlans: ChapterSection[] = [
           {
             kind: 'para',
             text: R`Deux vecteurs orthogonaux vérifient la relation $x_u x_v + y_u y_v + z_u z_v = 0$ ([[6e-4h/calcul-vectoriel-espace#orthogonaux]]). On obtient donc $a(x - x_A) + b(y - y_A)$ $+ c(z - z_A) = 0$.`,
-          },
-          {
-            kind: 'para',
-            text: R`**Dans l'autre sens.** Prends deux points $P$ et $Q$ du plan $ax + by + cz + d = 0$. Alors $ax_P + by_P + cz_P + d = 0$ et $ax_Q + by_Q + cz_Q + d = 0$.`,
-          },
-          {
-            kind: 'para',
-            text: R`On soustrait ces deux égalités : $a(x_Q - x_P) + b(y_Q - y_P)$ $+ c(z_Q - z_P) = 0$. Le vecteur $\vec{PQ}$ est donc orthogonal à $(a\,;b\,;c)$, pour tous les points $P$ et $Q$ du plan.`,
           },
         ],
       },
