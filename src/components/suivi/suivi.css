@@ -36,7 +36,7 @@ body:has(.suivi-page) { background: var(--paper); }
 .suivi-note { margin: 8px 0 0; font: 400 14.5px/1.5 var(--lecture); color: var(--ink-soft); }
 .suivi-sous { color: var(--ink-soft); font-weight: 400; }
 
-/* Choix de l'année : trois liens compacts, celui de la page en cours plein. */
+/* Choix de l'année : un lien compact par année (cinq depuis la 6e (4h), 14/12/2026), celui de la page en cours plein. */
 .suivi-annees { display: flex; gap: 4px; padding: 4px; margin: 0 0 12px; background: var(--line-soft); border-radius: 999px; }
 .suivi-annees a {
   display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 6px 14px; border-radius: 999px;
@@ -44,6 +44,11 @@ body:has(.suivi-page) { background: var(--paper); }
 }
 .suivi-annees a:hover { background: color-mix(in srgb, var(--surface) 60%, transparent); }
 .suivi-annees a[aria-current="page"] { background: var(--ink); color: var(--surface); font-weight: 600; }
+/* Cinq années sur un téléphone : liens resserrés, pour que la rangée tienne dans 358 px sans défilement de la page. */
+@media (max-width: 440px) {
+  .suivi-annees { gap: 2px; }
+  .suivi-annees a { flex: 1 1 auto; padding: 6px 6px; font-size: 14px; }
+}
 
 .suivi-confiance {
   display: flex; align-items: flex-start; gap: 10px; margin: 0 0 16px; padding: 11px 13px; border-radius: var(--radius);

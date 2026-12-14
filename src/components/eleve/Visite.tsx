@@ -25,7 +25,7 @@ function noterFaite(cle: string): void {
   }
 }
 
-/** Élément visible portant `data-visite="…"` (l'accueil garde les quatre années dans le DOM ; le menu du professeur
+/** Élément visible portant `data-visite="…"` (l'accueil garde toutes les années dans le DOM ; le menu du professeur
  * existe en colonne ET en barre du bas). */
 function cibleVisible(nom: string): HTMLElement | null {
   for (const el of document.querySelectorAll<HTMLElement>(`[data-visite="${nom}"]`)) if (el.getClientRects().length > 0) return el

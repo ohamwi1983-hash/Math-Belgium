@@ -34,6 +34,7 @@ import { equationsInequationsTrigonometriques } from './chapters/5e-6h/equations
 import { orthogonaliteEspace } from './chapters/5e-6h/orthogonalite-espace'
 import { geometrieVectorielle } from './chapters/5e-6h/geometrie-vectorielle'
 import { geometrieAnalytiqueEspace } from './chapters/5e-6h/geometrie-analytique-espace'
+import { fonctionsExponentiellesLogarithmes } from './chapters/6e-4h/fonctions-exponentielles-logarithmes'
 
 export interface LevelEntry {
   slug: string
@@ -45,6 +46,7 @@ const NIVEAUX_BRUTS: LevelEntry[] = [
   { slug: '4e', label: '4e', chapters: [fonctionSecondDegre, equationsInequationsSecondDegre, caracteristiquesFonctionsReference, statistiqueDescriptive, cercleTrigonometriqueTriangles, calculVectoriel, geometrieAnalytiquePlane, geometrieDansEspace] },
   { slug: '5e-4h', label: '5e (4h)', chapters: [fonctionsComposees, trigonometrie, suites, limitesAsymptotes, deriveesApplications, statistiqueDeuxVariables] },
   { slug: '5e-6h', label: '5e (6h)', chapters: [nombresReelsSuites, fonctionsTrigonometriques, equationsInequationsTrigonometriques, limitesEtAsymptotes, continuite, deriveesEtApplications, orthogonaliteEspace, geometrieVectorielle, geometrieAnalytiqueEspace, statistiqueADeuxVariables] },
+  { slug: '6e-4h', label: '6e (4h)', chapters: [fonctionsExponentiellesLogarithmes] },
   { slug: '6e-6h', label: '6e (6h)', chapters: [fonctionsReciproquesCyclometriques, fonctionsExponentielles, fonctionsLogarithmes, primitivesIntegrales, nombresComplexes, probabilites, analyseCombinatoire, variablesAleatoires, lieuxGeometriques, coniques] },
 ]
 
@@ -55,7 +57,7 @@ const NIVEAUX_BRUTS: LevelEntry[] = [
 export const LEVELS_BRUTS: readonly LevelEntry[] = NIVEAUX_BRUTS
 
 /**
- * Registre de navigation : un niveau (4e / 5e-4h / 5e-6h / 6e-6h) et la liste de ses chapitres.
+ * Registre de navigation : un niveau (4e / 5e-4h / 5e-6h / 6e-4h / 6e-6h) et la liste de ses chapitres.
  * Ajouter un chapitre = ajouter son fichier de données ici, jamais une nouvelle route codée à la main.
  * Chaque chapitre est OUVERT une fois avec les numéros du site (`lib/renvoisPoints.ts::ouvrirRenvois`) : « point
  * [[#resoudre]] » y devient « point 3 », exactement le texte d'avant ; la numérotation du professeur (« Mon ordre des

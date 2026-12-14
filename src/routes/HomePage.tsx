@@ -18,7 +18,7 @@ import { chapitresDuSite, numeroDuSite, ordreDuSite, ordreRegle, useOrdreDuSite,
 /** Teinte par niveau — réutilise les jetons déjà dédiés au codage couleur des diagrammes
  * (`--accent`/`--sky`/`--good`/`--plan`, voir `index.css`), jamais une couleur inventée pour l'occasion.
  * Par slug (et non par rang) : ajouter une année ne change pas la couleur des autres. */
-const LEVEL_TONE: Record<string, string> = { '4e': 'accent', '5e-4h': 'sky', '5e-6h': 'good', '6e-6h': 'plan' }
+const LEVEL_TONE: Record<string, string> = { '4e': 'accent', '5e-4h': 'sky', '5e-6h': 'good', '6e-4h': 'rose', '6e-6h': 'plan' }
 
 const BASE_URL = ADRESSE_SITE
 

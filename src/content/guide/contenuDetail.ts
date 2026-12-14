@@ -6455,6 +6455,278 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
    }
   ]
  },
+ "6e-4h/fonctions-exponentielles-logarithmes": {
+  "points": [
+   {
+    "n": 1,
+    "id": "reciproque",
+    "titre": "Réciproque",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "Le miroir f / f⁻¹",
+      "tag": "reciproque-miroir-widget"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "id": "injective",
+    "titre": "Fonction injective",
+    "exercices": [
+     {
+      "titre": "Réciproque d’une fonction",
+      "code": "64gen1",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen1",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "La droite horizontale",
+      "tag": "droite-horizontale-widget"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "id": "croissance-exponentielle",
+    "titre": "Croissance exponentielle",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "Rapports ou différences ?",
+      "tag": "rapports-differences-widget"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "id": "exponentielle",
+    "titre": "Fonction exponentielle",
+    "exercices": [
+     {
+      "titre": "Puissances à exposant réel sans calculatrice",
+      "code": "64gen2",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen2",
+      "externe": true
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 5,
+    "id": "graphique-exponentielle",
+    "titre": "Graphique de aˣ",
+    "exercices": [
+     {
+      "titre": "Lire une courbe exponentielle",
+      "code": "64gen3",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen3",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Fais varier la base a",
+      "tag": "exponentielle-widget"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "id": "nombre-e",
+    "titre": "Le nombre e",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "Vers e : (1 + 1⁄n)ⁿ et les intérêts composés",
+      "tag": "vers-e-widget"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "id": "logarithme",
+    "titre": "Fonction logarithme",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "Le miroir expₐ / logₐ",
+      "tag": "log-exp-miroir-widget"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "id": "graphique-logarithme",
+    "titre": "Graphique de logₐ",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 9,
+    "id": "proprietes",
+    "titre": "Propriétés des logarithmes",
+    "exercices": [
+     {
+      "titre": "Propriétés du logarithme",
+      "code": "64gen4",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen4",
+      "externe": true
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 10,
+    "id": "equations",
+    "titre": "Équations",
+    "exercices": [
+     {
+      "titre": "Équations exponentielles et logarithmiques",
+      "code": "64gen5",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen5",
+      "externe": true
+     },
+     {
+      "titre": "Détective d’erreurs : exponentielles et logarithmes",
+      "code": "64gen14",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen14",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "D’où vient la fausse solution ?",
+      "tag": "solution-parasite-log-widget"
+     }
+    ]
+   },
+   {
+    "n": 11,
+    "id": "problemes",
+    "titre": "Problèmes",
+    "exercices": [
+     {
+      "titre": "Problèmes de croissance exponentielle",
+      "code": "64gen11",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen11",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Dater un reste organique",
+      "tag": "datation-carbone14-widget"
+     }
+    ]
+   },
+   {
+    "n": 12,
+    "id": "derivees",
+    "titre": "Dérivées",
+    "exercices": [
+     {
+      "titre": "Dérivées des exponentielles et des logarithmes",
+      "code": "64gen7",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen7",
+      "externe": true
+     },
+     {
+      "titre": "Graphique de la fonction dérivée",
+      "code": "64gen10",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen10",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Trouve la base dont la tangente a une pente de 1",
+      "tag": "tangente-exponentielle-widget"
+     }
+    ]
+   },
+   {
+    "n": 13,
+    "id": "hospital",
+    "titre": "Règle de l’Hospital",
+    "exercices": [
+     {
+      "titre": "Limites et règle de l’Hospital",
+      "code": "64gen9",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen9",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Le rattrapage : aˣ contre xⁿ",
+      "tag": "rattrapage-exponentielle-widget"
+     }
+    ]
+   },
+   {
+    "n": 14,
+    "id": "echelles",
+    "titre": "Échelles logarithmiques",
+    "exercices": [
+     {
+      "titre": "Échelles logarithmiques",
+      "code": "64gen12",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen12",
+      "externe": true
+     },
+     {
+      "titre": "Linéariser des données",
+      "code": "64gen13",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen13",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Repère normal ou semi-logarithmique",
+      "tag": "echelle-semi-log-widget"
+     },
+     {
+      "nom": "La règle à calcul",
+      "tag": "regle-a-calcul-widget"
+     }
+    ]
+   },
+   {
+    "n": 15,
+    "id": "inequations",
+    "titre": "Inéquations",
+    "exercices": [
+     {
+      "titre": "Inéquations exponentielles et logarithmiques",
+      "code": "64gen6",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen6",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Domaine d’abord, solution ensuite",
+      "tag": "inequation-logarithmique-widget"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "titre": "Quiz vrai/faux : réviser tout le chapitre",
+    "code": "64gen15",
+    "competences": [
+     "Connaître"
+    ],
+    "href": "https://plateforme-maths.vercel.app/6e-4h/64gen15",
+    "externe": true
+   }
+  ]
+ },
  "6e-6h/fonctions-reciproques-cyclometriques": {
   "points": [
    {

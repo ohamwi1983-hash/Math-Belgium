@@ -769,6 +769,82 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
     { cle: 'étude de f(x) = x·arctan(x)', enonce: "Étudie complètement la fonction $f(x) = x\\arctan(x)$ : domaine, parité, limites et asymptotes, sens de variation et extremum." },
   ],
   },
+  // 6e (4h) — Fonctions exponentielles et logarithmes (`src/content/chapters/6e-4h/fonctions-exponentielles-logarithmes/`).
+  // Appariement PAR CLÉ (build strict : `CHAPITRES_ENONCES_VERIFIES`) — la clé est un morceau du label du bloc d'exemple.
+  // Démonstrations = celles du manuel 4h (produit, puissance, quotient, changement de base, (aˣ)′, (logₐ x)′).
+  'fonctions-exponentielles-logarithmes': {
+  reciproque: [
+    { cle: 'la réciproque de 5 ⁄ (x − 1)', enonce: "Détermine l'expression de la réciproque de la fonction $f$ définie par $f(x) = \\dfrac{5}{x-1}$, puis vérifie-la sur une valeur." },
+    { cle: 'la réciproque de x² n’est pas une fonction', enonce: "Détermine la réciproque de la fonction $f$ définie par $f(x) = x^2$ et explique pourquoi elle n'est pas une fonction." },
+  ],
+  injective: [
+    { cle: 'le cube et la racine cubique', enonce: "Justifie que $f : \\mathbb{R} \\to \\mathbb{R} : x \\mapsto x^3$ admet une fonction réciproque, puis donne cette réciproque." },
+    { cle: 'restreindre le carré pour l’inverser', enonce: "Donne la réciproque de $x \\mapsto x^2$ restreinte à $\\mathbb{R}^+$, puis celle de $x \\mapsto x^2$ restreinte à $\\mathbb{R}^-$, en précisant à chaque fois l'ensemble de départ et l'ensemble d'arrivée." },
+  ],
+  'croissance-exponentielle': [
+    { cle: 'des bactéries qui doublent toutes les demi-heures', enonce: "Une culture compte 200 bactéries au départ ; leur nombre double toutes les demi-heures. Écris le nombre de bactéries $f(x)$ après $x$ heures, puis calcule $f(1{,}5)$." },
+    { cle: 'les abonnés d’une chaîne vidéo', enonce: "Une chaîne compte $1\\,200$, $1\\,500$, $1\\,870$, $2\\,350$ et $2\\,930$ abonnés aux mois 0 à 4. Le modèle est-il linéaire ou exponentiel ? Donne son expression et estime le nombre d'abonnés au mois 6." },
+  ],
+  exponentielle: [
+    { cle: 'calculer des puissances sans calculatrice', enonce: "Calcule sans calculatrice : $8^{\\frac{2}{3}}$, $27^{-\\frac{1}{3}}$, $2^{1{,}5} \\cdot 2^{0{,}5}$, $\\left(5^{\\sqrt{2}}\\right)^{\\sqrt{2}}$ et $4^{0{,}5} \\cdot 9^{0{,}5}$." },
+  ],
+  'graphique-exponentielle': [
+    { cle: 'le graphique de 2ˣ⁻¹ + 3', enonce: "À partir du graphique de $y = 2^x$, construis celui de $y = 2^{x-1} + 3$. Donne son domaine, son image, son asymptote et ses limites en $-\\infty$ et en $+\\infty$." },
+  ],
+  logarithme: [
+    { cle: 'calculer un logarithme sans calculatrice', enonce: "Calcule sans calculatrice : $\\log_2 8$, $\\log_5 \\dfrac{1}{25}$, $\\log_4 2$ et $\\log_{\\frac{1}{3}} 9$." },
+    { cle: 'passer d’une écriture à l’autre', enonce: "Détermine $r$ tel que $\\log r = \\dfrac{1}{2}$, puis $x$ tel que $\\ln x = 3$, puis $x$ tel que $10^x = 7$. Que valent $\\ln 1$, $\\ln e$ et $\\log 1\\,000$ ?" },
+  ],
+  'graphique-logarithme': [
+    { cle: 'domaine et graphique de log₃(x − 1)', enonce: "Donne le domaine, la racine et l'asymptote de $f(x) = \\log_3(x - 1)$, puis compare son graphique à celui de $g(x) = \\log_3 x - 1$." },
+  ],
+  proprietes: [
+    { cle: 'logarithme d’un produit', enonce: "Démontre que, pour $a \\in \\mathbb{R}_0^+ \\setminus \\{1\\}$ et $x, y > 0$, $\\log_a(x \\cdot y) = \\log_a x + \\log_a y$." },
+    { cle: 'logarithme d’une puissance', enonce: "Démontre que, pour $a \\in \\mathbb{R}_0^+ \\setminus \\{1\\}$, $x > 0$ et $r$ réel, $\\log_a x^r = r \\cdot \\log_a x$." },
+    { cle: 'logarithme d’un quotient', enonce: "Démontre que, pour $a \\in \\mathbb{R}_0^+ \\setminus \\{1\\}$ et $x, y > 0$, $\\log_a \\dfrac{x}{y} = \\log_a x - \\log_a y$." },
+    { cle: 'utiliser les trois règles', enonce: "Sachant que $\\log 2 \\approx 0{,}301$ et $\\log 5 \\approx 0{,}699$, calcule sans calculatrice $\\log 500$ et $\\log 32$, puis exprime $\\ln \\dfrac{e^2}{5}$ à l'aide de $\\ln 5$." },
+    { cle: 'Démonstration — changement de base', enonce: "Démontre que, pour $a, b \\in \\mathbb{R}_0^+ \\setminus \\{1\\}$ et $x > 0$, $\\log_a x = \\dfrac{\\log_b x}{\\log_b a}$." },
+    { cle: 'un logarithme à la calculatrice', enonce: "Calcule à la calculatrice, à $10^{-4}$ près : $\\log_2 10$ et $\\log_3 50$. Calcule aussi $\\log_5 0{,}2$ et explique le résultat." },
+  ],
+  equations: [
+    { cle: 'mettre une puissance en évidence', enonce: "Résous l'équation $2^{x+2} + 2^{x+1} = 24$." },
+    { cle: 'même base e', enonce: "Résous l'équation $e^{2x-1} - \\dfrac{1}{e^3} = 0$." },
+    { cle: 'substitution t = eˣ', enonce: "Résous l'équation $e^{2x} + 2e^x - 8 = 0$." },
+    { cle: 'isoler la puissance, puis prendre ln', enonce: "Résous l'équation $5e^{2-x} + 3 = 18$." },
+    { cle: 'deux bases différentes', enonce: "Résous l'équation $2^{x+1} = 3^{x-1}$." },
+    { cle: 'l’inconnue dans la base', enonce: "Résous l'équation $\\log_x 9 = 2$." },
+    { cle: 'regrouper, puis vérifier la condition d’existence', enonce: "Résous l'équation $\\ln x + \\ln(x - 2) = \\ln 3$." },
+    { cle: 'une propriété d’abord, puis le second degré', enonce: "Résous l'équation $2\\ln 2 + \\ln(x^2 - 1) = \\ln(6x)$." },
+  ],
+  problemes: [
+    { cle: 'combien d’années pour doubler', enonce: "On place $1\\,000$ € à intérêts composés, au taux de 2,5 % par an. Au bout de combien d'années le capital aura-t-il doublé ?" },
+    { cle: 'une voiture qui perd de la valeur', enonce: "Une voiture neuve coûte $24\\,000$ € et perd 15 % de sa valeur chaque année. Que vaut-elle après 10 ans ? Au cours de quelle année passe-t-elle sous $6\\,000$ € ?" },
+    { cle: 'demi-vie du césium 137', enonce: "Un élément radioactif suit $N(t) = N_0 \\cdot e^{-\\lambda t}$. Montre que sa demi-vie vaut $\\dfrac{\\ln 2}{\\lambda}$. Le césium 137 a une demi-vie de 30 ans : au bout de combien de temps 99 % des atomes auront-ils disparu ?" },
+  ],
+  derivees: [
+    { cle: 'Démonstration — dérivée de aˣ', enonce: "En admettant que $(e^x)' = e^x$, démontre que, pour $a \\in \\mathbb{R}_0^+ \\setminus \\{1\\}$, $(a^x)' = a^x \\cdot \\ln a$." },
+    { cle: 'dériver des exponentielles', enonce: "Calcule les dérivées de $e^{3x^2+1}$, de $5^{2x-1}$ et de $x \\cdot e^x$." },
+    { cle: 'Démonstration — dérivée de logₐ x', enonce: "En admettant que $(\\ln x)' = \\dfrac{1}{x}$, démontre que, pour $a \\in \\mathbb{R}_0^+ \\setminus \\{1\\}$ et $x > 0$, $(\\log_a x)' = \\dfrac{1}{x \\cdot \\ln a}$." },
+    { cle: 'dériver des logarithmes', enonce: "Calcule les dérivées de $\\ln(x^2 + 3)$, de $\\log(4x - 1)$ et de $\\dfrac{\\ln x}{x}$, en précisant où elles sont valables." },
+    { cle: 'tangente et sens de variation', enonce: "Donne la tangente à la courbe de $\\ln x$ au point $(1\\,;0)$, puis au point $(e\\,;1)$. Étudie ensuite le sens de variation de $f(x) = x\\ln x - x$ sur $]0\\,;+\\infty[$." },
+  ],
+  hospital: [
+    { cle: 'une forme 0 ⁄ 0', enonce: "Calcule $\\lim\\limits_{x \\to 2} \\dfrac{x^3 - 3x - 2}{x^2 - 4}$ et $\\lim\\limits_{x \\to 1} \\dfrac{\\ln x}{x - 1}$." },
+    { cle: 'une forme ∞ ⁄ ∞, deux fois', enonce: "Calcule $\\lim\\limits_{x \\to +\\infty} \\dfrac{e^x}{x^2}$." },
+    { cle: 'une forme 0 · ∞ réécrite en quotient', enonce: "Calcule $\\lim\\limits_{x \\to 0^+} x\\ln x$." },
+  ],
+  echelles: [
+    { cle: 'lire une échelle logarithmique', enonce: "Sur une échelle logarithmique de base 10, quel nombre est placé à 3,2 unités de l'origine ? À quelle distance de l'origine faut-il placer $40\\,000$ ?" },
+    { cle: 'deux entreprises, même taux de croissance', enonce: "Deux chiffres d'affaires de $40\\,000$ € et de $900\\,000$ € augmentent chacun de 12 % par an. Explique pourquoi leurs graphiques sont deux droites parallèles dans un repère semi-logarithmique." },
+    { cle: 'linéariser des données', enonce: "Des mesures annuelles valent $65$ ; $84{,}5$ ; $109{,}9$ ; $142{,}8$ et $185{,}6$ pour $x = 1$ à $5$. En calculant $z = \\ln y$, montre qu'elles suivent un modèle exponentiel et donne ce modèle." },
+  ],
+  inequations: [
+    { cle: 'inéquation exponentielle, base plus grande que 1', enonce: "Résous l'inéquation $2^{x^2 - 3} \\leq 2$." },
+    { cle: 'base entre 0 et 1 : le sens s’inverse', enonce: "Résous les inéquations $0{,}5^{3x} \\geq 0{,}5^6$ et $\\left(\\dfrac{1}{3}\\right)^x < 5$." },
+    { cle: 'Exemple résolu — inéquation logarithmique', enonce: "Résous l'inéquation $\\log_2(x - 3) \\leq 3$." },
+    { cle: 'base 1 ⁄ 2 et condition d’existence', enonce: "Résous l'inéquation $\\log_{\\frac{1}{2}}(2x - 1) > -2$." },
+  ],
+  },
   // Appariement PAR CLÉ (build strict : `CHAPITRES_ENONCES_VERIFIES`) — la clé est le badge (ou le
   // label, ou le début du contenu) du bloc d'exemple du cours (`src/content/chapters/6e-6h/fonctions-exponentielles.ts`).
   'fonctions-exponentielles': {
@@ -2999,7 +3075,7 @@ export function apparierEnoncesDemonstration(chapitreSlug: string, section: Chap
 
 /** Chapitres dont l'appariement énoncé ↔ exemple est EXIGÉ complet au build (aucun énoncé orphelin,
  * aucun bloc sans énoncé). */
-export const CHAPITRES_ENONCES_VERIFIES = ['fonctions-reciproques-cyclometriques', 'fonctions-logarithmes', 'fonctions-exponentielles', 'primitives-integrales', 'caracteristiques-fonctions-reference', 'trigonometrie', 'equations-inequations-second-degre', 'statistique-descriptive', 'suites', 'limites-asymptotes', 'fonction-second-degre', 'cercle-trigonometrique-triangles', 'geometrie-dans-espace', 'calcul-vectoriel', 'geometrie-analytique-plane', 'derivees-applications', 'nombres-complexes', 'fonctions-composees', 'probabilites', 'analyse-combinatoire', 'variables-aleatoires', 'lieux-geometriques', 'coniques', 'statistique-deux-variables', 'nombres-reels-suites', 'fonctions-trigonometriques', 'limites-et-asymptotes', 'continuite', 'derivees-et-applications', 'statistique-a-deux-variables', 'equations-inequations-trigonometriques', 'orthogonalite-espace', 'geometrie-vectorielle', 'geometrie-analytique-espace']
+export const CHAPITRES_ENONCES_VERIFIES = ['fonctions-reciproques-cyclometriques', 'fonctions-exponentielles-logarithmes', 'fonctions-logarithmes', 'fonctions-exponentielles', 'primitives-integrales', 'caracteristiques-fonctions-reference', 'trigonometrie', 'equations-inequations-second-degre', 'statistique-descriptive', 'suites', 'limites-asymptotes', 'fonction-second-degre', 'cercle-trigonometrique-triangles', 'geometrie-dans-espace', 'calcul-vectoriel', 'geometrie-analytique-plane', 'derivees-applications', 'nombres-complexes', 'fonctions-composees', 'probabilites', 'analyse-combinatoire', 'variables-aleatoires', 'lieux-geometriques', 'coniques', 'statistique-deux-variables', 'nombres-reels-suites', 'fonctions-trigonometriques', 'limites-et-asymptotes', 'continuite', 'derivees-et-applications', 'statistique-a-deux-variables', 'equations-inequations-trigonometriques', 'orthogonalite-espace', 'geometrie-vectorielle', 'geometrie-analytique-espace']
 
 /** Bloc de DÉMONSTRATION (« Démonstration — … », « Démonstration alternative — … ») : seuls ces
  * blocs alimentent le type « Formule + démonstration ». Les exemples résolus (calculs) ne sont plus
@@ -5205,6 +5281,144 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
           "Une vitesse négative signifie-t-elle que le mobile ralentit ? Justifie en reliant ta réponse au signe de l'accélération.",
         corrige:
           "Non — $v(t) < 0$ signifie seulement que le mobile se déplace dans le sens négatif, pas qu'il ralentit. Ralentir signifie que la valeur ABSOLUE de la vitesse diminue, ce qui dépend de la comparaison des signes de $v(t)$ et de $a(t)$ : si les deux sont du même signe, le mobile accélère (même en reculant plus vite) ; s'ils sont de signes opposés, il ralentit. Le signe de v seul ne permet jamais cette conclusion.",
+      },
+    ],
+  },
+  // 6e (4h) — Fonctions exponentielles et logarithmes : questions « pourquoi », écrites à la main (14/12/2026).
+  'fonctions-exponentielles-logarithmes': {
+    reciproque: [
+      {
+        enonce: "Pourquoi les graphiques d'une fonction et de sa réciproque sont-ils symétriques par rapport à la droite $y = x$ ?",
+        corrige:
+          "Passer de $f$ à sa réciproque, c'est permuter $x$ et $y$ : chaque point $(a\\,;b)$ du graphique de $f$ devient le point $(b\\,;a)$. Dans un repère orthonormé, $(b\\,;a)$ est exactement le symétrique de $(a\\,;b)$ par rapport à la droite $y = x$.",
+      },
+      {
+        enonce: "$f^{-1}(x)$ et $\\dfrac{1}{f(x)}$ désignent-ils la même chose ? Justifie avec un exemple.",
+        corrige:
+          "Non. $f^{-1}$ défait $f$ : elle rend le nombre de départ. $\\dfrac{1}{f(x)}$ est seulement l'inverse du nombre $f(x)$. Pour $f(x) = \\dfrac{5}{x-1}$, $f^{-1}(x) = 1 + \\dfrac{5}{x}$, alors que $\\dfrac{1}{f(x)} = \\dfrac{x-1}{5}$.",
+      },
+    ],
+    injective: [
+      {
+        enonce: "Pourquoi la réciproque d'une fonction qui n'est pas injective ne peut-elle pas être une fonction ?",
+        corrige:
+          "Si deux nombres différents ont la même image, le chemin inverse associe à cette image deux nombres. Une fonction ne donne jamais deux images à un même nombre : la réciproque n'est donc pas une fonction. Exemple : $3$ et $-3$ ont pour carré $9$.",
+      },
+      {
+        enonce: "Pourquoi restreindre le domaine de $x \\mapsto x^2$ à $\\mathbb{R}^+$ permet-il de trouver une réciproque ?",
+        corrige:
+          "Sur $\\mathbb{R}^+$, deux réels différents ont des carrés différents : la fonction restreinte est injective. Sa réciproque est donc une fonction, la racine carrée $\\sqrt{x}$.",
+      },
+    ],
+    'croissance-exponentielle': [
+      {
+        enonce: "Comment distinguer, dans un tableau à pas constant, une croissance linéaire d'une croissance exponentielle ?",
+        corrige:
+          "Pour une croissance linéaire, les différences de deux valeurs qui se suivent sont constantes : on ajoute toujours la même quantité. Pour une croissance exponentielle, ce sont les rapports qui sont constants : on multiplie toujours par le même nombre.",
+      },
+    ],
+    exponentielle: [
+      {
+        enonce: "Pourquoi la base d'une fonction exponentielle doit-elle être strictement positive et différente de 1 ?",
+        corrige:
+          "Avec une base négative, certaines puissances n'existent pas dans $\\mathbb{R}$ : $(-4)^{\\frac{1}{2}} = \\sqrt{-4}$. Avec la base 1, $1^x = 1$ pour tout $x$ : la fonction est constante et n'est plus une vraie exponentielle.",
+      },
+    ],
+    'graphique-exponentielle': [
+      {
+        enonce: "Pourquoi la courbe de $a^x$ ne coupe-t-elle jamais l'axe des abscisses ?",
+        corrige:
+          "Une puissance $a^x$ d'une base strictement positive est toujours strictement positive : elle ne vaut jamais 0. La courbe s'approche de l'axe (asymptote $y = 0$) sans jamais le toucher.",
+      },
+      {
+        enonce: "Pourquoi les graphiques de $2^x$ et de $\\left(\\dfrac{1}{2}\\right)^x$ sont-ils symétriques par rapport à l'axe vertical ?",
+        corrige:
+          "$\\left(\\dfrac{1}{2}\\right)^x = \\dfrac{1}{2^x} = 2^{-x}$. La valeur en $x$ de l'une est la valeur en $-x$ de l'autre : les points $(x\\,;y)$ et $(-x\\,;y)$ se répondent par une symétrie d'axe vertical.",
+      },
+    ],
+    'nombre-e': [
+      {
+        enonce: "Pourquoi un capital placé à 100 % par an ne peut-il jamais dépasser $e$ fois sa valeur, même si les intérêts sont versés de plus en plus souvent ?",
+        corrige:
+          "Avec $n$ versements par an, le capital est multiplié par $\\left(1 + \\dfrac{1}{n}\\right)^n$. Ce nombre augmente avec $n$, mais de moins en moins vite : il se rapproche de sa limite $e \\approx 2{,}718$ sans jamais l'atteindre.",
+      },
+    ],
+    logarithme: [
+      {
+        enonce: "Pourquoi une fonction exponentielle admet-elle une fonction réciproque ?",
+        corrige:
+          "$\\exp_a$ est strictement croissante si $a > 1$ et strictement décroissante si $0 < a < 1$. Dans les deux cas, deux réels différents ont des images différentes : elle est injective. Sa réciproque est donc une fonction, le logarithme de base $a$.",
+      },
+      {
+        enonce: "Pourquoi $\\log_a x$ n'existe-t-il que pour $x > 0$ ?",
+        corrige:
+          "$\\log_a x$ est l'exposant $y$ tel que $a^y = x$. Or $a^y$ est toujours strictement positif : aucun exposant ne donne 0 ou un nombre négatif.",
+      },
+    ],
+    'graphique-logarithme': [
+      {
+        enonce: "Pourquoi toutes les courbes $y = \\log_a x$ passent-elles par le point $(1\\,;0)$ ?",
+        corrige:
+          "Toutes les courbes $y = a^x$ passent par $(0\\,;1)$, car $a^0 = 1$. Leurs reflets par rapport à $y = x$ passent donc tous par $(1\\,;0)$ : $\\log_a 1 = 0$ pour toute base.",
+      },
+    ],
+    proprietes: [
+      {
+        enonce: "Pourquoi le logarithme transforme-t-il un produit en somme ?",
+        corrige:
+          "Un logarithme est un exposant. Pour multiplier deux puissances de même base, on additionne les exposants : $a^r \\cdot a^s = a^{r+s}$. L'exposant d'un produit est donc la somme des exposants : $\\log_a(xy) = \\log_a x + \\log_a y$.",
+      },
+      {
+        enonce: "Pourquoi le changement de base permet-il de calculer n'importe quel logarithme avec une calculatrice qui n'a que $\\log$ et $\\ln$ ?",
+        corrige:
+          "La formule $\\log_a x = \\dfrac{\\ln x}{\\ln a}$ (ou $\\dfrac{\\log x}{\\log a}$) écrit un logarithme de base quelconque à l'aide de deux logarithmes que la calculatrice connaît.",
+      },
+    ],
+    equations: [
+      {
+        enonce: "Pourquoi faut-il écrire la condition d'existence avant de regrouper des logarithmes dans une équation ?",
+        corrige:
+          "Regrouper peut agrandir le domaine : $\\ln x + \\ln(x - 2)$ n'existe que pour $x > 2$, alors que $\\ln\\big(x(x - 2)\\big)$ existe aussi pour $x < 0$. Une solution de l'équation regroupée peut donc ne pas être une solution de départ. La condition d'existence permet de l'écarter.",
+      },
+      {
+        enonce: "Après avoir posé $t = a^x$, pourquoi rejette-t-on toute solution $t \\leq 0$ ?",
+        corrige:
+          "$t = a^x$ est toujours strictement positif. Une valeur $t \\leq 0$ ne correspond donc à aucun réel $x$.",
+      },
+    ],
+    problemes: [
+      {
+        enonce: "Pourquoi a-t-on besoin d'un logarithme pour trouver au bout de combien de temps une quantité double ?",
+        corrige:
+          "Le temps est l'exposant : il faut résoudre $r^t = 2$. Le logarithme fait descendre l'exposant : $t \\cdot \\ln r = \\ln 2$, donc $t = \\dfrac{\\ln 2}{\\ln r}$.",
+      },
+    ],
+    derivees: [
+      {
+        enonce: "Pourquoi la dérivée de $a^x$ contient-elle le facteur $\\ln a$ ?",
+        corrige:
+          "$a^x = e^{x \\cdot \\ln a}$. En dérivant avec la règle de la chaîne, l'exposant $x \\cdot \\ln a$ donne le facteur $\\ln a$ : $(a^x)' = a^x \\cdot \\ln a$. Ce facteur vaut 1 seulement pour $a = e$.",
+      },
+    ],
+    hospital: [
+      {
+        enonce: "Pourquoi faut-il vérifier la forme indéterminée avant d'appliquer la règle de l'Hospital ?",
+        corrige:
+          "La règle n'est vraie que pour une forme $\\dfrac{0}{0}$ ou $\\dfrac{\\infty}{\\infty}$. Ailleurs, elle peut donner un résultat faux : $\\lim\\limits_{x \\to 0} \\dfrac{e^x + 1}{x + 1} = 2$, mais le quotient des dérivées donnerait 1.",
+      },
+    ],
+    echelles: [
+      {
+        enonce: "Pourquoi une croissance exponentielle devient-elle une droite dans un repère semi-logarithmique ?",
+        corrige:
+          "Pour $f(x) = b \\cdot a^x$, $\\log f(x) = \\log b + x \\cdot \\log a$ : c'est une expression du premier degré en $x$. Sur l'axe logarithmique, on lit $\\log f(x)$ : les points sont alignés, et la pente $\\log a$ dépend seulement du taux de croissance.",
+      },
+    ],
+    inequations: [
+      {
+        enonce: "Pourquoi le sens d'une inégalité s'inverse-t-il quand la base est comprise entre 0 et 1 ?",
+        corrige:
+          "Pour $0 < a < 1$, $\\exp_a$ et $\\log_a$ sont strictement décroissantes : le plus grand nombre a la plus petite image. Passer d'une inégalité entre images à une inégalité entre nombres inverse donc le sens.",
       },
     ],
   },

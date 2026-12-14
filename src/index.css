@@ -2920,6 +2920,11 @@ body:has(.accueil) { background: var(--paper); }
 .onglet-annee:hover { background: color-mix(in srgb, var(--surface) 60%, transparent); }
 .onglet-annee[aria-selected="true"] { background: var(--ink); color: var(--surface); font-weight: 600; }
 .onglet-compte { display: none; }
+/* Cinq années sur un téléphone (6e (4h), 14/12/2026) : onglets resserrés, chaque libellé tient dans son onglet. */
+@media (max-width: 440px) {
+  .annees-onglets { gap: 2px; }
+  .onglet-annee { padding: 8px 4px; font-size: 14px; }
+}
 
 .annees-choix h2 { margin: 4px 0 6px; font: 700 22px/1.2 var(--serif); color: var(--ink); }
 .choix-aide { margin: 0; max-width: 52ch; font: 400 16px/1.55 var(--lecture); color: var(--ink-soft); }

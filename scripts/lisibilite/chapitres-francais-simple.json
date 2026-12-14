@@ -77,6 +77,11 @@
       "exceptions": []
     },
     {
+      "chapitre": "6e-4h/fonctions-exponentielles-logarithmes",
+      "themes": ["fonctions", "derivees", "limites", "logarithmes", "exponentielles", "reciproques-cyclometriques"],
+      "exceptions": []
+    },
+    {
       "chapitre": "6e-6h/fonctions-exponentielles",
       "themes": ["fonctions", "derivees", "exponentielles"],
       "exceptions": []

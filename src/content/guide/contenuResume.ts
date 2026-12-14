@@ -4,17 +4,17 @@ import type { ResumeContenu } from './contenuTypes'
 
 export const CONTENU: ResumeContenu = {
  "chiffres": {
-  "annees": 4,
-  "chapitres": 34,
-  "points": 305,
-  "exercices": 559,
-  "quiz": 28,
+  "annees": 5,
+  "chapitres": 35,
+  "points": 320,
+  "exercices": 573,
+  "quiz": 29,
   "ateliers": 293,
-  "exemples": 1123,
-  "demonstrations": 360,
-  "cartes": 1135,
-  "mots": 1874,
-  "figures": 638
+  "exemples": 1160,
+  "demonstrations": 366,
+  "cartes": 1191,
+  "mots": 1946,
+  "figures": 658
  },
  "annees": [
   {
@@ -272,6 +272,22 @@ export const CONTENU: ResumeContenu = {
      "exemples": 16,
      "cartes": 23,
      "mots": 49
+    }
+   ]
+  },
+  {
+   "slug": "6e-4h",
+   "label": "6e (4h)",
+   "chapitres": [
+    {
+     "slug": "fonctions-exponentielles-logarithmes",
+     "titre": "Fonctions exponentielles et logarithmes",
+     "points": 15,
+     "exercices": 14,
+     "ateliers": 13,
+     "exemples": 37,
+     "cartes": 56,
+     "mots": 72
     }
    ]
   },

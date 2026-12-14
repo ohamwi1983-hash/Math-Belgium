@@ -8826,3 +8826,62 @@ KaTeX dans le panneau, rotation au glisser), 0 échec. Captures : `scratchpad/an
 
 - **56gen180 « Détective d'erreurs : géométrie vectorielle »** (chantier DÉTECTIVES, 14/12/2026) : carte ajoutée à la fin du point 17 (`applications-geometriques`, dernier point du chapitre ; ajout en fin de blocs), description en français simple ; huit types d'erreur des points 5 à 16 (« origine − extrémité », cote oubliée, colinéarité sur deux composantes, troisième équation de coplanarité, travail avec sin θ, angle en B avec AB, orthogonalité testée comme une colinéarité, signe d'Al Kashi). Rien d'autre changé au cours. Détail : `feuilles-evaluations.md`, « 5e (6h) — Détective d'erreurs 56gen177–56gen180 ».
 - **Encarts « Le sais-tu ? » ⁄ « À quoi ça sert ? »** (chantier ENCARTS, 14/12/2026) : 2 ⁄ 3 → 5 ⁄ 7, à la fin des points (avant leurs cartes) : point 2 buse d'imprimante 3D (x = x_A + λ(x_B − x_A)), point 5 coupe oblique de scanner (voxels proches de ax + by + cz = d), point 6 faces cachées d'un jeu vidéo (signe de n · AC), point 8 Seki 1683 ⁄ Leibniz 1693 ⁄ Sylvester 1850 (« matrice »), point 9 développement de Laplace (1772, orbites ; Vandermonde 1771), point 16 aliment des poules (système 3 × 3, solution (50 ; 20 ; 30)), point 18 Cramer 1750 (conique par cinq points, règle en annexe ; Maclaurin 1748) ; image déjà présente (leibniz).
+
+- **6e (4h), Chapitre 1 — Fonctions exponentielles et logarithmes** (`6e-4h/fonctions-exponentielles-logarithmes`, chantier
+  COURS, 14/12/2026) : nouvelle année `6e-4h` « 6e (4h) » (`LEVELS`, avant `6e-6h` ; couleur `rose` dans `LEVEL_TONE`) et
+  son premier chapitre, écrit d'après le manuel 4h (introduction, explorations 1–7, synthèses 1–13, exercices 1–50 ; p. 27–30
+  non fournies). **Un seul chapitre** (décision du professeur) : la réciproque d'une fonction d'abord, comme pont vers le
+  logarithme (logₐ = réciproque de expₐ). Fichiers : `chapters/6e-4h/fonctions-exponentielles-logarithmes.ts` (en-tête,
+  « Avant de commencer », formulaire, synthèse) et quatre parties `…/partie-{reciproque,exponentielles,logarithmes,derivees}.ts` ;
+  lexique `lexiques/6e-4h/fonctions-exponentielles-logarithmes.ts` (72 mots).
+  - **Plan = ordre de la synthèse** (15 points, 4 parties) : « Le pont : la réciproque » 1 `reciproque`, 2 `injective` ;
+    « Croissance et fonctions exponentielles » 3 `croissance-exponentielle`, 4 `exponentielle` (définition 1.3 et propriétés
+    des puissances 1.4 regroupées), 5 `graphique-exponentielle` (+ transformations, ex. 5, 6, 15), 6 `nombre-e` ; « Les
+    logarithmes » 7 `logarithme`, 8 `graphique-logarithme`, 9 `proprietes`, 10 `equations` (ex. résolus 16 a, 22 a, 23 a
+    repris avec d'autres nombres), 11 `problemes` (exercices « Transférer ») ; « Dérivées, limites et échelles » 12 `derivees`,
+    13 `hospital` (+ croissances comparées, ex. 12), 14 `echelles` (repère semi-logarithmique, pH, Richter, linéariser, ex. 48),
+    15 `inequations` (« Pour aller plus loin », ex. 49–50, point court).
+  - **Démonstrations = celles du manuel 4h seulement** (6, `exempleLibre` « Démonstration — … ») : logarithme d'un produit,
+    d'une puissance, d'un quotient, changement de base, dérivée de aˣ (par aˣ = e^(x·ln a)), dérivée de logₐ x (par le
+    changement de base) ; (eˣ)′ = eˣ et (ln x)′ = 1/x admises comme dans le manuel ; e défini par la limite de (1 + 1/x)ˣ.
+  - **Allégé depuis les chapitres 6e (6h)** (inchangés) : ni surjective ⁄ bijective, ni dérivée d'une réciproque, ni
+    homographiques, ni arcfonctions ; ni ln défini comme nombre dérivé en 0, ni dominance ou limite fondamentale démontrées,
+    ni démonstrations des inéquations, ni étude complète, asymptote oblique, parité de la dérivée, paramètres depuis des
+    conditions graphiques, dérivation logarithmique, formes 1^∞, hyperboliques, croissance logistique. Repris : textes en
+    français facile (machine qui défait, miroir y = x, bactérie, a⁰ = 1, question que pose un logarithme, domaine qui
+    s'arrête en 0, pourquoi le quotient des dérivées), figures `curvePlot` redessinées (aucune photo du manuel), 13 ateliers
+    6h tels quels (`reciproque-miroir`, `droite-horizontale`, `rapports-differences`, `exponentielle`, `vers-e`,
+    `log-exp-miroir`, `solution-parasite-log`, `datation-carbone14`, `tangente-exponentielle`, `rattrapage-exponentielle`,
+    `echelle-semi-log`, `regle-a-calcul`, `inequation-logarithmique`), aucune vidéo, aucun atelier nouveau.
+  - **Encarts** : 8 « Le sais-tu ? » (Dirichlet 1837, Malthus 1798, Bernoulli 1683 ⁄ Euler, Napier 1614 et Bürgi 1620, Briggs
+    1615 ⁄ 1624, Saint-Vincent 1647 et Sarasa 1649, L'Hospital 1696 ⁄ Jean Bernoulli, Oughtred vers 1622) et 7 « À quoi ça
+    sert ? » (loi de Moore 1965 ⁄ 1975, frettes de guitare 2^(−n⁄12), bits log₂ N, décibels +3 dB, carbone 14, pH, Richter) ;
+    images déjà présentes seulement (dirichlet, malthus, euler, napier, briggs, saint-vincent, oughtred, microprocessor,
+    piano-keys, punchcard).
+  - **Cartes « S'entraîner »** (`chantier: '6e-4h'`, ids prévus, alignés ensuite par le coordinateur) : 64gen1 (point 2),
+    64gen2 (4), 64gen3 (5), 64gen4 (9), 64gen5 et 64gen14 détective (10), 64gen11 (11), 64gen7 et 64gen10 (12), 64gen9 (13),
+    64gen12 et 64gen13 (14), 64gen6 (15), quiz 64gen15 dans la synthèse.
+  - **Erreurs du manuel non recopiées** : p. 17 « (x + 1⁄x)ˣ » (lu (1 + 1⁄x)ˣ) ; p. 22, changement de base appuyé sur « 1.11 »
+    (c'est le logarithme d'une PUISSANCE, 1.12) ; p. 21–22, puissance et quotient démontrés en citant « 1.4 (1) » (règles (4)
+    et (2)) ; p. 22, « ln(e⁄3) ≈ −0,986 » (−0,0986 ; exemple non repris) ; p. 5 et 17, e « découvert par Napier » ⁄ base du
+    système de 1614 (non repris : Bernoulli 1683, Euler) ; p. 41–42, eau pure 10⁻⁸ (10⁻⁷, pH 7) ; p. 49, « croissante
+    exponentielle » ; p. 58, magnitude 5 ≈ Hiroshima (avec log E = 4,8 + 1,5M, la bombe ≈ 6·10¹³ J donne M ≈ 6 : c'est ce qui
+    est écrit) ; p. 51, « à 400 g près » (non repris). Nombres recalculés : `scratchpad/6e4h/cours/calculs.py`.
+  - **Registres** : `ENONCES_DEMONSTRATION['fonctions-exponentielles-logarithmes']` (43 énoncés par clé, slug dans
+    `CHAPITRES_ENONCES_VERIFIES`), `QUESTIONS_COMPREHENSION[…]` (21 questions), `questionsFormules/niveau6e4h.ts` (23
+    questions, `FORMULES_6E_4H`) ; français simple déclaré (thèmes `fonctions`, `derivees`, `limites`, `logarithmes`,
+    `exponentielles`, `reciproques-cyclometriques`).
+  - **Année « 6e (4h) »** (`LEVELS`, entre « 5e (6h) » et « 6e (6h) ») : `LEVEL_TONE` `rose` de l'accueil ; onglets de
+    l'accueil et liens d'année de « Ma progression » resserrés sous 440 px (`index.css`, `suivi.css` : cinq années tiennent à
+    390 px sans défilement). Restent au chantier des générateurs : `LEVEL_LABELS`, `chapitresFonctionnels.ts`,
+    `NIVEAU_HEURES_VERS_LEVELSLUG` et le texte « Sont fonctionnels : … » du panneau des évaluations.
+  - **Vérifications (14/12/2026)** : `npm run build` complet (132 pages pré-rendues, dont 96 du guide : +1 chapitre et +1
+    fiche de contenu du guide ; 35 liens de chapitres dans l'accueil pré-rendu ; lisibilité, liens, énoncés, aides OK) ;
+    `controle:lecture` OK ; `scripts/verif-6e4h/cours-verif-texte.mjs` (2 105 chaînes, 0 problème) ;
+    `scripts/verif-6e4h/cours-verif-page.mjs` (carte, 15 points, Réviser, S'entraîner à 390 ⁄ 1 280 px, clair ⁄ sombre :
+    72 vues, 0 `$`, 0 `[[`, 0 erreur KaTeX, 0 formule qui déborde — 20 formules longues coupées en plusieurs `$…$`, dont
+    le formulaire —, 0 étiquette de figure rognée — graduations du repère semi-logarithmique écrites 10⁴…10⁷ —, 0 erreur
+    console ; accueil sans choix et 6e (4h) choisie, « Reprendre », recherche « logarithme » → chapitre) ;
+    `scripts/verif-6e4h/cours-verif-annees.mjs` (professeur simulé : `/suivi`, `/suivi/plan`, `/entrainer`, `/profil`,
+    `/carnet/classes`, `/espace/preparer` à 390 ⁄ 1 280 px : années dans l'ordre 4e, 5e (4h), 5e (6h), 6e (4h), 6e (6h), 0
+    défilement, 0 erreur console) ; les 13 ateliers ouverts un à un, 0 erreur.
