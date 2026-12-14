@@ -7388,3 +7388,65 @@ que l'élève ou le professeur voit (énoncés, consignes, aides, corrigés, mes
   adaptateur papier, fonctions d'écran, corrigés, détective, banque du quiz ; échec sur une constante C, un K, ou deux sens
   de k dans une même sortie ; saisies « + k ⁄ + C ⁄ sans » acceptées) ; `ch2-A-pur` ⁄ `ch2-B-collecteur` comparent copie et
   original après `memeConstante` (C ⁄ k ⁄ K, c ⁄ k, a ⁄ k ramenés à un même jeton).
+
+## 6e (4h), « Probabilité » — 64gen63–64gen67 (chantier GÉNÉRATEURS B, 14/12/2026)
+
+COPIES SÉPARÉES de générateurs 6e (6h) du chapitre « Les probabilités » (outil de copie du chapitre 2 : fichiers propres au
+générateur source copiés sous `6e-4h/generateurs64/<nom>/`, même arborescence relative, imports réécrits, le partagé
+IMPORTÉ ; en tête de chaque fichier « Copie 6e (4h) de `…` ») ; les 6gen d'origine ne changent pas (`git diff 9c248fb6 --
+src/entrainement/6e-6h` vide). En-tête « 6e (4h) — Entraînement », sous-titre « Probabilité », espace insécable avant « : »
+dans les titres. Constante `CH_64_PROBABILITE` (slug `probabilite`, créée à l'identique par A et B), ligne du chapitre dans
+`chapitresFonctionnels.ts`. Renvois au cours par NOTION (`commun64/coursPointsProba64.ts`, bloc « 64gen63–69 » : propriétés,
+opérations, équiprobabilité, arbre pondéré, Venn ⁄ tableau, probabilité conditionnelle), jamais « (cours, point n) ».
+**Jamais** « Bayes », « probabilités totales », « combinaison », « dénombrement », « espérance », « binomiale » dans ce que
+voient l'élève ou le professeur : la conditionnelle se calcule par la définition P(A|B) = P(A ∩ B) ⁄ P(B) lue sur l'arbre
+(synthèses 9–10 du manuel), P(E) « en additionnant les chemins qui mènent à E ».
+
+- **64gen63** ← 6gen32 « Indépendance et probabilité conditionnelle » : TOUTES les familles gardées (A pannes — ex. 17 a–b, 18,
+  29 ; A union — ex. 21 ; B test d'indépendance — ex. 20 c, 12 c ; B tableau donné — ex. 20 b, 23, 26 b, 27 a ; B reconstruire
+  — ex. 12 a, 26 a, 27 ; C arbre conditionnel — ex. 25, 34). Dossier 6h PARTAGÉ (familles de 6gen32 réutilisées par 6gen33) :
+  `index.ts`, adaptateur, corrigé et `formatIndependanceBayes.ts` copiés de force (`inclure`), familles et vérification
+  IMPORTÉES ; instance = original à graine et variante égales. Textes réécrits : consigne et aides de C (« Utilise la
+  définition de la probabilité conditionnelle », « On additionne les deux chemins qui mènent à E »), libellés d'étapes, du
+  catalogue et de la famille, corrigé, barème (« somme des chemins vers E », « 0 pt sur la probabilité conditionnelle »),
+  titre du document « Indépendance et probabilité conditionnelle — Évaluation ».
+- **64gen64** ← 6gen33 « Probabilité : problèmes » : A anniversaires (ex. 30), B épreuves répétées, chemins comptés dans l'arbre
+  (ex. 31, 32, 13 a), C trois éléments indépendants, exactement 1 ou 2 (ex. 35 d, 37 b, 29 b), E arbre conditionnel en problème
+  (ex. 25, 34), F série ⁄ parallèle ⁄ mixte (ex. 37 c–d). RETIRÉE : G « mélange de deux urnes » (dé truqué choisi au hasard
+  puis probabilités totales : aucun exercice du manuel 4h de cette forme) — supprimée des types, des phases, du format, de la
+  vérification, du corrigé et de l'adaptateur ; tirage libre parmi 5 familles (instance = original à variante égale).
+- **64gen65** ← 6gen76 « Quand l'intuition se trompe » : Méré (événement contraire et produit, introduction du manuel, ex. 1)
+  et deux enfants (compositions non équiprobables : synthèse 5, contre-exemple de l'équiprobabilité, ex. 4 c). RETIRÉE : Monty
+  Hall (aucun exercice du manuel 4h) — supprimée partout ; tirage libre Méré ⁄ deux enfants à parts égales (instance = original
+  à variante égale). Écarts voulus : placeholders « ex. 7 » → « ex : 7 » (convention « ex : », exemples jamais justes) ;
+  réponse acceptée « au lieu de compter les issues » (6gen76 : « au lieu du dénombrement »).
+- **64gen66** ← 6gen163 « Détective d'erreurs : probabilités » : les six erreurs gardées (toutes possibles en matière 4h :
+  mauvais contraire de « au moins un », réunion sans l'intersection, conditionnelle inversée, produit sans remise, chemin non
+  multiplié, un seul ordre compté) ; renvois au cours par notion, « probabilités totales » → « somme des chemins vers D »,
+  libellé « Un seul ordre compté (couples ordonnés) » (6gen163 : « (dénombrement) »). Instance = original.
+- **64gen67** ← 6gen69 quiz vrai ⁄ faux : mécanique copiée, banque TRIÉE ⁄ RÉÉCRITE `quizProbabilite64/…/banque.ts` (8 thèmes =
+  les 8 points du cours, dans l'ordre de la synthèse ; 116 affirmations, 60 vraies, 13 à 17 par thème ; reprises de 6gen69
+  annotées « 6gen69 thème#n », réécrites sans Bayes ni probabilités totales ; retirées : dérangements, 4!, partition, vestiaire,
+  bourse ; nouvelles depuis le manuel 4h — expérience aléatoire, Ω, fréquence a posteriori ⁄ a priori, ex. 2–6, 10, 12–14, 16,
+  21, 24, 25, 28, 31, 32, 34 ; « A impossible ⇔ P(A) = 0 » seulement pour Ω fini) ; `nombreExercices` = taille réelle du thème.
+- **64gen68–69** : réserve, non utilisés. **Écarté d'office** : 6gen161 (espérance).
+- **Branchements** (blocs « 64gen63–69 ») : `registry.ts`, `EVALUATION_ADAPTER_REGISTRY_64` (`versionPapier`), union
+  `IdGenerateurPilote`, `generateursPilote.ts` (64gen63 et 64gen66 → `probabilite-conditionnelle`, 64gen64 → `arbre-pondere`,
+  64gen65 → `equiprobabilite`), `QUIZ_THEMES_EVALUATION_PILOTE` (un thème par point du cours), `banquesVraiFaux.ts`
+  (`probabilite`), `chapitresFonctionnels.ts`. Pas de `REGROUPEMENTS` (les originaux n'en ont pas).
+- **Vérifications** (`scripts/verif-6e4h/ch5-B-*`) : `ch5-B-collecteur.ts` (500 tirages libres + 250 par variante : familles
+  gardées seulement et toutes tirées, `?code=` reproductible, instance = original à graine et variante égales, sorties papier
+  en KaTeX strict, 0 mot interdit, réponses recalculées par des solveurs indépendants — fractions exactes des tableaux,
+  énumération des chemins et des configurations, issues des deux enfants, scénarios du détective — et jugées justes, pièges
+  refusés, illisibles → `parse_error`, « ex : … » jamais justes ; banque du quiz : KaTeX, doublons, équilibre, 42 affirmations
+  chiffrées recalculées, sessions sans répétition) ; `ch5-B-parcours.mjs` (Playwright, 390 px clair et 1 280 px sombre, un
+  `?code=` par variante, parcours complet, quiz : un thème) ; `ch5-B-panneau.ts` (branchements) et `ch5-B-panneau.mjs`
+  (panneau `/evaluation` sur un build de test avec un chapitre FACTICE temporaire, jamais commité).
+- **Mesuré (14/12/2026)** : collecteur 10 750 tirages (500 libres + 250 par variante), ≈ 551 000 formules KaTeX, 31 378 réponses
+  justes recalculées acceptées, 15 119 pièges ⁄ réponses modifiées refusés, 10 750 illisibles → `parse_error`, instances =
+  original 9 750 ⁄ 9 750 comparables, 0 anomalie ; verdicts du test d'indépendance 198 ⁄ 175 ⁄ 192, affirmations F 382 vraies ⁄
+  405 fausses. Playwright : 78 parcours complets (390 px clair, 1 280 px sombre), 150 écrans, 0 erreur console, 0 débordement,
+  « Je bloque » ouvert 336 fois (chapitre factice) ; écran « configurations » de 64gen64 C : « 12abc » est LU « 1 et 2 »
+  (lecture souple des chiffres 1 à 3 de 6gen33, gardée). Documents : 82 HTML (évaluations 2 séries interdite ⁄ autorisée,
+  aménagées, corrigés, grilles, feuilles, vrai ⁄ faux du quiz), 246 mesures 680 ⁄ 820 ⁄ 1 280 px, 0 défaut. Panneau 6e + 4H :
+  22 ⁄ 22 (390 et 1 280 px), branchements 46 ⁄ 46.

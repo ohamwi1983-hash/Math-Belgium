@@ -85,6 +85,9 @@ export const CH_64_INTEGRALES: ChapitreInfo = { chantier: '6e-4h', chapitreSlug:
 // 6e (4h), chapitre « Calcul vectoriel dans l'espace » (14/12/2026) — 64gen28–34 (GÉNÉRATEURS A) et 64gen35–42 (GÉNÉRATEURS B) :
 // même constante, créée à l'identique par les deux chantiers.
 export const CH_64_VECTEURS_ESPACE: ChapitreInfo = { chantier: '6e-4h', chapitreSlug: 'calcul-vectoriel-espace', chapitreTitle: "Calcul vectoriel dans l'espace" }
+// 6e (4h), chapitre « Probabilité » (14/12/2026) — 64gen57–62 (GÉNÉRATEURS A) et 64gen63–69 (GÉNÉRATEURS B) :
+// même constante, créée à l'identique par les deux chantiers.
+export const CH_64_PROBABILITE: ChapitreInfo = { chantier: '6e-4h', chapitreSlug: 'probabilite', chapitreTitle: 'Probabilité' }
 const CH_4E_CARACTERISTIQUES_FONCTIONS_REFERENCE: ChapitreInfo = { chantier: '4e', chapitreSlug: 'caracteristiques-fonctions-reference', chapitreTitle: "Caractéristiques d'une fonction et fonctions de référence" }
 const CH_4E_STATISTIQUE_DESCRIPTIVE: ChapitreInfo = { chantier: '4e', chapitreSlug: 'statistique-descriptive', chapitreTitle: 'Statistique descriptive à une variable' }
 const CH_4E_CERCLE_TRIGONOMETRIQUE_TRIANGLES: ChapitreInfo = { chantier: '4e', chapitreSlug: 'cercle-trigonometrique-triangles', chapitreTitle: 'Cercle trigonométrique & triangles quelconques' }
@@ -787,4 +790,12 @@ export const ENTRAINEMENT_REGISTRY: Record<string, EntrainementEntry> = {
   '64gen41': entree(CH_64_VECTEURS_ESPACE, () => import('./6e-4h/App64gen41').then((m) => ({ default: m.App64gen41 }))), // ← 56gen180 (détective d'erreurs)
   '64gen42': entree(CH_64_VECTEURS_ESPACE, () => import('./6e-4h/App64gen42').then((m) => ({ default: m.App64gen42 }))), // ← 56gen152 (quiz vrai/faux, banque propre)
   // --- fin 64gen35–42 ---
+  // --- 64gen63–69 : 6e (4h), « Probabilité » (chantier GÉNÉRATEURS B, 14/12/2026) — copies séparées de générateurs 6e (6h)
+  // réduites aux familles du manuel 4h (64gen68–69 : réserve, non utilisés) ---
+  '64gen63': entree(CH_64_PROBABILITE, () => import('./6e-4h/App64gen63').then((m) => ({ default: m.App64gen63 }))), // ← 6gen32 (indépendance, probabilité conditionnelle)
+  '64gen64': entree(CH_64_PROBABILITE, () => import('./6e-4h/App64gen64').then((m) => ({ default: m.App64gen64 }))), // ← 6gen33 (problèmes, sans G)
+  '64gen65': entree(CH_64_PROBABILITE, () => import('./6e-4h/App64gen65').then((m) => ({ default: m.App64gen65 }))), // ← 6gen76 (intuition, sans Monty Hall)
+  '64gen66': entree(CH_64_PROBABILITE, () => import('./6e-4h/App64gen66').then((m) => ({ default: m.App64gen66 }))), // ← 6gen163 (détective d'erreurs)
+  '64gen67': entree(CH_64_PROBABILITE, () => import('./6e-4h/App64gen67').then((m) => ({ default: m.App64gen67 }))), // ← 6gen69 (quiz vrai/faux, banque triée)
+  // --- fin 64gen63–69 ---
 }

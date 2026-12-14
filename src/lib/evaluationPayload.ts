@@ -196,6 +196,9 @@ export type IdGenerateurPilote =
   // --- 64gen35–42 (chantier GÉNÉRATEURS B, 6e (4h) « Calcul vectoriel dans l'espace », 14/12/2026 ; quiz 64gen42 : thèmes) ---
   | '64gen35' | '64gen36' | '64gen37' | '64gen38' | '64gen39' | '64gen40' | '64gen41'
   // --- fin 64gen35–42 ---
+  // --- 64gen63–69 (chantier GÉNÉRATEURS B, 6e (4h) « Probabilité », 14/12/2026 ; quiz 64gen67 : thèmes) ---
+  | '64gen63' | '64gen64' | '64gen65' | '64gen66'
+  // --- fin 64gen63–69 ---
 
 export type { GeneratorConfig }
 
@@ -590,6 +593,17 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'distance-norme', quizTheme: 'piegesClassiques', label: '' },
   { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'orthogonaux', quizTheme: 'orthogonaux', label: '' },
   // --- fin 64gen42 ---
+  // --- 64gen67 (chantier GÉNÉRATEURS B, 14/12/2026) : quiz vrai/faux 6e (4h) « Probabilité », banque triée ⁄ réécrite
+  // `6e-4h/generateurs64/quizProbabilite64/…/banque.ts`, `quizChapitre` omis (génération locale) ; un thème par point du COURS. ---
+  { chapitreSlug: 'probabilite', sectionId: 'experience-aleatoire', quizTheme: 'experienceAleatoire', label: '' },
+  { chapitreSlug: 'probabilite', sectionId: 'operations-evenements', quizTheme: 'operations', label: '' },
+  { chapitreSlug: 'probabilite', sectionId: 'frequence-probabilite', quizTheme: 'frequence', label: '' },
+  { chapitreSlug: 'probabilite', sectionId: 'proprietes', quizTheme: 'proprietes', label: '' },
+  { chapitreSlug: 'probabilite', sectionId: 'equiprobabilite', quizTheme: 'equiprobabilite', label: '' },
+  { chapitreSlug: 'probabilite', sectionId: 'arbre-pondere', quizTheme: 'arbre', label: '' },
+  { chapitreSlug: 'probabilite', sectionId: 'venn-tableau', quizTheme: 'vennTableau', label: '' },
+  { chapitreSlug: 'probabilite', sectionId: 'probabilite-conditionnelle', quizTheme: 'conditionnelle', label: '' },
+  // --- fin 64gen67 ---
 ]
 
 export function generateursPourSection(chapitreSlug: string, sectionId: string): GeneratorConfig[] {

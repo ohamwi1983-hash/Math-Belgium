@@ -1264,6 +1264,17 @@ EVALUATION_ADAPTER_REGISTRY_64['64gen39'] = versionPapier(adaptateur64gen39) as 
 EVALUATION_ADAPTER_REGISTRY_64['64gen40'] = versionPapier(adaptateur64gen40) as unknown as AdaptateurFeuilleExercices<never>
 EVALUATION_ADAPTER_REGISTRY_64['64gen41'] = versionPapier(adaptateur64gen41) as unknown as AdaptateurFeuilleExercices<never>
 // --- fin 64gen35–42 ---
+// --- 64gen63–69 : 6e (4h), « Probabilité » (chantier GÉNÉRATEURS B, 14/12/2026) — copies séparées de générateurs 6e (6h)
+// (`6e-4h/generateurs64/…`), même `versionPapier` ; le quiz 64gen67 passe par `banquesVraiFaux.ts`.
+import { adaptateurEvaluationIndependanceBayes as adaptateur64gen63 } from '../entrainement/6e-4h/generateurs64/independanceConditionnelle/generateurs6e/independanceBayes/exportEvaluation'
+import { adaptateurEvaluationProbabilitesProblemes as adaptateur64gen64 } from '../entrainement/6e-4h/generateurs64/problemesProbabilite/generateurs6e/probabilitesProblemes/exportEvaluation'
+import { adaptateurEvaluationParadoxesProbabilites as adaptateur64gen65 } from '../entrainement/6e-4h/generateurs64/intuitionProbabilite/generateurs6e/paradoxesProbabilites/exportEvaluation'
+import { adaptateurEvaluationDetectiveProba as adaptateur64gen66 } from '../entrainement/6e-4h/generateurs64/detectiveProbabilite64/generateurs6e/detectiveProbabilites/exportEvaluation'
+EVALUATION_ADAPTER_REGISTRY_64['64gen63'] = versionPapier(adaptateur64gen63) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_64['64gen64'] = versionPapier(adaptateur64gen64) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_64['64gen65'] = versionPapier(adaptateur64gen65) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_64['64gen66'] = versionPapier(adaptateur64gen66) as unknown as AdaptateurFeuilleExercices<never>
+// --- fin 64gen63–69 ---
 
 /** Lookup unique par `generatorId`, tous chantiers portés confondus — `evaluationLocal.ts` n'a pas
  * à savoir quel chantier a produit quel générateur. Chaque adaptateur reçoit ici son
