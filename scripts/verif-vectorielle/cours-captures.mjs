@@ -10,7 +10,7 @@ const ouvrirTiroirs = async (page) => {
   for (let k = 0; k < 8; k++) {
     const n = await page.evaluate(() => {
       let c = 0
-      document.querySelectorAll('button[aria-expanded="false"]').forEach((b) => { if (!b.closest('header,nav,.site-header') && b.offsetParent) { b.click(); c++ } })
+      document.querySelectorAll('button[aria-expanded="false"]').forEach((b) => { if (!b.closest('header,nav,.site-header') && !b.matches('[data-bouton-lecture],[aria-haspopup]') && b.offsetParent) { b.click(); c++ } })
       document.querySelectorAll('button').forEach((b) => { if (b.offsetParent && /Montrer (toute|tout|l.étape suivante)|Tout montrer/i.test(b.innerText)) { b.click(); c++ } })
       document.querySelectorAll('details:not([open])').forEach((d) => { d.open = true; c++ })
       return c

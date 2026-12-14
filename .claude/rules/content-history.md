@@ -8708,3 +8708,18 @@ en `recap.entrainement`) + `geometrie-vectorielle/partie-{espace,composantes,pro
   5 (résultat −25) ; ex. 19 d ambigu (quels u, v ?) → vecteurs propres au cours ; 10.9 définition imprécise pour u, v colinéaires ;
   ex. 30 « pente de 2 % » prise comme dénivelé ≈ 50 m (exact 49,99 m, travail ≈ −883 MJ) ; g = 9,81 N⁄kg partout. Nombres
   recalculés : `scratchpad/vectorielle/cours/calculs.py`. Textes et figures reformulés, aucune photo reprise.
+- **Formules longues coupées** en plusieurs `$…$` (aux signes « = », « ⟺ », « ≈ » de premier niveau ; quelques-unes à la main :
+  distance en carrés « |AB|² = (x_B − x_A)² + … », centre de gravité composante par composante dans le formulaire) : à 390 px,
+  57 formules dépassaient 262 px, 0 après. Mesure sans build : `scripts/verif-vectorielle/cours-largeur-formules.mjs <base>
+  [seuil]` (chaque formule rendue dans la vraie page, police du cours).
+
+Vérifié (13–14/12/2026) : `tsc -b` OK ; `verifier-liens-chapitres` OK (152 liens nommés, 147 « utilise », 419 renvois à un
+point) ; `verifier-enonces-evaluation` OK (strict) ; `controle:lecture` OK (54 366 formules) et `test:lecture` 229 / 229 ;
+`controle:lisibilite` OK (9 353 mots, 1 091 phrases, 8,6 mots par phrase, 0 phrase > 25 mots, 0 mot de manuel, 53 mots du
+cours) ; `scripts/verif-vectorielle/cours-verif-texte.mjs` (2 033 chaînes, KaTeX strict, 0 problème) ; build complet OK
+(128 pages pré-rendues, dont 94 du guide). Playwright sur le build (`cours-verif-page.mjs`, `cours-verif-ateliers.mjs`,
+`cours-captures.mjs`) : carte, 17 points, Réviser, S'entraîner, feuille d'exercices, tiroirs ouverts, iPhone 13 et 1 280 px,
+clair et sombre (84 vues) : 0 « $ », 0 « [[ », 0 `.katex-error`, 0 formule débordante, 0 élément hors écran, 0 défilement
+horizontal, 0 erreur console ; ateliers (7, dont celui de la 4e) : 1 028 vérifications (verdicts, textes interdits, aria,
+étiquettes SVG rognées, cibles ≥ 44 px, KaTeX dans le panneau, rotation au glisser), 0 échec. Captures :
+`scratchpad/vectorielle/cours/cap/`.
