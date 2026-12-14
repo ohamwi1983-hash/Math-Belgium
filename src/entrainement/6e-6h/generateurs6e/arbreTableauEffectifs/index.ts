@@ -3,6 +3,17 @@ import { ORDRE_CELLULES } from "../../core6e/arbreTableauEffectifs.types";
 import { ordreRemplissage, sontIndependantsArbreTableau } from "../../moteur6e/verificationArbreTableauEffectifs";
 import { CONTEXTES } from "./contextes";
 
+/** Mélange de Fisher–Yates : toujours le même nombre de tirages, donc le même exercice pour un `?code=` dans tous les
+ *  navigateurs (`sort(() => Math.random() − 0,5)` en consommait un nombre propre au moteur JavaScript). */
+function melangerFY<T>(t: readonly T[]): T[] {
+  const r = [...t];
+  for (let i = r.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [r[i], r[j]] = [r[j]!, r[i]!];
+  }
+  return r;
+}
+
 /**
  * Couche A (6e) — tirage de `6gen74` (« Arbre, tableau, effectifs : une situation, trois
  * écritures »). Les EFFECTIFS ENTIERS sont tirés d'abord :
@@ -77,7 +88,7 @@ function tirerCellulesDonnees(): CleCellule[] {
   const autres: CleCellule[] = ORDRE_CELLULES.filter((c) => c !== "N");
   const interieures: CleCellule[] = ["AB", "AnB", "nAB", "nAnB"];
   for (let essai = 0; essai < 200; essai++) {
-    const melange = [...autres].sort(() => Math.random() - 0.5).slice(0, 3);
+    const melange = melangerFY(autres).slice(0, 3);
     if (!melange.some((c) => interieures.includes(c))) continue;
     const donnees: CleCellule[] = ["N", ...ORDRE_CELLULES.filter((c) => melange.includes(c))];
     if (ordreRemplissage(donnees)) return donnees;

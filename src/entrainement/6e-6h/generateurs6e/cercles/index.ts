@@ -2,6 +2,17 @@ import type { DonneesTriangle, ExerciceCercles, ExerciceCerclesA, ExerciceCercle
 import { dist2, droiteNormale, droiteNormalisee, droiteParDeuxPoints, intersection, mediatrice, pt, ptEq, q, qAdd, qDiv, qMul, qNum, qSub, tirerEntier, tirerParmi } from "../../moteur6e/algebreLieux";
 import type { Pt } from "../../moteur6e/algebreLieux";
 
+/** Mélange de Fisher–Yates : toujours le même nombre de tirages, donc le même exercice pour un `?code=` dans tous les
+ *  navigateurs (`sort(() => Math.random() − 0,5)` en consommait un nombre propre au moteur JavaScript). */
+function melangerFY<T>(t: readonly T[]): T[] {
+  const r = [...t];
+  for (let i = r.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [r[i], r[j]] = [r[j]!, r[i]!];
+  }
+  return r;
+}
+
 /**
  * `6gen55` — Cercles (6e ch. 9, § 2 ; audit, lots B et C). Instances construites À REBOURS pour des
  * valeurs bornées et exactes (avant : centres jusqu'à 145, triangles aplatis, décimaux à point) ;
@@ -26,7 +37,7 @@ export function construireFamilleA(): ExerciceCerclesA {
     const k = tirerEntier(-4, 4);
     const r2 = tirerParmi([5, 10, 13, 25]);
     const vs = vecteursDeNorme(r2);
-    const pris = [...vs].sort(() => Math.random() - 0.5).slice(0, 3);
+    const pris = melangerFY(vs).slice(0, 3);
     const [A, B, C] = pris.map((v) => P(h + v.x, k + v.y));
     const aire = Math.abs((qNum(B.x) - qNum(A.x)) * (qNum(C.y) - qNum(A.y)) - (qNum(B.y) - qNum(A.y)) * (qNum(C.x) - qNum(A.x)));
     if (aire < 4) continue;
@@ -181,7 +192,7 @@ function tirerTriangle(etendueMax = 14): DonneesTriangle {
     const dx = tirerEntier(-7 - Math.min(...xs), 7 - Math.max(...xs));
     const dy = tirerEntier(-7 - Math.min(...ys), 7 - Math.max(...ys));
     if (!Number.isFinite(dx) || !Number.isFinite(dy)) continue;
-    const ordre = [0, 1, 2].sort(() => Math.random() - 0.5);
+    const ordre = melangerFY([0, 1, 2]);
     const [A, B, C] = ordre.map((i) => P(pts[i][0] + dx, pts[i][1] + dy));
     const aire2 = Math.abs((qNum(B.x) - qNum(A.x)) * (qNum(C.y) - qNum(A.y)) - (qNum(B.y) - qNum(A.y)) * (qNum(C.x) - qNum(A.x)));
     return { A, B, C, a: longueur(B, C), b: longueur(C, A), c: longueur(A, B), aire: q(aire2, 2) };

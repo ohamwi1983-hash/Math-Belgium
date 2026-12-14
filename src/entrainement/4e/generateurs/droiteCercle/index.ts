@@ -2,6 +2,17 @@ import type { CatalogueVarianteEntree } from "../../../export/genererFeuilleExer
 import type { ExerciceCercleTangent, ExerciceDroiteCercle, ExercicePositionRelative, ExerciceTangentePoint, PositionDroiteCercle, VarianteDroiteCercle } from "../../core/droiteCercle.types";
 import { choisir, droiteDirectrice, droiteNormale, entier, pgcd, signe, type Droite, type Pt } from "../../ui/geometrieLotG";
 
+/** Mélange de Fisher–Yates : toujours le même nombre de tirages, donc le même exercice pour un `?code=` dans tous les
+ *  navigateurs (`sort(() => Math.random() − 0,5)` en consommait un nombre propre au moteur JavaScript). */
+function melangerFY<T>(t: readonly T[]): T[] {
+  const r = [...t];
+  for (let i = r.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [r[i], r[j]] = [r[j]!, r[i]!];
+  }
+  return r;
+}
+
 /**
  * Générateur de gen92 « Tangente et position relative d'une droite et d'un cercle » (4e, ch. 7,
  * § 8 « Le cercle »). Tout le hasard passe par `Math.random` (`?code=` : `genererAvecCode`).
@@ -50,7 +61,7 @@ function construireTangente(): ExerciceTangentePoint {
     if (Math.abs(p.x) > 9 || Math.abs(p.y) > 9 || (p.x === 0 && p.y === 0)) continue;
     const tangente = droiteNormale(p, cp);
     if (Math.abs(tangente.c) > 60) continue;
-    const ordreRole = [0, 1, 2].sort(() => Math.random() - 0.5);
+    const ordreRole = melangerFY([0, 1, 2]);
     return { variante: "tangente-point", centre, r2, p, cp, ordreRole, tangente };
   }
 }
