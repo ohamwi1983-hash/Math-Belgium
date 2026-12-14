@@ -20,9 +20,9 @@ export const EVALUATION_BASE_URL_6E_6H = 'https://plateforme-maths.vercel.app/6e
 export const EVALUATION_BASE_URL_4E = 'https://plateforme-maths.vercel.app/evaluation'
 export const EVALUATION_BASE_URL_5E_4H = 'https://plateforme-maths.vercel.app/5e-4h/evaluation'
 
-/** Niveau + nombre d'heures ne se combinent pas librement : seules ces 4 combinaisons existent
- * (voir `LEVELS` dans `chaptersIndex.ts`) — 4e, 5e (4h), 5e (6h), 6e (6h) ; la 5e (6h) n'existe que
- * dans ce dépôt (génération locale, pas d'URL plateforme-maths). `null` = pas de chapitres pour cette
+/** Niveau + nombre d'heures ne se combinent pas librement : seules ces 5 combinaisons existent
+ * (voir `LEVELS` dans `chaptersIndex.ts`) — 4e, 5e (4h), 5e (6h), 6e (4h), 6e (6h) ; la 5e (6h) et la 6e (4h)
+ * n'existent que dans ce dépôt (génération locale, pas d'URL plateforme-maths). `null` = pas de chapitres pour cette
  * combinaison. */
 export type NiveauCode = '4e' | '5e' | '6e'
 
@@ -37,6 +37,7 @@ const NIVEAU_HEURES_VERS_LEVELSLUG: Record<string, string> = {
   '5e|4H': '5e-4h',
   '6e|6H': '6e-6h',
   '5e|6H': '5e-6h',
+  '6e|4H': '6e-4h',
 }
 
 export function resoudreLevelSlug(niveau: NiveauCode, heures: string): string | null {
@@ -80,7 +81,7 @@ export function heuresSemaineDefaut(niveau: NiveauCode, heures: string): string 
  * (voir son en-tête — évite que ce fichier, volumineux et en croissance, finisse dans le chunk
  * principal via `ExerciseGeneratorSection.tsx`, qui n'a besoin que de ces quelques éléments) —
  * réexporté tel quel, aucun import existant ailleurs à changer. */
-export { LEVELSLUG_FONCTIONNEL_6E, LEVELSLUG_FONCTIONNEL_4E, LEVELSLUG_FONCTIONNEL_5E, LEVELSLUG_FONCTIONNEL_5E_6H, CHAPITRE_FONCTIONNEL_SLUG, estChapitreFonctionnel, type ChapitreFonctionnel } from './chapitresFonctionnels'
+export { LEVELSLUG_FONCTIONNEL_6E, LEVELSLUG_FONCTIONNEL_4E, LEVELSLUG_FONCTIONNEL_5E, LEVELSLUG_FONCTIONNEL_5E_6H, LEVELSLUG_FONCTIONNEL_6E_4H, CHAPITRE_FONCTIONNEL_SLUG, estChapitreFonctionnel, type ChapitreFonctionnel } from './chapitresFonctionnels'
 import { LEVELSLUG_FONCTIONNEL_6E, LEVELSLUG_FONCTIONNEL_4E, LEVELSLUG_FONCTIONNEL_5E, type ChapitreFonctionnel } from './chapitresFonctionnels'
 import { catalogueAvecGroupes, variantesDe } from '../entrainement/export/groupesVerdict'
 import { QUESTIONS_FORMULES } from './questionsFormules'
@@ -178,6 +179,8 @@ export type IdGenerateurPilote =
   // --- 56gen165–175 (chantier GÉNÉRATEURS B, « Géométrie analytique de l'espace », 14/12/2026 ; quiz 56gen176 : thèmes) ---
   | '56gen165' | '56gen166' | '56gen167' | '56gen168' | '56gen169' | '56gen170' | '56gen171' | '56gen172' | '56gen173' | '56gen174' | '56gen175'
   // --- fin 56gen165–176 ---
+  // 64gen1–8 : 6e (4h), « Fonctions exponentielles et logarithmes », copies de générateurs de la 6e (6h) (GÉNÉRATEURS A, 14/12/2026)
+  | '64gen1' | '64gen2' | '64gen3' | '64gen4' | '64gen5' | '64gen6' | '64gen7' | '64gen8'
 
 export type { GeneratorConfig }
 

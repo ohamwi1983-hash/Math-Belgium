@@ -28,6 +28,7 @@ export const LEVEL_LABELS: Record<string, string> = {
   '4e': '4e',
   '5e-4h': '5e (4h)',
   '5e-6h': '5e (6h)',
+  '6e-4h': '6e (4h)',
   '6e-6h': '6e (6h)',
 }
 
@@ -75,6 +76,9 @@ const CH_6E_NOMBRES_COMPLEXES: ChapitreInfo = { chantier: '6e-6h', chapitreSlug:
 const CH_6E_PROBABILITES: ChapitreInfo = { chantier: '6e-6h', chapitreSlug: 'probabilites', chapitreTitle: 'Les probabilités' }
 const CH_6E_LIEUX_GEOMETRIQUES: ChapitreInfo = { chantier: '6e-6h', chapitreSlug: 'lieux-geometriques', chapitreTitle: 'Lieux géométriques' }
 const CH_6E_CONIQUES: ChapitreInfo = { chantier: '6e-6h', chapitreSlug: 'coniques', chapitreTitle: 'Les coniques' }
+// 6e (4h) (14/12/2026) : chapitre « Fonctions exponentielles et logarithmes » — 64gen1–8 (GÉNÉRATEURS A) et 64gen9–16
+// (GÉNÉRATEURS B) : même constante, créée à l'identique par les deux chantiers.
+export const CH_64_EXPO_LOG: ChapitreInfo = { chantier: '6e-4h', chapitreSlug: 'fonctions-exponentielles-logarithmes', chapitreTitle: 'Fonctions exponentielles et logarithmes' }
 const CH_4E_CARACTERISTIQUES_FONCTIONS_REFERENCE: ChapitreInfo = { chantier: '4e', chapitreSlug: 'caracteristiques-fonctions-reference', chapitreTitle: "Caractéristiques d'une fonction et fonctions de référence" }
 const CH_4E_STATISTIQUE_DESCRIPTIVE: ChapitreInfo = { chantier: '4e', chapitreSlug: 'statistique-descriptive', chapitreTitle: 'Statistique descriptive à une variable' }
 const CH_4E_CERCLE_TRIGONOMETRIQUE_TRIANGLES: ChapitreInfo = { chantier: '4e', chapitreSlug: 'cercle-trigonometrique-triangles', chapitreTitle: 'Cercle trigonométrique & triangles quelconques' }
@@ -718,4 +722,14 @@ export const ENTRAINEMENT_REGISTRY: Record<string, EntrainementEntry> = {
   '56gen175': entree(CH_56_ANALYTIQUE_ESPACE, () => import('./5e-6h/App56gen175').then((m) => ({ default: m.App56gen175 }))), // détective d'erreurs
   '56gen176': entree(CH_56_ANALYTIQUE_ESPACE, () => import('./5e-6h/App56gen176').then((m) => ({ default: m.App56gen176 }))), // quiz vrai/faux
   // --- fin 56gen165–176 ---
+  // --- 6e (4h), « Fonctions exponentielles et logarithmes » (14/12/2026) : 64gen1–8, copies séparées de générateurs de la 6e (6h), réduites aux familles du manuel 4h (GÉNÉRATEURS A) ---
+  '64gen1': entree(CH_64_EXPO_LOG, () => import('./6e-4h/App64gen1').then((m) => ({ default: m.App64gen1 }))), // ← 6gen154 graphe de la réciproque
+  '64gen2': entree(CH_64_EXPO_LOG, () => import('./6e-4h/App64gen2').then((m) => ({ default: m.App64gen2 }))), // ← 6gen146 puissances à exposant réel
+  '64gen3': entree(CH_64_EXPO_LOG, () => import('./6e-4h/App64gen3').then((m) => ({ default: m.App64gen3 }))), // ← 6gen148 lire une courbe exponentielle
+  '64gen4': entree(CH_64_EXPO_LOG, () => import('./6e-4h/App64gen4').then((m) => ({ default: m.App64gen4 }))), // ← 6gen13 propriétés du logarithme
+  '64gen5': entree(CH_64_EXPO_LOG, () => import('./6e-4h/App64gen5').then((m) => ({ default: m.App64gen5 }))), // ← 6gen14 équations exponentielles et logarithmiques
+  '64gen6': entree(CH_64_EXPO_LOG, () => import('./6e-4h/App64gen6').then((m) => ({ default: m.App64gen6 }))), // ← 6gen10 + 6gen15 inéquations (un seul générateur)
+  '64gen7': entree(CH_64_EXPO_LOG, () => import('./6e-4h/App64gen7').then((m) => ({ default: m.App64gen7 }))), // ← 6gen7 domaine et dérivée, exponentielles
+  '64gen8': entree(CH_64_EXPO_LOG, () => import('./6e-4h/App64gen8').then((m) => ({ default: m.App64gen8 }))), // ← 6gen16 domaine et dérivée, logarithmes
+  // --- fin 64gen1–8 ---
 }
