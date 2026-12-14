@@ -271,6 +271,12 @@ export const sectionsDroites: ChapterSection[] = [
         text: R`$\begin{cases} x = 4 + \mu \\ y = 5 + \mu \\ z = 2 - 3{,}5\mu \end{cases}$ décrit aussi la droite $(AB)$ ci-dessus. Le point de départ est $B$ et le vecteur directeur vaut $\dfrac{1}{2}\vec{AB}$. Deux systèmes décrivent la même droite quand leurs vecteurs directeurs sont colinéaires et qu'un point de l'un vérifie l'autre.`,
       },
       {
+        kind: 'application',
+        titre: "La buse d'une imprimante 3D suit une droite paramétrée",
+        text: R`Une imprimante 3D dépose un fil de plastique fondu, couche par couche. Le fichier d'impression est une longue liste d'ordres. Un ordre typique dit : « va en ligne droite jusqu'au point $B$ ». La buse part du point $A$ où elle se trouve. Le programme de l'imprimante calcule alors ses positions $x = x_A + \lambda(x_B - x_A)$, et de même pour $y$ et $z$. Le vecteur directeur est $\vec{AB}$. Le paramètre $\lambda$ grandit avec le temps, de $0$ (au départ, en $A$) à $1$ (à l'arrivée, en $B$). Une pièce entière demande des milliers de segments mis bout à bout. Les machines qui découpent le bois ou le métal fonctionnent de la même façon.`,
+        domaines: ['Fabrication', 'Informatique'],
+      },
+      {
         kind: 'entrainement',
         title: "Équations d'une droite de l'espace",
         generatorId: '56gen153',

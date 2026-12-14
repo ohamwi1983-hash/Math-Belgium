@@ -338,6 +338,12 @@ export const sectionsPlans: ChapterSection[] = [
         ],
         result: { tag: 'réponse', text: R`Non : les deux plans n'ont aucun point commun` },
       },
+      {
+        kind: 'application',
+        titre: "Une coupe de scanner dans n'importe quel sens",
+        text: R`Un scanner médical mesure le corps en millions de petits cubes, appelés **voxels**. Chaque voxel a un centre de coordonnées $(x\,;y\,;z)$ et une teinte de gris. Le médecin veut parfois voir une coupe penchée, le long d'un os ou d'un vaisseau sanguin. Il choisit un plan sur l'écran. L'ordinateur en tire une équation $ax + by + cz = d$. En gros, il garde les voxels dont le centre vérifie presque l'équation : $ax + by + cz$ est très proche de $d$. Il les affiche à plat : c'est l'image de la coupe. Le patient ne repasse pas dans la machine : tout se fait par le calcul.`,
+        domaines: ['Médecine', 'Imagerie'],
+      },
     ],
   },
   {
@@ -490,6 +496,12 @@ export const sectionsPlans: ChapterSection[] = [
         caption:
           'Choisis un plan par son équation et déplace un point P. Le vecteur normal part du plan ; la perpendiculaire issue de P perce le plan en Q. ' +
           'La distance |PQ| est calculée par la formule et par les coordonnées de Q.',
+      },
+      {
+        kind: 'application',
+        titre: "Ne pas dessiner les faces cachées",
+        text: R`Dans un jeu vidéo, un objet fermé est fait de petites faces planes. Chaque face a un vecteur normal $\vec{n}$ tourné vers l'extérieur. Le joueur regarde depuis un point $C$, la caméra. Prends un point $A$ de la face. Si $\vec{n} \cdot \vec{AC} > 0$, la face est tournée vers la caméra : on la dessine. Si $\vec{n} \cdot \vec{AC} \leq 0$, elle tourne le dos à la caméra. Elle est cachée par l'objet lui-même, et le programme ne la dessine pas. Pour un objet comme une balle, environ la moitié des faces disparaît ainsi. L'image s'affiche plus vite.`,
+        domaines: ['Jeux vidéo', 'Informatique'],
       },
       {
         kind: 'entrainement',

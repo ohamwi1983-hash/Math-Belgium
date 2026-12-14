@@ -241,6 +241,11 @@ export const sectionsInequations: ChapterSection[] = [
         text: R`**Un défi.** Une grande roue de 60 m de diamètre a son point le plus haut à 62 m. Elle fait un tour en 150 s. Le Soleil est dans le plan de la roue, à $35^\circ$ au-dessus de l'horizon. Une nacelle s'éloigne du Soleil quand elle passe au point le plus bas. Son ombre est à 30 m du pied de ce point environ 15,6 s plus tard. L'équation obtenue est du type $a\cos x + b\sin x = c$ (point [[#a-cos-b-sin]]).`,
       },
       {
+        kind: 'historique',
+        titre: "Une machine à prédire les marées",
+        text: R`Dans un port, la hauteur de l'eau n'est pas une seule sinusoïde. C'est la somme de plusieurs sinusoïdes, dues à la Lune et au Soleil, avec des périodes différentes. En 1872, le physicien britannique **William Thomson**, futur lord Kelvin, fait construire une machine qui calcule cette somme. Chaque sinusoïde est produite par une manivelle qui fait monter et descendre une poulie. Un fil passe sur toutes les poulies : leurs mouvements s'additionnent. Une plume trace la hauteur de l'eau sur une bande de papier. On y lit les heures où l'eau dépasse un seuil, comme dans ce point. Des machines de ce genre ont servi jusque dans les années 1960. L'une d'elles a aidé à préparer le débarquement de Normandie, en 1944.`,
+      },
+      {
         kind: 'entrainement',
         title: 'Inéquations trigonométriques',
         generatorId: '56gen120',
@@ -433,6 +438,12 @@ export const sectionsInequations: ChapterSection[] = [
           { tag: 'pont : le reste de la période', text: R`$p_1 = 1400 - t_1 \approx 375$ m` },
         ],
         result: { tag: 'si on rehausse la voie de 50 m : sin u ≥ −1⁄3', text: R`$t_1 \approx 1025$ m et $p_1 \approx 375$ m ; voie rehaussée : $t_2 \approx 851$ m et $p_2 \approx 549$ m.` },
+      },
+      {
+        kind: 'application',
+        titre: "Les 230 volts de la prise montent jusqu'à 325 volts",
+        text: R`La tension d'une prise électrique, en Belgique, est sinusoïdale. Elle vaut environ $u(t) = 325\sin(100\pi t)$, en volts, avec $t$ en secondes. Son maximum vaut $325$ V, quand $\sin(100\pi t) = 1$. Son minimum vaut $-325$ V. Les « $230$ V » sont la valeur efficace : la tension constante qui chaufferait autant un radiateur. Elle vaut $\dfrac{325}{\sqrt{2}} \approx 230$. La période vaut $\dfrac{2\pi}{100\pi} = 0{,}02$ s. Il y a donc $50$ maximums et $50$ minimums par seconde. Les appareils branchés doivent supporter des pics de $325$ V, pas seulement $230$ V.`,
+        domaines: ['Électricité'],
       },
       {
         kind: 'entrainement',

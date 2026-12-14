@@ -643,6 +643,23 @@ export const sectionsDroites: ChapterSection[] = [
           { kind: 'para', text: R`**Cas 2 :** $P$ **est dans le plan** $\alpha$. La perpendiculaire $p$ à $\alpha$ en $P$ est orthogonale à $d$. La seconde droite $q$ est perpendiculaire à $d$ et passe par $P$. Si $q$ est différente de $p$, les deux droites se coupent en $P$. Par le critère, $d$ est perpendiculaire au plan $(p, q)$.` },
         ],
       },
+      {
+        kind: 'historique',
+        titre: "Euclide et les deux droites qui suffisent",
+        text: R`Vers 300 avant notre ère, à Alexandrie, **Euclide** écrit les **Éléments**, treize livres de géométrie. Le livre XI parle de l'espace. Sa définition est presque la nôtre. Une droite est perpendiculaire à un plan si elle fait un angle droit avec toutes les droites du plan qui passent par son pied. Juste après, Euclide démontre une première forme de notre critère. Une droite perpendiculaire à deux droites sécantes, en leur point commun, est perpendiculaire à leur plan. C'est la proposition 4 du livre XI. Pendant plus de deux mille ans, les élèves ont appris la géométrie dans ce livre.`,
+        image: {
+          src: '/images/historique/euclid.jpg',
+          alt: "Détail de L'École d'Athènes représentant Euclide",
+          caption:
+            "Détail de L'École d'Athènes (1509–1511) de Raphaël, traditionnellement identifié comme Euclide — l'identification exacte de cette figure reste débattue par les historiens de l'art.",
+        },
+      },
+      {
+        kind: 'application',
+        titre: "Le niveau à deux bulles du poseur de poteaux",
+        text: R`Pour planter un poteau de clôture bien droit, un niveau à bulle posé sur une seule face ne suffit pas. Le poteau peut encore pencher dans l'autre direction, comme la porte de Boris. Les poseurs utilisent donc un niveau spécial, qui s'accroche au coin du poteau. Il porte deux fioles à bulle, sur deux faces à angle droit. La première vérifie que le poteau ne penche ni à gauche ni à droite. La seconde vérifie qu'il ne penche ni en avant ni en arrière. Le poteau fait alors un angle droit avec deux droites horizontales sécantes : les directions des deux faces. D'après le critère, il est perpendiculaire au sol horizontal.`,
+        domaines: ['Construction', 'Bricolage'],
+      },
       carte127,
     ],
   },
@@ -741,6 +758,11 @@ export const sectionsDroites: ChapterSection[] = [
       {
         kind: 'para',
         text: R`Ce résultat est général : dans un cube, une diagonale est perpendiculaire au plan des trois sommets voisins de l'une de ses extrémités. Tu le retrouveras au point [[#plan-mediateur]] avec un autre outil, le plan médiateur.`,
+      },
+      {
+        kind: 'historique',
+        titre: "Le tétraèdre, un des cinq solides de Platon",
+        text: R`Le tétraèdre régulier de ce point est un solide très ancien. Vers 360 avant notre ère, le philosophe grec **Platon** l'associe au feu, dans son livre **Timée**. Le cube y représente la terre. Platon cite cinq solides dont toutes les faces sont des polygones réguliers identiques : tétraèdre, cube, octaèdre, dodécaèdre et icosaèdre. Ce sont les « solides de Platon ». À la fin de ses **Éléments**, Euclide les construit un par un. Puis il démontre qu'il n'en existe pas d'autre. Aujourd'hui, les dés des jeux de rôle ont souvent ces cinq formes.`,
       },
     ],
   },

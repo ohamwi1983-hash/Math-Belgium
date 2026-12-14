@@ -285,6 +285,12 @@ export const sectionsSystemes: ChapterSection[] = [
         result: { tag: 'résultat', text: R`(a), (c), (d), (e) : oui ; (b) : non` },
       },
       {
+        kind: 'application',
+        titre: "Préparer l'aliment des poules",
+        text: R`Un éleveur prépare $100$ kg d'aliment pour ses poules. Il mélange du maïs ($x$ kg), du soja ($y$ kg) et du blé ($z$ kg). Le mélange doit contenir $17{,}1$ kg de protéines et $3$ kg de matières grasses. Un kilo de maïs apporte $0{,}09$ kg de protéines et $0{,}04$ kg de matières grasses. Pour le soja, c'est $0{,}45$ et $0{,}02$ ; pour le blé, $0{,}12$ et $0{,}02$. On obtient le système $\begin{cases} x + y + z = 100 \\ 0{,}09x + 0{,}45y + 0{,}12z = 17{,}1 \\ 0{,}04x + 0{,}02y + 0{,}02z = 3 \end{cases}$. Sa solution unique est $(50\,;20\,;30)$. Les fabricants d'aliments résolvent ce genre de système par ordinateur, avec des dizaines d'ingrédients. Ils cherchent aussi le mélange le moins cher.`,
+        domaines: ['Agriculture', 'Nutrition'],
+      },
+      {
         kind: 'entrainement',
         title: 'Solution unique ou non ?',
         generatorId: '56gen172',
@@ -543,6 +549,11 @@ export const sectionsSystemes: ChapterSection[] = [
           { tag: '(d)', text: R`$\det A = \begin{vmatrix} 5 & -4 & 2 \\ 4 & 2 & -1 \\ 2 & 3 & -1 \end{vmatrix} = 13 \neq 0$ : solution unique.` },
         ],
         result: { tag: 'résultat', text: R`seul (d) a une solution unique` },
+      },
+      {
+        kind: 'historique',
+        titre: "Cramer cherche la courbe qui passe par des points donnés",
+        text: R`En 1750, à Genève, **Gabriel Cramer** publie un gros livre sur les courbes algébriques. Il se demande par exemple quelle courbe passe par cinq points donnés. Une conique, comme une ellipse ou une parabole, a une équation à six coefficients. On peut multiplier toute l'équation par un même nombre : cinq points suffisent donc. Ils donnent cinq équations du premier degré à cinq inconnues. Cramer doit résoudre ces systèmes. Il place sa règle en annexe, à la fin du livre, sans la démontrer. L'Écossais **Colin Maclaurin** en avait publié des cas particuliers en 1748. Mais la forme générale de Cramer, pour n'importe quel nombre d'inconnues, a fait son succès.`,
       },
       {
         kind: 'entrainement',

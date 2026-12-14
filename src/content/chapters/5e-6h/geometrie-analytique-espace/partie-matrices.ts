@@ -121,6 +121,16 @@ export const sectionsMatrices: ChapterSection[] = [
           'Écris les neuf termes d\'une matrice d\'ordre 3, ou choisis un exemple. Avance diagonale par diagonale : chaque produit est colorié, puis ajouté ou retiré.',
       },
       {
+        kind: 'historique',
+        titre: "Le déterminant, inventé deux fois en dix ans",
+        text: R`Le déterminant est né deux fois, aux deux bouts du monde. En 1683, au Japon, **Seki Takakazu** (aussi appelé Seki Kōwa) calcule des déterminants pour résoudre des problèmes d'équations. En 1693, l'Allemand **Gottfried Wilhelm Leibniz** en parle dans une lettre au Français Guillaume de L'Hôpital. Il numérote les coefficients avec deux chiffres, comme $a_{ij}$ ici : l'équation, puis la lettre. Aucun des deux ne connaissait le travail de l'autre. Le mot « matrice » vient bien plus tard. En 1850, l'Anglais **James Joseph Sylvester** le choisit. Pour lui, une matrice est le tableau d'où « naissent » des déterminants. En latin, matrix désigne le ventre de la mère.`,
+        image: {
+          src: '/images/historique/leibniz.jpg',
+          alt: 'Portrait de Gottfried Wilhelm Leibniz',
+          caption: 'Gottfried Wilhelm Leibniz (1646–1716), portrait attribué à Bernhard Christoph Francke, vers 1700.',
+        },
+      },
+      {
         kind: 'entrainement',
         title: 'Lire et écrire une matrice',
         generatorId: '56gen165',
@@ -238,6 +248,11 @@ export const sectionsMatrices: ChapterSection[] = [
         kind: 'astuce',
         label: 'Choisir la rangée qui a des zéros',
         text: R`Un terme nul donne un produit nul : son cofacteur est inutile. Pour $\begin{vmatrix} 2 & 6 & 3 \\ 1 & 4 & 1 \\ 0 & 5 & 1 \end{vmatrix}$, la première colonne a un zéro. On développe : $2 \cdot (4 - 5) - 1 \cdot (6 - 15) + 0$ $= -2 + 9 = 7$.`,
+      },
+      {
+        kind: 'historique',
+        titre: "Laplace et le développement d'un déterminant",
+        text: R`Le développement suivant une ligne ou une colonne porte un nom : le **développement de Laplace**. En 1772, le Français **Pierre-Simon Laplace** le publie dans un mémoire sur les orbites des planètes proches du Soleil. Ses calculs mènent à des systèmes d'équations. Il juge les méthodes de Cramer trop lourdes en pratique. Il lui faut une méthode qui marche pour tous les ordres, pas seulement pour l'ordre $3$. Un an plus tôt, **Alexandre-Théophile Vandermonde** avait déjà étudié les déterminants pour eux-mêmes. Laplace deviendra célèbre pour ses travaux sur le mouvement des astres et sur les probabilités.`,
       },
       {
         kind: 'entrainement',

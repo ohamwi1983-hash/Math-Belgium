@@ -352,6 +352,12 @@ export const sectionsDistances: ChapterSection[] = [
         caption:
           'Choisis un sommet et un plan, un sommet et une droite, ou deux droites gauches du cube. L\'atelier trace la perpendiculaire, marque son pied et donne la distance exacte, en fonction de l\'arête a. Fais tourner le cube pour voir l\'angle droit.',
       },
+      {
+        kind: 'application',
+        titre: "Deux lignes électriques qui se croisent",
+        text: R`Une ligne à haute tension en croise parfois une autre, sans la toucher. Les deux câbles tendus sont presque des droites gauches. L'air entre eux doit rester assez épais : sinon, un arc électrique peut sauter d'un câble à l'autre. Les règlements imposent donc un écart minimal entre les câbles. Les ingénieurs le mesurent le long de la perpendiculaire commune. C'est la distance entre les deux droites gauches : le plus court chemin de l'une à l'autre. Ils vérifient aussi le cas des fortes chaleurs. Le métal s'allonge, et les câbles pendent plus bas.`,
+        domaines: ['Électricité', 'Génie civil'],
+      },
       carte129,
     ],
   },
@@ -477,6 +483,27 @@ export const sectionsDistances: ChapterSection[] = [
           { kind: 'para', text: R`Le milieu d'un tel tube est à la distance $\sqrt{a^2 + \dfrac{a^2}{4}}$ de la boule du haut, par Pythagore dans un triangle rectangle en $U$. Il est à la même distance de la boule du bas, avec l'angle droit en $V$.` },
           { kind: 'para', text: R`Les six milieux sont donc dans le plan médiateur de la diagonale. Ce plan est perpendiculaire à la diagonale verticale, et il passe par la boule centrale : c'est un plan horizontal.` },
         ],
+      },
+      {
+        kind: 'historique',
+        titre: "Des cellules limitées par des plans médiateurs",
+        text: R`Place quelques points dans l'espace. Autour de chacun, prends la zone des points de l'espace plus proches de lui que des autres. Entre deux points voisins, la frontière est un morceau de leur plan médiateur. On obtient des cellules, un peu comme dans une mousse de bulles. En 1850, l'Allemand **Peter Gustav Lejeune Dirichlet** utilise ces cellules dans le plan et dans l'espace, pour un problème sur les nombres entiers. En 1908, **Gueorgui Voronoï**, né en Ukraine, les étudie en toute dimension. On les appelle aujourd'hui « cellules de Voronoï ». Les physiciens s'en servent pour décrire les cristaux.`,
+        image: {
+          src: '/images/historique/dirichlet.jpg',
+          alt: 'Portrait de Peter Gustav Lejeune Dirichlet',
+          caption: "Peter Gustav Lejeune Dirichlet (1805–1859), lithographie d'époque.",
+        },
+      },
+      {
+        kind: 'application',
+        titre: "Quelle antenne relais sert ton téléphone ?",
+        text: R`Ton téléphone échange ses signaux avec une antenne relais. En gros, il choisit celle dont le signal est le plus fort, souvent la plus proche. Prends deux antennes $A$ et $B$. Les points à égale distance des deux forment le plan médiateur de $[AB]$. D'un côté de ce plan, l'antenne $A$ est la plus proche. De l'autre côté, c'est $B$. Avec toutes les antennes, l'espace est découpé en zones, une par antenne. Les ingénieurs s'en servent pour prévoir quelle antenne servira chaque endroit, même en haut d'une tour. En réalité, les immeubles et le relief affaiblissent le signal : les vraies frontières sont moins nettes.`,
+        domaines: ['Télécommunications'],
+        image: {
+          src: '/images/application/cell-tower.jpg',
+          alt: 'Antenne relais de téléphonie mobile',
+          caption: 'Antenne relais de téléphonie mobile. Photo : Superbmust, CC BY-SA 3.0, via Wikimedia Commons.',
+        },
       },
       {
         kind: 'entrainement',

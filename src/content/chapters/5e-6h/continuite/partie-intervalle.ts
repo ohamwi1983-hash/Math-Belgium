@@ -310,6 +310,16 @@ export const sectionsIntervalle: ChapterSection[] = [
           },
         ],
       },
+      {
+        kind: 'historique',
+        titre: "Une courbe continue qu'on ne peut pas dessiner",
+        text: R`« Continue, c'est tracer sans lever le crayon » : cette image a ses limites. Le 18 juillet 1872, l'Allemand **Karl Weierstrass** présente à l'Académie de Berlin une fonction étonnante. C'est une somme infinie de cosinus, de plus en plus petits et de plus en plus serrés. La règle de ce point vaut pour une somme de deux fonctions, pas pour une somme infinie. Weierstrass démontre donc autrement que sa fonction est continue sur tout $\mathbb{R}$. Mais sa courbe a des pics partout, même vue à la loupe. Elle n'a de tangente en aucun point. Personne ne peut vraiment la dessiner au crayon. Aujourd'hui, ce genre de courbe décrit bien le trajet d'une poussière qui s'agite dans l'air.`,
+        image: {
+          src: '/images/historique/weierstrass.jpg',
+          alt: 'Portrait de Karl Weierstrass',
+          caption: "Karl Weierstrass (1815–1897), photographie d'époque.",
+        },
+      },
     ],
   },
   // ═══════════════════════════════════════════════════════════════════════════════════════════
@@ -510,6 +520,22 @@ export const sectionsIntervalle: ChapterSection[] = [
           'Déplace x avec le curseur, ou touche la figure. Lis E(x) sur l’escalier, puis D(x) = x − E(x). ' +
           'Approche un entier par la gauche, puis par la droite : regarde la valeur sauter. ' +
           'Rond plein : la valeur de la fonction. Rond vide : une valeur jamais atteinte.',
+      },
+      {
+        kind: 'historique',
+        titre: "Des crochets de Gauss au « plancher » des informaticiens",
+        text: R`En 1798, le Français **Adrien-Marie Legendre** utilise la partie entière dans un livre sur les nombres. Il l'appelle déjà « partie entière ». En 1808, l'Allemand **Carl Friedrich Gauss** l'écrit avec des crochets : $[x]$. Cette notation reste longtemps la plus courante. En 1962, l'informaticien canadien **Kenneth Iverson** propose deux nouveaux noms. Le « plancher » $\lfloor x \rfloor$ est notre $E(x)$. Le « plafond » $\lceil x \rceil$ est le plus petit entier supérieur ou égal à $x$. Les langages de programmation utilisent aujourd'hui ces deux mots anglais : floor et ceiling.`,
+        image: {
+          src: '/images/historique/gauss.jpg',
+          alt: 'Portrait de Carl Friedrich Gauss',
+          caption: 'Carl Friedrich Gauss (1777–1855), portrait d’après Christian Albrecht Jensen (1840), copie de Gottlieb Biermann (1887).',
+        },
+      },
+      {
+        kind: 'application',
+        titre: "Des escaliers sur ton écran",
+        text: R`Un écran est une grille de petits carrés lumineux : les pixels. Pour dessiner une droite penchée, l'ordinateur calcule pour chaque colonne $x$ la hauteur exacte $y$. Elle n'est souvent pas entière. Mais l'ordinateur ne peut allumer qu'un pixel entier. Il prend donc une partie entière, souvent $E(y + 0{,}5)$ pour arrondir à l'entier le plus proche. La droite devient un petit escalier. On voit bien ces marches sur les vieux jeux vidéo. Les écrans modernes les cachent : ils ajoutent des pixels de couleur intermédiaire au bord des marches.`,
+        domaines: ['Informatique', 'Jeux vidéo'],
       },
       {
         kind: 'entrainement',

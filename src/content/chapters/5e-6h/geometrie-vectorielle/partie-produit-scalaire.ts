@@ -347,6 +347,11 @@ export const sectionsProduitScalaire: ChapterSection[] = [
           'Passe l\'angle au-delà de 90° : le travail devient négatif. À 90° pile, il est nul.',
       },
       {
+        kind: 'historique',
+        titre: "Coriolis donne son nom au travail",
+        text: R`En 1829, l'ingénieur français **Gaspard-Gustave Coriolis** (1792–1843) publie un livre sur le calcul de l'effet des machines. Il veut mesurer ce qu'une machine fournit vraiment : soulever une charge, la déplacer. Il choisit pour cela le mot **travail**. C'est la force le long du déplacement, multipliée par la longueur de ce déplacement. Coriolis est le premier à employer ce mot dans ce sens. Dans le même livre, il donne la forme moderne de l'énergie d'un objet en mouvement, avec le facteur $\dfrac{1}{2}$. On connaît aussi son nom pour la force de Coriolis, qui fait tourner les vents autour des dépressions.`,
+      },
+      {
         kind: 'entrainement',
         title: "Travail d'une force",
         generatorId: '56gen150',
@@ -438,6 +443,16 @@ export const sectionsProduitScalaire: ChapterSection[] = [
         kind: 'piege',
         label: 'Nombre ou vecteur ?',
         text: R`$3\vec{u} + \vec{v}$ est un vecteur. $(\vec{u} + \vec{v}) \cdot (\vec{u} - \vec{v})$ est un nombre. $(\vec{u} \cdot \vec{v}) \cdot \vec{w}$ est un vecteur : un nombre multiplie $\vec{w}$. Et $\vec{u} \cdot \vec{v} \cdot \vec{w}$ n'a pas de sens sans parenthèses. Avant de calculer, demande-toi toujours ce que tu dois obtenir.`,
+      },
+      {
+        kind: 'historique',
+        titre: "Une formule gravée sur un pont",
+        text: R`Le 16 octobre 1843, l'Irlandais **William Rowan Hamilton** se promène à Dublin, le long d'un canal. Depuis des années, il cherche comment multiplier des triplets de nombres. Soudain, il trouve une règle avec quatre nombres : les **quaternions**. Il la grave aussitôt au couteau sur une pierre d'un pont. Une plaque rappelle aujourd'hui cet instant. Hamilton appelle **scalaire** la partie « nombre » d'un quaternion, et **vecteur** la partie « flèche ». Avec sa règle, le produit de deux vecteurs a une partie « nombre » : c'est l'opposé de notre produit scalaire. Plus tard, l'Américain **Josiah Willard Gibbs** garde seulement les vecteurs. Dans le livre tiré de ses cours, en 1901, le produit scalaire s'écrit avec un point, comme ici.`,
+        image: {
+          src: '/images/historique/hamilton.jpg',
+          alt: 'Portrait de William Rowan Hamilton',
+          caption: "William Rowan Hamilton (1805–1865), peinture d'époque.",
+        },
       },
       {
         kind: 'entrainement',
@@ -726,6 +741,16 @@ export const sectionsProduitScalaire: ChapterSection[] = [
         label: 'Le produit scalaire n\'est pas un produit de nombres',
         text: R`$\vec{u} \cdot \vec{v} = 0$ ne veut pas dire $\vec{u} = \vec{0}$ ou $\vec{v} = \vec{0}$ : deux vecteurs orthogonaux non nuls donnent $0$. Et $\vec{u} \cdot \vec{v} = \vec{u} \cdot \vec{w}$ ne veut pas dire $\vec{v} = \vec{w}$. On ne « simplifie » jamais par un vecteur.`,
       },
+      {
+        kind: 'historique',
+        titre: "Une inégalité qui porte trois noms",
+        text: R`L'inégalité $|\vec{u} \cdot \vec{v}| \leq \|\vec{u}\| \cdot \|\vec{v}\|$ vient de $|\cos\theta| \leq 1$. Avec les composantes, elle compare deux sommes de produits. Le Français **Augustin-Louis Cauchy** la démontre pour des sommes en 1821, dans son cours d'analyse. En 1859, le Russe **Viktor Bouniakovski** l'étend aux aires sous des courbes. L'Allemand **Hermann Amandus Schwarz** en donne en 1888 la démonstration moderne. En France et en Belgique, on dit « inégalité de Cauchy-Schwarz ». En Russie, on ajoute souvent le nom de Bouniakovski. Aujourd'hui, elle sert partout où l'on compare deux longues listes de nombres.`,
+        image: {
+          src: '/images/historique/cauchy.jpg',
+          alt: "Portrait d'Augustin-Louis Cauchy",
+          caption: 'Augustin-Louis Cauchy (1789–1857), portrait du 19e siècle.',
+        },
+      },
     ],
   },
 
@@ -810,6 +835,12 @@ export const sectionsProduitScalaire: ChapterSection[] = [
           { tag: 'résoudre', text: R`$21k = 4$, donc $k = \dfrac{4}{21}$ et $E = A + \dfrac{4}{21}\vec{AB}$` },
         ],
         result: { tag: 'résultat', text: R`$\vec{AB} \cdot \vec{CD} = 8$ et $E\left(-\dfrac{17}{21}\,;\dfrac{50}{21}\,;\dfrac{47}{21}\right)$` },
+      },
+      {
+        kind: 'application',
+        titre: "Éclairer un jeu vidéo avec un produit scalaire",
+        text: R`Dans un jeu vidéo, chaque objet est fait de milliers de petits triangles. Chaque triangle a un vecteur $\vec{n}$ de norme $1$, perpendiculaire à sa surface. La lumière arrive selon un vecteur $\vec{\ell}$ de norme $1$, dirigé vers la lampe. La carte graphique calcule $\vec{n} \cdot \vec{\ell} = x_n x_\ell + y_n y_\ell + z_n z_\ell$ : c'est $\cos\theta$. Face à la lampe, $\cos\theta = 1$ : le triangle est éclairé au maximum. De biais, il est plus sombre. Si le produit est négatif, le triangle tourne le dos à la lampe : il reste dans l'ombre. La carte graphique refait ce calcul des millions de fois par seconde. Avec les composantes, il ne coûte que trois multiplications et deux additions.`,
+        domaines: ['Jeux vidéo', 'Informatique'],
       },
       {
         kind: 'entrainement',
