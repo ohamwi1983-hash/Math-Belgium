@@ -122,7 +122,7 @@ const TETRA: SolidePF = {
     { a: "A", b: "C", cachee: true },
   ],
   extras: ["M", "N", "O"],
-  decalages: { M: { x: -4, y: 16 }, N: { x: 15, y: -6 }, O: { x: 10, y: 13 }, S: { x: 0, y: -15 } },
+  decalages: { M: { x: -4, y: 16 }, N: { x: 15, y: -6 }, O: { x: -14, y: 5 }, S: { x: 0, y: -15 } },
   description: "un tétraèdre régulier SABC (ses quatre faces sont des triangles équilatéraux) ; M est le milieu de [AB], N le milieu de [SC] et O le centre du triangle ABC",
   gabarits: [
     { u: "AB", v: "BC", angle: 120, indice: "Fais partir les deux vecteurs de B : les vecteurs BA et BC font 60°, mais le vecteur AB va dans l'autre sens." },
