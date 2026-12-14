@@ -1692,3 +1692,7 @@ REGROUPEMENTS["64gen20"] = REGROUPEMENTS["6gen77"]!;
 REGROUPEMENTS["64gen22"] = REGROUPEMENTS["6gen26"]!;
 REGROUPEMENTS["64gen24"] = REGROUPEMENTS["6gen27"]!;
 // --- fin 64gen22–27 ---
+// --- 64gen57–62 (chantier GÉNÉRATEURS A, 6e (4h) « Probabilité », 14/12/2026) : les copies reprennent le regroupement de
+// leur générateur 6e (6h) (mêmes énoncés papier) ; seul 6gen160 en a un (variante « valeurs »). ---
+REGROUPEMENTS["64gen60"] = REGROUPEMENTS["6gen160"]!;
+// --- fin 64gen57–62 ---

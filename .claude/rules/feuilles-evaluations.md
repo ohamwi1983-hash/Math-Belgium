@@ -7388,3 +7388,54 @@ que l'élève ou le professeur voit (énoncés, consignes, aides, corrigés, mes
   adaptateur papier, fonctions d'écran, corrigés, détective, banque du quiz ; échec sur une constante C, un K, ou deux sens
   de k dans une même sortie ; saisies « + k ⁄ + C ⁄ sans » acceptées) ; `ch2-A-pur` ⁄ `ch2-B-collecteur` comparent copie et
   original après `memeConstante` (C ⁄ k ⁄ K, c ⁄ k, a ⁄ k ramenés à un même jeton).
+## 6e (4h), « Probabilité » — 64gen57–62 (chantier GÉNÉRATEURS A, 14/12/2026)
+
+COPIES SÉPARÉES de générateurs 6e (6h) du chapitre « Les probabilités » (outil `copier.mjs` des chapitres 1 et 2 : fichiers
+EXCLUSIFS au générateur copiés sous `6e-4h/generateurs64/<nom>64/`, imports réécrits, en-tête « Copie 6e (4h) de `…` » ; le
+partagé IMPORTÉ : `ui6e/corrigeProbabilites.ts`, `moteur6e/verificationProbabilites.ts`, `lectureProbaLotG.ts`, socle
+`AppEcransTrigo`, et pour 64gen61 ⁄ 64gen62 la vérification et le cœur de 6gen31 ⁄ 6gen162, partagés avec 6gen33 ⁄ 6gen163) ;
+appli `App64genN.tsx` « 6e (4h) — Entraînement », sous-titre « Probabilité », jamais « Chapitre n ». Les 6gen d'origine ne
+changent pas (`git diff 9c248fb6 -- src/entrainement/6e-6h` vide). Constante `CH_64_PROBABILITE` (slug `probabilite`, créée à
+l'identique par A et B), ligne du chapitre dans `chapitresFonctionnels.ts`. **Sans dénombrement** : jamais « combinaison »,
+« arrangement », « n! », « C(n », « Bayes », « espérance », « variable aléatoire », « binomiale » dans ce que voit l'élève ou le
+professeur (contrôlé : sorties papier, textes d'écran, chaînes du code des copies). Vocabulaire du manuel 4h : « formule de
+« A ou B » » (P(A ∪ B) = P(A) + P(B) − P(A ∩ B)) au lieu de « inclusion-exclusion », « catégorie d'épreuves Ω » au lieu de
+« univers ». Renvois au cours par NOTION (`commun64/coursPointsProba64.ts`, ids du plan du COURS), jamais « (cours, point n) ».
+
+- **64gen57** ← 6gen30 « Probabilités et ensembles » : les 13 variantes gardées — A (tableau à double entrée depuis P(A),
+  P(B) et P(A ∩ B) ⁄ P(A ∪ B) ⁄ P(ni A ni B) ; relation incompatibles ⁄ indépendants ⁄ ni l'un ni l'autre, ou comparaison
+  de deux conditionnelles), B (52 cartes ou deux dés à 4 ou 6 faces : A, B, A et B ⁄ A ou B, P(A|B), indépendance), C (Venn
+  à trois ensembles). Ex. 2, 3, 8, 12, 14, 20, 24, 28. Retouche du corrigé C : la vérification « inclusion-exclusion à trois
+  ensembles » (hors manuel 4h) devient « les huit zones redonnent le total ».
+- **64gen58** ← 6gen75 « Fréquence et probabilité » : les 6 variantes (un dé équilibré ⁄ truqué, somme de deux dés — grille
+  des 36 couples contre « 11 sommes équiprobables », le contre-exemple de la synthèse 5 —, objet sans modèle a priori).
+  Exploration 1 et 3, ex. 1, 10, 19 ; synthèse 3. **À signaler au professeur** : la règle de décision (écart relatif ≤ seuil
+  selon le nombre d'essais) n'est pas au manuel 4h ; elle est DONNÉE dans l'énoncé (tableau des seuils), comme en 6e (6h).
+- **64gen59** ← 6gen74 « Arbre, tableau, effectifs » : les 4 variantes (pourcentages, arbre partiel, tableau partiel,
+  indépendants). Ex. 7, 12, 25, 26, 27 ; synthèses 6 à 10 (P(B|A) = P(B) : synthèse 10).
+- **64gen60** ← 6gen160 « Indépendants ou incompatibles ? » : les 4 variantes (Venn, tableau, valeurs, contexte). Ex. 12 c,
+  20 c, 21. Regroupement repris de 6gen160 (variante `valeurs`).
+- **64gen61** ← 6gen31 « Tirages et arbres » : A (2 ou 3 tirages avec ⁄ sans remise — ex. 13, 33 A–B), B **à 3 objets
+  seulement** (lettres et enveloppes, ex. 15 « Le courrier » : 1⁄6, 1⁄2, 1⁄3 — textes réécrits : « les 3 × 2 × 1 = 6 chemins de
+  l'arbre des placements », jamais « 3! » ni « arrangement »), C (dé truqué, ex. 16 a–b), D (arbre pondéré, ex. 6, 13).
+  Retirées : B à 4 ou 5 objets (dénombrement de placements). Tirage libre : famille B → 3 objets.
+- **64gen62** ← 6gen162 « Probabilités géométriques » : `cible` seule (couronne ou disque central — ex. 36, parachutiste,
+  rayons 10 ⁄ 20 ⁄ 40, P(Z₁ ou Z₂) = 1⁄4) ; `cibleInverse`, `carreDisque`, `rectangleQuart`, `segment`, `rendezVous` retirées
+  (aucun exercice du manuel 4h). Format des aides copié (`--force`) pour le renvoi au cours.
+- **Exercices du manuel non couverts par 64gen57–62** (pas de nouveau générateur sans l'accord du professeur) : ex. 1
+  (tortue, (5⁄6)⁶), 4 (équiprobables ? — la somme de deux dés est dans 64gen58), 5 (événements impossible ⁄ élémentaire ⁄
+  certain), 9 (étagères : « triple de », « quadruple de », somme = 1 — même méthode que 64gen61 C, autre contexte), 11
+  (indépendance « intuitive »), 22 (histogramme des salaires), 23 (naissances 2014), 38 (extensions de garantie) ; les
+  ex. 17, 18, 25–27, 29–35, 37 relèvent du chantier B (64gen63–69).
+- **Branchements** (blocs « 64gen57–62 ») : `registry.ts`, `EVALUATION_ADAPTER_REGISTRY_6E` (`versionPapier`),
+  `IdGenerateurPilote`, `generateursPilote.ts` (sections du plan du COURS : `venn-tableau`, `frequence-probabilite`,
+  `probabilite-conditionnelle`, `operations-evenements`, `arbre-pondere`, `equiprobabilite`), `regroupementsPapier.ts`
+  (64gen60 = 6gen160), `chapitresFonctionnels.ts` (`probabilite`).
+- **Vérifications** (`scripts/verif-6e4h/ch5-A-*`) : `ch5-A-pur.mjs` + `ch5-A-solveurs.ts` (500 tirages libres par générateur
+  + 100 par variante : familles gardées seulement et toutes tirées, `?code=` rejoué, COPIE = ORIGINAL à graine et variante
+  égales — instance, et sorties papier à la normalisation près des retouches —, réponses RECALCULÉES en fractions exactes
+  depuis les données brutes (effectifs, zones, arbres énumérés, permutations de 3 objets, aires) et jugées justes en fraction
+  et en décimal exact, fraction voisine jugée fausse, bouton juste ⁄ faux, « abc » = `parse_error` par champ, exemples
+  « ex : » jamais justes, KaTeX strict, 0 mot interdit) ; `ch5-A-verif.mjs` (Playwright, iPhone 13 clair et 1 280 px sombre,
+  chaque variante par `?code=`) ; `ch5-A-documents.mjs` (documents réels du panneau, 680 ⁄ 820 ⁄ 1 280 px) ;
+  `ch5-A-panneau.mjs` (panneau 6e + 4H, build de test avec un chapitre FACTICE temporaire, jamais commité).
