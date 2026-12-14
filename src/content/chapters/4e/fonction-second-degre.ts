@@ -817,6 +817,48 @@ export const fonctionSecondDegre: ChapterContent = {
           chantier: '4e',
           whereLabel: '4e → « 7. Analyse d’une fonction du second degré »',
         },
+        {
+          kind: 'application',
+          titre: 'Pourquoi la distance d\'arrêt grandit si vite avec la vitesse',
+          domaines: ['Sécurité routière', 'Physique'],
+          illustrations: [
+            {
+              kind: 'curvePlot',
+              curves: [
+                { fn: (v) => v + (v * v) / 14, tone: 'accent', xMin: 0, xMax: 30 },
+              ],
+              xMin: 0,
+              xMax: 30,
+              xTicks: [10, 14, 20, 28],
+              yTicks: [28, 84],
+              points: [
+                { x: 14, y: 28, label: '', tone: 'good' },
+                { x: 28, y: 84, label: '', tone: 'bad' },
+              ],
+              textLabels: [
+                { x: 13, y: 40, text: '14 m/s : 28 m', tone: 'good', anchor: 'end' },
+                { x: 27, y: 86, text: '28 m/s : 84 m', tone: 'bad', anchor: 'end' },
+              ],
+              xAxisLabel: 'vitesse v (m/s)',
+              yAxisLabel: 'distance d\'arrêt (m)',
+              caption:
+                'La distance d\'arrêt $d(v) = v + \\dfrac{v^2}{14}$ : un morceau de parabole tournée vers le haut. ' +
+                'Vitesse doublée, distance triplée.',
+            },
+          ],
+          text:
+            'Une voiture roule à la vitesse $v$, en mètres par seconde. Le conducteur voit un obstacle. ' +
+            'Pendant environ une seconde, il réagit : la voiture parcourt $v$ mètres. ' +
+            'Puis elle freine et perd par exemple $7$ m/s chaque seconde. ' +
+            'Elle parcourt encore $\\dfrac{v^2}{14}$ mètres. ' +
+            'La distance d\'arrêt vaut donc $d(v) = \\dfrac{1}{14}v^2 + v$ : ' +
+            'une fonction du second degré, avec $a = \\dfrac{1}{14}$, $b = 1$ et $c = 0$. ' +
+            'Son coefficient $a$ est positif : la courbe monte de plus en plus vite. ' +
+            'À $14$ m/s (environ $50$ km/h), $d = 14 + 14 = 28$ m. ' +
+            'À $28$ m/s (environ $100$ km/h), $d = 28 + 56 = 84$ m. ' +
+            'La vitesse a doublé, mais la distance a triplé ! ' +
+            'C\'est pourquoi le code de la route insiste tant sur la vitesse.',
+        },
       ],
     },
     {

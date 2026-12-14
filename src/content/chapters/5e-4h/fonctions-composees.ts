@@ -748,6 +748,22 @@ export const fonctionsComposees: ChapterContent = {
           ],
           whereLabel: '5e (4h) → « 60. Composée en un point »',
         },
+        {
+          kind: 'application',
+          titre: 'Un bon de réduction avant ou après la TVA ?',
+          domaines: ['Commerce', 'Économie'],
+          text:
+            'En Belgique, la TVA sur beaucoup d\'achats vaut 21 %. ' +
+            'Ajouter la TVA, c\'est appliquer $f(x) = 1{,}21x$. ' +
+            'Un bon de réduction de 10 €, c\'est appliquer $g(x) = x - 10$. ' +
+            'Le magasin doit choisir l\'ordre des deux machines. Prends un article à 100 € hors TVA. ' +
+            'Réduction d\'abord, TVA ensuite : $(f \\circ g)(100) = 1{,}21 \\times 90 = 108{,}90$ €. ' +
+            'TVA d\'abord, réduction ensuite : $(g \\circ f)(100) = 121 - 10 = 111$ €. ' +
+            'Le client ne paie pas le même prix ! C\'est exactement $f \\circ g \\ne g \\circ f$. ' +
+            'Avec une réduction de 20 %, l\'ordre ne compterait pas. Les deux machines multiplient alors le prix : ' +
+            '$1{,}21 \\times 0{,}8 = 0{,}8 \\times 1{,}21$. ' +
+            'Les logiciels de caisse sont programmés avec un ordre précis, pour que le ticket soit toujours juste.',
+        },
       ],
     },
 

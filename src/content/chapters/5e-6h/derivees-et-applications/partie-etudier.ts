@@ -563,6 +563,22 @@ export const sectionsEtudier: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 104. Théorèmes de Lagrange et de Rolle »',
       },
+      {
+        kind: 'application',
+        titre: 'Le radar-tronçon, une preuve par le théorème de Lagrange',
+        domaines: ['Sécurité routière', 'Physique'],
+        text:
+          'Un **radar-tronçon** ne mesure jamais ta vitesse à un instant. ' +
+          'Une caméra note l\'heure où tu entres sur le tronçon, une autre l\'heure où tu en sors. ' +
+          'Par exemple, tu parcours $5$ km en $2{,}5$ minutes : ' +
+          'ta vitesse moyenne vaut $\\dfrac{5}{2{,}5} = 2$ km par minute, soit $120$ km/h. ' +
+          'Mais comment prouver que tu as vraiment roulé à $120$ km/h ? ' +
+          'Ta position $s(t)$ est continue sur $[t_1 ; t_2]$ et dérivable à l\'intérieur. ' +
+          'Le théorème de Lagrange donne un instant $c$ où $s\'(c) = \\dfrac{s(t_2) - s(t_1)}{t_2 - t_1}$. ' +
+          'Or $s\'(c)$ est ta vitesse à l\'instant $c$. ' +
+          'À cet instant, tu roulais exactement à ta vitesse moyenne. ' +
+          'Freiner juste devant la caméra de sortie ne change rien.',
+      },
     ],
   },
   // ═══════════════════════════════════════════════════════════════════════════════════════════════════════════

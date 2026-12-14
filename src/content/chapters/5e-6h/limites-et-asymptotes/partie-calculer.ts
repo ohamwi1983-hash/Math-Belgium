@@ -706,6 +706,52 @@ export const sectionsCalculer: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 57. Limites, reconnaissance et calcul »',
       },
+      {
+        kind: 'application',
+        titre: 'Remonter une rivière en kayak',
+        domaines: ['Physique', 'Sport'],
+        illustrations: [
+          {
+            kind: 'curvePlot',
+            curves: [
+              { fn: (v) => 600 / (v - 1), tone: 'accent', xMin: 1.05, xMax: 4 },
+            ],
+            xMin: 0,
+            xMax: 4,
+            xTicks: [1, 1.5, 2, 3],
+            yTicks: [300, 600, 1200],
+            fixedYRange: { min: 0, max: 1500 },
+            verticalAsymptotes: [
+              { x: 1, label: 'v = 1' },
+            ],
+            points: [
+              { x: 3, y: 300, label: '', tone: 'good' },
+              { x: 2, y: 600, label: '', tone: 'good' },
+              { x: 1.5, y: 1200, label: '', tone: 'bad' },
+            ],
+            textLabels: [
+              { x: 3.05, y: 360, text: '5 min', tone: 'good', anchor: 'start' },
+              { x: 2.1, y: 700, text: '10 min', tone: 'good', anchor: 'start' },
+              { x: 1.6, y: 1300, text: '20 min', tone: 'bad', anchor: 'start' },
+            ],
+            xAxisLabel: 'vitesse du kayak v (m/s)',
+            yAxisLabel: 'durée (s)',
+            caption:
+              'La durée $t(v) = \\dfrac{600}{v - 1}$ explose quand $v$ se rapproche de $1$ par la droite : ' +
+              'asymptote verticale $v = 1$.',
+          },
+        ],
+        text:
+          'Tu remontes une rivière en kayak, sur $600$ m. Le courant va à $1$ m/s vers l\'aval. ' +
+          'Sur l\'eau, tu pagaies à la vitesse $v$. Par rapport à la rive, tu n\'avances qu\'à $v - 1$ m/s. ' +
+          'La durée du trajet vaut donc $t(v) = \\dfrac{600}{v - 1}$ secondes : une fonction rationnelle. ' +
+          'À $3$ m/s, il te faut $300$ s, soit $5$ minutes. À $2$ m/s, $10$ minutes. ' +
+          'À $1{,}5$ m/s, déjà $20$ minutes. ' +
+          'Quand $v$ tend vers $1$ par la droite, c\'est la forme $\\dfrac{600}{0^+}$ : ' +
+          'la durée tend vers $+\\infty$. La droite $v = 1$ est une asymptote verticale. ' +
+          'À $1$ m/s pile, tu fais du surplace. Les sauveteurs le savent : ' +
+          'face à un courant plus fort que soi, nager contre lui épuise sans rien gagner.',
+      },
     ],
   },
   // ═══════════════════════════════════════════════════════════════════════════════════════════
@@ -1044,6 +1090,47 @@ export const sectionsCalculer: ChapterSection[] = [
           'Ou encore : « la limite vaut f(p) » en un nombre p où f n’existe pas.',
         ],
         whereLabel: '5e (6h) → « 58. Détective d’erreurs : limites »',
+      },
+      {
+        kind: 'application',
+        titre: 'Faire la mise au point d\'un appareil photo',
+        domaines: ['Optique', 'Photographie'],
+        illustrations: [
+          {
+            kind: 'curvePlot',
+            curves: [
+              { fn: (p) => (50 * p) / (p - 50), tone: 'accent', xMin: 60, xMax: 1000 },
+            ],
+            xMin: 0,
+            xMax: 1000,
+            xTicks: [50, 200, 500, 1000],
+            yTicks: [50, 100],
+            fixedYRange: { min: 0, max: 160 },
+            horizontalAsymptotes: [
+              { y: 50, label: 'y = 50 (f)' },
+            ],
+            verticalAsymptotes: [{ x: 50 }],
+            points: [
+              { x: 500, y: 55.56, label: '55,6 mm', tone: 'good', labelPos: 'above' },
+            ],
+            xAxisLabel: 'distance de l\'objet p (mm)',
+            yAxisLabel: 'distance de l\'image (mm)',
+            caption:
+              'Avec $f = 50$ mm : $p\' = \\dfrac{50p}{p - 50}$. ' +
+              'Plus l\'objet est loin, plus $p\'$ se rapproche de $50$ mm : asymptote horizontale $y = 50$.',
+          },
+        ],
+        text:
+          'Dans un appareil photo, une lentille forme l\'image d\'un objet sur le capteur. ' +
+          'Le capteur, c\'est la plaque qui enregistre la photo. ' +
+          'L\'objet est à la distance $p$ de la lentille, l\'image nette à la distance $p\'$. ' +
+          'Pour une lentille de distance focale $f$, la physique donne $p\' = \\dfrac{f \\cdot p}{p - f}$. ' +
+          'Avec $f = 50$ mm, c\'est une fonction rationnelle de $p$. Les degrés du haut et du bas sont égaux. ' +
+          'Quand $p$ tend vers $+\\infty$, $p\'$ tend donc vers $\\dfrac{50}{1} = 50$ mm. ' +
+          'Un paysage lointain est net quand le capteur est à $50$ mm de la lentille. ' +
+          'Pour une fleur à $500$ mm, $p\' \\approx 55{,}6$ mm : ' +
+          'l\'appareil doit éloigner un peu la lentille du capteur. C\'est le réglage de la mise au point. ' +
+          'Le repère « $\\infty$ » de la bague des objectifs correspond à l\'asymptote : $p\' = f$.',
       },
     ],
   },

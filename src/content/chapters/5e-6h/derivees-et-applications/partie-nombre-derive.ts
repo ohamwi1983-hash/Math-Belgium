@@ -607,6 +607,50 @@ export const sectionsNombreDerive: ChapterSection[] = [
         chantier: '5e-6h',
         whereLabel: '5e (6h) → « 84. Lire f(a) et f′(a) sur un graphique »',
       },
+      {
+        kind: 'application',
+        titre: 'Raccorder deux pentes de route sans cassure',
+        domaines: ['Génie civil', 'Sécurité routière'],
+        illustrations: [
+          {
+            kind: 'curvePlot',
+            curves: [
+              { fn: (x) => 0.04 * x, tone: 'faint', xMin: -100, xMax: 0 },
+              { fn: (x) => 0.04 * x - 0.0001 * x * x, tone: 'accent', xMin: 0, xMax: 300 },
+              { fn: (x) => 3 - 0.02 * (x - 300), tone: 'faint', xMin: 300, xMax: 400 },
+            ],
+            xMin: -100,
+            xMax: 400,
+            xTicks: [0, 300],
+            yTicks: [3],
+            fixedYRange: { min: -5, max: 6 },
+            points: [
+              { x: 0, y: 0, label: '', tone: 'good' },
+              { x: 300, y: 3, label: '', tone: 'good' },
+            ],
+            textLabels: [
+              { x: -50, y: 1.2, text: 'pente 4 %', tone: 'good', anchor: 'middle' },
+              { x: 350, y: 3.3, text: 'pente −2 %', tone: 'good', anchor: 'middle' },
+            ],
+            xAxisLabel: 'distance (m)',
+            yAxisLabel: 'altitude (m)',
+            caption:
+              'L\'arc de parabole $f(x) = 0{,}04x - 0{,}0001x^2$ relie les deux routes droites. ' +
+              'À chaque raccord, la route droite est sa tangente. Hauteurs agrandies pour la lecture.',
+          },
+        ],
+        text:
+          'Une route monte avec une pente de 4 %, puis redescend avec une pente de −2 %. ' +
+          'Si on collait les deux droites, la route ferait une « cassure » au sommet. ' +
+          'Les ingénieurs placent entre elles un arc de parabole, par exemple $f(x) = 0{,}04x - 0{,}0001x^2$ sur 300 m. ' +
+          'Sa dérivée vaut $f\'(x) = 0{,}04 - 0{,}0002x$. Au départ, $f\'(0) = 0{,}04$ : ' +
+          'la même pente que la route qui monte. À l\'arrivée, $f\'(300) = 0{,}04 - 0{,}06 = -0{,}02$ : ' +
+          'la même pente que la route qui descend. ' +
+          'En chaque raccord, la route droite est donc la tangente à l\'arc, comme dans ce point. ' +
+          'La pente change ensuite petit à petit, car $f\'$ est du premier degré. ' +
+          'La voiture ne reçoit aucun choc. ' +
+          'La longueur de l\'arc est aussi choisie pour que le conducteur voie assez loin au sommet.',
+      },
     ],
   },
 ]

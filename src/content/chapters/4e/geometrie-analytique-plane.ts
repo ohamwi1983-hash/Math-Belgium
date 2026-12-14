@@ -599,6 +599,21 @@ export const geometrieAnalytiquePlane: ChapterContent = {
           chantier: '4e',
           whereLabel: "4e → « 46. Caractéristiques d'une droite »",
         },
+        {
+          kind: 'application',
+          titre: 'Lire un panneau « 10 % » sur la route',
+          domaines: ['Sécurité routière', 'Génie civil'],
+          text:
+            'Au bord d\'une route de montagne, un panneau annonce parfois une descente de « 10 % ». ' +
+            'Ce nombre n\'est pas un angle : c\'est la pente $m$, écrite en pour cent. ' +
+            'La route descend de 10 m pour 100 m parcourus à l\'horizontale. Donc $m = \\dfrac{10}{100} = 0{,}1$. ' +
+            'Pour trouver l\'angle, on utilise $m = \\tan\\theta$. ' +
+            'La calculatrice donne $\\theta \\approx 5{,}7^\\circ$, bien moins que $10^\\circ$. ' +
+            'Une pente de 100 % n\'est pas un mur : c\'est un angle de $45^\\circ$, car $\\tan 45^\\circ = 1$. ' +
+            'Les ingénieurs des routes donnent les pentes en pour cent, ceux des chemins de fer souvent en pour mille. ' +
+            'C\'est pratique pour calculer les hauteurs : ' +
+            'sur 2 km à 10 %, la route descend de $2\\,000 \\times 0{,}1 = 200$ m.',
+        },
       ],
     },
 
@@ -862,6 +877,29 @@ export const geometrieAnalytiquePlane: ChapterContent = {
           description: ["Une famille de droites dₘ dépend de m. Trouve les valeurs de m pour lesquelles dₘ est parallèle ou perpendiculaire à une droite. Ou celles pour lesquelles dₘ passe par un point, est horizontale ou verticale. Pense à contrôler que dₘ reste une droite."],
           chantier: '4e',
           whereLabel: "4e → « 95. Droites dépendant d'un paramètre »",
+        },
+        {
+          kind: 'historique',
+          titre: 'Une seule parallèle : la règle qui a résisté 2000 ans',
+          text:
+            'Vers 300 avant J.-C., **Euclide** écrit les « Éléments ». ' +
+            'Il part de cinq règles qu\'il demande d\'admettre sans preuve : les postulats. ' +
+            'Le cinquième est plus long que les autres. On l\'enseigne souvent sous cette forme : ' +
+            'par un point hors d\'une droite passe une seule parallèle à cette droite. ' +
+            'Pendant près de 2000 ans, des savants essaient de le démontrer à partir des quatre autres. ' +
+            'Ils échouent tous. ' +
+            'Vers 1830, le Russe Nikolaï Lobatchevski (1829) et le Hongrois János Bolyai (1832) vont plus loin. ' +
+            'Ils inventent des géométries où plusieurs parallèles passent par un même point. ' +
+            'On montrera plus tard qu\'elles sont aussi solides que celle d\'Euclide. ' +
+            'La géométrie de ce chapitre suit Euclide. Par un point $P$, une seule droite a la pente $m$ : ' +
+            '$y - y_P = m(x - x_P)$.',
+          image: {
+            src: '/images/historique/euclid.jpg',
+            alt: 'Détail de L\'École d\'Athènes représentant Euclide',
+            caption:
+              'Détail de L\'École d\'Athènes (1509–1511) de Raphaël, traditionnellement identifié comme Euclide. ' +
+              'Domaine public.',
+          },
         },
       ],
     },

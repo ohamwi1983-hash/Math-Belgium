@@ -820,6 +820,68 @@ export const calculVectoriel: ChapterContent = {
           chantier: '4e',
           whereLabel: '4e → « 130. Chasles sans figure »',
         },
+        {
+          kind: 'historique',
+          titre: 'Le géomètre qui croyait avoir une lettre de Pascal',
+          text:
+            'La relation porte le nom du Français **Michel Chasles** (1793–1880). ' +
+            'Il ne l\'a pas inventée seul : d\'autres géomètres de son époque l\'utilisaient aussi. ' +
+            'Mais ses livres de géométrie l\'ont rendue célèbre dans les pays francophones. ' +
+            'En anglais, elle n\'a d\'ailleurs pas de nom de savant. ' +
+            'Chasles était aussi un grand collectionneur de vieux papiers. ' +
+            'Pendant huit ans, de 1861 à 1869, un faussaire, Denis Vrain-Lucas, lui vend des milliers de lettres « anciennes ». ' +
+            'Elles sont toutes fausses, et Chasles les paie une fortune. ' +
+            'En 1867, il présente à l\'Académie des sciences des lettres « de Pascal ». ' +
+            'D\'après elles, Pascal aurait trouvé la loi de la gravitation avant Newton. ' +
+            'Des savants remarquent vite que l\'écriture ne ressemble pas à celle de Pascal. ' +
+            'Le faussaire est jugé en 1870 et condamné à deux ans de prison.',
+          image: {
+            src: '/images/historique/chasles.jpg',
+            alt: 'Portrait gravé de Michel Chasles, âgé',
+            caption:
+              'Michel Chasles, gravure parue dans The Popular Science Monthly, volume 18 (1880-1881). ' +
+              'Domaine public.',
+          },
+        },
+        {
+          kind: 'application',
+          titre: 'Naviguer à l\'estime, sans GPS',
+          domaines: ['Navigation', 'Transports'],
+          illustrations: [
+            {
+              kind: 'vectorPlane',
+              xMin: -1,
+              xMax: 8,
+              yMin: -1,
+              yMax: 6,
+              vectors: [
+                { from: { x: 0, y: 0 }, to: { x: 4, y: 0 }, tone: 'accent' },
+                { from: { x: 4, y: 0 }, to: { x: 6, y: 3 }, tone: 'accent' },
+                { from: { x: 6, y: 3 }, to: { x: 3, y: 5 }, tone: 'accent' },
+                { from: { x: 0, y: 0 }, to: { x: 3, y: 5 }, tone: 'good' },
+              ],
+              points: [
+                { x: 0, y: 0, label: 'A (port)', tone: 'ink', labelPos: 'below' },
+                { x: 4, y: 0, label: 'B', tone: 'ink', labelPos: 'below' },
+                { x: 6, y: 3, label: 'C', tone: 'ink', labelPos: 'right' },
+                { x: 3, y: 5, label: 'D', tone: 'good', labelPos: 'above' },
+              ],
+              caption:
+                'Trois trajets $\\vec{AB}$, $\\vec{BC}$ et $\\vec{CD}$ mis bout à bout. ' +
+                'Par Chasles, leur somme est le seul vecteur $\\vec{AD}$, en vert.',
+            },
+          ],
+          text:
+            'Avant le GPS, un marin en pleine mer ne voyait aucun repère. ' +
+            'Il notait son cap, sa vitesse et la durée de chaque trajet. Chaque trajet est un vecteur : ' +
+            'une direction, un sens et une longueur. Il les mettait bout à bout sur sa carte : ' +
+            '$\\vec{AB} + \\vec{BC} + \\vec{CD}$. Par la relation de Chasles, cette somme vaut $\\vec{AD}$. ' +
+            'Le marin savait donc où il était, à partir du port. ' +
+            'Pour rentrer, il suivait $\\vec{DA} = -\\vec{AD}$, sans refaire tous les détours. ' +
+            'On appelle cela la **navigation à l\'estime**. Elle sert encore. ' +
+            'Dans un long tunnel, le GPS d\'une voiture ne capte plus les satellites. ' +
+            'Certains appareils continuent alors à additionner les petits déplacements mesurés par la voiture.',
+        },
       ],
     },
 
@@ -1215,6 +1277,20 @@ export const calculVectoriel: ChapterContent = {
           chantier: '4e',
           whereLabel: '4e → « 22. Calcul de composantes de combinaisons linéaires »',
         },
+        {
+          kind: 'application',
+          titre: 'Agrandir une photo avec deux doigts',
+          domaines: ['Informatique', 'Images numériques'],
+          text:
+            'Sur un téléphone, tu écartes deux doigts pour agrandir une photo. ' +
+            'L\'appli mesure la distance entre tes doigts, avant et après. ' +
+            'Si elle double, le coefficient vaut $k = 2$. Le point $O$ entre tes doigts reste fixe. ' +
+            'Chaque point $P$ de la photo est déplacé en $P\'$, avec $\\vec{OP\'} = k \\cdot \\vec{OP}$. ' +
+            'Dans un repère d\'origine $O$, l\'appli multiplie donc les deux composantes par $k$. ' +
+            'Le vecteur $\\vec{OP}\\begin{pmatrix} 3 \\\\ -1 \\end{pmatrix}$ devient $\\vec{OP\'}\\begin{pmatrix} 6 \\\\ -2 \\end{pmatrix}$. ' +
+            'Si tu rapproches les doigts, $k$ est plus petit que 1 : la photo rétrécit. ' +
+            'Le téléphone refait ce calcul des dizaines de fois par seconde, pour des millions de points.',
+        },
       ],
     },
 
@@ -1470,6 +1546,22 @@ export const calculVectoriel: ChapterContent = {
           chantier: '4e',
           whereLabel: '4e → « 86. Carte au trésor et randonnée : déplacements successifs »',
         },
+        {
+          kind: 'application',
+          titre: 'Compter tes pas, téléphone dans la poche',
+          domaines: ['Physique', 'Santé', 'Informatique'],
+          text:
+            'Ton téléphone contient un petit capteur : l\'**accéléromètre**. ' +
+            'Il mesure à chaque instant un vecteur, avec trois composantes. ' +
+            'Il y en a trois et pas deux, car on est dans l\'espace. Le problème : ' +
+            'le téléphone est posé n\'importe comment dans ta poche. Les composantes changent dès qu\'il tourne. ' +
+            'Le compteur de pas calcule donc la **norme**, comme dans ce point : $\\sqrt{x^2 + y^2 + z^2}$. ' +
+            'Elle ne dépend pas de la façon dont le téléphone est tourné. ' +
+            'Au repos, la norme vaut environ $9{,}8$. C\'est l\'effet de la pesanteur. ' +
+            'Par exemple, avec les composantes $0$ ; $5{,}88$ ; $7{,}84$, on trouve $\\sqrt{0 + 34{,}5744 + 61{,}4656} = \\sqrt{96{,}04} = 9{,}8$. ' +
+            'À chaque pas, ton pied frappe le sol et la norme fait un pic. ' +
+            'L\'appli compte les pics qui dépassent un seuil : ce sont tes pas.',
+        },
       ],
     },
 
@@ -1668,6 +1760,25 @@ export const calculVectoriel: ChapterContent = {
           description: ['Même famille de relations (translation, milieu, relation générale), directement sur un seul écran.'],
           chantier: '4e',
           whereLabel: "4e → « 20. Point à partir d'une relation vectorielle (libre) »",
+        },
+        {
+          kind: 'historique',
+          titre: 'Le milieu, point d\'équilibre de deux masses',
+          text:
+            'En 1827, l\'Allemand **August Ferdinand Möbius** publie « Der barycentrische Calcul » (« Le calcul barycentrique »). ' +
+            '« Barycentre » veut dire « centre des poids ». ' +
+            'Möbius place des masses en des points, puis il cherche leur point d\'équilibre. ' +
+            'Deux masses égales posées en A et en B s\'équilibrent au milieu de [AB]. ' +
+            'Ses coordonnées sont la moyenne de celles de A et de B, comme dans ce point. ' +
+            'Avec ces masses, Möbius calcule sur les points presque comme tu le fais avec des vecteurs. ' +
+            'Il accepte même des masses négatives pour placer des points en dehors de la figure. ' +
+            'Les historiens voient dans son livre un des ancêtres du calcul vectoriel. ' +
+            'Tu connais peut-être son nom grâce au « ruban de Möbius » : un ruban qui n\'a qu\'une seule face.',
+          image: {
+            src: '/images/historique/mobius.jpg',
+            alt: 'Portrait gravé d\'August Ferdinand Möbius',
+            caption: 'August Ferdinand Möbius, gravure d\'Adolf Neumann (vers 1850). Domaine public.',
+          },
         },
       ],
     },
@@ -2917,6 +3028,21 @@ export const calculVectoriel: ChapterContent = {
             'le contexte.'],
           chantier: '4e',
           whereLabel: '4e → « 88. Chantier et terrains : alignement, équerre, parallélisme, milieu »',
+        },
+        {
+          kind: 'historique',
+          titre: 'La règle du parallélogramme, avant le mot « vecteur »',
+          text:
+            'En 1586, le Brugeois **Simon Stevin** publie un livre en néerlandais : ' +
+            '« De Beghinselen der Weeghconst » (« Les principes de l\'art de peser »). ' +
+            'Il y étudie des poids tenus par des cordes ou posés sur une pente. ' +
+            'Il y décompose déjà une force en deux morceaux. Il y donne la règle du « triangle des forces » : ' +
+            'c\'est la méthode bout à bout. ' +
+            'Un siècle plus tard, en 1687, deux savants écrivent clairement la règle du parallélogramme. ' +
+            'L\'Anglais **Isaac Newton** la place juste après ses lois du mouvement, dans ses « Principia ». ' +
+            'Le Français **Pierre Varignon** la publie la même année. ' +
+            'Pourtant, le mot « vecteur », dans ce sens, n\'existe pas encore. Il n\'arrive qu\'au XIXᵉ siècle. ' +
+            'Pendant deux cents ans, on additionne donc des forces comme des vecteurs, sans leur donner ce nom.',
         },
       ],
     },

@@ -905,6 +905,25 @@ export const sectionsDecouvrir: ChapterSection[] = [
           },
         ],
       },
+      {
+        kind: 'historique',
+        titre: 'Le signe ∞, dessiné pour la première fois en 1655',
+        text:
+          'Le signe $\\infty$ que tu écris dans ce point a un inventeur connu. ' +
+          'C\'est l\'Anglais **John Wallis** (1616–1703), professeur à l\'université d\'Oxford. ' +
+          'En 1655, dans un livre sur les coniques, il l\'utilise pour la première fois. ' +
+          'Il en a besoin pour parler d\'une quantité plus grande que tout nombre. ' +
+          'On ne sait pas avec certitude pourquoi il a choisi ce dessin. ' +
+          'Certains pensent à un ancien signe romain pour « mille ». ' +
+          'D\'autres pensent à la dernière lettre grecque, oméga. Les historiens restent prudents : ' +
+          'Wallis ne l\'a pas expliqué. Une chose est sûre : $\\infty$ n\'est pas un nombre. ' +
+          'Écrire $\\lim\\limits_{x \\to a} f(x) = +\\infty$ veut dire que $f(x)$ finit par dépasser n\'importe quel nombre.',
+        image: {
+          src: '/images/historique/wallis.jpg',
+          alt: 'Portrait peint de John Wallis en robe universitaire',
+          caption: 'John Wallis, d\'après le portrait peint par Godfrey Kneller (1701). Domaine public.',
+        },
+      },
     ],
   },
 ]
