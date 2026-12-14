@@ -6475,10 +6475,12 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     "titre": "Fonction injective",
     "exercices": [
      {
-      "titre": "Réciproque d’une fonction",
+      "titre": "Graphique de la réciproque",
       "code": "64gen1",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen1",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen1"
      }
     ],
     "ateliers": [
@@ -6508,8 +6510,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Puissances à exposant réel sans calculatrice",
       "code": "64gen2",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen2",
-      "externe": true
+      "competences": [
+       "Connaître"
+      ],
+      "href": "/entrainement/6e-4h/64gen2"
      }
     ],
     "ateliers": []
@@ -6522,8 +6526,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Lire une courbe exponentielle",
       "code": "64gen3",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen3",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen3"
      }
     ],
     "ateliers": [
@@ -6572,8 +6578,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Propriétés du logarithme",
       "code": "64gen4",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen4",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen4"
      }
     ],
     "ateliers": []
@@ -6586,14 +6594,18 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Équations exponentielles et logarithmiques",
       "code": "64gen5",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen5",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen5"
      },
      {
       "titre": "Détective d’erreurs : exponentielles et logarithmes",
       "code": "64gen14",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen14",
-      "externe": true
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/6e-4h/64gen14"
      }
     ],
     "ateliers": [
@@ -6611,8 +6623,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Problèmes de croissance exponentielle",
       "code": "64gen11",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen11",
-      "externe": true
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/6e-4h/64gen11"
      }
     ],
     "ateliers": [
@@ -6628,16 +6642,28 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     "titre": "Dérivées",
     "exercices": [
      {
-      "titre": "Dérivées des exponentielles et des logarithmes",
+      "titre": "Domaine et dérivée de fonctions exponentielles",
       "code": "64gen7",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen7",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen7"
+     },
+     {
+      "titre": "Domaine et dérivée de fonctions logarithmes",
+      "code": "64gen8",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen8"
      },
      {
       "titre": "Graphique de la fonction dérivée",
       "code": "64gen10",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen10",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen10"
      }
     ],
     "ateliers": [
@@ -6655,8 +6681,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Limites et règle de l’Hospital",
       "code": "64gen9",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen9",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen9"
      }
     ],
     "ateliers": [
@@ -6674,14 +6702,18 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Échelles logarithmiques",
       "code": "64gen12",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen12",
-      "externe": true
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/6e-4h/64gen12"
      },
      {
       "titre": "Linéariser des données",
       "code": "64gen13",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen13",
-      "externe": true
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/6e-4h/64gen13"
      }
     ],
     "ateliers": [
@@ -6703,8 +6735,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Inéquations exponentielles et logarithmiques",
       "code": "64gen6",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen6",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen6"
      }
     ],
     "ateliers": [
@@ -6722,8 +6756,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     "competences": [
      "Connaître"
     ],
-    "href": "https://plateforme-maths.vercel.app/6e-4h/64gen15",
-    "externe": true
+    "href": "/entrainement/6e-4h/64gen15"
    }
   ]
  },
