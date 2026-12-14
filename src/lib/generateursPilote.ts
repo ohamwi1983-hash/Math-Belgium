@@ -552,20 +552,20 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'geometrie-vectorielle', sectionId: 'al-kashi', generatorId: '56gen149', label: "Théorème d'Al Kashi (56gen149)", processus: 2 },
   { chapitreSlug: 'geometrie-vectorielle', sectionId: 'travail-force', generatorId: '56gen150', label: "Travail d'une force (56gen150)", processus: 3 },
   { chapitreSlug: 'geometrie-vectorielle', sectionId: 'al-kashi', generatorId: '56gen151', label: "Équilibre de forces dans l'espace (56gen151)", processus: 3 },
-  // 5e (6h), « Géométrie analytique de l'espace » (14/12/2026) : 56gen153–164 (GÉNÉRATEURS A). Ids de section PROVISOIRES
-  // (plan du chantier COURS inconnu au moment du chantier) — à ajuster à la fusion.
-  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'droites', generatorId: '56gen153', label: "Équations d'une droite de l'espace (56gen153)", processus: 2 },
-  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'droites', generatorId: '56gen154', label: "Droite donnée par deux plans (56gen154)", processus: 2 },
-  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'plans', generatorId: '56gen155', label: "Équations d'un plan (56gen155)", processus: 2 },
+  // 5e (6h), « Géométrie analytique de l'espace » (14/12/2026) : 56gen153–164 (GÉNÉRATEURS A). Ids de section du plan du cours
+  // (ajustés à la fusion).
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'equations-parametriques-droite', generatorId: '56gen153', label: "Équations d'une droite de l'espace (56gen153)", processus: 2 },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'equations-cartesiennes-droite', generatorId: '56gen154', label: "Droite donnée par deux plans (56gen154)", processus: 2 },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'equations-plan', generatorId: '56gen155', label: "Équations d'un plan (56gen155)", processus: 2 },
   { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'vecteur-normal', generatorId: '56gen156', label: "Plan et vecteur normal (56gen156)", processus: 2 },
-  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'plans-droites-particuliers', generatorId: '56gen157', label: "Plans et droites particuliers (56gen157)", processus: 1 },
-  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'traces', generatorId: '56gen158', label: "Traces d'un plan (56gen158)", processus: 2 },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'traces-plan', generatorId: '56gen157', label: "Plans et droites particuliers (56gen157)", processus: 1 },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'traces-plan', generatorId: '56gen158', label: "Traces d'un plan (56gen158)", processus: 2 },
   { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'parallelisme-orthogonalite', generatorId: '56gen159', label: "Deux plans : parallèles, perpendiculaires (56gen159)", processus: 2 },
-  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'point-de-percee', generatorId: '56gen160', label: "Droite et plan : point de percée, parallélisme (56gen160)", processus: 2 },
-  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'positions-droites', generatorId: '56gen161', label: "Deux droites de l'espace (56gen161)", processus: 2 },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'intersections', generatorId: '56gen160', label: "Droite et plan : point de percée, parallélisme (56gen160)", processus: 2 },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'parallelisme-orthogonalite', generatorId: '56gen161', label: "Deux droites de l'espace (56gen161)", processus: 2 },
   { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'distances', generatorId: '56gen162', label: "Distance d'un point à un plan (56gen162)", processus: 2 },
   { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'distances', generatorId: '56gen163', label: "Distance d'un point à une droite (56gen163)", processus: 2 },
-  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'distances', generatorId: '56gen164', label: "Perpendiculaire commune de deux droites gauches (56gen164)", processus: 3 },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'perpendiculaire-commune', generatorId: '56gen164', label: "Perpendiculaire commune de deux droites gauches (56gen164)", processus: 3 },
   // --- 56gen177–180 : « Détective d'erreurs » (chantier DÉTECTIVES, 14/12/2026), carte dans le dernier point de chaque chapitre ---
   { chapitreSlug: 'continuite', sectionId: 'valeurs-intermediaires', generatorId: '56gen177', label: "Détective d'erreurs : continuité (56gen177)", processus: 3 },
   { chapitreSlug: 'equations-inequations-trigonometriques', sectionId: 'extremums-sinusoide', generatorId: '56gen178', label: "Détective d'erreurs : équations trigonométriques (56gen178)", processus: 3 },
@@ -573,17 +573,17 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'geometrie-vectorielle', sectionId: 'applications-geometriques', generatorId: '56gen180', label: "Détective d'erreurs : géométrie vectorielle (56gen180)", processus: 3 },
   // --- fin 56gen177–180 ---
   // --- 56gen165–175 (chantier GÉNÉRATEURS B, « Géométrie analytique de l'espace », 14/12/2026 ; quiz 56gen176 :
-  // QUIZ_THEMES_EVALUATION_PILOTE). Ids de section PROVISOIRES (plan du cours inconnu), ajustés à la fusion. ---
-  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'matrices', generatorId: '56gen165', label: "Lire et écrire une matrice (56gen165)", processus: 1 },
-  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'determinants', generatorId: '56gen166', label: "Déterminant d'ordre 2, règle de Sarrus (56gen166)", processus: 2 },
-  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'determinants', generatorId: '56gen167', label: "Mineurs, cofacteurs, développement (56gen167)", processus: 2 },
+  // QUIZ_THEMES_EVALUATION_PILOTE). Ids de section du plan du cours (ajustés à la fusion). ---
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'matrices-determinants', generatorId: '56gen165', label: "Lire et écrire une matrice (56gen165)", processus: 1 },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'matrices-determinants', generatorId: '56gen166', label: "Déterminant d'ordre 2, règle de Sarrus (56gen166)", processus: 2 },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'mineurs-cofacteurs', generatorId: '56gen167', label: "Mineurs, cofacteurs, développement (56gen167)", processus: 2 },
   { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'proprietes-determinants', generatorId: '56gen168', label: "Propriétés des déterminants (56gen168)", processus: 2 },
-  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'equation-plan-determinant', generatorId: '56gen169', label: "Équation d'un plan par un déterminant (56gen169)", processus: 2 },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'plan-par-determinant', generatorId: '56gen169', label: "Équation d'un plan par un déterminant (56gen169)", processus: 2 },
   { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'methode-gauss', generatorId: '56gen170', label: "Méthode de Gauss, ligne par ligne (56gen170)", processus: 2 },
   { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'regle-cramer', generatorId: '56gen171', label: "Règle de Cramer (56gen171)", processus: 2 },
-  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'systemes-lineaires', generatorId: '56gen172', label: "Solution unique ou non ? (56gen172)", processus: 3 },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'systemes-substitution', generatorId: '56gen172', label: "Solution unique ou non ? (56gen172)", processus: 3 },
   { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'interpretation-geometrique', generatorId: '56gen173', label: "Interprétation géométrique d'un système (56gen173)", processus: 2 },
-  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'discussion-systeme', generatorId: '56gen174', label: "Discuter un système avec un paramètre (56gen174)", processus: 3 },
-  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'discussion-systeme', generatorId: '56gen175', label: "Détective d'erreurs : géométrie analytique de l'espace (56gen175)", processus: 3 },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'discussion-parametre', generatorId: '56gen174', label: "Discuter un système avec un paramètre (56gen174)", processus: 3 },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'discussion-parametre', generatorId: '56gen175', label: "Détective d'erreurs : géométrie analytique de l'espace (56gen175)", processus: 3 },
   // --- fin 56gen165–176 ---
 ]

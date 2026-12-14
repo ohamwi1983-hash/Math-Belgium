@@ -487,13 +487,13 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'geometrie-vectorielle', sectionId: 'al-kashi', quizTheme: 'alKashi', label: '' },
   { chapitreSlug: 'geometrie-vectorielle', sectionId: 'travail-force', quizTheme: 'travail', label: '' },
   // --- 56gen165–176 : quiz 56gen176 (chantier GÉNÉRATEURS B, « Géométrie analytique de l'espace », 14/12/2026). Ids de section
-  // PROVISOIRES (plan du cours inconnu au moment du chantier, ajustés à la fusion). ---
-  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'equations-droite', quizTheme: 'droites', label: '' },
+  // du plan du cours (ajustés à la fusion). ---
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'equations-parametriques-droite', quizTheme: 'droites', label: '' },
   { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'equations-plan', quizTheme: 'plans', label: '' },
   { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'vecteur-normal', quizTheme: 'vecteurNormal', label: '' },
   { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'parallelisme-orthogonalite', quizTheme: 'positions', label: '' },
-  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'matrices', quizTheme: 'matrices', label: '' },
-  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'determinants', quizTheme: 'determinants', label: '' },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'matrices-determinants', quizTheme: 'matrices', label: '' },
+  { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'mineurs-cofacteurs', quizTheme: 'determinants', label: '' },
   { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'methode-gauss', quizTheme: 'systemes', label: '' },
   { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'regle-cramer', quizTheme: 'cramer', label: '' },
   { chapitreSlug: 'geometrie-analytique-espace', sectionId: 'interpretation-geometrique', quizTheme: 'piegesClassiques', label: '' },
