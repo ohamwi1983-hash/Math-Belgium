@@ -630,7 +630,7 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'analytique-espace', sectionId: 'intersection-deux-plans', generatorId: '64gen44', label: 'Droite donnée par deux plans (64gen44)', processus: 2 },
   { chapitreSlug: 'analytique-espace', sectionId: 'equations-plan', generatorId: '64gen45', label: "Équations d'un plan (64gen45)", processus: 2 },
   { chapitreSlug: 'analytique-espace', sectionId: 'vecteur-normal', generatorId: '64gen46', label: 'Plan et vecteur normal (64gen46)', processus: 2 },
-  { chapitreSlug: 'analytique-espace', sectionId: 'traces-plan', generatorId: '64gen47', label: 'Plans et droites particuliers (64gen47)', processus: 1 },
+  { chapitreSlug: 'analytique-espace', sectionId: 'vecteur-directeur', generatorId: '64gen47', label: 'Plans et droites particuliers (64gen47)', processus: 1 },
   { chapitreSlug: 'analytique-espace', sectionId: 'traces-plan', generatorId: '64gen48', label: "Traces d'un plan (64gen48)", processus: 2 },
   // --- fin 64gen43–48 ---
   // --- 64gen22–27 (chantier GÉNÉRATEURS B, 6e (4h) « Intégrales et primitives », 14/12/2026 ; quiz 64gen27 :

@@ -289,6 +289,14 @@ export const sectionsSystemes: ChapterSection[] = [
           'Choisis une position de trois plans : un seul point commun, trois droites parallèles, une droite commune, deux plans parallèles coupés par un troisième. ' +
           'Fais tourner la scène pour bien voir les droites d’intersection.',
       },
+      {
+        kind: 'entrainement',
+        title: 'Positions de trois plans',
+        generatorId: '64gen53',
+        description: ['Reconnais la position de trois plans sur une figure et dis ce qu’ils ont en commun : un point, une droite, un plan ou rien.'],
+        chantier: CH,
+        whereLabel: OU,
+      },
     ],
   },
 
@@ -546,22 +554,6 @@ export const sectionsSystemes: ChapterSection[] = [
         kind: 'historique',
         titre: 'Une méthode chinoise vieille de deux mille ans',
         text: R`La méthode qui porte le nom de Gauss est bien plus ancienne. Le livre chinois **Les neuf chapitres sur l'art du calcul** a environ deux mille ans. Il résout déjà des systèmes en rangeant les nombres dans un tableau, avec des baguettes à calculer. On combine les colonnes jusqu'à obtenir des zéros, puis on remonte. Le principe est exactement celui de la matrice échelonnée.`,
-      },
-      {
-        kind: 'entrainement',
-        title: 'Interprétation géométrique d’un système',
-        generatorId: '64gen53',
-        description: ['Dis ce que représentent les solutions d’un système : un point, une droite, un plan ou aucun point.'],
-        chantier: CH,
-        whereLabel: OU,
-      },
-      {
-        kind: 'entrainement',
-        title: 'Solution unique ou non ?',
-        generatorId: '64gen54',
-        description: ['À partir de la matrice échelonnée, dis si le système a une solution unique, une infinité de solutions ou aucune.'],
-        chantier: CH,
-        whereLabel: OU,
       },
     ],
   },
