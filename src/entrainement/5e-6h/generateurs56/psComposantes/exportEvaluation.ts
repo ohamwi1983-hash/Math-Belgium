@@ -20,7 +20,7 @@ function donneesPapier(e: E): Frag[] {
 function consignePapier(e: E): Frag[] {
   if (e.famille === "plan" || e.famille === "espace") return [tx("Calcule le produit scalaire "), lx(`${uL}\\bullet ${vL}`), tx(", puis les normes "), lx(`\\|${uL}\\|`), tx(" et "), lx(`\\|${vL}\\|`), tx(" (valeurs exactes).")];
   if (e.famille === "points") return [tx("Calcule le produit scalaire "), lx(`${AB}\\bullet ${CD}`), tx(".")];
-  return [tx("Détermine les coordonnées du point E de la droite AB tel que "), lx(`\\overrightarrow{AE}\\bullet ${AB}=${nbL(e.k)}`), tx(".")];
+  return [tx("Détermine les coordonnées du point E de la droite AB tel que "), lx(`{\\overrightarrow{AE}\\bullet ${AB}=${nbL(e.k)}}`), tx(".")];
 }
 const POIDS: Record<PhasePC, number> = { produit: 2, normes: 2, compAB: 1, compCD: 1, produitPoints: 2, carre: 1, t: 1.5, pointE: 1.5 };
 

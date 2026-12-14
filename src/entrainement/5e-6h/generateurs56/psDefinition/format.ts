@@ -31,12 +31,12 @@ export const VALEUR_IMPOSSIBLE = "nexiste";
  * ---------------------------------------------------------------------------------------------- */
 
 export function consigneGenerale(e: E): Frag[] {
-  const normes = [lx(`${nuL(e)}=${nbL(e.nu, 1)}`), tx(", "), lx(`${nvL(e)}=${nbL(e.nv, 1)}`)];
+  const normes = [lx(`{${nuL(e)}=${nbL(e.nu, 1)}}`), tx(", "), lx(`{${nvL(e)}=${nbL(e.nv, 1)}}`)];
   if (e.famille === "remarquable" || e.famille === "quelconque") {
-    const angle = estAB(e) ? [tx(" et "), lx(`\\widehat{BAC}=${e.theta}^\\circ`), tx(".")] : [tx(" et l'angle entre "), lx(uL(e)), tx(" et "), lx(vL(e)), tx(" vaut "), lx(`\\theta=${e.theta}^\\circ`), tx(".")];
+    const angle = estAB(e) ? [tx(" et "), lx(`{\\widehat{BAC}=${e.theta}^\\circ}`), tx(".")] : [tx(" et l'angle entre "), lx(uL(e)), tx(" et "), lx(vL(e)), tx(" vaut "), lx(`{\\theta=${e.theta}^\\circ}`), tx(".")];
     return [tx("On donne "), ...normes, ...angle];
   }
-  return [tx("On donne "), ...normes, tx(" et "), lx(`${psL(e)}=${nbL(e.produit)}`), tx(estAB(e) ? "." : `. On note θ l'angle entre les deux vecteurs.`)];
+  return [tx("On donne "), ...normes, tx(" et "), lx(`{${psL(e)}=${nbL(e.produit)}}`), tx(estAB(e) ? "." : `. On note θ l'angle entre les deux vecteurs.`)];
 }
 
 export function libelle(_e: E, p: PhasePD): string {

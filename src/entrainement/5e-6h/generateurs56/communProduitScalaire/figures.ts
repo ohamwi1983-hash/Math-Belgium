@@ -86,35 +86,46 @@ export interface OptionsAngle {
 
 export function figureAngle(o: OptionsAngle): string {
   const L = 360;
-  const H = 230;
+  const H = 240;
   const max = Math.max(o.longU, o.longV);
   const k = 200 / max;
   const lu = Math.max(100, o.longU * k);
   const lv = Math.max(100, o.longV * k);
   const du = ((o.directionU ?? 0) * Math.PI) / 180;
   const dv = du + (o.theta * Math.PI) / 180;
-  // Boîte englobante des deux pointes et de l'origine, puis centrage.
-  const pts = [
-    { x: 0, y: 0 },
-    { x: lu * Math.cos(du), y: lu * Math.sin(du) },
-    { x: lv * Math.cos(dv), y: lv * Math.sin(dv) },
-  ];
-  const xs = pts.map((p) => p.x);
-  const ys = pts.map((p) => p.y);
+  // Coordonnées mathématiques (y vers le haut), origine en 0 : pointes, noms (du côté opposé à l'autre vecteur), arc.
+  const pt = (l: number, a: number) => ({ x: l * Math.cos(a), y: l * Math.sin(a) });
+  const decal = (p: { x: number; y: number }, a: number, d: number) => ({ x: p.x + d * Math.cos(a), y: p.y + d * Math.sin(a) });
+  const tu = pt(lu, du);
+  const tv = pt(lv, dv);
+  const nu = decal(pt(lu * 0.62, du), du - Math.PI / 2, 20);
+  const nv = decal(pt(lv * 0.62, dv), dv + Math.PI / 2, 20);
+  const r = 34;
+  const etiq = pt(r + 18, (du + dv) / 2);
+  let tous = [{ x: 0, y: 0 }, tu, tv, nu, nv, etiq];
+  let xs = tous.map((p) => p.x);
+  let ys = tous.map((p) => p.y);
+  // Trop grand pour le cadre (marges de 24 px) : on réduit les vecteurs, les noms restent à 20 px de leur flèche.
+  const ech = Math.min(1, (L - 48) / (Math.max(...xs) - Math.min(...xs)), (H - 48) / (Math.max(...ys) - Math.min(...ys)));
+  if (ech < 1) {
+    for (const q of [tu, tv]) {
+      q.x *= ech;
+      q.y *= ech;
+    }
+    Object.assign(nu, decal(pt(lu * 0.62 * ech, du), du - Math.PI / 2, 20));
+    Object.assign(nv, decal(pt(lv * 0.62 * ech, dv), dv + Math.PI / 2, 20));
+    tous = [{ x: 0, y: 0 }, tu, tv, nu, nv, etiq];
+    xs = tous.map((p) => p.x);
+    ys = tous.map((p) => p.y);
+  }
   const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
   const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
   const O = { x: L / 2 - cx, y: H / 2 + cy };
-  const vers = (l: number, a: number) => ({ x: O.x + l * Math.cos(a), y: O.y - l * Math.sin(a) });
-  const pu = vers(lu, du);
-  const pv = vers(lv, dv);
-  const r = 34;
-  const milieu = (du + dv) / 2;
-  const etiquette = vers(r + 16, milieu);
-  const dans = (p: P2): P2 => ({ x: Math.min(L - 16, Math.max(16, p.x)), y: Math.min(H - 18, Math.max(26, p.y)) });
-  const nomU = dans(vers(lu * 0.62, du - 0.2));
-  const nomV = dans(vers(lv * 0.62, dv + 0.2));
+  const ecran = (p: { x: number; y: number }) => ({ x: O.x + p.x, y: O.y - p.y });
   const sol = o.sol ? `<line x1="12" y1="${f1(O.y + 6)}" x2="${L - 12}" y2="${f1(O.y + 6)}" stroke="${COUL.gris}" stroke-width="1.2" stroke-dasharray="4 4"/>` : "";
-  const contenu = `${sol}${o.theta > 0.5 ? arc(O, r, du, dv, TRAIT) : ""}${fleche(O, pu, COUL.u)}${fleche(O, pv, COUL.v)}<circle cx="${f1(O.x)}" cy="${f1(O.y)}" r="3" fill="${TRAIT}"/>${nomVecteur({ x: nomU.x, y: nomU.y + 6 }, o.nomU, COUL.u)}${nomVecteur({ x: nomV.x, y: nomV.y - 6 }, o.nomV, COUL.v)}${o.theta > 0.5 ? texte(etiquette, o.etiquetteAngle, TRAIT, 14) : ""}`;
+  const nomU = ecran(nu);
+  const nomV = ecran(nv);
+  const contenu = `${sol}${o.theta > 0.5 ? arc(O, r, du, dv, TRAIT) : ""}${fleche(O, ecran(tu), COUL.u)}${fleche(O, ecran(tv), COUL.v)}<circle cx="${f1(O.x)}" cy="${f1(O.y)}" r="3" fill="${TRAIT}"/>${nomVecteur({ x: nomU.x, y: nomU.y + 6 }, o.nomU, COUL.u)}${nomVecteur({ x: nomV.x, y: nomV.y + 6 }, o.nomV, COUL.v)}${o.theta > 0.5 ? texte(ecran(etiq), o.etiquetteAngle, TRAIT, 14) : ""}`;
   return cadre(L, H, contenu, `Deux vecteurs ${o.nomU} et ${o.nomV} de même origine, l'angle entre eux est marqué`);
 }
 
@@ -285,15 +296,15 @@ export function figureSolide(o: OptionsSolide): FigureSolide {
 
 export function figurePente(alphaDeg: number, monte: boolean, nomForce = "P"): string {
   const L = 360;
-  const H = 220;
+  const H = 240;
   const a = (Math.max(8, Math.min(40, alphaDeg)) * Math.PI) / 180;
-  const A = { x: 30, y: 190 };
+  const A = { x: 30, y: 200 };
   const long = 290;
   const B = { x: A.x + long * Math.cos(a), y: A.y - long * Math.sin(a) };
   const C = { x: B.x, y: A.y };
   const pente = `<polygon points="${f1(A.x)},${f1(A.y)} ${f1(B.x)},${f1(B.y)} ${f1(C.x)},${f1(C.y)}" fill="#f1f3f5" stroke="${TRAIT}" stroke-width="1.6"/>`;
   // Objet au milieu de la pente.
-  const t = 0.5;
+  const t = 0.62;
   const M = { x: A.x + (B.x - A.x) * t, y: A.y + (B.y - A.y) * t };
   const n = { x: -Math.sin(a), y: -Math.cos(a) }; // normale vers le haut (repère SVG)
   const tg = { x: Math.cos(a), y: -Math.sin(a) };
@@ -306,8 +317,8 @@ export function figurePente(alphaDeg: number, monte: boolean, nomForce = "P"): s
   const G = { x: (c0.x + c2.x) / 2, y: (c0.y + c2.y) / 2 };
   const s = monte ? 1 : -1;
   const D = { x: G.x + s * tg.x * 92, y: G.y + s * tg.y * 92 };
-  const Pp = { x: G.x, y: G.y + 78 };
+  const Pp = { x: G.x, y: Math.min(G.y + 78, H - 26) };
   const arcAlpha = arc(A, 44, 0, a, TRAIT);
-  const contenu = `${pente}${arcAlpha}${texte({ x: A.x + 60, y: A.y - 11 }, "α", TRAIT, 14)}${boite}${fleche(G, D, COUL.v, 2.8)}${fleche(G, Pp, COUL.u, 2.8)}${nomVecteur({ x: D.x + 6, y: D.y - 16 }, "d", COUL.v)}${nomVecteur({ x: Pp.x + 16, y: Pp.y - 4 }, nomForce, COUL.u)}`;
+  const contenu = `${pente}${arcAlpha}${texte({ x: A.x + 60, y: A.y - 11 }, "α", TRAIT, 14)}${boite}${fleche(G, D, COUL.v, 2.8)}${fleche(G, Pp, COUL.u, 2.8)}${nomVecteur({ x: D.x + 6, y: D.y - 16 }, "d", COUL.v)}${nomVecteur({ x: Pp.x + 16, y: Pp.y - 10 }, nomForce, COUL.u)}`;
   return cadre(L, H, contenu, `Plan incliné d'angle alpha ; l'objet ${monte ? "monte" : "descend"} la pente ; le poids est vertical, vers le bas`);
 }

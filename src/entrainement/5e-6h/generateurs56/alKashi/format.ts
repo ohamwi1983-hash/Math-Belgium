@@ -42,10 +42,10 @@ export const coteExactL = (e: E) => radL(racine(carreExact(e)));
 export function consigneGenerale(e: E): Frag[] {
   if (e.famille === "cote") {
     const { k1, k2, x, y } = adj(e);
-    return [tx("Dans un triangle ABC, on donne "), lx(`${segL(k1)}=${x}\\text{ cm}`), tx(", "), lx(`${segL(k2)}=${y}\\text{ cm}`), tx(" et "), lx(`${angleL(e)}=${e.angle}^\\circ`), tx(".")];
+    return [tx("Dans un triangle ABC, on donne "), lx(`{${segL(k1)}=${x}\\text{ cm}}`), tx(", "), lx(`{${segL(k2)}=${y}\\text{ cm}}`), tx(" et "), lx(`{${angleL(e)}=${e.angle}^\\circ}`), tx(".")];
   }
   if (e.famille === "angle")
-    return [tx("Dans un triangle ABC, on donne "), lx(`|BC|=${e.a}\\text{ cm}`), tx(", "), lx(`|CA|=${e.b}\\text{ cm}`), tx(" et "), lx(`|AB|=${e.c}\\text{ cm}`), tx(".")];
+    return [tx("Dans un triangle ABC, on donne "), lx(`{|BC|=${e.a}\\text{ cm}}`), tx(", "), lx(`{|CA|=${e.b}\\text{ cm}}`), tx(" et "), lx(`{|AB|=${e.c}\\text{ cm}}`), tx(".")];
   if (e.famille === "coordonnees") {
     const P = e.points!;
     return [tx("Dans un repère orthonormé de l'espace, on donne les points "), lx(pointL("A", P.A, 3)), tx(", "), lx(pointL("B", P.B, 3)), tx(" et "), lx(pointL("C", P.C, 3)), tx(".")];

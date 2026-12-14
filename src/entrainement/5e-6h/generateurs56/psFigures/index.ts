@@ -185,6 +185,8 @@ export interface ExercicePF {
   touchable: FigureSommets;
   /** Exemple du champ de désignation (un point nommé qui n'est pas le pied). */
   exemplePied: string;
+  /** Valeur du produit scalaire en a² : fraction [p, q] (recalculée en coordonnées). */
+  coef: [number, number];
 }
 
 export const vecteur = (f: FamillePF, n: string): P3 => {
@@ -236,7 +238,7 @@ function construire(famille: FamillePF): ExercicePF {
     aria: famille === "cube" ? "Cube ABCDEFGH en perspective cavalière, avec deux vecteurs en couleur" : famille === "tetraedre" ? "Tétraèdre régulier SABC en perspective cavalière, avec deux vecteurs en couleur" : "Triangle équilatéral ABC et les milieux de ses côtés, avec deux vecteurs en couleur",
   });
   const autres = Object.keys(s.points).filter((n) => n !== gabarit.pied && n !== gabarit.u[0] && n !== gabarit.v[1]);
-  return { famille, gabarit, inverse, a, svg, touchable, exemplePied: parmi(autres) };
+  return { famille, gabarit, inverse, a, svg, touchable, exemplePied: parmi(autres), coef: coefficient(famille, gabarit) };
 }
 
 export function construireAvecVarianteId(id: string): ExercicePF {

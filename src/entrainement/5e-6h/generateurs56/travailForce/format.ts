@@ -16,7 +16,7 @@ export function phasesTF(e: E): PhaseTF[] {
   return ["travailComp", "natureComp"];
 }
 
-const GL = "g=9{,}81\\text{ N/kg}";
+const GL = "{g=9{,}81\\text{ N/kg}}";
 export const WL = (e: E) => (e.famille === "angle" ? "W" : e.famille === "composantes" ? "W" : "W(\\vec{P})");
 
 export function consigneGenerale(e: E): Frag[] {
@@ -38,11 +38,11 @@ export function consigneGenerale(e: E): Frag[] {
       return [tx(`Un monte-charge ${e.monte ? "monte" : "descend"} un meuble de masse `), lx(`${e.m}\\text{ kg}`), tx(" d'une hauteur de "), lx(`${e.h}\\text{ m}`), tx(". On prend "), lx(GL), tx(".")];
     case "funiculaire":
       if (e.famille === "poids") return [tx(`Un funiculaire ${e.monte ? "hisse" : "fait descendre"} une cabine de masse `), lx(`${nbL(e.m)}\\text{ kg}`), tx(" d'un dénivelé de "), lx(`${e.h}\\text{ m}`), tx(". On prend "), lx(GL), tx(".")];
-      return [tx("Une cabine de funiculaire de masse "), lx(`${nbL(e.m)}\\text{ kg}`), tx(" monte de "), d, tx(" le long d'une pente qui fait un angle "), lx(`\\alpha=${e.alpha}^\\circ`), tx(" avec l'horizontale. On prend "), lx(GL), tx(".")];
+      return [tx("Une cabine de funiculaire de masse "), lx(`${nbL(e.m)}\\text{ kg}`), tx(" monte de "), d, tx(" le long d'une pente qui fait un angle "), lx(`{\\alpha=${e.alpha}^\\circ}`), tx(" avec l'horizontale. On prend "), lx(GL), tx(".")];
     case "train":
-      return [tx(`Un train de masse `), lx(`${nbL(e.m)}\\text{ kg}`), tx(e.monte ? " monte " : " descend "), d, tx(" sur une voie qui fait un angle "), lx(`\\alpha=${e.alpha}^\\circ`), tx(" avec l'horizontale. On prend "), lx(GL), tx(".")];
+      return [tx(`Un train de masse `), lx(`${nbL(e.m)}\\text{ kg}`), tx(e.monte ? " monte " : " descend "), d, tx(" sur une voie qui fait un angle "), lx(`{\\alpha=${e.alpha}^\\circ}`), tx(" avec l'horizontale. On prend "), lx(GL), tx(".")];
     case "luge":
-      return [tx("Une luge et son passager, de masse totale "), lx(`${e.m}\\text{ kg}`), tx(", descendent "), d, tx(" sur une pente qui fait un angle "), lx(`\\alpha=${e.alpha}^\\circ`), tx(" avec l'horizontale. On prend "), lx(GL), tx(".")];
+      return [tx("Une luge et son passager, de masse totale "), lx(`${e.m}\\text{ kg}`), tx(", descendent "), d, tx(" sur une pente qui fait un angle "), lx(`{\\alpha=${e.alpha}^\\circ}`), tx(" avec l'horizontale. On prend "), lx(GL), tx(".")];
     case "robot":
       return [tx("Dans un repère orthonormé de l'espace (unité : le mètre), un robot déplace une caisse : il exerce une force "), lx(`\\vec{F}${colL(e.Fv, 3)}`), tx(" (en newtons) pendant le déplacement "), lx(`\\vec{d}${colL(e.dv, 3)}`), tx(" (en mètres).")];
   }

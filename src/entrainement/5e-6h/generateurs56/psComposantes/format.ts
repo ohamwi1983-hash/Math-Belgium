@@ -54,9 +54,9 @@ export function consigneGenerale(e: E): Frag[] {
     tx(" et "),
     lx(pointL("B", e.B, 3)),
     tx(". On cherche le point E de la droite AB tel que "),
-    lx(`\\overrightarrow{AE}\\bullet ${AB}=${nbL(e.k)}`),
+    lx(`{\\overrightarrow{AE}\\bullet ${AB}=${nbL(e.k)}}`),
     tx(" : on écrit "),
-    lx(`\\overrightarrow{AE}=t\\cdot ${AB}`),
+    lx(`{\\overrightarrow{AE}=t\\cdot ${AB}}`),
     tx("."),
   ];
 }
