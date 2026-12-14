@@ -228,7 +228,7 @@ export const ILLISIBLE_OPERATION = (ex: string) =>
 /** Opération lue : coefficients de L1, L2, L3 (`null` : illisible). */
 export function lireOperation(texte: string): Q[] | null {
   let t = (texte ?? "").trim();
-  const k = Math.max(t.lastIndexOf("→"), t.lastIndexOf("->") >= 0 ? t.lastIndexOf("->") + 1 : -1, t.lastIndexOf("="));
+  const k = Math.max(t.lastIndexOf("→"), t.lastIndexOf("←"), t.lastIndexOf("->") >= 0 ? t.lastIndexOf("->") + 1 : -1, t.lastIndexOf("<-") >= 0 ? t.lastIndexOf("<-") + 1 : -1, t.lastIndexOf("="));
   if (k >= 0) t = t.slice(k + 1);
   const p = lirePoly(t, LIGNES);
   if (!p) return null;
@@ -253,12 +253,12 @@ export function saisieGauss(s: SpecGauss): Saisie {
   const champs: ChampEcran[] = [
     {
       label: `Opération sur ${LT(s.cible)}`,
-      labelLatex: `${L(s.cible)}\\to`,
+      labelLatex: `${L(s.cible)}\\leftarrow`,
       placeholder: `ex : ${s.exempleOp}`,
-      aideSaisie: `Saisie : L2 pour L₂, par exemple 3L2 − 2L1 (le « ${LT(s.cible)} → » est déjà écrit).`,
+      aideSaisie: `Saisie : L2 pour L₂, par exemple 3L2 − 2L1 (le « ${LT(s.cible)} ← » est déjà écrit).`,
       apercuLatex: (t) => {
         const c = lireOperation(t);
-        return c ? `${L(s.cible)}\\to ${combinaisonL(c, [0, 1, 2].map(L))}` : null;
+        return c ? `${L(s.cible)}\\leftarrow ${combinaisonL(c, [0, 1, 2].map(L))}` : null;
       },
     },
     {

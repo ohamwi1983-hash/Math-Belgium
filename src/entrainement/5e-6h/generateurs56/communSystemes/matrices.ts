@@ -233,7 +233,7 @@ export const systemeL = (A: Mat, b: number[], vars: string[]) => `\\begin{cases}
 /** Opération « L_2\to 3L_2-2L_1 ». */
 export function operationL(o: { cible: number; partenaire: number; alpha: number | Q; beta: number | Q }): string {
   const L = (k: number) => `L_{${k + 1}}`;
-  return `${L(o.cible)}\\to ${combinaisonL([o.alpha, o.beta], [L(o.cible), L(o.partenaire)])}`;
+  return `${L(o.cible)}\\leftarrow ${combinaisonL([o.alpha, o.beta], [L(o.cible), L(o.partenaire)])}`;
 }
 export const VARS3 = ["x", "y", "z"];
 export const VARS2 = ["x", "y"];

@@ -252,7 +252,7 @@ function construireCopie(e: E): Copie {
       const Ef = [M[0], L2f, L3b];
       const remF = remonter(Ef, VARS3)!;
       const solF = remF.valeurs.map((p) => p.get("") ?? q(0));
-      const opL = (i: number, a: number, bb: number, j: number) => `L_{${i + 1}}\\to ${combinaisonL([a, -bb], [`L_{${i + 1}}`, `L_{${j + 1}}`])}`;
+      const opL = (i: number, a: number, bb: number, j: number) => `L_{${i + 1}}\\leftarrow ${combinaisonL([a, -bb], [`L_{${i + 1}}`, `L_{${j + 1}}`])}`;
       const s = avec(
         [t("Matrice du système : "), l(matriceL(M, 3)), t(".")],
         [
