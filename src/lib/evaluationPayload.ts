@@ -171,6 +171,8 @@ export type IdGenerateurPilote =
   | '56gen131' | '56gen132' | '56gen133' | '56gen134' | '56gen135' | '56gen136' | '56gen137' | '56gen138' | '56gen139' | '56gen140' | '56gen141' | '56gen142'
   // 56gen143–151 (chantier GÉNÉRATEURS B, « Géométrie vectorielle du plan et de l'espace », 13/12/2026)
   | '56gen143' | '56gen144' | '56gen145' | '56gen146' | '56gen147' | '56gen148' | '56gen149' | '56gen150' | '56gen151'
+  // 56gen177–180 : « Détective d'erreurs » (continuité, équations trigonométriques, orthogonalité, géométrie vectorielle ; 14/12/2026)
+  | '56gen177' | '56gen178' | '56gen179' | '56gen180'
 
 export type { GeneratorConfig }
 
