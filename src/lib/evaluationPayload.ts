@@ -952,6 +952,66 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
     { cle: 'le surplus des consommateurs', enonce: "La demande d'un bien est modélisée par $f(x) = 8e^{-0{,}5x}$ (prix en euros, quantité en milliers d'unités) et le prix du marché vaut 2 €. Calcule la valeur exacte du surplus des consommateurs." },
   ],
   },
+  // 6e (4h) — Calcul vectoriel dans l'espace (`src/content/chapters/6e-4h/calcul-vectoriel-espace/`).
+  // Appariement PAR CLÉ (build strict : `CHAPITRES_ENONCES_VERIFIES`) — la clé est le badge ou le label du bloc d'exemple.
+  // Démonstrations = celles du manuel 4h (distance à l'origine, composantes de AB, milieu, critère d'orthogonalité).
+  'calcul-vectoriel-espace': {
+  repere: [
+    { cle: 'représenter le point A(2 ; 3 ; 1)', enonce: "Représente le point $A(2\\,;3\\,;1)$ dans un repère orthonormé de l'espace. Explique ta construction." },
+    { cle: 'un point au-dessus, un point en dessous', enonce: "Représente les points $A(2\\,;3\\,;1)$ et $B(-2\\,;1\\,;-2)$ dans un même repère orthonormé de l'espace." },
+    { cle: 'les sommets d’un parallélépipède', enonce: "Le parallélépipède rectangle $OABCDEFG$ a $O$ pour sommet ; $A$ est sur $Ox$, $C$ sur $Oy$, $D$ sur $Oz$, avec $|OA| = 2$, $|OC| = 4$ et $|OD| = 3$ ; $E$, $F$, $G$ sont au-dessus de $A$, $B$, $C$. Donne les coordonnées des huit sommets." },
+  ],
+  'distance-origine': [
+    { cle: 'Démonstration — la distance à l’origine, par Pythagore deux fois', enonce: "Démontre que, dans un repère orthonormé de l'espace, la distance du point $A(x_A\\,;y_A\\,;z_A)$ à l'origine vaut $\\sqrt{x_A^2 + y_A^2 + z_A^2}$." },
+    { cle: 'les diagonales d’un parallélépipède', enonce: "Dans un repère orthonormé, on donne $E(2\\,;0\\,;3)$ et $F(2\\,;4\\,;3)$. Calcule $|OE|$ et $|OF|$." },
+    { cle: 'des coordonnées négatives', enonce: "Calcule la distance à l'origine des points $P(-2\\,;-3\\,;4)$ et $Q(3\\,;2\\,;-2)$." },
+    { cle: 'le téléphone et le coin de la classe', enonce: "Un téléphone est posé au point $T(1{,}5\\,;2\\,;0{,}75)$, en mètres, l'origine étant un coin de la classe. À quelle distance de ce coin est-il ?" },
+  ],
+  vecteurs: [
+    { cle: 'Exemple résolu — trois vecteurs qui ne sont pas dans un même plan', enonce: "On donne trois vecteurs $\\vec{u}$, $\\vec{v}$, $\\vec{w}$ qui ne sont pas dans un même plan. Vérifie que $(\\vec{u} + \\vec{v}) + \\vec{w} = \\vec{u} + (\\vec{v} + \\vec{w})$." },
+    { cle: 'six sommes dans un cube', enonce: "$ABCDEFGH$ est un cube. Écris avec un seul vecteur : $\\vec{AB} + \\vec{BF}$ ; $\\vec{CD} + \\vec{CG}$ ; $\\vec{AE} + \\vec{FG}$ ; $\\vec{EF} - \\vec{BF}$ ; $\\vec{AC} - \\vec{HD}$ ; $\\vec{DB} - \\vec{HF}$." },
+    { cle: 'placer des points dans un cube', enonce: "$ABCDEFGH$ est un cube. Place les points $I$, $K$ et $L$ tels que $\\vec{AI} = \\vec{EH} + \\vec{BF}$, $\\vec{BK} = \\vec{AH} + \\dfrac{1}{2}\\vec{GE}$ et $\\vec{DL} = \\vec{BF} + \\vec{DB} + \\vec{GC}$." },
+    { cle: 'quatre vecteurs dans un parallélépipède', enonce: "$ABCDEFGH$ est un parallélépipède rectangle ; $\\vec{u} = \\vec{AB}$, $\\vec{v} = \\vec{AD}$ et $\\vec{t} = \\vec{AE}$. Construis $\\vec{u} + \\vec{v} + \\vec{t}$, $\\vec{u} + \\vec{v} + \\dfrac{1}{2}\\vec{t}$, $\\dfrac{1}{2}(\\vec{u} + \\vec{v}) + \\vec{t}$ et $\\vec{u} + \\vec{v} - \\vec{t}$." },
+  ],
+  'colineaires-coplanaires': [
+    { cle: 'vecteurs colinéaires dans un cube', enonce: "Dans le cube $OABCDEFG$, cite deux vecteurs colinéaires à chacun des vecteurs $\\vec{DE}$, $\\vec{OC}$, $\\dfrac{1}{2}\\vec{BG}$ et $\\dfrac{3}{4}\\vec{CG}$." },
+    { cle: 'trois points alignés dans un cube', enonce: "$ABCDEFGH$ est un cube et $M$ est le point de rencontre des diagonales du rectangle $ABGH$. Démontre que $E$, $M$ et $C$ sont alignés." },
+    { cle: 'coplanaires ou non dans un cube', enonce: "Dans le cube $OABCDEFG$, dis si les vecteurs sont coplanaires : (1) $\\vec{OA}$, $2\\vec{OB}$, $-3\\vec{OC}$ ; (2) $\\vec{OA}$, $\\vec{AE}$, $\\vec{FC}$ ; (3) $\\vec{OB}$, $2\\vec{DF}$, $\\vec{OC}$ ; (4) $\\vec{OA}$, $\\vec{OE}$, $\\vec{DG}$." },
+    { cle: 'Exemple résolu — deux droites sécantes donnent quatre points coplanaires', enonce: "Cinq points $A$, $B$, $C$, $D$, $E$ de l'espace vérifient $\\vec{AE} + 2\\vec{BE} = \\vec{0}$ et $\\vec{CE} + 3\\vec{DE} = \\vec{0}$. Démontre que $A$, $B$, $C$ et $D$ sont coplanaires." },
+    { cle: 'Exemple résolu — quatre points coplanaires dans un tétraèdre', enonce: "$SABC$ est un tétraèdre ; $\\vec{SD} = \\dfrac{2}{3}\\vec{SA}$, $\\vec{AE} = \\dfrac{1}{3}\\vec{AB}$, $\\vec{BF} = \\dfrac{2}{3}\\vec{BC}$ et $\\vec{CG} = \\dfrac{1}{3}\\vec{CS}$. Exprime $\\vec{DE}$ en fonction de $\\vec{SB}$, puis justifie que $D$, $E$, $F$, $G$ sont coplanaires." },
+  ],
+  composantes: [
+    { cle: 'deux avions vus de la tour de contrôle', enonce: "Un avion est à 1 km vers l'est de la tour de contrôle, 4 km vers le nord et 700 m d'altitude ; un second est à 5 km vers l'est, 6 km vers le nord et 4 200 m d'altitude. Décris la position de chaque avion par un vecteur dont les composantes sont en km." },
+    { cle: 'une somme et un produit par un réel', enonce: "Soit $\\vec{u}\\begin{pmatrix} 1 \\\\ 2 \\\\ -1 \\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix} 0 \\\\ -2 \\\\ 5 \\end{pmatrix}$. Calcule les composantes de $\\vec{u} + \\vec{v}$, de $3\\vec{u}$ et de $2\\vec{u} - \\vec{v}$." },
+    { cle: 'les sommets d’un cube dans un repère', enonce: "On construit un repère orthonormé sur le cube $OABCDEFG$ d'arête $2$ ($A$ sur $Ox$, $C$ sur $Oy$, $D$ sur $Oz$). Donne les coordonnées des sommets, puis celles du point $P$ tel que $\\vec{OP} = \\dfrac{1}{4}\\vec{OB}$." },
+  ],
+  'composantes-ab-milieu': [
+    { cle: 'Démonstration — les composantes du vecteur AB', enonce: "Démontre que le vecteur $\\vec{AB}$, avec $A(x_A\\,;y_A\\,;z_A)$ et $B(x_B\\,;y_B\\,;z_B)$, a pour composantes $\\begin{pmatrix} x_B-x_A \\\\ y_B-y_A \\\\ z_B-z_A \\end{pmatrix}$." },
+    { cle: 'composantes de AB dans l’espace', enonce: "On donne $A(1\\,;-1\\,;2)$ et $B(2\\,;3\\,;-1)$. Calcule les composantes de $\\vec{AB}$." },
+    { cle: 'quatre vecteurs dans le cube d’arête 2', enonce: "Dans le cube $OABCDEFG$ d'arête $2$ placé dans un repère ($A$ sur $Ox$, $C$ sur $Oy$, $D$ sur $Oz$), calcule les composantes de $\\vec{AB}$, $\\vec{AC}$, $\\vec{AG}$ et $\\vec{DB}$." },
+    { cle: 'une combinaison de vecteurs', enonce: "On donne $A(1\\,;2\\,;-1)$, $B(2\\,;1\\,;0)$, $C(3\\,;2\\,;-7)$ et $D(1\\,;1\\,;1)$. Calcule les composantes de $\\vec{u} = \\vec{AB}$, $\\vec{v} = \\vec{CD}$, $\\vec{u} + \\vec{v}$ et $2\\vec{u} - 3\\vec{v}$." },
+    { cle: 'un point défini par une égalité de vecteurs', enonce: "On donne $A(1\\,;2\\,;-1)$, $B(2\\,;1\\,;0)$ et $C(3\\,;2\\,;-7)$. Calcule les coordonnées du point $M$ tel que $\\vec{BM} = \\dfrac{1}{2}\\vec{AC}$." },
+    { cle: 'Démonstration — les coordonnées du milieu', enonce: "Démontre que le milieu $M$ du segment $[AB]$, avec $A(x_A\\,;y_A\\,;z_A)$ et $B(x_B\\,;y_B\\,;z_B)$, a pour coordonnées $\\left(\\dfrac{x_A+x_B}{2}\\,;\\dfrac{y_A+y_B}{2}\\,;\\dfrac{z_A+z_B}{2}\\right)$." },
+    { cle: 'Autre chemin — le milieu avec l’égalité AM = MB', enonce: "Utilise l'égalité $\\vec{AM} = \\vec{MB}$ pour calculer les coordonnées du milieu $M$ du segment $[AB]$, avec $A(x_A\\,;y_A\\,;z_A)$ et $B(x_B\\,;y_B\\,;z_B)$." },
+    { cle: 'un milieu et trois centres dans le cube', enonce: "Calcule le milieu de $[AB]$ avec $A(3\\,;-1\\,;4)$ et $B(-1\\,;5\\,;0)$. Puis, dans le cube $OABCDEFG$ d'arête $2$ placé dans un repère, calcule le centre de la face $OABC$, celui de la face $BCGF$ et le centre du cube." },
+    { cle: 'trois points alignés', enonce: "On donne $A(1\\,;2\\,;3)$, $B(2\\,;-1\\,;4)$ et $C(3\\,;-4\\,;5)$. Ces points sont-ils alignés ?" },
+    { cle: 'un point dans le plan (ABC) : trouver m', enonce: "On donne $A(1\\,;-2\\,;0)$, $B(0\\,;1\\,;3)$, $C(-1\\,;2\\,;1)$ et $D(2\\,;-3\\,;m)$. Quelle valeur faut-il donner à $m$ pour que $D$ soit dans le plan $(ABC)$ ?" },
+  ],
+  'distance-norme': [
+    { cle: 'la distance entre les deux avions', enonce: "Deux avions sont aux points $A_1(1\\,;4\\,;0{,}7)$ et $A_2(5\\,;6\\,;4{,}2)$ d'un repère d'origine la tour de contrôle, en km. Calcule la distance de chaque avion à la tour, puis la distance entre les deux avions." },
+    { cle: 'la longueur d’une poutre', enonce: "Une poutre repose sur le sol d'un local et s'appuie dans le coin des murs : dans un repère en mètres, ses bouts sont $P(3\\,;2\\,;0)$ et $H(0\\,;0\\,;3)$. Calcule la longueur de la poutre." },
+    { cle: 'nature d’un triangle de l’espace', enonce: "On donne $A(2\\,;0\\,;1)$, $B(3\\,;2\\,;3)$ et $C(4\\,;1\\,;-1)$. Quelle est la nature du triangle $ABC$ ?" },
+    { cle: 'distance avec un paramètre', enonce: "On donne $A(1\\,;2\\,;0)$ et $B(x\\,;4\\,;-1)$. Pour quelles valeurs de $x$ a-t-on $|AB| = 3$ ?" },
+    { cle: 'Exemple résolu — un losange dans un cube', enonce: "Un cube $ABCDEFGH$ d'arête $4$ est placé dans un repère : $A(0\\,;0\\,;0)$, $B(4\\,;0\\,;0)$, $D(0\\,;4\\,;0)$, $E(0\\,;0\\,;4)$. $I$ est le milieu de $[AE]$ et $J$ celui de $[CG]$. Justifie que $H$, $I$, $B$ et $J$ sont coplanaires, puis calcule l'aire du quadrilatère $HIBJ$." },
+  ],
+  orthogonaux: [
+    { cle: 'Démonstration — le critère d’orthogonalité, par Pythagore', enonce: "Démontre que deux vecteurs non nuls orthogonaux $\\vec{u}\\begin{pmatrix} x_u \\\\ y_u \\\\ z_u \\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix} x_v \\\\ y_v \\\\ z_v \\end{pmatrix}$ vérifient $x_u x_v + y_u y_v + z_u z_v = 0$." },
+    { cle: 'orthogonaux ou non dans un cube d’arête 2', enonce: "Dans le cube $OABCDEFG$ d'arête $2$ placé dans un repère, les vecteurs suivants sont-ils orthogonaux ? (1) $\\vec{OA}$ et $\\vec{CG}$ ; (2) $\\vec{OE}$ et $\\vec{BG}$ ; (3) $\\vec{DE}$ et $\\dfrac{1}{2}\\vec{OG}$ ; (4) $\\vec{DF}$ et $\\vec{GB}$." },
+    { cle: 'un vecteur orthogonal à deux vecteurs', enonce: "Vérifie que $\\vec{u}\\begin{pmatrix} 3 \\\\ 1 \\\\ 1 \\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix} 1 \\\\ 2 \\\\ -5 \\end{pmatrix}$ sont orthogonaux. Détermine ensuite $a$ et $b$ pour que $\\vec{w}\\begin{pmatrix} 1 \\\\ a \\\\ b \\end{pmatrix}$ soit orthogonal à $\\vec{u}$ et à $\\vec{v}$." },
+    { cle: 'colinéaires ou orthogonaux selon m', enonce: "On donne $A(1\\,;2\\,;-1)$, $B(-3\\,;m\\,;1)$, $C(2\\,;-1\\,;2)$ et $D(0\\,;2\\,;3)$. Quelle valeur faut-il donner à $m$ pour que $\\vec{AB}$ et $\\vec{CD}$ soient colinéaires ? Et pour qu'ils soient orthogonaux ?" },
+    { cle: 'Exemple résolu — un rectangle dans un cube', enonce: "$ABCDEFGH$ est un cube d'arête $2$ ; $M$, $N$, $P$, $Q$ sont les milieux de $[AB]$, $[BC]$, $[GH]$ et $[HE]$. Justifie que $M$, $N$, $P$, $Q$ sont coplanaires, démontre que $MNPQ$ est un rectangle et calcule son aire." },
+  ],
+  },
   // Appariement PAR CLÉ (build strict : `CHAPITRES_ENONCES_VERIFIES`) — la clé est le badge (ou le
   // label, ou le début du contenu) du bloc d'exemple du cours (`src/content/chapters/6e-6h/fonctions-exponentielles.ts`).
   'fonctions-exponentielles': {
@@ -3006,7 +3066,7 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
   // bloc `exemple` ou le label de l'`exempleLibre`. Sommets ABCDEFGH : E au-dessus de A, F de B, G de C, H de D.
     'repere-espace': [
       { cle: "représenter le point A(1 ; 2 ; 3)", enonce: "Représente le point $A(1\\,;2\\,;3)$ dans un repère orthonormé de l'espace. Explique ta construction." },
-      { cle: "un point au-dessus, un point en dessous", enonce: "Représente les points $A(1\\,;2\\,;3)$ et $B(-1\\,;2\\,;-2)$ dans un même repère orthonormé de l'espace." },
+      { cle: "un point au-dessus, un point en dessous", enonce: "Représente les points $A(1\\,;2\\,;3)$ et $B(-2\\,;1\\,;-2)$ dans un même repère orthonormé de l'espace." },
       { cle: "les sommets d'un parallélépipède", enonce: "Le parallélépipède rectangle $OABCDEFG$ a $O$ pour sommet ; $A$ est sur l'axe $Ox$, $C$ sur l'axe $Oy$ et $D$ sur l'axe $Oz$, avec $|OA| = 2$, $|OC| = 4$ et $|OD| = 3$. $E$, $F$ et $G$ sont au-dessus de $A$, $B$ et $C$. Donne les coordonnées des huit sommets." },
     ],
     'vecteurs-espace': [
@@ -3182,7 +3242,7 @@ export function apparierEnoncesDemonstration(chapitreSlug: string, section: Chap
 
 /** Chapitres dont l'appariement énoncé ↔ exemple est EXIGÉ complet au build (aucun énoncé orphelin,
  * aucun bloc sans énoncé). */
-export const CHAPITRES_ENONCES_VERIFIES = ['fonctions-reciproques-cyclometriques', 'fonctions-exponentielles-logarithmes', 'integrales-primitives', 'fonctions-logarithmes', 'fonctions-exponentielles', 'primitives-integrales', 'caracteristiques-fonctions-reference', 'trigonometrie', 'equations-inequations-second-degre', 'statistique-descriptive', 'suites', 'limites-asymptotes', 'fonction-second-degre', 'cercle-trigonometrique-triangles', 'geometrie-dans-espace', 'calcul-vectoriel', 'geometrie-analytique-plane', 'derivees-applications', 'nombres-complexes', 'fonctions-composees', 'probabilites', 'analyse-combinatoire', 'variables-aleatoires', 'lieux-geometriques', 'coniques', 'statistique-deux-variables', 'nombres-reels-suites', 'fonctions-trigonometriques', 'limites-et-asymptotes', 'continuite', 'derivees-et-applications', 'statistique-a-deux-variables', 'equations-inequations-trigonometriques', 'orthogonalite-espace', 'geometrie-vectorielle', 'geometrie-analytique-espace']
+export const CHAPITRES_ENONCES_VERIFIES = ['fonctions-reciproques-cyclometriques', 'fonctions-exponentielles-logarithmes', 'integrales-primitives', 'calcul-vectoriel-espace', 'fonctions-logarithmes', 'fonctions-exponentielles', 'primitives-integrales', 'caracteristiques-fonctions-reference', 'trigonometrie', 'equations-inequations-second-degre', 'statistique-descriptive', 'suites', 'limites-asymptotes', 'fonction-second-degre', 'cercle-trigonometrique-triangles', 'geometrie-dans-espace', 'calcul-vectoriel', 'geometrie-analytique-plane', 'derivees-applications', 'nombres-complexes', 'fonctions-composees', 'probabilites', 'analyse-combinatoire', 'variables-aleatoires', 'lieux-geometriques', 'coniques', 'statistique-deux-variables', 'nombres-reels-suites', 'fonctions-trigonometriques', 'limites-et-asymptotes', 'continuite', 'derivees-et-applications', 'statistique-a-deux-variables', 'equations-inequations-trigonometriques', 'orthogonalite-espace', 'geometrie-vectorielle', 'geometrie-analytique-espace']
 
 /** Bloc de DÉMONSTRATION (« Démonstration — … », « Démonstration alternative — … ») : seuls ces
  * blocs alimentent le type « Formule + démonstration ». Les exemples résolus (calculs) ne sont plus
@@ -5643,6 +5703,88 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
         enonce: "Pourquoi la distance parcourue est-elle l'aire sous la courbe de la vitesse ?",
         corrige:
           "Pendant un court instant $\\Delta t$, la vitesse change peu : la distance parcourue vaut à peu près $v(t) \\cdot \\Delta t$, l'aire d'un rectangle fin. En additionnant ces rectangles, on obtient l'aire sous la courbe de la vitesse.",
+      },
+    ],
+  },
+  'calcul-vectoriel-espace': {
+    repere: [
+      {
+        enonce: "Pourquoi faut-il trois nombres pour repérer un point de l'espace ?",
+        corrige: "Deux nombres situent un point sur un plan, par exemple le sol. Il faut encore dire à quelle hauteur il se trouve : c'est la cote, la troisième coordonnée.",
+      },
+      {
+        enonce: "Pourquoi un point du plan $xOy$ a-t-il une cote nulle ?",
+        corrige: "Le plan $xOy$ est le « sol » du repère : ses points ne sont ni au-dessus ni en dessous. Leur hauteur, la cote, vaut donc $0$.",
+      },
+    ],
+    'distance-origine': [
+      {
+        enonce: "Pourquoi applique-t-on deux fois le théorème de Pythagore pour calculer $|OA|$ ?",
+        corrige: "Une première fois sur le sol, dans le triangle rectangle qui donne $|OA'|^2 = x_A^2 + y_A^2$. Une deuxième fois dans le triangle « debout » $OA'A$, rectangle en $A'$ : $|OA|^2 = |OA'|^2 + z_A^2$.",
+      },
+      {
+        enonce: "Pourquoi les signes des coordonnées ne changent-ils rien à la distance $|OA|$ ?",
+        corrige: "La formule utilise les carrés des coordonnées : un carré est toujours positif, que la coordonnée soit positive ou négative.",
+      },
+    ],
+    vecteurs: [
+      {
+        enonce: "Pourquoi les règles de calcul des vecteurs du plan restent-elles vraies dans l'espace ?",
+        corrige: "Deux vecteurs égaux forment un parallélogramme, et un parallélogramme est toujours dans un plan. Trois points $A$, $B$, $C$ aussi. Chaque calcul se fait donc dans un plan, comme en 4e.",
+      },
+      {
+        enonce: "Pourquoi $\\vec{AB} = \\vec{CD}$ donne-t-il le parallélogramme $ABDC$, et pas $ABCD$ ?",
+        corrige: "Les flèches $\\vec{AB}$ et $\\vec{CD}$ sont deux côtés opposés parcourus dans le même sens. En partant de $A$, on va en $B$, puis en $D$, puis en $C$ : le quadrilatère se lit $ABDC$.",
+      },
+    ],
+    'colineaires-coplanaires': [
+      {
+        enonce: "Pourquoi deux vecteurs sont-ils toujours coplanaires ?",
+        corrige: "Dessinés à partir d'un même point $O$, ils vont en $A$ et en $B$. Trois points $O$, $A$, $B$ sont toujours dans un même plan.",
+      },
+      {
+        enonce: "Pourquoi faut-il que $A$, $B$, $C$ ne soient pas alignés pour écrire $\\vec{AD} = r\\vec{AB} + s\\vec{AC}$ ?",
+        corrige: "Trois points alignés ne déterminent pas un seul plan : une infinité de plans passent par leur droite. $\\vec{AB}$ et $\\vec{AC}$ seraient colinéaires, et leurs combinaisons resteraient sur cette droite.",
+      },
+    ],
+    composantes: [
+      {
+        enonce: "Pourquoi les composantes de $\\vec{OM}$ sont-elles les coordonnées du point $M$ ?",
+        corrige: "Pour aller de l'origine $O(0\\,;0\\,;0)$ au point $M$, on avance exactement de $x_M$ selon $Ox$, de $y_M$ selon $Oy$ et de $z_M$ selon $Oz$.",
+      },
+      {
+        enonce: "Pourquoi deux composantes proportionnelles ne suffisent-elles pas pour dire que deux vecteurs de l'espace sont colinéaires ?",
+        corrige: "Il faut le même nombre $k$ pour les trois composantes. La troisième peut ne pas suivre : $\\begin{pmatrix} 2 \\\\ 4 \\\\ 5 \\end{pmatrix}$ n'est pas égal à $2 \\cdot \\begin{pmatrix} 1 \\\\ 2 \\\\ 3 \\end{pmatrix}$.",
+      },
+    ],
+    'composantes-ab-milieu': [
+      {
+        enonce: "Pourquoi les composantes de $\\vec{AB}$ se calculent-elles par « arrivée moins départ » ?",
+        corrige: "Par la relation de Chasles, $\\vec{OA} + \\vec{AB} = \\vec{OB}$, donc $\\vec{AB} = \\vec{OB} - \\vec{OA}$. Les composantes de $\\vec{OB}$ et $\\vec{OA}$ sont les coordonnées de $B$ et de $A$.",
+      },
+      {
+        enonce: "Pourquoi le milieu de $[AB]$ vérifie-t-il $\\vec{OM} = \\dfrac{\\vec{OA} + \\vec{OB}}{2}$ ?",
+        corrige: "$\\vec{OA} + \\vec{OB}$ est la diagonale du parallélogramme bâti sur $\\vec{OA}$ et $\\vec{OB}$. Les diagonales d'un parallélogramme se coupent en leur milieu, qui est aussi le milieu de $[AB]$.",
+      },
+    ],
+    'distance-norme': [
+      {
+        enonce: "Pourquoi calculer la distance $|AB|$ revient-il à calculer une distance à l'origine ?",
+        corrige: "Le point $P$ tel que $\\vec{OP} = \\vec{AB}$ a pour coordonnées les composantes de $\\vec{AB}$. Comme $ABPO$ est un parallélogramme, $|AB| = |OP|$.",
+      },
+      {
+        enonce: "Pourquoi la distance parcourue par un drone peut-elle être plus grande que la distance entre son départ et son arrivée ?",
+        corrige: "La distance parcourue additionne les longueurs des trajets. La distance entre le départ et l'arrivée est la norme de la somme des vecteurs : elle est plus petite dès que le chemin n'est pas tout droit.",
+      },
+    ],
+    orthogonaux: [
+      {
+        enonce: "Pourquoi le théorème de Pythagore permet-il de démontrer le critère $x_u x_v + y_u y_v + z_u z_v = 0$ ?",
+        corrige: "Avec $\\vec{u} = \\vec{OM}$ et $\\vec{v} = \\vec{OP}$ orthogonaux, le triangle $OMP$ est rectangle en $O$ : $|MP|^2 = |OM|^2 + |OP|^2$. En écrivant les distances avec les coordonnées et en développant, les carrés se simplifient et il reste le critère.",
+      },
+      {
+        enonce: "Pourquoi deux vecteurs non nuls colinéaires ne peuvent-ils pas être orthogonaux ?",
+        corrige: "Colinéaires, ils ont la même direction : dessinés à partir d'un même point, ils sont sur une même droite. Ils ne peuvent donc pas former un angle droit.",
       },
     ],
   },

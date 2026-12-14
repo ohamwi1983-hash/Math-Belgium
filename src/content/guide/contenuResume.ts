@@ -5,16 +5,16 @@ import type { ResumeContenu } from './contenuTypes'
 export const CONTENU: ResumeContenu = {
  "chiffres": {
   "annees": 5,
-  "chapitres": 36,
-  "points": 332,
-  "exercices": 585,
-  "quiz": 30,
+  "chapitres": 37,
+  "points": 340,
+  "exercices": 600,
+  "quiz": 31,
   "ateliers": 293,
-  "exemples": 1195,
-  "demonstrations": 370,
-  "cartes": 1234,
-  "mots": 1992,
-  "figures": 677
+  "exemples": 1230,
+  "demonstrations": 374,
+  "cartes": 1264,
+  "mots": 2013,
+  "figures": 689
  },
  "annees": [
   {
@@ -298,6 +298,16 @@ export const CONTENU: ResumeContenu = {
      "exemples": 35,
      "cartes": 43,
      "mots": 46
+    },
+    {
+     "slug": "calcul-vectoriel-espace",
+     "titre": "Calcul vectoriel dans l'espace",
+     "points": 8,
+     "exercices": 15,
+     "ateliers": 3,
+     "exemples": 35,
+     "cartes": 30,
+     "mots": 21
     }
    ]
   },

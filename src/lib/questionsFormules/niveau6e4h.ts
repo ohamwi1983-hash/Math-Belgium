@@ -3,7 +3,7 @@ import type { BanqueFormules } from './types'
 const r = String.raw
 
 /**
- * Questions « Formule » de 6e (4h) — voir `types.ts`. Chapitres « Fonctions exponentielles et logarithmes » et « Intégrales et primitives »
+ * Questions « Formule » de 6e (4h) — voir `types.ts`. Chapitres « Fonctions exponentielles et logarithmes », « Intégrales et primitives » et « Calcul vectoriel dans l'espace »
  * (14/12/2026) : une entrée par point où une formule est enseignée (`id` de section du chapitre), dans
  * l'ordre du cours, avec les notations du manuel 4h ($\exp_a$, $\log_a$, $\ln$, règle de l'Hospital).
  */
@@ -246,6 +246,69 @@ export const FORMULES_6E_4H: BanqueFormules = {
         id: r`valeur moyenne $= \dfrac{1}{b-a}\int_a^b f(x)\,dx$`,
         enonce: r`Donne la formule de la valeur moyenne d'une fonction $f$ sur l'intervalle $[a\,;b]$.`,
         corrige: r`$\dfrac{1}{b-a}\int_a^b f(x)\,dx$.`,
+      },
+    ],
+  },
+  'calcul-vectoriel-espace': {
+    repere: [
+      {
+        id: r`$P(x_P\,;y_P\,;z_P)$`,
+        enonce: r`Comment lit-on les coordonnées d'un point $P$ dans un repère orthonormé de l'espace ? Dans quel ordre les écrit-on ?`,
+        corrige: r`On projette $P$ sur le plan $xOy$ parallèlement à $Oz$ (point $P'$), puis $P'$ sur $Ox$ et sur $Oy$ ; la cote se lit sur $Oz$. On écrit $P(x_P\,;y_P\,;z_P)$ : abscisse, ordonnée, cote.`,
+      },
+    ],
+    'distance-origine': [
+      {
+        id: r`$|OA| = \sqrt{x_A^2 + y_A^2 + z_A^2}$`,
+        enonce: r`Donne la distance du point $A(x_A\,;y_A\,;z_A)$ à l'origine d'un repère orthonormé de l'espace.`,
+        corrige: r`$|OA| = \sqrt{x_A^2 + y_A^2 + z_A^2}$.`,
+      },
+    ],
+    vecteurs: [
+      {
+        id: r`$\vec{AB} = \vec{CD} \iff ABDC$ parallélogramme`,
+        enonce: r`Quand deux vecteurs $\vec{AB}$ et $\vec{CD}$ de l'espace sont-ils égaux ?`,
+        corrige: r`Quand ils ont la même direction, le même sens et la même longueur ; autrement dit quand $ABDC$ est un parallélogramme.`,
+      },
+    ],
+    'colineaires-coplanaires': [
+      {
+        id: r`$\vec{v} = k \cdot \vec{u}$ ; $\vec{w} = r\vec{u} + s\vec{v}$`,
+        enonce: r`Quand deux vecteurs non nuls sont-ils colinéaires ? Si $\vec{u}$ et $\vec{v}$ ne sont pas colinéaires, quand $\vec{u}$, $\vec{v}$ et $\vec{w}$ sont-ils coplanaires ?`,
+        corrige: r`Colinéaires : il existe un réel $k \neq 0$ tel que $\vec{v} = k \cdot \vec{u}$. Coplanaires : il existe deux réels $r$ et $s$ tels que $\vec{w} = r\vec{u} + s\vec{v}$.`,
+      },
+    ],
+    composantes: [
+      {
+        id: r`$\vec{u} + \vec{v}$ et $k\vec{u}$ en composantes`,
+        enonce: r`Soit $\vec{u}\begin{pmatrix} x_u \\ y_u \\ z_u \end{pmatrix}$ et $\vec{v}\begin{pmatrix} x_v \\ y_v \\ z_v \end{pmatrix}$. Donne les composantes de $\vec{u} + \vec{v}$ et de $k\vec{u}$.`,
+        corrige: r`$\vec{u} + \vec{v}\begin{pmatrix} x_u+x_v \\ y_u+y_v \\ z_u+z_v \end{pmatrix}$ et $k\vec{u}\begin{pmatrix} k x_u \\ k y_u \\ k z_u \end{pmatrix}$.`,
+      },
+    ],
+    'composantes-ab-milieu': [
+      {
+        id: r`$\vec{AB}\begin{pmatrix} x_B-x_A \\ y_B-y_A \\ z_B-z_A \end{pmatrix}$`,
+        enonce: r`Donne les composantes du vecteur $\vec{AB}$, avec $A(x_A\,;y_A\,;z_A)$ et $B(x_B\,;y_B\,;z_B)$.`,
+        corrige: r`$\vec{AB}\begin{pmatrix} x_B-x_A \\ y_B-y_A \\ z_B-z_A \end{pmatrix}$ : « arrivée moins départ ».`,
+      },
+      {
+        id: r`milieu $\left(\dfrac{x_A+x_B}{2}\,;\dfrac{y_A+y_B}{2}\,;\dfrac{z_A+z_B}{2}\right)$`,
+        enonce: r`Donne les coordonnées du milieu $M$ du segment $[AB]$, avec $A(x_A\,;y_A\,;z_A)$ et $B(x_B\,;y_B\,;z_B)$.`,
+        corrige: r`$M\left(\dfrac{x_A+x_B}{2}\,;\dfrac{y_A+y_B}{2}\,;\dfrac{z_A+z_B}{2}\right)$.`,
+      },
+    ],
+    'distance-norme': [
+      {
+        id: r`$|AB| = \sqrt{(x_B-x_A)^2 + (y_B-y_A)^2 + (z_B-z_A)^2}$`,
+        enonce: r`Donne la distance entre les points $A(x_A\,;y_A\,;z_A)$ et $B(x_B\,;y_B\,;z_B)$ d'un repère orthonormé, puis la norme du vecteur $\vec{u}\begin{pmatrix} x_u \\ y_u \\ z_u \end{pmatrix}$.`,
+        corrige: r`$|AB| = \|\vec{AB}\| = \sqrt{(x_B-x_A)^2 + (y_B-y_A)^2 + (z_B-z_A)^2}$ et $\|\vec{u}\| = \sqrt{x_u^2 + y_u^2 + z_u^2}$.`,
+      },
+    ],
+    orthogonaux: [
+      {
+        id: r`$\vec{u} \perp \vec{v} \iff x_u x_v + y_u y_v + z_u z_v = 0$`,
+        enonce: r`Dans un repère orthonormé de l'espace, quelle condition sur les composantes de $\vec{u}$ et $\vec{v}$ dit qu'ils sont orthogonaux ?`,
+        corrige: r`$x_u x_v + y_u y_v + z_u z_v = 0$.`,
       },
     ],
   },

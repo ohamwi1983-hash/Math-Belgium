@@ -7020,6 +7020,182 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
    }
   ]
  },
+ "6e-4h/calcul-vectoriel-espace": {
+  "points": [
+   {
+    "n": 1,
+    "id": "repere",
+    "titre": "Repérer un point",
+    "exercices": [
+     {
+      "titre": "Coordonnées d'un point de l'espace",
+      "code": "64gen28",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen28",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Placer un point dans l’espace",
+      "tag": "repere-espace-widget"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "id": "distance-origine",
+    "titre": "Distance à l’origine",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 3,
+    "id": "vecteurs",
+    "titre": "Vecteurs de l’espace",
+    "exercices": [
+     {
+      "titre": "Somme de vecteurs dans un parallélépipède",
+      "code": "64gen29",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen29",
+      "externe": true
+     },
+     {
+      "titre": "Placer un point dans un cube",
+      "code": "64gen30",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen30",
+      "externe": true
+     },
+     {
+      "titre": "Parallélogramme dans l'espace",
+      "code": "64gen31",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen31",
+      "externe": true
+     },
+     {
+      "titre": "Décomposer un vecteur dans un parallélépipède",
+      "code": "64gen35",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen35",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Additionner des vecteurs dans l’espace",
+      "tag": "somme-vecteurs-espace-widget"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "id": "colineaires-coplanaires",
+    "titre": "Colinéaires et coplanaires",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "Trois vecteurs coplanaires ou non ?",
+      "tag": "coplanaires-widget"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "id": "composantes",
+    "titre": "Les composantes",
+    "exercices": [
+     {
+      "titre": "Combinaison de vecteurs de l'espace",
+      "code": "64gen33",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen33",
+      "externe": true
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 6,
+    "id": "composantes-ab-milieu",
+    "titre": "Vecteur AB et milieu",
+    "exercices": [
+     {
+      "titre": "Point défini par une relation vectorielle",
+      "code": "64gen32",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen32",
+      "externe": true
+     },
+     {
+      "titre": "Milieu d’un segment",
+      "code": "64gen34",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen34",
+      "externe": true
+     },
+     {
+      "titre": "Vecteurs colinéaires, points alignés",
+      "code": "64gen38",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen38",
+      "externe": true
+     },
+     {
+      "titre": "Points coplanaires, vecteurs coplanaires",
+      "code": "64gen39",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen39",
+      "externe": true
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 7,
+    "id": "distance-norme",
+    "titre": "Distance et norme",
+    "exercices": [
+     {
+      "titre": "Norme et distance dans l'espace",
+      "code": "64gen36",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen36",
+      "externe": true
+     },
+     {
+      "titre": "Avions : vecteurs-positions",
+      "code": "64gen37",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen37",
+      "externe": true
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 8,
+    "id": "orthogonaux",
+    "titre": "Vecteurs orthogonaux",
+    "exercices": [
+     {
+      "titre": "Vecteurs orthogonaux",
+      "code": "64gen40",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen40",
+      "externe": true
+     },
+     {
+      "titre": "Détective d’erreurs : calcul vectoriel dans l’espace",
+      "code": "64gen41",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen41",
+      "externe": true
+     }
+    ],
+    "ateliers": []
+   }
+  ],
+  "quiz": [
+   {
+    "titre": "Quiz vrai/faux : réviser tout le chapitre",
+    "code": "64gen42",
+    "competences": [
+     "Connaître"
+    ],
+    "href": "https://plateforme-maths.vercel.app/6e-4h/64gen42",
+    "externe": true
+   }
+  ]
+ },
  "6e-6h/fonctions-reciproques-cyclometriques": {
   "points": [
    {

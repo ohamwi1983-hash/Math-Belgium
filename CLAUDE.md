@@ -73,7 +73,7 @@ cherchant le chapitre correspondant dans `chaptersIndex.ts`.
   « 5e (6h) » (ajoutée le 26/11/2026 ; propre à ce dépôt : aucun générateur ni page d'évaluation chez
   `plateforme-maths`, feuilles et évaluations générées localement, clé `5e|6H` du panneau, calculatrice
   Casio Graph Math+), `6e-4h` « 6e (4h) » (ajoutée le 14/12/2026 : chapitres « Fonctions exponentielles et
-  logarithmes », réciproque en tête, et « Intégrales et primitives », intégrale définie en tête ; générateurs `64genN` du chantier `6e-4h`), `6e-6h` « 6e (6h) ». Tout ce qui énumère les années lit `LEVELS` / `LEVEL_LABELS`
+  logarithmes », réciproque en tête, « Intégrales et primitives », intégrale définie en tête, et « Calcul vectoriel dans l'espace », orthogonalité par les composantes ; générateurs `64genN` du chantier `6e-4h`), `6e-6h` « 6e (6h) ». Tout ce qui énumère les années lit `LEVELS` / `LEVEL_LABELS`
   (accueil, recherche, Mon suivi, plan, carnet, coffre, « Mon ordre ») ; seuls endroits à compléter pour une
   année de plus : `LEVEL_LABELS` (`entrainement/registry.ts`), `chapitresFonctionnels.ts` (+ `LEVELSLUGS_GENERATION_LOCALE`
   d'`evaluationLocal.ts`), `NIVEAU_HEURES_VERS_LEVELSLUG` d'`evaluationPayload.ts`, `questionsFormules/index.ts`,
@@ -84,7 +84,7 @@ cherchant le chapitre correspondant dans `chaptersIndex.ts`.
   carte « Ma classe » et trois portes — Mon cours avec « Reprendre » (dernière étape ouverte DE CETTE ANNÉE,
   clé `parcours:derniere-etape`), M'entraîner (`/entrainer`), Préparer mon interro (`/suivi/plan`) —, chapitres de
   l'année avec leur progression (celle des pages de chapitre, jamais envoyée). Les cinq années restent
-  dans le DOM (36 liens de chapitres dans la page pré-rendue ; 134 pages pré-rendues, dont 97 du guide — une fiche de contenu par chapitre —, au 14/12/2026) : ce qui est montré dépend de `<html
+  dans le DOM (37 liens de chapitres dans la page pré-rendue ; 136 pages pré-rendues, dont 98 du guide — une fiche de contenu par chapitre —, au 14/12/2026) : ce qui est montré dépend de `<html
   data-annee-accueil>`, posé avant le JS par le script en ligne d'`index.html` (même logique que
   `anneeDeDepart`, à garder en accord). Recherche dans l'en-tête (`components/RechercheSite.tsx`, toutes
   les pages à `SiteHeader`) : titres de chapitres, d'étapes (`title`, `titreCourt`, `kicker`) et

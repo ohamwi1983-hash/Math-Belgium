@@ -8938,3 +8938,65 @@ KaTeX dans le panneau, rotation au glisser), 0 échec. Captures : `scratchpad/an
     interpolation) —, 0 étiquette rognée, 0 défilement, 0 erreur console ; accueil sans choix et 6e (4h) choisie,
     « Reprendre », recherche « primitive » → chapitre) ; `scripts/verif-6e4h/ch2-cours-verif-ateliers.mjs` (les 8
     ateliers ouverts un à un, 4 réglages : 32 ouvertures, 0 NaN ⁄ « $ », 0 erreur).
+
+- **6e (4h), Chapitre 3 — Calcul vectoriel dans l'espace** (`6e-4h/calcul-vectoriel-espace`, chantier COURS, 14/12/2026) :
+  écrit d'après le manuel 4h (introduction p. 105, explorations 1–6 p. 106–110, synthèses 1–6 p. 111–116, exercices 1–14
+  p. 117–120), en partant de `5e-6h/geometrie-vectorielle` (inchangé) « en moins fourni » (décision du professeur).
+  Fichiers : `chapters/6e-4h/calcul-vectoriel-espace.ts` (en-tête, « Avant de commencer : du plan à l'espace », formulaire,
+  synthèse, quiz 64gen42) et trois parties `…/partie-{reperer,vecteurs,composantes}.ts` + `…/figures.ts` (réexporte le moteur
+  `figure3D` ⁄ `R3` ⁄ `axesRepere` de la 5e (6h), aucune figure copiée du manuel) ; lexique `lexiques/6e-4h/calcul-vectoriel-espace.ts`
+  (21 mots).
+  - **Plan = synthèses du manuel, la 3 et la 4 coupées en deux** (8 points, 3 parties) : « Se repérer dans l'espace »
+    1 `repere` (repère orthonormé, plans horizontal ⁄ frontal ⁄ vertical, lire et représenter un point ; expl. 1–2, ex. 1),
+    2 `distance-origine` (Pythagore deux fois ; ex. 1 d) ; « Les vecteurs de l'espace » 3 `vecteurs` (norme, un seul point
+    A tel que OA = u, vecteurs égaux ⟺ ABDC parallélogramme, opérations « comme dans le plan », associativité avec trois
+    vecteurs non coplanaires ; ex. 2, 3, 4), 4 `colineaires-coplanaires` (3.4, 3.5 CORRIGÉE + remarques ; expl. 4, ex. 5, 14) ;
+    « Calculer avec les composantes » 5 `composantes` (3.6, 3.7 et son exemple ; avions de l'expl. 5, cube d'arête 2 de
+    l'ex. 6 a), 6 `composantes-ab-milieu` (3.8, 3.9, remarque AM = MB ⁄ ex. 7 ; ex. 6 b–c, 8 ; alignés et coplanaires avec
+    des coordonnées), 7 `distance-norme` (3.10 ; avions, poutre ex. 11 = √22, losange ex. 12 = 8√6), 8 `orthogonaux`
+    (3.11, 3.12 ; expl. 6, ex. 9, 10, 13).
+  - **Démonstrations = celles du manuel seulement** (4, `exempleLibre` « Démonstration — … ») : distance à l'origine
+    (Pythagore deux fois), composantes de AB (Chasles), coordonnées du milieu (parallélogramme), critère d'orthogonalité
+    (triangle OMP rectangle, Pythagore, développement ; une phrase dit que chaque étape se lit à l'envers par la réciproque).
+    Colinéarité et coplanarité non démontrées (le manuel ne le fait pas) ; ex. 7 en `exempleLibre` « Autre chemin — … ».
+  - **Jamais « produit scalaire »** (le manuel 4h ne prononce pas ce mot) : critère écrit $x_u x_v + y_u y_v + z_u z_v = 0$ ;
+    contrôlé (texte, lexique, page rendue, ateliers). **Retiré de la 5e (6h)** : travail d'une force, produit scalaire
+    (définition, projection, propriétés, composantes), angle de deux vecteurs, Al Kashi, centre de gravité, force totale,
+    applications géométriques, démonstrations « vecteurs parallèles dans un pavé », « diagonale et centre de gravité »,
+    « quadrilatère gauche », décomposition selon trois vecteurs ; atelier `angle-vecteurs-espace-widget` NON repris (produit
+    scalaire). Repris tels quels : `repere-espace-widget` (point 1), `somme-vecteurs-espace-widget` (point 3),
+    `coplanaires-widget` (point 4 ; légendes : « ses trois nombres sont ses composantes, point 5 ») ; aucun atelier nouveau.
+  - **3.5 du manuel corrigé** : « r, s non simultanément nuls » retiré (encadré « r et s peuvent être nuls » : D = A donne
+    r = s = 0, le vecteur nul est coplanaire à tout) ; pour les points, « A, B, C non alignés » (pas « A, B, C, D non tous
+    alignés »). 3.11 : « non nuls » + convention « le vecteur nul est orthogonal à tout vecteur ».
+  - **Piège « cote » ⁄ « côté »** : le repérage des mots du cours ignore les accents, « côté(s) » aurait été souligné comme
+    « cote » — le texte du chapitre n'emploie jamais « côté » (« arête », « segment », « d'une part ») ; contrôlé par
+    `ch3-cours-verif-texte.mjs`.
+  - **Encarts** : 4 « Le sais-tu ? » (Descartes et la mouche ⁄ Clairaut 1731, Hamilton et le mot « vecteur », Grassmann 1844
+    et les vecteurs dépendants, nom de la relation de Chasles) et 7 « À quoi ça sert ? » (écrans de la tour de contrôle, le
+    plus long parapluie dans une valise √7 550 ≈ 86,9 cm, vent qui pousse l'avion, tabouret à trois pieds, saut d'un
+    personnage de jeu vidéo, GPS, règle 3-4-5 du charpentier) ; images déjà présentes seulement (descartes, radar, hamilton,
+    grassmann, gps-satellite, charpente).
+  - **Cartes « S'entraîner »** (`chantier: '6e-4h'`, PROVISOIRES, à aligner par le coordinateur) : 64gen28 (point 1),
+    64gen29, 64gen30, 64gen31, 64gen35 (point 3), 64gen33 (point 5), 64gen32, 64gen34, 64gen38, 64gen39 (point 6 : les tests
+    de colinéarité ⁄ coplanarité des générateurs demandent les composantes de AB, vues à ce point — pas au point 4),
+    64gen36, 64gen37 (point 7), 64gen40, 64gen41 détective (point 8), quiz 64gen42 dans la synthèse. Points 2 et 4 sans carte.
+  - **Prérequis** : liens nommés vers `4e/calcul-vectoriel` (`#definition`, `#chasles`, `#norme`, `#orthogonalite`),
+    `4e/geometrie-dans-espace` (`#cavaliere`, `#determiner-plan`), `4e/geometrie-analytique-plane` ; aucun `utilise` (même
+    année : aucun chapitre de 6e (4h) n'en sert).
+  - **Registres** : `ENONCES_DEMONSTRATION['calcul-vectoriel-espace']` (39 énoncés par clé, slug dans
+    `CHAPITRES_ENONCES_VERIFIES`), `QUESTIONS_COMPREHENSION[…]` (16 questions), `questionsFormules/niveau6e4h.ts` (9
+    questions) ; français simple déclaré (thèmes `vecteurs`, `espace`, `vecteurs-espace`). Nombres recalculés :
+    `scratchpad/6e4h/ch3/cours/calculs.py` (118 vérifications, toutes justes).
+  - **Vérifications (14/12/2026)** : `npm run build` complet (136 pages pré-rendues, dont 98 du guide : +1 chapitre et +1
+    fiche de contenu ; 37 liens de chapitres dans l'accueil pré-rendu ; lisibilité 6 013 mots, 676 phrases, 8,9 mots par
+    phrase, 0 > 25 ; liens, énoncés stricts, aides OK) ; `controle:lecture` OK ; `scripts/verif-6e4h/ch3-cours-verif-texte.mjs`
+    (1 178 chaînes, KaTeX strict, champs bruts, contenus interdits — « scalaire », Al Kashi, travail, angle de deux vecteurs,
+    projection, centre de gravité, « côté », « simultanément », « unicité » : 0 problème) ;
+    `scripts/verif-6e4h/ch3-cours-apercu-figures.mjs` (19 figures, 0 étiquette rognée ; B(−2 ; 1 ; −2) choisi pour que B′
+    ne tombe pas sur A) ; `scripts/verif-6e4h/ch3-cours-verif-page.mjs` (carte, 8 points, Réviser, S'entraîner à
+    390 ⁄ 1 280 px, clair ⁄ sombre : 44 vues, 0 `$`, 0 `[[`, 0 erreur KaTeX, 0 « scalaire », 0 formule qui déborde — la
+    distance |AB| écrite en carrés coupés en trois `$…$`, la forme √ du manuel gardée dans le formulaire « Formule » —, 0
+    étiquette rognée, 0 défilement, 0 erreur console ; accueil sans choix et 6e (4h) choisie, « Reprendre », recherche
+    « coplanaires » → chapitre) ; `scripts/verif-6e4h/ch3-cours-verif-ateliers.mjs` (3 ateliers × 4 vues : 12 ouvertures,
+    0 NaN ⁄ « $ » ⁄ « scalaire », 0 erreur).
