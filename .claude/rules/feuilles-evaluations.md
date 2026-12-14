@@ -7254,3 +7254,54 @@ l'adaptateur et le corrigé sont copiés de force (`inclure` de l'outil de copie
   (Playwright, 390 px clair et 1 280 px sombre, un `?code=` par variante) ; `ch2-B-documents.mjs` (documents réels du
   panneau, 680 ⁄ 820 ⁄ 1 280 px) ; `ch2-B-panneau.ts` (branchements) et `ch2-B-panneau.mjs` (panneau `/evaluation`, sur un
   build de test avec un chapitre FACTICE temporaire, jamais commité). « Je bloque » : non vérifiable sans le chapitre du COURS.
+
+## 6e (4h), « Calcul vectoriel dans l'espace » — 64gen28–34 (chantier GÉNÉRATEURS A, 14/12/2026)
+
+COPIES SÉPARÉES de générateurs **5e (6h)** (« Géométrie vectorielle », 56gen131–142, socle « étapes en données »
+`5e-6h/generateurs56/communVectorielle/` IMPORTÉ tel quel, comme `communOrthogonalite/` — figure du solide, désignation —,
+`commun56/adaptateurEcrans56.ts` et le socle d'écrans `AppEcransTrigo`) : seuls les dossiers propres à chaque générateur
+(`index.ts`, `etapes.ts`, `definition.ts`, `exportEvaluation.ts`) sont copiés sous `6e-4h/generateurs64/<nom>/`, en-tête
+« Copie 6e (4h) de `…` », imports réécrits ; appli `App64genN.tsx` « 6e (4h) — Entraînement », sous-titre « Calcul vectoriel
+dans l'espace ». Les 56gen d'origine ne changent pas (`git diff bf8389fd -- src/entrainement/5e-6h` vide). Constante
+`CH_64_VECTEURS_ESPACE` (slug `calcul-vectoriel-espace`, créée à l'identique par A et B), ligne du chapitre dans
+`chapitresFonctionnels.ts`. **Jamais « produit scalaire »** : aucune famille copiée n'en parle (le rectangle de 64gen31 est
+reconnu par ses diagonales égales) ; contrôlé (0 « scalaire » à l'écran, sur papier, au panneau).
+
+- **64gen28** ← 56gen131 « Coordonnées d'un point de l'espace » : les deux familles, `origine` (pavé OABCDEFG construit sur les
+  axes, fig. 17 du manuel ; distance du sommet à l'origine, synthèse 2, ex. 1 d) et `decale` (un sommet connu, ex. 12). Écrans :
+  sommet, milieu d'une diagonale (centre de face, ex. 6 b), distance exacte. Ex. 1, 6 a–b, 12. 3 · 8 (origine), 4 · 8 (décalé).
+- **64gen29** ← 56gen134 « Somme de vecteurs dans un parallélépipède » : `somme` gardée (ex. 3 a 1–3, 4 a) ; `comparer` RETIRÉE
+  (égaux ⁄ opposés : aucun exercice du manuel 4h) ; `difference` = la famille `somme` avec UN terme soustrait, au deuxième ou au
+  troisième rang (petit ajustement de la copie pour ex. 3 a 4–6 « EF − BF », ex. 4 d « u + v − t ») : champ `signes`, terme
+  écrit = un représentant de l'OPPOSÉ du pas du chemin ; corrigé « −XY = YX = PQ : …, YXQP est un parallélogramme », aide 1
+  (« soustraire un vecteur, c'est ajouter son opposé »), aide 2 posée sur le terme soustrait, message ciblé « tu as ajouté le
+  vecteur qui est soustrait ». Mêmes écrans (deux désignations) ; à graine égale, `somme` = l'original. 2 · 6 (somme), 3 · 6
+  (différence : piège 1).
+- **64gen30** ← 56gen135 « Placer un point dans un cube » : `demi` et `entiers` (ex. 2, 3 b) ; relations à trois termes (ex. 2 d)
+  non tirées (comme l'original). Renvoi « (10.2) » du corrigé → « (cours : vecteurs de l'espace) »
+  (`commun64/coursPointsVecteurs64.ts`, bloc « 64gen28–34 »). 3 · 6.
+- **64gen31** ← 56gen141 « Parallélogramme dans l'espace » : il colle au manuel (3.3 vecteurs égaux ⇔ parallélogramme, composantes,
+  distance) ; `verifier` et `nature` gardées (ex. 12 b losange, 13 b rectangle). 4 · 8 (vérifier), 4 · 10 (nature).
+- **64gen32** ← 56gen132 « Point défini par une relation vectorielle » : `relation` seule (« AM = k·BC », ex. 8 b), k = ¼ AJOUTÉ
+  (ex. 6 b 2 « OP = ¼·OB ») et k = −1 RETIRÉ (l'original écrivait « CM = −1 AB », « −1·AB » : défaut d'écriture de 56gen132, non
+  corrigé en 5e (6h)) ; `translation`, `symetrique` RETIRÉES. 3 · 8.
+- **64gen33** ← 56gen133 « Combinaison de vecteurs de l'espace » : `points` seule (u = AB, v = CD, αu + βv — ex. 8 a, 6 c), couple
+  (1 ; 1) AJOUTÉ (« u + v ») et calcul du corrigé sans « 1· » ; `parentheses` RETIRÉE. 2 · 8.
+- **64gen34** ← 56gen139 « Milieu d'un segment » (titre changé) : `milieu` et `extremite` (AB = 2·AM, remarque AM = MB ; ex. 6 b, 7) ;
+  `gravite` et `sommet` RETIRÉES (centre de gravité : pas au manuel 4h). 1 · 4 (milieu), 3 · 6 (extrémité).
+- **Non utilisé** dans la plage : aucun id (64gen28–34 tous pris). **Exercices du manuel non couverts** par 64gen28–34 : ex. 1 a–c
+  (placer des points dans un repère : tracé), ex. 2 d (relation à trois termes), ex. 4 b–c (½·t, ½(u + v) : constructions avec
+  coefficient ½ dans un parallélépipède), ex. 7 (démonstration de la formule du milieu), ex. 14 a–b (points définis par des
+  fractions ⅓, ⅔ dans un tétraèdre ; DE en fonction de SB) — le reste (alignés, coplanaires, normes, orthogonaux) est au chantier B.
+- **Branchements** (blocs « 64gen28–34 ») : `registry.ts`, `EVALUATION_ADAPTER_REGISTRY_6E` (`versionPapier`), union
+  `IdGenerateurPilote`, `generateursPilote.ts` (sections du plan du COURS : `repere`, `vecteurs` ×3, `composantes-ab-milieu` ×2,
+  `composantes`), `chapitresFonctionnels.ts`. Pas de `REGROUPEMENTS` (les originaux n'en ont pas).
+- **Vérifications** (`scripts/verif-6e4h/ch3-A-*`) : `ch3-A-pur.mjs` (500 tirages par variante + 500 libres par générateur :
+  familles gardées seulement et toutes tirées, `?code=` encodé ⁄ décodé ⁄ rejoué, COPIE = ORIGINAL à graine égale pour les
+  familles au tirage inchangé — instance et sorties papier hors barème —, réponses RECALCULÉES par `ch3-A-solveurs.ts` (somme
+  des termes signes compris pour 64gen29) et écrites de plusieurs façons, champ modifié refusé, « abc » = `parse_error` au
+  gabarit, exemples « ex : … » jamais justes, KaTeX strict, égalités numériques du corrigé, 0 « scalaire ⁄ gravité ⁄
+  translation ⁄ symétrique ⁄ (10.n) ⁄ 5e (6h) ») ; `ch3-A-verif.mjs` (Playwright, iPhone 13 clair au toucher et 1 280 px sombre,
+  deux `?code=` par variante) ; `ch3-A-documents.mjs` (documents réels du panneau, 680 ⁄ 820 ⁄ 1 280 px) ; `ch3-A-panneau.mjs`
+  (panneau 6e + 4H, build de test avec un chapitre FACTICE temporaire, jamais commité). « Je bloque » : non vérifiable sans les
+  cartes du chapitre du COURS.

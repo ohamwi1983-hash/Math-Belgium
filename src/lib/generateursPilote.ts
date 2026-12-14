@@ -614,6 +614,16 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'integrales-primitives', sectionId: 'proprietes', generatorId: '64gen20', label: "L'intégrale lue sur un graphique (64gen20)", processus: 2 },
   { chapitreSlug: 'integrales-primitives', sectionId: 'applications', generatorId: '64gen21', label: "Détective d'erreurs : intégrales et primitives (64gen21)", processus: 3 },
   // --- fin 64gen16–21 ---
+  // --- 64gen28–34 (chantier GÉNÉRATEURS A, 6e (4h) « Calcul vectoriel dans l'espace », 14/12/2026) : ids de section du plan du
+  // COURS (brief commun du chapitre 3). ---
+  { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'repere', generatorId: '64gen28', label: "Coordonnées d'un point de l'espace (64gen28)", processus: 2 },
+  { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'vecteurs', generatorId: '64gen29', label: 'Somme de vecteurs dans un parallélépipède (64gen29)', processus: 2 },
+  { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'vecteurs', generatorId: '64gen30', label: 'Placer un point dans un cube (64gen30)', processus: 2 },
+  { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'vecteurs', generatorId: '64gen31', label: "Parallélogramme dans l'espace (64gen31)", processus: 2 },
+  { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'composantes-ab-milieu', generatorId: '64gen32', label: 'Point défini par une relation vectorielle (64gen32)', processus: 2 },
+  { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'composantes', generatorId: '64gen33', label: "Combinaison de vecteurs de l'espace (64gen33)", processus: 2 },
+  { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'composantes-ab-milieu', generatorId: '64gen34', label: "Milieu d'un segment (64gen34)", processus: 2 },
+  // --- fin 64gen28–34 ---
   // --- 64gen22–27 (chantier GÉNÉRATEURS B, 6e (4h) « Intégrales et primitives », 14/12/2026 ; quiz 64gen27 :
   // QUIZ_THEMES_EVALUATION_PILOTE). Ids de section du plan du COURS (brief commun). ---
   { chapitreSlug: 'integrales-primitives', sectionId: 'aire-courbe', generatorId: '64gen22', label: "Calcul d'aires par intégrale (64gen22)", processus: 2 },
