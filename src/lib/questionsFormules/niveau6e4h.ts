@@ -3,7 +3,7 @@ import type { BanqueFormules } from './types'
 const r = String.raw
 
 /**
- * Questions « Formule » de 6e (4h) — voir `types.ts`. Chapitres « Fonctions exponentielles et logarithmes », « Intégrales et primitives » et « Calcul vectoriel dans l'espace »
+ * Questions « Formule » de 6e (4h) — voir `types.ts`. Chapitres « Fonctions exponentielles et logarithmes », « Intégrales et primitives », « Calcul vectoriel dans l'espace » et « Géométrie analytique de l'espace »
  * (14/12/2026) : une entrée par point où une formule est enseignée (`id` de section du chapitre), dans
  * l'ordre du cours, avec les notations du manuel 4h ($\exp_a$, $\log_a$, $\ln$, règle de l'Hospital).
  */
@@ -309,6 +309,43 @@ export const FORMULES_6E_4H: BanqueFormules = {
         id: r`$\vec{u} \perp \vec{v} \iff x_u x_v + y_u y_v + z_u z_v = 0$`,
         enonce: r`Dans un repère orthonormé de l'espace, quelle condition sur les composantes de $\vec{u}$ et $\vec{v}$ dit qu'ils sont orthogonaux ?`,
         corrige: r`$x_u x_v + y_u y_v + z_u z_v = 0$.`,
+      },
+    ],
+  },
+  'analytique-espace': {
+    'equations-droite': [
+      {
+        id: r`$x = x_A + r\,x_u$, $y = y_A + r\,y_u$, $z = z_A + r\,z_u$`,
+        enonce: r`Donne des équations paramétriques de la droite $d$ qui passe par $A(x_A\,;y_A\,;z_A)$ et de vecteur directeur $\vec{u}\begin{pmatrix} x_u \\ y_u \\ z_u \end{pmatrix}$, puis ses équations cartésiennes canoniques quand $x_u$, $y_u$, $z_u$ sont non nuls.`,
+        corrige: r`$d \equiv \begin{cases} x = x_A + r\,x_u \\ y = y_A + r\,y_u \\ z = z_A + r\,z_u \end{cases}$ et $d \equiv \dfrac{x - x_A}{x_u} = \dfrac{y - y_A}{y_u} = \dfrac{z - z_A}{z_u}$.`,
+      },
+    ],
+    'equations-plan': [
+      {
+        id: r`$\vec{AP} = r\,\vec{AB} + s\,\vec{AC}$`,
+        enonce: r`Donne l'équation vectorielle du plan qui passe par trois points non alignés $A$, $B$ et $C$. Quelle est la forme d'une équation cartésienne d'un plan ?`,
+        corrige: r`$\vec{AP} = r\,\vec{AB} + s\,\vec{AC}$, avec $r$ et $s$ réels ; une équation cartésienne s'écrit $ax + by + cz + d = 0$, avec $a$, $b$, $c$ pas tous nuls.`,
+      },
+    ],
+    'vecteur-normal': [
+      {
+        id: r`$a(x - x_A) + b(y - y_A) + c(z - z_A) = 0$`,
+        enonce: r`Dans un repère orthonormé, donne une équation du plan qui passe par $A(x_A\,;y_A\,;z_A)$ et de vecteur normal $\vec{n}\begin{pmatrix} a \\ b \\ c \end{pmatrix}$.`,
+        corrige: r`$a(x - x_A) + b(y - y_A) + c(z - z_A) = 0$.`,
+      },
+    ],
+    'parallelisme-orthogonalite': [
+      {
+        id: r`plans parallèles ⁄ perpendiculaires`,
+        enonce: r`À quelles conditions les plans $ax + by + cz = d$ et $a'x + b'y + c'z = d'$ sont-ils parallèles ? confondus ? perpendiculaires ?`,
+        corrige: r`Parallèles si $(a\,;b\,;c) = k\,(a'\,;b'\,;c')$ ; confondus si, en plus, $d = k\,d'$ ; perpendiculaires si $aa' + bb' + cc' = 0$.`,
+      },
+    ],
+    'methode-gauss': [
+      {
+        id: r`transformations élémentaires`,
+        enonce: r`Quelles transformations élémentaires peut-on appliquer aux lignes de la matrice d'un système dans la méthode de Gauss ?`,
+        corrige: r`Permuter deux lignes ; multiplier une ligne par un réel non nul ; remplacer une ligne par la somme d'un multiple non nul de cette ligne et d'un multiple d'une autre ligne, par exemple $L_2 \leftarrow L_2 - 2L_1$.`,
       },
     ],
   },

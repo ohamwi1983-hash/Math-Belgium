@@ -971,6 +971,89 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
     { cle: 'le surplus des consommateurs', enonce: "La demande d'un bien est modélisée par $f(x) = 8e^{-0{,}5x}$ (prix en euros, quantité en milliers d'unités) et le prix du marché vaut 2 €. Calcule la valeur exacte du surplus des consommateurs." },
   ],
   },
+  // 6e (4h) — Géométrie analytique de l'espace (`src/content/chapters/6e-4h/analytique-espace/`).
+  // Appariement PAR CLÉ (build strict : `CHAPITRES_ENONCES_VERIFIES`) — la clé est le badge ou le label du bloc d'exemple.
+  // Démonstration = celle du manuel 4h (équation d'un plan par un point et un vecteur normal).
+  'analytique-espace': {
+  'vecteur-directeur': [
+    { cle: 'quatre droites dans un parallélépipède', enonce: "$ABCDEFGH$ est un parallélépipède : $E$ est au-dessus de $A$, $F$ de $B$, $G$ de $C$ et $H$ de $D$. Sur quelle droite se trouve le point $P$ si : (1) $\\vec{AP} = k \\cdot \\vec{AB}$ ; (2) $\\vec{AP} = k \\cdot \\vec{BC}$ ; (3) $\\vec{AP} = \\vec{AE} + k \\cdot \\vec{AC}$ ; (4) $\\vec{AP} = \\vec{AB} + k \\cdot \\vec{BH}$ ?" },
+    { cle: 'des points sur la diagonale [AG]', enonce: "Le point $P$ est sur la diagonale $[AG]$ d'un parallélépipède $ABCDEFGH$. Exprime $\\vec{AP}$ en fonction de $\\vec{AG}$. (a) $P$ est le milieu de $[AG]$. (b) $P$ est deux fois plus loin de $A$ que de $G$." },
+    { cle: 'des plans et des droites particuliers', enonce: "Écris une équation de chaque plan. (a) Le plan parallèle à $xOy$, trois unités en dessous. (b) Le plan parallèle à $yOz$ qui passe par $(4\\,;-3\\,;2)$. (c) Le plan perpendiculaire à l'axe $Oz$ au point $(0\\,;0\\,;6)$. Écris des équations de chaque droite. (d) La droite parallèle à $Oz$ par $(1\\,;2\\,;3)$. (e) La droite perpendiculaire au plan $xOz$ par $(-1\\,;2\\,;4)$." },
+  ],
+  'equations-droite': [
+    { cle: 'une diagonale dans un repère', enonce: "On place un repère sur les arêtes d'un pavé $OABCDEFG$ : $O$ est l'origine, $A(1\\,;0\\,;0)$, $C(0\\,;2\\,;0)$ et $D(0\\,;0\\,;3)$. Le point $P(x\\,;y\\,;z)$ vérifie $\\vec{AP} = k \\cdot \\vec{AG}$. Exprime $x$, $y$ et $z$ en fonction de $k$." },
+    { cle: 'la droite par deux points', enonce: "Écris l'équation vectorielle, des équations paramétriques et des équations cartésiennes de la droite $AB$, avec $A(1\\,;2\\,;-3)$ et $B(0\\,;4\\,;5)$." },
+    { cle: 'éliminer r : aucune composante nulle', enonce: "Trouve des équations cartésiennes de $d \\equiv \\begin{cases} x = 1 + 2r \\\\ y = -3r \\\\ z = 2 - r \\end{cases}$" },
+    { cle: 'éliminer r : une composante nulle', enonce: "Trouve des équations cartésiennes de $d \\equiv \\begin{cases} x = 1 \\\\ y = 1 + 3r \\\\ z = 2 - r \\end{cases}$" },
+    { cle: 'trois points d’une droite', enonce: "On donne $d \\equiv \\begin{cases} x = 1 + r \\\\ y = 1 - 2r \\\\ z = -3 + r \\end{cases}$. Calcule les coordonnées du point $A$ d'abscisse $-3$, du point $B$ d'ordonnée $5$ et du point $C$ de cote $0$." },
+    { cle: 'un point est-il sur la droite ?', enonce: "On donne $d \\equiv \\begin{cases} x = 1 + r \\\\ y = 1 - 2r \\\\ z = -3 + r \\end{cases}$. Les points $M(2\\,;-1\\,;-2)$ et $N(3\\,;-3\\,;0)$ sont-ils sur $d$ ?" },
+    { cle: 'une droite parallèle à une droite donnée', enonce: "Écris des équations cartésiennes de la droite qui passe par $A(1\\,;2\\,;-3)$ et qui est (a) parallèle à $d \\equiv \\dfrac{x - 1}{3} = \\dfrac{y + 2}{5} = z + 1$ ; (b) parallèle à l'axe $Ox$." },
+  ],
+  'equations-plan': [
+    { cle: 'des plans dans un pavé', enonce: "$OABCDEFG$ est un pavé droit : $A$, $B$, $C$ sont au sol avec $O$, et $D$, $E$, $F$, $G$ sont au-dessus de $O$, $A$, $B$, $C$. Dans quel plan est le point $P$ si : (1) $\\vec{AP} = r\\,\\vec{AB} + s\\,\\vec{OA}$ ; (2) $\\vec{AP} = r\\,\\vec{AB} + s\\,\\vec{AE}$ ; (3) $\\vec{AP} = r\\,\\vec{AE} + s\\,\\vec{OC}$ ?" },
+    { cle: 'un plan dans un repère', enonce: "On place un repère sur un pavé $OABCDEFG$ : $O$ est l'origine, $A(2\\,;0\\,;0)$, $C(0\\,;3\\,;0)$ et $D(0\\,;0\\,;4)$. Le point $P(x\\,;y\\,;z)$ vérifie $\\vec{AP} = r\\,\\vec{AG} + s\\,\\vec{AE}$. Trouve des équations paramétriques et une équation cartésienne de son plan." },
+    { cle: 'les équations du plan par trois points', enonce: "On donne $A(1\\,;1\\,;-1)$, $B(2\\,;2\\,;0)$ et $C(2\\,;5\\,;2)$. Vérifie que ces points ne sont pas alignés, puis écris les équations du plan $ABC$." },
+    { cle: 'des points d’un plan', enonce: "(a) On donne $\\alpha \\equiv 3x + 2y - 5z = -4$. Trouve le point $A$ d'abscisse $3$ et d'ordonnée $1$. Trouve le point $B$ d'ordonnée $4$ et de cote $1$, puis le point $C$ d'abscisse $-5$ et de cote $3$. (b) Donne un vecteur directeur du plan $\\beta \\equiv 2x - 3y + z = 1$." },
+  ],
+  'traces-plan': [
+    { cle: 'les traces de 4x + 6y + 3z − 12 = 0', enonce: "Représente le plan $\\pi \\equiv 4x + 6y + 3z - 12 = 0$ par ses traces." },
+    { cle: 'un plan parallèle à l’axe Oy', enonce: "Représente le plan $\\pi \\equiv 4x + 3z - 12 = 0$." },
+    { cle: 'deux plans à représenter', enonce: "Trouve les points où les plans $\\alpha \\equiv x + y + z = 4$ et $\\beta \\equiv 3x + y + 2z = 6$ coupent les axes. Donne la trace de $\\beta$ sur le plan $xOy$." },
+    { cle: 'un plan donné par ses points sur les axes', enonce: "Un plan $\\pi$ coupe les axes en $A(1\\,;0\\,;0)$, $B(0\\,;3\\,;0)$ et $C(0\\,;0\\,;-2)$. Vérifie que $x + \\dfrac{y}{3} - \\dfrac{z}{2} = 1$ est une équation de $\\pi$." },
+  ],
+  'vecteur-normal': [
+    { cle: 'Démonstration — l’équation d’un plan par un point et un vecteur normal', enonce: "Dans un repère orthonormé, le plan $\\pi$ passe par $A(x_A\\,;y_A\\,;z_A)$ et a pour vecteur normal $\\vec{n}\\begin{pmatrix} a \\\\ b \\\\ c \\end{pmatrix}$. Démontre qu'une équation de $\\pi$ est $a(x - x_A) + b(y - y_A) + c(z - z_A) = 0$." },
+    { cle: 'un vecteur normal et un point donnés', enonce: "Écris une équation cartésienne du plan $\\pi$ de vecteur normal $\\vec{n}\\begin{pmatrix} 1 \\\\ -2 \\\\ 3 \\end{pmatrix}$, qui comprend le point $A(1\\,;0\\,;-4)$." },
+    { cle: 'le plan perpendiculaire à une droite', enonce: "On donne $A(1\\,;0\\,;3)$, $B(3\\,;-2\\,;4)$ et $C(4\\,;0\\,;10)$. Le plan $\\pi$ comprend $C$ et la droite $AB$ lui est perpendiculaire. Écris une équation de $\\pi$. Les points $D(6\\,;1\\,;8)$ et $E(4\\,;-3\\,;5)$ sont-ils dans $\\pi$ ?" },
+    { cle: 'trois plans à écrire', enonce: "Écris une équation cartésienne de chaque plan. (a) Par $A(2\\,;-1\\,;-1)$, de vecteur normal $\\begin{pmatrix} 1 \\\\ 0 \\\\ 1 \\end{pmatrix}$. (b) Par $A(2\\,;-1\\,;3)$, perpendiculaire à la droite de vecteur directeur $\\begin{pmatrix} 3 \\\\ -1 \\\\ -4 \\end{pmatrix}$. (c) Par $A(1\\,;2\\,;-1)$, orthogonal à la droite $AB$, avec $B(3\\,;-4\\,;-2)$." },
+  ],
+  'droites-orthogonales': [
+    { cle: 'les arêtes d’un pavé droit', enonce: "$ABCDEFGH$ est un pavé droit : $E$ est au-dessus de $A$, $F$ de $B$, $G$ de $C$ et $H$ de $D$. Quelles arêtes sont sur des droites perpendiculaires à $AB$ ? Lesquelles sur des droites orthogonales à $AB$ sans la couper ?" },
+    { cle: 'trouver m pour des droites orthogonales', enonce: "Détermine $m$ pour que les droites $d_1 \\equiv \\dfrac{x + 2}{3} = \\dfrac{y}{2} = z + 1$ et $d_2 \\equiv \\dfrac{x - 2}{2} = y + 2 = \\dfrac{z}{m}$ soient orthogonales." },
+    { cle: 'orthogonales, mais pas perpendiculaires', enonce: "Les droites $d_1 \\equiv \\begin{cases} x = 1 + 2r \\\\ y = -r \\\\ z = 3 + r \\end{cases}$ et $d_2 \\equiv \\begin{cases} x = s \\\\ y = 2 + s \\\\ z = -1 - s \\end{cases}$ sont-elles orthogonales ? Sont-elles perpendiculaires ?" },
+  ],
+  'parallelisme-orthogonalite': [
+    { cle: 'trier huit plans', enonce: "Parmi $\\pi_1 \\equiv 2x - 3y + 5z = 7$, $\\pi_2 \\equiv -3x - y + 2z = 1$, $\\pi_3 \\equiv x - y - z = 2$, $\\pi_4 \\equiv x - 2z = 5$, $\\pi_5 \\equiv 2x - 5y + z = 3$, $\\pi_6 \\equiv 3x + y - 2z = 8$, $\\pi_7 \\equiv 2x - 4z + 3 = 0$ et $\\pi_8 \\equiv x + 2z = -3$, lesquels sont parallèles ? perpendiculaires ?" },
+    { cle: 'une droite parallèle à un plan', enonce: "Vérifie que la droite $d \\equiv \\begin{cases} x = -2 + 3r \\\\ y = 1 - 4r \\\\ z = -5 + 4r \\end{cases}$ est parallèle au plan $\\pi \\equiv 4x - 3y - 6z - 5 = 0$. Est-elle dans le plan ?" },
+    { cle: 'deux plans parallèles : trouver m', enonce: "Quelle valeur faut-il donner à $m$ pour que les plans $\\pi_1 \\equiv mx + (m + 6)y + 2z - 1 = 0$ et $\\pi_2 \\equiv 3x + my - 2z + 5 = 0$ soient parallèles ?" },
+    { cle: 'deux plans perpendiculaires : trouver m', enonce: "Détermine $m$ pour que les plans $\\pi_1 \\equiv x + my - z + 5 = 0$ et $\\pi_2 \\equiv 2mx - y + 2z = 0$ soient perpendiculaires." },
+    { cle: 'un plan parallèle à un plan donné', enonce: "Écris une équation cartésienne du plan qui passe par $A(1\\,;-1\\,;-2)$ et qui est parallèle au plan $\\pi \\equiv 2x - 3y + 5z = 1$." },
+    { cle: 'parallélisme et orthogonalité : vrai ou faux ?', enonce: "Vrai ou faux ? (a) Deux droites sont parallèles si elles ont un même vecteur directeur. (b) Deux plans sont parallèles si un vecteur directeur de l'un est un vecteur directeur de l'autre. (c) Deux droites parallèles à un même plan sont parallèles. (d) Une droite est perpendiculaire à un plan si un de ses vecteurs directeurs est un vecteur normal au plan." },
+  ],
+  'intersection-deux-plans': [
+    { cle: 'la droite commune à deux plans', enonce: "Écris des équations paramétriques de la droite d'intersection des plans $\\alpha \\equiv 2x + y - z - 3 = 0$ et $\\beta \\equiv x + y + z - 1 = 0$." },
+    { cle: 'un plan du repère et un autre plan', enonce: "Écris des équations paramétriques et cartésiennes de la droite d'intersection du plan $xOy$ et du plan $\\pi \\equiv 3x - 2y + z = 1$." },
+    { cle: 'une droite incluse dans un plan', enonce: "Vérifie que la droite $d \\equiv \\begin{cases} 5x - 3y + 2z - 5 = 0 \\\\ 2x - y - z - 1 = 0 \\end{cases}$ est incluse dans le plan $\\pi \\equiv 4x - 3y + 7z - 7 = 0$." },
+    { cle: 'le point de percée de la droite AB', enonce: "Détermine le point de percée de la droite $AB$, avec $A(-2\\,;1\\,;2)$ et $B(0\\,;3\\,;2)$, dans le plan $\\pi \\equiv 2x - y + 3z - 2 = 0$." },
+    { cle: 'les points de percée dans les plans du repère', enonce: "Détermine les points de percée de la droite $d \\equiv \\begin{cases} 2x + y - z = 3 \\\\ x + y + z = -1 \\end{cases}$ dans les trois plans du repère." },
+    { cle: 'sécantes ou gauches ?', enonce: "(a) $d_1 \\equiv x - 1 = \\dfrac{y - 1}{2} = \\dfrac{z - 1}{3}$ et $d_2 \\equiv \\dfrac{x - 2}{2} = y - 3 = \\dfrac{z - 4}{4}$. (b) $d_1 \\equiv \\begin{cases} x = 3 + r \\\\ y = r \\\\ z = 1 + 3r \\end{cases}$ et $d_2 \\equiv x - 4 = \\dfrac{y + 1}{6} = 4 - z$." },
+    { cle: 'deux droites parallèles', enonce: "Quelle est la position des droites $d_1 \\equiv \\begin{cases} x = 3 + 2r \\\\ y = -1 + r \\\\ z = 1 - r \\end{cases}$ et $d_2 \\equiv \\begin{cases} x = -1 + 4s \\\\ y = 2s \\\\ z = 4 - 2s \\end{cases}$ ?" },
+  ],
+  'trois-plans': [
+    { cle: 'lire la position sur les équations', enonce: "Quelle est la position des trois plans ? (a) $\\alpha \\equiv x + y + z = 1$, $\\beta \\equiv 2x + 2y + 2z = 5$ et $\\gamma \\equiv x - y = 0$. (b) $\\alpha \\equiv x + y + z = 1$, $\\beta \\equiv 2x + 2y + 2z = 2$ et $\\gamma \\equiv 3x + 3y + 3z = 6$." },
+  ],
+  'methode-gauss': [
+    { cle: 'les trois transformations élémentaires', enonce: "Applique chaque transformation élémentaire à la matrice $\\left(\\begin{array}{ccc|c} 1 & -1 & 1 & 7 \\\\ 1 & 1 & -1 & 1 \\\\ -1 & 1 & 1 & 3 \\end{array}\\right)$." },
+    { cle: 'Gauss pas à pas', enonce: "Résous $\\begin{cases} x + y + z = 6 \\\\ 2x - y + 3z = 8 \\\\ 2x - 2y + z = -5 \\end{cases}$ par la méthode de Gauss." },
+    { cle: 'Gauss avec des coefficients plus grands', enonce: "Résous $\\begin{cases} 2x + 3y + 4z = 53 \\\\ 3x + 5y - 4z = 2 \\\\ 4x + 7y - 2z = 31 \\end{cases}$ par la méthode de Gauss." },
+    { cle: 'Gauss avec une solution en fractions', enonce: "Résous $\\begin{cases} x - y + 2z = 1 \\\\ x + 12y + z = 5 \\\\ 3x - 12y + 8z = 1 \\end{cases}$ par la méthode de Gauss." },
+  ],
+  'interpretation-solutions': [
+    { cle: 'une solution unique : un point', enonce: "Résous $\\begin{cases} x + y + z = 0 \\\\ 2x - 2y + z = -5 \\\\ 3x + y + 2z = 1 \\end{cases}$ et interprète la solution." },
+    { cle: 'une ligne de zéros : une droite', enonce: "En résolvant un système par la méthode de Gauss, on obtient la matrice échelonnée $\\left(\\begin{array}{ccc|c} 1 & 3 & 2 & 6 \\\\ 0 & 3 & -4 & -1 \\\\ 0 & 0 & 0 & 0 \\end{array}\\right)$. Que peut-on dire de l'intersection des trois plans ?" },
+    { cle: 'simplement indéterminé, après une permutation', enonce: "Résous $\\begin{cases} 7x + 4y + 7z + 1 = 0 \\\\ 2x - y - z + 2 = 0 \\\\ x + 2y + 3z - 1 = 0 \\end{cases}$ et interprète les solutions." },
+    { cle: 'une droite commune, autre exemple', enonce: "Résous $\\begin{cases} x - 2y + 3z = 3 \\\\ 2x + 3y - 2z = 6 \\\\ 4x - y + 4z = 12 \\end{cases}$ et interprète les solutions." },
+    { cle: 'impossible : trois droites parallèles', enonce: "Résous $\\begin{cases} x + y + z = 2 \\\\ x - y + z = 0 \\\\ 2x + 2z = 5 \\end{cases}$ et interprète." },
+    { cle: 'doublement indéterminé : un seul plan', enonce: "Résous $\\begin{cases} x - 2y + z = 1 \\\\ 2x - 4y + 2z = 2 \\\\ -3x + 6y - 3z = -3 \\end{cases}$ et interprète." },
+  ],
+  problemes: [
+    { cle: 'des jeunes qui nettoient un ruisseau', enonce: "Vingt-six jeunes nettoient les bords d'un ruisseau, en trois équipes. Chaque jeune de la première équipe travaille 8 heures et ramène 3 sacs. Dans la deuxième : 10 heures et 4 sacs. Dans la troisième : 4 heures et 2 sacs. Chaque heure est payée 2 €. On a payé 344 € et récolté 72 sacs. Combien de jeunes compte chaque équipe ?" },
+    { cle: 'le prix des places d’un match', enonce: "Un groupe de supporters compte 3 abonnés, 2 étudiants et 5 personnes au tarif général. Au premier match, tout le groupe paie 133 €. Au deuxième, un abonné et un étudiant sont absents : le groupe paie 110 €. Au troisième, tous sont là, mais un étudiant a oublié sa carte et paie le tarif général : 137 €. Quel est le prix de chaque place ?" },
+    { cle: 'trois âges à retrouver', enonce: "Mon âge et celui de mon père font ensemble 56 ans. Mon père et mon grand-père ont ensemble 100 ans. Mon âge et celui de mon grand-père font 80 ans. Quel est l'âge de chacun ?" },
+    { cle: 'la section d’un cube par un plan', enonce: "Le cube $OABCDEFG$ a des arêtes de longueur $3$ : $A(3\\,;0\\,;0)$, $C(0\\,;3\\,;0)$, $D(0\\,;0\\,;3)$. On place $P$, $Q$, $R$ tels que $\\vec{AP} = \\dfrac{2}{3}\\vec{AB}$, $\\vec{FQ} = \\dfrac{2}{3}\\vec{FG}$ et $\\vec{DR} = \\dfrac{1}{3}\\vec{DG}$. Écris une équation du plan $PQR$ et trouve ses points d'intersection avec les arêtes du cube." },
+    { cle: 'un tétraèdre régulier dans un cube', enonce: "On donne $A(3\\,;0\\,;3)$, $B(3\\,;3\\,;0)$ et $C(0\\,;3\\,;3)$. Avec l'origine $O$, ils forment un tétraèdre. Est-il régulier ? Écris une équation du plan $ABC$. Calcule la distance de $O$ au plan $ABC$." },
+  ],
+  },
   // 6e (4h) — Calcul vectoriel dans l'espace (`src/content/chapters/6e-4h/calcul-vectoriel-espace/`).
   // Appariement PAR CLÉ (build strict : `CHAPITRES_ENONCES_VERIFIES`) — la clé est le badge ou le label du bloc d'exemple.
   // Démonstrations = celles du manuel 4h (distance à l'origine, composantes de AB, milieu, critère d'orthogonalité).
@@ -3261,7 +3344,7 @@ export function apparierEnoncesDemonstration(chapitreSlug: string, section: Chap
 
 /** Chapitres dont l'appariement énoncé ↔ exemple est EXIGÉ complet au build (aucun énoncé orphelin,
  * aucun bloc sans énoncé). */
-export const CHAPITRES_ENONCES_VERIFIES = ['fonctions-reciproques-cyclometriques', 'fonctions-exponentielles-logarithmes', 'integrales-primitives', 'calcul-vectoriel-espace', 'fonctions-logarithmes', 'fonctions-exponentielles', 'primitives-integrales', 'caracteristiques-fonctions-reference', 'trigonometrie', 'equations-inequations-second-degre', 'statistique-descriptive', 'suites', 'limites-asymptotes', 'fonction-second-degre', 'cercle-trigonometrique-triangles', 'geometrie-dans-espace', 'calcul-vectoriel', 'geometrie-analytique-plane', 'derivees-applications', 'nombres-complexes', 'fonctions-composees', 'probabilites', 'analyse-combinatoire', 'variables-aleatoires', 'lieux-geometriques', 'coniques', 'statistique-deux-variables', 'nombres-reels-suites', 'fonctions-trigonometriques', 'limites-et-asymptotes', 'continuite', 'derivees-et-applications', 'statistique-a-deux-variables', 'equations-inequations-trigonometriques', 'orthogonalite-espace', 'geometrie-vectorielle', 'geometrie-analytique-espace']
+export const CHAPITRES_ENONCES_VERIFIES = ['fonctions-reciproques-cyclometriques', 'fonctions-exponentielles-logarithmes', 'integrales-primitives', 'calcul-vectoriel-espace', 'analytique-espace', 'fonctions-logarithmes', 'fonctions-exponentielles', 'primitives-integrales', 'caracteristiques-fonctions-reference', 'trigonometrie', 'equations-inequations-second-degre', 'statistique-descriptive', 'suites', 'limites-asymptotes', 'fonction-second-degre', 'cercle-trigonometrique-triangles', 'geometrie-dans-espace', 'calcul-vectoriel', 'geometrie-analytique-plane', 'derivees-applications', 'nombres-complexes', 'fonctions-composees', 'probabilites', 'analyse-combinatoire', 'variables-aleatoires', 'lieux-geometriques', 'coniques', 'statistique-deux-variables', 'nombres-reels-suites', 'fonctions-trigonometriques', 'limites-et-asymptotes', 'continuite', 'derivees-et-applications', 'statistique-a-deux-variables', 'equations-inequations-trigonometriques', 'orthogonalite-espace', 'geometrie-vectorielle', 'geometrie-analytique-espace']
 
 /** Bloc de DÉMONSTRATION (« Démonstration — … », « Démonstration alternative — … ») : seuls ces
  * blocs alimentent le type « Formule + démonstration ». Les exemples résolus (calculs) ne sont plus
@@ -5804,6 +5887,116 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
       {
         enonce: "Pourquoi deux vecteurs non nuls colinéaires ne peuvent-ils pas être orthogonaux ?",
         corrige: "Colinéaires, ils ont la même direction : dessinés à partir d'un même point, ils sont sur une même droite. Ils ne peuvent donc pas former un angle droit.",
+      },
+    ],
+  },
+  'analytique-espace': {
+    'vecteur-directeur': [
+      {
+        enonce: "Pourquoi le vecteur nul n'est-il jamais un vecteur directeur ?",
+        corrige: "Un vecteur directeur doit donner une direction. Le vecteur nul n'a pas de direction : tous les multiples d'un vecteur non nul conviennent, sauf le multiple par $0$.",
+      },
+      {
+        enonce: "Pourquoi l'équation $z = 2$ décrit-elle un plan, et pas un point ?",
+        corrige: "Elle ne fixe que la cote. L'abscisse et l'ordonnée peuvent prendre n'importe quelle valeur : on obtient tous les points situés deux unités au-dessus du plan $xOy$, un plan horizontal.",
+      },
+    ],
+    'equations-droite': [
+      {
+        enonce: "Pourquoi une droite de l'espace a-t-elle besoin de deux équations cartésiennes ?",
+        corrige: "Une seule équation du premier degré en $x$, $y$, $z$ décrit un plan. Une droite est l'intersection de deux plans : il faut donc deux équations à la fois.",
+      },
+      {
+        enonce: "Pourquoi faut-il trouver le même paramètre pour les trois coordonnées quand on teste un point ?",
+        corrige: "Le point doit être obtenu par une seule valeur du paramètre : $x$, $y$ et $z$ viennent ensemble de ce même $r$. Un $r$ différent pour chaque coordonnée correspondrait à trois points différents.",
+      },
+    ],
+    'equations-plan': [
+      {
+        enonce: "Pourquoi faut-il trois points non alignés pour définir un plan ?",
+        corrige: "Avec trois points alignés, $\\vec{AB}$ et $\\vec{AC}$ sont colinéaires : $r\\,\\vec{AB} + s\\,\\vec{AC}$ ne décrit qu'une droite. Une infinité de plans contiennent cette droite.",
+      },
+      {
+        enonce: "Pourquoi un plan n'a-t-il qu'une seule équation cartésienne, alors que ses équations paramétriques sont trois ?",
+        corrige: "Les trois équations paramétriques contiennent deux paramètres. En éliminant $r$ et $s$, il reste une seule relation entre $x$, $y$ et $z$.",
+      },
+    ],
+    'traces-plan': [
+      {
+        enonce: "Pourquoi annule-t-on deux coordonnées pour trouver où un plan coupe un axe ?",
+        corrige: "Sur l'axe $Ox$, les points ont une ordonnée et une cote nulles. En posant $y = z = 0$ dans l'équation, il ne reste que $x$ à calculer.",
+      },
+      {
+        enonce: "Pourquoi le plan $4x + 3z - 12 = 0$ est-il parallèle à l'axe $Oy$ ?",
+        corrige: "L'équation ne contient pas $y$ : si un point est dans le plan, on peut changer son ordonnée sans en sortir. Le plan contient donc toutes les droites parallèles à $Oy$ menées par ses points.",
+      },
+    ],
+    'vecteur-normal': [
+      {
+        enonce: "Pourquoi un point $P$ est-il dans le plan exactement quand $\\vec{AP}$ est orthogonal au vecteur normal ?",
+        corrige: "Le vecteur normal est orthogonal à tout vecteur du plan, donc à $\\vec{AP}$ quand $P$ est dans le plan. On écrit cette orthogonalité avec les composantes : $a(x - x_A) + b(y - y_A) + c(z - z_A) = 0$.",
+      },
+      {
+        enonce: "Pourquoi $(a\\,;b\\,;c)$ est-il un vecteur normal au plan $ax + by + cz + d = 0$ ?",
+        corrige: "Pour deux points $P$ et $Q$ du plan, on soustrait leurs deux égalités : $a(x_Q - x_P) + b(y_Q - y_P) + c(z_Q - z_P) = 0$. Tout vecteur $\\vec{PQ}$ du plan est donc orthogonal à $(a\\,;b\\,;c)$.",
+      },
+    ],
+    'droites-orthogonales': [
+      {
+        enonce: "Pourquoi deux droites orthogonales ne sont-elles pas toujours perpendiculaires ?",
+        corrige: "Dans l'espace, deux droites peuvent avoir des directions à angle droit sans se couper : ce sont alors des droites gauches. « Perpendiculaires » demande en plus un point commun.",
+      },
+    ],
+    'parallelisme-orthogonalite': [
+      {
+        enonce: "Pourquoi deux plans sont-ils parallèles quand leurs coefficients $a$, $b$, $c$ sont proportionnels ?",
+        corrige: "Ces coefficients forment un vecteur normal. Des vecteurs normaux colinéaires donnent la même direction perpendiculaire aux deux plans : les plans sont parallèles.",
+      },
+      {
+        enonce: "Pourquoi une droite parallèle à un plan a-t-elle un vecteur directeur orthogonal au vecteur normal ?",
+        corrige: "Un vecteur directeur de la droite est alors un vecteur du plan. Or le vecteur normal est orthogonal à tous les vecteurs du plan.",
+      },
+    ],
+    'intersection-deux-plans': [
+      {
+        enonce: "Pourquoi le système de deux équations de plans non parallèles a-t-il une infinité de solutions ?",
+        corrige: "Deux plans non parallèles se coupent suivant une droite. Chaque point de cette droite vérifie les deux équations : il y en a une infinité.",
+      },
+      {
+        enonce: "Pourquoi l'équation en $r$ peut-elle devenir $0r = 14$ quand on cherche un point de percée ?",
+        corrige: "Les termes en $r$ s'annulent quand le vecteur directeur de la droite est orthogonal au vecteur normal : la droite est parallèle au plan. Il reste une égalité fausse : aucun point commun.",
+      },
+    ],
+    'trois-plans': [
+      {
+        enonce: "Pourquoi trois plans sécants deux à deux peuvent-ils n'avoir aucun point commun ?",
+        corrige: "Leurs trois droites d'intersection peuvent être parallèles, comme le sol et les deux pans d'une tente. Aucun point n'est alors sur les trois plans à la fois.",
+      },
+    ],
+    'methode-gauss': [
+      {
+        enonce: "Pourquoi la ligne qu'on remplace doit-elle être multipliée par un réel non nul ?",
+        corrige: "Avec un multiple nul, l'équation remplacée disparaîtrait : le nouveau système aurait perdu une information et ne serait plus équivalent au premier.",
+      },
+      {
+        enonce: "Pourquoi cherche-t-on une matrice échelonnée ?",
+        corrige: "Le triangle de zéros en bas à gauche donne une dernière équation à une seule inconnue. On la résout, puis on remonte : chaque équation n'a plus qu'une inconnue nouvelle.",
+      },
+    ],
+    'interpretation-solutions': [
+      {
+        enonce: "Pourquoi une ligne complète de zéros donne-t-elle une infinité de solutions ?",
+        corrige: "L'équation $0 = 0$ est toujours vraie : il ne reste que deux équations pour trois inconnues. Une inconnue reste libre, et les solutions forment une droite.",
+      },
+      {
+        enonce: "Pourquoi une ligne $(0\\ \\ 0\\ \\ 0 \\mid 3)$ rend-elle le système impossible ?",
+        corrige: "Elle correspond à l'équation $0x + 0y + 0z = 3$, soit $0 = 3$ : aucun triplet ne la vérifie. Les trois plans n'ont aucun point commun.",
+      },
+    ],
+    problemes: [
+      {
+        enonce: "Pourquoi faut-il vérifier la solution du système avant de répondre au problème ?",
+        corrige: "Le système ne sait pas ce que représentent les inconnues. Un nombre de personnes doit être entier et positif : une valeur décimale ou négative signale souvent une erreur de traduction.",
       },
     ],
   },

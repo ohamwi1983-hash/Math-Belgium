@@ -9000,3 +9000,71 @@ KaTeX dans le panneau, rotation au glisser), 0 échec. Captures : `scratchpad/an
     étiquette rognée, 0 défilement, 0 erreur console ; accueil sans choix et 6e (4h) choisie, « Reprendre », recherche
     « coplanaires » → chapitre) ; `scripts/verif-6e4h/ch3-cours-verif-ateliers.mjs` (3 ateliers × 4 vues : 12 ouvertures,
     0 NaN ⁄ « $ » ⁄ « scalaire », 0 erreur).
+
+- **6e (4h), Chapitre 4 — Géométrie analytique de l'espace** (`6e-4h/analytique-espace`, chantier COURS, 14/12/2026) :
+  écrit d'après le manuel 4h (introduction p. 121, explorations 1–7 p. 122–128, synthèses 1–13 p. 129–140, exercices 1–28
+  p. 145–156 ; p. 141–144 non fournies), en partant de `5e-6h/geometrie-analytique-espace` (inchangé) « en allégé »
+  (décision du professeur). Slug `analytique-espace` (DIFFÉRENT du slug 5e (6h) : registres indexés par slug). Fichiers :
+  `chapters/6e-4h/analytique-espace.ts` (en-tête, « Avant de commencer : des équations pour l'espace », formulaire,
+  synthèse, quiz 64gen56) et trois parties `…/partie-{droites-plans,paralleles-orthogonales,systemes}.ts` + `…/figures.ts`
+  (moteur `figure3D` ⁄ `R3` ⁄ `planDansBoite` de la 5e (6h), aucune figure copiée du manuel) ; lexique
+  `lexiques/6e-4h/analytique-espace.ts` (32 mots). Notations du manuel gardées : « d ≡ », paramètres r, s (k pour la droite
+  AB), équation de plan ax + by + cz + d = 0 ; transformations de Gauss écrites `L_2 \leftarrow L_2 - 2L_1` comme en 5e (6h)
+  (`\to` se lit « tend vers » ; une astuce dit que le manuel écrit la flèche dans l'autre sens).
+  - **Plan = synthèses du manuel** (12 points, 3 parties) : « Droites et plans par des équations » 1 `vecteur-directeur`
+    (4.1, expl. 1 et 2 a–c, ex. 1, 7 a), 2 `equations-droite` (vectorielle, paramétriques, cartésiennes canoniques, une
+    composante nulle, droites parallèles ; ex. 2, 3, 10), 3 `equations-plan` (S3 + tableau S6 ; expl. 3, ex. 4, 5, 11),
+    4 `traces-plan` (S4 ; expl. 4, ex. 6, 9, 13), 5 `vecteur-normal` (4.2, équation a(x − x_A) + … = 0 ; expl. 5,
+    ex. 11 série 2) ; « Parallélisme et orthogonalité » 6 `droites-orthogonales` (4.3, gauches, pavé droit ; ex. 17 a),
+    7 `parallelisme-orthogonalite` (tableau S8, conséquences ; ex. 8, 14, 16 a et c, 17 b) ; « Intersections et
+    systèmes » 8 `intersection-deux-plans` (S9 + point de percée + deux droites ; ex. 10 série 3, 15, 16 b), 9 `trois-plans`
+    (S10, huit positions, figures redessinées ; expl. 6), 10 `methode-gauss` (S11 ; expl. 7, exemple de la synthèse,
+    ex. 18 c), 11 `interpretation-solutions` (S12 ; expl. 7 b–c, ex. 18 b et d), 12 `problemes` (S13 ; ex. 24, 25, 26, cube
+    de l'ex. 19, tétraèdre de l'ex. 20 — distance de O au plan par la droite normale et son point de percée, sans formule).
+  - **Démonstration = celle du manuel seulement** (1, `exempleLibre` « Démonstration — … ») : l'équation d'un plan par un
+    point et un vecteur normal, par la relation entre les composantes de vecteurs orthogonaux (lien nommé
+    `[[6e-4h/calcul-vectoriel-espace#orthogonaux]]`) ; « dans l'autre sens » ((a ; b ; c) normal au plan, annoncé par la
+    synthèse 3 du manuel) en deux lignes par soustraction de deux points du plan. L'élimination des paramètres est montrée
+    sur les exemples.
+  - **Jamais** « produit scalaire », « déterminant », « Cramer », Sarrus, mineur, cofacteur, discussion, λ ⁄ μ, point entre
+    deux vecteurs (contrôlés par `ch4-cours-verif-texte.mjs`). **Retiré de la 5e (6h)** : matrices comme objet d'étude,
+    déterminants, plan par un déterminant, règle de Cramer, discussion avec paramètre, distances par formule,
+    perpendiculaire commune, systèmes rectangulaires, substitution comme point à part, atelier `distance-point-plan-widget`
+    et `sarrus-widget`. Repris tels quels : `droite-espace-widget` (point 2 ; légende : paramètre noté λ dans l'atelier,
+    r dans le cours), `traces-plan-widget` (point 4 ; légende : forme ax + by + cz = d), `trois-plans-widget` de la 4e
+    (point 9), `systeme-trois-plans-widget` (point 11) ; aucun atelier nouveau.
+  - **Erreurs ⁄ imprécisions du manuel non recopiées** : exploration 3 « A, B, C, D non tous alignés » → trois points
+    **non alignés** (encadré « Non alignés, pas seulement distincts ») ; synthèse 7 « deux droites dont orthogonales » ;
+    synthèse 11, troisième transformation : multiple NON NUL de la ligne remplacée, multiple quelconque de l'autre (piège
+    « La ligne remplacée garde un multiple non nul ») ; ex. 7 a (« tout multiple » : faux pour le multiple nul, piège du
+    point 1) ; ex. 7 c (coefficients proportionnels, termes indépendants non : plans parallèles distincts, pas une droite —
+    non repris dans le cours, voir le générateur) ; ex. 15 f : « z = 4 − r » dans d₂ (deux paramètres) — non repris
+    (avec z = 4 − s, les droites seraient sécantes en (3 ; −7 ; 5)) ; ex. 1 b π₄ « derrière » ambigu, non repris.
+  - **Encarts** : 5 « Le sais-tu ? » (Fermat et l'équation du premier degré, Monge et Hachette vers 1800, Gauss et Pallas
+    vers 1810, Les neuf chapitres, les cent volailles de Zhang Qiujian) et 6 « À quoi ça sert ? » (buse d'imprimante 3D,
+    coupe de scanner, courbes de niveau, panneau solaire orienté par son vecteur normal, faîtage d'un toit = droite commune
+    de deux plans — figure `figToit` —, équilibrer la combustion du propane) ; 4 encadrés « intuition » ; images déjà
+    présentes seulement (fermat, monge, gauss, panneaux-solaires).
+  - **Cartes « S'entraîner »** (`chantier: '6e-4h'`, PROVISOIRES, à aligner par le coordinateur) : 64gen47 (point 1),
+    64gen43 (2), 64gen45 (3), 64gen48 (4), 64gen46 (5), 64gen49 (7), 64gen44, 64gen50, 64gen51 (8), 64gen52 (10), 64gen53,
+    64gen54 (11), 64gen55 détective (12), quiz 64gen56 dans la synthèse. Points 6 et 9 sans carte.
+  - **Prérequis** : liens nommés vers `6e-4h/calcul-vectoriel-espace` (`#colineaires-coplanaires`, `#composantes-ab-milieu`,
+    `#orthogonaux`), `4e/geometrie-dans-espace` (`#parallelisme`, `#percee`, `#trois-plans`), `4e/geometrie-analytique-plane`
+    (`#reperer`, `#intersection` : systèmes de deux équations) ; `utilise` (même année) : `6e-4h/calcul-vectoriel-espace`
+    `#colineaires-coplanaires` (points 1, 3), `#composantes-ab-milieu` (2), `#orthogonaux` (5, 6).
+  - **Registres** : `ENONCES_DEMONSTRATION['analytique-espace']` (54 énoncés par clé, slug dans
+    `CHAPITRES_ENONCES_VERIFIES`), `QUESTIONS_COMPREHENSION[…]` (21 questions), `questionsFormules/niveau6e4h.ts` (5
+    questions) ; français simple déclaré (thèmes `geometrie-analytique`, `espace`, `orthogonalite`, `analytique-espace` ;
+    mots évités : « ordre », « critère », « prisme », « lieu »). Nombres recalculés : `scratchpad/6e4h/ch4/cours/calculs.py`
+    (272 vérifications en fractions exactes, toutes justes).
+  - **Vérifications (14/12/2026)** : `npm run build` complet (138 pages pré-rendues, dont 99 du guide : +1 chapitre et +1
+    fiche de contenu ; 38 liens de chapitres dans l'accueil pré-rendu ; lisibilité 8 732 mots, 964 phrases, 9,1 mots par
+    phrase, 0 > 25 ; liens, énoncés stricts, aides OK) ; `controle:lecture` OK ; `scripts/verif-6e4h/ch4-cours-verif-texte.mjs`
+    (1 760 chaînes, KaTeX strict, champs bruts, contenus interdits : 0 problème) ; `scripts/verif-6e4h/ch4-cours-apercu-figures.mjs`
+    (29 figures, 0 étiquette rognée ; toit refait avec le faîtage parallèle à Oy, vu de face en cavalière) ;
+    `scripts/verif-6e4h/ch4-cours-verif-page.mjs` (carte, 12 points, Réviser, S'entraîner à 390 ⁄ 1 280 px, clair ⁄ sombre :
+    56 vues, 0 `$`, 0 `[[`, 0 erreur KaTeX, 0 « scalaire ⁄ déterminant ⁄ Cramer », 0 formule qui déborde — une seule au
+    premier passage, le produit de π₁ et π₃, coupée en deux `$…$` ; systèmes en `cases` et matrices `array` tiennent à
+    390 px —, 0 étiquette rognée, 0 défilement, 0 erreur console ; accueil sans choix et 6e (4h) choisie, « Reprendre »,
+    recherche « méthode de Gauss » → chapitre) ; `scripts/verif-6e4h/ch4-cours-verif-ateliers.mjs` (4 ateliers × 4 vues :
+    16 ouvertures, 0 NaN ⁄ « $ » ⁄ « scalaire », 0 erreur).

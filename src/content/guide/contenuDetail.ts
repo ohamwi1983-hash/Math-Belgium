@@ -7223,6 +7223,213 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
    }
   ]
  },
+ "6e-4h/analytique-espace": {
+  "points": [
+   {
+    "n": 1,
+    "id": "vecteur-directeur",
+    "titre": "Vecteur directeur",
+    "exercices": [
+     {
+      "titre": "Plans et droites particuliers",
+      "code": "64gen47",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen47",
+      "externe": true
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 2,
+    "id": "equations-droite",
+    "titre": "Équations d’une droite",
+    "exercices": [
+     {
+      "titre": "Équations d’une droite de l’espace",
+      "code": "64gen43",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen43",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Une droite de l’espace",
+      "tag": "droite-espace-widget"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "id": "equations-plan",
+    "titre": "Équations d’un plan",
+    "exercices": [
+     {
+      "titre": "Équations d’un plan",
+      "code": "64gen45",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen45",
+      "externe": true
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 4,
+    "id": "traces-plan",
+    "titre": "Traces d’un plan",
+    "exercices": [
+     {
+      "titre": "Traces d’un plan",
+      "code": "64gen48",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen48",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Les traces d’un plan",
+      "tag": "traces-plan-widget"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "id": "vecteur-normal",
+    "titre": "Vecteur normal",
+    "exercices": [
+     {
+      "titre": "Plan et vecteur normal",
+      "code": "64gen46",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen46",
+      "externe": true
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 6,
+    "id": "droites-orthogonales",
+    "titre": "Droites orthogonales",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 7,
+    "id": "parallelisme-orthogonalite",
+    "titre": "Parallèles et orthogonaux",
+    "exercices": [
+     {
+      "titre": "Deux plans : parallèles ou perpendiculaires",
+      "code": "64gen49",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen49",
+      "externe": true
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 8,
+    "id": "intersection-deux-plans",
+    "titre": "Intersections",
+    "exercices": [
+     {
+      "titre": "Droite donnée par deux plans",
+      "code": "64gen44",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen44",
+      "externe": true
+     },
+     {
+      "titre": "Droite et plan : point de percée",
+      "code": "64gen50",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen50",
+      "externe": true
+     },
+     {
+      "titre": "Deux droites de l’espace",
+      "code": "64gen51",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen51",
+      "externe": true
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 9,
+    "id": "trois-plans",
+    "titre": "Trois plans",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "La position de trois plans",
+      "tag": "trois-plans-widget"
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "id": "methode-gauss",
+    "titre": "Méthode de Gauss",
+    "exercices": [
+     {
+      "titre": "Méthode de Gauss",
+      "code": "64gen52",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen52",
+      "externe": true
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 11,
+    "id": "interpretation-solutions",
+    "titre": "Interpréter les solutions",
+    "exercices": [
+     {
+      "titre": "Interprétation géométrique d’un système",
+      "code": "64gen53",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen53",
+      "externe": true
+     },
+     {
+      "titre": "Solution unique ou non ?",
+      "code": "64gen54",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen54",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Trois plans et leurs points communs",
+      "tag": "systeme-trois-plans-widget"
+     }
+    ]
+   },
+   {
+    "n": 12,
+    "id": "problemes",
+    "titre": "Résoudre un problème",
+    "exercices": [
+     {
+      "titre": "Détective d’erreurs : géométrie analytique de l’espace",
+      "code": "64gen55",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen55",
+      "externe": true
+     }
+    ],
+    "ateliers": []
+   }
+  ],
+  "quiz": [
+   {
+    "titre": "Quiz vrai/faux : réviser tout le chapitre",
+    "code": "64gen56",
+    "competences": [
+     "Connaître"
+    ],
+    "href": "https://plateforme-maths.vercel.app/6e-4h/64gen56",
+    "externe": true
+   }
+  ]
+ },
  "6e-6h/fonctions-reciproques-cyclometriques": {
   "points": [
    {
