@@ -9,6 +9,10 @@ import type { ValidationEtapeProps } from "../../../../components/ValidationEcra
 import { BoutonAide } from "../../../../6e-6h/components6e/BoutonAide";
 import { EnTeteExercice } from "../../../../6e-6h/components6e/EnTeteExercice";
 import { TexteInsistance } from "../../../../components/TexteInsistance";
+import { MessageIllisible, useTentativeLisible } from "../../../../4e/components/RetourSaisie";
+import { messageIllisibleSelonPlaceholder } from "../../../../components/saisieIllisible";
+import type { StatutVerification } from "../../../../6e-6h/moteur/statutVerification";
+import { evaluerValeurExponentielle } from "../../../../6e-6h/moteur6e/expressionExponentielle";
 
 interface AideAvecLatex {
   texte: string;
@@ -30,6 +34,8 @@ interface Props {
   niveauAideMax: number;
   onActiverAide: () => void;
   onValider: (textes: string[]) => void;
+  /** 6e (4h) : diagnostic de la vérification de l'écran ; `parse_error` = saisie refusée sans tentative. */
+  diagnostiquer?: (textes: string[]) => StatutVerification;
   /** Présent une fois l'écran terminé (bonne réponse, ou tentatives épuisées) — gèle le
    * champ, remplace "Valider" par le bloc `ValidationEcran` (convention CLAUDE.md,
    * "validation/invalidation avant de passer à l'écran suivant"). */
@@ -44,7 +50,7 @@ interface Props {
  * `EtapeListeExpoProblemes.tsx` (6gen12, croix rouge), les 2 mécaniques réunies ici. `App6gen14.tsx`
  * doit le rendre avec `key={phase}`.
  */
-export function EtapeListeEquationsExpLog({ consigneGenerale, blocDonnees, consigneEcran, placeholder, labelAjout, labelAucune, aideNiveau1, aideNiveau2, tentativesUtilisees, tentativesMax, niveauAide, niveauAideMax, onActiverAide, onValider, validation}: Props) {
+export function EtapeListeEquationsExpLog({ consigneGenerale, blocDonnees, consigneEcran, placeholder, labelAjout, labelAucune, aideNiveau1, aideNiveau2, tentativesUtilisees, tentativesMax, niveauAide, niveauAideMax, onActiverAide, onValider, diagnostiquer, validation}: Props) {
   const [aucune, setAucune] = useState(false);
   const [lignes, setLignes] = useState<string[]>([""]);
   /** Dernière liste SOUMISE — les champs ne sont rouges que tant qu'ils la contiennent encore. */
@@ -66,8 +72,15 @@ export function EtapeListeEquationsExpLog({ consigneGenerale, blocDonnees, consi
   function basculerAucune() {
     setAucune((v) => !v);
   }
+  // 6e (4h) (64gen5) : une valeur illisible est refusée SANS tentative, message au gabarit (en 6gen14, elle comptait comme
+  // une réponse fausse) — même lecture que la vérification de l'écran : chaque valeur par `evaluerValeurExponentielle`
+  // (comme `diagnostiquerEnsembleValeurs`), et `parse_error` du diagnostic de l'écran.
+  const saisie = useTentativeLisible();
   function valider() {
     if (!complet) return;
+    const illisible = !aucune && (lignes.some((l) => evaluerValeurExponentielle(l) === null) || diagnostiquer?.(lignes) === "parse_error") ? messageIllisibleSelonPlaceholder(placeholder) : null;
+    saisie.essayer(illisible, () => {});
+    if (illisible) return;
     setLignesSoumises(lignes);
     onValider(aucune ? [] : lignes);
   }
@@ -132,10 +145,14 @@ export function EtapeListeEquationsExpLog({ consigneGenerale, blocDonnees, consi
         <button type="button" className="btn btn-primary" disabled={!complet} onClick={valider}>
           Valider
         </button>
-        {montrerErreurs && (
-          <p className="alert-error" role="alert">
-            Incorrect — tentative {tentativesUtilisees}/{tentativesMax}, réessaie.
-          </p>
+        {saisie.message ? (
+          <MessageIllisible message={saisie.message} />
+        ) : (
+          montrerErreurs && (
+            <p className="alert-error" role="alert">
+              Incorrect — tentative {tentativesUtilisees}/{tentativesMax}, réessaie.
+            </p>
+          )
         )}
         </>
       )}

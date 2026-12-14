@@ -30,8 +30,11 @@ import {
   diagnostiquerBEcran1,
   diagnostiquerBEcran2,
   diagnostiquerCEcran1,
+  diagnostiquerCEcran2,
+  diagnostiquerCEcran3,
   diagnostiquerDEcran2,
   diagnostiquerEEcran2,
+  diagnostiquerEEcran3,
   diagnostiquerGEcran1,
 } from "./generateurs64/equationsExpLog/moteur/verificationEquationsExpLog";
 import { EtapeCEEquationsExpLog } from "./generateurs64/equationsExpLog/composants/EtapeCEEquationsExpLog";
@@ -276,6 +279,7 @@ export function App64gen5() {
             placeholder="ex : 7/2"
             labelAjout="+ Ajouter une valeur de t"
             labelAucune="Pas de solution"
+            diagnostiquer={(t) => diagnostiquerCEcran2(exercice, t)}
             onValider={(textes) => terminerEtape(soumettreReponseCEcran2(etat, textes), textes.length === 0 ? "Pas de solution" : textes.join(" ; "))}
           />
         )}
@@ -286,6 +290,7 @@ export function App64gen5() {
             placeholder="ex : ln(45)/ln(4)"
             labelAjout="+ Ajouter une valeur de x"
             labelAucune="Pas de solution"
+            diagnostiquer={(t) => diagnostiquerCEcran3(exercice, t)}
             onValider={(textes) => terminerEtape(soumettreReponseCEcran3(etat, textes), textes.length === 0 ? "Pas de solution" : textes.join(" ; "))}
           />
         )}
@@ -314,6 +319,7 @@ export function App64gen5() {
             placeholder="ex : 15/2"
             labelAjout="+ Ajouter une solution"
             labelAucune="Pas de solution"
+            diagnostiquer={(t) => diagnostiquerEEcran3(exercice, t)}
             onValider={(textes) => terminerEtape(soumettreReponseEEcran3(etat, textes), textes.length === 0 ? "Pas de solution" : textes.join(" ; "))}
           />
         )}

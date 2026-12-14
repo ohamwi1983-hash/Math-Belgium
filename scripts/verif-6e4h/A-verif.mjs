@@ -59,13 +59,30 @@ async function controle(page, ctx) {
 }
 
 async function parcourir(page, ctx, capture) {
-  const carte = page.locator('main.card')
+  const carte = page.locator('body')
   for (let ecran = 0; ecran < 12; ecran++) {
-    const suivant = page.getByRole('button', { name: /Écran suivant|Nouvel exercice|Exercice suivant/ })
+    const suivant = page.getByRole('button', { name: /Écran suivant|Nouvel exercice|Exercice suivant|Un autre exercice/ })
     // aides (deux niveaux)
     const aide = carte.getByRole('button', { name: /^Aide/ }).first()
     for (let k = 0; k < 2; k++) if (await aide.isVisible().catch(() => false)) { await aide.click().catch(() => {}); bilan.aides++; await page.waitForTimeout(80) }
-    const champs = carte.locator('input[type="text"]:visible')
+    // téléphone : l'aide s'ouvre en feuille du bas — la refermer
+    const fermer = page.getByRole('button', { name: /^Fermer$/ }).first()
+    if (await fermer.isVisible().catch(() => false)) await fermer.click().catch(() => {})
+    // ensemble construit : « Intervalle(s) » ouvre les champs de bornes
+    const intervalles = carte.locator('button, [role="radio"], label', { hasText: 'Intervalle(s)' }).first()
+    if (await intervalles.isVisible().catch(() => false)) {
+      await intervalles.click().catch(() => {})
+      await page.waitForTimeout(700)
+      // crochets à choisir (« ? » des bornes, `MorceauFractionInput`)
+      for (let k = 0; k < 6; k++) {
+        const q = page.locator('.bracket-btn:visible', { hasText: /^\s*\?\s*$/ }).first()
+        if (!(await q.count())) break
+        await q.click().catch(() => {})
+        await page.waitForTimeout(120)
+      }
+      await page.waitForTimeout(150)
+    }
+    const champs = carte.locator('input[type="text"]:visible, input:not([type]):visible')
     const nChamps = await champs.count()
     const valider = carte.getByRole('button', { name: /^Valider/ }).first()
     if (nChamps > 0) {
@@ -79,13 +96,18 @@ async function parcourir(page, ctx, capture) {
         else if (!(await suivant.isVisible().catch(() => false))) defaut(`${ctx} écran ${ecran + 1} : « abc » sans message d'illisible`)
       }
       // réponses fausses jusqu'à la révélation
-      for (let essai = 0; essai < 4 && !(await suivant.isVisible().catch(() => false)); essai++) {
+      // réponses fausses de formes variées (nombre, équation, expression) : une forme illisible pour l'écran ne compte pas,
+      // on passe à la suivante ; une forme lisible est gardée jusqu'à la réponse révélée.
+      const FORMES = [(v) => String(v), (v) => `x = ${v}`, (v) => `${v}*t^2+t+1=0`, (v) => `(x+${v})*ln(2)=x*ln(3)`, (v) => `${v}x + 1`]
+      let f = 0
+      for (let essai = 0; essai < 14 && f < FORMES.length && !(await suivant.isVisible().catch(() => false)); essai++) {
         const n = await champs.count()
-        for (let i = 0; i < n; i++) await champs.nth(i).fill(String(9871 + essai))
+        for (let i = 0; i < n; i++) await champs.nth(i).fill(FORMES[f]((i + 1) * 1000 + essai))
         if (!(await valider.isEnabled().catch(() => false))) break
         await valider.click()
         await page.waitForTimeout(150)
-        if (essai === 1 && (await page.getByRole('button', { name: /Je bloque/ }).isVisible().catch(() => false))) bilan.jeBloque++
+        if (/non reconnue? ?:/i.test(await carte.innerText())) f++
+        if (await page.getByRole('button', { name: /Je bloque/ }).isVisible().catch(() => false)) bilan.jeBloque++
       }
     }
     if (!(await suivant.isVisible().catch(() => false))) {
@@ -116,7 +138,7 @@ async function parcourir(page, ctx, capture) {
     await controle(page, `${ctx} écran ${ecran + 1}`)
     if (capture && ecran === 0) await page.screenshot({ path: capture, fullPage: true })
     const label = await suivant.innerText()
-    if (/Nouvel exercice|Exercice suivant/.test(label)) return
+    if (/Nouvel exercice|Exercice suivant|Un autre exercice/.test(label)) return
     await suivant.click()
     await page.waitForTimeout(200)
   }
@@ -124,7 +146,7 @@ async function parcourir(page, ctx, capture) {
 }
 
 for (const [id, nv] of Object.entries(GENS)) {
-  if (SEUL && SEUL !== id) continue
+  if (SEUL && !SEUL.split(',').includes(id)) continue
   for (const mode of [{ nom: '390', options: { ...devices['iPhone 13'], colorScheme: 'light' } }, { nom: '1280', options: { viewport: { width: 1280, height: 900 }, colorScheme: 'dark' } }]) {
     const ctxN = await b.newContext({ ...mode.options, locale: 'fr-BE' })
     const erreurs = []
@@ -145,9 +167,9 @@ for (const [id, nv] of Object.entries(GENS)) {
           continue
         }
         await page.waitForTimeout(400)
-        const tete = await page.locator('header').first().innerText().catch(() => '')
-        if (!/6e \(4h\)/.test(tete)) defaut(`${ctx} : en-tête sans « 6e (4h) »`)
-        if (!/Fonctions exponentielles et logarithmes/.test(tete)) defaut(`${ctx} : sous-titre du chapitre absent`)
+        const tete = (await page.locator('body').innerText().catch(() => '')).slice(0, 400)
+        if (!/6e \(4h\)/i.test(tete)) defaut(`${ctx} : en-tête sans « 6e (4h) »`)
+        if (!/Fonctions exponentielles et logarithmes/i.test(tete)) defaut(`${ctx} : sous-titre du chapitre absent`)
         if (/Chapitre \d/.test(tete)) defaut(`${ctx} : numéro de chapitre dans l'en-tête`)
         await controle(page, ctx)
         await parcourir(page, ctx, CAP ? join(CAP, `${id}-${mode.nom}-v${vi}-${graine}.png`) : null)
