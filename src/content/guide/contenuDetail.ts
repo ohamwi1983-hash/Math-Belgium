@@ -7233,8 +7233,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Plans et droites particuliers",
       "code": "64gen47",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen47",
-      "externe": true
+      "competences": [
+       "Connaître"
+      ],
+      "href": "/entrainement/6e-4h/64gen47"
      }
     ],
     "ateliers": []
@@ -7247,8 +7249,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Équations d’une droite de l’espace",
       "code": "64gen43",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen43",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen43"
      }
     ],
     "ateliers": [
@@ -7266,8 +7270,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Équations d’un plan",
       "code": "64gen45",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen45",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen45"
      }
     ],
     "ateliers": []
@@ -7280,8 +7286,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Traces d’un plan",
       "code": "64gen48",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen48",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen48"
      }
     ],
     "ateliers": [
@@ -7299,8 +7307,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Plan et vecteur normal",
       "code": "64gen46",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen46",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen46"
      }
     ],
     "ateliers": []
@@ -7320,8 +7330,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Deux plans : parallèles ou perpendiculaires",
       "code": "64gen49",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen49",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen49"
      }
     ],
     "ateliers": []
@@ -7334,20 +7346,26 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Droite donnée par deux plans",
       "code": "64gen44",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen44",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen44"
      },
      {
       "titre": "Droite et plan : point de percée",
       "code": "64gen50",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen50",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen50"
      },
      {
       "titre": "Deux droites de l’espace",
       "code": "64gen51",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen51",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen51"
      }
     ],
     "ateliers": []
@@ -7356,7 +7374,16 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     "n": 9,
     "id": "trois-plans",
     "titre": "Trois plans",
-    "exercices": [],
+    "exercices": [
+     {
+      "titre": "Positions de trois plans",
+      "code": "64gen53",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen53"
+     }
+    ],
     "ateliers": [
      {
       "nom": "La position de trois plans",
@@ -7372,8 +7399,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Méthode de Gauss",
       "code": "64gen52",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen52",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen52"
      }
     ],
     "ateliers": []
@@ -7382,20 +7411,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     "n": 11,
     "id": "interpretation-solutions",
     "titre": "Interpréter les solutions",
-    "exercices": [
-     {
-      "titre": "Interprétation géométrique d’un système",
-      "code": "64gen53",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen53",
-      "externe": true
-     },
-     {
-      "titre": "Solution unique ou non ?",
-      "code": "64gen54",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen54",
-      "externe": true
-     }
-    ],
+    "exercices": [],
     "ateliers": [
      {
       "nom": "Trois plans et leurs points communs",
@@ -7411,8 +7427,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Détective d’erreurs : géométrie analytique de l’espace",
       "code": "64gen55",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen55",
-      "externe": true
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/6e-4h/64gen55"
      }
     ],
     "ateliers": []
@@ -7425,8 +7443,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     "competences": [
      "Connaître"
     ],
-    "href": "https://plateforme-maths.vercel.app/6e-4h/64gen56",
-    "externe": true
+    "href": "/entrainement/6e-4h/64gen56"
    }
   ]
  },
