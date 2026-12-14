@@ -82,6 +82,9 @@ export const CH_64_EXPO_LOG: ChapitreInfo = { chantier: '6e-4h', chapitreSlug: '
 // 6e (4h), chapitre « Intégrales et primitives » (14/12/2026) — 64gen16–21 (GÉNÉRATEURS A) et 64gen22–27 (GÉNÉRATEURS B) :
 // même constante, créée à l'identique par les deux chantiers.
 export const CH_64_INTEGRALES: ChapitreInfo = { chantier: '6e-4h', chapitreSlug: 'integrales-primitives', chapitreTitle: 'Intégrales et primitives' }
+// 6e (4h), chapitre « Calcul vectoriel dans l'espace » (14/12/2026) — 64gen28–34 (GÉNÉRATEURS A) et 64gen35–42 (GÉNÉRATEURS B) :
+// même constante, créée à l'identique par les deux chantiers.
+export const CH_64_VECTEURS_ESPACE: ChapitreInfo = { chantier: '6e-4h', chapitreSlug: 'calcul-vectoriel-espace', chapitreTitle: "Calcul vectoriel dans l'espace" }
 const CH_4E_CARACTERISTIQUES_FONCTIONS_REFERENCE: ChapitreInfo = { chantier: '4e', chapitreSlug: 'caracteristiques-fonctions-reference', chapitreTitle: "Caractéristiques d'une fonction et fonctions de référence" }
 const CH_4E_STATISTIQUE_DESCRIPTIVE: ChapitreInfo = { chantier: '4e', chapitreSlug: 'statistique-descriptive', chapitreTitle: 'Statistique descriptive à une variable' }
 const CH_4E_CERCLE_TRIGONOMETRIQUE_TRIANGLES: ChapitreInfo = { chantier: '4e', chapitreSlug: 'cercle-trigonometrique-triangles', chapitreTitle: 'Cercle trigonométrique & triangles quelconques' }
@@ -762,4 +765,15 @@ export const ENTRAINEMENT_REGISTRY: Record<string, EntrainementEntry> = {
   '64gen26': entree(CH_64_INTEGRALES, () => import('./6e-4h/App64gen26').then((m) => ({ default: m.App64gen26 }))), // ← 6gen29 (problèmes)
   '64gen27': entree(CH_64_INTEGRALES, () => import('./6e-4h/App64gen27').then((m) => ({ default: m.App64gen27 }))), // ← 6gen67 (quiz vrai/faux)
   // --- fin 64gen22–27 ---
+
+  // --- 64gen28–34 : 6e (4h), « Calcul vectoriel dans l'espace » (chantier GÉNÉRATEURS A, 14/12/2026) — copies séparées de
+  // générateurs 5e (6h) (« Géométrie vectorielle »), réduites aux familles du manuel 4h ---
+  '64gen28': entree(CH_64_VECTEURS_ESPACE, () => import('./6e-4h/App64gen28').then((m) => ({ default: m.App64gen28 }))), // ← 56gen131 coordonnées d'un point de l'espace
+  '64gen29': entree(CH_64_VECTEURS_ESPACE, () => import('./6e-4h/App64gen29').then((m) => ({ default: m.App64gen29 }))), // ← 56gen134 somme de vecteurs dans un parallélépipède
+  '64gen30': entree(CH_64_VECTEURS_ESPACE, () => import('./6e-4h/App64gen30').then((m) => ({ default: m.App64gen30 }))), // ← 56gen135 placer un point dans un cube
+  '64gen31': entree(CH_64_VECTEURS_ESPACE, () => import('./6e-4h/App64gen31').then((m) => ({ default: m.App64gen31 }))), // ← 56gen141 parallélogramme dans l'espace
+  '64gen32': entree(CH_64_VECTEURS_ESPACE, () => import('./6e-4h/App64gen32').then((m) => ({ default: m.App64gen32 }))), // ← 56gen132 point défini par une relation vectorielle
+  '64gen33': entree(CH_64_VECTEURS_ESPACE, () => import('./6e-4h/App64gen33').then((m) => ({ default: m.App64gen33 }))), // ← 56gen133 combinaison de vecteurs
+  '64gen34': entree(CH_64_VECTEURS_ESPACE, () => import('./6e-4h/App64gen34').then((m) => ({ default: m.App64gen34 }))), // ← 56gen139 milieu d'un segment
+  // --- fin 64gen28–34 ---
 }

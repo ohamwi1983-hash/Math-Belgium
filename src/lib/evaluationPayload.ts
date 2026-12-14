@@ -187,6 +187,9 @@ export type IdGenerateurPilote =
   // --- 64gen16–21 (chantier GÉNÉRATEURS A, 6e (4h) « Intégrales et primitives », 14/12/2026) ---
   | '64gen16' | '64gen17' | '64gen18' | '64gen19' | '64gen20' | '64gen21'
   // --- fin 64gen16–21 ---
+  // --- 64gen28–34 (chantier GÉNÉRATEURS A, 6e (4h) « Calcul vectoriel dans l'espace », 14/12/2026) ---
+  | '64gen28' | '64gen29' | '64gen30' | '64gen31' | '64gen32' | '64gen33' | '64gen34'
+  // --- fin 64gen28–34 ---
   // --- 64gen22–27 (chantier GÉNÉRATEURS B, 6e (4h) « Intégrales et primitives », 14/12/2026 ; quiz 64gen27 : thèmes) ---
   | '64gen22' | '64gen24' | '64gen25' | '64gen26'
   // --- fin 64gen22–27 ---

@@ -1195,6 +1195,25 @@ EVALUATION_ADAPTER_REGISTRY_6E['64gen20'] = versionPapier(adaptateur64gen20) as 
 EVALUATION_ADAPTER_REGISTRY_6E['64gen21'] = versionPapier(adaptateur64gen21) as unknown as AdaptateurFeuilleExercices<never>
 // --- fin 64gen16–21 ---
 
+// --- 64gen28–34 : 6e (4h), « Calcul vectoriel dans l'espace » (chantier GÉNÉRATEURS A, 14/12/2026) — copies séparées de
+// 56gen131, 56gen134, 56gen135, 56gen141, 56gen132, 56gen133, 56gen139 (`6e-4h/generateurs64/…`, socle `adaptateurEcrans56`
+// importé), même `versionPapier`, comme 64gen16–21. ---
+import { adaptateurEvaluationCoordonneesEspace64 as adaptateur64gen28 } from '../entrainement/6e-4h/generateurs64/coordonneesEspace/exportEvaluation'
+import { adaptateurEvaluationSommeSolide64 as adaptateur64gen29 } from '../entrainement/6e-4h/generateurs64/sommeSolide/exportEvaluation'
+import { adaptateurEvaluationPointCube64 as adaptateur64gen30 } from '../entrainement/6e-4h/generateurs64/pointCube/exportEvaluation'
+import { adaptateurEvaluationParallelogrammeEspace64 as adaptateur64gen31 } from '../entrainement/6e-4h/generateurs64/parallelogrammeEspace/exportEvaluation'
+import { adaptateurEvaluationPointRelation64 as adaptateur64gen32 } from '../entrainement/6e-4h/generateurs64/pointRelation/exportEvaluation'
+import { adaptateurEvaluationCombinaisonVecteurs3D64 as adaptateur64gen33 } from '../entrainement/6e-4h/generateurs64/combinaisonVecteurs3D/exportEvaluation'
+import { adaptateurEvaluationMilieuSegment64 as adaptateur64gen34 } from '../entrainement/6e-4h/generateurs64/milieuSegment/exportEvaluation'
+EVALUATION_ADAPTER_REGISTRY_6E['64gen28'] = versionPapier(adaptateur64gen28) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_6E['64gen29'] = versionPapier(adaptateur64gen29) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_6E['64gen30'] = versionPapier(adaptateur64gen30) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_6E['64gen31'] = versionPapier(adaptateur64gen31) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_6E['64gen32'] = versionPapier(adaptateur64gen32) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_6E['64gen33'] = versionPapier(adaptateur64gen33) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_6E['64gen34'] = versionPapier(adaptateur64gen34) as unknown as AdaptateurFeuilleExercices<never>
+// --- fin 64gen28–34 ---
+
 // --- 64gen9–16 : 6e (4h), « Fonctions exponentielles et logarithmes » (chantier GÉNÉRATEURS B, 14/12/2026) — copies
 // séparées de générateurs 6e (6h), adaptateurs copiés (`6e-4h/generateurs64/…`), même `versionPapier` ; 64gen10 et 64gen14
 // réunissent deux générateurs (`commun64/adaptateurMixte64.ts`) ; le quiz 64gen15 passe par `QUIZ_THEMES_EVALUATION_PILOTE`. ---
