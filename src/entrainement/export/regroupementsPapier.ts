@@ -1719,3 +1719,10 @@ REGROUPEMENTS["64gen76"] = REGROUPEMENTS["6gen46"]!;
 REGROUPEMENTS["64gen77"] = REGROUPEMENTS["6gen47"]!;
 REGROUPEMENTS["64gen78"] = REGROUPEMENTS["6gen102"]!;
 // --- fin 64gen76–82 ---
+// --- 64gen83–89 (chantier GÉNÉRATEURS A, 6e (4h) « Variables aléatoires et lois de probabilités », 15/12/2026) : les copies
+// reprennent le regroupement de leur générateur 6e (6h) (mêmes énoncés papier) : 6gen49, 6gen50, 6gen114 ; 6gen110, 6gen112,
+// 6gen113, 6gen115 n'en ont pas (tableau, figure ou événements propres à l'instance). ---
+REGROUPEMENTS["64gen83"] = REGROUPEMENTS["6gen49"]!;
+REGROUPEMENTS["64gen85"] = REGROUPEMENTS["6gen50"]!;
+REGROUPEMENTS["64gen88"] = REGROUPEMENTS["6gen114"]!;
+// --- fin 64gen83–89 ---
