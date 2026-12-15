@@ -5,6 +5,7 @@
 import { decoderCode, genererAvecCode } from "@src/entrainement/export/codeExercice";
 import { solveur83, solveur84, solveur85, solveur86, solveur87, solveur88, solveur89 } from "./ch7-A-solveurs";
 import type { Reponses } from "./ch7-A-solveurs";
+import { ecr, fr, plus } from "./ch7-A-solveurs";
 import { avecExemples } from "@src/entrainement/6e-4h/commun64/exemplesCombinatoire64";
 import { CATALOGUE_VARIANTES as K83, construireAvecVarianteId as V83, genererExerciceVariablesDiscretesEsperance as L83 } from "@src/entrainement/6e-4h/generateurs64/variablesDiscretes64";
 import { DEFINITION_6GEN49 } from "@src/entrainement/6e-4h/generateurs64/variablesDiscretes64/moteur/verificationVariablesDiscretesEsperance";
@@ -77,7 +78,7 @@ if (process.argv[2]) {
         plan[p] = { type: "choix", option, fausse: option === 0 ? 1 : 0 };
       } else {
         const ch = g.champs(e, p);
-        plan[p] = { type: "champs", valeurs: r.champs, faux: r.faux ?? (r.champs ?? []).map(() => "999"), exemple: (ch[0]?.placeholder ?? "").replace(/^ex : /, "") };
+        plan[p] = { type: "champs", valeurs: r.champs, faux: r.faux ?? (r.champs ?? []).map((c, i) => (r.fractions?.[i] ? ecr(plus(r.fractions[i], fr(1, 7))) : "999")), exemple: (ch[0]?.placeholder ?? "").replace(/^ex : /, "") };
       }
     }
     sortie[code] = plan;

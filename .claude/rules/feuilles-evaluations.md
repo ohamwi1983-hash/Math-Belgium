@@ -7760,3 +7760,75 @@ de variable aléatoire). Renvois au cours par NOTION (`commun64/coursPointsCombi
   banque du quiz, banque vrai ⁄ faux 4h sous `combinatoire` et banque 6h intacte) ; `ch6-B-parcours.mjs` (Playwright, 390 px clair et 1 280 px
   sombre, un `?code=` par variante) ; `ch6-B-documents.mjs` (documents réels) ; `ch6-B-panneau.ts` ⁄ `.mjs` (branchements ⁄ panneau,
   build de test avec un chapitre FACTICE temporaire, jamais commité).
+
+## 6e (4h), « Variables aléatoires et lois de probabilités » — 64gen83–89 (chantier GÉNÉRATEURS A, 15/12/2026)
+
+COPIES SÉPARÉES de générateurs 6e (6h) du chapitre « Variables aléatoires » (outil `copier.mjs` des chapitres précédents :
+fichiers EXCLUSIFS au générateur sous `6e-4h/generateurs64/<nom>64/`, en-tête « Copie 6e (4h) de `…` », le partagé IMPORTÉ —
+`saisieCombinatoire`, `saisieVariablesAleatoires`, `attentesCombinatoire`, `sessionCombinatoire`, `corrigeCombinatoire`,
+`corrigeVariablesAleatoires`, `outilsVariablesAleatoiresLotH1`, `figuresVariablesAleatoiresLotH1`, `lectureVariablesAleatoiresLotH1`,
+composants `TableauLoi` et `DiagrammeBarres`, socles `AppEcransTrigo` et `commun64/AppCombinatoire64` (copie 4h déjà là pour le
+chapitre 6, sous-titre en paramètre : aucun nouveau socle)) ; les 6gen d'origine ne changent pas (`git diff 608d5f59 --
+src/entrainement/6e-6h` vide). Constante `CH_64_LOIS_PROBABILITE` (slug `lois-probabilite`, créée à l'identique par A et B),
+ligne du chapitre dans `chapitresFonctionnels.ts`. En-tête « 6e (4h) — Entraînement », sous-titre « Variables aléatoires et lois
+de probabilités ». Renvois au cours par NOTION (`commun64/coursPointsLois64.ts`, bloc A, constantes préfixées `A_` : `A_RENVOI_…`
+sans parenthèses pour `utiliseCours`, `A_COURS_…` avec), jamais « (cours, point n) ». Jamais « hypergéométrique » (un tirage
+simultané se calcule « cas favorables sur cas possibles, comptés avec des combinaisons »), ni « formule de König » (« formule
+V(X) = E(X²) − [E(X)]² » ou « formule de calcul de la variance »), ni Bayes, correction de continuité, Tchebychev, Poisson
+(contrôlé à l'écran, sur papier et dans les chaînes du code des copies).
+
+- **64gen83** ← 6gen49 « Variables aléatoires discrètes et espérance » : toutes les familles gardées — A loi donnée, P(E₁), P(E₂),
+  contraires ? (ex. 7), B construire la loi (dé, roue, enquête — ex. 1 a–c, 8 ; tirage simultané sans remise — ex. 1 d, 9) et
+  E(X), C jeu avec mise : E du gain net et conclusion, ou mise équitable puis jugement d'une mise (ex. 17). Retouches : aide, corrigé
+  et barème du tirage simultané sans le nom de la loi ; vérification « on retrouve nK/N » (espérance d'un tirage sans remise, hors
+  manuel 4h) retirée du corrigé. **Écart de l'original corrigé** : les champs de 6gen49 n'ont aucun placeholder (le socle 4h aurait
+  mis « ex : 1 037 ») → exemples propres au champ (`commun64/exemplesLoisA64.ts` : « ex : 13/97 » pour une probabilité, « ex :
+  37,13 » pour un montant, hors tirages). Regroupement repris de 6gen49.
+- **64gen84** ← 6gen110 « Variance et écart-type d'une loi discrète » : `calcul` seul (E, E(X²), V = E(X²) − [E(X)]², σ décimal
+  exact — ex. 2 c, 3 b). RETIRÉE (code supprimé de la copie) : `risque` (deux jeux de même espérance, lequel est le plus risqué ? —
+  aucun exercice du manuel 4h). « formule de König » → « formule V(X) = E(X²) − [E(X)]² » (consignes, aide, corrigé, barème).
+- **64gen85** ← 6gen50 « Loi binomiale » : A reconnaître un schéma de Bernoulli, n et p ou la condition qui échoue (ex. 4 B, 10 a,
+  11 a, 12 a), B loi complète de B(n ; p) pour n ≤ 5, diagramme en bâtons, E, V, σ (ex. 11 c, 14, 15 b, 18, 28, 29 : les P(X = k)
+  de la loi), C plus petit n tel que P(au moins un succès) dépasse un seuil (ex. 15 a 2, 16 c, 26 d, 30). Catalogue identique à
+  6gen50 (variantes `retiree` gardées à leur place pour les `?code=`). **Écarts de l'original corrigés** : placeholders
+  DESCRIPTIFS « inéquation en n », « n seul d'un côté » → exemples « ex : 1 − 0,999^n > 0,5 », « ex : n > ln(0,5)/ln(0,999) »
+  (frontière 693, hors des n possibles : 3 à 230 — un premier essai « 0,87^n … 0,93 » était jugé JUSTE quand le n minimal de
+  l'instance valait 20, l'inéquation étant jugée par son ensemble de solutions entières) ; champs sans placeholder → « ex : 37 »,
+  « ex : 0,37 », « ex : 13/97 », « ex : 1037 ». Regroupement repris de 6gen50.
+- **64gen86** ← 6gen112 « Fonction de répartition » : `escalier` (F aux valeurs, probabilité d'un intervalle, complément — ex. 2 b,
+  7, 15 b 2) et `continue` (laquelle de deux fonctions est une fonction de répartition, P(X ≤ a) ⁄ P(X > a), P(a < X < b) =
+  F(b) − F(a), f = F′ — synthèse 5, propriétés de la fonction de répartition et de la densité). Renvois par notion seulement.
+- **64gen87** ← 6gen113 « Densité de probabilité » : `trace` (densité affine par morceaux tracée, k pour que l'aire vaille 1, aires
+  — ex. 5 CORRIGÉ : k est à trouver, jamais une « densité » d'aire ≠ 1 donnée comme densité) et `formule` (f = k·g sur [0 ; L], k,
+  P(a ≤ X ≤ b) par une primitive, E(X) = ∫ x f(x) dx — ex. 6 b c, 7.16). Renvois par notion seulement.
+- **64gen88** ← 6gen114 « Discrète ou continue ? » : les 16 situations (tableau de la synthèse 6). Regroupement repris de 6gen114.
+- **64gen89** ← 6gen115 « Loi uniforme continue » : `direct` (densité 1/(b − a), probabilité — intervalle intérieur, au moins ⁄ au
+  plus, intervalle qui déborde —, E, V, σ ; ex. 6, 32 b, 7.17–7.18). RETIRÉE : `inverse` (retrouver a et b depuis E et V — aucun
+  exercice du manuel 4h), retirée du catalogue et du tirage (code laissé, jamais appelé).
+- **Non couverts** (pas de nouveau générateur sans l'accord du professeur) : ex. 1 e (tirages jusqu'à une boule blanche), 2 a (loi
+  déduite de relations entre probabilités), 3 a (« est-ce une loi ? » : somme ≠ 1), 3 b (compléter le tableau), **3 c et 7.6–7.7
+  (loi uniforme discrète, E = (n + 1)/2, V = (n² − 1)/12 : aucune famille 6h, pas un « petit ajustement » — σ jamais décimal
+  exact)**, 6 d (fonction de répartition de la loi uniforme), 10 b, 12 b c, 13 (au moins k parmi n grand, loterie sans remise),
+  19 (ALEA), 27, 33 (formules et pourcentages).
+- **Branchements** (blocs « 64gen83–89 ») : `registry.ts`, `EVALUATION_ADAPTER_REGISTRY_6E` (`versionPapier`), union
+  `IdGenerateurPilote`, `generateursPilote.ts` (sections du plan du COURS : `variable-discrete` ×2, `esperance-variance`,
+  `loi-binomiale`, `variable-continue`, `discrete-ou-continue`, `loi-uniforme-continue`), `regroupementsPapier.ts` (64gen83 =
+  6gen49, 64gen85 = 6gen50, 64gen88 = 6gen114), `chapitresFonctionnels.ts` (`lois-probabilite`).
+- **Vérifications** (`scripts/verif-6e4h/ch7-A-*`) : `ch7-A-pur.mjs` + `ch7-A-solveurs.ts` (500 tirages libres + 100 par variante :
+  familles gardées seulement et toutes tirées, `?code=` reproductible, instance = original à graine et variante égales, sorties
+  papier = original aux renvois près, KaTeX strict, réponses RECALCULÉES par des solveurs indépendants — fractions exactes,
+  binomiale exacte Cₙᵏ pᵏ(1 − p)ⁿ⁻ᵏ en BigInt, variance par la DÉFINITION Σ pᵢ(xᵢ − E)², aires par trapèzes, primitives écrites à
+  part, n minimal par une boucle, ensemble des valeurs établi à la main pour chaque situation —, écritures variées acceptées,
+  valeur modifiée refusée, « abc » → `parse_error`, exemples « ex : … » jamais justes et toujours lisibles, 0 mot interdit) ;
+  `ch7-A-reponses.ts` + `ch7-A-verif.mjs` (Playwright, iPhone 13 clair et 1 280 px sombre, deux `?code=` — 6 bits de variante —
+  par variante) ; `ch7-A-documents.mjs` (documents réels, 680 ⁄ 820 ⁄ 1 280 px) ; `ch7-A-panneau.mjs` (panneau 6e + 4H, build de
+  test avec un chapitre FACTICE temporaire, jamais commité, qui pose aussi les cartes pour « Je bloque »).
+- **Mesuré (15/12/2026)** : tests purs 5 600 tirages (500 libres + 100 par variante), ≈ 683 000 formules KaTeX, 13 673 écrans à
+  champs recalculés justes, 14 065 autres écritures acceptées, 4 045 choix recalculés, 18 631 illisibles → `parse_error`, 19 831
+  exemples « ex : » contrôlés (jamais justes, toujours lisibles), instances = original 2 100 ⁄ 2 100, sorties papier = original
+  1 900 ⁄ 1 900 comparables (64gen83 tirage simultané et 64gen84 réécrits), 0 anomalie ; verdicts : 64gen83 A contraires 107 ⁄
+  non 95, C favorable 123 ⁄ défavorable 138 ⁄ équitable 123 ; 64gen85 A binomiale 238 ⁄ non 187 ; 64gen86 fonction valide 1 ⁄ 2 :
+  170 ⁄ 186 ; 64gen88 discrète 344 ⁄ continue 356. Playwright : 64 parcours (390 px clair, 1 280 px sombre), 160 écrans justes,
+  32 passes fausses (« Je bloque » vu 23 fois, chapitre factice), 27 passes illisibles, options de 45 à 102 px, 0 erreur console,
+  0 débordement. Documents : 70 HTML (évaluations 2 séries, aménagées, corrigés, grilles, feuilles) × 3 largeurs, 0 défaut ; Word
+  copie ⁄ corrigé ⁄ grille produits. Panneau 6e + 4H : 26 ⁄ 26.

@@ -187,7 +187,7 @@ export function solveur85(e: any, p: string): Reponses {
     if (p === "aVerdict") return { choix: e.binomiale ? "oui" : "non" };
     if (p === "aCondition") return { choix: e.condition };
     const pr = fr(e.pNum, e.pDen);
-    return { champs: [String(e.n), ecr(pr)], autres: [[], ecritures(pr)], fractions: [fr(e.n), pr] };
+    return { champs: [String(e.n), ecr(pr)], autres: [[], ecritures(pr)], fractions: [fr(e.n), pr], faux: [String(e.n + 1), ecr(plus(pr, fr(1, 7)))] };
   }
   if (e.famille === "B") {
     const pr = dec(e.p);
@@ -213,7 +213,7 @@ export function solveur85(e: any, p: string): Reponses {
   const r = String(Number((1 - e.seuil).toFixed(6))).replace(".", ",");
   if (p === "cInequation") return { champs: [`1 - ${q}^n > ${s}`], autres: [[`${q}^n < ${r}`]], faux: [`1 - ${q}^n < ${s}`] };
   if (p === "cIsole") return { champs: [`n > ln(${r})/ln(${q})`], autres: [[`n > log(${r})/log(${q})`]], faux: [`n < ln(${r})/ln(${q})`] };
-  return { champs: [String(n)], fractions: [fr(n)] };
+  return { champs: [String(n)], fractions: [fr(n)], faux: [String(n + 1)] };
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
