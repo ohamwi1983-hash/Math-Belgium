@@ -633,7 +633,7 @@ export const sectionsDroitesPlans: ChapterSection[] = [
     id: 'vecteur-normal',
     number: 5,
     title: 'Vecteur normal et équation d’un plan',
-    kicker: 'a(x − x_A) + b(y − y_A) + c(z − z_A) = 0',
+    kicker: "un point et un vecteur normal suffisent pour écrire l'équation",
     titreCourt: 'Vecteur normal',
     partie: 'Droites et plans par des équations',
     essentiel: [
