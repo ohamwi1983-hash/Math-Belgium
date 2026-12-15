@@ -9,7 +9,10 @@
  * de σ (P(μ − kσ ≤ X ≤ μ + kσ) = P(−k ≤ Z ≤ k) = 2Φ(k) − 1). Un côté =
  * 1 − Φ(k), calculé sur la valeur précise (jamais la moitié d'un arrondi).
  * Option « Comparer avec Tchebychev » : minimum garanti 1 − 1/k² pour
- * n'importe quelle loi (rien pour k ≤ 1), en barres. Fenêtre FIXE
+ * n'importe quelle loi (rien pour k ≤ 1), en barres. Attribut facultatif
+ * `sans-tchebychev` (6e (4h), 15/12/2026 : le manuel 4h ne fait pas cette
+ * inégalité) : le bouton disparaît et la comparaison n'est jamais montrée ;
+ * lu au rendu et à chaque changement (`attributeChangedCallback`). Fenêtre FIXE
  * (x de 0 à 100, ordonnées de 0 à 0,07 : σ de 6 à 20).
  * Couleurs : cloche = encre ; zone teintée et pourcentage choisi =
  * accent ; bornes μ ± kσ = bleu ; Tchebychev = violet.
@@ -74,6 +77,12 @@ class RegleEmpiriqueWidget extends HTMLElement {
     this._mu = 50; this._sigma = 10; this._k = 2; this._z = 'dans'; this._tcheb = false
   }
 
+  static get observedAttributes() { return ['sans-tchebychev'] }
+
+  attributeChangedCallback() {
+    if (this._monte) this._rendre()
+  }
+
   connectedCallback() {
     if (this._monte) return
     this._monte = true
@@ -100,6 +109,9 @@ class RegleEmpiriqueWidget extends HTMLElement {
     majCurseur(sh, 'sigma', s, '\\sigma=' + texCourt(s, 1))
     sh.querySelectorAll('[data-k]').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-k') === k)) })
     sh.querySelectorAll('[data-z]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-z') === zone)) })
+    var sansT = this.hasAttribute('sans-tchebychev')
+    if (sansT) this._tcheb = false
+    sh.getElementById('tcheb').hidden = sansT
     sh.getElementById('tcheb').setAttribute('aria-pressed', String(this._tcheb))
     sh.getElementById('cours').setAttribute('aria-pressed', String(mu === 50 && s === 10 && k === 2))
 

@@ -13,6 +13,11 @@
  * donné (indépendantes de p et de k : l'axe ne bouge pas quand on
  * règle p). Couleurs : barres et valeur exacte = bleu ; cloche, aire
  * et valeur corrigée = accent ; borne sans correction = rouge.
+ * Attribut facultatif `sans-correction` (6e (4h), 15/12/2026 : le manuel 4h
+ * approche la binomiale par la normale à la borne k, sans correction) :
+ * seulement la valeur exacte et la valeur de la loi normale à la borne k
+ * (aire et borne à k), pas d'événement « X = k », aucun texte sur la
+ * correction ; lu au rendu et à chaque changement (`attributeChangedCallback`).
  * « Loupe autour de k » : abscisses de k − 8,5 à k + 8,5 (barres larges,
  * bornes k et k ± 0,5 bien séparées). Toucher la figure choisit k.
  * Web Component (Shadow DOM).
@@ -70,7 +75,7 @@ TEMPLATE.innerHTML =
   '.ecart{font-size:0.86rem;color:var(--ink-soft,#51626f);font-weight:400;}' +
   '.meilleur{font-weight:700;}' +
   '</style>' +
-  '<div class="legende"><span><i class="l-bin"></i>loi binomiale</span><span><i class="l-nor"></i>loi normale</span><span><i class="l-sans"></i>borne sans correction</span></div>' +
+  '<div class="legende"><span><i class="l-bin"></i>loi binomiale</span><span><i class="l-nor"></i>loi normale</span><span id="leg-sans"><i class="l-sans"></i>borne sans correction</span></div>' +
   '<div class="figure"><svg id="svg" viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Histogramme de la loi binomiale et cloche de la loi normale"></svg></div>' +
   '<div class="conds" id="conds"></div>' +
   '<div class="panneau" id="valeurs" aria-live="polite"></div>' +
@@ -94,6 +99,12 @@ class BinomialeVersNormaleWidget extends HTMLElement {
     sh.appendChild(TEMPLATE.content.cloneNode(true))
     this._sh = sh
     this._n = 100; this._p = 0.5; this._k = 55; this._t = 'le'; this._loupe = false
+  }
+
+  static get observedAttributes() { return ['sans-correction'] }
+
+  attributeChangedCallback() {
+    if (this._monte) this._rendre()
   }
 
   connectedCallback() {
@@ -142,7 +153,11 @@ class BinomialeVersNormaleWidget extends HTMLElement {
   }
 
   _rendre() {
+    var sansC = this.hasAttribute('sans-correction')
+    if (sansC && this._t === 'eq') this._t = 'le'
     var sh = this._sh, n = this._n, p = this._p, k = this._k, t = this._t
+    sh.querySelector('[data-t="eq"]').hidden = sansC
+    sh.getElementById('leg-sans').hidden = sansC
     sh.getElementById('k').max = String(n)
     majCurseur(sh, 'n', n, 'n=' + n)
     majCurseur(sh, 'p', p, 'p=' + texCourt(p, 2))
@@ -183,8 +198,9 @@ class BinomialeVersNormaleWidget extends HTMLElement {
     }
     var eS = Math.abs(sans - exacte), eA = Math.abs(avec - exacte)
     var ecart = function (e) { return '<span class="ecart">(écart ' + tex(texFixe(e, 4)) + ')</span>' }
-    var h = '<p>' + tex('\\mu=np=' + n + '\\times' + texCourt(p, 2) + '=' + muTex) + ' ; ' +
-      tex('\\sigma=\\sqrt{np(1-p)}' + (sigEx ? '=' : '\\approx ') + sigTex) + '</p><dl class="val">' +
+    var h0 = '<p>' + tex('\\mu=np=' + n + '\\times' + texCourt(p, 2) + '=' + muTex) + ' ; ' +
+      tex('\\sigma=\\sqrt{np(1-p)}' + (sigEx ? '=' : '\\approx ') + sigTex) + '</p><dl class="val">'
+    var h = h0 +
       '<dt class="t-ex">Valeur exacte (somme des barres bleues foncées)</dt><dd>' + tex(P + (estExact4(exacte) ? '=' : '\\approx ') + texFixe(exacte, 4)) + '</dd>' +
       '<dt class="t-sans' + (eS < eA - 1e-9 ? ' meilleur' : '') + '">Sans correction</dt><dd>' +
       (sansL ? texEgalites(sansL.slice(0, 3)) + ' ' + tex('\\approx ' + sansL[3]) + ' ' + ecart(eS)
@@ -196,6 +212,11 @@ class BinomialeVersNormaleWidget extends HTMLElement {
     else if (eS < eA - 1e-9) verdict = 'Ici, l’approximation sans correction tombe plus près (cela arrive, mais rarement).'
     else verdict = 'Les deux approximations sont aussi proches l’une que l’autre.'
     if (Math.max(eA, eS) < 0.0001) verdict = 'À 4 décimales, les trois valeurs coïncident presque : n est grand.'
+    if (sansC) {
+      h = h0 + '<dt class="t-ex">Valeur exacte (somme des barres bleues foncées)</dt><dd>' + tex(P + (estExact4(exacte) ? '=' : '\\approx ') + texFixe(exacte, 4)) + '</dd>' +
+        '<dt class="t-avec">Avec la loi normale</dt><dd>' + texEgalites(sansL.slice(0, 3)) + ' ' + tex('\\approx ' + sansL[3]) + ' ' + ecart(eS) + '</dd></dl>'
+      verdict = eS < 0.005 ? 'La loi normale donne presque la valeur exacte.' : 'La loi normale donne une valeur approchée : l’écart diminue quand n grandit.'
+    }
     h += '<p>' + verdict + '</p>'
     sh.getElementById('valeurs').innerHTML = h
     var c1 = n > 30, c2 = p > 0.3 && p < 0.7
@@ -229,6 +250,7 @@ class BinomialeVersNormaleWidget extends HTMLElement {
     }
     // Aire sous la cloche (avec correction)
     var lo = t === 'ge' || t === 'eq' ? k - 0.5 : -0.5, hi = t === 'le' || t === 'eq' ? k + 0.5 : n + 0.5
+    if (sansC) { lo = t === 'ge' ? k : -0.5; hi = t === 'le' ? k : n + 0.5 }
     lo = Math.max(lo, XL); hi = Math.min(hi, XR)
     if (hi > lo) {
       var d = 'M' + sx(lo).toFixed(1) + ',' + sy(0).toFixed(1)
@@ -252,6 +274,10 @@ class BinomialeVersNormaleWidget extends HTMLElement {
       e.textContent = txt
       svg.appendChild(e)
     }
+    if (sansC) {
+      svg.appendChild(svgEl('line', { x1: sx(k), x2: sx(k), y1: sy(0), y2: hautL + 14, class: 'b-avec' }))
+      etiq(k, 'avec', String(k), hautL + 8)
+    } else {
     borneSans.forEach(function (b) { svg.appendChild(svgEl('line', { x1: sx(b), x2: sx(b), y1: sy(0), y2: hautL + 14, class: 'b-sans' })) })
     borneAvec.forEach(function (b) { svg.appendChild(svgEl('line', { x1: sx(b), x2: sx(b), y1: sy(0), y2: hautL + 14, class: 'b-avec' })) })
     if (t === 'eq') {
@@ -262,6 +288,7 @@ class BinomialeVersNormaleWidget extends HTMLElement {
       var e2 = svgEl('text', { x: sx(bA) + (aGauche ? -4 : 4), y: hautL + 22, 'text-anchor': aGauche ? 'end' : 'start', class: 'et et-avec' })
       e2.textContent = txtCourt(bA, 1)
       svg.appendChild(e2)
+    }
     }
     // Axe des abscisses
     svg.appendChild(svgEl('line', { x1: GX, x2: W - DX + 2, y1: sy(0), y2: sy(0), class: 'axe', 'marker-end': 'url(#fleche)' }))
