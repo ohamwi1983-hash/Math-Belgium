@@ -248,9 +248,9 @@ export const sectionsOutils: ChapterSection[] = [
       },
       {
         kind: 'entrainement',
-        title: 'Probabilités : problèmes',
+        title: 'Probabilité : problèmes',
         generatorId: '64gen64',
-        description: ['Des épreuves qui se répètent : un arbre, le produit des branches, et le contraire pour « au moins un ».'],
+        description: ['Épreuves répétées, anniversaires, appareils en série ou en parallèle : un arbre, le produit des branches, et le contraire pour « au moins un ».'],
         chantier: '6e-4h',
         whereLabel: '6e (4h) → « 5. Probabilité »',
       },
@@ -687,7 +687,7 @@ export const sectionsOutils: ChapterSection[] = [
       },
       {
         kind: 'entrainement',
-        title: 'Conditionnement et indépendance',
+        title: 'Indépendance et probabilité conditionnelle',
         generatorId: '64gen63',
         description: ['Calcule une probabilité sachant qu\'un événement est réalisé, puis vérifie si deux événements sont indépendants.'],
         chantier: '6e-4h',
@@ -695,7 +695,7 @@ export const sectionsOutils: ChapterSection[] = [
       },
       {
         kind: 'entrainement',
-        title: 'Arbre, tableau, effectifs',
+        title: 'Arbre, tableau, effectifs : une situation, trois écritures',
         generatorId: '64gen59',
         description: ['Une même situation écrite de plusieurs façons : pourcentages, arbre pondéré, tableau d\'effectifs. Puis P(B|A) et P(A|B) sur les mêmes données.'],
         chantier: '6e-4h',
@@ -703,7 +703,7 @@ export const sectionsOutils: ChapterSection[] = [
       },
       {
         kind: 'entrainement',
-        title: 'Détective d\'erreurs : probabilité',
+        title: 'Détective d\'erreurs : probabilités',
         generatorId: '64gen66',
         description: ['Une copie d\'élève contient une ligne fausse. Trouve la ligne, nomme l\'erreur, corrige.'],
         chantier: '6e-4h',

@@ -295,6 +295,14 @@ export const sectionsEvenements: ChapterSection[] = [
         text: R`Dans le catalogue d'une bibliothèque, tu cherches des livres sur les chats et sur les chiens. Avec « chats ET chiens », tu obtiens les livres qui parlent des deux : c'est l'intersection. Avec « chats OU chiens », tu obtiens ceux qui parlent de l'un, de l'autre ou des deux : c'est l'union. La seconde liste est donc toujours au moins aussi longue que la première.`,
         domaines: ['Informatique', 'Recherche documentaire'],
       },
+      {
+        kind: 'entrainement',
+        title: 'Indépendants ou incompatibles ?',
+        generatorId: '64gen60',
+        description: ['Calcule ce qu\'il faut, puis décide : les deux événements sont-ils indépendants, incompatibles, ou ni l\'un ni l\'autre ?'],
+        chantier: '6e-4h',
+        whereLabel: '6e (4h) → « 5. Probabilité »',
+      },
     ],
   },
 ]
