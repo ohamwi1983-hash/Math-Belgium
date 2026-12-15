@@ -7419,6 +7419,11 @@ professeur (contrôlé : sorties papier, textes d'écran, chaînes du code des c
   seulement** (lettres et enveloppes, ex. 15 « Le courrier » : 1⁄6, 1⁄2, 1⁄3 — textes réécrits : « les 3 × 2 × 1 = 6 chemins de
   l'arbre des placements », jamais « 3! » ni « arrangement »), C (dé truqué, ex. 16 a–b), D (arbre pondéré, ex. 6, 13).
   Retirées : B à 4 ou 5 objets (dénombrement de placements). Tirage libre : famille B → 3 objets.
+  CORRIGÉ dans la copie (écrans seulement, papier inchangé) : 6gen31 écrivait des placeholders DESCRIPTIFS (« forme exacte ou
+  arrondi au centième ⁄ au millième », « équation d'inconnue p », « exacte ou au centième ») que le message de saisie illisible
+  citait comme exemple (« …, par exemple équation d'inconnue p. ») et qui trahissaient si la réponse est sous 0,1 ; en 4h :
+  exemples hors tirages « ex : 13/97 », « ex : 3/11 + 9p = 1 », « ex : p = 7q », « ex : 5p + 5q = 1 », et la précision
+  acceptée écrite SOUS les champs, la même pour tous (`PRECISION_PROBA_64`). Défaut NON corrigé en 6gen31.
 - **64gen62** ← 6gen162 « Probabilités géométriques » : `cible` seule (couronne ou disque central — ex. 36, parachutiste,
   rayons 10 ⁄ 20 ⁄ 40, P(Z₁ ou Z₂) = 1⁄4) ; `cibleInverse`, `carreDisque`, `rectangleQuart`, `segment`, `rendezVous` retirées
   (aucun exercice du manuel 4h). Format des aides copié (`--force`) pour le renvoi au cours.

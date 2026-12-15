@@ -25,7 +25,8 @@ if (CAP) mkdirSync(CAP, { recursive: true })
 const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ'
 function encoderCode(graine, vi) {
   const v = vi === null ? 0 : vi + 1
-  let valeur = (graine & 0x7fffff) * 32 + v
+  // 6 bits de variante (× 64), 24 bits de graine : comme `export/codeExercice.ts`.
+  let valeur = (graine & 0xffffff) * 64 + v
   let code = ''
   for (let i = 0; i < 6; i++) {
     code = ALPHABET[valeur % 32] + code
@@ -105,7 +106,7 @@ async function parcourir(page, ctx, capture) {
       // réponses fausses jusqu'à la révélation
       // réponses fausses de formes variées (nombre, équation, expression) : une forme illisible pour l'écran ne compte pas,
       // on passe à la suivante ; une forme lisible est gardée jusqu'à la réponse révélée.
-      const FORMES = [(v) => String(v), (v) => `x = ${v}`, (v) => `${v}*t^2+t+1=0`, (v) => `(x+${v})*ln(2)=x*ln(3)`, (v) => `${v}x + 1`]
+      const FORMES = [(v) => String(v), (v) => `${v}p = 1`, (v) => `x = ${v}`]
       let f = 0
       for (let essai = 0; essai < 14 && f < FORMES.length && !(await suivant.isVisible().catch(() => false)); essai++) {
         const n = await champs.count()
@@ -188,9 +189,9 @@ for (const [id, nv] of Object.entries(GENS)) {
           continue
         }
         await page.waitForTimeout(400)
-        const tete = (await page.locator('body').innerText().catch(() => '')).slice(0, 400)
+        const tete = (await page.locator('body').innerText().catch(() => '')).slice(0, 900)
         if (!/6e \(4h\)/i.test(tete)) defaut(`${ctx} : en-tête sans « 6e (4h) »`)
-        if (!/Probabilité/.test(tete)) defaut(`${ctx} : sous-titre du chapitre absent`)
+        if (!/Probabilité\b|PROBABILITÉ/.test(tete)) defaut(`${ctx} : sous-titre du chapitre absent`)
         if (/Chapitre \d/.test(tete)) defaut(`${ctx} : numéro de chapitre dans l'en-tête`)
         await controle(page, ctx)
         await parcourir(page, ctx, CAP ? join(CAP, `${id}-${mode.nom}-v${vi}-${graine}.png`) : null)

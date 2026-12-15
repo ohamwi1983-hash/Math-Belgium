@@ -31,6 +31,8 @@ export interface ChampDef {
   apercu?: boolean;
   /** Champ large (équation) : les champs de l'écran s'empilent au lieu de se partager une ligne. */
   pleineLargeur?: boolean;
+  /** 6e (4h) : précision acceptée, écrite SOUS le champ (le placeholder est un exemple « ex : … »). */
+  precision?: string;
 }
 
 /** Texte brut mêlé à du LaTeX inline court, rendu via `components/RenduFragments.tsx`. La prose va
@@ -111,11 +113,14 @@ function fxBrute(num: number, den: number): string {
 }
 
 /** Annonce de la précision acceptée (règle de `diagnostiquerProbabilite`). */
-function annoncePrecision(cible: number | undefined): string {
-  return cible !== undefined && Math.abs(cible) < 0.1 ? "forme exacte ou arrondi au millième" : "forme exacte ou arrondi au centième";
-}
+/** 6e (4h) — exemple hors tirages : aucun dénominateur de ces urnes, dés ou placements n'est un multiple de 97 (la
+ * précision acceptée, que le 6gen31 d'origine écrivait dans le placeholder, passe sous le champ : le message de saisie
+ * illisible cite l'exemple du placeholder). */
+export const EXEMPLE_PROBA_64 = "ex : 13/97";
+export const PRECISION_PROBA_64 = "Écris la valeur exacte (une fraction) ou un arrondi au centième (au millième pour une probabilité inférieure à 0,1).";
 function champProba(label: string, cible: number | undefined, apercu = true): ChampDef {
-  return { label, placeholder: annoncePrecision(cible), apercu };
+  void cible; // 6gen31 annonçait le millième quand la réponse est sous 0,1 (indice sur la réponse) : texte unique en 4h.
+  return { label, placeholder: EXEMPLE_PROBA_64, apercu, precision: PRECISION_PROBA_64 };
 }
 
 // ============================================================================
@@ -431,10 +436,12 @@ function consigneEcranC(ex: ExerciceFamilleC, phase: PhaseTiragesArbres): Fragme
 
 function champsC(ex: ExerciceFamilleC, phase: PhaseTiragesArbres): ChampDef[] {
   if (phase === "cEcran1") {
-    if (ex.sousType === "special") return [{ label: "Équation :", placeholder: "équation d'inconnue p", apercu: true, pleineLargeur: true }];
+    // 6e (4h) : des EXEMPLES hors tirages (6gen31 : « équation d'inconnue p », que le message d'illisible citait tel quel) —
+    // 9 faces de probabilité p, une face 7 fois plus probable, 10 faces : aucun dé de 4, 6 ou 8 faces, rapport au plus 5.
+    if (ex.sousType === "special") return [{ label: "Équation :", placeholder: "ex : 3/11 + 9p = 1", apercu: true, pleineLargeur: true }];
     return [
-      { label: "Équation 1 :", placeholder: "équation en p et q", apercu: true, pleineLargeur: true },
-      { label: "Équation 2 :", placeholder: "équation en p et q", apercu: true, pleineLargeur: true },
+      { label: "Équation 1 :", placeholder: "ex : p = 7q", apercu: true, pleineLargeur: true },
+      { label: "Équation 2 :", placeholder: "ex : 5p + 5q = 1", apercu: true, pleineLargeur: true },
     ];
   }
   const cibles = ciblesEcran(ex, phase) ?? [];
@@ -541,7 +548,8 @@ function champsD(ex: ExerciceFamilleD, phase: PhaseTiragesArbres): ChampDef[] {
   const cible = singulier(couleurD(ex, ex.couleurCible));
   // Toutes les branches valent au moins 1/7 (n1, n2 ∈ {2..6}) : précision au centième pour les 6 champs,
   // annoncée en version courte (champs étroits, 2 ou 3 par ligne).
-  if (phase === "dEcran1") return LETTRES_BRANCHES_D.map((l, i) => ({ label: `${l} =`, placeholder: Math.abs(cibles[i] ?? 1) < 0.1 ? "exacte ou au millième" : "exacte ou au centième" }));
+  // 6e (4h) : exemple « ex : 13/97 » (hors tirages) et précision sous les champs, comme les autres écrans.
+  if (phase === "dEcran1") return LETTRES_BRANCHES_D.map((l) => ({ label: `${l} =`, placeholder: EXEMPLE_PROBA_64, precision: PRECISION_PROBA_64 }));
   if (phase === "dEcran2") return [champProba(`P(${libelleCheminD(ex)}) =`, cibles[0])];
   if (phase === "dEcran3") return [champProba(`P(exactement une ${cible}) =`, cibles[0])];
   return [champProba(`P(au moins une ${cible}) =`, cibles[0])];

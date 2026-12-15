@@ -138,6 +138,12 @@ export function EtapeChampsTiragesArbres({ consigneGenerale, blocDonnees, consig
           </div>
         </>
       )}
+      {/* 6e (4h) : précision acceptée sous les champs (le placeholder est un exemple « ex : … »). */}
+      {!validation && champs[0]?.precision && (
+        <p className="prompt-text" style={{ fontSize: "0.85rem", opacity: 0.8 }}>
+          {champs[0].precision}
+        </p>
+      )}
       {niveauAide >= 1 && (
         <div className="aide-5e">
           <p><TexteInsistance texte={aideNiveau1.texte} /></p>
