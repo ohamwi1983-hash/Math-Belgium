@@ -17,7 +17,10 @@ import { type Fraction, cq, cz, lignesCarre, lignesDivisionConjugue, lignesProdu
 
 type Exo<F extends ExerciceNombresComplexes["famille"]> = Extract<ExerciceNombresComplexes, { famille: F }>;
 
-const COURS = "(cours, point 1)";
+// Redécoupage du 15/12/2026 : addition (point 3), multiplication et puissances de i (point 4), quotient (point 5).
+const COURS_ADDITION = "(cours, point 3)";
+const COURS_PRODUIT = "(cours, point 4)";
+const COURS_QUOTIENT = "(cours, point 5)";
 
 function attendu(e: ExerciceNombresComplexes, i: number): string {
   return formatReponseAttenduePhaseLatex(e, phasesPourExercice(e)[i]).join(",\\ ");
@@ -66,7 +69,7 @@ function correctionA(e: Exo<"A">): EtapeCorrection[] {
   return [
     utilise("a", [
       texte(op === "+" ? "On additionne" : "On soustrait"),
-      texte(` les parties réelles entre elles, puis les parties imaginaires entre elles ${COURS} : `),
+      texte(` les parties réelles entre elles, puis les parties imaginaires entre elles ${COURS_ADDITION} : `),
       latex(op === "+" ? "(a+bi)+(c+di)=(a+c)+(b+d)i" : "(a+bi)-(c+di)=(a-c)+(b-d)i"),
       texte("."),
     ]),
@@ -90,7 +93,7 @@ function correctionBProduit(e: Extract<Exo<"B">, { sousType: "produit" }>): Etap
       latex("i^2"),
       texte(" par "),
       latex("-1"),
-      texte(` et on regroupe ${COURS} : `),
+      texte(` et on regroupe ${COURS_PRODUIT} : `),
       latex("(a+bi)(c+di)=(ac-bd)+(ad+bc)i"),
       texte("."),
     ]),
@@ -107,7 +110,7 @@ function correctionBCarre(e: Extract<Exo<"B">, { sousType: "carre" }>): EtapeCor
   const res = attendu(e, 0);
   const n = e.a * e.a + e.b * e.b;
   return [
-    utilise("a", [texte(`Identité remarquable ${COURS} `), latex("(x+y)^2=x^2+2xy+y^2"), texte(" avec "), latex("x=a"), texte(" et "), latex("y=bi"), texte(", puis "), latex("i^2=-1"), texte(".")]),
+    utilise("a", [texte(`Identité remarquable ${COURS_PRODUIT} `), latex("(x+y)^2=x^2+2xy+y^2"), texte(" avec "), latex("x=a"), texte(" et "), latex("y=bi"), texte(", puis "), latex("i^2=-1"), texte(".")]),
     calcul("a", lignesCarre(e.a, e.b)),
     resultat("a", [latex(`${expression(e)}=${res}`)]),
     verification("a", [texte("Le module d'un carré est le carré du module :")], [
@@ -123,7 +126,7 @@ function correctionBCube(e: Extract<Exo<"B">, { sousType: "cube" }>): EtapeCorre
   const cube = attendu(e, 1);
   const z = cz(e.a, e.b);
   return [
-    utilise("a", [texte(`On calcule d'abord le carré, avec l'identité `), latex("(x+y)^2=x^2+2xy+y^2"), texte(` et `), latex("i^2=-1"), texte(` ${COURS}.`)]),
+    utilise("a", [texte(`On calcule d'abord le carré, avec l'identité `), latex("(x+y)^2=x^2+2xy+y^2"), texte(` et `), latex("i^2=-1"), texte(` ${COURS_PRODUIT}.`)]),
     calcul("a", lignesCarre(e.a, e.b)),
     resultat("a", [latex(`${parP(z)}^2=${carre}`)]),
     e.a === 0
@@ -154,7 +157,7 @@ function correctionC(e: Exo<"C">): EtapeCorrection[] {
   return [
     utilise("a", [
       texte("Pour diviser par un complexe, on multiplie le numérateur et le dénominateur par le conjugué du dénominateur : le dénominateur devient un réel "),
-      texte(COURS),
+      texte(COURS_QUOTIENT),
       texte(". Le conjugué de "),
       latex(D),
       texte(" est "),
@@ -190,7 +193,7 @@ function correctionD(e: Exo<"D">): EtapeCorrection[] {
     lignes.push(ligne(`=${res}`, "on divise chaque partie par " + e.k));
   }
   return [
-    utilise("a", [texte("On multiplie le numérateur et le dénominateur par "), latex("-i"), texte(", car "), latex("i\\cdot(-i)=-i^2=1"), texte(` : le dénominateur devient réel ${COURS}.`)]),
+    utilise("a", [texte("On multiplie le numérateur et le dénominateur par "), latex("-i"), texte(", car "), latex("i\\cdot(-i)=-i^2=1"), texte(` : le dénominateur devient réel ${COURS_QUOTIENT}.`)]),
     calcul("a", lignes),
     resultat("a", [latex(`${expression(e)}=${res}`)]),
     verificationProduit(q.re, q.im, 0, e.k, z, "a"),
@@ -208,7 +211,7 @@ function correctionE(e: Exo<"E">): EtapeCorrection[] {
   const f2 = `\\dfrac{${cz(e.a2, e.b2)}}{${cz(e.c2, e.d2)}}`;
   return [
     utilise("a", [
-      texte(`Pour diviser par un complexe, on multiplie le numérateur et le dénominateur par le conjugué du dénominateur : le dénominateur devient un réel ${COURS}. Chaque fraction avec le conjugué de son propre dénominateur.`),
+      texte(`Pour diviser par un complexe, on multiplie le numérateur et le dénominateur par le conjugué du dénominateur : le dénominateur devient un réel ${COURS_QUOTIENT}. Chaque fraction avec le conjugué de son propre dénominateur.`),
     ]),
     calcul("a", lignesDivisionConjugue(e.a1, e.b1, e.c1, e.d1), [texte("Le conjugué de "), latex(cz(e.c1, e.d1)), texte(" est "), latex(cz(e.c1, -e.d1)), texte(".")], "1ʳᵉ fraction"),
     calcul("a", lignesDivisionConjugue(e.a2, e.b2, e.c2, e.d2), [texte("Le conjugué de "), latex(cz(e.c2, e.d2)), texte(" est "), latex(cz(e.c2, -e.d2)), texte(".")], "2ᵉ fraction"),
@@ -234,7 +237,7 @@ function correctionF(e: Exo<"F">): EtapeCorrection[] {
   return [
     utilise("a", [
       texte("On simplifie d'abord le quotient entre parenthèses"),
-      texte(e.d === 0 ? " : son dénominateur est réel, on divise chaque partie." : ` : on multiplie le numérateur et le dénominateur par le conjugué du dénominateur ${COURS}.`),
+      texte(e.d === 0 ? " : son dénominateur est réel, on divise chaque partie." : ` : on multiplie le numérateur et le dénominateur par le conjugué du dénominateur ${COURS_QUOTIENT}.`),
     ]),
     calcul("a", lignesA),
     resultat("a", [latex(`\\dfrac{${num}}{${den}}=${q}`)]),
@@ -259,7 +262,7 @@ function correctionG(e: Exo<"G">): EtapeCorrection[] {
       latex("i^4=1"),
       texte(", les puissances de "),
       latex("i"),
-      texte(` se répètent tous les 4 exposants ${COURS} : seul compte le reste de la division de l'exposant par 4 (un reste toujours dans `),
+      texte(` se répètent tous les 4 exposants ${COURS_PRODUIT} : seul compte le reste de la division de l'exposant par 4 (un reste toujours dans `),
       latex("\\{0;1;2;3\\}"),
       texte(")."),
     ]),

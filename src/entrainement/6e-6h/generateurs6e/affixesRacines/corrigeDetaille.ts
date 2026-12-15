@@ -13,13 +13,16 @@ import { COUL, planComplexeSvg } from "./figurePlanAffixes";
 
 type Exo<F extends ExerciceAffixesRacines["famille"]> = Extract<ExerciceAffixesRacines, { famille: F }>;
 
-const COURS = "(cours, point 2)";
+// Redécoupage du 15/12/2026 : conjugué (point 1), milieu et parallélogramme (point 3), racine carrée (point 6).
+const COURS_CONJUGUE = "(cours, point 1)";
+const COURS_MILIEU = "(cours, point 3)";
+const COURS_RACINE = "(cours, point 6)";
 
 function correctionA(e: Exo<"A">): EtapeCorrection[] {
   const z = cz(e.a, e.b);
   const zb = cz(e.a, -e.b);
   return [
-    utilise("a", [texte(`Le conjugué de `), latex("z=a+bi"), texte(" est "), latex("\\bar z=a-bi"), texte(` : même partie réelle, partie imaginaire de signe changé ${COURS}. Ici `), latex(`\\bar z=${zb}`), texte(".")]),
+    utilise("a", [texte(`Le conjugué de `), latex("z=a+bi"), texte(" est "), latex("\\bar z=a-bi"), texte(` : même partie réelle, partie imaginaire de signe changé ${COURS_CONJUGUE}. Ici `), latex(`\\bar z=${zb}`), texte(".")]),
     calcul("a", [
       ligne(`z+\\bar z=(${z})+(${zb})`),
       ligne(`=(${e.a}+${pn(e.a)})+(${e.b}+${pn(-e.b)})\\,i`, "on regroupe parties réelles et parties imaginaires"),
@@ -59,7 +62,7 @@ function correctionB(e: Exo<"B">): EtapeCorrection[] {
     libelle: "Parallélogramme ABCD dans le plan complexe, diagonales en pointillés",
   });
   return [
-    utilise("a", [texte(`Dans un parallélogramme ABCD, les diagonales [AC] et [BD] ont le même milieu ${COURS} ; l'affixe du milieu de [PQ] est `), latex("\\dfrac{z_P+z_Q}{2}"), texte(".")]),
+    utilise("a", [texte(`Dans un parallélogramme ABCD, les diagonales [AC] et [BD] ont le même milieu ${COURS_MILIEU} ; l'affixe du milieu de [PQ] est `), latex("\\dfrac{z_P+z_Q}{2}"), texte(".")]),
     calcul("a", [
       ligne("\\dfrac{z_A+z_C}{2}=\\dfrac{z_B+z_D}{2}", "même milieu pour les deux diagonales"),
       ligne("z_A+z_C=z_B+z_D", "on multiplie les deux membres par 2"),
@@ -94,7 +97,7 @@ function correctionC(e: Exo<"C">): EtapeCorrection[] {
       latex("z=x+yi"),
       texte(" tel que "),
       latex(`z^2=${w}`),
-      texte(` ${COURS}. Deux complexes égaux ont la même partie réelle, la même partie imaginaire et le même module ; et le module d'un carré est le carré du module : `),
+      texte(` ${COURS_RACINE}. Deux complexes égaux ont la même partie réelle, la même partie imaginaire et le même module ; et le module d'un carré est le carré du module : `),
       latex("|z|^2=|z^2|"),
       texte("."),
     ]),
@@ -141,7 +144,7 @@ function correctionD(e: Exo<"D">): EtapeCorrection[] {
     libelle: "Segment [AB] et son milieu M dans le plan complexe",
   });
   return [
-    utilise("a", [texte(`L'affixe du milieu est la moyenne des affixes des extrémités ${COURS} : `), latex("z_M=\\dfrac{z_A+z_B}{2}"), texte(".")]),
+    utilise("a", [texte(`L'affixe du milieu est la moyenne des affixes des extrémités ${COURS_MILIEU} : `), latex("z_M=\\dfrac{z_A+z_B}{2}"), texte(".")]),
     calcul("a", [
       ligne(`z_M=\\dfrac{(${A})+(${B})}{2}`),
       ligne(`=\\dfrac{${cd(e.zA.re + e.zB.re, e.zA.im + e.zB.im)}}{2}`, "on regroupe parties réelles et parties imaginaires"),

@@ -272,10 +272,10 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'primitives-integrales', sectionId: 'volumes', quizTheme: 'volumesRevolution', label: '', quizChapitre: 4 },
   { chapitreSlug: 'primitives-integrales', sectionId: 'longueurarc', quizTheme: 'longueurArc', label: '', quizChapitre: 4 },
   { chapitreSlug: 'primitives-integrales', sectionId: 'problemes', quizTheme: 'integralesProblemes', label: '', quizChapitre: 4 },
-  { chapitreSlug: 'nombres-complexes', sectionId: 'operationsbase', quizTheme: 'operationsBase', label: '', quizChapitre: 5 },
-  { chapitreSlug: 'nombres-complexes', sectionId: 'affixesracines', quizTheme: 'affixesRacines', label: '', quizChapitre: 5 },
+  { chapitreSlug: 'nombres-complexes', sectionId: 'inverse-quotient', quizTheme: 'operationsBase', label: 'Opérations de base et puissances de i', quizChapitre: 5 },
+  { chapitreSlug: 'nombres-complexes', sectionId: 'racines-carrees', quizTheme: 'affixesRacines', label: 'Affixes et racines carrées', quizChapitre: 5 },
   { chapitreSlug: 'nombres-complexes', sectionId: 'equationscomplexes', quizTheme: 'equationsComplexes', label: '', quizChapitre: 5 },
-  { chapitreSlug: 'nombres-complexes', sectionId: 'formetrigonometrique', quizTheme: 'formeTrigonometrique', label: '', quizChapitre: 5 },
+  { chapitreSlug: 'nombres-complexes', sectionId: 'proprietes-trigo', quizTheme: 'formeTrigonometrique', label: 'Forme trigonométrique, module et argument', quizChapitre: 5 },
   { chapitreSlug: 'nombres-complexes', sectionId: 'formulemoivre', quizTheme: 'formuleMoivre', label: '', quizChapitre: 5 },
   { chapitreSlug: 'nombres-complexes', sectionId: 'racinesniemes', quizTheme: 'racinesNiemes', label: '', quizChapitre: 5 },
   { chapitreSlug: 'nombres-complexes', sectionId: 'transformationsplan', quizTheme: 'transformationsPlan', label: '', quizChapitre: 5 },
@@ -2449,16 +2449,23 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
   },
   'nombres-complexes': {
   // Appariement PAR CLÉ (build strict : `CHAPITRES_ENONCES_VERIFIES`) — la clé est le badge du bloc
-  // `exemple` (ou le label de l'`exempleLibre`).
-    operationsbase: [
-      { cle: 'produit de deux complexes', enonce: "Calcule $(2+i)(3-i)$ et écris le résultat sous la forme $a+bi$." },
+  // `exemple` (ou le label de l'`exempleLibre`). Redécoupage du 15/12/2026 : les anciens « operationsbase »,
+  // « affixesracines » et « formetrigonometrique » répartis entre les points 1 à 6 et 8 à 10.
+    'ensemble-c': [
       { cle: 'une « démonstration » de 1 = −1', enonce: "Voici une « démonstration » de $1=-1$ : $1=\\sqrt{1}=\\sqrt{(-1)\\cdot(-1)}=\\sqrt{-1}\\cdot\\sqrt{-1}=i\\cdot i=i^2=-1$. Indique l'égalité fausse et explique pourquoi elle est fausse." },
+    ],
+    addition: [
+      { cle: 'distance entre deux points', enonce: "Dans le plan d'Argand, $A$ et $B$ ont pour affixes $z_A = 1+2i$ et $z_B = 4+6i$. Calcule la distance $AB$ et l'affixe du milieu de $[AB]$." },
+    ],
+    multiplication: [
+      { cle: 'produit de deux complexes', enonce: "Calcule $(2+i)(3-i)$ et écris le résultat sous la forme $a+bi$." },
       { cle: 'le calcul de Bombelli', enonce: "Vérifie que $(2+i)^3=2+11i$. Déduis-en que la formule de Cardan $x=\\sqrt[3]{2+\\sqrt{-121}}+\\sqrt[3]{2-\\sqrt{-121}}$ donne la solution réelle $x=4$ de l'équation $x^3=15x+4$." },
-      { cle: 'quotient par le conjugué', enonce: "Écris $\\dfrac{1+i}{1-i}$ sous la forme $a+bi$, en multipliant par le conjugué du dénominateur." },
       { cle: 'puissance de i', enonce: "Calcule $i^{2021}$, puis $i^{2022}$, en justifiant à l'aide du cycle des puissances de $i$." },
     ],
-    affixesracines: [
-      { cle: 'distance entre deux points', enonce: "Dans le plan d'Argand, $A$ et $B$ ont pour affixes $z_A = 1+2i$ et $z_B = 4+6i$. Calcule la distance $AB$ et l'affixe du milieu de $[AB]$." },
+    'inverse-quotient': [
+      { cle: 'quotient par le conjugué', enonce: "Écris $\\dfrac{1+i}{1-i}$ sous la forme $a+bi$, en multipliant par le conjugué du dénominateur." },
+    ],
+    'racines-carrees': [
       { cle: 'pourquoi la 3e équation', enonce: "On cherche $x$ et $y$ réels tels que $(x+iy)^2=a+bi$, ce qui donne le système $x^2-y^2=a$ et $2xy=b$. Démontre que $x^2+y^2=\\sqrt{a^2+b^2}$." },
       { cle: "racine carrée d'un complexe", enonce: "Détermine les deux racines carrées complexes de $3+4i$, en posant $z = x+iy$ et en utilisant le système à trois équations." },
       { cle: 'racines carrées de 5−12i', enonce: "Détermine, en détail, les deux racines carrées complexes de $5-12i$." },
@@ -2469,10 +2476,17 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
       { cle: 'deux équations bicarrées', enonce: "Résous, dans $\\mathbb{C}$, les deux équations bicarrées $z^4-5z^2+4=0$ et $z^4+5z^2+4=0$, en posant $u=z^2$ dans chacune." },
       { cle: 'coefficients complexes', enonce: "Résous $z^2-3z+(3+i)=0$ dans $\\mathbb{C}$ : calcule le discriminant, détermine une racine carrée complexe de ce discriminant, puis les deux solutions, et vérifie-les par leur somme et leur produit." },
     ],
-    formetrigonometrique: [
-      { cle: 'le produit additionne les arguments', enonce: "Démontre que, pour $z_1=r_1(\\cos\\theta_1+i\\sin\\theta_1)$ et $z_2=r_2(\\cos\\theta_2+i\\sin\\theta_2)$, le produit $z_1z_2$ additionne les arguments ($z_1z_2=r_1r_2[\\cos(\\theta_1+\\theta_2)+i\\sin(\\theta_1+\\theta_2)]$) et le quotient $z_1/z_2$ les soustrait ($z_1/z_2=\\dfrac{r_1}{r_2}[\\cos(\\theta_1-\\theta_2)+i\\sin(\\theta_1-\\theta_2)]$)." },
+    'module-argument': [
+      { cle: 'écrire sous forme trigonométrique', enonce: "Écris $z=-2+2i\\sqrt{3}$ sous forme trigonométrique, avec un argument dans $]-\\pi\\,;\\pi]$, et contrôle le résultat avec $\\cos\\theta=\\dfrac{a}{r}$ et $\\sin\\theta=\\dfrac{b}{r}$." },
+    ],
+    'forme-exponentielle': [
       { cle: 'passer à la forme exponentielle', enonce: "Écris sous forme exponentielle $z_1=1+i\\sqrt{3}$, $z_2=-1-i$ et $z_3=\\sqrt{3}-i$, en donnant chaque argument dans $]-\\pi\\,;\\pi]$." },
+    ],
+    'proprietes-trigo': [
+      { cle: 'le produit additionne les arguments', enonce: "Démontre que, pour $z_1=r_1(\\cos\\theta_1+i\\sin\\theta_1)$ et $z_2=r_2(\\cos\\theta_2+i\\sin\\theta_2)$, le produit $z_1z_2$ additionne les arguments ($z_1z_2=r_1r_2[\\cos(\\theta_1+\\theta_2)+i\\sin(\\theta_1+\\theta_2)]$) et le quotient $z_1/z_2$ les soustrait ($z_1/z_2=\\dfrac{r_1}{r_2}[\\cos(\\theta_1-\\theta_2)+i\\sin(\\theta_1-\\theta_2)]$)." },
       { cle: 'produit en forme exponentielle', enonce: "Pour $z_1 = 2e^{i\\pi/3}$ et $z_2 = 3e^{i\\pi/6}$, calcule $z_1z_2$ et $\\dfrac{z_1}{z_2}$ sous forme exponentielle, puis écris $z_1z_2$ sous la forme $a+bi$." },
+      { cle: "l'inverse en forme trigonométrique", enonce: "Démontre que, pour $z=r(\\cos\\theta+i\\sin\\theta)$ non nul, $\\bar{z}=r(\\cos(-\\theta)+i\\sin(-\\theta))$ et $\\dfrac{1}{z}=\\dfrac{1}{r}(\\cos(-\\theta)+i\\sin(-\\theta))$." },
+      { cle: 'la puissance, par récurrence', enonce: "Démontre par récurrence que, pour $z=r(\\cos\\theta+i\\sin\\theta)$ et tout entier naturel $n\\ge1$, $z^n=r^n(\\cos(n\\theta)+i\\sin(n\\theta))$." },
       { cle: 'cos(π⁄12) et sin(π⁄12)', enonce: "En écrivant $z=\\dfrac{1+i}{\\sqrt{3}+i}$ sous forme algébrique puis sous forme trigonométrique, détermine les valeurs exactes de $\\cos\\dfrac{\\pi}{12}$ et de $\\sin\\dfrac{\\pi}{12}$." },
     ],
     formulemoivre: [
@@ -6776,7 +6790,8 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
     ],
   },
   'nombres-complexes': {
-    operationsbase: [
+    // Redécoupage du 15/12/2026 : questions des anciens points 1 et 2 réparties par point.
+    'ensemble-c': [
       {
         enonce:
           "Pourquoi $i^2=1$ serait-il absurde, au vu de la raison même pour laquelle $i$ a été introduit ?",
@@ -6785,24 +6800,28 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
       },
       {
         enonce:
-          "Pourquoi n'existe-t-il aucune relation d'ordre ($<$, $>$) cohérente entre deux nombres complexes quelconques, alors que ℝ en possède une ?",
-        corrige:
-          "ℂ contient ℝ comme sous-ensemble, mais y ajoute une direction supplémentaire — la partie imaginaire — sans équivalent « plus grand / plus petit » naturel. Comparer $i$ et 0, par exemple, n'a aucun sens compatible avec les opérations de ℂ, contrairement aux réels, où chaque nombre occupe une position bien définie sur une même droite.",
-      },
-      {
-        enonce:
           "Pourquoi le conjugué de z n'est-il jamais la même chose que son opposé, malgré une apparente symétrie entre les deux notions ?",
         corrige:
           "Le conjugué ($a-bi$) ne change que le signe de la partie IMAGINAIRE, en laissant la partie réelle intacte ; l'opposé ($-a-bi$) change les DEUX signes à la fois. Les deux ne coïncident que dans le cas particulier où $a=0$, c'est-à-dire pour un nombre imaginaire pur.",
       },
     ],
-    affixesracines: [
+    addition: [
       {
         enonce:
           "Pourquoi la distance AB entre deux points d'affixes zA et zB s'obtient-elle avec $|z_B-z_A|$, et jamais avec $|z_A+z_B|$ ?",
         corrige:
           "Le vecteur reliant A à B a pour affixe la différence $z_B-z_A$ (même principe qu'avec des coordonnées cartésiennes), et la distance AB est la longueur de ce vecteur, donc le module de cette différence. $|z_A+z_B|$ correspondrait à la longueur d'un tout autre vecteur, sans aucun lien avec le segment [AB].",
       },
+    ],
+    'inverse-quotient': [
+      {
+        enonce:
+          "Pourquoi n'existe-t-il aucune relation d'ordre ($<$, $>$) cohérente entre deux nombres complexes quelconques, alors que ℝ en possède une ?",
+        corrige:
+          "ℂ contient ℝ comme sous-ensemble, mais y ajoute une direction supplémentaire — la partie imaginaire — sans équivalent « plus grand / plus petit » naturel. Comparer $i$ et 0, par exemple, n'a aucun sens compatible avec les opérations de ℂ, contrairement aux réels, où chaque nombre occupe une position bien définie sur une même droite.",
+      },
+    ],
+    'racines-carrees': [
       {
         enonce:
           "Pourquoi un nombre complexe non nul a-t-il toujours exactement deux racines carrées, jamais une seule ni trois ?",
@@ -6836,13 +6855,16 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
           "La propriété découle du fait que conjuguer toute l'égalité polynomiale revient à conjuguer seulement la variable, puisque les coefficients RÉELS sont égaux à leur propre conjugué. Si un coefficient est vraiment complexe, cette étape échoue : rien ne garantit alors que le conjugué d'une racine soit aussi une racine.",
       },
     ],
-    formetrigonometrique: [
+    // Redécoupage du 15/12/2026 : questions de l'ancien point « formetrigonometrique ».
+    'module-argument': [
       {
         enonce:
           "Pourquoi le module r dans $z=r(\\cos\\theta+i\\sin\\theta)$ est-il toujours positif ou nul, alors que l'argument θ peut prendre n'importe quelle valeur ?",
         corrige:
           "r=|z| est défini comme une distance à l'origine, et une distance n'est jamais négative. C'est l'angle θ, et lui seul, qui code dans quel quadrant se trouve le point — jamais besoin d'un r négatif pour représenter une position.",
       },
+    ],
+    'proprietes-trigo': [
       {
         enonce:
           "Pourquoi multiplier deux nombres complexes MULTIPLIE leurs modules mais ADDITIONNE leurs arguments, plutôt que l'inverse ?",

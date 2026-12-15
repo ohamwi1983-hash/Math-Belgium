@@ -572,7 +572,7 @@ export const FORMULES_6E: BanqueFormules = {
 
   // ── Ch. 5 — Nombres complexes ──────────────────────────────────────────────────────────────────
   'nombres-complexes': {
-    operationsbase: [
+    'ensemble-c': [
       {
         id: r`$i^2=-1$`,
         enonce: r`Que vaut $i^2$ ? Donne le conjugué $\bar{z}$ du nombre complexe $z = a+bi$.`,
@@ -583,18 +583,22 @@ export const FORMULES_6E: BanqueFormules = {
         enonce: r`Pour $z = a+bi$, que valent $z+\bar{z}$ et $z\cdot\bar{z}$ ?`,
         corrige: r`$z+\bar{z} = 2a$ (réel) et $z\cdot\bar{z} = a^2+b^2$ (réel positif ou nul).`,
       },
+    ],
+    addition: [
+      {
+        id: r`$z_M = \dfrac{z_A+z_B}{2} \quad AB = |z_B-z_A|$`,
+        enonce: r`Les points $A$ et $B$ ont pour affixes $z_A$ et $z_B$. Donne l'affixe du milieu $M$ de $[AB]$ et la longueur $AB$.`,
+        corrige: r`$z_M = \dfrac{z_A+z_B}{2}$ et $AB = |z_B-z_A|$.`,
+      },
+    ],
+    'inverse-quotient': [
       {
         id: r`$\dfrac{1}{z} = \dfrac{a-bi}{a^2+b^2}$`,
         enonce: r`Pour $z = a+bi$ non nul, écris $\dfrac{1}{z}$ sous forme algébrique.`,
         corrige: r`$\dfrac{1}{z} = \dfrac{a-bi}{a^2+b^2}$ (on multiplie numérateur et dénominateur par $\bar{z}$).`,
       },
     ],
-    affixesracines: [
-      {
-        id: r`$z_M = \dfrac{z_A+z_B}{2} \quad AB = |z_B-z_A|$`,
-        enonce: r`Les points $A$ et $B$ ont pour affixes $z_A$ et $z_B$. Donne l'affixe du milieu $M$ de $[AB]$ et la longueur $AB$.`,
-        corrige: r`$z_M = \dfrac{z_A+z_B}{2}$ et $AB = |z_B-z_A|$.`,
-      },
+    'racines-carrees': [
       {
         id: r`$x^2-y^2=a \quad 2xy=b \quad x^2+y^2=\sqrt{a^2+b^2}$`,
         enonce: r`Pour trouver une racine carrée $x+iy$ de $a+bi$, quel système d'équations résout-on ? Combien de racines carrées obtient-on ?`,
@@ -613,7 +617,7 @@ export const FORMULES_6E: BanqueFormules = {
         corrige: r`On pose $u = z^2$ ; chaque solution $u \neq 0$ donne deux valeurs de $z$ (ses deux racines carrées).`,
       },
     ],
-    formetrigonometrique: [
+    'module-argument': [
       {
         id: r`$|z|=\sqrt{a^2+b^2} \quad z = r(\cos\theta+i\sin\theta) = re^{i\theta}$`,
         enonce: r`Donne le module de $z = a+bi$, puis la forme trigonométrique et la forme exponentielle d'un nombre complexe de module $r$ et d'argument $\theta$.`,
@@ -624,6 +628,8 @@ export const FORMULES_6E: BanqueFormules = {
         enonce: r`Comment calcule-t-on l'argument de $z = a+bi$, dans $]{-\pi}\,;\pi]$, si $a > 0$ ? Que change-t-on si $a < 0$ ? Et si $a = 0$ ?`,
         corrige: r`Si $a > 0$ : $\arg(z) = \arctan\dfrac{b}{a}$. Si $a < 0$ : on ajoute $\pi$ (si $b \ge 0$) ou on retranche $\pi$ (si $b < 0$). Si $a = 0$ : $\arg(z) = \dfrac{\pi}{2}$ si $b > 0$, $-\dfrac{\pi}{2}$ si $b < 0$.`,
       },
+    ],
+    'proprietes-trigo': [
       {
         id: r`$r_1e^{i\theta_1} \cdot r_2e^{i\theta_2} = r_1r_2\, e^{i(\theta_1+\theta_2)}$`,
         enonce: r`Que deviennent les modules et les arguments quand on multiplie deux nombres complexes $r_1e^{i\theta_1}$ et $r_2e^{i\theta_2}$ ? Et quand on divise le premier par le second ?`,

@@ -8802,8 +8802,41 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
   "points": [
    {
     "n": 1,
-    "id": "operationsbase",
-    "titre": "Opérations de base",
+    "id": "ensemble-c",
+    "titre": "L'ensemble ℂ",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 2,
+    "id": "plan-gauss",
+    "titre": "Le plan de Gauss",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 3,
+    "id": "addition",
+    "titre": "Addition",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "Les opérations, vues dans le plan",
+      "tag": "operations-plan-complexe-widget"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "id": "multiplication",
+    "titre": "Multiplication",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 5,
+    "id": "inverse-quotient",
+    "titre": "Inverse et quotient",
     "exercices": [
      {
       "titre": "Opérations de base et puissances de i",
@@ -8814,17 +8847,12 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
       "href": "/entrainement/6e-6h/6gen34"
      }
     ],
-    "ateliers": [
-     {
-      "nom": "Les opérations, vues dans le plan",
-      "tag": "operations-plan-complexe-widget"
-     }
-    ]
+    "ateliers": []
    },
    {
-    "n": 2,
-    "id": "affixesracines",
-    "titre": "Affixes et racines carrées",
+    "n": 6,
+    "id": "racines-carrees",
+    "titre": "Racines carrées",
     "exercices": [
      {
       "titre": "Affixes et racines carrées",
@@ -8843,7 +8871,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 3,
+    "n": 7,
     "id": "equationscomplexes",
     "titre": "Équations dans ℂ",
     "exercices": [
@@ -8864,9 +8892,28 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 4,
-    "id": "formetrigonometrique",
+    "n": 8,
+    "id": "module-argument",
     "titre": "Module et argument",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 9,
+    "id": "forme-exponentielle",
+    "titre": "Forme exponentielle",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "Eⁱᶿ, le point qui tourne",
+      "tag": "euler-cercle-widget"
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "id": "proprietes-trigo",
+    "titre": "Produit et quotient",
     "exercices": [
      {
       "titre": "Forme trigonométrique, module et argument",
@@ -8887,17 +8934,13 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ],
     "ateliers": [
      {
-      "nom": "Eⁱᶿ, le point qui tourne",
-      "tag": "euler-cercle-widget"
-     },
-     {
       "nom": "Modules et arguments",
       "tag": "produit-modules-arguments-widget"
      }
     ]
    },
    {
-    "n": 5,
+    "n": 11,
     "id": "formulemoivre",
     "titre": "Formule de Moivre",
     "exercices": [
@@ -8926,7 +8969,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 6,
+    "n": 12,
     "id": "racinesniemes",
     "titre": "Racines n-ièmes",
     "exercices": [
@@ -8955,7 +8998,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 7,
+    "n": 13,
     "id": "transformationsplan",
     "titre": "Transformations du plan",
     "exercices": [
@@ -8984,7 +9027,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 8,
+    "n": 14,
     "id": "trianglescomplexes",
     "titre": "Triangles et affixes",
     "exercices": [
@@ -9005,7 +9048,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 9,
+    "n": 15,
     "id": "problemesavances",
     "titre": "Problèmes avancés",
     "exercices": [

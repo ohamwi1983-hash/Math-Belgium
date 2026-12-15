@@ -22,6 +22,7 @@ import type { Coord, PointPlan } from "../figuresPlanComplexe40-42";
  */
 
 const LETTRES = "abcdefghij";
+// Numéros des points du cours après le redécoupage du 15/12/2026 (15 points).
 const cours = (n: number | string): string => `(cours, point ${n})`;
 const f = (valeur: string): FragmentConsigne => latex(valeur);
 const t = (valeur: string): FragmentConsigne => texte(valeur);
@@ -318,7 +319,7 @@ function etapeA(e: ExerciceComplexesA, phase: PhaseComplexesAvances): Etape {
   if (phase === "aEcran1") {
     const aide = aideNiveau1(e, phase);
     return {
-      utilise: [t(`${aide.texte.replace(/\.$/, "")} ${cours(9)} : `), f(aide.latex ?? "")],
+      utilise: [t(`${aide.texte.replace(/\.$/, "")} ${cours(15)} : `), f(aide.latex ?? "")],
       calculs: [
         {
           lignes: [
@@ -333,7 +334,7 @@ function etapeA(e: ExerciceComplexesA, phase: PhaseComplexesAvances): Etape {
   if (phase === "aEcran2") {
     if (n === 4)
       return {
-        utilise: [t(`Un argument se lit sur la position du point (a ; b) ${cours(4)} : θ = 0 ou π sur l'axe réel (b = 0), θ = ±π/2 sur l'axe imaginaire (a = 0).`)],
+        utilise: [t(`Un argument se lit sur la position du point (a ; b) ${cours(8)} : θ = 0 ou π sur l'axe réel (b = 0), θ = ±π/2 sur l'axe imaginaire (a = 0).`)],
         calculs: [
           {
             lignes: [
@@ -345,7 +346,7 @@ function etapeA(e: ExerciceComplexesA, phase: PhaseComplexesAvances): Etape {
         ],
       };
     return {
-      utilise: [t(`Un argument se lit sur la position du point (a ; b) ${cours(4)} : θ = 0 sur le demi-axe des réels positifs ; ailleurs `), f("b=a\\tan\\theta"), t(", le signe de a fixant le quadrant.")],
+      utilise: [t(`Un argument se lit sur la position du point (a ; b) ${cours(8)} : θ = 0 sur le demi-axe des réels positifs ; ailleurs `), f("b=a\\tan\\theta"), t(", le signe de a fixant le quadrant.")],
       calculs: [
         {
           lignes: [
@@ -368,7 +369,7 @@ function etapeA(e: ExerciceComplexesA, phase: PhaseComplexesAvances): Etape {
   }
   const seuil = `\\sqrt[${n}]{${e.k}}`;
   return {
-    utilise: [t(`Le module d'une puissance est la puissance du module ${cours(5)}, et `), f("|a+bi|=\\sqrt{a^2+b^2}"), t(` ${cours(4)}. Un réel strictement positif est égal à son module.`)],
+    utilise: [t(`Le module d'une puissance est la puissance du module ${cours(10)}, et `), f("|a+bi|=\\sqrt{a^2+b^2}"), t(` ${cours(8)}. Un réel strictement positif est égal à son module.`)],
     calculs: [
       {
         lignes: [
@@ -458,7 +459,7 @@ function etapeBSimple(e: ExerciceComplexesBSimple, phase: PhaseComplexesAvances)
         const C = e.p2.a * e.p1.b - e.p1.a * e.p2.b;
         const eq = normaliserDroite(A, B, C);
         return {
-          utilise: [t(`Un quotient est réel quand le produit du numérateur par le conjugué du dénominateur est réel ${cours(1)} : `), f("\\dfrac{u}{v}=\\dfrac{u\\,\\bar v}{|v|^2}"), t(" ; un nombre est réel quand sa partie imaginaire est nulle.")],
+          utilise: [t(`Un quotient est réel quand le produit du numérateur par le conjugué du dénominateur est réel ${cours(5)} : `), f("\\dfrac{u}{v}=\\dfrac{u\\,\\bar v}{|v|^2}"), t(" ; un nombre est réel quand sa partie imaginaire est nulle.")],
           calculs: [
             {
               intro: [t("On écrit que la partie imaginaire de "), f("(z-p_1)\\,\\overline{(z-p_2)}"), t(" est nulle :")],
@@ -475,7 +476,7 @@ function etapeBSimple(e: ExerciceComplexesBSimple, phase: PhaseComplexesAvances)
         const [a2, b2] = [e.p2.a, e.p2.b];
         const Re = addP(mulLin(linDecale("x", q(a1)), linDecale("x", q(a2))), mulLin(linDecale("y", q(b1)), linDecale("y", q(b2))));
         return {
-          utilise: [t(`Un quotient est imaginaire pur quand le produit du numérateur par le conjugué du dénominateur l'est ${cours(1)} : `), f("\\dfrac{u}{v}=\\dfrac{u\\,\\bar v}{|v|^2}"), t(" ; un imaginaire pur a une partie réelle nulle. On complète ensuite les carrés.")],
+          utilise: [t(`Un quotient est imaginaire pur quand le produit du numérateur par le conjugué du dénominateur l'est ${cours(5)} : `), f("\\dfrac{u}{v}=\\dfrac{u\\,\\bar v}{|v|^2}"), t(" ; un imaginaire pur a une partie réelle nulle. On complète ensuite les carrés.")],
           calculs: [
             { intro: [t("On écrit que la partie réelle de "), f("(z-p_1)\\,\\overline{(z-p_2)}"), t(" est nulle :")], lignes: [...lignesProduitConjugue(e, "Re"), ligne(`${polyLatex(Re, ["x2", "x", "y2", "y", "c"])}=0`, "partie réelle nulle")] },
             { label: "Forme du cercle", lignes: lignesCompleterCarres(Re) },
@@ -492,7 +493,7 @@ function etapeBSimple(e: ExerciceComplexesBSimple, phase: PhaseComplexesAvances)
         const norm = scaleP(tout, q(1, 1 - k2));
         const ordre: Mon[] = ["x2", "x", "y2", "y", "c"];
         return {
-          utilise: [t(`Une égalité de modules s'élève au carré (des deux côtés, des nombres positifs), et `), f("|X+Yi|^2=X^2+Y^2"), t(` ${cours(4)} ; on complète ensuite les carrés.`)],
+          utilise: [t(`Une égalité de modules s'élève au carré (des deux côtés, des nombres positifs), et `), f("|X+Yi|^2=X^2+Y^2"), t(` ${cours(8)} ; on complète ensuite les carrés.`)],
           calculs: [
             {
               lignes: [
@@ -531,7 +532,7 @@ function etapeBSimple(e: ExerciceComplexesBSimple, phase: PhaseComplexesAvances)
           lignes.push(ligne(attendue, "on divise par i"));
         } else lignes.push(ligne(attendue, "on remplace dans la condition"));
         return {
-          utilise: [t("Avec w = z − a = X + Yi "), t(cours(1)), t(" : "), f("w+\\bar w=2X"), t(", "), f("w-\\bar w=2iY"), t(" et "), f("|w|=\\sqrt{X^2+Y^2}"), t(` ${cours(4)}.`)],
+          utilise: [t("Avec w = z − a = X + Yi "), t(cours(1)), t(" : "), f("w+\\bar w=2X"), t(", "), f("w-\\bar w=2iY"), t(" et "), f("|w|=\\sqrt{X^2+Y^2}"), t(` ${cours(8)}.`)],
           calculs: [{ lignes }],
         };
       }
@@ -552,7 +553,7 @@ function etapeBSimple(e: ExerciceComplexesBSimple, phase: PhaseComplexesAvances)
       case "cercleA": {
         const k = e.k as number;
         return {
-          utilise: [t(`|z − a| est la distance de M au point A d'affixe a ${cours(9)} ; on élève au carré avec `), f("|X+Yi|^2=X^2+Y^2"), t(` ${cours(4)}.`)],
+          utilise: [t(`|z − a| est la distance de M au point A d'affixe a ${cours(15)} ; on élève au carré avec `), f("|X+Yi|^2=X^2+Y^2"), t(` ${cours(8)}.`)],
           calculs: [
             {
               lignes: [
@@ -588,11 +589,11 @@ function etapeBSimple(e: ExerciceComplexesBSimple, phase: PhaseComplexesAvances)
         return {
           utilise: [
             f(e.sousType === "argument" ? "\\arg(z-a)\\equiv\\theta\\pmod{2\\pi}" : "\\arg(z-a)\\equiv\\theta\\pmod{\\pi}"),
-            t(` signifie que tourner z − a de −θ donne un réel (${e.sousType === "argument" ? "positif" : "positif ou négatif"}) ${cours(9)} : `),
+            t(` signifie que tourner z − a de −θ donne un réel (${e.sousType === "argument" ? "positif" : "positif ou négatif"}) ${cours(15)} : `),
             f("(z-a)\\,e^{-i\\theta}\\in\\mathbb{R}"),
             t(`, avec `),
             f("e^{-i\\theta}=\\cos\\theta-i\\sin\\theta"),
-            t(` ${cours(4)}.`),
+            t(` ${cours(9)}.`),
           ],
           calculs: [{ lignes }],
         };
@@ -606,7 +607,7 @@ function etapeBSimple(e: ExerciceComplexesBSimple, phase: PhaseComplexesAvances)
     if (e.sousType === "argumentPi") {
       const d = { a: r.point2.a - r.point1.a, b: r.point2.b - r.point1.b };
       return {
-        utilise: [f("\\arg(z-a)\\equiv\\theta\\pmod{\\pi}"), t(` : droite complète passant par A, de direction θ, privée de A ${cours(9)} ; un second point s'obtient en ajoutant à a un déplacement de direction θ.`)],
+        utilise: [f("\\arg(z-a)\\equiv\\theta\\pmod{\\pi}"), t(` : droite complète passant par A, de direction θ, privée de A ${cours(15)} ; un second point s'obtient en ajoutant à a un déplacement de direction θ.`)],
         calculs: [
           {
             lignes: [
@@ -623,7 +624,7 @@ function etapeBSimple(e: ExerciceComplexesBSimple, phase: PhaseComplexesAvances)
     const eq = normaliserDroite(A, B, C);
     const [A2, B2, C2] = [A / eq.g, B / eq.g, C / eq.g];
     return {
-      utilise: [t(`Une équation ax + by + c = 0 est celle d'une droite ${cours(9)} ; on en vérifie deux points en remplaçant x et y. Le point où la condition n'est pas définie (dénominateur nul) est exclu.`)],
+      utilise: [t(`Une équation ax + by + c = 0 est celle d'une droite ${cours(15)} ; on en vérifie deux points en remplaçant x et y. Le point où la condition n'est pas définie (dénominateur nul) est exclu.`)],
       calculs: [
         {
           intro: [t("Les points d'affixes "), f("p_1"), t(" et "), f("p_2"), t(" vérifient l'équation "), f(eq.texte), t(" :")],
@@ -638,7 +639,7 @@ function etapeBSimple(e: ExerciceComplexesBSimple, phase: PhaseComplexesAvances)
     const cy = frac(Math.round(r.centre.b * 360), 360);
     const lignesCentre: LigneCalcul[] = [ligne(`x_0=${qL(cx)}`, estZ(cx) ? "terme x² : x₀ = 0" : `on lit (x − x₀)²`), ligne(`y_0=${qL(cy)}`, estZ(cy) ? "terme y² : y₀ = 0" : "on lit (y − y₀)²")];
     const etape: Etape = {
-      utilise: [f("(x-x_0)^2+(y-y_0)^2=r^2"), t(` est l'équation du cercle de centre `), f("x_0+y_0\\,i"), t(` et de rayon `), f("r=\\sqrt{r^2}"), t(` ${cours(9)}.${e.poleExclu ? " Le point où la condition n'est pas définie est exclu." : ""}`)],
+      utilise: [f("(x-x_0)^2+(y-y_0)^2=r^2"), t(` est l'équation du cercle de centre `), f("x_0+y_0\\,i"), t(` et de rayon `), f("r=\\sqrt{r^2}"), t(` ${cours(15)}.${e.poleExclu ? " Le point où la condition n'est pas définie est exclu." : ""}`)],
       calculs: [{ lignes: [...lignesCentre, ligne(`r^2=${qL(R2)}`, "second membre de l'équation"), ...lignesRacine("r", R2.n, R2.d)] }],
     };
     if (e.sousType === "thales")
@@ -657,7 +658,7 @@ function etapeBSimple(e: ExerciceComplexesBSimple, phase: PhaseComplexesAvances)
     const val = surX ? cs.cosN : cs.sinN;
     const c0 = surX ? a1 : b1;
     return {
-      utilise: [f("\\arg(z-a)\\equiv\\theta\\pmod{2\\pi}"), t(` : demi-droite d'origine A (exclue), d'angle θ ${cours(9)}. Avec `), f("z-a=\\rho\\,e^{i\\theta}"), t(" ("), f("\\rho>0"), t("), x − Re a a le signe de cos θ et y − Im a celui de sin θ : on ne garde qu'un côté de la droite de l'étape 1.")],
+      utilise: [f("\\arg(z-a)\\equiv\\theta\\pmod{2\\pi}"), t(` : demi-droite d'origine A (exclue), d'angle θ ${cours(15)}. Avec `), f("z-a=\\rho\\,e^{i\\theta}"), t(" ("), f("\\rho>0"), t("), x − Re a a le signe de cos θ et y − Im a celui de sin θ : on ne garde qu'un côté de la droite de l'étape 1.")],
       calculs: [
         {
           lignes: [
@@ -676,7 +677,7 @@ function etapeBSimple(e: ExerciceComplexesBSimple, phase: PhaseComplexesAvances)
   const valeur = imag ? cs.sin : cs.cos;
   const angles = r.angles.length === 1 ? `\\theta=${th0.latex}` : `\\theta=${r.angles[0].latex}\\ \\text{ou}\\ \\theta=${r.angles[1].latex}`;
   return {
-    utilise: [t("Avec "), f("w=z-a=|w|\\,e^{i\\theta}"), t(" ("), f("w\\neq 0"), t(") : "), f(imag ? "\\sin\\theta=\\dfrac{\\operatorname{Im}w}{|w|}" : "\\cos\\theta=\\dfrac{\\operatorname{Re}w}{|w|}"), t(` ${cours(4)}. La condition fixe θ : une ou deux demi-droites d'origine A, exclue ${cours(9)}.`)],
+    utilise: [t("Avec "), f("w=z-a=|w|\\,e^{i\\theta}"), t(" ("), f("w\\neq 0"), t(") : "), f(imag ? "\\sin\\theta=\\dfrac{\\operatorname{Im}w}{|w|}" : "\\cos\\theta=\\dfrac{\\operatorname{Re}w}{|w|}"), t(` ${cours(8)}. La condition fixe θ : une ou deux demi-droites d'origine A, exclue ${cours(15)}.`)],
     calculs: [
       {
         lignes: [
@@ -708,7 +709,7 @@ function etapeBIntersection(e: ExerciceComplexesBIntersection, phase: PhaseCompl
     const fx = facteurQ("x", q(a1));
     const fy = facteurQ("y", q(b1));
     return {
-      utilise: [t(`(1) Le dénominateur est un nombre fixe : le quotient est réel quand le produit de z − q₁ par le conjugué de q₂ − q₁ est réel ${cours(1)}. (2) `), f("z\\cdot\\bar z=x^2+y^2"), t(` ${cours(1)}.`)],
+      utilise: [t(`(1) Le dénominateur est un nombre fixe : le quotient est réel quand le produit de z − q₁ par le conjugué de q₂ − q₁ est réel ${cours(5)}. (2) `), f("z\\cdot\\bar z=x^2+y^2"), t(` ${cours(1)}.`)],
       calculs: [
         {
           label: "Condition (1)",
@@ -732,7 +733,7 @@ function etapeBIntersection(e: ExerciceComplexesBIntersection, phase: PhaseCompl
   }
   if (phase === "bInterEcran2")
     return {
-      utilise: [t(`ax + by + c = 0 est une droite ; `), f("x^2+y^2=r^2"), t(` est le cercle de centre O et de rayon r ${cours(9)}.`)],
+      utilise: [t(`ax + by + c = 0 est une droite ; `), f("x^2+y^2=r^2"), t(` est le cercle de centre O et de rayon r ${cours(15)}.`)],
       calculs: [
         { label: "Droite", intro: [t("Les points d'affixes "), f("q_1"), t(" et "), f("q_2"), t(" vérifient (1) :")], lignes: [ligne(`${substitutionDroite(A2, B2, 0, q1)}=0`, tm(`q₁ = ${affixeLatex(q1)}`)), ligne(`${substitutionDroite(A2, B2, 0, q2)}=0`, tm(`q₂ = ${affixeLatex(q2)}`))] },
         { label: "Cercle", lignes: [ligne(`r^2=${k}`, "second membre de (2)"), ...lignesRacine("r", k, 1)] },
@@ -751,7 +752,7 @@ function etapeBIntersection(e: ExerciceComplexesBIntersection, phase: PhaseCompl
     L.push(ligne(`${w}^2=${k}`, "on simplifie"));
     L.push(ligne(`${w}=\\pm ${sol}`, `deux racines opposées (${sol}² = ${k})`));
     return {
-      utilise: [t(`Méthode de substitution : on isole une inconnue dans l'équation de la droite, on la remplace dans celle du cercle ${cours(3)} ; l'équation du second degré obtenue a deux solutions.`)],
+      utilise: [t(`Méthode de substitution : on isole une inconnue dans l'équation de la droite, on la remplace dans celle du cercle ${cours(7)} ; l'équation du second degré obtenue a deux solutions.`)],
       calculs: [{ lignes: L }],
       verification: { fragments: [t("Chaque point trouvé vérifie (2) :")], lignes: [ligne(`${pn(q1.a)}^2+${pn(q1.b)}^2=${k}`), ligne(`${pn(q2.a)}^2+${pn(q2.b)}^2=${k}`)] },
     };
@@ -771,7 +772,7 @@ function etapeBIntersection(e: ExerciceComplexesBIntersection, phase: PhaseCompl
     else L.push(ligne(`${v}_${i + 1}=${qL(m)}\\cdot ${pn(s)}=${qL(val)}`, tm(`pour ${w} = ${s}`)));
   }
   return {
-    utilise: [t(`Méthode de substitution : on isole une inconnue dans l'équation de la droite, on la remplace dans celle du cercle ${cours(3)} ; l'équation du second degré obtenue a deux solutions.`)],
+    utilise: [t(`Méthode de substitution : on isole une inconnue dans l'équation de la droite, on la remplace dans celle du cercle ${cours(7)} ; l'équation du second degré obtenue a deux solutions.`)],
     calculs: [{ lignes: L }],
     verification: { fragments: [t("Chaque point trouvé vérifie (2) :")], lignes: [ligne(`${pn(q1.a)}^2+${pn(q1.b)}^2=${k}`), ligne(`${pn(q2.a)}^2+${pn(q2.b)}^2=${k}`)] },
   };
@@ -855,7 +856,7 @@ function etapeC(e: ExerciceComplexesC, phase: PhaseComplexesAvances): Etape {
       ],
     });
     return {
-      utilise: [t(`Sur le cercle unité, `), f("z\\cdot\\bar z=1"), t(`. Le module d'un quotient est le quotient des modules ${cours(4)} : `), f("|z'|=1"), t(` si et seulement si les carrés des modules du numérateur et du dénominateur sont égaux ${cours(9)}.`)],
+      utilise: [t(`Sur le cercle unité, `), f("z\\cdot\\bar z=1"), t(`. Le module d'un quotient est le quotient des modules ${cours(10)} : `), f("|z'|=1"), t(` si et seulement si les carrés des modules du numérateur et du dénominateur sont égaux ${cours(15)}.`)],
       calculs,
     };
   }
@@ -870,7 +871,7 @@ function etapeC(e: ExerciceComplexesC, phase: PhaseComplexesAvances): Etape {
     ],
   });
   return {
-    utilise: [t(`Sur le cercle unité, `), f("z\\cdot\\bar z=1"), t(`. Le module d'un quotient est le quotient des modules ${cours(4)} : `), f("|z'|=1"), t(` si et seulement si les carrés des modules du numérateur et du dénominateur sont égaux ${cours(9)}.`)],
+    utilise: [t(`Sur le cercle unité, `), f("z\\cdot\\bar z=1"), t(`. Le module d'un quotient est le quotient des modules ${cours(10)} : `), f("|z'|=1"), t(` si et seulement si les carrés des modules du numérateur et du dénominateur sont égaux ${cours(15)}.`)],
     calculs,
     verification: { fragments: [t("Pour z = i (sur le cercle unité), Im z = 1 : la différence vaut "), f(`${-4 * e.b}\\neq 0`), t(", donc "), f("|z'|\\neq 1"), t(".")] },
   };
@@ -895,14 +896,14 @@ function etapeD(e: ExerciceComplexesD, phase: PhaseComplexesAvances): Etape {
           L.push(ligne(`=${valeurs[k]}`, [f(`${trig("cos", angle)}=${cs.cos}`), t(", "), f(`${trig("sin", angle)}=${cs.sin}`)]));
         });
         return {
-          utilise: [t(`Racines n-ièmes ${cours(6)} : les solutions de `), f("u^n=m^n"), t(" (m > 0) sont "), f("u_k=m\\left(\\cos\\frac{2k\\pi}{n}+i\\sin\\frac{2k\\pi}{n}\\right)"), t(", pour "), f("k=0,\\ldots,n-1"), t(`. Ici `), f(`k=${e.m}^{${e.n}}`), t(".")],
+          utilise: [t(`Racines n-ièmes ${cours(12)} : les solutions de `), f("u^n=m^n"), t(" (m > 0) sont "), f("u_k=m\\left(\\cos\\frac{2k\\pi}{n}+i\\sin\\frac{2k\\pi}{n}\\right)"), t(", pour "), f("k=0,\\ldots,n-1"), t(`. Ici `), f(`k=${e.m}^{${e.n}}`), t(".")],
           calculs: [{ lignes: L }],
         };
       }
       const z = frac(e.c, e.m - 1);
       const zL = qL(z);
       return {
-        utilise: [f("u=\\dfrac{z+c}{z}\\iff uz=z+c\\iff z(u-1)=c\\iff z=\\dfrac{c}{u-1}"), t(` (u ≠ 1) ${cours(3)}.`)],
+        utilise: [f("u=\\dfrac{z+c}{z}\\iff uz=z+c\\iff z(u-1)=c\\iff z=\\dfrac{c}{u-1}"), t(` (u ≠ 1) ${cours(7)}.`)],
         calculs: [{ lignes: sansDoublons([ligne("z=\\dfrac{c}{u-1}"), ligne(`=\\dfrac{${e.c}}{${e.m}-1}`, `u = m = ${e.m}, c = ${e.c}`), ligne(`=\\dfrac{${e.c}}{${e.m - 1}}`, "on calcule le dénominateur"), ligne(`=${zL}`, "on simplifie")]) }],
         verification: { fragments: [t("On retrouve bien "), f(`u=${e.m}`), t(" :")], lignes: [ligne(`\\dfrac{z+c}{z}=\\dfrac{${zL}${e.c < 0 ? e.c : `+${e.c}`}}{${zL}}`), ligne(`=${e.m}`)] },
       };
@@ -944,7 +945,7 @@ function etapeD(e: ExerciceComplexesD, phase: PhaseComplexesAvances): Etape {
           ligne(`m=${m0}`, "on isole m"),
         ]);
         return {
-          utilise: [t(`Un produit est nul si et seulement si l'un de ses facteurs est nul ${cours(3)}. Les racines de la 1ʳᵉ équation doivent aussi annuler la 2ᵉ, `), f(imagEq), t(".")],
+          utilise: [t(`Un produit est nul si et seulement si l'un de ses facteurs est nul ${cours(7)}. Les racines de la 1ʳᵉ équation doivent aussi annuler la 2ᵉ, `), f(imagEq), t(".")],
           calculs: [{ lignes: L }],
         };
       }
@@ -954,7 +955,7 @@ function etapeD(e: ExerciceComplexesD, phase: PhaseComplexesAvances): Etape {
       // Indices x₁, x₂ dans l'ordre du résultat de l'écran.
       const [ia, ib] = e.x1 === xa ? ["x_1", "x_2"] : ["x_2", "x_1"];
       return {
-        utilise: [t(`Pour m = ${m0}, la 2ᵉ équation est vraie pour tout x ; il reste l'équation du second degré `), f(reel), t(` : `), f("\\Delta=b^2-4ac"), t(" et "), f("x=\\dfrac{-b\\pm\\sqrt{\\Delta}}{2a}"), t(` ${cours(3)}.`)],
+        utilise: [t(`Pour m = ${m0}, la 2ᵉ équation est vraie pour tout x ; il reste l'équation du second degré `), f(reel), t(` : `), f("\\Delta=b^2-4ac"), t(" et "), f("x=\\dfrac{-b\\pm\\sqrt{\\Delta}}{2a}"), t(` ${cours(7)}.`)],
         calculs: [
           {
             lignes: [
@@ -970,7 +971,7 @@ function etapeD(e: ExerciceComplexesD, phase: PhaseComplexesAvances): Etape {
             ],
           },
         ],
-        verification: { fragments: [t(`Somme et produit des racines ${cours(3)} : `), f("x_1+x_2=-\\dfrac{b}{a}"), t(" et "), f("x_1x_2=\\dfrac{c}{a}"), t(".")], lignes: [ligne(`${xa}+${pn(xb)}=${A}`), ligne(`${pn(xa)}\\cdot ${pn(xb)}=${P}`)] },
+        verification: { fragments: [t(`Somme et produit des racines ${cours(7)} : `), f("x_1+x_2=-\\dfrac{b}{a}"), t(" et "), f("x_1x_2=\\dfrac{c}{a}"), t(".")], lignes: [ligne(`${xa}+${pn(xb)}=${A}`), ligne(`${pn(xa)}\\cdot ${pn(xb)}=${P}`)] },
       };
     }
     case "coef": {
@@ -1002,7 +1003,7 @@ function etapeD(e: ExerciceComplexesD, phase: PhaseComplexesAvances): Etape {
       }
       const termeAlpha = mono(p * alpha);
       return {
-        utilise: [t(`La 2ᵉ équation ne contient que α ; on reporte ensuite α dans la 1ʳᵉ ${cours(3)}.`)],
+        utilise: [t(`La 2ᵉ équation ne contient que α ; on reporte ensuite α dans la 1ʳᵉ ${cours(7)}.`)],
         calculs: [
           {
             lignes: sansDoublons([
@@ -1016,7 +1017,7 @@ function etapeD(e: ExerciceComplexesD, phase: PhaseComplexesAvances): Etape {
           },
         ],
         verification: {
-          fragments: [t(`Un polynôme à coefficients réels a pour racines z₀ et son conjugué ${cours(3)} : leur somme vaut −α et leur produit β.`)],
+          fragments: [t(`Un polynôme à coefficients réels a pour racines z₀ et son conjugué ${cours(7)} : leur somme vaut −α et leur produit β.`)],
           lignes: [ligne(`z_0+\\overline{z_0}=${par(z0)}+${par(cz(p, -qq))}=${2 * p}`), ligne(`z_0\\,\\overline{z_0}=${pn(p)}^2+${pn(qq)}^2=${beta}`)],
         },
       };
@@ -1024,7 +1025,7 @@ function etapeD(e: ExerciceComplexesD, phase: PhaseComplexesAvances): Etape {
     case "modules": {
       if (phase === "dModulesEcran1")
         return {
-          utilise: [t(`Le module d'un quotient est le quotient des modules ${cours(4)} : `), f("\\left|\\dfrac{1}{z}\\right|=\\dfrac{1}{|z|}"), t(".")],
+          utilise: [t(`Le module d'un quotient est le quotient des modules ${cours(10)} : `), f("\\left|\\dfrac{1}{z}\\right|=\\dfrac{1}{|z|}"), t(".")],
           calculs: [{ lignes: [ligne("|z|=\\left|\\dfrac{1}{z}\\right|", "condition de l'énoncé"), ligne("=\\dfrac{1}{|z|}", "module d'un inverse"), ligne("|z|^2=1", "on multiplie par |z| > 0"), ligne("|z|=1", "un module est positif")] }],
         };
       const im = !!e.dImaginaire;
@@ -1049,7 +1050,7 @@ function etapeD(e: ExerciceComplexesD, phase: PhaseComplexesAvances): Etape {
         ligne(`${w}=\\pm ${qL(frac(Math.abs(solW.n), solW.d))}`, "deux racines opposées"),
       ];
       return {
-        utilise: [t(`|z| = |z − d| : M est à égale distance de O et du point d'affixe d, donc sur la médiatrice de ce segment ${cours(9)} ; on l'intersecte avec le cercle unité |z| = 1, avec `), f("|x+yi|^2=x^2+y^2"), t(` ${cours(4)}.`)],
+        utilise: [t(`|z| = |z − d| : M est à égale distance de O et du point d'affixe d, donc sur la médiatrice de ce segment ${cours(15)} ; on l'intersecte avec le cercle unité |z| = 1, avec `), f("|x+yi|^2=x^2+y^2"), t(` ${cours(8)}.`)],
         calculs: [
           { label: "Médiatrice", lignes: milieu },
           { label: "Cercle unité", lignes: cercle },
@@ -1091,7 +1092,7 @@ function etapeE(e: ExerciceComplexesE, phase: PhaseComplexesAvances): Etape {
       L.push(ligne(`=${rL}`, pr !== 0 && pi !== 0 && !reductible ? "on sépare partie réelle et partie imaginaire" : "on simplifie"));
     }
     return {
-      utilise: [t(`On calcule les deux différences, puis on divise en multipliant haut et bas par le conjugué du dénominateur ${cours(1)} : `), f("\\dfrac{u}{v}=\\dfrac{u\\,\\bar v}{|v|^2}"), t(".")],
+      utilise: [t(`On calcule les deux différences, puis on divise en multipliant haut et bas par le conjugué du dénominateur ${cours(5)} : `), f("\\dfrac{u}{v}=\\dfrac{u\\,\\bar v}{|v|^2}"), t(".")],
       calculs: [{ lignes: sansDoublons(L) }],
       verification:
         N.a === D.a && N.b === D.b
@@ -1110,7 +1111,7 @@ function etapeE(e: ExerciceComplexesE, phase: PhaseComplexesAvances): Etape {
       const mod = Math.abs(tv) === 1 ? "" : `${Math.abs(tv)}`;
       const quoi = reel ? (tv > 0 ? "réel positif : demi-axe d'angle 0" : "réel négatif : demi-axe d'angle π") : tv > 0 ? "imaginaire pur positif : angle π/2" : "imaginaire pur négatif : angle −π/2";
       return {
-        utilise: [t(`Argument d'un complexe ${cours(4)} : un réel positif a pour argument 0, un réel négatif π, un imaginaire pur ±π/2 (selon le signe de sa partie imaginaire).`)],
+        utilise: [t(`Argument d'un complexe ${cours(8)} : un réel positif a pour argument 0, un réel négatif π, un imaginaire pur ±π/2 (selon le signe de sa partie imaginaire).`)],
         calculs: [{ lignes: [ligne(`${rL}=${mod}\\left(${trig("cos", theta)}+i${trig("sin", theta)}\\right)`, quoi)] }],
       };
     }
@@ -1118,7 +1119,7 @@ function etapeE(e: ExerciceComplexesE, phase: PhaseComplexesAvances): Etape {
     const valeur = argAttendu.replace(/^\\approx\s*/, "");
     const quadrant = pr > 0 ? { ajout: "", j: "a > 0 : arctan donne directement l'angle" } : pi > 0 ? { ajout: "+\\pi", j: "a < 0 et b > 0 : 2ᵉ quadrant, on ajoute π" } : { ajout: "-\\pi", j: "a < 0 et b < 0 : 3ᵉ quadrant, on retire π" };
     return {
-      utilise: [t(`Argument d'un complexe a + bi qui n'est pas sur un axe ${cours(4)} : `), f("\\tan\\theta=\\dfrac{b}{a}"), t(" ; "), f("\\theta=\\arctan\\dfrac{b}{a}"), t(" si a > 0, à corriger de ±π si a < 0 (quadrant).")],
+      utilise: [t(`Argument d'un complexe a + bi qui n'est pas sur un axe ${cours(8)} : `), f("\\tan\\theta=\\dfrac{b}{a}"), t(" ; "), f("\\theta=\\arctan\\dfrac{b}{a}"), t(" si a > 0, à corriger de ±π si a < 0 (quadrant).")],
       calculs: [
         {
           lignes: sansDoublons([
@@ -1132,7 +1133,7 @@ function etapeE(e: ExerciceComplexesE, phase: PhaseComplexesAvances): Etape {
     };
   }
   return {
-    utilise: [t(`L'argument du rapport mesure l'angle entre les directions de (AB) et de (CD) ${cours(8)} : (AB) et (CD) sont parallèles quand le rapport est réel (argument 0 ou π), perpendiculaires quand il est imaginaire pur (argument ±π/2).`)],
+    utilise: [t(`L'argument du rapport mesure l'angle entre les directions de (AB) et de (CD) ${cours(14)} : (AB) et (CD) sont parallèles quand le rapport est réel (argument 0 ou π), perpendiculaires quand il est imaginaire pur (argument ±π/2).`)],
     calculs: [
       {
         lignes: [

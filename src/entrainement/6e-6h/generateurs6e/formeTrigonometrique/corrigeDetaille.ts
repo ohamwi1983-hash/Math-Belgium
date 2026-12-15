@@ -17,8 +17,12 @@ import { POINTS_REMARQUABLES } from "./familleA";
  */
 
 const LETTRES = "abcdefghij";
-const COURS = "(cours, point 4)";
-const COURS_MOIVRE = "(cours, point 5)";
+// Redécoupage du 15/12/2026 : module et argument (point 8), forme exponentielle (point 9), produit, quotient, puissance
+// (point 10), formule de Moivre (point 11).
+const COURS = "(cours, point 8)";
+const COURS_EXPONENTIELLE = "(cours, point 9)";
+const COURS_PROPRIETES = "(cours, point 10)";
+const COURS_MOIVRE = "(cours, points 10 et 11)";
 
 function point(angle: AngleRemarquable): { cos: ValeurExacte; sin: ValeurExacte } {
   const p = POINTS_REMARQUABLES.find((pt) => pt.angle.p === angle.p && pt.angle.q === angle.q);
@@ -168,7 +172,7 @@ function lignesEtape(e: ExerciceFormeTrigonometrique, phase: PhaseFormeTrigonome
         L.push(resultat(sq, reponse(e, phase)));
       } else {
         const a1 = aideNiveau1(e, phase);
-        L.push(utilise(sq, [texte(`${a1.texte} `), ...(a1.latex ? [latex(a1.latex)] : []), texte(` ${COURS}`)]));
+        L.push(utilise(sq, [texte(`${a1.texte} `), ...(a1.latex ? [latex(a1.latex)] : []), texte(` ${COURS_PROPRIETES}`)]));
         const rRes = formatReponseAttenduePhaseLatex(e, "bEcran2")[0].split("\\text{, }")[0].replace(/^r=/, "");
         if (e.sousType === "puissance") {
           L.push(calcul(sq, [ligne(`r=${e.z.r}^{${e.n}}=${e.rResultat}`, "|zⁿ| = |z|ⁿ")], [], "Module"));
@@ -253,7 +257,7 @@ function lignesEtape(e: ExerciceFormeTrigonometrique, phase: PhaseFormeTrigonome
       const signe = e.operation === "produit" ? 1 : -1;
       if (phase === "eEcran1") {
         const loi = e.operation === "produit" ? "e^{i\\alpha}\\cdot e^{i\\beta}=e^{i(\\alpha+\\beta)}" : "\\dfrac{e^{i\\alpha}}{e^{i\\beta}}=e^{i(\\alpha-\\beta)}";
-        L.push(utilise(sq, [texte(`Propriété des exposants ${COURS} : `), latex(loi), texte(".")]));
+        L.push(utilise(sq, [texte(`Propriété des exposants ${COURS_EXPONENTIELLE} : `), latex(loi), texte(".")]));
         L.push(calcul(sq, lignesSommeAngles("\\theta", e.alpha, e.beta, signe as 1 | -1)));
         L.push(resultat(sq, reponse(e, phase)));
       } else {

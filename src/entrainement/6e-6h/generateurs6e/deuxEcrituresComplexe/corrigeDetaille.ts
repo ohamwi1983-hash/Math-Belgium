@@ -24,7 +24,10 @@ import {
  * en une transformation par ligne (`lignesDepuisChaine`) et justifiées. Étapes a–d = écrans.
  */
 
-const COURS = "(cours, point 4)";
+// Redécoupage du 15/12/2026 : produit (point 4), quotient (point 5), module et argument (point 8) ; « deux écritures » : point 10.
+const COURS_PRODUIT = "(cours, point 4)";
+const COURS_QUOTIENT = "(cours, point 5)";
+const COURS = "(cours, point 8)";
 
 /** « cos θⱼ = …, sin θⱼ = … ⇒ θⱼ = … » de l'écran : deux chaînes (cos, sin) et l'angle. */
 function lignesArgumentFacteur(f: Facteur, indice: string): { lignes: LigneCalcul[]; angle: string } {
@@ -54,8 +57,8 @@ export function correctionDetailleeDeuxEcritures(e: ExerciceDeuxEcritures): Etap
   const valeurs = [latex(`${trigLatex("cos", th)}=${douziemeLatex(cosZ(e))}`), texte(" et "), latex(`${trigLatex("sin", th)}=${douziemeLatex(sinZ(e))}`)];
   return [
     quotient
-      ? utilise("a", [texte(`Pour diviser par un complexe, on multiplie le numérateur et le dénominateur par le conjugué du dénominateur, qui devient réel ${COURS.replace("4", "1")} : `), latex("(c+di)(c-di)=c^2+d^2"), texte(".")])
-      : utilise("a", [texte("On développe le produit terme à terme et on remplace "), latex("i^2"), texte(" par "), latex("-1"), texte(` ${COURS.replace("4", "1")}.`)]),
+      ? utilise("a", [texte(`Pour diviser par un complexe, on multiplie le numérateur et le dénominateur par le conjugué du dénominateur, qui devient réel ${COURS_QUOTIENT} : `), latex("(c+di)(c-di)=c^2+d^2"), texte(".")])
+      : utilise("a", [texte("On développe le produit terme à terme et on remplace "), latex("i^2"), texte(" par "), latex("-1"), texte(` ${COURS_PRODUIT}.`)]),
     calcul("a", lignesA),
     resultat("a", [latex(`z=${formeAlgebriqueLatex(e)}`)]),
     ...(quotient ? [] : [piege("a", [latex("i^2"), texte(" vaut "), latex("-1"), texte(" : le produit des deux parties imaginaires change de signe.")])]),

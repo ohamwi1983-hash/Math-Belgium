@@ -20,7 +20,10 @@ import { type V, addV, coefV, cv, estNul, lignesCarre, lignesDivisionConjugue, l
  * l'adaptateur papier et l'écran (étape échouée).
  */
 
-const COURS = "(cours, point 3)";
+// Redécoupage du 15/12/2026 : équations (point 7) ; égalité de deux complexes (point 1), division (point 5).
+const COURS = "(cours, point 7)";
+const COURS_EGALITE = "(cours, point 1)";
+const COURS_QUOTIENT = "(cours, point 5)";
 
 const ensemble = (vs: V[]) => `S=\\left\\{${vs.map(cv).join(";\\ ")}\\right\\}`;
 const egal = (a: V, b: V) => Math.abs(a.re - b.re) < 1e-9 && Math.abs(a.im - b.im) < 1e-9;
@@ -51,7 +54,7 @@ function correctionASans(e: ExerciceFamilleASansBarre): EtapeCorrection[] {
     utilise("a", [
       texte(`Comme pour une équation réelle : les termes en `),
       latex("z"),
-      texte(` d'un côté, les constantes de l'autre, puis on divise ${COURS}. Pour diviser par un complexe, on multiplie numérateur et dénominateur par son conjugué.`),
+      texte(` d'un côté, les constantes de l'autre, puis on divise ${COURS_QUOTIENT}. Pour diviser par un complexe, on multiplie numérateur et dénominateur par son conjugué.`),
     ]),
     calcul("a", lignes),
     resultat("a", [latex(ensemble([e.z]))]),
@@ -73,7 +76,7 @@ function correctionAAvec(e: ExerciceFamilleAAvecBarre): EtapeCorrection[] {
       latex("z=x+yi"),
       texte(" (x et y réels), donc "),
       latex("\\bar z=x-yi"),
-      texte(`. Deux complexes sont égaux quand leurs parties réelles et leurs parties imaginaires sont égales ${COURS}.`),
+      texte(`. Deux complexes sont égaux quand leurs parties réelles et leurs parties imaginaires sont égales ${COURS_EGALITE}.`),
     ]),
     calcul("a", [
       ligne(`${gauche}=${cv(v(e.c, e.d))}`, "on remplace z et z̄"),
