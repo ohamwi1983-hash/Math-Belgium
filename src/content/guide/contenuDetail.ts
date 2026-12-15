@@ -7447,6 +7447,186 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
    }
   ]
  },
+ "6e-4h/probabilite": {
+  "points": [
+   {
+    "n": 1,
+    "id": "experience-aleatoire",
+    "titre": "Expérience et événements",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 2,
+    "id": "operations-evenements",
+    "titre": "Ou, et, indépendants",
+    "exercices": [
+     {
+      "titre": "Indépendants ou incompatibles ?",
+      "code": "64gen60",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen60"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 3,
+    "id": "frequence-probabilite",
+    "titre": "Fréquence et probabilité",
+    "exercices": [
+     {
+      "titre": "Fréquence et probabilité",
+      "code": "64gen58",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen58"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "La fréquence se stabilise",
+      "tag": "stabilisation-frequences-widget"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "id": "proprietes",
+    "titre": "Propriétés",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 5,
+    "id": "equiprobabilite",
+    "titre": "Équiprobabilité",
+    "exercices": [
+     {
+      "titre": "Probabilités géométriques",
+      "code": "64gen62",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen62"
+     },
+     {
+      "titre": "Quand l'intuition se trompe",
+      "code": "64gen65",
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/6e-4h/64gen65"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "La grille des 36 couples",
+      "tag": "deux-des-widget"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "id": "arbre-pondere",
+    "titre": "Arbre pondéré",
+    "exercices": [
+     {
+      "titre": "Tirages et arbres",
+      "code": "64gen61",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen61"
+     },
+     {
+      "titre": "Probabilité : problèmes",
+      "code": "64gen64",
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/6e-4h/64gen64"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "La fiabilité d’un montage",
+      "tag": "fiabilite-montage-widget"
+     },
+     {
+      "nom": "L’arbre des tirages",
+      "tag": "arbre-tirages-widget"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "id": "venn-tableau",
+    "titre": "Venn et tableau",
+    "exercices": [
+     {
+      "titre": "Probabilités et ensembles",
+      "code": "64gen57",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen57"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Le diagramme et le tableau",
+      "tag": "venn-double-entree-widget"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "id": "probabilite-conditionnelle",
+    "titre": "Probabilité conditionnelle",
+    "exercices": [
+     {
+      "titre": "Indépendance et probabilité conditionnelle",
+      "code": "64gen63",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen63"
+     },
+     {
+      "titre": "Arbre, tableau, effectifs : une situation, trois écritures",
+      "code": "64gen59",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen59"
+     },
+     {
+      "titre": "Détective d'erreurs : probabilités",
+      "code": "64gen66",
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/6e-4h/64gen66"
+     }
+    ],
+    "ateliers": []
+   }
+  ],
+  "quiz": [
+   {
+    "titre": "Quiz vrai/faux : réviser tout le chapitre",
+    "code": "64gen67",
+    "competences": [
+     "Connaître"
+    ],
+    "href": "/entrainement/6e-4h/64gen67"
+   }
+  ]
+ },
  "6e-6h/fonctions-reciproques-cyclometriques": {
   "points": [
    {
