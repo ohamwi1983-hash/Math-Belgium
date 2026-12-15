@@ -250,7 +250,7 @@ export const sectionsOutils: ChapterSection[] = [
         kind: 'entrainement',
         title: 'Probabilité : problèmes',
         generatorId: '64gen64',
-        description: ['Épreuves répétées, anniversaires, appareils en série ou en parallèle : un arbre, le produit des branches, et le contraire pour « au moins un ».'],
+        description: ['Tirages répétés, anniversaires, appareils en série ou en parallèle. Un arbre, le produit des branches, et le contraire pour « au moins un ».'],
         chantier: '6e-4h',
         whereLabel: '6e (4h) → « 5. Probabilité »',
       },
