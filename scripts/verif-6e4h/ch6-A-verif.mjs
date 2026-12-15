@@ -156,6 +156,8 @@ for (const [nom, opts, theme, mobile] of [
       for (const [k, code] of codes.entries()) {
         await page.goto(`${BASE}/entrainement/6e-4h/${id}?code=${code}&dev=1`, { waitUntil: 'networkidle' })
         await page.waitForTimeout(350)
+        // Premier chargement à froid (morceau du générateur chargé à la demande) : on attend le crochet de débogage.
+        await page.waitForFunction((cle) => !!window[cle], `__debug${id}`, { timeout: 20000 }).catch(() => {})
         const c0 = `${nom}/${id}/v${vi}/${code}`
         bilan.parcours++
         await controle(page, `${c0}/accueil`)

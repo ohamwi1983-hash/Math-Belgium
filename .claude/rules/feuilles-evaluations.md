@@ -7395,7 +7395,7 @@ COPIES SÉPARÉES de générateurs 6e (6h) du chapitre 7 « Analyse combinatoire
 générateur sous `6e-4h/generateurs64/<nom>64/`, en-tête « Copie 6e (4h) de `…` », le partagé IMPORTÉ — `saisieCombinatoire`,
 `attentesCombinatoire`, `sessionCombinatoire`, `EcranCombinatoire`, `corrigeCombinatoire`, `adaptateurCombinatoire`,
 `nombresCombinatoireLotH(2)`, `lectureCombinatoireLotH(2)`, `motsLotH`, socle `AppEcransTrigo`) ; les 6gen d'origine ne changent
-pas (`git diff 9c248fb6 -- src/entrainement/6e-6h` vide). Constante `CH_64_COMBINATOIRE` (slug `analyse-combinatoire`, créée à
+pas (`git diff 9c248fb6 -- src/entrainement/6e-6h` vide). Constante `CH_64_COMBINATOIRE` (slug `combinatoire` — le slug `analyse-combinatoire` est celui de la 6e (6h) —, créée à
 l'identique par A et B), ligne du chapitre dans `chapitresFonctionnels.ts`. Notations du manuel : Aₙᵖ, Bₙᵖ = nᵖ, Pₙ = n!,
 Qₙ^{n₁,…} = n!/(n₁!…), Cₙᵖ. Jamais Γ, « combinaison avec répétition », « inclusion-exclusion », « multinomiale », permutation
 circulaire (contrôlé à l'écran, sur papier, dans les chaînes du code des copies).

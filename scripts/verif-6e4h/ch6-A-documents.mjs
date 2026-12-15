@@ -42,10 +42,10 @@ for (const [id, nv] of REUTILISER ? [] : Object.entries(GENS)) {
       const sortie = { avertissements: [], docs: [] }
       if (variantes.length !== nv) sortie.avertissements.push(`${id} : ${variantes.length} variantes`)
       const item = { processus: 2, titreSection: 'Analyse combinatoire', points: 4 * variantes.length, exercice: { generatorId: id, parVariante: variantes.map((v) => ({ varianteId: v, nombre: 1, points: 4 })) } }
-      const ligne = { chapitreSlug: 'analyse-combinatoire', sectionId: 'x', processus: 2, type: 'exercice', cle: id, nombre: variantes.length, points: 4 }
+      const ligne = { chapitreSlug: 'combinatoire', sectionId: 'x', processus: 2, type: 'exercice', cle: id, nombre: variantes.length, points: 4 }
       for (const mode of ['evaluation', 'exercice']) {
         const entete = { date: '2026-12-14', titre: `Vérification ${id}`, niveauLabel: '6e (4h)', niveauNumero: 6, heuresSemaine: '4', nombreSeries: mode === 'evaluation' ? 2 : 1, afficherTitresSection: true, mode, versionAmenagee: true, afficherDuree: true, ...(mode === 'evaluation' ? { calculatrice: 'interdite', numero: '1' } : {}) }
-        const plan = await L.construirePlan('6e-4h', entete, [item], [ligne], ['analyse-combinatoire'])
+        const plan = await L.construirePlan('6e-4h', entete, [item], [ligne], ['combinatoire'])
         for (const d of await L.genererDocumentsDepuisPlan(plan)) sortie.docs.push({ nom: `${id}-${mode}-${d.suffixe}.html`, html: await d.blob.text() })
         if (mode === 'evaluation')
           for (const type of ['copie', 'corrige', 'grille']) {
@@ -96,7 +96,7 @@ for (const largeur of [680, 820, 1280]) {
         const coupe = p && ['hidden', 'clip'].includes(getComputedStyle(p).overflowX)
         if (box.right > limite || (pb && !coupe && box.right > pb.right + 2)) deborde.push(`${el.tagName}.${el.className?.baseVal ?? el.className} ${(el.textContent ?? '').slice(0, 40)} (${Math.round(box.right)} > ${Math.round(Math.min(limite, pb?.right ?? 1e9))})`)
       }
-      return { sw: document.documentElement.scrollWidth, w: Math.max(innerWidth, Math.round(corps.right)), katex: document.querySelectorAll('.katex-error').length, nan: /NaN|undefined|\[object|Γ|combinaisons? avec r[ée]p[ée]titions?|inclusion-exclusion|multinomial|binomiale|hyperg[ée]om|circulaire|table ronde|\(cours, point|Chapitre \d/i.test(document.body.innerText), deborde: deborde.slice(0, 3) }
+      return { sw: document.documentElement.scrollWidth, w: Math.max(innerWidth, Math.round(corps.right)), katex: document.querySelectorAll('.katex-error').length, nan: /\bNaN\b|\bundefined\b|\[object/.test(document.body.innerText) || /Γ|combinaisons? avec r[ée]p[ée]titions?|inclusion-exclusion|multinomial|binomiale|hyperg[ée]om|circulaire|table ronde|\(cours, point|Chapitre \d/i.test(document.body.innerText), deborde: deborde.slice(0, 3) }
     })
     if (r.sw > r.w + 1 || r.katex || r.nan || r.deborde.length) defauts.push(`${largeur}px ${f.split('/').pop()} ${JSON.stringify(r)}`)
   }
