@@ -23,3 +23,8 @@ export const RENVOI_COMBINAISONS_64 = "cours : combinaisons";
 /** `reconnaitre-groupement` : schéma de décision (l'ordre compte-t-il ? répétition ? tous les éléments ?). */
 export const RENVOI_RECONNAITRE_64 = "cours : reconnaître le groupement";
 // --- fin 64gen70–75 ---
+// --- 64gen76–82 (chantier GÉNÉRATEURS B, 14/12/2026) ---
+export const RENVOI_PERMUTATIONS_REPETITIONS_64 = "cours : permutations avec répétitions"; // permutations-repetitions
+export const RENVOI_PROBABILITES_64 = "cours : retour aux probabilités"; // probabilites
+export const RENVOI_PASCAL_64 = "cours : triangle de Pascal"; // triangle-pascal
+// --- fin 64gen76–82 ---

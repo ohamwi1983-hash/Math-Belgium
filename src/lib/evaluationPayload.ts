@@ -211,6 +211,9 @@ export type IdGenerateurPilote =
   // --- 64gen70–75 (chantier GÉNÉRATEURS A, 6e (4h) « Analyse combinatoire », 14/12/2026) ---
   | '64gen70' | '64gen71' | '64gen72' | '64gen73' | '64gen74' | '64gen75'
   // --- fin 64gen70–75 ---
+  // --- 64gen76–82 (chantier GÉNÉRATEURS B, 6e (4h) « Analyse combinatoire », 14/12/2026 ; quiz 64gen80 : thèmes) ---
+  | '64gen76' | '64gen77' | '64gen78' | '64gen79'
+  // --- fin 64gen76–82 ---
 
 export type { GeneratorConfig }
 
@@ -631,6 +634,18 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'probabilite', sectionId: 'venn-tableau', quizTheme: 'vennTableau', label: '' },
   { chapitreSlug: 'probabilite', sectionId: 'probabilite-conditionnelle', quizTheme: 'conditionnelle', label: '' },
   // --- fin 64gen67 ---
+  // --- 64gen80 (chantier GÉNÉRATEURS B, 14/12/2026) : quiz vrai/faux 6e (4h) « Analyse combinatoire » (slug `combinatoire`),
+  // banque triée `6e-4h/generateurs64/quizCombinatoire64/…/banque.ts`, `quizChapitre` omis (génération locale) ; un thème par
+  // point du COURS (thème = id du point). ---
+  { chapitreSlug: 'combinatoire', sectionId: 'groupements', quizTheme: 'groupements', label: '' },
+  { chapitreSlug: 'combinatoire', sectionId: 'arrangements', quizTheme: 'arrangements', label: '' },
+  { chapitreSlug: 'combinatoire', sectionId: 'permutations', quizTheme: 'permutations', label: '' },
+  { chapitreSlug: 'combinatoire', sectionId: 'permutations-repetitions', quizTheme: 'permutations-repetitions', label: '' },
+  { chapitreSlug: 'combinatoire', sectionId: 'combinaisons', quizTheme: 'combinaisons', label: '' },
+  { chapitreSlug: 'combinatoire', sectionId: 'reconnaitre-groupement', quizTheme: 'reconnaitre-groupement', label: '' },
+  { chapitreSlug: 'combinatoire', sectionId: 'probabilites', quizTheme: 'probabilites', label: '' },
+  { chapitreSlug: 'combinatoire', sectionId: 'triangle-pascal', quizTheme: 'triangle-pascal', label: '' },
+  // --- fin 64gen80 ---
 ]
 
 export function generateursPourSection(chapitreSlug: string, sectionId: string): GeneratorConfig[] {
