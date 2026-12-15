@@ -18,6 +18,7 @@ import type { MatiereVue } from './carnetMatiere'
 import { chapitresDansMonOrdre, numeroAffiche, numeroRepere, ordreCourant } from './ordreChapitres'
 import { masquesEffectifs, numerotationPoints, ordrePointsCourant, prefixeNumeroPoint, reglagePointsDe, sectionsDansMonOrdre, type OrdrePoints } from './ordrePoints'
 import { texteSansLiens } from './lienChapitre'
+import { aDesAnciensPoints, ancienPoint, pointsActuels } from './correspondancePoints'
 
 export const SITE_URL = ADRESSE_SITE
 export const NOM_CLASSE_MAX = 40
@@ -240,6 +241,58 @@ export function structureChapitre(chapitre: ChapterContent, ordrePoints: OrdrePo
     }
     return { id: section.id, numero: numeros.get(section.id) ?? 0, titre: section.title, sousParties, generateurs, ...(masques.has(section.id) ? { masque: true as const } : {}) }
   })
+}
+
+/** Identifiants des sous-parties d'une suite de blocs (`slug` du titre, `-2` en cas de doublon), par rang de bloc —
+ * même règle que `structureChapitre`. */
+function slugsSousParties(blocs: readonly (ChapterContent['sections'][number]['blocks'][number] | undefined)[]): Map<number, string> {
+  const vus = new Map<string, number>()
+  const res = new Map<number, string>()
+  blocs.forEach((bloc, rang) => {
+    if (bloc?.kind !== 'subheading') return
+    const base = slugTitre(bloc.text)
+    const n = (vus.get(base) ?? 0) + 1
+    vus.set(base, n)
+    res.set(rang, n === 1 ? base : `${base}-${n}`)
+  })
+  return res
+}
+
+/**
+ * Parties d'une séance (`seances.parties`, `evaluation_parties`) RELUES pour un chapitre redécoupé
+ * (`correspondancePoints.ts`) : un ancien point entier → tous ses héritiers ; une ancienne sous-partie `ancien/slug` →
+ * la même sous-partie (même titre) là où son bloc est allé. Le point d'avant est reconstitué depuis `origineBlocs`
+ * (ses sous-titres gardent leur texte). Rien n'est réécrit en base : la séance enregistrée de nouveau le sera avec ces
+ * identifiants. Chapitre inconnu ou id sans correspondance : gardé tel quel (« un id inconnu est conservé »).
+ */
+export function traduireParties(niveau: string | null | undefined, chapitre: string | null | undefined, parties: string[]): string[] {
+  const c = niveau && chapitre ? findChapter(niveau, chapitre) : undefined
+  if (!c || !aDesAnciensPoints(c)) return parties
+  const res: string[] = []
+  const ajouter = (x: string) => {
+    if (!res.includes(x)) res.push(x)
+  }
+  for (const partie of parties) {
+    const [id, slug] = partie.split('/')
+    const ancien = ancienPoint(c, id)
+    if (!ancien) {
+      ajouter(partie)
+      continue
+    }
+    if (slug === undefined) {
+      pointsActuels(c, id).forEach(ajouter)
+      continue
+    }
+    const blocDe = (pl: { section: string; rang: number } | undefined) => (pl ? c.sections.find((x) => x.id === pl.section)?.blocks[pl.rang] : undefined)
+    const anciensSlugs = slugsSousParties(ancien.map(blocDe))
+    const rang = [...anciensSlugs].find(([, sl]) => sl === slug)?.[0]
+    const place = rang === undefined ? undefined : ancien[rang]
+    const section = place && c.sections.find((x) => x.id === place.section)
+    const nouveau = section && slugsSousParties(section.blocks).get(place.rang)
+    if (section && nouveau) ajouter(`${section.id}/${nouveau}`)
+    else ajouter(partie)
+  }
+  return res
 }
 
 /** Tous les générateurs du chapitre (sections, puis carte de la synthèse), sans doublon. */

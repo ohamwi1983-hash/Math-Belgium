@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { Block, ChapterContent, ChapterSection } from '../content/types'
+import { carteActuelle, pointActuel, traduireIdsPoints } from './correspondancePoints'
+import { pointActuelDe } from './correspondancePointsSite'
 
 /**
  * Parcours d'un chapitre (page de chapitre « une étape par écran », voir `ChapterPage`) :
@@ -57,7 +59,8 @@ export function lireDernieresEtapes(): Record<string, DerniereEtape> {
   const res: Record<string, DerniereEtape> = {}
   if (v && typeof v === 'object' && !Array.isArray(v)) {
     for (const [niveau, e] of Object.entries(v as Record<string, Partial<DerniereEtape> | null>)) {
-      if (e && typeof e.chapitre === 'string' && typeof e.section === 'string' && typeof e.quand === 'number') res[niveau] = { chapitre: e.chapitre, section: e.section, quand: e.quand }
+      // Point d'un chapitre redécoupé : son héritier principal (`correspondancePointsSite.ts`).
+      if (e && typeof e.chapitre === 'string' && typeof e.section === 'string' && typeof e.quand === 'number') res[niveau] = { chapitre: e.chapitre, section: pointActuelDe(niveau, e.chapitre, e.section), quand: e.quand }
     }
   }
   return res
@@ -70,10 +73,11 @@ function noterDerniereEtape(c: ChapterContent, section: string): void {
 /** Progression d'un chapitre lue sans s'abonner (page d'accueil). */
 export function lireParcours(c: ChapterContent): EtatParcours {
   const v = lireJson(cleParcours(c)) as Partial<EtatParcours> | null
-  const ids = new Set(c.sections.map((s) => s.id))
+  // Chapitre redécoupé (`correspondancePoints.ts`) : un ancien point compris vaut pour TOUS ses héritiers ; la dernière
+  // étape ouverte passe à l'héritier principal. La clé du navigateur n'est réécrite qu'au prochain changement.
   return {
-    lues: Array.isArray(v?.lues) ? v.lues.filter((s): s is string => typeof s === 'string' && ids.has(s)) : [],
-    derniere: typeof v?.derniere === 'string' && ids.has(v.derniere) ? v.derniere : null,
+    lues: Array.isArray(v?.lues) ? traduireIdsPoints(c, v.lues.filter((s): s is string => typeof s === 'string')) : [],
+    derniere: typeof v?.derniere === 'string' ? pointActuel(c, v.derniere) : null,
   }
 }
 
@@ -161,7 +165,12 @@ export function lireEtatsCartes(c: ChapterContent): Record<string, EtatCarte> {
   const v = lireJson(cleCartes(c))
   const res: Record<string, EtatCarte> = {}
   if (v && typeof v === 'object') {
-    for (const [k, x] of Object.entries(v as Record<string, unknown>)) if (x === 'su' || x === 'revoir') res[k] = x
+    for (const [k, x] of Object.entries(v as Record<string, unknown>)) {
+      if (x !== 'su' && x !== 'revoir') continue
+      // Carte d'un point redécoupé : rangée sous sa nouvelle clé (une clé déjà présente l'emporte : plus récente).
+      const cle = carteActuelle(c, k) ?? k
+      if (cle === k || !(cle in res)) res[cle] = x
+    }
   }
   return res
 }

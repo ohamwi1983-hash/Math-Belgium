@@ -9,8 +9,9 @@
  * vérifient le code de classe (mêmes protections et limite d'essais que `lire_page_classe`) et ne renvoient que les
  * publications de cette classe.
  */
+import { cleDiapoActuelleDe, pointsActuelsDe } from '../correspondancePointsSite'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { valider, type DonneesAnnotations } from './annotations'
+import { traduireAnnotations, valider, type DonneesAnnotations } from './annotations'
 import { migration0020Absente } from './annotationsCompte'
 import {
   DUREE_URL_PDF_JOURS,
@@ -219,6 +220,15 @@ export interface CoursProjeteLu {
 
 export type LectureUnCours = { statut: 'ok'; cours: CoursProjeteLu } | { statut: 'absent' } | { statut: 'inconnu' } | { statut: 'trop_essais'; reessayerDans: number } | { statut: 'absente' } | { statut: 'injoignable' }
 
+/** Choix d'un cours publié AVANT le redécoupage du chapitre (`correspondancePoints.ts`) : points → héritiers, clés de
+ * pages → clés actuelles (comme les annotations, `annotations.ts::traduireAnnotations`). */
+function choixTraduit(choix: ChoixPublie | null, niveau: string, slug: string): ChoixPublie | null {
+  if (!choix || !niveau || !slug) return choix
+  const page = (cle: string) => (cle.startsWith('d:') ? `d:${cleDiapoActuelleDe(niveau, slug, cle.slice(2))}` : cle)
+  const pages = choix.pages && ('sauf' in choix.pages ? { sauf: choix.pages.sauf.map(page) } : { seulement: choix.pages.seulement.map(page) })
+  return { ...choix, etapes: pointsActuelsDe(niveau, slug, choix.etapes), ...(pages ? { pages } : {}) }
+}
+
 export async function lireCoursProjete(c: SupabaseClient, code: string, id: string): Promise<LectureUnCours> {
   try {
     const { data, error } = await c.rpc('lire_cours_projete', { p_code: code, p_id: id })
@@ -232,14 +242,14 @@ export async function lireCoursProjete(c: SupabaseClient, code: string, id: stri
     const texte = typeof r.format === 'string' && typeof r.donnees === 'string' ? await decoderTexte(r.format, r.donnees) : null
     let donnees: DonneesAnnotations | null = null
     try {
-      donnees = texte ? valider(JSON.parse(texte)) : null
+      donnees = texte ? traduireAnnotations(valider(JSON.parse(texte)), chapitre) : null
     } catch {
       donnees = null
     }
     const pdf = typeof r.pdf_url === 'string' && r.pdf_url.startsWith('https://') ? r.pdf_url : null
     return {
       statut: 'ok',
-      cours: { id: String(r.id), niveau: niveau ?? '', slug: slug ?? '', titre: typeof r.titre === 'string' ? r.titre : '', jour: typeof r.jour === 'string' ? r.jour : '', choix: lireChoixPublie(r.choix), donnees, pdfUrl: pdf },
+      cours: { id: String(r.id), niveau: niveau ?? '', slug: slug ?? '', titre: typeof r.titre === 'string' ? r.titre : '', jour: typeof r.jour === 'string' ? r.jour : '', choix: choixTraduit(lireChoixPublie(r.choix), niveau ?? '', slug ?? ''), donnees, pdfUrl: pdf },
     }
   } catch {
     return { statut: 'injoignable' }

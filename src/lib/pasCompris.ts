@@ -16,6 +16,10 @@
  * plein ou bloqué) ; événement local `pasCompris:modifie` (même onglet), `storage` (autres onglets).
  */
 
+import type { ChapterSection } from '../content/types'
+import { findChapter } from '../content/chaptersIndex'
+import { aDesAnciensPoints, blocActuel, pointActuel, pointsActuels } from './correspondancePoints'
+
 export const CLE_PAS_COMPRIS = 'pasCompris:v1'
 
 /** Passage désigné d'un point (« Montre-moi ce que tu n'as pas compris ») : identifiant STABLE = rang du bloc dans
@@ -310,7 +314,23 @@ export interface SignalementLu {
  * 0017 : un élève = un LOT (`count(distinct coalesce(lot, id))`) — plusieurs lignes d'un même lot (un passage chacune)
  * comptent une fois pour le point, une fois par passage désigné, une fois dans la répartition par réponse (réponse de
  * sa première ligne qui en a une). Sans lot (avant 0017, ou envoi sans lot), chaque ligne est un élève, comme avant. */
-export function regrouperSignalements(lignes: SignalementLu[], classeId: string): LigneCoince[] {
+/** Signalement envoyé pour un ANCIEN point d'un chapitre redécoupé (`correspondancePoints.ts`) : relu sous le point qui
+ * porte aujourd'hui le passage désigné (rang traduit ; « L'essentiel » et sans passage → héritier principal). Rien n'est
+ * réécrit en base ; un point qui existe encore est rendu tel quel. */
+export function traduireSignalement(l: SignalementLu, chapitreDe: (niveau: string, slug: string) => { sections: readonly ChapterSection[] } | undefined = findChapter): SignalementLu {
+  const m = /^([^/]+)\/(.+)$/.exec(l.chapitre ?? '')
+  const c = m ? chapitreDe(m[1], m[2]) : undefined
+  if (!c || !aDesAnciensPoints(c) || c.sections.some((x) => x.id === l.section)) return l
+  const principal = pointActuel(c, l.section)
+  if (!principal) return l
+  const id = { i: l.bloc, k: l.bloc_type }
+  if (!estIdPassage(id) || id.i === -1) return { ...l, section: principal }
+  const place = blocActuel(c, l.section, id.i)
+  return place ? { ...l, section: place.section, bloc: place.rang } : { ...l, section: principal, bloc: null, bloc_type: null }
+}
+
+export function regrouperSignalements(lignesLues: SignalementLu[], classeId: string): LigneCoince[] {
+  const lignes = lignesLues.map((l) => traduireSignalement(l))
   interface Groupe extends LigneCoince {
     lots: Map<string, ReponseCoince | null>
     parPassage: Map<string, { i: number; k: string; lots: Set<string> }>
@@ -350,10 +370,85 @@ export function regrouperSignalements(lignes: SignalementLu[], classeId: string)
 
 export function lirePasCompris(): EtatPasCompris {
   try {
-    return lireEtatPasCompris(JSON.parse(window.localStorage.getItem(CLE_PAS_COMPRIS) ?? 'null'))
+    return traduireEtatPasCompris(lireEtatPasCompris(JSON.parse(window.localStorage.getItem(CLE_PAS_COMPRIS) ?? 'null')), findChapter)
   } catch {
     return etatVide()
   }
+}
+
+/**
+ * PUR : points d'un chapitre REDÉCOUPÉ (`correspondancePoints.ts`) rangés sous leurs points actuels, à la lecture.
+ * - un ancien point gardé « pas encore compris » avec des passages : chaque passage va au point qui a reçu son bloc (rang
+ *   traduit ; « L'essentiel » → héritier principal) ; sans passage : tous les héritiers (le point entier n'était pas compris) ;
+ *   réponse et date suivent, la question va à l'héritier principal ;
+ * - un ancien point déjà signalé : tous ses héritiers sont « déjà signalés » ; son lot (0017) va à l'héritier principal
+ *   seulement (un lot n'appartient qu'à un point) : les autres restent « Déjà signalé » sans « Prévenir aussi » — l'élève
+ *   n'est jamais compté deux fois.
+ * Une entrée déjà présente sous la nouvelle clé l'emporte (plus récente).
+ */
+export function traduireEtatPasCompris(etat: EtatPasCompris, chapitreDe: (niveau: string, slug: string) => { sections: readonly ChapterSection[] } | undefined): EtatPasCompris {
+  const decouper = (cle: string) => {
+    const m = /^([^/]+)\/([^#]+)#(.+)$/.exec(cle)
+    const c = m ? chapitreDe(m[1], m[2]) : undefined
+    if (!m || !c || !aDesAnciensPoints(c) || c.sections.some((x) => x.id === m[3])) return null
+    const principal = pointActuel(c, m[3])
+    return principal ? { c, base: `${m[1]}/${m[2]}#`, ancien: m[3], principal } : null
+  }
+  let change = false
+  const p: Record<string, EntreePasCompris> = {}
+  for (const [cle, e] of Object.entries(etat.p)) {
+    const d = decouper(cle)
+    if (!d) {
+      p[cle] = e
+      continue
+    }
+    change = true
+    const parPoint = new Map<string, IdPassage[]>()
+    for (const passage of e.b ?? []) {
+      const place = passage.i === -1 ? { section: d.principal, rang: -1 } : blocActuel(d.c, d.ancien, passage.i)
+      if (!place) continue
+      parPoint.set(place.section, [...(parPoint.get(place.section) ?? []), { i: place.rang, k: passage.k }])
+    }
+    const cibles = parPoint.size ? pointsActuels(d.c, d.ancien).filter((h) => parPoint.has(h)) : pointsActuels(d.c, d.ancien)
+    // La question de l'élève reste UNE : sur l'héritier principal s'il est gardé, sinon sur le premier point gardé.
+    const porteQuestion = cibles.includes(d.principal) ? d.principal : cibles[0]
+    for (const id of cibles) {
+      const nouvelle = `${d.base}${id}`
+      if (etat.p[nouvelle] || p[nouvelle]) continue
+      const b = lirePassages(parPoint.get(id) ?? [])
+      p[nouvelle] = { t: e.t, ...(e.r ? { r: e.r } : {}), ...(e.q && id === porteQuestion ? { q: e.q } : {}), ...(b.length ? { b } : {}) }
+    }
+  }
+  const s: string[] = []
+  const l: Record<string, EnvoiPoint> = {}
+  for (const cle of etat.s) {
+    const d = decouper(cle)
+    if (!d) {
+      if (!s.includes(cle)) s.push(cle)
+      continue
+    }
+    change = true
+    for (const id of pointsActuels(d.c, d.ancien)) if (!s.includes(`${d.base}${id}`)) s.push(`${d.base}${id}`)
+  }
+  for (const [cle, envoi] of Object.entries(etat.l ?? {})) {
+    const d = decouper(cle)
+    if (!d) {
+      l[cle] = envoi
+      continue
+    }
+    change = true
+    const nouvelle = `${d.base}${d.principal}`
+    if (etat.l?.[nouvelle]) continue
+    const e = envoi.e.flatMap((x) => {
+      if (x === '-') return ['-']
+      const [i, k] = x.split(':')
+      const place = Number(i) === -1 ? { section: d.principal, rang: -1 } : blocActuel(d.c, d.ancien, Number(i))
+      return place && place.section === d.principal ? [`${place.rang}:${k}`] : []
+    })
+    l[nouvelle] = { ...envoi, e }
+  }
+  if (!change) return etat
+  return { v: 1, p, s, ...(Object.keys(l).length ? { l } : {}) }
 }
 
 function ecrire(etat: EtatPasCompris): void {

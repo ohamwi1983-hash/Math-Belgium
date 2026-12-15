@@ -1,3 +1,4 @@
+import { pointsActuelsDe } from '../lib/correspondancePointsSite'
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { SiteHeader } from '../components/SiteHeader'
@@ -28,7 +29,7 @@ import {
   type Plan,
   type TacheGroupee,
 } from '../lib/planRevision'
-import { ecrirePlan, effacerPlan, lirePlan, MINUTES_DEFAUT, MINUTES_POSSIBLES, type PlanGarde } from '../lib/planRevisionStockage'
+import { ecrirePlan, effacerPlan, lirePlan, MINUTES_DEFAUT, MINUTES_POSSIBLES, traduireEtapesPlan, type PlanGarde } from '../lib/planRevisionStockage'
 import { estGenerateurMigre, generatorLink } from '../lib/generatorLink'
 import { urlEntrainementEleve } from '../lib/carnetMatiere'
 import { BoucleConfiance } from '../components/suivi/communs'
@@ -890,6 +891,15 @@ function FormulaireQuestions({
 const ID_LIEN = /^[A-Za-z0-9_-]{1,80}$/
 const listeLien = (v: string | null) => (v ?? '').split(',').map((s) => s.trim()).filter((s) => ID_LIEN.test(s))
 /** Étapes du lien : `section` (chapitre de `chapitre=`) ou `slug#section` (plusieurs chapitres, depuis le 28/11/2026). */
+/** Empreinte d'une annonce gardée avant le redécoupage d'un chapitre : ses points traduits comme ceux du plan (un plan à
+ * jour ne dit pas « Ton interro a changé » parce que les points ont changé d'id). */
+function signatureTraduite(signature: string, niveau: string): string {
+  const parts = signature.split('|')
+  if (parts.length < 2 || !parts[1]) return signature
+  parts[1] = traduireEtapesPlan(niveau, parts[1].split(',')).join(',')
+  return parts.join('|')
+}
+
 const listeEtapesLien = (v: string | null) => (v ?? '').split(',').map((s) => s.trim()).filter((s) => /^(?:[a-z0-9-]{1,80}#)?[A-Za-z0-9_-]{1,80}$/.test(s))
 
 type Mode = 'plan' | 'annonce' | 'questions'
@@ -925,7 +935,7 @@ function AvisAnnonce({ garde, aujourdhui, onRemplacer, onEffacer }: { garde: Pla
   if (!garde.annonceId || !interros) return null
   const i = interros.find((x) => x.id === garde.annonceId)
   if (i) {
-    if (!garde.signature || signatureInterro(i) === garde.signature) return null
+    if (!garde.signature || signatureInterro(i) === garde.signature || signatureInterro(i) === signatureTraduite(garde.signature, garde.niveau)) return null
     const k = clesInterro(i)
     return (
       <section className="suivi-bloc plan-avis" role="status">
@@ -980,7 +990,13 @@ export function PlanRevisionPage() {
     const chapitre = params.get('chapitre')
     const level = LEVELS.find((l) => l.slug === niveau)
     const chap = level?.chapters.find((c) => c.slug === chapitre)
-    const brutes = listeEtapesLien(params.get('etapes'))
+    // Ancien point d'un chapitre redécoupé (lien publié avant le redécoupage) : ses héritiers.
+    const brutes = niveau
+      ? listeEtapesLien(params.get('etapes')).flatMap((b) => {
+          const [slug, sec] = b.includes('#') ? b.split('#') : [chapitre ?? '', b]
+          return pointsActuelsDe(niveau, slug, [sec]).map((x) => (b.includes('#') ? `${slug}#${x}` : x))
+        })
+      : listeEtapesLien(params.get('etapes'))
     const multi = brutes.some((b) => b.includes('#'))
     const etapes: string[] = []
     if (level && chap) {

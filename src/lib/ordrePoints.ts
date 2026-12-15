@@ -23,6 +23,8 @@ import type { ChapterContent, ChapterSection } from '../content/types'
 import { CLE_CODE_CLASSE, CLE_ORDRE_POINTS_CLASSE, EVENEMENT_ORDRE_CLASSE, lireOrdrePointsClasseGarde } from './pageClasse'
 import { cleChapitrePoints, type OrdrePoints, type ReglagePoints } from './ordrePointsLecture'
 import { renvoisNumerotes } from './renvoisPoints'
+import { findChapter } from '../content/chaptersIndex'
+import { aDesAnciensPoints, traduireIdsPoints } from './correspondancePoints'
 
 export { cleChapitrePoints, lireOrdrePoints, lireReglagePoints, type OrdrePoints, type ReglagePoints } from './ordrePointsLecture'
 
@@ -30,7 +32,29 @@ type ChapitreSections = Pick<ChapterContent, 'levelSlug' | 'slug' | 'sections'>
 
 /** Réglage du chapitre (ou `null` : ordre du site, tous les points). */
 export function reglagePointsDe(ordre: OrdrePoints | null | undefined, chapitre: { levelSlug: string; slug: string }): ReglagePoints | null {
-  return ordre?.[cleChapitrePoints(chapitre)] ?? null
+  const r = ordre?.[cleChapitrePoints(chapitre)] ?? null
+  return r ? reglageTraduit(r, chapitre) : null
+}
+
+const cacheTraduits = new WeakMap<ReglagePoints, ReglagePoints>()
+
+/**
+ * Réglage enregistré AVANT le redécoupage d'un chapitre (`correspondancePoints.ts`) : chaque ancien point est remplacé, à
+ * sa place, par ses héritiers (dans l'ordre du site) ; un ancien point masqué masque tous ses héritiers. Même objet rendu
+ * pour le même réglage (les numérotations sont mises en cache par réglage). Rien n'est réécrit dans le compte.
+ */
+export function reglageTraduit(r: ReglagePoints, chapitre: { levelSlug: string; slug: string }): ReglagePoints {
+  const deja = cacheTraduits.get(r)
+  if (deja) return deja
+  const c = findChapter(chapitre.levelSlug, chapitre.slug)
+  let res = r
+  if (c && aDesAnciensPoints(c) && r.ordre.some((id) => !c.sections.some((s) => s.id === id))) {
+    const ordre = traduireIdsPoints(c, r.ordre, true)
+    const masques = traduireIdsPoints(c, r.masques, true).filter((m) => ordre.includes(m))
+    res = { ordre, masques: masques.length >= ordre.length ? [] : masques }
+  }
+  cacheTraduits.set(r, res)
+  return res
 }
 
 /** Masques effectifs : ids masqués qui existent dans le chapitre, et jamais TOUS les points (sinon aucun). */

@@ -69,6 +69,7 @@ import {
   type ReglageCompetencesDocument,
 } from './conception/ReglageCompetences'
 import { decoderMatiere } from '../../lib/carnetMatiere'
+import { pointsActuelsDe } from '../../lib/correspondancePointsSite'
 import { AvertissementEvaluation } from '../carnet/AvertissementEvaluation'
 import {
   horaireExamen,
@@ -109,6 +110,7 @@ import {
   resoudreNiveauHeures,
   sommeParVariante,
   themesPourSection,
+  traduireLignesAnciennes,
   type ChapitreAvecSections,
   type EnTeteEvaluation,
   type IdGenerateurPilote,
@@ -1164,7 +1166,8 @@ export function EvaluationGeneratorPanel({
     let perdus = 0
     let touchees = 0
     let auHasard = 0
-    const lignesPlan = plan.lignes.map((l) => {
+    // Lignes d'un ancien point d'un chapitre redécoupé : relues sous les points actuels (`traduireLignesAnciennes`).
+    const lignesPlan = traduireLignesAnciennes(plan.lignes, chapitresPlan).lignes.map((l) => {
       const chapitre = chapitresPlan.find((c) => c.slug === l.chapitreSlug)
       if (!chapitre) return l
       const r = nettoyerChoixIntrouvables(l, chapitre)
@@ -1264,7 +1267,9 @@ export function EvaluationGeneratorPanel({
   useEffect(() => {
     if (!matiereDemandee || matiereTraitee.current === matiereDemandee) return
     matiereTraitee.current = matiereDemandee
-    const m = decoderMatiere(matiereDemandee)
+    const brut = decoderMatiere(matiereDemandee)
+    // Ancien lien (texte copié avant un redécoupage) : points relus sous leurs ids actuels.
+    const m = brut && { ...brut, chapitres: brut.chapitres.map((x) => ({ ...x, sections: pointsActuelsDe(brut.levelSlug, x.slug, x.sections) })) }
     const nh = m ? resoudreNiveauHeures(m.levelSlug) : null
     const niveauCarnet = m ? LEVELS.find((l) => l.slug === m.levelSlug) : undefined
     const chapitresCarnet = m && niveauCarnet ? chapitresDansMonOrdre(niveauCarnet.slug, ordreProf, niveauCarnet.chapters).filter((c) => m.chapitres.some((x) => x.slug === c.slug) && estChapitreFonctionnel(m.levelSlug, c.slug)) : []

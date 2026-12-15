@@ -20,6 +20,7 @@ import { titreCourtChapitre } from '../entrainement/export/examen'
 import type { ElementPlan, PlanDocument } from './evaluationLocal'
 import type { TypePlan } from './compteValidation'
 import { numeroRepere } from './ordreChapitres'
+import { pointActuel } from './correspondancePoints'
 
 /** Champs d'un enregistrement du coffre utiles ici (`compteDonnees.ts::PlanCoffre`). */
 export interface PlanResumable {
@@ -148,8 +149,13 @@ function natureOuverte(plan: PlanDocument, el: ElementPlan): string {
   const sec = el.section
   if (sec) {
     const chapitre = findChapter(plan.levelSlug, sec.chapitreSlug)
-    const sectionId = chapitre?.sections.find((s) => s.number === sec.numero)?.id
-    const ligne = (plan.lignes ?? []).find((l) => l.chapitreSlug === sec.chapitreSlug && l.sectionId === sectionId && l.type in TYPES_OUVERTS && l.nombre > 0)
+    // Section retrouvée par son numéro ET son titre : un chapitre redécoupé depuis a renuméroté ses points.
+    const actuelle = chapitre?.sections.find((s) => s.number === sec.numero && s.title === sec.titre) ?? chapitre?.sections.find((s) => s.title === sec.titre)
+    const ouverte = (l: NonNullable<PlanDocument['lignes']>[number]) => l.chapitreSlug === sec.chapitreSlug && l.type in TYPES_OUVERTS && l.nombre > 0
+    const ligne = actuelle
+      ? (plan.lignes ?? []).find((l) => ouverte(l) && l.sectionId === actuelle.id)
+      : // Ancien point (plan enregistré avant le redécoupage) : sa ligne porte un id qui n'est plus un point du chapitre.
+        (plan.lignes ?? []).find((l) => ouverte(l) && !!chapitre && !chapitre.sections.some((s) => s.id === l.sectionId) && pointActuel(chapitre, l.sectionId) !== null)
     if (ligne) return TYPES_OUVERTS[ligne.type]
   }
   return 'Question ouverte'

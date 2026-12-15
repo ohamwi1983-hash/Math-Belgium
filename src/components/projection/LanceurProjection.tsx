@@ -1,3 +1,4 @@
+import { pointActuel } from '../../lib/correspondancePoints'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import type { ChapterContent } from '../../content/types'
@@ -60,7 +61,8 @@ function Lanceur({ chapter, aller }: { chapter: ChapterContent; aller: Aller }) 
     const memorise = lireChoix(chapter, { etapes: premiere ? [premiere.id] : [], inclure: INCLUSIONS_DEFAUT, ecran: 'un' })
     // `?etape=<id>` (bouton « Projeter » du tableau de bord de l'espace professeur : l'étape en cours de la
     // classe) : cette étape cochée d'office, les autres réglages mémorisés gardés.
-    const demandee = typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('etape')
+    const brute = typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('etape')
+    const demandee = brute && pointActuel(chapter, brute)
     return demandee && chapter.sections.some((s) => s.id === demandee) ? { ...memorise, etapes: [demandee] } : memorise
   })
   // « Mon ordre des points » (0023, 12/12/2026) : points dans l'ordre et avec les numéros du professeur (renumérotation du 12/12/2026), points

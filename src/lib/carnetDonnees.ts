@@ -32,7 +32,7 @@
  */
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { messageErreur } from './compteValidation'
-import { REGLAGES_DEFAUT, type Classe, type ReglagesCarnet, type SaisieSeance, type Seance } from './carnet'
+import { REGLAGES_DEFAUT, traduireParties, type Classe, type ReglagesCarnet, type SaisieSeance, type Seance } from './carnet'
 import { lireCompetences, lireRubriques, type Rubriques } from './carnetDevoirs'
 import { nettoyerGrille, type CaseHoraire, type GrilleHoraire, type SaisieGrille } from './horaire'
 import { classesActives } from './nouvelleAnnee'
@@ -157,7 +157,8 @@ export async function supprimerClasse(c: SupabaseClient, id: string): Promise<vo
 const textes = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [])
 
 function nettoyer(s: Seance): Seance {
-  const base: Seance = { ...s, parties: Array.isArray(s.parties) ? s.parties : [], generateurs: Array.isArray(s.generateurs) ? s.generateurs : [], devoir: s.devoir ?? '', remarque: s.remarque ?? '' }
+  // Points d'un chapitre redécoupé : relus sous leurs ids actuels (`carnet.ts::traduireParties`, rien de réécrit en base).
+  const base: Seance = { ...s, parties: traduireParties(s.niveau, s.chapitre, Array.isArray(s.parties) ? s.parties : []), generateurs: Array.isArray(s.generateurs) ? s.generateurs : [], devoir: s.devoir ?? '', remarque: s.remarque ?? '' }
   if (!('devoir_generateurs' in s)) return base
   return {
     ...base,
@@ -166,7 +167,7 @@ function nettoyer(s: Seance): Seance {
     objectif: s.objectif ?? '',
     competences: textes(s.competences),
     evaluation_type: s.evaluation_type ?? null,
-    evaluation_parties: textes(s.evaluation_parties),
+    evaluation_parties: traduireParties(s.niveau, s.chapitre, textes(s.evaluation_parties)),
     evaluation_evenement: s.evaluation_evenement ?? null,
     ...('evaluation_generateurs' in s ? { evaluation_generateurs: textes(s.evaluation_generateurs) } : {}),
   }

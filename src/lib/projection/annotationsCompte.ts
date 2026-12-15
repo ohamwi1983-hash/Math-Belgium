@@ -5,7 +5,7 @@
  * jamais écraser une version qu'il n'a pas vue (0 ligne → conflit, réglé par `synchroAnnotations.ts::decider`).
  */
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { valider } from './annotations'
+import { traduireAnnotations, valider } from './annotations'
 import { decoderTexte, type Encodage, type VersionCompte } from './synchroAnnotations'
 
 type ErreurBrute = { code?: string; message?: string } | null | undefined
@@ -43,7 +43,7 @@ export async function lireAnnotationsCompte(c: SupabaseClient, uid: string, chap
     const texte = await decoderTexte(l.format, l.donnees)
     let donnees = null
     try {
-      donnees = texte === null ? null : valider(JSON.parse(texte))
+      donnees = texte === null ? null : traduireAnnotations(valider(JSON.parse(texte)), chapitre)
     } catch {
       donnees = null
     }

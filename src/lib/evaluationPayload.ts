@@ -89,6 +89,7 @@ import { varianteToujoursExacte } from './tirageInstance'
 import { texteSansLiens } from './lienChapitre'
 import { differentParSerieActif, ligneDeLaSerie, repartirEntreSeries, repartitionChoix, repartitionExercice } from './repartitionSeries'
 import { GENERATEURS_EVALUATION_PILOTE, type GeneratorConfig } from './generateursPilote'
+import { pointsActuels } from './correspondancePoints'
 
 const EVALUATION_BASE_URL_PAR_LEVELSLUG: Record<string, string> = {
   [LEVELSLUG_FONCTIONNEL_6E]: EVALUATION_BASE_URL_6E_6H,
@@ -3634,6 +3635,76 @@ export function nettoyerChoixIntrouvables(ligne: LigneSelection, chapitre: Chapi
     ligne: { ...ligne, choix: undefined, pointsParChoix: undefined, modePoints: undefined, nombre: Math.min(ligne.choix.length, banque.length), points: premiers ?? ligne.points },
     perdus,
   }
+}
+
+/** Lignes d'un plan enregistré qui visent un ANCIEN point d'un chapitre redécoupé (`ChapterSection.anciensIds`,
+ * `lib/correspondancePoints.ts`) : relues sous les points actuels, au rechargement seulement (le plan stocké, ses
+ * graines et ses documents ne changent pas). Exercice → le point qui propose ce générateur ; vrai/faux → le point de
+ * ce thème ; formule / démonstration CHOISIES → chaque question va au point dont la banque la contient (ids
+ * inchangés) ; tirage au hasard (formule, démonstration, compréhension) → le nombre est réparti entre les points
+ * héritiers qui ont des questions, dans l'ordre du chapitre. Rien ne bouge pour un point qui existe encore.
+ * `traduites` = nombre de lignes d'origine relues autrement. */
+export function traduireLignesAnciennes(lignes: LigneSelection[], chapitres: (ChapitreQuestionsFormules & { slug: string })[]): { lignes: LigneSelection[]; traduites: number } {
+  let traduites = 0
+  const sortie: LigneSelection[] = []
+  for (const l of lignes) {
+    const chapitre = chapitres.find((c) => c.slug === l.chapitreSlug)
+    if (!chapitre || chapitre.sections.some((s) => s.id === l.sectionId)) {
+      sortie.push(l)
+      continue
+    }
+    const heritiers = pointsActuels(chapitre, l.sectionId)
+    if (heritiers.length === 0) {
+      sortie.push(l)
+      continue
+    }
+    traduites++
+    const principal = heritiers[0]
+    const vers = (sectionId: string, extra: Partial<LigneSelection> = {}): LigneSelection => ({ ...l, sectionId, ...extra })
+    if (l.type === 'exercice') {
+      sortie.push(vers(heritiers.find((h) => generateursPourSection(l.chapitreSlug, h).some((g) => g.generatorId === l.cle)) ?? principal))
+      continue
+    }
+    if (l.type === 'vraiFaux') {
+      sortie.push(vers(heritiers.find((h) => themesPourSection(l.chapitreSlug, h).some((t) => t.quizTheme === l.cle)) ?? principal))
+      continue
+    }
+    const banque = (h: string): string[] => {
+      const section = chapitre.sections.find((s) => s.id === h)
+      if (!section) return []
+      if (l.type === 'formule') return deriveQuestionsFormules(chapitre, h).map((q) => q.id ?? '')
+      if (l.type === 'demonstration') return deriveQuestionsOuvertes(l.chapitreSlug, section).map((q) => q.id ?? '')
+      return deriveQuestionsComprehension(l.chapitreSlug, h).map((_, i) => String(i))
+    }
+    if ((l.type === 'formule' || l.type === 'demonstration') && l.choix?.length) {
+      const parPoint = new Map<string, string[]>()
+      for (const id of l.choix) {
+        const h = heritiers.find((x) => banque(x).includes(id)) ?? principal
+        parPoint.set(h, [...(parPoint.get(h) ?? []), id])
+      }
+      for (const h of heritiers) {
+        const choix = parPoint.get(h)
+        if (!choix) continue
+        const garder = <T,>(r: Record<string, T> | undefined, cle: (id: string) => string) =>
+          r ? Object.fromEntries(choix.filter((id) => r[cle(id)] !== undefined).map((id) => [cle(id), r[cle(id)]])) : undefined
+        sortie.push(vers(h, {
+          choix,
+          nombre: l.differentParSerie ? Math.max(1, Math.min(l.nombre, choix.length)) : choix.length,
+          pointsParChoix: garder(l.pointsParChoix, (id) => id),
+          modePoints: l.modePoints ? { ...garder(l.modePoints, (id) => `choix:${id}`), ...(l.modePoints.ligne ? { ligne: l.modePoints.ligne } : {}) } : undefined,
+        }))
+      }
+      continue
+    }
+    // Tirage au hasard : le nombre est réparti entre les points qui ont des questions (le principal s'il n'y en a aucun).
+    const avecQuestions = heritiers.filter((h) => banque(h).length > 0)
+    const cibles = avecQuestions.length ? avecQuestions : [principal]
+    const parts = cibles.map((_, i) => Math.floor(l.nombre / cibles.length) + (i < l.nombre % cibles.length ? 1 : 0))
+    cibles.forEach((h, i) => {
+      if (parts[i] > 0 || (l.nombre === 0 && i === 0)) sortie.push(vers(h, { nombre: parts[i] }))
+    })
+  }
+  return { lignes: sortie, traduites }
 }
 
 /**

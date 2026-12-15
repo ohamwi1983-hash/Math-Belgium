@@ -1,4 +1,5 @@
 import type { Block, ChapterContent } from '../content/types'
+import { blocActuel, carteActuelle, pointActuel } from './correspondancePoints'
 
 /**
  * Corrections du texte des chapitres par l'administrateur (« mode correction », migration 0018) — LOGIQUE PURE.
@@ -340,6 +341,38 @@ function dernieresParCible(corrections: CorrectionPublique[]): CorrectionPubliqu
  * Applique les corrections au chapitre. `admin` : les blocs masqués restent (marqués), chaque bloc reçoit son chemin
  * (`metaBloc` / `cheminDe`) pour l'éditeur. Sans correction ni mode admin : le chapitre d'origine est rendu tel quel.
  */
+/**
+ * Cible écrite pour un ANCIEN point d'un chapitre redécoupé (`ChapterSection.anciensIds`, `correspondancePoints.ts`),
+ * relue en coordonnées actuelles : `s:<ancien>/blocks/<r>/…` → le point et le rang actuels du bloc ; ajout « après le
+ * bloc i » et masquage du bloc i de même ; carte « Teste-toi » → sa carte actuelle ; autre champ du point (essentiel,
+ * 3 phrases…) → l'héritier principal (le texte d'origine y est cherché ; introuvable → « mise de côté », jamais écrasé).
+ * Cible d'un point qui existe encore ou sans correspondance : rendue telle quelle.
+ */
+export function traduireCibleCorrection(chapitre: ChapterContent, cible: string): string {
+  const { conteneur, segments } = decouperCible(cible)
+  if (!conteneur.startsWith('s:')) return cible
+  const ancien = conteneur.slice(2)
+  const principal = pointActuel(chapitre, ancien)
+  if (!principal || principal === ancien) return cible
+  const [champ, a, b, c] = segments
+  if (champ === 'blocks' && a === 'apres') {
+    const i = Number(b)
+    if (i === -1) return `s:${principal}/blocks/apres/-1/${c}`
+    const p = blocActuel(chapitre, ancien, i)
+    return p ? `s:${p.section}/blocks/apres/${p.rang}/${c}` : cible
+  }
+  if (champ === 'blocks' && /^\d+$/.test(a ?? '')) {
+    const p = blocActuel(chapitre, ancien, Number(a))
+    return p ? ['s:' + p.section, 'blocks', String(p.rang), ...segments.slice(2)].join('/') : cible
+  }
+  if (champ === 'cartes' && /^\d+$/.test(a ?? '')) {
+    const cle = carteActuelle(chapitre, `${ancien}:${a}`)
+    const i = cle ? cle.lastIndexOf(':') : -1
+    return cle && i > 0 ? ['s:' + cle.slice(0, i), 'cartes', cle.slice(i + 1), ...segments.slice(2)].join('/') : cible
+  }
+  return ['s:' + principal, ...segments].join('/')
+}
+
 export function appliquerCorrections(
   origine: ChapterContent,
   corrections: CorrectionPublique[],
@@ -347,7 +380,8 @@ export function appliquerCorrections(
 ): ResultatCorrections {
   const admin = options.admin === true
   const res: ResultatCorrections = { chapitre: origine, appliquees: [], misesDeCote: [], integrees: [] }
-  const liste = dernieresParCible(corrections)
+  // Cibles écrites pour un ancien point d'un chapitre redécoupé : relues en coordonnées actuelles.
+  const liste = dernieresParCible(corrections.map((c) => { const cible = traduireCibleCorrection(origine, c.cible); return cible === c.cible ? c : { ...c, cible } }))
   if (liste.length === 0 && !admin) return res
 
   const toutes = ciblesModifiables(origine)

@@ -15,6 +15,7 @@ import { messageErreur, normaliserCodeInvitation, plansLocauxAImporter, typeDuPl
 import { estRepartitionDefaut, repartitionValide, type RepartitionPourcents } from './repartitionProcessus'
 import { lireRangement, type OrdreChapitres } from './ordreChapitres'
 import { lireOrdrePoints, type OrdrePoints } from './ordrePointsLecture'
+import { reglageTraduit } from './ordrePoints'
 import { planSansLogo } from './logoEcole'
 
 export class ErreurCompte extends Error {
@@ -215,7 +216,8 @@ export async function lireOrdrePointsCompte(c: SupabaseClient): Promise<LectureO
   }
   const ligne = res.data as { ordre_points?: unknown } | null
   if (!ligne) return { actif: true, ordre: null, ligneExiste: false }
-  const ordre = lireOrdrePoints(ligne.ordre_points)
+  // Chapitre redécoupé : réglage relu avec ses points actuels (le carnet de « Mon ordre » les montre tous).
+  const ordre = Object.fromEntries(Object.entries(lireOrdrePoints(ligne.ordre_points)).map(([cle, r]) => [cle, reglageTraduit(r, { levelSlug: cle.split('/')[0], slug: cle.split('/')[1] })]))
   return { actif: true, ordre: Object.keys(ordre).length ? ordre : null, ligneExiste: true }
 }
 

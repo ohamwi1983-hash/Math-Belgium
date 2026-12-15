@@ -37,6 +37,8 @@ export interface PlanGarde {
   signature?: string
 }
 
+import { pointActuelDe, pointsActuelsDe } from './correspondancePointsSite'
+
 export const CLE_PLAN = 'suivi:plan:v1'
 /** Minutes par jour proposées (15 : la maquette « plan-eleve » du 27/11/2026, choix par défaut). */
 export const MINUTES_POSSIBLES = [10, 15, 20, 30] as const
@@ -56,8 +58,10 @@ export function lirePlan(): PlanGarde | null {
   if (!estJour(p.debut) || !estJour(p.interro) || typeof p.niveau !== 'string') return null
   const minutes = MINUTES_POSSIBLES.includes(p.minutes as 10) ? (p.minutes as number) : 20
   const jourLibre = typeof p.jourLibre === 'number' && p.jourLibre >= 0 && p.jourLibre <= 6 ? p.jourLibre : null
-  const etapes = Array.isArray(p.etapes) ? p.etapes.filter((x): x is string => typeof x === 'string') : []
-  const faites = Array.isArray(p.faites) ? p.faites.filter((x): x is string => typeof x === 'string').slice(-2000) : []
+  // Chapitre redécoupé (`correspondancePoints.ts`) : un ancien point du plan devient tous ses héritiers ; les tâches
+  // cochées suivent (relire, cartes : chaque héritier ; exercice, exemple : l'héritier principal).
+  const etapes = traduireEtapesPlan(p.niveau, Array.isArray(p.etapes) ? p.etapes.filter((x): x is string => typeof x === 'string') : [])
+  const faites = traduireFaitesPlan(p.niveau, Array.isArray(p.faites) ? p.faites.filter((x): x is string => typeof x === 'string').slice(-2000) : [])
   const gens = Array.isArray(p.gens) ? p.gens.filter((x): x is string => typeof x === 'string' && /^[A-Za-z0-9_-]{1,40}$/.test(x)).slice(0, 20) : []
   return {
     debut: p.debut,
@@ -74,6 +78,34 @@ export function lirePlan(): PlanGarde | null {
     ...(typeof p.annonceId === 'string' && /^[A-Za-z0-9_-]{1,80}$/.test(p.annonceId) ? { annonceId: p.annonceId } : {}),
     ...(typeof p.signature === 'string' ? { signature: p.signature.slice(0, 4000) } : {}),
   }
+}
+
+/** Étapes `chapitre#section` d'un plan gardé, anciens points remplacés par leurs héritiers (sans doublon). */
+export function traduireEtapesPlan(niveau: string, etapes: string[]): string[] {
+  const res: string[] = []
+  for (const e of etapes) {
+    const [chapitre, section] = e.split('#')
+    const liste = section === undefined ? [e] : pointsActuelsDe(niveau, chapitre, [section]).map((x) => `${chapitre}#${x}`)
+    for (const x of liste) if (!res.includes(x)) res.push(x)
+  }
+  return res
+}
+
+/** Tâches cochées d'un plan gardé (`jour:type:chapitre#section[:revue][#i]`, `planRevision.ts`) : celles d'un ancien point
+ * sont recopiées sur ses héritiers (relire, cartes) ou sur son héritier principal (exercices, exemple). */
+export function traduireFaitesPlan(niveau: string, faites: string[]): string[] {
+  const res: string[] = []
+  for (const f of faites) {
+    const m = /^([^:]+):(relire|ex|exemple|cartes):([a-z0-9-]+)#([^:#]+)(.*)$/.exec(f)
+    let liste = [f]
+    if (m) {
+      const [, jour, type, chapitre, section, reste] = m
+      const tous = pointsActuelsDe(niveau, chapitre, [section])
+      if (tous.length > 1 || tous[0] !== section) liste = (type === 'relire' || type === 'cartes' ? tous : [pointActuelDe(niveau, chapitre, section)]).map((x) => `${jour}:${type}:${chapitre}#${x}${reste}`)
+    }
+    for (const x of liste) if (!res.includes(x)) res.push(x)
+  }
+  return res
 }
 
 /** `false` si le stockage est indisponible (le plan vaut alors pour la visite seulement). */

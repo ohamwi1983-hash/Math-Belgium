@@ -11,6 +11,8 @@
  * « chaque point sur une nouvelle page » décoché en version normale, coché en version aménagée (comme aujourd'hui).
  */
 
+import { pointsActuelsDe } from '../correspondancePointsSite'
+
 export type QuoiImprimer = 'entier' | 'points' | 'essentiel' | 'formulaire' | 'lexique'
 export type Taille = 'petite' | 'normale' | 'grande'
 
@@ -160,7 +162,12 @@ const cle = (niveau: string, slug: string) => `impression:${niveau}/${slug}`
 export function reglagesGardes(niveau: string, slug: string, idsSections: string[]): ReglagesImpression {
   try {
     const brut = localStorage.getItem(cle(niveau, slug))
-    if (brut) return lireReglages(JSON.parse(brut), idsSections)
+    if (brut) {
+      const o = JSON.parse(brut) as { points?: unknown } | null
+      // Points cochés d'un chapitre redécoupé depuis : relus sous leurs ids actuels.
+      if (o && Array.isArray(o.points)) o.points = pointsActuelsDe(niveau, slug, o.points.filter((p): p is string => typeof p === 'string'))
+      return lireReglages(o, idsSections)
+    }
   } catch {
     // Stockage indisponible (navigation privée, données bloquées) : défauts.
   }

@@ -14,6 +14,7 @@
  *   ancienne annonce : déduites (Connaître d'office + compétences des exercices retenus).
  * Ce module ne dépend que du contenu des chapitres et de la table LÉGÈRE des générateurs (`generateursPilote.ts`).
  */
+import { traduireIdsPoints } from './correspondancePoints'
 import { ADRESSE_SITE } from './adresseSite'
 import { nomNumero, prefixeNumeroPoint } from './ordrePoints'
 import { findChapter, LEVELS } from '../content/chaptersIndex'
@@ -285,6 +286,8 @@ export function choixDepuisStockage(e: Pick<Evenement, 'intitule' | 'chapitre'>,
   for (const b of blocs) {
     const contenu = findChapter(niveau, b.slug) ?? (niveauEv ? findChapter(niveauEv, b.slug) : undefined)
     if (!contenu) continue
+    // Point d'un chapitre redécoupé (annonce d'avant le redécoupage) : tous ses héritiers (`correspondancePoints.ts`).
+    b.sections = traduireIdsPoints(contenu, b.sections, true)
     const retires: string[] = []
     for (const sec of b.sections) {
       for (const x of exercicesDuPoint(contenu, sec)) {

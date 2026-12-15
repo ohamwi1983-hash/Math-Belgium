@@ -13,6 +13,7 @@
  * Une sélection différente au lancement ne perd rien : les annotations d'une diapo absente restent
  * gardées et réapparaissent quand elle revient.
  */
+import { cleDiapoActuelleDe } from '../correspondancePointsSite'
 import type { ModeAngle } from './calculatrice'
 import { ecransAGarder, pagesAnnoteesExercice, validerEcrans, validerExercices } from './exerciceTableau'
 import type { EcranGenerateur, PageExercice } from './exerciceTableau'
@@ -314,6 +315,42 @@ export function valider(brut: unknown): DonneesAnnotations | null {
   return { v: 1, pages, blanches, vues, fond, ...(Object.keys(exercices).length ? { exercices } : {}), ...(Object.keys(ecrans).length ? { ecrans } : {}), maj: typeof d.maj === 'number' ? d.maj : 0 }
 }
 
+/**
+ * Annotations d'un chapitre REDÉCOUPÉ (`correspondancePoints.ts`) relues sous les clés de diapo actuelles : `d:<point>:…`
+ * (titre, essentiel, rang du bloc, carte) et les clés de diapo des pages blanches, vues et exercices. Deux clés qui
+ * tombent sur la même diapo : éléments mis bout à bout (rien de perdu). Rien n'est réécrit tant que le professeur ne
+ * modifie pas la séance. `chapitre` = « niveau/slug » (une clé de conservation `…@classe` est acceptée).
+ */
+export function traduireAnnotations(d: DonneesAnnotations | null, chapitre: string): DonneesAnnotations | null {
+  if (!d) return d
+  const [niveau, slug] = chapitre.split('@')[0].split('/')
+  if (!niveau || !slug) return d
+  const diapo = (cle: string) => cleDiapoActuelleDe(niveau, slug, cle)
+  const page = (cle: string) => (cle.startsWith('d:') ? `d:${diapo(cle.slice(2))}` : cle)
+  let change = false
+  const pages = new Map<string, ElementAnnotation[]>()
+  for (const [cle, l] of d.pages) {
+    const k = page(cle)
+    if (k !== cle) change = true
+    pages.set(k, [...(pages.get(k) ?? []), ...l])
+  }
+  const reKey = <T,>(o: Record<string, T> | undefined, fusion: (a: T, b: T) => T): Record<string, T> | undefined => {
+    if (!o) return o
+    const res: Record<string, T> = {}
+    for (const [cle, v] of Object.entries(o)) {
+      const k = diapo(cle)
+      if (k !== cle) change = true
+      res[k] = k in res ? fusion(res[k], v) : v
+    }
+    return res
+  }
+  const blanches = reKey(d.blanches, (a, b) => [...a, ...b]) ?? {}
+  const vues = reKey(d.vues, (a) => a) ?? {}
+  const exercices = reKey(d.exercices, (a, b) => [...a, ...b])
+  if (!change) return d
+  return { ...d, pages: [...pages], blanches, vues, ...(exercices ? { exercices } : {}) }
+}
+
 const FONDS_CONNUS: FondBlanc[] = ['uni', 'quadrille', 'repere', 'pointe', 'repereVierge', 'espace']
 const fondLu = (f: unknown): FondBlanc => (FONDS_CONNUS.includes(f as FondBlanc) ? (f as FondBlanc) : 'uni')
 
@@ -349,12 +386,12 @@ const cleDe = (chapitre: { levelSlug: string; slug: string }, classeId?: string 
 export async function lireAnnotationsCle(cle: string): Promise<DonneesAnnotations | null> {
   try {
     const d = await requete<unknown>((s) => s.get(cle), 'readonly')
-    if (d !== undefined) return valider(d)
+    if (d !== undefined) return traduireAnnotations(valider(d), cle)
   } catch {
     // IndexedDB indisponible (navigation privée de certains navigateurs) : repli localStorage.
   }
   try {
-    return valider(JSON.parse(localStorage.getItem(`projection-annotations:${cle}`) ?? 'null'))
+    return traduireAnnotations(valider(JSON.parse(localStorage.getItem(`projection-annotations:${cle}`) ?? 'null')), cle)
   } catch {
     return null
   }
@@ -415,7 +452,7 @@ export async function lireMiseDeCote(cle: string): Promise<VersionMiseDeCote | n
   }
   if (!brut || typeof brut !== 'object') return null
   const b = brut as Partial<VersionMiseDeCote>
-  const donnees = valider(b.donnees)
+  const donnees = traduireAnnotations(valider(b.donnees), cle)
   if (!donnees) return null
   return { donnees, source: b.source === 'navigateur' ? 'navigateur' : 'compte', maj: typeof b.maj === 'number' ? b.maj : 0 }
 }

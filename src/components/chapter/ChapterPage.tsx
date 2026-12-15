@@ -1,3 +1,4 @@
+import { pointActuel } from '../../lib/correspondancePoints'
 import { Suspense, lazy, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import type { ChapterContent, ChapterSection } from '../../content/types'
@@ -80,7 +81,10 @@ function decoder(fragment: string): string {
 export function ChapterPage({ chapter, impression = false }: { chapter: ChapterContent; /** Source cachée du panneau « Imprimer le chapitre » (professeur) : jamais de mode correction. */ impression?: boolean }) {
   const location = useLocation()
   const navigate = useNavigate()
-  const fragment = decoder(location.hash.slice(1))
+  // Redécoupage d'un chapitre (`lib/correspondancePoints.ts`) : une ancienne adresse `#ancienPoint` (lien gardé, QR,
+  // Smartschool, carnet) ouvre son héritier principal ; l'adresse est remplacée juste après (effet plus bas).
+  const fragmentBrut = decoder(location.hash.slice(1))
+  const fragment = (fragmentBrut && pointActuel(chapter, fragmentBrut)) || fragmentBrut
   // Mode correction (administrateur seul, 0018) : rien de plus pour les autres (pas de code chargé, même DOM).
   const admin = useEstAdmin()
   const modeCorrectionDemande = useModeCorrection() && !impression
@@ -178,6 +182,11 @@ export function ChapterPage({ chapter, impression = false }: { chapter: ChapterC
   useEffect(() => {
     if (etape) ouvrir(etape.id)
   }, [etape, ouvrir])
+
+  // Ancienne adresse d'un point redécoupé : remplacée par celle du point actuel (sans entrée d'historique en plus).
+  useEffect(() => {
+    if (fragment !== fragmentBrut) navigate({ pathname: location.pathname, search: location.search, hash: `#${fragment}` }, { replace: true })
+  }, [fragment, fragmentBrut, location.pathname, location.search, navigate])
 
   // Retour depuis un générateur par son « ‹ » (liste des exercices ou point du cours, état `{ exercice }`) : la carte
   // de ce générateur est ramenée à l'écran et entourée brièvement — après le `scrollTo(0, 0)` ci-dessus.

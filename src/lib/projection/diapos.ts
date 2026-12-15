@@ -1,3 +1,4 @@
+import { traduireIdsPoints } from '../correspondancePoints'
 import { ADRESSE_SITE } from '../adresseSite'
 import type { Block, ChapterContent, ChapterSection, ExempleStep, AttributsAtelier, IllustrationSpec, InteractiveWidgetTag } from '../../content/types'
 import { textesBloc, titreCourt } from '../parcoursChapitre'
@@ -279,8 +280,8 @@ export function lireChoix(chapter: ChapterContent, defaut: ChoixProjection): Cho
   try {
     const brut = JSON.parse(localStorage.getItem(cleChoix(chapter)) ?? 'null') as Partial<ChoixProjection> | null
     if (!brut) return defaut
-    const ids = new Set(chapter.sections.map((s) => s.id))
-    const etapes = Array.isArray(brut.etapes) ? brut.etapes.filter((e) => ids.has(e)) : defaut.etapes
+    // Point d'un chapitre redécoupé (`correspondancePoints.ts`) : ses héritiers ; id inconnu : ignoré, comme avant.
+    const etapes = Array.isArray(brut.etapes) ? traduireIdsPoints(chapter, brut.etapes.filter((e): e is string => typeof e === 'string')) : defaut.etapes
     let inclure = Array.isArray(brut.inclure) ? brut.inclure.filter((i): i is Inclusion => INCLUSIONS.some((x) => x.id === i)) : defaut.inclure
     // Choix mémorisé avant l'ajout des vidéos / cartes « S'entraîner » : elles sont cochées une fois.
     if ((brut as { v?: number }).v !== VERSION_CHOIX) inclure = [...inclure, ...INCLUSIONS_NOUVELLES.filter((i) => defaut.inclure.includes(i) && !inclure.includes(i))]
@@ -312,7 +313,7 @@ export function urlProjection(chapter: ChapterContent, choix: ChoixProjection, r
 export function choixDepuisUrl(chapter: ChapterContent, params: URLSearchParams): { choix: Pick<ChoixProjection, 'etapes' | 'inclure'>; role: Role } {
   const ids = chapter.sections.map((s) => s.id)
   const etapesBrut = params.get('etapes')
-  const etapes = etapesBrut ? etapesBrut.split(',').filter((e) => ids.includes(e)) : ids
+  const etapes = etapesBrut ? traduireIdsPoints(chapter, etapesBrut.split(',')) : ids
   const inclureBrut = params.get('inclure')
   const inclure = inclureBrut
     ? inclureBrut.split(',').filter((i): i is Inclusion => INCLUSIONS.some((x) => x.id === i))
