@@ -6,15 +6,15 @@ export const CONTENU: ResumeContenu = {
  "chiffres": {
   "annees": 5,
   "chapitres": 41,
-  "points": 383,
+  "points": 397,
   "exercices": 650,
   "quiz": 35,
   "ateliers": 293,
-  "exemples": 1420,
-  "demonstrations": 389,
-  "cartes": 1419,
-  "mots": 2134,
-  "figures": 736
+  "exemples": 1425,
+  "demonstrations": 391,
+  "cartes": 1456,
+  "mots": 2135,
+  "figures": 740
  },
  "annees": [
   {
@@ -398,22 +398,22 @@ export const CONTENU: ResumeContenu = {
     {
      "slug": "nombres-complexes",
      "titre": "Nombres complexes",
-     "points": 9,
+     "points": 15,
      "exercices": 17,
      "ateliers": 10,
-     "exemples": 26,
-     "cartes": 36,
+     "exemples": 27,
+     "cartes": 51,
      "mots": 53
     },
     {
      "slug": "probabilites",
      "titre": "Les probabilités",
-     "points": 4,
+     "points": 12,
      "exercices": 12,
      "ateliers": 10,
-     "exemples": 22,
-     "cartes": 16,
-     "mots": 51
+     "exemples": 26,
+     "cartes": 38,
+     "mots": 52
     },
     {
      "slug": "analyse-combinatoire",

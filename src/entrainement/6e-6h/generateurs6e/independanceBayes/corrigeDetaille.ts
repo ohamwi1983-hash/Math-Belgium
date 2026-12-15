@@ -32,7 +32,7 @@ import {
   valeurEcran2Pannes,
   verdictTestIndependance,
 } from "../../moteur6e/verificationIndependanceBayes";
-import { COURS_INDEPENDANCE, brute, calcul, dec, egal4, finaliser, frac, latex, ligne, lignesFraction4, listeEt, piege, resultat, texte, utiliseCours, verification } from "../../ui6e/corrigeProbabilites";
+import { COURS_BAYES, COURS_CONDITIONNELLE, COURS_INDEPENDANCE, COURS_PROPRIETES, COURS_TABLEAU, brute, calcul, dec, egal4, finaliser, frac, latex, ligne, lignesFraction4, listeEt, piege, resultat, texte, utiliseCours, verification } from "../../ui6e/corrigeProbabilites";
 
 /**
  * Corrigé détaillé « comme au tableau » de `6gen32` (Indépendance, conditionnement et Bayes) —
@@ -46,7 +46,7 @@ type Ex = ExerciceIndependanceBayes;
 type Fragments = FragmentConsigne[];
 const LETTRES = "abcdefghij";
 
-const COURS = COURS_INDEPENDANCE;
+// Renvois par sens (redécoupage du 15/12/2026) : propriétés, tableau, conditionnelle, indépendance, Bayes.
 
 function reponse(e: Ex, phase: PhaseIndependanceBayes): Fragments {
   return listeEt(formatReponseAttenduePhaseLatex(e, phase));
@@ -178,11 +178,11 @@ function etapesAPannes(e: ExerciceFamilleAPannes): EtapeCorrection[] {
     exactementUn: [texte("Il y a deux cas : n'en calculer qu'un seul, ou calculer "), latex(`${p1}\\times ${p2}`), texte(" (les deux à la fois), est faux.")],
   };
   return [
-    utiliseCours(a, [texte("Événement contraire : "), latex("P(\\overline{A})=1-P(A)")], COURS),
+    utiliseCours(a, [texte("Événement contraire : "), latex("P(\\overline{A})=1-P(A)")], COURS_PROPRIETES),
     calcul(a, [ligne("P(\\overline{A_1})=1-P(A_1)", "événement contraire"), ligne(`=1-${p1}`), ligne(`=${q1}`), ligne("P(\\overline{A_2})=1-P(A_2)", "événement contraire"), ligne(`=1-${p2}`), ligne(`=${q2}`)]),
     resultat(a, reponse(e, "aPannesEcran1")),
     piege(a, [texte("Prendre "), latex("P(A_1)"), texte(" au lieu de sa probabilité contraire quand la question porte sur « ne pas » se produire.")]),
-    utiliseCours(b, utiliseB[e.demandeEcran2], COURS),
+    utiliseCours(b, utiliseB[e.demandeEcran2], COURS_INDEPENDANCE),
     calcul(b, lignes[e.demandeEcran2]),
     resultat(b, reponse(e, "aPannesEcran2")),
     ...(e.demandeEcran2 === "auMoinsUn" ? [verification(b, [texte("Par l'union : "), latex(`${p1}+${p2}-${p1}\\times ${p2}=${dec(v)}`), texte(".")])] : []),
@@ -199,11 +199,11 @@ function etapesAUnion(e: ExerciceFamilleAUnion): EtapeCorrection[] {
   const pA = dec(e.pA);
   const u = dec(e.pAouB);
   return [
-    utiliseCours("a", [texte("Événement contraire : "), latex("P(\\overline{A})=1-P(A)")], COURS),
+    utiliseCours("a", [texte("Événement contraire : "), latex("P(\\overline{A})=1-P(A)")], COURS_PROPRIETES),
     calcul("a", [ligne("P(\\overline{A})=1-P(A)", "événement contraire"), ligne(`=1-${pA}`), ligne(`=${dec(1 - e.pA)}`)]),
     resultat("a", reponse(e, "aUnionEcran1")),
     piege("a", [texte("Confondre "), latex("P(\\overline{A})"), texte(" et "), latex("P(A)"), texte(".")]),
-    utiliseCours("b", [texte("Formule de l'union, avec l'indépendance pour l'intersection : "), latex("P(A\\cup B)=P(A)+P(B)-P(A)\\cdot P(B)")], COURS),
+    utiliseCours("b", [texte("Formule de l'union, avec l'indépendance pour l'intersection : "), latex("P(A\\cup B)=P(A)+P(B)-P(A)\\cdot P(B)")], COURS_PROPRIETES),
     calcul("b", [
       ligne(`${u}=${pA}+P(B)-${pA}\\cdot P(B)`, "on remplace"),
       ligne(`${u}-${pA}=P(B)\\cdot(1-${pA})`, "on isole, P(B) en facteur"),
@@ -214,7 +214,7 @@ function etapesAUnion(e: ExerciceFamilleAUnion): EtapeCorrection[] {
     resultat("b", reponse(e, "aUnionEcran2")),
     verification("b", [latex(`${pA}+${dec(pB, 4)}-${pA}\\times ${dec(pB, 4)}${estDecimalCourt(pB) ? "=" : "\\approx "}${u}`), texte(".")]),
     piege("b", [texte("A et B ne sont pas incompatibles : "), latex(`P(B)=${u}-${pA}`), texte(" oublie le terme "), latex("-P(A)\\cdot P(B)"), texte(".")]),
-    utiliseCours("c", [texte("A et B sont indépendants : "), latex("P(A\\cap B)=P(A)\\cdot P(B)"), texte(", donc savoir que l'un est réalisé ne change pas la probabilité de l'autre")], COURS),
+    utiliseCours("c", [texte("A et B sont indépendants : "), latex("P(A\\cap B)=P(A)\\cdot P(B)"), texte(", donc savoir que l'un est réalisé ne change pas la probabilité de l'autre")], COURS_INDEPENDANCE),
     calcul("c", [
       ligne("P(A|B)=\\dfrac{P(A\\cap B)}{P(B)}", "définition"),
       ligne("=\\dfrac{P(A)\\cdot P(B)}{P(B)}", "indépendance"),
@@ -270,11 +270,11 @@ function etapesBTest(e: ExerciceFamilleBTestIndependance): EtapeCorrection[] {
         ? [texte(`${LIBELLE_VERDICT.independants} (mais pas incompatibles, car `), latex("P(A\\cap B)\\neq 0"), texte(").")]
         : [texte("L'égalité n'est pas vérifiée et "), latex("P(A\\cap B)\\neq 0"), texte(` : ${LIBELLE_VERDICT.ni}.`)];
   return [
-    { ...utiliseCours("a", [texte("On complète les totaux du tableau ; chaque probabilité est un effectif divisé par l'effectif du groupe dans lequel on choisit")], COURS), figureHtml: tableauTestSvg(e, true) },
+    { ...utiliseCours("a", [texte("On complète les totaux du tableau ; chaque probabilité est un effectif divisé par l'effectif du groupe dans lequel on choisit")], COURS_TABLEAU), figureHtml: tableauTestSvg(e, true) },
     calcul("a", lignesA),
     resultat("a", reponse(e, "bIndepEcran1")),
     piege("a", [texte("Diviser par le total général pour "), latex("P(A|B)"), texte(" : on ne choisit que parmi les individus de B.")]),
-    utiliseCours("b", [texte("Incompatibles : "), latex("P(A\\cap B)=0"), texte(". Indépendants : "), latex("P(A\\cap B)=P(A)\\cdot P(B)"), texte(", ou de façon équivalente "), latex("P(A|B)=P(A)"), texte(" — une égalité exacte, vérifiée sur les fractions")], COURS),
+    utiliseCours("b", [texte("Incompatibles : "), latex("P(A\\cap B)=0"), texte(". Indépendants : "), latex("P(A\\cap B)=P(A)\\cdot P(B)"), texte(", ou de façon équivalente "), latex("P(A|B)=P(A)"), texte(" — une égalité exacte, vérifiée sur les fractions")], COURS_INDEPENDANCE),
     calcul("b", lignesB),
     resultat("b", conclusion),
     piege("b", [texte("Incompatibles et indépendants ne sont pas synonymes : deux événements incompatibles de probabilités non nulles ne sont jamais indépendants. Et des valeurs arrondies « presque égales » ne prouvent pas l'indépendance.")]),
@@ -310,7 +310,7 @@ function etapesQuestionTable(t: TableauDouble, type: TypeQuestionTable, ligneT: 
   const [num, den] = fractionDepuisTable(t, type, ligneT, colonne);
   const lignes = lignesFraction4("p", num, den, justificationTable(type));
   return [
-    { ...utiliseCours(L, utiliseTable(t, type, ligneT, colonne), COURS), ...(avecFigure ? { figureHtml: tableauDoubleSvg(t, true, "Tableau des effectifs avec les totaux") } : {}) },
+    { ...utiliseCours(L, utiliseTable(t, type, ligneT, colonne), type.startsWith("cond") ? COURS_CONDITIONNELLE : COURS_TABLEAU), ...(avecFigure ? { figureHtml: tableauDoubleSvg(t, true, "Tableau des effectifs avec les totaux") } : {}) },
     calcul(L, lignes),
     resultat(L, [latex(`p=${frac(num, den)}${num % den === 0 ? "" : egal4(num / den)}`)]),
     piege(L, piegeFr),
@@ -345,7 +345,7 @@ function etapesBRecon(e: ExerciceFamilleBReconstruire): EtapeCorrection[] {
   const tableAvecLibelles: TableauDouble = { libelleLignes: e.contexte.libelleLignes.map((l, i) => `${l} (L${["₁", "₂", "₃"][i]})`), libelleColonnes: e.contexte.libelleColonnes.map((c, j) => `${c} (C${["₁", "₂"][j]})`), cellules: table.cellules };
   const pct = (p: number, total: number, nom: string, v: number): LigneCalcul[] => [ligne(`${nom}=\\dfrac{${p}}{100}\\times ${total}`, `${p} % de l'effectif total`), ligne(`=${v}`)];
   return [
-    utiliseCours("a", [texte("Un pourcentage s'applique à l'effectif du groupe dont il parle : "), latex("\\dfrac{p}{100}\\times N"), texte(" pour toute la population, "), latex("\\dfrac{p}{100}\\times n(L_1)"), texte(" pour un pourcentage « de L₁ »")], COURS),
+    utiliseCours("a", [texte("Un pourcentage s'applique à l'effectif du groupe dont il parle : "), latex("\\dfrac{p}{100}\\times N"), texte(" pour toute la population, "), latex("\\dfrac{p}{100}\\times n(L_1)"), texte(" pour un pourcentage « de L₁ »")], COURS_TABLEAU),
     calcul("a", [
       ...pct(p1, e.total, "n(L_1)", r0),
       ...pct(p2, e.total, "n(L_2)", r1),
@@ -357,7 +357,7 @@ function etapesBRecon(e: ExerciceFamilleBReconstruire): EtapeCorrection[] {
     ]),
     resultat("a", reponse(e, "bReconEcran1")),
     piege("a", [texte(`« ${e.pourcentageReussiteLigne1} % de L₁ » se calcule sur n(L₁) = ${r0}, pas sur l'effectif total ${e.total}.`)]),
-    utiliseCours("b", [texte("Par différence : la colonne "), latex("C_1"), texte(" a pour total son pourcentage global de l'effectif, et chaque ligne redonne son total")], COURS),
+    utiliseCours("b", [texte("Par différence : la colonne "), latex("C_1"), texte(" a pour total son pourcentage global de l'effectif, et chaque ligne redonne son total")], COURS_TABLEAU),
     calcul("b", [
       ligne(`n(C_1)=\\dfrac{${e.pourcentageReussiteGlobale}}{100}\\times ${e.total}`, "pourcentage global"),
       ligne(`=${nC1}`),
@@ -390,7 +390,7 @@ function etapesC(e: ExerciceFamilleC): EtapeCorrection[] {
   const effet = e.demandeEcran3 === "cause1SachantEffet";
   const bayes = bayesEcran3C(e);
   return [
-    { ...utiliseCours("a", [texte("Arbre : d'abord la cause ("), latex("c_1"), texte(" ou "), latex("c_2"), texte("), puis l'effet ; branches issues d'un même nœud de somme 1 ; probabilité d'un chemin = produit des probabilités de ses branches")], COURS), figureHtml: arbreBayesSvg(e) },
+    { ...utiliseCours("a", [texte("Arbre : d'abord la cause ("), latex("c_1"), texte(" ou "), latex("c_2"), texte("), puis l'effet ; branches issues d'un même nœud de somme 1 ; probabilité d'un chemin = produit des probabilités de ses branches")], COURS_BAYES), figureHtml: arbreBayesSvg(e) },
     calcul("a", [
       ligne("P(c_2)=1-P(c_1)", "branches complémentaires"),
       ligne(`=1-${p}`),
@@ -407,11 +407,11 @@ function etapesC(e: ExerciceFamilleC): EtapeCorrection[] {
     resultat("a", reponse(e, "cEcran1")),
     verification("a", [texte("Les quatre chemins ont pour somme 1 : "), latex(`${dec(b1)}+${dec(b2)}+${dec(b3)}+${dec(b4)}=1`), texte(".")]),
     piege("a", [texte("Oublier une branche complémentaire ("), latex("1-P(c_1)"), texte(", "), latex("1-P(E|c_1)"), texte(").")]),
-    utiliseCours("b", [texte("Formule des probabilités totales : "), latex("P(E)=P(c_1\\cap E)+P(c_2\\cap E)")], COURS),
+    utiliseCours("b", [texte("Formule des probabilités totales : "), latex("P(E)=P(c_1\\cap E)+P(c_2\\cap E)")], COURS_BAYES),
     calcul("b", [ligne("P(E)=P(c_1\\cap E)+P(c_2\\cap E)", "probabilités totales"), ligne(`=${dec(b1)}+${dec(b3)}`, "chemins de l'étape 1"), ligne(`=${dec(pE)}`)]),
     resultat("b", reponse(e, "cEcran2")),
     piege("b", [texte("Oublier l'un des deux chemins qui mènent à "), latex("E"), texte(".")]),
-    utiliseCours("c", [texte("Formule de Bayes : "), latex(effet ? "P(c_1|E)=\\dfrac{P(c_1\\cap E)}{P(E)}" : "P(c_1|\\overline{E})=\\dfrac{P(c_1\\cap\\overline{E})}{P(\\overline{E})}"), texte(" (on remonte de l'effet vers la cause)")], COURS),
+    utiliseCours("c", [texte("Formule de Bayes : "), latex(effet ? "P(c_1|E)=\\dfrac{P(c_1\\cap E)}{P(E)}" : "P(c_1|\\overline{E})=\\dfrac{P(c_1\\cap\\overline{E})}{P(\\overline{E})}"), texte(" (on remonte de l'effet vers la cause)")], COURS_BAYES),
     calcul(
       "c",
       effet

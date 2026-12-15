@@ -13,7 +13,7 @@ import { COULEURS } from "./figureRepereIntegrales";
  * (« Corrigé détaillé — comme au tableau »). SANS `docx` : importé par les adaptateurs papier ET par
  * les générateurs interactifs (corrigé de l'étape révélée).
  *
- * - renvois `COURS_*` aux sections du chapitre (§ 1 à 4) ;
+ * - renvois `COURS_*` aux points du chapitre (redécoupage du 15/12/2026 : 12 points, chaque renvoi attribué par sens) ;
  * - nombres : fraction irréductible (`frac`), fraction brute (`brute`), valeur décimale exacte
  *   (« = 0,25 ») ou arrondie comme l'annoncent les consignes (« ≈ 0,27 », au millième sous 0,1) ;
  * - `lignesFraction` : « = n/d » brute, puis la fraction simplifiée, puis la valeur décimale — une
@@ -22,10 +22,17 @@ import { COULEURS } from "./figureRepereIntegrales";
  *   trois ensembles (valeur de chaque zone en KaTeX).
  */
 
-export const COURS_ENSEMBLES = "(cours, point 1)";
-export const COURS_ARBRES = "(cours, point 2)";
-export const COURS_INDEPENDANCE = "(cours, point 3)";
-export const COURS_PROBLEMES = "(cours, point 4)";
+export const COURS_OPERATIONS = "(cours, point 2)";
+export const COURS_FREQUENCE = "(cours, point 3)";
+export const COURS_PROPRIETES = "(cours, point 4)";
+export const COURS_EQUIPROBABILITE = "(cours, point 5)";
+export const COURS_ARBRES = "(cours, point 6)";
+export const COURS_TABLEAU = "(cours, point 7)";
+export const COURS_DENOMBREMENT = "(cours, point 8)";
+export const COURS_CONDITIONNELLE = "(cours, point 9)";
+export const COURS_INDEPENDANCE = "(cours, point 10)";
+export const COURS_BAYES = "(cours, point 11)";
+export const COURS_PROBLEMES = "(cours, point 12)";
 
 export { calcul, latex, ligne, piege, resultat, texte, utilise, verification };
 

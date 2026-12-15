@@ -72,7 +72,7 @@ export const variablesAleatoires: ChapterContent = {
       ],
       utilise: [
         { cible: '6e-6h/analyse-combinatoire#probabilitehypergeometrique', poids: 'indispensable', rappel: '$P(k) = \\dfrac{C_K^k \\times C_{N-K}^{n-k}}{C_N^n}$ pour un tirage **sans remise** ; le dénominateur est toujours $C_N^n$.' },
-        { cible: '6e-6h/probabilites#probabilitesensembles', poids: 'utile', rappel: '$P(A)$ mesure la chance que $A$ se réalise : $0 \\leq P(A) \\leq 1$ et $P(\\bar{A})=1-P(A)$. En situation d\'**équiprobabilité** : $P(A) = \\dfrac{\\text{nombre de cas favorables}}{\\text{nombre de cas possibles}}$ — toujours à vérifier avant de compter.' },
+        { cible: '6e-6h/probabilites#equiprobabilite', poids: 'utile', rappel: '$P(A)$ mesure la chance que $A$ se réalise : $0 \\leq P(A) \\leq 1$ et $P(\\bar{A})=1-P(A)$. En situation d\'**équiprobabilité** : $P(A) = \\dfrac{\\text{nombre de cas favorables}}{\\text{nombre de cas possibles}}$ — toujours à vérifier avant de compter.' },
       ],
       blocks: [
         { kind: 'video', title: 'Variable aléatoire, loi de probabilité et espérance', youtubeId: '7i_g1bBza6g' },
@@ -1980,8 +1980,8 @@ export const variablesAleatoires: ChapterContent = {
         { question: '$X\\sim\\mathcal{B}(100\\,;0{,}5)$ : quelle borne corrigée pour estimer $P(X\\leq55)$ ?', reponse: "$55{,}5$ : $z=\\dfrac{55{,}5-50}{5}=1{,}1$, d'où $\\Phi(1{,}1)\\approx0{,}8643$." },
       ],
       utilise: [
-        { cible: '6e-6h/probabilites#independancebayes', poids: 'indispensable', rappel: 'Si $B_1,\\ldots,B_n$ forment une partition, la loi des probabilités totales donne, pour tout événement $A$ : $P(A) = \\displaystyle\\sum_{i=1}^{n} P(A|B_i) \\times P(B_i)$. Théorème de Bayes : $P(A|B) = \\dfrac{P(B|A) \\times P(A)}{P(B)}$. Bayes permet de **retourner** un conditionnement : tu connais $P(B|A)$, tu en déduis $P(A|B)$.' },
-        { cible: '6e-6h/probabilites#probabilitesensembles', poids: 'indispensable', rappel: 'La probabilité de $A$ **sachant** $B$ : $P(A|B) = \\dfrac{P(A \\cap B)}{P(B)}$, et $P(A|B) \\neq P(B|A)$ en général. $A$ et $B$ sont indépendants si $P(A \\cap B) = P(A) \\times P(B)$.' },
+        { cible: '6e-6h/probabilites#probabilites-totales-bayes', poids: 'indispensable', rappel: 'Si $B_1,\\ldots,B_n$ forment une partition, la loi des probabilités totales donne, pour tout événement $A$ : $P(A) = \\displaystyle\\sum_{i=1}^{n} P(A|B_i) \\times P(B_i)$. Théorème de Bayes : $P(A|B) = \\dfrac{P(B|A) \\times P(A)}{P(B)}$. Bayes permet de **retourner** un conditionnement : tu connais $P(B|A)$, tu en déduis $P(A|B)$.' },
+        { cible: '6e-6h/probabilites#probabilite-conditionnelle', poids: 'indispensable', rappel: 'La probabilité de $A$ **sachant** $B$ : $P(A|B) = \\dfrac{P(A \\cap B)}{P(B)}$, et $P(A|B) \\neq P(B|A)$ en général. $A$ et $B$ sont indépendants si $P(A \\cap B) = P(A) \\times P(B)$.' },
         { cible: '6e-6h/fonctions-logarithmes#inequations', poids: 'utile', rappel: '$\\ln(u) > 0 \\iff u > 1$ et $\\ln(u) < 0 \\iff 0 < u < 1$. Diviser par un logarithme négatif, comme $\\ln(0{,}8)$, inverse le sens.' },
       ],
       blocks: [
@@ -2032,7 +2032,7 @@ export const variablesAleatoires: ChapterContent = {
           tag: 'bayes-test-medical-widget',
           label: 'Manipule toi-même : Bayes à deux catégories (rappel)',
           caption:
-            'Rappel de [[6e-6h/probabilites#independancebayes]] avant de passer à trois catégories. Règle la proportion de malades ' +
+            'Rappel de [[6e-6h/probabilites#probabilites-totales-bayes]] avant de passer à trois catégories. Règle la proportion de malades ' +
             'et les deux taux de tests positifs. Puis compare « malade sachant que le test est ' +
             'positif » à « test positif sachant que la personne est malade ». Les fréquences ' +
             'naturelles sur 1 000 personnes suivent la formule des probabilités totales.',
@@ -2041,7 +2041,7 @@ export const variablesAleatoires: ChapterContent = {
           kind: 'definition',
           label: 'Probabilités totales et formule de Bayes',
           items: [
-            'Une population se partage en 3 catégories $C_1$, $C_2$, $C_3$. Leurs probabilités sont $P(C_1)$, $P(C_2)$, $P(C_3)$ (somme 1). Un critère $S$ arrive avec la probabilité $P(S\\mid C_i)$ dans chaque catégorie. C\'est une probabilité conditionnelle, notée $P(A\\mid B)$ ([[6e-6h/probabilites#probabilitesensembles]]) : on calcule une probabilité en sachant qu\'un autre événement est arrivé. **Formule des probabilités totales** (3 termes) :',
+            'Une population se partage en 3 catégories $C_1$, $C_2$, $C_3$. Leurs probabilités sont $P(C_1)$, $P(C_2)$, $P(C_3)$ (somme 1). Un critère $S$ arrive avec la probabilité $P(S\\mid C_i)$ dans chaque catégorie. C\'est une probabilité conditionnelle, notée $P(A\\mid B)$ ([[6e-6h/probabilites#probabilite-conditionnelle]]) : on calcule une probabilité en sachant qu\'un autre événement est arrivé. **Formule des probabilités totales** (3 termes) :',
             '$P(S) = P(C_1)\\,P(S\\mid C_1)$ $+\\,P(C_2)\\,P(S\\mid C_2)$ $+\\,P(C_3)\\,P(S\\mid C_3)$',
             "Probabilité « inverse » : appartenir à la catégorie $C_j$, sachant que le critère est arrivé (**théorème de Bayes**) :",
             '$P(C_j\\mid S) = \\dfrac{P(C_j)\\,P(S\\mid C_j)}{P(S)}$',
@@ -2057,7 +2057,7 @@ export const variablesAleatoires: ChapterContent = {
             "in the Doctrine of Chances. Bayes voulait remonter des effets observés " +
             "vers leurs causes probables. C'est exactement ce que fait $P(C_j\\mid S)$. Laplace " +
             "retrouve la formule de son côté en 1774, et lui donne sa forme générale. " +
-            "En probabilités ([[6e-6h/probabilites#independancebayes]]), elle sert avec deux causes (un test médical) ; ici, elle en compte trois.",
+            "En probabilités ([[6e-6h/probabilites#probabilites-totales-bayes]]), elle sert avec deux causes (un test médical) ; ici, elle en compte trois.",
         },
         {
           kind: 'illustration',
@@ -2126,7 +2126,7 @@ export const variablesAleatoires: ChapterContent = {
             },
             {
               kind: 'para',
-              text: '$P(S)=P(S\\cap C_1)+P(S\\cap C_2)$ $+\\,P(S\\cap C_3)$ et $P(S\\cap C_i)=P(C_i)\\,P(S\\mid C_i)$ — **probabilité d\'une réunion d\'événements incompatibles, puis définition d\'une probabilité conditionnelle** ([[6e-6h/probabilites#probabilitesensembles]]).',
+              text: '$P(S)=P(S\\cap C_1)+P(S\\cap C_2)$ $+\\,P(S\\cap C_3)$ et $P(S\\cap C_i)=P(C_i)\\,P(S\\mid C_i)$ — **probabilité d\'une réunion d\'événements incompatibles, puis définition d\'une probabilité conditionnelle** ([[6e-6h/probabilites#probabilite-conditionnelle]]).',
             },
             {
               kind: 'para',
@@ -2333,7 +2333,7 @@ export const variablesAleatoires: ChapterContent = {
       ],
       utilise: [
         { cible: '6e-6h/fonctions-logarithmes#equations', poids: 'utile', rappel: '$a^x = b$ (avec $b>0$) donne $x = \\log_a(b) = \\dfrac{\\ln(b)}{\\ln(a)}$ ; $\\log_a(u) = b$ donne $u = a^b$.' },
-        { cible: '6e-6h/probabilites#tiragesarbres', poids: 'utile', rappel: 'La probabilité d\'un **chemin**, c\'est le produit des probabilités des branches traversées ; la probabilité d\'un **événement**, c\'est la somme des probabilités des chemins qui y mènent.' },
+        { cible: '6e-6h/probabilites#arbre-pondere', poids: 'utile', rappel: 'La probabilité d\'un **chemin**, c\'est le produit des probabilités des branches traversées ; la probabilité d\'un **événement**, c\'est la somme des probabilités des chemins qui y mènent.' },
         { cible: '6e-6h/analyse-combinatoire#probabilitehypergeometrique', poids: 'utile', rappel: '$P(k) = \\dfrac{C_K^k \\times C_{N-K}^{n-k}}{C_N^n}$ pour un tirage **sans remise** ; le dénominateur est toujours $C_N^n$.' },
       ],
       blocks: [
@@ -2661,7 +2661,7 @@ export const variablesAleatoires: ChapterContent = {
         },
         {
           kind: 'piege',
-          text: "Aucune loi du chapitre ne convient toujours. Parfois, la probabilité change d'une épreuve à l'autre sans que ce soit un tirage sans remise. Par exemple, un joueur progresse à chaque essai. Ce n'est alors ni binomial ni hypergéométrique. On construit la loi « à la main », avec un arbre ([[6e-6h/probabilites#tiragesarbres]]) et le point [[#variablesdiscretes]]. Et une approximation (normale ou Poisson) remplace une binomiale **seulement** quand ses conditions sont vérifiées.",
+          text: "Aucune loi du chapitre ne convient toujours. Parfois, la probabilité change d'une épreuve à l'autre sans que ce soit un tirage sans remise. Par exemple, un joueur progresse à chaque essai. Ce n'est alors ni binomial ni hypergéométrique. On construit la loi « à la main », avec un arbre ([[6e-6h/probabilites#arbre-pondere]]) et le point [[#variablesdiscretes]]. Et une approximation (normale ou Poisson) remplace une binomiale **seulement** quand ses conditions sont vérifiées.",
         },
         {
           kind: 'entrainement',

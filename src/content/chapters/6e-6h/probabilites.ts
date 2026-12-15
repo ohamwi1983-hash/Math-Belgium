@@ -1,6 +1,8 @@
 import type { ChapterContent } from '../../types'
 import { lexiqueProbabilites } from '../../lexiques/6e-6h/probabilites'
 
+const R = String.raw
+
 export const probabilites: ChapterContent = {
   level: '6e (6h)',
   levelSlug: '6e-6h',
@@ -16,32 +18,33 @@ export const probabilites: ChapterContent = {
 
   sections: [
     {
-      id: 'probabilitesensembles',
+      id: 'experience-aleatoire',
       number: 1,
-      title: 'Probabilités et ensembles',
-      kicker: '0 ≤ P(A) ≤ 1 — équiprobabilité : favorables / possibles',
-      titreCourt: 'Probabilités et ensembles',
-      partie: 'Ensembles, arbres et tirages',
+      title: 'Expérience aléatoire, catégorie d’épreuves et événements',
+      kicker: 'expérience aléatoire, catégorie d’épreuves Ω, événement, contraire',
+      titreCourt: 'Expérience et événements',
+      partie: 'Expériences et événements',
+      // Redécoupage du 15/12/2026 (synthèses du manuel) : héritier principal de l'ancien point « probabilitesensembles ».
+      anciensIds: ['probabilitesensembles'],
       essentiel: [
-        '$P(A)$ mesure la chance que $A$ se réalise : $0 \\leq P(A) \\leq 1$ et $P(\\bar{A})=1-P(A)$. En situation d\'**équiprobabilité** : $P(A) = \\dfrac{\\text{nombre de cas favorables}}{\\text{nombre de cas possibles}}$. Vérifie-la toujours avant de compter.',
-        '$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$ : tu **retires** l\'intersection. Sinon, elle est comptée deux fois.',
-        'La probabilité de $A$ **sachant** $B$ : $P(A|B) = \\dfrac{P(A \\cap B)}{P(B)}$. En général, $P(A|B) \\neq P(B|A)$. $A$ et $B$ sont indépendants si $P(A \\cap B) = P(A) \\times P(B)$.',
+        R`Une **expérience aléatoire** se répète dans les mêmes conditions. On connaît tous ses résultats possibles, mais le hasard décide lequel sort.`,
+        R`L'ensemble de tous les résultats possibles est l'univers $\Omega$, aussi appelé **catégorie d'épreuves**. Un **événement** est une partie de $\Omega$.`,
+        R`L'événement impossible est $\emptyset$, l'événement certain est $\Omega$. Le contraire de $A$ se note $\bar{A}$ : $A \cup \bar{A} = \Omega$ et $A \cap \bar{A} = \emptyset$.`,
       ],
       enTroisPhrases: [
-        'Une probabilité mesure la chance qu\'un événement se réalise, entre 0 et 1.',
-        '$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$ : on **retire** l\'intersection, comptée deux fois.',
-        '$P(A|B) = \\dfrac{P(A \\cap B)}{P(B)}$, et en général $P(A|B) \\neq P(B|A)$.',
+        R`Une expérience aléatoire a plusieurs résultats possibles, et le hasard choisit lequel sort.`,
+        R`L'univers $\Omega$ (ou catégorie d'épreuves) contient tous les résultats ; un événement en est une partie.`,
+        R`Le contraire $\bar{A}$ contient tous les résultats qui ne sont pas dans $A$.`,
       ],
       cartes: [
-        { question: 'Au lancer de 2 dés, les 11 sommes de 2 à 12 sont-elles équiprobables ?', reponse: 'Non : 2 ne s\'obtient que par (1;1), $\\frac{1}{36}$ ; 9 s\'obtient de 4 façons, $\\frac{4}{36}$.' },
-        { question: 'Sur 40 personnes, $n(A)=18$, $n(B)=15$, $n(A \\cap B)=6$ : que vaut $P(A \\cup B)$ ?', reponse: '$\\frac{18}{40} + \\frac{15}{40} - \\frac{6}{40} = \\frac{27}{40}$.' },
-        { question: 'Même groupe : que valent $P(A|B)$ et $P(B|A)$ ?', reponse: '$P(A|B) = \\frac{6}{15} = 0{,}4$ et $P(B|A) = \\frac{6}{18} = \\frac{1}{3}$ : même numérateur, pas le même dénominateur.' },
-        { question: 'Deux événements incompatibles, de probabilités non nulles, peuvent-ils être indépendants ?', reponse: 'Jamais : $P(A \\cap B) = 0$ alors que $P(A) \\times P(B) > 0$.' },
+        { question: R`On lance deux fois une pièce de monnaie et on note les faces. Écris $\Omega$.`, reponse: R`$\Omega = \{PP\,;PF\,;FP\,;FF\}$ : 4 résultats possibles.` },
+        { question: R`Deux dés, on note la somme : quel est le contraire de « la somme vaut au moins 10 » ?`, reponse: R`« La somme vaut au plus 9 » : $\{2\,;3\,;\ldots\,;9\}$.` },
+        { question: R`Comment note-t-on l'événement impossible ? Et l'événement certain ?`, reponse: R`L'impossible est $\emptyset$, l'ensemble vide. Le certain est $\Omega$ tout entier.` },
       ],
+      origineCartes: [null, null, null],
+      origineBlocs: ['probabilitesensembles:0', 'probabilitesensembles:3', 'probabilitesensembles:4', null, 'probabilitesensembles:5', null, null, null],
       blocks: [
         { kind: 'video', title: 'Probabilités et ensembles (1/3) — expérience aléatoire, événement, fréquence', youtubeId: 'N1kfU7qjA4o' },
-        { kind: 'video', title: 'Probabilités et ensembles (2/3) — Venn, union, tableau à double entrée', youtubeId: 'pZ-1sVqPrVM' },
-        { kind: 'video', title: 'Probabilités et ensembles (3/3) — probabilité conditionnelle et indépendance', youtubeId: '6xOx49Y-Clk' },
         {
           kind: 'intuition',
           label: 'Pour visualiser une expérience aléatoire',
@@ -65,6 +68,15 @@ export const probabilites: ChapterContent = {
         },
         {
           kind: 'definition',
+          label: 'Catégorie d’épreuves',
+          items: [
+            R`L'univers $\Omega$ porte aussi un autre nom : la **catégorie d'épreuves** de l'expérience. C'est l'ensemble de tous ses résultats possibles.`,
+            R`Au lancer d'un dé cubique bien équilibré, on ne peut pas prévoir la face du dessus. Mais on connaît tous les résultats possibles : $\Omega = \{1\,;2\,;3\,;4\,;5\,;6\}$.`,
+            R`On traite aussi un phénomène naturel (la météo, un séisme) comme une expérience aléatoire. Il faut alors fixer des conditions précises, et une façon de noter ce qu'on observe.`,
+          ],
+        },
+        {
+          kind: 'definition',
           label: 'Événement, et cas particuliers',
           items: [
             'Un événement, c\'est une partie de $\\Omega$ (un sous-ensemble). On le décrit souvent ' +
@@ -78,77 +90,152 @@ export const probabilites: ChapterContent = {
           ],
         },
         {
-          kind: 'definition',
-          label: 'Définition — probabilité',
-          items: [
-            '$P(A)$ mesure la chance que $A$ se réalise : $0 \\leq P(A) \\leq 1$. On a ' +
-              '$P(\\Omega)=1$ (certitude), $P(\\emptyset)=0$ (impossibilité) et ' +
-              '$P(\\bar{A})=1-P(A)$ (contraire). Parfois, tous les résultats ont la même chance de ' +
-              'sortir : on parle d\'**équiprobabilité**. Les cas favorables sont les issues qui ' +
-              'réalisent l\'événement. Alors, c\'est simple : ' +
-              '$P(A) = \\dfrac{\\text{nombre de cas favorables}}{\\text{nombre de cas possibles}}$.',
-          ],
-        },
-        {
-          kind: 'piege',
-          label: "Piège classique — vérifier l'équiprobabilité avant de compter",
-          text:
-            'Au lancer de 2 dés, $\\Omega=\\{2,3,\\ldots,12\\}$ : ce sont les 11 sommes possibles. ' +
-            'Mais ces 11 résultats **ne sont pas** équiprobables ! Un total de 2 ne s\'obtient que par ' +
-            '(1;1) : une seule façon sur 36. Un total de 9 s\'obtient par (3;6), (4;5), (5;4), ' +
-            '(6;3) : 4 façons. $P$(total=9) $= \\frac{4}{36}$ est donc **plus grande** que ' +
-            '$P$(total=2) $= \\frac{1}{36}$. Et aucune des deux ne vaut $\\frac{1}{11}$. La formule ' +
-            '« favorables / possibles » n\'est valable **que** si les résultats sont équiprobables. ' +
-            'Vérifie-le toujours avant de compter.',
-        },
-        {
-          kind: 'historique',
-          titre: 'Des jeux de dés qui ont fondé toute une science',
-          text:
-            'Vers 1620, des joueurs de Florence posent une question à **Galilée**. Avec 3 dés, les ' +
-            'sommes 9 et 10 s\'écrivent chacune de 6 façons, sans tenir compte de l\'ordre. Pourtant, ' +
-            'le 10 sort plus souvent. Galilée compte les 216 triplets **ordonnés** (1er, 2e, 3e ' +
-            'dé) : 25 donnent 9, 27 donnent 10. C\'est exactement le piège ci-dessus : les ' +
-            'décompositions ne sont pas équiprobables. En 1654, le chevalier de Méré, un joueur ' +
-            'passionné, pose deux questions à **Blaise Pascal**. Première question : il gagne en ' +
-            'pariant sur « au moins un 6 en 4 lancers d\'un dé ». Il croit que « au moins un double ' +
-            'six en 24 lancers de deux dés » revient au même. Pourquoi perd-il à ce pari-là (réponse ' +
-            'au point [[#probabilitesproblemes]]) ? Deuxième question : comment partager de façon juste la mise d\'une partie ' +
-            'arrêtée avant la fin (le « problème des partis ») ? Pascal en discute par lettres avec ' +
-            '**Pierre de Fermat**. Leurs lettres de 1654 sont vues aujourd\'hui comme la naissance ' +
-            'de la théorie des probabilités, comme une vraie science mathématique. Leur idée ' +
-            'centrale : compter avec soin **toutes** les issues équiprobables, sans en oublier ' +
-            'ni en compter une deux fois.',
-          image: {
-            src: '/images/historique/pascal.jpg',
-            alt: 'Portrait de Blaise Pascal',
-            caption: 'Blaise Pascal (1623–1662), portrait conservé au château de Versailles.',
-          },
-        },
-        {
           kind: 'para',
-          text:
-            'Voici le comptage de Galilée, avec les 216 triplets ordonnés de 3 dés équilibrés. Entre parenthèses, le nombre d\'ordres possibles pour chaque décomposition :',
+          text: R`Le tableau ci-dessous décrit quatre expériences aléatoires. Pour chacune, il donne la catégorie d'épreuves $\Omega$ et quelques événements, écrits comme des ensembles.`,
         },
         {
           kind: 'featureTable',
-          headers: ['Somme', 'Décompositions (triplets ordonnés)', 'Probabilité'],
+          headers: ['Expérience', 'Catégorie d’épreuves Ω', 'Événement'],
           rows: [
-            ['9', '1+2+6 (6), 1+3+5 (6), 1+4+4 (3), 2+2+5 (3), 2+3+4 (6), 3+3+3 (1) : 25 triplets', '$\\frac{25}{216} \\approx 0{,}116$'],
-            ['10', '1+3+6 (6), 1+4+5 (6), 2+2+6 (3), 2+3+5 (6), 2+4+4 (3), 3+3+4 (3) : 27 triplets', { text: '$\\frac{27}{216} = 0{,}125$', tone: 'good' }],
+            [R`Lancer un dé`, R`$\{1\,;2\,;\ldots\,;6\}$`, R`$A$ « obtenir un multiple de 3 » : $A = \{3\,;6\}$`],
+            [R`Lancer une pièce de monnaie`, R`$\{P\,;F\}$`, R`$B$ « obtenir face » : $B = \{F\}$`],
+            [R`Lancer deux dés et noter la somme`, R`$\{2\,;3\,;\ldots\,;12\}$`, R`$C$ « la somme vaut 7 » : $C = \{7\}$`],
+            ['', '', R`$D$ « la somme vaut au moins 10 » : $D = \{10\,;11\,;12\}$`],
+            ['', '', R`$E$ « la somme vaut au plus 9 » : $E = \{2\,;3\,;\ldots\,;9\}$`],
+            ['', '', R`$F$ « la somme vaut 1 » : $F = \emptyset$`],
+            ['', '', R`$G$ « la somme est entre 2 et 12 » : $G = \Omega$`],
+            [R`Mesurer la durée de vie d'une ampoule, en heures`, R`$[0\,;+\infty[$`, R`$H$ « elle dure plus de 1 500 heures » : $H = ]1\,500\,;+\infty[$`],
           ],
         },
+        {
+          kind: 'para',
+          text: R`Dans ce tableau, $B$ et $C$ sont des événements élémentaires : un seul résultat chacun. $F$ est un événement impossible et $G$ un événement certain. $D$ et $E$ sont des événements contraires : chaque somme possible est dans l'un ou dans l'autre, jamais dans les deux. On écrit $E = \bar{D}$.`,
+        },
+      ],
+    },
+    {
+      id: 'operations-evenements',
+      number: 2,
+      title: 'Opérations sur les événements : « ou », « et », incompatibles',
+      kicker: 'A ou B = A ∪ B ; A et B = A ∩ B ; incompatibles : A ∩ B = ∅',
+      titreCourt: 'Ou, et, incompatibles',
+      partie: 'Expériences et événements',
+      essentiel: [
+        R`« $A$ ou $B$ » est l'**union** $A \cup B$ : au moins un des deux est réalisé. « $A$ et $B$ » est l'**intersection** $A \cap B$ : les deux en même temps.`,
+        R`$A$ et $B$ sont **incompatibles** s'ils ne peuvent pas être réalisés ensemble : $A \cap B = \emptyset$.`,
+      ],
+      enTroisPhrases: [
+        R`On combine deux événements avec « ou » et avec « et ».`,
+        R`« $A$ ou $B$ » : au moins un des deux ; « $A$ et $B$ » : les deux à la fois.`,
+        R`Deux événements incompatibles ne sont jamais réalisés ensemble : $A \cap B = \emptyset$.`,
+      ],
+      cartes: [
+        { question: R`Au dé, $A = \{1\,;2\,;3\}$ et $B = \{2\,;4\,;6\}$. Que valent $A \cup B$ et $A \cap B$ ?`, reponse: R`$A \cup B = \{1\,;2\,;3\,;4\,;6\}$ et $A \cap B = \{2\}$.` },
+        { question: R`Dans « $A$ ou $B$ », le cas où les deux sont réalisés compte-t-il ?`, reponse: R`Oui : « $A$ ou $B$ » est réalisé dès qu'au moins un des deux l'est.` },
+        { question: R`Que veut dire « $A$ et $B$ sont incompatibles » ?`, reponse: R`Ils ne peuvent pas être réalisés ensemble : $A \cap B = \emptyset$.` },
+      ],
+      origineCartes: [null, null, null],
+      origineBlocs: ['probabilitesensembles:1', null, 'probabilitesensembles:25', 'probabilitesensembles:26', null, null],
+      blocks: [
+        { kind: 'video', title: 'Probabilités et ensembles (2/3) — Venn, union, tableau à double entrée', youtubeId: 'pZ-1sVqPrVM' },
+        {
+          kind: 'definition',
+          label: 'Les événements « A ou B » et « A et B »',
+          items: [
+            R`Une même expérience aléatoire a souvent plusieurs événements. On les combine comme des ensembles. Un diagramme de Venn les dessine comme des disques dans un cadre, qui représente $\Omega$.`,
+            R`L'événement « $A$ ou $B$ » est réalisé dès qu'au moins un des deux est réalisé : $A$, ou $B$, ou les deux à la fois. C'est l'**union** $A \cup B$.`,
+            R`L'événement « $A$ et $B$ » est réalisé seulement quand $A$ et $B$ sont réalisés en même temps. C'est l'**intersection** $A \cap B$.`,
+          ],
+        },
+        { kind: 'subheading', text: 'Représenter A∪B et A∩B' },
+        {
+          kind: 'illustrationGroup',
+          items: [
+            { kind: 'vennDiagram', labelA: 'A', labelB: 'B', mode: 'highlightUnion', caption: '« A ou B » = $A \\cup B$ : réalisé dès que l\'**un au moins** des deux se réalise.' },
+            { kind: 'vennDiagram', labelA: 'A', labelB: 'B', mode: 'highlightIntersection', caption: '« A et B » = $A \\cap B$ : réalisé seulement si les **deux** se réalisent en même temps.' },
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'carte rouge ou as',
+          formula: R`On tire une carte au hasard dans un jeu de 52 cartes. $A$ est l'événement « tirer une carte rouge » et $B$ l'événement « tirer un as ». Décris « $A$ et $B$ » et « $A$ ou $B$ », puis compte leurs cartes.`,
+          steps: [
+            { tag: 'A et B', text: R`Une carte rouge qui est aussi un as : l'as de cœur ou l'as de carreau. $A \cap B$ contient 2 cartes.` },
+            { tag: 'A ou B', text: R`Une carte rouge, ou un as, ou les deux. Il y a 26 cartes rouges et 4 as. Mais les 2 as rouges sont déjà parmi les cartes rouges : $26 + 4 - 2 = 28$.` },
+          ],
+          result: { tag: 'résultat', text: R`$A \cap B$ contient 2 cartes et $A \cup B$ en contient 28. Chaque as rouge n'est compté qu'une fois.` },
+        },
+        {
+          kind: 'definition',
+          label: 'Événements incompatibles',
+          items: [
+            R`Deux événements sont **incompatibles** quand ils ne peuvent pas être réalisés en même temps. L'événement « $A$ et $B$ » est alors impossible : $A \cap B = \emptyset$.`,
+            R`Par exemple, quand on tire une carte, « tirer un pique » et « tirer une carte rouge » sont incompatibles : un pique est toujours noir.`,
+            R`Un événement et son contraire sont toujours incompatibles : $A \cap \bar{A} = \emptyset$. Ensemble, ils remplissent tout l'univers : $A \cup \bar{A} = \Omega$.`,
+            R`Attention : incompatibles ne veut pas dire indépendants. Ce sont deux notions bien différentes (point [[#independance]]).`,
+          ],
+        },
+      ],
+    },
+    {
+      id: 'frequence-probabilite',
+      number: 3,
+      title: 'Fréquence et probabilité : a posteriori et a priori',
+      kicker: 'la fréquence se stabilise : probabilité a posteriori ; sans expérience : a priori',
+      titreCourt: 'Fréquence et probabilité',
+      partie: 'Calculer une probabilité',
+      essentiel: [
+        R`Quand on répète une expérience un très grand nombre de fois, la **fréquence** d'un événement se stabilise. Cette valeur est sa probabilité **a posteriori**, ou expérimentale.`,
+        R`Une probabilité **a priori**, ou théorique, se trouve sans expérience, à partir d'un modèle : $\dfrac{1}{6}$ pour une face d'un dé équilibré.`,
+        R`La fréquence **fluctue** toujours un peu : l'écart typique avec la probabilité diminue comme $\dfrac{1}{\sqrt{n}}$.`,
+      ],
+      enTroisPhrases: [
+        R`Une fréquence se calcule en répétant l'expérience, et elle se stabilise.`,
+        R`La valeur où elle se stabilise est la probabilité a posteriori.`,
+        R`Une probabilité a priori se trouve sans expérience, grâce à un modèle.`,
+      ],
+      cartes: [
+        { question: R`Qu'appelle-t-on probabilité a posteriori ?`, reponse: R`La valeur où se stabilise la fréquence quand on répète l'expérience un très grand nombre de fois.` },
+        { question: R`Une probabilité a priori, c'est quoi ? Donne un exemple.`, reponse: R`Une probabilité connue sans expérience, par un modèle : $\dfrac{1}{6}$ pour chaque face d'un dé bien équilibré.` },
+        { question: R`49 « pile » en 100 lancers : que vaut la fréquence de « pile » ?`, reponse: R`$\dfrac{49}{100} = 0{,}49$ : proche de $0{,}5$, sans tomber pile dessus.` },
+      ],
+      origineCartes: [null, null, null],
+      origineBlocs: ['probabilitesensembles:11', 'probabilitesensembles:12', null, null, 'probabilitesensembles:13', 'probabilitesensembles:14', 'probabilitesensembles:15', 'probabilitesensembles:16', 'probabilitesensembles:17', 'probabilitesensembles:18', null, 'probabilitesensembles:54'],
+      blocks: [
         { kind: 'subheading', text: 'Probabilité expérimentale (fréquentielle) et probabilité théorique' },
         {
           kind: 'definition',
           label: 'Deux façons d\'obtenir une probabilité',
           items: [
-            'La probabilité théorique se calcule **sans** rien expérimenter, à partir d\'un modèle. ' +
-              'Le plus souvent, ce modèle suppose des issues équiprobables (comme ci-dessus). La ' +
-              'probabilité expérimentale (ou fréquentielle) fait l\'inverse. Tu répètes l\'expérience ' +
+            'La probabilité théorique (on dit aussi **a priori**) se calcule **sans** rien expérimenter, à partir d\'un modèle. ' +
+              'Le plus souvent, ce modèle suppose des issues équiprobables (point [[#equiprobabilite]]). La ' +
+              'probabilité expérimentale (ou fréquentielle, ou **a posteriori**) fait l\'inverse. Tu répètes l\'expérience ' +
               'un très grand nombre de fois. La **fréquence** de l\'événement, c\'est le nombre de ' +
               'fois où il arrive, divisé par le nombre d\'essais. Elle se stabilise autour d\'une ' +
               'valeur : c\'est cette valeur que tu retiens comme probabilité.',
+          ],
+        },
+        {
+          kind: 'para',
+          text: R`Voici un exemple. Pour une pièce bien équilibrée, la probabilité a priori de « pile » vaut $\dfrac{1}{2}$. Dans une classe, 26 élèves lancent chacun une pièce 10 fois. On additionne les « pile » élève après élève. Puis on calcule la fréquence de « pile » après 10, 20, 30… lancers. La valeur où elle se stabilise est la probabilité a posteriori de « pile ».`,
+        },
+        {
+          kind: 'featureTable',
+          headers: ['Lancers', 'Piles', 'Fréquence', 'Lancers', 'Piles', 'Fréquence'],
+          rows: [
+            ['10', '7', '0,700', '140', '69', '0,493'],
+            ['20', '11', '0,550', '150', '73', '0,487'],
+            ['30', '15', '0,500', '160', '75', '0,469'],
+            ['40', '23', '0,575', '170', '81', '0,476'],
+            ['50', '28', '0,560', '180', '85', '0,472'],
+            ['60', '34', '0,567', '190', '90', '0,474'],
+            ['70', '39', '0,557', '200', '97', '0,485'],
+            ['80', '44', '0,550', '210', '105', '0,500'],
+            ['90', '47', '0,522', '220', '110', '0,500'],
+            ['100', '49', '0,490', '230', '112', '0,487'],
+            ['110', '55', '0,500', '240', '119', '0,496'],
+            ['120', '61', '0,508', '250', '125', '0,500'],
+            ['130', '66', '0,508', '260', '131', '0,504'],
           ],
         },
         {
@@ -286,6 +373,248 @@ export const probabilites: ChapterContent = {
             '$\\dfrac{35}{50} = 70\\,\\%$. C\'est encore une fréquence, mais calculée sur des simulations.',
           domaines: ['Météorologie', 'Statistique'],
         },
+        {
+          kind: 'historique',
+          titre: 'Quételet : des fréquences qui ne bougent presque pas',
+          text: R`Au 19e siècle, le Belge **Adolphe Quételet** (1796–1874) fonde l'Observatoire de Bruxelles. Il rassemble aussi des milliers de relevés sur la population : tailles, naissances, mariages, crimes. Chaque cas est imprévisible. Pourtant, ces fréquences changent très peu d'une année à l'autre. C'est la stabilisation des fréquences de ce point, observée sur tout un pays. En 1835, il en tire un livre où il décrit « l'homme moyen ». On lui doit aussi l'indice de masse corporelle, encore utilisé par les médecins.`,
+          image: {
+            src: '/images/historique/quetelet.jpg',
+            alt: 'Portrait d’Adolphe Quételet',
+            caption: 'Lambert Adolphe Jacques Quételet (1796–1874), photographie d’époque.',
+          },
+        },
+        {
+          kind: 'entrainement',
+          title: 'Fréquence et probabilité',
+          generatorId: '6gen75',
+          description: [
+            'Confronte un modèle à des données simulées : dé équilibré ou truqué, somme de deux dés. ' +
+              'Puis un objet sans modèle connu d\'avance : sa probabilité ne peut qu\'être estimée par une fréquence.',
+          ],
+          chantier: '6e-6h',
+          whereLabel: '6e (6h) → « 75. Fréquence et probabilité »',
+        },
+      ],
+    },
+    {
+      id: 'proprietes',
+      number: 4,
+      title: 'Les propriétés d’une probabilité',
+      kicker: '0 ≤ P(A) ≤ 1 ; P(Ā) = 1 − P(A) ; P(A ∪ B) = P(A) + P(B) − P(A ∩ B)',
+      titreCourt: 'Propriétés',
+      partie: 'Calculer une probabilité',
+      essentiel: [
+        R`Pour tout événement $A$ : $0 \leq P(A) \leq 1$, $P(\emptyset) = 0$, $P(\Omega) = 1$ et $P(\bar{A}) = 1 - P(A)$.`,
+        R`$P(A \cup B) = P(A) + P(B) - P(A \cap B)$ : tu **retires** l'intersection. Sinon, elle est comptée deux fois.`,
+        R`Si $A$ et $B$ sont incompatibles, $P(A \cap B) = 0$ et $P(A \cup B) = P(A) + P(B)$.`,
+      ],
+      enTroisPhrases: [
+        R`Une probabilité est toujours comprise entre 0 et 1.`,
+        R`$P(A \cup B) = P(A) + P(B) - P(A \cap B)$ : on **retire** l'intersection, comptée deux fois.`,
+        R`Le contraire se calcule par $P(\bar{A}) = 1 - P(A)$.`,
+      ],
+      cartes: [
+        { question: 'Sur 40 personnes, $n(A)=18$, $n(B)=15$, $n(A \\cap B)=6$ : que vaut $P(A \\cup B)$ ?', reponse: '$\\frac{18}{40} + \\frac{15}{40} - \\frac{6}{40} = \\frac{27}{40}$.' },
+        { question: R`On sait que $P(A) = 0{,}35$. Que vaut $P(\bar{A})$ ?`, reponse: R`$1 - 0{,}35 = 0{,}65$.` },
+        { question: R`$A$ et $B$ sont incompatibles, $P(A) = 0{,}2$ et $P(B) = 0{,}5$. Que vaut $P(A \cup B)$ ?`, reponse: R`$P(A \cap B) = 0$, donc $P(A \cup B) = 0{,}2 + 0{,}5 = 0{,}7$.` },
+      ],
+      origineCartes: ['probabilitesensembles:1', null, null],
+      origineBlocs: ['probabilitesensembles:6', null, null, 'probabilitesensembles:27', 'probabilitesensembles:28', 'probabilitesensembles:29', 'probabilitesensembles:30', 'probabilitesensembles:31', 'probabilitesensembles:32', null],
+      blocks: [
+        {
+          kind: 'definition',
+          label: 'Définition — probabilité',
+          items: [
+            '$P(A)$ mesure la chance que $A$ se réalise : $0 \\leq P(A) \\leq 1$. On a ' +
+              '$P(\\Omega)=1$ (certitude), $P(\\emptyset)=0$ (impossibilité) et ' +
+              '$P(\\bar{A})=1-P(A)$ (contraire). Parfois, tous les résultats ont la même chance de ' +
+              'sortir : on parle d\'**équiprobabilité** (point [[#equiprobabilite]]). Les cas favorables sont les issues qui ' +
+              'réalisent l\'événement. Alors, c\'est simple : ' +
+              '$P(A) = \\dfrac{\\text{nombre de cas favorables}}{\\text{nombre de cas possibles}}$.',
+          ],
+        },
+        {
+          kind: 'para',
+          text: R`Une probabilité se comporte comme une fréquence en statistique. Le tableau met les deux côte à côte, pour deux événements $A$ et $B$ d'une même expérience aléatoire.`,
+        },
+        {
+          kind: 'featureTable',
+          headers: ['Fréquences (statistique)', 'Probabilités'],
+          rows: [
+            [R`La fréquence d'une valeur est comprise entre 0 % et 100 %.`, R`La probabilité d'un événement élémentaire est comprise entre 0 et 1.`],
+            [R`La fréquence d'un groupe de valeurs est la somme de leurs fréquences.`, R`La probabilité de $A$ est la somme des probabilités des événements élémentaires qui forment $A$. Donc $0 \leq P(A) \leq 1$.`],
+            [R`Toutes les fréquences ensemble font 100 %.`, R`Les probabilités de tous les événements élémentaires ensemble font 1.`],
+          ],
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'vennDiagram',
+            labelA: 'A',
+            labelB: 'B',
+            mode: 'counts',
+            counts: { aOnly: '12', both: '6', bOnly: '9', neither: '13' },
+            caption: 'Groupe de 40 personnes, $n(A)$=18, $n(B)$=15, $n(A \\cap B)$=6 : les 4 régions se partagent les 40 personnes sans chevauchement.',
+          },
+        },
+        {
+          kind: 'definition',
+          label: 'Union, intersection, inclusion-exclusion',
+          items: ['$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$'],
+        },
+        {
+          kind: 'para',
+          text:
+            'Tu additionnes les deux probabilités, puis tu **retires** l\'intersection. Sinon, elle ' +
+            'est comptée deux fois : une fois dans $P(A)$, une fois dans $P(B)$. C\'est la formule ' +
+            'd\'inclusion-exclusion. Cas particulier : $A$ et $B$ sont parfois **incompatibles**. ' +
+            'Ils ne peuvent pas se produire ensemble : $P(A \\cap B)=0$. La formule devient alors ' +
+            'la loi de la somme : $P(A \\cup B)=P(A)+P(B)$.',
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Démonstration — pourquoi retirer l\'intersection',
+          blocks: [
+            {
+              kind: 'para',
+              text:
+                'Tout élément de $A$ est soit dans $B$, soit pas : $A = (A \\cap \\bar{B}) \\cup ' +
+                '(A \\cap B)$. Les deux morceaux n\'ont aucun élément commun : on dit que cette union ' +
+                'est disjointe. Pour une union disjointe, les probabilités s\'additionnent. Donc ' +
+                '$P(A) = P(A \\cap \\bar{B}) + P(A \\cap B)$.',
+            },
+            {
+              kind: 'para',
+              text:
+                'De la même façon, $P(B) = P(\\bar{A} \\cap B) + P(A \\cap B)$. Et ' +
+                '$A \\cup B = (A \\cap \\bar{B}) \\cup (\\bar{A} \\cap B) \\cup (A \\cap B)$ : ' +
+                'trois morceaux disjoints. Donc $P(A \\cup B) = P(A \\cap \\bar{B})+P(\\bar{A} \\cap B)+P(A \\cap B)$.',
+            },
+            {
+              kind: 'para',
+              text:
+                'Ajoutons les deux premières égalités : $P(A)+P(B) = [P(A \\cap \\bar{B})+P(A ' +
+                '\\cap B)] + [P(\\bar{A} \\cap B)+P(A \\cap B)]$. Le terme $P(A \\cap B)$ ' +
+                'apparaît deux fois. Il faut donc le retirer une fois pour retrouver ' +
+                'exactement $P(A \\cup B)$.',
+            },
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'inclusion-exclusion sur 40 personnes',
+          formula: 'Dans un groupe de 40 personnes, $n(A)$=18, $n(B)$=15, $n(A \\cap B)$=6 :',
+          steps: [],
+          result: { tag: 'résultat', text: '$P(A \\cup B) = \\frac{18}{40} + \\frac{15}{40} - \\frac{6}{40} = \\frac{27}{40}$' },
+        },
+        {
+          kind: 'piege',
+          text:
+            'Additionner $P(A)+P(B)$ **sans** retirer $P(A \\cap B)$ donne $\\dfrac{33}{40}$ ici : c\'est **faux** ! Les 6 ' +
+            'personnes de l\'intersection sont comptées deux fois. La bonne valeur reste $\\dfrac{27}{40}$.',
+        },
+        {
+          kind: 'historique',
+          titre: 'Kolmogorov : trois règles pour tout le calcul des probabilités',
+          text: R`Pendant près de trois siècles, on calcule des probabilités sans définition commune. En 1933, le mathématicien russe **Andreï Kolmogorov** (1903–1987) publie un petit livre qui change tout. Il part de trois règles seulement, appelées des **axiomes**. Une probabilité n'est jamais négative : $P(A) \geq 0$. L'événement certain a la probabilité 1 : $P(\Omega) = 1$. Et si $A \cap B = \emptyset$, alors $P(A \cup B) = P(A) + P(B)$. Toutes les propriétés de ce point en découlent. Par exemple, $A$ et $\bar{A}$ sont incompatibles et remplissent $\Omega$, donc $P(A) + P(\bar{A}) = 1$.`,
+        },
+      ],
+    },
+    {
+      id: 'equiprobabilite',
+      number: 5,
+      title: 'Équiprobabilité : cas favorables sur cas possibles',
+      kicker: 'résultats équiprobables : P(A) = favorables / possibles',
+      titreCourt: 'Équiprobabilité',
+      partie: 'Calculer une probabilité',
+      essentiel: [
+        R`Des résultats sont **équiprobables** s'ils ont tous la même probabilité : $\dfrac{1}{n}$ chacun pour $n$ résultats.`,
+        R`En situation d'**équiprobabilité** : $P(A) = \dfrac{\text{nombre de cas favorables}}{\text{nombre de cas possibles}}$. Vérifie-la toujours avant de compter.`,
+        R`Pour un point choisi au hasard dans une figure, on compare des aires : $P(A) = \dfrac{\text{aire favorable}}{\text{aire totale}}$.`,
+      ],
+      enTroisPhrases: [
+        R`Équiprobable veut dire : tous les résultats ont la même chance.`,
+        R`Alors la probabilité vaut cas favorables sur cas possibles.`,
+        R`Les 11 sommes de deux dés ne sont pas équiprobables : vérifie avant de compter.`,
+      ],
+      cartes: [
+        { question: 'Au lancer de 2 dés, les 11 sommes de 2 à 12 sont-elles équiprobables ?', reponse: 'Non : 2 ne s\'obtient que par (1;1), $\\frac{1}{36}$ ; 9 s\'obtient de 4 façons, $\\frac{4}{36}$.' },
+        { question: R`On tire une carte d'un jeu de 52. Quelle est la probabilité de tirer une figure ?`, reponse: R`12 figures sur 52 cartes équiprobables : $\dfrac{12}{52} = \dfrac{3}{13}$.` },
+        { question: R`Quand a-t-on le droit d'écrire « cas favorables sur cas possibles » ?`, reponse: R`Seulement si tous les résultats possibles sont équiprobables.` },
+      ],
+      origineCartes: ['probabilitesensembles:0', null, null],
+      origineBlocs: [null, null, 'probabilitesensembles:7', 'probabilitesensembles:8', 'probabilitesensembles:9', 'probabilitesensembles:10', 'probabilitesensembles:19', 'probabilitesensembles:20', 'probabilitesensembles:21', 'probabilitesensembles:22', 'probabilitesensembles:23', 'probabilitesensembles:24', null, 'probabilitesensembles:55'],
+      blocks: [
+        {
+          kind: 'definition',
+          label: 'Résultats équiprobables',
+          items: [
+            R`Deux événements sont **équiprobables** quand ils ont la même probabilité.`,
+            R`Une expérience a $n$ résultats possibles. Ses événements élémentaires sont équiprobables quand chacun a la probabilité $\dfrac{1}{n}$. La somme de ces $n$ probabilités vaut bien 1.`,
+            R`Une pièce non truquée donne pile ou face avec la probabilité $\dfrac{1}{2}$ chacun. Un dé bien équilibré donne chaque face avec la probabilité $\dfrac{1}{6}$.`,
+            R`Dans ce cas, et seulement dans ce cas : $P(A) = \dfrac{\text{nombre de cas favorables}}{\text{nombre de cas possibles}}$. Les cas favorables sont les résultats qui réalisent $A$.`,
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'un dé : au plus 2, ou un nombre premier',
+          formula: R`On lance un dé bien équilibré. Calcule la probabilité de $A$ « obtenir au plus 2 », puis celle de $B$ « obtenir un nombre premier ».`,
+          steps: [
+            { tag: 'cas possibles', text: R`Les 6 faces sont équiprobables : $\Omega = \{1\,;2\,;3\,;4\,;5\,;6\}$ compte 6 cas possibles.` },
+            { tag: 'événement A', text: R`$A = \{1\,;2\}$ : 2 cas favorables, donc $P(A) = \dfrac{2}{6} = \dfrac{1}{3}$.` },
+            { tag: 'événement B', text: R`Les nombres premiers jusqu'à 6 sont 2, 3 et 5 : $B = \{2\,;3\,;5\}$, donc $P(B) = \dfrac{3}{6} = \dfrac{1}{2}$.` },
+          ],
+          result: { tag: 'contrôle', text: R`Par les événements élémentaires : $P(B) = \dfrac{1}{6} + \dfrac{1}{6} + \dfrac{1}{6} = \dfrac{3}{6}$. On retrouve le même résultat.` },
+        },
+        {
+          kind: 'piege',
+          label: "Piège classique — vérifier l'équiprobabilité avant de compter",
+          text:
+            'Au lancer de 2 dés, $\\Omega=\\{2,3,\\ldots,12\\}$ : ce sont les 11 sommes possibles. ' +
+            'Mais ces 11 résultats **ne sont pas** équiprobables ! Un total de 2 ne s\'obtient que par ' +
+            '(1;1) : une seule façon sur 36. Un total de 9 s\'obtient par (3;6), (4;5), (5;4), ' +
+            '(6;3) : 4 façons. $P$(total=9) $= \\frac{4}{36}$ est donc **plus grande** que ' +
+            '$P$(total=2) $= \\frac{1}{36}$. Et aucune des deux ne vaut $\\frac{1}{11}$. La formule ' +
+            '« favorables / possibles » n\'est valable **que** si les résultats sont équiprobables. ' +
+            'Vérifie-le toujours avant de compter.',
+        },
+        {
+          kind: 'historique',
+          titre: 'Des jeux de dés qui ont fondé toute une science',
+          text:
+            'Vers 1620, des joueurs de Florence posent une question à **Galilée**. Avec 3 dés, les ' +
+            'sommes 9 et 10 s\'écrivent chacune de 6 façons, sans tenir compte de l\'ordre. Pourtant, ' +
+            'le 10 sort plus souvent. Galilée compte les 216 triplets **ordonnés** (1er, 2e, 3e ' +
+            'dé) : 25 donnent 9, 27 donnent 10. C\'est exactement le piège ci-dessus : les ' +
+            'décompositions ne sont pas équiprobables. En 1654, le chevalier de Méré, un joueur ' +
+            'passionné, pose deux questions à **Blaise Pascal**. Première question : il gagne en ' +
+            'pariant sur « au moins un 6 en 4 lancers d\'un dé ». Il croit que « au moins un double ' +
+            'six en 24 lancers de deux dés » revient au même. Pourquoi perd-il à ce pari-là (réponse ' +
+            'au point [[#probabilitesproblemes]]) ? Deuxième question : comment partager de façon juste la mise d\'une partie ' +
+            'arrêtée avant la fin (le « problème des partis ») ? Pascal en discute par lettres avec ' +
+            '**Pierre de Fermat**. Leurs lettres de 1654 sont vues aujourd\'hui comme la naissance ' +
+            'de la théorie des probabilités, comme une vraie science mathématique. Leur idée ' +
+            'centrale : compter avec soin **toutes** les issues équiprobables, sans en oublier ' +
+            'ni en compter une deux fois.',
+          image: {
+            src: '/images/historique/pascal.jpg',
+            alt: 'Portrait de Blaise Pascal',
+            caption: 'Blaise Pascal (1623–1662), portrait conservé au château de Versailles.',
+          },
+        },
+        {
+          kind: 'para',
+          text:
+            'Voici le comptage de Galilée, avec les 216 triplets ordonnés de 3 dés équilibrés. Entre parenthèses, le nombre d\'ordres possibles pour chaque décomposition :',
+        },
+        {
+          kind: 'featureTable',
+          headers: ['Somme', 'Décompositions (triplets ordonnés)', 'Probabilité'],
+          rows: [
+            ['9', '1+2+6 (6), 1+3+5 (6), 1+4+4 (3), 2+2+5 (3), 2+3+4 (6), 3+3+3 (1) : 25 triplets', '$\\frac{25}{216} \\approx 0{,}116$'],
+            ['10', '1+3+6 (6), 1+4+5 (6), 2+2+6 (3), 2+3+5 (6), 2+4+4 (3), 3+3+4 (3) : 27 triplets', { text: '$\\frac{27}{216} = 0{,}125$', tone: 'good' }],
+          ],
+        },
         { kind: 'subheading', text: 'Probabilités géométriques : des aires au lieu de cas' },
         {
           kind: 'definition',
@@ -389,286 +718,15 @@ export const probabilites: ChapterContent = {
           ],
           result: { tag: 'résultat', text: '$P(\\text{rencontre})=1-\\dfrac{9}{16}=\\dfrac{7}{16}\\approx 0{,}44$' },
         },
-        { kind: 'subheading', text: 'Représenter A∪B et A∩B' },
         {
-          kind: 'illustrationGroup',
-          items: [
-            { kind: 'vennDiagram', labelA: 'A', labelB: 'B', mode: 'highlightUnion', caption: '« A ou B » = $A \\cup B$ : réalisé dès que l\'**un au moins** des deux se réalise.' },
-            { kind: 'vennDiagram', labelA: 'A', labelB: 'B', mode: 'highlightIntersection', caption: '« A et B » = $A \\cap B$ : réalisé seulement si les **deux** se réalisent en même temps.' },
-          ],
-        },
-        {
-          kind: 'illustration',
-          illustration: {
-            kind: 'vennDiagram',
-            labelA: 'A',
-            labelB: 'B',
-            mode: 'counts',
-            counts: { aOnly: '12', both: '6', bOnly: '9', neither: '13' },
-            caption: 'Groupe de 40 personnes, $n(A)$=18, $n(B)$=15, $n(A \\cap B)$=6 : les 4 régions se partagent les 40 personnes sans chevauchement.',
+          kind: 'historique',
+          titre: 'De Huygens à Laplace : la règle des cas favorables',
+          text: R`En 1657, le Néerlandais **Christiaan Huygens** publie le premier livre imprimé sur les jeux de hasard. Il y reprend les idées échangées par Pascal et Fermat trois ans plus tôt. Plus d'un siècle et demi après, le Français **Pierre-Simon de Laplace** (1749–1827) écrit clairement la règle de ce point. Dans ses livres de 1812 et de 1814, la probabilité est le nombre de cas favorables divisé par le nombre de cas possibles. Il ajoute une condition : tous les cas doivent être « également possibles ». C'est exactement l'équiprobabilité.`,
+          image: {
+            src: '/images/historique/huygens.jpg',
+            alt: 'Portrait de Christiaan Huygens',
+            caption: 'Christiaan Huygens (1629–1695), portrait attribué à Caspar Netscher.',
           },
-        },
-        {
-          kind: 'definition',
-          label: 'Union, intersection, inclusion-exclusion',
-          items: ['$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$'],
-        },
-        {
-          kind: 'para',
-          text:
-            'Tu additionnes les deux probabilités, puis tu **retires** l\'intersection. Sinon, elle ' +
-            'est comptée deux fois : une fois dans $P(A)$, une fois dans $P(B)$. C\'est la formule ' +
-            'd\'inclusion-exclusion. Cas particulier : $A$ et $B$ sont parfois **incompatibles**. ' +
-            'Ils ne peuvent pas se produire ensemble : $P(A \\cap B)=0$. La formule devient alors ' +
-            'la loi de la somme : $P(A \\cup B)=P(A)+P(B)$.',
-        },
-        {
-          kind: 'exempleLibre',
-          label: 'Démonstration — pourquoi retirer l\'intersection',
-          blocks: [
-            {
-              kind: 'para',
-              text:
-                'Tout élément de $A$ est soit dans $B$, soit pas : $A = (A \\cap \\bar{B}) \\cup ' +
-                '(A \\cap B)$. Les deux morceaux n\'ont aucun élément commun : on dit que cette union ' +
-                'est disjointe. Pour une union disjointe, les probabilités s\'additionnent. Donc ' +
-                '$P(A) = P(A \\cap \\bar{B}) + P(A \\cap B)$.',
-            },
-            {
-              kind: 'para',
-              text:
-                'De la même façon, $P(B) = P(\\bar{A} \\cap B) + P(A \\cap B)$. Et ' +
-                '$A \\cup B = (A \\cap \\bar{B}) \\cup (\\bar{A} \\cap B) \\cup (A \\cap B)$ : ' +
-                'trois morceaux disjoints. Donc $P(A \\cup B) = P(A \\cap \\bar{B})+P(\\bar{A} \\cap B)+P(A \\cap B)$.',
-            },
-            {
-              kind: 'para',
-              text:
-                'Ajoutons les deux premières égalités : $P(A)+P(B) = [P(A \\cap \\bar{B})+P(A ' +
-                '\\cap B)] + [P(\\bar{A} \\cap B)+P(A \\cap B)]$. Le terme $P(A \\cap B)$ ' +
-                'apparaît deux fois. Il faut donc le retirer une fois pour retrouver ' +
-                'exactement $P(A \\cup B)$.',
-            },
-          ],
-        },
-        {
-          kind: 'exemple',
-          badge: 'inclusion-exclusion sur 40 personnes',
-          formula: 'Dans un groupe de 40 personnes, $n(A)$=18, $n(B)$=15, $n(A \\cap B)$=6 :',
-          steps: [],
-          result: { tag: 'résultat', text: '$P(A \\cup B) = \\frac{18}{40} + \\frac{15}{40} - \\frac{6}{40} = \\frac{27}{40}$' },
-        },
-        {
-          kind: 'piege',
-          text:
-            'Additionner $P(A)+P(B)$ **sans** retirer $P(A \\cap B)$ donne $\\dfrac{33}{40}$ ici : c\'est **faux** ! Les 6 ' +
-            'personnes de l\'intersection sont comptées deux fois. La bonne valeur reste $\\dfrac{27}{40}$.',
-        },
-        { kind: 'subheading', text: 'Trois ensembles : du centre vers l\'extérieur' },
-        {
-          kind: 'methode',
-          label: 'Méthode — remplir un diagramme de Venn à trois ensembles',
-          items: [
-            'On part du **centre** : $n(A \\cap B \\cap C)$, en général donné.',
-            'Puis les trois zones « **deux seulement** ». Chaque intersection donnée contient le centre, donc ' +
-              '$n(A \\cap B \\cap \\overline{C})=n(A \\cap B)-n(A \\cap B \\cap C)$. De même pour les deux autres.',
-            'Puis les trois zones « **un seul** ». De $n(A)$, on retire les trois autres zones de $A$ : ' +
-              'ses deux zones « deux seulement » et le centre. De même pour $B$ et $C$.',
-            'Enfin l\'**extérieur** : l\'effectif total (le nombre total de personnes) moins la somme des ' +
-              'sept zones des disques. On vérifie avec ' +
-              '$n(A \\cup B \\cup C)=n(A)+n(B)+n(C)-n(A \\cap B)-n(A \\cap C)-n(B \\cap C)+n(A \\cap B \\cap C)$.',
-          ],
-        },
-        {
-          kind: 'exemple',
-          badge: 'trois langues sur 60 élèves',
-          formula:
-            'Sur 60 élèves, $n(A)$=30, $n(B)$=24, $n(C)$=20, $n(A \\cap B)$=10, $n(A \\cap C)$=8, $n(B \\cap C)$=6 et ' +
-            '$n(A \\cap B \\cap C)$=3 :',
-          steps: [
-            { tag: 'centre', text: '$n(A \\cap B \\cap C)=3$.' },
-            { tag: 'deux seulement', text: '$10-3=7$ (A et B), $8-3=5$ (A et C), $6-3=3$ (B et C).' },
-            { tag: 'un seul', text: '$30-7-5-3=15$ (A), $24-7-3-3=11$ (B), $20-5-3-3=9$ (C).' },
-            { tag: 'extérieur', text: '$15+11+9+7+5+3+3=53$ élèves étudient au moins une langue, donc $60-53=7$ n\'en étudient aucune.' },
-          ],
-          result: { tag: 'résultat', text: '$P(\\text{exactement une langue})=\\frac{15+11+9}{60}=\\frac{35}{60}=\\frac{7}{12}$' },
-        },
-        { kind: 'subheading', text: 'Tableau à double entrée et complémentaire' },
-        {
-          kind: 'methode',
-          label: 'Méthode — remplir les 4 cases',
-          items: [
-            'Tu connais $n(A)$, $n(B)$, $n(A \\cap B)$ et le total $N$. Les 4 régions se ' +
-              'trouvent alors par soustraction : $n(A \\cap \\bar{B})=n(A)-n(A \\cap B)$, ' +
-              '$n(\\bar{A} \\cap B)=n(B)-n(A \\cap B)$, $n(\\bar{A} \\cap \\bar{B})=N-n(A \\cup B)$.',
-            'Avec l\'exemple ci-dessus : $n(A \\cap \\bar{B})$=12, $n(\\bar{A} \\cap B)$=9, ' +
-              '$n(A \\cap B)$=6, $n(\\bar{A} \\cap \\bar{B})$=40−27=13. La somme des 4 cases, ' +
-              '12+9+6+13=40, retombe bien sur le total. Le tableau à double entrée range ces 9 valeurs ' +
-              'd\'un coup. Il a une ligne pour chaque cas de A et une colonne pour chaque cas de B. ' +
-              '4 viennent directement de l\'énoncé (6, 15, 18, 40) et restent en noir. Les 5 autres ' +
-              'se trouvent par soustraction : elles sont mises en évidence.',
-          ],
-        },
-        {
-          kind: 'featureTable',
-          headers: ['', 'B', 'B̄', 'Total'],
-          rows: [
-            ['A', '6', { text: '12', tone: 'good' }, '18'],
-            ['Ā', { text: '9', tone: 'good' }, { text: '13', tone: 'good' }, { text: '22', tone: 'good' }],
-            ['Total', '15', { text: '25', tone: 'good' }, '40'],
-          ],
-        },
-        {
-          kind: 'piege',
-          text:
-            'La case « ni $A$ ni $B$ » vaut $1-P(A \\cup B)$, **jamais** $1-P(A)-P(B)$. Cette ' +
-            'dernière formule oublie que $A$ et $B$ se chevauchent ! Ici : $1-\\dfrac{27}{40}=\\dfrac{13}{40}$, pas ' +
-            '$1-\\dfrac{18}{40}-\\dfrac{15}{40}=\\dfrac{7}{40}$.',
-        },
-        {
-          kind: 'atelier',
-          tag: 'venn-double-entree-widget',
-          label: 'Manipule toi-même : les deux pièges du tableau',
-          caption:
-            'Fais glisser n(A), n(B) et n(A∩B), sur N=40 personnes comme l\'exemple. Le ' +
-            'tableau à double entrée se remplit en direct. Le calcul correct et le calcul ' +
-            'fautif s\'affichent côte à côte, pour les deux pièges ci-dessus.',
-        },
-        {
-          kind: 'intuition',
-          label: 'Conditionner, c\'est zoomer',
-          text:
-            '$P(A|B)$, c\'est zoomer sur le seul monde où $B$ est déjà vrai. Tu oublies pour un ' +
-            'moment tout le reste de $\\Omega$. Tu recalcules une part **à l\'intérieur** de $B$ ' +
-            'seulement. C\'est exactement ce qui change entre $P(A)$ et $P(A|B)$ : le ' +
-            'dénominateur passe du total $N$ au seul total de $B$.',
-        },
-        {
-          kind: 'methode',
-          label: 'Probabilité conditionnelle',
-          items: [
-            'La probabilité de $A$ **sachant** $B$ se note $P(A|B)$. « Sachant » veut dire : tu ' +
-              'sais déjà que $B$ est réalisé. Alors $P(A|B) = \\dfrac{P(A \\cap B)}{P(B)}$.',
-            'Avec l\'exemple : $P(A|B) = \\dfrac{6}{15} = 0{,}4$, alors que $P(B|A) = \\dfrac{6}{18} = \\dfrac{1}{3}$. Le ' +
-              'numérateur est le même, mais pas le dénominateur !',
-          ],
-        },
-        {
-          kind: 'piege',
-          text:
-            '$P(A|B) \\neq P(B|A)$ en général ! Confondre les deux sens, c\'est **l\'erreur** la ' +
-            'plus fréquente de tout ce chapitre. Elle revient dans chaque point.',
-        },
-        { kind: 'subheading', text: 'Indépendance' },
-        {
-          kind: 'intuition',
-          label: 'B ne change pas la proportion de A',
-          text:
-            'Dans un jeu de 52 cartes, les cœurs font $\\frac{13}{52} = \\frac{1}{4}$ du ' +
-            'jeu. Zoome maintenant sur les seules figures (12 cartes) : 3 sont des cœurs, soit ' +
-            'encore $\\frac{3}{12} = \\frac{1}{4}$. Savoir que la carte est une figure ne change ' +
-            '**pas** la part de cœurs. C\'est exactement ça, l\'indépendance. Zoomer sur $B$ ' +
-            '(conditionner par $B$) laisse la probabilité de $A$ inchangée : $P(A|B) = P(A)$. ' +
-            'En multipliant par $P(B)$, on obtient la forme pratique $P(A \\cap B) = P(A) \\times P(B)$.',
-        },
-        {
-          kind: 'definition',
-          label: 'Définition — événements indépendants',
-          items: [
-            '$A$ et $B$ sont indépendants si $P(A \\cap B) = P(A) \\times P(B)$. Quand ' +
-              '$P(B) > 0$, c\'est la même chose que $P(A|B) = P(A)$ : savoir que $B$ est réalisé ne ' +
-              'change pas la probabilité de $A$.',
-            'Dans l\'exemple des 40 personnes : $P(A) \\times P(B)$ = 0,45×0,375 = 0,16875. ' +
-              'C\'est différent de $P(A \\cap B)$=0,15. Donc $A$ et $B$ ne sont **pas** indépendants ici.',
-          ],
-        },
-        {
-          kind: 'exempleLibre',
-          label: 'Démonstration — les trois écritures de l\'indépendance sont équivalentes',
-          blocks: [
-            {
-              kind: 'para',
-              text:
-                'Supposons $P(B) > 0$ et $P(A|B) = P(A)$. Par définition de la probabilité ' +
-                'conditionnelle, $\\dfrac{P(A \\cap B)}{P(B)} = P(A)$. On multiplie les deux côtés ' +
-                'de l\'égalité par $P(B)$ : $P(A \\cap B) = P(A) \\times P(B)$. Dans l\'autre sens, si ' +
-                '$P(A \\cap B) = P(A) \\times P(B)$, diviser par $P(B) > 0$ redonne $P(A|B) = P(A)$.',
-            },
-            {
-              kind: 'para',
-              text:
-                'Faisons le même calcul avec $P(A) > 0$, en isolant cette fois $P(B|A)$. On voit que ' +
-                '$P(A \\cap B)=P(A) \\times P(B)$ revient aussi à $P(B|A)=P(B)$. Les trois ' +
-                'égalités $P(A|B)=P(A)$, $P(A \\cap B)=P(A) \\times P(B)$ et $P(B|A)=P(B)$ disent ' +
-                'donc la même chose, dès que $P(A)$ et $P(B)$ ne sont pas nulles. N\'importe laquelle ' +
-                'peut servir à vérifier l\'indépendance. C\'est la 2e forme qui sert de ' +
-                '**définition**. Elle garde un sens même quand $P(A)$ ou $P(B)$ vaut 0. Les deux ' +
-                'autres demanderaient alors une division par 0, impossible.',
-            },
-          ],
-        },
-        {
-          kind: 'exemple',
-          badge: 'jeu de 52 cartes : cœur et figure',
-          formula:
-            '$A$ = « tirer un cœur » ($P(A)=\\dfrac{13}{52}$), $B$ = « tirer une figure » ($P(B)=\\dfrac{12}{52}$). ' +
-            'Il y a exactement 3 figures de cœur, donc $P(A \\cap B)=\\dfrac{3}{52}$.',
-          steps: [{ tag: 'test d\'indépendance', text: '$P(A) \\times P(B) = \\frac{13}{52} \\times \\frac{12}{52} = \\frac{3}{52} = P(A \\cap B)$' }],
-          result: { tag: 'résultat', text: '$A$ et $B$ **sont** indépendants. Seul le calcul le confirme, jamais l\'intuition.' },
-        },
-        {
-          kind: 'piege',
-          label: 'Piège classique — incompatibilité ≠ indépendance',
-          text:
-            'Deux événements **incompatibles** ne peuvent jamais se produire ensemble : ' +
-            '$A \\cap B=\\emptyset$. S\'ils ont des probabilités non nulles, ils ne sont **jamais** ' +
-            'indépendants ! En effet, $P(A \\cap B)$=0 alors que $P(A) \\times P(B)>0$ : l\'égalité ' +
-            'échoue toujours. Par exemple, $A \\cap \\bar{B}$ et $\\bar{A} \\cap B$ sont **toujours** ' +
-            'incompatibles. Un élément ne peut pas à la fois être dans $A$ et ne pas y être. Ils ne ' +
-            'sont donc jamais indépendants, dès que leurs deux probabilités sont non nulles. ' +
-            'Incompatibilité et indépendance sont deux notions bien différentes.',
-        },
-        {
-          kind: 'para',
-          text: 'Pour ne plus confondre les deux notions :',
-        },
-        {
-          kind: 'featureTable',
-          headers: ['', 'Incompatibles', 'Indépendants'],
-          rows: [
-            ['Sens', '$A$ et $B$ ne peuvent pas se produire ensemble', 'savoir que $B$ est réalisé ne change pas la probabilité de $A$'],
-            ['Test', '$A \\cap B = \\emptyset$, donc $P(A \\cap B) = 0$', '$P(A \\cap B) =$ $P(A) \\times P(B)$'],
-            ['Venn', 'deux disques séparés', 'deux disques qui se chevauchent, dans la proportion exacte $P(A) \\times P(B)$'],
-            ['Exemple', 'deux dés : « somme = 3 » et « dés égaux »', 'jeu de 52 cartes : « cœur » et « figure »'],
-            ['Piège', 'si $P(A)$ et $P(B)$ sont non nulles : jamais indépendants', 'se vérifie par un calcul, jamais à l\'intuition'],
-          ],
-        },
-        {
-          kind: 'astuce',
-          label: 'L\'indépendance se vérifie, elle ne se devine jamais',
-          text:
-            'Pour savoir si deux événements sont indépendants, compare toujours les nombres ' +
-            '$P(A \\cap B)$ et $P(A) \\times P(B)$. Ne te fie jamais à une simple impression. ' +
-            'L\'exemple des cartes ci-dessus est justement un cas où l\'intuition ne suffit pas.',
-        },
-        {
-          kind: 'entrainement',
-          title: 'Probabilités et ensembles',
-          generatorId: '6gen30',
-          description: ['Combine union, intersection, complémentaire et tableau à double entrée sur des situations variées.'],
-          chantier: '6e-6h',
-          whereLabel: '6e (6h) → « 30. Probabilités et ensembles »',
-        },
-        {
-          kind: 'entrainement',
-          title: 'Fréquence et probabilité',
-          generatorId: '6gen75',
-          description: [
-            'Confronte un modèle à des données simulées : dé équilibré ou truqué, somme de deux dés. ' +
-              'Puis un objet sans modèle connu d\'avance : sa probabilité ne peut qu\'être estimée par une fréquence.',
-          ],
-          chantier: '6e-6h',
-          whereLabel: '6e (6h) → « 75. Fréquence et probabilité »',
         },
         {
           kind: 'entrainement',
@@ -683,18 +741,18 @@ export const probabilites: ChapterContent = {
         },
       ],
     },
-
     {
-      id: 'tiragesarbres',
-      number: 2,
-      title: 'Tirages, arbres et dénombrement',
+      id: 'arbre-pondere',
+      number: 6,
+      title: 'Arbres pondérés : tirages avec ou sans remise',
       kicker: 'chemin → produit ; événement (plusieurs chemins) → somme',
       titreCourt: 'Arbres et tirages',
-      partie: 'Ensembles, arbres et tirages',
+      partie: 'Modéliser et compter',
+      // Redécoupage du 15/12/2026 (synthèses du manuel) : héritier principal de l'ancien point « tiragesarbres ».
+      anciensIds: ['tiragesarbres'],
       essentiel: [
         'La probabilité d\'un **chemin**, c\'est le produit des probabilités des branches traversées. La probabilité d\'un **événement**, c\'est la somme des probabilités des chemins qui y mènent.',
         'Avec remise, les tirages successifs sont **indépendants**. Sans remise, l\'urne change après chaque tirage : le résultat du 1er tirage modifie les probabilités du 2e.',
-        'Le nombre de façons de ranger $n$ objets distincts vaut $n! = n \\times (n-1) \\times \\ldots \\times 1$. Un dérangement est une permutation où **aucun** objet ne reste à sa place de départ, et $D(n) \\neq n!$.',
       ],
       enTroisPhrases: [
         'Un arbre aide à calculer les probabilités de tirages successifs.',
@@ -704,12 +762,10 @@ export const probabilites: ChapterContent = {
       cartes: [
         { question: 'Urne à 5 rouges et 3 bleues, 2 tirages **sans** remise : que vaut $P(RR)$ ?', reponse: '$\\frac{5}{8} \\times \\frac{4}{7} = \\frac{20}{56} = \\frac{5}{14}$.' },
         { question: 'Même urne, **avec** remise : que vaut $P(RR)$ ?', reponse: '$\\left(\\frac{5}{8}\\right)^2 = \\frac{25}{64}$ (indépendance).' },
-        { question: 'Avec deux dés, que vaut $P(\\text{somme}=5)$ ?', reponse: '4 couples sur 36 : (1;4), (2;3), (3;2), (4;1), donc $\\frac{4}{36} = \\frac{1}{9}$.' },
-        { question: '4 lettres dans 4 enveloppes au hasard : probabilité qu\'aucune ne soit bien placée ?', reponse: '$\\dfrac{D(4)}{4!} = \\dfrac{9}{24} = \\dfrac{3}{8}$.' },
+        { question: R`Comment vérifier qu'un arbre pondéré est juste ?`, reponse: R`La somme des probabilités de tous ses chemins vaut 1.` },
       ],
-      utilise: [
-        { cible: '6e-6h/fonctions-exponentielles#limites', poids: 'utile', rappel: 'Le nombre $e \\approx 2{,}718$ est la base de l\'exponentielle $e^x$.' },
-      ],
+      origineCartes: ['tiragesarbres:0', 'tiragesarbres:1', null],
+      origineBlocs: ['tiragesarbres:0', 'tiragesarbres:1', 'tiragesarbres:2', 'tiragesarbres:3', null, 'tiragesarbres:5', 'tiragesarbres:6', 'tiragesarbres:7', 'tiragesarbres:8', 'tiragesarbres:9', 'tiragesarbres:10', 'tiragesarbres:11', 'tiragesarbres:12', 'tiragesarbres:29'],
       blocks: [
         { kind: 'video', title: 'Tirages, arbres et dénombrement — arbres pondérés, permutations, dérangements', youtubeId: 'XHiFlN4Onjc' },
         {
@@ -721,7 +777,7 @@ export const probabilites: ChapterContent = {
               'départ de l\'arbre jusqu\'au bout. Deux règles suffisent pour lire l\'arbre. La ' +
               'probabilité d\'un **chemin**, c\'est le produit des probabilités des branches ' +
               'traversées. La probabilité d\'un **événement**, c\'est la somme des probabilités ' +
-              'des chemins qui y mènent. C\'est la loi des probabilités totales (point [[#independancebayes]]).',
+              'des chemins qui y mènent. C\'est la loi des probabilités totales (point [[#probabilites-totales-bayes]]).',
           ],
         },
         {
@@ -750,43 +806,8 @@ export const probabilites: ChapterContent = {
             '**événement** (plusieurs chemins) : elle s\'obtient en **additionnant**.',
         },
         {
-          kind: 'exempleLibre',
-          label: 'Démonstration — pourquoi on multiplie le long d\'un chemin',
-          blocks: [
-            {
-              kind: 'para',
-              text:
-                'Sur un arbre à deux étages, la 1re branche d\'un chemin porte $P(A)$. La 2e branche ' +
-                'part du nœud $A$. Elle porte la probabilité de $B$ **sachant** que $A$ est déjà ' +
-                'réalisé : $P(B|A)$ (point [[#probabilitesensembles]]). Par définition de la probabilité ' +
-                'conditionnelle, $P(B|A) = \\dfrac{P(A \\cap B)}{P(A)}$. On multiplie les deux ' +
-                'côtés de l\'égalité par $P(A)$ : $P(A \\cap B) = P(A) \\times P(B|A)$. La probabilité ' +
-                'du chemin est bien le produit de ses deux branches.',
-            },
-            {
-              kind: 'para',
-              text:
-                'Avec un 3e étage, on applique la même définition à $C$ sachant $A \\cap B$. Cela donne ' +
-                '$P(A \\cap B \\cap C) = P(A \\cap B) \\times P(C|A \\cap B) = P(A) \\times P(B|A) ' +
-                '\\times P(C|A \\cap B)$. Chaque étage ajoute un facteur, quelle que soit la ' +
-                'profondeur de l\'arbre.',
-            },
-            {
-              kind: 'para',
-              text:
-                'Contrôle par un comptage sur l\'urne ci-dessus (5 rouges, 3 bleues, sans remise). ' +
-                'Il y a $8 \\times 7 = 56$ tirages ordonnés équiprobables. Parmi eux, $5 \\times 4 = 20$ ' +
-                'donnent rouge puis rouge. Donc $P(RR) = \\dfrac{20}{56}$, exactement ' +
-                '$\\dfrac{5}{8} \\times \\dfrac{4}{7}$ : le produit des deux branches.',
-            },
-            {
-              kind: 'para',
-              text:
-                'Enfin, deux chemins différents se séparent forcément à un étage : ils sont ' +
-                '**incompatibles**. La probabilité d\'un événement atteint par plusieurs chemins est donc ' +
-                'la **somme** des probabilités de ces chemins. C\'est la seconde règle de lecture de l\'arbre.',
-            },
-          ],
+          kind: 'para',
+          text: R`Pourquoi multiplie-t-on le long d'un chemin ? La 2e branche porte une probabilité « sachant » le résultat de la 1re. La démonstration est au point [[#probabilite-conditionnelle]], avec la loi du produit.`,
         },
         { kind: 'subheading', text: 'Avec ou sans remise : tout change' },
         {
@@ -898,6 +919,110 @@ export const probabilites: ChapterContent = {
             'l\'échantillon, c\'est choisir le risque qu\'on accepte de courir.',
           domaines: ['Industrie', 'Contrôle qualité'],
         },
+        {
+          kind: 'entrainement',
+          title: 'Tirages, arbres et dénombrement',
+          generatorId: '6gen31',
+          description: ['Arbres avec ou sans remise, diagrammes cartésiens, permutations et dérangements.'],
+          chantier: '6e-6h',
+          whereLabel: '6e (6h) → « 31. Tirages, arbres et dénombrement »',
+        },
+      ],
+    },
+    {
+      id: 'venn-tableau',
+      number: 7,
+      title: 'Venn, diagramme cartésien et tableau à double entrée',
+      kicker: 'compter les cas : Venn à trois ensembles, grille des issues, tableau',
+      titreCourt: 'Venn, grille, tableau',
+      partie: 'Modéliser et compter',
+      essentiel: [
+        R`Un **diagramme de Venn** à trois ensembles se remplit du centre vers l'extérieur : le centre, les zones « deux seulement », puis « un seul ».`,
+        R`Le **diagramme cartésien** de deux dés montre les 36 issues équiprobables : il suffit de compter les points qui conviennent.`,
+        R`Dans un **tableau à double entrée**, les cases manquantes se trouvent par soustraction. La case « ni $A$ ni $B$ » vaut $1 - P(A \cup B)$, jamais $1 - P(A) - P(B)$.`,
+      ],
+      enTroisPhrases: [
+        R`Venn, grille et tableau servent à compter les cas d'une expérience.`,
+        R`On remplit un diagramme de Venn du centre vers l'extérieur.`,
+        R`La case « ni $A$ ni $B$ » vaut $1 - P(A \cup B)$, jamais $1 - P(A) - P(B)$.`,
+      ],
+      cartes: [
+        { question: 'Avec deux dés, que vaut $P(\\text{somme}=5)$ ?', reponse: '4 couples sur 36 : (1;4), (2;3), (3;2), (4;1), donc $\\frac{4}{36} = \\frac{1}{9}$.' },
+        { question: R`Sur 40 personnes, $n(A) = 18$, $n(B) = 15$ et $n(A \cap B) = 6$. Combien ne sont ni dans $A$ ni dans $B$ ?`, reponse: R`$40 - (18 + 15 - 6) = 40 - 27 = 13$.` },
+        { question: R`Diagramme de Venn à trois ensembles : par quelle zone commence-t-on ?`, reponse: R`Par le centre $A \cap B \cap C$. Puis les zones « deux seulement », « un seul », et enfin l'extérieur.` },
+      ],
+      origineCartes: ['tiragesarbres:2', null, null],
+      origineBlocs: [null, 'probabilitesensembles:33', 'probabilitesensembles:34', 'probabilitesensembles:35', null, 'tiragesarbres:13', 'tiragesarbres:14', 'tiragesarbres:15', 'tiragesarbres:16', 'tiragesarbres:17', 'tiragesarbres:18', 'probabilitesensembles:36', 'probabilitesensembles:37', 'probabilitesensembles:38', 'probabilitesensembles:39', 'probabilitesensembles:40', 'independancebayes:17', 'independancebayes:18', null, null, 'probabilitesensembles:53'],
+      blocks: [
+        {
+          kind: 'para',
+          text: R`Pour compter les cas d'une expérience, on a plusieurs outils. Le premier est l'arbre (point [[#arbre-pondere]]). Ce point présente les trois autres : le diagramme de Venn, le diagramme cartésien et le tableau à double entrée. On choisit celui qui colle le mieux à l'énoncé.`,
+        },
+        { kind: 'subheading', text: 'Trois ensembles : du centre vers l\'extérieur' },
+        {
+          kind: 'methode',
+          label: 'Méthode — remplir un diagramme de Venn à trois ensembles',
+          items: [
+            'On part du **centre** : $n(A \\cap B \\cap C)$, en général donné.',
+            'Puis les trois zones « **deux seulement** ». Chaque intersection donnée contient le centre, donc ' +
+              '$n(A \\cap B \\cap \\overline{C})=n(A \\cap B)-n(A \\cap B \\cap C)$. De même pour les deux autres.',
+            'Puis les trois zones « **un seul** ». De $n(A)$, on retire les trois autres zones de $A$ : ' +
+              'ses deux zones « deux seulement » et le centre. De même pour $B$ et $C$.',
+            'Enfin l\'**extérieur** : l\'effectif total (le nombre total de personnes) moins la somme des ' +
+              'sept zones des disques. On vérifie avec ' +
+              '$n(A \\cup B \\cup C)=n(A)+n(B)+n(C)-n(A \\cap B)-n(A \\cap C)-n(B \\cap C)+n(A \\cap B \\cap C)$.',
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'trois langues sur 60 élèves',
+          formula:
+            'Sur 60 élèves, $n(A)$=30, $n(B)$=24, $n(C)$=20, $n(A \\cap B)$=10, $n(A \\cap C)$=8, $n(B \\cap C)$=6 et ' +
+            '$n(A \\cap B \\cap C)$=3 :',
+          steps: [
+            { tag: 'centre', text: '$n(A \\cap B \\cap C)=3$.' },
+            { tag: 'deux seulement', text: '$10-3=7$ (A et B), $8-3=5$ (A et C), $6-3=3$ (B et C).' },
+            { tag: 'un seul', text: '$30-7-5-3=15$ (A), $24-7-3-3=11$ (B), $20-5-3-3=9$ (C).' },
+            { tag: 'extérieur', text: '$15+11+9+7+5+3+3=53$ élèves étudient au moins une langue, donc $60-53=7$ n\'en étudient aucune.' },
+          ],
+          result: { tag: 'résultat', text: '$P(\\text{exactement une langue})=\\frac{15+11+9}{60}=\\frac{35}{60}=\\frac{7}{12}$' },
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'vectorPlane',
+            xMin: -8,
+            xMax: 8,
+            yMin: -7.5,
+            yMax: 7.5,
+            showAxes: false,
+            circles: [
+              { cx: -1.7, cy: 1.2, r: 3.4, tone: 'accent' },
+              { cx: 1.7, cy: 1.2, r: 3.4, tone: 'good' },
+              { cx: 0, cy: -1.7, r: 3.4, tone: 'faint' },
+            ],
+            vectors: [
+              { from: { x: -7.4, y: -6.9 }, to: { x: 7.4, y: -6.9 }, tone: 'ink', arrow: false },
+              { from: { x: 7.4, y: -6.9 }, to: { x: 7.4, y: 6.9 }, tone: 'ink', arrow: false },
+              { from: { x: 7.4, y: 6.9 }, to: { x: -7.4, y: 6.9 }, tone: 'ink', arrow: false },
+              { from: { x: -7.4, y: 6.9 }, to: { x: -7.4, y: -6.9 }, tone: 'ink', arrow: false },
+            ],
+            points: [
+              { x: -5.6, y: 4.8, label: 'A', tone: 'accent', labelPos: 'above', node: false },
+              { x: 5.6, y: 4.8, label: 'B', tone: 'good', labelPos: 'above', node: false },
+              { x: 3.9, y: -5.4, label: 'C', tone: 'ink', labelPos: 'right', node: false },
+              { x: -3.3, y: 2.0, label: '15', tone: 'ink', labelPos: 'above', node: false },
+              { x: 3.3, y: 2.0, label: '11', tone: 'ink', labelPos: 'above', node: false },
+              { x: 0, y: -3.9, label: '9', tone: 'ink', labelPos: 'above', node: false },
+              { x: 0, y: 2.2, label: '7', tone: 'ink', labelPos: 'above', node: false },
+              { x: -2.2, y: -1.4, label: '5', tone: 'ink', labelPos: 'above', node: false },
+              { x: 2.2, y: -1.4, label: '3', tone: 'ink', labelPos: 'above', node: false },
+              { x: 0, y: 0.1, label: '3', tone: 'ink', labelPos: 'above', node: false },
+              { x: -6.2, y: -6.3, label: '7', tone: 'ink', labelPos: 'above', node: false },
+            ],
+            caption: R`Les 60 élèves de l'exemple. Chaque nombre est l'effectif d'une zone : 3 au centre, 7, 5 et 3 dans les zones « deux seulement », 15, 11 et 9 dans les zones « un seul ». Les 7 élèves hors des trois disques n'étudient aucune langue.`,
+          },
+        },
         { kind: 'subheading', text: 'Une autre façon de dénombrer : le diagramme cartésien' },
         {
           kind: 'methode',
@@ -977,6 +1102,114 @@ export const probabilites: ChapterContent = {
             '« trois dés » refait le calcul de Galilée : 25 façons d\'obtenir 9 contre 27 ' +
             'pour 10, sur 216.',
         },
+        { kind: 'subheading', text: 'Tableau à double entrée et complémentaire' },
+        {
+          kind: 'methode',
+          label: 'Méthode — remplir les 4 cases',
+          items: [
+            'Tu connais $n(A)$, $n(B)$, $n(A \\cap B)$ et le total $N$. Les 4 régions se ' +
+              'trouvent alors par soustraction : $n(A \\cap \\bar{B})=n(A)-n(A \\cap B)$, ' +
+              '$n(\\bar{A} \\cap B)=n(B)-n(A \\cap B)$, $n(\\bar{A} \\cap \\bar{B})=N-n(A \\cup B)$.',
+            'Avec l\'exemple des 40 personnes (point [[#proprietes]]) : $n(A \\cap \\bar{B})$=12, $n(\\bar{A} \\cap B)$=9, ' +
+              '$n(A \\cap B)$=6, $n(\\bar{A} \\cap \\bar{B})$=40−27=13. La somme des 4 cases, ' +
+              '12+9+6+13=40, retombe bien sur le total. Le tableau à double entrée range ces 9 valeurs ' +
+              'd\'un coup. Il a une ligne pour chaque cas de A et une colonne pour chaque cas de B. ' +
+              '4 viennent directement de l\'énoncé (6, 15, 18, 40) et restent en noir. Les 5 autres ' +
+              'se trouvent par soustraction : elles sont mises en évidence.',
+          ],
+        },
+        {
+          kind: 'featureTable',
+          headers: ['', 'B', 'B̄', 'Total'],
+          rows: [
+            ['A', '6', { text: '12', tone: 'good' }, '18'],
+            ['Ā', { text: '9', tone: 'good' }, { text: '13', tone: 'good' }, { text: '22', tone: 'good' }],
+            ['Total', '15', { text: '25', tone: 'good' }, '40'],
+          ],
+        },
+        {
+          kind: 'piege',
+          text:
+            'La case « ni $A$ ni $B$ » vaut $1-P(A \\cup B)$, **jamais** $1-P(A)-P(B)$. Cette ' +
+            'dernière formule oublie que $A$ et $B$ se chevauchent ! Ici : $1-\\dfrac{27}{40}=\\dfrac{13}{40}$, pas ' +
+            '$1-\\dfrac{18}{40}-\\dfrac{15}{40}=\\dfrac{7}{40}$.',
+        },
+        {
+          kind: 'atelier',
+          tag: 'venn-double-entree-widget',
+          label: 'Manipule toi-même : les deux pièges du tableau',
+          caption:
+            'Fais glisser n(A), n(B) et n(A∩B), sur N=40 personnes comme l\'exemple. Le ' +
+            'tableau à double entrée se remplit en direct. Le calcul correct et le calcul ' +
+            'fautif s\'affichent côte à côte, pour les deux pièges du tableau.',
+        },
+        {
+          kind: 'exemple',
+          badge: 'école de musique : lecture dans un tableau',
+          formula:
+            'Une école propose piano et guitare. Elle compte 60 inscrits, dont 38 filles, et ' +
+            'chaque élève suit un seul instrument. Le professeur de guitare a 28 élèves, dont 15 ' +
+            'garçons. Le tableau à double entrée se remplit avec ces 4 valeurs de l\'énoncé (60, ' +
+            '38, 28, 15), laissées en noir. Les 5 autres cases, mises en évidence, se trouvent ' +
+            'par soustraction.',
+          steps: [],
+          result: { tag: '', text: '' },
+        },
+        {
+          kind: 'featureTable',
+          headers: ['', 'Piano', 'Guitare', 'Total'],
+          rows: [
+            ['Garçons', { text: '7', tone: 'good' }, '15', { text: '22', tone: 'good' }],
+            ['Filles', { text: '25', tone: 'good' }, { text: '13', tone: 'good' }, '38'],
+            ['Total', { text: '32', tone: 'good' }, '28', '60'],
+          ],
+        },
+        {
+          kind: 'para',
+          text: R`Les probabilités se lisent ensuite dans les cases. On choisit un élève au hasard. La probabilité que ce soit une fille qui apprend le piano vaut $\dfrac{25}{60} = \dfrac{5}{12}$.`,
+        },
+        {
+          kind: 'attention',
+          label: 'Des lignes et des colonnes qui ne se chevauchent pas',
+          text: R`Un tableau à double entrée ne marche que si les événements d'une même ligne d'en-tête sont incompatibles. Ici, chaque élève suit un seul instrument : « piano » et « guitare » ne se chevauchent pas. Il en va de même pour « garçon » et « fille ». Sinon, un élève serait compté dans deux cases, et les totaux seraient faux.`,
+        },
+        {
+          kind: 'entrainement',
+          title: 'Probabilités et ensembles',
+          generatorId: '6gen30',
+          description: ['Combine union, intersection, complémentaire et tableau à double entrée sur des situations variées.'],
+          chantier: '6e-6h',
+          whereLabel: '6e (6h) → « 30. Probabilités et ensembles »',
+        },
+      ],
+    },
+    {
+      id: 'denombrement',
+      number: 8,
+      title: 'Dénombrer : permutations et dérangements',
+      kicker: 'n! rangements ; dérangement : aucun objet à sa place, D(4) = 9',
+      titreCourt: 'Permutations et dérangements',
+      partie: 'Modéliser et compter',
+      essentiel: [
+        'Le nombre de façons de ranger $n$ objets distincts vaut $n! = n \\times (n-1) \\times \\ldots \\times 1$. Un dérangement est une permutation où **aucun** objet ne reste à sa place de départ, et $D(n) \\neq n!$.',
+        R`La probabilité qu'aucun objet ne soit à sa place vaut $\dfrac{D(n)}{n!}$ : $\dfrac{9}{24} = \dfrac{3}{8}$ pour 4 lettres.`,
+      ],
+      enTroisPhrases: [
+        R`Une permutation est une façon de ranger $n$ objets : il y en a $n!$.`,
+        R`Un dérangement est une permutation où aucun objet ne reste à sa place.`,
+        R`Avec 4 lettres, il y a $D(4) = 9$ dérangements sur $4! = 24$ rangements.`,
+      ],
+      cartes: [
+        { question: '4 lettres dans 4 enveloppes au hasard : probabilité qu\'aucune ne soit bien placée ?', reponse: '$\\dfrac{D(4)}{4!} = \\dfrac{9}{24} = \\dfrac{3}{8}$.' },
+        { question: R`De combien de façons peut-on ranger 5 livres différents sur une étagère ?`, reponse: R`$5! = 5 \times 4 \times 3 \times 2 \times 1 = 120$.` },
+        { question: R`Pourquoi « exactement 3 lettres sur 4 bien placées » est-il impossible ?`, reponse: R`Si 3 lettres sont bien placées, la 4e l'est forcément aussi.` },
+      ],
+      origineCartes: ['tiragesarbres:3', null, null],
+      utilise: [
+        { cible: '6e-6h/fonctions-exponentielles#limites', poids: 'utile', rappel: 'Le nombre $e \\approx 2{,}718$ est la base de l\'exponentielle $e^x$.' },
+      ],
+      origineBlocs: ['tiragesarbres:19', 'tiragesarbres:20', 'tiragesarbres:21', 'tiragesarbres:22', 'tiragesarbres:23', 'tiragesarbres:24', 'tiragesarbres:25', 'tiragesarbres:26', 'tiragesarbres:27', 'tiragesarbres:28'],
+      blocks: [
         { kind: 'subheading', text: 'Dénombrement — permutations et dérangements' },
         {
           kind: 'intuition',
@@ -1079,24 +1312,386 @@ export const probabilites: ChapterContent = {
             'bien placée se stabilise presque aussitôt près de $\\dfrac{1}{e} \\approx 0{,}368$. Pour $n = 4$, ' +
             'affiche les 9 dérangements.',
         },
+      ],
+    },
+    {
+      id: 'probabilite-conditionnelle',
+      number: 9,
+      title: 'Probabilité conditionnelle et loi du produit',
+      kicker: 'P(A|B) = P(A ∩ B) / P(B) ; P(A ∩ B) = P(A) × P(B|A)',
+      titreCourt: 'Probabilité conditionnelle',
+      partie: 'Conditionnement et indépendance',
+      essentiel: [
+        R`La probabilité de $A$ **sachant** $B$ : $P(A|B) = \dfrac{P(A \cap B)}{P(B)}$, avec $P(B) \neq 0$. En général, $P(A|B) \neq P(B|A)$.`,
+        R`Dans un tableau, $P(A|B)$ se lit dans la seule ligne (ou colonne) de $B$ : la case $A \cap B$ divisée par le total de $B$.`,
+        R`**Loi du produit** : $P(A \cap B) = P(A) \times P(B|A)$. C'est pourquoi on multiplie le long d'un chemin d'un arbre.`,
+      ],
+      enTroisPhrases: [
+        R`Une information sur le résultat peut changer une probabilité.`,
+        R`$P(A|B) = \dfrac{P(A \cap B)}{P(B)}$, et en général $P(A|B) \neq P(B|A)$.`,
+        R`Le long d'un chemin d'arbre, on multiplie : $P(A \cap B) = P(A) \times P(B|A)$.`,
+      ],
+      cartes: [
+        { question: 'Même groupe : que valent $P(A|B)$ et $P(B|A)$ ?', reponse: '$P(A|B) = \\frac{6}{15} = 0{,}4$ et $P(B|A) = \\frac{6}{18} = \\frac{1}{3}$ : même numérateur, pas le même dénominateur.' },
+        { question: R`On tire une carte d'un jeu de 52. Probabilité du roi de cœur, sachant que la carte est un cœur ?`, reponse: R`$\dfrac{1}{13}$ : on ne choisit plus que parmi les 13 cœurs.` },
+        { question: R`$P(A) = 0{,}5$ et $P(B|A) = 0{,}3$. Que vaut $P(A \cap B)$ ?`, reponse: R`Loi du produit : $0{,}5 \times 0{,}3 = 0{,}15$.` },
+      ],
+      origineCartes: ['probabilitesensembles:2', null, null],
+      origineBlocs: ['probabilitesensembles:2', 'probabilitesensembles:41', null, 'probabilitesensembles:42', null, 'probabilitesensembles:43', 'independancebayes:16', null, 'independancebayes:19', null, null, null, 'tiragesarbres:4', 'independancebayes:25'],
+      blocks: [
+        { kind: 'video', title: 'Probabilités et ensembles (3/3) — probabilité conditionnelle et indépendance', youtubeId: '6xOx49Y-Clk' },
+        {
+          kind: 'intuition',
+          label: 'Conditionner, c\'est zoomer',
+          text:
+            '$P(A|B)$, c\'est zoomer sur le seul monde où $B$ est déjà vrai. Tu oublies pour un ' +
+            'moment tout le reste de $\\Omega$. Tu recalcules une part **à l\'intérieur** de $B$ ' +
+            'seulement. C\'est exactement ce qui change entre $P(A)$ et $P(A|B)$ : le ' +
+            'dénominateur passe du total $N$ au seul total de $B$.',
+        },
+        {
+          kind: 'exemple',
+          badge: 'le roi de cœur, sachant que la carte est un cœur',
+          formula: R`On tire une carte au hasard dans un jeu bien mélangé de 52 cartes. Quelle est la probabilité d'obtenir le roi de cœur ? Et si l'on sait déjà que la carte tirée est un cœur ?`,
+          steps: [
+            { tag: 'sans information', text: R`Une seule carte sur les 52 convient : la probabilité vaut $\dfrac{1}{52}$.` },
+            { tag: 'sachant « cœur »', text: R`On ne choisit plus que parmi les 13 cœurs, et un seul est le roi : la probabilité devient $\dfrac{1}{13}$.` },
+          ],
+          result: { tag: 'à retenir', text: R`Une information sur le résultat peut changer une probabilité. Ici, $\dfrac{1}{13}$ est la probabilité de « roi de cœur » sachant « cœur ».` },
+        },
+        {
+          kind: 'methode',
+          label: 'Probabilité conditionnelle',
+          items: [
+            'La probabilité de $A$ **sachant** $B$ se note $P(A|B)$. « Sachant » veut dire : tu ' +
+              'sais déjà que $B$ est réalisé. Alors $P(A|B) = \\dfrac{P(A \\cap B)}{P(B)}$.',
+            'Avec l\'exemple des 40 personnes (point [[#proprietes]]) : $P(A|B) = \\dfrac{6}{15} = 0{,}4$, alors que $P(B|A) = \\dfrac{6}{18} = \\dfrac{1}{3}$. Le ' +
+              'numérateur est le même, mais pas le dénominateur !',
+          ],
+        },
+        {
+          kind: 'attention',
+          label: '« A sachant B » n’est pas un événement',
+          text: R`$A|B$ n'est pas un événement : ce n'est qu'un morceau de la notation $P(A|B)$. Ne parle donc jamais de « l'événement $A|B$ ». On dit « la probabilité de $A$ sachant $B$ ». Elle n'a de sens que si $P(B) \neq 0$.`,
+        },
+        {
+          kind: 'piege',
+          text:
+            '$P(A|B) \\neq P(B|A)$ en général ! Confondre les deux sens, c\'est **l\'erreur** la ' +
+            'plus fréquente de tout ce chapitre. Elle revient dans chaque point.',
+        },
+        {
+          kind: 'rappel',
+          label: 'Rappel — lire P(A|B) dans un tableau à double entrée',
+          items: [
+            '$P(A|B)$ se lit aussi directement dans un tableau à double entrée (point [[#venn-tableau]]). ' +
+              'Regarde la **seule** ligne (ou colonne) de $B$. Divise l\'effectif de la case ' +
+              '$A \\cap B$ par le **total** de cette ligne. Pas besoin de repasser par la formule ' +
+              '$P(A \\cap B)/P(B)$. En effet, diviser le haut et le bas par le même effectif total ' +
+              'ne change rien au résultat.',
+          ],
+        },
+        {
+          kind: 'featureTable',
+          headers: ['', 'Piano', 'Guitare', 'Total'],
+          rows: [
+            ['Garçons', '7', '15', '22'],
+            ['Filles', '25', '13', '38'],
+            ['Total', '32', '28', '60'],
+          ],
+        },
+        {
+          kind: 'para',
+          text:
+            'Reprends l\'école de musique du point [[#venn-tableau]]. Soit $A$ « l\'élève étudie la guitare » et $B$ « l\'élève est un garçon ». On sait ' +
+            'qu\'un élève étudie la guitare : tu restes dans la **seule** colonne « Guitare », de ' +
+            'total 28. La probabilité qu\'il soit un garçon vaut $P(B|A) = \\dfrac{15}{28}$.',
+        },
+        {
+          kind: 'definition',
+          label: 'Loi du produit',
+          items: [
+            R`On multiplie par $P(B)$ les deux côtés de $P(A|B) = \dfrac{P(A \cap B)}{P(B)}$. On obtient $P(A \cap B) = P(B) \times P(A|B)$. De la même façon, $P(A \cap B) = P(A) \times P(B|A)$.`,
+            R`Cette égalité s'appelle la **loi du produit**. Sur un arbre pondéré, les branches du 2e niveau portent des probabilités conditionnelles. La probabilité d'un chemin est donc le produit de ses branches.`,
+          ],
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'weightedTree',
+            firstLevel: [
+              { label: 'garçon', prob: '22⁄60' },
+              { label: 'fille', prob: '38⁄60' },
+            ],
+            secondLevel: [
+              { fromFirst: 0, label: 'piano', prob: '7⁄22', pathProb: '7⁄60' },
+              { fromFirst: 0, label: 'guitare', prob: '15⁄22', pathProb: '15⁄60', highlight: true },
+              { fromFirst: 1, label: 'piano', prob: '25⁄38', pathProb: '25⁄60' },
+              { fromFirst: 1, label: 'guitare', prob: '13⁄38', pathProb: '13⁄60' },
+            ],
+            caption: R`L'école de musique en arbre. Au 2e niveau, chaque branche porte une probabilité sachant le 1er niveau. Par exemple, $P(\text{guitare}|\text{garçon}) = \dfrac{15}{22}$.`,
+          },
+        },
+        {
+          kind: 'para',
+          text: R`Le chemin « garçon, puis guitare » donne $\dfrac{22}{60} \times \dfrac{15}{22} = \dfrac{15}{60}$. C'est bien la case « garçon et guitare » du tableau, divisée par 60 : c'est la loi du produit, lue sur l'arbre. On peut aussi faire l'arbre dans l'autre ordre, l'instrument d'abord. Le chemin « guitare, puis garçon » donne $\dfrac{28}{60} \times \dfrac{15}{28} = \dfrac{15}{60}$ : la même probabilité.`,
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Démonstration — pourquoi on multiplie le long d\'un chemin',
+          blocks: [
+            {
+              kind: 'para',
+              text:
+                'Sur un arbre à deux étages, la 1re branche d\'un chemin porte $P(A)$. La 2e branche ' +
+                'part du nœud $A$. Elle porte la probabilité de $B$ **sachant** que $A$ est déjà ' +
+                'réalisé : $P(B|A)$, définie plus haut dans ce point. Par définition de la probabilité ' +
+                'conditionnelle, $P(B|A) = \\dfrac{P(A \\cap B)}{P(A)}$. On multiplie les deux ' +
+                'côtés de l\'égalité par $P(A)$ : $P(A \\cap B) = P(A) \\times P(B|A)$. La probabilité ' +
+                'du chemin est bien le produit de ses deux branches.',
+            },
+            {
+              kind: 'para',
+              text:
+                'Avec un 3e étage, on applique la même définition à $C$ sachant $A \\cap B$. Cela donne ' +
+                '$P(A \\cap B \\cap C) = P(A \\cap B) \\times P(C|A \\cap B) = P(A) \\times P(B|A) ' +
+                '\\times P(C|A \\cap B)$. Chaque étage ajoute un facteur, quelle que soit la ' +
+                'profondeur de l\'arbre.',
+            },
+            {
+              kind: 'para',
+              text:
+                'Contrôle par un comptage sur l\'urne du point [[#arbre-pondere]] (5 rouges, 3 bleues, sans remise). ' +
+                'Il y a $8 \\times 7 = 56$ tirages ordonnés équiprobables. Parmi eux, $5 \\times 4 = 20$ ' +
+                'donnent rouge puis rouge. Donc $P(RR) = \\dfrac{20}{56}$, exactement ' +
+                '$\\dfrac{5}{8} \\times \\dfrac{4}{7}$ : le produit des deux branches.',
+            },
+            {
+              kind: 'para',
+              text:
+                'Enfin, deux chemins différents se séparent forcément à un étage : ils sont ' +
+                '**incompatibles**. La probabilité d\'un événement atteint par plusieurs chemins est donc ' +
+                'la **somme** des probabilités de ces chemins. C\'est la seconde règle de lecture de l\'arbre.',
+            },
+          ],
+        },
         {
           kind: 'entrainement',
-          title: 'Tirages, arbres et dénombrement',
-          generatorId: '6gen31',
-          description: ['Arbres avec ou sans remise, diagrammes cartésiens, permutations et dérangements.'],
+          title: 'Arbre, tableau, effectifs',
+          generatorId: '6gen74',
+          description: [
+            'Une même situation écrite de trois façons : pourcentages, arbre pondéré, tableau ' +
+              'd\'effectifs. Puis P(B|A) et P(A|B) sur les mêmes données, et l\'indépendance vérifiée.',
+          ],
           chantier: '6e-6h',
-          whereLabel: '6e (6h) → « 31. Tirages, arbres et dénombrement »',
+          whereLabel: '6e (6h) → « 74. Arbre, tableau, effectifs »',
         },
       ],
     },
-
     {
-      id: 'independancebayes',
-      number: 3,
+      id: 'independance',
+      number: 10,
+      title: 'Événements indépendants',
+      kicker: 'P(A ∩ B) = P(A) × P(B) ; incompatibles ≠ indépendants',
+      titreCourt: 'Indépendance',
+      partie: 'Conditionnement et indépendance',
+      essentiel: [
+        R`$A$ et $B$ sont **indépendants** si $P(A \cap B) = P(A) \times P(B)$. Quand $P(B) > 0$, cela revient à $P(A|B) = P(A)$.`,
+        R`L'indépendance se vérifie par un calcul, jamais à l'intuition.`,
+        R`Deux événements incompatibles, de probabilités non nulles, ne sont **jamais** indépendants : $P(A \cap B) = 0$ alors que $P(A) \times P(B) > 0$.`,
+      ],
+      enTroisPhrases: [
+        R`Indépendants : savoir que l'un est réalisé ne change pas la probabilité de l'autre.`,
+        R`On le vérifie en comparant $P(A \cap B)$ et $P(A) \times P(B)$.`,
+        R`Incompatibles et indépendants sont deux notions bien différentes.`,
+      ],
+      cartes: [
+        { question: 'Deux événements incompatibles, de probabilités non nulles, peuvent-ils être indépendants ?', reponse: 'Jamais : $P(A \\cap B) = 0$ alors que $P(A) \\times P(B) > 0$.' },
+        { question: R`$P(A) = 0{,}4$, $P(B) = 0{,}5$ et $P(A \cap B) = 0{,}2$. $A$ et $B$ sont-ils indépendants ?`, reponse: R`Oui : $0{,}4 \times 0{,}5 = 0{,}2 = P(A \cap B)$.` },
+        { question: R`Deux tirages successifs avec remise sont-ils indépendants ?`, reponse: R`Oui : l'urne est la même au 2e tirage, donc $P(B|A) = P(B)$.` },
+      ],
+      origineCartes: ['probabilitesensembles:3', null, null],
+      origineBlocs: ['probabilitesensembles:44', 'probabilitesensembles:45', 'probabilitesensembles:46', 'probabilitesensembles:47', 'probabilitesensembles:48', 'probabilitesensembles:49', 'probabilitesensembles:50', 'probabilitesensembles:51', 'probabilitesensembles:52', 'independancebayes:20', 'independancebayes:21', null, 'independancebayes:26'],
+      blocks: [
+        { kind: 'subheading', text: 'Indépendance' },
+        {
+          kind: 'intuition',
+          label: 'B ne change pas la proportion de A',
+          text:
+            'Dans un jeu de 52 cartes, les cœurs font $\\frac{13}{52} = \\frac{1}{4}$ du ' +
+            'jeu. Zoome maintenant sur les seules figures (12 cartes) : 3 sont des cœurs, soit ' +
+            'encore $\\frac{3}{12} = \\frac{1}{4}$. Savoir que la carte est une figure ne change ' +
+            '**pas** la part de cœurs. C\'est exactement ça, l\'indépendance. Zoomer sur $B$ ' +
+            '(conditionner par $B$) laisse la probabilité de $A$ inchangée : $P(A|B) = P(A)$. ' +
+            'En multipliant par $P(B)$, on obtient la forme pratique $P(A \\cap B) = P(A) \\times P(B)$.',
+        },
+        {
+          kind: 'definition',
+          label: 'Définition — événements indépendants',
+          items: [
+            '$A$ et $B$ sont indépendants si $P(A \\cap B) = P(A) \\times P(B)$. Quand ' +
+              '$P(B) > 0$, c\'est la même chose que $P(A|B) = P(A)$ : savoir que $B$ est réalisé ne ' +
+              'change pas la probabilité de $A$.',
+            'Dans l\'exemple des 40 personnes (point [[#proprietes]]) : $P(A) \\times P(B)$ = 0,45×0,375 = 0,16875. ' +
+              'C\'est différent de $P(A \\cap B)$=0,15. Donc $A$ et $B$ ne sont **pas** indépendants ici.',
+          ],
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Démonstration — les trois écritures de l\'indépendance sont équivalentes',
+          blocks: [
+            {
+              kind: 'para',
+              text:
+                'Supposons $P(B) > 0$ et $P(A|B) = P(A)$. Par définition de la probabilité ' +
+                'conditionnelle, $\\dfrac{P(A \\cap B)}{P(B)} = P(A)$. On multiplie les deux côtés ' +
+                'de l\'égalité par $P(B)$ : $P(A \\cap B) = P(A) \\times P(B)$. Dans l\'autre sens, si ' +
+                '$P(A \\cap B) = P(A) \\times P(B)$, diviser par $P(B) > 0$ redonne $P(A|B) = P(A)$.',
+            },
+            {
+              kind: 'para',
+              text:
+                'Faisons le même calcul avec $P(A) > 0$, en isolant cette fois $P(B|A)$. On voit que ' +
+                '$P(A \\cap B)=P(A) \\times P(B)$ revient aussi à $P(B|A)=P(B)$. Les trois ' +
+                'égalités $P(A|B)=P(A)$, $P(A \\cap B)=P(A) \\times P(B)$ et $P(B|A)=P(B)$ disent ' +
+                'donc la même chose, dès que $P(A)$ et $P(B)$ ne sont pas nulles. N\'importe laquelle ' +
+                'peut servir à vérifier l\'indépendance. C\'est la 2e forme qui sert de ' +
+                '**définition**. Elle garde un sens même quand $P(A)$ ou $P(B)$ vaut 0. Les deux ' +
+                'autres demanderaient alors une division par 0, impossible.',
+            },
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'jeu de 52 cartes : cœur et figure',
+          formula:
+            '$A$ = « tirer un cœur » ($P(A)=\\dfrac{13}{52}$), $B$ = « tirer une figure » ($P(B)=\\dfrac{12}{52}$). ' +
+            'Il y a exactement 3 figures de cœur, donc $P(A \\cap B)=\\dfrac{3}{52}$.',
+          steps: [{ tag: 'test d\'indépendance', text: '$P(A) \\times P(B) = \\frac{13}{52} \\times \\frac{12}{52} = \\frac{3}{52} = P(A \\cap B)$' }],
+          result: { tag: 'résultat', text: '$A$ et $B$ **sont** indépendants. Seul le calcul le confirme, jamais l\'intuition.' },
+        },
+        {
+          kind: 'piege',
+          label: 'Piège classique — incompatibilité ≠ indépendance',
+          text:
+            'Deux événements **incompatibles** ne peuvent jamais se produire ensemble : ' +
+            '$A \\cap B=\\emptyset$. S\'ils ont des probabilités non nulles, ils ne sont **jamais** ' +
+            'indépendants ! En effet, $P(A \\cap B)$=0 alors que $P(A) \\times P(B)>0$ : l\'égalité ' +
+            'échoue toujours. Par exemple, $A \\cap \\bar{B}$ et $\\bar{A} \\cap B$ sont **toujours** ' +
+            'incompatibles. Un élément ne peut pas à la fois être dans $A$ et ne pas y être. Ils ne ' +
+            'sont donc jamais indépendants, dès que leurs deux probabilités sont non nulles. ' +
+            'Incompatibilité et indépendance sont deux notions bien différentes.',
+        },
+        {
+          kind: 'para',
+          text: 'Pour ne plus confondre les deux notions :',
+        },
+        {
+          kind: 'featureTable',
+          headers: ['', 'Incompatibles', 'Indépendants'],
+          rows: [
+            ['Sens', '$A$ et $B$ ne peuvent pas se produire ensemble', 'savoir que $B$ est réalisé ne change pas la probabilité de $A$'],
+            ['Test', '$A \\cap B = \\emptyset$, donc $P(A \\cap B) = 0$', '$P(A \\cap B) =$ $P(A) \\times P(B)$'],
+            ['Venn', 'deux disques séparés', 'deux disques qui se chevauchent, dans la proportion exacte $P(A) \\times P(B)$'],
+            ['Exemple', 'deux dés : « somme = 3 » et « dés égaux »', 'jeu de 52 cartes : « cœur » et « figure »'],
+            ['Piège', 'si $P(A)$ et $P(B)$ sont non nulles : jamais indépendants', 'se vérifie par un calcul, jamais à l\'intuition'],
+          ],
+        },
+        {
+          kind: 'astuce',
+          label: 'L\'indépendance se vérifie, elle ne se devine jamais',
+          text:
+            'Pour savoir si deux événements sont indépendants, compare toujours les nombres ' +
+            '$P(A \\cap B)$ et $P(A) \\times P(B)$. Ne te fie jamais à une simple impression. ' +
+            'L\'exemple des cartes ci-dessus est justement un cas où l\'intuition ne suffit pas.',
+        },
+        {
+          kind: 'rappel',
+          label: 'Rappel — incompatibles ou indépendants',
+          items: [
+            '$A$ et $B$ sont **incompatibles** si $A \\cap B = \\emptyset$ (point [[#operations-evenements]]). Ils sont ' +
+              '**indépendants** si $P(A \\cap B) = P(A) \\times P(B)$, soit $P(A|B) = P(A)$ quand ' +
+              '$P(B) > 0$. Dans un tableau d\'effectifs, les deux se testent en quelques secondes.',
+          ],
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Exemple résolu — incompatibles, indépendants, ou ni l\'un ni l\'autre ?',
+          blocks: [
+            {
+              kind: 'para',
+              text:
+                'Dans une école de 200 élèves, chaque élève joue au plus d\'un instrument. On note ' +
+                '$A$ « l\'élève fait du sport en club », $G$ « il joue de la guitare », $V$ « il ' +
+                'joue du violon ». On choisit un élève au hasard.',
+            },
+            {
+              kind: 'featureTable',
+              headers: ['', 'Guitare (G)', 'Violon (V)', 'Aucun instrument', 'Total'],
+              rows: [
+                ['Sport (A)', '16', '30', '34', '80'],
+                ['Pas de sport', '24', '30', '66', '120'],
+                ['Total', '40', '60', '100', '200'],
+              ],
+            },
+            {
+              kind: 'para',
+              text:
+                'Pour $A$ et $G$ : $P(A \\cap G) = \\frac{16}{200} = 0{,}08$ et ' +
+                '$P(A) \\times P(G) = \\frac{80}{200} \\times \\frac{40}{200} = 0{,}4 \\times 0{,}2 = 0{,}08$. ' +
+                'L\'égalité est vérifiée : $A$ et $G$ sont **indépendants**. Parmi les guitaristes, ' +
+                '$\\frac{16}{40} = 0{,}4$ font du sport, exactement comme dans toute l\'école.',
+            },
+            {
+              kind: 'para',
+              text:
+                'Pour $G$ et $V$ : aucun élève ne joue des deux instruments, $G \\cap V = \\emptyset$. ' +
+                '$G$ et $V$ sont donc **incompatibles**. Ils ne sont donc pas indépendants, puisque ' +
+                '$P(G) \\times P(V) = 0{,}2 \\times 0{,}3 = 0{,}06 \\neq 0$.',
+            },
+            {
+              kind: 'para',
+              text:
+                'Pour $A$ et $V$ : $P(A \\cap V) = \\frac{30}{200} = 0{,}15$, alors que ' +
+                '$P(A) \\times P(V) = 0{,}4 \\times 0{,}3 = 0{,}12$. Ils ne sont ni incompatibles (30 ' +
+                'élèves font les deux), ni indépendants. Parmi les violonistes, ' +
+                '$P(A|V) = \\frac{30}{60} = 0{,}5 > 0{,}4$ : les violonistes font plus souvent du sport.',
+            },
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'deux tirages : avec remise, puis sans remise',
+          formula: R`Une urne contient 5 boules rouges et 3 boules bleues. On tire une boule, puis une deuxième. $A$ est l'événement « la 1re boule est rouge » et $B$ l'événement « la 2e boule est bleue ». $A$ et $B$ sont-ils indépendants avec remise ? Et sans remise ?`,
+          steps: [
+            { tag: 'avec remise', text: R`L'urne est la même au 2e tirage : $P(B|A) = \dfrac{3}{8} = P(B)$. $A$ et $B$ sont indépendants, et $P(A \cap B) = \dfrac{5}{8} \times \dfrac{3}{8} = \dfrac{15}{64}$.` },
+            { tag: 'sans remise', text: R`Sachant $A$, il reste 7 boules, dont 3 bleues : $P(B|A) = \dfrac{3}{7}$. Par l'arbre, $P(B) = \dfrac{5}{8} \times \dfrac{3}{7} + \dfrac{3}{8} \times \dfrac{2}{7} = \dfrac{21}{56} = \dfrac{3}{8}$.` },
+          ],
+          result: { tag: 'conclusion', text: R`Sans remise, $P(B|A) = \dfrac{3}{7}$ n'est pas égal à $P(B) = \dfrac{3}{8}$ : $A$ et $B$ ne sont pas indépendants. Des tirages avec remise, eux, sont des épreuves répétées indépendantes.` },
+        },
+        {
+          kind: 'entrainement',
+          title: 'Indépendants ou incompatibles ?',
+          generatorId: '6gen160',
+          description: [
+            'Diagramme de Venn, tableau à double entrée, valeurs de P(A), P(B), P(A ∩ B) ou P(A ∪ B), ' +
+              'dé, urne ou cartes. Calcule ce qu\'il faut, puis décide : indépendants, incompatibles, ' +
+              'ou ni l\'un ni l\'autre.',
+          ],
+          chantier: '6e-6h',
+          whereLabel: '6e (6h) → « 160. Indépendants ou incompatibles ? »',
+        },
+      ],
+    },
+    {
+      id: 'probabilites-totales-bayes',
+      number: 11,
       title: 'Probabilités totales et théorème de Bayes',
       kicker: 'P(A|B) = P(B|A)×P(A) / P(B)',
       titreCourt: 'Probabilités totales et Bayes',
       partie: 'Bayes, épreuves répétées, problèmes',
+      // Redécoupage du 15/12/2026 (synthèses du manuel) : héritier principal de l'ancien point « independancebayes ».
+      anciensIds: ['independancebayes'],
       essentiel: [
         'Si $B_1,\\ldots,B_n$ forment une partition, la loi des probabilités totales donne, pour tout événement $A$ : $P(A) = \\displaystyle\\sum_{i=1}^{n} P(A|B_i) \\times P(B_i)$.',
         'Théorème de Bayes : $P(A|B) = \\dfrac{P(B|A) \\times P(A)}{P(B)}$. Bayes permet de **retourner** un conditionnement : tu connais $P(B|A)$, tu en déduis $P(A|B)$.',
@@ -1113,6 +1708,8 @@ export const probabilites: ChapterContent = {
         { question: 'Même test : que vaut $P(\\text{malade}|T^+)$ ?', reponse: '$\\dfrac{0{,}9 \\times 0{,}1}{0{,}27} = \\dfrac{1}{3}$, très différent de $P(T^+|\\text{malade}) = 0{,}9$.' },
         { question: 'Sensibilité et spécificité d\'un test : quelles probabilités ?', reponse: 'Sensibilité : $P(T^+|\\text{malade})$ ; spécificité : $P(T^-|\\text{non malade})$.' },
       ],
+      origineCartes: ['independancebayes:0', 'independancebayes:1', 'independancebayes:2', 'independancebayes:3'],
+      origineBlocs: ['independancebayes:0', 'independancebayes:1', 'independancebayes:2', 'independancebayes:3', 'independancebayes:4', 'independancebayes:5', 'independancebayes:6', 'independancebayes:7', 'independancebayes:8', 'independancebayes:9', 'independancebayes:10', 'independancebayes:11', 'independancebayes:12', 'independancebayes:13', 'independancebayes:14', 'independancebayes:15', 'independancebayes:22', 'independancebayes:23', 'independancebayes:24'],
       blocks: [
         { kind: 'video', title: 'Indépendance, conditionnement et Bayes — probabilités totales et théorème de Bayes', youtubeId: 'msDT2q5uV7M' },
         {
@@ -1351,99 +1948,6 @@ export const probabilites: ChapterContent = {
           },
         },
         {
-          kind: 'rappel',
-          label: 'Rappel — lire P(A|B) dans un tableau à double entrée',
-          items: [
-            'Comme au point [[#probabilitesensembles]], $P(A|B)$ se lit directement dans un tableau à double entrée. ' +
-              'Regarde la **seule** ligne (ou colonne) de $B$. Divise l\'effectif de la case ' +
-              '$A \\cap B$ par le **total** de cette ligne. Pas besoin de repasser par la formule ' +
-              '$P(A \\cap B)/P(B)$. En effet, diviser le haut et le bas par le même effectif total ' +
-              'ne change rien au résultat.',
-          ],
-        },
-        {
-          kind: 'exemple',
-          badge: 'école de musique : lecture dans un tableau',
-          formula:
-            'Une école propose piano et guitare. Elle compte 60 inscrits, dont 38 filles, et ' +
-            'chaque élève suit un seul instrument. Le professeur de guitare a 28 élèves, dont 15 ' +
-            'garçons. Le tableau à double entrée se remplit avec ces 4 valeurs de l\'énoncé (60, ' +
-            '38, 28, 15), laissées en noir. Les 5 autres cases, mises en évidence, se trouvent ' +
-            'par soustraction.',
-          steps: [],
-          result: { tag: '', text: '' },
-        },
-        {
-          kind: 'featureTable',
-          headers: ['', 'Piano', 'Guitare', 'Total'],
-          rows: [
-            ['Garçons', { text: '7', tone: 'good' }, '15', { text: '22', tone: 'good' }],
-            ['Filles', { text: '25', tone: 'good' }, { text: '13', tone: 'good' }, '38'],
-            ['Total', { text: '32', tone: 'good' }, '28', '60'],
-          ],
-        },
-        {
-          kind: 'para',
-          text:
-            'Soit $A$ « l\'élève étudie la guitare » et $B$ « l\'élève est un garçon ». On sait ' +
-            'qu\'un élève étudie la guitare : tu restes dans la **seule** colonne « Guitare », de ' +
-            'total 28. La probabilité qu\'il soit un garçon vaut $P(B|A) = \\dfrac{15}{28}$.',
-        },
-        {
-          kind: 'rappel',
-          label: 'Rappel — incompatibles ou indépendants',
-          items: [
-            'Point [[#probabilitesensembles]] : $A$ et $B$ sont **incompatibles** si $A \\cap B = \\emptyset$. Ils sont ' +
-              '**indépendants** si $P(A \\cap B) = P(A) \\times P(B)$, soit $P(A|B) = P(A)$ quand ' +
-              '$P(B) > 0$. Dans un tableau d\'effectifs, les deux se testent en quelques secondes.',
-          ],
-        },
-        {
-          kind: 'exempleLibre',
-          label: 'Exemple résolu — incompatibles, indépendants, ou ni l\'un ni l\'autre ?',
-          blocks: [
-            {
-              kind: 'para',
-              text:
-                'Dans une école de 200 élèves, chaque élève joue au plus d\'un instrument. On note ' +
-                '$A$ « l\'élève fait du sport en club », $G$ « il joue de la guitare », $V$ « il ' +
-                'joue du violon ». On choisit un élève au hasard.',
-            },
-            {
-              kind: 'featureTable',
-              headers: ['', 'Guitare (G)', 'Violon (V)', 'Aucun instrument', 'Total'],
-              rows: [
-                ['Sport (A)', '16', '30', '34', '80'],
-                ['Pas de sport', '24', '30', '66', '120'],
-                ['Total', '40', '60', '100', '200'],
-              ],
-            },
-            {
-              kind: 'para',
-              text:
-                'Pour $A$ et $G$ : $P(A \\cap G) = \\frac{16}{200} = 0{,}08$ et ' +
-                '$P(A) \\times P(G) = \\frac{80}{200} \\times \\frac{40}{200} = 0{,}4 \\times 0{,}2 = 0{,}08$. ' +
-                'L\'égalité est vérifiée : $A$ et $G$ sont **indépendants**. Parmi les guitaristes, ' +
-                '$\\frac{16}{40} = 0{,}4$ font du sport, exactement comme dans toute l\'école.',
-            },
-            {
-              kind: 'para',
-              text:
-                'Pour $G$ et $V$ : aucun élève ne joue des deux instruments, $G \\cap V = \\emptyset$. ' +
-                '$G$ et $V$ sont donc **incompatibles**. Ils ne sont donc pas indépendants, puisque ' +
-                '$P(G) \\times P(V) = 0{,}2 \\times 0{,}3 = 0{,}06 \\neq 0$.',
-            },
-            {
-              kind: 'para',
-              text:
-                'Pour $A$ et $V$ : $P(A \\cap V) = \\frac{30}{200} = 0{,}15$, alors que ' +
-                '$P(A) \\times P(V) = 0{,}4 \\times 0{,}3 = 0{,}12$. Ils ne sont ni incompatibles (30 ' +
-                'élèves font les deux), ni indépendants. Parmi les violonistes, ' +
-                '$P(A|V) = \\frac{30}{60} = 0{,}5 > 0{,}4$ : les violonistes font plus souvent du sport.',
-            },
-          ],
-        },
-        {
           kind: 'astuce',
           label: 'Deux probabilités conditionnées par le même événement se complètent',
           text:
@@ -1527,35 +2031,11 @@ export const probabilites: ChapterContent = {
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 32. Indépendance, conditionnement et Bayes »',
         },
-        {
-          kind: 'entrainement',
-          title: 'Arbre, tableau, effectifs',
-          generatorId: '6gen74',
-          description: [
-            'Une même situation écrite de trois façons : pourcentages, arbre pondéré, tableau ' +
-              'd\'effectifs. Puis P(B|A) et P(A|B) sur les mêmes données, et l\'indépendance vérifiée.',
-          ],
-          chantier: '6e-6h',
-          whereLabel: '6e (6h) → « 74. Arbre, tableau, effectifs »',
-        },
-        {
-          kind: 'entrainement',
-          title: 'Indépendants ou incompatibles ?',
-          generatorId: '6gen160',
-          description: [
-            'Diagramme de Venn, tableau à double entrée, valeurs de P(A), P(B), P(A ∩ B) ou P(A ∪ B), ' +
-              'dé, urne ou cartes. Calcule ce qu\'il faut, puis décide : indépendants, incompatibles, ' +
-              'ou ni l\'un ni l\'autre.',
-          ],
-          chantier: '6e-6h',
-          whereLabel: '6e (6h) → « 160. Indépendants ou incompatibles ? »',
-        },
       ],
     },
-
     {
       id: 'probabilitesproblemes',
-      number: 4,
+      number: 12,
       title: 'Probabilités : problèmes',
       kicker: 'compter les chemins à k succès dans l’arbre, × pᵏ(1−p)ⁿ⁻ᵏ',
       titreCourt: 'Épreuves répétées et problèmes',
@@ -1587,7 +2067,7 @@ export const probabilites: ChapterContent = {
           items: [
             'On répète $n$ fois la **même** épreuve à deux issues : succès, de probabilité $p$, ou ' +
               'échec, de probabilité $1-p$. Les conditions sont remises à l\'identique à chaque ' +
-              'fois : ce sont des épreuves répétées. C\'est exactement l\'arbre du point [[#tiragesarbres]]. Mais ' +
+              'fois : ce sont des épreuves répétées. C\'est exactement l\'arbre du point [[#arbre-pondere]]. Mais ' +
               'ici, les **deux** probabilités $p$ et $1-p$ sont les **mêmes** à chaque étage. ' +
               'C\'est l\'indépendance : le résultat d\'un tir ne change jamais le suivant.',
             'On note $X$ le **nombre de succès** obtenus au cours des $n$ épreuves. $X$ peut ' +
@@ -1613,7 +2093,7 @@ export const probabilites: ChapterContent = {
             'l\'une des premières vraies démonstrations de la **loi des grands nombres**. Plus tu ' +
             'répètes une épreuve, plus la fréquence observée des succès se rapproche de la ' +
             'probabilité théorique $p$. C\'est exactement la stabilisation des fréquences que tu ' +
-            'as déjà vue au point [[#probabilitesensembles]]. En son honneur, on appelle aujourd\'hui « épreuve de ' +
+            'as déjà vue au point [[#frequence-probabilite]]. En son honneur, on appelle aujourd\'hui « épreuve de ' +
             'Bernoulli » toute expérience à deux issues répétée dans les mêmes conditions.',
           image: {
             src: '/images/historique/bernoulli.jpg',
@@ -1665,7 +2145,7 @@ export const probabilites: ChapterContent = {
                 'Un chemin de l\'arbre est une suite de $n$ branches. $k$ d\'entre elles portent un ' +
                 'succès (probabilité $p$), les $n-k$ autres un échec (probabilité $1-p$). Les épreuves ' +
                 'sont indépendantes : chaque branche garde la même probabilité, quel que soit le chemin ' +
-                'déjà parcouru. Par la règle du produit (point [[#tiragesarbres]]), ce chemin a pour probabilité ' +
+                'déjà parcouru. Par la règle du produit (point [[#arbre-pondere]]), ce chemin a pour probabilité ' +
                 '$p^k(1-p)^{n-k}$. L\'**ordre** des succès et des échecs ne compte pas : l\'ordre des ' +
                 'facteurs ne change pas un produit.',
             },
@@ -2134,17 +2614,20 @@ export const probabilites: ChapterContent = {
     table: {
       headers: ['Notion', 'Point clé'],
       rows: [
+        ['Événement', R`partie de l'univers $\Omega$ (catégorie d'épreuves) ; contraire : $A \cup \bar{A} = \Omega$ et $A \cap \bar{A} = \emptyset$`],
+        ['Ou, et', R`« $A$ ou $B$ » $= A \cup B$ ; « $A$ et $B$ » $= A \cap B$ ; incompatibles : $A \cap B = \emptyset$`],
+        ['Fréquence', 'se stabilise vers la probabilité a posteriori (loi des grands nombres) ; l\'écart fluctue en $\\dfrac{1}{\\sqrt{n}}$'],
         ['Probabilité', '$0 \\leq P(A) \\leq 1$ ; équiprobabilité : $\\dfrac{\\text{favorables}}{\\text{possibles}}$'],
-        ['Fréquence', 'se stabilise vers la probabilité (loi des grands nombres) ; l\'écart fluctue en $\\dfrac{1}{\\sqrt{n}}$'],
         ['Union', '$P(A \\cup B)=P(A)+P(B)-P(A \\cap B)$'],
+        ['Arbre pondéré', 'chemin → produit ; événement (plusieurs chemins) → somme'],
+        ['Avec/sans remise', 'avec remise : tirages successifs indépendants ; sans remise : le 1er tirage modifie les probabilités du 2e'],
+        ['Diagramme cartésien', 'deux tirages : grille des issues équiprobables (36 pour deux dés ; sans remise, la diagonale disparaît)'],
         ['Complémentaire', '$P(\\bar{A} \\cap \\bar{B})=1-P(A \\cup B)$, jamais $1-P(A)-P(B)$'],
+        ['Dérangement', '$D(n) \\neq n!$ ; $D(4)=9$'],
         ['Conditionnement', '$P(A\\mid B)=\\dfrac{P(A \\cap B)}{P(B)} \\neq P(B\\mid A)$'],
+        ['Loi du produit', R`$P(A \cap B) = P(A) \times P(B\mid A)$ : on multiplie le long d'un chemin`],
         ['Indépendance', '$P(A \\cap B)=P(A) \\times P(B)$ — toujours vérifiée, jamais devinée'],
         ['Incompatibilité', '$P(A \\cap B)=0 \\Rightarrow$ jamais indépendants si $P(A)$ et $P(B)$ sont non nulles'],
-        ['Arbre pondéré', 'chemin → produit ; événement (plusieurs chemins) → somme'],
-        ['Diagramme cartésien', 'deux tirages : grille des issues équiprobables (36 pour deux dés ; sans remise, la diagonale disparaît)'],
-        ['Avec/sans remise', 'avec remise : tirages successifs indépendants ; sans remise : le 1er tirage modifie les probabilités du 2e'],
-        ['Dérangement', '$D(n) \\neq n!$ ; $D(4)=9$'],
         ['Probabilités totales', '$P(A)=\\sum P(A\\mid B_i) \\times P(B_i)$ sur une partition'],
         ['Théorème de Bayes', '$P(A\\mid B)=\\dfrac{P(B\\mid A) \\times P(A)}{P(B)}$'],
         [

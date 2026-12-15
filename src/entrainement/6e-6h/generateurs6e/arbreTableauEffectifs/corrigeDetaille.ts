@@ -5,7 +5,7 @@ import type { PhaseArbreTableauEffectifs } from "../../moteur6e/typesArbreTablea
 import { branchesInconnues, brancheComplementaire, fractionASachantB, fractionB, fractionBSachantA, fractionBranche, ordreRemplissage, sontIndependantsArbreTableau, valeurBranche } from "../../moteur6e/verificationArbreTableauEffectifs";
 import { construireArbre, construireTableau, decimalLatex, entierLatex, formatReponseAttenduePhaseLatex, latexBranche, latexCellule, latexPAsachantB, latexPBsachantA, verdictIndependanceTexte } from "../../ui6e/formatArbreTableauEffectifs";
 import { arbreSvg, tableauHtml } from "../../ui6e/figuresArbreTableauEffectifs";
-import { COURS_INDEPENDANCE, calcul, finaliser, latex, ligne, listeEt, pgcd, piege, resultat, texte, utiliseCours, verification } from "../../ui6e/corrigeProbabilites";
+import { COURS_ARBRES, COURS_CONDITIONNELLE, COURS_INDEPENDANCE, COURS_TABLEAU, calcul, finaliser, latex, ligne, listeEt, pgcd, piege, resultat, texte, utiliseCours, verification } from "../../ui6e/corrigeProbabilites";
 
 /**
  * Corrigé détaillé « comme au tableau » de `6gen74` (Arbre, tableau, effectifs) — partagé par
@@ -18,7 +18,7 @@ import { COURS_INDEPENDANCE, calcul, finaliser, latex, ligne, listeEt, pgcd, pie
 type Ex = ExerciceArbreTableauEffectifs;
 type Fragments = FragmentConsigne[];
 const LETTRES = "abcdefghij";
-const COURS = COURS_INDEPENDANCE;
+// Renvois par sens (redécoupage du 15/12/2026) : arbre, tableau, probabilité conditionnelle, indépendance.
 const dec = (v: number) => decimalLatex(v);
 const ent = (n: number) => entierLatex(n);
 
@@ -76,7 +76,7 @@ function etapeArbre(e: Ex): EtapeCorrection[] {
     lignes = [...q("A", "effectif sur N"), ...q("nA", "effectif sur N"), ...q("B_A", `on choisit parmi ${ent(n.A)}`), ...q("nB_A", `on choisit parmi ${ent(n.A)}`), ...q("B_nA", `on choisit parmi ${ent(n.nA)}`), ...q("nB_nA", `on choisit parmi ${ent(n.nA)}`)];
   }
   return [
-    utiliseCours(L, utiliseFr, COURS),
+    utiliseCours(L, utiliseFr, e.mode === "arbrePartiel" ? COURS_ARBRES : COURS_CONDITIONNELLE),
     calcul(L, lignes),
     { ...resultat(L, reponse(e, "arbre")), figureHtml: arbreSvg(construireArbre(e, []), "Arbre pondéré complet") },
     piege(L, [texte("Diviser un effectif du 2e niveau par l'effectif total "), latex("N"), texte(" : une branche du 2e niveau est une probabilité conditionnelle, on divise par l'effectif de son nœud.")]),
@@ -122,7 +122,7 @@ function etapeTableau(e: Ex): EtapeCorrection[] {
     );
   }
   return [
-    utiliseCours(L, utiliseFr, COURS),
+    utiliseCours(L, utiliseFr, e.mode === "tableauPartiel" ? COURS_TABLEAU : COURS_CONDITIONNELLE),
     calcul(L, lignes),
     { ...resultat(L, reponse(e, "tableau")), figureHtml: `<div>${tableauHtml(construireTableau(e, []))}</div>` },
     verification(L, [texte("Les deux colonnes et les deux lignes redonnent l'effectif total : "), latex(`${ent(n.B)}+${ent(n.nB)}=${ent(n.N)}`), texte(" et "), latex(`${ent(n.A)}+${ent(n.nA)}=${ent(n.N)}`), texte(".")]),
@@ -137,7 +137,7 @@ function etapeConditionnelles(e: Ex): EtapeCorrection[] {
   const aB = fractionASachantB(e);
   const egales = bA.num * aB.den === aB.num * bA.den;
   return [
-    utiliseCours(L, [texte("Une probabilité conditionnelle se calcule dans la sous-population de la condition (l'événement écrit après la barre) : on divise par son effectif, "), latex(`P(${B}\\mid ${A})=\\dfrac{n(${A}\\cap ${B})}{n(${A})}`)], COURS),
+    utiliseCours(L, [texte("Une probabilité conditionnelle se calcule dans la sous-population de la condition (l'événement écrit après la barre) : on divise par son effectif, "), latex(`P(${B}\\mid ${A})=\\dfrac{n(${A}\\cap ${B})}{n(${A})}`)], COURS_CONDITIONNELLE),
     calcul(L, [
       ligne(`${latexPBsachantA(e)}=\\dfrac{n(${A}\\cap ${B})}{n(${A})}`, "on choisit parmi " + A),
       ...lignesQuotient("", bA.num, bA.den, "effectifs du tableau"),
@@ -157,7 +157,7 @@ function etapeIndependance(e: Ex): EtapeCorrection[] {
   const fB = fractionB(e);
   const indep = sontIndependantsArbreTableau(e);
   return [
-    utiliseCours(L, [latex(A), texte(" et "), latex(B), texte(" sont indépendants lorsque "), latex(`P(${B}\\mid ${A})=P(${B})`), texte(", ou, avec les effectifs, "), latex(`n(${A}\\cap ${B})\\times N=n(${A})\\times n(${B})`)], COURS),
+    utiliseCours(L, [latex(A), texte(" et "), latex(B), texte(" sont indépendants lorsque "), latex(`P(${B}\\mid ${A})=P(${B})`), texte(", ou, avec les effectifs, "), latex(`n(${A}\\cap ${B})\\times N=n(${A})\\times n(${B})`)], COURS_INDEPENDANCE),
     calcul(L, [
       ...lignesQuotient(`P(${B})`, fB.num, fB.den, "effectif de la colonne sur N"),
       ligne(`n(${A}\\cap ${B})\\times N=${ent(n.AB)}\\times ${ent(n.N)}`, "produit en croix"),

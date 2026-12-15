@@ -7,7 +7,12 @@ import type { PhaseProbabilitesEnsembles } from "../../moteur6e/typesProbabilite
 import { comparaisonConditionnellesA, effectifEvenementA, effectifIntersectionA, independantsB, relationPaireEcran3 } from "../../moteur6e/verificationProbabilitesEnsembles";
 import { formatReponseAttenduePhaseLatex, libelleChoixCorrect } from "../../ui6e/formatProbabilitesEnsembles";
 import {
-  COURS_ENSEMBLES,
+  COURS_CONDITIONNELLE,
+  COURS_EQUIPROBABILITE,
+  COURS_INDEPENDANCE,
+  COURS_OPERATIONS,
+  COURS_PROPRIETES,
+  COURS_TABLEAU,
   brute,
   calcul,
   finaliser,
@@ -199,7 +204,7 @@ function etapeA1(e: ExerciceFamilleA): EtapeCorrection[] {
     utiliseCours(
       L,
       [texte("Relation d'inclusion-exclusion "), latex("P(A\\cup B)=P(A)+P(B)-P(A\\cap B)"), texte(" ; dans le tableau, les deux cases d'une ligne (ou d'une colonne) ont pour somme le total de cette ligne (ou colonne), et les quatre cases ont pour somme 1")],
-      COURS_ENSEMBLES,
+      COURS_TABLEAU,
     ),
     calcul(L, lignes),
     calcul(L, cases, [texte("Les cases du tableau"), ...(donnee ? [texte(" (la case "), latex(donnee), texte(" est donnée)")] : []), texte(" :")], "Tableau"),
@@ -221,28 +226,28 @@ function etapeA2(e: ExerciceFamilleA): EtapeCorrection[] {
   switch (e.demandeEcran2) {
     case "AetBbar":
       return [
-        utiliseCours(L, [texte("Lecture du tableau : la probabilité d'une intersection est la case au croisement de sa ligne et de sa colonne (ici ligne "), latex("A"), texte(", colonne "), latex("\\overline{B}"), texte(")")], COURS_ENSEMBLES),
+        utiliseCours(L, [texte("Lecture du tableau : la probabilité d'une intersection est la case au croisement de sa ligne et de sa colonne (ici ligne "), latex("A"), texte(", colonne "), latex("\\overline{B}"), texte(")")], COURS_TABLEAU),
         calcul(L, lignesFraction("P(A\\cap\\overline{B})", c.ABb, N, "case lue (étape 1)")),
         res,
         piege(L, [texte("Prendre la case "), latex("A\\cap B"), texte(" : la barre sur "), latex("B"), texte(" désigne la colonne « non B ».")]),
       ];
     case "AbaretB":
       return [
-        utiliseCours(L, [texte("Lecture du tableau : la probabilité d'une intersection est la case au croisement de sa ligne et de sa colonne (ici ligne "), latex("\\overline{A}"), texte(", colonne "), latex("B"), texte(")")], COURS_ENSEMBLES),
+        utiliseCours(L, [texte("Lecture du tableau : la probabilité d'une intersection est la case au croisement de sa ligne et de sa colonne (ici ligne "), latex("\\overline{A}"), texte(", colonne "), latex("B"), texte(")")], COURS_TABLEAU),
         calcul(L, lignesFraction("P(\\overline{A}\\cap B)", c.AbB, N, "case lue (étape 1)")),
         res,
         piege(L, [texte("Prendre la case "), latex("A\\cap B"), texte(" : la barre sur "), latex("A"), texte(" désigne la ligne « non A ».")]),
       ];
     case "condAsachantB":
       return [
-        utiliseCours(L, [texte("Probabilité conditionnelle "), latex("P(A|B)=\\dfrac{P(A\\cap B)}{P(B)}"), texte(" : on ne choisit que dans la colonne "), latex("B"), texte(" (case "), latex("A\\cap B"), texte(" divisée par le total de la colonne)")], COURS_ENSEMBLES),
+        utiliseCours(L, [texte("Probabilité conditionnelle "), latex("P(A|B)=\\dfrac{P(A\\cap B)}{P(B)}"), texte(" : on ne choisit que dans la colonne "), latex("B"), texte(" (case "), latex("A\\cap B"), texte(" divisée par le total de la colonne)")], COURS_CONDITIONNELLE),
         calcul(L, lignesConditionnelle("P(A|B)", "\\dfrac{P(A\\cap B)}{P(B)}", c.AB, e.nB, N)),
         res,
         piege(L, [texte("Diviser par 1 (prendre "), latex("P(A\\cap B)"), texte(") ou par "), latex("P(A)"), texte(" : la condition, écrite après la barre, est "), latex("B"), texte(".")]),
       ];
     case "condBsachantA":
       return [
-        utiliseCours(L, [texte("Probabilité conditionnelle "), latex("P(B|A)=\\dfrac{P(A\\cap B)}{P(A)}"), texte(" : on ne choisit que dans la ligne "), latex("A"), texte(" (case "), latex("A\\cap B"), texte(" divisée par le total de la ligne)")], COURS_ENSEMBLES),
+        utiliseCours(L, [texte("Probabilité conditionnelle "), latex("P(B|A)=\\dfrac{P(A\\cap B)}{P(A)}"), texte(" : on ne choisit que dans la ligne "), latex("A"), texte(" (case "), latex("A\\cap B"), texte(" divisée par le total de la ligne)")], COURS_CONDITIONNELLE),
         calcul(L, lignesConditionnelle("P(B|A)", "\\dfrac{P(A\\cap B)}{P(A)}", c.AB, e.nA, N)),
         res,
         piege(L, [texte("Diviser par 1 (prendre "), latex("P(A\\cap B)"), texte(") ou par "), latex("P(B)"), texte(" : la condition, écrite après la barre, est "), latex("A"), texte(".")]),
@@ -273,7 +278,7 @@ function etapeA3(e: ExerciceFamilleA): EtapeCorrection[] {
       utiliseCours(
         L,
         [texte("Incompatibles : l'intersection est vide. Indépendants : "), latex(`P(${x}\\cap ${y})=P(${x})\\cdot P(${y})`), texte(" (égalité exacte). Deux événements incompatibles de probabilités non nulles ne sont jamais indépendants")],
-        COURS_ENSEMBLES,
+        COURS_INDEPENDANCE,
       ),
       calcul(L, lignes),
       resultat(L, [latex(X), texte(" et "), latex(Y), texte(` sont ${TEXTE_RELATION[relation]}.`)]),
@@ -287,7 +292,7 @@ function etapeA3(e: ExerciceFamilleA): EtapeCorrection[] {
   const g = c.ABb * e.nB;
   const d = c.AB * nBb;
   return [
-    utiliseCours(L, [texte("Chaque probabilité conditionnelle se calcule dans sa colonne : "), latex("P(A|B)=\\dfrac{P(A\\cap B)}{P(B)}"), texte(" ; deux fractions se comparent par leurs produits en croix")], COURS_ENSEMBLES),
+    utiliseCours(L, [texte("Chaque probabilité conditionnelle se calcule dans sa colonne : "), latex("P(A|B)=\\dfrac{P(A\\cap B)}{P(B)}"), texte(" ; deux fractions se comparent par leurs produits en croix")], COURS_CONDITIONNELLE),
     calcul(L, [...lignesConditionnelle("P(A|\\overline{B})", "\\dfrac{P(A\\cap\\overline{B})}{P(\\overline{B})}", c.ABb, nBb, N), ...lignesConditionnelle("P(A|B)", "\\dfrac{P(A\\cap B)}{P(B)}", c.AB, e.nB, N)]),
     calcul(
       L,
@@ -321,7 +326,7 @@ function etapesB(e: ExerciceFamilleB): EtapeCorrection[] {
   const univers = e.sousType === "cartes" ? "les 52 cartes sont équiprobables" : `les ${N} couples (premier dé ; second dé) sont équiprobables`;
   const indep = independantsB(e);
   const etapes: EtapeCorrection[] = [
-    utiliseCours(L1, [texte(`Équiprobabilité (${univers}) : `), latex("P(A)=\\dfrac{n(A)}{n(\\Omega)}"), texte(", nombre d'issues favorables sur nombre d'issues")], COURS_ENSEMBLES),
+    utiliseCours(L1, [texte(`Équiprobabilité (${univers}) : `), latex("P(A)=\\dfrac{n(A)}{n(\\Omega)}"), texte(", nombre d'issues favorables sur nombre d'issues")], COURS_EQUIPROBABILITE),
     calcul(L1, [
       ligne(`n(\\Omega)=${N}`, e.sousType === "cartes" ? "jeu de 52 cartes" : `${e.facesParDe} × ${e.facesParDe} couples`),
       ligne(`n(A)=${nA}`, justificationComptage(e.eventA.issues, e.eventA.explication, nA)),
@@ -335,12 +340,12 @@ function etapesB(e: ExerciceFamilleB): EtapeCorrection[] {
   const communes = justificationComptage(e.issuesAetB, undefined, nAB);
   if (e.demandeEcran2 === "intersection") {
     etapes.push(
-      utiliseCours(L2, [latex("A\\cap B"), texte(" regroupe les issues qui réalisent A et B à la fois, et "), latex("P(A\\cap B)=\\dfrac{n(A\\cap B)}{n(\\Omega)}")], COURS_ENSEMBLES),
+      utiliseCours(L2, [latex("A\\cap B"), texte(" regroupe les issues qui réalisent A et B à la fois, et "), latex("P(A\\cap B)=\\dfrac{n(A\\cap B)}{n(\\Omega)}")], COURS_OPERATIONS),
       calcul(L2, [ligne(`n(A\\cap B)=${nAB}`, communes), ...lignesFraction("P(A\\cap B)", nAB, N, "équiprobabilité")]),
     );
   } else {
     etapes.push(
-      utiliseCours(L2, [texte("Relation d'inclusion-exclusion "), latex("P(A\\cup B)=P(A)+P(B)-P(A\\cap B)")], COURS_ENSEMBLES),
+      utiliseCours(L2, [texte("Relation d'inclusion-exclusion "), latex("P(A\\cup B)=P(A)+P(B)-P(A\\cap B)")], COURS_PROPRIETES),
       calcul(L2, [
         ligne(`n(A\\cap B)=${nAB}`, communes),
         ligne("P(A\\cup B)=P(A)+P(B)-P(A\\cap B)", "inclusion-exclusion"),
@@ -353,11 +358,11 @@ function etapesB(e: ExerciceFamilleB): EtapeCorrection[] {
   etapes.push(
     { ...resultat(L2, reponseEcran(e, "bEcran2")), figureHtml: vennB(e) },
     piege(L2, e.demandeEcran2 === "union" ? [texte("Additionner "), latex("P(A)+P(B)"), texte(" sans retirer "), latex("P(A\\cap B)"), texte(" : les issues communes seraient comptées deux fois.")] : [texte("Multiplier "), latex("P(A)\\cdot P(B)"), texte(" : ce produit n'est égal à "), latex("P(A\\cap B)"), texte(" que si A et B sont indépendants, ce qu'on ignore encore.")]),
-    utiliseCours(L3, [latex("P(A|B)=\\dfrac{P(A\\cap B)}{P(B)}=\\dfrac{n(A\\cap B)}{n(B)}"), texte(" : on ne choisit que parmi les issues de B")], COURS_ENSEMBLES),
+    utiliseCours(L3, [latex("P(A|B)=\\dfrac{P(A\\cap B)}{P(B)}=\\dfrac{n(A\\cap B)}{n(B)}"), texte(" : on ne choisit que parmi les issues de B")], COURS_CONDITIONNELLE),
     calcul(L3, [ligne("P(A|B)=\\dfrac{n(A\\cap B)}{n(B)}", "équiprobabilité dans B"), ...lignesFraction("", nAB, nB, "on remplace")]),
     resultat(L3, reponseEcran(e, "bEcran3")),
     piege(L3, [texte("Diviser par "), latex(`n(\\Omega)=${N}`), texte(" : ce serait "), latex("P(A\\cap B)"), texte(".")]),
-    utiliseCours(L4, [latex("A"), texte(" et "), latex("B"), texte(" sont indépendants lorsque "), latex("P(A\\cap B)=P(A)\\cdot P(B)"), texte(" exactement")], COURS_ENSEMBLES),
+    utiliseCours(L4, [latex("A"), texte(" et "), latex("B"), texte(" sont indépendants lorsque "), latex("P(A\\cap B)=P(A)\\cdot P(B)"), texte(" exactement")], COURS_INDEPENDANCE),
     calcul(L4, [...lignesTestProduit("A", "B", "A\\cap B", nA, nB, nAB, N), ligneComparaison(nA, nB, nAB, N, "A", "B")]),
     resultat(L4, [texte(indep ? "A et B sont indépendants." : "A et B ne sont pas indépendants.")]),
     verification(L4, [texte("Autre écriture : "), latex(`P(A|B)=${frac(nAB, nB)}`), texte(indep ? " est égale à " : " est différente de "), latex(`P(A)=${frac(nA, N)}`), texte(".")]),
@@ -436,18 +441,18 @@ function etapesC(e: ExerciceFamilleC): EtapeCorrection[] {
   ];
   const sommeIE = effectifEnsembleC(e, 0) + effectifEnsembleC(e, 1) + effectifEnsembleC(e, 2);
   return [
-    utiliseCours(L1, [texte("Méthode « du centre vers l'extérieur » : le centre "), latex("A\\cap B\\cap C"), texte(" est donné ; une intersection de deux ensembles est faite de sa zone « deux seulement » et du centre, donc la zone « deux seulement » vaut l'intersection moins le centre")], COURS_ENSEMBLES),
+    utiliseCours(L1, [texte("Méthode « du centre vers l'extérieur » : le centre "), latex("A\\cap B\\cap C"), texte(" est donné ; une intersection de deux ensembles est faite de sa zone « deux seulement » et du centre, donc la zone « deux seulement » vaut l'intersection moins le centre")], COURS_TABLEAU),
     calcul(L1, lignesA),
     { ...resultat(L1, listeEt(reponseC(e, "cEcran1"))), figureHtml: vennC(e, ["111", ...ZONES_ECRAN1_C]) },
     piege(L1, [texte("Écrire l'intersection donnée, "), latex(`n(A\\cap B)=${effectifInterC(e, 0, 1)}`), texte(", dans la zone « A et B seulement » : le centre y serait compté deux fois.")]),
-    utiliseCours(L2, [texte("Chaque ensemble est fait de quatre zones (la sienne seule, ses deux zones « deux seulement », le centre) : on retire de son effectif les trois zones déjà connues ; l'extérieur est le total moins les sept zones des disques")], COURS_ENSEMBLES),
+    utiliseCours(L2, [texte("Chaque ensemble est fait de quatre zones (la sienne seule, ses deux zones « deux seulement », le centre) : on retire de son effectif les trois zones déjà connues ; l'extérieur est le total moins les sept zones des disques")], COURS_TABLEAU),
     calcul(L2, lignesB),
     { ...resultat(L2, listeEt(reponseC(e, "cEcran2"))), figureHtml: vennC(e, null) },
     verification(L2, [texte("Inclusion-exclusion à trois ensembles : "), latex("n(A\\cup B\\cup C)=n(A)+n(B)+n(C)-n(A\\cap B)-n(A\\cap C)-n(B\\cap C)+n(A\\cap B\\cap C)")], [
       ligne(`${sommeIE}-${effectifInterC(e, 0, 1) + effectifInterC(e, 0, 2) + effectifInterC(e, 1, 2)}+${centre}=${U}`, "même effectif que la somme des sept zones"),
     ]),
     piege(L2, [texte("Calculer l'extérieur par "), latex("N-n(A)-n(B)-n(C)"), texte(" : les zones communes seraient retirées plusieurs fois.")]),
-    utiliseCours(L3, [texte("Équiprobabilité : "), latex("P(E)=\\dfrac{n(E)}{N}"), texte(e.demandeEcran3 === "union" ? ", où n(E) est la somme des sept zones des disques" : e.demandeEcran3 === "exactementUn" ? ", où n(E) est la somme des trois zones « un seul ensemble »" : ", où n(E) est la somme des trois zones « deux seulement » et du centre")], COURS_ENSEMBLES),
+    utiliseCours(L3, [texte("Équiprobabilité : "), latex("P(E)=\\dfrac{n(E)}{N}"), texte(e.demandeEcran3 === "union" ? ", où n(E) est la somme des sept zones des disques" : e.demandeEcran3 === "exactementUn" ? ", où n(E) est la somme des trois zones « un seul ensemble »" : ", où n(E) est la somme des trois zones « deux seulement » et du centre")], COURS_EQUIPROBABILITE),
     calcul(L3, [ligne(`${latexDemandeC(e)}=\\dfrac{${zones3.map((w) => z[w]).join("+")}}{${N}}`, "zones de l'événement sur le total"), ...lignesFraction("", n3, d3)]),
     { ...resultat(L3, listeEt(reponseC(e, "cEcran3"))), figureHtml: vennC(e, null, zones3) },
     piege(
@@ -458,7 +463,7 @@ function etapesC(e: ExerciceFamilleC): EtapeCorrection[] {
           ? [texte("Prendre "), latex("n(A)+n(B)+n(C)"), texte(" ou la réunion : « exactement un » exclut les zones communes.")]
           : [texte("Oublier le centre : « au moins deux » comprend aussi les individus des trois ensembles.")],
     ),
-    utiliseCours(L4, [texte("Probabilité conditionnelle : on ne choisit que dans la condition, "), latex("P(X|Y)=\\dfrac{n(X\\cap Y)}{n(Y)}")], COURS_ENSEMBLES),
+    utiliseCours(L4, [texte("Probabilité conditionnelle : on ne choisit que dans la condition, "), latex("P(X|Y)=\\dfrac{n(X\\cap Y)}{n(Y)}")], COURS_CONDITIONNELLE),
     calcul(L4, lignesD),
     { ...resultat(L4, listeEt(reponseC(e, "cEcran4"))), figureHtml: vennC(e, null, favorables) },
     piege(L4, [texte("Diviser par l'effectif total "), latex(`N=${N}`), texte(" : on ne choisit que parmi les individus de la condition.")]),

@@ -5,7 +5,7 @@ import type { PhaseFrequenceProbabilite } from "../../moteur6e/typesFrequencePro
 import { casModele, couplesDeSomme, ecartRelatif, effectifAttendu, effectifEvenement, frequenceObservee, probabiliteModele, probabiliteNaiveB, seuilRelatif, utiliseModeleEcran4, verdictAttendu } from "../../moteur6e/verificationFrequenceProbabilite";
 import { decimal, entierLatex, entierTexte, reponseAttendueFragments } from "../../ui6e/formatFrequenceProbabilite";
 import { svgDiagrammeFrequences, svgGrilleSommes } from "../../ui6e/figuresFrequenceProbabilite";
-import { COURS_ENSEMBLES, calcul, finaliser, latex, ligne, pgcd, piege, resultat, texte, utiliseCours } from "../../ui6e/corrigeProbabilites";
+import { COURS_EQUIPROBABILITE, COURS_FREQUENCE, calcul, finaliser, latex, ligne, pgcd, piege, resultat, texte, utiliseCours } from "../../ui6e/corrigeProbabilites";
 
 /**
  * Corrigé détaillé « comme au tableau » de `6gen75` (Fréquence et probabilité) — partagé par
@@ -17,7 +17,7 @@ import { COURS_ENSEMBLES, calcul, finaliser, latex, ligne, pgcd, piege, resultat
 type Ex = ExerciceFrequenceProbabilite;
 type Fragments = FragmentConsigne[];
 const LETTRES = "abcd";
-const COURS = COURS_ENSEMBLES;
+// Renvois par sens (redécoupage du 15/12/2026) : équiprobabilité (point 5), fréquence et probabilité (point 3).
 const ent = (n: number) => entierLatex(n);
 
 export function lettreEcranFrequenceProbabilite(e: Ex, phase: PhaseFrequenceProbabilite): string {
@@ -62,7 +62,7 @@ export function correctionDetailleeFrequenceProbabilite(e: Ex): EtapeCorrection[
   if (e.famille === "A") {
     const k = e.evenement.faces.length;
     etapes.push(
-      utiliseCours(a, [texte("Dé équilibré : les 6 faces sont équiprobables, "), latex("P(E)=\\dfrac{\\text{nombre de faces favorables}}{6}")], COURS),
+      utiliseCours(a, [texte("Dé équilibré : les 6 faces sont équiprobables, "), latex("P(E)=\\dfrac{\\text{nombre de faces favorables}}{6}")], COURS_EQUIPROBABILITE),
       calcul(a, lignesFrac("P(E)", k, 6, `faces ${e.evenement.faces.join(", ")}`)),
       resultat(a, reponse(e, "ecran1")),
       piege(a, [texte("Oublier une face qui réalise E.")]),
@@ -71,14 +71,14 @@ export function correctionDetailleeFrequenceProbabilite(e: Ex): EtapeCorrection[
     const cas = casModele(e)!;
     const parSomme = e.evenement.sommes.map(couplesDeSomme);
     etapes.push(
-      utiliseCours(a, [texte("Deux dés équilibrés : les 36 couples (dé 1 ; dé 2) de la grille sont équiprobables, pas les 11 sommes")], COURS),
+      utiliseCours(a, [texte("Deux dés équilibrés : les 36 couples (dé 1 ; dé 2) de la grille sont équiprobables, pas les 11 sommes")], COURS_EQUIPROBABILITE),
       calcul(a, [...(parSomme.length > 1 ? [ligne(`n(E)=${parSomme.join("+")}`, `cases des sommes ${e.evenement.sommes.join(", ")}`), ligne(`=${cas.favorables}`)] : [ligne(`n(E)=${cas.favorables}`, `cases de la somme ${e.evenement.sommes[0]}`)]), ...lignesFrac("P(E)", cas.favorables, 36, "cases sur 36 couples")]),
       { ...resultat(a, reponse(e, "ecran1")), figureHtml: svgGrilleSommes(e.evenement.sommes) },
       piege(a, [texte("Croire les 11 sommes équiprobables et répondre "), latex(frac(e.evenement.sommes.length, 11)), texte(" : ce sont les 36 couples qui sont équiprobables.")]),
     );
   } else {
     etapes.push(
-      utiliseCours(a, [texte("Une probabilité se calcule a priori seulement si les issues sont équiprobables ; sinon, on l'estime par une fréquence observée sur un grand nombre d'essais")], COURS),
+      utiliseCours(a, [texte("Une probabilité se calcule a priori seulement si les issues sont équiprobables ; sinon, on l'estime par une fréquence observée sur un grand nombre d'essais")], COURS_FREQUENCE),
       calcul(a, [ligne("n(\\Omega)=2", `${e.objet.issue} ou ${e.objet.autreIssue}, mais ${e.objet.sujet} n'est pas symétrique : ces issues ne sont pas équiprobables`)]),
       resultat(a, reponse(e, "ecran1")),
       piege(a, [texte("Répondre « une chance sur deux » parce qu'il y a deux issues : rien ne garantit qu'elles sont équiprobables.")]),
@@ -88,7 +88,7 @@ export function correctionDetailleeFrequenceProbabilite(e: Ex): EtapeCorrection[
   const termes = e.famille === "A" ? e.evenement.faces.map((k) => e.effectifs[k - 1]) : e.famille === "B" ? e.evenement.sommes.map((s) => e.effectifs[s - 2]) : [eff];
   const f = frequenceObservee(e);
   etapes.push(
-    utiliseCours(b, [texte("Fréquence observée : "), latex("f=\\dfrac{\\text{effectif de E}}{\\text{nombre d'essais}}")], COURS),
+    utiliseCours(b, [texte("Fréquence observée : "), latex("f=\\dfrac{\\text{effectif de E}}{\\text{nombre d'essais}}")], COURS_FREQUENCE),
     calcul(b, [
       ...(termes.length > 1 ? [ligne(`n_E=${termes.map(ent).join("+")}`, "effectifs du tableau"), ligne(`=${ent(eff)}`)] : [ligne(`n_E=${ent(eff)}`, "effectif lu dans l'énoncé")]),
       ...lignesFrac("f", eff, e.n, `sur ${entierTexte(e.n)} essais`),
@@ -111,7 +111,7 @@ export function correctionDetailleeFrequenceProbabilite(e: Ex): EtapeCorrection[
     lignesC.push(...lignesEcart(e, e.affirmation.num, e.affirmation.den, verdict === "compatible"));
   }
   etapes.push(
-    utiliseCours(c, [texte("Règle de décision : l'écart entre f et p est significatif quand l'écart relatif "), latex("\\dfrac{|f-p|}{p}"), texte(` dépasse le seuil de la règle (${Math.round(seuilRelatif(e.n) * 100)} % pour ${entierTexte(e.n)} essais)`)], COURS),
+    utiliseCours(c, [texte("Règle de décision : l'écart entre f et p est significatif quand l'écart relatif "), latex("\\dfrac{|f-p|}{p}"), texte(` dépasse le seuil de la règle (${Math.round(seuilRelatif(e.n) * 100)} % pour ${entierTexte(e.n)} essais)`)], COURS_FREQUENCE),
     calcul(c, lignesC, e.famille === "B" ? [texte("Modèle de la grille, puis sommes équiprobables :")] : []),
     { ...resultat(c, reponse(e, "ecran3")), figureHtml: svgDiagrammeFrequences(e) },
     piege(c, e.famille === "B" ? [texte("Rejeter un modèle parce que la fréquence n'est pas exactement égale à sa probabilité : seule la taille de l'écart relatif compte.")] : [texte(`Conclure « ${e.famille === "A" ? "truqué" : "faux"} » dès que f est différente de p : une fréquence fluctue toujours.`)]),
@@ -120,7 +120,7 @@ export function correctionDetailleeFrequenceProbabilite(e: Ex): EtapeCorrection[
   const modele = utiliseModeleEcran4(e);
   const facteur = modele ? frac(Math.round(probabiliteModele(e) * 3600), 3600) : frac(eff, e.n);
   etapes.push(
-    utiliseCours(d, [texte("Effectif attendu sur N essais : "), latex("N\\times p"), texte(modele ? ", avec la probabilité du modèle retenu (valeur exacte)" : ", avec la fréquence observée en fraction exacte (le modèle n'est pas retenu, ou il n'existe pas)")], COURS),
+    utiliseCours(d, [texte("Effectif attendu sur N essais : "), latex("N\\times p"), texte(modele ? ", avec la probabilité du modèle retenu (valeur exacte)" : ", avec la fréquence observée en fraction exacte (le modèle n'est pas retenu, ou il n'existe pas)")], COURS_FREQUENCE),
     calcul(d, [ligne(`N\\times ${modele ? "p" : "f"}=${ent(e.nouveauxEssais)}\\times ${facteur}`, modele ? "probabilité du modèle" : "fréquence observée"), ligne(`=${ent(effectifAttendu(e))}`)]),
     resultat(d, reponse(e, "ecran4")),
     piege(d, [texte(modele ? "Utiliser la fréquence observée (ou une probabilité arrondie) alors que le modèle est confirmé." : e.famille === "C" ? "Utiliser la valeur affirmée au lieu de la fréquence observée, ou une fréquence arrondie." : "Utiliser la probabilité du modèle alors qu'il est rejeté, ou une fréquence arrondie.")]),

@@ -30,6 +30,8 @@ import { arbreTiragesSvg } from "../../ui6e/figuresTiragesArbres";
 import type { EtiquetteBranche } from "../../ui6e/figuresTiragesArbres";
 import {
   COURS_ARBRES,
+  COURS_DENOMBREMENT,
+  COURS_PROPRIETES,
   brute,
   calcul,
   finaliser,
@@ -175,19 +177,19 @@ function etapesB(e: ExerciceFamilleB): EtapeCorrection[] {
   const factorielleLignes = [ligne(`${n}!=${Array.from({ length: n }, (_, i) => n - i).join("\\times ")}`, "nombre d'arrangements"), ligne(`=${N}`)];
   if (e.demandeEcran1 === "une") {
     etapes.push(
-      utiliseCours(La, [texte(`La ${nom} n°${NBSP}${e.positionsEcran1[0]} peut arriver à chacune des ${n} places avec la même probabilité ; une seule est la bonne (équiprobabilité)`)], COURS_ARBRES),
+      utiliseCours(La, [texte(`La ${nom} n°${NBSP}${e.positionsEcran1[0]} peut arriver à chacune des ${n} places avec la même probabilité ; une seule est la bonne (équiprobabilité)`)], COURS_DENOMBREMENT),
       calcul(La, lignesFraction(gaucheReponse(e, "bEcran1"), 1, n, "une bonne place sur " + n)),
     );
   } else {
     etapes.push(
-      utiliseCours(La, [texte(`Arbre à deux niveaux : la ${nom} n°${NBSP}${e.positionsEcran1[0]} a une bonne place sur ${n}, puis la ${nom} n°${NBSP}${e.positionsEcran1[1]} une bonne place sur les ${n - 1} restantes ; règle du produit`)], COURS_ARBRES),
+      utiliseCours(La, [texte(`Arbre à deux niveaux : la ${nom} n°${NBSP}${e.positionsEcran1[0]} a une bonne place sur ${n}, puis la ${nom} n°${NBSP}${e.positionsEcran1[1]} une bonne place sur les ${n - 1} restantes ; règle du produit`)], COURS_DENOMBREMENT),
       calcul(La, lignesProduit(gaucheReponse(e, "bEcran1"), [[1, n], [1, n - 1]])),
     );
   }
   etapes.push(
     resultat(La, reponse(e, "bEcran1")),
     piege(La, [texte(e.demandeEcran1 === "une" ? `Répondre 1 sur ${n}! : on ne s'intéresse qu'à une seule ${nom}.` : `Multiplier 1/${n} par 1/${n} : une place est déjà prise, il en reste ${n - 1}.`.replace(/1\/(\d)/g, "1 sur $1"))]),
-    utiliseCours(Lb, [texte(`Sur l'arbre des placements, les ${n}! chemins (arrangements) sont équiprobables et un seul place tout correctement`)], COURS_ARBRES),
+    utiliseCours(Lb, [texte(`Sur l'arbre des placements, les ${n}! chemins (arrangements) sont équiprobables et un seul place tout correctement`)], COURS_DENOMBREMENT),
     calcul(Lb, [...factorielleLignes, ...lignesFraction(gaucheReponse(e, "bEcran2"), 1, N, "un seul arrangement favorable")]),
     resultat(Lb, reponse(e, "bEcran2")),
     piege(Lb, [texte(`Diviser par ${n} ou par ${n * n} : le nombre d'arrangements est ${n}! = ${N}.`)]),
@@ -198,7 +200,7 @@ function etapesB(e: ExerciceFamilleB): EtapeCorrection[] {
   const favorables = compterArrangements(n, (b) => b === e.k);
   const facons = r === 2 ? "1 façon (on les échange)" : "2 façons (chacune décalée d'un cran, dans un sens ou dans l'autre)";
   etapes.push(
-    utiliseCours(Lc, [texte(`On compte les arrangements favorables : ${choix.justification}, puis les ${r} autres ${noms} toutes mal placées, soit ${facons} ; on divise par les ${n}! arrangements équiprobables`)], COURS_ARBRES),
+    utiliseCours(Lc, [texte(`On compte les arrangements favorables : ${choix.justification}, puis les ${r} autres ${noms} toutes mal placées, soit ${facons} ; on divise par les ${n}! arrangements équiprobables`)], COURS_DENOMBREMENT),
     calcul(Lc, [
       ligne(`${choix.nombre}\\times ${mal}=${favorables}`, "arrangements favorables"),
       ...factorielleLignes,
@@ -211,7 +213,7 @@ function etapesB(e: ExerciceFamilleB): EtapeCorrection[] {
     const trois = nombrePaires(n);
     const S = compterArrangements(n, (b) => b >= 3);
     etapes.push(
-      utiliseCours(Ld, [texte("« Au moins trois » = exactement trois, exactement quatre (impossible : la cinquième serait à sa place) ou toutes : des cas incompatibles, dont on additionne les nombres d'arrangements")], COURS_ARBRES),
+      utiliseCours(Ld, [texte("« Au moins trois » = exactement trois, exactement quatre (impossible : la cinquième serait à sa place) ou toutes : des cas incompatibles, dont on additionne les nombres d'arrangements")], COURS_DENOMBREMENT),
       calcul(Ld, [
         ligne(`${trois}\\times 1+0+1=${S}`, `exactement trois : ${trois} paires mal placées, échangées ; toutes : 1`),
         ...lignesFraction(gaucheReponse(e, "bEcran4"), S, N, "favorables sur possibles"),
@@ -223,7 +225,7 @@ function etapesB(e: ExerciceFamilleB): EtapeCorrection[] {
     const termes = [`${n}\\times ${toutesMalPlacees(n - 1)}`, ...(n === 4 ? [`${nombrePaires(4)}\\times 1`] : []), "1"];
     const S = compterArrangements(n, (b) => b >= 1);
     etapes.push(
-      utiliseCours(Ld, [texte(`Événement contraire : « au moins une ${nom} bien placée » = exactement une, exactement deux… ou toutes (exactement ${n - 1} est impossible), et `), latex("P(\\overline{E})=1-P(E)")], COURS_ARBRES),
+      utiliseCours(Ld, [texte(`Événement contraire : « au moins une ${nom} bien placée » = exactement une, exactement deux… ou toutes (exactement ${n - 1} est impossible), et `), latex("P(\\overline{E})=1-P(E)")], COURS_DENOMBREMENT),
       calcul(Ld, [
         ligne(`${termes.join("+")}=${S}`, n === 4 ? "exactement une, exactement deux, toutes" : "exactement une, toutes"),
         ligne(`${gaucheReponse(e, "bEcran4")}=1-${brute(S, N)}`, "événement contraire"),
@@ -251,11 +253,11 @@ function etapesC(e: ExerciceFamilleC): EtapeCorrection[] {
   if (e.sousType === "special") {
     const reste = reduire({ num: e.p0.den - e.p0.num, den: e.p0.den });
     etapes.push(
-      utiliseCours(La, [texte(`La somme des probabilités des ${n} faces vaut 1 : la face ${e.faceSpeciale} (probabilité connue) et ${n - 1} faces de probabilité `), latex("p")], COURS_ARBRES),
+      utiliseCours(La, [texte(`La somme des probabilités des ${n} faces vaut 1 : la face ${e.faceSpeciale} (probabilité connue) et ${n - 1} faces de probabilité `), latex("p")], COURS_PROPRIETES),
       calcul(La, [ligne(somme, "somme des probabilités des faces"), ligne(eqs[0], `face ${e.faceSpeciale}, puis ${n - 1} fois p`)]),
       resultat(La, [latex(eqs[0])]),
       piege(La, [texte(`Écrire ${n}p au lieu de ${n - 1}p : la face ${e.faceSpeciale} n'a pas la probabilité p.`)]),
-      utiliseCours(Lb, [texte("Équation du premier degré : on soustrait la probabilité connue, puis on divise par le nombre de faces de probabilité "), latex("p")], COURS_ARBRES),
+      utiliseCours(Lb, [texte("Équation du premier degré : on soustrait la probabilité connue, puis on divise par le nombre de faces de probabilité "), latex("p")], COURS_PROPRIETES),
       calcul(Lb, [
         ligne(eqs[0], "équation de l'étape 1"),
         ligne(`${n - 1}p=1-${fx(e.p0)}`, `on soustrait ${"la probabilité connue"}`),
@@ -277,11 +279,11 @@ function etapesC(e: ExerciceFamilleC): EtapeCorrection[] {
     const valInc = fortPair ? e.q : e.p;
     const valAutre = fortPair ? e.p : e.q;
     etapes.push(
-      utiliseCours(La, [texte(`La relation de l'énoncé (une face ${fort} est ${e.r} fois plus probable qu'une face ${faible}) et la somme des probabilités des ${n} faces, égale à 1 : ${h} faces paires (probabilité `), latex("p"), texte(`) et ${h} faces impaires (probabilité `), latex("q"), texte(")")], COURS_ARBRES),
+      utiliseCours(La, [texte(`La relation de l'énoncé (une face ${fort} est ${e.r} fois plus probable qu'une face ${faible}) et la somme des probabilités des ${n} faces, égale à 1 : ${h} faces paires (probabilité `), latex("p"), texte(`) et ${h} faces impaires (probabilité `), latex("q"), texte(")")], COURS_PROPRIETES),
       calcul(La, [ligne(eqs[0], "relation de l'énoncé"), ligne(somme, "somme des probabilités des faces"), ligne(eqs[1], `${h} faces paires, ${h} faces impaires`)]),
       resultat(La, listeEt(eqs)),
       piege(La, [texte(`Inverser la relation (écrire ${fortPair ? `q = ${e.r}p` : `p = ${e.r}q`}) : c'est la face ${fort} qui est la plus probable.`)]),
-      utiliseCours(Lb, [texte("Substitution : on remplace, dans l'équation de la somme, l'inconnue donnée par la relation ; il reste une équation du premier degré")], COURS_ARBRES),
+      utiliseCours(Lb, [texte("Substitution : on remplace, dans l'équation de la somme, l'inconnue donnée par la relation ; il reste une équation du premier degré")], COURS_PROPRIETES),
       calcul(Lb, [
         ligne(eqs[1], "équation de la somme"),
         ligne(fortPair ? `${h}\\times ${e.r}q+${h}q=1` : `${h}p+${h}\\times ${e.r}p=1`, [texte("on remplace "), latex(autre), texte(` par ${e.r}`), latex(inconnue)]),
@@ -297,7 +299,7 @@ function etapesC(e: ExerciceFamilleC): EtapeCorrection[] {
   }
   const termes = facesEcran3(e).map((face) => probFaceFraction(e, face));
   etapes.push(
-    utiliseCours(Lc, [texte("Des faces différentes donnent des événements incompatibles : on additionne les probabilités des faces concernées")], COURS_ARBRES),
+    utiliseCours(Lc, [texte("Des faces différentes donnent des événements incompatibles : on additionne les probabilités des faces concernées")], COURS_PROPRIETES),
     calcul(Lc, lignesSommeFractions(questionEcran3C(e).latex, termes.map((f) => [f.num, f.den]), `faces ${facesEcran3(e).join(", ")}`)),
     resultat(Lc, reponse(e, "cEcran3")),
     piege(Lc, [texte("Compter les faces comme équiprobables (nombre de faces favorables divisé par le nombre de faces) : le dé est truqué.")]),

@@ -4,7 +4,7 @@ import type { PhaseParadoxe } from "../../moteur6e/typesParadoxesProbabilites";
 import { valeursAttendues } from "../../moteur6e/verificationParadoxesProbabilites";
 import { UNIVERS_DEUX_ENFANTS, conclusionCorrecte, formatReponseAttenduePhaseLatex, informationTexte, issueFavorable, issuesCompatibles, millieme } from "../../ui6e/formatParadoxesProbabilites";
 import { figureCorrigeSvg } from "../../ui6e/figureParadoxesProbabilites";
-import { COURS_PROBLEMES, calcul, finaliser, frac, latex, ligne, lignesFraction, listeEt, piege, resultat, texte, utiliseCours } from "../../ui6e/corrigeProbabilites";
+import { COURS_CONDITIONNELLE, COURS_PROBLEMES, calcul, finaliser, frac, latex, ligne, lignesFraction, listeEt, piege, resultat, texte, utiliseCours } from "../../ui6e/corrigeProbabilites";
 
 /**
  * Corrigé détaillé « comme au tableau » de `6gen76` (Quand l'intuition se trompe) — partagé par
@@ -93,7 +93,7 @@ function etapesDeuxEnfants(e: ExerciceDeuxEnfants): EtapeCorrection[] {
   const ss = issueFavorable(e);
   const liste = (issues: readonly string[]) => `\\{${issues.map((i) => `\\mathrm{${i}}`).join("\\,;\\,")}\\}`;
   return [
-    utiliseCours("a", [texte("Les quatre issues (sexe de l'aîné, puis du cadet) sont équiprobables, et l'information « " + informationTexte(e) + " » ne garde que les issues compatibles (événement "), latex("A"), texte("). On note "), latex("B"), texte(" : les deux enfants sont du même sexe que celui annoncé")], COURS),
+    utiliseCours("a", [texte("Les quatre issues (sexe de l'aîné, puis du cadet) sont équiprobables, et l'information « " + informationTexte(e) + " » ne garde que les issues compatibles (événement "), latex("A"), texte("). On note "), latex("B"), texte(" : les deux enfants sont du même sexe que celui annoncé")], COURS_CONDITIONNELLE),
     calcul("a", [ligne(`\\Omega=${liste(UNIVERS_DEUX_ENFANTS)}`, "4 issues équiprobables"), ligne(`A=${liste(compat)}`, "issues compatibles avec l'information"), ligne(`\\#A=${compat.length}`), ligne(`B=\\{\\mathrm{${ss}}\\}`, "seule issue qui réalise B"), ligne("\\#B=1")]),
     { ...resultat("a", reponse(e, "modeliser")), ...(figureCorrigeSvg(e) ? { figureHtml: figureCorrigeSvg(e) as string } : {}) },
     piege(
@@ -102,7 +102,7 @@ function etapesDeuxEnfants(e: ExerciceDeuxEnfants): EtapeCorrection[] {
         ? [texte("Traiter les trois compositions « deux garçons », « un garçon et une fille », « deux filles » comme équiprobables : « un garçon et une fille » regroupe deux issues, GF et FG.")]
         : [texte("Confondre cette information avec « au moins un des deux » : elle désigne un enfant précis, seul le sexe de l'autre enfant reste inconnu.")],
     ),
-    utiliseCours("b", [texte("Les issues de "), latex("A"), texte(" restent équiprobables et "), latex("B"), texte(" est inclus dans "), latex("A"), texte(" : "), latex("P(B\\mid A)=\\dfrac{\\#B}{\\#A}")], COURS),
+    utiliseCours("b", [texte("Les issues de "), latex("A"), texte(" restent équiprobables et "), latex("B"), texte(" est inclus dans "), latex("A"), texte(" : "), latex("P(B\\mid A)=\\dfrac{\\#B}{\\#A}")], COURS_CONDITIONNELLE),
     calcul("b", [ligne("P(B\\mid A)=\\dfrac{\\#B}{\\#A}", "équiprobabilité dans A"), ...lignesFraction("", 1, compat.length, "on remplace")]),
     resultat("b", reponse(e, "calculer")),
     piege("b", [texte("Diviser par 4 (toutes les issues) : l'information a réduit l'univers à "), latex("A"), texte(".")]),

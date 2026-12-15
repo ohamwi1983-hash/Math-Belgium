@@ -685,12 +685,7 @@ export const FORMULES_6E: BanqueFormules = {
 
   // ── Ch. 6 — Les probabilités ───────────────────────────────────────────────────────────────────
   probabilites: {
-    probabilitesensembles: [
-      {
-        id: r`$P(A) = \dfrac{n(A)}{n(\Omega)}$`,
-        enonce: r`Dans une situation d'équiprobabilité, comment calcule-t-on la probabilité d'un événement $A$ ?`,
-        corrige: r`$P(A) = \dfrac{\text{nombre de cas favorables}}{\text{nombre de cas possibles}}$ — seulement si les résultats sont équiprobables.`,
-      },
+    proprietes: [
       {
         id: r`$P(\bar{A}) = 1-P(A)$`,
         enonce: r`Exprime la probabilité de l'événement contraire $\bar{A}$ en fonction de $P(A)$.`,
@@ -701,40 +696,55 @@ export const FORMULES_6E: BanqueFormules = {
         enonce: r`Complète : $P(A \cup B) = \ldots$`,
         corrige: r`$P(A \cup B) = P(A)+P(B)-P(A \cap B)$.`,
       },
+    ],
+    equiprobabilite: [
       {
-        id: r`$P(\bar{A} \cap \bar{B}) = 1-P(A \cup B)$`,
-        enonce: r`Exprime $P(\bar{A} \cap \bar{B})$, la probabilité que ni $A$ ni $B$ ne se réalise, à l'aide de $P(A \cup B)$.`,
-        corrige: r`$P(\bar{A} \cap \bar{B}) = 1-P(A \cup B)$ (jamais $1-P(A)-P(B)$).`,
-      },
-      {
-        id: r`$P(A|B) = \dfrac{P(A \cap B)}{P(B)}$`,
-        enonce: r`Donne la définition de la probabilité conditionnelle $P(A|B)$, avec $P(B) \neq 0$.`,
-        corrige: r`$P(A|B) = \dfrac{P(A \cap B)}{P(B)}$.`,
-      },
-      {
-        id: r`$P(A \cap B) = P(A) \times P(B)$`,
-        enonce: r`À quelle condition deux événements $A$ et $B$ sont-ils indépendants ? Deux événements incompatibles, de probabilités non nulles, peuvent-ils être indépendants ?`,
-        corrige: r`$A$ et $B$ sont indépendants si $P(A \cap B) = P(A) \times P(B)$. Incompatibles et de probabilités non nulles, ils ne le sont jamais : $P(A \cap B) = 0 \neq P(A) \times P(B)$.`,
+        id: r`$P(A) = \dfrac{n(A)}{n(\Omega)}$`,
+        enonce: r`Dans une situation d'équiprobabilité, comment calcule-t-on la probabilité d'un événement $A$ ?`,
+        corrige: r`$P(A) = \dfrac{\text{nombre de cas favorables}}{\text{nombre de cas possibles}}$ — seulement si les résultats sont équiprobables.`,
       },
     ],
-    tiragesarbres: [
+    'arbre-pondere': [
       {
         id: r`probabilité d'un chemin = produit des probabilités des branches`,
         enonce: r`Dans un arbre pondéré, comment calcule-t-on la probabilité d'un chemin ? Et celle d'un événement réalisé par plusieurs chemins ?`,
         corrige: r`Probabilité d'un chemin : produit des probabilités de ses branches. Probabilité d'un événement : somme des probabilités des chemins qui le réalisent.`,
       },
+    ],
+    'venn-tableau': [
       {
-        id: r`$P(A \cap B) = P(A) \times P(B|A)$`,
-        enonce: r`Sur un arbre à deux étages, exprime $P(A \cap B)$ à l'aide de $P(A)$ et d'une probabilité conditionnelle.`,
-        corrige: r`$P(A \cap B) = P(A) \times P(B|A)$.`,
+        id: r`$P(\bar{A} \cap \bar{B}) = 1-P(A \cup B)$`,
+        enonce: r`Exprime $P(\bar{A} \cap \bar{B})$, la probabilité que ni $A$ ni $B$ ne se réalise, à l'aide de $P(A \cup B)$.`,
+        corrige: r`$P(\bar{A} \cap \bar{B}) = 1-P(A \cup B)$ (jamais $1-P(A)-P(B)$).`,
       },
+    ],
+    denombrement: [
       {
         id: r`$n! = n \times (n-1) \times \ldots \times 1$`,
         enonce: r`De combien de façons peut-on ranger $n$ objets distincts ? Écris ce nombre comme un produit.`,
         corrige: r`$n! = n \times (n-1) \times \ldots \times 1$.`,
       },
     ],
-    independancebayes: [
+    'probabilite-conditionnelle': [
+      {
+        id: r`$P(A|B) = \dfrac{P(A \cap B)}{P(B)}$`,
+        enonce: r`Donne la définition de la probabilité conditionnelle $P(A|B)$, avec $P(B) \neq 0$.`,
+        corrige: r`$P(A|B) = \dfrac{P(A \cap B)}{P(B)}$.`,
+      },
+      {
+        id: r`$P(A \cap B) = P(A) \times P(B|A)$`,
+        enonce: r`Sur un arbre à deux étages, exprime $P(A \cap B)$ à l'aide de $P(A)$ et d'une probabilité conditionnelle.`,
+        corrige: r`$P(A \cap B) = P(A) \times P(B|A)$.`,
+      },
+    ],
+    independance: [
+      {
+        id: r`$P(A \cap B) = P(A) \times P(B)$`,
+        enonce: r`À quelle condition deux événements $A$ et $B$ sont-ils indépendants ? Deux événements incompatibles, de probabilités non nulles, peuvent-ils être indépendants ?`,
+        corrige: r`$A$ et $B$ sont indépendants si $P(A \cap B) = P(A) \times P(B)$. Incompatibles et de probabilités non nulles, ils ne le sont jamais : $P(A \cap B) = 0 \neq P(A) \times P(B)$.`,
+      },
+    ],
+    'probabilites-totales-bayes': [
       {
         id: r`$P(A) = \displaystyle\sum_i P(A|B_i) \times P(B_i)$`,
         enonce: r`Les événements $B_1, B_2, \ldots$ forment une partition de $\Omega$. Énonce la loi des probabilités totales pour un événement $A$.`,

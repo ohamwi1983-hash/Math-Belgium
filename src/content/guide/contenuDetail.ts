@@ -9370,17 +9370,23 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
   "points": [
    {
     "n": 1,
-    "id": "probabilitesensembles",
-    "titre": "Probabilités et ensembles",
+    "id": "experience-aleatoire",
+    "titre": "Expérience et événements",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 2,
+    "id": "operations-evenements",
+    "titre": "Ou, et, incompatibles",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 3,
+    "id": "frequence-probabilite",
+    "titre": "Fréquence et probabilité",
     "exercices": [
-     {
-      "titre": "Probabilités et ensembles",
-      "code": "6gen30",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-6h/6gen30"
-     },
      {
       "titre": "Fréquence et probabilité",
       "code": "6gen75",
@@ -9388,7 +9394,27 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
        "Appliquer"
       ],
       "href": "/entrainement/6e-6h/6gen75"
-     },
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "La fréquence se stabilise",
+      "tag": "stabilisation-frequences-widget"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "id": "proprietes",
+    "titre": "Propriétés",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 5,
+    "id": "equiprobabilite",
+    "titre": "Équiprobabilité",
+    "exercices": [
      {
       "titre": "Probabilités géométriques",
       "code": "6gen162",
@@ -9398,20 +9424,11 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
       "href": "/entrainement/6e-6h/6gen162"
      }
     ],
-    "ateliers": [
-     {
-      "nom": "La fréquence se stabilise",
-      "tag": "stabilisation-frequences-widget"
-     },
-     {
-      "nom": "Les deux pièges du tableau",
-      "tag": "venn-double-entree-widget"
-     }
-    ]
+    "ateliers": []
    },
    {
-    "n": 2,
-    "id": "tiragesarbres",
+    "n": 6,
+    "id": "arbre-pondere",
     "titre": "Arbres et tirages",
     "exercices": [
      {
@@ -9427,11 +9444,40 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "nom": "L'arbre des tirages",
       "tag": "arbre-tirages-widget"
-     },
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "id": "venn-tableau",
+    "titre": "Venn, grille, tableau",
+    "exercices": [
+     {
+      "titre": "Probabilités et ensembles",
+      "code": "6gen30",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-6h/6gen30"
+     }
+    ],
+    "ateliers": [
      {
       "nom": "La grille des 36 issues",
       "tag": "deux-des-widget"
      },
+     {
+      "nom": "Les deux pièges du tableau",
+      "tag": "venn-double-entree-widget"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "id": "denombrement",
+    "titre": "Permutations et dérangements",
+    "exercices": [],
+    "ateliers": [
      {
       "nom": "Lettres et enveloppes",
       "tag": "derangements-widget"
@@ -9439,8 +9485,40 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 3,
-    "id": "independancebayes",
+    "n": 9,
+    "id": "probabilite-conditionnelle",
+    "titre": "Probabilité conditionnelle",
+    "exercices": [
+     {
+      "titre": "Arbre, tableau, effectifs",
+      "code": "6gen74",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-6h/6gen74"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 10,
+    "id": "independance",
+    "titre": "Indépendance",
+    "exercices": [
+     {
+      "titre": "Indépendants ou incompatibles ?",
+      "code": "6gen160",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-6h/6gen160"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 11,
+    "id": "probabilites-totales-bayes",
     "titre": "Probabilités totales et Bayes",
     "exercices": [
      {
@@ -9450,22 +9528,6 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
        "Appliquer"
       ],
       "href": "/entrainement/6e-6h/6gen32"
-     },
-     {
-      "titre": "Arbre, tableau, effectifs",
-      "code": "6gen74",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-6h/6gen74"
-     },
-     {
-      "titre": "Indépendants ou incompatibles ?",
-      "code": "6gen160",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-6h/6gen160"
      }
     ],
     "ateliers": [
@@ -9476,7 +9538,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 4,
+    "n": 12,
     "id": "probabilitesproblemes",
     "titre": "Épreuves répétées et problèmes",
     "exercices": [

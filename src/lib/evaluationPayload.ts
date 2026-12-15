@@ -287,9 +287,9 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'nombres-complexes', sectionId: 'transformationsplan', quizTheme: 'transformationsPlan', label: '', quizChapitre: 5 },
   { chapitreSlug: 'nombres-complexes', sectionId: 'trianglescomplexes', quizTheme: 'trianglesComplexes', label: '', quizChapitre: 5 },
   { chapitreSlug: 'nombres-complexes', sectionId: 'problemesavances', quizTheme: 'complexesAvances', label: '', quizChapitre: 5 },
-  { chapitreSlug: 'probabilites', sectionId: 'probabilitesensembles', quizTheme: 'probabilitesEnsembles', label: '', quizChapitre: 6 },
-  { chapitreSlug: 'probabilites', sectionId: 'tiragesarbres', quizTheme: 'tiragesArbres', label: '', quizChapitre: 6 },
-  { chapitreSlug: 'probabilites', sectionId: 'independancebayes', quizTheme: 'independanceBayes', label: '', quizChapitre: 6 },
+  { chapitreSlug: 'probabilites', sectionId: 'venn-tableau', quizTheme: 'probabilitesEnsembles', label: 'Probabilités et ensembles', quizChapitre: 6 },
+  { chapitreSlug: 'probabilites', sectionId: 'arbre-pondere', quizTheme: 'tiragesArbres', label: 'Tirages, arbres et dénombrement', quizChapitre: 6 },
+  { chapitreSlug: 'probabilites', sectionId: 'probabilites-totales-bayes', quizTheme: 'independanceBayes', label: 'Indépendance, conditionnement et Bayes', quizChapitre: 6 },
   { chapitreSlug: 'probabilites', sectionId: 'probabilitesproblemes', quizTheme: 'probabilitesProblemes', label: '', quizChapitre: 6 },
   { chapitreSlug: 'analyse-combinatoire', sectionId: 'denombrementfondamental', quizTheme: 'denombrementFondamental', label: '', quizChapitre: 7 },
   { chapitreSlug: 'analyse-combinatoire', sectionId: 'denombrementcombine', quizTheme: 'denombrementCombine', label: '', quizChapitre: 7 },
@@ -2628,30 +2628,48 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
     // Appariement PAR CLÉ (build strict : `CHAPITRES_ENONCES_VERIFIES`, audit 6e ch. 6, décision K)
     // — la clé est le badge (`exemple`) ou le label (`exempleLibre`) du bloc ; chaque énoncé
     // reprend les nombres du cours.
-    probabilitesensembles: [
+    'operations-evenements': [
+      { cle: 'carte rouge ou as', enonce: "On tire une carte au hasard dans un jeu de 52 cartes. On note $A$ l'événement « tirer une carte rouge » et $B$ l'événement « tirer un as ». Décris les événements « $A$ et $B$ » et « $A$ ou $B$ », puis compte les cartes de chacun." },
+    ],
+    'frequence-probabilite': [
+      { cle: 'ce dé est-il truqué ?', enonce: "On lance un dé 600 fois et on obtient 130 fois le 6. Avec la règle de décision suivante — l'écart entre une fréquence $f$ et une probabilité $p$ est significatif quand l'écart relatif $\\frac{|f-p|}{p}$ dépasse 50 % pour moins de 100 essais, 25 % de 100 à 400 essais, 18 % de 401 à 1 000 essais et 12 % au-delà —, dis si le dé peut être considéré comme équilibré. Reprends ensuite la question avec 13 fois le 6 sur 60 lancers." },
+    ],
+    'proprietes': [
       { cle: "pourquoi retirer l'intersection", enonce: "Démontre que, pour deux événements $A$ et $B$ quelconques, $P(A \\cup B)=P(A)+P(B)-P(A \\cap B)$." },
       { cle: 'inclusion-exclusion sur 40 personnes', enonce: "Dans un groupe de 40 personnes, 18 font partie de $A$, 15 font partie de $B$ et 6 font partie des deux. On choisit une personne au hasard. Calcule $P(A \\cup B)$, puis la probabilité qu'elle ne fasse partie ni de $A$ ni de $B$." },
-      { cle: 'trois langues sur 60 élèves', enonce: "Sur les 60 élèves d'une école, 30 étudient l'anglais ($A$), 24 le néerlandais ($B$) et 20 l'allemand ($C$) ; 10 étudient l'anglais et le néerlandais, 8 l'anglais et l'allemand, 6 le néerlandais et l'allemand, et 3 les trois langues. Complète le diagramme de Venn de cette situation en partant du centre, puis calcule la probabilité qu'un élève choisi au hasard étudie exactement une langue." },
-      { cle: "les trois écritures de l'indépendance", enonce: "Démontre que les trois écritures de l'indépendance de $A$ et $B$ — $P(A|B)=P(A)$, $P(A \\cap B)=P(A) \\times P(B)$ et $P(B|A)=P(B)$ — sont équivalentes lorsque $P(A)$ et $P(B)$ sont non nulles." },
-      { cle: 'ce dé est-il truqué ?', enonce: "On lance un dé 600 fois et on obtient 130 fois le 6. Avec la règle de décision suivante — l'écart entre une fréquence $f$ et une probabilité $p$ est significatif quand l'écart relatif $\\frac{|f-p|}{p}$ dépasse 50 % pour moins de 100 essais, 25 % de 100 à 400 essais, 18 % de 401 à 1 000 essais et 12 % au-delà —, dis si le dé peut être considéré comme équilibré. Reprends ensuite la question avec 13 fois le 6 sur 60 lancers." },
-      { cle: 'cœur et figure', enonce: "On tire une carte au hasard dans un jeu de 52 cartes. On note $A$ l'événement « tirer un cœur » et $B$ l'événement « tirer une figure ». Les événements $A$ et $B$ sont-ils indépendants ? Justifie par un calcul." },
+    ],
+    'equiprobabilite': [
       { cle: 'fléchette sur une cible', enonce: "Une fléchette atteint toujours une cible circulaire de rayon 5 cm, chaque point de la cible ayant la même chance d'être atteint. Calcule la probabilité qu'elle tombe dans la couronne comprise entre les cercles de rayons 3 cm et 5 cm (valeur exacte)." },
       { cle: 'rendez-vous entre 12 h et 13 h', enonce: "Anna et Ben arrivent chacun à un instant choisi au hasard entre 12 h et 13 h, indépendamment l'un de l'autre, et chacun attend l'autre 15 minutes avant de partir. Calcule la probabilité qu'ils se rencontrent." },
+      { cle: 'un dé : au plus 2, ou un nombre premier', enonce: "On lance un dé bien équilibré. Calcule la probabilité de l'événement $A$ « obtenir au plus 2 », puis celle de l'événement $B$ « obtenir un nombre premier »." },
     ],
-    tiragesarbres: [
-      { cle: "pourquoi on multiplie le long d'un chemin", enonce: "Démontre que la probabilité d'un chemin d'un arbre pondéré est le produit des probabilités des branches qu'il traverse : $P(A \\cap B) = P(A) \\times P(B|A)$, puis $P(A \\cap B \\cap C) = P(A) \\times P(B|A) \\times P(C|A \\cap B)$." },
+    'arbre-pondere': [
       { cle: 'deux rouges, avec ou sans remise', enonce: "Une urne contient 5 boules rouges et 3 boules bleues. On tire successivement 2 boules. Calcule la probabilité d'obtenir 2 boules rouges, d'abord avec remise, puis sans remise." },
+    ],
+    'venn-tableau': [
+      { cle: 'trois langues sur 60 élèves', enonce: "Sur les 60 élèves d'une école, 30 étudient l'anglais ($A$), 24 le néerlandais ($B$) et 20 l'allemand ($C$) ; 10 étudient l'anglais et le néerlandais, 8 l'anglais et l'allemand, 6 le néerlandais et l'allemand, et 3 les trois langues. Complète le diagramme de Venn de cette situation en partant du centre, puis calcule la probabilité qu'un élève choisi au hasard étudie exactement une langue." },
       { cle: 'somme 5 avec deux dés', enonce: "On lance deux dés équilibrés à 6 faces. À l'aide d'un diagramme cartésien des 36 issues, calcule la probabilité que la somme des deux dés vaille 5." },
       { cle: 'deux cartes sans remise', enonce: "On tire successivement, sans remise, 2 cartes parmi 6 cartes numérotées de 1 à 6. À l'aide d'un diagramme cartésien, calcule la probabilité que la somme des deux numéros vaille 7, puis qu'elle vaille 8, et compare avec le lancer de deux dés." },
+      { cle: 'école de musique', enonce: "Une école de musique compte 60 inscrits, dont 38 filles ; chaque élève suit un seul instrument, le piano ou la guitare. Le professeur de guitare a 28 élèves, dont 15 garçons. Complète le tableau à double entrée de cette situation, puis calcule la probabilité qu'un élève soit un garçon sachant qu'il étudie la guitare." },
+    ],
+    'denombrement': [
       { cle: '4 lettres, 4 enveloppes', enonce: "On glisse au hasard 4 lettres dans 4 enveloppes adressées, une lettre par enveloppe. Calcule la probabilité que toutes les lettres soient dans la bonne enveloppe, puis qu'aucune ne le soit (sachant que $D(4) = 9$), puis qu'exactement 2 le soient." },
     ],
-    independancebayes: [
+    'probabilite-conditionnelle': [
+      { cle: "pourquoi on multiplie le long d'un chemin", enonce: "Démontre que la probabilité d'un chemin d'un arbre pondéré est le produit des probabilités des branches qu'il traverse : $P(A \\cap B) = P(A) \\times P(B|A)$, puis $P(A \\cap B \\cap C) = P(A) \\times P(B|A) \\times P(C|A \\cap B)$." },
+      { cle: 'le roi de cœur, sachant que la carte est un cœur', enonce: "On tire une carte au hasard dans un jeu bien mélangé de 52 cartes. Calcule la probabilité d'obtenir le roi de cœur. Que devient cette probabilité si l'on sait déjà que la carte tirée est un cœur ?" },
+    ],
+    'independance': [
+      { cle: "les trois écritures de l'indépendance", enonce: "Démontre que les trois écritures de l'indépendance de $A$ et $B$ — $P(A|B)=P(A)$, $P(A \\cap B)=P(A) \\times P(B)$ et $P(B|A)=P(B)$ — sont équivalentes lorsque $P(A)$ et $P(B)$ sont non nulles." },
+      { cle: 'cœur et figure', enonce: "On tire une carte au hasard dans un jeu de 52 cartes. On note $A$ l'événement « tirer un cœur » et $B$ l'événement « tirer une figure ». Les événements $A$ et $B$ sont-ils indépendants ? Justifie par un calcul." },
       { cle: "incompatibles, indépendants, ou ni l'un ni l'autre", enonce: "Dans une école de 200 élèves, chaque élève joue au plus d'un instrument : 80 font du sport en club ($A$) ; 40 jouent de la guitare ($G$), dont 16 font du sport ; 60 jouent du violon ($V$), dont 30 font du sport. Pour chacune des paires $A$ et $G$, $G$ et $V$, $A$ et $V$, dis si les événements sont incompatibles, indépendants, ou ni l'un ni l'autre, en justifiant par un calcul." },
+      { cle: 'deux tirages : avec remise, puis sans remise', enonce: "Une urne contient 5 boules rouges et 3 boules bleues. On tire une boule, puis une deuxième. On note $A$ l'événement « la 1re boule est rouge » et $B$ l'événement « la 2e boule est bleue ». Les événements $A$ et $B$ sont-ils indépendants si l'on tire avec remise ? Et sans remise ?" },
+    ],
+    'probabilites-totales-bayes': [
       { cle: 'test médical : probabilités totales', enonce: "Pour un test médical, $P(\\text{malade}) = 0{,}1$, $P(T^+|\\text{malade}) = 0{,}9$ et $P(T^+|\\text{non malade}) = 0{,}2$. Calcule $P(T^+)$ à l'aide de la loi des probabilités totales." },
       { cle: 'pourquoi la formule fonctionne', enonce: "Démontre le théorème de Bayes, $P(A|B)=\\dfrac{P(B|A) \\times P(A)}{P(B)}$." },
       { cle: 'remonter du test à la maladie', enonce: "Pour un test médical, $P(\\text{malade}) = 0{,}1$, $P(T^+|\\text{malade}) = 0{,}9$ et $P(T^+) = 0{,}27$. Calcule la probabilité qu'une personne testée positive soit réellement malade, puis compare-la à $P(T^+|\\text{malade})$." },
       { cle: 'maladie rare : un test positif, puis un second', enonce: "Une maladie touche 1 % de la population. Un test de dépistage a une sensibilité de 99 % et donne 5 % de faux positifs. Calcule la probabilité qu'une personne testée positive soit malade, puis cette probabilité après un second test positif, indépendant du premier." },
-      { cle: 'école de musique', enonce: "Une école de musique compte 60 inscrits, dont 38 filles ; chaque élève suit un seul instrument, le piano ou la guitare. Le professeur de guitare a 28 élèves, dont 15 garçons. Complète le tableau à double entrée de cette situation, puis calcule la probabilité qu'un élève soit un garçon sachant qu'il étudie la guitare." },
     ],
     probabilitesproblemes: [
       { cle: 'arbre complet à 3 tirs', enonce: "Pour une répétition de 3 épreuves indépendantes de probabilité de succès $p = 0{,}3$, détermine, en énumérant les 8 chemins complets de l'arbre et en les regroupant par nombre de succès, la distribution complète de $P(X=k)$ pour $k = 0, 1, 2, 3$, puis vérifie que leur somme vaut 1." },
@@ -7195,19 +7213,14 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
     ],
   },
   'probabilites': {
-    probabilitesensembles: [
+    equiprobabilite: [
       {
         enonce: "Pourquoi la formule « nombre de cas favorables / nombre de cas possibles » exige-t-elle de vérifier d'abord que les résultats sont équiprobables ?",
         corrige:
           "Cette formule compte des cas, pas des probabilités : elle ne donne la bonne proportion que si chaque résultat possible a exactement la même chance de se produire. Au lancer de 2 dés, $\\Omega=\\{2,3,\\ldots,12\\}$ compte 11 sommes possibles, mais elles ne sont pas équiprobables — un total de 2 ne s'obtient que par (1;1), un total de 9 par 4 couples différents. Appliquer « favorables/possibles » sans vérifier donnerait 1/11 dans les deux cas, alors que $P$(total=9) est en réalité bien plus grande que $P$(total=2).",
       },
-      {
-        enonce: "Deux événements incompatibles (qui ne peuvent jamais se produire ensemble) sont-ils automatiquement indépendants ? Justifie.",
-        corrige:
-          "Non — ce sont deux notions totalement distinctes. Si $A$ et $B$ sont incompatibles, $P(A\\cap B)=0$ ; mais s'ils ont chacun une probabilité non nulle, $P(A)\\times P(B)>0$. L'égalité $P(A\\cap B)=P(A)\\times P(B)$, qui définit l'indépendance, échoue donc toujours dans ce cas : deux événements incompatibles de probabilités non nulles ne sont jamais indépendants.",
-      },
     ],
-    tiragesarbres: [
+    'arbre-pondere': [
       {
         enonce: "Pourquoi le fait de tirer avec ou sans remise change-t-il la probabilité du second tirage, alors que la formule du premier tirage reste identique dans les deux cas ?",
         corrige:
@@ -7219,7 +7232,14 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
           "Un chemin décrit une succession d'étapes qui doivent TOUTES se produire l'une après l'autre : c'est un « et », qui se traduit par une multiplication des probabilités des branches traversées. Un événement, lui, est souvent réalisé par plusieurs chemins distincts et incompatibles entre eux (un seul se produit à la fois) : c'est un « ou » entre cas qui ne se recouvrent jamais, qui se traduit par une addition. C'est pourquoi « exactement une rouge » s'obtient en additionnant $P(RB)$ et $P(BR)$, deux chemins chacun calculés par un produit.",
       },
     ],
-    independancebayes: [
+    independance: [
+      {
+        enonce: "Deux événements incompatibles (qui ne peuvent jamais se produire ensemble) sont-ils automatiquement indépendants ? Justifie.",
+        corrige:
+          "Non — ce sont deux notions totalement distinctes. Si $A$ et $B$ sont incompatibles, $P(A\\cap B)=0$ ; mais s'ils ont chacun une probabilité non nulle, $P(A)\\times P(B)>0$. L'égalité $P(A\\cap B)=P(A)\\times P(B)$, qui définit l'indépendance, échoue donc toujours dans ce cas : deux événements incompatibles de probabilités non nulles ne sont jamais indépendants.",
+      },
+    ],
+    'probabilites-totales-bayes': [
       {
         enonce: "Pourquoi le théorème de Bayes est-il nécessaire dès qu'on connaît $P(B|A)$ mais qu'on cherche $P(A|B)$, plutôt que d'utiliser directement $P(B|A)$ comme approximation ?",
         corrige:

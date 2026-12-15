@@ -19,7 +19,7 @@ import {
 } from "../../moteur6e/verificationProbabilitesProblemes";
 import { descriptionMontage, evenementC, formatReponseAttenduePhaseLatex, formuleLatexF, nombreLatex } from "../../ui6e/formatProbabilitesProblemes";
 import { arbreBayesSvg, arbreCheminsSvg, cheminsAKSucces } from "../../ui6e/figureProbabilitesProblemes";
-import { COURS_INDEPENDANCE, COURS_PROBLEMES, calcul, dec, finaliser, frac, latex, ligne, lignesSommeFractions, listeEt, piege, resultat, texte, utiliseCours, verification } from "../../ui6e/corrigeProbabilites";
+import { COURS_BAYES, COURS_CONDITIONNELLE, COURS_INDEPENDANCE, COURS_PROBLEMES, COURS_PROPRIETES, calcul, dec, finaliser, frac, latex, ligne, lignesSommeFractions, listeEt, piege, resultat, texte, utiliseCours, verification } from "../../ui6e/corrigeProbabilites";
 
 /**
  * Corrigé détaillé « comme au tableau » de `6gen33` (Probabilités : problèmes) — partagé par
@@ -178,11 +178,11 @@ function etapesE(e: ExerciceFamilleEMixte): EtapeCorrection[] {
   const effet = e.base.demandeEcran3 === "cause1SachantEffet";
   const bayes = bayesEcran3C(e.base);
   return [
-    utiliseCours(a, [latex("P(c_1)"), texte(" porte sur tous les cas, alors que "), latex("P(E\\mid c_1)"), texte(" et "), latex("P(E\\mid c_2)"), texte(" ne portent que sur une partie des cas (« si on se limite aux cas où… ») : la condition est le groupe auquel on se limite")], COURS_INDEPENDANCE),
+    utiliseCours(a, [latex("P(c_1)"), texte(" porte sur tous les cas, alors que "), latex("P(E\\mid c_1)"), texte(" et "), latex("P(E\\mid c_2)"), texte(" ne portent que sur une partie des cas (« si on se limite aux cas où… ») : la condition est le groupe auquel on se limite")], COURS_CONDITIONNELLE),
     calcul(a, [ligne(`P(c_1)=${n6(p)}`, "proportion parmi tous les cas"), ligne(`P(E\\mid c_1)=${n6(q1)}`, "on se limite aux cas où c₁ est vrai"), ligne(`P(E\\mid c_2)=${n6(q2)}`, "on se limite aux cas où c₂ est vrai")]),
     resultat(a, reponse(e, "eMixteEcran1")),
     piege(a, [texte("Prendre une proportion « parmi les cas où c₁ » pour "), latex("P(c_1)"), texte(" : elle ne porte que sur une partie des cas.")]),
-    { ...utiliseCours(b, [texte("Arbre (cause, puis effet) : un chemin a pour probabilité le produit de ses branches, et "), latex("P(E)=P(c_1\\cap E)+P(c_2\\cap E)"), texte(" (probabilités totales)")], COURS_INDEPENDANCE), figureHtml: arbreBayesSvg(e.base) },
+    { ...utiliseCours(b, [texte("Arbre (cause, puis effet) : un chemin a pour probabilité le produit de ses branches, et "), latex("P(E)=P(c_1\\cap E)+P(c_2\\cap E)"), texte(" (probabilités totales)")], COURS_BAYES), figureHtml: arbreBayesSvg(e.base) },
     calcul(b, [
       ligne(`P(c_1\\cap E)=${n6(p)}\\cdot ${n6(q1)}`, "règle du produit"),
       ligne(`=${dec(b1)}`),
@@ -197,7 +197,7 @@ function etapesE(e: ExerciceFamilleEMixte): EtapeCorrection[] {
     ]),
     resultat(b, reponse(e, "eMixteEcran2")),
     piege(b, [texte("Oublier l'un des deux chemins qui mènent à "), latex("E"), texte(" dans le calcul de "), latex("P(E)"), texte(".")]),
-    utiliseCours(c, [texte("Probabilité conditionnelle (formule de Bayes) : "), latex(effet ? "P(c_1\\mid E)=\\dfrac{P(c_1\\cap E)}{P(E)}" : "P(c_1\\mid\\overline{E})=\\dfrac{P(c_1\\cap\\overline{E})}{P(\\overline{E})}")], COURS_INDEPENDANCE),
+    utiliseCours(c, [texte("Probabilité conditionnelle (formule de Bayes) : "), latex(effet ? "P(c_1\\mid E)=\\dfrac{P(c_1\\cap E)}{P(E)}" : "P(c_1\\mid\\overline{E})=\\dfrac{P(c_1\\cap\\overline{E})}{P(\\overline{E})}")], COURS_BAYES),
     calcul(
       c,
       effet
@@ -280,20 +280,20 @@ function etapesG(e: ExerciceFamilleGMelange): EtapeCorrection[] {
   const t2 = (1 - w) * e.probabiliteAutreObjet;
   const court = (v: number) => Math.abs(v * 1e6 - Math.round(v * 1e6)) < 1e-6;
   return [
-    utiliseCours(a, [texte("La somme des probabilités des 6 faces d'un dé vaut 1 : une face vaut a, chacune des 5 autres vaut p")], COURS),
+    utiliseCours(a, [texte("La somme des probabilités des 6 faces d'un dé vaut 1 : une face vaut a, chacune des 5 autres vaut p")], COURS_PROPRIETES),
     calcul(a, [ligne("P(1)+P(2)+\\cdots+P(6)=1", "somme des probabilités des faces"), ligne("a+5p=1", `face ${faceSpeciale}, puis 5 fois p`)]),
     resultat(a, reponse(e, "gMelangeEcran1")),
     piege(a, [texte("Écrire 6p : la face " + faceSpeciale + " n'a pas la probabilité p.")]),
-    utiliseCours(b, [texte("Équation du premier degré : on remplace a par sa valeur, puis on isole p")], COURS),
+    utiliseCours(b, [texte("Équation du premier degré : on remplace a par sa valeur, puis on isole p")], COURS_PROPRIETES),
     calcul(b, [ligne(`5p+${A}=1`, "on remplace a"), ligne(`5p=1-${A}`, "on soustrait a"), ligne(`5p=${frac(reste.num, reste.den)}`), ligne(`p=${frac(reste.num, reste.den)}\\div 5`, "on divise par 5"), ligne(`p=${frac(p.num, p.den)}`)]),
     resultat(b, reponse(e, "gMelangeEcran2")),
     verification(b, [latex(`${A}+5\\times ${frac(p.num, p.den)}=1`), texte(".")]),
     piege(b, [texte("Oublier de diviser par 5 après avoir soustrait a.")]),
-    utiliseCours(c, [texte("Deux faces différentes : événements incompatibles, on additionne leurs probabilités")], COURS),
+    utiliseCours(c, [texte("Deux faces différentes : événements incompatibles, on additionne leurs probabilités")], COURS_PROPRIETES),
     calcul(c, lignesSommeFractions(`P(${ev}\\mid\\text{urne 1})`, [[p0.num, p0.den], [p.num, p.den]], `face ${faceSpeciale} (a), face ${autreFace} (p)`)),
     resultat(c, reponse(e, "gMelangeEcran3")),
     piege(c, [texte("Compter les deux faces comme équiprobables (deux faces sur six) : le dé est truqué.")]),
-    utiliseCours(d, [texte("Formule des probabilités totales (arbre : choix de l'urne, puis le dé) : "), latex("P(F)=P(U_1)\\cdot P(F\\mid U_1)+P(U_2)\\cdot P(F\\mid U_2)")], COURS),
+    utiliseCours(d, [texte("Formule des probabilités totales (arbre : choix de l'urne, puis le dé) : "), latex("P(F)=P(U_1)\\cdot P(F\\mid U_1)+P(U_2)\\cdot P(F\\mid U_2)")], COURS_BAYES),
     calcul(d, [
       ligne(`P(${ev})=P(U_1)\\cdot P(F\\mid U_1)+P(U_2)\\cdot P(F\\mid U_2)`, "probabilités totales"),
       ligne(`=${n6(w)}\\cdot ${fracDe(p0, p)}+${n6(1 - w)}\\cdot ${n6(e.probabiliteAutreObjet)}`, "on remplace"),
