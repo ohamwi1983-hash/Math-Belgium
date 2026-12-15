@@ -6,7 +6,7 @@ import { COTES, SOMMETS, angleOppose, autresCotes, coteOppose, estCoteElement, p
 import { etapeControle as etapeControleMoteur, planExercice } from "../../moteur/verificationResoudreTriangle";
 import { LIBELLES_CONFIGURATION, elementLatex, reponsePremiereLoi, valeurLatex } from "../../ui/formatResoudreTriangle";
 import {
-  COURS_TRIANGLE,
+  COURS_COSINUS, COURS_QUELLE_FORMULE,
   angleDonne,
   angleMemoire,
   coteMemoire,
@@ -104,7 +104,7 @@ function etapeConfiguration(e: E): EtapeCorrection[] {
     }
   }
   return [
-    utilise("a", [texte(`On compte les côtés et les angles connus ; avec deux côtés et un angle, on regarde si l'angle est compris entre ces deux côtés (au sommet commun) ${COURS_TRIANGLE}.`)]),
+    utilise("a", [texte(`On compte les côtés et les angles connus ; avec deux côtés et un angle, on regarde si l'angle est compris entre ces deux côtés (au sommet commun) ${COURS_QUELLE_FORMULE}.`)]),
     calcul("a", lignes),
     resultat("a", [texte(`${LIBELLES_CONFIGURATION[e.configuration]} (${e.configuration}).`)]),
   ];
@@ -143,7 +143,7 @@ function etapePremiereLoi(e: E): EtapeCorrection[] {
   }
   return [
     utilise("b", [
-      texte(`Ce que demande chaque loi ${COURS_TRIANGLE} : somme des angles — deux angles ; loi des sinus — un couple complet (un côté et l'angle qui lui fait face) et un autre élément ; Al-Kashi pour un côté — deux côtés et l'angle compris ; Al-Kashi pour un angle — les trois côtés.`),
+      texte(`Ce que demande chaque loi ${COURS_QUELLE_FORMULE} : somme des angles — deux angles ; loi des sinus — un couple complet (un côté et l'angle qui lui fait face) et un autre élément ; Al-Kashi pour un côté — deux côtés et l'angle compris ; Al-Kashi pour un angle — les trois côtés.`),
     ]),
     calcul("b", lignes),
     resultat("b", [...reponsePremiereLoi(e), texte(".")]),
@@ -155,7 +155,7 @@ function etapeCalculs(e: E): EtapeCorrection[] {
   const obtus = SOMMETS.find((s) => e.triangle[s] > 90);
   const L = plusGrandAngle(e.triangle);
   const etapes: EtapeCorrection[] = [
-    utilise("c", [texte(`Les lois dans l'ordre de la méthode ${COURS_TRIANGLE}, calculatrice en degrés ; chaque calcul réutilise les valeurs exactes déjà obtenues (mémoire de la calculatrice), écrites arrondies.`)]),
+    utilise("c", [texte(`Les lois dans l'ordre de la méthode ${COURS_QUELLE_FORMULE}, calculatrice en degrés ; chaque calcul réutilise les valeurs exactes déjà obtenues (mémoire de la calculatrice), écrites arrondies.`)]),
     ...plan.map((etape, i) => calcul("c", lignesEtape(e, etape), [], `${i + 1}. ${NOM_ELEMENT[etape.inconnue]}`)),
     resultat("c", fragmentsListe(plan.map((etape) => resultatElement(e, etape.inconnue)))),
     verification("c", [
@@ -195,7 +195,7 @@ function etapeVerifControle(e: E): EtapeCorrection[] {
   const controle = etapeControleMoteur(e);
   const X = controle.inconnue as SommetTriangle;
   return [
-    utilise("d", [texte(`L'angle `), latex(elementLatex(X)), texte(` a été obtenu par la somme des angles ; on le recalcule par Al-Kashi isolée en cosinus, avec les trois côtés ${COURS_TRIANGLE}.`)]),
+    utilise("d", [texte(`L'angle `), latex(elementLatex(X)), texte(` a été obtenu par la somme des angles ; on le recalcule par Al-Kashi isolée en cosinus, avec les trois côtés ${COURS_COSINUS}.`)]),
     calcul("d", lignesEtape(e, controle)),
     resultat("d", [latex(resultatElement(e, X)), texte(" : la même valeur que par la somme des angles.")]),
     verification("d", [texte("Les trois angles vérifient donc "), latex("\\hat{A}+\\hat{B}+\\hat{C}=180^\\circ"), texte(".")]),

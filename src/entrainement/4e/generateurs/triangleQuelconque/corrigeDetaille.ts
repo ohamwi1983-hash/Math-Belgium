@@ -5,7 +5,7 @@ import { donneesFormuleAire, valeurAire } from "../../moteur/verificationTriangl
 import { valeurAffichee } from "../../ui/formatTriangleQuelconque";
 import { nombreFrLatex } from "../../ui/nombreFr";
 import {
-  COURS_TRIANGLE,
+  COURS_AIRE, COURS_COSINUS, COURS_SINUS,
   angleDonne,
   angleMemoire,
   coteMemoire,
@@ -67,7 +67,7 @@ function etapeDonneeManquante(e: E): EtapeCorrection[] {
     case "loiSinus": {
       const grand = t.B > t.A ? "AC > BC" : t.B < t.A ? "AC < BC" : "AC = BC";
       return [
-        utilise("a", [texte(`Deux angles et le côté opposé à l'un d'eux : loi des sinus ${COURS_TRIANGLE}, chaque côté avec le sinus de l'angle qui lui fait face : `), latex("\\dfrac{BC}{\\sin A}=\\dfrac{AC}{\\sin B}")]),
+        utilise("a", [texte(`Deux angles et le côté opposé à l'un d'eux : loi des sinus ${COURS_SINUS}, chaque côté avec le sinus de l'angle qui lui fait face : `), latex("\\dfrac{BC}{\\sin A}=\\dfrac{AC}{\\sin B}")]),
         calcul("a", lignesLoiSinusCote({ x: "AC", X: "B", k: "BC", K: "A", vk: val(e, "a"), vX: val(e, "B"), vK: val(e, "A"), resultat: t.b, unite: e.unite })),
         resultat("a", [latex(resultatDonneeManquante(e))]),
         verification("a", [texte("Le plus grand des deux angles fait face au plus grand côté : "), latex(`B ${t.B > t.A ? ">" : t.B < t.A ? "<" : "="} A`), texte(" et "), latex(grand), texte(".")]),
@@ -77,7 +77,7 @@ function etapeDonneeManquante(e: E): EtapeCorrection[] {
     case "alKashi":
       return [
         utilise("a", [
-          texte(`Trois côtés connus : loi des cosinus (Al-Kashi) ${COURS_TRIANGLE}, écrite avec le côté opposé à l'angle cherché, puis isolée en `),
+          texte(`Trois côtés connus : loi des cosinus (Al-Kashi) ${COURS_COSINUS}, écrite avec le côté opposé à l'angle cherché, puis isolée en `),
           latex("\\cos A"),
           texte(" : "),
           latex("BC^2=AC^2+AB^2-2\\cdot AC\\cdot AB\\cdot\\cos A"),
@@ -93,7 +93,7 @@ function etapeDonneeManquante(e: E): EtapeCorrection[] {
       ];
     case "alKashiCote":
       return [
-        utilise("a", [texte(`Deux côtés et l'angle compris entre eux : loi des cosinus (Al-Kashi) ${COURS_TRIANGLE} : `), latex("BC^2=AC^2+AB^2-2\\cdot AC\\cdot AB\\cdot\\cos A")]),
+        utilise("a", [texte(`Deux côtés et l'angle compris entre eux : loi des cosinus (Al-Kashi) ${COURS_COSINUS} : `), latex("BC^2=AC^2+AB^2-2\\cdot AC\\cdot AB\\cdot\\cos A")]),
         calcul("a", lignesAlKashiCote({ x: "BC", p: "AC", q: "AB", X: "A", vp: val(e, "b"), vq: val(e, "c"), vX: val(e, "A"), resultat: t.a, unite: e.unite })),
         resultat("a", [latex(resultatDonneeManquante(e))]),
         ...(t.A > 90 ? [verification("a", [texte("L'angle Â est obtus : le côté BC qui lui fait face est le plus grand, "), latex(`BC > AC`), texte(" et "), latex("BC > AB"), texte(".")])] : []),
@@ -130,7 +130,7 @@ function etapeAire(e: E): EtapeCorrection[] {
   const resultatAire = `\\mathcal{A} ${rel(aire, 2)} ${nb(aire, 2)}${u2(e.unite)}`;
   const etapes: EtapeCorrection[] = [
     utilise("b", [
-      texte(`Aire d'un triangle : demi-produit de deux côtés par le sinus de l'angle compris entre eux ${COURS_TRIANGLE} : `),
+      texte(`Aire d'un triangle : demi-produit de deux côtés par le sinus de l'angle compris entre eux ${COURS_AIRE} : `),
       latex(`\\mathcal{A}=\\dfrac{1}{2}\\cdot ${SEGMENT[cote1]}\\cdot ${SEGMENT[cote2]}\\cdot\\sin ${angleCompris}`),
     ]),
     ...blocs,

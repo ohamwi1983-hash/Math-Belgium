@@ -25,8 +25,13 @@ export type Fragments = FragmentConsigne[];
 export const COURS_VALEURS_REMARQUABLES = "(cours, point 3)";
 export const COURS_ANGLES_ASSOCIES = "(cours, point 4)";
 export const COURS_EQUATIONS = "(cours, point 5)";
-export const COURS_TRIANGLE = "(cours, point 6)";
-export const COURS_TRIANGULATION = "(cours, point 7)";
+/** Redécoupage du 15/12/2026 : l'ancien point 6 « triangle » est devenu les points 6 à 9 (sinus, cosinus, quelle
+ * formule, aire) ; « triangulation » est passé du point 7 au point 10. */
+export const COURS_SINUS = "(cours, point 6)";
+export const COURS_COSINUS = "(cours, point 7)";
+export const COURS_QUELLE_FORMULE = "(cours, point 8)";
+export const COURS_AIRE = "(cours, point 9)";
+export const COURS_TRIANGULATION = "(cours, point 10)";
 
 // ---------------------------------------------------------------------------------------------
 // Nombres

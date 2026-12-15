@@ -17,7 +17,7 @@ import {
 } from "../../ui/formatComposerForces";
 import { construireFigureComposerForces } from "../../ui/figureComposerForces";
 import {
-  COURS_TRIANGLE,
+  COURS_COSINUS, COURS_SINUS,
   COURS_TRIANGULATION,
   angleDonne,
   angleMemoire,
@@ -96,7 +96,7 @@ function etapesDirectes(e: E): EtapeCorrection[] {
     ]),
     resultat("b", reponseAttendueFragments(e, 1)),
     piege("b", [texte(`L'angle donné (${e.angle}°) est l'angle entre les deux vecteurs, en O : ce n'est pas l'angle du triangle en ${g}.`)]),
-    utilise("c", [texte(`Dans le triangle O${g}C, on connaît deux côtés et l'angle compris en ${g} : loi des cosinus (Al-Kashi) ${COURS_TRIANGLE}.`)]),
+    utilise("c", [texte(`Dans le triangle O${g}C, on connaît deux côtés et l'angle compris en ${g} : loi des cosinus (Al-Kashi) ${COURS_COSINUS}.`)]),
     calcul("c", [
       ...lignesAlKashiCote({ x: "OC", p: `O${g}`, q: `${g}C`, X: angleInterieurNom(e), vp: donnee(e.grand), vq: donnee(e.petit), vX: angleDonne(interieur), resultat: R, unite: e.unite }),
       ligne(`${intensiteNom(e, "R")}=OC`, "l'intensité de la résultante est la longueur de la diagonale"),
@@ -111,7 +111,7 @@ function etapesDirectes(e: E): EtapeCorrection[] {
   ];
   if (e.question === "direction") {
     etapes.push(
-      utilise("d", [texte(`Loi des sinus dans le triangle O${g}C ${COURS_TRIANGLE} : l'angle en O fait face au côté ${g}C ; il est aigu, car ${g}C est plus court que O${g}.`)]),
+      utilise("d", [texte(`Loi des sinus dans le triangle O${g}C ${COURS_SINUS} : l'angle en O fait face au côté ${g}C ; il est aigu, car ${g}C est plus court que O${g}.`)]),
       calcul("d", [
         ...lignesLoiSinusSinus({ X: deviationNom(e), x: `${g}C`, K: angleInterieurNom(e), k: "OC", vx: donnee(e.petit), vK: angleDonne(interieur), vk: coteMemoire(R), sinus: Math.sin((dev * Math.PI) / 180) }),
         ...lignesArcsin({ X: deviationNom(e), angle: dev }),
@@ -129,7 +129,7 @@ function etapesCap(e: E): EtapeCorrection[] {
   const P = angleSommetPetit(e);
   const R = intensiteResultante(e);
   return [
-    utilise("b", [texte(`Dans le triangle O${p}C, on connaît O${p}, ${p}C et l'angle en O, opposé à ${p}C : loi des sinus pour l'angle en C, opposé à O${p} ${COURS_TRIANGLE}. Il est aigu, car O${p} est plus court que ${p}C.`)]),
+    utilise("b", [texte(`Dans le triangle O${p}C, on connaît O${p}, ${p}C et l'angle en O, opposé à ${p}C : loi des sinus pour l'angle en C, opposé à O${p} ${COURS_SINUS}. Il est aigu, car O${p} est plus court que ${p}C.`)]),
     calcul("b", [
       ...lignesLoiSinusSinus({ X: angleCapNom(e), x: `O${p}`, K: angleDonneCapNom(e), k: `${p}C`, vx: donnee(e.petit), vK: angleDonne(e.angle), vk: donnee(e.grand), sinus: Math.sin((cap * Math.PI) / 180) }),
       ...lignesArcsin({ X: angleCapNom(e), angle: cap }),
@@ -139,7 +139,7 @@ function etapesCap(e: E): EtapeCorrection[] {
     utilise("c", [texte("La somme des angles d'un triangle vaut 180°.")]),
     calcul("c", lignesSommeAngles({ inconnu: angleSommetPetitNom(e), autres: [angleDonneCapNom(e), angleCapNom(e)], valeurs: [angleDonne(e.angle), angleMemoire(cap)], resultat: P })),
     resultat("c", reponseAttendueFragments(e, 2)),
-    utilise("d", [texte(`Loi des sinus ${COURS_TRIANGLE} : OC fait face à l'angle en ${p}, ${p}C à l'angle en O.`)]),
+    utilise("d", [texte(`Loi des sinus ${COURS_SINUS} : OC fait face à l'angle en ${p}, ${p}C à l'angle en O.`)]),
     calcul("d", [
       ...lignesLoiSinusCote({ x: "OC", X: angleSommetPetitNom(e), k: `${p}C`, K: angleDonneCapNom(e), vk: donnee(e.grand), vX: angleMemoire(P), vK: angleDonne(e.angle), resultat: R, unite: e.unite }),
       ligne(`${intensiteNom(e, "R")}=OC`, `l'intensité de ${nomResultante(e)} est la longueur de la diagonale`),

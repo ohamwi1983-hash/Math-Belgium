@@ -137,7 +137,7 @@ export const sectionsApplications: ChapterSection[] = [
         kind: 'rappel',
         label: 'Ce que tu sais déjà (4e)',
         items: [
-          R`En 4e, tu as utilisé la loi des cosinus, ou théorème d'Al Kashi, pour résoudre n'importe quel triangle ([[4e/cercle-trigonometrique-triangles#triangle]]). Le produit scalaire en donne une démonstration très courte.`,
+          R`En 4e, tu as utilisé la loi des cosinus, ou théorème d'Al Kashi, pour résoudre n'importe quel triangle ([[4e/cercle-trigonometrique-triangles#loi-cosinus]]). Le produit scalaire en donne une démonstration très courte.`,
         ],
       },
       {

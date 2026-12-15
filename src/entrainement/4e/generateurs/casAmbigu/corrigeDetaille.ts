@@ -7,7 +7,7 @@ import { A_CHAPEAU, B_CHAPEAU, OPTIONS_ARC, optionComparaison, optionNombre, rep
 import { figureCasAmbiguSvg } from "../../ui/figureCasAmbigu";
 import {
   COURS_ANGLES_ASSOCIES,
-  COURS_TRIANGLE,
+  COURS_SINUS,
   angleDonne,
   angleMemoire,
   apres,
@@ -47,7 +47,7 @@ function lignesHauteur(e: E, r: ResolutionSSA): LigneCalcul[] {
 
 function etapeSinus(e: E, r: ResolutionSSA): EtapeCorrection[] {
   return [
-    utilise("a", [texte(`Loi des sinus ${COURS_TRIANGLE} : chaque côté avec le sinus de l'angle qui lui fait face, ici le couple complet `), latex(`(a\\,;\\,${A_CHAPEAU})`), texte(" et le côté b, opposé à "), latex(B_CHAPEAU), texte(".")]),
+    utilise("a", [texte(`Loi des sinus ${COURS_SINUS} : chaque côté avec le sinus de l'angle qui lui fait face, ici le couple complet `), latex(`(a\\,;\\,${A_CHAPEAU})`), texte(" et le côté b, opposé à "), latex(B_CHAPEAU), texte(".")]),
     calcul("a", lignesLoiSinusSinus({ X: B_CHAPEAU, x: "b", K: A_CHAPEAU, k: "a", vx: donnee(e.b), vK: angleDonne(e.angleA), vk: donnee(e.a), sinus: r.sinB, d: 3 })),
     resultat("a", [latex(reponsesChampsLatex(e, 0)[0]!)]),
   ];
@@ -92,7 +92,7 @@ function lignesTest(e: E, r: ResolutionSSA, c: ResolutionSSA["candidats"][number
 function etapeCandidats(e: E, r: ResolutionSSA): EtapeCorrection[] {
   if (r.candidats.length === 0) {
     return [
-      utilise("c", [texte(`Aucun candidat : on regarde la figure. La distance de C à la demi-droite [Ax) est la hauteur h issue de C ${COURS_TRIANGLE} : `), latex(`h=b\\cdot\\sin ${A_CHAPEAU}`)]),
+      utilise("c", [texte(`Aucun candidat : on regarde la figure. La distance de C à la demi-droite [Ax) est la hauteur h issue de C ${COURS_SINUS} : `), latex(`h=b\\cdot\\sin ${A_CHAPEAU}`)]),
       calcul("c", [...lignesHauteur(e, r), ligne(`a=${nb(e.a)}${uniteLatex(e)}<${nbFixe(r.hauteur, 2)}${uniteLatex(e)}`, "le rayon a de l'arc est plus court que h")]),
       resultat("c", OPTIONS_ARC.find((o) => o.id === REPONSE_ARC_SANS_CANDIDAT)!.fragments),
     ];
@@ -107,7 +107,7 @@ function etapeCandidats(e: E, r: ResolutionSSA): EtapeCorrection[] {
     blocs.push(calcul("c", lignesTest(e, r, c2), [], "Test du candidat obtus"));
   }
   const etapes: EtapeCorrection[] = [
-    utilise("c", [texte("Un angle candidat donne un triangle seulement s'il laisse de la place au troisième angle : "), latex(`${A_CHAPEAU}+${B_CHAPEAU}<180^\\circ`), texte(` ${COURS_TRIANGLE}.`)]),
+    utilise("c", [texte("Un angle candidat donne un triangle seulement s'il laisse de la place au troisième angle : "), latex(`${A_CHAPEAU}+${B_CHAPEAU}<180^\\circ`), texte(` ${COURS_SINUS}.`)]),
     ...blocs,
     resultat("c", fragmentsListe(reponsesChampsLatex(e, 2))),
   ];
@@ -169,7 +169,7 @@ function etapeCote(e: E, r: ResolutionSSA): EtapeCorrection[] {
     );
   });
   return [
-    utilise("e", [texte(`Dans chaque triangle, le troisième angle complète la somme à 180°, puis la loi des sinus avec le couple complet `), latex(`(a\\,;\\,${A_CHAPEAU})`), texte(` ${COURS_TRIANGLE}.`)]),
+    utilise("e", [texte(`Dans chaque triangle, le troisième angle complète la somme à 180°, puis la loi des sinus avec le couple complet `), latex(`(a\\,;\\,${A_CHAPEAU})`), texte(` ${COURS_SINUS}.`)]),
     ...blocs,
     resultat("e", fragmentsListe(reponsesChampsLatex(e, 4))),
   ];

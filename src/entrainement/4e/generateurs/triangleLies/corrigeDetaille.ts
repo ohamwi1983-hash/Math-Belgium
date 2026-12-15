@@ -3,7 +3,7 @@ import { calcul, latex, ligne, piege, resultat, texte, utilise } from "../../../
 import type { ExerciceTriangleLies } from "../../core/triangleLies.types";
 import { formatAnglesConfirmes, formatCibleConfirmee, formatPontConfirme, formatSoustractionConfirmee, uniteLongueurPont } from "../../ui/formatTriangleLies";
 import {
-  COURS_TRIANGLE,
+  COURS_AIRE, COURS_COSINUS, COURS_SINUS,
   COURS_TRIANGULATION,
   angleDonne,
   apres,
@@ -86,7 +86,7 @@ function etapePont(e: E): EtapeCorrection[] {
     }
     case "terrainQuelconque":
     case "terrainSportif":
-      regle = `Dans ABC, on connaît deux côtés et l'angle compris en B : loi des cosinus (Al-Kashi) ${COURS_TRIANGLE}.`;
+      regle = `Dans ABC, on connaît deux côtés et l'angle compris en B : loi des cosinus (Al-Kashi) ${COURS_COSINUS}.`;
       lignes = lignesAlKashiCote({ x: "AC", p: "AB", q: "BC", X: ang("A", "B", "C"), vp: donnee(d(0)), vq: donnee(d(1)), vX: angleDonne(d(2)), resultat: t.a, unite });
       break;
     case "hauteurInaccessible":
@@ -104,7 +104,7 @@ function etapePont(e: E): EtapeCorrection[] {
     case "hauteurArbre":
     case "sectionFalaise": {
       const { O, R, M } = noms(e);
-      regle = `Dans le triangle ${P(O)}${P(R)}${P(M)}, on connaît un côté et deux angles : le troisième angle par la somme, puis la loi des sinus ${COURS_TRIANGLE}.${e.famille === "distanceInaccessible" ? "" : " R est au sol, sur l'horizontale de O : l'angle ROM est l'angle d'élévation vers M."}`;
+      regle = `Dans le triangle ${P(O)}${P(R)}${P(M)}, on connaît un côté et deux angles : le troisième angle par la somme, puis la loi des sinus ${COURS_SINUS}.${e.famille === "distanceInaccessible" ? "" : " R est au sol, sur l'horizontale de O : l'angle ROM est l'angle d'élévation vers M."}`;
       blocs = [
         calcul("a", lignesSommeAngles({ inconnu: ang(O, M, R), autres: [ang(R, O, M), ang(O, R, M)], valeurs: [angleDonne(d(1)), angleDonne(d(2))], resultat: t.B }), [], `Angle en ${P(M)}`),
         calcul(
@@ -120,7 +120,7 @@ function etapePont(e: E): EtapeCorrection[] {
     case "randonneursSommet": {
       const S = sommet(e);
       const angS = ang("A", S, "B");
-      regle = `Dans le triangle ${S}AB, on connaît la base AB et les deux angles qui lui sont adjacents : l'angle en ${S} par la somme, puis la loi des sinus pour chacun des deux autres côtés ${COURS_TRIANGLE}.`;
+      regle = `Dans le triangle ${S}AB, on connaît la base AB et les deux angles qui lui sont adjacents : l'angle en ${S} par la somme, puis la loi des sinus pour chacun des deux autres côtés ${COURS_SINUS}.`;
       blocs = [
         calcul("a", lignesSommeAngles({ inconnu: angS, autres: [ang(S, "A", "B"), ang(S, "B", "A")], valeurs: [angleDonne(d(1)), angleDonne(d(2))], resultat: t.A }), [], `Angle en ${S}`),
         calcul("a", lignesLoiSinusCote({ x: `${S}A`, X: ang(S, "B", "A"), k: "AB", K: angS, vk: donnee(d(0)), vX: angleDonne(d(2)), vK: angleDonne(t.A), resultat: t.b, unite }), [], `Distance ${S}A`),
@@ -207,7 +207,7 @@ function etapeCible(e: E, lettre: string): EtapeCorrection[] {
   if (e.variante === "cotePartage") {
     const d1 = e.donneesCibleEnonce[0]!.valeur;
     const d2 = e.donneesCibleEnonce[1]!.valeur;
-    regle = `Dans ACD, on connaît le côté commun AC et les deux angles adjacents : l'angle en D par la somme, puis la loi des sinus ${COURS_TRIANGLE}.`;
+    regle = `Dans ACD, on connaît le côté commun AC et les deux angles adjacents : l'angle en D par la somme, puis la loi des sinus ${COURS_SINUS}.`;
     blocs.push(calcul(lettre, lignesSommeAngles({ inconnu: ang("A", "D", "C"), autres: [ang("D", "A", "C"), ang("D", "C", "A")], valeurs: [angleDonne(d1), angleDonne(d2)], resultat: c.A }), [], "Angle en D"));
     blocs.push(calcul(lettre, lignesLoiSinusCote({ x: "CD", X: ang("D", "A", "C"), k: "AC", K: ang("A", "D", "C"), vk: coteMemoire(c.a), vX: angleDonne(d1), vK: angleDonne(c.A), resultat: c.b, unite }), [], "Côté CD"));
     if (e.grandeurDemandee === "aire") {
@@ -216,10 +216,10 @@ function etapeCible(e: E, lettre: string): EtapeCorrection[] {
     }
   } else if (e.variante === "anglePartage") {
     const { O, M, T } = noms(e);
-    regle = `Dans le triangle ${P(O)}${P(M)}${P(T)}, on connaît ${seg(O, M)} et deux angles : l'angle en ${P(T)} par la somme, puis la loi des sinus ${COURS_TRIANGLE}.`;
+    regle = `Dans le triangle ${P(O)}${P(M)}${P(T)}, on connaît ${seg(O, M)} et deux angles : l'angle en ${P(T)} par la somme, puis la loi des sinus ${COURS_SINUS}.`;
     blocs.push(calcul(lettre, lignesSommeAngles({ inconnu: ang(O, T, M), autres: [ang(M, O, T), ang(O, M, T)], valeurs: [angleDonne(c.B), angleDonne(c.C)], resultat: c.A }), [], `Angle en ${P(T)}`));
     if (e.famille === "inclinaisonCable") {
-      regle = `Dans le triangle ${P(O)}${P(M)}${P(T)}, on connaît ${seg(O, M)} et deux angles : l'angle en ${P(T)} par la somme, puis la loi des sinus pour le câble ${seg(O, T)}, opposé à l'angle en ${P(M)} ${COURS_TRIANGLE}.`;
+      regle = `Dans le triangle ${P(O)}${P(M)}${P(T)}, on connaît ${seg(O, M)} et deux angles : l'angle en ${P(T)} par la somme, puis la loi des sinus pour le câble ${seg(O, T)}, opposé à l'angle en ${P(M)} ${COURS_SINUS}.`;
       blocs.push(
         calcul(lettre, lignesLoiSinusCote({ x: seg(O, T), X: ang(O, M, T), k: seg(O, M), K: ang(O, T, M), vk: coteMemoire(c.a), vX: angleDonne(c.C), vK: angleDonne(c.A), resultat: c.c, unite }), [], `Câble ${seg(O, T)}`),
       );
@@ -260,10 +260,10 @@ function etapeCible(e: E, lettre: string): EtapeCorrection[] {
     const t = e.trianglePont;
     const vb = e.famille === "avionsConvergents" ? donnee(c.b) : coteMemoire(c.b);
     if (e.grandeurDemandee === "aire") {
-      regle = `Le triangle ${S}CD a deux côtés connus et l'angle compris en ${S} (90°) : aire = demi-produit des côtés par le sinus de l'angle compris ${COURS_TRIANGLE}.`;
+      regle = `Le triangle ${S}CD a deux côtés connus et l'angle compris en ${S} (90°) : aire = demi-produit des côtés par le sinus de l'angle compris ${COURS_AIRE}.`;
       blocs.push(calcul(lettre, lignesAire({ nom: `\\mathcal{A}_{${S}CD}`, p: `${S}C`, q: `${S}D`, X: ang("C", S, "D"), vp: vb, vq: coteMemoire(c.c), vX: angleDonne(t.A), aire: e.valeurCibleAttendue, unite })));
     } else {
-      regle = `Le triangle ${S}CD a deux côtés connus et l'angle compris en ${S} (celui du triangle pont) : loi des cosinus (Al-Kashi) ${COURS_TRIANGLE}.`;
+      regle = `Le triangle ${S}CD a deux côtés connus et l'angle compris en ${S} (celui du triangle pont) : loi des cosinus (Al-Kashi) ${COURS_COSINUS}.`;
       blocs.push(calcul(lettre, lignesAlKashiCote({ x: "CD", p: `${S}C`, q: `${S}D`, X: ang("C", S, "D"), vp: vb, vq: coteMemoire(c.c), vX: coteAngleMemoire(t.A), resultat: c.a, unite })));
     }
   }

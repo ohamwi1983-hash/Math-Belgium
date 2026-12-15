@@ -2019,7 +2019,7 @@ export const calculVectoriel: ChapterContent = {
         { question: 'Deux vecteurs non nuls colinéaires peuvent-ils être orthogonaux ?', reponse: 'Non, jamais.' },
       ],
       utilise: [
-        { cible: '4e/cercle-trigonometrique-triangles#triangle', poids: 'utile', rappel: 'Loi des cosinus (Al-Kashi) : $a^2 = b^2+c^2-2bc\\cos\\hat{A}$.' },
+        { cible: '4e/cercle-trigonometrique-triangles#loi-cosinus', poids: 'utile', rappel: 'Loi des cosinus (Al-Kashi) : $a^2 = b^2+c^2-2bc\\cos\\hat{A}$.' },
         { cible: '4e/equations-inequations-second-degre#resoudre', poids: 'utile', jeBloque: ['gen25'], rappel: 'Pour $ax^2+bx+c=0$ : $\\Delta = b^2-4ac$ ; deux solutions si $\\Delta>0$, une si $\\Delta=0$, aucune si $\\Delta<0$.' },
       ],
       blocks: [
@@ -2174,7 +2174,7 @@ export const calculVectoriel: ChapterContent = {
               kind: 'para',
               text:
                 'Pour aller plus loin : compare avec Al-Kashi ' +
-                '([[4e/cercle-trigonometrique-triangles#triangle]]), $BC^2 = AB^2 + AC^2 - 2 \\cdot AB \\cdot ' +
+                '([[4e/cercle-trigonometrique-triangles#loi-cosinus]]), $BC^2 = AB^2 + AC^2 - 2 \\cdot AB \\cdot ' +
                 'AC \\cdot \\cos\\hat{A}$. Le produit scalaire vaut donc $AB \\cdot AC \\cdot \\cos\\hat{A}$. ' +
                 'Il est nul exactement quand $\\cos\\hat{A} = 0$, autrement dit quand $\\hat{A} = 90°$.',
             },
@@ -2648,7 +2648,8 @@ export const calculVectoriel: ChapterContent = {
         { question: 'Trois forces en équilibre : que vaut $\\vec{F_3}$ ?', reponse: '$\\vec{F_3} = -(\\vec{F_1} + \\vec{F_2})$, l\'opposée de la résultante des deux autres.' },
       ],
       utilise: [
-        { cible: '4e/cercle-trigonometrique-triangles#triangle', poids: 'indispensable', rappel: 'Loi des sinus : $\\dfrac{a}{\\sin \\hat{A}} = \\dfrac{b}{\\sin \\hat{B}} = \\dfrac{c}{\\sin \\hat{C}}$, pour 2 angles et 1 côté (AAS) ou 2 côtés et un angle non compris (SSA, le cas ambigu : 0, 1 ou 2 triangles). Loi des cosinus (Al-Kashi) : $a^2 = b^2 + c^2 - 2bc\\cos \\hat{A}$, pour 2 côtés et l\'angle compris (SAS) ou les 3 côtés (SSS) ; elle distingue un angle aigu d\'un angle obtus.' },
+        { cible: '4e/cercle-trigonometrique-triangles#loi-sinus', poids: 'indispensable', rappel: 'Loi des sinus : $\\dfrac{a}{\\sin \\hat{A}} = \\dfrac{b}{\\sin \\hat{B}} = \\dfrac{c}{\\sin \\hat{C}}$, pour 2 angles et 1 côté (AAS) ou 2 côtés et un angle non compris (SSA, le cas ambigu : 0, 1 ou 2 triangles).' },
+        { cible: '4e/cercle-trigonometrique-triangles#loi-cosinus', poids: 'indispensable', rappel: 'Loi des cosinus (Al-Kashi) : $a^2 = b^2 + c^2 - 2bc\\cos \\hat{A}$, pour 2 côtés et l\'angle compris (SAS) ou les 3 côtés (SSS) ; elle distingue un angle aigu d\'un angle obtus.' },
         { cible: '4e/cercle-trigonometrique-triangles#associes', poids: 'indispensable', rappel: 'Angles supplémentaires : $\\sin(180^{\\circ}-\\theta) = \\sin\\theta$ et $\\cos(180^{\\circ}-\\theta) = -\\cos\\theta$.' },
         { cible: '4e/cercle-trigonometrique-triangles#triangulation', poids: 'utile', rappel: 'Résultante de deux forces qui font l\'angle θ : l\'angle intérieur du triangle vaut $180^{\\circ} - \\theta$, donc $F_R^2 = F_1^2 + F_2^2 - 2F_1F_2\\cos(180^{\\circ} - \\theta)$.' },
       ],
@@ -2668,7 +2669,7 @@ export const calculVectoriel: ChapterContent = {
           text:
             'Deux forces ou deux vitesses s\'additionnent comme des vecteurs. Leur somme s\'appelle la ' +
             '**résultante**. Sa longueur se calcule avec Al-Kashi (loi des cosinus), vue dans ' +
-            '[[4e/cercle-trigonometrique-triangles#triangle]]. En effet, le triangle formé par les deux ' +
+            '[[4e/cercle-trigonometrique-triangles#loi-cosinus]]. En effet, le triangle formé par les deux ' +
             'vecteurs et leur somme n\'est presque jamais rectangle !',
         },
         {
@@ -2747,7 +2748,7 @@ export const calculVectoriel: ChapterContent = {
             'La calculatrice (touche arcsin) donne toujours un angle **aigu** α₀. Or $\\sin(180° - ' +
             '\\alpha_0) = \\sin\\alpha_0$ : c\'est le piège des deux angles possibles de la loi des ' +
             'sinus. Tu l\'as vu dans [[4e/cercle-trigonometrique-triangles#associes]] et ' +
-            '[[4e/cercle-trigonometrique-triangles#triangle]]. Vérifie donc le signe de $F_1 + F_2 ' +
+            '[[4e/cercle-trigonometrique-triangles#loi-sinus]]. Vérifie donc le signe de $F_1 + F_2 ' +
             '\\cos\\theta$ : c\'est la composante de la résultante le long de $\\vec{F_1}$. S\'il est ' +
             '**négatif**, la résultante penche vers l\'arrière. La déviation est alors obtuse et vaut ' +
             '$180° - \\alpha_0$, et non α₀. Exemple : $F_1 = 20$ N, $F_2 = 40$ N et $\\theta = 135°$ ' +

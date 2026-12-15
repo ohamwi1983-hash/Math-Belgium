@@ -5,7 +5,7 @@ import { arrondir, valeurCalcul } from "../../moteur/modeleTexteTriangle";
 import { aidesEcran, degres, n, nomLoi, loiAttendue, nomsDeuxPositions, uniteLatex } from "../../ui/formatTexteTriangle";
 import { construireFigureTexteTriangle, PALETTE_PAPIER } from "../../ui/figureTexteTriangle";
 import {
-  COURS_TRIANGLE,
+  COURS_QUELLE_FORMULE, COURS_SINUS,
   COURS_TRIANGULATION,
   angleDonne,
   donnee,
@@ -138,7 +138,7 @@ function etapesStandard(e: S): EtapeCorrection[] {
     ),
     resultat("b", fragmentsListe(e.conversions.map((cv) => `${cv.latex}=${degres(cv.valeur)}`))),
     ...(lettrePiege === "b" ? [pg] : []),
-    utilise("c", [texte(`Ce que demande chaque loi ${COURS_TRIANGLE} : deux côtés et l'angle compris — loi des cosinus, ou formule de l'aire si c'est l'aire qui est demandée ; un côté, l'angle qui lui fait face et un autre angle — loi des sinus.`)]),
+    utilise("c", [texte(`Ce que demande chaque loi ${COURS_QUELLE_FORMULE} : deux côtés et l'angle compris — loi des cosinus, ou formule de l'aire si c'est l'aire qui est demandée ; un côté, l'angle qui lui fait face et un autre angle — loi des sinus.`)]),
     calcul("c", lignesC),
     resultat("c", [texte(`${nomLoi(loiAttendue(e)).replace(/^./, (l) => l.toUpperCase())}.`)]),
     utilise("d", [texte(`La loi écrite avec les noms du triangle ${e.triangle}, puis les valeurs (angles intérieurs de l'étape 2), calculatrice en degrés.`)]),
@@ -192,7 +192,7 @@ function etapesDeuxPositions(e: D): EtapeCorrection[] {
       ligne(`\\text{côté opposé à } ${N.angleP}=${N.RB}`, "l'angle connu n'est pas compris entre les deux côtés connus : cas ambigu"),
     ]),
     resultat("a", [texte(e.optionsConfiguration.find((o) => o.correcte)!.texte)]),
-    utilise("b", [texte(`Loi des sinus ${COURS_TRIANGLE} : chaque côté avec le sinus de l'angle qui lui fait face.`)]),
+    utilise("b", [texte(`Loi des sinus ${COURS_SINUS} : chaque côté avec le sinus de l'angle qui lui fait face.`)]),
     calcul("b", [
       ligne(`\\text{couple complet}=(${N.RB}\\,;\\,${N.angleP})`, `${e.noms.R}${e.noms.B} fait face à l'angle en ${e.noms.P}`),
       ligne(`\\text{angle opposé à } ${N.RP}=${N.angleB}`, "la loi des sinus donne son sinus"),

@@ -1281,37 +1281,37 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
       ],
     },
     {
-      id: 'triangle',
+      id: 'loi-sinus',
       number: 6,
-      title: 'Le triangle quelconque : lois des sinus et des cosinus',
-      kicker: 'a / sin Â = b / sin B̂ = c / sin Ĉ — et a² = b² + c² − 2bc·cos Â',
-      titreCourt: 'Triangle quelconque',
+      title: 'Le triangle quelconque : la loi des sinus',
+      kicker: 'a / sin Â = b / sin B̂ = c / sin Ĉ — et le cas ambigu',
+      titreCourt: 'Loi des sinus',
       partie: 'Les triangles quelconques',
+      // Redécoupage du 15/12/2026 (synthèses du manuel) : héritier principal de l'ancien point « triangle ».
+      anciensIds: ['triangle'],
       essentiel: [
         'Loi des sinus : $\\dfrac{a}{\\sin \\hat{A}} = \\dfrac{b}{\\sin \\hat{B}} = \\dfrac{c}{\\sin \\hat{C}}$. Elle sert pour 2 angles et 1 côté (AAS), ou 2 côtés et un angle non compris (SSA). SSA est le cas ambigu : 0, 1 ou 2 triangles.',
-        'Loi des cosinus (Al-Kashi) : $a^2 = b^2 + c^2 - 2bc\\cos \\hat{A}$. Elle sert pour 2 côtés et l\'angle compris (SAS), ou les 3 côtés (SSS). Elle distingue un angle aigu d\'un angle obtus.',
-        'Aire : $\\dfrac{1}{2}ab\\sin \\hat{C}$ — deux côtés et l\'angle compris suffisent.',
       ],
       enTroisPhrases: [
-        'Dans n\'importe quel triangle, deux lois relient les côtés et les angles.',
-        'Loi des sinus : $\\dfrac{a}{\\sin \\hat{A}} = \\dfrac{b}{\\sin \\hat{B}} = \\dfrac{c}{\\sin \\hat{C}}$ ; loi des cosinus : $a^2 = b^2 + c^2 - 2bc\\cos \\hat{A}$.',
-        'Avec les trois côtés, ou deux côtés et l\'angle compris, prends la loi des cosinus.',
+        'Dans n\'importe quel triangle, un côté divisé par le sinus de l\'angle en face donne toujours le même nombre.',
+        'Loi des sinus : $\\dfrac{a}{\\sin \\hat{A}} = \\dfrac{b}{\\sin \\hat{B}} = \\dfrac{c}{\\sin \\hat{C}}$.',
+        'Avec deux côtés et un angle non compris, teste les deux angles possibles : 0, 1 ou 2 triangles.',
       ],
       cartes: [
-        { question: 'Quelle loi pour 2 côtés et l\'angle compris ?', reponse: 'Al-Kashi : $a^2 = b^2 + c^2 - 2bc\\cos \\hat{A}$.' },
+        { question: 'Écris la loi des sinus.', reponse: '$\\dfrac{a}{\\sin \\hat{A}} = \\dfrac{b}{\\sin \\hat{B}} = \\dfrac{c}{\\sin \\hat{C}}$ : chaque côté avec l\'angle qui lui fait face.' },
+        { question: 'Avec quelles données utilise-t-on la loi des sinus ?', reponse: '2 angles et 1 côté (AAS), ou 2 côtés et un angle non compris (SSA).' },
         { question: 'Pourquoi le cas SSA est-il ambigu ?', reponse: '$\\hat{B}$ et $180^{\\circ} - \\hat{B}$ ont le même sinus : il faut tester les deux candidats.' },
-        { question: 'Pourquoi chercher le plus grand angle par Al-Kashi, pas par la loi des sinus ?', reponse: 'C\'est le seul angle qui peut être obtus, et $\\sin^{-1}$ ne renvoie jamais un angle obtus.' },
-        { question: 'Aire d\'un triangle avec b = 8, c = 6 et $\\hat{A} = 60^{\\circ}$ ?', reponse: '$\\dfrac{1}{2} \\cdot 8 \\cdot 6 \\cdot \\sin 60^{\\circ} = 12\\sqrt{3} \\approx 20{,}78$.' },
       ],
+      origineCartes: [null, null, 'triangle:1'],
+      origineBlocs: ['triangle:0', 'triangle:2', 'triangle:3', 'triangle:4', 'triangle:5', 'triangle:6', 'triangle:7', 'triangle:8', 'triangle:9', 'triangle:10', 'triangle:11', 'triangle:12', 'triangle:13', 'triangle:14', 'triangle:15', 'triangle:16', 'triangle:17', 'triangle:18', 'triangle:19', 'triangle:20', 'triangle:21', 'triangle:22', 'triangle:58'],
       blocks: [
         { kind: 'video', title: 'Triangle quelconque — lois des sinus et des cosinus (1/2) : énoncés, cas ambigu, démonstration des sinus', youtubeId: 'G66-HKd81Zs' },
-        { kind: 'video', title: 'Triangle quelconque — lois des sinus et des cosinus (2/2) : démonstrations, piège d\'Al-Kashi, exemple SAS', youtubeId: '8pkdfnzQPD4' },
         {
           kind: 'para',
           text:
             'Un triangle quelconque n\'a pas forcément d\'angle droit. Sans angle droit, Pythagore ne ' +
             'marche plus. La trigonométrie « côté opposé / hypoténuse » non plus. Deux nouvelles lois ' +
-            'prennent le relais. Chacune sert pour un type de données différent. Avec elles, tu vas ' +
+            'prennent le relais (points [[#loi-sinus,#loi-cosinus]]). Chacune sert pour un type de données différent. Avec elles, tu vas ' +
             'résoudre des triangles. Résoudre un triangle, c\'est trouver tous ses côtés et tous ses angles.',
         },
         {
@@ -1634,6 +1634,44 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
             caption: 'Sextant Plath, utilisé pour mesurer l\'angle entre l\'horizon et un astre. NOAA, domaine public.',
           },
         },
+        {
+          kind: 'entrainement',
+          title: 'Cas ambigu : 0, 1 ou 2 triangles ?',
+          generatorId: 'gen74',
+          description: [
+            'Deux côtés et un angle non compris : calcule sin B̂. Garde ou écarte les candidats ' +
+              'B̂ et 180° − B̂, et décide combien de triangles existent. Puis calcule le côté c de ' +
+              'chacun. L\'arc de compas de la correction montre pourquoi.',
+          ],
+          chantier: '4e',
+          whereLabel: '4e → « 74. Cas ambigu : 0, 1 ou 2 triangles ? »',
+        },
+      ],
+    },
+    {
+      id: 'loi-cosinus',
+      number: 7,
+      title: 'La loi des cosinus (Al-Kashi)',
+      kicker: 'a² = b² + c² − 2bc·cos Â, un Pythagore corrigé',
+      titreCourt: 'Loi des cosinus',
+      partie: 'Les triangles quelconques',
+      essentiel: [
+        'Loi des cosinus (Al-Kashi) : $a^2 = b^2 + c^2 - 2bc\\cos \\hat{A}$. Elle sert pour 2 côtés et l\'angle compris (SAS), ou les 3 côtés (SSS). Elle distingue un angle aigu d\'un angle obtus.',
+      ],
+      enTroisPhrases: [
+        'La loi des cosinus, ou Al-Kashi, est un Pythagore corrigé pour n\'importe quel triangle.',
+        'Loi des cosinus : $a^2 = b^2 + c^2 - 2bc\\cos \\hat{A}$.',
+        'Avec les trois côtés, ou deux côtés et l\'angle compris, prends la loi des cosinus.',
+      ],
+      cartes: [
+        { question: 'Quelle loi pour 2 côtés et l\'angle compris ?', reponse: 'Al-Kashi : $a^2 = b^2 + c^2 - 2bc\\cos \\hat{A}$.' },
+        { question: 'Écris Al-Kashi pour le côté b.', reponse: '$b^2 = a^2 + c^2 - 2ac\\cos \\hat{B}$ : l\'angle $\\hat{B}$ fait face au côté $b$.' },
+        { question: 'Que devient Al-Kashi quand $\\hat{A} = 90^{\\circ}$ ?', reponse: 'Pythagore : $a^2 = b^2 + c^2$, car $\\cos 90^{\\circ} = 0$.' },
+      ],
+      origineCartes: ['triangle:0', null, null],
+      origineBlocs: ['triangle:1', 'triangle:23', 'triangle:24', 'triangle:25', 'triangle:26', null, 'triangle:27', 'triangle:28', 'triangle:29', 'triangle:30', 'triangle:31', 'triangle:32', 'triangle:33', 'triangle:34', 'triangle:35', 'triangle:36', 'triangle:37'],
+      blocks: [
+        { kind: 'video', title: 'Triangle quelconque — lois des sinus et des cosinus (2/2) : démonstrations, piège d\'Al-Kashi, exemple SAS', youtubeId: '8pkdfnzQPD4' },
         { kind: 'subheading', text: 'La loi des cosinus (Al-Kashi)' },
         {
           kind: 'historique',
@@ -1660,6 +1698,12 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
             'compris est l\'angle placé entre ces deux côtés. Elle sert aussi avec les **3 côtés** ' +
             '(SSS), en isolant le cosinus. Pythagore n\'en est qu\'un cas particulier. Si Â = 90°, ' +
             'alors cos Â = 0, et la formule redevient $a^2=b^2+c^2$.',
+        },
+        {
+          kind: 'para',
+          text:
+            'La loi s\'écrit pour chacun des trois côtés. À gauche, le côté ; dans le cosinus, l\'angle qui lui fait face : ' +
+            '$b^2 = a^2 + c^2 - 2ac\\cos \\hat{B}$ et $c^2 = a^2 + b^2 - 2ab\\cos \\hat{C}$.',
         },
         { kind: 'subheading', text: 'D\'où vient la loi des cosinus ?' },
         {
@@ -1740,7 +1784,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
             { tag: 'côté a — Al-Kashi', text: 'a² = 8² + 6² − 2×8×6×cos 60° = 64 + 36 − 48 = 52 → a = √52 ≈ 7,21' },
             { tag: 'angle B̂ — Al-Kashi, pas la loi des sinus', text: '$\\cos\\hat{B} = \\dfrac{a^2+c^2-b^2}{2ac} = \\dfrac{52+36-64}{2 \\times 7{,}21 \\times 6} \\approx 0{,}277$, donc B̂ ≈ 73,9°' },
             { tag: 'angle Ĉ', text: 'Ĉ = 180° − 60° − 73,9° ≈ 46,1°' },
-            { tag: 'aire', text: 'Aire = ½×8×6×sin 60° ≈ 20,78' },
+            { tag: 'aire (formule du point [[#aire-triangle]])', text: 'Aire = ½×8×6×sin 60° ≈ 20,78' },
           ],
           result: { tag: 'résultat', text: 'a ≈ 7,21 — B̂ ≈ 73,9° — Ĉ ≈ 46,1° — Aire ≈ 20,78' },
         },
@@ -1799,6 +1843,180 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
             caption: 'Charpente de la cathédrale de Greifswald (Allemagne). Photo : WildO, CC BY-SA 4.0, via Wikimedia Commons.',
           },
         },
+      ],
+    },
+    {
+      id: 'quelle-formule',
+      number: 8,
+      title: 'Résoudre un triangle : quelle formule utiliser ?',
+      kicker: 'deux angles et un côté, deux côtés et un angle, trois côtés',
+      titreCourt: 'Quelle formule ?',
+      partie: 'Les triangles quelconques',
+      essentiel: [
+        'Résoudre un triangle, c\'est trouver ses côtés et ses angles inconnus. 2 angles et 1 côté (AAS) ou 2 côtés et un angle non compris (SSA) : loi des sinus. 2 côtés et l\'angle compris (SAS) ou 3 côtés (SSS) : Al-Kashi.',
+        'Cherche le plus grand angle par Al-Kashi : c\'est le seul qui peut être obtus, et $\\sin^{-1}$ ne renvoie jamais un angle obtus.',
+      ],
+      enTroisPhrases: [
+        'Résoudre un triangle, c\'est trouver tous ses côtés et tous ses angles.',
+        'Selon les données, prends la loi des sinus (AAS, SSA) ou Al-Kashi (SAS, SSS).',
+        'Cherche le plus grand angle par Al-Kashi : avec $\\sin^{-1}$, la calculatrice ne donne jamais un angle obtus.',
+      ],
+      cartes: [
+        { question: 'Tu connais 2 angles et 1 côté : par quoi commences-tu ?', reponse: 'Le troisième angle, par la somme des angles (180°), puis les côtés par la loi des sinus.' },
+        { question: 'Tu connais les 3 côtés : quelle loi ?', reponse: 'Al-Kashi résolue en cosinus : $\\cos \\hat{A} = \\dfrac{b^2+c^2-a^2}{2bc}$.' },
+        { question: 'Pourquoi chercher le plus grand angle par Al-Kashi, pas par la loi des sinus ?', reponse: 'C\'est le seul angle qui peut être obtus, et $\\sin^{-1}$ ne renvoie jamais un angle obtus.' },
+      ],
+      origineCartes: [null, null, 'triangle:2'],
+      origineBlocs: [null, 'triangle:51', 'triangle:52', 'triangle:53', 'triangle:54', 'triangle:55', 'triangle:56', 'triangle:57', 'triangle:60'],
+      blocks: [
+        {
+          kind: 'para',
+          text:
+            'Résoudre un triangle, c\'est trouver ses côtés et ses angles inconnus à partir de ceux que tu connais. ' +
+            'Il faut trois données, dont au moins un côté. Avec trois angles seulement, la taille reste libre : ' +
+            'on peut agrandir le triangle sans changer ses angles. Selon tes trois données, une méthode est la plus simple.',
+        },
+        { kind: 'subheading', text: 'Choisir la bonne loi' },
+        {
+          kind: 'featureTable',
+          caption: 'Quelle formule utiliser ?',
+          headers: ['Données connues', 'Méthode'],
+          rows: [
+            ['2 angles + 1 côté (AAS)', 'somme des angles = 180°, puis loi des sinus'],
+            ['2 côtés + angle compris (SAS)', 'Al-Kashi pour le 3e côté, puis Al-Kashi à nouveau pour un angle'],
+            ['3 côtés (SSS)', 'Al-Kashi, résolue en cosinus, pour chaque angle voulu'],
+            ['2 côtés + angle non compris (SSA)', 'loi des sinus — cas ambigu, vérifier le nombre de solutions'],
+          ],
+        },
+        {
+          kind: 'atelier',
+          tag: 'quelle-loi-widget',
+          label: 'Manipule toi-même : quelle loi ?',
+          caption:
+            'Un triangle, trois données : quelle méthode choisis-tu ? Choisis entre : somme des ' +
+            'angles et loi des sinus, Al-Kashi pour un côté, Al-Kashi résolue en cosinus. Ou bien : loi ' +
+            'des sinus avec le cas ambigu. Un seul essai, puis la résolution complète s\'affiche ' +
+            'pas à pas.',
+        },
+        {
+          kind: 'application',
+          titre: 'Reconstruire un objet en 3D à partir de simples photos',
+          illustrations: [
+            {
+              kind: 'triangulation',
+              labels: {
+                A: 'appareil 1',
+                B: 'appareil 2',
+                F: 'F',
+                S: 'point 3D',
+                distanceLabel: 'd (connue)',
+                heightLabel: 'position cherchée',
+                angleAtA: 'θ₁',
+                angleAtB: 'θ₂',
+              },
+              caption:
+                'La distance d entre les deux appareils photo est connue. Chaque photo ' +
+                'donne un angle de visée (θ₁, θ₂) vers le même point. Le triangle ' +
+                "appareil1–appareil2–point est donc entièrement connu (AAS). La loi des " +
+                'sinus calcule la position exacte du point. On répète ce calcul pour des millions de points.',
+            },
+          ],
+          text:
+            'La photogrammétrie reconstruit un modèle 3D d\'un objet ou d\'un bâtiment à partir de ' +
+            'plusieurs photos. Ces photos sont prises sous des angles différents. Cette technique ' +
+            'numérise aujourd\'hui des sites archéologiques ou des décors de jeux vidéo. Le principe : ' +
+            'chaque point visible sur au moins deux photos est le sommet d\'un triangle. On connaît les ' +
+            'deux autres sommets, les positions des deux appareils photo, et les angles de visée. Le ' +
+            'logiciel résout ce triangle avec les lois vues dans ce point. Il calcule ainsi la position ' +
+            'exacte du point en 3D. Répété des millions de fois, cela reconstruit la forme entière de ' +
+            'l\'objet.',
+          domaines: ['Informatique', 'Imagerie 3D'],
+        },
+        {
+          kind: 'entrainement',
+          title: 'Triangle quelconque',
+          generatorId: 'gen19',
+          description: [
+            'Retrouve un côté ou un angle manquant, avec la loi des sinus ou Al-Kashi selon les ' +
+              'données. Puis calcule l\'aire avec ½·a·b·sin Ĉ.',
+          ],
+          chantier: '4e',
+          whereLabel: '4e → « 19. Triangle quelconque »',
+        },
+        {
+          kind: 'methode',
+          label: 'Résoudre complètement un triangle',
+          items: [
+            'Regarde quelles sont les trois données. Quatre cas : 2 angles et 1 côté ; 2 côtés et ' +
+              'l\'angle compris ; 3 côtés ; 2 côtés et un angle non compris.',
+            '**2 angles et 1 côté** : trouve le troisième angle par la somme des angles. Puis trouve ' +
+              'chaque côté par la loi des sinus, avec le côté donné et l\'angle qui lui fait face.',
+            '**2 côtés et l\'angle compris** : trouve le troisième côté par Al-Kashi. Puis trouve par ' +
+              'Al-Kashi le **plus grand** des deux angles restants : il fait face au plus grand côté. ' +
+              'Trouve le dernier par la somme des angles.',
+            '**3 côtés** : commence par le **plus grand angle**, face au plus grand côté. Trouve-le par ' +
+              'Al-Kashi résolue en cosinus. Puis trouve un deuxième angle, et le dernier par la somme.',
+            '**2 côtés et un angle non compris** : regarde si l\'angle donné fait face au **plus grand** ' +
+              'des deux côtés. Dans ce cas, il y a un seul triangle. Utilise la loi des sinus pour ' +
+              'l\'angle qui fait face à l\'autre côté : il est aigu. Puis applique la somme des angles, et ' +
+              'trouve le dernier côté.',
+            'Pourquoi le plus grand angle d\'abord, par Al-Kashi ? C\'est le seul angle qui peut être ' +
+              'obtus. Or $\\sin^{-1}$ ne renvoie jamais un angle obtus : la calculatrice donnerait ' +
+              '$180^\\circ - x$ au lieu de $x$. Le cosinus, lui, distingue aigu et obtus.',
+            'Contrôle : recalcule par Al-Kashi l\'angle obtenu par la somme. Tu dois retrouver la même ' +
+              'valeur. Calculatrice en degrés, sans arrondir les valeurs intermédiaires.',
+          ],
+        },
+        {
+          kind: 'entrainement',
+          title: 'Résoudre complètement un triangle',
+          generatorId: 'gen73',
+          description: [
+            'Trois données, trois inconnues : reconnais la configuration, choisis la première loi, ' +
+              'calcule les éléments manquants dans l\'ordre, puis contrôle. Gare à l\'angle obtus : ' +
+              'arcsin ne renvoie que l\'angle aigu.',
+          ],
+          chantier: '4e',
+          whereLabel: '4e → « 73. Résoudre complètement un triangle »',
+        },
+        {
+          kind: 'entrainement',
+          title: 'Le détective d\'erreurs',
+          generatorId: 'gen81',
+          description: [
+            'Un élève a résolu un triangle, mais une ligne de sa copie est fausse. Ce peut être un ' +
+              'angle obtus oublié, la calculatrice en radians, un arrondi trop tôt ou un côté mal ' +
+              'associé. Ou encore Al-Kashi mal recopié, ou un second triangle oublié. Trouve la ligne, ' +
+              'nomme l\'erreur et corrige.',
+          ],
+          chantier: '4e',
+          whereLabel: '4e → « 81. Le détective d\'erreurs »',
+        },
+      ],
+    },
+    {
+      id: 'aire-triangle',
+      number: 9,
+      title: 'L\'aire d\'un triangle quelconque',
+      kicker: 'Aire = ½·ab·sin Ĉ : deux côtés et l\'angle compris',
+      titreCourt: 'Aire d\'un triangle',
+      partie: 'Les triangles quelconques',
+      essentiel: [
+        'Aire : $\\dfrac{1}{2}ab\\sin \\hat{C}$ — deux côtés et l\'angle compris suffisent.',
+      ],
+      enTroisPhrases: [
+        'On calcule l\'aire d\'un triangle sans tracer sa hauteur.',
+        'Aire : $\\dfrac{1}{2}ab\\sin \\hat{C}$, avec deux côtés et l\'angle compris entre eux.',
+        'Retrouver un angle à partir de l\'aire donne deux réponses : $\\hat{C}$ et $180^{\\circ} - \\hat{C}$.',
+      ],
+      cartes: [
+        { question: 'Que faut-il connaître pour calculer l\'aire avec un sinus ?', reponse: 'Deux côtés et l\'angle compris entre eux : Aire $= \\dfrac{1}{2}ab\\sin \\hat{C}$.' },
+        { question: 'Aire d\'un triangle avec b = 8, c = 6 et $\\hat{A} = 60^{\\circ}$ ?', reponse: '$\\dfrac{1}{2} \\cdot 8 \\cdot 6 \\cdot \\sin 60^{\\circ} = 12\\sqrt{3} \\approx 20{,}78$.' },
+        { question: 'Pourquoi l\'aire et deux côtés peuvent-ils donner deux triangles ?', reponse: '$\\hat{C}$ et $180^{\\circ} - \\hat{C}$ ont le même sinus : deux angles conviennent.' },
+      ],
+      origineCartes: [null, 'triangle:3', null],
+      origineBlocs: ['triangle:38', 'triangle:39', 'triangle:40', 'triangle:41', 'triangle:42', null, 'triangle:43', 'triangle:44', 'triangle:45', 'triangle:46', 'triangle:47', 'triangle:48', 'triangle:49', 'triangle:50', 'triangle:59'],
+      blocks: [
         { kind: 'subheading', text: 'L\'aire' },
         {
           kind: 'para',
@@ -1814,8 +2032,23 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Reprends la figure de la démonstration d\'Al-Kashi, avec A à l\'origine et ' +
-            'C = (b cos Â ; b sin Â).',
+            'Reprends la figure de la démonstration d\'Al-Kashi (point [[#loi-cosinus]]), avec A à l\'origine et ' +
+            'C = (b cos Â ; b sin Â). La voici à nouveau.',
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'triangleGeneric',
+            A: { x: 60, y: 230 },
+            B: { x: 340, y: 230 },
+            C: { x: 175.7, y: 92.1 },
+            coordinateConstruction: { horizontalLabel: 'b cos Â', verticalLabel: 'b sin Â' },
+            angleArcsAt: ['A'],
+            sideLabels: { a: 'a', c: 'c' },
+            caption:
+              'C = (b cos Â ; b sin Â). Sa deuxième coordonnée, b sin Â, est la hauteur du triangle issue de C : ' +
+              'la base [AB] mesure c.',
+          },
         },
         {
           kind: 'exempleLibre',
@@ -1958,121 +2191,6 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           ],
           result: { tag: 'résultat', text: 'Aire(ABCD) ≈ 24,09 (calculatrice, sans arrondir les valeurs intermédiaires)' },
         },
-        { kind: 'subheading', text: 'Choisir la bonne loi' },
-        {
-          kind: 'featureTable',
-          caption: 'Quelle formule utiliser ?',
-          headers: ['Données connues', 'Méthode'],
-          rows: [
-            ['2 angles + 1 côté (AAS)', 'somme des angles = 180°, puis loi des sinus'],
-            ['2 côtés + angle compris (SAS)', 'Al-Kashi pour le 3e côté, puis Al-Kashi à nouveau pour un angle'],
-            ['3 côtés (SSS)', 'Al-Kashi, résolue en cosinus, pour chaque angle voulu'],
-            ['2 côtés + angle non compris (SSA)', 'loi des sinus — cas ambigu, vérifier le nombre de solutions'],
-          ],
-        },
-        {
-          kind: 'atelier',
-          tag: 'quelle-loi-widget',
-          label: 'Manipule toi-même : quelle loi ?',
-          caption:
-            'Un triangle, trois données : quelle méthode choisis-tu ? Choisis entre : somme des ' +
-            'angles et loi des sinus, Al-Kashi pour un côté, Al-Kashi résolue en cosinus. Ou bien : loi ' +
-            'des sinus avec le cas ambigu. Un seul essai, puis la résolution complète s\'affiche ' +
-            'pas à pas.',
-        },
-        {
-          kind: 'application',
-          titre: 'Reconstruire un objet en 3D à partir de simples photos',
-          illustrations: [
-            {
-              kind: 'triangulation',
-              labels: {
-                A: 'appareil 1',
-                B: 'appareil 2',
-                F: 'F',
-                S: 'point 3D',
-                distanceLabel: 'd (connue)',
-                heightLabel: 'position cherchée',
-                angleAtA: 'θ₁',
-                angleAtB: 'θ₂',
-              },
-              caption:
-                'La distance d entre les deux appareils photo est connue. Chaque photo ' +
-                'donne un angle de visée (θ₁, θ₂) vers le même point. Le triangle ' +
-                "appareil1–appareil2–point est donc entièrement connu (AAS). La loi des " +
-                'sinus calcule la position exacte du point. On répète ce calcul pour des millions de points.',
-            },
-          ],
-          text:
-            'La photogrammétrie reconstruit un modèle 3D d\'un objet ou d\'un bâtiment à partir de ' +
-            'plusieurs photos. Ces photos sont prises sous des angles différents. Cette technique ' +
-            'numérise aujourd\'hui des sites archéologiques ou des décors de jeux vidéo. Le principe : ' +
-            'chaque point visible sur au moins deux photos est le sommet d\'un triangle. On connaît les ' +
-            'deux autres sommets, les positions des deux appareils photo, et les angles de visée. Le ' +
-            'logiciel résout ce triangle avec les lois vues dans ce point. Il calcule ainsi la position ' +
-            'exacte du point en 3D. Répété des millions de fois, cela reconstruit la forme entière de ' +
-            'l\'objet.',
-          domaines: ['Informatique', 'Imagerie 3D'],
-        },
-        {
-          kind: 'entrainement',
-          title: 'Triangle quelconque',
-          generatorId: 'gen19',
-          description: [
-            'Retrouve un côté ou un angle manquant, avec la loi des sinus ou Al-Kashi selon les ' +
-              'données. Puis calcule l\'aire avec ½·a·b·sin Ĉ.',
-          ],
-          chantier: '4e',
-          whereLabel: '4e → « 19. Triangle quelconque »',
-        },
-        {
-          kind: 'methode',
-          label: 'Résoudre complètement un triangle',
-          items: [
-            'Regarde quelles sont les trois données. Quatre cas : 2 angles et 1 côté ; 2 côtés et ' +
-              'l\'angle compris ; 3 côtés ; 2 côtés et un angle non compris.',
-            '**2 angles et 1 côté** : trouve le troisième angle par la somme des angles. Puis trouve ' +
-              'chaque côté par la loi des sinus, avec le côté donné et l\'angle qui lui fait face.',
-            '**2 côtés et l\'angle compris** : trouve le troisième côté par Al-Kashi. Puis trouve par ' +
-              'Al-Kashi le **plus grand** des deux angles restants : il fait face au plus grand côté. ' +
-              'Trouve le dernier par la somme des angles.',
-            '**3 côtés** : commence par le **plus grand angle**, face au plus grand côté. Trouve-le par ' +
-              'Al-Kashi résolue en cosinus. Puis trouve un deuxième angle, et le dernier par la somme.',
-            '**2 côtés et un angle non compris** : regarde si l\'angle donné fait face au **plus grand** ' +
-              'des deux côtés. Dans ce cas, il y a un seul triangle. Utilise la loi des sinus pour ' +
-              'l\'angle qui fait face à l\'autre côté : il est aigu. Puis applique la somme des angles, et ' +
-              'trouve le dernier côté.',
-            'Pourquoi le plus grand angle d\'abord, par Al-Kashi ? C\'est le seul angle qui peut être ' +
-              'obtus. Or $\\sin^{-1}$ ne renvoie jamais un angle obtus : la calculatrice donnerait ' +
-              '$180^\\circ - x$ au lieu de $x$. Le cosinus, lui, distingue aigu et obtus.',
-            'Contrôle : recalcule par Al-Kashi l\'angle obtenu par la somme. Tu dois retrouver la même ' +
-              'valeur. Calculatrice en degrés, sans arrondir les valeurs intermédiaires.',
-          ],
-        },
-        {
-          kind: 'entrainement',
-          title: 'Résoudre complètement un triangle',
-          generatorId: 'gen73',
-          description: [
-            'Trois données, trois inconnues : reconnais la configuration, choisis la première loi, ' +
-              'calcule les éléments manquants dans l\'ordre, puis contrôle. Gare à l\'angle obtus : ' +
-              'arcsin ne renvoie que l\'angle aigu.',
-          ],
-          chantier: '4e',
-          whereLabel: '4e → « 73. Résoudre complètement un triangle »',
-        },
-        {
-          kind: 'entrainement',
-          title: 'Cas ambigu : 0, 1 ou 2 triangles ?',
-          generatorId: 'gen74',
-          description: [
-            'Deux côtés et un angle non compris : calcule sin B̂. Garde ou écarte les candidats ' +
-              'B̂ et 180° − B̂, et décide combien de triangles existent. Puis calcule le côté c de ' +
-              'chacun. L\'arc de compas de la correction montre pourquoi.',
-          ],
-          chantier: '4e',
-          whereLabel: '4e → « 74. Cas ambigu : 0, 1 ou 2 triangles ? »',
-        },
         {
           kind: 'entrainement',
           title: 'Aire d\'un triangle quelconque',
@@ -2085,24 +2203,11 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           chantier: '4e',
           whereLabel: '4e → « 75. Aire d\'un triangle quelconque »',
         },
-        {
-          kind: 'entrainement',
-          title: 'Le détective d\'erreurs',
-          generatorId: 'gen81',
-          description: [
-            'Un élève a résolu un triangle, mais une ligne de sa copie est fausse. Ce peut être un ' +
-              'angle obtus oublié, la calculatrice en radians, un arrondi trop tôt ou un côté mal ' +
-              'associé. Ou encore Al-Kashi mal recopié, ou un second triangle oublié. Trouve la ligne, ' +
-              'nomme l\'erreur et corrige.',
-          ],
-          chantier: '4e',
-          whereLabel: '4e → « 81. Le détective d\'erreurs »',
-        },
       ],
     },
     {
       id: 'triangulation',
-      number: 7,
+      number: 10,
       title: 'Triangles liés : la triangulation',
       kicker: 'résous un triangle « pont » pour transférer un élément vers le triangle « cible »',
       titreCourt: 'Triangles liés',
@@ -2553,7 +2658,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
     },
     {
       id: 'revision',
-      number: 8,
+      number: 11,
       title: 'Révision — quiz vrai/faux',
       kicker: '350 affirmations en 10 thèmes, tout le chapitre',
       titreCourt: 'Révision : vrai ou faux',
@@ -2571,10 +2676,11 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Un quiz vrai/faux qui couvre tout ce chapitre. Il a 10 thèmes, dans l\'ordre des points : ' +
-            'un par point, plus un second thème pour trois points. Ce sont les points [[#equations]] (équations à ' +
-            'transformer et rotations), [[#triangle]] (aire et cas ambigu) et [[#triangulation]] (forces, caps et visées). ' +
-            'Choisis-le librement.',
+            'Un quiz vrai/faux qui couvre tout ce chapitre. Il a 10 thèmes, dans l\'ordre des points. ' +
+            'Les points [[#cercle..#associes]] ont chacun leur thème. Le point [[#equations]] en a deux : équations de base, ' +
+            'puis équations à transformer et rotations. Les points [[#loi-sinus..#aire-triangle]] en partagent deux : lois ' +
+            'des sinus et des cosinus, puis aire et cas ambigu. Le point [[#triangulation]] en a deux : triangles liés, ' +
+            'puis forces, caps et visées. Choisis-le librement.',
         },
         {
           kind: 'entrainement',

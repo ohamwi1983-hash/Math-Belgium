@@ -20,7 +20,7 @@ import { AIRE, LIBELLES_NOMBRE_ANGLES, aireDonneeLatex, chapeau, latexOptionForm
 import { figureSvgPapier } from "../../ui/figureAireTriangleSinus";
 import {
   COURS_ANGLES_ASSOCIES,
-  COURS_TRIANGLE,
+  COURS_AIRE, COURS_COSINUS,
   COURS_VALEURS_REMARQUABLES,
   angleDonne,
   apres,
@@ -89,7 +89,7 @@ function etapesAire(e: Extract<E, { famille: "aire" }>): EtapeCorrection[] {
   const exact = sinusExact(e.angle) !== null;
   const v = 0.5 * e.cote1 * e.cote2 * Math.sin((e.angle * Math.PI) / 180);
   return [
-    utilise("a", [texte(`L'aire d'un triangle est le demi-produit de deux côtés par le sinus de l'angle COMPRIS entre eux ${COURS_TRIANGLE} : l'angle au sommet commun des deux côtés.`)]),
+    utilise("a", [texte(`L'aire d'un triangle est le demi-produit de deux côtés par le sinus de l'angle COMPRIS entre eux ${COURS_AIRE} : l'angle au sommet commun des deux côtés.`)]),
     calcul("a", [ligne(`${AIRE}=\\dfrac{1}{2}\\cdot ${seg1}\\cdot ${seg2}\\cdot\\sin ${x}`, `l'angle ${X} est compris entre ${seg1} et ${seg2}`)]),
     resultat("a", [latex(latexOptionFormule(e, "formuleAire", "correcte"))]),
     piege("a", [texte("Le sinus, pas le cosinus ; le facteur ½ ; et l'angle compris entre les deux côtés connus, pas un autre angle du triangle.")]),
@@ -127,7 +127,7 @@ function etapesCote(e: FamilleCote): EtapeCorrection[] {
     lignesB.push(ligne(`${apres(rel(v, 2), v, 2)}${u}`, "calculatrice en degrés"));
   }
   return [
-    utilise("a", [texte(`On part de la formule de l'aire ${COURS_TRIANGLE} et on isole le côté cherché, une opération par ligne.`)]),
+    utilise("a", [texte(`On part de la formule de l'aire ${COURS_AIRE} et on isole le côté cherché, une opération par ligne.`)]),
     calcul("a", [
       ligne(`${AIRE}=\\dfrac{1}{2}\\cdot ${seg1}\\cdot ${seg2}\\cdot\\sin ${x}`, `formule de l'aire, avec l'angle ${X} compris entre ${seg1} et ${seg2}`),
       ligne(`2${AIRE}=${seg1}\\cdot ${seg2}\\cdot\\sin ${x}`, "on multiplie les deux membres par 2"),
@@ -177,7 +177,7 @@ function etapesAngle(e: FamilleAngle): EtapeCorrection[] {
     lignesA.push(ligne(`${apres(rel(s, 3), s, 3)}`, "valeur exacte gardée en mémoire"));
   }
   const etapes: EtapeCorrection[] = [
-    utilise("a", [texte(`On part de la formule de l'aire ${COURS_TRIANGLE} et on isole le sinus de l'angle compris, une opération par ligne.`)]),
+    utilise("a", [texte(`On part de la formule de l'aire ${COURS_AIRE} et on isole le sinus de l'angle compris, une opération par ligne.`)]),
     calcul("a", lignesA),
     resultat("a", [latex(reponseNumeriqueLatex(e, "sinus"))]),
     utilise("b", [texte("Entre 0° et 180°, deux angles supplémentaires ont le même sinus "), latex("\\sin(180^\\circ-x)=\\sin x"), texte(` ${COURS_ANGLES_ASSOCIES} ; seul l'angle droit a un sinus égal à 1.`)]),
@@ -240,10 +240,10 @@ function etapesQuadrilatere(q: Quadri): EtapeCorrection[] {
         ]
       : lignesAlKashiCote({ x: "AC", p: "AB", q: "BC", X: B, vp: donnee(q.AB), vq: donnee(q.BC), vX: angleDonne(q.angleB), resultat: AC, unite: q.unite });
   return [
-    utilise("a", [texte(`La diagonale AC découpe ABCD en deux triangles, ABC et ACD : l'aire de ABCD est la somme de leurs aires ${COURS_TRIANGLE}. Dans ABC, l'angle B est compris entre AB et BC.`)]),
+    utilise("a", [texte(`La diagonale AC découpe ABCD en deux triangles, ABC et ACD : l'aire de ABCD est la somme de leurs aires ${COURS_AIRE}. Dans ABC, l'angle B est compris entre AB et BC.`)]),
     calcul("a", lignesAire({ nom: `${AIRE}_{ABC}`, p: "AB", q: "BC", X: B, vp: donnee(q.AB), vq: donnee(q.BC), vX: angleDonne(q.angleB), aire: a1, unite: q.unite })),
     resultat("a", [latex(reponseNumeriqueLatex(q, "aireABC"))]),
-    utilise("b", q.angleB === 90 ? [texte("Pour l'aire de ACD, il faut AC : le triangle ABC est rectangle en B, théorème de Pythagore.")] : [texte(`Pour l'aire de ACD, il faut AC : loi des cosinus (Al-Kashi) dans ABC, avec l'angle B compris entre AB et BC ${COURS_TRIANGLE} : `), latex(`AC^2=AB^2+BC^2-2\\cdot AB\\cdot BC\\cdot\\cos ${B}`)]),
+    utilise("b", q.angleB === 90 ? [texte("Pour l'aire de ACD, il faut AC : le triangle ABC est rectangle en B, théorème de Pythagore.")] : [texte(`Pour l'aire de ACD, il faut AC : loi des cosinus (Al-Kashi) dans ABC, avec l'angle B compris entre AB et BC ${COURS_COSINUS} : `), latex(`AC^2=AB^2+BC^2-2\\cdot AB\\cdot BC\\cdot\\cos ${B}`)]),
     calcul("b", lignesB),
     resultat("b", [latex(reponseNumeriqueLatex(q, "diagonale"))]),
     piege("b", [texte(q.angleB > 90 ? "L'angle B est obtus : son cosinus est négatif, le terme retranché s'ajoute. Ne pas oublier la racine carrée, et garder AC en mémoire." : q.angleB === 90 ? "Ne pas oublier la racine carrée ; garder AC en mémoire de la calculatrice." : "Ne pas oublier le terme en cosinus ni la racine carrée ; garder AC en mémoire de la calculatrice.")]),
@@ -286,7 +286,7 @@ function etapesHeron(h: Heron): EtapeCorrection[] {
     ]),
     resultat("a", [latex(reponseNumeriqueLatex(h, "demiPerimetre"))]),
     piege("a", [texte("La formule de Héron utilise le DEMI-périmètre p, pas le périmètre.")]),
-    utilise("b", [texte(`Formule de Héron ${COURS_TRIANGLE}, avec le demi-périmètre p et les trois côtés : `), latex(`${AIRE}=\\sqrt{p\\,(p-BC)(p-AC)(p-AB)}`)]),
+    utilise("b", [texte(`Formule de Héron ${COURS_AIRE}, avec le demi-périmètre p et les trois côtés : `), latex(`${AIRE}=\\sqrt{p\\,(p-BC)(p-AC)(p-AB)}`)]),
     calcul("b", [
       ligne(`${AIRE}=\\sqrt{p\\,(p-BC)(p-AC)(p-AB)}`, "formule de Héron"),
       ligne(`=\\sqrt{${pT}\\cdot(${pT}-${h.a})\\cdot(${pT}-${h.b})\\cdot(${pT}-${h.c})}`, "on remplace"),

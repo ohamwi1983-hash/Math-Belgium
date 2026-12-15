@@ -5,7 +5,7 @@ import { DECIMALES, SCENARIOS, copieEleve, descriptionCorrecte, indiceLigneFauss
 import { champsAttendus } from "../../moteur/verificationDetectiveErreurs";
 import { noteSansArrondi } from "../../ui/formatDetectiveErreurs";
 import { constat, descriptionFragments, piege, relationResultat, valeurLatex } from "../../ui/formatDetectiveErreurs";
-import { COURS_ANGLES_ASSOCIES, COURS_TRIANGLE, finaliserCorrigeTriangles, fragmentsListe, lignesArcsin, nbFixe } from "../../ui/corrigeTriangles";
+import { COURS_ANGLES_ASSOCIES, COURS_COSINUS, COURS_QUELLE_FORMULE, COURS_SINUS, finaliserCorrigeTriangles, fragmentsListe, lignesArcsin, nbFixe } from "../../ui/corrigeTriangles";
 
 /**
  * Corrigé détaillé « comme au tableau » de gen81 (le détective d'erreurs : triangles) — règle
@@ -160,15 +160,15 @@ function utiliseErreur(e: E): FragmentConsigne[] {
     case "obtus":
       return [texte("La touche "), latex("\\sin^{-1}"), texte(` ne donne qu'un angle aigu ; son supplémentaire a le même sinus ${COURS_ANGLES_ASSOCIES}. Le plus grand côté fait face au plus grand angle.`)];
     case "ambigu":
-      return [texte(`Deux côtés et un angle non compris : un sinus donne deux candidats, l'angle aigu et son supplémentaire, à tester chacun par `), latex("\\hat{A}+\\hat{B}<180^\\circ"), texte(` ${COURS_TRIANGLE}.`)];
+      return [texte(`Deux côtés et un angle non compris : un sinus donne deux candidats, l'angle aigu et son supplémentaire, à tester chacun par `), latex("\\hat{A}+\\hat{B}<180^\\circ"), texte(` ${COURS_SINUS}.`)];
     case "radians":
       return [texte("Les angles sont donnés en degrés : la calculatrice doit être en mode degrés pour calculer un sinus, un cosinus ou leur réciproque.")];
     case "arrondi":
       return [texte("On garde les valeurs exactes en mémoire de la calculatrice ; seuls les résultats demandés sont arrondis (au centième pour un côté, au dixième de degré pour un angle).")];
     case "coteOppose":
-      return [texte(`Loi des sinus ${COURS_TRIANGLE} : chaque côté avec le sinus de l'angle qui lui fait face, `), latex("\\dfrac{a}{\\sin\\hat{A}}=\\dfrac{b}{\\sin\\hat{B}}=\\dfrac{c}{\\sin\\hat{C}}")];
+      return [texte(`Loi des sinus ${COURS_SINUS} : chaque côté avec le sinus de l'angle qui lui fait face, `), latex("\\dfrac{a}{\\sin\\hat{A}}=\\dfrac{b}{\\sin\\hat{B}}=\\dfrac{c}{\\sin\\hat{C}}")];
     case "alKashi":
-      return [texte(`Formule d'Al-Kashi du cours ${COURS_TRIANGLE} : `), latex("a^2=b^2+c^2-2bc\\cos\\hat{A}"), texte(" — un signe moins et un facteur 2 devant le terme en cosinus.")];
+      return [texte(`Formule d'Al-Kashi du cours ${COURS_COSINUS} : `), latex("a^2=b^2+c^2-2bc\\cos\\hat{A}"), texte(" — un signe moins et un facteur 2 devant le terme en cosinus.")];
   }
 }
 
@@ -199,7 +199,7 @@ export function correctionDetailleeDetectiveErreurs(e: E): EtapeCorrection[] {
   const n = SCENARIOS[e.scenario].nombreLignes;
   return finaliserCorrigeTriangles([
     utilise("a", [
-      texte(`On refait la résolution ligne par ligne à partir des données, avec les lois du cours ${COURS_TRIANGLE}, et on contrôle la cohérence (somme des angles 180°, plus grand côté face au plus grand angle) : la première ligne qui ne redonne pas le même résultat est la ligne fausse.`),
+      texte(`On refait la résolution ligne par ligne à partir des données, avec les lois du cours ${COURS_QUELLE_FORMULE}, et on contrôle la cohérence (somme des angles 180°, plus grand côté face au plus grand angle) : la première ligne qui ne redonne pas le même résultat est la ligne fausse.`),
     ]),
     calcul("a", lignesControle(e), [texte(`Ligne ${i + 1} refaite :`)]),
     resultat("a", [texte(`La ligne ${i + 1} est fausse. `), ...constat(e)]),

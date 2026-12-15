@@ -1494,6 +1494,19 @@ export interface ChapterSection {
    * celles dont `jeBloque` cite le générateur). Jamais imprimé ni exporté. Voir
    * `.claude/rules/content-authoring.md`, « Chapitres autonomes ». */
   utilise?: UtiliseEntree[]
+  /** Redécoupage d'un chapitre EN LIGNE (« Redécouper un chapitre : correspondance des anciens points »,
+   * `.claude/rules/content-authoring.md`) : ids de points d'AVANT dont CE point est l'héritier PRINCIPAL — une adresse
+   * `#ancien`, la « dernière étape ouverte », un « Reprendre » arrivent ici. Un id ancien a exactement un héritier
+   * principal ; jamais l'id d'un point qui existe encore. Lu par `lib/correspondancePoints.ts`. */
+  anciensIds?: string[]
+  /** Redécoupage : pour CHAQUE bloc de ce point (même rang), son origine `'idAncien:rang'` (bloc du point d'avant
+   * `idAncien`, au rang `rang` de ses `blocks`), ou `null` pour un bloc nouveau. Présent ⟹ même longueur que `blocks`.
+   * Sert à retrouver annotations de projection, passages « pas compris », corrections du cours et sous-parties vues du
+   * carnet. Absent : les blocs de ce point n'ont jamais bougé (un point gardé ne gagne des blocs qu'à la FIN). */
+  origineBlocs?: (string | null)[]
+  /** Redécoupage : pour chaque carte « Teste-toi » de ce point (même indice), son origine `'idAncien:indice'`, ou `null`
+   * (carte nouvelle). Présent ⟹ même longueur que `cartes`. */
+  origineCartes?: (string | null)[]
 }
 
 /** Une étape d'un autre chapitre utilisée par une section (champ `utilise`). */

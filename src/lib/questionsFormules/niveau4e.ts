@@ -417,22 +417,26 @@ export const FORMULES_4E: BanqueFormules = {
         corrige: r`$P = (r\cos\theta\,;\,r\sin\theta)$ ; hauteur $= h + r\sin\theta$.`,
       },
     ],
-    triangle: [
+    'loi-sinus': [
       {
         id: r`$\dfrac{a}{\sin\hat A}=\dfrac{b}{\sin\hat B}=\dfrac{c}{\sin\hat C}$`,
         enonce: r`Énonce la loi des sinus dans un triangle $ABC$ de côtés $a$, $b$, $c$ (opposés aux sommets $A$, $B$, $C$). Dans quels cas l'utilise-t-on ?`,
         corrige: r`$\dfrac{a}{\sin\hat A}=\dfrac{b}{\sin\hat B}=\dfrac{c}{\sin\hat C}$ ; cas AAS ou SSA.`,
       },
       {
-        id: r`$a^2=b^2+c^2-2bc\cos\hat A$`,
-        enonce: r`Énonce la loi des cosinus (Al-Kashi) pour le côté $a$, puis résous-la en $\cos\hat A$. Dans quels cas l'utilise-t-on ?`,
-        corrige: r`$a^2=b^2+c^2-2bc\cos\hat A$, donc $\cos\hat A=\dfrac{b^2+c^2-a^2}{2bc}$ ; cas SAS ou SSS.`,
-      },
-      {
         id: r`$\sin\hat B=\dfrac{b\sin\hat A}{a}$`,
         enonce: r`Cas ambigu (SSA) : on connaît $a$, $b$ et $\hat A$. Comment calcule-t-on $\sin\hat B$ ? Quels angles $\hat B$ retient-on ?`,
         corrige: r`$\sin\hat B=\dfrac{b\sin\hat A}{a}$. Si ce nombre dépasse $1$ : aucun triangle. Sinon, candidats $\hat B$ et $180^\circ-\hat B$ : on garde ceux tels que $\hat A+\hat B<180^\circ$.`,
       },
+    ],
+    'loi-cosinus': [
+      {
+        id: r`$a^2=b^2+c^2-2bc\cos\hat A$`,
+        enonce: r`Énonce la loi des cosinus (Al-Kashi) pour le côté $a$, puis résous-la en $\cos\hat A$. Dans quels cas l'utilise-t-on ?`,
+        corrige: r`$a^2=b^2+c^2-2bc\cos\hat A$, donc $\cos\hat A=\dfrac{b^2+c^2-a^2}{2bc}$ ; cas SAS ou SSS.`,
+      },
+    ],
+    'aire-triangle': [
       {
         id: r`$\text{Aire}=\dfrac12\,bc\sin\hat A=\dfrac12\,ac\sin\hat B=\dfrac12\,ab\sin\hat C$`,
         enonce: r`Donne l'aire d'un triangle $ABC$ à l'aide de deux côtés et de l'angle qu'ils comprennent.`,

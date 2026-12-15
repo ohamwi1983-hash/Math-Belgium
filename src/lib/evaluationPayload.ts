@@ -353,8 +353,8 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'cercle-trigonometrique-triangles', sectionId: 'associes', quizTheme: 'anglesAssocies', label: '', quizChapitre: 5 },
   { chapitreSlug: 'cercle-trigonometrique-triangles', sectionId: 'equations', quizTheme: 'resoudreAngle', label: 'Équations de base', quizChapitre: 5 },
   { chapitreSlug: 'cercle-trigonometrique-triangles', sectionId: 'equations', quizTheme: 'equationsContexte', label: 'Équations à transformer et rotations', quizChapitre: 5 },
-  { chapitreSlug: 'cercle-trigonometrique-triangles', sectionId: 'triangle', quizTheme: 'triangleQuelconque', label: 'Lois des sinus et des cosinus', quizChapitre: 5 },
-  { chapitreSlug: 'cercle-trigonometrique-triangles', sectionId: 'triangle', quizTheme: 'aireCasAmbigu', label: 'Aire et cas ambigu', quizChapitre: 5 },
+  { chapitreSlug: 'cercle-trigonometrique-triangles', sectionId: 'quelle-formule', quizTheme: 'triangleQuelconque', label: 'Lois des sinus et des cosinus', quizChapitre: 5 },
+  { chapitreSlug: 'cercle-trigonometrique-triangles', sectionId: 'aire-triangle', quizTheme: 'aireCasAmbigu', label: 'Aire et cas ambigu', quizChapitre: 5 },
   { chapitreSlug: 'cercle-trigonometrique-triangles', sectionId: 'triangulation', quizTheme: 'trianglesLies', label: 'Triangulation', quizChapitre: 5 },
   { chapitreSlug: 'cercle-trigonometrique-triangles', sectionId: 'triangulation', quizTheme: 'forcesCaps', label: 'Forces, caps et visées', quizChapitre: 5 },
   { chapitreSlug: 'calcul-vectoriel', sectionId: 'relation', quizTheme: 'relationVectorielle', label: '', quizChapitre: 6 },
@@ -1502,8 +1502,8 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
   },
   // Appariement PAR CLÉ (build strict : `CHAPITRES_ENONCES_VERIFIES`) — la clé est le badge (ou le
   // label) du bloc d'exemple du cours (`src/content/chapters/4e/cercle-trigonometrique-triangles.ts`).
-  // Les blocs sans badge ni label (§ remarquables n° 1 et 2, § triangle n° 1) restent appariés par
-  // position : entrée texte simple au même rang.
+  // Les blocs sans badge ni label (§ remarquables n° 1 et 2) restent appariés par position : entrée texte
+  // simple au même rang. Redécoupage du 15/12/2026 : l'ancien « triangle » réparti entre loi-sinus, loi-cosinus, aire-triangle.
   'cercle-trigonometrique-triangles': {
     cercle: [
       { cle: 'réduire puis situer', enonce: "Pour un angle de 430°, détermine son angle réduit dans $[0°\\,;\\,360°[$, son quadrant, l'angle du premier quadrant, puis les signes de son sinus, de son cosinus et de sa tangente." },
@@ -1541,16 +1541,20 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
       { cle: '4 sin² α − 3 = 0', enonce: "Résous l'équation $4\\sin^2\\alpha - 3 = 0$ pour $\\alpha \\in [0°\\,;\\,360°[$." },
       { cle: 'sin α · (2 cos α − 1) = 0', enonce: "Résous l'équation $\\sin\\alpha \\cdot (2\\cos\\alpha - 1) = 0$ pour $\\alpha \\in [0°\\,;\\,360°[$." },
     ],
-    triangle: [
+    'loi-sinus': [
       { cle: 'Démonstration — la loi des sinus', enonce: "Démontre la loi des sinus : dans tout triangle $ABC$, $\\dfrac{a}{\\sin\\hat{A}} = \\dfrac{b}{\\sin\\hat{B}} = \\dfrac{c}{\\sin\\hat{C}}$." },
       { cle: 'AAS —', enonce: "Dans le triangle $ABC$, on donne $\\hat{A} = 40°$, $\\hat{B} = 75°$ et $c = 10$. Calcule $\\hat{C}$, puis les côtés $a$ et $b$ (au centième)." },
       { cle: 'Démonstration — combien de triangles en SSA ?', enonce: "Dans le triangle $ABC$, on donne un angle aigu $\\hat{A}$ et les côtés $b = AC$ et $a = BC$ ; on note $h = b\\sin\\hat{A}$. Démontre qu'aucun triangle ne convient si $a < h$, qu'un seul convient si $a = h$ ou si $a \\geq b$, et que deux conviennent si $h < a < b$." },
       { cle: 'SSA —', enonce: "Dans le triangle $ABC$, on donne $\\hat{A} = 30°$, $b = 8$ et $a = 5$. Détermine combien de triangles conviennent, puis calcule pour chacun $\\hat{B}$, $\\hat{C}$ (au dixième de degré) et $c$ (au centième)." },
+    ],
+    'loi-cosinus': [
       { cle: 'SSS —', enonce: "Dans le triangle $ABC$, on donne $a = 7$, $b = 5$ et $c = 8$. Calcule ses trois angles (au dixième de degré)." },
       { cle: 'Démonstration — la loi des cosinus', enonce: "Démontre la loi des cosinus : dans tout triangle $ABC$, $a^2 = b^2+c^2-2bc\\cos\\hat{A}$." },
+      { cle: 'SAS', enonce: "Dans le triangle $ABC$, on donne $b=8$, $c=6$ et $\\hat{A}=60°$. Calcule le côté $a$, les angles $\\hat{B}$ et $\\hat{C}$, puis l'aire du triangle (longueurs et aire au centième, angles au dixième de degré)." },
+    ],
+    'aire-triangle': [
       { cle: "Démonstration — l'aire d'un triangle", enonce: "Démontre que l'aire de tout triangle $ABC$ vaut $\\dfrac{1}{2}\\,bc\\sin\\hat{A}$." },
       { cle: "aire d'un quadrilatère", enonce: "Le quadrilatère convexe $ABCD$ a pour côtés $AB = 6$, $AD = 5$, $BC = 4$ et $CD = 5$, avec $\\hat{A} = 70°$. Calcule son aire (au centième)." },
-      { cle: 'SAS', enonce: "Dans le triangle $ABC$, on donne $b=8$, $c=6$ et $\\hat{A}=60°$. Calcule le côté $a$, les angles $\\hat{B}$ et $\\hat{C}$, puis l'aire du triangle (longueurs et aire au centième, angles au dixième de degré)." },
     ],
     triangulation: [
       { cle: 'côté partagé', enonce: "Un terrain a la forme du quadrilatère $ABCD$, partagé en deux triangles par la diagonale $[AC]$. On mesure $AB = 12$ m, $BC = 15$ m, $\\widehat{ABC} = 80°$, $\\widehat{CAD} = 45°$ et $\\widehat{ACD} = 60°$. Calcule la longueur du côté $[CD]$." },
@@ -4163,18 +4167,20 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
           "Parce que chaque fonction trigonométrique est préservée par une famille différente d'angles associés (section précédente). Le sinus garde la même valeur par la symétrie « supplémentaire » 180°−θ (miroir le long de l'axe vertical, celui des sinus) : les deux solutions de sin α = k sont donc α₀ et son image par cette symétrie. Le cosinus, lui, garde la même valeur par la symétrie « opposé » −θ (≡ 360°−θ), un miroir le long de l'axe horizontal, celui des cosinus. Chaque équation se résout donc via la symétrie qui laisse justement cette coordonnée-là inchangée.",
       },
     ],
-    triangle: [
-      {
-        enonce:
-          "Pourquoi la loi des sinus est-elle inutilisable quand on connaît deux côtés et l'angle compris entre eux (cas SAS), alors qu'elle convient très bien au cas AAS (deux angles et un côté) ?",
-        corrige:
-          "La loi des sinus relie toujours un côté au sinus de l'angle qui lui est **opposé**. Dans le cas SAS, on connaît deux côtés et l'angle entre eux, mais aucun angle opposé à un côté connu — impossible de former le moindre rapport côté/sinus utilisable. Dans le cas AAS, en revanche, on dispose déjà d'un couple complet côté-angle-opposé : ce rapport, une fois formé, donne directement accès à tout le reste du triangle via la loi des sinus.",
-      },
+    'loi-cosinus': [
       {
         enonce:
           "Après avoir trouvé un côté manquant par la loi des cosinus (cas SAS), pourquoi ne faut-il surtout pas basculer vers la loi des sinus pour calculer l'angle restant ?",
         corrige:
           "Parce que retrouver un angle à partir de son sinus (par arcsin) donne toujours **deux** angles possibles sur ]0°;180°[ — un aigu et un obtus — et rien dans la loi des sinus ne permet de trancher lequel des deux est le bon. La loi des cosinus, résolue en cosinus, échappe entièrement à cette ambiguïté : le cosinus est, lui, parfaitement univoque sur tout l'intervalle ]0°;180°[, donc réutiliser Al-Kashi une seconde fois donne directement le bon angle, sans risque de confusion.",
+      },
+    ],
+    'quelle-formule': [
+      {
+        enonce:
+          "Pourquoi la loi des sinus est-elle inutilisable quand on connaît deux côtés et l'angle compris entre eux (cas SAS), alors qu'elle convient très bien au cas AAS (deux angles et un côté) ?",
+        corrige:
+          "La loi des sinus relie toujours un côté au sinus de l'angle qui lui est **opposé**. Dans le cas SAS, on connaît deux côtés et l'angle entre eux, mais aucun angle opposé à un côté connu — impossible de former le moindre rapport côté/sinus utilisable. Dans le cas AAS, en revanche, on dispose déjà d'un couple complet côté-angle-opposé : ce rapport, une fois formé, donne directement accès à tout le reste du triangle via la loi des sinus.",
       },
     ],
     triangulation: [
