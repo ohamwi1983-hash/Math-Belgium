@@ -9142,3 +9142,76 @@ KaTeX dans le panneau, rotation au glisser), 0 échec. Captures : `scratchpad/an
     la légende —, 0 défilement, 0 erreur console ; accueil sans choix et 6e (4h) choisie, « Reprendre », recherche
     « équiprobabilité » → chapitre) ; `scripts/verif-6e4h/ch5-cours-verif-ateliers.mjs` (5 ateliers × 4 vues : 20
     ouvertures, 0 NaN ⁄ « $ », 0 erreur).
+- **6e (4h), Chapitre 6 — Analyse combinatoire** (`6e-4h/combinatoire`, chantier COURS, 14/12/2026) : écrit d'après le
+  manuel 4h (introduction p. 195, explorations 1–5 p. 196–197, synthèses 1–5 p. 198–203, exercices 1–30 p. 204–214), en
+  partant de `6e-6h/analyse-combinatoire` (inchangé). **Slug `combinatoire`**, pas `analyse-combinatoire` : ce slug est pris
+  par la 6e (6h) et plusieurs registres cherchent un chapitre par son slug SEUL (`EvaluationGeneratorPanel.tsx::numeroPointProf`,
+  `evaluationLocal.ts::champsTitrePapier` ⁄ `numeroPointImprime`, `QUESTIONS_FORMULES` = étalement des banques par slug,
+  `ENONCES_DEMONSTRATION` ⁄ `QUESTIONS_COMPREHENSION`, `chapitresParSlug` de `verifier-enonces-evaluation.mjs`) : deux
+  chapitres de même slug s'y écraseraient. Titre « Analyse combinatoire », `chapterNumber: 6`. Fichiers :
+  `chapters/6e-4h/combinatoire.ts` (en-tête, « Avant de commencer », formulaire, synthèse, quiz 64gen80) et trois parties
+  `…/partie-{compter,choisir,pascal}.ts` ; lexique `lexiques/6e-4h/combinatoire.ts` (22 mots).
+  - **Plan = synthèses du manuel** (8 points, 3 parties) : « Compter avec méthode » 1 `groupements` (S1 : dénombrer, trois
+    questions ; procédé des petites cases, ex. 2 résolu 27 216, a 2 688, b 336, c par le contraire 13 776 ; skis ex. 5),
+    2 `arrangements` (6.1–6.4 ; 360 et 1 296, podium, p > n avec répétitions, mots de 2 lettres ex. 6, ex. 7 répétition à
+    préciser), 3 `permutations` (6.5, 6.6, AEMR avec cases et morceau d'arbre, factorielle, 0! = 1, Aₙᵖ = n!/(n − p)!,
+    ex. 1, livres ex. 15, table ronde ex. 17 a « par le bon sens » sans formule), 4 `permutations-repetitions` (6.7, 6.8,
+    INTERPRETE 151 200 ⁄ 151 199, KARIM ⁄ ANNE ⁄ YVETTE ⁄ CLEMENCE, cadeaux ex. 19, méthode du bloc ex. 11 c), 5 `combinaisons`
+    (6.9 CORRIGÉ, 6.10, 120 équipes, C₃₀⁷, diagonales ex. 8, délégation ⁄ bureau, cartes ex. 9–10, invités ex. 17 b–c, « au
+    moins un » par le contraire) ; « Choisir l'outil » 6 `reconnaitre-groupement` (S5 : schéma fig. 1 refait en méthode
+    « trois questions » + tableau des cinq groupements, lisible à 390 px ; douze groupements ex. 4 ; football ex. 13,
+    plaques ex. 14, dominos ⁄ dés ⁄ Triominos ex. 12, colliers ⁄ bracelets ex. 16 b reformulé), 7 `probabilites` (expl. 1 et 5,
+    ex. 18, 20–28 ; avec ⁄ sans remise ; « au moins un » ; aucune loi nommée) ; « Pour aller plus loin » 8 `triangle-pascal`
+    (COMPLÉMENT annoncé : ex. 29–30, Cₙ⁰ = Cₙⁿ = 1, relation de Pascal, Cₙᵖ = Cₙⁿ⁻ᵖ, (a + b)⁷ comparé aux C₇ᵖ, obliques,
+    planche de Galton 1, 6, 15, 20, 15, 6, 1 sur 64, 10 000 billes → ≈ 2 344 en C).
+  - **Démonstrations = celles du manuel seulement** (8, `exempleLibre` « Démonstration — … ») : (n + 1)! = (n + 1)·n!,
+    Aₙᵖ = n!/(n − p)!, (n + 1)!/(n − 1)! = n² + n, division de 10! par 2!·3!·2! (INTERPRETE), Cₙᵖ = Aₙᵖ/Pₚ par regroupement
+    (22 élèves, 9 240 listes, paquets de 6), Cₙ⁰ = Cₙⁿ = 1, relation de Pascal (par le calcul), Cₙᵖ = Cₙⁿ⁻ᵖ.
+  - **Retiré de la 6e (6h)** : combinaisons avec répétition (Γ, étoiles et barres : une phrase dit seulement que les groupes
+    sans ordre où un élément revient ne sont pas étudiés), binôme de Newton comme théorème (seule la comparaison des
+    coefficients de (a + b)ⁿ aux Cₙᵖ, avec une intuition « choisir b dans p facteurs »), terme indépendant, valeur approchée,
+    lois hypergéométrique et binomiale, séquence ⁄ composition, inclusion-exclusion, groupes non nommés, répartition
+    multinomiale comme théorie, chemins dans un quadrillage, équations combinatoires, permutations circulaires comme formule
+    (et l'atelier `table-ronde-collier-widget`), 2ⁿ parties, vidéos. Ateliers NON repris : `etoiles-barres-widget`,
+    `mots-binome-widget`, `approximation-binome-widget`, `hypergeometrique-binomiale-widget`, `table-ronde-collier-widget`.
+  - **Ateliers repris** (4) : `anagrammes-fusion-widget` (point 4), `ordre-repetition-widget` avec le nouvel attribut
+    **`sans-gamma`** (point 6 ; `AttributsAtelier`, voir `.claude/rules/interactive-widgets.md` : case « ordre libre, avec
+    répétition » remplacée par « pas étudié dans ce cours », couper l'ordre coupe la répétition, aucun Γ ; la 6e (6h)
+    inchangée), `mains-poker-widget` (point 7), `pascal-vivant-widget` (point 8). Aucun atelier nouveau.
+  - **Imprécisions du manuel non recopiées** : histoire de l'introduction (« Fermat qui, avant 1636, a établi la formule des
+    combinaisons », carrés magiques) remplacée par un encart vérifié (Bhāskara vers 1150, Levi ben Gershon 1321, Hérigone
+    1634, Pascal et Fermat 1654) ; 6.9 « les éléments ne sont pas tous utilisés » → « pas forcément tous » (+ encadré
+    Cₙⁿ = 1) ; ex. 6 c et 23 : y compté comme voyelle (6 voyelles, 20 consonnes), écrit dans l'énoncé + encadré « Le y
+    est-il une voyelle ? » ; ex. 7 a–b, 11 c : répétition précisée (piège « Dis si la répétition est permise ») ; ex. 16 a
+    non repris (ambigu), 16 b reformulé avec ses hypothèses (collier à fermoir, pas de retournement : 720 colliers, 120
+    bracelets). **Deux erreurs du brief corrigées** : ex. 2 c vaut 27 216 − 13 440 = 13 776 (le brief écrivait 24 528, en
+    retirant 2 688, qui compte les nombres finissant par 9) ; ex. 13 b vaut A₁₄¹¹ = 14!/3! = 14 529 715 200 (le brief écrivait
+    14 530 444 800). Nombres recalculés : `scratchpad/6e4h/ch6/cours/calculs.py` (355 vérifications, toutes justes,
+    dénombrements vérifiés aussi par énumération).
+  - **Encarts** : 5 « Le sais-tu ? » (Kramp 1808 ⁄ Arbogast 1800, formule des combinaisons avant Fermat, Galilée et les dés
+    de Toscane, triangle avant Pascal — al-Karaji, Yang Hui 1261, Zhu Shijie 1303, Tartaglia, Pascal 1654 —, Galton et sa
+    planche, « Natural Inheritance » 1889) et 6 « À quoi ça sert ? » (versions d'une voiture, force d'un mot de passe 72⁸,
+    tournée d'un livreur 10!, séquences d'ADN 4¹⁰ et 12 600, calendrier d'un championnat C₁₆² ⁄ A₁₆², chances au Lotto) ;
+    images déjà présentes seulement (fermat, galilee, yanghui-triangle, padlock, dna-sequence, lottery-balls).
+  - **Cartes « S'entraîner »** (`chantier: '6e-4h'`, PROVISOIRES, à aligner par le coordinateur) : 64gen70 (point 2),
+    64gen72 (3), 64gen73 (4), 64gen74 et 64gen75 (5), 64gen71, 64gen76 et 64gen79 détective (6), 64gen77 (7), 64gen78 (8),
+    quiz 64gen80 dans la synthèse ; point 1 sans carte. Prérequis : le chapitre « Probabilité » de 6e (4h) cité EN CLAIR
+    (pas encore sur `main` : le coordinateur posera le lien `[[6e-4h/probabilite…]]` à la fusion) ; aucun `utilise`.
+  - **Registres** : `ENONCES_DEMONSTRATION.combinatoire` (54 énoncés par clé, slug dans `CHAPITRES_ENONCES_VERIFIES`),
+    `QUESTIONS_COMPREHENSION.combinatoire` (16 questions), `questionsFormules/niveau6e4h.ts` (7 questions) ; français simple
+    déclaré (thème `combinatoire`). Les registres des générateurs (`CH_64_COMBINATOIRE`, `chapitresFonctionnels.ts`)
+    doivent utiliser `chapitreSlug: 'combinatoire'`.
+  - **Lecture en mots** (`lib/lectureFormules.ts`) : Bₙᵖ et Q (notations du manuel 4h) lus comme Cₙᵖ ⁄ Aₙᵖ — « B n p »,
+    « Q n, n indice 1, n indice 2… » (avant : « B indice n puissance p ») ; deux cas ajoutés à `scripts/lecture-formules-cas.json`.
+  - **Vérifications (15/12/2026)** : `npm run build` complet (138 pages pré-rendues, dont 99 du guide : +1 chapitre et +1
+    fiche de contenu ; 38 liens de chapitres dans l'accueil pré-rendu ; lisibilité 7 566 mots, 798 phrases, 9,5 mots par
+    phrase, 0 > 25 ; énoncés stricts, liens, aides OK) ; `controle:lecture` OK, `test:lecture` 231 ⁄ 231 ;
+    `scripts/verif-6e4h/ch6-cours-verif-texte.mjs` (1 498 chaînes, KaTeX strict, champs bruts, contenus interdits — lois
+    nommées, Γ, étoiles et barres, combinaison avec répétition, inclusion-exclusion, binôme de Newton, multinomiale,
+    circulaire, « étape n », histoire non vérifiée du manuel : 0 problème) ; `scripts/verif-6e4h/ch6-cours-verif-page.mjs`
+    (carte, 8 points, Réviser, S'entraîner à 390 ⁄ 1 280 px, clair ⁄ sombre : 44 vues, 0 `$`, 0 `[[`, 0 erreur KaTeX,
+    0 mot interdit, 0 formule qui déborde — quatre formules longues coupées en plusieurs `$…$` : livres groupés, (a + b)⁶ et
+    (a + b)⁷, Cₙⁿ⁻ᵖ, Aₙᵖ du formulaire —, 0 étiquette rognée, 0 défilement, 0 erreur console ; accueil sans choix et 6e (4h)
+    choisie, « Reprendre », recherche « anagrammes » → chapitre) ; `scripts/verif-6e4h/ch6-cours-verif-ateliers.mjs`
+    (4 ateliers × 4 vues : 16 ouvertures, 0 NaN ⁄ « $ » ⁄ Γ ⁄ mot interdit dans le texte lu, `sans-gamma` vérifié au clic :
+    couper l'ordre coupe la répétition, 3 cases cliquables, « pas étudié dans ce cours », 0 erreur).

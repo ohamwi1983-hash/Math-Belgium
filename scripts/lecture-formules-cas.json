@@ -138,6 +138,8 @@
   ["\\text{aire} = \\pi r^2","aire égale pi r au carré"],
   ["\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}","matrice : ligne 1 : 1, 2 ; ligne 2 : 3, 4 ; fin de la matrice"],
   ["C_n^k","C n k"],
+  ["B_n^p = n^p","B n p égale n puissance p"],
+  ["Q_n^{n_1,n_2}","Q n, n indice 1, n indice 2"],
   ["C_5^2 = 10","C 5 2 égale 10"],
   ["n!","factorielle n"],
   ["5! = 120","factorielle 5 égale 120"],

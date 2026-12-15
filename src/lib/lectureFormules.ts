@@ -1400,11 +1400,13 @@ class Lecteur {
     }
     // Restriction f|_A
     if (b.k === 'sym' && b.v === '|' && n.sub) return { type: 'atome', mots: ['restreinte à', ...this.lire(n.sub, ctx)], postfixe: true, queue: 'virgule' }
-    // Combinaisons et arrangements Cₙᵏ, Aₙᵏ
-    if (b.k === 'id' && (b.v === 'C' || b.v === 'A' || b.v === 'Gamma') && n.sub && n.sup && !n.primes) {
+    // Combinaisons et arrangements Cₙᵏ, Aₙᵏ, Bₙᵖ (arrangements avec répétitions) et Qₙ^{n₁,…} (permutations avec
+    // répétitions, notations du manuel 6e (4h)) : « B n p », jamais « B indice n puissance p ».
+    if (b.k === 'id' && (b.v === 'C' || b.v === 'A' || b.v === 'B' || b.v === 'Q' || b.v === 'Gamma') && n.sub && n.sup && !n.primes) {
       const s = this.unites(n.sub, ctx)
       const e = this.unites(n.sup, ctx)
-      return { type: 'atome', mots: [b.v === 'Gamma' ? 'grand gamma' : b.v, ...this.assembler(s), ...(s.length > 1 ? [','] : []), ...this.assembler(e)], indice: true, queue: e.length > 1 ? 'virgule' : undefined }
+      const pause = s.length > 1 || (b.v === 'Q' && e.length > 1) // « Q n, n indice 1, n indice 2… »
+      return { type: 'atome', mots: [b.v === 'Gamma' ? 'grand gamma' : b.v, ...this.assembler(s), ...(pause ? [','] : []), ...this.assembler(e)], indice: true, queue: e.length > 1 ? 'virgule' : undefined }
     }
     // Crochet évalué entre deux bornes : [F(x)]ₐᵇ
     if (b.k === 'cloture' && (b.g === '[' || b.g === '.' ) && n.sub && n.sup) {

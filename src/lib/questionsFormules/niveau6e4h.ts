@@ -3,7 +3,7 @@ import type { BanqueFormules } from './types'
 const r = String.raw
 
 /**
- * Questions « Formule » de 6e (4h) — voir `types.ts`. Chapitres « Fonctions exponentielles et logarithmes », « Intégrales et primitives », « Calcul vectoriel dans l'espace », « Géométrie analytique de l'espace » et « Probabilité »
+ * Questions « Formule » de 6e (4h) — voir `types.ts`. Chapitres « Fonctions exponentielles et logarithmes », « Intégrales et primitives », « Calcul vectoriel dans l'espace », « Géométrie analytique de l'espace », « Probabilité » et « Analyse combinatoire »
  * (14/12/2026) : une entrée par point où une formule est enseignée (`id` de section du chapitre), dans
  * l'ordre du cours, avec les notations du manuel 4h ($\exp_a$, $\log_a$, $\ln$, règle de l'Hospital).
  */
@@ -395,6 +395,57 @@ export const FORMULES_6E_4H: BanqueFormules = {
         id: r`$P(B|A) = \dfrac{P(A \cap B)}{P(A)}$`,
         enonce: r`Donne la formule de la probabilité conditionnelle de $B$ sachant $A$. Quand $E$ et $F$ sont-ils indépendants ?`,
         corrige: r`Si $P(A) \neq 0$ : $P(B|A) = \dfrac{P(A \cap B)}{P(A)}$, notée aussi $P(B \text{ si } A)$. $E$ et $F$ sont indépendants quand $P(E|F) = P(E)$ et $P(F|E) = P(F)$.`,
+      },
+    ],
+  },
+  combinatoire: {
+    groupements: [
+      {
+        id: r`petites cases`,
+        enonce: r`Explique le procédé des petites cases pour dénombrer des groupements. Par quelle case commence-t-on ?`,
+        corrige: r`Une case par élément choisi ; dans chaque case, le nombre de choix ; on multiplie (principe multiplicatif). On commence par la case qui a une contrainte.`,
+      },
+    ],
+    arrangements: [
+      {
+        id: r`$A_n^p = n(n-1)\cdots(n-p+1)$ ; $B_n^p = n^p$`,
+        enonce: r`Donne le nombre d'arrangements simples de $n$ éléments pris $p$ à $p$, puis le nombre d'arrangements avec répétitions.`,
+        corrige: r`$A_n^p = n(n-1)(n-2)\cdots(n-p+1)$ et $B_n^p = n^p$.`,
+      },
+    ],
+    permutations: [
+      {
+        id: r`$P_n = n!$ ; $A_n^p = \dfrac{n!}{(n-p)!}$`,
+        enonce: r`Donne le nombre de permutations simples de $n$ éléments, puis $A_n^p$ à l'aide de factorielles. Que vaut $0!$ ?`,
+        corrige: r`$P_n = n! = n \cdot (n-1) \cdots 2 \cdot 1$ ; $A_n^p = \dfrac{n!}{(n-p)!}$ ; $0! = 1$.`,
+      },
+    ],
+    'permutations-repetitions': [
+      {
+        id: r`$Q_n^{n_1,\ldots,n_p} = \dfrac{n!}{n_1!\,n_2!\cdots n_p!}$`,
+        enonce: r`Donne le nombre de permutations avec répétitions de $n$ éléments, dont $n_1$ identiques, $n_2$ identiques, …, $n_p$ identiques.`,
+        corrige: r`$Q_n^{n_1,n_2,\ldots,n_p} = \dfrac{n!}{n_1!\,n_2!\cdots n_p!}$, avec $n = n_1 + n_2 + \cdots + n_p$.`,
+      },
+    ],
+    combinaisons: [
+      {
+        id: r`$C_n^p = \dfrac{A_n^p}{P_p} = \dfrac{n!}{p!\,(n-p)!}$`,
+        enonce: r`Donne le nombre de combinaisons simples de $n$ éléments pris $p$ à $p$, de deux façons.`,
+        corrige: r`$C_n^p = \dfrac{A_n^p}{P_p} = \dfrac{n!}{p!\,(n-p)!}$, avec $p \leq n$.`,
+      },
+    ],
+    probabilites: [
+      {
+        id: r`$P(A) = \dfrac{\text{cas favorables}}{\text{cas possibles}}$`,
+        enonce: r`Quand les issues ont toutes la même chance, comment calcule-t-on la probabilité d'un événement $A$ ? Et celle de « au moins un » ?`,
+        corrige: r`$P(A) = \dfrac{\text{nombre de cas favorables}}{\text{nombre de cas possibles}}$, comptés avec le même groupement ; $P(\text{au moins un}) = 1 - P(\text{aucun})$.`,
+      },
+    ],
+    'triangle-pascal': [
+      {
+        id: r`$C_n^p = C_{n-1}^{p-1} + C_{n-1}^p$`,
+        enonce: r`Écris la relation de Pascal et la propriété de symétrie des nombres $C_n^p$.`,
+        corrige: r`$C_n^p = C_{n-1}^{p-1} + C_{n-1}^p$ (pour $1 \leq p \leq n-1$) et $C_n^p = C_n^{n-p}$ ; de plus $C_n^0 = C_n^n = 1$.`,
       },
     ],
   },

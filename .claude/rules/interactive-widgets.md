@@ -104,7 +104,11 @@ n'y entre que si un widget le lit). `InteractiveWidget` (prop `attributs`) les p
 les lit dans `attributeChangedCallback` (`static observedAttributes`), pas seulement dans son constructeur. Ils suivent
 le bloc partout où l'atelier est monté : page (`BlockRenderer`), panneau « Manipuler » (`PanneauModal`), diapo de
 projection (`diapos.ts` garde `attributs` dans la diapo `atelier`, `Diapo.tsx::ZoneAtelier`) et donc l'export
-PowerPoint (qui photographie la diapo). Sans `attributs`, rendu strictement identique à avant. Seul attribut à ce jour :
+PowerPoint (qui photographie la diapo). Sans `attributs`, rendu strictement identique à avant. Deux attributs à ce jour :
 `sans-rondelle` (`solide-revolution-widget`) — retire le préréglage « Rondelle » (deux courbes), que le manuel 6e (4h)
 ne fait pas (« Intégrales et primitives », point `volumes`) ; la 6e (6h) garde ses quatre préréglages. Le bouton
 gardé porte `data-preset` (`cone`, `paraboloide`, `boule`, `rondelle`).
+`sans-gamma` (`ordre-repetition-widget`, 6e (4h) « Analyse combinatoire », point `reconnaitre-groupement`) — le manuel 4h
+n'envisage pas les groupements sans ordre avec répétition : la case « ordre libre, avec répétition » du tableau devient
+« pas étudié dans ce cours » (ni Γ ni clic), couper l'ordre coupe aussi la répétition et activer la répétition remet
+l'ordre ; aucun texte du panneau ne cite Γ. La 6e (6h) garde l'atelier complet (quatre compteurs).

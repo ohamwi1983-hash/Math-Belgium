@@ -1093,6 +1093,80 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
   ],
   },
   // 6e (4h) — Calcul vectoriel dans l'espace (`src/content/chapters/6e-4h/calcul-vectoriel-espace/`).
+  // 6e (4h) « Analyse combinatoire » (slug `combinatoire`, 14/12/2026). Appariement PAR CLÉ (build strict :
+  // `CHAPITRES_ENONCES_VERIFIES`) — la clé est le badge ou le label du bloc d'exemple. Démonstrations = celles du manuel 4h.
+  combinatoire: {
+  groupements: [
+    { cle: 'décrire le code de l’immeuble', enonce: "Un code d'accès est formé de trois lettres différentes choisies parmi A, B, C, D et E. Décris ce groupement (tous les éléments ou une partie, ordre, répétition), puis compte les codes possibles." },
+    { cle: 'nombres de cinq chiffres tous différents', enonce: "Combien de nombres de cinq chiffres tous différents peut-on écrire ? Utilise le procédé des petites cases." },
+    { cle: 'se terminer par 9, commencer par 12', enonce: "Parmi les nombres de cinq chiffres tous différents, combien se terminent par 9 ? Combien commencent par 12 ?" },
+    { cle: 'Exemple — contenir le chiffre 5, en passant par le contraire', enonce: "Parmi les $27\\,216$ nombres de cinq chiffres tous différents, combien contiennent le chiffre 5 ? Passe par le contraire." },
+    { cle: 'skis alpins ou skis de randonnée', enonce: "Un magasin vend des skis alpins (12 marques, 3 modèles et 10 tailles par marque) et des skis de randonnée (14 marques, 5 modèles et 13 tailles par marque). Combien de paires de skis différentes a-t-il ?" },
+  ],
+  arrangements: [
+    { cle: 'nombres de quatre chiffres différents avec 1, 2, 5, 7, 8 et 9', enonce: "Combien de nombres de quatre chiffres tous différents peut-on écrire avec les chiffres 1, 2, 5, 7, 8 et 9 ?" },
+    { cle: 'un podium de 3 coureurs parmi 8', enonce: "Huit coureurs prennent le départ d'une course. Combien de podiums (1er, 2e, 3e) sont possibles ?" },
+    { cle: 'les mêmes chiffres, répétition permise', enonce: "Avec les chiffres 1, 2, 5, 7, 8 et 9, combien de nombres de quatre chiffres peut-on écrire si un chiffre peut se répéter ?" },
+    { cle: 'des mots de deux lettres', enonce: "On compte 6 voyelles (a, e, i, o, u, y) et 20 consonnes. Combien de « mots » de 2 lettres ? De 2 lettres différentes ? Commençant par une consonne et finissant par une voyelle ? Dont la 1re lettre est b, c ou d et la 2e a, e, i ou o ?" },
+  ],
+  permutations: [
+    { cle: 'mots de quatre lettres avec A, E, M et R', enonce: "Combien de « mots » de quatre lettres différentes, avec ou sans sens, peut-on écrire avec les lettres A, E, M et R ?" },
+    { cle: 'Démonstration — (n + 1)! = (n + 1) · n!', enonce: "Démontre que $(n+1)! = (n+1) \\cdot n!$." },
+    { cle: 'Démonstration — Aₙᵖ = n! ÷ (n − p)!', enonce: "Démontre que $A_n^p = \\dfrac{n!}{(n-p)!}$." },
+    { cle: 'Démonstration — (n + 1)! ÷ (n − 1)! = n² + n', enonce: "Démontre que $\\dfrac{(n+1)!}{(n-1)!} = n^2 + n$." },
+    { cle: 'calculer des quotients de factorielles', enonce: "Calcule $\\dfrac{70!}{69!}$, $\\dfrac{9!}{6!}$, $\\dfrac{15!}{11!}$ et $\\dfrac{7!}{10!}$ sans calculer les factorielles en entier." },
+    { cle: 'ranger treize livres', enonce: "De combien de façons peut-on ranger sur une étagère 6 livres de français, 3 de mathématique et 4 de sciences, tous différents ? Et si les livres d'une même matière doivent rester ensemble ?" },
+    { cle: 'six personnes autour d’une table ronde', enonce: "Benoît et ses 5 amis s'assoient autour d'une table ronde ; seules les places des uns par rapport aux autres comptent. Combien de dispositions sont possibles ?" },
+  ],
+  'permutations-repetitions': [
+    { cle: 'les anagrammes du mot INTERPRETE', enonce: "Combien d'anagrammes a le mot INTERPRETE ?" },
+    { cle: 'Démonstration — pourquoi diviser 10! par 2! · 3! · 2!', enonce: "Justifie que le nombre de mots formés avec les lettres de INTERPRETE est $\\dfrac{10!}{2!\\,3!\\,2!}$." },
+    { cle: 'les prénoms KARIM, ANNE, YVETTE et CLEMENCE', enonce: "Combien d'anagrammes ont les prénoms KARIM, ANNE, YVETTE et CLEMENCE ?" },
+    { cle: 'distribuer neuf cadeaux à quatre enfants', enonce: "On distribue 9 cadeaux différents à 4 enfants : le plus jeune en reçoit 3, chacun des trois autres en reçoit 2. De combien de façons ?" },
+    { cle: 'les lettres b, c, d groupées', enonce: "On écrit des mots de 5 lettres avec a, b, c, d et e, chacune une fois. Combien ont b, c et d côte à côte dans l'ordre alphabétique ? Et côte à côte dans n'importe quel ordre ?" },
+  ],
+  combinaisons: [
+    { cle: 'Démonstration — Cₙᵖ = Aₙᵖ ÷ Pₚ, en regroupant les listes', enonce: "Justifie que $C_n^p = \\dfrac{A_n^p}{P_p} = \\dfrac{n!}{p!\\,(n-p)!}$ en regroupant les listes ordonnées qui donnent le même groupe." },
+    { cle: 'des équipes de trois parmi dix personnes', enonce: "Combien d'équipes de trois personnes peut-on former avec un groupe de dix personnes ?" },
+    { cle: 'choisir 7 éléments parmi 30', enonce: "Combien de combinaisons simples de 7 éléments choisis parmi 30 ?" },
+    { cle: 'les diagonales d’un polygone convexe', enonce: "Combien de diagonales a un polygone convexe à $n$ côtés ? Donne le résultat pour 4, 5, 7, 9, 10 et 103 côtés." },
+    { cle: 'tirer trois cartes d’un jeu de 32', enonce: "On tire 3 cartes d'un jeu de 32 cartes. Combien de tirages différents ? Combien avec 3 carreaux ? Combien avec 1 as et 2 rois ?" },
+    { cle: 'une main de 13 cartes avec les 4 as', enonce: "Combien de mains de 13 cartes dans un jeu de 52 cartes ? Combien contiennent les 4 as ? Combien contiennent les 4 as, les 4 rois et les 4 dames ?" },
+    { cle: 'inviter six amis parmi dix', enonce: "Benoît invite 6 amis parmi ses 10 amis. Combien de choix s'il ne peut pas inviter ensemble deux amis qui ne s'entendent pas ? Combien si, à la place, deux amis forment un couple qu'il ne peut pas séparer ?" },
+    { cle: 'une délégation avec au moins une fille', enonce: "Une classe compte 8 garçons et 6 filles. Combien de délégations de 3 élèves comptent au moins une fille ?" },
+  ],
+  'reconnaitre-groupement': [
+    { cle: 'Exemple — reconnaître douze groupements', enonce: "Pour chaque situation, donne le type de groupement et le nombre de possibilités : un nombre de 3 chiffres différents avec 5 chiffres non nuls donnés ; une main de 8 cartes d'un jeu de 32 ; un mot de 3 lettres ; un code bancaire de 4 chiffres différents ; un président, un secrétaire et un trésorier parmi 34." },
+    { cle: 'une équipe de football de onze joueurs', enonce: "De combien de façons 11 élèves forment-ils une équipe de football où chacun a un poste précis ? Et s'il y a 14 élèves ? Et avec 14 élèves sans donner de poste ?" },
+    { cle: 'des plaques d’immatriculation', enonce: "Combien de plaques peut-on fabriquer avec 2 lettres suivies de 3 chiffres ? Et avec 2 lettres différentes, sans O ni I, suivies de 3 chiffres différents ?" },
+    { cle: 'les pièces d’un jeu de dominos', enonce: "Chaque domino porte deux nombres de 0 à 6 et chaque pièce est unique. Justifie que le jeu compte 28 pièces." },
+    { cle: 'deux dés pareils ou de couleurs différentes', enonce: "On lance deux dés et on note la paire de nombres obtenue. Combien de résultats si les dés sont discernables ? S'ils sont identiques ?" },
+    { cle: 'les pièces du jeu de Triominos', enonce: "Une pièce de Triominos est un triangle dont les trois coins portent un nombre de 0 à 5 ; chaque pièce est unique, et trois nombres différents se lisent en croissant dans le sens des aiguilles d'une montre. Combien de pièces compte le jeu ?" },
+    { cle: 'des colliers et des bracelets assortis', enonce: "6 perles de couleurs différentes sont enfilées en ligne sur un collier qu'on ne retourne pas. Pour chaque collier, on veut un bracelet fermé avec les perles dans le même ordre. Combien de colliers ? Faut-il fabriquer chaque bracelet en 6 exemplaires ?" },
+  ],
+  probabilites: [
+    { cle: 'ouvrir la porte au hasard', enonce: "Un code est formé de 3 lettres différentes parmi A, B, C, D, E. On tape 3 lettres différentes au hasard : quelle est la probabilité que la porte s'ouvre ? Et pour un code de 4 chiffres différents suivis d'une lettre parmi A et B ?" },
+    { cle: 'des ampoules défectueuses', enonce: "Une boîte contient 15 ampoules, dont 4 défectueuses ; on en prend 3 au hasard. Calcule la probabilité que les 3 soient défectueuses, qu'exactement 2 le soient, qu'aucune ne le soit, qu'au moins une le soit." },
+    { cle: 'emprunter trois calculatrices', enonce: "4 calculatrices défectueuses sont mélangées à 20 qui marchent. Un élève en emprunte 3. Quelle est la probabilité qu'aucune ne soit défectueuse ?" },
+    { cle: 'trois boules sans remise, puis avec remise', enonce: "Une urne contient 5 boules blanches, 2 rouges et 9 noires. On tire 3 boules l'une après l'autre, sans remise. Probabilité qu'elles soient de trois couleurs différentes ? De la même couleur ? Mêmes questions avec remise." },
+    { cle: 'quatre jetons de lettres posés en ligne', enonce: "Un sac contient 26 jetons, un par lettre (6 voyelles avec le y, 20 consonnes). On tire 4 jetons l'un après l'autre et on les pose de gauche à droite. Probabilité d'obtenir 4 consonnes ? Le mot MARE ?" },
+    { cle: 'cinq chansons dans un ordre au hasard', enonce: "Un lecteur joue 5 chansons dans un ordre au hasard. Combien d'ordres possibles ? Probabilité de commencer par la chanson 3 ? De commencer par la 2 et de finir par la 4 ?" },
+    { cle: 'quatre fiches tirées à l’examen', enonce: "Un élève tire 4 fiches parmi 60 ; il n'a étudié que 20 sujets. Probabilité qu'il connaisse les quatre fiches ? Aucune ? Exactement trois ?" },
+    { cle: 'gagner au Lotto', enonce: "Au Lotto, on coche 6 numéros parmi 45 ; au tirage sortent 6 numéros puis un complémentaire. Avec une grille, probabilité de gagner le gros lot ? Le rang 2 (5 des 6 numéros et le complémentaire) ?" },
+    { cle: 'une machine à sous à trois roues', enonce: "Une machine à sous a 3 roues de 8 fruits différents. Combien d'affichages ? Probabilité que les trois roues montrent le même fruit ?" },
+    { cle: 'Exemple — des mains de poker dans un jeu de 32 cartes', enonce: "On reçoit 5 cartes d'un jeu de 32. Combien de mains contiennent un carré ? Un brelan ? Deux paires ? Une seule paire ? Quelle est la probabilité de recevoir un carré ?" },
+    { cle: 'somme 9 ou somme 10 avec trois dés', enonce: "Avec trois dés, les sommes 9 et 10 s'écrivent chacune de 6 façons. Explique pourquoi la somme 10 sort pourtant plus souvent." },
+  ],
+  'triangle-pascal': [
+    { cle: 'développer (a + b)⁷ avec le triangle', enonce: "Sachant que $(a+b)^6 = a^6 + 6a^5b + 15a^4b^2 + 20a^3b^3 + 15a^2b^4 + 6ab^5 + b^6$, écris le développement de $(a+b)^7$ et compare ses coefficients aux nombres $C_7^p$." },
+    { cle: 'Démonstration — Cₙ⁰ = Cₙⁿ = 1', enonce: "Démontre que $C_n^0 = C_n^n = 1$." },
+    { cle: 'Démonstration — la relation de Pascal', enonce: "Démontre la relation de Pascal : $C_n^p = C_{n-1}^{p-1} + C_{n-1}^p$." },
+    { cle: 'Démonstration — Cₙᵖ = Cₙⁿ⁻ᵖ', enonce: "Démontre que $C_n^p = C_n^{n-p}$." },
+    { cle: 'des droites, des poignées de main et des équipes', enonce: "Combien de droites passent par deux de $n$ points (jamais trois alignés), pour $n$ = 3, 4, 5, 6, 7, 10 ? Combien de poignées de main dans un groupe de 8 ? Combien d'équipes de 3 parmi 3, 4, 5, 6 personnes ? Où lit-on ces nombres dans le triangle de Pascal ?" },
+    { cle: 'les chemins vers chaque boîte', enonce: "Une planche de Galton a 6 rangées d'écrous et 7 boîtes A à G. Combien de chemins une bille peut-elle suivre ? Combien mènent à chaque boîte ?" },
+    { cle: 'dix mille billes sur la planche', enonce: "On verse $10\\,000$ billes sur la planche de Galton à 6 rangées. Combien de billes environ arrivent dans la boîte C ? Un forain donne-t-il la même valeur à chaque boîte ?" },
+  ],
+  },
   // Appariement PAR CLÉ (build strict : `CHAPITRES_ENONCES_VERIFIES`) — la clé est le badge ou le label du bloc d'exemple.
   // Démonstrations = celles du manuel 4h (distance à l'origine, composantes de AB, milieu, critère d'orthogonalité).
   'calcul-vectoriel-espace': {
@@ -3446,7 +3520,7 @@ export function apparierEnoncesDemonstration(chapitreSlug: string, section: Chap
 
 /** Chapitres dont l'appariement énoncé ↔ exemple est EXIGÉ complet au build (aucun énoncé orphelin,
  * aucun bloc sans énoncé). */
-export const CHAPITRES_ENONCES_VERIFIES = ['fonctions-reciproques-cyclometriques', 'fonctions-exponentielles-logarithmes', 'integrales-primitives', 'calcul-vectoriel-espace', 'analytique-espace', 'probabilite', 'fonctions-logarithmes', 'fonctions-exponentielles', 'primitives-integrales', 'caracteristiques-fonctions-reference', 'trigonometrie', 'equations-inequations-second-degre', 'statistique-descriptive', 'suites', 'limites-asymptotes', 'fonction-second-degre', 'cercle-trigonometrique-triangles', 'geometrie-dans-espace', 'calcul-vectoriel', 'geometrie-analytique-plane', 'derivees-applications', 'nombres-complexes', 'fonctions-composees', 'probabilites', 'analyse-combinatoire', 'variables-aleatoires', 'lieux-geometriques', 'coniques', 'statistique-deux-variables', 'nombres-reels-suites', 'fonctions-trigonometriques', 'limites-et-asymptotes', 'continuite', 'derivees-et-applications', 'statistique-a-deux-variables', 'equations-inequations-trigonometriques', 'orthogonalite-espace', 'geometrie-vectorielle', 'geometrie-analytique-espace']
+export const CHAPITRES_ENONCES_VERIFIES = ['fonctions-reciproques-cyclometriques', 'fonctions-exponentielles-logarithmes', 'integrales-primitives', 'calcul-vectoriel-espace', 'analytique-espace', 'probabilite', 'combinatoire', 'fonctions-logarithmes', 'fonctions-exponentielles', 'primitives-integrales', 'caracteristiques-fonctions-reference', 'trigonometrie', 'equations-inequations-second-degre', 'statistique-descriptive', 'suites', 'limites-asymptotes', 'fonction-second-degre', 'cercle-trigonometrique-triangles', 'geometrie-dans-espace', 'calcul-vectoriel', 'geometrie-analytique-plane', 'derivees-applications', 'nombres-complexes', 'fonctions-composees', 'probabilites', 'analyse-combinatoire', 'variables-aleatoires', 'lieux-geometriques', 'coniques', 'statistique-deux-variables', 'nombres-reels-suites', 'fonctions-trigonometriques', 'limites-et-asymptotes', 'continuite', 'derivees-et-applications', 'statistique-a-deux-variables', 'equations-inequations-trigonometriques', 'orthogonalite-espace', 'geometrie-vectorielle', 'geometrie-analytique-espace']
 
 /** Bloc de DÉMONSTRATION (« Démonstration — … », « Démonstration alternative — … ») : seuls ces
  * blocs alimentent le type « Formule + démonstration ». Les exemples résolus (calculs) ne sont plus
@@ -5907,6 +5981,88 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
         enonce: "Pourquoi la distance parcourue est-elle l'aire sous la courbe de la vitesse ?",
         corrige:
           "Pendant un court instant $\\Delta t$, la vitesse change peu : la distance parcourue vaut à peu près $v(t) \\cdot \\Delta t$, l'aire d'un rectangle fin. En additionnant ces rectangles, on obtient l'aire sous la courbe de la vitesse.",
+      },
+    ],
+  },
+  combinatoire: {
+    groupements: [
+      {
+        enonce: "Dans le procédé des petites cases, pourquoi faut-il remplir d'abord la case qui a une contrainte ?",
+        corrige: "Le nombre de choix d'une case dépend de ce qui est déjà placé. Si la case contrainte est remplie en dernier, le nombre de choix des autres cases n'est plus fixe : par exemple, le premier chiffre a 8 choix si le 9 est gardé pour la fin. En commençant par la case contrainte, chaque case a un nombre de choix bien connu.",
+      },
+      {
+        enonce: "Quand faut-il multiplier et quand faut-il additionner les nombres de choix ?",
+        corrige: "On multiplie des choix faits l'un et l'autre (les cases d'un même groupement). On additionne des cas qui s'excluent, l'un ou l'autre : par exemple, des skis alpins ou des skis de randonnée.",
+      },
+    ],
+    arrangements: [
+      {
+        enonce: "Pourquoi $A_n^p$ est-il le produit de $p$ nombres qui descendent à partir de $n$ ?",
+        corrige: "Il y a $p$ cases. La première a $n$ choix ; chaque élément choisi n'est plus disponible, donc chaque case a un choix de moins que la précédente. La $p$-ième case a $n - p + 1$ choix.",
+      },
+      {
+        enonce: "Pourquoi, avec répétitions, a-t-on $B_n^p = n^p$ ?",
+        corrige: "Un élément déjà choisi peut revenir : chaque case garde ses $n$ choix. On multiplie $p$ fois le nombre $n$, ce qui donne $n^p$.",
+      },
+    ],
+    permutations: [
+      {
+        enonce: "Pourquoi une permutation simple est-elle un arrangement particulier ?",
+        corrige: "C'est un arrangement qui utilise tous les éléments : $p = n$. On a donc $P_n = A_n^n = n!$.",
+      },
+      {
+        enonce: "Pourquoi pose-t-on $0! = 1$ ?",
+        corrige: "Pour que la formule $A_n^p = \\dfrac{n!}{(n-p)!}$ reste vraie quand $p = n$ : $A_n^n = \\dfrac{n!}{0!}$ doit valoir $n!$, donc $0!$ doit valoir 1.",
+      },
+    ],
+    'permutations-repetitions': [
+      {
+        enonce: "Pourquoi divise-t-on $n!$ par $n_1!\\,n_2!\\cdots n_p!$ quand des éléments sont identiques ?",
+        corrige: "Si on numérote les éléments identiques, on obtient $n!$ rangements. Mais échanger des éléments identiques donne le même mot : chaque mot est compté $n_1!\\,n_2!\\cdots n_p!$ fois. On divise donc par ce nombre.",
+      },
+      {
+        enonce: "Pourquoi retire-t-on 1 pour compter les anagrammes d'un mot ?",
+        corrige: "Une anagramme est un mot différent du mot de départ. Le nombre de permutations des lettres compte aussi le mot de départ : on le retire.",
+      },
+    ],
+    combinaisons: [
+      {
+        enonce: "Pourquoi divise-t-on $A_n^p$ par $p!$ pour obtenir $C_n^p$ ?",
+        corrige: "$A_n^p$ compte les listes ordonnées. Un même groupe de $p$ éléments donne $p!$ listes, une par ordre de ses éléments. En regroupant ces listes, on compte chaque groupe une seule fois : $C_n^p = \\dfrac{A_n^p}{p!}$.",
+      },
+      {
+        enonce: "Pourquoi compte-t-on « au moins un » en passant par le contraire ?",
+        corrige: "« Au moins un » regroupe beaucoup de cas : un, deux, trois… Son contraire est un seul cas : « aucun ». On compte le total, puis on retire les groupements qui n'en ont aucun.",
+      },
+    ],
+    'reconnaitre-groupement': [
+      {
+        enonce: "Comment sais-tu si un groupement est une combinaison ou un arrangement ?",
+        corrige: "On se demande si le groupement change quand on échange deux de ses éléments. Si non (une équipe, une main de cartes), c'est une combinaison. Si oui (un code, un podium, un bureau avec des rôles), c'est un arrangement ou une permutation.",
+      },
+      {
+        enonce: "Pourquoi deux dés identiques donnent-ils moins de résultats que deux dés de couleurs différentes ?",
+        corrige: "Avec deux dés discernables, (2 ; 5) et (5 ; 2) sont deux résultats différents : $6^2 = 36$. Avec des dés identiques, on ne peut pas les distinguer : il reste $C_6^2 = 15$ paires de valeurs différentes et 6 doubles, soit 21.",
+      },
+    ],
+    probabilites: [
+      {
+        enonce: "Pourquoi faut-il compter les cas favorables et les cas possibles avec le même type de groupement ?",
+        corrige: "Une probabilité est un quotient de deux nombres de cas de même nature. Si les cas possibles sont comptés sans ordre et les favorables avec ordre, chaque cas favorable est compté plusieurs fois : le quotient est faux.",
+      },
+      {
+        enonce: "Avec trois dés, pourquoi la somme 10 sort-elle plus souvent que la somme 9, alors que chacune s'écrit de 6 façons ?",
+        corrige: "Les issues de même chance sont les résultats ordonnés (1er, 2e, 3e dé) : il y en a 216. Une décomposition avec trois nombres différents donne 6 résultats, avec deux nombres pareils 3, avec trois pareils 1. On trouve 25 résultats pour 9 et 27 pour 10.",
+      },
+    ],
+    'triangle-pascal': [
+      {
+        enonce: "Pourquoi chaque ligne du triangle de Pascal se lit-elle de la même façon dans les deux sens ?",
+        corrige: "Parce que $C_n^p = C_n^{n-p}$ : choisir les $p$ éléments qu'on garde revient à choisir les $n - p$ qu'on laisse.",
+      },
+      {
+        enonce: "Sur une planche de Galton à 6 rangées, pourquoi la boîte du milieu reçoit-elle le plus de billes ?",
+        corrige: "Un chemin est une suite de 6 choix gauche ou droite : 64 chemins de même chance. La boîte du milieu demande 3 fois « droite » sur 6 : $C_6^3 = 20$ chemins, le plus grand nombre de la ligne 6. Les boîtes du bord n'ont qu'un chemin chacune.",
       },
     ],
   },
