@@ -5037,6 +5037,41 @@ isolé, 0 `.katex-error`.
   (leurs sections ont maintenant deux générateurs). Vérifié : 2 000 tirages par variante (recalcul
   indépendant, saisies justes autrement écrites, « − », illisible), parcours iPhone 13 (390 px,
   0 erreur console), documents réels 2 séries + aménagée sans débordement, collecteur 0 égalité fausse.
+## 4e, Chapitre 5 — redécoupage en 11 points sur les synthèses du manuel (15/12/2026)
+
+Demande du professeur : les chapitres anciens ont moins de points, plus longs ; redécouper celui-ci sur les synthèses du
+manuel 4e (S1–S6). Décision : « Angles associés » et « Équations trigonométriques » (absents de ce chapitre du manuel)
+GARDÉS tels quels. Premier chapitre redécoupé : mode d'emploi et mécanisme dans `content-authoring.md`, « Redécouper un
+chapitre : correspondance des anciens points ».
+- **Plan** : 1 `cercle`, 2 `identite`, 3 `remarquables`, 4 `associes`, 5 `equations` (inchangés) ; partie « Les triangles
+  quelconques » : 6 `loi-sinus` (« Le triangle quelconque : la loi des sinus », `anciensIds: ['triangle']` — héritier
+  principal), 7 `loi-cosinus` (« La loi des cosinus (Al-Kashi) »), 8 `quelle-formule` (« Résoudre un triangle : quelle
+  formule utiliser ? »), 9 `aire-triangle` (« L'aire d'un triangle quelconque ») ; 10 `triangulation`, 11 `revision`
+  (ids gardés). L'ancien point 6 (61 blocs) est réparti SANS PERTE dans 6–9 (`origineBlocs`, ordre relatif gardé) :
+  loi des sinus + démonstration + AAS + SSA / cas ambigu + carte gen74 ; Al-Kashi + démonstration + SSS / SAS ; choix de la
+  loi (tableau des données, « choisir la bonne loi », exemples, cartes gen19, gen73, gen81) ; aire ½·ab·sin Ĉ + démonstration
+  + quadrilatère + carte gen75. Cartes « Teste-toi » : les 4 anciennes réparties (`origineCartes`), 8 nouvelles (formule des
+  sinus, quand l'utiliser ; Al-Kashi pour b, Â = 90° ; deux angles + un côté, trois côtés ; aire : données, calcul).
+  `essentiel` / `enTroisPhrases` écrits par point d'après le texte d'avant.
+- **Ajouts depuis le manuel** (ce qui manquait, en français facile, lexique existant) : forme d'Al-Kashi pour les côtés b et c
+  (« même règle en tournant les lettres », S4) ; « Résoudre un triangle, c'est trouver ses côtés et ses angles inconnus ; il
+  faut trois données dont au moins un côté — trois angles ne fixent pas la taille » (S5) ; figure en repère d'Al-Kashi
+  reprise dans le point « aire » (démonstration S6 lisible sans revenir en arrière). Le reste du manuel (axe des tangentes,
+  valeurs particulières, tableau « si on connaît… ») était déjà au site.
+- **Retouches de texte** (formules identiques) : renvoi « (points [[#loi-sinus,#loi-cosinus]]) » dans l'introduction des
+  lois ; « (point [[#loi-cosinus]]) … La voici à nouveau. » avant la figure de l'aire ; étiquette « aire (formule du point
+  [[#aire-triangle]]) » de l'exemple SAS ; présentation du quiz de fin (thèmes par point).
+- **Suivi partout** : liens et `utilise` de `calcul-vectoriel.ts` (loi des sinus / des cosinus) et 5e (6h)
+  `geometrie-vectorielle` (loi des cosinus) ; lexique (`etape`) ; panneau des évaluations (`generateursPilote.ts` : gen74 →
+  sinus, gen19 / gen73 / gen81 → quelle formule, gen75 → aire ; thèmes vrai/faux ; `ENONCES_DEMONSTRATION`,
+  `QUESTIONS_COMPREHENSION`, questions « Formule » de `niveau4e.ts` réparties par point, ids gardés) ; renvois des corrigés
+  (`corrigeTriangles.ts` : `COURS_SINUS` 6, `COURS_COSINUS` 7, `COURS_QUELLE_FORMULE` 8, `COURS_AIRE` 9,
+  `COURS_TRIANGULATION` 10, attribués par sens dans gen19, gen58, gen73–75, gen77, gen80, gen81).
+- **Rien de perdu pour les classes** : lecture traduite de toutes les données gardées (inventaire dans `content-authoring.md`) ;
+  preuves : `scripts/verif-revision-points/purs.mjs` (contenu d'avant tiré de git : 192 blocs retrouvés, 188 identiques,
+  4 retouchés, 3 nouveaux ; 13 cartes ; questions « Formule », démonstrations, compréhension ; clés de chaque stockage) et
+  `scripts/verif-revision-points/navigateur.mjs` (Playwright, faux Supabase).
+
 ## 5e (4h), Chapitre 2 — lots B, C et D de l'audit (générateurs 5gen6–5gen13)
 
 Lot B (retours de saisie) : illisible sans tentative et message par nature de champ, messages ciblés,

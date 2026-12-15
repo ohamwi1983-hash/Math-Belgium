@@ -14,6 +14,9 @@ paths:
   - "src/components/motsDuCoursContexte.tsx"
   - "scripts/controle-lisibilite.mjs"
   - "scripts/lisibilite/**"
+  - "src/lib/correspondancePoints*.ts"
+  - "scripts/verifier-correspondance-points.mjs"
+  - "scripts/verif-revision-points/**"
 ---
 
 # Conventions de rédaction du contenu (`ChapterContent`)
@@ -254,6 +257,71 @@ N'IMPORTE quel champ de texte (RichText, `tag`, `description`, cellules `rows`, 
   « « Titre exact d'un chapitre », point 3 » restent écrits avec le numéro du SITE ; ils sont TRADUITS À L'AFFICHAGE sur la
   page d'un générateur quand un réglage s'applique (`lib/traductionRenvoisCours.ts`). Un nouveau renvoi de générateur
   s'écrit dans une de ces formes, d'un seul nœud de texte (jamais « point {n} » coupé en deux par JSX).
+
+## Redécouper un chapitre : correspondance des anciens points (15/12/2026)
+
+Un chapitre EN LIGNE peut être redécoupé (un point long coupé en plusieurs, pilote : 4e « Cercle trigonométrique et
+triangles quelconques », ancien point `triangle` → `loi-sinus`, `loi-cosinus`, `quelle-formule`, `aire-triangle`).
+Priorité absolue : **rien ne se perd** pour les élèves et les professeurs. Aucune donnée n'est migrée ni réécrite (base,
+navigateur) : tout est TRADUIT À LA LECTURE par un mécanisme générique.
+
+**Données** (`ChapterSection`, `types.ts`) :
+- `anciensIds?: string[]` — sur l'héritier PRINCIPAL (un seul par ancien id) : l'adresse `#ancien`, la dernière étape, le
+  choix d'UN point y mènent ;
+- `origineBlocs?: (string | null)[]` — une entrée par bloc de `blocks` : `'ancien:rang'` (rang dans l'ancien point) ou
+  `null` (bloc nouveau) ;
+- `origineCartes?: (string | null)[]` — idem pour `cartes` (`'ancien:indice'`).
+Règles (contrôle bloquant `scripts/verifier-correspondance-points.mjs`, lancé par `npm run build`) : un ancien id n'existe
+plus comme point ; chaque rang (bloc, carte) de l'ancien point apparaît exactement une fois ; un point qui GARDE son id
+garde ses blocs aux mêmes rangs (il ne gagne des blocs qu'à la fin : sinon « id:rang » deviendrait ambigu) ; plus aucune
+table du site ne cite l'ancien id (générateurs du panneau, thèmes vrai/faux, « Formule », compréhension, démonstrations,
+lexique, liens et `utilise` des autres chapitres, renvois `[[#…]]`).
+
+**Module** `lib/correspondancePoints.ts` (pur ; `correspondancePointsSite.ts` pour une donnée qui ne porte que des slugs) :
+`pointActuel` (héritier principal), `pointsActuels` (tous les héritiers, ordre du chapitre), `traduireIdsPoints`,
+`blocActuel(ch, id, rang)`, `carteActuelle(ch, 'id:n')`, `ancienPoint` (l'ancien point reconstitué), `traduireCleDiapo`.
+Règle de traduction : un point VU / compris / coché / masqué → tous ses héritiers ; un point CHOISI seul (dernière étape,
+« Reprendre », adresse) → le principal ; un bloc, une carte, un passage, une annotation → leur place exacte ; « L'essentiel »
+et le titre → le principal.
+
+**Inventaire des données traduites** (où → comment ; preuve : `scripts/verif-revision-points/purs.mjs`, Playwright
+`scripts/verif-revision-points/navigateur.mjs`) :
+- adresse `/{niveau}/{slug}#ancien` (liens partagés, QR, anciennes pages de classe) → `ChapterPage` remplace le fragment
+  par le principal ; `?etape=` du lanceur de projection, `?etapes=` de la projection et du plan de révision → héritiers ;
+- navigateur de l'élève : `parcours:{niveau}/{slug}` (lues → héritiers, dernière → principal), `cartes:…` (`carteActuelle`),
+  `parcours:derniere-etape`, `pasCompris:v1` (passages à leur nouveau point et rang, question gardée une fois, « déjà
+  signalé » pour chaque héritier, lot sur le principal), `suivi:plan:v1` (étapes et tâches faites ; signature de l'interro
+  annoncée comparée après traduction), `projection:{niveau}/{slug}`, `impression:{niveau}/{slug}` ;
+- compte (Supabase, LECTURE seulement) : séances du carnet `parties` / `evaluation_parties` (`carnet.ts::traduireParties` :
+  point entier → héritiers, sous-partie `ancien/slug` → la même sous-partie dans son nouveau point), évaluations annoncées
+  (`choixDepuisStockage`), « Mon ordre des points » 0023 (`ordrePoints.ts::reglageTraduit` : héritiers à la place de
+  l'ancien, masqués avec lui ; aussi l'ordre reçu par l'élève avec le code), annotations de projection (navigateur,
+  compte 0020, cours publiés : clés de diapo `ancien:rang` → `point:rang`, pages blanches et exercices fusionnés),
+  signalements « pas encore compris » (carte du professeur, `traduireSignalement`), corrections du cours 0018
+  (`traduireCibleCorrection` : cible de bloc, ajout, masquage, carte ; autre champ → principal, sinon « mise de côté ») ;
+- plans d'évaluation (coffre, navigateur, partage « nouveaux exercices ») : `evaluationPayload.ts::traduireLignesAnciennes`
+  au rechargement (exercice → point du générateur, vrai/faux → point du thème, questions choisies → point dont la banque
+  les contient, tirage au hasard réparti) ; `?matiere=` d'un ancien lien → héritiers ; résumé du coffre (nature d'une
+  question ouverte retrouvée par numéro ET titre) ;
+- page de classe déjà publiée : liens d'étapes et « Je prépare mon interro » passent par l'adresse et le plan (traduits) ;
+  le carnet republie seul la version traduite à la prochaine ouverture.
+**Ce qui ne se traduit pas (voulu)** : documents déjà générés et plans rejoués à l'identique (titre et numéro de section
+figés dans `series`, comme sur le papier imprimé) ; texte déjà copié dans Smartschool ; choix de pages partagées de la
+séance en cours (`sessionStorage`, une séance) ; proposition « Matière vue » de fin de projection gardée 14 jours (la séance
+qu'elle crée est traduite à la relecture).
+
+**Mode d'emploi** pour redécouper un autre chapitre :
+1. garder les ids des points qui ne bougent pas ; nouveaux ids pour les points nés du découpage ; l'ancien id sur
+   l'héritier principal (`anciensIds`) ;
+2. déplacer les blocs (script de découpage plutôt qu'à la main) et écrire `origineBlocs` / `origineCartes` ; nouveaux blocs
+   (`null`) seulement là où il manque quelque chose ; nouveaux encarts en fin de point ;
+3. suivre les tables : `generateursPilote.ts`, `QUIZ_THEMES_EVALUATION_PILOTE`, `ENONCES_DEMONSTRATION` (clés = labels :
+   ne pas renommer), `QUESTIONS_COMPREHENSION`, `questionsFormules/` (ids gardés), lexique (`etape`), liens nommés et
+   `utilise` des autres chapitres (vers le BON héritier), renvois « (cours, point n) » des générateurs (tous les numéros
+   à partir du premier point découpé), renvois `[[#…]]` du chapitre ;
+4. `node scripts/verifier-correspondance-points.mjs`, `scripts/verifier-liens-chapitres.mjs`, `controle:lisibilite`,
+   `controle:lecture`, puis adapter `scripts/verif-revision-points/purs.mjs` (commit de référence, ancien id, héritiers,
+   retouches annoncées) et `navigateur.mjs`.
 
 ## Chapitres autonomes : jamais de numéro de chapitre, liens nommés, champ `utilise`
 
