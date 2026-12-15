@@ -15,31 +15,32 @@ export const nombresComplexes: ChapterContent = {
 
   sections: [
     {
-      id: 'operationsbase',
+      id: 'ensemble-c',
       number: 1,
-      title: 'Opérations de base et puissances de i',
-      kicker: 'i²=−1, forme a+bi, conjugué, division',
-      titreCourt: 'Opérations de base',
-      partie: 'Calculer dans ℂ',
+      title: 'L\'ensemble ℂ des nombres complexes',
+      kicker: 'i² = −1, forme a + bi, réels et imaginaires purs, conjugué',
+      titreCourt: 'L\'ensemble ℂ',
+      partie: 'L\'ensemble ℂ',
+      // Redécoupage du 15/12/2026 (synthèses du manuel) : héritier principal de l'ancien point « operationsbase ».
+      anciensIds: ['operationsbase'],
       essentiel: [
         '$i^2 = -1$ ; un nombre complexe s\'écrit $z = a+bi$, de partie réelle a et de partie imaginaire b. Deux complexes sont égaux si leurs parties réelles et leurs parties imaginaires le sont.',
-        'Conjugué : $\\bar{z} = a-bi$ et $z\\cdot\\bar{z} = a^2+b^2$. Pour diviser, multiplie par le conjugué du **dénominateur**. Aucune relation d\'ordre dans ℂ.',
-        'Les puissances de i suivent un cycle de période 4 : $1, i, -1, -i$. Pour $i^n$, garde le reste de la division de n par 4.',
+        'Partie imaginaire nulle : un réel. Partie réelle nulle : un imaginaire pur. Conjugué : $\\bar{z} = a-bi$ et $z\\cdot\\bar{z} = a^2+b^2$.',
       ],
       enTroisPhrases: [
         'Les nombres complexes ajoutent un nombre $i$ tel que $i^2 = -1$.',
-        'Un complexe s\'écrit $z = a+bi$ ; pour diviser, multiplie par le conjugué du **dénominateur**.',
-        'Les puissances de $i$ se répètent tous les 4 : $1, i, -1, -i$.',
+        'Un complexe s\'écrit $z = a+bi$, avec une partie réelle et une partie imaginaire.',
+        'Le conjugué de $a+bi$ est $a-bi$ : ne le confonds pas avec l\'opposé.',
       ],
       cartes: [
-        { question: 'Calcule $(2+i)(3-i)$.', reponse: '$6 - 2i + 3i - i^2 = 7+i$.' },
-        { question: 'Écris $\\dfrac{1+i}{1-i}$ sous la forme a + bi.', reponse: '$\\dfrac{(1+i)^2}{(1-i)(1+i)} = \\dfrac{2i}{2} = i$.' },
-        { question: 'Que vaut $i^{2021}$ ?', reponse: '$2021 = 4 \\times 505 + 1$, donc $i^{2021} = i$.' },
         { question: 'Où est l\'erreur dans $\\sqrt{(-1)\\cdot(-1)} = \\sqrt{-1}\\cdot\\sqrt{-1}$ ?', reponse: '$\\sqrt{ab} = \\sqrt{a}\\cdot\\sqrt{b}$ n\'est vrai que pour $a \\geq 0$ et $b \\geq 0$.' },
+        { question: '$-4i$ est-il un réel ou un imaginaire pur ?', reponse: 'Un imaginaire pur : sa partie réelle est nulle.' },
+        { question: 'Conjugué et opposé de $3-2i$ ?', reponse: '$\\overline{3-2i} = 3+2i$ et $-(3-2i) = -3+2i$.' },
       ],
+      origineCartes: ['operationsbase:3', null, null],
+      origineBlocs: ['operationsbase:0', 'operationsbase:2', 'operationsbase:3', null, 'operationsbase:4', 'operationsbase:5', 'operationsbase:6', 'operationsbase:9', 'operationsbase:10', 'operationsbase:11', 'operationsbase:15', 'operationsbase:16'],
       blocks: [
         { kind: 'video', title: 'Le nombre i, la forme a+bi, égalité, addition et multiplication', youtubeId: 'wx8rh7lg4Ek' },
-        { kind: 'video', title: 'Conjugué, division et puissances de i', youtubeId: '3wItJZm7MW0' },
         {
           kind: 'intuition',
           label: 'Une histoire déjà vécue',
@@ -50,6 +51,14 @@ export const nombresComplexes: ChapterContent = {
           kind: 'definition',
           items: [
             'ℝ n\'a aucune solution à $x^2=-1$. Tu ajoutes donc un nouveau nombre, $i$, tel que $i^2=-1$. Tout nombre de la forme $z = a+bi$ (avec $a,b \\in \\mathbb{R}$) s\'appelle un **nombre complexe**. $a$ est sa **partie réelle** ($Re(z)$), $b$ sa **partie imaginaire** ($Im(z)$). L\'ensemble des nombres complexes se note ℂ. ℝ en fait partie : ce sont les complexes de partie imaginaire nulle. Et ℝ contient lui-même ℚ, ℤ et ℕ : ℕ⊂ℤ⊂ℚ⊂ℝ.',
+          ],
+        },
+        {
+          kind: 'definition',
+          label: 'Réels et imaginaires purs',
+          items: [
+            'Si $b=0$, le complexe $z=a+0i=a$ est un **réel**. Si $a=0$, le complexe $z=0+bi=bi$ est un **imaginaire pur** : sa partie réelle est nulle.',
+            'Par exemple, $-3$ et $\\sqrt{2}$ sont réels, $2i$ et $-i\\sqrt{5}$ sont imaginaires purs. $5+3i$ n\'est ni l\'un ni l\'autre. Le nombre 0 est à la fois réel et imaginaire pur.',
           ],
         },
         {
@@ -78,7 +87,7 @@ export const nombresComplexes: ChapterContent = {
           kind: 'historique',
           titre: "Des nombres « impossibles » pour résoudre de vraies équations",
           text:
-            'Vers 1545, le mathématicien italien **Jérôme Cardan** rencontre deux fois des racines carrées de nombres négatifs. D\'abord dans un problème du second degré : partager 10 en deux parts dont le produit vaut 40. Les parts devraient valoir $5+\\sqrt{-15}$ et $5-\\sqrt{-15}$. Leur somme fait bien 10, et leur produit vaut $25-(-15)=40$. Mais Cardan juge ces quantités « aussi subtiles qu\'inutiles ». Ensuite dans sa formule des équations du troisième degré. Appliquée à $x^3=15x+4$, elle donne $x=\\sqrt[3]{2+\\sqrt{-121}}+\\sqrt[3]{2-\\sqrt{-121}}$. Pourtant, l\'équation a une solution réelle évidente, $x=4$. Un autre Italien, **Rafael Bombelli**, débloque la situation dans son Algebra (1572, page de titre ci-contre). Il calcule **avec** ces racines « impossibles », comme si elles suivaient les règles habituelles. Il montre alors que les deux racines cubiques valent $2+\\sqrt{-1}$ et $2-\\sqrt{-1}$. Leur somme vaut… 4. C\'est la première preuve que ces nombres, même mal compris, sont un outil de calcul valable. L\'exemple « le calcul de Bombelli », plus bas dans ce point, refait son calcul.',
+            'Vers 1545, le mathématicien italien **Jérôme Cardan** rencontre deux fois des racines carrées de nombres négatifs. D\'abord dans un problème du second degré : partager 10 en deux parts dont le produit vaut 40. Les parts devraient valoir $5+\\sqrt{-15}$ et $5-\\sqrt{-15}$. Leur somme fait bien 10, et leur produit vaut $25-(-15)=40$. Mais Cardan juge ces quantités « aussi subtiles qu\'inutiles ». Ensuite dans sa formule des équations du troisième degré. Appliquée à $x^3=15x+4$, elle donne $x=\\sqrt[3]{2+\\sqrt{-121}}+\\sqrt[3]{2-\\sqrt{-121}}$. Pourtant, l\'équation a une solution réelle évidente, $x=4$. Un autre Italien, **Rafael Bombelli**, débloque la situation dans son Algebra (1572, page de titre ci-contre). Il calcule **avec** ces racines « impossibles », comme si elles suivaient les règles habituelles. Il montre alors que les deux racines cubiques valent $2+\\sqrt{-1}$ et $2-\\sqrt{-1}$. Leur somme vaut… 4. C\'est la première preuve que ces nombres, même mal compris, sont un outil de calcul valable. L\'exemple « le calcul de Bombelli », au point [[#multiplication]], refait son calcul.',
           image: {
             src: '/images/historique/bombelli-algebra.gif',
             alt: "Page de titre de l'Algebra de Rafael Bombelli (1572)",
@@ -92,28 +101,8 @@ export const nombresComplexes: ChapterContent = {
           label: 'Nombres complexes égaux',
           items: [
             '$(a_1+b_1i) = (a_2+b_2i) \\iff a_1=a_2$ et $b_1=b_2$',
-            'Deux complexes sont égaux **seulement** s\'ils ont la même partie réelle **et** la même partie imaginaire. Une égalité « à peu près » ne suffit jamais. Tu peux donc **identifier** les deux parties séparément dans une équation entre complexes. Partie réelle avec partie réelle, partie imaginaire avec partie imaginaire. Tu t\'en serviras pour la racine carrée, au point [[#affixesracines]].',
+            'Deux complexes sont égaux **seulement** s\'ils ont la même partie réelle **et** la même partie imaginaire. Une égalité « à peu près » ne suffit jamais. Tu peux donc **identifier** les deux parties séparément dans une équation entre complexes. Partie réelle avec partie réelle, partie imaginaire avec partie imaginaire. Tu t\'en serviras pour la racine carrée, au point [[#racines-carrees]].',
           ],
-        },
-        {
-          kind: 'methode',
-          label: 'Opérations de base',
-          items: [
-            '**Addition/soustraction** : traite séparément les parties réelles et ' +
-              'imaginaires. $(a+bi) \\pm (c+di) = (a\\pm c) + (b\\pm d)i$',
-            '**Multiplication** : développe comme un produit de deux parenthèses, puis remplace $i^2$ par $-1$. $(a+bi)(c+di) = ac+adi+bci+bdi^2 = (ac-bd) + (ad+bc)i$',
-          ],
-        },
-        {
-          kind: 'exemple',
-          badge: 'produit de deux complexes',
-          formula: 'Calcule $(2+i)(3-i)$.',
-          steps: [
-            { tag: 'développer comme deux binômes', text: '$(2+i)(3-i) = 2\\cdot3-2i+3i-i^2 = 6+i-i^2$' },
-            { tag: 'remplacer i² par −1', text: '$6+i-(-1) = 6+i+1$' },
-            { tag: 'regrouper partie réelle et partie imaginaire', text: '$(6+1)+i = 7+i$' },
-          ],
-          result: { tag: 'résultat', text: '$7+i$' },
         },
         {
           kind: 'piege',
@@ -146,7 +135,304 @@ export const nombresComplexes: ChapterContent = {
           kind: 'piege',
           label: 'Jamais de √ sur un nombre négatif',
           text:
-            'On définit $i$ par $i^2 = -1$, jamais par $i = \\sqrt{-1}$. Pour un négatif, passe par $i^2$ : $-4 = 4i^2$. Les solutions de $x^2 = -4$ sont donc $x = \\pm 2i$, sans écrire $\\sqrt{-4} = \\sqrt{4}\\cdot\\sqrt{-1}$. Les règles $\\sqrt{ab} = \\sqrt{a}\\cdot\\sqrt{b}$ et $\\sqrt{a/b} = \\sqrt{a}/\\sqrt{b}$ sont réservées aux réels positifs. Bombelli, ci-dessous, écrit encore $\\sqrt{-121}$. C\'était la façon d\'écrire de son époque, bien avant l\'arrivée de $i$.',
+            'On définit $i$ par $i^2 = -1$, jamais par $i = \\sqrt{-1}$. Pour un négatif, passe par $i^2$ : $-4 = 4i^2$. Les solutions de $x^2 = -4$ sont donc $x = \\pm 2i$, sans écrire $\\sqrt{-4} = \\sqrt{4}\\cdot\\sqrt{-1}$. Les règles $\\sqrt{ab} = \\sqrt{a}\\cdot\\sqrt{b}$ et $\\sqrt{a/b} = \\sqrt{a}/\\sqrt{b}$ sont réservées aux réels positifs. Bombelli (« Le sais-tu ? » de ce point) écrivait encore $\\sqrt{-121}$. C\'était la façon d\'écrire de son époque, bien avant l\'arrivée de $i$.',
+        },
+        {
+          kind: 'definition',
+          label: 'Conjugué',
+          items: [
+            'Le conjugué de $z = a+bi$ est $\\bar{z} = a-bi$ : même partie réelle, partie ' +
+              'imaginaire opposée.',
+            '$z+\\bar{z} = 2a$ (réel) $\\quad z\\cdot\\bar{z} = a^2+b^2$ (réel positif ou nul)',
+          ],
+        },
+        {
+          kind: 'piege',
+          text:
+            'Le conjugué de $z$ n\'est **pas** son opposé $-z$ ! Le conjugué change seulement le signe de la partie **imaginaire** ($a-bi$). L\'opposé change les **deux** signes ($-a-bi$).',
+        },
+      ],
+    },
+    {
+      id: 'plan-gauss',
+      number: 2,
+      title: 'Le plan de Gauss : l\'affixe d\'un point',
+      kicker: 'affixe, plan d\'Argand ou de Gauss, axe réel, axe imaginaire',
+      titreCourt: 'Le plan de Gauss',
+      partie: 'L\'ensemble ℂ',
+      // Redécoupage du 15/12/2026 (synthèses du manuel) : héritier principal de l'ancien point « affixesracines ».
+      anciensIds: ['affixesracines'],
+      essentiel: [
+        '$z = a+bi$ est l\'affixe du point $M(a;b)$ du plan de Gauss (ou plan d\'Argand) ; le vecteur $\\vec{AB}$ a pour affixe $z_B - z_A$.',
+        'Les réels sont sur l\'axe réel (horizontal), les imaginaires purs sur l\'axe imaginaire (vertical).',
+        'Le point d\'affixe $\\bar{z}$ est le symétrique de $M$ par rapport à l\'axe réel ; celui d\'affixe $-z$, par rapport à $O$.',
+      ],
+      enTroisPhrases: [
+        'Chaque complexe $z = a+bi$ est l\'affixe d\'un point $M(a;b)$ du plan.',
+        'Les réels sont sur l\'axe horizontal, les imaginaires purs sur l\'axe vertical.',
+        'Le conjugué est le reflet dans l\'axe réel, l\'opposé le symétrique par rapport à $O$.',
+      ],
+      cartes: [
+        { question: 'Quel point a pour affixe $\\bar{z}$ ?', reponse: 'Le symétrique de M par rapport à l\'axe réel.' },
+        { question: 'Quel point a pour affixe $-2i$ ?', reponse: 'Le point $(0;-2)$, sur l\'axe imaginaire.' },
+        { question: 'Où sont les points dont l\'affixe est un réel ?', reponse: 'Sur l\'axe réel, l\'axe horizontal.' },
+      ],
+      origineCartes: ['affixesracines:3', null, null],
+      origineBlocs: ['affixesracines:0', 'affixesracines:1', 'affixesracines:2', null, null, 'affixesracines:4', 'affixesracines:5', null],
+      blocks: [
+        { kind: 'video', title: 'Affixes, plan d\'Argand et racine carrée d\'un complexe', youtubeId: '44TNtPom7L0' },
+        {
+          kind: 'intuition',
+          label: 'Le plan complexe, comme une carte',
+          text:
+            'Pense à une carte, ou à un GPS : une position se donne par deux coordonnées, est-ouest et nord-sud. Dans le plan d\'Argand, c\'est pareil. La partie réelle joue le rôle de l\'est-ouest, la partie imaginaire celui du nord-sud. Chaque nombre complexe devient un point précis (ou une flèche depuis l\'origine). Ce n\'est plus juste une formule avec un $i$ dedans.',
+        },
+        {
+          kind: 'definition',
+          label: 'Définition — affixe, plan d\'Argand',
+          items: [
+            'À tout nombre complexe $z=a+bi$, tu associes le point $M(a;b)$ du plan : $z$ est l\'**affixe** de $M$. Ce plan s\'appelle le **plan d\'Argand**. Il a un axe « Re » (partie réelle) et un axe « Im » (partie imaginaire). Le vecteur $\\vec{OM}$ a la même affixe que le point $M$. Plus généralement, le vecteur $\\vec{AB}$ a pour affixe $z_B - z_A$.',
+          ],
+        },
+        {
+          kind: 'definition',
+          label: 'Axe réel, axe imaginaire',
+          items: [
+            'Ce plan s\'appelle aussi le **plan de Gauss**, ou plan complexe. Son axe horizontal est l\'**axe réel** : les réels $a$ y sont les points $(a;0)$. Son axe vertical est l\'**axe imaginaire** : les imaginaires purs $bi$ y sont les points $(0;b)$.',
+            'Un complexe qui n\'est ni réel ni imaginaire pur est un point hors des deux axes. Par exemple, $3+2i$ est le point $M(3;2)$.',
+          ],
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'complexPlane',
+            xMin: -3,
+            xMax: 4.5,
+            yMin: -2.5,
+            yMax: 3,
+            points: [
+              { x: 3, y: 2, label: 'M : 3+2i', tone: 'accent', labelPos: 'above' },
+              { x: -2, y: 0, label: '−2', tone: 'good', labelPos: 'below' },
+              { x: 0, y: -2, label: '−2i', tone: 'bad', labelPos: 'right' },
+            ],
+            vectors: [
+              { from: { x: 3, y: 2 }, to: { x: 3, y: 0 }, tone: 'faint', dashed: true },
+              { from: { x: 3, y: 2 }, to: { x: 0, y: 2 }, tone: 'faint', dashed: true },
+            ],
+            caption:
+              'Le réel $-2$ est sur l\'axe réel (vert), l\'imaginaire pur $-2i$ sur l\'axe imaginaire (rouge). Le point $M$ d\'affixe $3+2i$ est hors des axes : sa partie réelle 3 se lit en bas, sa partie imaginaire 2 à gauche.',
+          },
+        },
+        {
+          kind: 'definition',
+          label: 'Conjugué, opposé : deux symétries',
+          items: [
+            'Si $M$ a pour affixe $z$, regarde le point d\'affixe $\\bar{z}$. C\'est le **symétrique** de $M$ **par rapport à l\'axe réel** : même abscisse, ordonnée opposée.',
+            'Le point d\'affixe $-z$ est le **symétrique** de $M$ **par rapport à l\'origine** $O$. Celui d\'affixe $-\\bar{z}$ est son symétrique par rapport à l\'axe imaginaire.',
+          ],
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'complexPlane',
+            xMin: -3,
+            xMax: 3,
+            yMin: -2,
+            yMax: 2,
+            points: [
+              { x: 2, y: 1, label: 'z = 2+i', tone: 'accent', labelPos: 'above' },
+              { x: 2, y: -1, label: '2−i', tone: 'good', labelPos: 'below' },
+              { x: -2, y: -1, label: '−2−i', tone: 'bad', labelPos: 'below' },
+              { x: -2, y: 1, label: '−2+i', tone: 'ink', labelPos: 'above' },
+            ],
+            vectors: [
+              { from: { x: 2, y: 1 }, to: { x: 2, y: -1 }, tone: 'faint', dashed: true },
+              { from: { x: 2, y: 1 }, to: { x: -2, y: -1 }, tone: 'faint', dashed: true },
+              { from: { x: 2, y: 1 }, to: { x: -2, y: 1 }, tone: 'faint', dashed: true },
+            ],
+            caption:
+              'Pour $z=2+i$ : $\\bar{z}=2-i$ (vert, reflet dans l\'axe réel) et $-z=-2-i$ (rouge, demi-tour autour de $O$). Enfin, $-\\bar{z}=-2+i$ (noir, reflet dans l\'axe imaginaire).',
+          },
+        },
+        {
+          kind: 'historique',
+          titre: 'Un plan pour voir les nombres « imaginaires »',
+          text:
+            'Pendant deux siècles, les nombres comme $i$ servent à calculer, sans qu\'on sache les dessiner. En 1797, **Caspar Wessel**, qui dresse des cartes du Danemark, présente une idée neuve à l\'Académie de Copenhague. Il représente ces nombres par des flèches du plan. Son texte, imprimé en 1799, reste presque inconnu pendant cent ans. En 1806, **Jean-Robert Argand**, un Genevois qui vit à Paris, publie la même idée sans signer son livre. On lui doit aussi le mot « module ». En 1831, le grand mathématicien allemand **Carl Friedrich Gauss** fait enfin connaître ce plan à tous. Il lance aussi le nom « nombre complexe ». Voilà pourquoi on parle du plan d\'Argand ou du plan de Gauss.',
+          image: {
+            src: '/images/historique/gauss.jpg',
+            alt: 'Portrait de Carl Friedrich Gauss',
+            caption: 'Carl Friedrich Gauss (1777–1855), portrait d’après Christian Albrecht Jensen (1840), copie de Gottlieb Biermann (1887).',
+          },
+        },
+      ],
+    },
+    {
+      id: 'addition',
+      number: 3,
+      title: 'Addition et soustraction : comme des vecteurs',
+      kicker: 'somme, différence, milieu, distance, parallélogramme',
+      titreCourt: 'Addition',
+      partie: 'Calculer dans ℂ',
+      essentiel: [
+        'Somme : $(a_1+b_1i)+(a_2+b_2i) = (a_1+a_2)+(b_1+b_2)i$. Dans le plan, c\'est la somme de deux vecteurs.',
+        'Milieu : $z_M = \\dfrac{z_A+z_B}{2}$ ; distance : $AB = |z_B - z_A|$, avec $|a+bi| = \\sqrt{a^2+b^2}$.',
+      ],
+      enTroisPhrases: [
+        'On additionne les parties réelles, puis les parties imaginaires.',
+        'Dans le plan, la somme de deux complexes est la somme de deux vecteurs.',
+        'La distance $AB$ vaut $|z_B - z_A|$, jamais $|z_A+z_B|$.',
+      ],
+      cartes: [
+        { question: 'Calcule $(3-2i)+(1+5i)$.', reponse: '$(3+1)+(-2+5)i = 4+3i$.' },
+        { question: 'Distance AB pour $z_A = 1+2i$ et $z_B = 4+6i$ ?', reponse: '$|z_B - z_A| = |3+4i| = \\sqrt{9+16} = 5$.' },
+        { question: 'Affixe du milieu de [AB] pour $z_A = 2+i$ et $z_B = 4-3i$ ?', reponse: '$\\dfrac{6-2i}{2} = 3-i$.' },
+      ],
+      origineCartes: [null, 'affixesracines:0', null],
+      origineBlocs: [null, null, null, null, 'operationsbase:17', 'affixesracines:3', 'affixesracines:6', 'affixesracines:7', 'affixesracines:8'],
+      blocks: [
+        {
+          kind: 'definition',
+          label: 'Somme et différence de deux complexes',
+          items: [
+            '$(a_1+b_1i)+(a_2+b_2i) = (a_1+a_2)+(b_1+b_2)i$ : tu additionnes les parties réelles entre elles, puis les parties imaginaires entre elles.',
+            'La différence se calcule de la même façon : $(a_1+b_1i)-(a_2+b_2i) = (a_1-a_2)+(b_1-b_2)i$. Par exemple, $(3+i)+(1+2i) = 4+3i$ et $(3+i)-(1+2i) = 2-i$.',
+          ],
+        },
+        {
+          kind: 'intuition',
+          label: 'Additionner des complexes, c\'est additionner des vecteurs',
+          text:
+            'Le vecteur $\\vec{OM}$ a la même affixe que le point $M$. Additionner deux complexes revient donc à additionner deux vecteurs : leurs composantes s\'additionnent, comme les parties réelles et imaginaires. Sur la figure, le point d\'affixe $z_1+z_2$ est le 4e sommet du parallélogramme construit sur $\\vec{OM_1}$ et $\\vec{OM_2}$.',
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'complexPlane',
+            xMin: -1,
+            xMax: 5,
+            yMin: -1,
+            yMax: 4,
+            polygon: { points: [{ x: 0, y: 0 }, { x: 3, y: 1 }, { x: 4, y: 3 }, { x: 1, y: 2 }], tone: 'faint' },
+            vectors: [
+              { from: { x: 0, y: 0 }, to: { x: 3, y: 1 }, tone: 'accent' },
+              { from: { x: 0, y: 0 }, to: { x: 1, y: 2 }, tone: 'good' },
+              { from: { x: 0, y: 0 }, to: { x: 4, y: 3 }, tone: 'bad' },
+            ],
+            points: [
+              { x: 3, y: 1, label: 'M₁ : 3+i', tone: 'accent', labelPos: 'right' },
+              { x: 1, y: 2, label: 'M₂ : 1+2i', tone: 'good', labelPos: 'left' },
+              { x: 4, y: 3, label: '4+3i', tone: 'bad', labelPos: 'above' },
+              { x: 0, y: 0, label: 'O', tone: 'ink', labelPos: 'below' },
+            ],
+            caption:
+              '$z_1=3+i$ et $z_2=1+2i$ : leur somme $z_1+z_2=4+3i$ est le 4e sommet du parallélogramme construit sur $\\vec{OM_1}$ et $\\vec{OM_2}$.',
+          },
+        },
+        {
+          kind: 'methode',
+          label: 'Ce qui reste vrai, comme dans ℝ',
+          items: [
+            'Tu peux échanger les termes, $z_1+z_2=z_2+z_1$, et les regrouper comme tu veux. Ajouter 0 ne change rien : $z+0=z$.',
+            'L\'opposé de $z=a+bi$ est $-z=-a-bi$ : leur somme vaut 0. Soustraire $z_2$, c\'est ajouter son opposé.',
+            'Un complexe et son conjugué ont une somme réelle, $z+\\bar{z}=2a$, et une différence imaginaire pure, $z-\\bar{z}=2bi$.',
+          ],
+        },
+        {
+          kind: 'atelier',
+          tag: 'operations-plan-complexe-widget',
+          label: 'Manipule toi-même : les opérations, vues dans le plan',
+          caption:
+            'Déplace z et w, puis choisis une opération. La somme est le 4e sommet du parallélogramme. Le conjugué est le reflet de z dans l\'axe réel, et l\'opposé son symétrique par rapport à O. Multiplier par i fait tourner d\'un quart de tour. Chaque résultat s\'affiche aussi sous la forme a + bi.',
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'complexPlane',
+            xMin: -1,
+            xMax: 5,
+            yMin: -1,
+            yMax: 7,
+            points: [
+              { x: 1, y: 2, label: 'A', tone: 'accent', labelPos: 'left' },
+              { x: 4, y: 6, label: 'B', tone: 'accent', labelPos: 'right' },
+              { x: 2.5, y: 4, label: 'M', tone: 'good', labelPos: 'left' },
+            ],
+            vectors: [{ from: { x: 1, y: 2 }, to: { x: 4, y: 6 }, tone: 'accent' }],
+            caption: "Affixes de $A$ et $B$, de leur milieu $M$, et distance $AB=|z_B-z_A|$.",
+          },
+        },
+        {
+          kind: 'methode',
+          label: 'Milieu, distance, parallélogramme',
+          items: [
+            '$z_M = \\dfrac{z_A+z_B}{2} \\qquad AB = |z_B - z_A|$',
+            'La notation $|a+bi| = \\sqrt{a^2+b^2}$ désigne la **longueur** du vecteur d\'affixe $a+bi$. C\'est simplement le théorème de Pythagore, appliqué dans le plan d\'Argand. Tu étudieras cette longueur pour elle-même au point [[#module-argument]].',
+            '**Parallélogramme** : $ABCD$ (sommets dans cet ordre) est un parallélogramme ⟺ ses ' +
+              'diagonales $[AC]$ et $[BD]$ ont le même milieu ⟺ $z_A+z_C = z_B+z_D$. D\'où le ' +
+              '4e sommet : $z_D = z_A-z_B+z_C$.',
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'distance entre deux points',
+          formula: 'Calcule la distance $AB$, pour $z_A=1+2i$ et $z_B=4+6i$.',
+          steps: [
+            { tag: 'différence des affixes', text: '$z_B-z_A = (4-1)+(6-2)i = 3+4i$' },
+            { tag: 'module = Pythagore', text: '$|3+4i| = \\sqrt{3^2+4^2} = \\sqrt{9+16} = \\sqrt{25}$' },
+          ],
+          result: { tag: 'résultat', text: '$AB = \\sqrt{3^2+4^2} = 5$' },
+        },
+        {
+          kind: 'piege',
+          text:
+            'La distance $AB$ utilise la **différence** des affixes ($|z_B-z_A|$), jamais leur somme ! $|z_A+z_B|$ n\'est la distance entre aucune paire de points simplement reliés à $A$ et $B$.',
+        },
+      ],
+    },
+    {
+      id: 'multiplication',
+      number: 4,
+      title: 'Multiplication et puissances de i',
+      kicker: 'développer, remplacer i² par −1, cycle 1, i, −1, −i',
+      titreCourt: 'Multiplication',
+      partie: 'Calculer dans ℂ',
+      essentiel: [
+        'Multiplier : développe comme deux parenthèses, puis remplace $i^2$ par $-1$ : $(a+bi)(c+di) = (ac-bd)+(ad+bc)i$.',
+        'Les puissances de i suivent un cycle de période 4 : $1, i, -1, -i$. Pour $i^n$, garde le reste de la division de n par 4.',
+      ],
+      enTroisPhrases: [
+        'On multiplie deux complexes comme deux parenthèses.',
+        'Ensuite, on remplace $i^2$ par $-1$ et on regroupe.',
+        'Les puissances de $i$ se répètent tous les 4 : $1, i, -1, -i$.',
+      ],
+      cartes: [
+        { question: 'Calcule $(2+i)(3-i)$.', reponse: '$6 - 2i + 3i - i^2 = 7+i$.' },
+        { question: 'Que vaut $i^{2021}$ ?', reponse: '$2021 = 4 \\times 505 + 1$, donc $i^{2021} = i$.' },
+        { question: 'Développe $(1+i)^2$.', reponse: '$1+2i+i^2 = 2i$.' },
+      ],
+      origineCartes: ['operationsbase:0', 'operationsbase:2', null],
+      origineBlocs: ['operationsbase:7', 'operationsbase:8', 'operationsbase:12', 'operationsbase:22', 'operationsbase:23', 'operationsbase:24', 'operationsbase:25', 'operationsbase:26'],
+      blocks: [
+        {
+          kind: 'methode',
+          label: 'Opérations de base',
+          items: [
+            '**Addition/soustraction** : traite séparément les parties réelles et ' +
+              'imaginaires. $(a+bi) \\pm (c+di) = (a\\pm c) + (b\\pm d)i$',
+            '**Multiplication** : développe comme un produit de deux parenthèses, puis remplace $i^2$ par $-1$. $(a+bi)(c+di) = ac+adi+bci+bdi^2 = (ac-bd) + (ad+bc)i$',
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'produit de deux complexes',
+          formula: 'Calcule $(2+i)(3-i)$.',
+          steps: [
+            { tag: 'développer comme deux binômes', text: '$(2+i)(3-i) = 2\\cdot3-2i+3i-i^2 = 6+i-i^2$' },
+            { tag: 'remplacer i² par −1', text: '$6+i-(-1) = 6+i+1$' },
+            { tag: 'regrouper partie réelle et partie imaginaire', text: '$(6+1)+i = 7+i$' },
+          ],
+          result: { tag: 'résultat', text: '$7+i$' },
         },
         {
           kind: 'exemple',
@@ -163,66 +449,6 @@ export const nombresComplexes: ChapterContent = {
             { tag: 'vérifier dans l\'équation', text: '$4^3=64$ et $15\\cdot4+4=64\\ \\checkmark$' },
           ],
           result: { tag: 'solution réelle', text: '$x=4$ — les parties imaginaires se sont annulées' },
-        },
-        {
-          kind: 'definition',
-          label: 'Structure algébrique de ℂ',
-          items: [
-            'L\'addition et la multiplication se comportent dans ℂ exactement comme dans ℝ. Toutes deux sont **associatives** et **commutatives** : tu peux regrouper et échanger les termes comme tu veux. Elles ont un **élément neutre**, qui ne change rien (0 pour +, 1 pour ×). La multiplication est **distributive** sur l\'addition. Tout complexe $z$ a un **opposé** $-z$, et tout complexe **non nul** a un **inverse** $1/z$. On dit donc que ℂ est, comme ℝ, un corps commutatif : un ensemble où toutes ces règles de calcul marchent.',
-          ],
-        },
-        {
-          kind: 'piege',
-          text:
-            'Contrairement à ℝ, on ne peut pas ranger les complexes du plus petit au plus grand en respectant les opérations. On dit qu\'il n\'existe **aucune** relation d\'ordre dans ℂ. Des écritures comme $z_1 < z_2$ ou $z > 0$ n\'ont **aucun** sens pour des complexes non réels ! Seuls des nombres **réels** se comparent avec <, ≤, >, ≥ : parties réelles, parties imaginaires, longueurs… On ne compare jamais ainsi deux complexes pris au hasard.',
-        },
-        {
-          kind: 'definition',
-          label: 'Conjugué',
-          items: [
-            'Le conjugué de $z = a+bi$ est $\\bar{z} = a-bi$ : même partie réelle, partie ' +
-              'imaginaire opposée.',
-            '$z+\\bar{z} = 2a$ (réel) $\\quad z\\cdot\\bar{z} = a^2+b^2$ (réel positif ou nul)',
-          ],
-        },
-        {
-          kind: 'piege',
-          text:
-            'Le conjugué de $z$ n\'est **pas** son opposé $-z$ ! Le conjugué change seulement le signe de la partie **imaginaire** ($a-bi$). L\'opposé change les **deux** signes ($-a-bi$).',
-        },
-        {
-          kind: 'atelier',
-          tag: 'operations-plan-complexe-widget',
-          label: 'Manipule toi-même : les opérations, vues dans le plan',
-          caption:
-            'Déplace z et w, puis choisis une opération. La somme est le 4e sommet du parallélogramme. Le conjugué est le reflet de z dans l\'axe réel, et l\'opposé son symétrique par rapport à O. Multiplier par i fait tourner d\'un quart de tour. Chaque résultat s\'affiche aussi sous la forme a + bi.',
-        },
-        { kind: 'subheading', text: 'Division de deux complexes' },
-        {
-          kind: 'definition',
-          label: 'Formule générale de l\'inverse',
-          items: [
-            'Pour tout $z=a+bi$ **non nul**, l\'inverse de $z$ s\'obtient en multipliant par le conjugué : $\\dfrac{1}{z} = \\dfrac{\\bar{z}}{z\\bar{z}} = \\dfrac{a-bi}{a^2+b^2}$',
-            'C\'est le même principe qui sert juste en dessous. $z\\cdot\\bar{z}$ est toujours réel (rappel ci-dessus). Multiplier par $\\bar{z}$ fait donc disparaître $i$ du dénominateur.',
-          ],
-        },
-        {
-          kind: 'methode',
-          label: 'Méthode',
-          items: [
-            'Pour diviser par $c+di$, multiplie le numérateur et le dénominateur par le conjugué du **dénominateur**, $c-di$. Le dénominateur devient alors réel ($c^2+d^2$).',
-          ],
-        },
-        {
-          kind: 'exemple',
-          badge: 'quotient par le conjugué',
-          formula: 'Écris $\\dfrac{1+i}{1-i}$ sous la forme $a+bi$.',
-          steps: [
-            { tag: 'multiplier par le conjugué du dénominateur', text: '$\\dfrac{1+i}{1-i} = \\dfrac{(1+i)(1+i)}{(1-i)(1+i)}$' },
-            { tag: 'numérateur', text: '$(1+i)^2 = 1+2i+i^2 = 1+2i-1 = 2i$' },
-            { tag: 'dénominateur, devenu réel', text: '$(1-i)(1+i) = 1-i^2 = 1+1 = 2$, d\'où $\\dfrac{2i}{2}$' },
-          ],
-          result: { tag: 'résultat', text: '$i$' },
         },
         { kind: 'subheading', text: 'Puissances de i' },
         {
@@ -269,6 +495,72 @@ export const nombresComplexes: ChapterContent = {
           ],
           result: { tag: 'résultat', text: '$i^{2021} = i^1 = i$' },
         },
+      ],
+    },
+    {
+      id: 'inverse-quotient',
+      number: 5,
+      title: 'Inverse et quotient : multiplier par le conjugué',
+      kicker: 'inverse, division, pas d\'ordre dans ℂ',
+      titreCourt: 'Inverse et quotient',
+      partie: 'Calculer dans ℂ',
+      essentiel: [
+        'Pour diviser, multiplie le numérateur et le dénominateur par le conjugué du **dénominateur**. L\'inverse de $z = a+bi$ non nul est $\\dfrac{a-bi}{a^2+b^2}$.',
+        'Aucune relation d\'ordre dans ℂ : on ne compare pas deux complexes non réels avec < ou >.',
+      ],
+      enTroisPhrases: [
+        'Diviser par un complexe, c\'est multiplier par son inverse.',
+        'On multiplie en haut et en bas par le conjugué du **dénominateur**.',
+        'On ne compare jamais deux complexes non réels avec $<$ ou $>$.',
+      ],
+      cartes: [
+        { question: 'Écris $\\dfrac{1+i}{1-i}$ sous la forme a + bi.', reponse: '$\\dfrac{(1+i)^2}{(1-i)(1+i)} = \\dfrac{2i}{2} = i$.' },
+        { question: 'Inverse de $3+4i$ ?', reponse: '$\\dfrac{3-4i}{(3+4i)(3-4i)} = \\dfrac{3-4i}{25}$.' },
+        { question: 'Peut-on écrire $2i > i$ ?', reponse: 'Non : il n\'y a pas d\'ordre dans ℂ.' },
+      ],
+      origineCartes: ['operationsbase:1', null, null],
+      origineBlocs: ['operationsbase:1', 'operationsbase:18', 'operationsbase:19', 'operationsbase:20', 'operationsbase:21', 'operationsbase:13', 'operationsbase:14', 'operationsbase:27', 'operationsbase:28'],
+      blocks: [
+        { kind: 'video', title: 'Conjugué, division et puissances de i', youtubeId: '3wItJZm7MW0' },
+        { kind: 'subheading', text: 'Division de deux complexes' },
+        {
+          kind: 'definition',
+          label: 'Formule générale de l\'inverse',
+          items: [
+            'Pour tout $z=a+bi$ **non nul**, l\'inverse de $z$ s\'obtient en multipliant par le conjugué : $\\dfrac{1}{z} = \\dfrac{\\bar{z}}{z\\bar{z}} = \\dfrac{a-bi}{a^2+b^2}$',
+            'C\'est le même principe qui sert juste en dessous. $z\\cdot\\bar{z}$ est toujours réel (rappel ci-dessus). Multiplier par $\\bar{z}$ fait donc disparaître $i$ du dénominateur.',
+          ],
+        },
+        {
+          kind: 'methode',
+          label: 'Méthode',
+          items: [
+            'Pour diviser par $c+di$, multiplie le numérateur et le dénominateur par le conjugué du **dénominateur**, $c-di$. Le dénominateur devient alors réel ($c^2+d^2$).',
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'quotient par le conjugué',
+          formula: 'Écris $\\dfrac{1+i}{1-i}$ sous la forme $a+bi$.',
+          steps: [
+            { tag: 'multiplier par le conjugué du dénominateur', text: '$\\dfrac{1+i}{1-i} = \\dfrac{(1+i)(1+i)}{(1-i)(1+i)}$' },
+            { tag: 'numérateur', text: '$(1+i)^2 = 1+2i+i^2 = 1+2i-1 = 2i$' },
+            { tag: 'dénominateur, devenu réel', text: '$(1-i)(1+i) = 1-i^2 = 1+1 = 2$, d\'où $\\dfrac{2i}{2}$' },
+          ],
+          result: { tag: 'résultat', text: '$i$' },
+        },
+        {
+          kind: 'definition',
+          label: 'Structure algébrique de ℂ',
+          items: [
+            'L\'addition et la multiplication se comportent dans ℂ exactement comme dans ℝ. Toutes deux sont **associatives** et **commutatives** : tu peux regrouper et échanger les termes comme tu veux. Elles ont un **élément neutre**, qui ne change rien (0 pour +, 1 pour ×). La multiplication est **distributive** sur l\'addition. Tout complexe $z$ a un **opposé** $-z$, et tout complexe **non nul** a un **inverse** $1/z$. On dit donc que ℂ est, comme ℝ, un corps commutatif : un ensemble où toutes ces règles de calcul marchent.',
+          ],
+        },
+        {
+          kind: 'piege',
+          text:
+            'Contrairement à ℝ, on ne peut pas ranger les complexes du plus petit au plus grand en respectant les opérations. On dit qu\'il n\'existe **aucune** relation d\'ordre dans ℂ. Des écritures comme $z_1 < z_2$ ou $z > 0$ n\'ont **aucun** sens pour des complexes non réels ! Seuls des nombres **réels** se comparent avec <, ≤, >, ≥ : parties réelles, parties imaginaires, longueurs… On ne compare jamais ainsi deux complexes pris au hasard.',
+        },
         {
           kind: 'astuce',
           label: 'Toujours vérifier',
@@ -286,116 +578,37 @@ export const nombresComplexes: ChapterContent = {
       ],
     },
     {
-      id: 'affixesracines',
-      number: 2,
-      title: 'Affixes et racines carrées',
-      kicker: 'affixe, plan d\'Argand, milieu, racine carrée',
-      titreCourt: 'Affixes et racines carrées',
+      id: 'racines-carrees',
+      number: 6,
+      title: 'Racines carrées dans ℂ',
+      kicker: 'réel négatif, système x² − y², 2xy, x² + y²',
+      titreCourt: 'Racines carrées',
       partie: 'Calculer dans ℂ',
       essentiel: [
-        '$z = a+bi$ est l\'affixe du point $M(a;b)$ du plan d\'Argand ; $\\vec{AB}$ a pour affixe $z_B - z_A$. Milieu : $z_M = \\dfrac{z_A+z_B}{2}$ ; distance : $AB = |z_B - z_A|$.',
+        'Un réel négatif $-k$ a deux racines carrées : $\\pm i\\sqrt{k}$.',
         'Racines carrées de $a+bi$ : $x^2-y^2 = a$, $2xy = b$ et $x^2+y^2 = \\sqrt{a^2+b^2}$ ; le signe de b fixe le signe relatif de x et y.',
         'Un complexe non nul a toujours exactement deux racines carrées, opposées.',
       ],
       enTroisPhrases: [
-        'Chaque complexe $z = a+bi$ est l\'affixe d\'un point $M(a;b)$ du plan.',
-        'La distance $AB$ vaut $|z_B - z_A|$, et le milieu a pour affixe $\\dfrac{z_A+z_B}{2}$.',
-        'Un complexe non nul a toujours exactement deux racines carrées, opposées.',
+        'Dans ℂ, un nombre négatif a deux racines carrées.',
+        'Pour $a+bi$, on résout $x^2-y^2 = a$, $2xy = b$ et $x^2+y^2 = \\sqrt{a^2+b^2}$.',
+        'Un complexe non nul a toujours deux racines carrées, opposées.',
       ],
       cartes: [
-        { question: 'Distance AB pour $z_A = 1+2i$ et $z_B = 4+6i$ ?', reponse: '$|z_B - z_A| = |3+4i| = \\sqrt{9+16} = 5$.' },
+        { question: 'Racines carrées de $-16$ ?', reponse: '$4i$ et $-4i$, car $-16 = 16i^2$.' },
         { question: 'Racines carrées de $3+4i$ ?', reponse: '$x^2 = 4$, $y^2 = 1$, x et y de même signe : $\\pm(2+i)$.' },
         { question: 'Racines carrées de $5-12i$ ?', reponse: '$3-2i$ et $-3+2i$ : $2xy < 0$, x et y de signes opposés.' },
-        { question: 'Quel point a pour affixe $\\bar{z}$ ?', reponse: 'Le symétrique de M par rapport à l\'axe réel.' },
       ],
+      origineCartes: [null, 'affixesracines:1', 'affixesracines:2'],
+      origineBlocs: [null, 'affixesracines:9', 'affixesracines:10', 'affixesracines:11', 'affixesracines:12', 'affixesracines:13', 'affixesracines:14', 'affixesracines:15', 'affixesracines:16', 'affixesracines:17', 'affixesracines:18'],
       blocks: [
-        { kind: 'video', title: 'Affixes, plan d\'Argand et racine carrée d\'un complexe', youtubeId: '44TNtPom7L0' },
-        {
-          kind: 'intuition',
-          label: 'Le plan complexe, comme une carte',
-          text:
-            'Pense à une carte, ou à un GPS : une position se donne par deux coordonnées, est-ouest et nord-sud. Dans le plan d\'Argand, c\'est pareil. La partie réelle joue le rôle de l\'est-ouest, la partie imaginaire celui du nord-sud. Chaque nombre complexe devient un point précis (ou une flèche depuis l\'origine). Ce n\'est plus juste une formule avec un $i$ dedans.',
-        },
-        {
-          kind: 'definition',
-          label: 'Définition — affixe, plan d\'Argand',
-          items: [
-            'À tout nombre complexe $z=a+bi$, tu associes le point $M(a;b)$ du plan : $z$ est l\'**affixe** de $M$. Ce plan s\'appelle le **plan d\'Argand**. Il a un axe « Re » (partie réelle) et un axe « Im » (partie imaginaire). Le vecteur $\\vec{OM}$ a la même affixe que le point $M$. Plus généralement, le vecteur $\\vec{AB}$ a pour affixe $z_B - z_A$.',
-          ],
-        },
-        {
-          kind: 'illustration',
-          illustration: {
-            kind: 'complexPlane',
-            xMin: -1,
-            xMax: 5,
-            yMin: -1,
-            yMax: 7,
-            points: [
-              { x: 1, y: 2, label: 'A', tone: 'accent', labelPos: 'left' },
-              { x: 4, y: 6, label: 'B', tone: 'accent', labelPos: 'right' },
-              { x: 2.5, y: 4, label: 'M', tone: 'good', labelPos: 'left' },
-            ],
-            vectors: [{ from: { x: 1, y: 2 }, to: { x: 4, y: 6 }, tone: 'accent' }],
-            caption: "Affixes de $A$ et $B$, de leur milieu $M$, et distance $AB=|z_B-z_A|$.",
-          },
-        },
-        {
-          kind: 'definition',
-          label: 'Conjugué, opposé : deux symétries',
-          items: [
-            'Si $M$ a pour affixe $z$, regarde le point d\'affixe $\\bar{z}$. C\'est le **symétrique** de $M$ **par rapport à l\'axe réel** : même abscisse, ordonnée opposée.',
-            'Le point d\'affixe $-z$ est le **symétrique** de $M$ **par rapport à l\'origine** $O$. Celui d\'affixe $-\\bar{z}$ est son symétrique par rapport à l\'axe imaginaire.',
-          ],
-        },
-        {
-          kind: 'illustration',
-          illustration: {
-            kind: 'complexPlane',
-            xMin: -3,
-            xMax: 3,
-            yMin: -2,
-            yMax: 2,
-            points: [
-              { x: 2, y: 1, label: 'z = 2+i', tone: 'accent', labelPos: 'above' },
-              { x: 2, y: -1, label: '2−i', tone: 'good', labelPos: 'below' },
-              { x: -2, y: -1, label: '−2−i', tone: 'bad', labelPos: 'below' },
-              { x: -2, y: 1, label: '−2+i', tone: 'ink', labelPos: 'above' },
-            ],
-            vectors: [
-              { from: { x: 2, y: 1 }, to: { x: 2, y: -1 }, tone: 'faint', dashed: true },
-              { from: { x: 2, y: 1 }, to: { x: -2, y: -1 }, tone: 'faint', dashed: true },
-              { from: { x: 2, y: 1 }, to: { x: -2, y: 1 }, tone: 'faint', dashed: true },
-            ],
-            caption:
-              'Pour $z=2+i$ : $\\bar{z}=2-i$ (vert, reflet dans l\'axe réel) et $-z=-2-i$ (rouge, demi-tour autour de $O$). Enfin, $-\\bar{z}=-2+i$ (noir, reflet dans l\'axe imaginaire).',
-          },
-        },
         {
           kind: 'methode',
-          label: 'Milieu, distance, parallélogramme',
+          label: 'Racines carrées d\'un réel négatif',
           items: [
-            '$z_M = \\dfrac{z_A+z_B}{2} \\qquad AB = |z_B - z_A|$',
-            'La notation $|a+bi| = \\sqrt{a^2+b^2}$ désigne la **longueur** du vecteur d\'affixe $a+bi$. C\'est simplement le théorème de Pythagore, appliqué dans le plan d\'Argand. Tu étudieras cette longueur pour elle-même au point [[#formetrigonometrique]].',
-            '**Parallélogramme** : $ABCD$ (sommets dans cet ordre) est un parallélogramme ⟺ ses ' +
-              'diagonales $[AC]$ et $[BD]$ ont le même milieu ⟺ $z_A+z_C = z_B+z_D$. D\'où le ' +
-              '4e sommet : $z_D = z_A-z_B+z_C$.',
+            'Un réel négatif $-k$ (avec $k>0$) s\'écrit $k\\,i^2$. Ses deux racines carrées sont donc $i\\sqrt{k}$ et $-i\\sqrt{k}$.',
+            'Par exemple, $-9 = 9i^2 = (3i)^2$ : les racines carrées de $-9$ sont $3i$ et $-3i$. Et les solutions de $z^2=-5$ sont $z=\\pm i\\sqrt{5}$.',
           ],
-        },
-        {
-          kind: 'exemple',
-          badge: 'distance entre deux points',
-          formula: 'Calcule la distance $AB$, pour $z_A=1+2i$ et $z_B=4+6i$.',
-          steps: [
-            { tag: 'différence des affixes', text: '$z_B-z_A = (4-1)+(6-2)i = 3+4i$' },
-            { tag: 'module = Pythagore', text: '$|3+4i| = \\sqrt{3^2+4^2} = \\sqrt{9+16} = \\sqrt{25}$' },
-          ],
-          result: { tag: 'résultat', text: '$AB = \\sqrt{3^2+4^2} = 5$' },
-        },
-        {
-          kind: 'piege',
-          text:
-            'La distance $AB$ utilise la **différence** des affixes ($|z_B-z_A|$), jamais leur somme ! $|z_A+z_B|$ n\'est la distance entre aucune paire de points simplement reliés à $A$ et $B$.',
         },
         { kind: 'subheading', text: 'Racine carrée d\'un nombre complexe' },
         {
@@ -473,7 +686,7 @@ export const nombresComplexes: ChapterContent = {
           kind: 'astuce',
           label: 'Autre chemin : la forme trigonométrique',
           text:
-            'Quand $z$ s\'écrit $re^{i\\theta}$ (point [[#formetrigonometrique]]), ses deux racines carrées sont $\\pm\\sqrt{r}\\,e^{i\\theta/2}$. Le module prend sa racine carrée, et l\'argument est divisé par 2. Pour $3+4i$, l\'argument n\'est pas remarquable : la méthode du système reste alors la plus directe. Cette idée se généralise aux racines $n$-ièmes, au point [[#racinesniemes]].',
+            'Quand $z$ s\'écrit $re^{i\\theta}$ (point [[#forme-exponentielle]]), ses deux racines carrées sont $\\pm\\sqrt{r}\\,e^{i\\theta/2}$. Le module prend sa racine carrée, et l\'argument est divisé par 2. Pour $3+4i$, l\'argument n\'est pas remarquable : la méthode du système reste alors la plus directe. Cette idée se généralise aux racines $n$-ièmes, au point [[#racinesniemes]].',
         },
         {
           kind: 'entrainement',
@@ -487,7 +700,7 @@ export const nombresComplexes: ChapterContent = {
     },
     {
       id: 'equationscomplexes',
-      number: 3,
+      number: 7,
       title: 'Équations dans ℂ',
       kicker: 'Δ<0, deux solutions conjuguées ; équations bicarrées',
       titreCourt: 'Équations dans ℂ',
@@ -635,7 +848,7 @@ export const nombresComplexes: ChapterContent = {
           label: 'Méthode',
           items: [
             'Pour $az^2+bz+c=0$ avec $a,b,c$ complexes ($a\\ne0$), calcule $\\Delta=b^2-4ac$. C\'est en général un complexe **non réel** : ni positif, ni négatif.',
-            'Cherche une racine carrée $\\delta$ de $\\Delta$ (un complexe tel que $\\delta^2=\\Delta$). Utilise la méthode du point [[#affixesracines]] : système $x^2-y^2$, $2xy$, $x^2+y^2$.',
+            'Cherche une racine carrée $\\delta$ de $\\Delta$ (un complexe tel que $\\delta^2=\\Delta$). Utilise la méthode du point [[#racines-carrees]] : système $x^2-y^2$, $2xy$, $x^2+y^2$.',
             'Les solutions sont $z=\\dfrac{-b\\pm\\delta}{2a}$ : la même formule que dans ℝ, avec $\\delta$ à la place de $\\sqrt{\\Delta}$. Vérifie-les avec la somme $z_1+z_2=-\\dfrac{b}{a}$ et le produit $z_1z_2=\\dfrac{c}{a}$.',
           ],
         },
@@ -651,7 +864,7 @@ export const nombresComplexes: ChapterContent = {
           steps: [
             { tag: 'discriminant', text: '$\\Delta=(-3)^2-4(3+i)=9-12-4i=-3-4i$' },
             {
-              tag: 'racine carrée de Δ (point [[#affixesracines]])',
+              tag: 'racine carrée de Δ (point [[#racines-carrees]])',
               text:
                 '$x^2-y^2=-3$, $2xy=-4$, $x^2+y^2=\\sqrt{(-3)^2+(-4)^2}=5$ : $x^2=1$, $y^2=4$, ' +
                 'et $x$, $y$ de signes opposés car $2xy<0$, d\'où $\\delta=\\pm(1-2i)$',
@@ -672,35 +885,42 @@ export const nombresComplexes: ChapterContent = {
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 36. Équations dans ℂ »',
         },
+        {
+          kind: 'astuce',
+          label: 'Des racines non réelles par paires',
+          text:
+            'Pour un polynôme à coefficients **réels**, les racines non réelles vont par paires conjuguées : il en a donc un nombre pair. Un tel polynôme de degré impair a donc toujours au moins une racine réelle. Par exemple, $z^3+8$ a la racine réelle $-2$ et la paire conjuguée $1\\pm i\\sqrt{3}$ (point [[#racinesniemes]]).',
+        },
       ],
     },
     {
-      id: 'formetrigonometrique',
-      number: 4,
-      title: 'Forme trigonométrique, module, argument',
-      kicker: 'module, argument, forme trigonométrique et exponentielle',
+      id: 'module-argument',
+      number: 8,
+      title: 'Module, argument, forme trigonométrique',
+      kicker: 'module, argument, z = r(cos θ + i sin θ)',
       titreCourt: 'Module et argument',
-      partie: 'Module, argument, puissances',
+      partie: 'Forme trigonométrique et exponentielle',
+      // Redécoupage du 15/12/2026 (synthèses du manuel) : héritier principal de l'ancien point « formetrigonometrique ».
+      anciensIds: ['formetrigonometrique'],
       essentiel: [
         'Module : $|z| = \\sqrt{a^2+b^2}$, la distance à l\'origine. Argument : l\'angle entre l\'axe des réels positifs et $\\vec{OM}$, donné dans $]-\\pi\\,;\\pi]$.',
-        '$z = r(\\cos\\theta+i\\sin\\theta) = re^{i\\theta}$, avec $r \\geq 0$. Si $a<0$, corrige $\\arctan(b/a)$ de $+\\pi$ (si $b\\ge0$) ou de $-\\pi$ (si $b<0$).',
-        'Un produit **multiplie** les modules et **additionne** les arguments ; un quotient divise les modules et soustrait les arguments.',
+        '$z = r(\\cos\\theta+i\\sin\\theta)$, avec $r \\geq 0$. Si $a<0$, corrige $\\arctan(b/a)$ de $+\\pi$ (si $b\\ge0$) ou de $-\\pi$ (si $b<0$).',
       ],
       enTroisPhrases: [
         'Un complexe se repère aussi par une longueur, le module, et un angle, l\'argument.',
-        '$|z| = \\sqrt{a^2+b^2}$ et $z = r(\\cos\\theta+i\\sin\\theta) = re^{i\\theta}$.',
-        'Un produit **multiplie** les modules et **additionne** les arguments.',
+        '$|z| = \\sqrt{a^2+b^2}$ et $z = r(\\cos\\theta+i\\sin\\theta)$.',
+        'Si $a<0$, il faut corriger $\\arctan(b/a)$ de $\\pi$.',
       ],
       cartes: [
-        { question: 'Forme exponentielle de $1+i\\sqrt{3}$ ?', reponse: '$2e^{i\\pi/3}$.' },
+        { question: 'Module de $3-4i$ ?', reponse: '$\\sqrt{3^2+(-4)^2} = \\sqrt{25} = 5$.' },
         { question: 'Argument de $-1-i$ ?', reponse: '$\\dfrac{\\pi}{4} - \\pi = -\\dfrac{3\\pi}{4}$ : troisième quadrant.' },
-        { question: 'Calcule $2e^{i\\pi/3} \\cdot 3e^{i\\pi/6}$.', reponse: '$6e^{i\\pi/2} = 6i$ : modules multipliés, arguments additionnés.' },
-        { question: 'Module et argument de $\\bar{z}$ ?', reponse: '$|\\bar{z}| = |z|$ et $\\arg(\\bar{z}) = -\\arg(z)$.' },
+        { question: 'Forme trigonométrique de $-5$ ?', reponse: '$5(\\cos\\pi+i\\sin\\pi)$ : module 5, argument $\\pi$.' },
       ],
+      origineCartes: [null, 'formetrigonometrique:1', null],
       utilise: [
         { cible: '6e-6h/fonctions-reciproques-cyclometriques#cyclometriques', poids: 'indispensable', rappel: 'arcsin : $[-1 ; 1] \\to [-\\pi/2 ; \\pi/2]$ ; arccos : $[-1 ; 1] \\to [0 ; \\pi]$ ; arctan : $\\mathbb{R} \\to \\; ]-\\pi/2 ; \\pi/2[$. arcsin(x) est l\'**unique** angle de son image dont le sinus vaut x.' },
-        { cible: '6e-6h/fonctions-exponentielles#limites', poids: 'utile', rappel: 'Pour $a>0$ : $a^p \\cdot a^q = a^{p+q}$ et $(a^p)^r = a^{pr}$ — la forme $re^{i\\theta}$ suit les mêmes règles.' },
       ],
+      origineBlocs: ['formetrigonometrique:0', 'formetrigonometrique:1', 'formetrigonometrique:2', 'formetrigonometrique:3', null, 'formetrigonometrique:7', 'formetrigonometrique:8', 'formetrigonometrique:9', 'formetrigonometrique:10', 'formetrigonometrique:11', null],
       blocks: [
         { kind: 'video', title: 'Forme trigonométrique, module, argument, produit et quotient', youtubeId: 'vu9w4a5RF20' },
         {
@@ -713,7 +933,7 @@ export const nombresComplexes: ChapterContent = {
           kind: 'definition',
           label: 'Module et argument',
           items: [
-            'Le **module** de $z=a+bi$ est sa distance à l\'origine : $|z| = \\sqrt{a^2+b^2}$, toujours positif ou nul. C\'est la même longueur qu\'au point [[#affixesracines]], pour la distance $AB=|z_B-z_A|$ : elle reçoit ici enfin son nom. L\'**argument** $\\arg(z)$ est l\'angle entre l\'axe des réels positifs et le vecteur $\\vec{OM}$. Il est défini à $2\\pi$ près : ajouter un tour complet ne change pas le point.',
+            'Le **module** de $z=a+bi$ est sa distance à l\'origine : $|z| = \\sqrt{a^2+b^2}$, toujours positif ou nul. C\'est la même longueur qu\'au point [[#addition]], pour la distance $AB=|z_B-z_A|$ : elle reçoit ici enfin son nom. L\'**argument** $\\arg(z)$ est l\'angle entre l\'axe des réels positifs et le vecteur $\\vec{OM}$. Il est défini à $2\\pi$ près : ajouter un tour complet ne change pas le point.',
           ],
         },
         {
@@ -736,31 +956,11 @@ export const nombresComplexes: ChapterContent = {
         },
         {
           kind: 'definition',
-          label: 'Forme trigonométrique et forme exponentielle',
+          label: 'Forme trigonométrique',
           items: [
-            '$z = r(\\cos\\theta+i\\sin\\theta) = re^{i\\theta}$',
-            'La seconde écriture, la forme exponentielle, vient directement de la formule ' +
-              'd\'Euler : $e^{i\\theta}=\\cos\\theta+i\\sin\\theta$.',
+            'Tout complexe non nul $z=a+bi$ s\'écrit $z=r(\\cos\\theta+i\\sin\\theta)$, avec $r=|z|=\\sqrt{a^2+b^2}$ et $\\theta=\\arg(z)$. C\'est sa **forme trigonométrique**.',
+            'Sur la figure, $a=r\\cos\\theta$ et $b=r\\sin\\theta$. Donc $\\cos\\theta=\\dfrac{a}{r}$, $\\sin\\theta=\\dfrac{b}{r}$ et, si $a\\neq0$, $\\tan\\theta=\\dfrac{b}{a}$.',
           ],
-        },
-        {
-          kind: 'historique',
-          titre: 'La formule élue la plus belle des mathématiques',
-          text:
-            'La relation $e^{i\\theta}=\\cos\\theta+i\\sin\\theta$ porte le nom du mathématicien suisse **Leonhard Euler**, qui la publie en 1748. Elle relie trois domaines qui semblaient n\'avoir rien en commun. Ce sont l\'exponentielle (algèbre), le cosinus et le sinus (trigonométrie), et $i$ (les nombres complexes). Son cas particulier pour $\\theta=\\pi$, $e^{i\\pi}+1=0$, est resté célèbre. Il réunit en une seule égalité les cinq constantes fondamentales $e$, $i$, $\\pi$, $1$ et $0$. En 1990, un sondage a été mené auprès des lecteurs de la revue Mathematical Intelligencer. Il a classé cette égalité en tête des **plus belles formules des mathématiques**.',
-          image: {
-            src: '/images/historique/euler.jpg',
-            alt: 'Portrait de Leonhard Euler',
-            caption:
-              'Leonhard Euler (1707–1783), portrait attribué à Jakob Emanuel Handmann, vers 1753.',
-          },
-        },
-        {
-          kind: 'atelier',
-          tag: 'euler-cercle-widget',
-          label: 'Manipule toi-même : eⁱᶿ, le point qui tourne',
-          caption:
-            'Fais varier θ : le point eⁱᶿ parcourt le cercle unité. Ses projections sur les axes donnent cos θ et sin θ. En θ = π, le point arrive en −1 : c\'est l\'identité d\'Euler, e puissance iπ plus 1 égale 0.',
         },
         {
           kind: 'piege',
@@ -796,6 +996,88 @@ export const nombresComplexes: ChapterContent = {
         },
         {
           kind: 'exemple',
+          badge: 'écrire sous forme trigonométrique',
+          formula: 'Écris $z=-2+2i\\sqrt{3}$ sous forme trigonométrique.',
+          steps: [
+            { tag: 'module', text: '$|z|=\\sqrt{(-2)^2+(2\\sqrt{3})^2}=\\sqrt{4+12}=\\sqrt{16}=4$' },
+            {
+              tag: 'argument : a < 0 et b > 0',
+              text: '$\\arctan\\dfrac{2\\sqrt{3}}{-2}=\\arctan(-\\sqrt{3})=-\\dfrac{\\pi}{3}$. Comme $a<0$ et $b\\ge0$, on ajoute $\\pi$ : $\\arg(z)=-\\dfrac{\\pi}{3}+\\pi=\\dfrac{2\\pi}{3}$',
+            },
+            {
+              tag: 'contrôle',
+              text: '$\\cos\\dfrac{2\\pi}{3}=-\\dfrac{1}{2}=\\dfrac{a}{r}$ et $\\sin\\dfrac{2\\pi}{3}=\\dfrac{\\sqrt{3}}{2}=\\dfrac{b}{r}\\ \\checkmark$',
+            },
+          ],
+          result: { tag: 'forme trigonométrique', text: '$z=4\\left(\\cos\\dfrac{2\\pi}{3}+i\\sin\\dfrac{2\\pi}{3}\\right)$' },
+        },
+      ],
+    },
+    {
+      id: 'forme-exponentielle',
+      number: 9,
+      title: 'La forme exponentielle : la formule d\'Euler',
+      kicker: 'eⁱᶿ = cos θ + i sin θ, z = r·eⁱᶿ',
+      titreCourt: 'Forme exponentielle',
+      partie: 'Forme trigonométrique et exponentielle',
+      essentiel: [
+        'Formule d\'Euler : $e^{i\\theta} = \\cos\\theta+i\\sin\\theta$. Forme exponentielle : $z = re^{i\\theta}$, avec $r = |z|$ et $\\theta = \\arg(z)$.',
+        'Les règles des puissances restent vraies : $e^{i\\theta_1}\\cdot e^{i\\theta_2} = e^{i(\\theta_1+\\theta_2)}$.',
+      ],
+      enTroisPhrases: [
+        'La formule d\'Euler s\'écrit $e^{i\\theta} = \\cos\\theta+i\\sin\\theta$.',
+        'Un complexe de module $r$ et d\'argument $\\theta$ s\'écrit $z = re^{i\\theta}$.',
+        'Avec $e^{i\\theta}$, on calcule comme avec des puissances.',
+      ],
+      cartes: [
+        { question: 'Forme exponentielle de $1+i\\sqrt{3}$ ?', reponse: '$2e^{i\\pi/3}$.' },
+        { question: 'Que vaut $e^{i\\pi}$ ?', reponse: '$\\cos\\pi+i\\sin\\pi = -1$.' },
+        { question: 'Écris $i$ sous forme exponentielle.', reponse: '$i = e^{i\\pi/2}$ : module 1, argument $\\dfrac{\\pi}{2}$.' },
+      ],
+      origineCartes: ['formetrigonometrique:0', null, null],
+      utilise: [
+        { cible: '6e-6h/fonctions-exponentielles#limites', poids: 'utile', rappel: 'Pour $a>0$ : $a^p \\cdot a^q = a^{p+q}$ et $(a^p)^r = a^{pr}$ — la forme $re^{i\\theta}$ suit les mêmes règles.' },
+      ],
+      origineBlocs: ['formetrigonometrique:4', 'formetrigonometrique:5', 'formetrigonometrique:6', null, 'formetrigonometrique:12'],
+      blocks: [
+        {
+          kind: 'definition',
+          label: 'Forme trigonométrique et forme exponentielle',
+          items: [
+            '$z = r(\\cos\\theta+i\\sin\\theta) = re^{i\\theta}$',
+            'La seconde écriture, la forme exponentielle, vient directement de la formule ' +
+              'd\'Euler : $e^{i\\theta}=\\cos\\theta+i\\sin\\theta$.',
+          ],
+        },
+        {
+          kind: 'historique',
+          titre: 'La formule élue la plus belle des mathématiques',
+          text:
+            'La relation $e^{i\\theta}=\\cos\\theta+i\\sin\\theta$ porte le nom du mathématicien suisse **Leonhard Euler**, qui la publie en 1748. Elle relie trois domaines qui semblaient n\'avoir rien en commun. Ce sont l\'exponentielle (algèbre), le cosinus et le sinus (trigonométrie), et $i$ (les nombres complexes). Son cas particulier pour $\\theta=\\pi$, $e^{i\\pi}+1=0$, est resté célèbre. Il réunit en une seule égalité les cinq constantes fondamentales $e$, $i$, $\\pi$, $1$ et $0$. En 1990, un sondage a été mené auprès des lecteurs de la revue Mathematical Intelligencer. Il a classé cette égalité en tête des **plus belles formules des mathématiques**.',
+          image: {
+            src: '/images/historique/euler.jpg',
+            alt: 'Portrait de Leonhard Euler',
+            caption:
+              'Leonhard Euler (1707–1783), portrait attribué à Jakob Emanuel Handmann, vers 1753.',
+          },
+        },
+        {
+          kind: 'atelier',
+          tag: 'euler-cercle-widget',
+          label: 'Manipule toi-même : eⁱᶿ, le point qui tourne',
+          caption:
+            'Fais varier θ : le point eⁱᶿ parcourt le cercle unité. Ses projections sur les axes donnent cos θ et sin θ. En θ = π, le point arrive en −1 : c\'est l\'identité d\'Euler, e puissance iπ plus 1 égale 0.',
+        },
+        {
+          kind: 'methode',
+          label: 'Calculer avec eⁱᶿ',
+          items: [
+            'Quelques valeurs à connaître : $e^{0}=1$, $e^{i\\pi/2}=i$, $e^{i\\pi}=-1$ et $1+i=\\sqrt{2}\\,e^{i\\pi/4}$.',
+            'Les règles des puissances restent vraies : $e^{i\\theta_1}\\cdot e^{i\\theta_2}=e^{i(\\theta_1+\\theta_2)}$ et $\\dfrac{e^{i\\theta_1}}{e^{i\\theta_2}}=e^{i(\\theta_1-\\theta_2)}$. Le conjugué de $e^{i\\theta}$ est $e^{-i\\theta}$. Tu le démontres au point [[#proprietes-trigo]].',
+          ],
+        },
+        {
+          kind: 'exemple',
           badge: 'passer à la forme exponentielle',
           formula: 'Écris sous forme exponentielle $z_1=1+i\\sqrt{3}$, $z_2=-1-i$ et $z_3=\\sqrt{3}-i$.',
           steps: [
@@ -820,6 +1102,40 @@ export const nombresComplexes: ChapterContent = {
             tag: 'formes exponentielles',
             text: '$z_1=2e^{i\\pi/3} \\qquad z_2=\\sqrt{2}\\,e^{-3i\\pi/4} \\qquad z_3=2e^{-i\\pi/6}$',
           },
+        },
+      ],
+    },
+    {
+      id: 'proprietes-trigo',
+      number: 10,
+      title: 'Produit, quotient, conjugué, inverse, puissance',
+      kicker: 'modules multipliés, arguments additionnés',
+      titreCourt: 'Produit et quotient',
+      partie: 'Forme trigonométrique et exponentielle',
+      essentiel: [
+        'Un produit **multiplie** les modules et **additionne** les arguments ; un quotient divise les modules et soustrait les arguments.',
+        'Conjugué : même module, argument opposé. Inverse : module inverse, argument opposé. Puissance : $(re^{i\\theta})^n = r^ne^{in\\theta}$.',
+      ],
+      enTroisPhrases: [
+        'En forme trigonométrique, on calcule sur les modules et les arguments.',
+        'Un produit **multiplie** les modules et **additionne** les arguments.',
+        'Le conjugué et l\'inverse ont un argument opposé.',
+      ],
+      cartes: [
+        { question: 'Calcule $2e^{i\\pi/3} \\cdot 3e^{i\\pi/6}$.', reponse: '$6e^{i\\pi/2} = 6i$ : modules multipliés, arguments additionnés.' },
+        { question: 'Module et argument de $\\bar{z}$ ?', reponse: '$|\\bar{z}| = |z|$ et $\\arg(\\bar{z}) = -\\arg(z)$.' },
+        { question: 'Module et argument de $(1+i)^4$ ?', reponse: 'Module $(\\sqrt{2})^4 = 4$, argument $4\\cdot\\dfrac{\\pi}{4} = \\pi$ : $(1+i)^4 = -4$.' },
+      ],
+      origineCartes: ['formetrigonometrique:2', 'formetrigonometrique:3', null],
+      origineBlocs: [null, 'formetrigonometrique:13', 'formetrigonometrique:14', 'formetrigonometrique:15', 'formetrigonometrique:16', 'formetrigonometrique:17', 'formetrigonometrique:18', null, null, null, null, 'formetrigonometrique:19', 'formetrigonometrique:20', 'formetrigonometrique:21', 'formetrigonometrique:22', 'formetrigonometrique:23', 'formetrigonometrique:24', 'formetrigonometrique:25', 'formetrigonometrique:26'],
+      blocks: [
+        {
+          kind: 'definition',
+          label: 'Deux complexes égaux, en forme trigonométrique',
+          items: [
+            'Deux complexes non nuls sont égaux s\'ils ont le **même module** et des arguments égaux à $2\\pi$ près : leurs arguments diffèrent d\'un multiple de $2\\pi$.',
+            'Par exemple, $2e^{i\\pi/3}$ et $2e^{7i\\pi/3}$ sont le même nombre, car $\\dfrac{7\\pi}{3}=\\dfrac{\\pi}{3}+2\\pi$.',
+          ],
         },
         {
           kind: 'methode',
@@ -896,6 +1212,51 @@ export const nombresComplexes: ChapterContent = {
           label: 'Manipule toi-même : modules et arguments',
           caption:
             'Fais glisser r₁, θ₁, r₂, θ₂, puis passe du produit au quotient. Le réglage de départ (r₁ = 2, θ₁ = 60°, r₂ = 3, θ₂ = 30°) reproduit exactement l\'exemple ci-dessus. Le produit z₁z₂ a pour module 6 et pour argument π⁄2. Le mode « × i répété » montre le quart de tour et le cycle 1, i, −1, −i.',
+        },
+        {
+          kind: 'definition',
+          label: 'Conjugué et inverse en forme trigonométrique',
+          items: [
+            'Pour $z=r(\\cos\\theta+i\\sin\\theta)=re^{i\\theta}$ non nul : $\\bar{z}=r(\\cos(-\\theta)+i\\sin(-\\theta))=re^{-i\\theta}$. Le conjugué a le même module et un argument opposé.',
+            '$\\dfrac{1}{z}=\\dfrac{1}{r}(\\cos(-\\theta)+i\\sin(-\\theta))=\\dfrac{1}{r}\\,e^{-i\\theta}$ : l\'inverse a le module inverse et un argument opposé.',
+            'Ces arguments sont opposés à $2\\pi$ près. Pour un réel négatif, par exemple $-3$, on a $\\bar{z}=z$ : son argument principal reste $\\pi$, jamais $-\\pi$.',
+          ],
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Démonstration — l\'inverse en forme trigonométrique',
+          blocks: [
+            { kind: 'para', text: '$\\bar{z}=r\\cos\\theta-ir\\sin\\theta=r(\\cos(-\\theta)+i\\sin(-\\theta))$ — car $\\cos(-\\theta)=\\cos\\theta$ et $\\sin(-\\theta)=-\\sin\\theta$' },
+            { kind: 'para', text: '$\\dfrac{1}{z}=\\dfrac{\\bar{z}}{z\\cdot\\bar{z}}$ — on multiplie en haut et en bas par le conjugué (point [[#inverse-quotient]])' },
+            { kind: 'para', text: '$z\\cdot\\bar{z}=a^2+b^2=r^2$ — le produit d\'un complexe et de son conjugué est le carré de son module' },
+            {
+              kind: 'para',
+              text:
+                'Donc $\\dfrac{1}{z}=\\dfrac{r(\\cos(-\\theta)+i\\sin(-\\theta))}{r^2}=\\dfrac{1}{r}(\\cos(-\\theta)+i\\sin(-\\theta))$. Le nombre devant est positif : c\'est une forme trigonométrique. Le module de $\\dfrac{1}{z}$ est $\\dfrac{1}{r}$, son argument est $-\\theta$.',
+            },
+          ],
+        },
+        {
+          kind: 'definition',
+          label: 'Puissance d\'un complexe',
+          items: [
+            '$[r(\\cos\\theta+i\\sin\\theta)]^n=r^n(\\cos(n\\theta)+i\\sin(n\\theta))$, pour tout entier naturel $n$. En forme exponentielle : $(re^{i\\theta})^n=r^n e^{in\\theta}$.',
+            'Le module est élevé à la puissance $n$ et l\'argument est multiplié par $n$. Avec $r=1$, c\'est la formule de Moivre (point [[#formulemoivre]]).',
+          ],
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Démonstration — la puissance, par récurrence',
+          blocks: [
+            { kind: 'para', text: '$z^1=r(\\cos\\theta+i\\sin\\theta)$ — la formule est vraie pour $n=1$ (et pour $n=0$, les deux côtés valent 1)' },
+            { kind: 'para', text: 'Tu supposes la formule vraie pour $n-1$ : $z^{n-1}=r^{n-1}(\\cos((n-1)\\theta)+i\\sin((n-1)\\theta))$' },
+            { kind: 'para', text: '$z^n=z^{n-1}\\cdot z$ — c\'est le produit de deux complexes en forme trigonométrique' },
+            {
+              kind: 'para',
+              text:
+                'On multiplie les modules, $r^{n-1}\\cdot r=r^n$, et on additionne les arguments, $(n-1)\\theta+\\theta=n\\theta$. Donc $z^n=r^n(\\cos(n\\theta)+i\\sin(n\\theta))$ : la formule est vraie pour $n$. Elle est vraie pour $n=1$, donc pour tout $n\\ge1$ : c\'est le principe de récurrence.',
+            },
+          ],
         },
         {
           kind: 'featureTable',
@@ -1024,11 +1385,11 @@ export const nombresComplexes: ChapterContent = {
     },
     {
       id: 'formulemoivre',
-      number: 5,
+      number: 11,
       title: 'Formule de Moivre',
       kicker: '(cos θ + i sin θ)ⁿ = cos(nθ) + i sin(nθ)',
       titreCourt: 'Formule de Moivre',
-      partie: 'Module, argument, puissances',
+      partie: 'Forme trigonométrique et exponentielle',
       essentiel: [
         '$(\\cos\\theta+i\\sin\\theta)^n = \\cos(n\\theta) + i\\sin(n\\theta)$, pour tout entier n.',
         'Développe $(\\cos x+i\\sin x)^n$ par le binôme de Newton : les termes à k pair donnent $\\cos(nx)$, ceux à k impair $i\\sin(nx)$.',
@@ -1093,7 +1454,7 @@ export const nombresComplexes: ChapterContent = {
           kind: 'exempleLibre',
           label: 'Démonstration — via la forme exponentielle',
           blocks: [
-            { kind: 'para', text: '$\\cos\\theta+i\\sin\\theta = e^{i\\theta}$ — formule d\'Euler (point [[#formetrigonometrique]]) : c\'est la définition même de $e^{i\\theta}$' },
+            { kind: 'para', text: '$\\cos\\theta+i\\sin\\theta = e^{i\\theta}$ — formule d\'Euler (point [[#forme-exponentielle]]) : c\'est la définition même de $e^{i\\theta}$' },
             { kind: 'para', text: '$(\\cos\\theta+i\\sin\\theta)^n = (e^{i\\theta})^n$ — on élève les deux côtés à la puissance $n$' },
             { kind: 'para', text: '$(e^{i\\theta})^n = e^{i\\theta}\\cdot e^{i\\theta}\\cdots e^{i\\theta}$ ($n$ facteurs) $= e^{i(\\theta+\\theta+\\ldots+\\theta)} = e^{in\\theta}$ — propriété des puissances : les exposants s\'additionnent, $n$ fois le même angle' },
             {
@@ -1114,7 +1475,7 @@ export const nombresComplexes: ChapterContent = {
             {
               kind: 'para',
               text:
-                'C\'est exactement le produit de deux complexes en forme trigonométrique, vu au point [[#formetrigonometrique]]. Ici, ils ont pour module 1 et pour angles $(n-1)\\theta$ et $\\theta$. Ce produit vaut $\\cos[(n-1)\\theta+\\theta]+i\\sin[(n-1)\\theta+\\theta] = \\cos(n\\theta)+i\\sin(n\\theta)$. La propriété est donc vraie au rang $n$ dès qu\'elle l\'est au rang $n-1$. Or elle est vraie au rang 1. Elle est donc vraie pour tout entier $n\\ge1$ : c\'est le principe de récurrence.',
+                'C\'est exactement le produit de deux complexes en forme trigonométrique, vu au point [[#proprietes-trigo]]. Ici, ils ont pour module 1 et pour angles $(n-1)\\theta$ et $\\theta$. Ce produit vaut $\\cos[(n-1)\\theta+\\theta]+i\\sin[(n-1)\\theta+\\theta] = \\cos(n\\theta)+i\\sin(n\\theta)$. La propriété est donc vraie au rang $n$ dès qu\'elle l\'est au rang $n-1$. Or elle est vraie au rang 1. Elle est donc vraie pour tout entier $n\\ge1$ : c\'est le principe de récurrence.',
             },
             {
               kind: 'para',
@@ -1130,7 +1491,7 @@ export const nombresComplexes: ChapterContent = {
           items: [
             'Développe $(\\cos x+i\\sin x)^n$ par le binôme de Newton : $(\\cos x+i\\sin ' +
               'x)^n = \\sum_{k=0}^{n} C(n,k)\\cdot\\cos^{n-k}x\\cdot(i\\sin x)^k$',
-            'Chaque terme contient $i^k$ : simplifie-le grâce au cycle de période 4 (point [[#operationsbase]]). Les termes à $k$ **pair** donnent un réel : la partie $\\cos(nx)$. Les termes à $k$ **impair** donnent un imaginaire pur : la partie $i\\cdot\\sin(nx)$. Il ne reste plus qu\'à identifier les deux parties séparément.',
+            'Chaque terme contient $i^k$ : simplifie-le grâce au cycle de période 4 (point [[#multiplication]]). Les termes à $k$ **pair** donnent un réel : la partie $\\cos(nx)$. Les termes à $k$ **impair** donnent un imaginaire pur : la partie $i\\cdot\\sin(nx)$. Il ne reste plus qu\'à identifier les deux parties séparément.',
           ],
         },
         {
@@ -1316,11 +1677,11 @@ export const nombresComplexes: ChapterContent = {
     },
     {
       id: 'racinesniemes',
-      number: 6,
+      number: 12,
       title: 'Racines n-ièmes d\'un nombre complexe',
       kicker: 'zₖ = ⁿ√r · exp(i(θ + 2kπ) / n) — polygone régulier',
       titreCourt: 'Racines n-ièmes',
-      partie: 'Module, argument, puissances',
+      partie: 'Forme trigonométrique et exponentielle',
       essentiel: [
         'Les n racines n-ièmes de $z=re^{i\\theta}$ : $z_k = r^{1/n}\\cdot e^{i(\\theta+2k\\pi)/n}$, pour $k=0,1,\\ldots,n-1$.',
         'Elles ont le même module et sont espacées de $2\\pi/n$ : ce sont les sommets d\'un polygone régulier à n côtés.',
@@ -1474,7 +1835,7 @@ export const nombresComplexes: ChapterContent = {
     },
     {
       id: 'transformationsplan',
-      number: 7,
+      number: 13,
       title: 'Transformations du plan',
       kicker: 'translation, rotation, homothétie, similitude',
       titreCourt: 'Transformations du plan',
@@ -1543,7 +1904,7 @@ export const nombresComplexes: ChapterContent = {
           blocks: [
             { kind: 'para', text: '$M(z),\\ z=x+yi \\qquad A(c),\\ c=a+bi \\qquad P(z+c)$ — nomme les 3 points par leurs affixes' },
             { kind: 'para', text: '$z+c = (x+a)+(y+b)i$ — développe l\'affixe de $P$, partie réelle + partie imaginaire' },
-            { kind: 'para', text: 'affixe de $\\vec{MP}$ = affixe($P$) − affixe($M$) = $(z+c) - z = c$ — rappel : l\'affixe d\'un vecteur $\\vec{UV}$ est affixe($V$)−affixe($U$) (point [[#affixesracines]])' },
+            { kind: 'para', text: 'affixe de $\\vec{MP}$ = affixe($P$) − affixe($M$) = $(z+c) - z = c$ — rappel : l\'affixe d\'un vecteur $\\vec{UV}$ est affixe($V$)−affixe($U$) (point [[#plan-gauss]])' },
             { kind: 'para', text: 'affixe de $\\vec{OA}$ = affixe($A$) − affixe($O$) = $c - 0 = c$ — même calcul pour le vecteur de référence $\\vec{OA}$' },
             {
               kind: 'para',
@@ -1586,7 +1947,7 @@ export const nombresComplexes: ChapterContent = {
           label: 'Démonstration — pourquoi multiplier par un complexe combine rotation et homothétie',
           blocks: [
             { kind: 'para', text: 'Cas $z_0=0$ (centre $O$) : $z = \\rho(\\cos\\theta+i\\sin\\theta), \\ c = r(\\cos\\alpha+i\\sin\\alpha)$ — écris $z$ et le multiplicateur $c$ sous forme trigonométrique' },
-            { kind: 'para', text: '$zc = r\\rho[\\cos(\\theta+\\alpha)+i\\sin(\\theta+\\alpha)]$ — formule du produit (point [[#formetrigonometrique]])' },
+            { kind: 'para', text: '$zc = r\\rho[\\cos(\\theta+\\alpha)+i\\sin(\\theta+\\alpha)]$ — formule du produit (point [[#proprietes-trigo]])' },
             {
               kind: 'para',
               text:
@@ -1746,7 +2107,7 @@ export const nombresComplexes: ChapterContent = {
         {
           kind: 'featureTable',
           caption:
-            'Lire une opération sur le quadrillage : point obtenu à partir de M(a ; b), d\'affixe z = a + bi. Ici, w = c + di est l\'affixe d\'un point B. Module et argument : point [[#formetrigonometrique]].',
+            'Lire une opération sur le quadrillage : point obtenu à partir de M(a ; b), d\'affixe z = a + bi. Ici, w = c + di est l\'affixe d\'un point B. Module et argument : point [[#module-argument]].',
           headers: ['Opération', 'Point obtenu', 'Transformation du plan'],
           rows: [
             ['$\\bar{z}$', '$(a\\,;-b)$', 'symétrie orthogonale d\'axe réel'],
@@ -1770,7 +2131,7 @@ export const nombresComplexes: ChapterContent = {
     },
     {
       id: 'trianglescomplexes',
-      number: 8,
+      number: 14,
       title: 'Propriétés géométriques de triangles',
       kicker: 'alignement, orthogonalité, isocèle, rectangle, équilatéral',
       titreCourt: 'Triangles et affixes',
@@ -1883,7 +2244,7 @@ export const nombresComplexes: ChapterContent = {
           label: 'Démonstration — le triangle OBF est équilatéral',
           blocks: [
             { kind: 'para', text: '$F = B\\cdot e^{i\\pi/3}$ — définition de $F$ : l\'image de $B$ par la rotation de centre $O$ et d\'angle $\\pi/3$' },
-            { kind: 'para', text: '$OF = |F-0| = |B\\cdot e^{i\\pi/3}| = |B|\\cdot|e^{i\\pi/3}| = |B| = OB$ — module d\'un produit = produit des modules (point [[#formetrigonometrique]]), et $|e^{i\\pi/3}|=1$' },
+            { kind: 'para', text: '$OF = |F-0| = |B\\cdot e^{i\\pi/3}| = |B|\\cdot|e^{i\\pi/3}| = |B| = OB$ — module d\'un produit = produit des modules (point [[#proprietes-trigo]]), et $|e^{i\\pi/3}|=1$' },
             { kind: 'para', text: 'Premier côté déjà acquis : une rotation conserve les distances au centre, donc $OF=OB$. C\'était prévisible sans calcul, mais le calcul le confirme.' },
             { kind: 'para', text: '$BF = |F-B| = |B\\cdot e^{i\\pi/3} - B| = |B|\\cdot|e^{i\\pi/3}-1|$ — mets $B$ en évidence, puis module d\'un produit = produit des modules' },
             { kind: 'para', text: 'Reste à évaluer $|e^{i\\pi/3}-1|$. Méthode générale, pour tout angle $\\theta$ : factorise par $e^{i\\theta/2}$.' },
@@ -1915,7 +2276,7 @@ export const nombresComplexes: ChapterContent = {
     },
     {
       id: 'problemesavances',
-      number: 9,
+      number: 15,
       title: 'Nombres complexes : problèmes avancés',
       kicker: 'zⁿ réel/positif, lieux géométriques, transformations avancées',
       titreCourt: 'Problèmes avancés',
@@ -2034,12 +2395,12 @@ export const nombresComplexes: ChapterContent = {
           kind: 'exempleLibre',
           label: 'Démonstration — pour |a|≠1, si |z|=1 alors |z′|=1 avec z′ = (z − a) / (1 − āz)',
           blocks: [
-            { kind: 'para', text: 'Hypothèse : $|z|=1$, autrement dit $z\\cdot\\bar{z}=1$ — définition du module au carré (point [[#operationsbase]]), appliquée à $|z|=1$' },
+            { kind: 'para', text: 'Hypothèse : $|z|=1$, autrement dit $z\\cdot\\bar{z}=1$ — définition du module au carré (point [[#ensemble-c]]), appliquée à $|z|=1$' },
             { kind: 'para', text: '$z\\cdot\\bar{z}=1 \\implies \\bar{z} = 1/z$ — divise les deux côtés par $z$ (non nul, car $|z|=1$)' },
             { kind: 'para', text: 'Tu veux calculer $|z\'| = |z-a| / |1-\\bar{a}z|$. Le numérateur est déjà simple ; transforme le **dénominateur** pour faire apparaître ce même $|z-a|$.' },
             { kind: 'para', text: '$|1-\\bar{a}z| = |z|\\cdot|1/z-\\bar{a}|$ — mets $z$ en évidence dans $1-\\bar{a}z = z(1/z-\\bar{a})$, puis module d\'un produit' },
             { kind: 'para', text: '$= 1\\cdot|\\bar{z}-\\bar{a}| = |\\bar{z}-\\bar{a}|$ — $|z|=1$ (hypothèse), et $1/z=\\bar{z}$ (étape précédente)' },
-            { kind: 'para', text: '$|\\bar{z}-\\bar{a}| = |\\overline{z-a}| = |z-a|$ — conjugué d\'une différence, puis même module (point [[#formetrigonometrique]])' },
+            { kind: 'para', text: '$|\\bar{z}-\\bar{a}| = |\\overline{z-a}| = |z-a|$ — conjugué d\'une différence, puis même module (point [[#proprietes-trigo]])' },
             {
               kind: 'para',
               text:
@@ -2272,8 +2633,8 @@ export const nombresComplexes: ChapterContent = {
   recap: {
     items: [
       '**Définition** — $i^2=-1$, $z=a+bi$, conjugué $\\bar{z}=a-bi$.',
-      '**Puissances de** $\\boldsymbol{i}$ — cycle de période 4 : $1, i, -1, -i$.',
       '**Affixe** — $M(a;b) \\leftrightarrow z=a+bi$ ; $AB=|z_B-z_A|$.',
+      '**Puissances de** $\\boldsymbol{i}$ — cycle de période 4 : $1, i, -1, -i$.',
       '**Racine carrée** — système $x^2-y^2=a$, $2xy=b$, $x^2+y^2=|z|$ — toujours 2 racines opposées.',
       '$\\boldsymbol{\\Delta<0}$ — $z = \\dfrac{-b\\pm i\\sqrt{|\\Delta|}}{2a}$, 2 solutions conjuguées.',
       '**Module, argument** — $|z|=\\sqrt{a^2+b^2}$, $z=re^{i\\theta}$ ; produit → modules $\\times$, ' +

@@ -6,15 +6,15 @@ export const CONTENU: ResumeContenu = {
  "chiffres": {
   "annees": 5,
   "chapitres": 41,
-  "points": 383,
+  "points": 389,
   "exercices": 650,
   "quiz": 35,
   "ateliers": 293,
-  "exemples": 1420,
-  "demonstrations": 389,
-  "cartes": 1419,
+  "exemples": 1421,
+  "demonstrations": 391,
+  "cartes": 1434,
   "mots": 2134,
-  "figures": 736
+  "figures": 738
  },
  "annees": [
   {
@@ -398,11 +398,11 @@ export const CONTENU: ResumeContenu = {
     {
      "slug": "nombres-complexes",
      "titre": "Nombres complexes",
-     "points": 9,
+     "points": 15,
      "exercices": 17,
      "ateliers": 10,
-     "exemples": 26,
-     "cartes": 36,
+     "exemples": 27,
+     "cartes": 51,
      "mots": 53
     },
     {

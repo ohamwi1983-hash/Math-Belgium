@@ -7,103 +7,103 @@ import type { MotDuCours } from '../../types'
  * cours ».
  */
 export const lexiqueNombresComplexes: MotDuCours[] = [
-  // Point 1 : opérations de base et puissances de i
+  // Points 1 à 5 : l'ensemble ℂ, le plan de Gauss, les opérations (redécoupage du 15/12/2026)
   {
     mot: 'nombre complexe',
     formes: ['nombres complexes'],
     definition: 'Un nombre qui s\'écrit $a+bi$, avec $a$ et $b$ réels et $i^2=-1$.',
     exemple: '$2+i$, $3-4i$, $i$ ou même $5$ sont des nombres complexes.',
-    etape: 'operationsbase',
+    etape: 'ensemble-c',
   },
   {
     mot: 'partie réelle',
     formes: ['parties réelles'],
     definition: 'Dans $z=a+bi$, c\'est le nombre $a$ (le nombre sans $i$). On la note $Re(z)$.',
     exemple: 'La partie réelle de $3-4i$ est $3$.',
-    etape: 'operationsbase',
+    etape: 'ensemble-c',
   },
   {
     mot: 'partie imaginaire',
     formes: ['parties imaginaires'],
     definition: 'Dans $z=a+bi$, c\'est le nombre réel $b$ placé devant $i$. On la note $Im(z)$.',
     exemple: 'La partie imaginaire de $3-4i$ est $-4$ (et non $-4i$).',
-    etape: 'operationsbase',
+    etape: 'ensemble-c',
   },
   {
     mot: 'forme algébrique',
     formes: ['formes algébriques'],
     definition: 'L\'écriture $a+bi$ d\'un nombre complexe, avec sa partie réelle et sa partie imaginaire.',
     exemple: '$\\dfrac{1+i}{1-i}$ a pour forme algébrique $i$, soit $0+1i$.',
-    etape: 'operationsbase',
+    etape: 'ensemble-c',
   },
   {
     mot: 'conjugué',
     formes: ['conjuguée', 'conjugués', 'conjuguées'],
     definition: 'Le conjugué de $z=a+bi$ est $\\bar{z}=a-bi$ : on change seulement le signe de la partie imaginaire.',
     exemple: 'Le conjugué de $2+i$ est $2-i$.',
-    etape: 'operationsbase',
+    etape: 'ensemble-c',
   },
   {
     mot: 'relation d\'ordre',
     formes: ['relations d\'ordre'],
     definition: 'Une façon de ranger des nombres du plus petit au plus grand. Il n\'en existe pas dans ℂ qui respecte les calculs.',
     exemple: '$2 < 3$ a un sens, mais « $i < 1$ » n\'en a aucun.',
-    etape: 'operationsbase',
+    etape: 'inverse-quotient',
   },
   {
     mot: 'corps commutatif',
     definition: 'Un ensemble de nombres où l\'on peut additionner, soustraire, multiplier et diviser (sauf par 0) avec les règles habituelles.',
     exemple: 'ℚ, ℝ et ℂ sont des corps commutatifs.',
-    etape: 'operationsbase',
+    etape: 'inverse-quotient',
   },
   {
     mot: 'commutative',
     formes: ['commutatives', 'commutent', 'commuter'],
     definition: 'Une opération est commutative si l\'ordre ne compte pas.',
     exemple: '$z_1 z_2 = z_2 z_1$ : la multiplication des complexes est commutative.',
-    etape: 'operationsbase',
+    etape: 'inverse-quotient',
   },
   {
     mot: 'période',
     formes: ['périodes'],
     definition: 'Le nombre d\'étapes après lequel une liste de valeurs recommence à l\'identique.',
     exemple: 'Les puissances de $i$ forment un cycle de période 4 : $1, i, -1, -i$, puis à nouveau $1$.',
-    etape: 'operationsbase',
+    etape: 'multiplication',
   },
   {
     mot: 'cercle unité',
     definition: 'Le cercle de centre $O$ (l\'origine) et de rayon 1.',
     exemple: '$1$, $i$, $-1$ et $-i$ sont sur le cercle unité.',
-    etape: 'operationsbase',
+    etape: 'multiplication',
   },
-  // Point 2 : affixes et racines carrées
+  // Points 2 et 6 : plan de Gauss, racines carrées
   {
     mot: 'affixe',
     formes: ['affixes'],
     definition: 'Le nombre complexe $a+bi$ associé au point $M(a;b)$ du plan, ou à un vecteur.',
     exemple: 'Le point $A(1;2)$ a pour affixe $z_A=1+2i$.',
-    etape: 'affixesracines',
+    etape: 'plan-gauss',
   },
   {
     mot: 'plan d\'Argand',
-    formes: ['plan complexe'],
+    formes: ['plan complexe', 'plan de Gauss'],
     definition: 'Le plan où chaque nombre complexe $a+bi$ devient le point $(a;b)$. L\'axe horizontal porte la partie réelle, l\'axe vertical la partie imaginaire.',
     exemple: 'Dans le plan d\'Argand, $i$ est le point $(0;1)$.',
-    etape: 'affixesracines',
+    etape: 'plan-gauss',
   },
   {
     mot: 'signe relatif',
     definition: 'Le fait que deux nombres aient le même signe ou des signes opposés.',
     exemple: 'Si $2xy=4>0$, alors $x$ et $y$ ont le même signe.',
-    etape: 'affixesracines',
+    etape: 'racines-carrees',
   },
-  // Point 3 : équations dans ℂ
+  // Point 7 : équations dans ℂ (« imaginaire pur » : point 1)
   {
     mot: 'imaginaire pur',
     formes: ['imaginaire pure', 'imaginaires purs', 'imaginaires pures', 'purement imaginaires'],
     definition: 'Un nombre complexe dont la partie réelle vaut 0 : il s\'écrit $bi$.',
     exemple: '$2i$ et $-i$ sont des imaginaires purs.',
-    etape: 'equationscomplexes',
+    etape: 'ensemble-c',
   },
   {
     mot: 'discriminant',
@@ -152,64 +152,64 @@ export const lexiqueNombresComplexes: MotDuCours[] = [
     exemple: 'Pour $z^2+2z+5=0$ : $z_1+z_2=-2$ et $z_1z_2=5$.',
     etape: 'equationscomplexes',
   },
-  // Point 4 : forme trigonométrique, module, argument
+  // Points 8 à 10 : module, argument, forme trigonométrique et exponentielle, propriétés
   {
     mot: 'module',
     formes: ['modules'],
     definition: 'La distance entre l\'origine et le point d\'affixe $z$. Pour $z=a+bi$, $|z|=\\sqrt{a^2+b^2}$.',
     exemple: '$|3+4i|=\\sqrt{9+16}=5$.',
-    etape: 'formetrigonometrique',
+    etape: 'module-argument',
   },
   {
     mot: 'argument',
     formes: ['arguments', 'argument principal'],
     definition: 'L\'angle entre l\'axe des réels positifs et le vecteur $\\vec{OM}$. Il est défini à $2\\pi$ près.',
     exemple: 'Un argument de $i$ est $\\dfrac{\\pi}{2}$.',
-    etape: 'formetrigonometrique',
+    etape: 'module-argument',
   },
   {
     mot: 'forme trigonométrique',
     formes: ['formes trigonométriques'],
     definition: 'L\'écriture $z=r(\\cos\\theta+i\\sin\\theta)$, avec le module $r$ et un argument $\\theta$.',
     exemple: '$i=1\\cdot(\\cos\\dfrac{\\pi}{2}+i\\sin\\dfrac{\\pi}{2})$.',
-    etape: 'formetrigonometrique',
+    etape: 'module-argument',
   },
   {
     mot: 'forme exponentielle',
     formes: ['formes exponentielles'],
     definition: 'L\'écriture courte $z=re^{i\\theta}$ de la forme trigonométrique.',
     exemple: '$1+i\\sqrt{3}=2e^{i\\pi/3}$.',
-    etape: 'formetrigonometrique',
+    etape: 'forme-exponentielle',
   },
   {
     mot: 'formule d\'Euler',
     formes: ['formules d\'Euler', 'identité d\'Euler'],
     definition: 'La formule $e^{i\\theta}=\\cos\\theta+i\\sin\\theta$. Elle relie l\'exponentielle et la trigonométrie.',
     exemple: 'Pour $\\theta=\\pi$ : $e^{i\\pi}=-1$.',
-    etape: 'formetrigonometrique',
+    etape: 'forme-exponentielle',
   },
   {
     mot: 'quadrant',
     formes: ['quadrants'],
     definition: 'Un des quatre quarts du plan découpés par les deux axes.',
     exemple: '$-1-i$ est dans le 3e quadrant (en bas à gauche).',
-    etape: 'formetrigonometrique',
+    etape: 'module-argument',
   },
   {
     mot: 'angle remarquable',
     formes: ['angles remarquables', 'remarquable', 'remarquables'],
     definition: 'Un angle dont le cosinus et le sinus s\'écrivent exactement, sans valeur approchée.',
     exemple: '$\\dfrac{\\pi}{6}$, $\\dfrac{\\pi}{4}$ et $\\dfrac{\\pi}{3}$ sont des angles remarquables.',
-    etape: 'formetrigonometrique',
+    etape: 'module-argument',
   },
   {
     mot: 'impédance',
     formes: ['impédances'],
     definition: 'En électricité, le nombre complexe $Z=R+jX$ qui joue le rôle d\'une résistance pour un courant alternatif.',
     exemple: '$Z=3+4j$ a pour module $5$ Ω.',
-    etape: 'formetrigonometrique',
+    etape: 'proprietes-trigo',
   },
-  // Point 5 : formule de Moivre
+  // Point 11 : formule de Moivre
   {
     mot: 'formule de Moivre',
     definition: 'La formule $(\\cos\\theta+i\\sin\\theta)^n=\\cos(n\\theta)+i\\sin(n\\theta)$, pour tout entier $n$.',
@@ -244,7 +244,7 @@ export const lexiqueNombresComplexes: MotDuCours[] = [
     exemple: 'La formule de Moivre est vraie pour $n=1$, et vraie au rang $n$ dès qu\'elle l\'est au rang $n-1$.',
     etape: 'formulemoivre',
   },
-  // Point 6 : racines n-ièmes
+  // Point 12 : racines n-ièmes
   {
     mot: 'racine n-ième',
     formes: ['racines n-ièmes', 'racine cubique', 'racines cubiques', 'racines quatrièmes', 'racines sixièmes'],
@@ -272,7 +272,7 @@ export const lexiqueNombresComplexes: MotDuCours[] = [
     exemple: 'L\'isobarycentre des racines n-ièmes de l\'unité est l\'origine $O$.',
     etape: 'racinesniemes',
   },
-  // Point 7 : transformations du plan
+  // Point 13 : transformations du plan
   {
     mot: 'translation',
     formes: ['translations'],
@@ -308,7 +308,7 @@ export const lexiqueNombresComplexes: MotDuCours[] = [
     exemple: '$r_2\\circ r_1$ : on applique d\'abord $r_1$, puis $r_2$.',
     etape: 'transformationsplan',
   },
-  // Point 8 : triangles
+  // Point 14 : triangles
   {
     mot: 'angle orienté',
     formes: ['angles orientés'],
@@ -330,7 +330,7 @@ export const lexiqueNombresComplexes: MotDuCours[] = [
     exemple: 'Si $\\dfrac{z_V}{z_U}$ est imaginaire pur, les vecteurs sont orthogonaux.',
     etape: 'trianglescomplexes',
   },
-  // Point 9 : problèmes avancés
+  // Point 15 : problèmes avancés
   {
     mot: 'modulo',
     formes: ['mod'],

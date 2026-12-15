@@ -1,6 +1,6 @@
 /**
  * Couche core (6e) — contrat et calculs EXACTS de `6gen94` « Valeurs exactes par deux écritures
- * d'un même complexe » (chapitre 5 de 6e, « Nombres complexes », section `formetrigonometrique`).
+ * d'un même complexe » (chapitre 5 de 6e, « Nombres complexes », point `proprietes-trigo` depuis le redécoupage du 15/12/2026, ancien `formetrigonometrique`).
  * Source unique des valeurs attendues : générateur (`generateurs6e/deuxEcrituresComplexe/`),
  * vérification (`moteur6e/verificationDeuxEcritures.ts`) et textes (`ui6e/formatDeuxEcritures.ts`)
  * en dérivent tous.

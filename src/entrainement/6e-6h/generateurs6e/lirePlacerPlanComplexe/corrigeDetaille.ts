@@ -12,7 +12,8 @@ import { figureCorrigeLirePlacerSvg } from "../../ui6e/figureLirePlacerPlanCompl
  * de l'écran (`calculPlacement`, `calculModuleArgument`) une transformation par ligne.
  */
 
-const COURS = "(cours, point 7)";
+// Lire l'affixe d'un point : plan de Gauss (point 2 depuis le redécoupage du 15/12/2026).
+const COURS = "(cours, point 2)";
 const LETTRES: Record<PhaseLirePlacer, string> = { lire: "a", placer1: "b", placer2: "c", associer: "d", moduleArgument: "e" };
 
 function methode(e: ExerciceLirePlacer, phase: PhaseLirePlacer): FragmentConsigne[] {

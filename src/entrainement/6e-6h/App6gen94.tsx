@@ -23,7 +23,7 @@ import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 
 /**
  * `6gen94` — « Valeurs exactes par deux écritures d'un même complexe » (chapitre 5 de 6e, « Nombres
- * complexes », section `formetrigonometrique`, processus 3 TRANSFÉRER). z = z₁z₂ ou z₁/z₂ (un facteur
+ * complexes », point `proprietes-trigo` (ancien `formetrigonometrique`), processus 3 TRANSFÉRER). z = z₁z₂ ou z₁/z₂ (un facteur
  * de la famille de π/4, l'autre de celle de π/6 ou π/3) : forme algébrique, module et argument des
  * facteurs, forme trigonométrique de z, puis identification → cos et sin exacts d'un angle de la
  * forme kπ/12. Même patron que `App6gen93.tsx` ; l'écran à champs libres `EtapeLinearisationEuler`

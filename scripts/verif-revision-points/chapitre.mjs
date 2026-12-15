@@ -2,9 +2,10 @@
  * Page du 4e « Cercle trigonométrique et triangles quelconques » après le redécoupage (15/12/2026), build de PRODUCTION
  * (pré-rendu) servi en local. NON importé par l'application. Usage :
  *   PORT_VERIF=4196 node scripts/verif-revision-points/chapitre.mjs <dist> [dossier des captures] [dist d'avant]
+ *   CHAPITRE_VERIF=complexes … : même contrôle pour le 6e (6h) « Nombres complexes » redécoupé en 15 points (15/12/2026).
  * Carte, les 11 points, Réviser, S'entraîner — 390 × 844 et 1 280 × 800, clair et sombre : aucun « $ » visible, aucune
  * formule KaTeX en erreur, aucun débordement horizontal, 0 erreur console. Captures (panneaux fermés) : carte après (et avant
- * si le build d'avant est donné), points 6 à 9 sur téléphone et ordinateur.
+ * si le build d'avant est donné), points 6 à 9 sur téléphone et ordinateur (complexes : points 1 à 10, et 2, 3, 9 sur téléphone).
  */
 import { mkdir } from 'node:fs/promises'
 import { join, dirname } from 'node:path'
@@ -20,8 +21,21 @@ if (!DIST) {
 }
 await mkdir(CAPTURES, { recursive: true })
 const PORT = Number(process.env.PORT_VERIF) || 4196
-const CH = '/4e/cercle-trigonometrique-triangles'
-const POINTS = ['cercle', 'identite', 'remarquables', 'associes', 'equations', 'loi-sinus', 'loi-cosinus', 'quelle-formule', 'aire-triangle', 'triangulation', 'revision']
+const CONFIGS = {
+  '4e': { annee: '4e', ch: '/4e/cercle-trigonometrique-triangles', points: ['cercle', 'identite', 'remarquables', 'associes', 'equations', 'loi-sinus', 'loi-cosinus', 'quelle-formule', 'aire-triangle', 'triangulation', 'revision'], partie: /triangles quelconques/i, captures: [5, 6, 7, 8], telephone: [5, 6, 7, 8] },
+  complexes: {
+    annee: '6e-6h',
+    ch: '/6e-6h/nombres-complexes',
+    points: ['ensemble-c', 'plan-gauss', 'addition', 'multiplication', 'inverse-quotient', 'racines-carrees', 'equationscomplexes', 'module-argument', 'forme-exponentielle', 'proprietes-trigo', 'formulemoivre', 'racinesniemes', 'transformationsplan', 'trianglescomplexes', 'problemesavances'],
+    partie: /forme trigonométrique et exponentielle/i,
+    // Captures : les points nouveaux ou redécoupés (ordinateur), trois d'entre eux sur téléphone.
+    captures: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    telephone: [1, 2, 8],
+  },
+}
+const CONFIG = CONFIGS[process.env.CHAPITRE_VERIF || '4e']
+const CH = CONFIG.ch
+const POINTS = CONFIG.points
 
 let ok = 0
 const echecs = []
@@ -50,9 +64,16 @@ async function controles(page, quoi) {
 }
 
 const browser = await navigateur()
+// Capture pleine page découpée en tranches : chaque image fait moins de 8 000 pixels de haut (densité 2 comprise).
+async function capturer(page, base) {
+  const { h, w, dpr } = await page.evaluate(() => ({ h: document.documentElement.scrollHeight, w: document.documentElement.clientWidth, dpr: window.devicePixelRatio || 1 }))
+  const tranche = Math.floor(7900 / dpr)
+  if (h <= tranche) return page.screenshot({ path: `${base}.png`, fullPage: true })
+  for (let y = 0, k = 1; y < h; y += tranche, k++) await page.screenshot({ path: `${base}-${k}.png`, fullPage: true, clip: { x: 0, y, width: w, height: Math.min(tranche, h - y) } })
+}
 async function contexte(mobile, sombre) {
   const ctx = await browser.newContext({ viewport: mobile ? { width: 390, height: 844 } : { width: 1280, height: 800 }, deviceScaleFactor: 2, isMobile: mobile, hasTouch: mobile, colorScheme: sombre ? 'dark' : 'light', locale: 'fr-BE' })
-  await ctx.addInitScript(`try { localStorage.setItem('accueil:visite', '1'); localStorage.setItem('accueil:annee', '4e') } catch {}`)
+  await ctx.addInitScript(`try { localStorage.setItem('accueil:visite', '1'); localStorage.setItem('accueil:annee', '${CONFIG.annee}') } catch {}`)
   const page = await ctx.newPage()
   const erreurs = []
   page.on('console', (m) => m.type() === 'error' && !/favicon|i\.ytimg|youtube|Failed to load resource/.test(m.text()) && erreurs.push(m.text()))
@@ -69,11 +90,11 @@ try {
     await page.goto(`http://localhost:${PORT}${CH}`)
     await page.waitForSelector('.liste-carte a.etape-lien')
     const liens = await page.$$eval('.liste-carte a.etape-lien', (l) => l.map((a) => a.getAttribute('href')))
-    verifier(JSON.stringify(liens) === JSON.stringify(POINTS.map((p) => `#${p}`)), `${nom} : carte des 11 points dans l'ordre`)
+    verifier(JSON.stringify(liens) === JSON.stringify(POINTS.map((p) => `#${p}`)), `${nom} : carte des ${POINTS.length} points dans l'ordre`)
     const parties = await page.$$eval('.liste-carte .liste-partie', (l) => l.map((p) => p.textContent))
-    verifier(parties.some((p) => /triangles quelconques/i.test(p ?? '')), `${nom} : partie « Les triangles quelconques » (${parties.join(' | ')})`)
+    verifier(parties.some((p) => CONFIG.partie.test(p ?? '')), `${nom} : partie ${CONFIG.partie} (${parties.join(' | ')})`)
     await controles(page, `${nom} carte`)
-    if (!sombre) await page.screenshot({ path: join(CAPTURES, `carte-apres-${mobile ? 'telephone' : 'ordinateur'}.png`), fullPage: true })
+    if (!sombre) await capturer(page, join(CAPTURES, `carte-apres-${mobile ? 'telephone' : 'ordinateur'}`))
     for (const [i, p] of POINTS.entries()) {
       await page.goto(`http://localhost:${PORT}${CH}#${p}`)
       await page.waitForFunction((id) => !!document.querySelector(`#${id} h2`) && document.querySelector(`#${id} h2`).getClientRects().length > 0, p, { timeout: 10000 }).catch(() => {})
@@ -81,7 +102,7 @@ try {
       verifier(visible, `${nom} : point ${i + 1} (${p}) affiché`)
       await page.waitForTimeout(250)
       await controles(page, `${nom} point ${i + 1}`)
-      if (!sombre && i >= 5 && i <= 8) await page.screenshot({ path: join(CAPTURES, `point-${i + 1}-${p}-${mobile ? 'telephone' : 'ordinateur'}.png`), fullPage: true })
+      if (!sombre && (mobile ? CONFIG.telephone : CONFIG.captures).includes(i)) await capturer(page, join(CAPTURES, `point-${i + 1}-${p}-${mobile ? 'telephone' : 'ordinateur'}`))
     }
     for (const vue of ['reviser', 'entrainer']) {
       await page.goto(`http://localhost:${PORT}${CH}#${vue}`)
@@ -103,7 +124,7 @@ if (DIST_AVANT) {
       const { ctx, page } = await contexte(mobile, false)
       await page.goto(`http://localhost:${PORT + 1}${CH}`)
       await page.waitForSelector('.liste-carte a.etape-lien')
-      await page.screenshot({ path: join(CAPTURES, `carte-avant-${mobile ? 'telephone' : 'ordinateur'}.png`), fullPage: true })
+      await capturer(page, join(CAPTURES, `carte-avant-${mobile ? 'telephone' : 'ordinateur'}`))
       await ctx.close()
     }
   } finally {

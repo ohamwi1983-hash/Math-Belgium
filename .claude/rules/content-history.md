@@ -5072,6 +5072,43 @@ chapitre : correspondance des anciens points ».
   4 retouchés, 3 nouveaux ; 13 cartes ; questions « Formule », démonstrations, compréhension ; clés de chaque stockage) et
   `scripts/verif-revision-points/navigateur.mjs` (Playwright, faux Supabase).
 
+## 6e (6h), Chapitre 5 — Nombres complexes : redécoupage en 15 points sur les synthèses du manuel (15/12/2026)
+
+Deuxième chapitre redécoupé (après le 4e « Cercle trigonométrique et triangles quelconques »), même mécanisme
+(`content-authoring.md`, « Redécouper un chapitre »). 9 points → 15, sur les synthèses du manuel 6e (6h), ch. 7.
+- **Plan** : partie « L'ensemble ℂ » : 1 `ensemble-c` (`anciensIds: ['operationsbase']`), 2 `plan-gauss`
+  (`anciensIds: ['affixesracines']`) ; « Calculer dans ℂ » : 3 `addition` (somme, différence, milieu, distance), 4
+  `multiplication` (produit, puissances de i), 5 `inverse-quotient` (inverse, quotient, structure de corps, pas d'ordre),
+  6 `racines-carrees`, 7 `equationscomplexes` (gardé) ; « Forme trigonométrique et exponentielle » : 8 `module-argument`
+  (`anciensIds: ['formetrigonometrique']`), 9 `forme-exponentielle`, 10 `proprietes-trigo` (égalité, produit, quotient,
+  conjugué, inverse, puissance), 11 `formulemoivre`, 12 `racinesniemes` (gardés) ; « Géométrie avec les complexes » :
+  13 `transformationsplan`, 14 `trianglescomplexes`, 15 `problemesavances` (gardés). Les 3 anciens points (41, 19 et 27
+  blocs) sont répartis sans perte ; seul `inverse-quotient` change l'ordre relatif (structure de ℂ et « pas d'ordre » après
+  la division). 12 anciennes cartes réparties, 15 nouvelles (`origineCartes`).
+- **Écart au plan proposé** : `formetrigonometrique` ne pouvait PAS garder son id (ses blocs 4–6 et 12–26 partent dans
+  d'autres points : un point qui garde son id garde ses rangs) → renommé `module-argument`, ancien id sur lui. Forme
+  exponentielle placée AVANT les propriétés et Moivre (le texte existant de ces points écrit déjà $re^{i\theta}$ partout).
+- **Ajouts depuis le manuel** (18 blocs, français facile) : imaginaires purs (§ 1) ; axes réel / imaginaire + figure,
+  « Le sais-tu ? » Wessel 1799, Argand 1806, Gauss 1831 (portrait `gauss.jpg` déjà au site) (§ 2) ; somme définie, image
+  des vecteurs, figure $(3+i)+(1+2i)=4+3i$, propriétés de l'addition (§ 3) ; racines carrées d'un réel négatif (§ 6) ;
+  « Des racines non réelles par paires » en fin du § 7 (seul ajout à un point gardé) ; définition de la forme
+  trigonométrique et exemple $-2+2i\sqrt3 = 4(\cos\frac{2\pi}{3}+i\sin\frac{2\pi}{3})$ (§ 8) ; méthode « Calculer avec
+  $e^{i\theta}$ » (§ 9) ; égalité en forme trigonométrique, conjugué et inverse (argument $\pi$ d'un réel négatif),
+  démonstrations de l'inverse et de la puissance (récurrence), puissance (§ 10).
+- **Retouches de texte** (16, formules identiques) : renvois numérotés passés en `[[#…]]` vers le bon héritier
+  (Bombelli au point « multiplication », racines carrées, module, forme exponentielle, propriétés…).
+- **Suivi** : lexique (22 `etape`) ; `generateursPilote.ts` (6gen34 → `inverse-quotient`, 6gen35 → `racines-carrees`,
+  6gen37 et 6gen94 → `proprietes-trigo`) ; thèmes vrai/faux, `ENONCES_DEMONSTRATION` (2 démonstrations nouvelles, 1 exemple
+  nouveau), `QUESTIONS_COMPREHENSION`, questions « Formule » (`niveau6e.ts`) par point ; `utilise` (cyclométriques →
+  `module-argument`, limites d'exponentielles → `forme-exponentielle`) ; renvois « (cours, point n) » de 17 corrigés
+  détaillés (dont les 48 `cours(n)` de 6gen42, par sens).
+- **Erreurs du manuel relevées** (non reprises) : « admis dans 5.1 » pour 7.1 (p. 248) ; « arguments principaux opposés »
+  (7.13 / 7.14) faux pour un réel négatif (argument $\pi$) ; dates de l'introduction (Buée né en 1748, mémoire de 1806 ;
+  Bombelli mort vers 1572 ; Argand genevois).
+- **Preuves** : `scripts/verif-revision-points/purs-complexes.mjs` (853 contrôles : 193 anciens blocs, 177 identiques, 16
+  retouchés, 18 nouveaux ; cartes, « Formule », démonstrations, compréhension, tables), `navigateur-complexes.mjs`
+  (Playwright, faux Supabase) et `chapitre.mjs` avec `CHAPITRE_VERIF=complexes`.
+
 ## 5e (4h), Chapitre 2 — lots B, C et D de l'audit (générateurs 5gen6–5gen13)
 
 Lot B (retours de saisie) : illisible sans tentative et message par nature de champ, messages ciblés,
