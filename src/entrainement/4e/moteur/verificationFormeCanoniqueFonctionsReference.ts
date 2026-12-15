@@ -162,11 +162,22 @@ export interface FonctionSimple {
   q: number;
 }
 
+/** Noms de fonction écrits autrement par l'élève (retour du professeur, 15/12/2026) : majuscules
+ * (« Sqrt », « SQRT », « Abs »), écriture française « rac( » ⁄ « racine( », symboles « √( » ⁄ « ∛( »,
+ * « rac3( » ⁄ « racine3( » pour la racine cubique. Ramenés à `sqrt(` ⁄ `cbrt(` ⁄ `abs(` avant
+ * l'analyse ; aucune autre transformation (la saisie n'est jamais filtrée pendant la frappe). */
+export function normaliserNomsFonctions(texte: string): string {
+  return texte
+    .toLowerCase()
+    .replace(/(?:racine|rac)\s*3\s*\(|∛\s*\(/g, "cbrt(")
+    .replace(/(?:racine|rac)\s*\(|√\s*\(/g, "sqrt(");
+}
+
 /** `A(x±p)^2±q`, `A(x±p)^3±q`, `A|x±p|±q` (ou `A*abs(x±p)±q`), `A/(x±p)±q` — un seul coefficient
  * externe, jamais de coefficient séparé à l'intérieur du wrapper (voir le docstring en tête de
  * fichier : ces 4 familles se réduisent toujours à un coefficient combiné unique). */
 export function analyserFormeSimple(texteBrut: string, famille: FamilleSimple): FonctionSimple | null {
-  const texte = normaliserExposantsUnicode(texteBrut.replace(/\s+/g, ""));
+  const texte = normaliserExposantsUnicode(normaliserNomsFonctions(texteBrut).replace(/\s+/g, ""));
 
   if (famille === "carre" || famille === "cube") {
     const exposant = famille === "carre" ? "^2" : "^3";
@@ -234,7 +245,7 @@ export interface FonctionDouble {
  * (coefficient externe = k, interne = 1 implicite) qu'aux étapes 2+ (externe = 1 implicite au
  * départ, interne = SOY·CH/EH). */
 export function analyserFormeDouble(texteBrut: string, famille: FamilleDouble): FonctionDouble | null {
-  const texte = texteBrut.replace(/\s+/g, "");
+  const texte = normaliserNomsFonctions(texteBrut).replace(/\s+/g, "");
   const motif = famille === "racine_carree" ? "sqrt(" : "cbrt(";
   const indexOuvrante = texte.indexOf(motif);
   if (indexOuvrante === -1) return null;
