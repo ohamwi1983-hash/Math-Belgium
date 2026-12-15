@@ -69,7 +69,7 @@ const CH_5E_STATISTIQUE_DEUX_VARIABLES: ChapitreInfo = { chantier: '5e-4h', chap
 const CH_6E_FONCTIONS_RECIPROQUES_CYCLOMETRIQUES: ChapitreInfo = { chantier: '6e-6h', chapitreSlug: 'fonctions-reciproques-cyclometriques', chapitreTitle: 'Fonctions réciproques & cyclométriques' }
 const CH_6E_FONCTIONS_EXPONENTIELLES: ChapitreInfo = { chantier: '6e-6h', chapitreSlug: 'fonctions-exponentielles', chapitreTitle: 'Fonctions exponentielles' }
 const CH_6E_FONCTIONS_LOGARITHMES: ChapitreInfo = { chantier: '6e-6h', chapitreSlug: 'fonctions-logarithmes', chapitreTitle: 'Fonctions logarithmes' }
-const CH_6E_ANALYSE_COMBINATOIRE: ChapitreInfo = { chantier: '6e-6h', chapitreSlug: 'analyse-combinatoire', chapitreTitle: 'Analyse combinatoire' }
+const CH_6E_ANALYSE_COMBINATOIRE: ChapitreInfo = { chantier: '6e-6h', chapitreSlug: 'combinatoire', chapitreTitle: 'Analyse combinatoire' }
 const CH_6E_VARIABLES_ALEATOIRES: ChapitreInfo = { chantier: '6e-6h', chapitreSlug: 'variables-aleatoires', chapitreTitle: 'Variables aléatoires et lois de probabilités' }
 const CH_6E_PRIMITIVES_INTEGRALES: ChapitreInfo = { chantier: '6e-6h', chapitreSlug: 'primitives-integrales', chapitreTitle: 'Intégrales et primitives' }
 const CH_6E_NOMBRES_COMPLEXES: ChapitreInfo = { chantier: '6e-6h', chapitreSlug: 'nombres-complexes', chapitreTitle: 'Nombres complexes' }
@@ -93,6 +93,9 @@ export const CH_64_ANALYTIQUE_ESPACE: ChapitreInfo = { chantier: '6e-4h', chapit
 // 6e (4h), chapitre « Probabilité » (14/12/2026) — 64gen57–62 (GÉNÉRATEURS A) et 64gen63–69 (GÉNÉRATEURS B) :
 // même constante, créée à l'identique par les deux chantiers.
 export const CH_64_PROBABILITE: ChapitreInfo = { chantier: '6e-4h', chapitreSlug: 'probabilite', chapitreTitle: 'Probabilité' }
+// 6e (4h), chapitre « Analyse combinatoire » (14/12/2026) — 64gen70–75 (GÉNÉRATEURS A) et 64gen76–82 (GÉNÉRATEURS B) : même
+// constante, créée à l'identique par les deux chantiers.
+export const CH_64_COMBINATOIRE: ChapitreInfo = { chantier: '6e-4h', chapitreSlug: 'combinatoire', chapitreTitle: 'Analyse combinatoire' }
 const CH_4E_CARACTERISTIQUES_FONCTIONS_REFERENCE: ChapitreInfo = { chantier: '4e', chapitreSlug: 'caracteristiques-fonctions-reference', chapitreTitle: "Caractéristiques d'une fonction et fonctions de référence" }
 const CH_4E_STATISTIQUE_DESCRIPTIVE: ChapitreInfo = { chantier: '4e', chapitreSlug: 'statistique-descriptive', chapitreTitle: 'Statistique descriptive à une variable' }
 const CH_4E_CERCLE_TRIGONOMETRIQUE_TRIANGLES: ChapitreInfo = { chantier: '4e', chapitreSlug: 'cercle-trigonometrique-triangles', chapitreTitle: 'Cercle trigonométrique & triangles quelconques' }
@@ -833,4 +836,13 @@ export const ENTRAINEMENT_REGISTRY: Record<string, EntrainementEntry> = {
   '64gen66': entree(CH_64_PROBABILITE, () => import('./6e-4h/App64gen66').then((m) => ({ default: m.App64gen66 }))), // ← 6gen163 (détective d'erreurs)
   '64gen67': entree(CH_64_PROBABILITE, () => import('./6e-4h/App64gen67').then((m) => ({ default: m.App64gen67 }))), // ← 6gen69 (quiz vrai/faux, banque triée)
   // --- fin 64gen63–69 ---
+  // --- 64gen70–75 : 6e (4h), « Analyse combinatoire » (chantier GÉNÉRATEURS A, 14/12/2026) — copies séparées de générateurs
+  // 6e (6h) réduites aux familles du manuel 4h ---
+  '64gen70': entree(CH_64_COMBINATOIRE, () => import('./6e-4h/App64gen70').then((m) => ({ default: m.App64gen70 }))), // ← 6gen43 dénombrement fondamental
+  '64gen71': entree(CH_64_COMBINATOIRE, () => import('./6e-4h/App64gen71').then((m) => ({ default: m.App64gen71 }))), // ← 6gen100 quelle formule ?
+  '64gen72': entree(CH_64_COMBINATOIRE, () => import('./6e-4h/App64gen72').then((m) => ({ default: m.App64gen72 }))), // ← 6gen101 factorielles (sans équations)
+  '64gen73': entree(CH_64_COMBINATOIRE, () => import('./6e-4h/App64gen73').then((m) => ({ default: m.App64gen73 }))), // ← 6gen103 anagrammes et contraintes
+  '64gen74': entree(CH_64_COMBINATOIRE, () => import('./6e-4h/App64gen74').then((m) => ({ default: m.App64gen74 }))), // ← 6gen105 au moins un : le contraire
+  '64gen75': entree(CH_64_COMBINATOIRE, () => import('./6e-4h/App64gen75').then((m) => ({ default: m.App64gen75 }))), // ← 6gen44 sélections avec contraintes
+  // --- fin 64gen70–75 ---
 }
