@@ -7829,6 +7829,242 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
    }
   ]
  },
+ "6e-4h/lois-probabilite": {
+  "points": [
+   {
+    "n": 1,
+    "id": "variable-discrete",
+    "titre": "Variable discrète et loi",
+    "exercices": [
+     {
+      "titre": "Fonction de répartition",
+      "code": "64gen86",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen86",
+      "externe": true
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 2,
+    "id": "esperance-variance",
+    "titre": "Espérance et variance",
+    "exercices": [
+     {
+      "titre": "Variable aléatoire discrète, loi et espérance",
+      "code": "64gen83",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen83",
+      "externe": true
+     },
+     {
+      "titre": "Variance et écart-type",
+      "code": "64gen84",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen84",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "La balance de l’espérance",
+      "tag": "balance-esperance-widget"
+     },
+     {
+      "nom": "Simulateur de jeu",
+      "tag": "simulateur-jeu-esperance-widget"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "id": "loi-uniforme-discrete",
+    "titre": "Loi uniforme discrète",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 4,
+    "id": "loi-binomiale",
+    "titre": "Loi binomiale",
+    "exercices": [
+     {
+      "titre": "Loi binomiale",
+      "code": "64gen85",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen85",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Compter les chemins à k succès",
+      "tag": "binomiale-positions-widget"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "id": "variable-continue",
+    "titre": "Variable continue et densité",
+    "exercices": [
+     {
+      "titre": "Densité de probabilité",
+      "code": "64gen87",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen87",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Densité et fonction de répartition",
+      "tag": "densite-repartition-widget"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "id": "discrete-ou-continue",
+    "titre": "Discrète ou continue",
+    "exercices": [
+     {
+      "titre": "Discrète ou continue ?",
+      "code": "64gen88",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen88",
+      "externe": true
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 7,
+    "id": "loi-uniforme-continue",
+    "titre": "Loi uniforme continue",
+    "exercices": [
+     {
+      "titre": "Loi uniforme continue",
+      "code": "64gen89",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen89",
+      "externe": true
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 8,
+    "id": "loi-normale",
+    "titre": "Loi normale",
+    "exercices": [
+     {
+      "titre": "Loi normale",
+      "code": "64gen90",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen90",
+      "externe": true
+     },
+     {
+      "titre": "Courbe de Gauss : aires et 68 ⁄ 95 ⁄ 99,7 %",
+      "code": "64gen92",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen92",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "68,3 %, 95,4 % et 99,7 %",
+      "tag": "regle-empirique-widget"
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "id": "calculer-loi-normale",
+    "titre": "Calculer avec la table",
+    "exercices": [
+     {
+      "titre": "Lire la table de la loi normale",
+      "code": "64gen91",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen91",
+      "externe": true
+     },
+     {
+      "titre": "Loi normale : retrouver une valeur",
+      "code": "64gen93",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen93",
+      "externe": true
+     },
+     {
+      "titre": "Détective d’erreurs : variables aléatoires",
+      "code": "64gen96",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen96",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Deux échelles, x et t",
+      "tag": "deux-echelles-standardisation-widget"
+     },
+     {
+      "nom": "La table de Φ",
+      "tag": "table-phi-widget"
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "id": "suit-loi-normale",
+    "titre": "Suit-elle une loi normale ?",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 11,
+    "id": "approximation-normale",
+    "titre": "Binomiale et normale",
+    "exercices": [
+     {
+      "titre": "Approcher une loi binomiale par une loi normale",
+      "code": "64gen94",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen94",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "De la loi binomiale à la loi normale",
+      "tag": "binomiale-vers-normale-widget"
+     }
+    ]
+   },
+   {
+    "n": 12,
+    "id": "loi-poisson",
+    "titre": "Loi de Poisson",
+    "exercices": [
+     {
+      "titre": "Loi de Poisson",
+      "code": "64gen95",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen95",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Poisson ou binomiale ?",
+      "tag": "poisson-ou-binomiale-widget"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "titre": "Quiz vrai/faux : réviser tout le chapitre",
+    "code": "64gen97",
+    "competences": [
+     "Connaître"
+    ],
+    "href": "https://plateforme-maths.vercel.app/6e-4h/64gen97",
+    "externe": true
+   }
+  ]
+ },
  "6e-6h/fonctions-reciproques-cyclometriques": {
   "points": [
    {

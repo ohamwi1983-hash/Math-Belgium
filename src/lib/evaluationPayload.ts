@@ -1208,6 +1208,89 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
     { cle: 'dix mille billes sur la planche', enonce: "On verse $10\\,000$ billes sur la planche de Galton à 6 rangées. Combien de billes environ arrivent dans la boîte C ? Un forain donne-t-il la même valeur à chaque boîte ?" },
   ],
   },
+  // 6e (4h) « Variables aléatoires et lois de probabilités » (slug `lois-probabilite`, 15/12/2026). Appariement PAR CLÉ
+  // (build strict : `CHAPITRES_ENONCES_VERIFIES`) — la clé est le badge ou le label du bloc d'exemple. Démonstrations =
+  // celles du manuel 4h (E et V de la loi uniforme discrète, E et V de la loi uniforme continue, E(T) = 0 et V(T) = 1).
+  'lois-probabilite': {
+  'variable-discrete': [
+    { cle: 'des points selon la couleur de la boule', enonce: "Une urne contient 20 boules : 10 rouges, 6 blanches et 4 bleues. On tire une boule au hasard ; une rouge rapporte 1 point, une blanche 2 points, une bleue 3 points. Écris la loi de probabilité du nombre de points $X$." },
+    { cle: 'les points d’une carte tirée d’un jeu de 32', enonce: "On tire une carte d'un jeu de 32 cartes : une carte de 7 à 10 vaut 0 point, un valet 1, une dame 2, un roi 3 et un as 5. Écris la loi du nombre de points $X$, dessine son diagramme en bâtons, puis calcule la probabilité de gagner moins de 2 points." },
+    { cle: 'le nombre de « face » en trois lancers', enonce: "On lance trois fois une pièce bien équilibrée. Écris la loi de probabilité du nombre $X$ de « face » obtenus." },
+    { cle: 'la fonction de répartition des points d’une carte', enonce: "Pour le nombre de points $X$ d'une carte tirée d'un jeu de 32 cartes (0 de 7 à 10, 1 valet, 2 dame, 3 roi, 5 as), calcule $F(2)$, puis toutes les valeurs de la fonction de répartition $F$, et dessine son graphique." },
+    { cle: 'retrouver une loi à partir de trois renseignements', enonce: "$X$ prend les valeurs 4, 5, 6 et 7, avec $P(X > 6) = \\dfrac{2}{5}$, $P(X < 6) = \\dfrac{1}{5}$ et $P(X = 4) = P(X = 5)$. Détermine la loi de $X$, puis $F(5)$ et $F(6)$." },
+    { cle: 'la file d’attente à la caisse', enonce: "Le nombre $X$ de personnes devant toi à une caisse vaut 1, 2, …, 7 avec les probabilités $0{,}08$ ; $0{,}15$ ; $0{,}22$ ; $0{,}20$ ; $0{,}17$ ; $0{,}12$ ; $0{,}06$. Calcule $P(X \\geq 4)$ et $P(X \\leq 4)$. Ces deux événements sont-ils contraires ?" },
+  ],
+  'esperance-variance': [
+    { cle: 'l’espérance des points d’une carte', enonce: "On tire une carte d'un jeu de 32 cartes : 0 point de 7 à 10, 1 pour un valet, 2 pour une dame, 3 pour un roi, 5 pour un as. Calcule l'espérance du nombre de points et dis ce qu'elle représente." },
+    { cle: 'la variance des points d’une carte', enonce: "Pour le nombre de points $X$ d'une carte tirée d'un jeu de 32 cartes ($E(X) = 1{,}375$), calcule la variance et l'écart-type de $X$." },
+    { cle: 'E(X), V(X) et σ(X) d’une loi à cinq valeurs', enonce: "$X$ prend les valeurs 2, 3, 4, 5 et 6 avec les probabilités $0{,}15$ ; $0{,}25$ ; $0{,}30$ ; $0{,}20$ ; $0{,}10$. Vérifie que c'est une loi de probabilité, puis calcule $E(X)$, $V(X)$ et $\\sigma(X)$." },
+    { cle: 'espérance et écart-type de la loi retrouvée', enonce: "$X$ vaut 4, 5, 6 ou 7 avec les probabilités $0{,}1$ ; $0{,}1$ ; $0{,}4$ ; $0{,}4$. Calcule $E(X)$, $V(X)$ et $\\sigma(X)$." },
+    { cle: 'gagner ou perdre la valeur du dé', enonce: "On lance un dé équilibré. Si le résultat est un nombre premier, le joueur gagne ce nombre d'euros ; sinon, il perd ce nombre d'euros. Ce jeu est-il équitable ?" },
+    { cle: 'ce jeu est-il favorable ?', enonce: "Le gain d'un joueur vaut $-2$ € avec la probabilité $0{,}4$, $3$ € avec la probabilité $0{,}35$ et $5$ € avec la probabilité $0{,}25$. Ce jeu est-il favorable, équitable ou défavorable ?" },
+    { cle: 'combien payer pour que le jeu soit équitable ?', enonce: "On lance trois pièces équilibrées. On reçoit 1 € pour trois « face », $0{,}50$ € pour deux, $0{,}30$ € pour un et $0{,}20$ € pour aucun. Combien faut-il payer pour jouer, si le jeu doit être équitable ?" },
+    { cle: 'une urne et trois gains', enonce: "Une urne contient 5 boules vertes, 3 rouges et 2 bleues. Une bleue fait gagner 10 €, une rouge 5 €, une verte fait perdre 1 €. Écris la loi du gain et calcule son espérance." },
+    { cle: 'un séjour avec option : la recette attendue', enonce: "Un séjour coûte 250 € en train ou 170 € en bus ; l'option « visites » coûte 60 € de plus. 40 % des clients prennent le train, dont 10 % des clients avec l'option ; la moitié des clients en bus prend l'option. Quelle recette l'agence peut-elle espérer pour 80 clients ?" },
+  ],
+  'loi-uniforme-discrete': [
+    { cle: 'une urne de sept boules numérotées', enonce: "On tire une boule au hasard parmi sept boules numérotées de 1 à 7. Écris la loi du numéro $X$, puis calcule $E(X)$, $V(X)$ et $\\sigma(X)$." },
+    { cle: 'Démonstration — E(X) = (n + 1) ÷ 2', enonce: "$X$ suit la loi uniforme sur $\\{1\\,;2\\,;\\ldots\\,;n\\}$. Démontre que $E(X) = \\dfrac{n+1}{2}$." },
+    { cle: 'Démonstration — V(X) = (n² − 1) ÷ 12', enonce: "$X$ suit la loi uniforme sur $\\{1\\,;2\\,;\\ldots\\,;n\\}$. Sachant que $1^2 + 2^2 + \\cdots + n^2 = \\dfrac{n(n+1)(2n+1)}{6}$, démontre que $V(X) = \\dfrac{n^2-1}{12}$." },
+    { cle: 'un dé, puis une urne de 25 boules', enonce: "On lance un dé équilibré ; $X$ est le résultat. On tire une boule parmi 25 boules numérotées de 1 à 25 ; $Y$ est son numéro. Quelle loi suivent $X$ et $Y$ ? Calcule leurs espérances et leurs variances." },
+  ],
+  'loi-binomiale': [
+    { cle: 'répondre au hasard à un questionnaire', enonce: "Un questionnaire a 5 questions à 4 réponses, dont une seule est correcte. Un candidat répond au hasard. Quelle est la probabilité qu'il ait exactement 3 bonnes réponses ? Qu'il en ait moins de 4 ?" },
+    { cle: 'tirer quatre fois une boule, avec remise', enonce: "Une urne contient 5 boules rouges et 3 blanches. On tire 4 fois une boule, en la remettant chaque fois. Écris la loi du nombre $X$ de boules blanches et dessine son diagramme en bâtons." },
+    { cle: 'espérance et écart-type des boules blanches', enonce: "$X \\sim \\mathcal{B}(4\\,;0{,}375)$ compte les boules blanches tirées. Calcule $E(X)$, $V(X)$ et $\\sigma(X)$, et dis ce que signifie $E(X)$." },
+    { cle: 'un caractère transmis aux enfants', enonce: "Un caractère se transmet à chaque enfant avec la probabilité $0{,}58$, indépendamment. Une famille a 5 enfants. Calcule la probabilité que le caractère soit présent chez les 5 enfants, chez exactement 2, chez au moins 3, puis l'espérance du nombre d'enfants qui l'ont." },
+    { cle: 'deux et deux, ou trois et un ?', enonce: "Dans une famille de quatre enfants, est-il plus probable d'avoir deux filles et deux garçons, ou trois enfants du même sexe et un de l'autre ? On suppose qu'une fille et un garçon ont la même chance." },
+    { cle: 'combien de tentatives au basket ?', enonce: "Un joueur réussit un tir 7 fois sur 10, ses tirs étant indépendants. Quelle est la probabilité qu'il réussisse au moins un panier en 5 tentatives ? Combien de tentatives faut-il, au minimum, pour que cette probabilité dépasse $0{,}95$ ?" },
+  ],
+  'variable-continue': [
+    { cle: 'où s’arrête la flèche de la roue ?', enonce: "La flèche d'une roue graduée de 0 à 12 s'arrête au hasard. Quelle est la probabilité qu'elle s'arrête entre 1 et 2 ? Entre 10 et 12 ? Entre 5 et 8 ? Entre $1{,}5$ et $6{,}25$ ? Exactement sur $2{,}576$ ?" },
+    { cle: 'vérifier une densité, puis calculer avec elle', enonce: "On donne $f(x) = \\dfrac{x}{9} + \\dfrac{1}{6}$ sur $[0\\,;3]$ et $f(x) = 0$ ailleurs. Justifie que $f$ est une densité de probabilité, puis calcule $P(1 \\leq X \\leq 2)$, la fonction de répartition sur $[0\\,;3]$, $E(X)$ et $V(X)$." },
+  ],
+  'discrete-ou-continue': [
+    { cle: 'classer six variables aléatoires', enonce: "Dis si chaque variable est discrète ou continue, et avec quel outil on calcule une probabilité : le nombre d'appels en une heure, le temps d'attente à un guichet, le nombre de « pile » en 10 lancers, la masse d'une pomme, une note entière sur 20, le point d'arrêt de la flèche d'une roue." },
+  ],
+  'loi-uniforme-continue': [
+    { cle: 'Démonstration — E(X) = (a + b) ÷ 2 et V(X) = (b − a)² ÷ 12', enonce: "$X$ a une densité constante $k$ sur $[a\\,;b]$ et nulle ailleurs. Détermine $k$, puis démontre que $E(X) = \\dfrac{a+b}{2}$ et $V(X) = \\dfrac{(b-a)^2}{12}$." },
+    { cle: 'une densité constante sur [−1 ; 4]', enonce: "$X$ a pour densité $f(x) = k$ sur $[-1\\,;4]$ et $0$ ailleurs. Détermine $k$, $E(X)$, $V(X)$ et la fonction de répartition sur $[-1\\,;4]$." },
+    { cle: 'attendre un bus qui passe toutes les 20 minutes', enonce: "Un bus passe toutes les 20 minutes et tu arrives au hasard : ton temps d'attente suit la loi uniforme sur $[0\\,;20]$. Calcule la probabilité d'attendre au plus 5 minutes, plus de 12 minutes, puis $E(X)$ et $\\sigma(X)$." },
+    { cle: 'un intervalle qui déborde de [a ; b]', enonce: "Un train arrive au hasard entre 7 h 10 et 7 h 30 ; $X$, le nombre de minutes après 7 h, suit la loi uniforme sur $[10\\,;30]$. Calcule $P(X \\leq 15)$, puis la probabilité qu'il arrive entre 7 h 20 et 7 h 40." },
+    { cle: 'la durée d’un trajet', enonce: "La durée d'un trajet, en heures, suit la loi uniforme sur $[0\\,;1]$. Quelle est la probabilité qu'elle soit comprise entre 15 et 30 minutes ?" },
+  ],
+  'loi-normale': [
+    { cle: 'X ∼ 𝒩(50 ; 10), hors de [30 ; 70]', enonce: "Les scores à un test suivent la loi $\\mathcal{N}(50\\,;10)$. Estime la part des candidats dont le score est hors de $[30\\,;70]$, puis la part de ceux qui dépassent 70." },
+    { cle: 'lire μ et σ sur une figure', enonce: "Le nombre de globules rouges suit une loi normale ; $68{,}3\\,\\%$ des personnes ont entre $4{,}3$ et $5{,}5$ millions par mm³. Les normes vont de $3{,}7$ à $6{,}1$. Combien de personnes sur $100\\,000$ sont hors normes ?" },
+    { cle: 'des pièces de 20 mm', enonce: "La longueur des pièces d'une machine suit une loi normale ; $95{,}4\\,\\%$ mesurent entre $19{,}6$ et $20{,}4$ mm. Une pièce est refusée si sa longueur sort de $[19{,}4\\,;20{,}6]$. Quelle part des pièces est refusée ?" },
+  ],
+  'calculer-loi-normale': [
+    { cle: 'Démonstration — E(T) = 0 et V(T) = 1', enonce: "$X$ suit la loi $\\mathcal{N}(\\mu\\,;\\sigma)$ et $T = \\dfrac{X - \\mu}{\\sigma}$. À l'aide des propriétés $E(X + k) = E(X) + k$, $V(kX) = k^2V(X)$ et $V(X + k) = V(X)$, démontre que $E(T) = 0$ et $V(T) = 1$." },
+    { cle: 'X ∼ 𝒩(50 ; 10) : P(X ≤ 65), P(X ≥ 65), P(X ≤ 35)', enonce: "Les scores à un test suivent la loi $\\mathcal{N}(50\\,;10)$. Calcule la probabilité d'obtenir au plus 65 points, au moins 65 points, puis au plus 35 points." },
+    { cle: 'une loi normale de paramètres 12 et 4', enonce: "$X$ suit la loi $\\mathcal{N}(12\\,;4)$. Calcule $P(X \\leq 9)$, $P(X \\geq 17)$ et $P(9 \\leq X \\leq 14)$." },
+    { cle: 'les températures d’un mois d’été', enonce: "En juillet, la température maximale du jour suit une loi normale de moyenne 22 °C et d'écart-type 3 °C. Quelle est la probabilité qu'elle soit comprise entre 22 °C et 27 °C ? Qu'elle dépasse 28 °C ?" },
+    { cle: 'l’effectif attendu dans une école', enonce: "La taille des 1 200 élèves d'une école suit la loi $\\mathcal{N}(170\\,;8)$, en cm. Combien d'élèves mesurent plus de 180 cm, environ ?" },
+    { cle: 'la taille de jeunes de 18 ans', enonce: "La taille de jeunes de 18 ans suit une loi normale de moyenne $1{,}72$ m et d'écart-type $0{,}12$ m. Quelle est la probabilité qu'un jeune mesure moins de $1{,}55$ m ? Entre $1{,}65$ et $1{,}80$ m ? Plus de 2 m ?" },
+    { cle: 't tel que Φ(t) = 0,95, puis le seuil des 5 % meilleurs', enonce: "Détermine $t$ tel que $\\Phi(t) = 0{,}95$. Les scores à un test suivent la loi $\\mathcal{N}(50\\,;10)$ : à partir de quel score fait-on partie des 5 % meilleurs ?" },
+    { cle: 'les notes d’un concours', enonce: "Les notes d'un concours suivent la loi $\\mathcal{N}(72\\,;15)$. Les 20 % les mieux classés sont admis d'office : quelle note faut-il au minimum ? Les 15 % les moins bien classés sont exclus : en dessous de quelle note ?" },
+    { cle: 'une pièce est-elle conforme ?', enonce: "La longueur des pièces d'une machine suit la loi $\\mathcal{N}(20\\,;0{,}2)$, en mm. Une pièce est correcte si sa longueur est comprise entre $19{,}5$ et $20{,}5$ mm. Quelle est la probabilité qu'une pièce soit refusée ?" },
+  ],
+  'suit-loi-normale': [
+    { cle: 'les sachets de sucre suivent-ils une loi normale ?', enonce: "On a pesé 1 000 sachets de sucre : moyenne $\\approx 50{,}02$ dg, écart-type $\\approx 3{,}21$ dg, classe la plus fréquente $[49\\,;50[$, 500 sachets sous 50 dg ; 657 sachets à moins d'un écart-type de la moyenne, 936 à moins de deux, tous à moins de trois. Peut-on accepter une loi normale ? Estime alors la probabilité qu'un sachet pèse moins de 47 dg." },
+    { cle: 'une série qui n’est pas en cloche', enonce: "Les notes d'un examen ont pour moyenne 11, pour médiane 13 et pour mode 15. Peut-on accepter qu'elles suivent une loi normale ?" },
+  ],
+  'approximation-normale': [
+    { cle: '100 lancers d’une pièce', enonce: "On lance 100 fois une pièce équilibrée ; $X$ compte les « pile ». Vérifie que l'on peut approcher la loi de $X$ par une loi normale, puis estime $P(X \\leq 55)$ et $P(X \\leq 60)$." },
+    { cle: 'la germination de 1 000 graines', enonce: "Une graine germe avec la probabilité $0{,}6$, indépendamment des autres. On sème 1 000 graines. Estime la probabilité qu'au plus 620 graines germent." },
+  ],
+  'loi-poisson': [
+    { cle: 'un standard téléphonique', enonce: "Un standard reçoit en moyenne $0{,}8$ appel par minute. Calcule la probabilité qu'en une minute il ne reçoive aucun appel, un seul appel, plus d'un appel. Calcule ensuite la probabilité qu'il reçoive exactement 10 appels en 10 minutes." },
+    { cle: 'des voitures au péage', enonce: "En moyenne, 5 voitures par minute se présentent à un péage. Quelle est la probabilité qu'exactement 8 voitures se présentent en une minute ? Quel paramètre faut-il pour 15 minutes ?" },
+    { cle: 'approcher 𝓑(50 ; 0,08) par une loi de Poisson', enonce: "$8\\,\\%$ des pièces d'une production sont défectueuses ; on en prélève 50. Vérifie que l'on peut approcher le nombre de pièces défectueuses par une loi de Poisson, puis estime $P(X \\leq 1)$." },
+    { cle: 'des personnes allergiques', enonce: "$1\\,\\%$ des personnes sont allergiques à un produit. Dans un groupe de 500 personnes, calcule la probabilité qu'il y ait exactement 3 personnes allergiques, puis au moins 3, avec la loi binomiale et avec la loi de Poisson." },
+    { cle: 'des virus dans un liquide', enonce: "$100$ cm³ de liquide contiennent 100 virus. On injecte 1 cm³ à chacun de 100 animaux ; un seul virus suffit pour qu'un animal tombe malade. Combien d'animaux, environ, ne tomberont pas malades ?" },
+  ],
+  },
   // Appariement PAR CLÉ (build strict : `CHAPITRES_ENONCES_VERIFIES`) — la clé est le badge ou le label du bloc d'exemple.
   // Démonstrations = celles du manuel 4h (distance à l'origine, composantes de AB, milieu, critère d'orthogonalité).
   'calcul-vectoriel-espace': {
@@ -3565,7 +3648,7 @@ export function apparierEnoncesDemonstration(chapitreSlug: string, section: Chap
 
 /** Chapitres dont l'appariement énoncé ↔ exemple est EXIGÉ complet au build (aucun énoncé orphelin,
  * aucun bloc sans énoncé). */
-export const CHAPITRES_ENONCES_VERIFIES = ['fonctions-reciproques-cyclometriques', 'fonctions-exponentielles-logarithmes', 'integrales-primitives', 'calcul-vectoriel-espace', 'analytique-espace', 'probabilite', 'combinatoire', 'fonctions-logarithmes', 'fonctions-exponentielles', 'primitives-integrales', 'caracteristiques-fonctions-reference', 'trigonometrie', 'equations-inequations-second-degre', 'statistique-descriptive', 'suites', 'limites-asymptotes', 'fonction-second-degre', 'cercle-trigonometrique-triangles', 'geometrie-dans-espace', 'calcul-vectoriel', 'geometrie-analytique-plane', 'derivees-applications', 'nombres-complexes', 'fonctions-composees', 'probabilites', 'analyse-combinatoire', 'variables-aleatoires', 'lieux-geometriques', 'coniques', 'statistique-deux-variables', 'nombres-reels-suites', 'fonctions-trigonometriques', 'limites-et-asymptotes', 'continuite', 'derivees-et-applications', 'statistique-a-deux-variables', 'equations-inequations-trigonometriques', 'orthogonalite-espace', 'geometrie-vectorielle', 'geometrie-analytique-espace']
+export const CHAPITRES_ENONCES_VERIFIES = ['fonctions-reciproques-cyclometriques', 'fonctions-exponentielles-logarithmes', 'integrales-primitives', 'calcul-vectoriel-espace', 'analytique-espace', 'probabilite', 'combinatoire', 'lois-probabilite', 'fonctions-logarithmes', 'fonctions-exponentielles', 'primitives-integrales', 'caracteristiques-fonctions-reference', 'trigonometrie', 'equations-inequations-second-degre', 'statistique-descriptive', 'suites', 'limites-asymptotes', 'fonction-second-degre', 'cercle-trigonometrique-triangles', 'geometrie-dans-espace', 'calcul-vectoriel', 'geometrie-analytique-plane', 'derivees-applications', 'nombres-complexes', 'fonctions-composees', 'probabilites', 'analyse-combinatoire', 'variables-aleatoires', 'lieux-geometriques', 'coniques', 'statistique-deux-variables', 'nombres-reels-suites', 'fonctions-trigonometriques', 'limites-et-asymptotes', 'continuite', 'derivees-et-applications', 'statistique-a-deux-variables', 'equations-inequations-trigonometriques', 'orthogonalite-espace', 'geometrie-vectorielle', 'geometrie-analytique-espace']
 
 /** Bloc de DÉMONSTRATION (« Démonstration — … », « Démonstration alternative — … ») : seuls ces
  * blocs alimentent le type « Formule + démonstration ». Les exemples résolus (calculs) ne sont plus
@@ -6180,6 +6263,128 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
       {
         enonce: "Sur une planche de Galton à 6 rangées, pourquoi la boîte du milieu reçoit-elle le plus de billes ?",
         corrige: "Un chemin est une suite de 6 choix gauche ou droite : 64 chemins de même chance. La boîte du milieu demande 3 fois « droite » sur 6 : $C_6^3 = 20$ chemins, le plus grand nombre de la ligne 6. Les boîtes du bord n'ont qu'un chemin chacune.",
+      },
+    ],
+  },
+  'lois-probabilite': {
+    'variable-discrete': [
+      {
+        enonce: "Pourquoi la somme des probabilités d'une loi de probabilité vaut-elle toujours 1 ?",
+        corrige: "Les valeurs de $X$ couvrent toutes les issues de l'expérience, et deux valeurs différentes ne peuvent pas arriver ensemble. Les événements « $X = x_i$ » forment donc tous les cas possibles, sans recouvrement : la somme de leurs probabilités est la probabilité de l'événement certain, 1.",
+      },
+      {
+        enonce: "Pourquoi « $X \\geq 4$ » et « $X \\leq 4$ » ne sont-ils pas des événements contraires ?",
+        corrige: "Ils ont la valeur $X = 4$ en commun : ils peuvent arriver ensemble. Le contraire de « $X \\geq 4$ » est « $X \\leq 3$ ».",
+      },
+    ],
+    'esperance-variance': [
+      {
+        enonce: "Pourquoi l'espérance n'est-elle pas la moyenne simple des valeurs de $X$ ?",
+        corrige: "Les valeurs n'ont pas toutes la même probabilité. L'espérance compte chaque valeur selon sa probabilité : c'est une moyenne pondérée. Elle donne le résultat moyen observé sur un très grand nombre d'expériences.",
+      },
+      {
+        enonce: "Pourquoi un jeu dont l'espérance du gain vaut 0 est-il appelé équitable ?",
+        corrige: "Sur un très grand nombre de parties, le gain moyen par partie se rapproche de l'espérance, 0. En moyenne, le joueur ne gagne rien et ne perd rien.",
+      },
+    ],
+    'loi-uniforme-discrete': [
+      {
+        enonce: "Pourquoi chaque valeur d'une loi uniforme discrète à $n$ valeurs a-t-elle la probabilité $\\dfrac{1}{n}$ ?",
+        corrige: "Les $n$ probabilités sont égales et leur somme vaut 1. Chacune vaut donc 1 divisé par $n$.",
+      },
+      {
+        enonce: "Pourquoi la formule $E(X) = \\dfrac{n+1}{2}$ ne vaut-elle pas pour les valeurs 2, 4 et 6 équiprobables ?",
+        corrige: "Elle suppose les valeurs $1, 2, \\ldots, n$. Pour 2, 4 et 6, elle donnerait 2, alors que $E(X) = \\dfrac{2 + 4 + 6}{3} = 4$.",
+      },
+    ],
+    'loi-binomiale': [
+      {
+        enonce: "Dans la formule $P(X = k) = C_n^k\\,p^k(1-p)^{n-k}$, pourquoi faut-il le facteur $C_n^k$ ?",
+        corrige: "Chaque chemin de l'arbre qui a $k$ succès et $n-k$ échecs a pour probabilité $p^k(1-p)^{n-k}$. Il y a autant de tels chemins que de façons de choisir les $k$ épreuves réussies parmi les $n$ : $C_n^k$. On additionne ces chemins.",
+      },
+      {
+        enonce: "Pourquoi des tirages sans remise ne forment-ils pas exactement un schéma de Bernoulli ?",
+        corrige: "Un objet tiré n'est pas remis : la composition change, donc la probabilité du succès change d'un tirage à l'autre et les tirages ne sont pas indépendants. La loi binomiale n'en donne qu'une valeur approchée.",
+      },
+    ],
+    'variable-continue': [
+      {
+        enonce: "Pour une variable aléatoire continue, pourquoi $P(X = a) = 0$ ?",
+        corrige: "Une valeur précise correspond à un intervalle de longueur nulle : l'aire sous la densité au-dessus d'un seul point est nulle. Si chaque valeur avait une probabilité non nulle, la somme de ces probabilités, pour une infinité de valeurs, ne pourrait pas valoir 1.",
+      },
+      {
+        enonce: "Pourquoi la valeur $f(a)$ d'une densité n'est-elle pas une probabilité ?",
+        corrige: "Une probabilité est une aire sous la courbe de $f$, sur un intervalle. La valeur $f(a)$ est une hauteur : elle peut même dépasser 1.",
+      },
+    ],
+    'discrete-ou-continue': [
+      {
+        enonce: "Comment décide-t-on qu'une variable aléatoire est discrète ou continue ?",
+        corrige: "Si l'on compte quelque chose (personnes, pannes, succès), ses valeurs se numérotent : elle est discrète et l'on calcule avec des sommes. Si l'on mesure une grandeur qui peut prendre toutes les valeurs d'un intervalle, elle est continue et l'on calcule avec des intégrales.",
+      },
+      {
+        enonce: "Quelle formule continue correspond à $E(X) = \\sum p_i\\,x_i$, et pourquoi ?",
+        corrige: "$E(X) = \\int_u^v t\\,f(t)\\,dt$ : on remplace la somme par une intégrale et la probabilité $p_i$ d'une valeur par $f(t)\\,dt$, la probabilité d'un très petit intervalle.",
+      },
+    ],
+    'loi-uniforme-continue': [
+      {
+        enonce: "Pourquoi la densité de la loi uniforme sur $[a\\,;b]$ vaut-elle $\\dfrac{1}{b-a}$ ?",
+        corrige: "Elle est constante sur $[a\\,;b]$ et son aire totale vaut 1. L'aire est celle d'un rectangle de base $b - a$ : sa hauteur est donc $\\dfrac{1}{b-a}$.",
+      },
+      {
+        enonce: "Pourquoi deux intervalles de même longueur, contenus dans $[a\\,;b]$, ont-ils la même probabilité ?",
+        corrige: "La probabilité est l'aire d'un rectangle de hauteur $\\dfrac{1}{b-a}$ : elle ne dépend que de la longueur de la base, pas de sa position.",
+      },
+    ],
+    'loi-normale': [
+      {
+        enonce: "Pourquoi, pour une loi normale, la part des valeurs au-dessus de $\\mu + 2\\sigma$ vaut-elle environ $2{,}3\\,\\%$ ?",
+        corrige: "Environ $95{,}4\\,\\%$ des valeurs sont dans $[\\mu - 2\\sigma\\,;\\mu + 2\\sigma]$, donc environ $4{,}6\\,\\%$ sont en dehors. La courbe est symétrique : la moitié de ces valeurs est au-dessus, soit environ $2{,}3\\,\\%$.",
+      },
+      {
+        enonce: "Que change une plus grande valeur de $\\sigma$ sur la courbe en cloche ?",
+        corrige: "La cloche s'étale et devient plus basse : les valeurs sont plus dispersées autour de $\\mu$. L'aire sous la courbe reste égale à 1.",
+      },
+    ],
+    'calculer-loi-normale': [
+      {
+        enonce: "Pourquoi une seule table suffit-elle pour toutes les lois normales ?",
+        corrige: "Si $X$ suit $\\mathcal{N}(\\mu\\,;\\sigma)$, la variable $T = \\dfrac{X - \\mu}{\\sigma}$ suit $\\mathcal{N}(0\\,;1)$. Donc $P(X \\leq a) = \\Phi\\!\\left(\\dfrac{a - \\mu}{\\sigma}\\right)$ : on lit toujours la table de la loi centrée réduite.",
+      },
+      {
+        enonce: "Pourquoi a-t-on $\\Phi(-t) = 1 - \\Phi(t)$ ?",
+        corrige: "La cloche de $\\mathcal{N}(0\\,;1)$ est symétrique par rapport à l'axe vertical : l'aire à gauche de $-t$ est égale à l'aire à droite de $t$, qui vaut $1 - \\Phi(t)$.",
+      },
+    ],
+    'suit-loi-normale': [
+      {
+        enonce: "Pourquoi vérifie-t-on que la moyenne, le mode et la médiane d'une série sont à peu près égaux ?",
+        corrige: "Une loi normale est symétrique autour de $\\mu$ et son sommet est en $\\mu$ : sa moyenne, sa valeur la plus fréquente et sa médiane sont égales. Une série qui suit une loi normale doit donc avoir ces trois valeurs proches.",
+      },
+      {
+        enonce: "Ces vérifications prouvent-elles qu'une série suit exactement une loi normale ?",
+        corrige: "Non. D'autres lois peuvent aussi les réussir. En pratique, on accepte le modèle normal quand elles réussissent, et on le rejette si l'une échoue nettement.",
+      },
+    ],
+    'approximation-normale': [
+      {
+        enonce: "Pourquoi prend-on $\\mu = np$ et $\\sigma = \\sqrt{np(1-p)}$ pour approcher $\\mathcal{B}(n\\,;p)$ par une loi normale ?",
+        corrige: "Ce sont l'espérance et l'écart-type de la loi binomiale. La loi normale choisie a donc le même centre et la même dispersion.",
+      },
+      {
+        enonce: "Pourquoi l'approximation demande-t-elle $n$ grand et $p$ proche de $0{,}5$ ?",
+        corrige: "Pour $n$ grand, le diagramme de la loi binomiale ressemble à une cloche. Si $p$ est proche de 0 ou de 1, il est très dissymétrique et la cloche, symétrique, ne lui ressemble pas. Les seuils $n > 30$ et $0{,}3 < p < 0{,}7$ sont des conventions.",
+      },
+    ],
+    'loi-poisson': [
+      {
+        enonce: "Pourquoi faut-il ajuster $\\lambda$ à la durée de la question ?",
+        corrige: "$\\lambda$ est le nombre moyen d'événements sur l'intervalle étudié. Sur une durée 10 fois plus longue, on attend en moyenne 10 fois plus d'événements : on multiplie $\\lambda$ par 10.",
+      },
+      {
+        enonce: "Pourquoi peut-on approcher $\\mathcal{B}(n\\,;p)$ par la loi de Poisson de paramètre $\\lambda = np$ ?",
+        corrige: "Les deux lois ont la même espérance, $np$. Quand $n$ est grand et $p$ petit, leurs probabilités sont presque les mêmes, et le calcul de Poisson évite les $C_n^k$. Les conditions $n \\geq 30$, $p \\leq 0{,}1$ et $np \\leq 15$ sont des conventions.",
       },
     ],
   },

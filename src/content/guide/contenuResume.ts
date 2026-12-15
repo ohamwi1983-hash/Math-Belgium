@@ -5,16 +5,16 @@ import type { ResumeContenu } from './contenuTypes'
 export const CONTENU: ResumeContenu = {
  "chiffres": {
   "annees": 5,
-  "chapitres": 40,
-  "points": 371,
-  "exercices": 635,
-  "quiz": 34,
+  "chapitres": 41,
+  "points": 380,
+  "exercices": 650,
+  "quiz": 35,
   "ateliers": 293,
-  "exemples": 1370,
-  "demonstrations": 385,
-  "cartes": 1378,
-  "mots": 2103,
-  "figures": 720
+  "exemples": 1420,
+  "demonstrations": 389,
+  "cartes": 1411,
+  "mots": 2134,
+  "figures": 735
  },
  "annees": [
   {
@@ -64,11 +64,11 @@ export const CONTENU: ResumeContenu = {
     {
      "slug": "cercle-trigonometrique-triangles",
      "titre": "Cercle trigonométrique & triangles quelconques",
-     "points": 11,
+     "points": 8,
      "exercices": 18,
      "ateliers": 10,
      "exemples": 33,
-     "cartes": 36,
+     "cartes": 28,
      "mots": 48
     },
     {
@@ -338,6 +338,16 @@ export const CONTENU: ResumeContenu = {
      "exemples": 46,
      "cartes": 31,
      "mots": 22
+    },
+    {
+     "slug": "lois-probabilite",
+     "titre": "Variables aléatoires et lois de probabilités",
+     "points": 12,
+     "exercices": 15,
+     "ateliers": 9,
+     "exemples": 50,
+     "cartes": 41,
+     "mots": 31
     }
    ]
   },

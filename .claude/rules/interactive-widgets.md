@@ -104,7 +104,7 @@ n'y entre que si un widget le lit). `InteractiveWidget` (prop `attributs`) les p
 les lit dans `attributeChangedCallback` (`static observedAttributes`), pas seulement dans son constructeur. Ils suivent
 le bloc partout où l'atelier est monté : page (`BlockRenderer`), panneau « Manipuler » (`PanneauModal`), diapo de
 projection (`diapos.ts` garde `attributs` dans la diapo `atelier`, `Diapo.tsx::ZoneAtelier`) et donc l'export
-PowerPoint (qui photographie la diapo). Sans `attributs`, rendu strictement identique à avant. Deux attributs à ce jour :
+PowerPoint (qui photographie la diapo). Sans `attributs`, rendu strictement identique à avant. Quatre attributs à ce jour :
 `sans-rondelle` (`solide-revolution-widget`) — retire le préréglage « Rondelle » (deux courbes), que le manuel 6e (4h)
 ne fait pas (« Intégrales et primitives », point `volumes`) ; la 6e (6h) garde ses quatre préréglages. Le bouton
 gardé porte `data-preset` (`cone`, `paraboloide`, `boule`, `rondelle`).
@@ -112,3 +112,9 @@ gardé porte `data-preset` (`cone`, `paraboloide`, `boule`, `rondelle`).
 n'envisage pas les groupements sans ordre avec répétition : la case « ordre libre, avec répétition » du tableau devient
 « pas étudié dans ce cours » (ni Γ ni clic), couper l'ordre coupe aussi la répétition et activer la répétition remet
 l'ordre ; aucun texte du panneau ne cite Γ. La 6e (6h) garde l'atelier complet (quatre compteurs).
+`sans-tchebychev` (`regle-empirique-widget`, 6e (4h) « Variables aléatoires et lois de probabilités », point `loi-normale`) — le
+manuel 4h ne fait pas l'inégalité de Tchebychev : le bouton « Comparer avec Tchebychev » est caché (`hidden`) et la comparaison
+n'est jamais calculée. `sans-correction` (`binomiale-vers-normale-widget`, même chapitre, point `approximation-normale`) — le
+manuel 4h approche la binomiale par la normale SANS correction de continuité : seulement la valeur exacte et « Avec la loi
+normale » à la borne k (aire et trait à k), bouton « X = k » et légende « borne sans correction » cachés. La 6e (6h) garde les
+deux ateliers complets.
