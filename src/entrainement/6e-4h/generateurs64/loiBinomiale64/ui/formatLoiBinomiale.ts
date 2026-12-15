@@ -109,9 +109,9 @@ export const FORMAT_6GEN50: FormatCombinatoire<E, P> = {
       case "bSigma":
         return [{ type: "texte", label: "$\\sigma(X)$", placeholder: PLACEHOLDER_PROBA_64 }];
       case "cInequation":
-        return [{ type: "texte", label: "Inéquation en $n$", placeholder: "ex : 1 − 0,87^n > 0,93" }];
+        return [{ type: "texte", label: "Inéquation en $n$", placeholder: "ex : 1 − 0,999^n > 0,5" }];
       case "cIsole":
-        return [{ type: "texte", label: "$n$ isolé", placeholder: "ex : n > ln(0,07)/ln(0,87)" }];
+        return [{ type: "texte", label: "$n$ isolé", placeholder: "ex : n > ln(0,5)/ln(0,999)" }];
       case "cN":
         return [{ type: "texte", label: "$n$", placeholder: "ex : 1037" }];
     }

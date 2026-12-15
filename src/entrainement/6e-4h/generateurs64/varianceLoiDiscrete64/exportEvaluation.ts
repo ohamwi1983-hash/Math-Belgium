@@ -12,11 +12,9 @@ import { correctionDetaillee110 } from "./corrigeDetaille";
 /**
  * Adaptateur papier de `6gen110` « Variance et écart-type d'une loi discrète ». Énoncé papier =
  * situation + tableau de la loi (KaTeX) + consigne globale ; les écrans deviennent les étapes du
- * corrigé. Profils : `calcul` → `calcul: 'exacte'` (décision du 24/11 : la Casio Graph Math+ donne
- * directement la moyenne et l'écart-type d'une liste pondérée ; σ est un décimal exact, faisable sans
- * calculatrice) ; `risque` → aucun `calcul` (comparer et décider : tiré « interdite » ET « autorisée »).
- * Le jeu le plus risqué est tiré DANS la variante (jamais dans `forme`, jamais cas particulier) ;
- * niveau et durée constants pour les deux verdicts (même structure). Regroupement a), b), c) écarté :
+ * corrigé. Profil : `calcul: 'exacte'` (décision du 24/11 : la Casio Graph Math+ donne directement la
+ * moyenne et l'écart-type d'une liste pondérée ; σ est un décimal exact, faisable sans calculatrice). 6e (4h) : variante
+ * `risque` retirée (aucun exercice du manuel 4h). Regroupement a), b), c) écarté :
  * contexte et tableau propres à chaque instance (comme gen34).
  */
 
@@ -30,7 +28,7 @@ function construireEnonce(e: E): SectionExercice {
 }
 
 function reponseBreve(e: E): FragmentConsigne[] {
-  const ph = phases110(e).filter((p) => p !== "esperances");
+  const ph = phases110(e);
   return ph.flatMap((p, i) => [...(i > 0 ? [t(" ; ")] : []), ...fr(reponse110(e, p))]);
 }
 
@@ -48,23 +46,18 @@ function construireCorrection(e: E): BlocCorrection[] {
 
 function criteresDifficulte(e: E): CriteresDifficulte {
   // `calcul` : formules imposées par la consigne (méthode 0) ; piège dans les DONNÉES : une valeur
-  // négative (carré d'un négatif). `risque` : choisir le critère de comparaison (méthode 1) ; aucune
-  // donnée piège ; même structure pour les deux verdicts.
-  if (e.variante === "calcul") return { ...etapesDuCorrige(correctionDetaillee110(e), []), methode: 0, piege: e.loi.valeurs[0]! < 0 ? 1 : 0, nombres: 0 };
-  return { ...etapesDuCorrige(correctionDetaillee110(e), []), methode: 1, piege: 0, nombres: 0 };
+  // négative (carré d'un négatif).
+  return { ...etapesDuCorrige(correctionDetaillee110(e), []), methode: 0, piege: e.loi.valeurs[0]! < 0 ? 1 : 0, nombres: 0 };
 }
 
 function bareme(e: E): BaremeExercice {
   const ph = phases110(e);
-  const pts = e.variante === "calcul" ? [1, 1, 1, 1] : [1, 2, 1];
+  const pts = [1, 1, 1, 1];
   const libelles: Record<string, string> = {
     esperance: "Espérance (somme pondérée) : ",
     carres: "E(X²) (valeurs au carré, pondérées) : ",
     variance: "Variance par la formule V(X) = E(X²) − [E(X)]² : ",
     ecartType: "Écart-type (racine de la variance) : ",
-    esperances: "Espérances des deux jeux : ",
-    variances: "Variances des deux jeux : ",
-    verdict: "Conclusion justifiée par les variances : ",
   };
   return {
     reponseFinale: reponseBreve(e),
@@ -72,14 +65,14 @@ function bareme(e: E): BaremeExercice {
     erreursFrequentes: [
       { description: [t("Moyenne simple des valeurs au lieu de la moyenne pondérée")], cout: "0 pt sur l'espérance" },
       { description: [t("Carré de l'espérance oublié dans la formule de calcul de la variance")], cout: "0 pt sur la variance" },
-      ...(e.variante === "calcul" ? [{ description: [t("Variance donnée comme écart-type (racine oubliée)")], cout: "0 pt sur l'écart-type" }] : [{ description: [t("Jeu choisi d'après le plus grand gain possible, sans calcul de variance")], cout: "0 pt sur la conclusion" }]),
+      { description: [t("Variance donnée comme écart-type (racine oubliée)")], cout: "0 pt sur l'écart-type" },
     ],
-    reponsesAcceptees: [[t("Toute écriture exacte équivalente (fraction ou décimal) ; l'écart-type à la place de la variance pour comparer les jeux")]],
+    reponsesAcceptees: [[t("Toute écriture exacte équivalente (fraction ou décimal)")]],
   };
 }
 
-export function profil110(e: E): ProfilInstance {
-  return e.variante === "calcul" ? { casParticulier: null, calcul: "exacte" } : { casParticulier: null };
+export function profil110(_e: E): ProfilInstance {
+  return { casParticulier: null, calcul: "exacte" };
 }
 
 export const adaptateurEvaluation110: AdaptateurFeuilleExercices<E> = {

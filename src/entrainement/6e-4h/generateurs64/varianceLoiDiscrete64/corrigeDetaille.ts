@@ -10,8 +10,7 @@ import { dl, dlp, fr, sommeLatex } from "../../../6e-6h/ui6e/outilsVariablesAlea
 /**
  * Corrigé détaillé « comme au tableau » de `6gen110`, une lettre par écran : somme pondérée de
  * l'espérance (produits, puis somme), E(X²) de même, formule de König (carré de l'espérance calculé
- * sur sa ligne), racine de la variance (vérifiée en l'élevant au carré) ; variante `risque` : un bloc
- * par jeu, puis la comparaison des variances. Même source que l'écran (`reponse110`).
+ * sur sa ligne), racine de la variance (vérifiée en l'élevant au carré) (6e (4h) : variante `risque` retirée). Même source que l'écran (`reponse110`).
  */
 
 type E = Exercice110;
@@ -93,32 +92,6 @@ export function correctionDetaillee110(e: E): EtapeCorrection[] {
         );
         break;
       }
-      case "esperances":
-        out.push(
-          utilise(sq, [t("Espérance (cours : espérance, variance et écart-type) : "), l("E(X)=\\sum x_i\\times P(X=x_i)"), t(".")]),
-          calcul(sq, lignesEsperance(L, "X"), [t("Jeu A :")]),
-          calcul(sq, lignesEsperance(e.loiB!, "Y"), [t("Jeu B :")]),
-          resultat(sq, fr(reponse110(e, ph))),
-          piege(sq, [t("S'arrêter ici : deux jeux de même espérance rapportent autant en moyenne, mais pas avec le même risque.")]),
-        );
-        break;
-      case "variances":
-        out.push(
-          utilise(sq, [t("Formule de calcul de la variance (cours : espérance, variance et écart-type) : "), l("V(X)=E(X^2)-[E(X)]^2"), t(", après "), l("E(X^2)=\\sum x_i^2\\times P(X=x_i)"), t(".")]),
-          calcul(sq, [...lignesCarres(L, "X"), ...lignesVariance(L, "X")], [t("Jeu A :")]),
-          calcul(sq, [...lignesCarres(e.loiB!, "Y"), ...lignesVariance(e.loiB!, "Y")], [t("Jeu B :")]),
-          resultat(sq, fr(reponse110(e, ph))),
-          piege(sq, [t("Oublier le carré de l'espérance dans la formule de calcul de la variance.")]),
-        );
-        break;
-      case "verdict":
-        out.push(
-          utilise(sq, [t("La variance (cours : espérance, variance et écart-type) mesure la dispersion des gains autour de l'espérance : à espérance égale, le jeu le plus risqué a la plus grande variance (et le plus grand écart-type).")]),
-          resultat(sq, fr(reponse110(e, ph))),
-          verification(sq, [t("Écarts-types : "), l(`\\sigma(X)\\approx ${dl(Math.round(ecartType(L) * 100) / 100)}`), t(" et "), l(`\\sigma(Y)\\approx ${dl(Math.round(ecartType(e.loiB!) * 100) / 100)}`), t(" : même classement.")]),
-          piege(sq, [t("Choisir le jeu qui a le plus grand gain possible : le risque se lit sur la variance, qui tient compte de toutes les valeurs et de leurs probabilités.")]),
-        );
-        break;
     }
   });
   return out;

@@ -10,8 +10,7 @@ import { MESSAGE_APPROCHEE, contientRacine, egalNum, estApprochee, lireVA, statu
  * Vérification de `6gen110`. Saisie LUE avant tout verdict (illisible → `parse_error`, aucune
  * tentative) ; valeurs exactes à 1e-9 (toute écriture : « 3,85 », « 77/20 ») ; décimal proche mais
  * faux = valeur approchée (message sans tentative). σ(X) est un décimal exact : une racine non
- * calculée (« √2,25 ») est à reprendre (sans tentative). Verdict « jeu le plus risqué » : choix fermé,
- * une tentative. Messages ciblés : moyenne non pondérée, E(X²) pris pour [E(X)]², V = E(X²) − E(X)
+ * calculée (« √2,25 ») est à reprendre (sans tentative). (6e (4h) : la variante `risque` et son choix fermé sont retirés.) Messages ciblés : moyenne non pondérée, E(X²) pris pour [E(X)]², V = E(X²) − E(X)
  * (carré oublié), σ = V (racine oubliée), σ = V², carré d'une valeur négative compté négatif.
  */
 
@@ -31,22 +30,14 @@ function attendus(e: E, p: P): number[] {
       return [variance(L)];
     case "ecartType":
       return [ecartType(L)];
-    case "esperances":
-      return [esperance(L), esperance(e.loiB!)];
-    case "variances":
-      return [variance(L), variance(e.loiB!)];
-    case "verdict":
-      return [];
   }
 }
 
 export function diagnostiquer110(e: E, p: P, valeurs: string[]): StatutVerification[] {
-  if (p === "verdict") return [valeurs[0] === e.plusRisque ? "correct" : "not_equivalent"];
   return attendus(e, p).map((a, i) => statutExact(valeurs[i] ?? "", a));
 }
 
 export function approchee110(e: E, p: P, valeurs: string[]): string | null {
-  if (p === "verdict") return null;
   const a = attendus(e, p);
   return a.some((x, i) => estApprochee(valeurs[i] ?? "", x)) ? MESSAGE_APPROCHEE : null;
 }
@@ -89,13 +80,5 @@ function messagesLoi(L: Loi110, p: "esperance" | "carres" | "variance" | "ecartT
 }
 
 export function piege110(e: E, p: P, valeurs: string[]): Frag[] | null {
-  if (p === "verdict") {
-    if (valeurs[0] === e.plusRisque) return null;
-    return [t(`Les espérances sont égales : c'est la variance qui mesure le risque, et celle du jeu ${e.plusRisque} est la plus grande.`)];
-  }
-  if (p === "esperances" || p === "variances") {
-    const base = p === "esperances" ? "esperance" : "variance";
-    return messagesLoi(e.loi, base, valeurs[0] ?? "", "X") ?? messagesLoi(e.loiB!, base, valeurs[1] ?? "", "Y");
-  }
   return messagesLoi(e.loi, p, valeurs[0] ?? "", "X");
 }
