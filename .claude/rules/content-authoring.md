@@ -287,7 +287,8 @@ et le titre → le principal.
 **Inventaire des données traduites** (où → comment ; preuve : `scripts/verif-revision-points/purs.mjs`, Playwright
 `scripts/verif-revision-points/navigateur.mjs`) :
 - adresse `/{niveau}/{slug}#ancien` (liens partagés, QR, anciennes pages de classe) → `ChapterPage` remplace le fragment
-  par le principal ; `?etape=` du lanceur de projection, `?etapes=` de la projection et du plan de révision → héritiers ;
+  par le principal ; `?etape=` du lanceur de projection (UN point : celui du tableau de bord) → le principal ;
+  `?etapes=` de la projection et du plan de révision → héritiers ;
 - navigateur de l'élève : `parcours:{niveau}/{slug}` (lues → héritiers, dernière → principal), `cartes:…` (`carteActuelle`),
   `parcours:derniere-etape`, `pasCompris:v1` (passages à leur nouveau point et rang, question gardée une fois, « déjà
   signalé » pour chaque héritier, lot sur le principal), `suivi:plan:v1` (étapes et tâches faites ; signature de l'interro
@@ -322,6 +323,19 @@ qu'elle crée est traduite à la relecture).
 4. `node scripts/verifier-correspondance-points.mjs`, `scripts/verifier-liens-chapitres.mjs`, `controle:lisibilite`,
    `controle:lecture`, puis adapter `scripts/verif-revision-points/purs.mjs` (commit de référence, ancien id, héritiers,
    retouches annoncées) et `navigateur.mjs`.
+
+Leçons du deuxième redécoupage (6e (6h) « Nombres complexes », 9 → 15 points, 3 anciens points éclatés) :
+- un point qu'on voudrait « garder » mais qui PERD des blocs au profit d'autres points (ou en reçoit ailleurs qu'à la fin)
+  doit changer d'id : son ancien id va sur l'héritier qui garde son début (`formetrigonometrique` → `module-argument`) ;
+- plusieurs anciens points à la fois : un `anciensIds` par ancien point, chacun sur son héritier principal ; un même
+  héritier peut recevoir des blocs de deux anciens points (`origineBlocs` mélangés, chaque ancien rang une fois) ;
+- un script de construction qui part du fichier du commit de référence (`git show`), affecte chaque ancien bloc / carte
+  EXACTEMENT une fois et applique chaque retouche une fois (assertions), plutôt qu'un déplacement à la main ;
+- renvois des générateurs : réattribuer PAR SENS (une addition vers le point « addition », un quotient vers « inverse et
+  quotient »), pas par simple décalage de numéro — y compris les renvois groupés (`cours(n)` de 6gen42) ;
+- tests par chapitre : copier `purs.mjs` / `navigateur.mjs` en `purs-<chapitre>.mjs` / `navigateur-<chapitre>.mjs` (ceux
+  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`) et découpe les captures en
+  tranches de 7 500 px.
 
 ## Chapitres autonomes : jamais de numéro de chapitre, liens nommés, champ `utilise`
 
