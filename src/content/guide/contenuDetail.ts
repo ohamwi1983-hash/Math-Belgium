@@ -7627,6 +7627,183 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
    }
   ]
  },
+ "6e-4h/combinatoire": {
+  "points": [
+   {
+    "n": 1,
+    "id": "groupements",
+    "titre": "Dénombrer, petites cases",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 2,
+    "id": "arrangements",
+    "titre": "Arrangements",
+    "exercices": [
+     {
+      "titre": "Dénombrement fondamental et arrangements",
+      "code": "64gen70",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen70"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 3,
+    "id": "permutations",
+    "titre": "Permutations, factorielle",
+    "exercices": [
+     {
+      "titre": "Factorielles : simplifier, puis calculer",
+      "code": "64gen72",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen72"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 4,
+    "id": "permutations-repetitions",
+    "titre": "Anagrammes",
+    "exercices": [
+     {
+      "titre": "Anagrammes et contraintes",
+      "code": "64gen73",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen73"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Anagrammes",
+      "tag": "anagrammes-fusion-widget"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "id": "combinaisons",
+    "titre": "Combinaisons",
+    "exercices": [
+     {
+      "titre": "Au moins un : le complément",
+      "code": "64gen74",
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/6e-4h/64gen74"
+     },
+     {
+      "titre": "Sélections avec contraintes",
+      "code": "64gen75",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen75"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 6,
+    "id": "reconnaitre-groupement",
+    "titre": "Reconnaître le groupement",
+    "exercices": [
+     {
+      "titre": "Quelle formule ? Reconnaître le groupement",
+      "code": "64gen71",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen71"
+     },
+     {
+      "titre": "Problèmes de dénombrement",
+      "code": "64gen76",
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/6e-4h/64gen76"
+     },
+     {
+      "titre": "Détective d’erreurs : analyse combinatoire",
+      "code": "64gen79",
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/6e-4h/64gen79"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "L’ordre et la répétition",
+      "tag": "ordre-repetition-widget"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "id": "probabilites",
+    "titre": "Retour aux probabilités",
+    "exercices": [
+     {
+      "titre": "Probabilités par dénombrement",
+      "code": "64gen77",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen77"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Mains de poker",
+      "tag": "mains-poker-widget"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "id": "triangle-pascal",
+    "titre": "Triangle de Pascal",
+    "exercices": [
+     {
+      "titre": "Triangle de Pascal et propriétés",
+      "code": "64gen78",
+      "competences": [
+       "Connaître"
+      ],
+      "href": "/entrainement/6e-4h/64gen78"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Le triangle de Pascal vivant",
+      "tag": "pascal-vivant-widget"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "titre": "Quiz vrai/faux : réviser tout le chapitre",
+    "code": "64gen80",
+    "competences": [
+     "Connaître"
+    ],
+    "href": "/entrainement/6e-4h/64gen80"
+   }
+  ]
+ },
  "6e-6h/fonctions-reciproques-cyclometriques": {
   "points": [
    {
