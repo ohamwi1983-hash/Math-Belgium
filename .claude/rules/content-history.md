@@ -9287,3 +9287,77 @@ KaTeX dans le panneau, rotation au glisser), 0 échec. Captures : `scratchpad/an
     choisie, « Reprendre », recherche « anagrammes » → chapitre) ; `scripts/verif-6e4h/ch6-cours-verif-ateliers.mjs`
     (4 ateliers × 4 vues : 16 ouvertures, 0 NaN ⁄ « $ » ⁄ Γ ⁄ mot interdit dans le texte lu, `sans-gamma` vérifié au clic :
     couper l'ordre coupe la répétition, 3 cases cliquables, « pas étudié dans ce cours », 0 erreur).
+- **6e (4h), Chapitre 7 — Variables aléatoires et lois de probabilités** (`6e-4h/lois-probabilite`, chantier COURS,
+  15/12/2026) : écrit d'après le manuel 4h (introduction p. 215, explorations 1–4 p. 216–220, synthèses 1–11 p. 221–233,
+  exercices 1–43 p. 239–253 ; p. 234–238 « Outils numériques » non fournies), en partant de `6e-6h/variables-aleatoires`
+  (inchangé). **Slug `lois-probabilite`** (`variables-aleatoires` est pris par la 6e (6h) ; registres indexés par slug seul),
+  titre du manuel, `chapterNumber: 7`. Fichiers : `chapters/6e-4h/lois-probabilite.ts` (en-tête, « Avant de commencer : de
+  la probabilité d'un événement à une loi », formulaire, synthèse, quiz 64gen97) et quatre parties
+  `…/partie-{discretes,continues,normale,poisson}.ts` ; lexique `lexiques/6e-4h/lois-probabilite.ts` (31 mots).
+  - **Plan = synthèses du manuel** (12 points, 4 parties) : « Variables aléatoires discrètes » 1 `variable-discrete` (7.1–7.3 :
+    X de Ω dans ℝ, discrète, loi ⁄ distribution, diagramme en bâtons, somme 1, F(x) = P(X ≤ x) ; urne, 32 cartes F(2) = 0,75,
+    trois pièces, loi retrouvée (ex. 2), « au moins ⁄ au plus » (ex. 7, autres nombres)), 2 `esperance-variance` (7.4–7.5,
+    32 cartes E = 11/8, V = 2,984375, σ ≈ 1,728, V = E(X²) − [E(X)]², loi 2…6 E = 3,85, jeu équitable (ex. 17 a −1/6,
+    17 b mise 0,45 €), urne ex. 8, séjour ex. 33 autres nombres 226 € × 80 = 18 080 €), 3 `loi-uniforme-discrete` (7.6–7.7,
+    urne 1…7 E = V = 4, deux justifications du manuel), 4 `loi-binomiale` (7.8–7.12 : épreuve et schéma de Bernoulli, B(n ; p),
+    questionnaire 45/512 et 63/64, urne B(4 ; 3/8) fig. 7 refaite, E = np, V = np(1 − p), hérédité, fratrie, basket, loterie
+    sans remise = valeur approchée 0,1492 contre 0,1502) ; « Variables aléatoires continues » 5 `variable-continue` (7.13–7.16 :
+    roue de 0 à 12, densité sur UN intervalle [u ; v], F, F′ = f, P(X = a) = 0, E et V par intégrales, densité x/9 + 1/6),
+    6 `discrete-ou-continue` (tableau S6), 7 `loi-uniforme-continue` (7.17–7.19, démonstration de E et V comme l'ex. 6, V par la
+    définition 7.16, [−1 ; 4], bus, train, [0 ; 1] et ALEA, fig. 9 et 10 refaites) ; « La loi normale » 8 `loi-normale` (7.20,
+    sachets de sucre en histogramme + cloche, Laplace-Gauss, effet de σ, 68,3 ⁄ 95,4 ⁄ 99,7 % donnés comme arrondis),
+    9 `calculer-loi-normale` (T = (X − μ)/σ, notation du manuel ; la table, les ateliers et les générateurs écrivent Z et z, dit
+    au texte ; bloc `tablePhi` ; E(T) = 0 et V(T) = 1 par les trois propriétés de la note 3 ; table dans les deux sens : 0,95 →
+    1,645, concours 84,6 ⁄ 56,4, pièce conforme 0,0124), 10 `suit-loi-normale` (S10 : moyenne ≈ mode ≈ médiane, 65,7 ⁄ 93,6 ⁄
+    100 % pour les sachets, « accepté, jamais prouvé »), 11 `approximation-normale` (S11 : n > 30, 0,3 < p < 0,7 = conventions,
+    SANS correction de continuité ; 100 lancers 0,8413 contre 0,8644, 1 000 graines 0,9015 contre 0,9074) ; « Pour aller plus
+    loin » 12 `loi-poisson` (COMPLÉMENT annoncé : P(X = k) = λᵏe^(−λ)/k!, E = V = λ, λ × durée, standard λ = 0,8, péage,
+    approximation de B(n ; p) si n ≥ 30, p ≤ 0,1, np ≤ 15, allergies 0,1402 ⁄ 0,1404, virus ≈ 37).
+  - **Démonstrations = celles du manuel seulement** (4, `exempleLibre` « Démonstration — … ») : E = (n + 1)/2 et V = (n² − 1)/12
+    de la loi uniforme discrète (somme des carrés admise), E = (a + b)/2 et V = (b − a)²/12 de la loi uniforme continue
+    (exercice 6), E(T) = 0 et V(T) = 1.
+  - **Retiré de la 6e (6h)** : Bayes et probabilités totales, correction de continuité, Tchebychev, transformation Y = aX + b
+    comme notion, tirage sans remise comme loi nommée, « trouver n » comme théorie (le basket se fait par essais, puis par
+    ln), retrouver μ et σ par un système, valeur la plus probable, seuil d'alerte, choix du modèle, calcul de Poisson de proche
+    en proche, démonstrations absentes du manuel (König, E = np, Φ(−z), Poisson), vidéos. Ateliers NON repris :
+    `bayes-test-medical-widget`, `bayes-trois-categories-widget`, `tchebychev-garantie-widget`, `stabilisation-frequences-widget`,
+    `fonction-aire-widget`, `rectangle-valeur-moyenne-widget`.
+  - **Ateliers repris** (9) : `balance-esperance-widget`, `simulateur-jeu-esperance-widget` (point 2 ; leurs réglages « du cours »
+    sont les exemples repris), `binomiale-positions-widget` (point 4), `densite-repartition-widget` (point 5),
+    `regle-empirique-widget` avec le nouvel attribut **`sans-tchebychev`** (point 8), `deux-echelles-standardisation-widget` et
+    `table-phi-widget` (point 9), `binomiale-vers-normale-widget` avec le nouvel attribut **`sans-correction`** (point 11),
+    `poisson-ou-binomiale-widget` (point 12). Voir `.claude/rules/interactive-widgets.md`, « Attributs d'un atelier » ; la
+    6e (6h) garde les ateliers complets. Aucun atelier nouveau.
+  - **Imprécisions du manuel non recopiées** : p. 231 « la densité … est représentée par l'aire » → c'est la PROBABILITÉ, et la
+    légende s'écrit P(0,12 < X < 0,33) ; 7.14 (I et [u ; v] mélangés) → un seul intervalle ; ex. 5, x/3 + 1/6 a une aire de 2
+    (piège « vérifie l'aire totale ») → exemple résolu x/9 + 1/6 ; σ des 32 cartes ≈ 1,728 (manuel : 1,727, tronqué) ; ex. 20 d 4)
+    impossible, non repris ; ex. 23 → « la taille suit une loi normale » ; ex. 13 (sans remise) → valeur approchée, dit et
+    chiffré ; ex. 34 (« k = 1 ; p(X = 0) », « k ≥ 1 » pour « plus d'un », e^(−0,7) oublié) → réécrit avec λ = 0,8, X ≥ 2 et les
+    deux facteurs ; Poisson 1837 (manuel : 1838) ; 68,3 ⁄ 95,4 ⁄ 99,7 % dits arrondis (68,27 ⁄ 95,45 ⁄ 99,73) ; conditions de S11
+    et de l'ex. 35 dites conventions ; S10 « cela suffit » nuancé (accepté, jamais prouvé).
+  - **Encarts** : 7 « Le sais-tu ? » (Jacques Bernoulli et les fréquences dans l'introduction, Huygens 1657, Jacques Bernoulli
+    1713, Gauss 1809 ⁄ Laplace 1812, Quetelet 1846 et l'homme moyen, de Moivre 1733, Poisson 1837 ⁄ Bortkiewicz 1898) et 5 « À quoi
+    ça sert ? » (roulette −1/37, lot de 200 pièces P(X ≤ 5) ≈ 0,787, nombres pseudo-aléatoires, machine-outil μ ± 2σ, marge
+    d'erreur d'un sondage de 400 personnes) ; images déjà présentes seulement (huygens, bernoulli-jacob, gauss, quetelet,
+    demoivre, poisson, quality-control).
+  - **Cartes « S'entraîner »** (`chantier: '6e-4h'`, PROVISOIRES, à aligner par le coordinateur) : 64gen86 (point 1), 64gen83 et
+    64gen84 (2), 64gen85 (4), 64gen87 (5), 64gen88 (6), 64gen89 (7), 64gen90 et 64gen92 (8), 64gen91, 64gen93 et 64gen96
+    détective (9), 64gen94 (11), 64gen95 (12), quiz 64gen97 dans la synthèse ; points 3 et 10 sans carte. Prérequis : liens
+    nommés vers `6e-4h/probabilite`, `6e-4h/combinatoire#combinaisons`, `6e-4h/integrales-primitives`, `4e/statistique-descriptive`
+    (moyenne, dispersion, position) ; `utilise` : `6e-4h/probabilite#equiprobabilite` (point 1), `6e-4h/combinatoire#combinaisons`
+    et `6e-4h/probabilite#arbre-pondere` (point 4), `6e-4h/integrales-primitives#theoreme-fondamental` (point 5).
+  - **Registres** : `ENONCES_DEMONSTRATION['lois-probabilite']` (57 énoncés par clé, slug dans `CHAPITRES_ENONCES_VERIFIES`),
+    `QUESTIONS_COMPREHENSION[…]` (24 questions), `questionsFormules/niveau6e4h.ts` (10 questions) ; français simple déclaré
+    (thème `variables-aleatoires`). Nombres recalculés : `scratchpad/6e4h/ch7/cours/calculs.py`.
+  - **Vérifications (15/12/2026)** : `npm run build` complet (144 pages pré-rendues, dont 102 du guide : +1 chapitre et +1
+    fiche de contenu ; 41 liens de chapitres dans l'accueil pré-rendu ; lisibilité 10 097 mots, 1 077 phrases, 9,4 mots par
+    phrase, 0 > 25 ; énoncés stricts, liens, aides OK) ; `controle:lecture` OK ; `scripts/verif-6e4h/ch7-cours-verif-texte.mjs`
+    (2 270 chaînes, KaTeX strict, champs bruts, contenus interdits — Bayes, correction de continuité, Tchebychev,
+    hypergéométrique, géométrique, Y = aX + b, valeur la plus probable ⁄ seuil d'alerte, « Poisson » hors du point 12,
+    1838, 1,727, « taille moyenne … suit » : 0 problème) ; `scripts/verif-6e4h/ch7-cours-verif-page.mjs` (carte, 12 points,
+    Réviser, S'entraîner à 390 ⁄ 1 280 px, clair ⁄ sombre : 60 vues, 0 `$`, 0 `[[`, 0 erreur KaTeX, 0 mot interdit, 0 formule qui
+    déborde — 86 formules longues coupées en plusieurs `$…$` —, 0 étiquette rognée — histogrammes des sachets à abscisse
+    décalée —, 0 défilement, 0 erreur console ; accueil sans choix et 6e (4h) choisie, « Reprendre », recherche « loi
+    binomiale » → chapitre) ; `scripts/verif-6e4h/ch7-cours-verif-ateliers.mjs` (9 ateliers × 4 vues : 36 ouvertures, 0 NaN ⁄
+    « $ » ⁄ mot interdit dans le texte VISIBLE, `sans-tchebychev` et `sans-correction` vérifiés, 0 erreur) ; calculs :
+    `scratchpad/6e4h/ch7/cours/calculs.py` (203 vérifications, toutes justes).

@@ -5,16 +5,16 @@ import type { ResumeContenu } from './contenuTypes'
 export const CONTENU: ResumeContenu = {
  "chiffres": {
   "annees": 5,
-  "chapitres": 40,
-  "points": 377,
-  "exercices": 635,
-  "quiz": 34,
+  "chapitres": 41,
+  "points": 383,
+  "exercices": 650,
+  "quiz": 35,
   "ateliers": 293,
-  "exemples": 1371,
-  "demonstrations": 387,
-  "cartes": 1393,
-  "mots": 2103,
-  "figures": 722
+  "exemples": 1420,
+  "demonstrations": 389,
+  "cartes": 1419,
+  "mots": 2134,
+  "figures": 736
  },
  "annees": [
   {
@@ -338,6 +338,16 @@ export const CONTENU: ResumeContenu = {
      "exemples": 46,
      "cartes": 31,
      "mots": 22
+    },
+    {
+     "slug": "lois-probabilite",
+     "titre": "Variables aléatoires et lois de probabilités",
+     "points": 12,
+     "exercices": 15,
+     "ateliers": 9,
+     "exemples": 50,
+     "cartes": 41,
+     "mots": 31
     }
    ]
   },
@@ -388,11 +398,11 @@ export const CONTENU: ResumeContenu = {
     {
      "slug": "nombres-complexes",
      "titre": "Nombres complexes",
-     "points": 15,
+     "points": 9,
      "exercices": 17,
      "ateliers": 10,
-     "exemples": 27,
-     "cartes": 51,
+     "exemples": 26,
+     "cartes": 36,
      "mots": 53
     },
     {

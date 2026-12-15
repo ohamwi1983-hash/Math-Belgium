@@ -7829,6 +7829,268 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
    }
   ]
  },
+ "6e-4h/lois-probabilite": {
+  "points": [
+   {
+    "n": 1,
+    "id": "variable-discrete",
+    "titre": "Variable discrète et loi",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 2,
+    "id": "esperance-variance",
+    "titre": "Espérance et variance",
+    "exercices": [
+     {
+      "titre": "Variable aléatoire discrète, loi et espérance",
+      "code": "64gen83",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen83"
+     },
+     {
+      "titre": "Variance et écart-type",
+      "code": "64gen84",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen84"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "La balance de l’espérance",
+      "tag": "balance-esperance-widget"
+     },
+     {
+      "nom": "Simulateur de jeu",
+      "tag": "simulateur-jeu-esperance-widget"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "id": "loi-uniforme-discrete",
+    "titre": "Loi uniforme discrète",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 4,
+    "id": "loi-binomiale",
+    "titre": "Loi binomiale",
+    "exercices": [
+     {
+      "titre": "Loi binomiale",
+      "code": "64gen85",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen85"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Compter les chemins à k succès",
+      "tag": "binomiale-positions-widget"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "id": "variable-continue",
+    "titre": "Variable continue et densité",
+    "exercices": [
+     {
+      "titre": "Densité de probabilité",
+      "code": "64gen87",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen87"
+     },
+     {
+      "titre": "Fonction de répartition",
+      "code": "64gen86",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen86"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Densité et fonction de répartition",
+      "tag": "densite-repartition-widget"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "id": "discrete-ou-continue",
+    "titre": "Discrète ou continue",
+    "exercices": [
+     {
+      "titre": "Discrète ou continue ?",
+      "code": "64gen88",
+      "competences": [
+       "Connaître"
+      ],
+      "href": "/entrainement/6e-4h/64gen88"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 7,
+    "id": "loi-uniforme-continue",
+    "titre": "Loi uniforme continue",
+    "exercices": [
+     {
+      "titre": "Loi uniforme continue",
+      "code": "64gen89",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen89"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 8,
+    "id": "loi-normale",
+    "titre": "Loi normale",
+    "exercices": [
+     {
+      "titre": "Courbe de Gauss : aires et 68 ⁄ 95 ⁄ 99,7 %",
+      "code": "64gen92",
+      "competences": [
+       "Connaître"
+      ],
+      "href": "/entrainement/6e-4h/64gen92"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "68,3 %, 95,4 % et 99,7 %",
+      "tag": "regle-empirique-widget"
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "id": "calculer-loi-normale",
+    "titre": "Calculer avec la table",
+    "exercices": [
+     {
+      "titre": "Loi normale en situation",
+      "code": "64gen90",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen90"
+     },
+     {
+      "titre": "Lire la table de la loi normale",
+      "code": "64gen91",
+      "competences": [
+       "Connaître"
+      ],
+      "href": "/entrainement/6e-4h/64gen91"
+     },
+     {
+      "titre": "Loi normale : retrouver μ ou σ",
+      "code": "64gen93",
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/6e-4h/64gen93"
+     },
+     {
+      "titre": "Détective d’erreurs : variables aléatoires",
+      "code": "64gen96",
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/6e-4h/64gen96"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Deux échelles, x et t",
+      "tag": "deux-echelles-standardisation-widget"
+     },
+     {
+      "nom": "La table de Φ",
+      "tag": "table-phi-widget"
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "id": "suit-loi-normale",
+    "titre": "Suit-elle une loi normale ?",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 11,
+    "id": "approximation-normale",
+    "titre": "Binomiale et normale",
+    "exercices": [
+     {
+      "titre": "Approcher une loi binomiale par une loi normale",
+      "code": "64gen94",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen94"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "De la loi binomiale à la loi normale",
+      "tag": "binomiale-vers-normale-widget"
+     }
+    ]
+   },
+   {
+    "n": 12,
+    "id": "loi-poisson",
+    "titre": "Loi de Poisson",
+    "exercices": [
+     {
+      "titre": "Loi de Poisson",
+      "code": "64gen95",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen95"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Poisson ou binomiale ?",
+      "tag": "poisson-ou-binomiale-widget"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "titre": "Quiz vrai/faux : réviser tout le chapitre",
+    "code": "64gen97",
+    "competences": [
+     "Connaître"
+    ],
+    "href": "/entrainement/6e-4h/64gen97"
+   }
+  ]
+ },
  "6e-6h/fonctions-reciproques-cyclometriques": {
   "points": [
    {

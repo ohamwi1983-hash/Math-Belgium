@@ -84,6 +84,9 @@ const CHARGEURS: Record<string, () => Promise<BanqueBrute>> = {
   // --- 64gen80 (chantier GÉNÉRATEURS B, 14/12/2026) : 6e (4h), banque triée du quiz 6gen70 (slug `combinatoire`) ---
   combinatoire: () => import('../entrainement/6e-4h/generateurs64/quizCombinatoire64/generateurs6e/quizCombinatoire/banque').then((m) => m.BANQUE_QUIZ_COMBINATOIRE_64),
   // --- fin 64gen80 ---
+  // --- 64gen97 (chantier GÉNÉRATEURS B, 15/12/2026) : 6e (4h), banque triée du quiz 6gen71 (slug `lois-probabilite`) ---
+  'lois-probabilite': () => import('../entrainement/6e-4h/generateurs64/quizLois64/generateurs6e/quizVariablesAleatoires/banque').then((m) => m.BANQUE_QUIZ_LOIS_64),
+  // --- fin 64gen97 ---
 }
 
 /** Même découpage que `parseRichText` (evaluationPayload.ts) : `$…$` → latex, `**gras**` aplati. */

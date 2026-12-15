@@ -13,10 +13,16 @@
  *   dont le manuel ne fait tourner qu'une courbe ; la 6e (6h) garde l'atelier complet.
  * - `sans-gamma` (`ordre-repetition-widget`) : ni compteur Γ ni groupements « sans ordre, avec répétition » —
  *   6e (4h) « Analyse combinatoire », dont le manuel n'envisage pas ce cas ; la 6e (6h) garde l'atelier complet.
+ * - `sans-tchebychev` (`regle-empirique-widget`) : ni bouton ni comparaison « Tchebychev » — 6e (4h) « Variables
+ *   aléatoires et lois de probabilités », dont le manuel ne fait pas cette inégalité ; la 6e (6h) garde l'atelier complet.
+ * - `sans-correction` (`binomiale-vers-normale-widget`) : seulement la valeur exacte et la loi normale à la borne k,
+ *   sans « correction de continuité » ni événement « X = k » — même chapitre 6e (4h), dont le manuel ne la fait pas.
  */
 export type AttributsAtelier = {
   'sans-rondelle'?: true
   'sans-gamma'?: true
+  'sans-tchebychev'?: true
+  'sans-correction'?: true
 }
 
 export type InteractiveWidgetTag =

@@ -73,6 +73,7 @@ const CHAPITRES_FONCTIONNELS: { levelSlug: string; chapitreSlug: string }[] = [
   { levelSlug: LEVELSLUG_FONCTIONNEL_6E_4H, chapitreSlug: 'analytique-espace' }, // générateurs 64gen43–48 (A) et 64gen49–56 (B), 14/12/2026
   { levelSlug: LEVELSLUG_FONCTIONNEL_6E_4H, chapitreSlug: 'probabilite' }, // générateurs 64gen57–62 (A) et 64gen63–69 (B), 14/12/2026
   { levelSlug: LEVELSLUG_FONCTIONNEL_6E_4H, chapitreSlug: 'combinatoire' }, // générateurs 64gen70–75 (A) et 64gen76–82 (B), 14/12/2026
+  { levelSlug: LEVELSLUG_FONCTIONNEL_6E_4H, chapitreSlug: 'lois-probabilite' },
 ]
 
 export function estChapitreFonctionnel(levelSlug: string | null, chapitreSlug: string): boolean {

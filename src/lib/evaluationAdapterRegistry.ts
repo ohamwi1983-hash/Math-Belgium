@@ -1351,6 +1351,41 @@ EVALUATION_ADAPTER_REGISTRY_64['64gen77'] = versionPapier(adaptateur64gen77) as 
 EVALUATION_ADAPTER_REGISTRY_64['64gen78'] = versionPapier(adaptateur64gen78) as unknown as AdaptateurFeuilleExercices<never>
 EVALUATION_ADAPTER_REGISTRY_64['64gen79'] = versionPapier(adaptateur64gen79) as unknown as AdaptateurFeuilleExercices<never>
 // --- fin 64gen76–82 ---
+// --- 64gen83–89 : 6e (4h), « Variables aléatoires et lois de probabilités » (chantier GÉNÉRATEURS A, 15/12/2026) — copies séparées de
+// 6gen49, 6gen110, 6gen50, 6gen112–115, adaptateurs copiés (`6e-4h/generateurs64/…64/exportEvaluation.ts`), même `versionPapier`. ---
+import { adaptateurEvaluationVariablesDiscretesEsperance as adaptateur64gen83 } from '../entrainement/6e-4h/generateurs64/variablesDiscretes64/exportEvaluation'
+import { adaptateurEvaluation110 as adaptateur64gen84 } from '../entrainement/6e-4h/generateurs64/varianceLoiDiscrete64/exportEvaluation'
+import { adaptateurEvaluationLoiBinomiale as adaptateur64gen85 } from '../entrainement/6e-4h/generateurs64/loiBinomiale64/exportEvaluation'
+import { adaptateurEvaluation112 as adaptateur64gen86 } from '../entrainement/6e-4h/generateurs64/fonctionRepartition64/exportEvaluation'
+import { adaptateurEvaluation113 as adaptateur64gen87 } from '../entrainement/6e-4h/generateurs64/densiteProbabilite64/exportEvaluation'
+import { adaptateurEvaluation114 as adaptateur64gen88 } from '../entrainement/6e-4h/generateurs64/discreteOuContinue64/exportEvaluation'
+import { adaptateurEvaluation115 as adaptateur64gen89 } from '../entrainement/6e-4h/generateurs64/loiUniformeContinue64/exportEvaluation'
+EVALUATION_ADAPTER_REGISTRY_6E['64gen83'] = versionPapier(adaptateur64gen83) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_6E['64gen84'] = versionPapier(adaptateur64gen84) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_6E['64gen85'] = versionPapier(adaptateur64gen85) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_6E['64gen86'] = versionPapier(adaptateur64gen86) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_6E['64gen87'] = versionPapier(adaptateur64gen87) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_6E['64gen88'] = versionPapier(adaptateur64gen88) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_6E['64gen89'] = versionPapier(adaptateur64gen89) as unknown as AdaptateurFeuilleExercices<never>
+// --- fin 64gen83–89 ---
+// --- 64gen90–99 : 6e (4h), « Variables aléatoires et lois de probabilités » (chantier GÉNÉRATEURS B, 15/12/2026) — adaptateurs copiés
+// de 6gen51, 6gen116, 6gen117, 6gen120, 6gen118, 6gen53, 6gen122 (`6e-4h/generateurs64/…`), même `versionPapier` ; le quiz 64gen97
+// passe par `QUIZ_THEMES_EVALUATION_PILOTE`. ---
+import { adaptateurEvaluationLoiNormale as adaptateur64gen90 } from '../entrainement/6e-4h/generateurs64/loiNormale64/generateurs6e/loiNormale/exportEvaluation'
+import { adaptateurEvaluationLTP as adaptateur64gen91 } from '../entrainement/6e-4h/generateurs64/lectureTablePhi64/generateurs6e/lectureTablePhi/exportEvaluation'
+import { adaptateurEvaluationCG as adaptateur64gen92 } from '../entrainement/6e-4h/generateurs64/courbeGauss64/generateurs6e/courbeGauss/exportEvaluation'
+import { adaptateurEvaluationNP as adaptateur64gen93 } from '../entrainement/6e-4h/generateurs64/normaleParametres64/generateurs6e/normaleParametres/exportEvaluation'
+import { adaptateurEvaluationAN as adaptateur64gen94 } from '../entrainement/6e-4h/generateurs64/approximationNormale64/generateurs6e/approximationNormale/exportEvaluation'
+import { adaptateurEvaluationLoiPoisson as adaptateur64gen95 } from '../entrainement/6e-4h/generateurs64/loiPoisson64/generateurs6e/loiPoisson/exportEvaluation'
+import { adaptateurEvaluationDVA as adaptateur64gen96 } from '../entrainement/6e-4h/generateurs64/detectiveLois64/generateurs6e/detectiveVariablesAleatoires/exportEvaluation'
+EVALUATION_ADAPTER_REGISTRY_64['64gen90'] = versionPapier(adaptateur64gen90) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_64['64gen91'] = versionPapier(adaptateur64gen91) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_64['64gen92'] = versionPapier(adaptateur64gen92) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_64['64gen93'] = versionPapier(adaptateur64gen93) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_64['64gen94'] = versionPapier(adaptateur64gen94) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_64['64gen95'] = versionPapier(adaptateur64gen95) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_64['64gen96'] = versionPapier(adaptateur64gen96) as unknown as AdaptateurFeuilleExercices<never>
+// --- fin 64gen90–99 ---
 
 /** Lookup unique par `generatorId`, tous chantiers portés confondus — `evaluationLocal.ts` n'a pas
  * à savoir quel chantier a produit quel générateur. Chaque adaptateur reçoit ici son
