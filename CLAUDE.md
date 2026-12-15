@@ -73,7 +73,7 @@ cherchant le chapitre correspondant dans `chaptersIndex.ts`.
   « 5e (6h) » (ajoutée le 26/11/2026 ; propre à ce dépôt : aucun générateur ni page d'évaluation chez
   `plateforme-maths`, feuilles et évaluations générées localement, clé `5e|6H` du panneau, calculatrice
   Casio Graph Math+), `6e-4h` « 6e (4h) » (ajoutée le 14/12/2026 : chapitres « Fonctions exponentielles et
-  logarithmes », réciproque en tête, « Intégrales et primitives », intégrale définie en tête, « Calcul vectoriel dans l'espace », orthogonalité par les composantes, « Géométrie analytique de l'espace », méthode de Gauss, « Probabilité », catégorie d'épreuves et probabilité conditionnelle, et « Analyse combinatoire » (slug `combinatoire`), arrangements, permutations et combinaisons ; générateurs `64genN` du chantier `6e-4h`), `6e-6h` « 6e (6h) ». Tout ce qui énumère les années lit `LEVELS` / `LEVEL_LABELS`
+  logarithmes », réciproque en tête, « Intégrales et primitives », intégrale définie en tête, « Calcul vectoriel dans l'espace », orthogonalité par les composantes, « Géométrie analytique de l'espace », méthode de Gauss, « Probabilité », catégorie d'épreuves et probabilité conditionnelle, « Analyse combinatoire » (slug `combinatoire`), arrangements, permutations et combinaisons, et « Variables aléatoires et lois de probabilités » (slug `lois-probabilite`), loi binomiale, densité et loi normale, loi de Poisson en complément ; générateurs `64genN` du chantier `6e-4h`), `6e-6h` « 6e (6h) ». Tout ce qui énumère les années lit `LEVELS` / `LEVEL_LABELS`
   (accueil, recherche, Mon suivi, plan, carnet, coffre, « Mon ordre ») ; seuls endroits à compléter pour une
   année de plus : `LEVEL_LABELS` (`entrainement/registry.ts`), `chapitresFonctionnels.ts` (+ `LEVELSLUGS_GENERATION_LOCALE`
   d'`evaluationLocal.ts`), `NIVEAU_HEURES_VERS_LEVELSLUG` d'`evaluationPayload.ts`, `questionsFormules/index.ts`,
@@ -84,7 +84,7 @@ cherchant le chapitre correspondant dans `chaptersIndex.ts`.
   carte « Ma classe » et trois portes — Mon cours avec « Reprendre » (dernière étape ouverte DE CETTE ANNÉE,
   clé `parcours:derniere-etape`), M'entraîner (`/entrainer`), Préparer mon interro (`/suivi/plan`) —, chapitres de
   l'année avec leur progression (celle des pages de chapitre, jamais envoyée). Les cinq années restent
-  dans le DOM (40 liens de chapitres dans la page pré-rendue ; 142 pages pré-rendues, dont 101 du guide — une fiche de contenu par chapitre —, au 15/12/2026) : ce qui est montré dépend de `<html
+  dans le DOM (41 liens de chapitres dans la page pré-rendue ; 144 pages pré-rendues, dont 102 du guide — une fiche de contenu par chapitre —, au 15/12/2026) : ce qui est montré dépend de `<html
   data-annee-accueil>`, posé avant le JS par le script en ligne d'`index.html` (même logique que
   `anneeDeDepart`, à garder en accord). Recherche dans l'en-tête (`components/RechercheSite.tsx`, toutes
   les pages à `SiteHeader`) : titres de chapitres, d'étapes (`title`, `titreCourt`, `kicker`) et

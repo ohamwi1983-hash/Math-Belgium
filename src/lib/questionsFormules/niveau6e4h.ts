@@ -3,7 +3,7 @@ import type { BanqueFormules } from './types'
 const r = String.raw
 
 /**
- * Questions « Formule » de 6e (4h) — voir `types.ts`. Chapitres « Fonctions exponentielles et logarithmes », « Intégrales et primitives », « Calcul vectoriel dans l'espace », « Géométrie analytique de l'espace », « Probabilité » et « Analyse combinatoire »
+ * Questions « Formule » de 6e (4h) — voir `types.ts`. Chapitres « Fonctions exponentielles et logarithmes », « Intégrales et primitives », « Calcul vectoriel dans l'espace », « Géométrie analytique de l'espace », « Probabilité », « Analyse combinatoire » et « Variables aléatoires et lois de probabilités »
  * (14/12/2026) : une entrée par point où une formule est enseignée (`id` de section du chapitre), dans
  * l'ordre du cours, avec les notations du manuel 4h ($\exp_a$, $\log_a$, $\ln$, règle de l'Hospital).
  */
@@ -446,6 +446,78 @@ export const FORMULES_6E_4H: BanqueFormules = {
         id: r`$C_n^p = C_{n-1}^{p-1} + C_{n-1}^p$`,
         enonce: r`Écris la relation de Pascal et la propriété de symétrie des nombres $C_n^p$.`,
         corrige: r`$C_n^p = C_{n-1}^{p-1} + C_{n-1}^p$ (pour $1 \leq p \leq n-1$) et $C_n^p = C_n^{n-p}$ ; de plus $C_n^0 = C_n^n = 1$.`,
+      },
+    ],
+  },
+  'lois-probabilite': {
+    'variable-discrete': [
+      {
+        id: r`$F(x) = P(X \leq x)$`,
+        enonce: r`Quelle propriété vérifient les probabilités d'une loi de probabilité discrète ? Comment définit-on sa fonction de répartition ?`,
+        corrige: r`$p_1 + p_2 + \cdots + p_n = 1$, avec $p_i = P(X = x_i)$ ; $F(x) = P(X \leq x)$ pour tout réel $x$.`,
+      },
+    ],
+    'esperance-variance': [
+      {
+        id: r`$E(X) = \sum p_i\,x_i$ ; $V(X) = E(X^2) - [E(X)]^2$`,
+        enonce: r`Donne l'espérance, la variance (deux formules) et l'écart-type d'une variable aléatoire discrète.`,
+        corrige: r`$E(X) = p_1x_1 + \cdots + p_nx_n$ ; $V(X) = \displaystyle\sum p_i\,[x_i - E(X)]^2 = E(X^2) - [E(X)]^2$ ; $\sigma(X) = \sqrt{V(X)}$.`,
+      },
+    ],
+    'loi-uniforme-discrete': [
+      {
+        id: r`$E(X) = \dfrac{n+1}{2}$ ; $V(X) = \dfrac{n^2-1}{12}$`,
+        enonce: r`$X$ suit la loi uniforme sur $\{1\,;2\,;\ldots\,;n\}$. Donne $P(X = k)$, $E(X)$ et $V(X)$.`,
+        corrige: r`$P(X = k) = \dfrac{1}{n}$ ; $E(X) = \dfrac{n+1}{2}$ ; $V(X) = \dfrac{n^2-1}{12}$.`,
+      },
+    ],
+    'loi-binomiale': [
+      {
+        id: r`$P(X = k) = C_n^k\,p^k(1-p)^{n-k}$`,
+        enonce: r`$X$ suit la loi binomiale $\mathcal{B}(n\,;p)$. Donne $P(X = k)$, $E(X)$, $V(X)$ et $\sigma(X)$.`,
+        corrige: r`$P(X = k) = C_n^k\,p^k(1-p)^{n-k}$ ; $E(X) = np$ ; $V(X) = np(1-p)$ ; $\sigma(X) = \sqrt{np(1-p)}$.`,
+      },
+    ],
+    'variable-continue': [
+      {
+        id: r`$P(a \leq X \leq b) = \int_a^b f(t)\,dt$`,
+        enonce: r`Quelles conditions vérifie une densité de probabilité $f$ sur $[u\,;v]$ ? Comment calcule-t-on $P(a \leq X \leq b)$ et $E(X)$ ?`,
+        corrige: r`$f$ est continue et positive, et $\displaystyle\int_u^v f(t)\,dt = 1$ ; $P(a \leq X \leq b) = \displaystyle\int_a^b f(t)\,dt = F(b) - F(a)$ ; $E(X) = \displaystyle\int_u^v t\,f(t)\,dt$.`,
+      },
+    ],
+    'loi-uniforme-continue': [
+      {
+        id: r`$E(X) = \dfrac{a+b}{2}$ ; $V(X) = \dfrac{(b-a)^2}{12}$`,
+        enonce: r`$X$ suit la loi uniforme sur $[a\,;b]$. Donne sa densité, $E(X)$, $V(X)$ et $\sigma(X)$.`,
+        corrige: r`$f(x) = \dfrac{1}{b-a}$ sur $[a\,;b]$ et 0 ailleurs ; $E(X) = \dfrac{a+b}{2}$ ; $V(X) = \dfrac{(b-a)^2}{12}$ ; $\sigma(X) = \dfrac{b-a}{2\sqrt{3}}$.`,
+      },
+    ],
+    'loi-normale': [
+      {
+        id: r`$68{,}3\,\%$ ; $95{,}4\,\%$ ; $99{,}7\,\%$`,
+        enonce: r`Pour une loi normale $\mathcal{N}(\mu\,;\sigma)$, quelle part des valeurs se trouve dans $[\mu - \sigma\,;\mu + \sigma]$, $[\mu - 2\sigma\,;\mu + 2\sigma]$ et $[\mu - 3\sigma\,;\mu + 3\sigma]$ ?`,
+        corrige: r`Environ $68{,}3\,\%$, $95{,}4\,\%$ et $99{,}7\,\%$.`,
+      },
+    ],
+    'calculer-loi-normale': [
+      {
+        id: r`$T = \dfrac{X - \mu}{\sigma}$ ; $\Phi(-t) = 1 - \Phi(t)$`,
+        enonce: r`$X$ suit la loi $\mathcal{N}(\mu\,;\sigma)$. Par quelle variable se ramène-t-on à la loi $\mathcal{N}(0\,;1)$ ? Comment calcule-t-on $P(X \leq a)$, $P(X > a)$ et $\Phi(-t)$ ?`,
+        corrige: r`$T = \dfrac{X - \mu}{\sigma}$ suit $\mathcal{N}(0\,;1)$ ; $P(X \leq a) = \Phi\!\left(\dfrac{a - \mu}{\sigma}\right)$ ; $P(X > a) = 1 - P(X \leq a)$ ; $\Phi(-t) = 1 - \Phi(t)$.`,
+      },
+    ],
+    'approximation-normale': [
+      {
+        id: r`$\mathcal{B}(n\,;p) \approx \mathcal{N}\big(np\,;\sqrt{np(1-p)}\big)$`,
+        enonce: r`À quelles conditions (celles du cours) approche-t-on la loi $\mathcal{B}(n\,;p)$ par une loi normale ? Avec quels paramètres ?`,
+        corrige: r`Si $n > 30$ et $0{,}3 < p < 0{,}7$ : $\mu = np$ et $\sigma = \sqrt{np(1-p)}$.`,
+      },
+    ],
+    'loi-poisson': [
+      {
+        id: r`$P(X = k) = \dfrac{\lambda^k}{k!}\,e^{-\lambda}$`,
+        enonce: r`$X$ suit la loi de Poisson de paramètre $\lambda$. Donne $P(X = k)$, $E(X)$ et $V(X)$.`,
+        corrige: r`$P(X = k) = \dfrac{\lambda^k}{k!}\,e^{-\lambda}$ pour tout entier $k \geq 0$ ; $E(X) = V(X) = \lambda$.`,
       },
     ],
   },
