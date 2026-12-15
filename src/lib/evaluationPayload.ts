@@ -214,6 +214,9 @@ export type IdGenerateurPilote =
   // --- 64gen76–82 (chantier GÉNÉRATEURS B, 6e (4h) « Analyse combinatoire », 14/12/2026 ; quiz 64gen80 : thèmes) ---
   | '64gen76' | '64gen77' | '64gen78' | '64gen79'
   // --- fin 64gen76–82 ---
+  // --- 64gen90–99 (chantier GÉNÉRATEURS B, 6e (4h) « Variables aléatoires et lois de probabilités », 15/12/2026 ; quiz 64gen97 : thèmes) ---
+  | '64gen90' | '64gen91' | '64gen92' | '64gen93' | '64gen94' | '64gen95' | '64gen96'
+  // --- fin 64gen90–99 ---
 
 export type { GeneratorConfig }
 
@@ -646,6 +649,22 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'combinatoire', sectionId: 'probabilites', quizTheme: 'probabilites', label: '' },
   { chapitreSlug: 'combinatoire', sectionId: 'triangle-pascal', quizTheme: 'triangle-pascal', label: '' },
   // --- fin 64gen80 ---
+  // --- 64gen97 (chantier GÉNÉRATEURS B, 15/12/2026) : quiz vrai/faux 6e (4h) « Variables aléatoires et lois de probabilités » (slug
+  // `lois-probabilite`), banque triée `6e-4h/generateurs64/quizLois64/…/banque.ts`, `quizChapitre` omis (génération locale) ; un thème
+  // par point du plan du COURS (Poisson : seulement au point `loi-poisson`). ---
+  { chapitreSlug: 'lois-probabilite', sectionId: 'variable-discrete', quizTheme: 'variableDiscrete', label: '' },
+  { chapitreSlug: 'lois-probabilite', sectionId: 'esperance-variance', quizTheme: 'esperanceVariance', label: '' },
+  { chapitreSlug: 'lois-probabilite', sectionId: 'loi-uniforme-discrete', quizTheme: 'loiUniformeDiscrete', label: '' },
+  { chapitreSlug: 'lois-probabilite', sectionId: 'loi-binomiale', quizTheme: 'loiBinomiale', label: '' },
+  { chapitreSlug: 'lois-probabilite', sectionId: 'variable-continue', quizTheme: 'variableContinue', label: '' },
+  { chapitreSlug: 'lois-probabilite', sectionId: 'discrete-ou-continue', quizTheme: 'discreteOuContinue', label: '' },
+  { chapitreSlug: 'lois-probabilite', sectionId: 'loi-uniforme-continue', quizTheme: 'loiUniformeContinue', label: '' },
+  { chapitreSlug: 'lois-probabilite', sectionId: 'loi-normale', quizTheme: 'loiNormale', label: '' },
+  { chapitreSlug: 'lois-probabilite', sectionId: 'calculer-loi-normale', quizTheme: 'calculerLoiNormale', label: '' },
+  { chapitreSlug: 'lois-probabilite', sectionId: 'suit-loi-normale', quizTheme: 'suitLoiNormale', label: '' },
+  { chapitreSlug: 'lois-probabilite', sectionId: 'approximation-normale', quizTheme: 'approximationNormale', label: '' },
+  { chapitreSlug: 'lois-probabilite', sectionId: 'loi-poisson', quizTheme: 'loiPoisson', label: '' },
+  // --- fin 64gen97 ---
 ]
 
 export function generateursPourSection(chapitreSlug: string, sectionId: string): GeneratorConfig[] {

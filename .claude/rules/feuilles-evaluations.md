@@ -7760,3 +7760,75 @@ de variable aléatoire). Renvois au cours par NOTION (`commun64/coursPointsCombi
   banque du quiz, banque vrai ⁄ faux 4h sous `combinatoire` et banque 6h intacte) ; `ch6-B-parcours.mjs` (Playwright, 390 px clair et 1 280 px
   sombre, un `?code=` par variante) ; `ch6-B-documents.mjs` (documents réels) ; `ch6-B-panneau.ts` ⁄ `.mjs` (branchements ⁄ panneau,
   build de test avec un chapitre FACTICE temporaire, jamais commité).
+
+## 6e (4h), « Variables aléatoires et lois de probabilités » — 64gen90–64gen99 (chantier GÉNÉRATEURS B, 15/12/2026)
+
+COPIES SÉPARÉES de générateurs 6e (6h) du chapitre 8 « Variables aléatoires » (outil `copier.mjs` du dossier de travail
+`6e4h/ch7/generateurs-B` : fichiers PROPRES au générateur source sous `6e-4h/generateurs64/<nom>64/`, même arborescence relative,
+en-tête « Copie 6e (4h) de `…` », le partagé IMPORTÉ — table de Φ `lib/tablePhi.ts` et `core6e/tablePhi.ts`, `textesLoisLotH2`,
+`verificationLoisLotH2`, `lectureVariablesAleatoires`, `figureCloche`, `saisieVariablesAleatoires`, `corrigeVariablesAleatoires`,
+socle `AppEcransTrigo`) ; les 6gen d'origine ne changent pas (`git diff 608d5f59 -- src/entrainement/6e-6h` vide). En-tête
+« 6e (4h) — Entraînement », sous-titre « Variables aléatoires et lois de probabilités ». Constante `CH_64_LOIS_PROBABILITE` (slug
+**`lois-probabilite`** — `variables-aleatoires` est celui de la 6e (6h) —, créée à l'identique par A et B), ligne du chapitre dans
+`chapitresFonctionnels.ts`. Renvois au cours par NOTION (`commun64/coursPointsLois64.ts`, bloc « 64gen90–99 », constantes
+préfixées `B_RENVOI_…`, sans parenthèses), jamais « (cours, point n) ». **Jamais** « Bayes », « correction de continuité »,
+« Tchebychev », « hypergéométrique », « König » ; « Poisson » seulement dans 64gen95, dans deux erreurs de 64gen96 (λ non ajusté,
+mauvais contraire de « au moins k » : matière du complément, ex. 34 du manuel) et dans le thème `loiPoisson` du quiz. Notation des
+copies : Φ, Z (le manuel écrit T = (X − μ)/σ ; le cours 4h fait le lien) ; pourcentages 68,3 ⁄ 95,4 ⁄ 99,7 % du manuel (les
+valeurs exactes 68,27 ⁄ 95,45 ⁄ 99,73 % ne paraissent que dans une vérification du corrigé et la grille, acceptées à 0,05 près).
+
+- **Appli commune** : 64gen90 et 64gen95 tournent sur le socle combinatoire ; ils utilisent la copie 4h DÉJÀ en place
+  `commun64/AppCombinatoire64.tsx` (chantier A du chapitre 6 : en-tête « 6e (4h) », sous-titre passé par la config). Les écrans
+  de 6gen51 et 6gen53 n'ont pas d'exemple dans leurs champs (6gen51 les avait retirés à l'audit) : écart de l'original à la règle
+  A-0.3, corrigé dans la COPIE par des exemples hors tirages (`PH_*` de `formatLoiNormale.ts`, `formatLoiPoisson.ts`).
+- **64gen90** ← 6gen51 « Loi normale » : B (X suit N(μ, σ) en contexte, P(X ≤ x), P(X ≥ x), P(x₁ ≤ X ≤ x₂), effectif attendu —
+  ex. 20 b, 22, 23, 24) et D (sens inverse en contexte, P(X ≤ a) = p, P(X ≥ a) = p, P(μ ≤ X ≤ a) = p — ex. 20 d 1–3, 31 a b).
+  RETIRÉES (tirage et catalogue ; branches de texte inaccessibles) : A (Z seule) et C (sens inverse sur Z), faites par 64gen91 ;
+  E (68,3 ⁄ 95,4 ⁄ 99,7 %), faite par 64gen92 ; D « intervalle centré » (aucun exercice du manuel). Instance = 6gen51 à graine et
+  variante égales. Exemples : « ex : 0,0003 », « ex : −3,71 », « ex : 3,7 », « ex : 9876 ». Pas de regroupement (celui de 6gen51 ne
+  vise que A et C).
+- **64gen91** ← 6gen116 « Lire la table de Φ » : les six variantes (directe, complément, symétrie, intervalle, inverse, inverse
+  avec symétrie — ex. 20 a, 20 c) ; regroupement = celui de 6gen116.
+- **64gen92** ← 6gen117 « Courbe de Gauss : aires et règle empirique » : les quatre variantes (aire, figure — effet de σ, fig. 11
+  —, pourcentages dans ⁄ hors de [μ − kσ ; μ + kσ], d'un côté — ex. 24, 25).
+- **64gen93** ← 6gen120 « Loi normale : retrouver μ ou σ » : `sigma` et `mu` (z par la table à l'envers, puis T = (X − μ)/σ,
+  synthèse 9 ; l'inverse de l'ex. 31) ; RETIRÉE : `systeme` (deux proportions, deux équations : aucun exercice du manuel).
+- **64gen94** ← **6gen118** (et non 6gen52 : 6gen52 ne contient AUCUNE approximation normale — ses familles sont « trouver n »,
+  Bayes à trois catégories et loi reconstruite ; l'approximation normale du 6e (6h) est 6gen118) « Approximer une loi binomiale
+  par une loi normale », **SANS correction de continuité** (le manuel 4h ne la fait pas, synthèse 11) : P(X ≤ k) ≈ P(Y ≤ k),
+  P(X ≥ k) ≈ P(Y ≥ k), P(k₁ ≤ X ≤ k₂) ≈ P(k₁ ≤ Y ≤ k₂) ; verdict « approximable ? » (n > 30, 0,3 < p < 0,7, conventions), μ et
+  σ, z, probabilité — ou condition en défaut et loi binomiale exacte. Écran « bornes corrigées » supprimé (4 écrans ⁄ 3, 4 puces
+  dans les deux cas), messages, aides, corrigé, barème (1 + 1 + 1 + 1) et titres sans correction ; RETIRÉS : « exactement »
+  (aire nulle sans correction) et « moins de » (P(Y < k) ou P(Y ≤ k − 1) : deux lectures défendables). Ex. 21.
+- **64gen95** ← 6gen53 « Loi de Poisson (complément) » : A (conditions n ≥ 30, p ≤ 0,1, np ≤ 15 — ex. 35, 36, 39, 41–43 ; λ = np ;
+  P(X = k)) et B (λ ajusté à la durée ⁄ à l'effectif ; exactement, au plus, au moins, entre — ex. 34, 37, 38, 40, 42) ; toutes
+  gardées ; regroupement = celui de 6gen53. Exemples « ex : 0,37 » (λ) et « ex : 0,0003 ».
+- **64gen96** ← 6gen122 « Détective d'erreurs » : moyenne non pondérée, σ = V², Φ(−z) = Φ(z), « / 2 » oublié, λ non ajusté,
+  mauvais contraire de « au moins k », (b − a)/12, Cₙᵏ oublié ; RETIRÉE : « correction de continuité oubliée ». Leurre « il fallait
+  une loi hypergéométrique » → « la loi binomiale ne s'applique pas ici » ; « formule de König » → V(X) = E(X²) − [E(X)]².
+  **Défaut de l'original corrigé dans la copie** : l'exemple « ex : 0,0137 » des corrections à quatre décimales était JUSTE pour
+  « symétrie » quand z = 2,21 (1 − Φ(2,21) = 0,0136, tolérance 10⁻⁴) → « ex : 0,0003 ».
+- **64gen97** ← 6gen71 (mécanique) quiz vrai ⁄ faux : banque TRIÉE ⁄ réécrite `quizLois64/…/banque.ts`, **12 thèmes = les 12
+  points du cours** (variable discrète 18, espérance ⁄ variance 22, uniforme discrète 12, binomiale 30, variable continue 20,
+  discrète ou continue 14, uniforme continue 21, loi normale 18, calculer avec la loi normale 24, suit une loi normale 10,
+  approximation normale 13, Poisson 28 ; 230 affirmations, 120 vraies) ; source annotée sur chaque affirmation (reprise,
+  « réécrite », ou « nouvelle — ex. n ⁄ synthèse n », valeurs recalculées par `calculs.py`). Retirés : Bayes, loi des tirages sans
+  remise nommée, correction de continuité, « Poisson ou normale au choix », 68,27 ⁄ 95,45 %, König nommé, récurrence et valeur la
+  plus probable de Poisson.
+- **64gen98–99** : réserve, non utilisés. **Écartés d'office** : 6gen111, 6gen118 en tant que « correction de continuité » (copié
+  SANS elle pour 64gen94), 6gen119, 6gen121.
+- **Branchements** (blocs « 64gen90–99 ») : `registry.ts`, `EVALUATION_ADAPTER_REGISTRY_64` (`versionPapier`), `IdGenerateurPilote`,
+  `generateursPilote.ts` (`calculer-loi-normale` ×4, `loi-normale`, `approximation-normale`, `loi-poisson`),
+  `QUIZ_THEMES_EVALUATION_PILOTE` (12 thèmes, sans `quizChapitre`), `banquesVraiFaux.ts` (`lois-probabilite`),
+  `regroupementsPapier.ts` (64gen91 = 6gen116, 64gen95 = 6gen53), `chapitresFonctionnels.ts`.
+- **Non couverts** par 64gen90–97 (pas de nouveau générateur) : ex. 19 et 21 au tableur (comparaison graphique), ex. 20 d 4
+  (impossible : P(X ≤ 5) ≈ 0,1587 < 0,8547), ex. 24 en entier (normes non symétriques 3,9 ⁄ 5,6 : deux z différents ; 64gen90 B
+  « intervalle » + effectif en approche), ex. 32 a (probabilités conditionnelles, chapitre « Probabilité »).
+- **Vérifications** (`scripts/verif-6e4h/ch7-B-*`) : `ch7-B-collecteur.ts` (500 tirages libres + 500 par variante : familles
+  gardées seulement et toutes tirées, `?code=` reproductible, copie = original à graine égale quand le tirage est inchangé,
+  KaTeX strict, mots interdits, Poisson à sa place, barème = 4, réponses RECALCULÉES — Φ par intégration de Simpson et table
+  comparée case par case à `lib/tablePhi.ts`, lecture inverse par balayage, loi binomiale exacte, loi de Poisson —, pièges
+  refusés, « abc » → `parse_error`, exemples jamais justes et lisibles ; banque du quiz) ; `ch7-B-parcours.mjs` (Playwright,
+  390 px clair et 1 280 px sombre, un `?code=` par variante) ; `ch7-B-documents.mjs` (documents réels) ; `ch7-B-panneau.ts` ⁄
+  `.mjs` (branchements ⁄ panneau, build de test avec un chapitre FACTICE temporaire aux titres de points réels « Qu'est-ce
+  que … ? », jamais commité).

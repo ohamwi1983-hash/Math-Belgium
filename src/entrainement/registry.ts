@@ -99,6 +99,10 @@ export const CH_64_PROBABILITE: ChapitreInfo = { chantier: '6e-4h', chapitreSlug
 // même constante, créée à l'identique par les deux chantiers.
 // Slug `combinatoire` (et non `analyse-combinatoire`, pris par la 6e (6h) : plusieurs registres cherchent un chapitre par son slug seul).
 export const CH_64_COMBINATOIRE: ChapitreInfo = { chantier: '6e-4h', chapitreSlug: 'combinatoire', chapitreTitle: 'Analyse combinatoire' }
+// 6e (4h), chapitre « Variables aléatoires et lois de probabilités » (15/12/2026) — 64gen83–89 (GÉNÉRATEURS A) et 64gen90–99
+// (GÉNÉRATEURS B) : même constante, créée à l'identique par les deux chantiers. Slug `lois-probabilite` (`variables-aleatoires`
+// est celui de la 6e (6h) : plusieurs registres cherchent un chapitre par son slug seul).
+export const CH_64_LOIS_PROBABILITE: ChapitreInfo = { chantier: '6e-4h', chapitreSlug: 'lois-probabilite', chapitreTitle: 'Variables aléatoires et lois de probabilités' }
 const CH_4E_CARACTERISTIQUES_FONCTIONS_REFERENCE: ChapitreInfo = { chantier: '4e', chapitreSlug: 'caracteristiques-fonctions-reference', chapitreTitle: "Caractéristiques d'une fonction et fonctions de référence" }
 const CH_4E_STATISTIQUE_DESCRIPTIVE: ChapitreInfo = { chantier: '4e', chapitreSlug: 'statistique-descriptive', chapitreTitle: 'Statistique descriptive à une variable' }
 const CH_4E_CERCLE_TRIGONOMETRIQUE_TRIANGLES: ChapitreInfo = { chantier: '4e', chapitreSlug: 'cercle-trigonometrique-triangles', chapitreTitle: 'Cercle trigonométrique & triangles quelconques' }
@@ -856,4 +860,15 @@ export const ENTRAINEMENT_REGISTRY: Record<string, EntrainementEntry> = {
   '64gen79': entree(CH_64_COMBINATOIRE, () => import('./6e-4h/App64gen79').then((m) => ({ default: m.App64gen79 }))), // ← 6gen109 (détective d'erreurs)
   '64gen80': entree(CH_64_COMBINATOIRE, () => import('./6e-4h/App64gen80').then((m) => ({ default: m.App64gen80 }))), // ← 6gen70 (quiz vrai/faux, banque triée)
   // --- fin 64gen76–82 ---
+  // --- 64gen90–99 : 6e (4h), « Variables aléatoires et lois de probabilités » (chantier GÉNÉRATEURS B, 15/12/2026) — copies
+  // séparées de générateurs 6e (6h) réduites aux familles du manuel 4h (64gen98–99 : réserve, non utilisés) ---
+  '64gen90': entree(CH_64_LOIS_PROBABILITE, () => import('./6e-4h/App64gen90').then((m) => ({ default: m.App64gen90 }))), // ← 6gen51 (loi normale en contexte)
+  '64gen91': entree(CH_64_LOIS_PROBABILITE, () => import('./6e-4h/App64gen91').then((m) => ({ default: m.App64gen91 }))), // ← 6gen116 (lire la table de Φ)
+  '64gen92': entree(CH_64_LOIS_PROBABILITE, () => import('./6e-4h/App64gen92').then((m) => ({ default: m.App64gen92 }))), // ← 6gen117 (courbe de Gauss)
+  '64gen93': entree(CH_64_LOIS_PROBABILITE, () => import('./6e-4h/App64gen93').then((m) => ({ default: m.App64gen93 }))), // ← 6gen120 (retrouver μ ou σ)
+  '64gen94': entree(CH_64_LOIS_PROBABILITE, () => import('./6e-4h/App64gen94').then((m) => ({ default: m.App64gen94 }))), // ← 6gen118 sans correction de continuité (approximation normale)
+  '64gen95': entree(CH_64_LOIS_PROBABILITE, () => import('./6e-4h/App64gen95').then((m) => ({ default: m.App64gen95 }))), // ← 6gen53 (loi de Poisson, complément)
+  '64gen96': entree(CH_64_LOIS_PROBABILITE, () => import('./6e-4h/App64gen96').then((m) => ({ default: m.App64gen96 }))), // ← 6gen122 (détective d'erreurs)
+  '64gen97': entree(CH_64_LOIS_PROBABILITE, () => import('./6e-4h/App64gen97').then((m) => ({ default: m.App64gen97 }))), // ← 6gen71 (quiz vrai/faux, banque triée)
+  // --- fin 64gen90–99 ---
 }
