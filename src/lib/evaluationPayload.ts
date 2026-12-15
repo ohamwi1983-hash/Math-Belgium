@@ -593,17 +593,17 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'distance-norme', quizTheme: 'piegesClassiques', label: '' },
   { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'orthogonaux', quizTheme: 'orthogonaux', label: '' },
   // --- fin 64gen42 ---
-  // --- 64gen80 (chantier GÉNÉRATEURS B, 14/12/2026) : quiz vrai/faux 6e (4h) « Analyse combinatoire », banque triée
-  // `6e-4h/generateurs64/quizCombinatoire64/…/banque.ts`, `quizChapitre` omis (génération locale) ; ids de section du plan du
-  // COURS (disjoints de ceux du chapitre 6e (6h) de même slug, `denombrementfondamental`…) ; thèmes disjoints aussi. ---
-  { chapitreSlug: 'analyse-combinatoire', sectionId: 'groupements', quizTheme: 'groupements', label: '' },
-  { chapitreSlug: 'analyse-combinatoire', sectionId: 'arrangements', quizTheme: 'arrangements', label: '' },
-  { chapitreSlug: 'analyse-combinatoire', sectionId: 'permutations', quizTheme: 'permutations', label: '' },
-  { chapitreSlug: 'analyse-combinatoire', sectionId: 'permutations-repetitions', quizTheme: 'permutationsRepetitions', label: '' },
-  { chapitreSlug: 'analyse-combinatoire', sectionId: 'combinaisons', quizTheme: 'combinaisons', label: '' },
-  { chapitreSlug: 'analyse-combinatoire', sectionId: 'reconnaitre-groupement', quizTheme: 'reconnaitreGroupement', label: '' },
-  { chapitreSlug: 'analyse-combinatoire', sectionId: 'probabilites', quizTheme: 'probabilites', label: '' },
-  { chapitreSlug: 'analyse-combinatoire', sectionId: 'triangle-pascal', quizTheme: 'trianglePascal', label: '' },
+  // --- 64gen80 (chantier GÉNÉRATEURS B, 14/12/2026) : quiz vrai/faux 6e (4h) « Analyse combinatoire » (slug `combinatoire`),
+  // banque triée `6e-4h/generateurs64/quizCombinatoire64/…/banque.ts`, `quizChapitre` omis (génération locale) ; un thème par
+  // point du COURS (thème = id du point). ---
+  { chapitreSlug: 'combinatoire', sectionId: 'groupements', quizTheme: 'groupements', label: '' },
+  { chapitreSlug: 'combinatoire', sectionId: 'arrangements', quizTheme: 'arrangements', label: '' },
+  { chapitreSlug: 'combinatoire', sectionId: 'permutations', quizTheme: 'permutations', label: '' },
+  { chapitreSlug: 'combinatoire', sectionId: 'permutations-repetitions', quizTheme: 'permutations-repetitions', label: '' },
+  { chapitreSlug: 'combinatoire', sectionId: 'combinaisons', quizTheme: 'combinaisons', label: '' },
+  { chapitreSlug: 'combinatoire', sectionId: 'reconnaitre-groupement', quizTheme: 'reconnaitre-groupement', label: '' },
+  { chapitreSlug: 'combinatoire', sectionId: 'probabilites', quizTheme: 'probabilites', label: '' },
+  { chapitreSlug: 'combinatoire', sectionId: 'triangle-pascal', quizTheme: 'triangle-pascal', label: '' },
   // --- fin 64gen80 ---
 ]
 

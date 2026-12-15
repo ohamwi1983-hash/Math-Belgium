@@ -23,11 +23,11 @@ export const CATALOGUE_VARIANTES: { id: VarianteQuizCombinatoire; label: string 
   { id: "groupements", label: "Dénombrer, petites cases" },
   { id: "arrangements", label: "Arrangements" },
   { id: "permutations", label: "Permutations et factorielles" },
-  { id: "permutationsRepetitions", label: "Permutations avec répétitions, anagrammes" },
+  { id: "permutations-repetitions", label: "Permutations avec répétitions, anagrammes" },
   { id: "combinaisons", label: "Combinaisons" },
-  { id: "reconnaitreGroupement", label: "Reconnaître le groupement" },
+  { id: "reconnaitre-groupement", label: "Reconnaître le groupement" },
   { id: "probabilites", label: "Retour aux probabilités" },
-  { id: "trianglePascal", label: "Triangle de Pascal" },
+  { id: "triangle-pascal", label: "Triangle de Pascal" },
 ];
 
 /** Taille RÉELLE de la banque d'un thème (jamais une constante : `.claude/rules/quiz-generators.md`). */

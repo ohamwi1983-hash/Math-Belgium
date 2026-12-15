@@ -642,10 +642,10 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'orthogonaux', generatorId: '64gen41', label: "Détective d'erreurs : calcul vectoriel dans l'espace (64gen41)", processus: 3 },
   // --- fin 64gen35–42 ---
   // --- 64gen76–82 (chantier GÉNÉRATEURS B, 6e (4h) « Analyse combinatoire », 14/12/2026 ; quiz 64gen80 :
-  // QUIZ_THEMES_EVALUATION_PILOTE). Ids de section du plan du COURS (brief du chapitre), disjoints de ceux de la 6e (6h). ---
-  { chapitreSlug: 'analyse-combinatoire', sectionId: 'reconnaitre-groupement', generatorId: '64gen76', label: 'Problèmes de dénombrement (64gen76)', processus: 3 },
-  { chapitreSlug: 'analyse-combinatoire', sectionId: 'probabilites', generatorId: '64gen77', label: 'Probabilités par dénombrement (64gen77)', processus: 2 },
-  { chapitreSlug: 'analyse-combinatoire', sectionId: 'triangle-pascal', generatorId: '64gen78', label: 'Triangle de Pascal et propriétés (64gen78)', processus: 1 },
-  { chapitreSlug: 'analyse-combinatoire', sectionId: 'probabilites', generatorId: '64gen79', label: "Détective d'erreurs : analyse combinatoire (64gen79)", processus: 3 },
+  // QUIZ_THEMES_EVALUATION_PILOTE). Ids de section du plan du COURS (brief du chapitre) ; slug `combinatoire`. ---
+  { chapitreSlug: 'combinatoire', sectionId: 'reconnaitre-groupement', generatorId: '64gen76', label: 'Problèmes de dénombrement (64gen76)', processus: 3 },
+  { chapitreSlug: 'combinatoire', sectionId: 'probabilites', generatorId: '64gen77', label: 'Probabilités par dénombrement (64gen77)', processus: 2 },
+  { chapitreSlug: 'combinatoire', sectionId: 'triangle-pascal', generatorId: '64gen78', label: 'Triangle de Pascal et propriétés (64gen78)', processus: 1 },
+  { chapitreSlug: 'combinatoire', sectionId: 'probabilites', generatorId: '64gen79', label: "Détective d'erreurs : analyse combinatoire (64gen79)", processus: 3 },
   // --- fin 64gen76–82 ---
 ]

@@ -13,7 +13,7 @@ const journal: string[] = []
 let ok = 0
 let echecs = 0
 const verifier = (c: unknown, m: string) => (c ? ok++ : (echecs++, journal.push('ÉCHEC : ' + m)))
-const SLUG = 'analyse-combinatoire'
+const SLUG = 'combinatoire'
 const GENS: [string, string, 2 | 3][] = [
   ['64gen76', 'reconnaitre-groupement', 3],
   ['64gen77', 'probabilites', 2],

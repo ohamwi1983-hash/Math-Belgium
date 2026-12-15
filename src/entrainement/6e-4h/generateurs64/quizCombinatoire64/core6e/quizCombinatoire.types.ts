@@ -29,11 +29,11 @@ export type VarianteQuizCombinatoire =
   | "groupements"
   | "arrangements"
   | "permutations"
-  | "permutationsRepetitions"
+  | "permutations-repetitions"
   | "combinaisons"
-  | "reconnaitreGroupement"
+  | "reconnaitre-groupement"
   | "probabilites"
-  | "trianglePascal";
+  | "triangle-pascal";
 
 /** Une affirmation pré-écrite, sa réponse correcte et sa justification pédagogique — jamais
  * générée à partir de valeurs numériques tirées (même contrat que 6gen64-69), mais énoncé/

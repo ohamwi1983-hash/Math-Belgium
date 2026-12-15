@@ -292,7 +292,7 @@ export const BANQUE_QUIZ_COMBINATOIRE_64: Record<VarianteQuizCombinatoire, Quest
       justification: [texte("Chaque lettre est utilisée une seule fois : permutation simple, "), latex("P_5=5!=120"), texte(".")],
     },
   ],
-  permutationsRepetitions: [
+  "permutations-repetitions": [
     // 6gen70 denombrementCombine#20 (réécrite)
     {
       enonce: [texte("Le mot MISSISSIPPI compte 11 lettres (1 M, 4 I, 4 S, 2 P) : le nombre de « mots » qu'on peut écrire avec toutes ces lettres est "), latex("\\dfrac{11!}{4!\\times4!\\times2!}"), texte(".")],
@@ -518,7 +518,7 @@ export const BANQUE_QUIZ_COMBINATOIRE_64: Record<VarianteQuizCombinatoire, Quest
       justification: [texte("Une équipe n'a pas d'ordre : "), latex("C_{10}^{3}=\\dfrac{A_{10}^{3}}{P_3}=\\dfrac{720}{6}=120"), texte(".")],
     },
   ],
-  reconnaitreGroupement: [
+  "reconnaitre-groupement": [
     // nouvelle — ex. 4 l
     {
       enonce: [texte("Former un bureau (président, secrétaire, trésorier) dans un club de 34 membres : l'ordre compte et personne ne revient, il y a "), latex("A_{34}^{3}=35\\,904"), texte(" bureaux.")],
@@ -822,7 +822,7 @@ export const BANQUE_QUIZ_COMBINATOIRE_64: Record<VarianteQuizCombinatoire, Quest
       justification: [texte("Les 3 calculatrices doivent être prises parmi les 20 bonnes : "), latex("\\dfrac{C_{20}^{3}}{C_{24}^{3}}=\\dfrac{285}{506}"), texte(".")],
     },
   ],
-  trianglePascal: [
+  "triangle-pascal": [
     // 6gen70 binomeNewton#8 (réécrite)
     {
       enonce: [texte("Les nombres de la ligne "), latex("n=5"), texte(" du triangle de Pascal sont symétriques : "), latex("C_{5}^{2}=C_{5}^{3}=10"), texte(".")],
@@ -938,4 +938,5 @@ export const BANQUE_QUIZ_COMBINATOIRE_64: Record<VarianteQuizCombinatoire, Quest
       justification: [texte("Il compte 6 termes, autant que de nombres dans la ligne 5 du triangle : 1, 5, 10, 10, 5, 1.")],
     },
   ],
+
 };

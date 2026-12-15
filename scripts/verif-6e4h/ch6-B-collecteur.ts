@@ -531,16 +531,17 @@ for (const g of GENS) {
   inc("64gen80 affirmations", enonces.size);
 }
 
-// banques vrai ⁄ faux du panneau : thèmes 4h ET 6h servis par le même slug
+// banques vrai ⁄ faux du panneau : la banque 4h sous `combinatoire`, la banque 6h intacte sous `analyse-combinatoire`
 const verifBanques = async () => {
-  for (const th of ["groupements", "trianglePascal"]) {
-    const r = await chargerThemeVraiFaux("analyse-combinatoire", th);
+  for (const th of ["groupements", "triangle-pascal"]) {
+    const r = await chargerThemeVraiFaux("combinatoire", th);
     if (!r || r.length !== BANQUE_QUIZ_COMBINATOIRE_64[th as "groupements"].length) signaler("banquesVraiFaux", `thème 4h ${th} absent`);
     else inc("banquesVraiFaux thèmes 4h servis");
   }
   for (const th of ["denombrementFondamental", "binomialeSequence"]) {
     const r = await chargerThemeVraiFaux("analyse-combinatoire", th);
     if (!r || r.length !== 35) signaler("banquesVraiFaux", `thème 6h ${th} perdu`);
+    if (await chargerThemeVraiFaux("combinatoire", th)) signaler("banquesVraiFaux", `thème 6h ${th} servi sous combinatoire`);
     else inc("banquesVraiFaux thèmes 6h servis");
   }
 };

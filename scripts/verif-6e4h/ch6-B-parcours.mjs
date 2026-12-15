@@ -150,9 +150,12 @@ async function parcourir(page, id, ctx, cap) {
     // Écran « formule » (64gen77 A) : un nombre y est refusé SANS tentative (« On demande ici la formule ») ; on tape alors
     // une formule fausse pour consommer les tentatives jusqu'à la réponse révélée.
     const formule = (await page.locator('main').getByText(/On demande ici la formule/).count()) > 0
+    // Écran « probabilité » : un entier y est un « arrondi trop grossier », refusé SANS tentative ; on tape une fraction fausse.
+    const grossier = (await page.locator('main').getByText(/arrondi trop grossier/).count()) > 0
     for (let i = 0; i < n; i++) {
       const val = await champs.nth(i).inputValue()
       if (formule) await champs.nth(i).fill('C(9;2)/C(30;4)')
+      else if (grossier) await champs.nth(i).fill('1/3')
       else if (val === '' || val === '12abc') await champs.nth(i).fill(String(2 + i))
     }
     // Choix fermés : un bouton d'option non choisi (grilles d'options, vrai / faux, boutons de limite).

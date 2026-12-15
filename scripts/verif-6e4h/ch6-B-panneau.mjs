@@ -2,7 +2,7 @@
  * Panneau des évaluations (`/evaluation`, session simulée : faux client de `scripts/verif-espace/`) pour la 6e (4h), chapitre
  * « Analyse combinatoire » — chantier GÉNÉRATEURS B du chapitre 6 (14/12/2026, adaptation de `ch5-B-panneau.mjs`).
  * Niveau 6e + heures 4H → le chapitre actif (pas « bientôt »), les générateurs 64gen76–79 listés, les thèmes vrai ⁄ faux du
- * quiz 64gen80 proposés ; aucun générateur 6gen du chapitre 6e (6h) de même slug. iPhone 13 clair et 1 280 px sombre ; 0 erreur console, scrollWidth = largeur.
+ * quiz 64gen80 proposés ; aucun générateur 6gen du chapitre 6e (6h) « Analyse combinatoire » (slug `analyse-combinatoire`). iPhone 13 clair et 1 280 px sombre ; 0 erreur console, scrollWidth = largeur.
  * Le chapitre est écrit par le chantier COURS : la vérification se fait sur un build de test qui contient un chapitre
  * FACTICE temporaire (sections du plan du cours), jamais commité.
  * Usage : node scripts/verif-6e4h/ch6-B-panneau.mjs <build> [dossier des captures]

@@ -7394,7 +7394,7 @@ COPIES SÉPARÉES de générateurs 6e (6h) (même méthode que 64gen9–15, 64ge
 travail `6e4h/ch6/generateurs-B`, fichiers PROPRES au générateur source copiés sous `6e-4h/generateurs64/<nom>/` avec la même
 arborescence relative, en-tête « Copie 6e (4h) de `…` », le partagé IMPORTÉ) ; les 6gen d'origine ne changent pas (`git diff
 9c248fb6 -- src/entrainement/6e-6h` vide). En-tête « 6e (4h) — Entraînement », sous-titre « Analyse combinatoire », espace
-insécable avant « : ». Constante `CH_64_COMBINATOIRE` (slug `analyse-combinatoire`, créée à l'identique par A et B), ligne du
+insécable avant « : ». Constante `CH_64_COMBINATOIRE` (slug **`combinatoire`** — `analyse-combinatoire` est pris par la 6e (6h) et plusieurs registres cherchent un chapitre par son slug seul —, titre « Analyse combinatoire », créée à l'identique par A et B), ligne du
 chapitre dans `chapitresFonctionnels.ts`. Notations du manuel : Aₙᵖ, Bₙᵖ, Pₙ, Qₙ^{n₁,…}, Cₙᵖ, n!. Jamais « hypergéométrique »,
 « binomiale », Γ, « étoiles et barres », « binôme de Newton », « terme indépendant », ni « P(X = k) » (le manuel 4h ne fait pas
 de variable aléatoire). Renvois au cours par NOTION (`commun64/coursPointsCombinatoire64.ts`, `RENVOI_*` sans parenthèses :
@@ -7425,10 +7425,10 @@ de variable aléatoire). Renvois au cours par NOTION (`commun64/coursPointsCombi
   groupement 22, probabilités 28, triangle de Pascal 19 ; 150 affirmations, 78 vraies) ; source annotée sur chaque affirmation
   (reprise, « réécrite », ou « nouvelle — ex. n » recalculée par `calculs.py`). Retirés : binôme de Newton (sauf triangle),
   binomiale, Γ, permutations circulaires, groupes nommés, loi nommée, loterie à bonus, équation n(n − 3)/2 = 27.
-- **Slug partagé** avec la 6e (6h) (`analyse-combinatoire`) : sections du plan 4h (`groupements`…) disjointes des sections 6h
-  (`denombrementfondamental`…), thèmes du quiz disjoints ; `banquesVraiFaux.ts` sert les DEUX banques sous ce slug (réunion,
-  6h inchangée). Les tables indexées par le seul slug (`ENONCES_DEMONSTRATION`, `QUESTIONS_COMPREHENSION` : chantier COURS) sont à
-  vérifier à la fusion.
+- **Slug `combinatoire`** (décision du coordinateur, 15/12/2026) : clé de `banquesVraiFaux.ts`, de `QUIZ_THEMES_EVALUATION_PILOTE`,
+  de `generateursPilote.ts` et de `chapitresFonctionnels.ts` ; thèmes du quiz = ids des points du cours (`groupements`,
+  `arrangements`, `permutations`, `permutations-repetitions`, `combinaisons`, `reconnaitre-groupement`, `probabilites`,
+  `triangle-pascal`). La 6e (6h) `analyse-combinatoire` est intacte.
 - **Branchements** (blocs « 64gen76–82 ») : `registry.ts`, `EVALUATION_ADAPTER_REGISTRY_64` (`versionPapier`), `IdGenerateurPilote`,
   `generateursPilote.ts` (`reconnaitre-groupement`, `probabilites` ×2, `triangle-pascal`), `QUIZ_THEMES_EVALUATION_PILOTE` (8 thèmes,
   sans `quizChapitre`), `banquesVraiFaux.ts`, `regroupementsPapier.ts` (64gen76 = 6gen46, 64gen77 = 6gen47, 64gen78 = 6gen102),
@@ -7437,6 +7437,6 @@ de variable aléatoire). Renvois au cours par NOTION (`commun64/coursPointsCombi
   seulement et toutes tirées, `?code=` reproductible, copie = original à graine égale pour les familles inchangées, KaTeX strict,
   mots interdits, réponses recalculées — poker par répartition des hauteurs, trois dés par énumération, probabilités par
   combinaisons ET par tirages successifs —, écritures variées, pièges refusés, illisible → `parse_error`, exemples jamais justes,
-  banque du quiz, banques vrai ⁄ faux 4h et 6h sous le même slug) ; `ch6-B-parcours.mjs` (Playwright, 390 px clair et 1 280 px
+  banque du quiz, banque vrai ⁄ faux 4h sous `combinatoire` et banque 6h intacte) ; `ch6-B-parcours.mjs` (Playwright, 390 px clair et 1 280 px
   sombre, un `?code=` par variante) ; `ch6-B-documents.mjs` (documents réels) ; `ch6-B-panneau.ts` ⁄ `.mjs` (branchements ⁄ panneau,
   build de test avec un chapitre FACTICE temporaire, jamais commité).

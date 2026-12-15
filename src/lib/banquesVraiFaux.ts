@@ -62,13 +62,7 @@ const CHARGEURS: Record<string, () => Promise<BanqueBrute>> = {
   'primitives-integrales': () => import('../entrainement/6e-6h/generateurs6e/quizIntegralesPrimitives/banque').then((m) => m.BANQUE_QUIZ_INTEGRALES_PRIMITIVES),
   'nombres-complexes': () => import('../entrainement/6e-6h/generateurs6e/quizNombresComplexes/banque').then((m) => m.BANQUE_QUIZ_NOMBRES_COMPLEXES),
   probabilites: () => import('../entrainement/6e-6h/generateurs6e/quizProbabilites/banque').then((m) => m.BANQUE_QUIZ_PROBABILITES),
-  // 6e (6h) et 6e (4h) partagent le slug `analyse-combinatoire` (64gen80, 14/12/2026) : les deux banques sont réunies, leurs
-  // thèmes sont disjoints (6h : denombrementFondamental… ; 4h : groupements, arrangements…), un thème 6h rend la même banque.
-  'analyse-combinatoire': () =>
-    Promise.all([
-      import('../entrainement/6e-6h/generateurs6e/quizCombinatoire/banque').then((m) => m.BANQUE_QUIZ_COMBINATOIRE),
-      import('../entrainement/6e-4h/generateurs64/quizCombinatoire64/generateurs6e/quizCombinatoire/banque').then((m) => m.BANQUE_QUIZ_COMBINATOIRE_64),
-    ]).then(([banque6h, banque4h]) => ({ ...banque6h, ...banque4h })),
+  'analyse-combinatoire': () => import('../entrainement/6e-6h/generateurs6e/quizCombinatoire/banque').then((m) => m.BANQUE_QUIZ_COMBINATOIRE),
   'variables-aleatoires': () => import('../entrainement/6e-6h/generateurs6e/quizVariablesAleatoires/banque').then((m) => m.BANQUE_QUIZ_VARIABLES_ALEATOIRES),
   'lieux-geometriques': () => import('../entrainement/6e-6h/generateurs6e/quizLieuxGeometriques/banque').then((m) => m.BANQUE_QUIZ_LIEUX_GEOMETRIQUES),
   coniques: () => import('../entrainement/6e-6h/generateurs6e/quizConiques/banque').then((m) => m.BANQUE_QUIZ_CONIQUES),
@@ -81,6 +75,9 @@ const CHARGEURS: Record<string, () => Promise<BanqueBrute>> = {
   // --- 64gen42 (chantier GÉNÉRATEURS B, 14/12/2026) : 6e (4h), banque propre du quiz « Calcul vectoriel dans l'espace » ---
   'calcul-vectoriel-espace': () => import('../entrainement/6e-4h/generateurs64/quizVecteursEspace64/banque').then((m) => m.BANQUE_QUIZ_VECTEURS_ESPACE_64),
   // --- fin 64gen42 ---
+  // --- 64gen80 (chantier GÉNÉRATEURS B, 14/12/2026) : 6e (4h), banque triée du quiz 6gen70 (slug `combinatoire`) ---
+  combinatoire: () => import('../entrainement/6e-4h/generateurs64/quizCombinatoire64/generateurs6e/quizCombinatoire/banque').then((m) => m.BANQUE_QUIZ_COMBINATOIRE_64),
+  // --- fin 64gen80 ---
 }
 
 /** Même découpage que `parseRichText` (evaluationPayload.ts) : `$…$` → latex, `**gras**` aplati. */
