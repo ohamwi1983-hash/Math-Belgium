@@ -209,7 +209,7 @@ export const sectionsPascal: ChapterSection[] = [
       },
       {
         kind: 'entrainement',
-        title: 'Triangle de Pascal',
+        title: 'Triangle de Pascal et propriétés',
         generatorId: '64gen78',
         description: ['Complète des lignes du triangle de Pascal et utilise ses propriétés.'],
         chantier: '6e-4h',

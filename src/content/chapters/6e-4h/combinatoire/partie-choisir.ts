@@ -7,7 +7,7 @@ import type { ChapterSection } from '../../../types'
  * exploration 5 (ampoules défectueuses) et exercices 4, 12, 13, 14, 16 b (reformulé), 18, 20 à 28 (reformulés).
  * Le point 7 revient aux probabilités (cas favorables ⁄ cas possibles, comptés avec Cₙᵖ, Aₙᵖ, Bₙᵖ ; avec ⁄ sans remise ;
  * « au moins un » par le contraire) SANS nommer de loi de probabilité (le manuel 4h n'en nomme pas). Le chapitre
- * « Probabilité » de 6e (4h) est cité en clair, sans lien (il n'est pas encore sur cette branche).
+ * « Probabilité » de 6e (4h) est cité par un lien nommé (posé à la fusion).
  * Imprécisions du manuel traitées : ex. 23 (le nombre de voyelles dépend de « y » : on le dit), ex. 16 a (non repris :
  * « tous les colliers différents » est ambigu), 16 b reformulé avec ses hypothèses écrites.
  * Ateliers : `ordre-repetition-widget` avec l'attribut `sans-gamma` (point 6), `mains-poker-widget` (point 7).
@@ -175,7 +175,7 @@ export const sectionsChoisir: ChapterSection[] = [
       },
       {
         kind: 'entrainement',
-        title: 'Quelle formule ? Reconnaître le groupement',
+        title: 'Quelle formule ? Reconnaître le groupement',
         generatorId: '64gen71',
         description: ['Avant de calculer, reconnais le groupement par les trois questions, puis choisis la formule.'],
         chantier: '6e-4h',
@@ -185,13 +185,13 @@ export const sectionsChoisir: ChapterSection[] = [
         kind: 'entrainement',
         title: 'Problèmes de dénombrement',
         generatorId: '64gen76',
-        description: ['Des problèmes qui mélangent les outils du chapitre : cases, cas séparés, contraintes.'],
+        description: ['Mains de poker à 32 cartes, codes avec répétition, sommes de trois dés : des problèmes qui mélangent les outils du chapitre.'],
         chantier: '6e-4h',
         whereLabel: OU,
       },
       {
         kind: 'entrainement',
-        title: 'Détective d’erreurs : analyse combinatoire',
+        title: 'Détective d’erreurs : analyse combinatoire',
         generatorId: '64gen79',
         description: ['Trouve l’erreur dans un dénombrement déjà rédigé, puis corrige-la.'],
         chantier: '6e-4h',
@@ -228,7 +228,7 @@ export const sectionsChoisir: ChapterSection[] = [
         kind: 'rappel',
         label: 'Ce que tu sais déjà',
         items: [
-          R`Quand toutes les issues d'une expérience aléatoire ont la même chance, elles sont **équiprobables**. Alors $P(A) = \dfrac{\text{nombre de cas favorables}}{\text{nombre de cas possibles}}$ (voir le chapitre « Probabilité »).`,
+          R`Quand toutes les issues d'une expérience aléatoire ont la même chance, elles sont **équiprobables**. Alors $P(A) = \dfrac{\text{nombre de cas favorables}}{\text{nombre de cas possibles}}$ ([[6e-4h/probabilite#equiprobabilite]]).`,
           R`L'événement contraire de $A$ a pour probabilité $1 - P(A)$.`,
         ],
       },

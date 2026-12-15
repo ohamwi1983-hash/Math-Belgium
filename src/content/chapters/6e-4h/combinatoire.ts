@@ -36,7 +36,7 @@ export const combinatoire: ChapterContent = {
     blocks: [
       {
         kind: 'para',
-        text: R`Pour calculer une probabilité, il faut souvent compter : les cas possibles, puis les cas favorables (voir le chapitre « Probabilité »). Un arbre, un diagramme ou un tableau aident. Mais ils deviennent vite trop grands.`,
+        text: R`Pour calculer une probabilité, il faut souvent compter : les cas possibles, puis les cas favorables ([[6e-4h/probabilite]]). Un arbre, un diagramme ou un tableau aident. Mais ils deviennent vite trop grands.`,
       },
       {
         kind: 'para',

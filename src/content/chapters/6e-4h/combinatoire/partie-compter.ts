@@ -283,7 +283,7 @@ export const sectionsCompter: ChapterSection[] = [
         kind: 'entrainement',
         title: 'Dénombrement fondamental et arrangements',
         generatorId: '64gen70',
-        description: ['Compte avec les petites cases, puis reconnais un arrangement simple ou avec répétitions.'],
+        description: ['Compte avec les petites cases, reconnais Pₙ, Aₙᵖ, Bₙᵖ ou Cₙᵖ, et compte les diagonales d’un polygone.'],
         chantier: '6e-4h',
         whereLabel: OU,
       },
@@ -443,9 +443,9 @@ export const sectionsCompter: ChapterSection[] = [
       },
       {
         kind: 'entrainement',
-        title: 'Factorielles',
+        title: 'Factorielles : simplifier, puis calculer',
         generatorId: '64gen72',
-        description: ['Calcule et simplifie des quotients de factorielles, et compte des permutations.'],
+        description: ['Simplifie un quotient de factorielles, écris-le comme un polynôme en n, puis calcule sa valeur.'],
         chantier: '6e-4h',
         whereLabel: OU,
       },
@@ -600,7 +600,7 @@ export const sectionsCompter: ChapterSection[] = [
       },
       {
         kind: 'entrainement',
-        title: 'Anagrammes',
+        title: 'Anagrammes et contraintes',
         generatorId: '64gen73',
         description: ['Compte les mots formés avec les lettres d’un mot, puis ses anagrammes, avec ou sans lettres groupées.'],
         chantier: '6e-4h',
@@ -779,7 +779,7 @@ export const sectionsCompter: ChapterSection[] = [
       },
       {
         kind: 'entrainement',
-        title: '« Au moins un » : le contraire',
+        title: 'Au moins un : le complément',
         generatorId: '64gen74',
         description: ['Compte « au moins un » en retirant du total les groupements qui n’en ont aucun.'],
         chantier: '6e-4h',

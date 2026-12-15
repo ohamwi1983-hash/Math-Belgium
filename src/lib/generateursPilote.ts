@@ -689,6 +689,6 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'combinatoire', sectionId: 'reconnaitre-groupement', generatorId: '64gen76', label: 'Problèmes de dénombrement (64gen76)', processus: 3 },
   { chapitreSlug: 'combinatoire', sectionId: 'probabilites', generatorId: '64gen77', label: 'Probabilités par dénombrement (64gen77)', processus: 2 },
   { chapitreSlug: 'combinatoire', sectionId: 'triangle-pascal', generatorId: '64gen78', label: 'Triangle de Pascal et propriétés (64gen78)', processus: 1 },
-  { chapitreSlug: 'combinatoire', sectionId: 'probabilites', generatorId: '64gen79', label: "Détective d'erreurs : analyse combinatoire (64gen79)", processus: 3 },
+  { chapitreSlug: 'combinatoire', sectionId: 'reconnaitre-groupement', generatorId: '64gen79', label: "Détective d'erreurs : analyse combinatoire (64gen79)", processus: 3 },
   // --- fin 64gen76–82 ---
 ]
