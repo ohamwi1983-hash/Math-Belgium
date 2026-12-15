@@ -1264,6 +1264,17 @@ EVALUATION_ADAPTER_REGISTRY_64['64gen39'] = versionPapier(adaptateur64gen39) as 
 EVALUATION_ADAPTER_REGISTRY_64['64gen40'] = versionPapier(adaptateur64gen40) as unknown as AdaptateurFeuilleExercices<never>
 EVALUATION_ADAPTER_REGISTRY_64['64gen41'] = versionPapier(adaptateur64gen41) as unknown as AdaptateurFeuilleExercices<never>
 // --- fin 64gen35–42 ---
+// --- 64gen76–82 : 6e (4h), « Analyse combinatoire » (chantier GÉNÉRATEURS B, 14/12/2026) — adaptateurs copiés de 6gen46, 6gen47,
+// 6gen102, 6gen109 (`6e-4h/generateurs64/…`), même `versionPapier` ; le quiz 64gen80 passe par `QUIZ_THEMES_EVALUATION_PILOTE`. ---
+import { adaptateurEvaluationDenombrementCombinatoirePur as adaptateur64gen76 } from '../entrainement/6e-4h/generateurs64/problemesDenombrement64/generateurs6e/denombrementCombinatoirePur/exportEvaluation'
+import { adaptateurEvaluationProbabiliteHypergeometrique as adaptateur64gen77 } from '../entrainement/6e-4h/generateurs64/probabilitesDenombrement64/generateurs6e/probabiliteHypergeometrique/exportEvaluation'
+import { adaptateurEvaluation102 as adaptateur64gen78 } from '../entrainement/6e-4h/generateurs64/trianglePascal64/generateurs6e/trianglePascal/exportEvaluation'
+import { adaptateurEvaluationDetectiveCombi as adaptateur64gen79 } from '../entrainement/6e-4h/generateurs64/detectiveCombinatoire64/generateurs6e/detectiveCombinatoire/exportEvaluation'
+EVALUATION_ADAPTER_REGISTRY_64['64gen76'] = versionPapier(adaptateur64gen76) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_64['64gen77'] = versionPapier(adaptateur64gen77) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_64['64gen78'] = versionPapier(adaptateur64gen78) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_64['64gen79'] = versionPapier(adaptateur64gen79) as unknown as AdaptateurFeuilleExercices<never>
+// --- fin 64gen76–82 ---
 
 /** Lookup unique par `generatorId`, tous chantiers portés confondus — `evaluationLocal.ts` n'a pas
  * à savoir quel chantier a produit quel générateur. Chaque adaptateur reçoit ici son

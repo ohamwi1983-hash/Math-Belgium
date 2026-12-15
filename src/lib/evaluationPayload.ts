@@ -196,6 +196,9 @@ export type IdGenerateurPilote =
   // --- 64gen35–42 (chantier GÉNÉRATEURS B, 6e (4h) « Calcul vectoriel dans l'espace », 14/12/2026 ; quiz 64gen42 : thèmes) ---
   | '64gen35' | '64gen36' | '64gen37' | '64gen38' | '64gen39' | '64gen40' | '64gen41'
   // --- fin 64gen35–42 ---
+  // --- 64gen76–82 (chantier GÉNÉRATEURS B, 6e (4h) « Analyse combinatoire », 14/12/2026 ; quiz 64gen80 : thèmes) ---
+  | '64gen76' | '64gen77' | '64gen78' | '64gen79'
+  // --- fin 64gen76–82 ---
 
 export type { GeneratorConfig }
 
@@ -590,6 +593,18 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'distance-norme', quizTheme: 'piegesClassiques', label: '' },
   { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'orthogonaux', quizTheme: 'orthogonaux', label: '' },
   // --- fin 64gen42 ---
+  // --- 64gen80 (chantier GÉNÉRATEURS B, 14/12/2026) : quiz vrai/faux 6e (4h) « Analyse combinatoire », banque triée
+  // `6e-4h/generateurs64/quizCombinatoire64/…/banque.ts`, `quizChapitre` omis (génération locale) ; ids de section du plan du
+  // COURS (disjoints de ceux du chapitre 6e (6h) de même slug, `denombrementfondamental`…) ; thèmes disjoints aussi. ---
+  { chapitreSlug: 'analyse-combinatoire', sectionId: 'groupements', quizTheme: 'groupements', label: '' },
+  { chapitreSlug: 'analyse-combinatoire', sectionId: 'arrangements', quizTheme: 'arrangements', label: '' },
+  { chapitreSlug: 'analyse-combinatoire', sectionId: 'permutations', quizTheme: 'permutations', label: '' },
+  { chapitreSlug: 'analyse-combinatoire', sectionId: 'permutations-repetitions', quizTheme: 'permutationsRepetitions', label: '' },
+  { chapitreSlug: 'analyse-combinatoire', sectionId: 'combinaisons', quizTheme: 'combinaisons', label: '' },
+  { chapitreSlug: 'analyse-combinatoire', sectionId: 'reconnaitre-groupement', quizTheme: 'reconnaitreGroupement', label: '' },
+  { chapitreSlug: 'analyse-combinatoire', sectionId: 'probabilites', quizTheme: 'probabilites', label: '' },
+  { chapitreSlug: 'analyse-combinatoire', sectionId: 'triangle-pascal', quizTheme: 'trianglePascal', label: '' },
+  // --- fin 64gen80 ---
 ]
 
 export function generateursPourSection(chapitreSlug: string, sectionId: string): GeneratorConfig[] {

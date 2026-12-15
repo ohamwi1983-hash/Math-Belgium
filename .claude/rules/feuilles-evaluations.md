@@ -7388,3 +7388,55 @@ que l'élève ou le professeur voit (énoncés, consignes, aides, corrigés, mes
   adaptateur papier, fonctions d'écran, corrigés, détective, banque du quiz ; échec sur une constante C, un K, ou deux sens
   de k dans une même sortie ; saisies « + k ⁄ + C ⁄ sans » acceptées) ; `ch2-A-pur` ⁄ `ch2-B-collecteur` comparent copie et
   original après `memeConstante` (C ⁄ k ⁄ K, c ⁄ k, a ⁄ k ramenés à un même jeton).
+## 6e (4h), « Analyse combinatoire » — 64gen76–64gen82 (chantier GÉNÉRATEURS B, 14/12/2026)
+
+COPIES SÉPARÉES de générateurs 6e (6h) (même méthode que 64gen9–15, 64gen22–27, 64gen63–67 : outil `copier.mjs` du dossier de
+travail `6e4h/ch6/generateurs-B`, fichiers PROPRES au générateur source copiés sous `6e-4h/generateurs64/<nom>/` avec la même
+arborescence relative, en-tête « Copie 6e (4h) de `…` », le partagé IMPORTÉ) ; les 6gen d'origine ne changent pas (`git diff
+9c248fb6 -- src/entrainement/6e-6h` vide). En-tête « 6e (4h) — Entraînement », sous-titre « Analyse combinatoire », espace
+insécable avant « : ». Constante `CH_64_COMBINATOIRE` (slug `analyse-combinatoire`, créée à l'identique par A et B), ligne du
+chapitre dans `chapitresFonctionnels.ts`. Notations du manuel : Aₙᵖ, Bₙᵖ, Pₙ, Qₙ^{n₁,…}, Cₙᵖ, n!. Jamais « hypergéométrique »,
+« binomiale », Γ, « étoiles et barres », « binôme de Newton », « terme indépendant », ni « P(X = k) » (le manuel 4h ne fait pas
+de variable aléatoire). Renvois au cours par NOTION (`commun64/coursPointsCombinatoire64.ts`, `RENVOI_*` sans parenthèses :
+`utiliseCours` les entoure) au lieu des `COURS_*` « cours, point n » de `ui6e/corrigeCombinatoire.ts`.
+
+- **Appli commune** : 6gen46 et 6gen47 tournent sur `components6e/AppCombinatoire.tsx`, qui écrit « 6e — Entraînement » EN DUR ;
+  copie 4h `commun64/AppCombinatoireB64.tsx` (seul l'en-tête change ; moteur `sessionCombinatoire`, écran `EcranCombinatoire`,
+  récapitulatif IMPORTÉS). Le chantier A (64gen70, 64gen75 ← 6gen43, 6gen44) a le même besoin : à dédoublonner à la fusion.
+- **64gen76** ← 6gen46 « Problèmes de dénombrement » : A poker (carré, brelan, une paire, deux paires sur un jeu h × c ; ex. 18,
+  jeu de 32 cartes : 224 ⁄ 10 752 ⁄ 107 520 ⁄ 24 192), C réglages indépendants Bₙᵖ = nᵖ (ex. 7 a, 11 a, 14 a, 20 a), D trois dés
+  (ex. 27, prince de Toscane : 25 ⁄ 27 triplets). Retirée : B « groupes sans nom » (et son cas particulier « deux groupes » :
+  plus de case au panneau). Écart voulu : placeholder des décompositions « a ; b ; c » (format) → « ex : 2 ; 3 ; 9 » (lisible,
+  jamais juste). Non couverts par 64gen76 (pas de famille 6h) : ex. 5, 12, 13, 14 b, 15, 19 (chantier A : 64gen70, 73, 75).
+- **64gen77** ← 6gen47 « Probabilités par dénombrement » : A aucun ⁄ que des ⁄ exactement k éléments cherchés (cas favorables
+  Cₖᴷ·Cₙ₋ₖᴺ⁻ᴷ sur cas possibles Cₙᴺ ; ex. 21, 23 a, 24, 26 a, 28 a–c, exploration 5), B tirages successifs sans remise
+  (séquence, ordres C₃ᵃ, composition ; ex. 22). Retirée : C (deux urnes indépendantes, loterie et bonus). Textes réécrits sans
+  loi nommée ni « P(X = k) » (consigne générale, aide, corrigé, brève « P = … », barème « Cas favorables et cas possibles posés
+  avec les nombres »). Non couverts : ex. 20 b, 22 avec remise, 23 b, 25 b–c (ordres, B et P : pas de famille 6h).
+- **64gen78** ← 6gen102 « Triangle de Pascal et propriétés » : `ligne`, `symetrie`, `identite` (ex. 29 A–B ; la somme d'une ligne
+  2ⁿ = nombre de chemins d'une planche de Galton, ex. 30 d). Retirée : `parties` (2ⁿ − 1, nombre de parties d'un ensemble).
+  Non couverts : ex. 29 A (développer (a + b)ⁿ), 29 C, 30 a–c (boîtes de Galton).
+- **64gen79** ← 6gen109 « Détective d'erreurs » : `ordre` (A ⁄ C confondus), `denominateur` (mauvais nombre de cas possibles),
+  `exposants` (kⁿ pour nᵖ, contexte « mots » seulement), `moinsUn` (anagrammes sans « − 1 », contexte « mots » seulement),
+  `repetitions` (lettres répétées non divisées). Retirés : `collier` (permutations circulaires), contextes « loi binomiale » et
+  « pizza ⁄ partie vide » ; `VARIANTES_DETECTIVE_COMBI` (groupe à verdict `groupe_erreur`) réduit en conséquence.
+- **64gen80** ← 6gen70 (mécanique) quiz vrai ⁄ faux : banque TRIÉE `quizCombinatoire64/…/banque.ts`, 8 thèmes = les 8 points du
+  cours (groupements 18, arrangements 13, permutations 13, permutations avec répétitions 14, combinaisons 23, reconnaître le
+  groupement 22, probabilités 28, triangle de Pascal 19 ; 150 affirmations, 78 vraies) ; source annotée sur chaque affirmation
+  (reprise, « réécrite », ou « nouvelle — ex. n » recalculée par `calculs.py`). Retirés : binôme de Newton (sauf triangle),
+  binomiale, Γ, permutations circulaires, groupes nommés, loi nommée, loterie à bonus, équation n(n − 3)/2 = 27.
+- **Slug partagé** avec la 6e (6h) (`analyse-combinatoire`) : sections du plan 4h (`groupements`…) disjointes des sections 6h
+  (`denombrementfondamental`…), thèmes du quiz disjoints ; `banquesVraiFaux.ts` sert les DEUX banques sous ce slug (réunion,
+  6h inchangée). Les tables indexées par le seul slug (`ENONCES_DEMONSTRATION`, `QUESTIONS_COMPREHENSION` : chantier COURS) sont à
+  vérifier à la fusion.
+- **Branchements** (blocs « 64gen76–82 ») : `registry.ts`, `EVALUATION_ADAPTER_REGISTRY_64` (`versionPapier`), `IdGenerateurPilote`,
+  `generateursPilote.ts` (`reconnaitre-groupement`, `probabilites` ×2, `triangle-pascal`), `QUIZ_THEMES_EVALUATION_PILOTE` (8 thèmes,
+  sans `quizChapitre`), `banquesVraiFaux.ts`, `regroupementsPapier.ts` (64gen76 = 6gen46, 64gen77 = 6gen47, 64gen78 = 6gen102),
+  `chapitresFonctionnels.ts`. 64gen81–82 : non utilisés.
+- **Vérifications** (`scripts/verif-6e4h/ch6-B-*`) : `ch6-B-collecteur.ts` (500 tirages libres + 500 par variante : familles gardées
+  seulement et toutes tirées, `?code=` reproductible, copie = original à graine égale pour les familles inchangées, KaTeX strict,
+  mots interdits, réponses recalculées — poker par répartition des hauteurs, trois dés par énumération, probabilités par
+  combinaisons ET par tirages successifs —, écritures variées, pièges refusés, illisible → `parse_error`, exemples jamais justes,
+  banque du quiz, banques vrai ⁄ faux 4h et 6h sous le même slug) ; `ch6-B-parcours.mjs` (Playwright, 390 px clair et 1 280 px
+  sombre, un `?code=` par variante) ; `ch6-B-documents.mjs` (documents réels) ; `ch6-B-panneau.ts` ⁄ `.mjs` (branchements ⁄ panneau,
+  build de test avec un chapitre FACTICE temporaire, jamais commité).

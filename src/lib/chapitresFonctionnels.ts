@@ -70,6 +70,7 @@ const CHAPITRES_FONCTIONNELS: { levelSlug: string; chapitreSlug: string }[] = [
   { levelSlug: LEVELSLUG_FONCTIONNEL_6E_4H, chapitreSlug: 'fonctions-exponentielles-logarithmes' }, // générateurs 64gen1–8 (A) et 64gen9–16 (B), 14/12/2026
   { levelSlug: LEVELSLUG_FONCTIONNEL_6E_4H, chapitreSlug: 'integrales-primitives' }, // générateurs 64gen16–21 (A) et 64gen22–27 (B), 14/12/2026
   { levelSlug: LEVELSLUG_FONCTIONNEL_6E_4H, chapitreSlug: 'calcul-vectoriel-espace' }, // générateurs 64gen28–34 (A) et 64gen35–42 (B), 14/12/2026
+  { levelSlug: LEVELSLUG_FONCTIONNEL_6E_4H, chapitreSlug: 'analyse-combinatoire' },
 ]
 
 export function estChapitreFonctionnel(levelSlug: string | null, chapitreSlug: string): boolean {
