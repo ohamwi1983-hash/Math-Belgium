@@ -668,4 +668,11 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'probabilite', sectionId: 'arbre-pondere', generatorId: '64gen61', label: 'Tirages et arbres (64gen61)', processus: 2 },
   { chapitreSlug: 'probabilite', sectionId: 'equiprobabilite', generatorId: '64gen62', label: 'Probabilités géométriques (64gen62)', processus: 2 },
   // --- fin 64gen57–62 ---
+  // --- 64gen63–69 (chantier GÉNÉRATEURS B, 6e (4h) « Probabilité », 14/12/2026 ; quiz 64gen67 :
+  // QUIZ_THEMES_EVALUATION_PILOTE). Ids de section du plan du COURS (brief du chapitre). ---
+  { chapitreSlug: 'probabilite', sectionId: 'probabilite-conditionnelle', generatorId: '64gen63', label: 'Indépendance et probabilité conditionnelle (64gen63)', processus: 2 },
+  { chapitreSlug: 'probabilite', sectionId: 'arbre-pondere', generatorId: '64gen64', label: 'Probabilité : problèmes (64gen64)', processus: 3 },
+  { chapitreSlug: 'probabilite', sectionId: 'equiprobabilite', generatorId: '64gen65', label: "Quand l'intuition se trompe (64gen65)", processus: 3 },
+  { chapitreSlug: 'probabilite', sectionId: 'probabilite-conditionnelle', generatorId: '64gen66', label: "Détective d'erreurs : probabilités (64gen66)", processus: 3 },
+  // --- fin 64gen63–69 ---
 ]

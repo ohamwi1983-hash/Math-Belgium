@@ -346,6 +346,9 @@ export const FORMULES_6E_4H: BanqueFormules = {
         id: r`transformations élémentaires`,
         enonce: r`Quelles transformations élémentaires peut-on appliquer aux lignes de la matrice d'un système dans la méthode de Gauss ?`,
         corrige: r`Permuter deux lignes ; multiplier une ligne par un réel non nul ; remplacer une ligne par la somme d'un multiple non nul de cette ligne et d'un multiple d'une autre ligne, par exemple $L_2 \leftarrow L_2 - 2L_1$.`,
+      },
+    ],
+  },
   probabilite: {
     'experience-aleatoire': [
       {

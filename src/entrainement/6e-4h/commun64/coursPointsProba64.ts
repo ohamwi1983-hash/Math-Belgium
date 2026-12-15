@@ -26,3 +26,8 @@ export const COURS_VENN_TABLEAU_64 = "(cours : diagramme de Venn et tableau à d
 /** `probabilite-conditionnelle` : P(A|B) = P(A ∩ B) ⁄ P(B). */
 export const COURS_CONDITIONNELLE_64 = "(cours : probabilité conditionnelle)";
 // --- fin 64gen57–62 ---
+// --- 64gen63–69 (chantier GÉNÉRATEURS B, 14/12/2026) ---
+export const COURS_OPERATIONS_PROBA_64 = "(cours : opérations sur les événements)"; // operations-evenements
+export const COURS_PROPRIETES_PROBA_64 = "(cours : propriétés des probabilités)"; // proprietes
+export const COURS_ARBRE_PONDERE_64 = "(cours : arbre pondéré)"; // arbre-pondere
+// --- fin 64gen63–69 ---
