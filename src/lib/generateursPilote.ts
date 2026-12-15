@@ -641,4 +641,13 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'orthogonaux', generatorId: '64gen40', label: 'Vecteurs orthogonaux et paramètres (64gen40)', processus: 2 },
   { chapitreSlug: 'calcul-vectoriel-espace', sectionId: 'orthogonaux', generatorId: '64gen41', label: "Détective d'erreurs : calcul vectoriel dans l'espace (64gen41)", processus: 3 },
   // --- fin 64gen35–42 ---
+  // --- 64gen70–75 (chantier GÉNÉRATEURS A, 6e (4h) « Analyse combinatoire », 14/12/2026) : ids de section du plan du COURS
+  // (brief du chapitre ; cartes provisoires du chantier COURS). ---
+  { chapitreSlug: 'analyse-combinatoire', sectionId: 'arrangements', generatorId: '64gen70', label: 'Dénombrement fondamental et arrangements (64gen70)', processus: 2 },
+  { chapitreSlug: 'analyse-combinatoire', sectionId: 'reconnaitre-groupement', generatorId: '64gen71', label: 'Quelle formule ? Reconnaître le groupement (64gen71)', processus: 2 },
+  { chapitreSlug: 'analyse-combinatoire', sectionId: 'permutations', generatorId: '64gen72', label: 'Factorielles : simplifier, puis calculer (64gen72)', processus: 2 },
+  { chapitreSlug: 'analyse-combinatoire', sectionId: 'permutations-repetitions', generatorId: '64gen73', label: 'Anagrammes et contraintes (64gen73)', processus: 2 },
+  { chapitreSlug: 'analyse-combinatoire', sectionId: 'combinaisons', generatorId: '64gen74', label: 'Au moins un : le complément (64gen74)', processus: 3 },
+  { chapitreSlug: 'analyse-combinatoire', sectionId: 'combinaisons', generatorId: '64gen75', label: 'Sélections avec contraintes (64gen75)', processus: 2 },
+  // --- fin 64gen70–75 ---
 ]

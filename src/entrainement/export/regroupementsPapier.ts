@@ -1692,3 +1692,14 @@ REGROUPEMENTS["64gen20"] = REGROUPEMENTS["6gen77"]!;
 REGROUPEMENTS["64gen22"] = REGROUPEMENTS["6gen26"]!;
 REGROUPEMENTS["64gen24"] = REGROUPEMENTS["6gen27"]!;
 // --- fin 64gen22–27 ---
+// --- 64gen70–75 (chantier GÉNÉRATEURS A, 6e (4h) « Analyse combinatoire », 14/12/2026) : les copies reprennent le regroupement
+// de leur générateur 6e (6h) quand l'énoncé papier est le même (6gen43, 6gen44, 6gen103) ; 64gen71 a sa propre consigne
+// (questions 2 et 3 seulement si l'ordre compte) ; 64gen72 (plus d'équation) et 64gen74 (6gen105 n'en a pas) : aucun. ---
+REGROUPEMENTS["64gen70"] = REGROUPEMENTS["6gen43"]!;
+REGROUPEMENTS["64gen71"] = simple(
+  String.raw`(?<ligne>[^\n]+)\nReconnais le type de groupement en répondant aux questions du cours .+, puis calcule le nombre demandé\.`,
+  "Pour chaque situation, reconnais le type de groupement en répondant aux questions du cours (l'ordre compte-t-il ? si oui : la répétition est-elle permise ? tous les éléments sont-ils utilisés ?), puis calcule le nombre demandé.",
+);
+REGROUPEMENTS["64gen73"] = REGROUPEMENTS["6gen103"]!;
+REGROUPEMENTS["64gen75"] = REGROUPEMENTS["6gen44"]!;
+// --- fin 64gen70–75 ---

@@ -1265,6 +1265,22 @@ EVALUATION_ADAPTER_REGISTRY_64['64gen40'] = versionPapier(adaptateur64gen40) as 
 EVALUATION_ADAPTER_REGISTRY_64['64gen41'] = versionPapier(adaptateur64gen41) as unknown as AdaptateurFeuilleExercices<never>
 // --- fin 64gen35–42 ---
 
+// --- 64gen70–75 : 6e (4h), « Analyse combinatoire » (chantier GÉNÉRATEURS A, 14/12/2026) — copies séparées de générateurs
+// 6e (6h), adaptateurs copiés (`6e-4h/generateurs64/…64/exportEvaluation.ts`), même `versionPapier`. ---
+import { adaptateurEvaluationDenombrementFondamental as adaptateur64gen70 } from '../entrainement/6e-4h/generateurs64/denombrementFondamental64/exportEvaluation'
+import { adaptateurEvaluation100 as adaptateur64gen71 } from '../entrainement/6e-4h/generateurs64/quelleFormule64/exportEvaluation'
+import { adaptateurEvaluation101 as adaptateur64gen72 } from '../entrainement/6e-4h/generateurs64/factorielles64/exportEvaluation'
+import { adaptateurEvaluation103 as adaptateur64gen73 } from '../entrainement/6e-4h/generateurs64/anagrammesContraintes64/exportEvaluation'
+import { adaptateurEvaluationAMU as adaptateur64gen74 } from '../entrainement/6e-4h/generateurs64/auMoinsUnComplement64/exportEvaluation'
+import { adaptateurEvaluationDenombrementCombine as adaptateur64gen75 } from '../entrainement/6e-4h/generateurs64/selectionsContraintes64/exportEvaluation'
+EVALUATION_ADAPTER_REGISTRY_6E['64gen70'] = versionPapier(adaptateur64gen70) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_6E['64gen71'] = versionPapier(adaptateur64gen71) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_6E['64gen72'] = versionPapier(adaptateur64gen72) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_6E['64gen73'] = versionPapier(adaptateur64gen73) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_6E['64gen74'] = versionPapier(adaptateur64gen74) as unknown as AdaptateurFeuilleExercices<never>
+EVALUATION_ADAPTER_REGISTRY_6E['64gen75'] = versionPapier(adaptateur64gen75) as unknown as AdaptateurFeuilleExercices<never>
+// --- fin 64gen70–75 ---
+
 /** Lookup unique par `generatorId`, tous chantiers portés confondus — `evaluationLocal.ts` n'a pas
  * à savoir quel chantier a produit quel générateur. Chaque adaptateur reçoit ici son
  * `regroupement` a), b), c) (`export/regroupementsPapier.ts`, découpe de son énoncé papier — déjà

@@ -7388,3 +7388,61 @@ que l'élève ou le professeur voit (énoncés, consignes, aides, corrigés, mes
   adaptateur papier, fonctions d'écran, corrigés, détective, banque du quiz ; échec sur une constante C, un K, ou deux sens
   de k dans une même sortie ; saisies « + k ⁄ + C ⁄ sans » acceptées) ; `ch2-A-pur` ⁄ `ch2-B-collecteur` comparent copie et
   original après `memeConstante` (C ⁄ k ⁄ K, c ⁄ k, a ⁄ k ramenés à un même jeton).
+
+## 6e (4h), « Analyse combinatoire » — 64gen70–75 (chantier GÉNÉRATEURS A, 14/12/2026)
+
+COPIES SÉPARÉES de générateurs 6e (6h) du chapitre 7 « Analyse combinatoire » (outil `copier.mjs` : fichiers propres au
+générateur sous `6e-4h/generateurs64/<nom>64/`, en-tête « Copie 6e (4h) de `…` », le partagé IMPORTÉ — `saisieCombinatoire`,
+`attentesCombinatoire`, `sessionCombinatoire`, `EcranCombinatoire`, `corrigeCombinatoire`, `adaptateurCombinatoire`,
+`nombresCombinatoireLotH(2)`, `lectureCombinatoireLotH(2)`, `motsLotH`, socle `AppEcransTrigo`) ; les 6gen d'origine ne changent
+pas (`git diff 9c248fb6 -- src/entrainement/6e-6h` vide). Constante `CH_64_COMBINATOIRE` (slug `analyse-combinatoire`, créée à
+l'identique par A et B), ligne du chapitre dans `chapitresFonctionnels.ts`. Notations du manuel : Aₙᵖ, Bₙᵖ = nᵖ, Pₙ = n!,
+Qₙ^{n₁,…} = n!/(n₁!…), Cₙᵖ. Jamais Γ, « combinaison avec répétition », « inclusion-exclusion », « multinomiale », permutation
+circulaire (contrôlé à l'écran, sur papier, dans les chaînes du code des copies).
+
+- **Socle copié** `6e-4h/commun64/AppCombinatoire64.tsx` (64gen70, 64gen75) : copie de `components6e/AppCombinatoire.tsx` dont
+  seul l'en-tête change (« 6e (4h) — Entraînement », sous-titre « Analyse combinatoire » ; l'original écrit « 6e — Entraînement »
+  en dur) ; les champs de texte reçoivent un EXEMPLE « ex : 1 037 » ⁄ « ex : 17!/(4!·9!) » (formule)
+  (`commun64/exemplesCombinatoire64.ts` ; les écrans de 6gen43–48 n'ont pas de placeholder : écart de l'original à la règle A-0.3,
+  non corrigé en 6e (6h)). Renvois au cours par NOTION : `commun64/coursPointsCombinatoire64.ts` (`RENVOI_…`, sans parenthèses :
+  `utiliseCours` les ajoute), jamais « (cours, point n) ».
+- **64gen70** ← 6gen43 « Dénombrement fondamental et arrangements » : A (cases : total, dernier chiffre imposé, premier(s)
+  imposé(s), contient un chiffre par le contraire, premier chiffre borné, pair ⁄ multiple de 5), B diagonales (directe), C
+  (reconnaître Pₙ, Aₙᵖ, Bₙᵖ, Cₙᵖ puis calculer), D (blocs) — ex. 2, 3 a b c e f, 4, 6, 7 c, 8, 9 a, 11 a–c, 13, 14 a, 15 b.
+  RETIRÉES (code supprimé) : A « contient deux chiffres » (inclusion des complémentaires), B « trouver n » (second degré), E
+  (table ronde, collier) et `groupe_cercle`. 15 variantes. Instance et papier = 6gen43 (renvois près) pour les variantes gardées.
+- **64gen71** ← 6gen100 « Quelle formule ? » : les CINQ groupements du schéma de décision du manuel (fig. 1) — arrangement,
+  combinaison, permutation, arrangement avec répétition, permutation avec répétition (Q, groupes nommés compris) ; retirés : la
+  combinaison avec répétition et la permutation circulaire (contextes glaces, dominos, dés identiques, table, ronde, bracelet).
+  Ajustement : comme le schéma du manuel, « l'ordre compte-t-il ? » non → combinaison, sans les questions 2 et 3 (3 écrans au
+  lieu de 4 ; 5 puces gardées) ; barème toujours 4 (calcul 2,5 sans ordre, 1,5 sinon) ; options « Q_n^{n_1,…} » ; regroupement
+  propre (`REGROUPEMENTS["64gen71"]`, consigne « l'ordre compte-t-il ? si oui : … »). Ex. 4 a–l.
+- **64gen72** ← 6gen101, AJUSTÉ (« Factorielles : simplifier, puis calculer ») : le manuel 4h ne fait PAS d'équation combinatoire.
+  Gardés : les tirages de « quotient », « Aₙ² », « Cₙ² » (m puis V = P(m)) et l'écran 1 « polynôme » (ex. 1 b 2–3 :
+  (n + 1)!/(n − 1)! = n² + n) ; l'écran 2 demande la VALEUR du quotient numérique (9!/7!, A₁₂², C₁₅²) par le polynôme (ex. 1 a)
+  au lieu de résoudre P(n) = V ; « 9!/7! » ou « A(12 ; 2) » recopiés sont « à reprendre » sans tentative ; message ciblé « n
+  remplacé par le nombre du haut ». Retirées : « Cₙ² + n », « symétrie » (et les écrans racines ⁄ admissible ⁄ propriété). Pas
+  de regroupement (celui de 6gen101 lit « Résous l'équation »).
+- **64gen73** ← 6gen103 « Anagrammes et contraintes » : anagrammes (− 1 ; expl. 2, ex. 11 d, 4 i), commence par (ex. 11 c),
+  voyelles en bloc (ex. 11 c) ; « jamais côte à côte » retirée du catalogue (son tirage reste, jamais appelé). Aide et corrigé
+  avec Qₙ^{n₁,n₂,…} ; « permutation avec répétition » (singulier, comme le manuel).
+- **64gen74** ← 6gen105 « Au moins un : le complément » : toutes les familles (comité, cartes, ampoules, délégation × au moins
+  un ⁄ au plus un ⁄ exactement j) — expl. 5, ex. 9 b c, 10 c, 17 b, 18 ; renvois par notion, « Passer par le contraire ».
+- **64gen75** ← 6gen44, titre « Sélections avec contraintes » : A groupes NOMMÉS (Q, ex. 19), B rôle à part ⁄ et ⁄ ou ⁄ un seul
+  choix (ex. 9 a, 10, 13, 18), D jamais ensemble ⁄ ensemble ou pas du tout ⁄ deux catégories (ex. 17 b c). RETIRÉES (code
+  supprimé) : C (combinaisons avec répétition, discernables ⁄ indiscernables), E (anagrammes, faites par 64gen73).
+- **Branchements** (blocs « 64gen70–75 ») : `registry.ts`, `EVALUATION_ADAPTER_REGISTRY_6E` (`versionPapier`), union
+  `IdGenerateurPilote`, `generateursPilote.ts` (sections du plan du COURS : `arrangements`, `reconnaitre-groupement`,
+  `permutations`, `permutations-repetitions`, `combinaisons` ×2), `regroupementsPapier.ts` (64gen70 = 6gen43, 64gen73 = 6gen103,
+  64gen75 = 6gen44, 64gen71 propre), `chapitresFonctionnels.ts`.
+- **Non couverts** par 64gen70–75 (pas de nouveau générateur) : ex. 1 a 8 (7!/10!, inverse), ex. 3 d (contient 7 ET 9),
+  ex. 5 (skis : somme de produits), ex. 6 c d (consonne puis voyelle), ex. 12 (dominos, dés, triominos), ex. 14 b (A₂₄²·A₁₀³),
+  ex. 15 a (13!), ex. 16, 17 a (collier, table ronde : hors synthèse).
+- **Vérifications** (`scripts/verif-6e4h/ch6-A-*`) : `ch6-A-pur.mjs` + `ch6-A-solveurs.ts` (500 tirages libres + 100 par
+  variante : familles gardées seulement et toutes tirées, `?code=` reproductible, instance = original à graine et variante
+  égales, sorties papier = original aux retouches voulues près, KaTeX strict, barème = 4, réponses RECALCULÉES par des solveurs
+  indépendants — énumération des nombres ⁄ des mots quand elle tient, BigInt, contexte relu dans la prose — écrites de plusieurs
+  façons et jugées justes, valeur modifiée refusée, « abc » → `parse_error`, exemples « ex : … » jamais justes, 0 mot interdit) ;
+  `ch6-A-reponses.ts` + `ch6-A-verif.mjs` (Playwright, iPhone 13 clair et 1 280 px sombre, deux `?code=` par variante) ;
+  `ch6-A-documents.mjs` (documents réels, 680 ⁄ 820 ⁄ 1 280 px) ; `ch6-A-panneau.mjs` (panneau 6e + 4H, build de test avec un
+  chapitre FACTICE temporaire, jamais commité). « Je bloque » : non vérifiable sans les cartes du chapitre du COURS.
