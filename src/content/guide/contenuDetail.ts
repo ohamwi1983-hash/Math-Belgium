@@ -965,8 +965,41 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
    },
    {
     "n": 6,
-    "id": "triangle",
-    "titre": "Triangle quelconque",
+    "id": "loi-sinus",
+    "titre": "Loi des sinus",
+    "exercices": [
+     {
+      "titre": "Cas ambigu : 0, 1 ou 2 triangles ?",
+      "code": "gen74",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/4e/gen74"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Le cas ambigu (SSA)",
+      "tag": "triangle-cas-ambigu-widget"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "id": "loi-cosinus",
+    "titre": "Loi des cosinus",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "Un triangle qui se déforme",
+      "tag": "triangle-deformable-widget"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "id": "quelle-formule",
+    "titre": "Quelle formule ?",
     "exercices": [
      {
       "titre": "Triangle quelconque",
@@ -985,22 +1018,6 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
       "href": "/entrainement/4e/gen73"
      },
      {
-      "titre": "Cas ambigu : 0, 1 ou 2 triangles ?",
-      "code": "gen74",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/4e/gen74"
-     },
-     {
-      "titre": "Aire d'un triangle quelconque",
-      "code": "gen75",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/4e/gen75"
-     },
-     {
       "titre": "Le détective d'erreurs",
       "code": "gen81",
       "competences": [
@@ -1011,21 +1028,29 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ],
     "ateliers": [
      {
-      "nom": "Le cas ambigu (SSA)",
-      "tag": "triangle-cas-ambigu-widget"
-     },
-     {
-      "nom": "Un triangle qui se déforme",
-      "tag": "triangle-deformable-widget"
-     },
-     {
       "nom": "Quelle loi ?",
       "tag": "quelle-loi-widget"
      }
     ]
    },
    {
-    "n": 7,
+    "n": 9,
+    "id": "aire-triangle",
+    "titre": "Aire d'un triangle",
+    "exercices": [
+     {
+      "titre": "Aire d'un triangle quelconque",
+      "code": "gen75",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/4e/gen75"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 10,
     "id": "triangulation",
     "titre": "Triangles liés",
     "exercices": [
@@ -1062,7 +1087,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 8,
+    "n": 11,
     "id": "revision",
     "titre": "Révision : vrai ou faux",
     "exercices": [
