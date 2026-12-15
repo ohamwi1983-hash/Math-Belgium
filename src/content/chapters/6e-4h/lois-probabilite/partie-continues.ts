@@ -13,7 +13,7 @@ import type { ChapterSection } from '../../../types'
  * Repris de `6e-6h/variables-aleatoires` (inchangé) : textes, figure de la densité « parabole » (réglage « Parabole du
  * cours » de `densite-repartition-widget`), exemples du bus et du train. La démonstration de E et V de la loi uniforme
  * suit l'exercice 6 du manuel (V par la définition 7.16).
- * Cartes PROVISOIRES : 64gen87 (point 5), 64gen88 (point 6), 64gen89 (point 7).
+ * Cartes : 64gen87 et 64gen86 (point 5), 64gen88 (point 6), 64gen89 (point 7).
  * Nombres recalculés : `scratchpad/6e4h/ch7/cours/calculs.py`.
  */
 
@@ -196,7 +196,15 @@ export const sectionsContinues: ChapterSection[] = [
         kind: 'entrainement',
         title: 'Densité de probabilité',
         generatorId: '64gen87',
-        description: ['Vérifie qu’une fonction est une densité, puis calcule des probabilités comme des aires et l’espérance.'],
+        description: ['Trouve le nombre k pour que l’aire totale vaille 1, puis calcule des probabilités comme des aires et l’espérance.'],
+        chantier: '6e-4h',
+        whereLabel: OU,
+      },
+      {
+        kind: 'entrainement',
+        title: 'Fonction de répartition',
+        generatorId: '64gen86',
+        description: ['Lis une fonction de répartition, en escalier ou continue : probabilités d’intervalles, contraire, et lien avec la densité.'],
         chantier: '6e-4h',
         whereLabel: OU,
       },

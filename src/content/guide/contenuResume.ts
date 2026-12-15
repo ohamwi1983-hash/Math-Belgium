@@ -6,15 +6,15 @@ export const CONTENU: ResumeContenu = {
  "chiffres": {
   "annees": 5,
   "chapitres": 41,
-  "points": 380,
+  "points": 383,
   "exercices": 650,
   "quiz": 35,
   "ateliers": 293,
   "exemples": 1420,
   "demonstrations": 389,
-  "cartes": 1411,
+  "cartes": 1419,
   "mots": 2134,
-  "figures": 735
+  "figures": 736
  },
  "annees": [
   {
@@ -64,11 +64,11 @@ export const CONTENU: ResumeContenu = {
     {
      "slug": "cercle-trigonometrique-triangles",
      "titre": "Cercle trigonométrique & triangles quelconques",
-     "points": 8,
+     "points": 11,
      "exercices": 18,
      "ateliers": 10,
      "exemples": 33,
-     "cartes": 28,
+     "cartes": 36,
      "mots": 48
     },
     {

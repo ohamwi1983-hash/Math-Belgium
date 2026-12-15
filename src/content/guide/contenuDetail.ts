@@ -7835,14 +7835,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     "n": 1,
     "id": "variable-discrete",
     "titre": "Variable discrète et loi",
-    "exercices": [
-     {
-      "titre": "Fonction de répartition",
-      "code": "64gen86",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen86",
-      "externe": true
-     }
-    ],
+    "exercices": [],
     "ateliers": []
    },
    {
@@ -7853,14 +7846,18 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Variable aléatoire discrète, loi et espérance",
       "code": "64gen83",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen83",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen83"
      },
      {
       "titre": "Variance et écart-type",
       "code": "64gen84",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen84",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen84"
      }
     ],
     "ateliers": [
@@ -7889,8 +7886,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Loi binomiale",
       "code": "64gen85",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen85",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen85"
      }
     ],
     "ateliers": [
@@ -7908,8 +7907,18 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Densité de probabilité",
       "code": "64gen87",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen87",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen87"
+     },
+     {
+      "titre": "Fonction de répartition",
+      "code": "64gen86",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen86"
      }
     ],
     "ateliers": [
@@ -7927,8 +7936,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Discrète ou continue ?",
       "code": "64gen88",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen88",
-      "externe": true
+      "competences": [
+       "Connaître"
+      ],
+      "href": "/entrainement/6e-4h/64gen88"
      }
     ],
     "ateliers": []
@@ -7941,8 +7952,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Loi uniforme continue",
       "code": "64gen89",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen89",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen89"
      }
     ],
     "ateliers": []
@@ -7953,16 +7966,12 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     "titre": "Loi normale",
     "exercices": [
      {
-      "titre": "Loi normale",
-      "code": "64gen90",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen90",
-      "externe": true
-     },
-     {
       "titre": "Courbe de Gauss : aires et 68 ⁄ 95 ⁄ 99,7 %",
       "code": "64gen92",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen92",
-      "externe": true
+      "competences": [
+       "Connaître"
+      ],
+      "href": "/entrainement/6e-4h/64gen92"
      }
     ],
     "ateliers": [
@@ -7978,22 +7987,36 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     "titre": "Calculer avec la table",
     "exercices": [
      {
-      "titre": "Lire la table de la loi normale",
-      "code": "64gen91",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen91",
-      "externe": true
+      "titre": "Loi normale en situation",
+      "code": "64gen90",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen90"
      },
      {
-      "titre": "Loi normale : retrouver une valeur",
+      "titre": "Lire la table de la loi normale",
+      "code": "64gen91",
+      "competences": [
+       "Connaître"
+      ],
+      "href": "/entrainement/6e-4h/64gen91"
+     },
+     {
+      "titre": "Loi normale : retrouver μ ou σ",
       "code": "64gen93",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen93",
-      "externe": true
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/6e-4h/64gen93"
      },
      {
       "titre": "Détective d’erreurs : variables aléatoires",
       "code": "64gen96",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen96",
-      "externe": true
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/6e-4h/64gen96"
      }
     ],
     "ateliers": [
@@ -8022,8 +8045,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Approcher une loi binomiale par une loi normale",
       "code": "64gen94",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen94",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen94"
      }
     ],
     "ateliers": [
@@ -8041,8 +8066,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "titre": "Loi de Poisson",
       "code": "64gen95",
-      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen95",
-      "externe": true
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen95"
      }
     ],
     "ateliers": [
@@ -8060,8 +8087,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     "competences": [
      "Connaître"
     ],
-    "href": "https://plateforme-maths.vercel.app/6e-4h/64gen97",
-    "externe": true
+    "href": "/entrainement/6e-4h/64gen97"
    }
   ]
  },

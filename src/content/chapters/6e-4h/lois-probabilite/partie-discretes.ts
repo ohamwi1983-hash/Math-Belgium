@@ -11,7 +11,7 @@ import type { ChapterSection } from '../../../types'
  * « du cours » sont les exemples repris ici). Retiré (le manuel 4h ne le fait pas) : tirage sans remise comme loi nommée,
  * transformation Y = aX + b comme notion, « trouver n » comme théorie, démonstrations de E(X) = np.
  * Imprécision du manuel corrigée : σ(X) des 32 cartes vaut ≈ 1,728 (√2,984375 = 1,72753…, le manuel tronque à 1,727).
- * Cartes PROVISOIRES (le coordinateur les aligne) : 64gen86 (point 1), 64gen83 et 64gen84 (point 2), 64gen85 (point 4).
+ * Cartes : 64gen83 et 64gen84 (point 2), 64gen85 (point 4) ; 64gen86 (fonction de répartition, discrète ET continue) est au point 5.
  * Nombres recalculés : `scratchpad/6e4h/ch7/cours/calculs.py`.
  */
 
@@ -259,14 +259,6 @@ export const sectionsDiscretes: ChapterSection[] = [
         kind: 'astuce',
         label: 'Le contraire de « au moins k »',
         text: R`Le contraire de « au moins $k$ » est « au plus $k - 1$ », jamais « au plus $k$ ». Les deux événements « au moins $k$ » et « au plus $k$ » ont toujours la valeur $k$ en commun.`,
-      },
-      {
-        kind: 'entrainement',
-        title: 'Fonction de répartition',
-        generatorId: '64gen86',
-        description: ['Construis la fonction de répartition d’une loi discrète et calcule des probabilités avec elle.'],
-        chantier: '6e-4h',
-        whereLabel: OU,
       },
     ],
   },

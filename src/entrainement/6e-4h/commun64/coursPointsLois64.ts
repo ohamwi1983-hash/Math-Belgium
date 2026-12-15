@@ -27,16 +27,6 @@ export const A_COURS_DISCRETE_OU_CONTINUE_64 = "(cours : discrète ou continue ?
 /** `loi-uniforme-continue` : loi uniforme sur [a ; b], E = (a + b)/2, V = (b − a)²/12. */
 export const A_COURS_UNIFORME_CONTINUE_64 = "(cours : loi uniforme continue)";
 // --- fin 64gen83–89 ---
- * générateurs 6e (6h) copiés citaient « (cours, point n) » du chapitre 6h (`ui6e/corrigeVariablesAleatoires.ts::COURS_*`,
- * textes « (cours, point 6) ») ; le chapitre 4h n'a pas la même numérotation : on renvoie à la NOTION du cours, jamais à un
- * numéro (même principe que `coursPointsCombinatoire64.ts`). Points du plan du COURS : `variable-discrete`,
- * `esperance-variance`, `loi-uniforme-discrete`, `loi-binomiale`, `variable-continue`, `discrete-ou-continue`,
- * `loi-uniforme-continue`, `loi-normale`, `calculer-loi-normale`, `suit-loi-normale`, `approximation-normale`, `loi-poisson`.
- *
- * Constantes SANS parenthèses : `corrigeCombinatoire.ts::utiliseCours(sq, fragments, renvoi)` les ajoute ; dans un texte, on
- * écrit `(${B_RENVOI_…})`. Chaque chantier a SON bloc et SON préfixe (`A_`, `B_`) : aucune collision à la fusion.
- */
-
 // --- 64gen90–99 (chantier GÉNÉRATEURS B, 15/12/2026) ---
 /** `esperance-variance` : espérance, variance V = E(X²) − [E(X)]², écart-type. */
 export const B_RENVOI_ESPERANCE_64 = "cours : espérance, variance et écart-type";

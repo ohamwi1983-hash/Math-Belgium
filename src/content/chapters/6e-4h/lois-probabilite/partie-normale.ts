@@ -15,7 +15,7 @@ import type { ChapterSection } from '../../../types'
  * Retiré (le manuel 4h ne le fait pas) : correction de continuité, inégalité de Tchebychev (attribut `sans-tchebychev`
  * de `regle-empirique-widget`, `sans-correction` de `binomiale-vers-normale-widget`), transformation affine comme
  * notion (seules les trois propriétés de la note 3, au service de T), retrouver μ et σ par un système.
- * Cartes PROVISOIRES : 64gen90 et 64gen92 (point 8), 64gen91, 64gen93 et 64gen96 (point 9), 64gen94 (point 11).
+ * Cartes : 64gen92 (point 8), 64gen90, 64gen91, 64gen93 et 64gen96 (point 9), 64gen94 (point 11).
  * Nombres recalculés : `scratchpad/6e4h/ch7/cours/calculs.py`.
  */
 
@@ -232,14 +232,6 @@ export const sectionsNormale: ChapterSection[] = [
         ],
         text: R`Une machine fabrique des axes de diamètre 20 mm. Le diamètre réel $X$ varie un peu d'une pièce à l'autre, selon une loi normale de moyenne $\mu = 20$ mm et d'écart-type $\sigma = 0{,}05$ mm. Le client accepte les pièces dont le diamètre est dans $[19{,}9\,;20{,}1]$, soit $\mu \pm 2\sigma$. On prévoit environ $95{,}4\,\%$ de pièces conformes, donc environ $4{,}6\,\%$ de pièces jetées. Pour en jeter moins de $0{,}3\,\%$, il faudrait que $[19{,}9\,;20{,}1]$ soit $\mu \pm 3\sigma$ : une machine plus précise, avec $\sigma \approx 0{,}033$ mm. On surveille ainsi $\mu$ et $\sigma$, et pas chaque pièce.`,
         domaines: ['Industrie', 'Contrôle qualité'],
-      },
-      {
-        kind: 'entrainement',
-        title: 'Loi normale',
-        generatorId: '64gen90',
-        description: ['Reconnais une loi normale, lis μ et σ, et calcule des probabilités sur la courbe en cloche.'],
-        chantier: '6e-4h',
-        whereLabel: OU,
       },
       {
         kind: 'entrainement',
@@ -465,6 +457,14 @@ export const sectionsNormale: ChapterSection[] = [
       },
       {
         kind: 'entrainement',
+        title: 'Loi normale en situation',
+        generatorId: '64gen90',
+        description: ['Dans une situation concrète, calcule une probabilité avec la loi normale, ou retrouve la valeur qui laisse un pourcentage donné.'],
+        chantier: '6e-4h',
+        whereLabel: OU,
+      },
+      {
+        kind: 'entrainement',
         title: 'Lire la table de la loi normale',
         generatorId: '64gen91',
         description: ['Lis la table : lecture directe, contraire, symétrie pour une valeur négative, aire entre deux bornes.'],
@@ -473,9 +473,9 @@ export const sectionsNormale: ChapterSection[] = [
       },
       {
         kind: 'entrainement',
-        title: 'Loi normale : retrouver une valeur',
+        title: 'Loi normale : retrouver μ ou σ',
         generatorId: '64gen93',
-        description: ['Lis la table dans l’autre sens, puis retrouve la valeur a de la loi normale avec a = μ + tσ.'],
+        description: ['Une probabilité est connue : lis la table dans l’autre sens, puis retrouve la moyenne μ ou l’écart-type σ.'],
         chantier: '6e-4h',
         whereLabel: OU,
       },

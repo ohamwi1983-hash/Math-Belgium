@@ -696,7 +696,7 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'lois-probabilite', sectionId: 'variable-discrete', generatorId: '64gen83', label: "Variables discrètes, loi et espérance (64gen83)", processus: 2 },
   { chapitreSlug: 'lois-probabilite', sectionId: 'esperance-variance', generatorId: '64gen84', label: "Variance et écart-type d'une loi discrète (64gen84)", processus: 2 },
   { chapitreSlug: 'lois-probabilite', sectionId: 'loi-binomiale', generatorId: '64gen85', label: "Loi binomiale (64gen85)", processus: 2 },
-  { chapitreSlug: 'lois-probabilite', sectionId: 'variable-discrete', generatorId: '64gen86', label: "Fonction de répartition (64gen86)", processus: 2 },
+  { chapitreSlug: 'lois-probabilite', sectionId: 'variable-continue', generatorId: '64gen86', label: "Fonction de répartition (64gen86)", processus: 2 },
   { chapitreSlug: 'lois-probabilite', sectionId: 'variable-continue', generatorId: '64gen87', label: "Densité de probabilité (64gen87)", processus: 2 },
   { chapitreSlug: 'lois-probabilite', sectionId: 'discrete-ou-continue', generatorId: '64gen88', label: "Discrète ou continue ? (64gen88)", processus: 1 },
   { chapitreSlug: 'lois-probabilite', sectionId: 'loi-uniforme-continue', generatorId: '64gen89', label: "Loi uniforme continue (64gen89)", processus: 2 },
