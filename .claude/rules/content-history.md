@@ -5109,6 +5109,63 @@ Deuxième chapitre redécoupé (après le 4e « Cercle trigonométrique et trian
   retouchés, 18 nouveaux ; cartes, « Formule », démonstrations, compréhension, tables), `navigateur-complexes.mjs`
   (Playwright, faux Supabase) et `chapitre.mjs` avec `CHAPITRE_VERIF=complexes`.
 
+## 6e (6h), Chapitre 6 — Les probabilités : redécoupage en 12 points sur les synthèses du manuel (15/12/2026)
+
+Troisième chapitre redécoupé (après le 4e « Cercle trigonométrique » et les 6e (6h) « Nombres complexes »), même mécanisme
+(`content-authoring.md`, « Redécouper un chapitre »). 4 points → 12, sur les synthèses 1–9 du manuel 6e (6h), ch. 8.
+- **Plan** : « Expériences et événements » : 1 `experience-aleatoire` (`anciensIds: ['probabilitesensembles']`), 2
+  `operations-evenements` (« ou », « et », incompatibles) ; « Calculer une probabilité » : 3 `frequence-probabilite`
+  (a posteriori ⁄ a priori), 4 `proprietes`, 5 `equiprobabilite` (+ probabilités géométriques) ; « Modéliser et compter » :
+  6 `arbre-pondere` (`anciensIds: ['tiragesarbres']`, avec ⁄ sans remise), 7 `venn-tableau` (Venn à trois ensembles,
+  diagramme cartésien, tableau à double entrée), 8 `denombrement` (permutations, dérangements) ; « Conditionnement et
+  indépendance » : 9 `probabilite-conditionnelle` (loi du produit), 10 `independance` ; « Bayes, épreuves répétées,
+  problèmes » : 11 `probabilites-totales-bayes` (`anciensIds: ['independancebayes']`), 12 `probabilitesproblemes` (GARDÉ).
+  Les 3 anciens points (56, 30 et 27 blocs) sont répartis sans perte, ordre relatif gardé dans chaque héritier ; 12 anciennes
+  cartes réparties, 22 nouvelles.
+- **Écarts au plan proposé** : le point 6 du manuel (« modéliser ») devient TROIS points (arbre ; Venn, grille, tableau ;
+  dénombrement — permutations et dérangements, absents des synthèses mais au site) ; `independancebayes` change d'id (il cède
+  l'école de musique au point 7, la lecture de $P(A|B)$ au point 9, « incompatibles ou indépendants » au point 10) ; la
+  démonstration « pourquoi on multiplie le long d'un chemin » (ancien `tiragesarbres:4`) va au point 9 (elle utilise
+  $P(B|A)$, définie au point 9 ; renvoi en une phrase au point 6) ; `probabilitesproblemes` garde id et blocs (épreuves
+  répétées comprises : le point 10 n'a qu'un exemple nouveau, tirages avec ⁄ sans remise).
+- **Ajouts depuis le manuel** (28 blocs, français facile, aucun texte ni photo du manuel) : catégorie d'épreuves (autre nom de
+  l'univers, phénomènes naturels) et tableau de quatre expériences avec leurs événements (élémentaire, impossible, certain,
+  contraires ; exemples à nous) ; « ou » ⁄ « et », exemple « carte rouge ou as » (2 et 28 cartes), incompatibles (avec
+  $A \cap \bar{A} = \emptyset$) ; a priori ⁄ a posteriori (retouche du bloc « Deux façons… ») et relevés des 26 élèves en
+  tableau (13 × 2 colonnes, valeurs recalculées : celles du graphique déjà au site) ; tableau « fréquences ⁄ probabilités » ;
+  résultats équiprobables ($\frac{1}{n}$) et exemple « un dé : au plus 2, ou un nombre premier » ; figure de Venn à trois
+  ensembles (`vectorPlane`, trois cercles, effectifs de l'exemple des 60 élèves) ; lecture « fille et piano » $\frac{5}{12}$
+  et attention « lignes qui ne se chevauchent pas » ; roi de cœur sachant cœur ($\frac{1}{52}$ → $\frac{1}{13}$) ;
+  « $A|B$ n'est pas un événement » ; loi du produit, arbre de l'école de musique (dans les deux ordres) ; tirages avec ⁄ sans
+  remise : $P(B|A) = \frac{3}{7} \neq P(B) = \frac{3}{8}$ sans remise. « Le sais-tu ? » (fin de point) : Quételet (1796–1874,
+  Observatoire, 1835, « homme moyen », indice de masse corporelle), Kolmogorov 1933 et ses trois axiomes (exercice 45 « pour
+  aller plus loin »), Huygens 1657 et Laplace (1812, 1814 : cas « également possibles »). Pascal, Fermat, Méré, Galilée et
+  Jacques Bernoulli étaient déjà au site.
+- **Retouches** (14, formules identiques) : renvois `[[#…]]` vers le bon héritier (« l'exemple des 40 personnes (point
+  [[#proprietes]]) », « (point [[#equiprobabilite]]) », « l'école de musique du point [[#venn-tableau]] »…) ; « (on dit aussi
+  **a priori**) », « ou **a posteriori** » ; légende de l'atelier du tableau.
+- **Suivi** : lexique (44 `etape`, formes « catégorie d'épreuves », « a priori », « a posteriori », mot « loi du produit ») ;
+  `generateursPilote.ts` (6gen30 → `venn-tableau`, 6gen75 → `frequence-probabilite`, 6gen162 → `equiprobabilite`, 6gen31 →
+  `arbre-pondere`, 6gen74 → `probabilite-conditionnelle`, 6gen160 → `independance`, 6gen32 → `probabilites-totales-bayes`) ;
+  thèmes vrai/faux de 6gen69 au point de leur générateur (`label` = ancien nom) ; `ENONCES_DEMONSTRATION` (4 exemples
+  nouveaux), `QUESTIONS_COMPREHENSION`, questions « Formule » (`niveau6e.ts`) par point ; liens et `utilise` de
+  `analyse-combinatoire.ts` (→ `equiprobabilite`, `arbre-pondere`) et `variables-aleatoires.ts` (→ `equiprobabilite`,
+  `probabilite-conditionnelle`, `arbre-pondere`, `probabilites-totales-bayes`) ; renvois « (cours, point n) » des corrigés
+  6gen30–33, 74–76, 160–163 attribués PAR SENS : `corrigeProbabilites.ts` passe de 4 à 11 constantes (`COURS_OPERATIONS` …
+  `COURS_PROBLEMES`, l'ancien `COURS_ENSEMBLES` retiré pour que `tsc` signale chaque usage), renvois écrits en clair de 6gen160,
+  161, 162 et du détective 6gen163. Copies 6e (4h) 64gen57–67 : leurs constantes `*_64` propres, aucune ne vise ce chapitre.
+- **Erreurs ⁄ imprécisions du manuel relevées** (non reprises) : exploration 4 c réutilise la lettre $A$ (« au moins une boule
+  blanche ») déjà prise en 4 a (« les deux boules blanches ») ; « digramme de Venn » (synthèse 2) ; synthèse 6 b, « parle une
+  des trois langues » vaut $\frac{39}{40}$ (« au moins une » ; « exactement une » donnerait $\frac{23}{40}$) ; exercice 20
+  demande « la signification des événements $(B|C)$, $(D|A)$ », contraire à la remarque de 8.11 ; introduction : Fermat né
+  en 1601 selon le manuel (date débattue, 1607 selon des travaux récents), Jacques Bernoulli « 1654 » (27 décembre 1654 du
+  calendrier julien = 6 janvier 1655, le site garde 1655). Données vérifiées exactes : tableau de l'exploration 1 (sommes
+  2 400 … 240 000), relevés de la synthèse 3 (26 élèves, 131 « pile » sur 260), Venn des 40 employés (39 + 1), tableaux 3 et
+  5, arbres des figures 15–16, exercice 29 (Rh⁻ 15,3 %, Rh⁺ 84,7 %).
+- **Preuves** : `scripts/verif-revision-points/purs-probabilites.mjs` (651 contrôles : 141 anciens blocs, 127 identiques,
+  14 retouchés, 28 nouveaux ; cartes, « Formule », démonstrations, compréhension, tables, stockages),
+  `navigateur-probabilites.mjs` (Playwright, faux Supabase) et `chapitre.mjs` avec `CHAPITRE_VERIF=probabilites`.
+
 ## 5e (4h), Chapitre 2 — lots B, C et D de l'audit (générateurs 5gen6–5gen13)
 
 Lot B (retours de saisie) : illisible sans tentative et message par nature de champ, messages ciblés,

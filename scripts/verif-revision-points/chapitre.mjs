@@ -3,6 +3,7 @@
  * (pré-rendu) servi en local. NON importé par l'application. Usage :
  *   PORT_VERIF=4196 node scripts/verif-revision-points/chapitre.mjs <dist> [dossier des captures] [dist d'avant]
  *   CHAPITRE_VERIF=complexes … : même contrôle pour le 6e (6h) « Nombres complexes » redécoupé en 15 points (15/12/2026).
+ *   CHAPITRE_VERIF=probabilites … : même contrôle pour le 6e (6h) « Les probabilités » redécoupé en 12 points (15/12/2026).
  * Carte, les 11 points, Réviser, S'entraîner — 390 × 844 et 1 280 × 800, clair et sombre : aucun « $ » visible, aucune
  * formule KaTeX en erreur, aucun débordement horizontal, 0 erreur console. Captures (panneaux fermés) : carte après (et avant
  * si le build d'avant est donné), points 6 à 9 sur téléphone et ordinateur (complexes : points 1 à 10, et 2, 3, 9 sur téléphone).
@@ -31,6 +32,15 @@ const CONFIGS = {
     // Captures : les points nouveaux ou redécoupés (ordinateur), trois d'entre eux sur téléphone.
     captures: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
     telephone: [1, 2, 8],
+  },
+  probabilites: {
+    annee: '6e-6h',
+    ch: '/6e-6h/probabilites',
+    points: ['experience-aleatoire', 'operations-evenements', 'frequence-probabilite', 'proprietes', 'equiprobabilite', 'arbre-pondere', 'venn-tableau', 'denombrement', 'probabilite-conditionnelle', 'independance', 'probabilites-totales-bayes', 'probabilitesproblemes'],
+    partie: /modéliser et compter/i,
+    // Captures : les 11 points nés du redécoupage (ordinateur), trois d'entre eux sur téléphone (tableaux larges).
+    captures: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    telephone: [0, 2, 6],
   },
 }
 const CONFIG = CONFIGS[process.env.CHAPITRE_VERIF || '4e']

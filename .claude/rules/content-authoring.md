@@ -334,8 +334,23 @@ Leçons du deuxième redécoupage (6e (6h) « Nombres complexes », 9 → 15 poi
 - renvois des générateurs : réattribuer PAR SENS (une addition vers le point « addition », un quotient vers « inverse et
   quotient »), pas par simple décalage de numéro — y compris les renvois groupés (`cours(n)` de 6gen42) ;
 - tests par chapitre : copier `purs.mjs` / `navigateur.mjs` en `purs-<chapitre>.mjs` / `navigateur-<chapitre>.mjs` (ceux
-  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`) et découpe les captures en
-  tranches de 7 500 px.
+  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`) et découpe
+  les captures en tranches de 7 500 px.
+
+Leçons du troisième redécoupage (6e (6h) « Les probabilités », 4 → 12 points, 3 anciens points éclatés sur 4) :
+- un point du manuel trop large (« modéliser » : arbre, Venn, grille, tableau) peut devenir PLUSIEURS points ; une
+  démonstration qui s'appuie sur une notion venue plus tard (le produit le long d'un chemin ← $P(B|A)$) part avec cette
+  notion, et l'ancien endroit garde une phrase de renvoi `[[#…]]` (bloc nouveau) ;
+- chercher `ci-dessus`, `plus haut`, `plus bas`, `l'exemple` dans les blocs déplacés : un renvoi qui visait un bloc parti
+  dans un autre point devient « l'exemple des 40 personnes (point [[#proprietes]]) » (retouche annoncée) ; un paragraphe qui
+  ne se lit pas sans un tableau resté ailleurs reçoit une COPIE courte du tableau (bloc nouveau : une étape par écran) ;
+- renvois des corrigés par CONSTANTES (`COURS_*`) : retirer l'ancienne constante (`COURS_ENSEMBLES`) pour que `tsc` signale
+  chaque usage, en créer une par point, et choisir selon le cas quand une même étape sert deux notions
+  (`e.mode === "arbrePartiel" ? COURS_ARBRES : COURS_CONDITIONNELLE`) ;
+- thèmes vrai/faux : au point de la carte de leur générateur, `label` = l'ancien nom du thème ;
+- écrire les blocs NOUVEAUX avec `R` devant un gabarit entre accents graves (`const R = String.raw` en tête du
+  chapitre) : le script de construction les recopie sans double échappement ;
+- `purs-*.mjs` écrit des copies temporaires `__ancien__…` dans `src/` : ne jamais le lancer pendant `npm run build`.
 
 ## Chapitres autonomes : jamais de numéro de chapitre, liens nommés, champ `utilise`
 
