@@ -7223,6 +7223,164 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
    }
   ]
  },
+ "6e-4h/combinatoire": {
+  "points": [
+   {
+    "n": 1,
+    "id": "groupements",
+    "titre": "Dénombrer, petites cases",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 2,
+    "id": "arrangements",
+    "titre": "Arrangements",
+    "exercices": [
+     {
+      "titre": "Dénombrement fondamental et arrangements",
+      "code": "64gen70",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen70",
+      "externe": true
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 3,
+    "id": "permutations",
+    "titre": "Permutations, factorielle",
+    "exercices": [
+     {
+      "titre": "Factorielles",
+      "code": "64gen72",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen72",
+      "externe": true
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 4,
+    "id": "permutations-repetitions",
+    "titre": "Anagrammes",
+    "exercices": [
+     {
+      "titre": "Anagrammes",
+      "code": "64gen73",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen73",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Anagrammes",
+      "tag": "anagrammes-fusion-widget"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "id": "combinaisons",
+    "titre": "Combinaisons",
+    "exercices": [
+     {
+      "titre": "« Au moins un » : le contraire",
+      "code": "64gen74",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen74",
+      "externe": true
+     },
+     {
+      "titre": "Sélections avec contraintes",
+      "code": "64gen75",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen75",
+      "externe": true
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 6,
+    "id": "reconnaitre-groupement",
+    "titre": "Reconnaître le groupement",
+    "exercices": [
+     {
+      "titre": "Quelle formule ? Reconnaître le groupement",
+      "code": "64gen71",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen71",
+      "externe": true
+     },
+     {
+      "titre": "Problèmes de dénombrement",
+      "code": "64gen76",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen76",
+      "externe": true
+     },
+     {
+      "titre": "Détective d’erreurs : analyse combinatoire",
+      "code": "64gen79",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen79",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "L’ordre et la répétition",
+      "tag": "ordre-repetition-widget"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "id": "probabilites",
+    "titre": "Retour aux probabilités",
+    "exercices": [
+     {
+      "titre": "Probabilités par dénombrement",
+      "code": "64gen77",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen77",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Mains de poker",
+      "tag": "mains-poker-widget"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "id": "triangle-pascal",
+    "titre": "Triangle de Pascal",
+    "exercices": [
+     {
+      "titre": "Triangle de Pascal",
+      "code": "64gen78",
+      "href": "https://plateforme-maths.vercel.app/6e-4h/64gen78",
+      "externe": true
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Le triangle de Pascal vivant",
+      "tag": "pascal-vivant-widget"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "titre": "Quiz vrai/faux : réviser tout le chapitre",
+    "code": "64gen80",
+    "competences": [
+     "Connaître"
+    ],
+    "href": "https://plateforme-maths.vercel.app/6e-4h/64gen80",
+    "externe": true
+   }
+  ]
+ },
  "6e-6h/fonctions-reciproques-cyclometriques": {
   "points": [
    {

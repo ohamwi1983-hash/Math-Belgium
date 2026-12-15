@@ -12,6 +12,13 @@
  * pas nᵖ / p!. Compteurs A, C, B, Γ dans un tableau 2 × 2 (cases
  * cliquables). Notation du tableau de classification du cours (n, p).
  * Pas de figure SVG : aucun épinglage. Web Component (Shadow DOM).
+ * Attribut facultatif `sans-gamma` (6e (4h), 14/12/2026 : le manuel 4h
+ * ne fait pas les groupements sans ordre AVEC répétition) : la case
+ * « ordre libre, avec répétition » n'est plus proposée (ni compteur ni
+ * texte avec Γ) ; couper l'ordre coupe aussi la répétition, et
+ * inversement. Sans l'attribut, rien ne change (6e (6h)). Lu à chaque
+ * rendu et à chaque changement (`attributeChangedCallback`) : le montage
+ * pose l'attribut juste après `document.createElement`.
  * ================================================================ */
 import { styleKatex, tex, CSS_BASE } from './katex-shadow.js'
 
@@ -120,10 +127,25 @@ class OrdreRepetitionWidget extends HTMLElement {
     this._rendre(null)
   }
 
+  static get observedAttributes() { return ['sans-gamma'] }
+
+  attributeChangedCallback() {
+    if (!this._monte) return
+    if (this._sansGamma() && !this._ordre && this._rep) { this._rep = false; if (this._p > this._n) this._p = this._n }
+    this._rendre(null)
+  }
+
+  _sansGamma() { return this.hasAttribute('sans-gamma') }
+
   _pMax() { return this._rep ? 3 : Math.min(3, this._n) }
 
   _basculer(ordre, rep) {
     if (ordre === this._ordre && rep === this._rep) return
+    // Sans Γ : « ordre libre » et « répétition » ne vont jamais ensemble. Le bouton pressé l'emporte.
+    if (this._sansGamma() && !ordre && rep) {
+      if (ordre !== this._ordre) rep = false
+      else ordre = true
+    }
     var animer = rep === this._rep // seule la bascule de l'ordre s'anime (fusion / séparation)
     var avant = animer ? this._positions() : null
     var zone = this._sh.getElementById('zone')
@@ -172,6 +194,7 @@ class OrdreRepetitionWidget extends HTMLElement {
     bo.textContent = ordre ? 'L’ordre compte : oui' : 'L’ordre compte : non'
     br.setAttribute('aria-pressed', String(rep))
     br.textContent = rep ? 'Répétition permise : oui' : 'Répétition permise : non'
+    var sansG = this._sansGamma()
 
     // Compteurs 2 × 2.
     var A = p <= n ? fact(n) / fact(n - p) : 0, Cc = comb(n, p), B = Math.pow(n, p), G = comb(n + p - 1, p)
@@ -181,10 +204,12 @@ class OrdreRepetitionWidget extends HTMLElement {
         tex(formule) + '<span class="nb">' + (possible ? nb : 'impossible') + '</span></td>'
     }
     var formA = p === n ? 'P_{' + n + '}=' + n + '!' : 'A_{' + n + '}^{' + p + '}'
+    sh.getElementById('compteurs').setAttribute('aria-label', sansG ? 'Les trois compteurs' : 'Les quatre compteurs')
     sh.getElementById('compteurs').innerHTML =
       '<tr><th></th><th>sans répétition</th><th>avec répétition</th></tr>' +
       '<tr><th>ordre compte</th>' + cellule(true, false, formA, A, p <= n) + cellule(true, true, 'B_{' + n + '}^{' + p + '}=' + n + '^{' + p + '}', B, true) + '</tr>' +
-      '<tr><th>ordre libre</th>' + cellule(false, false, 'C_{' + n + '}^{' + p + '}', Cc, p <= n) + cellule(false, true, '\\Gamma_{' + n + '}^{' + p + '}=C_{' + (n + p - 1) + '}^{' + p + '}', G, true) + '</tr>'
+      '<tr><th>ordre libre</th>' + cellule(false, false, 'C_{' + n + '}^{' + p + '}', Cc, p <= n) +
+      (sansG ? '<td class="vide" style="cursor:default">pas étudié dans ce cours</td>' : cellule(false, true, '\\Gamma_{' + n + '}^{' + p + '}=C_{' + (n + p - 1) + '}^{' + p + '}', G, true)) + '</tr>'
 
     // Groupements : cadres (ordre) ou tuiles fusionnées (sans ordre).
     var liste = mots(n, p, rep), groupes = {}, ordreGroupes = []
@@ -288,11 +313,11 @@ class OrdreRepetitionWidget extends HTMLElement {
         return q + (q > 1 ? ' tuiles ' : ' tuile ') + '×' + t
       }).join(', ')
       if (p === 1) {
-        h = '<p>Avec une seule lettre, répéter n’a pas de sens : ' + tex('B_{' + n + '}^{1}=\\Gamma_{' + n + '}^{1}=' + n) + '. Augmente ' + tex('p') + '.</p>'
+        h = '<p>Avec une seule lettre, répéter n’a pas de sens : ' + tex(this._sansGamma() ? 'B_{' + n + '}^{1}=' + n : 'B_{' + n + '}^{1}=\\Gamma_{' + n + '}^{1}=' + n) + '. Augmente ' + tex('p') + '.</p>'
       } else if (ordre) {
         h = '<p>' + tex('B_{' + n + '}^{' + p + '}=' + n + '^{' + p + '}=' + B) + ' mots. Les cadres n’ont plus tous la même taille : ' + detail +
           '. Un mot comme ' + (p === 2 ? '« AA »' : '« AAB »') + ' a moins d’ordres possibles, parce que deux lettres pareilles échangées donnent le même mot.</p>' +
-          '<p>Coupe l’ordre et regarde les badges.</p>'
+          (this._sansGamma() ? '<p>Les groupes sans ordre où une lettre peut revenir ne sont pas étudiés dans ce cours : couper l’ordre coupe aussi la répétition.</p>' : '<p>Coupe l’ordre et regarde les badges.</p>')
       } else {
         var div = B / fact(p)
         h = '<p>' + tex('\\Gamma_{' + n + '}^{' + p + '}=C_{' + (n + p - 1) + '}^{' + p + '}=' + G) + ' groupes. Badges : ' + badges + '.</p>' +

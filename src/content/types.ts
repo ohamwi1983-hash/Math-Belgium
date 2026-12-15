@@ -11,9 +11,12 @@
  * n'existe ici que si un widget le lit (`observedAttributes`).
  * - `sans-rondelle` (`solide-revolution-widget`) : retire le préréglage « Rondelle » (deux courbes) — 6e (4h),
  *   dont le manuel ne fait tourner qu'une courbe ; la 6e (6h) garde l'atelier complet.
+ * - `sans-gamma` (`ordre-repetition-widget`) : ni compteur Γ ni groupements « sans ordre, avec répétition » —
+ *   6e (4h) « Analyse combinatoire », dont le manuel n'envisage pas ce cas ; la 6e (6h) garde l'atelier complet.
  */
 export type AttributsAtelier = {
   'sans-rondelle'?: true
+  'sans-gamma'?: true
 }
 
 export type InteractiveWidgetTag =
