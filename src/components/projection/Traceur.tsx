@@ -25,6 +25,8 @@ import { decouperSaisieMorceaux, GRIS_ORIGINALE, lireMorceaux, nomLibre, origina
 import type { ParMorceaux } from '../../lib/projection/fonctionsOutils'
 import { aDesAppels, appelsDe, boucleAppels, enregistrerFonctionsPage, estMasquee, latexAppels, lireAppels, parametresAppels, resoudreAppels, traceAppels } from '../../lib/projection/appelsFonctions'
 import { ModesCourbes, NomsDesAxes, PanneauCercle, PanneauMorceaux, PanneauReciproque, PanneauTransformer } from './TraceurFonctions'
+import { PanneauStyleCourbe, PastilleCourbe } from './ChoixStyles'
+import type { StyleTrait } from '../../lib/projection/stylesTrait'
 
 const NOMS_POINTS: Record<PointRemarquable['genre'], string> = { zero: 'Zéro', extremum: 'Extremum', intersection: 'Intersection' }
 
@@ -211,6 +213,8 @@ export function PaletteTraceur({
   const [saisie, setSaisie] = useState('')
   const [erreur, setErreur] = useState<string | null>(null)
   const [choisie, setChoisie] = useState<string | null>(null)
+  // « Couleur et trait » (15/12/2026) : courbe (ou fonction par morceaux) dont les réglages sont ouverts sous la liste. LOCAL.
+  const [reglee, setReglee] = useState<string | null>(null)
   const idChamp = useId()
   const champ = useRef<HTMLInputElement>(null)
   // Modification d'une courbe déjà tracée (retours du 02/12/2026) : la case reprend son expression ; `brouillon` = ce qui était
@@ -315,6 +319,16 @@ export function PaletteTraceur({
     const n: Courbe = { ...c }
     if (estMasquee(c)) delete n.masquee
     else n.masquee = true
+    annotations.remplacer(cle, n)
+  }
+
+  /** Couleur ⁄ style du trait choisis (15/12/2026) : une étape d'« Annuler », deux écrans ; trait continu = champ retiré. */
+  const appliquerStyle = (el: Courbe | ParMorceaux, p: { couleur?: string; trait?: StyleTrait }) => {
+    if (p.couleur !== undefined && p.couleur === el.couleur) return
+    if (p.trait !== undefined && p.trait === (el.trait ?? 'continu')) return
+    annotations.noterModif(cle, el)
+    const n = { ...el, ...p }
+    if (n.trait === 'continu') delete n.trait
     annotations.remplacer(cle, n)
   }
 
@@ -509,7 +523,7 @@ export function PaletteTraceur({
                 const strict = c.sorte === 'region' && !/<=|>=/.test(c.saisie)
                 return (
                   <li key={c.id} className={`traceur-courbe traceur-courbe--${sorteDe(c)}${detail?.id === c.id ? ' choisie' : ''}${enModification}${estMasquee(c) ? ' traceur-courbe--masquee' : ''}`} style={{ ['--c' as string]: c.couleur }} data-tex={tex} data-sorte={sorteDe(c)}>
-                    <span className={`traceur-pastille${strict ? ' traceur-pastille--tirets' : ''}`} aria-hidden="true" />
+                    <PastilleCourbe nom={nomLisible} couleur={c.couleur} trait={c.trait} strict={strict} ouvert={reglee === c.id} controle={`${idChamp}-style`} basculer={() => setReglee((r) => (r === c.id ? null : c.id))} />
                     <button type="button" className="traceur-choisir" aria-pressed={detail?.id === c.id} title="Toucher pour voir ses réglages" onClick={() => setChoisie(c.id)}>
                       <MathInline tex={tex} />
                     </button>
@@ -528,7 +542,7 @@ export function PaletteTraceur({
               const erreurAppels = appels.length ? resoudreAppels(c, page.angle, Date.now(), elementsPage) : null
               return (
                 <li key={c.id} className={`traceur-courbe traceur-courbe--fonction${enModification}${estMasquee(c) ? ' traceur-courbe--masquee' : ''}`} style={{ ['--c' as string]: c.couleur }} data-tex={l.ok ? l.latex : c.saisie}>
-                  <span className="traceur-pastille" aria-hidden="true" />
+                  <PastilleCourbe nom={c.nom} couleur={c.couleur} trait={c.trait} ouvert={reglee === c.id} controle={`${idChamp}-style`} basculer={() => setReglee((r) => (r === c.id ? null : c.id))} />
                   {/* Toucher l'expression : elle revient dans la case pour être modifiée (retours du 02/12/2026). */}
                   <button
                     type="button"
@@ -563,7 +577,7 @@ export function PaletteTraceur({
               const l = lireMorceaux(p.morceaux, page.angle)
               return (
                 <li key={p.id} className="traceur-courbe traceur-courbe--fonction traceur-courbe--morceaux" style={{ ['--c' as string]: p.couleur }} data-tex={l.ok ? l.latex : ''}>
-                  <span className="traceur-pastille" aria-hidden="true" />
+                  <PastilleCourbe nom={p.nom} couleur={p.couleur} trait={p.trait} ouvert={reglee === p.id} controle={`${idChamp}-style`} basculer={() => setReglee((r) => (r === p.id ? null : p.id))} />
                   <button
                     type="button"
                     className="traceur-choisir traceur-editer"
@@ -584,6 +598,14 @@ export function PaletteTraceur({
             })}
           </ul>
         )}
+        {(() => {
+          const el = courbes.find((c) => c.id === reglee) ?? morceauxPage.find((p) => p.id === reglee)
+          if (!el) return null
+          const region = el.genre === 'courbe' && el.sorte === 'region'
+          const lu = el.genre === 'courbe' && !estFonction(el) ? { l: lireCourbeElement(el, page.angle), saisie: el.saisie } : null
+          const titre = <MathInline tex={lu ? (lu.l.ok ? lu.l.latex.replace(/^M\(t\) = /, '') : lu.saisie) : el.nom} />
+          return <PanneauStyleCourbe key={el.id} id={`${idChamp}-style`} titre={titre} couleur={el.couleur} trait={el.trait} avecStyle={!region} appliquer={(p) => appliquerStyle(el, p)} fermer={() => setReglee(null)} />
+        })()}
         {courbes.map((c) => c.params && <CurseursParametres key={c.id} annotations={annotations} cle={cle} courbe={c} page={page} exclure={c.sorte === 'parametree' ? ['t'] : []} />)}
       </div>
       {/* Équation, région, paramétrée (planche 2 de « projection 2 ») : réglages de la courbe choisie, bloc à part (une colonne

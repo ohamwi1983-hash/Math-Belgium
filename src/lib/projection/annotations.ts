@@ -32,6 +32,7 @@ import { validerVueEspace } from './vueEspace'
 import type { VueRevolution } from './vueRevolution'
 import { validerVueRevolution } from './vueRevolution'
 import type { Forme, TexteTape } from './posees'
+import type { StyleTrait } from './stylesTrait'
 
 /** Trait d'annotation (stylo, surligneur ou gomme), en coordonnées de la diapo (1 280 × 720). */
 export interface Trait {
@@ -111,6 +112,9 @@ export interface Courbe {
    * lit comme avant, une lettre suivie de « ( » reste un curseur). */
   masquee?: boolean
   appels?: string[]
+  /** Style du trait choisi par le professeur (15/12/2026, `stylesTrait.ts`) : absent = trait continu (rendu d'avant). Une région
+   * garde son bord d'avant (plein si compris, tirets si exclu) : le style n'y est pas proposé. */
+  trait?: StyleTrait
 }
 
 /** Éléments ajoutés le 28/11/2026 (écran blanc : gabarits P2, traceur enrichi P3, morceau collé P4). */

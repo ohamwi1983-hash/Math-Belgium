@@ -32,6 +32,10 @@ import { HAUTEUR, LARGEUR } from './Scene'
 import './ecran-blanc.css'
 import { panneauChoixPagesOuvert } from './ChoixPages'
 import './posees.css'
+import { COULEURS_STYLO } from './BarreOutils'
+import { ChoixCouleurs, ChoixStyleTrait, CurseurIntensite } from './ChoixStyles'
+import { formeFermee, opaciteDe } from '../../lib/projection/stylesTrait'
+import type { StyleTrait } from '../../lib/projection/stylesTrait'
 
 /**
  * Outils des diapos (planche 5 de « projection 2 », sans le cache ni la loupe refusés) : texte tapé et formes POSÉS sur
@@ -53,6 +57,13 @@ const borne = (v: number, min: number, max: number) => Math.max(min, Math.min(ma
 
 /** Réglages du dernier texte posé (couleur, taille, formule) : repris au suivant, le temps de la séance. */
 const derniers: { couleur: string; taille: number; formule: boolean; police: PoliceTexte } = { couleur: COULEURS_TEXTE[0].valeur, taille: TAILLES_TEXTE[1], formule: true, police: 'site' }
+/** « Trait et remplissage » d'une forme choisie (15/12/2026) : ouvert ⁄ fermé, gardé le temps de la séance (rouvert d'office
+ * à la forme suivante une fois ouvert). */
+let reglagesFormeOuverts = false
+/** Hauteurs (px à l'échelle 1) des réglages d'une forme : trait seul ; figure sans remplissage ; figure remplie (curseur). */
+const HAUTEURS_REGLAGES = { ligne: 96, figure: 178, remplie: 250 }
+const LARGEUR_REGLAGES = 356
+
 /** Classe d'un texte posé : `manuscrite` = Caveat pour le texte simple (les formules restent en KaTeX). */
 const classePolice = (t: Pick<TexteTape, 'police'>) => (estManuscrit(t) ? ' manuscrite' : '')
 
@@ -119,6 +130,11 @@ export function CalquePosees({
 }) {
   const [choisi, setChoisi] = useState<string | null>(null)
   const [edition, setEdition] = useState<string | null>(null)
+  const [reglages, setReglagesEtat] = useState(reglagesFormeOuverts)
+  const setReglages = (v: boolean) => {
+    reglagesFormeOuverts = v
+    setReglagesEtat(v)
+  }
   const geste = useRef<Geste | null>(null)
   const dernierToucher = useRef<{ id: string; t: number } | null>(null)
   const refs = useRef(new Map<string, HTMLDivElement>())
@@ -297,6 +313,22 @@ export function CalquePosees({
     annotations.retirerEpingle(pageRef.current, el)
     setChoisi(null)
   }
+  /** Style du trait, remplissage, intensité d'une forme (15/12/2026) : une étape d'« Annuler » par choix (le curseur : par geste),
+   * deux écrans, conservation, export ; trait continu ⁄ aucun remplissage = champs retirés (la forme d'avant). */
+  const majForme = (f: Forme, p: { trait?: StyleTrait; remplissage?: string | null; opacite?: number }, noter = true) => {
+    if (noter) annotations.noterModif(pageRef.current, f)
+    const n: Forme = { ...f }
+    if (p.trait !== undefined) {
+      if (p.trait === 'continu') delete n.trait
+      else n.trait = p.trait
+    }
+    if (p.remplissage === null) {
+      delete n.remplissage
+      delete n.opacite
+    } else if (p.remplissage !== undefined) n.remplissage = p.remplissage
+    if (p.opacite !== undefined) n.opacite = Math.round(p.opacite * 100) / 100
+    annotations.remplacer(pageRef.current, n)
+  }
 
   // ---------- cadre, poignées et petite barre de l'élément choisi ----------
   let selection: React.ReactNode = null
@@ -319,6 +351,8 @@ export function CalquePosees({
     const haut = boite.y - marge - cible - 10 >= 4
     const barreY = haut ? boite.y - marge - cible - 10 : Math.min(HAUTEUR - cible - 12, boite.y + boite.h + marge + 10)
     const nom = choix.genre === 'texte' ? 'Texte posé' : 'Forme posée'
+    // Largeur estimée de la petite barre (bord droit de la scène) : une forme a aussi « Trait, fond » (15/12/2026).
+    const largeurBarre = choix.genre === 'forme' ? 4.6 * cible + 24 : 3 * cible + 24
     selection = (
       <>
         <div className="objet-cadre posee-cadre" style={{ left: boite.x - marge, top: boite.y - marge, width: boite.w + 2 * marge, height: boite.h + 2 * marge }} />
@@ -342,9 +376,27 @@ export function CalquePosees({
           data-posee=""
           role="toolbar"
           aria-label={nom}
-          style={{ left: borne(boite.x - marge, 4, LARGEUR - 3 * cible - 24), top: barreY }}
+          style={{ left: borne(boite.x - marge, 4, LARGEUR - largeurBarre), top: barreY }}
           onClick={(e) => e.stopPropagation()}
         >
+          {choix.genre === 'forme' && (
+            <button
+              type="button"
+              className={`objet-bouton posee-style${reglages ? ' actif' : ''}`}
+              aria-expanded={reglages}
+              aria-controls={`${idFenetre}-reglages-forme`}
+              aria-label={formeFermee(choix.forme) ? 'Trait et remplissage de la forme' : 'Style du trait de la forme'}
+              title={formeFermee(choix.forme) ? 'Trait (continu, discontinu…) et remplissage' : 'Trait : continu, discontinu, pointillé…'}
+              onClick={() => setReglages(!reglages)}
+            >
+              <svg width={Math.round(cible * 0.5)} height={Math.round(cible * 0.5)} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+                <path d="M3 6h18" />
+                <path d="M3 12h5M11 12h5M19 12h2" />
+                <path d="M3 18h.01M7.5 18h.01M12 18h.01M16.5 18h.01M21 18h.01" strokeWidth="3" />
+              </svg>
+              {formeFermee(choix.forme) ? 'Trait, fond' : 'Trait'}
+            </button>
+          )}
           {choix.genre === 'texte' && (
             <button type="button" className="objet-bouton" title="Modifier le texte (ou toucher deux fois le texte)" onClick={() => ouvrirEdition(choix.id)}>
               <PictoBlanc nom="texte" taille={Math.round(cible * 0.42)} /> Modifier
@@ -354,6 +406,69 @@ export function CalquePosees({
             <Pictogramme nom="fermer" taille={Math.round(cible * 0.42)} />
           </button>
         </div>
+        {choix.genre === 'forme' && reglages && (() => {
+          const f = choix
+          const k = cible / 44
+          const fermee = formeFermee(f.forme)
+          const H = (fermee ? (f.remplissage ? HAUTEURS_REGLAGES.remplie : HAUTEURS_REGLAGES.figure) : HAUTEURS_REGLAGES.ligne) * k
+          const W = LARGEUR_REGLAGES * k
+          const hBarre = cible + 10
+          // Place des réglages : au-dessus ⁄ au-dessous de la petite barre, sous ⁄ sur la forme, à droite ⁄ à gauche — jamais sur la
+          // forme ni sur la barre si une place libre existe (la forme reste visible pendant le choix).
+          const x0 = borne(boite.x - marge, 4, LARGEUR - W - 4)
+          const yCote = borne(boite.y - marge, 4, HAUTEUR - H - 4)
+          const barre = { x: borne(boite.x - marge, 4, LARGEUR - largeurBarre), y: barreY, w: largeurBarre, h: hBarre }
+          const forme = { x: boite.x - marge, y: boite.y - marge, w: boite.w + 2 * marge, h: boite.h + 2 * marge }
+          const candidats: P[] = [
+            [x0, barreY - 6 - H],
+            [x0, barreY + hBarre + 6],
+            [x0, boite.y + boite.h + marge + 10],
+            [x0, boite.y - marge - 10 - H],
+            [boite.x + boite.w + marge + 10, yCote],
+            [boite.x - marge - 10 - W, yCote],
+          ]
+          const touche = (a: Boite, [x, y]: P) => x < a.x + a.w && a.x < x + W && y < a.y + a.h && a.y < y + H
+          const dedans = ([x, y]: P) => x >= 4 && x + W <= LARGEUR - 4 && y >= 4 && y + H <= HAUTEUR - 4
+          const [rx, ry] = candidats.find((c) => dedans(c) && !touche(forme, c) && !touche(barre, c)) ?? candidats.find((c) => dedans(c) && !touche(barre, c)) ?? [x0, borne(candidats[1][1], 4, HAUTEUR - H - 4)]
+          // Couleurs du fond : celles du stylo, et celle du trait de la forme si elle vient du nuancier.
+          const fonds = COULEURS_STYLO.some((c) => c.valeur.toLowerCase() === f.couleur.toLowerCase()) ? COULEURS_STYLO : [...COULEURS_STYLO, { valeur: f.couleur, nom: 'Couleur du trait' }]
+          return (
+            <div
+              id={`${idFenetre}-reglages-forme`}
+              className="posee-reglages choix-styles projection-interactif"
+              data-posee=""
+              role="group"
+              aria-label={fermee ? 'Trait et remplissage de la forme' : 'Style du trait de la forme'}
+              style={{ left: rx, top: ry, ['--k' as string]: k }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <ChoixStyleTrait valeur={f.trait} couleur={f.couleur} choisir={(st) => st !== (f.trait ?? 'continu') && majForme(f, { trait: st })} />
+              {fermee && (
+                <ChoixCouleurs
+                  couleurs={fonds}
+                  valeur={f.remplissage}
+                  aucune="Aucun"
+                  etiquette="Remplissage"
+                  choisir={(c) => {
+                    if ((c ?? null) === (f.remplissage ?? null)) return
+                    majForme(f, { remplissage: c ?? null })
+                  }}
+                />
+              )}
+              {fermee && f.remplissage && (
+                <CurseurIntensite
+                  opacite={f.opacite}
+                  debut={() => annotations.noterModif(pageRef.current, f)}
+                  fin={() => {}}
+                  changer={(o) => {
+                    const actuelle = annotations.liste(pageRef.current).find((x) => x.id === f.id)
+                    if (actuelle && actuelle.genre === 'forme' && Math.abs(opaciteDe(actuelle.opacite) - o) > 1e-9) majForme(actuelle, { opacite: o }, false)
+                  }}
+                />
+              )}
+            </div>
+          )
+        })()}
       </>
     )
   }
@@ -507,11 +622,13 @@ function ancreSecours(textes: TexteTape[], t: Transfo): P {
 function ToucherForme({ f, t, largeur, choisie, surDown }: { f: Forme; t: Transfo; largeur: number; choisie: boolean; surDown: (e: React.PointerEvent) => void }) {
   const e = ptsEcran(f, t)
   const b = boiteForme(e)
+  // Figure remplie (15/12/2026) : on la choisit aussi en touchant son intérieur ; sans remplissage, seulement par son trait.
+  const remplie = !!f.remplissage && (f.forme === 'rectangle' || f.forme === 'ellipse')
   const props = {
-    className: `posee-toucher projection-interactif${choisie ? ' choisie' : ''}`,
+    className: `posee-toucher projection-interactif${choisie ? ' choisie' : ''}${remplie ? ' remplie' : ''}`,
     'data-posee': '',
     'data-forme-id': f.id,
-    fill: 'none',
+    fill: remplie ? 'transparent' : 'none',
     stroke: 'transparent',
     strokeWidth: largeur,
     strokeLinecap: 'round' as const,

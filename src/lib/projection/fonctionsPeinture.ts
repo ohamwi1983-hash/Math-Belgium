@@ -33,6 +33,7 @@ import {
 } from './fonctionsOutils'
 import type { CercleSinus } from './fonctionsOutils'
 import { echantillonner } from './traceur'
+import { motifTrait } from './stylesTrait'
 
 type Ctx = CanvasRenderingContext2D
 type R = ReturnType<typeof repereVue>
@@ -226,8 +227,11 @@ export function peindreApresFonctions(x: Ctx, elements: ElementAnnotation[], pag
       x.save()
       x.strokeStyle = e.couleur
       x.lineWidth = e.epaisseur
-      x.setLineDash([])
+      // Style du trait choisi (15/12/2026) : absent = continu ; les points pleins / creux aux bornes restent pleins.
+      if (e.trait) x.lineCap = 'round'
+      x.setLineDash(motifTrait(e.trait, e.epaisseur))
       lignes(x, polylignesMorceaux(e, page))
+      x.setLineDash([])
       // Points creux d'abord, pleins ensuite : à un raccord continu, le plein recouvre le creux.
       const pts = pointsMorceaux(l.morceaux).map((p) => ({ ...p, px: versPxX(p.x, r), py: versPxY(p.y, r) })).filter((p) => p.px > -20 && p.px < 1300 && p.py > -20 && p.py < 740)
       for (const p of pts) if (!p.plein) rond(x, p.px, p.py, 8, '#fff', e.couleur, 3.5)

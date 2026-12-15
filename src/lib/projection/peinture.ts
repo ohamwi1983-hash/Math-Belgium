@@ -19,6 +19,7 @@ import { IDENTITE, repereVue } from './vue'
 import type { Transfo } from './vue'
 import { boiteForme, pointeFleche } from './posees'
 import type { Forme } from './posees'
+import { motifTrait, opaciteDe } from './stylesTrait'
 
 /** Droite (p, q) coupée aux bords de l'écran (1 280 × 720). */
 function droiteEcran(p: [number, number], q: [number, number]): [number, number][] {
@@ -109,7 +110,9 @@ export function peindreTraits(xf: CanvasRenderingContext2D, xs: CanvasRenderingC
 }
 
 /** Forme posée (planche 5) : trait droit, flèche, rectangle, ellipse — couleur et épaisseur du stylo, épaisseur qui suit le
- * zoom comme les traits (`t.s`). Coordonnées de la PAGE ramenées à l'écran par `t`. */
+ * zoom comme les traits (`t.s`). Coordonnées de la PAGE ramenées à l'écran par `t`. Choix du 15/12/2026 (`stylesTrait.ts`),
+ * facultatifs : style du trait (absent = continu ; la pointe d'une flèche reste pleine) et, pour le rectangle et l'ellipse,
+ * remplissage translucide SOUS le bord (absent = aucun : la forme d'avant). */
 export function peindreForme(x: CanvasRenderingContext2D, f: Forme, t: Transfo = IDENTITE) {
   const e = ([px, py]: [number, number]): [number, number] => [px * t.zx + t.tx, py * t.zy + t.ty]
   const [x0, y0] = e([f.x0, f.y0])
@@ -121,21 +124,27 @@ export function peindreForme(x: CanvasRenderingContext2D, f: Forme, t: Transfo =
   x.lineWidth = ep
   x.lineCap = 'round'
   x.lineJoin = 'round'
+  const motif = motifTrait(f.trait, ep)
+  x.setLineDash(motif)
   x.beginPath()
-  if (f.forme === 'rectangle') {
+  if (f.forme === 'rectangle' || f.forme === 'ellipse') {
     const b = boiteForme({ x0, y0, x1, y1 })
-    x.rect(b.x, b.y, b.w, b.h)
-    x.stroke()
-  } else if (f.forme === 'ellipse') {
-    const b = boiteForme({ x0, y0, x1, y1 })
-    x.ellipse(b.x + b.w / 2, b.y + b.h / 2, Math.max(0.5, b.w / 2), Math.max(0.5, b.h / 2), 0, 0, 2 * Math.PI)
+    if (f.forme === 'rectangle') x.rect(b.x, b.y, b.w, b.h)
+    else x.ellipse(b.x + b.w / 2, b.y + b.h / 2, Math.max(0.5, b.w / 2), Math.max(0.5, b.h / 2), 0, 0, 2 * Math.PI)
+    if (f.remplissage) {
+      x.fillStyle = f.remplissage
+      x.globalAlpha = opaciteDe(f.opacite)
+      x.fill()
+      x.globalAlpha = 1
+    }
     x.stroke()
   } else {
     x.moveTo(x0, y0)
     x.lineTo(x1, y1)
     x.stroke()
     if (f.forme === 'fleche') {
-      // Pointe pleine (triangle) : nette à toute épaisseur, le trait s'arrête à sa base.
+      // Pointe pleine (triangle) : nette à toute épaisseur, le trait s'arrête à sa base — toujours en trait continu.
+      x.setLineDash([])
       const [g, d] = pointeFleche({ x0, y0, x1, y1 }, ep)
       x.beginPath()
       x.moveTo(x1, y1)

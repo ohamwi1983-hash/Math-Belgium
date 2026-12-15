@@ -29,6 +29,7 @@ const CARTES: CarteDepliee[] = [
   { rang: 18, capture: 'tr-nuage', cadre: [0.8, 0, 99], onglet: 'Stat', texte: 'Nuage de points, point moyen, moindres carrés, Mayer, coefficient de corrélation, valeur estimée. Aussi : loi normale et loi binomiale.' },
   { rang: 19, capture: 'tr-reduit', cadre: [0, 0, 100], onglet: 'Fenêtre', etiquette: 'Fenêtre du traceur', texte: '« — » range le traceur dans la barre du bas comme une application ; les curseurs restent au-dessus. Les cadres de valeurs se glissent où vous voulez.' },
   { rang: 20, capture: 'tr-courbes', cadre: [0, 5.5, 55], onglet: 'Courbes', texte: 'Radians ou degrés, échelle de chaque axe (« 1 carreau = »), noms des axes ; le repère se zoome et se déplace.' },
+  { rang: 21, capture: 'tr-styles', cadre: [0, 0, 100], onglet: 'Courbes', texte: 'Touchez la pastille d’une courbe : sa couleur et son trait (continu, traits discontinus, traits pointillés, pointillé, tirets et points). Onglet Aire : la couleur de chaque aire (ici, en vert).' },
 ]
 
 const depliage: Depliage = {

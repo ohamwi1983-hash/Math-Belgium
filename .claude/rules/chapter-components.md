@@ -2360,6 +2360,43 @@ export.
   `verif-deux-ecrans` 18, `verif-tailles` 95, `verif-gabarits-p1` 82, `verif-traceur-p2` 85, `verif-traceur-p3` 107,
   `verif-traceur-3d` 81).
 
+**Couleurs et styles de trait (15/12/2026, demande du professeur)** — données PURES `lib/projection/stylesTrait.ts`
+(`StyleTrait` = `continu | discontinu | tirets | points | mixte`, noms « Trait continu », « Traits discontinus » (tirets
+longs), « Traits pointillés » (tirets courts), « Pointillé » (points ronds), « Tirets et points » (—.—.) ; `motifTrait(style,
+e)` : motif PROPORTIONNEL à l'épaisseur, bouts ronds — [4e, 4e], [e, 3e], [0, 2,2e], [3e, 2,2e, 0, 2,2e] —, même motif à
+l'écran et à l'export (une seule peinture : `peinture.ts`) ; palettes `COULEURS_COURBES_PLUS`, `COULEURS_AIRES_AUTO` (les
+4 d'avant, prises d'office) / `COULEURS_AIRES_CHOIX` (+ vert, bleu, jaune, gris), `traitAire` déplacé ici) ; interface
+`components/projection/ChoixStyles.tsx` + `styles-trait.css` (aperçu SVG du trait dans chaque bouton, ≥ 44 px, `aria-label`
+« Style du trait : traits discontinus », panneaux toujours clairs). Champs FACULTATIFS, absents = rendu d'avant à
+l'identique (séances, annotations par classe et publiées) : `Courbe.trait`, `ParMorceaux.trait`, `Forme.trait`,
+`Forme.remplissage` (couleur ; absente = aucun) et `Forme.opacite` (0–1 ; absente = 30 %) ; `Aire.couleur` (existant) vaut
+désormais aussi pour l'aire « sous une courbe » (fond, bornes a / b, cadre de l'étiquette ; absente = l'orange d'avant).
+- **Traceur** : la pastille d'une courbe de la liste (fonction, équation, paramétrée, région, fonction par morceaux) est un
+  bouton (`PastilleCourbe`, son trait dans sa couleur) qui ouvre « Couleur et trait » sous la liste (`PanneauStyleCourbe` :
+  9 couleurs, 5 styles) ; une RÉGION garde son bord du cours (plein si ≤ ⁄ ≥, tirets si < ⁄ >) : couleur seulement.
+  Couleur = `couleur` de l'élément, lue à chaque dessin : nom sur le repère, points remarquables, asymptotes, pastilles,
+  cadre de la liste, bande du traceur réduit, curseurs suivent sans rien recopier (la transformée garde la couleur prise à sa création, l'originale grisée reste en
+  tirets gris). Onglet Aire : « Couleur de l'aire » (`ChoixCouleurAire`) sous chaque aire (sous, entre, zone).
+- **Formes posées** : colonne du stylo, une forme en main → « Style » (5 boutons ; colonne COMPACTE : un 7e bouton au bout de
+  la rangée des formes qui passe au style suivant — largeur d'avant gardée), `OutilsLocaux.traitForme` (LOCAL, absent =
+  continu) posé dans la forme à sa création (`Tableau.tsx`). Forme choisie : bouton « Trait » ⁄ « Trait, fond » de la petite
+  barre → réglages (`posee-reglages`, à l'échelle de la vue, placés hors de la forme et de la barre quand c'est possible,
+  rouverts d'office à la forme suivante le temps de la séance) : style ; rectangle et ellipse : « Remplissage » (« Aucun »
+  d'office + couleurs du stylo + celle du trait) et « Intensité du remplissage » (curseur 0–100 %, pas de 5, n'apparaît
+  qu'avec une couleur ; une étape d'« Annuler » par geste). Remplissage peint SOUS le bord, pointe de la flèche toujours
+  pleine ; figure remplie choisie aussi en touchant son intérieur. Non couverts : trait libre du stylo, arcs du compas,
+  segments ⁄ vecteurs ⁄ droites de l'onglet Points, transformée ⁄ réciproque, gabarits (dessins calculés, pas des formes
+  posées), traceur 3D.
+- Vérification : `scripts/verif-projection/styles-traits.mjs <build de test> <captures>` (espion de `stroke()` ⁄ `fill()` du
+  canvas : motif `getLineDash` = `stroke-dasharray`, couleur, opacité ; aperçus SVG ; annuler ; deux écrans ; export PDF ;
+  1 280 clair ⁄ sombre, 390 × 844 — 73 vérifications, 0 échec, 0 erreur console). Identité : mêmes gestes sans aucun choix
+  (formes, courbe, région, aire sous ⁄ entre) sur le build de main et sur celui-ci → pixels des canvas identiques (empreintes
+  SHA-256). Suites relancées : `verif-aire-courbes` 71, `verif-traceur-fonctions` 129, `verif-deux-ecrans` 18, `verif-tailles`
+  95, `verif-traceur-p3` 107, sans échec ; `verif-outils-p5` 45 + les 4 mêmes échecs que sur main (environnement : colonne
+  compacte d'office à 1 280 × 720). Piège : une lecture d'un pixel du canvas des courbes au changement de page (pour
+  rafraîchir Chromium sans écran) effaçait la trace d'un lieu au rechargement — non gardée ; la vérification lit les canvas
+  elle-même.
+
 ## Page d'un générateur `/entrainement/:chantier/:generatorId` (refonte du 22/11/2026)
 
 Maquettes A (partout), B (plusieurs étapes), C (choix entre graphiques), D (réponse révélée), E

@@ -20,6 +20,7 @@ import type { Rotation } from './vueRevolution'
 import type { Rectangles } from './analyse'
 import { aDesAppels, resoudreAppels } from './appelsFonctions'
 import { calculSous, fermer, latexValeurExacte, qCurseur } from './primitive'
+import { traitAire } from './stylesTrait'
 
 export interface Parametre {
   v: number
@@ -648,11 +649,12 @@ export function peindreAvantCourbes(
     }
     x.lineTo(px1, axe)
     x.closePath()
-    x.fillStyle = COULEUR_AIRE
+    // Couleur choisie dans l'onglet Aire (15/12/2026) : absente = l'orange d'avant.
+    x.fillStyle = a.couleur ?? COULEUR_AIRE
     x.globalAlpha = 0.38
     x.fill()
     x.globalAlpha = 1
-    x.strokeStyle = '#b65c1f'
+    x.strokeStyle = a.couleur ? traitAire(a.couleur) : '#b65c1f'
     x.lineWidth = 3
     x.setLineDash([7, 6])
     for (const b of [u, w]) {

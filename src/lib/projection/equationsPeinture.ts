@@ -22,6 +22,7 @@ import type { Fonction2, Polyligne, Repere } from './traceur'
 import { versPxX, versPxY } from './traceur'
 import { valeursCourbe } from './traceurEnrichi'
 import { repereVue } from './vue'
+import { motifTrait } from './stylesTrait'
 
 type Ctx = CanvasRenderingContext2D
 
@@ -301,8 +302,9 @@ export function peindreApresEquations(x: Ctx, courbes: Courbe[], page: PageBlanc
   }
 }
 
-/** Bord d'une région : plein si compris (≤, ≥), pointillé si exclu (<, >). */
+/** Bord d'une région : plein si compris (≤, ≥), pointillé si exclu (<, >). Autres courbes : le style de trait choisi (15/12/2026,
+ * `stylesTrait.ts` ; absent = continu, comme avant). */
 export function tiretsCourbe(c: Courbe): number[] {
-  if (sorteDe(c) !== 'region') return []
+  if (sorteDe(c) !== 'region') return motifTrait(c.trait, c.epaisseur)
   return /<=|>=/.test(c.saisie) ? [] : [3 * c.epaisseur, 2.4 * c.epaisseur]
 }

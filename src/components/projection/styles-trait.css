@@ -1,0 +1,58 @@
+/* ---------- Couleurs et styles de trait (15/12/2026, `ChoixStyles.tsx`) ----------
+   Interface toujours claire (thème sombre compris), comme le reste du mode projection : couleurs fixes, lisibles sur le
+   repère blanc. Cibles ≥ 44 px, focus clavier visible (orange du traceur). */
+.choix-styles { display: flex; flex-direction: column; gap: 8px; color-scheme: light; color: #182430; }
+.choix-styles-groupe { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.choix-styles-nom { margin: 0; font: 600 13px/1.3 var(--sans); color: #33434f; text-align: left; }
+.choix-styles-valeur { font-weight: 700; color: #182430; }
+.choix-styles-trait { display: grid; grid-template-columns: repeat(5, minmax(44px, 1fr)); gap: 4px; }
+.choix-style {
+  min-width: 44px; height: 44px; padding: 0 4px; border: 1px solid #ccd8e0; border-radius: 10px; background: #fff; color: #182430;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.choix-style:hover { background: #eef2f5; }
+.choix-style.actif { border: 2px solid #182430; background: #eef2f5; box-shadow: inset 0 0 0 2px #fff; }
+.choix-style .apercu-trait { width: 100%; max-width: 44px; height: auto; }
+.choix-couleurs { display: grid; grid-template-columns: repeat(auto-fill, 44px); gap: 4px; }
+.choix-couleur {
+  width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; display: grid; place-items: center;
+}
+.choix-couleur::after { content: ''; width: 32px; height: 32px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px #ccd8e0; }
+.choix-couleur.actif::after { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #182430; }
+/* « Aucune » : rond blanc barré. */
+.choix-couleur--aucune::after { background: linear-gradient(135deg, transparent 46%, #b23a3a 46% 54%, transparent 54%), #fff; box-shadow: 0 0 0 2px #8a97a1; }
+.choix-couleur--aucune span { display: none; }
+.choix-style:focus-visible, .choix-couleur:focus-visible, .choix-intensite-curseur:focus-visible, .traceur-pastille-bouton:focus-visible, .choix-styles-fermer:focus-visible {
+  outline: 3px solid #b65c1f; outline-offset: 2px;
+}
+.choix-intensite-curseur { width: 100%; height: 44px; margin: 0; accent-color: #182430; cursor: pointer; }
+
+/* Traceur : pastille d'une courbe = bouton (son trait, sa couleur) qui ouvre « Couleur et trait » sous la liste. */
+.traceur-pastille-bouton {
+  flex: none; width: 44px; height: 44px; margin: -2px -12px -2px -12px; padding: 0; border: 0; border-radius: 999px; background: transparent;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.traceur-pastille-bouton:hover { background: #eef2f5; }
+/* 44 px au doigt, mais la place prise dans la pilule reste celle de l'ancienne pastille (≈ 20 px) : marges négatives. */
+.traceur-pastille-bouton[aria-expanded='true'] { background: #e4eaee; }
+.traceur-pastille-bouton .apercu-trait { display: block; }
+.choix-styles--courbe { padding: 8px 10px 10px; border: 2px solid var(--c); border-radius: 12px; background: #fff; }
+.choix-styles-tete { display: flex; align-items: center; gap: 8px; font: 600 15px var(--sans); color: #182430; }
+.choix-styles-tete .math-inline { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.choix-styles-fermer {
+  flex: none; margin-left: auto; width: 44px; height: 44px; border: 0; border-radius: 999px; background: transparent; color: #51626f;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.choix-styles-fermer:hover { background: #eef2f5; }
+.choix-styles-note { margin: 0; font: 400 13px/1.35 var(--sans); color: #51626f; text-align: left; }
+.choix-styles--aire { padding-top: 2px; }
+
+/* Forme posée choisie : réglages sous ⁄ au-dessus de sa petite barre, à l'échelle de la vue (`--k` = cible ⁄ 44). */
+.posee-reglages {
+  position: absolute; z-index: 2; width: 356px; box-sizing: border-box; padding: 10px; transform: scale(var(--k, 1)); transform-origin: 0 0;
+  background: #fff; border: 1px solid #dfe7ec; border-radius: 12px; box-shadow: 0 6px 18px rgb(0 0 0 / 0.16); pointer-events: auto;
+}
+.posee-reglages .choix-couleurs { grid-template-columns: repeat(7, 44px); }
+/* Colonne du dessin : style des formes à poser (une forme en main). */
+.projection-colonne.compacte > .colonne-formes:has(> .colonne-style--suivant) { grid-template-columns: repeat(7, 44px); }
+.colonne-style .apercu-trait { width: 38px; height: auto; }

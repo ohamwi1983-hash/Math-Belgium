@@ -23,6 +23,7 @@ import type { Fonction, Repere } from './traceur'
 import type { Courbe, ElementAnnotation, PageBlanche } from './annotations'
 import { arbreCourbe, calculerAireCourbe, COULEUR_AIRE, fonctionCourbe, reconnaitre, valeursCourbe } from './traceurEnrichi'
 import type { Aire } from './traceurEnrichi'
+import { COULEURS_AIRES_AUTO, traitAire } from './stylesTrait'
 import { courbeCachee } from './suites'
 import { lireCourbeElement } from './equations'
 import { repereVue } from './vue'
@@ -31,15 +32,9 @@ import type { CalculExact, Exact } from './primitive'
 
 // ---------- couleurs, numéros ----------
 
-/** Palette des aires : remplissage translucide (0,38) et trait foncé (bornes, cadre de l'étiquette). Distincte des couleurs
- * des courbes (rouge, bleu, vert, noir, ambre) ; jamais la couleur seule : chaque zone porte son étiquette « A₁ = … ». */
-export const COULEURS_AIRES: { fond: string; trait: string; nom: string }[] = [
-  { fond: COULEUR_AIRE, trait: '#b65c1f', nom: 'orange' },
-  { fond: '#8e6bd1', trait: '#5b3d9e', nom: 'violet' },
-  { fond: '#2aa5b8', trait: '#17707f', nom: 'turquoise' },
-  { fond: '#d9559b', trait: '#a02a6a', nom: 'rose' },
-]
-export const traitAire = (couleur?: string) => COULEURS_AIRES.find((c) => c.fond === couleur)?.trait ?? '#b65c1f'
+/** Palette des aires : `stylesTrait.ts` (`COULEURS_AIRES_AUTO`, mêmes valeurs qu'avant, + couleurs au choix du 15/12/2026). */
+export const COULEURS_AIRES = COULEURS_AIRES_AUTO
+export { traitAire }
 
 const estAire = (e: ElementAnnotation): e is Aire => e.genre === 'aire'
 export const estAireCourbes = (a: Aire) => a.mode === 'entre' || a.mode === 'zone'

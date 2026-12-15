@@ -442,6 +442,46 @@ const SCENES = [
     reperes: { ...REPERES_TRACEUR, oeil: '.traceur-oeil >> nth=1', liste: '.traceur-liste' },
   },
   {
+    // Couleurs et styles de trait (15/12/2026) : cinq courbes aux cinq styles, une aire entre deux courbes recoloriée, le panneau
+    // « Couleur et trait » de la dernière courbe ouvert.
+    id: 'tr-styles',
+    qui: 'prof',
+    vue: [1280, 720],
+    url: null,
+    preparer: async (p, base) => {
+      // Visite de la première projection marquée vue (sinon sa bulle couvre la capture).
+      await p.context().addInitScript(`try { localStorage.setItem('projection:visite', '1') } catch {}`)
+      await projeter(p, base)
+      await pageFond(p)
+      // Trois courbes : la liste et le panneau tiennent dans la fenêtre du traceur sans défiler.
+      const choix = [
+        ['x^2/4 - 3', 'violet', 'trait continu'],
+        ['x/2 + 2', 'orange', 'traits discontinus'],
+        ['2sin(x)', 'magenta', 'tirets et points'],
+      ]
+      for (const [s] of choix) await tracer(p, s)
+      await onglet(p, 'Aire')
+      await p.getByRole('radio', { name: 'Entre deux courbes' }).click()
+      await pause(p, 300)
+      await p.getByRole('checkbox', { name: /Aire entre/ }).check().catch(() => {})
+      await p.getByRole('button', { name: 'Couleur de l’aire : vert', exact: true }).click().catch(() => {})
+      await onglet(p, 'Courbes')
+      const boutons = p.locator('.traceur-pastille-bouton')
+      for (let i = 0; i < choix.length; i++) {
+        await boutons.nth(i).click()
+        await pause(p, 200)
+        const panneau = p.locator('.choix-styles--courbe')
+        await panneau.getByRole('button', { name: `Couleur de la courbe : ${choix[i][1]}`, exact: true }).click()
+        await panneau.getByRole('button', { name: `Style du trait : ${choix[i][2]}`, exact: true }).click()
+        if (i < choix.length - 1) await p.getByRole('button', { name: 'Fermer les réglages de couleur et de trait' }).click()
+      }
+      await p.locator('.choix-styles--courbe').evaluate((e) => e.scrollIntoView({ block: 'end' }))
+      await p.mouse.move(900, 300)
+      await pause(p, 3500)
+    },
+    reperes: { ...REPERES_TRACEUR, pastille: '.traceur-pastille-bouton >> nth=2', reglages: '.choix-styles--courbe' },
+  },
+  {
     id: 'tr-points',
     qui: 'prof',
     vue: [1280, 720],

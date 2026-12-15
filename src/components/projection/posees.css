@@ -70,3 +70,4 @@
 .posee-polices { display: flex; gap: 4px; }
 .posee-police { font-weight: 600; }
 .posee-police.manuscrite { font-size: 20px; font-weight: 700; }
+.posee-toucher.remplie { pointer-events: visible; }

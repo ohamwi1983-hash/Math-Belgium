@@ -34,6 +34,7 @@ import { animationStat } from '../../lib/projection/statistique'
 import { animationFonctions } from '../../lib/projection/fonctionsOutils'
 import { CalquePosees } from './Posees'
 import { distanceForme, formeDepuisGlisser, formeTropPetite } from '../../lib/projection/posees'
+import { champTrait, styleTraitDe } from '../../lib/projection/stylesTrait'
 import type { Forme, SorteForme } from '../../lib/projection/posees'
 
 /** Unité commune du quadrillage, des graduations de l'équerre et du rayon du compas : 1 carreau = 40 px logiques
@@ -579,7 +580,7 @@ export function Annotations({
     if (o.outil === 'compas') return debutCompas(e, p)
     surEcrireRef.current?.()
     if (estOutilForme(o.outil)) {
-      const f: Forme = { genre: 'forme', id: nouvelId(id), forme: o.outil as SorteForme, x0: p[0], y0: p[1], x1: p[0], y1: p[1], couleur: o.couleur, epaisseur: EPAISSEURS[o.epaisseur] / transfoRef.current.s }
+      const f: Forme = { genre: 'forme', id: nouvelId(id), forme: o.outil as SorteForme, x0: p[0], y0: p[1], x1: p[0], y1: p[1], couleur: o.couleur, epaisseur: EPAISSEURS[o.epaisseur] / transfoRef.current.s, ...champTrait(styleTraitDe(o.traitForme)) }
       maj.current = e.shiftKey
       commencer(e, { g: 'forme', a: p, f, ajoute: false })
       return

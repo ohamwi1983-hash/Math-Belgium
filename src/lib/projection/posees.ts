@@ -4,6 +4,7 @@
  * ellipse). PUR : aucune dépendance au DOM. Comme les autres annotations, ce sont des ÉLÉMENTS de la page (des
  * données, jamais des pixels), stockés en px de la PAGE (`vue.ts` : la page « repère » zoomée les fait suivre).
  */
+import type { StyleTrait } from './stylesTrait'
 
 export type SorteForme = 'ligne' | 'fleche' | 'rectangle' | 'ellipse'
 export const SORTES_FORMES: SorteForme[] = ['ligne', 'fleche', 'rectangle', 'ellipse']
@@ -22,6 +23,12 @@ export interface Forme {
   y1: number
   couleur: string
   epaisseur: number
+  /** Style du trait (15/12/2026, `stylesTrait.ts`) : absent = trait continu (la forme d'avant). La pointe d'une flèche reste pleine. */
+  trait?: StyleTrait
+  /** Rectangle, ellipse : couleur de remplissage (absente = aucun remplissage, la forme d'avant) et son intensité 0–1 (absente =
+   * 30 %), sous le bord. */
+  remplissage?: string
+  opacite?: number
 }
 
 /** Texte tapé : coin haut gauche (x ; y), saisie telle quelle (jamais filtrée), rendue en formule (`formule`) ou en

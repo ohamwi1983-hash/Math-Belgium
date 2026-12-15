@@ -7,6 +7,7 @@ import type { MagasinInstruments } from './instruments'
 import type { FondBlanc, Projection } from './useProjection'
 import { PictoBlanc } from './PictosEcranBlanc'
 import type { SorteForme } from '../../lib/projection/posees'
+import type { StyleTrait } from '../../lib/projection/stylesTrait'
 
 export const COULEURS_STYLO = [
   { valeur: '#b23a3a', nom: 'Rouge' },
@@ -97,6 +98,8 @@ export interface OutilsLocaux {
   texte?: boolean
   /** Formes « régulières » (bouton de la palette, comme Maj au clavier) : carré, cercle, trait à 45°. LOCAL. */
   reguliere?: boolean
+  /** Style du trait des formes à poser (15/12/2026, `stylesTrait.ts`) : absent = continu. LOCAL. */
+  traitForme?: StyleTrait
 }
 
 export function formatDuree(s: number): string {

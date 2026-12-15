@@ -157,7 +157,7 @@ tâches :
 
 ## Guide du site (`/guide`, 12/12/2026)
 
-Guide PUBLIC et pré-rendu : `/guide` (bascule élève / professeur), catalogues `/guide/professeur` (108 possibilités, 10
+Guide PUBLIC et pré-rendu : `/guide` (bascule élève / professeur), catalogues `/guide/professeur` (109 possibilités, 10
 domaines) et `/guide/eleve` (34), domaine déplié `/guide/professeur/domaine/traceur-2d`, fiches `/guide/<public>/<slug>`.
 Contenu en données (`src/content/guide/**`), gabarit `routes/GuidePage.tsx` — voir `.claude/rules/guide.md`.
 **Toute nouvelle fonction visible met à jour le catalogue et, si utile, sa fiche ; captures refaites par

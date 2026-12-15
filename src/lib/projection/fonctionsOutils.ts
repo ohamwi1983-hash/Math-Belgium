@@ -24,6 +24,7 @@ import { estAnimee, fonctionCourbe, parametresDe, reconnaitre, substituer, valeu
 import type { Parametre } from './traceurEnrichi'
 import type { Courbe, ElementAnnotation, PageBlanche, VueRepere } from './annotations'
 import { repereVue } from './vue'
+import type { StyleTrait } from './stylesTrait'
 
 const fini = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
 const borne = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v))
@@ -625,6 +626,8 @@ export interface ParMorceaux {
   morceaux: MorceauFonction[]
   /** « Dire la continuité aux raccords » (décochée d'office). */
   continuite?: boolean
+  /** Style du trait (15/12/2026, `stylesTrait.ts`) : absent = trait continu (rendu d'avant). */
+  trait?: StyleTrait
 }
 
 /** Intervalle : bornes et crochets (fa / fb : borne comprise). [v ; v] = un seul réel. */

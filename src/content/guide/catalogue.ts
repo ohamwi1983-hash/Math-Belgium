@@ -17,7 +17,7 @@ export const DOMAINES_PROFESSEUR: Domaine[] = [
       { titre: 'Un écran ou deux écrans', texte: 'La classe voit la diapo ; vous voyez vos notes, la suivante et le temps.', ou: 'Lanceur', fiche: 'deux-ecrans' },
       { titre: 'Stylo, surligneur, gomme', texte: 'Quatre couleurs et un nuancier, trois épaisseurs, annuler (Ctrl+Z).', ou: 'Barre du bas · S, H', fiche: 'instruments', galerie: 'instruments' },
       { titre: 'Annuler et rétablir', texte: 'Ctrl+Z défait le dernier geste ; Ctrl+Y (ou Ctrl+Maj+Z) le refait : traits, courbes, cadres, gabarits.', ou: 'Clavier · Ctrl+Z, Ctrl+Y', fiche: 'instruments', nouveau: true, motsCles: 'refaire annuler retour undo redo' },
-      { titre: 'Texte, formule et formes', texte: 'Poser une formule tapée, une flèche, un rectangle ; les déplacer.', ou: 'Barre du bas · T', galerie: 'instruments' },
+      { titre: 'Texte, formule et formes', texte: 'Poser une formule tapée, une flèche, un rectangle ; les déplacer. Trait continu, discontinu ou pointillé ; figure remplie, intensité au choix.', ou: 'Barre du bas · T', galerie: 'instruments', motsCles: 'forme rectangle ellipse flèche style trait tirets pointillé remplissage couleur transparence intensité' },
       { titre: 'Équerre, compas, calculatrice', texte: 'Tracer le long de l’équerre, des arcs au compas, des calculs exacts.', ou: 'Barre du bas · Q, C, K', fiche: 'instruments', galerie: 'instruments' },
       { titre: 'Écran blanc à plusieurs pages', texte: 'Uni, quadrillé, pointé, repère, espace 3D : autant de pages que vous voulez.', ou: 'Barre du bas · B', galerie: 'fonds' },
       { titre: '23 gabarits prêts à remplir', texte: 'Tableau de signes, de variations, arbre, Venn, Pascal, Horner, cercle trigonométrique… ; page des symboles (tan, ℝ, ∄, ⇒) dans chaque petit clavier.', ou: 'Écran blanc › Gabarit', fiche: 'gabarits', nouveau: true, galerie: 'gabarits' },
@@ -73,6 +73,13 @@ export const DOMAINES_PROFESSEUR: Domaine[] = [
       { titre: 'Statistique et probabilités', texte: 'Nuage et droites d’ajustement, loi normale, loi binomiale.', ou: 'Stat', fiche: 'statistique', nouveau: true },
       { titre: 'Fenêtre à réduire, cadres mobiles', texte: '« — » range le traceur en bas ; les cadres de valeurs se glissent.', ou: 'Fenêtre', nouveau: true },
       { titre: 'Réglages du repère', texte: 'Radians ou degrés, échelle par axe, noms des axes, zoom.', ou: 'Courbes' },
+      {
+        titre: 'Couleurs et styles de trait',
+        texte: 'Couleur de chaque courbe et de chaque aire ; trait continu, discontinu, pointillé, tirets et points.',
+        ou: 'Courbes › pastille de la courbe · Aire',
+        nouveau: true,
+        motsCles: 'couleur style trait tirets pointillé pointillés discontinu continu mixte aire remplissage',
+      },
     ],
   },
   {

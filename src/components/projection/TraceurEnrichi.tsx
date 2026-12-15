@@ -46,6 +46,8 @@ import {
   resoudreAire,
 } from '../../lib/projection/aireCourbes'
 import type { AireResolue, Morceau } from '../../lib/projection/aireCourbes'
+import { traitAire } from '../../lib/projection/stylesTrait'
+import { ChoixCouleurAire } from './ChoixStyles'
 import { ecranVersRepere, graduations, repereVue, vueDe } from '../../lib/projection/vue'
 import { coniqueDe, elementsConique, estFonction, lireCourbeElement, pointSurConique, pointsConique } from '../../lib/projection/equations'
 import type { OutilsLocaux } from './BarreOutils'
@@ -525,6 +527,8 @@ function AireSous({ annotations, page, projection }: { annotations: MagasinAnnot
             <input type="checkbox" checked={a.integrale} onChange={(e) => maj({ ...a, integrale: e.target.checked })} />
             Écrire l’intégrale <span className="traceur-etiquette-douce">6e</span>
           </label>
+          {/* 15/12/2026 : couleur de l'aire au choix (absente = l'orange d'avant). */}
+          <ChoixCouleurAire valeur={a.couleur} choisir={(c) => c !== (a.couleur ?? COULEURS_AIRES[0].fond) && maj({ ...a, couleur: c })} />
           {/* Lot 1 du 11/12/2026 : rectangles sous la courbe (sommes de Riemann), entre les mêmes bornes. */}
           <PanneauRectangles aire={a} annotations={annotations} cle={cle} page={page} />
           {projection && <PanneauRotation aire={a} annotations={annotations} cle={cle} page={page} projection={projection} />}
@@ -678,6 +682,7 @@ function AireEntre({ annotations, page, projection }: { annotations: MagasinAnno
             <input type="checkbox" checked={a.integrale} onChange={(e) => maj({ ...a, integrale: e.target.checked })} />
             Écrire l’intégrale
           </label>
+          <ChoixCouleurAire valeur={a.couleur} choisir={(c) => c !== (a.couleur ?? COULEURS_AIRES[0].fond) && maj({ ...a, couleur: c })} />
           {projection && <PanneauRotation aire={a} annotations={annotations} cle={cle} page={page} projection={projection} />}
         </>
       )}
@@ -781,6 +786,14 @@ function AireZone({ annotations, page, outils, setOutils, projection }: { annota
               />
               Écrire l’intégrale
             </label>
+            <ChoixCouleurAire
+              valeur={z.couleur}
+              choisir={(c) => {
+                if (c === (z.couleur ?? COULEURS_AIRES[0].fond)) return
+                annotations.noterModif(cle, z)
+                annotations.remplacer(cle, { ...z, couleur: c })
+              }}
+            />
             {projection && <PanneauRotation aire={z} annotations={annotations} cle={cle} page={page} projection={projection} />}
           </div>
         )
@@ -1035,8 +1048,10 @@ export function EtiquettesTraceur({ elements: tous, page, instant = 0, basLibre 
       const tex = a.integrale && expr ? `\\displaystyle\\int_{${latexNombre(a.a)}}^{${latexNombre(a.b)}} ${expr}\\,\\mathrm{d}x ${res.latexValeur}` : `${res.signe === 'positive' ? '\\text{Aire}' : '\\text{Intégrale}'} ${res.latexValeur}`
       // « Montrer le calcul » (11/12/2026) : la valeur, puis les lignes du calcul par une primitive (une par ligne).
       const calcul = a.calcul === true && res.calcul ? latexAvecCalcul(tex, res.calcul) : null
-      if (calcul) boite(`a${a.id}`, (versPxX(u, r) + versPxX(w, r)) / 2 + 40, Math.max(70, haut - 110 - (calcul.rangees.length - 1) * 40), calcul.tex, '#b65c1f', 24, { l: largeurCalcul(calcul.rangees, 24) + 16, lignes: calcul.rangees.length * 1.2 })
-      else boite(`a${a.id}`, (versPxX(u, r) + versPxX(w, r)) / 2 + 40, Math.max(70, haut - 110), tex, '#b65c1f')
+      // Couleur choisie (15/12/2026) : son trait foncé ; absente = l'orange d'avant.
+      const trait = a.couleur ? traitAire(a.couleur) : '#b65c1f'
+      if (calcul) boite(`a${a.id}`, (versPxX(u, r) + versPxX(w, r)) / 2 + 40, Math.max(70, haut - 110 - (calcul.rangees.length - 1) * 40), calcul.tex, trait, 24, { l: largeurCalcul(calcul.rangees, 24) + 16, lignes: calcul.rangees.length * 1.2 })
+      else boite(`a${a.id}`, (versPxX(u, r) + versPxX(w, r)) / 2 + 40, Math.max(70, haut - 110), tex, trait)
     }
     // Bornes a et b (poignées dessinées : elles se glissent sur l'axe).
     const axe = borne(versPxY(0, r), 20, 700)
@@ -1045,7 +1060,7 @@ export function EtiquettesTraceur({ elements: tous, page, instant = 0, basLibre 
       ['b', a.b],
     ] as const)
       etiquettes.push(
-        <span key={`ab${a.id}${k}`} className="aire-borne" style={{ left: versPxX(v, r) - 15, top: axe - 15 }} aria-hidden="true">
+        <span key={`ab${a.id}${k}`} className="aire-borne" style={{ left: versPxX(v, r) - 15, top: axe - 15, ...(a.couleur ? { borderColor: traitAire(a.couleur), color: traitAire(a.couleur) } : {}) }} aria-hidden="true">
           {k}
         </span>,
       )

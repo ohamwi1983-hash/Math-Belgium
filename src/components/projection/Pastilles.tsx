@@ -11,6 +11,8 @@ import { PictoBlanc } from './PictosEcranBlanc'
 import type { NomPictoBlanc } from './PictosEcranBlanc'
 import { NOMS_FORMES, SORTES_FORMES } from '../../lib/projection/posees'
 import type { SorteForme } from '../../lib/projection/posees'
+import { NOMS_STYLES_TRAIT, STYLES_TRAIT, styleTraitDe } from '../../lib/projection/stylesTrait'
+import { ApercuTrait } from './ChoixStyles'
 import type { Epaisseur, OutilsLocaux } from './BarreOutils'
 import type { MagasinAnnotations } from './magasinAnnotations'
 import { Pictogramme } from './Pictogrammes'
@@ -142,6 +144,23 @@ export function ColonneDessin({ outils, setOutils, id }: { outils: OutilsLocaux;
       </button>
     </>
   )
+  // Style du trait des formes à poser (15/12/2026) : à côté des formes, seulement quand une forme est en main.
+  const formeEnMain = estOutilForme(outils.outil)
+  const styleForme = styleTraitDe(outils.traitForme)
+  const boutonsStyles = STYLES_TRAIT.map((st) => (
+    <button
+      key={st}
+      type="button"
+      className={`projection-outil colonne-style${styleForme === st ? ' actif' : ''}`}
+      data-style={st}
+      aria-label={`Style du trait : ${NOMS_STYLES_TRAIT[st].toLowerCase()}`}
+      aria-pressed={styleForme === st}
+      title={`${NOMS_STYLES_TRAIT[st]} (formes)`}
+      onClick={() => setOutils((o) => ({ ...o, traitForme: st }))}
+    >
+      <ApercuTrait style={st} largeur={38} epaisseur={3} />
+    </button>
+  ))
   return (
     <>
       <div
@@ -257,8 +276,22 @@ export function ColonneDessin({ outils, setOutils, id }: { outils: OutilsLocaux;
         {compacte && formesOuvertes && (
           <div id={`${id}-formes`} className="colonne-grille colonne-formes" role="group" aria-label="Formes">
             {boutonsFormes}
+            {/* Colonne compacte : UN bouton de style (le 7e de la rangée, la largeur d'avant tient) qui passe au style suivant. */}
+            {formeEnMain && (
+              <button
+                type="button"
+                className="projection-outil colonne-style colonne-style--suivant"
+                data-style={styleForme}
+                aria-label={`Style du trait : ${NOMS_STYLES_TRAIT[styleForme].toLowerCase()} (toucher pour le suivant)`}
+                title={`${NOMS_STYLES_TRAIT[styleForme]} — toucher pour passer au style suivant`}
+                onClick={() => setOutils((o) => ({ ...o, traitForme: STYLES_TRAIT[(STYLES_TRAIT.indexOf(styleTraitDe(o.traitForme)) + 1) % STYLES_TRAIT.length] }))}
+              >
+                <ApercuTrait style={styleForme} largeur={38} epaisseur={3} />
+              </button>
+            )}
           </div>
         )}
+
         {/* Formes (planche 5 de « projection 2 ») : À LA FIN de la colonne ; couleur et épaisseur du stylo choisies au-dessus.
             Colonne compacte (vue du professeur) : repliées sous « Formes ▸ » (2e colonne), ouvertes en UNE rangée sous les deux
             colonnes — la colonne garde sa largeur d'avant les formes et ne défile pas (correctif P5). */}
@@ -268,6 +301,16 @@ export function ColonneDessin({ outils, setOutils, id }: { outils: OutilsLocaux;
               Formes
             </p>
             <div className="colonne-grille">{boutonsFormes}</div>
+            {formeEnMain && (
+              <>
+                <p className="colonne-nom" aria-hidden="true">
+                  Style
+                </p>
+                <div className="colonne-grille colonne-styles" role="group" aria-label="Style du trait des formes">
+                  {boutonsStyles}
+                </div>
+              </>
+            )}
           </div>
         )}
       </div>

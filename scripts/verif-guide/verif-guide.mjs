@@ -196,11 +196,11 @@ try {
 
     // Domaine déplié : filtre par onglet.
     await ouvrir(page, '/guide/professeur/domaine/traceur-2d')
-    verifier((await page.locator('.gt-carte').count()) === 21, 'traceur 2D : 21 cartes')
+    verifier((await page.locator('.gt-carte').count()) === 22, 'traceur 2D : 22 cartes')
     await page.locator('.gt-onglets button', { hasText: 'Aire' }).click()
     verifier((await page.locator('.gt-carte').count()) === 4, 'filtre « Aire » : 4 cartes')
     await page.locator('.gt-onglets button', { hasText: 'Tout' }).click()
-    verifier((await page.locator('.gt-carte').count()) === 21, 'filtre « Tout » : 21 cartes')
+    verifier((await page.locator('.gt-carte').count()) === 22, 'filtre « Tout » : 22 cartes')
 
     // Ancre d'une carte du catalogue (lien de la recherche).
     await page.goto(BASE + '/guide/professeur#p-traceur-2d-11', { waitUntil: 'networkidle' })
