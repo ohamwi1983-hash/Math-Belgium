@@ -9277,3 +9277,15 @@ KaTeX dans le panneau, rotation au glisser), 0 échec. Captures : `scratchpad/an
   - **Registres** : `ENONCES_DEMONSTRATION['lois-probabilite']` (57 énoncés par clé, slug dans `CHAPITRES_ENONCES_VERIFIES`),
     `QUESTIONS_COMPREHENSION[…]` (24 questions), `questionsFormules/niveau6e4h.ts` (10 questions) ; français simple déclaré
     (thème `variables-aleatoires`). Nombres recalculés : `scratchpad/6e4h/ch7/cours/calculs.py`.
+  - **Vérifications (15/12/2026)** : `npm run build` complet (144 pages pré-rendues, dont 102 du guide : +1 chapitre et +1
+    fiche de contenu ; 41 liens de chapitres dans l'accueil pré-rendu ; lisibilité 10 097 mots, 1 077 phrases, 9,4 mots par
+    phrase, 0 > 25 ; énoncés stricts, liens, aides OK) ; `controle:lecture` OK ; `scripts/verif-6e4h/ch7-cours-verif-texte.mjs`
+    (2 270 chaînes, KaTeX strict, champs bruts, contenus interdits — Bayes, correction de continuité, Tchebychev,
+    hypergéométrique, géométrique, Y = aX + b, valeur la plus probable ⁄ seuil d'alerte, « Poisson » hors du point 12,
+    1838, 1,727, « taille moyenne … suit » : 0 problème) ; `scripts/verif-6e4h/ch7-cours-verif-page.mjs` (carte, 12 points,
+    Réviser, S'entraîner à 390 ⁄ 1 280 px, clair ⁄ sombre : 60 vues, 0 `$`, 0 `[[`, 0 erreur KaTeX, 0 mot interdit, 0 formule qui
+    déborde — 86 formules longues coupées en plusieurs `$…$` —, 0 étiquette rognée — histogrammes des sachets à abscisse
+    décalée —, 0 défilement, 0 erreur console ; accueil sans choix et 6e (4h) choisie, « Reprendre », recherche « loi
+    binomiale » → chapitre) ; `scripts/verif-6e4h/ch7-cours-verif-ateliers.mjs` (9 ateliers × 4 vues : 36 ouvertures, 0 NaN ⁄
+    « $ » ⁄ mot interdit dans le texte VISIBLE, `sans-tchebychev` et `sans-correction` vérifiés, 0 erreur) ; calculs :
+    `scratchpad/6e4h/ch7/cours/calculs.py` (203 vérifications, toutes justes).
