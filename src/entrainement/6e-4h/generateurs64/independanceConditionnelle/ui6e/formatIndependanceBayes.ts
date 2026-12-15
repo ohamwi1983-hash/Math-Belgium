@@ -12,7 +12,7 @@ import { bayesEcran3C, branchesArbreC, cellule00Reconstruire, cellule10Reconstru
  * - aucune prose en mode mathématique : les fragments KaTeX ne contiennent que des symboles
  *   (A, Ā, c₁, E, L₁, C₁, n(·)…) ; les mots restent dans des fragments texte ;
  * - libellés de champs en notation propre (« P(c₁ ∩ E) = », jamais « P(cause1 ∩ effet) = ») ;
- * - placeholders SANS valeur numérique tirable (jamais « ex : 0,3 », qui peut être la réponse) ;
+ * - placeholders « ex : … » avec une valeur HORS de l'espace de tirage (jamais « ex : 0,3 », qui peut être la réponse) ;
  * - décimaux affichés EXACTS (plus d'arrondi silencieux au centième des données : 0,6425 n'est plus
  *   affiché « 0,64 ») ; un résultat non décimal est affiché « ≈ » avec 4 décimales ;
  * - un seul écran à choix : `bIndepEcran2` (incompatibles / indépendants / ni l'un ni l'autre).
@@ -52,11 +52,12 @@ export interface TableauAffichage {
   cellules: (string | null)[][];
 }
 
-/** Placeholders hors de l'espace de tirage : la forme attendue, jamais une valeur d'exemple. La
+/** Placeholders « ex : … » hors de l'espace de tirage (6e (4h), règle de saisie-reponses.md : un exemple, jamais une
+ * description ; 13/97 n'est jamais une probabilité tirée, les données étant décimales). La
  * règle d'arrondi est énoncée une fois, à la fin de la consigne générale (`NOTE_ARRONDI`). */
-const PLACEHOLDER_PROBA = "fraction, décimal ou %";
+const PLACEHOLDER_PROBA = "ex : 13/97";
 const NOTE_ARRONDI = " Probabilités : valeur exacte, ou arrondie au centième (au millième si elle est inférieure à 0,1).";
-const PLACEHOLDER_EFFECTIF = "nombre entier";
+const PLACEHOLDER_EFFECTIF = "ex : 9973";
 
 /** Décimal EXACT (les données sont des décimaux à 4 chiffres au plus), virgule française. */
 function formatDecimal(v: number): string {
