@@ -3,7 +3,7 @@ import type { BanqueFormules } from './types'
 const r = String.raw
 
 /**
- * Questions « Formule » de 6e (4h) — voir `types.ts`. Chapitres « Fonctions exponentielles et logarithmes », « Intégrales et primitives », « Calcul vectoriel dans l'espace » et « Géométrie analytique de l'espace »
+ * Questions « Formule » de 6e (4h) — voir `types.ts`. Chapitres « Fonctions exponentielles et logarithmes », « Intégrales et primitives », « Calcul vectoriel dans l'espace », « Géométrie analytique de l'espace » et « Probabilité »
  * (14/12/2026) : une entrée par point où une formule est enseignée (`id` de section du chapitre), dans
  * l'ordre du cours, avec les notations du manuel 4h ($\exp_a$, $\log_a$, $\ln$, règle de l'Hospital).
  */
@@ -346,6 +346,52 @@ export const FORMULES_6E_4H: BanqueFormules = {
         id: r`transformations élémentaires`,
         enonce: r`Quelles transformations élémentaires peut-on appliquer aux lignes de la matrice d'un système dans la méthode de Gauss ?`,
         corrige: r`Permuter deux lignes ; multiplier une ligne par un réel non nul ; remplacer une ligne par la somme d'un multiple non nul de cette ligne et d'un multiple d'une autre ligne, par exemple $L_2 \leftarrow L_2 - 2L_1$.`,
+  probabilite: {
+    'experience-aleatoire': [
+      {
+        id: r`$\overline{A}$ : événement contraire`,
+        enonce: r`Qu'appelle-t-on catégorie d'épreuves $\Omega$ d'une expérience aléatoire ? Quand deux événements $A$ et $\overline{A}$ sont-ils contraires ?`,
+        corrige: r`$\Omega$ est l'ensemble de tous les résultats possibles. $A$ et $\overline{A}$ sont contraires quand ils se partagent tous les résultats de $\Omega$, sans en avoir aucun en commun.`,
+      },
+    ],
+    'operations-evenements': [
+      {
+        id: r`$A \cup B$ et $A \cap B$`,
+        enonce: r`Que désignent les événements $A \cup B$ et $A \cap B$ ? Quand $A$ et $B$ sont-ils incompatibles ?`,
+        corrige: r`$A \cup B$ (« $A$ ou $B$ ») est réalisé quand $A$, $B$ ou les deux se réalisent ; $A \cap B$ (« $A$ et $B$ ») quand les deux se réalisent en même temps. Incompatibles : $A \cap B = \emptyset$.`,
+      },
+    ],
+    proprietes: [
+      {
+        id: r`$P(A \cup B) = P(A) + P(B) - P(A \cap B)$`,
+        enonce: r`Donne $P(A \cup B)$ pour deux événements $A$ et $B$ de n'importe quel type, puis quand ils sont incompatibles.`,
+        corrige: r`$P(A \cup B) = P(A) + P(B) - P(A \cap B)$ ; s'ils sont incompatibles, $P(A \cup B) = P(A) + P(B)$.`,
+      },
+      {
+        id: r`$P(\overline{A}) = 1 - P(A)$ ; $P(A \cap B) = P(A) \times P(B)$`,
+        enonce: r`Donne la probabilité du contraire de $A$, puis $P(A \cap B)$ quand $A$ et $B$ sont indépendants.`,
+        corrige: r`$P(\overline{A}) = 1 - P(A)$ et, si $A$ et $B$ sont indépendants, $P(A \cap B) = P(A) \times P(B)$.`,
+      },
+    ],
+    equiprobabilite: [
+      {
+        id: r`$P(A) = \dfrac{\text{cas favorables}}{\text{cas possibles}}$`,
+        enonce: r`Les résultats d'une expérience aléatoire sont équiprobables. Comment calcule-t-on la probabilité d'un événement $A$ ?`,
+        corrige: r`$P(A) = \dfrac{\text{nombre de cas favorables}}{\text{nombre de cas possibles}}$, seulement si les résultats sont équiprobables.`,
+      },
+    ],
+    'arbre-pondere': [
+      {
+        id: r`arbre pondéré : produit sur un chemin, somme des chemins`,
+        enonce: r`Sur un arbre pondéré, comment obtient-on la probabilité d'un événement élémentaire ? Et celle d'un événement formé de plusieurs chemins ?`,
+        corrige: r`Élémentaire : on multiplie les probabilités rencontrées sur son chemin. Plusieurs chemins : on additionne les probabilités de ces chemins.`,
+      },
+    ],
+    'probabilite-conditionnelle': [
+      {
+        id: r`$P(B|A) = \dfrac{P(A \cap B)}{P(A)}$`,
+        enonce: r`Donne la formule de la probabilité conditionnelle de $B$ sachant $A$. Quand $E$ et $F$ sont-ils indépendants ?`,
+        corrige: r`Si $P(A) \neq 0$ : $P(B|A) = \dfrac{P(A \cap B)}{P(A)}$, notée aussi $P(B \text{ si } A)$. $E$ et $F$ sont indépendants quand $P(E|F) = P(E)$ et $P(F|E) = P(F)$.`,
       },
     ],
   },

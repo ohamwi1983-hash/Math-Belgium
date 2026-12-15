@@ -9068,3 +9068,77 @@ KaTeX dans le panneau, rotation au glisser), 0 échec. Captures : `scratchpad/an
     390 px —, 0 étiquette rognée, 0 défilement, 0 erreur console ; accueil sans choix et 6e (4h) choisie, « Reprendre »,
     recherche « méthode de Gauss » → chapitre) ; `scripts/verif-6e4h/ch4-cours-verif-ateliers.mjs` (4 ateliers × 4 vues :
     16 ouvertures, 0 NaN ⁄ « $ » ⁄ « scalaire », 0 erreur).
+- **6e (4h), Chapitre 5 — Probabilité** (`6e-4h/probabilite`, chantier COURS, 14/12/2026) : écrit d'après le manuel 4h
+  (introduction p. 157, explorations 1–6 p. 158–162, synthèses 1–10 p. 163–174, exercices 1–38 p. 180–194 ; p. 175–179
+  non fournies), en partant de `6e-6h/probabilites` (inchangé ; slug DIFFÉRENT, `probabilite` au singulier comme le titre
+  du manuel). Fichiers : `chapters/6e-4h/probabilite.ts` (en-tête, « Avant de commencer : du hasard aux nombres »,
+  formulaire, synthèse, quiz 64gen67) et trois parties `…/partie-{evenements,calculer,outils}.ts` ; lexique
+  `lexiques/6e-4h/probabilite.ts` (36 mots).
+  - **Plan = synthèses du manuel, la 7 et la 8 ⁄ la 9 et la 10 regroupées** (8 points, 3 parties) : « Expériences et
+    événements » 1 `experience-aleatoire` (5.1–5.7 : expérience aléatoire, issue, **catégorie d'épreuves** Ω « on dit aussi
+    univers », événement, tableau d'exemples dé ⁄ pièce ⁄ deux dés ⁄ ampoule, phénomènes naturels, élémentaire, réalisé,
+    impossible, certain, contraires ; ex. 3, 5), 2 `operations-evenements` (5.8–5.10 : « A ou B » = A ∪ B, « A et B » =
+    A ∩ B, indépendants, incompatibles ; ex. 11) ; « Calculer une probabilité » 3 `frequence-probabilite` (probabilité
+    **a posteriori** : les 26 élèves × 10 lancers, fréquences cumulées ; **a priori** ; expl. 1, ex. 1, 10), 4 `proprietes`
+    (tableau fréquences ⁄ probabilités, impossible ⁄ certain, « ou », contraire, loi de la somme, loi du produit ; ex. 1, 9,
+    16, 18, 21, 31), 5 `equiprobabilite` (5.11, cas favorables ⁄ cas possibles, contre-exemple des deux dés, diagramme
+    cartésien ; expl. 3, ex. 4, 15, 20 a, 24 ; « quand on ne peut plus compter : des aires », ex. 36) ; « Outils et
+    conditionnement » 6 `arbre-pondere` (produit sur un chemin, somme des chemins, avec ⁄ sans remise, série ⁄ parallèle ;
+    expl. 4, ex. 6, 13, 32, 37), 7 `venn-tableau` (Venn, trois ovales, tableau à double entrée, remarque sur les lignes
+    incompatibles, « ni A ni B » ; expl. 5, ex. 7, 8, 12, 14, 28), 8 `probabilite-conditionnelle` (5.12, 5.13, notée aussi
+    P(A si B), formule P(B|A) = P(A ∩ B) ⁄ P(A), tableau, arbres « conditionnels » ; expl. 6, ex. 20 b, 24 b, 25, 26).
+  - **Démonstrations = celles du manuel seulement** (2, `exempleLibre` « Démonstration — … », point 8) : la formule de la
+    probabilité conditionnelle justifiée par le tableau (effectifs divisés par N) et par les arbres (P(G ∩ E) =
+    P(G) · P(E|G)). Le reste n'est pas démontré au manuel : simples explications (« Pourquoi retirer A et B ? »,
+    « Pourquoi multiplier ? » par les 25 couples équiprobables).
+  - **Retiré de la 6e (6h)** : dénombrement (factorielle, permutations, dérangements, formule D(n)), formule et théorème de
+    Bayes, loi des probabilités totales comme théorème et partition (les chemins s'additionnent sur l'arbre, comme à la
+    synthèse 6), vocabulaire des tests (sensibilité, spécificité, faux positifs), épreuves répétées comptées par positions,
+    écart relatif et seuils de décision, inclusion-exclusion nommée, Monty Hall, Méré (seulement dans l'encart Pascal ⁄
+    Fermat, par le problème des partis), loi des grands nombres démontrée, vidéos ; ateliers `bayes-test-medical-widget`,
+    `derangements-widget`, `binomiale-positions-widget`, `anniversaires-widget`, `monty-hall-widget` NON repris. Repris
+    tels quels : `stabilisation-frequences-widget` (point 3), `deux-des-widget` (point 5), `fiabilite-montage-widget` et
+    `arbre-tirages-widget` (point 6), `venn-double-entree-widget` (point 7) ; figures `frequencyStabilization` (les 26
+    relevés), `vennDiagram`, `weightedTree` (urne 5 R ⁄ 3 B sans remise, deux arbres « conditionnels » des langues),
+    `outcomeGrid`, `categoricalBarChart` (sommes de deux dés), `vectorPlane.regions` (cible du parachutiste) ; aucune photo
+    du manuel, aucun atelier nouveau.
+  - **Imprécisions du manuel non recopiées** : synthèse 4, « A impossible ⇔ P(A) = 0 » et « A certain ⇔ P(A) = 1 » écrits
+    « ⇒ », avec l'encadré « Et dans l'autre sens ? » (vrai quand Ω est fini et chaque résultat de probabilité non nulle ;
+    une ampoule qui dure exactement 1 500 h : possible, de probabilité nulle) ; exploration 4 c (A redéfini) et ex. 17 c
+    (« en panne » ambigu) non repris ; ex. 33 C (combinaisons C(6,2)·C(8,5)⁄C(14,7)) non repris ; ex. 32 c vaut
+    ≈ 0,749 (1 − 0,4865³ − 0,5135³ = 0,74945), pas 0,750. Exemples repris avec d'autres nombres quand c'est possible
+    (dé truqué P(6) = 1⁄4, étagères 1 ⁄ 2 ⁄ 5, élèves 0,8 et 0,5, P(A) = 0,4 et P(A ∪ B) = 0,7, vacances 150 ⁄ 70 ⁄ 50 ⁄ 30,
+    club de sport 80 ⁄ 45 ⁄ 30 ⁄ 18, langues 120 étudiants, sondage 200 personnes, contrôle technique 25 % ⁄ 40 % ⁄ 10 %,
+    cible 10 ⁄ 30 ⁄ 50 m…) ; les relevés des 26 élèves et la fréquence 48,65 % des naissances de filles gardés (données).
+  - **Encarts** : 8 « Le sais-tu ? » (hasard ⁄ alea ⁄ chance, Buffon et Pearson ⁄ Jacques Bernoulli 1713, Pascal et Fermat
+    1654 et le problème des partis, Galilée et les trois dés, Laplace 1814, Huygens 1657, Euler 1768 ⁄ Venn 1880,
+    Kolmogorov 1933) et 8 « À quoi ça sert ? » (tirage du Lotto, « ET » ⁄ « OU » d'un moteur de recherche, « 70 % de pluie »,
+    trois détecteurs de fumée 0,992, dés de casino, contrôle qualité 306⁄380, daltonisme, test positif 18⁄67) ; images
+    déjà présentes seulement (bernoulli-jacob, pascal, galilee, huygens, euler, lottery-balls, meteo-radar,
+    production-ampoules, clinical-trial).
+  - **Cartes « S'entraîner »** (`chantier: '6e-4h'`, PROVISOIRES, à aligner par le coordinateur) : 64gen58 (point 3), 64gen60
+    et 64gen65 (point 4), 64gen62 (point 5), 64gen61 et 64gen64 (point 6), 64gen57 (point 7), 64gen63, 64gen59 et 64gen66
+    détective (point 8), quiz 64gen67 dans la synthèse. Points 1 et 2 sans carte.
+  - **Prérequis** : liens nommés vers `4e/statistique-descriptive#frequences` (fréquences, effectifs cumulés) et
+    `4e/equations-inequations-second-degre#signe-trinome` (le symbole ∪) ; aucun chapitre du site ne fait les ensembles ⁄
+    Venn avant celui-ci ; aucun `utilise` (même année : aucun chapitre de 6e (4h) n'en sert).
+  - **Registres** : `ENONCES_DEMONSTRATION['probabilite']` (43 énoncés par clé, slug dans `CHAPITRES_ENONCES_VERIFIES`),
+    `QUESTIONS_COMPREHENSION[…]` (16 questions), `questionsFormules/niveau6e4h.ts` (7 questions) ; français simple déclaré
+    (thème `probabilites` : seuls les mots employés doivent être au lexique). « a priori » (liste noire des mots de manuel)
+    admis parce qu'il est au lexique (forme de « probabilité a priori »). Nombres recalculés :
+    `scratchpad/6e4h/ch5/cours/calculs.py` (143 vérifications, toutes justes).
+  - **`VennDiagram` (composant partagé)** : la ligne « hors A et B : n » du mode `counts` était écrite en dur ; elle reprend
+    désormais `labelA` ⁄ `labelB` (« hors E et F : 60 » ici). Rendu identique pour la 6e (6h) (A, B).
+  - **Vérifications (14/12/2026)** : `npm run build` complet (138 pages pré-rendues, dont 99 du guide : +1 chapitre et +1
+    fiche de contenu ; 38 liens de chapitres dans l'accueil pré-rendu ; lisibilité 8 299 mots, 867 phrases, 9,6 mots par
+    phrase, 0 > 25 ; liens, énoncés stricts, aides OK) ; `controle:lecture` OK (P(B|A) lu « probabilité de B sachant A »,
+    $\overline{A}$ « A barre ») ; `scripts/verif-6e4h/ch5-cours-verif-texte.mjs` (1 751 chaînes, KaTeX strict, champs bruts,
+    contenus interdits — combinaison, arrangement, factorielle, permutation, dérangement, Bayes, espérance, binomiale,
+    probabilités totales ⁄ partition, « impossible ⇔ », sensibilité, Monty Hall : 0 problème) ;
+    `scripts/verif-6e4h/ch5-cours-apercu-figures.mjs` (11 figures, 0 étiquette rognée) ;
+    `scripts/verif-6e4h/ch5-cours-verif-page.mjs` (carte, 8 points, Réviser, S'entraîner à 390 ⁄ 1 280 px, clair ⁄ sombre :
+    44 vues, 0 `$`, 0 `[[`, 0 erreur KaTeX, 0 « combinaison ⁄ Bayes ⁄ espérance », 0 formule qui déborde — 20 formules
+    longues coupées en plusieurs `$…$` —, 0 étiquette rognée — la grille des 36 couples sans nom d'axe vertical, dit dans
+    la légende —, 0 défilement, 0 erreur console ; accueil sans choix et 6e (4h) choisie, « Reprendre », recherche
+    « équiprobabilité » → chapitre) ; `scripts/verif-6e4h/ch5-cours-verif-ateliers.mjs` (5 ateliers × 4 vues : 20
+    ouvertures, 0 NaN ⁄ « $ », 0 erreur).

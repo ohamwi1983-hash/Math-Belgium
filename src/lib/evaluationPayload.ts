@@ -1135,6 +1135,70 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
     { cle: 'Exemple résolu — un rectangle dans un cube', enonce: "$ABCDEFGH$ est un cube d'arête $2$ ; $M$, $N$, $P$, $Q$ sont les milieux de $[AB]$, $[BC]$, $[GH]$ et $[HE]$. Justifie que $M$, $N$, $P$, $Q$ sont coplanaires, démontre que $MNPQ$ est un rectangle et calcule son aire." },
   ],
   },
+  // 6e (4h) — Probabilité (`src/content/chapters/6e-4h/probabilite/`).
+  // Appariement PAR CLÉ (build strict : `CHAPITRES_ENONCES_VERIFIES`) — la clé est le badge ou le label du bloc d'exemple.
+  // Démonstrations = celles du manuel 4h (formule de la probabilité conditionnelle, par le tableau et par l'arbre).
+  probabilite: {
+  'experience-aleatoire': [
+    { cle: 'la catégorie d’épreuves d’un dé', enonce: "On lance un dé cubique bien équilibré et on lit le nombre sur la face du dessus. Donne la catégorie d'épreuves $\\Omega$ de cette expérience aléatoire." },
+    { cle: 'un dé à 12 faces', enonce: "On lance une fois un dé à 12 faces bien équilibré, numérotées de 1 à 12. Donne la catégorie d'épreuves, cite un événement impossible, un événement élémentaire et un événement certain, puis écris l'événement « obtenir un multiple de 4 » sous forme d'ensemble." },
+    { cle: 'trois lancers d’une pièce', enonce: "On lance trois fois de suite une pièce de monnaie et on note la suite des piles et des faces. Écris $\\Omega$, l'événement $A$ « obtenir deux piles et une face » et son contraire $\\overline{A}$." },
+  ],
+  'operations-evenements': [
+    { cle: 'ou et et avec un dé', enonce: "On lance un dé. $A$ : « obtenir un nombre pair » et $B$ : « obtenir au moins 4 ». Écris les événements « $A$ ou $B$ » et « $A$ et $B$ » sous forme d'ensembles." },
+    { cle: 'ou et et avec un jeu de cartes', enonce: "On tire une carte d'un jeu de 52 cartes. $A$ : « tirer un cœur » et $B$ : « tirer un roi ». Décris les événements « $A$ ou $B$ » et « $A$ et $B$ » et dis combien de cartes chacun contient." },
+    { cle: 'deux tirages avec remise', enonce: "Une urne contient 5 boules rouges et 3 boules vertes. On tire une boule, on la remet, puis on tire une seconde boule. Les événements « la première boule est rouge » et « la seconde boule est verte » sont-ils indépendants ? Justifie." },
+    { cle: 'indépendants ou pas ?', enonce: "Les résultats sont-ils indépendants ? (a) On jette un dé et une pièce. (b) On tire deux billes sans remise d'une boîte. (c) Deux joueurs tirent un penalty l'un après l'autre. (d) On tire les boules du Lotto une à une. Justifie chaque réponse." },
+  ],
+  'frequence-probabilite': [
+    { cle: 'un dé suspect lancé 6 000 fois', enonce: "On lance un dé 6 000 fois ; les faces 1 à 6 sortent dans l'ordre 998, 602, 1 003, 1 001, 1 395 et 1 001 fois. Estime la probabilité de chaque face. Le dé est-il bien équilibré ?" },
+    { cle: 'estimer la chance d’un 421', enonce: "Un tableur simule 10 séries de 1 000 lancers de trois dés et compte les « 421 » : 30, 24, 28, 31, 22, 26, 29, 25, 27 et 30. Estime la probabilité d'obtenir 421." },
+    { cle: 'le lièvre et la tortue', enonce: "Au jeu du lièvre et de la tortue, un 6 fait gagner le lièvre ; sinon la tortue avance d'une case et gagne si elle franchit 6 cases avant le premier 6. Sur 40 parties simulées, la tortue en gagne 13. Estime la probabilité de gagner de chacun." },
+  ],
+  proprietes: [
+    { cle: 'un dé truqué', enonce: "Un dé est truqué : le 6 sort avec la probabilité $\\dfrac{1}{4}$ et les autres faces sont équiprobables. Calcule la probabilité d'obtenir 2, de ne pas obtenir 2, d'obtenir un nombre pair, puis un nombre impair." },
+    { cle: 'trois étagères au supermarché', enonce: "Un client se sert en haut d'un rayon deux fois plus souvent qu'en bas, et au milieu cinq fois plus souvent qu'en bas. Donne la probabilité de chacune des trois étagères." },
+    { cle: 'deux élèves face à un problème', enonce: "Deux élèves cherchent un problème sans se parler ; ils le résolvent avec les probabilités $0{,}8$ et $0{,}5$. Quelle est la probabilité que le problème ne soit pas résolu ?" },
+    { cle: 'retrouver P(B) quand A et B sont indépendants', enonce: "$A$ et $B$ sont deux événements indépendants, avec $P(A) = 0{,}4$ et $P(A \\text{ ou } B) = 0{,}7$. Calcule $P(B)$." },
+    { cle: 'le lièvre et la tortue : le calcul', enonce: "Au jeu du lièvre et de la tortue, la tortue gagne si les 6 premiers lancers d'un dé ne donnent jamais 6. Calcule la probabilité de gagner de la tortue et celle du lièvre." },
+  ],
+  equiprobabilite: [
+    { cle: 'au moins 3 avec un dé', enonce: "On lance un dé bien équilibré. Calcule la probabilité de l'événement « obtenir au moins 3 »." },
+    { cle: 'tirer une carte', enonce: "On tire une carte au hasard d'un jeu de 52 cartes. Calcule la probabilité de tirer une carte rouge, une dame, un pique, une figure." },
+    { cle: 'contre-exemple : la somme de deux dés', enonce: "On lance deux dés et on note la somme : il y a 11 sommes possibles. Peut-on dire que la probabilité d'obtenir une somme impaire vaut $\\dfrac{5}{11}$ ? Calcule-la." },
+    { cle: 'qui a le plus de chances de gagner ?', enonce: "Léa et Tom lancent deux dés bien équilibrés. Léa gagne si la somme vaut 9, Tom si elle vaut 6. Qui a le plus de chances de gagner ?" },
+    { cle: 'le 421, calculé a priori', enonce: "On lance trois dés bien équilibrés. Calcule la probabilité d'obtenir un 4, un 2 et un 1, dans n'importe quel ordre." },
+    { cle: 'équiprobables ou pas ?', enonce: "Les résultats sont-ils équiprobables ? (a) La nationalité d'une personne choisie parmi 3 Belges et 5 Italiens. (b) La lettre d'un carton tiré parmi B, A, N, A, N, E. (c) La valeur d'une carte tirée d'un jeu de 52. Si oui, donne leur probabilité." },
+    { cle: 'trois lettres dans trois enveloppes', enonce: "On glisse au hasard trois lettres dans trois enveloppes adressées, une par enveloppe. Calcule la probabilité que chaque lettre soit dans la bonne enveloppe, qu'une seule le soit, qu'aucune ne le soit." },
+    { cle: 'un parachutiste sur une cible', enonce: "Un parachutiste se pose au hasard sur une cible de trois cercles de même centre, de rayons 10 m, 30 m et 50 m. La probabilité d'une zone est proportionnelle à son aire. Calcule la probabilité de chaque zone, puis celle de se poser dans le disque de rayon 30 m." },
+  ],
+  'arbre-pondere': [
+    { cle: 'une urne, deux tirages avec remise', enonce: "Une urne contient 2 boules bleues et 3 orange. On tire deux boules avec remise. Construis l'arbre pondéré et calcule la probabilité de tirer une bleue puis une orange." },
+    { cle: 'orange au second tirage', enonce: "Une urne contient 2 boules bleues et 3 orange ; on tire deux boules avec remise. Calcule la probabilité d'obtenir une boule orange au second tirage." },
+    { cle: 'deux rouges, avec ou sans remise', enonce: "Une urne contient 5 boules rouges et 3 bleues ; on tire deux boules. Calcule $P(RR)$ avec remise, puis sans remise. Sans remise, calcule aussi la probabilité d'obtenir exactement une rouge, puis au moins une rouge." },
+    { cle: 'deux couleurs différentes', enonce: "Une urne contient 5 boules bleues et 4 rouges. On tire deux boules sans remise. Calcule la probabilité d'obtenir deux boules de couleurs différentes." },
+    { cle: 'trois tirages : avec et sans remise', enonce: "Une urne contient 7 boules vertes et 3 jaunes ; on tire trois boules. Calcule la probabilité de tirer trois boules de même couleur, puis deux vertes et une jaune, avec remise puis sans remise." },
+    { cle: 'garçons et filles dans une famille de trois enfants', enonce: "La fréquence des naissances de filles se stabilise à $48{,}65\\,\\%$ ; on suppose les naissances indépendantes. Dans une famille de trois enfants, calcule la probabilité d'avoir exactement un garçon, au moins un garçon, au moins un enfant de chaque sexe." },
+    { cle: 'montage en série ou en parallèle', enonce: "Deux composants indépendants fonctionnent avec les probabilités $0{,}9$ et $0{,}8$. Calcule la probabilité que l'appareil fonctionne s'ils sont montés en série, puis en parallèle." },
+  ],
+  'venn-tableau': [
+    { cle: 'les vacances de 150 élèves', enonce: "Sur 150 élèves, 70 sont partis à l'étranger, 50 ont rejoint leur famille et 30 ont rejoint leur famille à l'étranger. Construis le diagramme de Venn, puis calcule la probabilité qu'un élève choisi au hasard soit parti à l'étranger mais pas en famille, puis en famille ou à l'étranger." },
+    { cle: 'natation et tennis en vacances', enonce: "Un camp accueille 90 personnes : 50 font de la natation, 40 du tennis, dont 15 font aussi de la natation. Quelle est la probabilité qu'une personne choisie au hasard ne pratique aucun de ces deux sports ?" },
+    { cle: 'trois langues sur 60 élèves', enonce: "Sur 60 élèves, 30 apprennent l'anglais, 24 l'allemand et 20 le néerlandais ; 10 apprennent l'anglais et l'allemand, 8 l'anglais et le néerlandais, 6 l'allemand et le néerlandais, et 3 les trois. Quelle est la probabilité qu'un élève choisi au hasard apprenne exactement une de ces langues ?" },
+    { cle: 'un club de sport', enonce: "Un club de natation et de judo compte 80 inscrits, dont 45 filles ; chaque membre suit un seul sport. Le judo compte 30 élèves, dont 18 garçons. Complète un tableau à double entrée et calcule la probabilité qu'un membre choisi au hasard soit une fille qui fait de la natation." },
+    { cle: 'viande et glace au menu', enonce: "Dans un restaurant, 70 % des menus proposent de la viande, 40 % de la glace et 15 % ni l'une ni l'autre. Présente les données dans un tableau à double entrée, puis calcule $P(V \\text{ et } G)$, $P(V \\text{ et } \\overline{G})$ et $P(V \\text{ ou } G)$." },
+  ],
+  'probabilite-conditionnelle': [
+    { cle: 'un judoka au hasard', enonce: "Un club compte 80 inscrits ; 30 font du judo, dont 18 garçons. On choisit un membre au hasard. Quelle est la probabilité que ce soit un garçon, si on sait qu'il fait du judo ?" },
+    { cle: 'Démonstration — la formule, à partir d’un tableau', enonce: "Les résultats d'une expérience sont équiprobables et rangés dans un tableau à double entrée. Justifie, à partir des effectifs du tableau, que $P(B|A) = \\dfrac{P(A \\cap B)}{P(A)}$." },
+    { cle: 'un sondage avant une élection', enonce: "On interroge 200 personnes, dont 120 femmes. Parmi les femmes, 30 % votent B et 20 % votent A ; parmi les hommes, 25 % votent C ; au total, 40 % votent B. Calcule $P(\\text{A})$, $P(\\text{A ou C} \\,|\\, \\text{femme})$ et $P(\\text{homme} \\,|\\, \\text{B})$." },
+    { cle: 'Démonstration — la formule, à partir des arbres', enonce: "À partir d'un arbre pondéré dont le premier niveau porte $G$ et le second $E$, justifie que $P(E|G) = \\dfrac{P(E \\cap G)}{P(G)}$." },
+    { cle: 'indépendants ou pas ?', enonce: "Dans une école de 120 étudiants (60 filles, 60 garçons), 40 étudiants choisissent l'allemand, dont 20 filles, et 25 l'italien, dont 10 filles. Le choix de l'allemand est-il indépendant du fait d'être une fille ? Et celui de l'italien ?" },
+    { cle: 'tirer les cartes', enonce: "On tire une carte d'un jeu de 52 cartes. $A$ : « carte rouge », $B$ : « dame », $C$ : « pique », $D$ : « figure ». Calcule $P(B|C)$ et $P(D|A)$. $B$ et $C$ sont-ils indépendants ?" },
+    { cle: 'le contrôle technique', enonce: "25 % des véhicules ont des freins défectueux ; 40 % d'entre eux ont aussi un éclairage défectueux, contre 10 % des véhicules aux freins bien réglés. Calcule la probabilité qu'un véhicule ait un éclairage défectueux, puis la probabilité que ses freins soient défectueux sachant que son éclairage est bon." },
+    { cle: 'deux dés et une information', enonce: "On lance deux dés bien équilibrés. On sait qu'au moins un des deux résultats est pair. Quelle est la probabilité que la somme soit au plus 7 ?" },
+  ],
+  },
   // Appariement PAR CLÉ (build strict : `CHAPITRES_ENONCES_VERIFIES`) — la clé est le badge (ou le
   // label, ou le début du contenu) du bloc d'exemple du cours (`src/content/chapters/6e-6h/fonctions-exponentielles.ts`).
   'fonctions-exponentielles': {
@@ -3365,7 +3429,7 @@ export function apparierEnoncesDemonstration(chapitreSlug: string, section: Chap
 
 /** Chapitres dont l'appariement énoncé ↔ exemple est EXIGÉ complet au build (aucun énoncé orphelin,
  * aucun bloc sans énoncé). */
-export const CHAPITRES_ENONCES_VERIFIES = ['fonctions-reciproques-cyclometriques', 'fonctions-exponentielles-logarithmes', 'integrales-primitives', 'calcul-vectoriel-espace', 'analytique-espace', 'fonctions-logarithmes', 'fonctions-exponentielles', 'primitives-integrales', 'caracteristiques-fonctions-reference', 'trigonometrie', 'equations-inequations-second-degre', 'statistique-descriptive', 'suites', 'limites-asymptotes', 'fonction-second-degre', 'cercle-trigonometrique-triangles', 'geometrie-dans-espace', 'calcul-vectoriel', 'geometrie-analytique-plane', 'derivees-applications', 'nombres-complexes', 'fonctions-composees', 'probabilites', 'analyse-combinatoire', 'variables-aleatoires', 'lieux-geometriques', 'coniques', 'statistique-deux-variables', 'nombres-reels-suites', 'fonctions-trigonometriques', 'limites-et-asymptotes', 'continuite', 'derivees-et-applications', 'statistique-a-deux-variables', 'equations-inequations-trigonometriques', 'orthogonalite-espace', 'geometrie-vectorielle', 'geometrie-analytique-espace']
+export const CHAPITRES_ENONCES_VERIFIES = ['fonctions-reciproques-cyclometriques', 'fonctions-exponentielles-logarithmes', 'integrales-primitives', 'calcul-vectoriel-espace', 'analytique-espace', 'probabilite', 'fonctions-logarithmes', 'fonctions-exponentielles', 'primitives-integrales', 'caracteristiques-fonctions-reference', 'trigonometrie', 'equations-inequations-second-degre', 'statistique-descriptive', 'suites', 'limites-asymptotes', 'fonction-second-degre', 'cercle-trigonometrique-triangles', 'geometrie-dans-espace', 'calcul-vectoriel', 'geometrie-analytique-plane', 'derivees-applications', 'nombres-complexes', 'fonctions-composees', 'probabilites', 'analyse-combinatoire', 'variables-aleatoires', 'lieux-geometriques', 'coniques', 'statistique-deux-variables', 'nombres-reels-suites', 'fonctions-trigonometriques', 'limites-et-asymptotes', 'continuite', 'derivees-et-applications', 'statistique-a-deux-variables', 'equations-inequations-trigonometriques', 'orthogonalite-espace', 'geometrie-vectorielle', 'geometrie-analytique-espace']
 
 /** Bloc de DÉMONSTRATION (« Démonstration — … », « Démonstration alternative — … ») : seuls ces
  * blocs alimentent le type « Formule + démonstration ». Les exemples résolus (calculs) ne sont plus
@@ -6018,6 +6082,85 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
       {
         enonce: "Pourquoi faut-il vérifier la solution du système avant de répondre au problème ?",
         corrige: "Le système ne sait pas ce que représentent les inconnues. Un nombre de personnes doit être entier et positif : une valeur décimale ou négative signale souvent une erreur de traduction.",
+  probabilite: {
+    'experience-aleatoire': [
+      {
+        enonce: "Pourquoi lancer un dé est-il une expérience aléatoire ?",
+        corrige: "On peut le relancer autant de fois qu'on veut dans les mêmes conditions. On connaît d'avance tous les résultats possibles, de 1 à 6. Mais on ne peut pas prévoir celui qui va sortir : c'est le hasard.",
+      },
+      {
+        enonce: "Pourquoi « somme paire » et « somme impaire » sont-ils des événements contraires, au lancer de deux dés ?",
+        corrige: "Toute somme est soit paire, soit impaire, jamais les deux. Les deux événements se partagent donc tous les résultats possibles, sans en avoir aucun en commun.",
+      },
+    ],
+    'operations-evenements': [
+      {
+        enonce: "Pourquoi le roi de cœur fait-il partie de l'événement « tirer un cœur ou un roi » ?",
+        corrige: "En mathématiques, « $A$ ou $B$ » est réalisé quand $A$ se réalise, ou $B$, ou les deux. Le roi de cœur réalise les deux à la fois.",
+      },
+      {
+        enonce: "Pourquoi deux tirages sans remise ne sont-ils pas indépendants ?",
+        corrige: "La première boule n'est pas remise : l'urne a changé. Les chances du second tirage dépendent donc du résultat du premier.",
+      },
+    ],
+    'frequence-probabilite': [
+      {
+        enonce: "Pourquoi faut-il un très grand nombre d'essais pour estimer une probabilité par une fréquence ?",
+        corrige: "Sur peu d'essais, la fréquence varie beaucoup d'une série à l'autre. Plus on répète l'expérience, plus elle se stabilise près d'une valeur : c'est cette valeur qu'on retient.",
+      },
+      {
+        enonce: "Pourquoi la probabilité d'obtenir 6 avec un dé bien équilibré est-elle connue a priori ?",
+        corrige: "Le dé est symétrique : aucune face n'est favorisée. Les 6 faces ont donc la même probabilité, $\\dfrac{1}{6}$, sans qu'il faille le lancer.",
+      },
+    ],
+    proprietes: [
+      {
+        enonce: "Pourquoi retire-t-on $P(A \\cap B)$ dans la formule de $P(A \\cup B)$ ?",
+        corrige: "Les résultats communs à $A$ et à $B$ sont comptés une fois dans $P(A)$ et une fois dans $P(B)$. On les retire une fois pour ne les compter qu'une seule fois.",
+      },
+      {
+        enonce: "Pourquoi deux événements incompatibles, de probabilités non nulles, ne sont-ils jamais indépendants ?",
+        corrige: "Incompatibles, ils ne se réalisent jamais ensemble : $P(A \\cap B) = 0$. Mais $P(A) \\times P(B)$ n'est pas nul. La loi du produit n'est donc pas vérifiée.",
+      },
+    ],
+    equiprobabilite: [
+      {
+        enonce: "Pourquoi ne peut-on pas dire que la somme 2 a la probabilité $\\dfrac{1}{11}$ au lancer de deux dés ?",
+        corrige: "Les 11 sommes ne sont pas équiprobables. La somme 2 n'arrive qu'avec $(1\\,;1)$, une fois sur 36 couples, alors que la somme 7 arrive 6 fois.",
+      },
+      {
+        enonce: "Pourquoi compare-t-on des aires, et pas des rayons, pour un parachutiste qui se pose au hasard sur une cible ?",
+        corrige: "La probabilité d'une zone est proportionnelle à son aire. Or l'aire d'un disque dépend du carré du rayon : doubler le rayon multiplie l'aire par 4.",
+      },
+    ],
+    'arbre-pondere': [
+      {
+        enonce: "Pourquoi multiplie-t-on les probabilités le long d'un chemin d'un arbre ?",
+        corrige: "Avec 5 boules numérotées et deux tirages avec remise, il y a $5 \\times 5 = 25$ couples équiprobables. Si 2 boules sont bleues et 3 orange, $2 \\times 3 = 6$ couples donnent « bleue puis orange » : $\\dfrac{6}{25} = \\dfrac{2}{5} \\cdot \\dfrac{3}{5}$.",
+      },
+      {
+        enonce: "Pourquoi la somme des probabilités de tous les chemins d'un arbre vaut-elle 1 ?",
+        corrige: "Chaque résultat possible correspond à un seul chemin, et deux chemins ne se réalisent jamais ensemble. Les chemins se partagent donc toute la catégorie d'épreuves, de probabilité 1.",
+      },
+    ],
+    'venn-tableau': [
+      {
+        enonce: "Pourquoi commence-t-on par la partie commune pour remplir un diagramme de Venn ?",
+        corrige: "Les effectifs de $A$ et de $B$ comprennent tous les deux la partie commune. Une fois celle-ci connue, on trouve « $A$ seulement » et « $B$ seulement » par soustraction.",
+      },
+      {
+        enonce: "Pourquoi la probabilité de « ni $A$ ni $B$ » n'est-elle pas $1 - P(A) - P(B)$ ?",
+        corrige: "« Ni $A$ ni $B$ » est le contraire de « $A$ ou $B$ ». Retirer $P(A)$ puis $P(B)$ retire deux fois la partie commune. Il faut calculer $1 - P(A \\cup B)$.",
+      },
+    ],
+    'probabilite-conditionnelle': [
+      {
+        enonce: "Pourquoi la probabilité du roi de cœur passe-t-elle de $\\dfrac{1}{52}$ à $\\dfrac{1}{13}$ quand on sait que la carte est un cœur ?",
+        corrige: "Savoir que la carte est un cœur limite les cas possibles aux 13 cœurs. Parmi eux, un seul est le roi de cœur.",
+      },
+      {
+        enonce: "Pourquoi $P(\\text{garçon} \\,|\\, \\text{judo})$ et $P(\\text{judo} \\,|\\, \\text{garçon})$ sont-elles différentes ?",
+        corrige: "Le numérateur est le même, les garçons qui font du judo. Mais on divise une fois par le nombre de judokas, une fois par le nombre de garçons.",
       },
     ],
   },
