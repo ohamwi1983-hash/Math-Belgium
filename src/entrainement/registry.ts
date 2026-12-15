@@ -99,6 +99,9 @@ export const CH_64_PROBABILITE: ChapitreInfo = { chantier: '6e-4h', chapitreSlug
 // même constante, créée à l'identique par les deux chantiers.
 // Slug `combinatoire` (et non `analyse-combinatoire`, pris par la 6e (6h) : plusieurs registres cherchent un chapitre par son slug seul).
 export const CH_64_COMBINATOIRE: ChapitreInfo = { chantier: '6e-4h', chapitreSlug: 'combinatoire', chapitreTitle: 'Analyse combinatoire' }
+// 6e (4h), chapitre « Variables aléatoires et lois de probabilités » (15/12/2026) — 64gen83–89 (GÉNÉRATEURS A) et 64gen90–99
+// (GÉNÉRATEURS B) : même constante, créée à l'identique par les deux chantiers.
+export const CH_64_LOIS_PROBABILITE: ChapitreInfo = { chantier: '6e-4h', chapitreSlug: 'lois-probabilite', chapitreTitle: 'Variables aléatoires et lois de probabilités' }
 const CH_4E_CARACTERISTIQUES_FONCTIONS_REFERENCE: ChapitreInfo = { chantier: '4e', chapitreSlug: 'caracteristiques-fonctions-reference', chapitreTitle: "Caractéristiques d'une fonction et fonctions de référence" }
 const CH_4E_STATISTIQUE_DESCRIPTIVE: ChapitreInfo = { chantier: '4e', chapitreSlug: 'statistique-descriptive', chapitreTitle: 'Statistique descriptive à une variable' }
 const CH_4E_CERCLE_TRIGONOMETRIQUE_TRIANGLES: ChapitreInfo = { chantier: '4e', chapitreSlug: 'cercle-trigonometrique-triangles', chapitreTitle: 'Cercle trigonométrique & triangles quelconques' }
@@ -856,4 +859,14 @@ export const ENTRAINEMENT_REGISTRY: Record<string, EntrainementEntry> = {
   '64gen79': entree(CH_64_COMBINATOIRE, () => import('./6e-4h/App64gen79').then((m) => ({ default: m.App64gen79 }))), // ← 6gen109 (détective d'erreurs)
   '64gen80': entree(CH_64_COMBINATOIRE, () => import('./6e-4h/App64gen80').then((m) => ({ default: m.App64gen80 }))), // ← 6gen70 (quiz vrai/faux, banque triée)
   // --- fin 64gen76–82 ---
+  // --- 64gen83–89 : 6e (4h), « Variables aléatoires et lois de probabilités » (chantier GÉNÉRATEURS A, 15/12/2026) — copies
+  // séparées de générateurs 6e (6h) réduites aux familles du manuel 4h ---
+  '64gen83': entree(CH_64_LOIS_PROBABILITE, () => import('./6e-4h/App64gen83').then((m) => ({ default: m.App64gen83 }))), // ← 6gen49 variable discrète, loi, espérance, jeu équitable
+  '64gen84': entree(CH_64_LOIS_PROBABILITE, () => import('./6e-4h/App64gen84').then((m) => ({ default: m.App64gen84 }))), // ← 6gen110 variance et écart-type (sans « risque »)
+  '64gen85': entree(CH_64_LOIS_PROBABILITE, () => import('./6e-4h/App64gen85').then((m) => ({ default: m.App64gen85 }))), // ← 6gen50 loi binomiale
+  '64gen86': entree(CH_64_LOIS_PROBABILITE, () => import('./6e-4h/App64gen86').then((m) => ({ default: m.App64gen86 }))), // ← 6gen112 fonction de répartition
+  '64gen87': entree(CH_64_LOIS_PROBABILITE, () => import('./6e-4h/App64gen87').then((m) => ({ default: m.App64gen87 }))), // ← 6gen113 densité de probabilité
+  '64gen88': entree(CH_64_LOIS_PROBABILITE, () => import('./6e-4h/App64gen88').then((m) => ({ default: m.App64gen88 }))), // ← 6gen114 discrète ou continue ?
+  '64gen89': entree(CH_64_LOIS_PROBABILITE, () => import('./6e-4h/App64gen89').then((m) => ({ default: m.App64gen89 }))), // ← 6gen115 loi uniforme continue (sans « inverse »)
+  // --- fin 64gen83–89 ---
 }

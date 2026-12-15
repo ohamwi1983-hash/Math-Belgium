@@ -691,4 +691,14 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'combinatoire', sectionId: 'triangle-pascal', generatorId: '64gen78', label: 'Triangle de Pascal et propriétés (64gen78)', processus: 1 },
   { chapitreSlug: 'combinatoire', sectionId: 'reconnaitre-groupement', generatorId: '64gen79', label: "Détective d'erreurs : analyse combinatoire (64gen79)", processus: 3 },
   // --- fin 64gen76–82 ---
+  // --- 64gen83–89 (chantier GÉNÉRATEURS A, 6e (4h) « Variables aléatoires et lois de probabilités », 15/12/2026) : ids de
+  // section du plan du COURS (brief du chapitre) ; slug `lois-probabilite`. ---
+  { chapitreSlug: 'lois-probabilite', sectionId: 'variable-discrete', generatorId: '64gen83', label: "Variables discrètes, loi et espérance (64gen83)", processus: 2 },
+  { chapitreSlug: 'lois-probabilite', sectionId: 'esperance-variance', generatorId: '64gen84', label: "Variance et écart-type d'une loi discrète (64gen84)", processus: 2 },
+  { chapitreSlug: 'lois-probabilite', sectionId: 'loi-binomiale', generatorId: '64gen85', label: "Loi binomiale (64gen85)", processus: 2 },
+  { chapitreSlug: 'lois-probabilite', sectionId: 'variable-discrete', generatorId: '64gen86', label: "Fonction de répartition (64gen86)", processus: 2 },
+  { chapitreSlug: 'lois-probabilite', sectionId: 'variable-continue', generatorId: '64gen87', label: "Densité de probabilité (64gen87)", processus: 2 },
+  { chapitreSlug: 'lois-probabilite', sectionId: 'discrete-ou-continue', generatorId: '64gen88', label: "Discrète ou continue ? (64gen88)", processus: 1 },
+  { chapitreSlug: 'lois-probabilite', sectionId: 'loi-uniforme-continue', generatorId: '64gen89', label: "Loi uniforme continue (64gen89)", processus: 2 },
+  // --- fin 64gen83–89 ---
 ]
