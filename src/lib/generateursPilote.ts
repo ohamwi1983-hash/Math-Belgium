@@ -659,4 +659,13 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'analytique-espace', sectionId: 'trois-plans', generatorId: '64gen53', label: "Interprétation géométrique d'un système (64gen53)", processus: 2 },
   { chapitreSlug: 'analytique-espace', sectionId: 'interpretation-solutions', generatorId: '64gen55', label: "Détective d'erreurs : géométrie analytique de l'espace (64gen55)", processus: 3 },
   // --- fin 64gen49–56 ---
+  // --- 64gen57–62 (chantier GÉNÉRATEURS A, 6e (4h) « Probabilité », 14/12/2026) : ids de section du plan du COURS
+  // (brief du chapitre). ---
+  { chapitreSlug: 'probabilite', sectionId: 'venn-tableau', generatorId: '64gen57', label: 'Probabilités et ensembles (64gen57)', processus: 2 },
+  { chapitreSlug: 'probabilite', sectionId: 'frequence-probabilite', generatorId: '64gen58', label: 'Fréquence et probabilité (64gen58)', processus: 2 },
+  { chapitreSlug: 'probabilite', sectionId: 'probabilite-conditionnelle', generatorId: '64gen59', label: 'Arbre, tableau, effectifs (64gen59)', processus: 2 },
+  { chapitreSlug: 'probabilite', sectionId: 'operations-evenements', generatorId: '64gen60', label: 'Indépendants ou incompatibles ? (64gen60)', processus: 2 },
+  { chapitreSlug: 'probabilite', sectionId: 'arbre-pondere', generatorId: '64gen61', label: 'Tirages et arbres (64gen61)', processus: 2 },
+  { chapitreSlug: 'probabilite', sectionId: 'equiprobabilite', generatorId: '64gen62', label: 'Probabilités géométriques (64gen62)', processus: 2 },
+  // --- fin 64gen57–62 ---
 ]

@@ -88,6 +88,9 @@ export const CH_64_VECTEURS_ESPACE: ChapitreInfo = { chantier: '6e-4h', chapitre
 // 6e (4h), chapitre « Géométrie analytique de l'espace » (14/12/2026) — 64gen43–48 (GÉNÉRATEURS A) et 64gen49–56 (GÉNÉRATEURS B) :
 // même constante, créée à l'identique par les deux chantiers.
 export const CH_64_ANALYTIQUE_ESPACE: ChapitreInfo = { chantier: '6e-4h', chapitreSlug: 'analytique-espace', chapitreTitle: "Géométrie analytique de l'espace" }
+// 6e (4h), chapitre « Probabilité » (14/12/2026) — 64gen57–62 (GÉNÉRATEURS A) et 64gen63–69 (GÉNÉRATEURS B) : même constante,
+// créée à l'identique par les deux chantiers.
+export const CH_64_PROBABILITE: ChapitreInfo = { chantier: '6e-4h', chapitreSlug: 'probabilite', chapitreTitle: 'Probabilité' }
 const CH_4E_CARACTERISTIQUES_FONCTIONS_REFERENCE: ChapitreInfo = { chantier: '4e', chapitreSlug: 'caracteristiques-fonctions-reference', chapitreTitle: "Caractéristiques d'une fonction et fonctions de référence" }
 const CH_4E_STATISTIQUE_DESCRIPTIVE: ChapitreInfo = { chantier: '4e', chapitreSlug: 'statistique-descriptive', chapitreTitle: 'Statistique descriptive à une variable' }
 const CH_4E_CERCLE_TRIGONOMETRIQUE_TRIANGLES: ChapitreInfo = { chantier: '4e', chapitreSlug: 'cercle-trigonometrique-triangles', chapitreTitle: 'Cercle trigonométrique & triangles quelconques' }
@@ -811,4 +814,13 @@ export const ENTRAINEMENT_REGISTRY: Record<string, EntrainementEntry> = {
   '64gen55': entree(CH_64_ANALYTIQUE_ESPACE, () => import('./6e-4h/App64gen55').then((m) => ({ default: m.App64gen55 }))), // ← 56gen175 (détective d'erreurs)
   '64gen56': entree(CH_64_ANALYTIQUE_ESPACE, () => import('./6e-4h/App64gen56').then((m) => ({ default: m.App64gen56 }))), // ← 56gen176 (quiz vrai/faux, banque propre)
   // --- fin 64gen49–56 ---
+  // --- 64gen57–62 : 6e (4h), « Probabilité » (chantier GÉNÉRATEURS A, 14/12/2026) — copies séparées de générateurs 6e (6h)
+  // réduites aux familles du manuel 4h (sans dénombrement) ---
+  '64gen57': entree(CH_64_PROBABILITE, () => import('./6e-4h/App64gen57').then((m) => ({ default: m.App64gen57 }))), // ← 6gen30 probabilités et ensembles
+  '64gen58': entree(CH_64_PROBABILITE, () => import('./6e-4h/App64gen58').then((m) => ({ default: m.App64gen58 }))), // ← 6gen75 fréquence et probabilité
+  '64gen59': entree(CH_64_PROBABILITE, () => import('./6e-4h/App64gen59').then((m) => ({ default: m.App64gen59 }))), // ← 6gen74 arbre, tableau, effectifs
+  '64gen60': entree(CH_64_PROBABILITE, () => import('./6e-4h/App64gen60').then((m) => ({ default: m.App64gen60 }))), // ← 6gen160 indépendants ou incompatibles
+  '64gen61': entree(CH_64_PROBABILITE, () => import('./6e-4h/App64gen61').then((m) => ({ default: m.App64gen61 }))), // ← 6gen31 tirages et arbres
+  '64gen62': entree(CH_64_PROBABILITE, () => import('./6e-4h/App64gen62').then((m) => ({ default: m.App64gen62 }))), // ← 6gen162 probabilités géométriques (cible)
+  // --- fin 64gen57–62 ---
 }

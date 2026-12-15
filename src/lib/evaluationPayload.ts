@@ -202,6 +202,9 @@ export type IdGenerateurPilote =
   // --- 64gen49–56 (chantier GÉNÉRATEURS B, 6e (4h) « Géométrie analytique de l'espace », 14/12/2026 ; quiz 64gen56 : thèmes) ---
   | '64gen49' | '64gen50' | '64gen51' | '64gen52' | '64gen53' | '64gen55'
   // --- fin 64gen49–56 ---
+  // --- 64gen57–62 (chantier GÉNÉRATEURS A, 6e (4h) « Probabilité », 14/12/2026) ---
+  | '64gen57' | '64gen58' | '64gen59' | '64gen60' | '64gen61' | '64gen62'
+  // --- fin 64gen57–62 ---
 
 export type { GeneratorConfig }
 
