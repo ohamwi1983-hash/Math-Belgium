@@ -73,9 +73,9 @@ export const sectionsPoisson: ChapterSection[] = [
         blocks: [
           { kind: 'para', text: R`**Énoncé.** Un standard reçoit en moyenne $0{,}8$ appel par minute, et les appels sont indépendants. Calcule la probabilité qu'entre 10 h 29 et 10 h 30 il ne reçoive aucun appel, un seul appel, puis plus d'un appel. Calcule ensuite la probabilité qu'il reçoive exactement 10 appels entre 10 h 30 et 10 h 40.` },
           { kind: 'para', text: R`Le nombre $X$ d'appels en une minute suit la loi de Poisson de paramètre $\lambda = 0{,}8$ : $P(X = k) = \dfrac{0{,}8^k}{k!}\,e^{-0{,}8}$.` },
-          { kind: 'para', text: R`Aucun appel : $P(X = 0) = \dfrac{0{,}8^0}{0!}\,e^{-0{,}8} = e^{-0{,}8} \approx 0{,}4493$.` },
-          { kind: 'para', text: R`Un seul appel : $P(X = 1) = \dfrac{0{,}8^1}{1!}\,e^{-0{,}8} \approx 0{,}3595$.` },
-          { kind: 'para', text: R`Plus d'un appel, c'est $X \geq 2$. On passe par le contraire : $P(X \geq 2) = 1 - P(X = 0) - P(X = 1)$ $= 1 - e^{-0{,}8} - 0{,}8\,e^{-0{,}8} \approx 0{,}1912$.` },
+          { kind: 'para', text: R`Aucun appel : $P(X = 0) = \dfrac{0{,}8^0}{0!}\,e^{-0{,}8}$ $= e^{-0{,}8} \approx 0{,}4493$.` },
+          { kind: 'para', text: R`Un seul appel : $P(X = 1) = \dfrac{0{,}8^1}{1!}\,e^{-0{,}8}$ $\approx 0{,}3595$.` },
+          { kind: 'para', text: R`Plus d'un appel, c'est $X \geq 2$. On passe par le contraire : $P(X \geq 2) = 1 - P(X = 0) - P(X = 1)$ $= 1 - e^{-0{,}8} - 0{,}8\,e^{-0{,}8}$ $\approx 0{,}1912$.` },
           { kind: 'para', text: R`En 10 minutes, il y a en moyenne $0{,}8 \cdot 10 = 8$ appels. Le nombre $Y$ d'appels en 10 minutes suit la loi de Poisson de paramètre $\lambda = 8$ : $P(Y = 10) = \dfrac{8^{10}}{10!}\,e^{-8} \approx 0{,}0993$.` },
           {
             kind: 'illustration',
@@ -148,7 +148,7 @@ export const sectionsPoisson: ChapterSection[] = [
               ['4', '0,1954', '0,6288'],
             ],
           },
-          { kind: 'para', text: R`$P(X \leq 1) = e^{-4} + 4\,e^{-4} = 5\,e^{-4} \approx 0{,}0916$. La loi binomiale donne $0{,}0827$ : l'écart est de moins d'un point de pourcentage.` },
+          { kind: 'para', text: R`$P(X \leq 1) = e^{-4} + 4\,e^{-4} = 5\,e^{-4}$ $\approx 0{,}0916$. La loi binomiale donne $0{,}0827$ : l'écart est de moins d'un point de pourcentage.` },
         ],
       },
       {

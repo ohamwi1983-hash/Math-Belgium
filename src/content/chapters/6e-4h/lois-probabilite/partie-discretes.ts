@@ -45,16 +45,16 @@ export const sectionsDiscretes: ChapterSection[] = [
       R`La fonction de répartition $F(x) = P(X \leq x)$ cumule les probabilités jusqu'à $x$.`,
     ],
     cartes: [
-      { question: R`On tire une carte d'un jeu de 32. $X$ vaut 0 (7 à 10), 1 (valet), 2 (dame), 3 (roi) ou 5 (as). Donne la loi de $X$.`, reponse: R`$P(X = 0) = \dfrac{4}{8}$ et $P(X = 1) = P(X = 2) = P(X = 3) = P(X = 5) = \dfrac{1}{8}$.` },
+      { question: R`On tire une carte d'un jeu de 32. $X$ vaut 0 (7 à 10), 1 (valet), 2 (dame), 3 (roi) ou 5 (as). Donne la loi de $X$.`, reponse: R`$P(X = 0) = \dfrac{4}{8}$ et $P(X = 1) = P(X = 2) = P(X = 3)$ $= P(X = 5) = \dfrac{1}{8}$.` },
       { question: R`Le tableau $0{,}2$ ; $0{,}35$ ; $0{,}1$ ; $0{,}3$ ; $0{,}15$ peut-il être une loi de probabilité ?`, reponse: R`Non : la somme vaut $1{,}1$, pas 1.` },
-      { question: R`Que vaut $F(2)$ pour la carte tirée ?`, reponse: R`$F(2) = P(X \leq 2) = \dfrac{4}{8} + \dfrac{1}{8} + \dfrac{1}{8} = \dfrac{6}{8} = 0{,}75$.` },
+      { question: R`Que vaut $F(2)$ pour la carte tirée ?`, reponse: R`$F(2) = P(X \leq 2) = \dfrac{4}{8} + \dfrac{1}{8} + \dfrac{1}{8}$ $= \dfrac{6}{8} = 0{,}75$.` },
       { question: R`« $X \geq 4$ » et « $X \leq 4$ » sont-ils contraires ?`, reponse: R`Non : ils ont la valeur $X = 4$ en commun. Le contraire de « $X \geq 4$ » est « $X \leq 3$ ».` },
     ],
     utilise: [
       {
         cible: '6e-4h/probabilite#equiprobabilite',
         poids: 'utile',
-        rappel: R`Quand toutes les issues ont la même chance : $P(A) = \dfrac{\text{nombre de cas favorables}}{\text{nombre de cas possibles}}$.`,
+        rappel: R`Quand toutes les issues ont la même chance : $P(A)$ $= \dfrac{\text{nombre de cas favorables}}{\text{nombre de cas possibles}}$.`,
       },
     ],
     blocks: [
@@ -124,7 +124,7 @@ export const sectionsDiscretes: ChapterSection[] = [
             },
           },
           { kind: 'para', text: R`Vérification : $\dfrac{4}{8} + \dfrac{1}{8} + \dfrac{1}{8} + \dfrac{1}{8} + \dfrac{1}{8} = 1$.` },
-          { kind: 'para', text: R`Moins de 2 points, c'est 0 ou 1 point : $P(X < 2) = P(X = 0) + P(X = 1) = \dfrac{4}{8} + \dfrac{1}{8} = \dfrac{5}{8}$.` },
+          { kind: 'para', text: R`Moins de 2 points, c'est 0 ou 1 point : $P(X < 2) = P(X = 0) + P(X = 1)$ $= \dfrac{4}{8} + \dfrac{1}{8} = \dfrac{5}{8}$.` },
         ],
       },
       {
@@ -161,7 +161,7 @@ export const sectionsDiscretes: ChapterSection[] = [
         label: 'Exemple résolu — la fonction de répartition des points d’une carte',
         blocks: [
           { kind: 'para', text: R`**Énoncé.** On reprend la carte tirée d'un jeu de 32 cartes. Calcule $F(2)$, puis toutes les valeurs de la fonction de répartition $F$ de $X$.` },
-          { kind: 'para', text: R`$F(2) = P(X \leq 2) = P(X = 0) + P(X = 1) + P(X = 2)$ $= \dfrac{4}{8} + \dfrac{1}{8} + \dfrac{1}{8} = \dfrac{6}{8} = 0{,}75$.` },
+          { kind: 'para', text: R`$F(2) = P(X \leq 2)$ $= P(X = 0) + P(X = 1) + P(X = 2)$ $= \dfrac{4}{8} + \dfrac{1}{8} + \dfrac{1}{8} = \dfrac{6}{8} = 0{,}75$.` },
           {
             kind: 'featureTable',
             headers: ['x', 'x < 0', '0 ≤ x < 1', '1 ≤ x < 2', '2 ≤ x < 3', '3 ≤ x < 5', 'x ≥ 5'],
@@ -225,8 +225,8 @@ export const sectionsDiscretes: ChapterSection[] = [
             headers: ['xᵢ', '1', '2', '3', '4', '5', '6', '7'],
             rows: [['P(X = xᵢ)', '0,08', '0,15', '0,22', '0,20', '0,17', '0,12', '0,06']],
           },
-          { kind: 'para', text: R`Au moins 4 : $P(X \geq 4) = 0{,}20 + 0{,}17 + 0{,}12 + 0{,}06 = 0{,}55$.` },
-          { kind: 'para', text: R`Au plus 4 : $P(X \leq 4) = 0{,}08 + 0{,}15 + 0{,}22 + 0{,}20 = 0{,}65$.` },
+          { kind: 'para', text: R`Au moins 4 : $P(X \geq 4)$ $= 0{,}20 + 0{,}17 + 0{,}12 + 0{,}06$ $= 0{,}55$.` },
+          { kind: 'para', text: R`Au plus 4 : $P(X \leq 4)$ $= 0{,}08 + 0{,}15 + 0{,}22 + 0{,}20$ $= 0{,}65$.` },
           { kind: 'para', text: R`Ces deux événements ne sont **pas** contraires : la valeur $X = 4$ est dans les deux. D'ailleurs, $0{,}55 + 0{,}65 = 1{,}2$, pas 1. Le contraire de « $X \geq 4$ » est « $X \leq 3$ », de probabilité $1 - 0{,}55 = 0{,}45$.` },
         ],
       },
@@ -289,7 +289,7 @@ export const sectionsDiscretes: ChapterSection[] = [
       R`Un jeu est équitable quand l'espérance du gain vaut 0.`,
     ],
     cartes: [
-      { question: R`Que vaut l'espérance des points d'une carte tirée d'un jeu de 32 cartes ?`, reponse: R`$E(X) = 0 \cdot \dfrac{4}{8} + 1 \cdot \dfrac{1}{8} + 2 \cdot \dfrac{1}{8} + 3 \cdot \dfrac{1}{8} + 5 \cdot \dfrac{1}{8} = \dfrac{11}{8} = 1{,}375$.` },
+      { question: R`Que vaut l'espérance des points d'une carte tirée d'un jeu de 32 cartes ?`, reponse: R`$E(X)$ $= 0 \cdot \dfrac{4}{8} + 1 \cdot \dfrac{1}{8} + 2 \cdot \dfrac{1}{8} + 3 \cdot \dfrac{1}{8}$ $+ 5 \cdot \dfrac{1}{8} = \dfrac{11}{8} = 1{,}375$.` },
       { question: R`Comment calculer plus vite la variance ?`, reponse: R`$V(X) = E(X^2) - [E(X)]^2$, avec $E(X^2) = p_1x_1^2 + \cdots + p_nx_n^2$.` },
       { question: R`Que vaut $\sigma(X)$ si $V(X) = 0{,}89$ ?`, reponse: R`$\sigma(X) = \sqrt{0{,}89} \approx 0{,}943$ : la racine carrée, pas le carré.` },
       { question: R`Un jeu a une espérance de gain de $-\dfrac{1}{6}$ €. Est-il équitable ?`, reponse: R`Non : $E(X) < 0$, le jeu est défavorable au joueur.` },
@@ -309,8 +309,8 @@ export const sectionsDiscretes: ChapterSection[] = [
         badge: 'l’espérance des points d’une carte',
         formula: R`On reprend la carte tirée d'un jeu de 32 cartes (point [[#variable-discrete]]). Calcule l'espérance du nombre de points $X$ et dis ce qu'elle représente.`,
         steps: [
-          { tag: 'produits', text: R`$E(X) = 0 \cdot \dfrac{4}{8} + 1 \cdot \dfrac{1}{8} + 2 \cdot \dfrac{1}{8} + 3 \cdot \dfrac{1}{8} + 5 \cdot \dfrac{1}{8}$` },
-          { tag: 'somme', text: R`$E(X) = \dfrac{0 + 1 + 2 + 3 + 5}{8} = \dfrac{11}{8} = 1{,}375$` },
+          { tag: 'produits', text: R`$E(X)$ $= 0 \cdot \dfrac{4}{8} + 1 \cdot \dfrac{1}{8} + 2 \cdot \dfrac{1}{8} + 3 \cdot \dfrac{1}{8}$ $+ 5 \cdot \dfrac{1}{8}$` },
+          { tag: 'somme', text: R`$E(X) = \dfrac{0 + 1 + 2 + 3 + 5}{8} = \dfrac{11}{8}$ $= 1{,}375$` },
           { tag: 'sens', text: R`Sur un grand nombre de tirages, un joueur peut espérer gagner en moyenne $1{,}375$ point par tirage.` },
         ],
         result: { tag: 'résultat', text: R`$E(X) = 1{,}375$ point` },
@@ -355,7 +355,7 @@ export const sectionsDiscretes: ChapterSection[] = [
         badge: 'la variance des points d’une carte',
         formula: R`Toujours avec la carte tirée d'un jeu de 32 cartes ($E(X) = 1{,}375$), calcule la variance et l'écart-type de $X$.`,
         steps: [
-          { tag: 'écarts au carré', text: R`$V(X) = \dfrac{4}{8}(0 - 1{,}375)^2 + \dfrac{1}{8}(1 - 1{,}375)^2$ $+ \dfrac{1}{8}(2 - 1{,}375)^2 + \dfrac{1}{8}(3 - 1{,}375)^2$ $+ \dfrac{1}{8}(5 - 1{,}375)^2$` },
+          { tag: 'écarts au carré', text: R`$V(X) = \dfrac{4}{8}(0 - 1{,}375)^2$ $+ \dfrac{1}{8}(1 - 1{,}375)^2$ $+ \dfrac{1}{8}(2 - 1{,}375)^2$ $+ \dfrac{1}{8}(3 - 1{,}375)^2$ $+ \dfrac{1}{8}(5 - 1{,}375)^2$` },
           { tag: 'variance', text: R`$V(X) = 2{,}984375$` },
           { tag: 'écart-type', text: R`$\sigma(X) = \sqrt{2{,}984375} \approx 1{,}728$ point` },
         ],
@@ -365,8 +365,8 @@ export const sectionsDiscretes: ChapterSection[] = [
         kind: 'definition',
         label: 'Une autre formule pour la variance',
         items: [
-          R`On obtient aussi la variance par la formule $V(X) = E(X^2) - [E(X)]^2$, où $E(X^2) = p_1x_1^2 + p_2x_2^2 + \cdots + p_nx_n^2$.`,
-          R`Avec la carte : $E(X^2) = \dfrac{0 + 1 + 4 + 9 + 25}{8} = \dfrac{39}{8} = 4{,}875$. Donc $V(X) = 4{,}875 - 1{,}375^2$ $= 4{,}875 - 1{,}890625 = 2{,}984375$ : même résultat.`,
+          R`On obtient aussi la variance par la formule $V(X) = E(X^2) - [E(X)]^2$, où $E(X^2)$ $= p_1x_1^2 + p_2x_2^2 + \cdots + p_nx_n^2$.`,
+          R`Avec la carte : $E(X^2) = \dfrac{0 + 1 + 4 + 9 + 25}{8} = \dfrac{39}{8}$ $= 4{,}875$. Donc $V(X) = 4{,}875 - 1{,}375^2$ $= 4{,}875 - 1{,}890625$ $= 2{,}984375$ : même résultat.`,
         ],
       },
       {
@@ -379,7 +379,7 @@ export const sectionsDiscretes: ChapterSection[] = [
         label: 'Exemple résolu — E(X), V(X) et σ(X) d’une loi à cinq valeurs',
         blocks: [
           { kind: 'para', text: R`**Énoncé.** Une variable aléatoire $X$ prend les valeurs 2, 3, 4, 5 et 6, avec les probabilités $0{,}15$ ; $0{,}25$ ; $0{,}30$ ; $0{,}20$ ; $0{,}10$. Vérifie que c'est une loi de probabilité, puis calcule $E(X)$, $V(X)$ et $\sigma(X)$.` },
-          { kind: 'para', text: R`La somme vaut $0{,}15 + 0{,}25 + 0{,}30 + 0{,}20 + 0{,}10 = 1$ : c'est bien une loi.` },
+          { kind: 'para', text: R`La somme vaut $0{,}15 + 0{,}25 + 0{,}30 + 0{,}20$ $+ 0{,}10 = 1$ : c'est bien une loi.` },
           {
             kind: 'featureTable',
             headers: ['xᵢ', 'pᵢ', 'pᵢ · xᵢ', 'pᵢ · xᵢ²'],
@@ -428,9 +428,9 @@ export const sectionsDiscretes: ChapterSection[] = [
         badge: 'espérance et écart-type de la loi retrouvée',
         formula: R`On reprend la loi retrouvée au point [[#variable-discrete]] : $X$ vaut 4, 5, 6 ou 7 avec les probabilités $0{,}1$ ; $0{,}1$ ; $0{,}4$ ; $0{,}4$. Calcule $E(X)$, $V(X)$ et $\sigma(X)$.`,
         steps: [
-          { tag: 'espérance', text: R`$E(X) = 0{,}4 + 0{,}5 + 2{,}4 + 2{,}8 = 6{,}1$` },
-          { tag: 'E(X²)', text: R`$E(X^2) = 1{,}6 + 2{,}5 + 14{,}4 + 19{,}6 = 38{,}1$` },
-          { tag: 'variance', text: R`$V(X) = 38{,}1 - 6{,}1^2 = 38{,}1 - 37{,}21 = 0{,}89$` },
+          { tag: 'espérance', text: R`$E(X) = 0{,}4 + 0{,}5 + 2{,}4 + 2{,}8$ $= 6{,}1$` },
+          { tag: 'E(X²)', text: R`$E(X^2)$ $= 1{,}6 + 2{,}5 + 14{,}4 + 19{,}6$ $= 38{,}1$` },
+          { tag: 'variance', text: R`$V(X) = 38{,}1 - 6{,}1^2$ $= 38{,}1 - 37{,}21 = 0{,}89$` },
         ],
         result: { tag: 'résultat', text: R`$E(X) = 6{,}1$ ; $V(X) = 0{,}89$ ; $\sigma(X) = \sqrt{0{,}89} \approx 0{,}943$` },
       },
@@ -458,7 +458,7 @@ export const sectionsDiscretes: ChapterSection[] = [
         label: 'Exemple résolu — ce jeu est-il favorable ?',
         blocks: [
           { kind: 'para', text: R`**Énoncé.** À un jeu, le gain du joueur vaut $-2$ € avec la probabilité $0{,}4$, $3$ € avec la probabilité $0{,}35$ et $5$ € avec la probabilité $0{,}25$. Ce jeu est-il favorable, équitable ou défavorable ?` },
-          { kind: 'para', text: R`$E(X) = -2 \cdot 0{,}4 + 3 \cdot 0{,}35 + 5 \cdot 0{,}25$ $= -0{,}8 + 1{,}05 + 1{,}25 = 1{,}5$ €.` },
+          { kind: 'para', text: R`$E(X)$ $= -2 \cdot 0{,}4 + 3 \cdot 0{,}35 + 5 \cdot 0{,}25$ $= -0{,}8 + 1{,}05 + 1{,}25 = 1{,}5$ €.` },
           { kind: 'para', text: R`L'espérance est positive : le jeu est **favorable**. Sur un grand nombre de parties, le joueur gagne en moyenne $1{,}50$ € par partie.` },
         ],
       },
@@ -468,7 +468,7 @@ export const sectionsDiscretes: ChapterSection[] = [
         blocks: [
           { kind: 'para', text: R`**Énoncé.** Un joueur lance trois pièces bien équilibrées. Il reçoit 1 € s'il obtient trois « face », $0{,}50$ € pour deux « face », $0{,}30$ € pour un « face » et $0{,}20$ € pour aucun. Combien doit-il payer pour jouer, si le jeu doit être équitable ?` },
           { kind: 'para', text: R`Le nombre de « face » a pour loi $\dfrac{1}{8}$, $\dfrac{3}{8}$, $\dfrac{3}{8}$, $\dfrac{1}{8}$ (point [[#variable-discrete]]). L'espérance de la somme reçue vaut :` },
-          { kind: 'para', text: R`$1 \cdot \dfrac{1}{8} + 0{,}5 \cdot \dfrac{3}{8} + 0{,}3 \cdot \dfrac{3}{8} + 0{,}2 \cdot \dfrac{1}{8}$ $= \dfrac{1 + 1{,}5 + 0{,}9 + 0{,}2}{8} = \dfrac{3{,}6}{8} = 0{,}45$ €.` },
+          { kind: 'para', text: R`$1 \cdot \dfrac{1}{8} + 0{,}5 \cdot \dfrac{3}{8} + 0{,}3 \cdot \dfrac{3}{8}$ $+ 0{,}2 \cdot \dfrac{1}{8}$ $= \dfrac{1 + 1{,}5 + 0{,}9 + 0{,}2}{8} = \dfrac{3{,}6}{8}$ $= 0{,}45$ €.` },
           { kind: 'para', text: R`Si le joueur paie $m$ euros, on retire $m$ à chaque gain. Comme la somme des probabilités vaut 1, l'espérance du gain devient $0{,}45 - m$. Elle est nulle pour $m = 0{,}45$.` },
           { kind: 'para', text: R`Le jeu est équitable si une partie coûte $0{,}45$ €.` },
         ],
@@ -489,7 +489,7 @@ export const sectionsDiscretes: ChapterSection[] = [
         formula: R`Une urne contient 5 boules vertes, 3 rouges et 2 bleues. On tire une boule au hasard. Une bleue fait gagner 10 €, une rouge 5 €, une verte fait perdre 1 €. Écris la loi du gain $X$ et calcule son espérance.`,
         steps: [
           { tag: 'loi', text: R`$P(X = -1) = 0{,}5$ ; $P(X = 5) = 0{,}3$ ; $P(X = 10) = 0{,}2$` },
-          { tag: 'espérance', text: R`$E(X) = -1 \cdot 0{,}5 + 5 \cdot 0{,}3 + 10 \cdot 0{,}2$ $= -0{,}5 + 1{,}5 + 2 = 3$` },
+          { tag: 'espérance', text: R`$E(X)$ $= -1 \cdot 0{,}5 + 5 \cdot 0{,}3 + 10 \cdot 0{,}2$ $= -0{,}5 + 1{,}5 + 2 = 3$` },
         ],
         result: { tag: 'résultat', text: R`$E(X) = 3$ € : le joueur gagne en moyenne 3 € par tirage.` },
       },
@@ -584,8 +584,8 @@ export const sectionsDiscretes: ChapterSection[] = [
         blocks: [
           { kind: 'para', text: R`**Énoncé.** Une urne contient sept boules numérotées de 1 à 7. On tire une boule au hasard et $X$ est son numéro. Écris la loi de $X$, puis calcule $E(X)$, $V(X)$ et $\sigma(X)$.` },
           { kind: 'para', text: R`Les sept numéros ont la même chance : $P(X = k) = \dfrac{1}{7}$ pour $k = 1, 2, \ldots, 7$.` },
-          { kind: 'para', text: R`$E(X) = \dfrac{1}{7}(1 + 2 + 3 + 4 + 5 + 6 + 7) = \dfrac{28}{7} = 4$.` },
-          { kind: 'para', text: R`$V(X) = \dfrac{1}{7}\big[(1-4)^2 + (2-4)^2 + (3-4)^2$ $+ (4-4)^2 + (5-4)^2 + (6-4)^2 + (7-4)^2\big]$ $= \dfrac{9 + 4 + 1 + 0 + 1 + 4 + 9}{7} = \dfrac{28}{7} = 4$.` },
+          { kind: 'para', text: R`$E(X) = \dfrac{1}{7}(1 + 2 + 3 + 4 + 5 + 6 + 7)$ $= \dfrac{28}{7} = 4$.` },
+          { kind: 'para', text: R`$V(X)$ $= \dfrac{1}{7}\big[(1-4)^2 + (2-4)^2 + (3-4)^2$ $+ (4-4)^2 + (5-4)^2 + (6-4)^2$ $+ (7-4)^2\big]$ $= \dfrac{9 + 4 + 1 + 0 + 1 + 4 + 9}{7} = \dfrac{28}{7} = 4$.` },
           { kind: 'para', text: R`$\sigma(X) = \sqrt{4} = 2$.` },
         ],
       },
@@ -602,7 +602,7 @@ export const sectionsDiscretes: ChapterSection[] = [
         label: 'Démonstration — E(X) = (n + 1) ÷ 2',
         blocks: [
           { kind: 'para', text: R`$X$ prend les valeurs $1, 2, \ldots, n$, chacune avec la probabilité $\dfrac{1}{n}$. Par définition de l'espérance :` },
-          { kind: 'para', text: R`$E(X) = \dfrac{1}{n} \cdot 1 + \dfrac{1}{n} \cdot 2 + \cdots + \dfrac{1}{n} \cdot n = \dfrac{1}{n}(1 + 2 + \cdots + n)$.` },
+          { kind: 'para', text: R`$E(X) = \dfrac{1}{n} \cdot 1 + \dfrac{1}{n} \cdot 2 + \cdots + \dfrac{1}{n} \cdot n$ $= \dfrac{1}{n}(1 + 2 + \cdots + n)$.` },
           { kind: 'para', text: R`La parenthèse est la somme des $n$ premiers termes d'une suite arithmétique de premier terme 1 et de raison 1 : elle vaut $\dfrac{n(n+1)}{2}$.` },
           { kind: 'para', text: R`Donc $E(X) = \dfrac{1}{n} \cdot \dfrac{n(n+1)}{2} = \dfrac{n+1}{2}$.` },
         ],
@@ -613,8 +613,8 @@ export const sectionsDiscretes: ChapterSection[] = [
         blocks: [
           { kind: 'para', text: R`On utilise $V(X) = E(X^2) - [E(X)]^2$. D'abord, $E(X^2) = \dfrac{1}{n}\left(1^2 + 2^2 + \cdots + n^2\right)$.` },
           { kind: 'para', text: R`On admet que la somme des carrés des entiers de 1 à $n$ vaut $\dfrac{n(n+1)(2n+1)}{6}$. Donc $E(X^2) = \dfrac{(n+1)(2n+1)}{6}$.` },
-          { kind: 'para', text: R`$V(X) = \dfrac{(n+1)(2n+1)}{6} - \dfrac{(n+1)^2}{4}$ $= (n+1)\left[\dfrac{2n+1}{6} - \dfrac{n+1}{4}\right]$.` },
-          { kind: 'para', text: R`Au même dénominateur : $(n+1) \cdot \dfrac{4n + 2 - 3n - 3}{12} = \dfrac{(n+1)(n-1)}{12} = \dfrac{n^2-1}{12}$.` },
+          { kind: 'para', text: R`$V(X)$ $= \dfrac{(n+1)(2n+1)}{6} - \dfrac{(n+1)^2}{4}$ $= (n+1)\left[\dfrac{2n+1}{6} - \dfrac{n+1}{4}\right]$.` },
+          { kind: 'para', text: R`Au même dénominateur : $(n+1) \cdot \dfrac{4n + 2 - 3n - 3}{12}$ $= \dfrac{(n+1)(n-1)}{12} = \dfrac{n^2-1}{12}$.` },
         ],
       },
       {
@@ -655,8 +655,8 @@ export const sectionsDiscretes: ChapterSection[] = [
     ],
     cartes: [
       { question: R`Qu'est-ce qu'un schéma de Bernoulli ?`, reponse: R`La répétition, de façon indépendante, d'une même épreuve à deux issues (succès de probabilité $p$, échec de probabilité $1-p$).` },
-      { question: R`$X \sim \mathcal{B}(4\,;\tfrac{3}{8})$ : que vaut $P(X = 1)$ ?`, reponse: R`$C_4^1 \cdot 0{,}375 \cdot 0{,}625^3 \approx 0{,}3662$.` },
-      { question: R`Quel est le contraire de « au moins un succès » ?`, reponse: R`« Aucun succès » : $P(X \geq 1) = 1 - P(X = 0) = 1 - (1-p)^n$.` },
+      { question: R`$X \sim \mathcal{B}(4\,;\tfrac{3}{8})$ : que vaut $P(X = 1)$ ?`, reponse: R`$C_4^1 \cdot 0{,}375 \cdot 0{,}625^3$ $\approx 0{,}3662$.` },
+      { question: R`Quel est le contraire de « au moins un succès » ?`, reponse: R`« Aucun succès » : $P(X \geq 1) = 1 - P(X = 0)$ $= 1 - (1-p)^n$.` },
       { question: R`$X \sim \mathcal{B}(5\,;0{,}58)$ : que vaut $E(X)$ ?`, reponse: R`$E(X) = 5 \cdot 0{,}58 = 2{,}9$.` },
     ],
     utilise: [
@@ -720,14 +720,14 @@ export const sectionsDiscretes: ChapterSection[] = [
         blocks: [
           { kind: 'para', text: R`**Énoncé.** Un questionnaire a 5 questions. Chaque question a 4 réponses possibles, dont une seule est correcte. Un candidat répond au hasard. Quelle est la probabilité qu'il ait exactement 3 bonnes réponses ? Il est éliminé s'il a moins de 4 bonnes réponses : quelle est la probabilité qu'il soit éliminé ?` },
           { kind: 'para', text: R`Chaque question est une épreuve de Bernoulli : succès = bonne réponse, $p = \dfrac{1}{4}$. Les 5 réponses sont indépendantes : le nombre $X$ de bonnes réponses suit la loi $\mathcal{B}(5\,;\tfrac{1}{4})$.` },
-          { kind: 'para', text: R`$P(X = 3) = C_5^3 \left(\dfrac{1}{4}\right)^3\left(\dfrac{3}{4}\right)^2 = 10 \cdot \dfrac{1}{64} \cdot \dfrac{9}{16} = \dfrac{90}{1\,024} \approx 0{,}0879$.` },
+          { kind: 'para', text: R`$P(X = 3) = C_5^3 \left(\dfrac{1}{4}\right)^3\left(\dfrac{3}{4}\right)^2$ $= 10 \cdot \dfrac{1}{64} \cdot \dfrac{9}{16} = \dfrac{90}{1\,024}$ $\approx 0{,}0879$.` },
           {
             kind: 'featureTable',
             headers: ['k', '0', '1', '2', '3', '4', '5'],
             rows: [['P(X = k)', '0,2373', '0,3955', '0,2637', '0,0879', '0,0146', '0,0010']],
           },
           { kind: 'para', text: R`Éliminé, c'est $X \leq 3$. Le plus court passe par le contraire, $X \geq 4$ : $P(X = 4) = \dfrac{15}{1\,024}$ et $P(X = 5) = \dfrac{1}{1\,024}$.` },
-          { kind: 'para', text: R`$P(X \leq 3) = 1 - \dfrac{15 + 1}{1\,024} = \dfrac{1\,008}{1\,024} = \dfrac{63}{64} \approx 0{,}984$.` },
+          { kind: 'para', text: R`$P(X \leq 3) = 1 - \dfrac{15 + 1}{1\,024} = \dfrac{1\,008}{1\,024}$ $= \dfrac{63}{64} \approx 0{,}984$.` },
         ],
       },
       {
@@ -783,7 +783,7 @@ export const sectionsDiscretes: ChapterSection[] = [
         formula: R`Pour les 4 tirages avec remise ($X \sim \mathcal{B}(4\,;0{,}375)$), calcule $E(X)$, $V(X)$ et $\sigma(X)$. Que signifie $E(X)$ ?`,
         steps: [
           { tag: 'espérance', text: R`$E(X) = 4 \cdot 0{,}375 = 1{,}5$` },
-          { tag: 'variance', text: R`$V(X) = 4 \cdot 0{,}375 \cdot 0{,}625 = 0{,}9375$` },
+          { tag: 'variance', text: R`$V(X) = 4 \cdot 0{,}375 \cdot 0{,}625$ $= 0{,}9375$` },
           { tag: 'écart-type', text: R`$\sigma(X) = \sqrt{0{,}9375} \approx 0{,}968$` },
           { tag: 'sens', text: R`Si on refait souvent les 4 tirages, on obtient en moyenne $1{,}5$ boule blanche.` },
         ],
@@ -795,7 +795,7 @@ export const sectionsDiscretes: ChapterSection[] = [
         items: [
           R`« Exactement $k$ », « aucun » ou « tous » : un seul terme de la formule.`,
           R`« Au moins $k$ » ou « au plus $k$ » avec peu de termes : on additionne.`,
-          R`Avec beaucoup de termes, on passe par le contraire. Par exemple, $P(X \geq 1) = 1 - P(X = 0) = 1 - (1-p)^n$.`,
+          R`Avec beaucoup de termes, on passe par le contraire. Par exemple, $P(X \geq 1) = 1 - P(X = 0)$ $= 1 - (1-p)^n$.`,
         ],
       },
       {
@@ -810,8 +810,8 @@ export const sectionsDiscretes: ChapterSection[] = [
         steps: [
           { tag: 'modèle', text: R`$X \sim \mathcal{B}(5\,;0{,}58)$ compte les enfants qui ont le caractère.` },
           { tag: 'les cinq', text: R`$P(X = 5) = 0{,}58^5 \approx 0{,}0656$` },
-          { tag: 'deux', text: R`$P(X = 2) = C_5^2 \cdot 0{,}58^2 \cdot 0{,}42^3 \approx 0{,}2492$` },
-          { tag: 'au moins trois', text: R`$P(X \geq 3) = P(X = 3) + P(X = 4) + P(X = 5)$ $\approx 0{,}6475$ (trois termes additionnés avant d'arrondir)` },
+          { tag: 'deux', text: R`$P(X = 2) = C_5^2 \cdot 0{,}58^2 \cdot 0{,}42^3$ $\approx 0{,}2492$` },
+          { tag: 'au moins trois', text: R`$P(X \geq 3)$ $= P(X = 3) + P(X = 4) + P(X = 5)$ $\approx 0{,}6475$ (trois termes additionnés avant d'arrondir)` },
           { tag: 'espérance', text: R`$E(X) = 5 \cdot 0{,}58 = 2{,}9$ : en moyenne, $2{,}9$ enfants sur 5 ont le caractère.` },
         ],
         result: { tag: 'résultat', text: R`$0{,}0656$ ; $0{,}2492$ ; $0{,}6475$ ; $E(X) = 2{,}9$` },
@@ -823,7 +823,7 @@ export const sectionsDiscretes: ChapterSection[] = [
         steps: [
           { tag: 'modèle', text: R`Le nombre $X$ de filles suit la loi $\mathcal{B}(4\,;0{,}5)$ : chaque issue de l'arbre a la probabilité $\dfrac{1}{16}$.` },
           { tag: 'deux et deux', text: R`$P(X = 2) = C_4^2 \cdot \dfrac{1}{16} = \dfrac{6}{16} = \dfrac{3}{8}$` },
-          { tag: 'trois et un', text: R`$P(X = 3) + P(X = 1) = \dfrac{4}{16} + \dfrac{4}{16} = \dfrac{1}{2}$` },
+          { tag: 'trois et un', text: R`$P(X = 3) + P(X = 1) = \dfrac{4}{16} + \dfrac{4}{16}$ $= \dfrac{1}{2}$` },
         ],
         result: { tag: 'conclusion', text: R`« Trois et un » ($\dfrac{1}{2}$) est plus probable que « deux et deux » ($\dfrac{3}{8}$).` },
       },
@@ -833,7 +833,7 @@ export const sectionsDiscretes: ChapterSection[] = [
         blocks: [
           { kind: 'para', text: R`**Énoncé.** Un joueur de basket réussit un tir 7 fois sur 10, et ses tirs sont indépendants. Quelle est la probabilité qu'il réussisse au moins un panier en 5 tentatives ? Combien de tentatives lui faut-il, au minimum, pour que cette probabilité dépasse $0{,}95$ ?` },
           { kind: 'para', text: R`Avec $n$ tentatives, le contraire de « au moins un panier » est « aucun panier » : $P(X \geq 1) = 1 - 0{,}3^n$.` },
-          { kind: 'para', text: R`Pour $n = 5$ : $1 - 0{,}3^5 = 1 - 0{,}00243 = 0{,}99757$.` },
+          { kind: 'para', text: R`Pour $n = 5$ : $1 - 0{,}3^5 = 1 - 0{,}00243$ $= 0{,}99757$.` },
           { kind: 'para', text: R`On cherche $1 - 0{,}3^n > 0{,}95$. Pour $n = 2$ : $1 - 0{,}09 = 0{,}91$, pas assez. Pour $n = 3$ : $1 - 0{,}027 = 0{,}973$, cela suffit.` },
           { kind: 'para', text: R`Avec les logarithmes : $0{,}3^n < 0{,}05$ donne $n > \dfrac{\ln 0{,}05}{\ln 0{,}3} \approx 2{,}49$. Le sens change car on divise par $\ln 0{,}3 < 0$. Donc $n = 3$.` },
         ],
@@ -841,7 +841,7 @@ export const sectionsDiscretes: ChapterSection[] = [
       {
         kind: 'attention',
         label: 'Sans remise, la loi binomiale donne une valeur approchée',
-        text: R`Une loterie a 500 billets, dont 10 gagnants. Tu en achètes 8. Les billets sont tirés **sans remise** : la probabilité de gagner change un peu à chaque billet. Ce n'est donc pas exactement un schéma de Bernoulli. La loi $\mathcal{B}(8\,;0{,}02)$ donne $P(\text{au moins un gagnant}) = 1 - 0{,}98^8 \approx 0{,}1492$. Le calcul exact, $1 - \dfrac{C_{490}^8}{C_{500}^8}$, donne $0{,}1502$ : la loi binomiale en donne une bonne valeur approchée.`,
+        text: R`Une loterie a 500 billets, dont 10 gagnants. Tu en achètes 8. Les billets sont tirés **sans remise** : la probabilité de gagner change un peu à chaque billet. Ce n'est donc pas exactement un schéma de Bernoulli. La loi $\mathcal{B}(8\,;0{,}02)$ donne $P(\text{au moins un gagnant})$ $= 1 - 0{,}98^8 \approx 0{,}1492$. Le calcul exact, $1 - \dfrac{C_{490}^8}{C_{500}^8}$, donne $0{,}1502$ : la loi binomiale en donne une bonne valeur approchée.`,
       },
       {
         kind: 'historique',

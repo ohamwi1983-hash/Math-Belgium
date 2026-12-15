@@ -53,7 +53,7 @@ export const loisProbabilite: ChapterContent = {
         kind: 'rappel',
         label: 'Ce que tu sais déjà',
         items: [
-          R`Quand toutes les issues ont la même chance, $P(A) = \dfrac{\text{nombre de cas favorables}}{\text{nombre de cas possibles}}$.`,
+          R`Quand toutes les issues ont la même chance, $P(A)$ $= \dfrac{\text{nombre de cas favorables}}{\text{nombre de cas possibles}}$.`,
           R`Le nombre de façons de choisir $p$ éléments parmi $n$, sans ordre, est $C_n^p = \dfrac{n!}{p!\,(n-p)!}$ ([[6e-4h/combinatoire#combinaisons]]).`,
           R`La moyenne et l'écart-type d'une série statistique ([[4e/statistique-descriptive#dispersion]]) ; l'intégrale d'une fonction positive est une aire.`,
         ],
@@ -100,10 +100,10 @@ export const loisProbabilite: ChapterContent = {
         title: 'Variable aléatoire continue',
         formulas: [
           { text: R`$\displaystyle\int_u^v f(t)\,dt = 1$`, condition: R`$f$ continue et positive sur $[u\,;v]$` },
-          { text: R`$P(a \leq X \leq b) = \displaystyle\int_a^b f(t)\,dt = F(b) - F(a)$` },
+          { text: R`$P(a \leq X \leq b) = \displaystyle\int_a^b f(t)\,dt$ $= F(b) - F(a)$` },
           { text: R`$P(X = a) = 0$ ; $F' = f$` },
           { text: R`$E(X) = \displaystyle\int_u^v t\,f(t)\,dt$` },
-          { text: R`$V(X) = \displaystyle\int_u^v [t - E(X)]^2 f(t)\,dt$` },
+          { text: R`$V(X)$ $= \displaystyle\int_u^v [t - E(X)]^2 f(t)\,dt$` },
         ],
       },
       {
@@ -139,7 +139,7 @@ export const loisProbabilite: ChapterContent = {
   recap: {
     items: [
       R`**Variable aléatoire** : $X$ associe un nombre $x_i$ à chaque issue ; **discrète** si ses valeurs sont isolées. Sa **loi** donne les $p_i = P(X = x_i)$, de somme 1 ; $F(x) = P(X \leq x)$.`,
-      R`**Espérance** : $E(X) = \sum p_i\,x_i$ ; **variance** : $V(X) = \sum p_i\,[x_i - E(X)]^2 = E(X^2) - [E(X)]^2$ ; **écart-type** : $\sigma(X) = \sqrt{V(X)}$. Jeu équitable : $E(X) = 0$.`,
+      R`**Espérance** : $E(X) = \sum p_i\,x_i$ ; **variance** : $V(X) = \sum p_i\,[x_i - E(X)]^2$ $= E(X^2) - [E(X)]^2$ ; **écart-type** : $\sigma(X) = \sqrt{V(X)}$. Jeu équitable : $E(X) = 0$.`,
       R`**Loi uniforme discrète** sur $\{1\,;\ldots\,;n\}$ : $E(X) = \dfrac{n+1}{2}$, $V(X) = \dfrac{n^2-1}{12}$.`,
       R`**Loi binomiale** $\mathcal{B}(n\,;p)$ : $P(X = k) = C_n^k\,p^k(1-p)^{n-k}$ ; $E(X) = np$, $V(X) = np(1-p)$.`,
       R`**Variable continue** : densité $f$ d'aire 1 ; $P(a \leq X \leq b) = \displaystyle\int_a^b f(t)\,dt$ ; $P(X = a) = 0$ ; $F' = f$.`,

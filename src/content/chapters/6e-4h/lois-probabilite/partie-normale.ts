@@ -29,8 +29,10 @@ const densiteNormale = (mu: number, sigma: number) => (x: number) =>
 /** Sachets de sucre (exploration 4) : classes de 2 dg (tableau 1) et de 1 dg (tableau 2), 1 000 sachets. */
 const EFFECTIFS_2DG = [7, 25, 74, 148, 246, 238, 157, 73, 25, 7]
 const EFFECTIFS_1DG = [3, 4, 10, 15, 27, 47, 63, 85, 117, 129, 126, 112, 88, 69, 42, 31, 16, 9, 4, 3]
-const barres = (effectifs: number[], largeur: number) =>
-  effectifs.map((n, i) => ({ from: 40 + i * largeur, to: 40 + (i + 1) * largeur, upper: () => n / 1000 / largeur, tone: 'good' as const }))
+// Abscisse décalée (u = x − x₀) : l'axe vertical et son nom restent dans le cadre, à gauche des barres.
+const barres = (effectifs: number[], largeur: number, x0: number) =>
+  effectifs.map((n, i) => ({ from: 40 - x0 + i * largeur, to: 40 - x0 + (i + 1) * largeur, upper: () => n / 1000 / largeur, tone: 'good' as const }))
+const graduations = (x0: number) => Object.fromEntries([40, 44, 48, 52, 56, 60].map((x) => [x - x0, String(x)]))
 
 export const sectionsNormale: ChapterSection[] = [
   {
@@ -65,13 +67,12 @@ export const sectionsNormale: ChapterSection[] = [
         kind: 'illustration',
         illustration: {
           kind: 'curvePlot',
-          curves: [{ fn: densiteNormale(50.014, 3.238), tone: 'accent', xMin: 38, xMax: 62 }],
-          shadedRegions: barres(EFFECTIFS_2DG, 2),
-          xMin: 38,
-          xMax: 62,
-          xTicks: [40, 44, 48, 52, 56, 60],
-          yTicks: [0.05, 0.1],
-          yTickLabels: { 0.05: '0,05', 0.1: '0,10' },
+          curves: [{ fn: (u: number) => densiteNormale(50.014, 3.238)(u + 37), tone: 'accent', xMin: 0, xMax: 25 }],
+          shadedRegions: barres(EFFECTIFS_2DG, 2, 37),
+          xMin: 0,
+          xMax: 25,
+          xTicks: [3, 7, 11, 15, 19, 23],
+          xTickLabels: graduations(37),
           fixedYRange: { min: 0, max: 0.14 },
           xAxisLabel: 'dg',
           yAxisLabel: 'densité',
@@ -93,7 +94,7 @@ export const sectionsNormale: ChapterSection[] = [
       },
       {
         kind: 'para',
-        text: R`Pour l'écrire plus facilement, on note aussi $f(x) = \dfrac{1}{\sigma\sqrt{2\pi}}\exp\!\left(-\dfrac{1}{2}\left(\dfrac{x-\mu}{\sigma}\right)^2\right)$. On ne calcule jamais à la main l'intégrale de cette fonction : on lit une table, ou on utilise une calculatrice (point [[#calculer-loi-normale]]).`,
+        text: R`Pour l'écrire plus facilement, on note aussi $f(x)$ $= \dfrac{1}{\sigma\sqrt{2\pi}}\exp\!\left(-\dfrac{1}{2}\left(\dfrac{x-\mu}{\sigma}\right)^2\right)$. On ne calcule jamais à la main l'intégrale de cette fonction : on lit une table, ou on utilise une calculatrice (point [[#calculer-loi-normale]]).`,
       },
       {
         kind: 'list',
@@ -195,7 +196,7 @@ export const sectionsNormale: ChapterSection[] = [
         badge: 'des pièces de 20 mm',
         formula: R`La longueur des pièces fabriquées par une machine suit une loi normale. $95{,}4\,\%$ des pièces mesurent entre $19{,}6$ et $20{,}4$ mm. Une pièce est refusée si sa longueur sort de $[19{,}4\,;20{,}6]$. Quelle part des pièces est refusée ?`,
         steps: [
-          { tag: 'μ et σ', text: R`$[19{,}6\,;20{,}4] = [\mu - 2\sigma\,;\mu + 2\sigma]$, donc $\mu = 20$ et $2\sigma = 0{,}4$, soit $\sigma = 0{,}2$.` },
+          { tag: 'μ et σ', text: R`$[19{,}6\,;20{,}4]$ $= [\mu - 2\sigma\,;\mu + 2\sigma]$, donc $\mu = 20$ et $2\sigma = 0{,}4$, soit $\sigma = 0{,}2$.` },
           { tag: 'intervalle accepté', text: R`$20 - 3 \cdot 0{,}2 = 19{,}4$ et $20 + 3 \cdot 0{,}2 = 20{,}6$ : c'est $[\mu - 3\sigma\,;\mu + 3\sigma]$.` },
         ],
         result: { tag: 'résultat', text: R`environ $100 - 99{,}7 = 0{,}3\,\%$ des pièces sont refusées` },
@@ -270,9 +271,9 @@ export const sectionsNormale: ChapterSection[] = [
     ],
     cartes: [
       { question: R`$X \sim \mathcal{N}(50\,;10)$ : que vaut $P(X \leq 65)$ ?`, reponse: R`$t = \dfrac{65 - 50}{10} = 1{,}5$, donc $\Phi(1{,}5) \approx 0{,}9332$.` },
-      { question: R`Que vaut $\Phi(-1{,}23)$ ?`, reponse: R`$1 - \Phi(1{,}23) = 1 - 0{,}8907 = 0{,}1093$.` },
+      { question: R`Que vaut $\Phi(-1{,}23)$ ?`, reponse: R`$1 - \Phi(1{,}23) = 1 - 0{,}8907$ $= 0{,}1093$.` },
       { question: R`Quel $t$ vérifie $\Phi(t) = 0{,}95$ ?`, reponse: R`Entre $1{,}64$ et $1{,}65$, à égale distance : $t \approx 1{,}645$.` },
-      { question: R`Pourquoi $E(T) = 0$ quand $T = \dfrac{X - \mu}{\sigma}$ ?`, reponse: R`$E(T) = \dfrac{1}{\sigma}\big(E(X) - \mu\big) = \dfrac{1}{\sigma}(\mu - \mu) = 0$.` },
+      { question: R`Pourquoi $E(T) = 0$ quand $T = \dfrac{X - \mu}{\sigma}$ ?`, reponse: R`$E(T) = \dfrac{1}{\sigma}\big(E(X) - \mu\big)$ $= \dfrac{1}{\sigma}(\mu - \mu) = 0$.` },
     ],
     blocks: [
       {
@@ -293,7 +294,7 @@ export const sectionsNormale: ChapterSection[] = [
         label: 'Se ramener à la loi centrée réduite',
         items: [
           R`Si $X$ suit la loi normale $\mathcal{N}(\mu\,;\sigma)$, alors la variable $T = \dfrac{X - \mu}{\sigma}$ suit la loi $\mathcal{N}(0\,;1)$.`,
-          R`Donc $P(X \leq a) = P\!\left(T \leq \dfrac{a - \mu}{\sigma}\right) = \Phi\!\left(\dfrac{a - \mu}{\sigma}\right)$ : une seule table suffit pour toutes les lois normales.`,
+          R`Donc $P(X \leq a) = P\!\left(T \leq \dfrac{a - \mu}{\sigma}\right)$ $= \Phi\!\left(\dfrac{a - \mu}{\sigma}\right)$ : une seule table suffit pour toutes les lois normales.`,
         ],
       },
       {
@@ -301,8 +302,8 @@ export const sectionsNormale: ChapterSection[] = [
         label: 'Démonstration — E(T) = 0 et V(T) = 1',
         blocks: [
           { kind: 'para', text: R`On utilise trois propriétés de l'espérance et de la variance, valables pour toute variable aléatoire $X$ et tout réel $k$ : $E(X + k) = E(X) + k$, $V(kX) = k^2\,V(X)$ et $V(X + k) = V(X)$. Pour l'espérance, on utilise aussi $E(kX) = k\,E(X)$.` },
-          { kind: 'para', text: R`$E(T) = E\!\left(\dfrac{X - \mu}{\sigma}\right) = \dfrac{1}{\sigma}E(X - \mu) = \dfrac{1}{\sigma}\big(E(X) - \mu\big) = \dfrac{1}{\sigma}(\mu - \mu) = 0$.` },
-          { kind: 'para', text: R`$V(T) = V\!\left(\dfrac{X - \mu}{\sigma}\right) = \dfrac{1}{\sigma^2}V(X - \mu) = \dfrac{1}{\sigma^2}V(X) = \dfrac{\sigma^2}{\sigma^2} = 1$.` },
+          { kind: 'para', text: R`$E(T) = E\!\left(\dfrac{X - \mu}{\sigma}\right)$ $= \dfrac{1}{\sigma}E(X - \mu)$ $= \dfrac{1}{\sigma}\big(E(X) - \mu\big) = \dfrac{1}{\sigma}(\mu - \mu) = 0$.` },
+          { kind: 'para', text: R`$V(T) = V\!\left(\dfrac{X - \mu}{\sigma}\right)$ $= \dfrac{1}{\sigma^2}V(X - \mu)$ $= \dfrac{1}{\sigma^2}V(X) = \dfrac{\sigma^2}{\sigma^2} = 1$.` },
           { kind: 'para', text: R`Donc $T$ est centrée ($E(T) = 0$) et réduite ($\sigma(T) = 1$). On admet que $T$ suit encore une loi normale.` },
         ],
       },
@@ -322,7 +323,7 @@ export const sectionsNormale: ChapterSection[] = [
         items: [
           R`La table donne $\Phi(t) = P(T \leq t)$ pour $t$ **positif**, de $0{,}00$ à $3{,}49$. La **ligne** donne l'unité et le dixième de $t$ ; la **colonne** donne le centième. Pour $\Phi(1{,}23)$ : ligne $1{,}2$, colonne $0{,}03$, on lit $0{,}8907$.`,
           R`On arrondit d'abord $t$ au centième ($t = 1{,}234 \to 1{,}23$). Au-delà de $3{,}49$, $\Phi(t) \approx 1$.`,
-          R`Pour $t$ **négatif**, on utilise $\Phi(-t) = 1 - \Phi(t)$ : $\Phi(-1{,}23) = 1 - 0{,}8907 = 0{,}1093$.`,
+          R`Pour $t$ **négatif**, on utilise $\Phi(-t) = 1 - \Phi(t)$ : $\Phi(-1{,}23) = 1 - 0{,}8907$ $= 0{,}1093$.`,
           R`**À droite** : $P(T \geq t) = 1 - \Phi(t)$. **Entre deux bornes** : $P(a \leq T \leq b) = \Phi(b) - \Phi(a)$.`,
         ],
       },
@@ -336,8 +337,8 @@ export const sectionsNormale: ChapterSection[] = [
         blocks: [
           { kind: 'para', text: R`**Énoncé.** Les scores à un test suivent la loi $\mathcal{N}(50\,;10)$. Calcule la probabilité qu'un candidat obtienne au plus 65 points, au moins 65 points, puis au plus 35 points.` },
           { kind: 'para', text: R`On se ramène à $T$ : $t = \dfrac{65 - 50}{10} = 1{,}5$. La table (ligne $1{,}5$, colonne $0{,}00$) donne $\Phi(1{,}5) = 0{,}9332$. Donc $P(X \leq 65) \approx 0{,}9332$.` },
-          { kind: 'para', text: R`Au moins 65, c'est le contraire de « moins de 65 » : $P(X \geq 65) = 1 - 0{,}9332 = 0{,}0668$.` },
-          { kind: 'para', text: R`$t = \dfrac{35 - 50}{10} = -1{,}5$. Par symétrie : $P(X \leq 35) = \Phi(-1{,}5) = 1 - \Phi(1{,}5) = 0{,}0668$. C'est la même valeur que $P(X \geq 65)$ : 35 et 65 sont symétriques autour de 50.` },
+          { kind: 'para', text: R`Au moins 65, c'est le contraire de « moins de 65 » : $P(X \geq 65) = 1 - 0{,}9332$ $= 0{,}0668$.` },
+          { kind: 'para', text: R`$t = \dfrac{35 - 50}{10} = -1{,}5$. Par symétrie : $P(X \leq 35) = \Phi(-1{,}5)$ $= 1 - \Phi(1{,}5) = 0{,}0668$. C'est la même valeur que $P(X \geq 65)$ : 35 et 65 sont symétriques autour de 50.` },
           {
             kind: 'illustration',
             illustration: {
@@ -363,15 +364,15 @@ export const sectionsNormale: ChapterSection[] = [
       },
       {
         kind: 'para',
-        text: R`Pour un intervalle, on soustrait deux valeurs de $\Phi$ : $P(1 \leq T \leq 2) = \Phi(2) - \Phi(1) = 0{,}9772 - 0{,}8413 = 0{,}1359$. À partir de 0, la moitié de l'aire est à gauche : $P(0 \leq T \leq t) = \Phi(t) - 0{,}5$.`,
+        text: R`Pour un intervalle, on soustrait deux valeurs de $\Phi$ : $P(1 \leq T \leq 2) = \Phi(2) - \Phi(1)$ $= 0{,}9772 - 0{,}8413 = 0{,}1359$. À partir de 0, la moitié de l'aire est à gauche : $P(0 \leq T \leq t) = \Phi(t) - 0{,}5$.`,
       },
       {
         kind: 'exemple',
         badge: 'une loi normale de paramètres 12 et 4',
         formula: R`$X$ suit la loi $\mathcal{N}(12\,;4)$. Calcule $P(X \leq 9)$, $P(X \geq 17)$ et $P(9 \leq X \leq 14)$.`,
         steps: [
-          { tag: 'P(X ≤ 9)', text: R`$t = \dfrac{9 - 12}{4} = -0{,}75$ : $\Phi(-0{,}75) = 1 - 0{,}7734 = 0{,}2266$` },
-          { tag: 'P(X ≥ 17)', text: R`$t = \dfrac{17 - 12}{4} = 1{,}25$ : $1 - \Phi(1{,}25) = 1 - 0{,}8944 = 0{,}1056$` },
+          { tag: 'P(X ≤ 9)', text: R`$t = \dfrac{9 - 12}{4} = -0{,}75$ : $\Phi(-0{,}75) = 1 - 0{,}7734$ $= 0{,}2266$` },
+          { tag: 'P(X ≥ 17)', text: R`$t = \dfrac{17 - 12}{4} = 1{,}25$ : $1 - \Phi(1{,}25) = 1 - 0{,}8944$ $= 0{,}1056$` },
           { tag: 'P(9 ≤ X ≤ 14)', text: R`$t$ va de $-0{,}75$ à $\dfrac{14 - 12}{4} = 0{,}5$ : $\Phi(0{,}5) - \Phi(-0{,}75)$ $= 0{,}6915 - 0{,}2266 = 0{,}4649$` },
         ],
         result: { tag: 'résultat', text: R`$0{,}2266$ ; $0{,}1056$ ; $0{,}4649$` },
@@ -381,7 +382,7 @@ export const sectionsNormale: ChapterSection[] = [
         badge: 'les températures d’un mois d’été',
         formula: R`En juillet, la température maximale du jour suit une loi normale de moyenne 22 °C et d'écart-type 3 °C. Quelle est la probabilité qu'elle soit comprise entre 22 °C et 27 °C ? Qu'elle dépasse 28 °C ?`,
         steps: [
-          { tag: 'entre 22 et 27', text: R`$t$ va de 0 à $\dfrac{27 - 22}{3} \approx 1{,}67$ : $\Phi(1{,}67) - 0{,}5 = 0{,}9525 - 0{,}5 = 0{,}4525$` },
+          { tag: 'entre 22 et 27', text: R`$t$ va de 0 à $\dfrac{27 - 22}{3} \approx 1{,}67$ : $\Phi(1{,}67) - 0{,}5 = 0{,}9525 - 0{,}5$ $= 0{,}4525$` },
           { tag: 'plus de 28', text: R`$t = \dfrac{28 - 22}{3} = 2$ : $1 - \Phi(2) = 1 - 0{,}9772 = 0{,}0228$` },
         ],
         result: { tag: 'résultat', text: R`$0{,}4525$ et $0{,}0228$` },
@@ -392,7 +393,7 @@ export const sectionsNormale: ChapterSection[] = [
         formula: R`La taille $X$ (en cm) des 1 200 élèves d'une école suit la loi $\mathcal{N}(170\,;8)$. Combien d'élèves mesurent plus de 180 cm, environ ?`,
         steps: [
           { tag: 'se ramener à T', text: R`$t = \dfrac{180 - 170}{8} = 1{,}25$` },
-          { tag: 'lire la table', text: R`$P(X > 180) = 1 - \Phi(1{,}25) = 1 - 0{,}8944 = 0{,}1056$` },
+          { tag: 'lire la table', text: R`$P(X > 180) = 1 - \Phi(1{,}25)$ $= 1 - 0{,}8944 = 0{,}1056$` },
           { tag: 'effectif', text: R`$1\,200 \cdot 0{,}1056 = 126{,}72$, soit environ 127 élèves` },
         ],
         result: { tag: 'résultat', text: R`environ 127 élèves (effectif total × probabilité)` },
@@ -402,9 +403,9 @@ export const sectionsNormale: ChapterSection[] = [
         badge: 'la taille de jeunes de 18 ans',
         formula: R`Dans un groupe de jeunes de 18 ans, la taille suit une loi normale de moyenne $1{,}72$ m et d'écart-type $0{,}12$ m. Quelle est la probabilité qu'un jeune pris au hasard mesure moins de $1{,}55$ m ? Entre $1{,}65$ et $1{,}80$ m ? Plus de 2 m ?`,
         steps: [
-          { tag: 'moins de 1,55 m', text: R`$t = \dfrac{1{,}55 - 1{,}72}{0{,}12} \approx -1{,}42$ : $1 - \Phi(1{,}42) = 1 - 0{,}9222 = 0{,}0778$` },
+          { tag: 'moins de 1,55 m', text: R`$t = \dfrac{1{,}55 - 1{,}72}{0{,}12} \approx -1{,}42$ : $1 - \Phi(1{,}42) = 1 - 0{,}9222$ $= 0{,}0778$` },
           { tag: 'de 1,65 à 1,80 m', text: R`$t$ va de $-0{,}58$ à $0{,}67$ : $\Phi(0{,}67) - \big(1 - \Phi(0{,}58)\big)$ $= 0{,}7486 - 0{,}2810 = 0{,}4676$` },
-          { tag: 'plus de 2 m', text: R`$t = \dfrac{2 - 1{,}72}{0{,}12} \approx 2{,}33$ : $1 - \Phi(2{,}33) = 1 - 0{,}9901 = 0{,}0099$` },
+          { tag: 'plus de 2 m', text: R`$t = \dfrac{2 - 1{,}72}{0{,}12} \approx 2{,}33$ : $1 - \Phi(2{,}33) = 1 - 0{,}9901$ $= 0{,}0099$` },
         ],
         result: { tag: 'résultat', text: R`$0{,}0778$ ; $0{,}4676$ ; $0{,}0099$` },
       },
@@ -457,7 +458,7 @@ export const sectionsNormale: ChapterSection[] = [
         formula: R`La longueur des pièces d'une machine suit la loi $\mathcal{N}(20\,;0{,}2)$, en mm. Une pièce est correcte si sa longueur est comprise entre $19{,}5$ et $20{,}5$ mm. Quelle est la probabilité qu'une pièce soit refusée ?`,
         steps: [
           { tag: 'se ramener à T', text: R`$\dfrac{20{,}5 - 20}{0{,}2} = 2{,}5$ et $\dfrac{19{,}5 - 20}{0{,}2} = -2{,}5$` },
-          { tag: 'acceptée', text: R`$\Phi(2{,}5) - \Phi(-2{,}5) = 2\Phi(2{,}5) - 1 = 2 \cdot 0{,}9938 - 1 = 0{,}9876$` },
+          { tag: 'acceptée', text: R`$\Phi(2{,}5) - \Phi(-2{,}5)$ $= 2\Phi(2{,}5) - 1 = 2 \cdot 0{,}9938 - 1$ $= 0{,}9876$` },
           { tag: 'refusée', text: R`$1 - 0{,}9876 = 0{,}0124$` },
         ],
         result: { tag: 'résultat', text: R`environ $1{,}24\,\%$ des pièces sont refusées` },
@@ -534,23 +535,22 @@ export const sectionsNormale: ChapterSection[] = [
             kind: 'illustration',
             illustration: {
               kind: 'curvePlot',
-              curves: [{ fn: densiteNormale(50.018, 3.214), tone: 'accent', xMin: 39, xMax: 61 }],
-              shadedRegions: barres(EFFECTIFS_1DG, 1),
-              xMin: 39,
-              xMax: 61,
-              xTicks: [40, 44, 48, 52, 56, 60],
-              yTicks: [0.05, 0.1],
-              yTickLabels: { 0.05: '0,05', 0.1: '0,10' },
+              curves: [{ fn: (u: number) => densiteNormale(50.018, 3.214)(u + 37), tone: 'accent', xMin: 0, xMax: 25 }],
+              shadedRegions: barres(EFFECTIFS_1DG, 1, 37),
+              xMin: 0,
+              xMax: 25,
+              xTicks: [3, 7, 11, 15, 19, 23],
+              xTickLabels: graduations(37),
               fixedYRange: { min: 0, max: 0.15 },
               xAxisLabel: 'dg',
-              yAxisLabel: 'fréquence',
+              yAxisLabel: 'densité',
               caption: R`L'histogramme des 1 000 sachets, en classes de 1 dg (barres vertes), et la cloche de la loi normale de moyenne $50{,}02$ et d'écart-type $3{,}21$ (orange). Les barres suivent la cloche de près.`,
             },
           },
           { kind: 'para', text: R`**Première vérification.** La moyenne vaut environ 50 dg. Le mode est la classe $[49\,;50[$. La médiane est vers 50 dg, puisque 500 sachets pèsent moins de 50 dg. Les trois sont à peu près égaux.` },
           { kind: 'para', text: R`**Seconde vérification.** On trouve $65{,}7\,\%$ (pour $68{,}3\,\%$), $93{,}6\,\%$ (pour $95{,}4\,\%$) et $100\,\%$ (pour $99{,}7\,\%$). Les écarts sont petits : ils viennent surtout des classes, qu'on remplace par leur centre.` },
           { kind: 'para', text: R`On accepte donc que la masse d'un sachet suit la loi normale $\mathcal{N}(50\,;3{,}21)$.` },
-          { kind: 'para', text: R`**Utilisation.** Probabilité qu'un sachet pèse moins de 47 dg : $t = \dfrac{47 - 50}{3{,}21} \approx -0{,}93$, donc $1 - \Phi(0{,}93) = 1 - 0{,}8238 = 0{,}1762$. Dans les données, 169 sachets sur 1 000 pèsent moins de 47 dg : $0{,}169$, une valeur proche.` },
+          { kind: 'para', text: R`**Utilisation.** Probabilité qu'un sachet pèse moins de 47 dg : $t = \dfrac{47 - 50}{3{,}21} \approx -0{,}93$, donc $1 - \Phi(0{,}93) = 1 - 0{,}8238$ $= 0{,}1762$. Dans les données, 169 sachets sur 1 000 pèsent moins de 47 dg : $0{,}169$, une valeur proche.` },
         ],
       },
       {
@@ -619,7 +619,7 @@ export const sectionsNormale: ChapterSection[] = [
           { kind: 'para', text: R`**Énoncé.** On lance 100 fois une pièce équilibrée ; $X$ compte les « pile ». Vérifie que l'on peut approcher la loi de $X$ par une loi normale. Estime ensuite $P(X \leq 55)$ et $P(X \leq 60)$.` },
           { kind: 'para', text: R`$X$ suit la loi $\mathcal{B}(100\,;0{,}5)$. On a $n = 100 > 30$ et $p = 0{,}5$, entre $0{,}3$ et $0{,}7$ : les conditions sont réunies.` },
           { kind: 'para', text: R`$\mu = 100 \cdot 0{,}5 = 50$ et $\sigma = \sqrt{100 \cdot 0{,}5 \cdot 0{,}5} = 5$. On approche $X$ par la loi $\mathcal{N}(50\,;5)$.` },
-          { kind: 'para', text: R`$P(X \leq 55) \approx \Phi\!\left(\dfrac{55 - 50}{5}\right) = \Phi(1) = 0{,}8413$ et $P(X \leq 60) \approx \Phi(2) = 0{,}9772$.` },
+          { kind: 'para', text: R`$P(X \leq 55) \approx \Phi\!\left(\dfrac{55 - 50}{5}\right) = \Phi(1)$ $= 0{,}8413$ et $P(X \leq 60) \approx \Phi(2) = 0{,}9772$.` },
           { kind: 'para', text: R`Avec la loi binomiale (somme des termes, à la calculatrice), on trouve $0{,}8644$ et $0{,}9824$. L'approximation donne le bon ordre de grandeur : l'écart est de quelques centièmes.` },
         ],
       },
@@ -629,8 +629,8 @@ export const sectionsNormale: ChapterSection[] = [
         formula: R`Une graine germe avec la probabilité $0{,}6$, indépendamment des autres. On sème 1 000 graines. Estime la probabilité qu'au plus 620 graines germent.`,
         steps: [
           { tag: 'conditions', text: R`$X \sim \mathcal{B}(1\,000\,;0{,}6)$ ; $n = 1\,000 > 30$ et $0{,}3 < 0{,}6 < 0{,}7$` },
-          { tag: 'paramètres', text: R`$\mu = 600$ et $\sigma = \sqrt{1\,000 \cdot 0{,}6 \cdot 0{,}4} = \sqrt{240} \approx 15{,}49$` },
-          { tag: 'calcul', text: R`$P(X \leq 620) \approx \Phi\!\left(\dfrac{620 - 600}{15{,}49}\right) \approx \Phi(1{,}29) = 0{,}9015$` },
+          { tag: 'paramètres', text: R`$\mu = 600$ et $\sigma = \sqrt{1\,000 \cdot 0{,}6 \cdot 0{,}4} = \sqrt{240}$ $\approx 15{,}49$` },
+          { tag: 'calcul', text: R`$P(X \leq 620) \approx \Phi\!\left(\dfrac{620 - 600}{15{,}49}\right)$ $\approx \Phi(1{,}29) = 0{,}9015$` },
           { tag: 'contrôle', text: R`La loi binomiale donne $0{,}9074$ : avec $n$ grand, l'écart est petit.` },
         ],
         result: { tag: 'résultat', text: R`$P(X \leq 620) \approx 0{,}90$` },

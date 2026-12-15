@@ -127,7 +127,7 @@ export const sectionsContinues: ChapterSection[] = [
           R`Pour tous réels $a < b$ de $[u\,;v]$ : $P(X = a) = 0$ ;`,
           R`$P(X < a) = P(X \leq a) = F(a)$ ;`,
           R`$P(X > a) = P(X \geq a) = 1 - F(a)$ ;`,
-          R`$P(a < X < b) = P(a \leq X < b) = P(a < X \leq b)$ $= P(a \leq X \leq b) = F(b) - F(a)$.`,
+          R`$P(a < X < b) = P(a \leq X < b)$ $= P(a < X \leq b)$ $= P(a \leq X \leq b) = F(b) - F(a)$.`,
         ],
       },
       {
@@ -149,7 +149,7 @@ export const sectionsContinues: ChapterSection[] = [
         label: 'Espérance, variance et écart-type (7.16)',
         items: [
           R`Pour une variable aléatoire continue $X$ de densité $f$ sur $[u\,;v]$ :`,
-          R`$E(X) = \displaystyle\int_u^v t \cdot f(t)\,dt$ et $V(X) = \displaystyle\int_u^v [t - E(X)]^2 \cdot f(t)\,dt$.`,
+          R`$E(X) = \displaystyle\int_u^v t \cdot f(t)\,dt$ et $V(X)$ $= \displaystyle\int_u^v [t - E(X)]^2 \cdot f(t)\,dt$.`,
           R`L'écart-type est la racine carrée de la variance : $\sigma(X) = \sqrt{V(X)}$.`,
         ],
       },
@@ -163,11 +163,11 @@ export const sectionsContinues: ChapterSection[] = [
         label: 'Exemple résolu — vérifier une densité, puis calculer avec elle',
         blocks: [
           { kind: 'para', text: R`**Énoncé.** On donne $f(x) = \dfrac{x}{9} + \dfrac{1}{6}$ si $0 \leq x \leq 3$, et $f(x) = 0$ sinon. Justifie que $f$ est une densité de probabilité sur $[0\,;3]$. Calcule ensuite $P(1 \leq X \leq 2)$, la fonction de répartition $F$ sur $[0\,;3]$, $E(X)$ et $V(X)$.` },
-          { kind: 'para', text: R`Sur $[0\,;3]$, $f$ est continue et positive. Une primitive de $f$ est $\dfrac{x^2}{18} + \dfrac{x}{6}$. Donc $\displaystyle\int_0^3 f(x)\,dx = \dfrac{9}{18} + \dfrac{3}{6} = \dfrac{1}{2} + \dfrac{1}{2} = 1$ : $f$ est bien une densité.` },
+          { kind: 'para', text: R`Sur $[0\,;3]$, $f$ est continue et positive. Une primitive de $f$ est $\dfrac{x^2}{18} + \dfrac{x}{6}$. Donc $\displaystyle\int_0^3 f(x)\,dx = \dfrac{9}{18} + \dfrac{3}{6} = \dfrac{1}{2} + \dfrac{1}{2}$ $= 1$ : $f$ est bien une densité.` },
           { kind: 'para', text: R`$F(x) = \displaystyle\int_0^x f(t)\,dt = \dfrac{x^2}{18} + \dfrac{x}{6}$ sur $[0\,;3]$. On vérifie $F(0) = 0$ et $F(3) = 1$.` },
-          { kind: 'para', text: R`$P(1 \leq X \leq 2) = F(2) - F(1) = \left(\dfrac{4}{18} + \dfrac{2}{6}\right) - \left(\dfrac{1}{18} + \dfrac{1}{6}\right)$ $= \dfrac{3}{18} + \dfrac{1}{6} = \dfrac{1}{3}$.` },
-          { kind: 'para', text: R`$E(X) = \displaystyle\int_0^3 x\left(\dfrac{x}{9} + \dfrac{1}{6}\right)dx = \left[\dfrac{x^3}{27} + \dfrac{x^2}{12}\right]_0^3$ $= 1 + \dfrac{9}{12} = 1{,}75$.` },
-          { kind: 'para', text: R`$V(X) = \displaystyle\int_0^3 (x - 1{,}75)^2 f(x)\,dx$. Le calcul donne $V(X) = \dfrac{11}{16} = 0{,}6875$, donc $\sigma(X) \approx 0{,}829$.` },
+          { kind: 'para', text: R`$P(1 \leq X \leq 2) = F(2) - F(1)$ $= \left(\dfrac{4}{18} + \dfrac{2}{6}\right) - \left(\dfrac{1}{18} + \dfrac{1}{6}\right)$ $= \dfrac{3}{18} + \dfrac{1}{6} = \dfrac{1}{3}$.` },
+          { kind: 'para', text: R`$E(X) = \displaystyle\int_0^3 x\left(\dfrac{x}{9} + \dfrac{1}{6}\right)dx$ $= \left[\dfrac{x^3}{27} + \dfrac{x^2}{12}\right]_0^3$ $= 1 + \dfrac{9}{12} = 1{,}75$.` },
+          { kind: 'para', text: R`$V(X)$ $= \displaystyle\int_0^3 (x - 1{,}75)^2 f(x)\,dx$. Le calcul donne $V(X) = \dfrac{11}{16} = 0{,}6875$, donc $\sigma(X) \approx 0{,}829$.` },
           {
             kind: 'illustration',
             illustration: {
@@ -237,7 +237,7 @@ export const sectionsContinues: ChapterSection[] = [
           ['Probabilité', 'la **loi de probabilité** donne la probabilité de chaque valeur de $X$', 'la **densité** donne la probabilité qu’une valeur soit dans un intervalle ; $P(X = a) = 0$'],
           ['Fonction de répartition', 'somme de probabilités (un escalier)', 'intégrale de la densité (une courbe continue)'],
           ['Espérance', R`$\displaystyle E(X) = \sum_{i=1}^{n} p_i\,x_i$`, R`$\displaystyle E(X) = \int_u^v t\,f(t)\,dt$`],
-          ['Variance', R`$\displaystyle V(X) = \sum_{i=1}^{n} p_i\,[x_i - E(X)]^2$`, R`$\displaystyle V(X) = \int_u^v [t - E(X)]^2 f(t)\,dt$`],
+          ['Variance', R`$\displaystyle V(X) = \sum_{i=1}^{n} p_i\,[x_i - E(X)]^2$`, R`$\displaystyle V(X)$ $= \int_u^v [t - E(X)]^2 f(t)\,dt$`],
           ['Écart-type', R`$\sigma(X) = \sqrt{V(X)}$`, R`$\sigma(X) = \sqrt{V(X)}$`],
         ],
       },
@@ -357,10 +357,10 @@ export const sectionsContinues: ChapterSection[] = [
         label: 'Démonstration — E(X) = (a + b) ÷ 2 et V(X) = (b − a)² ÷ 12',
         blocks: [
           { kind: 'para', text: R`La densité vaut une constante $k$ sur $[a\,;b]$, et 0 ailleurs. Son aire vaut 1 : $\displaystyle\int_a^b k\,dx = k(b-a) = 1$, donc $k = \dfrac{1}{b-a}$.` },
-          { kind: 'para', text: R`$E(X) = \displaystyle\int_a^b \dfrac{t}{b-a}\,dt = \dfrac{1}{b-a}\left[\dfrac{t^2}{2}\right]_a^b = \dfrac{b^2 - a^2}{2(b-a)}$. Comme $b^2 - a^2 = (b-a)(b+a)$, $E(X) = \dfrac{a+b}{2}$.` },
-          { kind: 'para', text: R`Notons $m = \dfrac{a+b}{2}$. Par définition, $V(X) = \displaystyle\int_a^b \dfrac{(t-m)^2}{b-a}\,dt = \dfrac{1}{b-a}\left[\dfrac{(t-m)^3}{3}\right]_a^b$.` },
-          { kind: 'para', text: R`Or $b - m = \dfrac{b-a}{2}$ et $a - m = -\dfrac{b-a}{2}$. Donc $(b-m)^3 - (a-m)^3 = 2\left(\dfrac{b-a}{2}\right)^3 = \dfrac{(b-a)^3}{4}$.` },
-          { kind: 'para', text: R`$V(X) = \dfrac{1}{b-a} \cdot \dfrac{(b-a)^3}{12} = \dfrac{(b-a)^2}{12}$, et $\sigma(X) = \dfrac{b-a}{\sqrt{12}} = \dfrac{b-a}{2\sqrt{3}}$.` },
+          { kind: 'para', text: R`$E(X) = \displaystyle\int_a^b \dfrac{t}{b-a}\,dt$ $= \dfrac{1}{b-a}\left[\dfrac{t^2}{2}\right]_a^b = \dfrac{b^2 - a^2}{2(b-a)}$. Comme $b^2 - a^2 = (b-a)(b+a)$, $E(X) = \dfrac{a+b}{2}$.` },
+          { kind: 'para', text: R`Notons $m = \dfrac{a+b}{2}$. Par définition, $V(X) = \displaystyle\int_a^b \dfrac{(t-m)^2}{b-a}\,dt$ $= \dfrac{1}{b-a}\left[\dfrac{(t-m)^3}{3}\right]_a^b$.` },
+          { kind: 'para', text: R`Or $b - m = \dfrac{b-a}{2}$ et $a - m = -\dfrac{b-a}{2}$. Donc $(b-m)^3 - (a-m)^3 = 2\left(\dfrac{b-a}{2}\right)^3$ $= \dfrac{(b-a)^3}{4}$.` },
+          { kind: 'para', text: R`$V(X) = \dfrac{1}{b-a} \cdot \dfrac{(b-a)^3}{12}$ $= \dfrac{(b-a)^2}{12}$, et $\sigma(X) = \dfrac{b-a}{\sqrt{12}} = \dfrac{b-a}{2\sqrt{3}}$.` },
         ],
       },
       {
@@ -394,7 +394,7 @@ export const sectionsContinues: ChapterSection[] = [
         steps: [
           { tag: 'longueur de [a ; b]', text: R`$b - a = 30 - 10 = 20$` },
           { tag: 'P(X ≤ 15)', text: R`$P(10 \leq X \leq 15) = \dfrac{15 - 10}{20} = 0{,}25$ : rien avant 10` },
-          { tag: 'intervalle coupé', text: R`$P(20 \leq X \leq 40) = P(20 \leq X \leq 30) = \dfrac{10}{20} = 0{,}5$ : après 30, la densité est nulle` },
+          { tag: 'intervalle coupé', text: R`$P(20 \leq X \leq 40) = P(20 \leq X \leq 30)$ $= \dfrac{10}{20} = 0{,}5$ : après 30, la densité est nulle` },
         ],
         result: { tag: 'résultat', text: R`$0{,}25$ et $0{,}5$` },
       },
@@ -405,14 +405,14 @@ export const sectionsContinues: ChapterSection[] = [
       { kind: 'subheading', text: 'La loi uniforme sur [0 ; 1] et la fonction ALEA' },
       {
         kind: 'para',
-        text: R`La fonction ALEA d'un tableur choisit « au hasard » un réel de $[0\,;1]$. Certaines calculatrices ont une touche qui fait la même chose. Il est naturel de donner la même probabilité à deux intervalles de même longueur. Par exemple, $P(0 \leq X \leq 0{,}5) = P(0{,}5 \leq X \leq 1) = \dfrac{1}{2}$, et $P(0{,}25 \leq X \leq 0{,}5) = P(0{,}6 \leq X \leq 0{,}85) = \dfrac{1}{4}$.`,
+        text: R`La fonction ALEA d'un tableur choisit « au hasard » un réel de $[0\,;1]$. Certaines calculatrices ont une touche qui fait la même chose. Il est naturel de donner la même probabilité à deux intervalles de même longueur. Par exemple, $P(0 \leq X \leq 0{,}5) = P(0{,}5 \leq X \leq 1)$ $= \dfrac{1}{2}$, et $P(0{,}25 \leq X \leq 0{,}5)$ $= P(0{,}6 \leq X \leq 0{,}85) = \dfrac{1}{4}$.`,
       },
       {
         kind: 'definition',
         label: 'Loi uniforme continue sur [0 ; 1] (7.19)',
         items: [
           R`La **loi uniforme** sur $[0\,;1]$ a pour densité $f(x) = 1$ si $0 \leq x \leq 1$, et $f(x) = 0$ sinon.`,
-          R`C'est bien une densité : $\displaystyle\int_0^1 1\,dx = [x]_0^1 = 1$. Pour $0 \leq a < b \leq 1$ : $P(a < X < b) = \displaystyle\int_a^b 1\,dt = [t]_a^b = b - a$.`,
+          R`C'est bien une densité : $\displaystyle\int_0^1 1\,dx = [x]_0^1 = 1$. Pour $0 \leq a < b \leq 1$ : $P(a < X < b) = \displaystyle\int_a^b 1\,dt = [t]_a^b$ $= b - a$.`,
           R`Sa fonction de répartition vaut $F(x) = 0$ si $x < 0$, $F(x) = x$ si $0 \leq x \leq 1$, et $F(x) = 1$ si $x > 1$.`,
           R`$E(X) = \dfrac{1}{2}$, $V(X) = \dfrac{1}{12}$ et $\sigma(X) = \dfrac{1}{2\sqrt{3}} \approx 0{,}289$.`,
         ],
@@ -464,7 +464,7 @@ export const sectionsContinues: ChapterSection[] = [
         formula: R`Le trajet entre la maison et le travail dure au plus une heure. On suppose que sa durée $X$, en heures, suit la loi uniforme sur $[0\,;1]$. Quelle est la probabilité que le trajet dure entre 15 et 30 minutes ?`,
         steps: [
           { tag: 'en heures', text: R`15 minutes = $0{,}25$ h et 30 minutes = $0{,}5$ h` },
-          { tag: 'probabilité', text: R`$P(0{,}25 < X < 0{,}5) = 0{,}5 - 0{,}25 = 0{,}25$` },
+          { tag: 'probabilité', text: R`$P(0{,}25 < X < 0{,}5) = 0{,}5 - 0{,}25$ $= 0{,}25$` },
         ],
         result: { tag: 'résultat', text: R`une chance sur quatre : $0{,}25$` },
       },
