@@ -167,7 +167,7 @@ export const sectionsPoisson: ChapterSection[] = [
         steps: [
           { tag: 'modèles', text: R`$X \sim \mathcal{B}(500\,;0{,}01)$ ; $n \geq 30$, $p \leq 0{,}1$ et $np = 5 \leq 15$ : Poisson de paramètre $\lambda = 5$.` },
           { tag: 'exactement 3', text: R`binomiale : $0{,}1402$ ; Poisson : $\dfrac{5^3}{3!}\,e^{-5} \approx 0{,}1404$` },
-          { tag: 'au moins 3', text: R`$1 - P(X = 0) - P(X = 1) - P(X = 2)$ : binomiale $0{,}8766$ ; Poisson $0{,}8753$` },
+          { tag: 'au moins 3', text: R`$1 - P(X = 0) - P(X = 1)$ $- P(X = 2)$ : binomiale $0{,}8766$ ; Poisson $0{,}8753$` },
         ],
         result: { tag: 'conclusion', text: R`Les deux lois donnent presque les mêmes valeurs.` },
       },

@@ -811,7 +811,7 @@ export const sectionsDiscretes: ChapterSection[] = [
           { tag: 'modèle', text: R`$X \sim \mathcal{B}(5\,;0{,}58)$ compte les enfants qui ont le caractère.` },
           { tag: 'les cinq', text: R`$P(X = 5) = 0{,}58^5 \approx 0{,}0656$` },
           { tag: 'deux', text: R`$P(X = 2) = C_5^2 \cdot 0{,}58^2 \cdot 0{,}42^3$ $\approx 0{,}2492$` },
-          { tag: 'au moins trois', text: R`$P(X \geq 3)$ $= P(X = 3) + P(X = 4) + P(X = 5)$ $\approx 0{,}6475$ (trois termes additionnés avant d'arrondir)` },
+          { tag: 'au moins trois', text: R`$P(X \geq 3)$ $= P(X = 3) + P(X = 4)$ $+ P(X = 5)$ $\approx 0{,}6475$ (trois termes additionnés avant d'arrondir)` },
           { tag: 'espérance', text: R`$E(X) = 5 \cdot 0{,}58 = 2{,}9$ : en moyenne, $2{,}9$ enfants sur 5 ont le caractère.` },
         ],
         result: { tag: 'résultat', text: R`$0{,}0656$ ; $0{,}2492$ ; $0{,}6475$ ; $E(X) = 2{,}9$` },
