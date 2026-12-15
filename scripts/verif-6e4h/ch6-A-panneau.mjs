@@ -36,7 +36,7 @@ for (const mode of [{ nom: '390', largeur: 390, hauteur: 844, sombre: false, tou
   if (await surMesure.isVisible().catch(() => false)) await surMesure.click()
   await page.waitForTimeout(1500)
   // chaque point du cours déplié (pendant la vérification, le chapitre est un brouillon : points « Point <id> »)
-  const points = page.locator('[aria-expanded="false"]', { hasText: /Point|groupement|arrangement|permutation|combinaison|probabilit|Pascal/i })
+  const points = page.locator('[aria-expanded="false"]', { hasText: /Point|groupement|dénombr|aborder|Revenir|répétition|arrangement|permutation|combinaison|probabilit|Pascal/i })
   for (let k = 0; k < 16 && (await points.count()); k++) {
     await points.first().click().catch(() => {})
     await page.waitForTimeout(250)
