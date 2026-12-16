@@ -5305,6 +5305,67 @@ synthèses 1–6 du manuel 6e (6h), ch. 9. Le 6e (4h) `combinatoire` et ses gén
   10 retouchés, 33 nouveaux ; cartes, « Formule », démonstrations, compréhension, tables, stockages, carnet, ordre, plans,
   corrections), `navigateur-combinatoire.mjs` (Playwright, faux Supabase) et `chapitre.mjs` avec `CHAPITRE_VERIF=combinatoire`.
 
+## 6e (6h), Chapitre 8 — Variables aléatoires et lois de probabilités : redécoupage en 13 points sur les synthèses du manuel (16/12/2026)
+
+Sixième chapitre redécoupé (après le 4e « Cercle trigonométrique », les 6e (6h) « Nombres complexes », « Les probabilités »,
+« Intégrales et primitives » et « Analyse combinatoire »), même mécanisme (`content-authoring.md`, « Redécouper un chapitre »).
+8 points → 13, sur les synthèses du manuel 6e (6h), ch. 10. Le 6e (4h) `lois-probabilite` et ses générateurs 64gen ne sont pas
+touchés.
+- **Plan** : « Variables aléatoires discrètes » : 1 `loi-et-repartition` (`anciensIds: ['variablesdiscretes']` ; variable =
+  fonction de Ω vers ℝ, loi, diagramme en bâtons, fonction de répartition, au moins ⁄ au plus), 2 `esperance-ecart-type`
+  (espérance, variance, écart-type, aX + b, problème des partis), 3 `uniforme-discrete`, 4 `bernoulli-binomiale`
+  (`anciensIds: ['loibinomiale']` ; épreuve de Bernoulli, schéma de Bernoulli, loi binomiale, tableur, loi hypergéométrique
+  en contraste « sans remise ⁄ avec remise ») ; « Variables aléatoires continues » : 5 `variablecontinue`, 6
+  `discreteoucontinue`, 7 `loiuniformecontinue` (GARDÉS ; le 7 gagne en fin de point sa fonction de répartition et la loi
+  uniforme sur [0 ; 1]) ; « La loi normale » : 8 `courbe-de-gauss` (`anciensIds: ['loinormale']` ; définition, propriétés de la
+  cloche, règle empirique), 9 `calculer-avec-phi` (table, symétrie, standardisation, intervalle centré, tableur), 10
+  `tester-normalite`, 11 `binomiale-vers-normale` ; « Pour aller plus loin » : 12 `epreuves-composees-bayes`
+  (`anciensIds: ['extensionsbayes']`), 13 `loipoisson` (GARDÉ). 4 anciens points éclatés (152 blocs) répartis sans perte, ordre
+  relatif gardé dans chaque héritier ; 14 anciennes cartes réparties, 12 nouvelles.
+- **Ids** : distincts de ceux du 6e (4h) `lois-probabilite` (`variable-discrete`, `esperance-variance`, `loi-uniforme-discrete`,
+  `loi-binomiale`, `loi-normale`, `calculer-loi-normale`, `suit-loi-normale`, `approximation-normale`, `loi-poisson`…) :
+  `scripts/verif-6e4h/ch7-B-panneau.ts` exige des sections de générateurs distinctes entre 4h et 6h.
+- **Choix** : la loi hypergéométrique (ancien point « variables discrètes ») part au point 4, comme contraste du tirage sans
+  remise avec la binomiale (la carte et le renvoi de l'uniforme discrète la citent « (point [[#bernoulli-binomiale]]) ») ;
+  `aX + b` et son application (cartes 6gen49, 6gen110, 6gen111) au point 2 ; la machine-outil (règle empirique) et la carte
+  6gen117 au point 8 ; la loi binomiale approchée par la normale (6gen118, sondage) quitte « Extensions » pour son point 11 ;
+  le reste de « Extensions » (épreuves composées, Bayes à 3 catégories, 6gen52) garde l'ancien id.
+- **Ajouts depuis le manuel** (24 blocs, français facile, aucun texte ni photo du manuel, chaque calcul refait) : variable =
+  fonction, diagramme en bâtons, exemple « le plus grand de deux dés » (P(X = k) = (2k − 1)⁄36, F(k) = k²⁄36, F(4) = 4⁄9,
+  P(X ≥ 5) = 5⁄9, P(2 < X ≤ 5) = 7⁄12) (point 1) ; « Le sais-tu ? » problème des partis (Pascal–Fermat, 1654, 32 pistoles :
+  part 48) (point 2) ; introduction et exemple « roue à 5 secteurs » (E = 30, V = 200, σ ≈ 14,14) (point 3) ; épreuve de
+  Bernoulli (E = p, V = p(1 − p)), schéma, tableur (LOI.BINOMIALE.N, ancien nom LOI.BINOMIALE ; 0,3456), « avec ou sans
+  remise : même espérance » (E = 1,2 ; V = 0,56 ⁄ 0,72) (point 4) ; fonction de répartition F(x) = (x − a)⁄(b − a), loi
+  uniforme sur [0 ; 1] (E = 1⁄2, V = 1⁄12, σ ≈ 0,289, Ran#, ALEA()), figures densité ⁄ F, exemple (point 7) ; propriétés de la
+  cloche, figure a, μ, b (point 8) ; introduction, « de part et d'autre de la moyenne » (N(20 ; 4) : 0,7066), « intervalle
+  centré de probabilité donnée » (N(1000 ; 80), Φ(t) = 0,85, t = 1,04, a = 83,2), tableur (LOI.NORMALE.N,
+  LOI.NORMALE.INVERSE.N, anciens noms ; FAUX donne la densité f(x), pas P(X = x)) (point 9) ; « 500 pains » (68 % ⁄ 95,6 % ⁄
+  99,8 % ; ≈ 11 pains sous 390 g) et « une série qui ne suit pas une loi normale » (attente, μ − 2σ < 0) (point 10) ;
+  « Pourquoi approcher ? » (point 11) ; « défauts d'un rouleau de tissu » (λ = 0,6 : 0,5488 ; 0,1219 ; ≈ 165 m) (point 13).
+  Formulaire (Bernoulli, F de l'uniforme, U[0 ; 1]) et synthèse (ligne « Épreuve de Bernoulli ») complétés ; lede ajusté.
+- **Retouches** (10, formules identiques) : renvois `[[#…]]` vers le bon héritier (« l'exemple hypergéométrique ci-dessus »
+  → « (point [[#bernoulli-binomiale]]) » ; historique de la cloche → `#binomiale-vers-normale` ; standardisation (2 renvois)
+  et Bayes → `#esperance-ecart-type` ; composées → `#bernoulli-binomiale` ; densité → `#loi-et-repartition` ; discrète ou
+  continue → `#bernoulli-binomiale`, `#courbe-de-gauss` ; Poisson « les points [[#loi-et-repartition,#esperance-ecart-type]] ») ;
+  la présentation de « composées et Bayes » ne cite plus l'approximation normale. Aucun sous-titre renommé.
+- **Suivi** : lexique (44 `etape`) ; `generateursPilote.ts` (6gen49, 110, 111 → point 2 ; 6gen50 → 4 ; 6gen51, 116, 120 → 9 ;
+  6gen117 → 8 ; 6gen118 → 11 ; 6gen52 → 12) ; thèmes vrai⁄faux au point de la carte de leur générateur (`label` = ancien nom) ;
+  `ENONCES_DEMONSTRATION` par point (+ 9 énoncés nouveaux), `QUESTIONS_COMPREHENSION`, questions « Formule » (`niveau6e.ts`, ids
+  gardés + 2 nouvelles : Bernoulli, F de l'uniforme) ; liens de `analyse-combinatoire.ts` (Galton → `#courbe-de-gauss`,
+  séquence binomiale → `#bernoulli-binomiale`, comparaison normalisée dans `purs-combinatoire.mjs`) ; renvois « (cours, point
+  n) » PAR SENS : `corrigeVariablesAleatoires.ts` (anciennes constantes retirées, une par point nouveau), `COURS(n)` des formats,
+  70 renvois écrits en clair (corrigés, formats, détective). Les copies 6e (4h) n'importent que des fonctions d'aide.
+- **Erreurs ⁄ imprécisions du manuel relevées** (non reprises) : celles du brief, toutes confirmées — p. 342 Montmort ⁄
+  « Jacques » Bernoulli ; p. 348 « P(X) ≤ 47 » ; p. 349 ⁄ 351 rois ⁄ dames inversés et renvoi « page 352 » ; p. 351
+  σ ≈ 1,727 (tronqué, 1,728) ; p. 356 « valeur aléatoire » ; p. 359 « x » minuscule et « la densité … représentée par l'aire » ;
+  p. 362 « page 367 » ; p. 365 ligne 3,0 de la table de Φ, « 09931 », « 09997 », « 0,99987 » ; p. 366 noms Excel anciens ;
+  p. 379 « k ≥ 1 » et « 1838 ». Nouvelles : p. 366, LOI.NORMALE avec FAUX donnerait P(X = k) — elle donne la densité f(k)
+  (P(X = k) = 0 pour une loi continue) ; p. 342, naissance de Jacques Bernoulli « 1654 » (1655 au calendrier grégorien, le
+  site garde 1655) ; p. 361, les deux vérifications de normalité présentées comme une condition (« il faut que ») — le site
+  dit « accepté en pratique, jamais prouvé ». Table de Φ du site : `lib/tablePhi.ts` (calculée).
+- **Preuves** : `scripts/verif-revision-points/purs-variables-aleatoires.mjs` (1 020 contrôles), `navigateur-variables-aleatoires.mjs`
+  (Playwright, faux Supabase, ancienne adresse) et `chapitre.mjs` avec `CHAPITRE_VERIF=variables-aleatoires`.
+
 ## 5e (4h), Chapitre 2 — lots B, C et D de l'audit (générateurs 5gen6–5gen13)
 
 Lot B (retours de saisie) : illisible sans tentative et message par nature de champ, messages ciblés,

@@ -334,7 +334,7 @@ Leçons du deuxième redécoupage (6e (6h) « Nombres complexes », 9 → 15 poi
 - renvois des générateurs : réattribuer PAR SENS (une addition vers le point « addition », un quotient vers « inverse et
   quotient »), pas par simple décalage de numéro — y compris les renvois groupés (`cours(n)` de 6gen42) ;
 - tests par chapitre : copier `purs.mjs` / `navigateur.mjs` en `purs-<chapitre>.mjs` / `navigateur-<chapitre>.mjs` (ceux
-  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`, `integrales`, `combinatoire`) et découpe
+  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`, `integrales`, `combinatoire`, `variables-aleatoires`) et découpe
   les captures en tranches de 7 500 px.
 
 Leçons du troisième redécoupage (6e (6h) « Les probabilités », 4 → 12 points, 3 anciens points éclatés sur 4) :
@@ -381,6 +381,21 @@ Leçons du cinquième redécoupage (6e (6h) « Analyse combinatoire », 6 → 14
 - renvois des corrigés : RENOMMER aussi une constante dont seul le numéro change de sens (`COURS_BINOME` → `COURS_BINOME_NEWTON`
   et `COURS_TRIANGLE_PASCAL`) pour que `tsc` force la revue de chaque usage ; les renvois écrits en clair se cherchent aussi
   dans les formats (`ui6e/format*.ts`) et le modèle du détective (`moteur6e/modeleDetective*.ts`), pas seulement les corrigés.
+
+Leçons du sixième redécoupage (6e (6h) « Variables aléatoires et lois de probabilités », 8 → 13 points, 4 anciens points éclatés) :
+- la copie 6e (4h) (`lois-probabilite`) avait déjà pris presque tous les ids « naturels » (`loi-binomiale`, `loi-normale`,
+  `approximation-normale`…) : choisir des ids qui disent le CONTENU du point (`bernoulli-binomiale`, `courbe-de-gauss`,
+  `calculer-avec-phi`, `binomiale-vers-normale`) et les comparer à la liste des sections de l'autre année avant d'écrire ;
+- un point GARDÉ peut gagner des cartes « Teste-toi » à la fin comme des blocs (clés `id:indice` inchangées) : `purs-*.mjs`
+  compare alors la TRANCHE de départ, pas la liste entière ;
+- une notion « en contraste » (loi hypergéométrique ⁄ tirage sans remise) suit la notion qu'elle éclaire (la binomiale), même
+  si le manuel la range ailleurs ; l'ancien endroit qui la citait « ci-dessus » reçoit un renvoi `[[#…]]` (retouche) ;
+- un lien d'un AUTRE chapitre redécoupé plus tôt (`analyse-combinatoire.ts` → `#loinormale`) change de cible : normaliser cette
+  cible dans le `purs-*.mjs` de l'autre chapitre (`purs-combinatoire.mjs`, `suiviVA`), comme `suivi` dans `purs-complexes.mjs` ;
+- une constante `COURS(n)` d'un format (`formatFonctionRepartition` : `COURS(3)`) se suit comme les constantes nommées : chercher
+  aussi `COURS(` dans `ui6e/format*.ts`, pas seulement les textes « (cours, point n) » ;
+- tableur : le manuel peut dater (noms Excel d'avant 2010) ou se tromper (LOI.NORMALE « non cumulative » ne donne pas une
+  probabilité) ; donner le nom actuel ET l'ancien, et dire ce que la fonction renvoie vraiment.
 
 ## Chapitres autonomes : jamais de numéro de chapitre, liens nommés, champ `utilise`
 
