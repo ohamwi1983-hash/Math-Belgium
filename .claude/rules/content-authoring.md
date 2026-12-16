@@ -334,7 +334,7 @@ Leçons du deuxième redécoupage (6e (6h) « Nombres complexes », 9 → 15 poi
 - renvois des générateurs : réattribuer PAR SENS (une addition vers le point « addition », un quotient vers « inverse et
   quotient »), pas par simple décalage de numéro — y compris les renvois groupés (`cours(n)` de 6gen42) ;
 - tests par chapitre : copier `purs.mjs` / `navigateur.mjs` en `purs-<chapitre>.mjs` / `navigateur-<chapitre>.mjs` (ceux
-  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`) et découpe
+  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`, `integrales`) et découpe
   les captures en tranches de 7 500 px.
 
 Leçons du troisième redécoupage (6e (6h) « Les probabilités », 4 → 12 points, 3 anciens points éclatés sur 4) :
@@ -351,6 +351,19 @@ Leçons du troisième redécoupage (6e (6h) « Les probabilités », 4 → 12 po
 - écrire les blocs NOUVEAUX avec `R` devant un gabarit entre accents graves (`const R = String.raw` en tête du
   chapitre) : le script de construction les recopie sans double échappement ;
 - `purs-*.mjs` écrit des copies temporaires `__ancien__…` dans `src/` : ne jamais le lancer pendant `npm run build`.
+
+Leçons du quatrième redécoupage (6e (6h) « Intégrales et primitives », 7 → 17 points, 2 anciens points éclatés en 12) :
+- **ne jamais renommer un `subheading` déplacé** : son slug est la clé des sous-parties cochées dans le carnet
+  (`ancien/slug-du-titre`, traduit par `carnet.ts::traduireParties` d'après le texte ACTUEL) ; renommé, la sous-partie n'est
+  plus retrouvée. Un titre qui ne convient plus se complète par un `para` nouveau, pas par une retouche ;
+- un point né du redécoupage SANS aucun bloc d'origine n'est héritier de rien : un ancien « Mon ordre des points » (0023) le
+  range à la fin du chapitre, comme une section ajoutée plus tard. Lui donner au moins un ancien bloc qui lui revient par
+  le sens (`changement-variable` ← l'exemple « changement de variable x = φ(u) ») ;
+- un nouvel id qui COMMENCE par un ancien id (`primitives-usuelles` ⁄ `primitives`) : `verifier-correspondance-points.mjs`
+  exige maintenant la fin de l'id (`(?![a-z0-9-])`) avant de signaler un reste ;
+- un point gardé peut changer de `partie` (les « Applications » regroupées) : seuls ses blocs et leurs rangs sont figés ;
+- un `utilise` d'un AUTRE chapitre déjà redécoupé (complexes → `#primitives`) se suit vers l'héritier : adapter alors la
+  comparaison « inchangé » du `purs-*.mjs` de cet autre chapitre (`purs-complexes.mjs`, fonction `suivi`).
 
 ## Chapitres autonomes : jamais de numéro de chapitre, liens nommés, champ `utilise`
 

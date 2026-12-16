@@ -5166,6 +5166,74 @@ Troisième chapitre redécoupé (après le 4e « Cercle trigonométrique » et l
   14 retouchés, 28 nouveaux ; cartes, « Formule », démonstrations, compréhension, tables, stockages),
   `navigateur-probabilites.mjs` (Playwright, faux Supabase) et `chapitre.mjs` avec `CHAPITRE_VERIF=probabilites`.
 
+## 6e (6h), Chapitre 4 — Intégrales et primitives : redécoupage en 17 points sur les synthèses du manuel (16/12/2026)
+
+Quatrième chapitre redécoupé (après le 4e « Cercle trigonométrique », les 6e (6h) « Nombres complexes » et « Les
+probabilités »), même mécanisme (`content-authoring.md`, « Redécouper un chapitre »). 7 points → 17, sur les synthèses du
+manuel 6e (6h) ; l'intégrale définie passe AVANT les primitives (ordre du manuel). Le 6e (4h) `integrales-primitives` n'est
+pas touché.
+- **Plan** : « L'intégrale définie » : 1 `integrale-definie` (`anciensIds: ['integralesdefinies']`), 2
+  `approximation-numerique` (rectangles, point milieu, trapèzes), 3 `proprietes-integrale` ; « Primitives et théorème
+  fondamental » : 4 `notion-primitive` (`anciensIds: ['primitives']`), 5 `theoreme-fondamental` (fonction aire, valeur
+  moyenne), 6 `primitives-usuelles` (tableaux, composées), 7 `conditioninitiale` (GARDÉ) ; « Méthodes d'intégration » :
+  8 `substitution`, 9 `changement-variable`, 10 `integration-parties`, 11 `fonctions-trigonometriques`, 12
+  `fractions-rationnelles`, 13 `calcul-integrale-definie` (bornes, parité, paramètre) ; « Applications : aires, volumes,
+  longueurs » : 14 `aires`, 15 `volumes`, 16 `longueurarc`, 17 `problemes` (GARDÉS, encarts ajoutés à la fin seulement).
+  `primitives` (38 blocs) → 7 héritiers, `integralesdefinies` (45 blocs) → 5 héritiers ; ordre relatif gardé dans chaque
+  héritier ; anciennes cartes réparties, nouvelles cartes pour chaque point nouveau.
+- **Écarts au plan** : `changement-variable` n'est PAS un point « tout neuf » : il reçoit l'exemple « changement de variable
+  x = φ(u) » (`primitives:33`, $\int x\sqrt{x+1}\,dx$) et sa carte — sinon, sans aucun bloc d'origine, il n'aurait été
+  héritier de rien, et un ancien « Mon ordre des points » (0023) l'aurait relégué à la fin du chapitre. Les quatre
+  sous-titres déplacés (`primitives:16`, `:23`, `:31`, `integralesdefinies:23`) GARDENT leur texte (« Pour aller plus loin —
+  intégration par parties »…) : leur slug est la clé des sous-parties cochées dans le carnet (`carnet.ts::traduireParties`) ;
+  un premier essai qui les renommait perdait 4 sous-parties à la relecture (relevé par `purs-integrales.mjs`).
+- **Ajouts depuis le manuel** (41 blocs, français facile, aucun texte ni photo du manuel, chaque calcul refait) : remarques
+  sur la définition (aire signée, bornes égales ⁄ inversées) ; méthode du point milieu (méthode + exemple $\int_{-2}^{2}(x^2-1)dx$ :
+  $1{,}25$ ; trapèzes $1{,}5$ ; exact $\frac{4}{3}$) et astuce « comparer les deux erreurs » ; exemple « calculer avec les
+  propriétés » (5, −5, 19) ; définition « primitivable » et exemple « vérifier une primitive » ($\ln(5x)$, $\arcsin\frac{x}{2}$) ;
+  démonstration « deux primitives diffèrent d'une constante » ; tableau des primitives des composées ($-\cos u$ ⁄ $\sin u$ au
+  lieu de « $-\cot$ ») et exemple « ajuster un facteur » ($x e^{3x^2+1}$, $\frac{5}{1+4x^2}$) ; substitution : intro, méthode,
+  exemple $t = e^x$ → $\arctan(e^x)$, piège $dx$ ; changement de variable : intro, tableau des trois cas, exemples $x = 2\tan\alpha$
+  → $\frac{x}{4\sqrt{4+x^2}}$ et $x = 2\sin\alpha$ → $-4\sqrt{4-x^2}+\frac{1}{3}(4-x^2)^{3/2}$, piège du signe de $\cos\alpha$ ;
+  parties : exemple $x\arctan x$ ; trigonométrie : méthode (abaisser le degré, sortir un facteur), exemple $\tan^2$ ⁄ $\tan^3$,
+  piège ; fractions rationnelles : définition, méthode (division, forme canonique, éléments simples), exemples
+  $\frac{2x+3}{x^2+2x+5}$ et $\frac{x^2+3}{x+1}$, piège ; calcul exact : intro, $\int_0^1\sqrt{1-x^2}dx = \frac{\pi}{4}$ (bornes
+  changées), $\int_0^\pi x\sin x\,dx = \pi$ ; aires : démonstration « aire d'un trapèze » (en fin de point). « Le sais-tu ? »
+  (en fin de point) : Eudoxe ⁄ Archimède (exhaustion), Fermat (rectangles de largeurs en progression géométrique), Barrow
+  (1670, tangentes et aires inverses), Thābit ibn Qurra et Ibn al-Haytham (paraboloïde), Cavalieri (1635, indivisibles),
+  Pascal ⁄ Leibniz (triangle caractéristique), Galilée (1638, distance = aire ; Oresme avant lui). Riemann, Leibniz, Archimède,
+  Kepler et Descartes étaient déjà au site.
+- **Retouches** (13, formules identiques) : renvois `[[#…]]` vers le bon héritier (« Tu l'as découvert au point
+  [[#integrale-definie]] », « la substitution (point [[#substitution]]) », points des quatre techniques, « forme des primitives,
+  point [[#notion-primitive]] », théorème fondamental, « techniques du point [[#primitives-usuelles]] », « par parties (point
+  [[#integration-parties]]) », « trapèzes … (point [[#approximation-numerique]]) »…).
+- **Suivi** : lexique (toutes les `etape`, définitions de « substitution » et « changement de variable » réécrites selon le
+  manuel — $t = g(x)$ ⁄ $x = g(t)$ —, mots « primitivable », « méthode du point milieu », « fraction rationnelle ») ;
+  `generateursPilote.ts` (6gen23 → `primitives-usuelles`, 6gen77 et 6gen79 → `proprietes-integrale`, 6gen78 →
+  `theoreme-fondamental`, 6gen25 → `calcul-integrale-definie`) ; thèmes vrai/faux (`calculPrimitives` →
+  `primitives-usuelles`, `integralesDefinies` → `calcul-integrale-definie`, `label` = ancien nom) ; `ENONCES_DEMONSTRATION`
+  par point (+ énoncés des exemples nouveaux), `QUESTIONS_COMPREHENSION`, questions « Formule » (`niveau6e.ts`, ids gardés +
+  8 nouvelles) ; liens et `utilise` de `variables-aleatoires.ts`, `fonctions-logarithmes.ts`, `nombres-complexes.ts` ;
+  renvois « (cours, point n) » des corrigés attribués PAR SENS : `corrigeIntegrales2.ts` (anciennes `COURS_PRIMITIVES` ⁄
+  `COURS_INTEGRALES` retirées, une constante par point), `calculPrimitives` (famille par famille : usuelles 6, substitution 8,
+  changement de variable 9, parties 10, trigonométrie 11, fractions 12), `integralesDefinies` (5 et 13), aires 14, volumes 15,
+  arc 16, problèmes 17, condition initiale 7. `scripts/verifier-correspondance-points.mjs` : un ancien id qui commence un id
+  nouveau (`#primitives` dans `#primitives-usuelles`) n'est plus pris pour un reste (fin d'id exigée).
+- **Erreurs ⁄ imprécisions du manuel relevées** (non reprises) : p. 128, formule de substitution qui finit par « $g'(t)\,d$ »
+  (le $t$ de $dt$ manque) ; p. 131, aire entre deux courbes écrite « $3[x]_1^3$ » au lieu de $[\ldots]_{-1}^{3}$ (résultat
+  $\frac{32}{3}$ juste) ; p. 131, trapèze « $\int_0^h h\,dx$ » au lieu de $\int_0^b$ ; p. 142, ex. 5 « figures 41 à 45 » au lieu
+  de 42 à 45 ; p. 161, ex. 43 : $R(h) = \frac{168{,}75}{h+22{,}5}$ ne donne 150 m ⁄ 75 m ⁄ 45 m que si $h$ et $R$ sont en dizaines
+  de mètres (unité non dite) ; p. 118, « $-\cot x = -\frac{1}{\tan x}$ » (non défini en $\frac{\pi}{2}+k\pi$, où cot l'est) ;
+  p. 136, longueur du cercle avec $f'$ non continue en $\pm r$ (intégrale impropre, hypothèse non remplie) ; introduction :
+  Fermat né en 1601 (date débattue, 1607), Newton 1642 (calendrier julien ; 1643 grégorien). Vérifiés exacts : p. 112 point
+  milieu 1,25 ; p. 113 trapèzes 1,5 (exact 4⁄3) ; p. 120–122 exemples de substitution et de changement de variable ; p. 125–127
+  fractions ; p. 128–129 (18, $\frac{\pi^2}{4}-2$, $\frac{1}{2}-\frac{1}{2(1+\ln 3)^2}$, $\frac{136}{35}$) ; p. 130 ($\frac{14}{3}$,
+  $e^3-e$, 4) ; p. 131 ($\frac{32}{3}$, trapèze) ; p. 132 $\pi r^2$ ; p. 134 $\frac{153\pi}{5}$ ; p. 135 $\frac{108\pi}{5}$ et tronc
+  de cône ; p. 136 $2\pi r$.
+- **Preuves** : `scripts/verif-revision-points/purs-integrales.mjs` (anciens blocs, retouches annoncées, 41 nouveaux, cartes,
+  « Formule », démonstrations, compréhension, tables, stockages, carnet, ordre, plans, corrections), `navigateur-integrales.mjs`
+  (Playwright, faux Supabase) et `chapitre.mjs` avec `CHAPITRE_VERIF=integrales`.
+
 ## 5e (4h), Chapitre 2 — lots B, C et D de l'audit (générateurs 5gen6–5gen13)
 
 Lot B (retours de saisie) : illisible sans tentative et message par nature de champ, messages ciblés,
