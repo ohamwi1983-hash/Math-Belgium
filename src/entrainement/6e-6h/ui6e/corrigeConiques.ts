@@ -16,12 +16,23 @@ import { avecFigure, parQ } from "./corrigeLieux";
  * « loi des cosinus », forme dédoublée, condition de tangence k² = a²m² ± b².
  */
 
-export const COURS_IDENTIFIER = "cours, point 1";
-export const COURS_EXCENTRICITE = "cours, point 2";
-export const COURS_AIRE = "cours, point 3";
-export const COURS_INTERSECTION = "cours, point 4";
-export const COURS_TANGENTES = "cours, point 5";
-export const COURS_OPTIQUE = "cours, point 6";
+// Renvois au cours, un par point (redécoupage du 16/12/2026, 6 → 10 points ; numéros du SITE, traduits à l'affichage
+// par `lib/traductionRenvoisCours.ts`). Les anciennes constantes (COURS_IDENTIFIER, COURS_EXCENTRICITE, COURS_AIRE,
+// COURS_INTERSECTION, COURS_TANGENTES, COURS_OPTIQUE) sont retirées : chaque usage a été réattribué PAR SENS.
+export const COURS_PARABOLE = "cours, point 1";
+export const COURS_ELLIPSE = "cours, point 2";
+export const COURS_HYPERBOLE = "cours, point 3";
+export const COURS_FOYER_DIRECTRICE = "cours, point 4";
+export const COURS_REDUCTION = "cours, point 5";
+export const COURS_RAYONS_FOCAUX = "cours, point 6";
+export const COURS_DROITE_CONIQUE = "cours, point 7";
+export const COURS_TANGENTE_POINT = "cours, point 8";
+export const COURS_TANGENTES_PENTE = "cours, point 9";
+export const COURS_MIROIRS = "cours, point 10";
+/** Renvoi au point de la conique nommée (parabole, ellipse ou hyperbole). */
+export function coursConique(type: string): string {
+  return type === "parabole" ? COURS_PARABOLE : type === "ellipse" ? COURS_ELLIPSE : COURS_HYPERBOLE;
+}
 
 type Fragments = FragmentConsigne[];
 

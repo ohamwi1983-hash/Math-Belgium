@@ -309,13 +309,13 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'lieux-geometriques', sectionId: 'methode-generatrices', quizTheme: 'methodeGeneratrices', label: '' },
   { chapitreSlug: 'lieux-geometriques', sectionId: 'methode-generale-demonstration', quizTheme: 'methodeDemonstrationLieuParametrique', label: '' },
   { chapitreSlug: 'lieux-geometriques', sectionId: 'lieu-parametrique', quizTheme: 'methodeDemonstrationLieuParametrique', label: '' },
-  { chapitreSlug: 'coniques', sectionId: 'identifier', quizTheme: 'identificationConiques', label: '' },
-  { chapitreSlug: 'coniques', sectionId: 'excentricite', quizTheme: 'equationDepuisCaracteristiques', label: "Équation d'une conique depuis ses éléments" },
+  { chapitreSlug: 'coniques', sectionId: 'caracteriser-hyperbole', quizTheme: 'identificationConiques', label: 'Identifier et caractériser une conique' },
+  { chapitreSlug: 'coniques', sectionId: 'caracteristiques-communes', quizTheme: 'equationDepuisCaracteristiques', label: "Équation d'une conique depuis ses éléments" },
   { chapitreSlug: 'coniques', sectionId: 'airefocale', quizTheme: 'aireExcentriciteConique', label: '' },
   { chapitreSlug: 'coniques', sectionId: 'intersection', quizTheme: 'intersectionsConiques', label: '' },
-  { chapitreSlug: 'coniques', sectionId: 'tangentes', quizTheme: 'tangentesConique', label: '' },
-  { chapitreSlug: 'coniques', sectionId: 'optique', quizTheme: 'proprietesOptiquesConiques', label: '' },
-  { chapitreSlug: 'coniques', sectionId: 'excentricite', quizTheme: 'excentriciteReduction', label: 'Excentricité, directrices et réduction' },
+  { chapitreSlug: 'coniques', sectionId: 'tangentes-pente-et-point', quizTheme: 'tangentesConique', label: 'Tangentes à une conique' },
+  { chapitreSlug: 'coniques', sectionId: 'proprietes-optiques', quizTheme: 'proprietesOptiquesConiques', label: 'Propriétés optiques des coniques' },
+  { chapitreSlug: 'coniques', sectionId: 'caracteristiques-communes', quizTheme: 'excentriciteReduction', label: 'Excentricité, directrices et réduction' },
   { chapitreSlug: 'fonction-second-degre', sectionId: 'etudier', quizTheme: 'coefficientsAllure', label: 'Coefficients et allure' },
   { chapitreSlug: 'fonction-second-degre', sectionId: 'etudier', quizTheme: 'lectureGraphique', label: 'Lire a, b et c sur un graphique' },
   { chapitreSlug: 'fonction-second-degre', sectionId: 'etudier', quizTheme: 'differencesSecondes', label: 'Tableau de valeurs et différences secondes' },
@@ -2888,19 +2888,26 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
     // clé est le label du bloc `exempleLibre` ; chaque énoncé reprend les nombres du cours ; une
     // démonstration dit QUOI démontrer, jamais la méthode. Convention de la parabole : y² = 2px,
     // p = dist(F ; d) (décision 1).
-    identifier: [
+    'caracteriser-parabole': [
       { cle: 'équation de la parabole à partir du foyer', enonce: "Démontre que la parabole de foyer $F\\left(\\dfrac{p}{2}\\,;0\\right)$ et de directrice $d \\equiv x=-\\dfrac{p}{2}$ ($p>0$) a pour équation $y^2=2px$." },
+    ],
+    'caracteriser-ellipse': [
       { cle: "équation réduite de l'ellipse", enonce: "Démontre que l'ellipse de foyers $F(c\\,;0)$ et $F'(-c\\,;0)$, ensemble des points dont la somme des distances aux foyers vaut $2a$ ($a>c>0$), a pour équation $\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1$, avec $b^2=a^2-c^2$." },
       { cle: 'cercle aplati', enonce: "Démontre que l'ellipse $\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1$ ($0<b<a$) s'obtient à partir du cercle $x^2+y^2=a^2$ en multipliant l'ordonnée de chacun de ses points par $\\dfrac{b}{a}$." },
+    ],
+    'caracteriser-hyperbole': [
       { cle: "équation réduite de l'hyperbole", enonce: "Démontre que l'hyperbole de foyers $F(c\\,;0)$ et $F'(-c\\,;0)$, ensemble des points dont la valeur absolue de la différence des distances aux foyers vaut $2a$ ($c>a>0$), a pour équation $\\dfrac{x^2}{a^2}-\\dfrac{y^2}{b^2}=1$, avec $b^2=c^2-a^2$." },
       { cle: "les asymptotes de l'hyperbole", enonce: "Démontre que les droites $y=\\dfrac{b}{a}x$ et $y=-\\dfrac{b}{a}x$ sont asymptotes à l'hyperbole $\\dfrac{x^2}{a^2}-\\dfrac{y^2}{b^2}=1$." },
       { cle: "l'hyperbole équilatère dans le repère de ses asymptotes", enonce: "Démontre que, dans un repère orthonormé dont les axes sont portés par ses asymptotes, l'hyperbole équilatère $x^2-y^2=a^2$ a pour équation $XY=\\dfrac{a^2}{2}$." },
     ],
-    excentricite: [
+    'caracteristiques-communes': [
       { cle: "caractérisation foyer-directrice de l'ellipse", enonce: "Démontre que l'ellipse $\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1$, avec $c^2=a^2-b^2$ ($c>0$), est l'ensemble des points $P$ tels que $\\dfrac{|PF|}{\\text{dist}(P\\,;d)}=\\dfrac{c}{a}$, où $F(c\\,;0)$ et $d \\equiv x=\\dfrac{a^2}{c}$." },
       { cle: "caractérisation foyer-directrice de l'hyperbole", enonce: "Démontre que l'hyperbole $\\dfrac{x^2}{a^2}-\\dfrac{y^2}{b^2}=1$, avec $c^2=a^2+b^2$, est l'ensemble des points $P$ tels que $\\dfrac{|PF|}{\\text{dist}(P\\,;d)}=\\dfrac{c}{a}$, où $F(c\\,;0)$ et $d \\equiv x=\\dfrac{a^2}{c}$." },
       { cle: 'foyer F(0 ; 1), directrice d ≡ y = 4', enonce: "Détermine une équation de la conique de foyer $F(0\\,;1)$, de directrice $d \\equiv y=4$ et d'excentricité $\\dfrac{1}{2}$, puis identifie-la (nature, demi-axes, axe focal)." },
+      { cle: 'conique centrée retrouvée par son excentricité', enonce: "a) Une conique centrée à l'origine a un foyer $F(0\\,;5)$ et une excentricité $\\dfrac{5}{3}$. Détermine sa nature, son équation, ses sommets, ses asymptotes et ses directrices. b) Une ellipse a ses foyers sur l'axe des abscisses, à la distance $8$ l'un de l'autre, et une excentricité $\\dfrac{4}{5}$. Détermine son équation et ses directrices." },
       { cle: 'théorème de Dandelin-Quételet', enonce: "Un plan coupe un cône de révolution selon une ellipse ; deux sphères inscrites dans le cône sont tangentes à ce plan en $F$ et $F'$. Démontre que $|PF|+|PF'|$ est la même pour tout point $P$ de la section." },
+    ],
+    'reduire-equation': [
       { cle: '16x² − 36y² + 80x + 252y − 197 = 0', enonce: "Réduis l'équation $16x^2-36y^2+80x+252y-197=0$ par translation d'axes, puis identifie la conique obtenue (nature, centre, sommets, foyers, directrices, asymptotes)." },
       { cle: 'y² − 4y − 8x + 28 = 0', enonce: "Réduis l'équation $y^2-4y-8x+28=0$ par translation d'axes, puis donne le sommet, l'axe focal, le foyer et la directrice de la parabole obtenue." },
       { cle: 'trois équations qui ne sont pas des coniques', enonce: "Détermine l'ensemble des points $(x\\,;y)$ qui vérifient chacune des équations suivantes : a) $x^2+4y^2-2x+16y+17=0$ ; b) $x^2+4y^2-2x+16y+20=0$ ; c) $x^2-4y^2-2x+1=0$." },
@@ -2920,17 +2927,22 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
       { cle: 'trois droites parallèles', enonce: "Détermine la position de chacune des droites $y=\\dfrac{1}{2}x+k$, pour $k=1$, $k=2$ et $k=3$, par rapport à l'ellipse $\\dfrac{x^2}{8}+\\dfrac{y^2}{2}=1$, et donne les points communs éventuels." },
       { cle: 'x² + 2y² = 41', enonce: "Détermine les points communs à l'ellipse $x^2+2y^2=41$ et à l'hyperbole $y^2-x^2=7$." },
     ],
-    tangentes: [
+    'tangente-en-un-point': [
       { cle: "pente de la tangente à l'ellipse", enonce: "Démontre que la tangente à l'ellipse $\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1$ en un point $P(x_P\\,;y_P)$ avec $y_P\\neq0$ a pour pente $-\\dfrac{b^2x_P}{a^2y_P}$." },
       { cle: "forme dédoublée de la tangente à l'ellipse", enonce: "Démontre que la tangente à l'ellipse $\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1$ en son point $P(x_P\\,;y_P)$ a pour équation $\\dfrac{x\\,x_P}{a^2}+\\dfrac{y\\,y_P}{b^2}=1$." },
       { cle: 'forme dédoublée de la tangente à la parabole', enonce: "Démontre que la tangente à la parabole $y^2=2px$ en son point $P(x_P\\,;y_P)$ a pour équation $y\\,y_P=p(x+x_P)$." },
       { cle: 'au point P(3 ; 16⁄5)', enonce: "Détermine l'équation de la tangente à l'ellipse $\\dfrac{x^2}{25}+\\dfrac{y^2}{16}=1$ au point $P\\left(3\\,;\\dfrac{16}{5}\\right)$, puis vérifie ton résultat de deux autres façons." },
       { cle: 'tangentes à une hyperbole et à une parabole', enonce: "Détermine l'équation de la tangente à l'hyperbole $\\dfrac{x^2}{9}-\\dfrac{y^2}{16}=1$ au point $P\\left(5\\,;\\dfrac{16}{3}\\right)$, puis celle de la tangente à la parabole $y^2=4x$ au point $(4\\,;4)$ et son point d'intersection avec l'axe focal." },
+      { cle: "n'ont qu'un point commun avec une hyperbole", enonce: "Détermine toutes les droites qui n'ont que le point $P(5\\,;3)$ en commun avec l'hyperbole $x^2-y^2=16$, et précise laquelle est tangente." },
+    ],
+    'tangentes-pente-et-point': [
       { cle: 'condition de tangence', enonce: "Démontre que la droite $y=mx+k$ est tangente à l'ellipse $\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1$ si et seulement si $k^2=a^2m^2+b^2$." },
       { cle: 'tangentes de pente 1⁄2', enonce: "Pour l'ellipse $\\dfrac{x^2}{8}+\\dfrac{y^2}{2}=1$, détermine les tangentes de pente $\\dfrac{1}{2}$, puis les tangentes issues du point $P(0\\,;2)$ et leurs points de contact." },
+      { cle: 'issues de Q(−2 ; 1)', enonce: "Détermine les tangentes à la parabole $y^2=4x$ qui passent par le point $Q(-2\\,;1)$, ainsi que leurs points de contact." },
     ],
-    optique: [
+    'proprietes-optiques': [
       { cle: 'propriété optique de la parabole', enonce: "Démontre qu'en tout point $P$ de la parabole $y^2=2px$, autre que le sommet, la tangente fait des angles de même amplitude avec la droite $(PF)$ et avec la parallèle à l'axe passant par $P$." },
+      { cle: 'égalité des angles sur la parabole', enonce: "Soit $P(x_P\\,;y_P)$ un point de la parabole $y^2=2px$, de foyer $F$, avec $y_P\\neq0$ et $x_P\\neq\\dfrac{p}{2}$. À l'aide des pentes, démontre que la tangente en $P$ fait avec $(PF)$ et avec la parallèle à l'axe menée par $P$ deux angles aigus de même tangente $\\dfrac{p}{|y_P|}$." },
       { cle: "antenne parabolique", enonce: "Une antenne parabolique a un diamètre de $60$ cm et une profondeur de $9$ cm. À quelle distance de son sommet faut-il placer le capteur ? Établis ensuite cette distance en fonction du diamètre $D$ et de la profondeur $h$." },
       { cle: "propriété optique de l'ellipse", enonce: "Démontre qu'en tout point $P$ d'une ellipse de foyers $F$ et $F'$, la tangente fait des angles de même amplitude avec les droites $(PF)$ et $(PF')$." },
       { cle: 'calculer un rayon réfléchi', enonce: "Un rayon issu de $F'(-3\\,;0)$ se réfléchit sur le miroir elliptique $\\dfrac{x^2}{25}+\\dfrac{y^2}{16}=1$ au point $\\left(4\\,;\\dfrac{12}{5}\\right)$ ; un rayon issu de $F(5\\,;0)$ se réfléchit sur le miroir hyperbolique $\\dfrac{x^2}{9}-\\dfrac{y^2}{16}=1$ au point $\\left(\\dfrac{15}{4}\\,;3\\right)$ ; un rayon issu du foyer se réfléchit sur le miroir parabolique $y^2=4x$ au point $(4\\,;4)$. Détermine chaque rayon réfléchi." },
@@ -7682,13 +7694,15 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
     ],
   },
   coniques: {
-    identifier: [
+    'caracteriser-ellipse': [
       {
         enonce:
           "Pourquoi une parabole n'a-t-elle qu'un seul foyer et une seule directrice, alors que l'ellipse et l'hyperbole en ont chacune deux ?",
         corrige:
           "La parabole est définie par une égalité de distance à un point et une droite — rien dans sa définition n'impose de second élément. L'ellipse et l'hyperbole sont définies à partir de deux points fixes (les foyers) ; chacun des deux foyers possède sa propre directrice, par la même caractérisation focale appliquée à F puis à F′. La différence vient directement du nombre d'éléments fixes présents dans chaque définition.",
       },
+    ],
+    'caracteriser-hyperbole': [
       {
         enonce:
           "Comment distinguer une ellipse d'une hyperbole à partir de leur équation réduite, sans tracer la courbe ?",
@@ -7702,7 +7716,7 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
           "Les deux équations décrivent des hyperboles équilatères vues dans deux repères différents : $x^2-y^2=a^2$ utilise ses axes de symétrie, $xy=k$ ses deux asymptotes comme axes (et alors $k=\\dfrac{a^2}{2}$). Un terme en xy signale justement que les axes de coordonnées choisis ne sont pas les axes de symétrie de la conique — ici, ce sont les asymptotes elles-mêmes.",
       },
     ],
-    excentricite: [
+    'caracteristiques-communes': [
       {
         enonce:
           "Pourquoi un seul nombre, l'excentricité, suffit-il à décider si une conique est une ellipse, une parabole ou une hyperbole ?",
@@ -7714,6 +7728,8 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
         corrige:
           "La caractérisation focale suppose une directrice à distance finie du foyer. Pour le cercle, les deux foyers de l'ellipse d'origine sont confondus ($c=0$), donc $e=0$ — et la directrice associée, $x=a^2/c$, impliquerait une division par zéro : elle part à l'infini et n'existe plus. Le cercle garde une excentricité (nulle) mais perd toute notion de directrice.",
       },
+    ],
+    'reduire-equation': [
       {
         enonce:
           "Pourquoi un terme en xy dans l'équation générale d'une conique empêche-t-il de la réduire par simple translation ?",
@@ -7748,7 +7764,7 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
           "$\\Delta=0$ donne une racine double à l'équation du second degré — c'est-à-dire exactement un point d'intersection, compté deux fois (la droite touche la courbe sans la traverser). C'est $\\Delta<0$, l'absence de racine réelle, qui correspond à aucun point commun. Confondre les deux revient à déclarer extérieure une droite qui touche pourtant la courbe en un point précis.",
       },
     ],
-    tangentes: [
+    'tangente-en-un-point': [
       {
         enonce:
           "Pourquoi doit-on choisir la bonne branche ($y=f(x)$ ou $y=-f(x)$) avant de dériver pour trouver la tangente en un point d'une conique ?",
@@ -7762,7 +7778,7 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
           "La formule de la pente contient $y_P$ au dénominateur ; or aux sommets $(\\pm a;0)$, $y_P=0$, ce qui rend la division impossible — cela traduit le fait réel que la fonction n'y est pas dérivable (la tangente y est verticale). La forme dédoublée ne repose sur aucune division par $y_P$ : elle reste valable sans exception et donne directement $x=\\pm a$, l'équation d'une droite verticale.",
       },
     ],
-    optique: [
+    'proprietes-optiques': [
       {
         enonce:
           "Pourquoi la propriété optique de la parabole (concentrer des rayons parallèles en un seul point) ne s'applique-t-elle pas à l'ellipse ?",
@@ -7778,7 +7794,7 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
         enonce:
           "Pourquoi les propriétés optiques des trois coniques dépendent-elles directement de leur définition par distance (foyer/directrice ou foyers) ?",
         corrige:
-          "La loi de la réflexion compare l'angle d'incidence et l'angle de réflexion par rapport à la tangente. Les démonstrations de ces propriétés optiques (point 6 : triangle isocèle $FPT$ pour la parabole, symétrique d'un foyer par rapport à la tangente pour l'ellipse) s'appuient précisément sur l'égalité de distances qui définit chaque conique (égale distance à un foyer et une directrice pour la parabole, somme ou différence de distances à deux foyers pour l'ellipse et l'hyperbole) — c'est cette structure métrique qui produit, via la tangente, l'égalité d'angles caractéristique de chaque miroir.",
+          "La loi de la réflexion compare l'angle d'incidence et l'angle de réflexion par rapport à la tangente. Les démonstrations de ces propriétés optiques (triangle isocèle $FPT$ pour la parabole, symétrique d'un foyer par rapport à la tangente pour l'ellipse) s'appuient précisément sur l'égalité de distances qui définit chaque conique (égale distance à un foyer et une directrice pour la parabole, somme ou différence de distances à deux foyers pour l'ellipse et l'hyperbole) — c'est cette structure métrique qui produit, via la tangente, l'égalité d'angles caractéristique de chaque miroir.",
       },
     ],
   },

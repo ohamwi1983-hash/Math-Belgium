@@ -9,7 +9,7 @@ import { c2Conique, foyersConique, latexConique, penteAsymptote } from "../../mo
 import type { Conique } from "../../moteur6e/algebreConiques";
 import { polyEnonce } from "../../moteur6e/verificationIdentificationConiques";
 import { calcul, finaliserCombinatoire, fx, ligne, piege, resultat, utiliseCours, verification } from "../../ui6e/corrigeCombinatoire";
-import { COURS_EXCENTRICITE, COURS_IDENTIFIER, avecFigureConique, decale, lignesC, ligneRacine, milliersDans } from "../../ui6e/corrigeConiques";
+import { COURS_ELLIPSE, COURS_PARABOLE, COURS_REDUCTION, coursConique, avecFigureConique, decale, lignesC, ligneRacine, milliersDans } from "../../ui6e/corrigeConiques";
 import { coefDevant, eqPoly, latexDeuxCarres, polyGeneral } from "../../ui6e/textesConiques";
 import { equationC, figure6gen58 } from "../../ui6e/formatIdentificationConiques";
 
@@ -111,7 +111,7 @@ function corrigeA1(e: ExerciceIdA1): EtapeCorrection[] {
   const iso = `${latexPoly(polyGeneral(e.A, e.B, 0, 0, 0))}=${-e.F || 0}`;
   const lignesA: LigneCalcul[] = [ligne(eqPoly(polyEnonce(e)), "équation donnée"), ligne(iso, "on isole la constante")];
   if (c && e.F !== 0) lignesA.push(ligne(latexConique(c), `on divise par ${signeTexte(c.type === "cercle" ? e.A : -e.F)}`));
-  const out: EtapeCorrection[] = [utiliseCours(a, fx(REGLE), COURS_EXCENTRICITE), calcul(a, lignesA)];
+  const out: EtapeCorrection[] = [utiliseCours(a, fx(REGLE), COURS_REDUCTION), calcul(a, lignesA)];
   const resNature = resultat(a, fx(`${phraseNature(e.nature)}${c && c.type !== "cercle" ? ` Forme réduite : $${latexConique(c)}$.` : ""}`));
   switch (e.nature) {
     case "vide":
@@ -121,7 +121,7 @@ function corrigeA1(e: ExerciceIdA1): EtapeCorrection[] {
       const b = L(e, "a1Point");
       out.push(
         resNature,
-        utiliseCours(b, fx("Une somme de deux carrés de même signe n'est nulle que si chaque carré est nul"), COURS_EXCENTRICITE),
+        utiliseCours(b, fx("Une somme de deux carrés de même signe n'est nulle que si chaque carré est nul"), COURS_REDUCTION),
         calcul(b, [ligne("x^2=0\\ \\text{et}\\ y^2=0"), ligne("x=0\\ \\text{et}\\ y=0")]),
         avecFigureConique(resultat(b, fx("L'ensemble est réduit au point $(0\\,;0)$.")), figure(e)),
         piege(a, fx("On ne divise jamais par un second membre nul : la forme « $=1$ » n'existe pas ici.")),
@@ -132,7 +132,7 @@ function corrigeA1(e: ExerciceIdA1): EtapeCorrection[] {
       const b = L(e, "a1Droites");
       out.push(
         resNature,
-        utiliseCours(b, fx("Une différence de deux carrés nulle : les deux nombres sont égaux ou opposés (on factorise)"), COURS_EXCENTRICITE),
+        utiliseCours(b, fx("Une différence de deux carrés nulle : les deux nombres sont égaux ou opposés (on factorise)"), COURS_REDUCTION),
         calcul(b, lignesDroitesSecantes(e.A, e.B, q(0), q(0))),
         avecFigureConique(resultat(b, fx(`Les deux droites sécantes : $${latexDroite(e.droites[0])}$ et $${latexDroite(e.droites[1])}$.`)), figure(e)),
         piege(a, fx("On ne divise jamais par un second membre nul : ce n'est pas une hyperbole, mais deux droites.")),
@@ -144,7 +144,7 @@ function corrigeA1(e: ExerciceIdA1): EtapeCorrection[] {
       if (c?.type !== "cercle") return out;
       out.push(
         resNature,
-        utiliseCours(b, fx("Cercle de centre $O$ et de rayon $r$ : $x^2+y^2=r^2$"), COURS_IDENTIFIER),
+        utiliseCours(b, fx("Cercle de centre $O$ et de rayon $r$ : $x^2+y^2=r^2$"), COURS_ELLIPSE),
         calcul(b, [ligne(`r^2=${lq(c.r2)}`, "second membre de la forme réduite"), ligneRacine("r", c.r2)]),
         avecFigureConique(resultat(b, fx(`Cercle de centre $O(0\\,;0)$ et de rayon $r=${latexRacine(c.r2)}$.`)), figure(e)),
         piege(b, fx("Le second membre vaut $r^2$, pas $r$ : on en prend la racine carrée.")),
@@ -157,10 +157,10 @@ function corrigeA1(e: ExerciceIdA1): EtapeCorrection[] {
       const d = L(e, "a1Foyers");
       out.push(
         resNature,
-        utiliseCours(b, fx(c.type === "ellipse" ? "Dans la forme réduite, $a^2$ est le plus grand dénominateur (demi-grand axe) et $c^2=a^2-b^2$" : "Dans la forme réduite, $a^2$ est le dénominateur du carré précédé de « + » (axe focal) et $c^2=a^2+b^2$"), COURS_IDENTIFIER),
+        utiliseCours(b, fx(c.type === "ellipse" ? "Dans la forme réduite, $a^2$ est le plus grand dénominateur (demi-grand axe) et $c^2=a^2-b^2$" : "Dans la forme réduite, $a^2$ est le dénominateur du carré précédé de « + » (axe focal) et $c^2=a^2+b^2$"), coursConique(c.type)),
         calcul(b, lignesDemiAxes(c)),
         resultat(b, fx(`$a=${latexRacine(c.a2)}$, $b=${latexRacine(c.b2)}$, $c=${latexRacine(c2Conique(c))}$.`)),
-        utiliseCours(d, fx(c.type === "ellipse" ? "Les foyers sont sur l'axe focal, à la distance $c$ du centre" : "Les foyers sont sur l'axe focal, à la distance $c$ du centre ; asymptotes : $y=\\pm\\frac{b}{a}x$ (axe focal horizontal) ou $y=\\pm\\frac{a}{b}x$ (axe focal vertical)"), COURS_IDENTIFIER),
+        utiliseCours(d, fx(c.type === "ellipse" ? "Les foyers sont sur l'axe focal, à la distance $c$ du centre" : "Les foyers sont sur l'axe focal, à la distance $c$ du centre ; asymptotes : $y=\\pm\\frac{b}{a}x$ (axe focal horizontal) ou $y=\\pm\\frac{a}{b}x$ (axe focal vertical)"), coursConique(c.type)),
         calcul(d, lignesFoyers(c)),
         avecFigureConique(resultat(d, fx(resultatFoyers(c))), figure(e)),
         c.type === "ellipse" ? piege(b, fx("$a$ est toujours le demi-grand axe, sous le plus grand dénominateur — pas forcément sous $x^2$ dans l'équation réduite.")) : piege(b, fx("Pour une hyperbole, $c^2=a^2+b^2$ (et non $a^2-b^2$).")),
@@ -182,10 +182,10 @@ function corrigeA2(e: ExerciceIdA2): EtapeCorrection[] {
     lignesA.push(ligne(`${latexSomme([[q(1), `${v}^2`], [m, v]])}=0`, coefCarre === 1 ? "équation réordonnée" : `on divise par ${coefCarre < 0 ? `−${-coefCarre}` : coefCarre}`), ligne(`${v}\\left(${decale(v, qNeg(m))}\\right)=0`, "on factorise"));
     const b = L(e, "a2Droites");
     out.push(
-      utiliseCours(a, fx("Un seul carré : si le terme du premier degré porte sur une autre variable, c'est une parabole ; s'il porte sur la même variable, on factorise et on obtient deux droites parallèles (cas dégénéré)"), COURS_EXCENTRICITE),
+      utiliseCours(a, fx("Un seul carré : si le terme du premier degré porte sur une autre variable, c'est une parabole ; s'il porte sur la même variable, on factorise et on obtient deux droites parallèles (cas dégénéré)"), COURS_REDUCTION),
       calcul(a, lignesA),
       resultat(a, fx(`Le terme du premier degré porte sur la même variable $${v}$ : un produit nul, deux droites parallèles à ${v === "x" ? "l'axe des ordonnées" : "l'axe des abscisses"}.`)),
-      utiliseCours(b, fx("Un produit est nul si et seulement si un de ses facteurs est nul"), COURS_EXCENTRICITE),
+      utiliseCours(b, fx("Un produit est nul si et seulement si un de ses facteurs est nul"), COURS_REDUCTION),
       calcul(b, [ligne(`${v}=0\\ \\text{ou}\\ ${v}=${lq(qNeg(m))}`)]),
       avecFigureConique(resultat(b, fx(`Les deux droites parallèles : $${latexDroite(e.droites[0])}$ et $${latexDroite(e.droites[1])}$.`)), figure(e)),
       piege(a, fx("Diviser par la variable : on perdrait la droite $" + v + "=0$.")),
@@ -203,13 +203,13 @@ function corrigeA2(e: ExerciceIdA2): EtapeCorrection[] {
   const demi = qDiv(c.p, q(2));
   const dir = qMul(q(-c.sens), demi);
   out.push(
-    utiliseCours(a, fx(`Un carré et un terme du premier degré dans l'autre variable : une parabole de sommet $O$, de forme réduite $${v}^2=\\pm 2p\\,${w}$ ($p>0$) ; le signe donne le sens d'ouverture`), COURS_IDENTIFIER),
+    utiliseCours(a, fx(`Un carré et un terme du premier degré dans l'autre variable : une parabole de sommet $O$, de forme réduite $${v}^2=\\pm 2p\\,${w}$ ($p>0$) ; le signe donne le sens d'ouverture`), COURS_PARABOLE),
     calcul(a, lignesA),
     resultat(a, fx(`C'est une parabole de sommet $O$, d'axe ${c.axe === "x" ? "horizontal" : "vertical"}, ouverte ${ORIENTATION[e.orientation!]}.`)),
-    utiliseCours(b, fx(`Dans $${v}^2=${c.sens > 0 ? "" : "-"}2p\\,${w}$, le coefficient vaut ${c.sens > 0 ? "" : "l'opposé de "}$2p$, où $p$ est la distance du foyer à la directrice`), COURS_IDENTIFIER),
+    utiliseCours(b, fx(`Dans $${v}^2=${c.sens > 0 ? "" : "-"}2p\\,${w}$, le coefficient vaut ${c.sens > 0 ? "" : "l'opposé de "}$2p$, où $p$ est la distance du foyer à la directrice`), COURS_PARABOLE),
     calcul(b, [ligne(`2p=${lq(qMul(q(2), c.p))}`, "coefficient en valeur absolue"), ligne(`p=${lq(c.p)}`)]),
     resultat(b, fx(`$p=${lq(c.p)}$.`)),
-    utiliseCours(d, fx("Le foyer est sur l'axe, à la distance $\\frac{p}{2}$ du sommet, du côté de l'ouverture ; la directrice est perpendiculaire à l'axe, à la distance $\\frac{p}{2}$ de l'autre côté"), COURS_IDENTIFIER),
+    utiliseCours(d, fx("Le foyer est sur l'axe, à la distance $\\frac{p}{2}$ du sommet, du côté de l'ouverture ; la directrice est perpendiculaire à l'axe, à la distance $\\frac{p}{2}$ de l'autre côté"), COURS_PARABOLE),
     calcul(d, [ligne(`\\dfrac{p}{2}=${lq(demi)}`)]),
     avecFigureConique(resultat(d, fx(`Foyer $F${F.latex}$ ; directrice $d\\equiv ${c.axe}=${lq(dir)}$.`)), figure(e)),
     verification(d, fx("Le sommet $O$ est le milieu du segment qui joint le foyer à la directrice.")),
@@ -251,10 +251,10 @@ function corrigeB(e: ExerciceIdB): EtapeCorrection[] {
   const forme = latexDeuxCarres(e.A, e.centre.x, e.B, e.centre.y, e.M);
   const centre = `\\Omega${latexPoint(e.centre)}`;
   const out: EtapeCorrection[] = [
-    utiliseCours(a, fx("Réduction par translation : on regroupe les termes en $x$ et en $y$, on met le coefficient du carré en évidence, puis on complète chaque carré, $x^2-2hx=(x-h)^2-h^2$"), COURS_EXCENTRICITE),
+    utiliseCours(a, fx("Réduction par translation : on regroupe les termes en $x$ et en $y$, on met le coefficient du carré en évidence, puis on complète chaque carré, $x^2-2hx=(x-h)^2-h^2$"), COURS_REDUCTION),
     calcul(a, lignesCompletionB(e)),
     resultat(a, fx(`$${forme}$ : la courbe est centrée en $${centre}$.`)),
-    utiliseCours(b, fx(REGLE), COURS_EXCENTRICITE),
+    utiliseCours(b, fx(REGLE), COURS_REDUCTION),
   ];
   if (c && e.M !== 0) out.push(calcul(b, [ligne(milliersDans(latexConique(c)), `on divise par ${signeTexte(c.type === "cercle" ? e.A : e.M)}`)]));
   out.push(resultat(b, fx(`${phraseNature(e.nature)}${c && c.type !== "cercle" ? ` Forme réduite : $${latexConique(c)}$.` : ""}`)));
@@ -265,7 +265,7 @@ function corrigeB(e: ExerciceIdB): EtapeCorrection[] {
     case "point": {
       const d = L(e, "bPoint");
       out.push(
-        utiliseCours(d, fx("Une somme de deux carrés de même signe n'est nulle que si chaque carré est nul"), COURS_EXCENTRICITE),
+        utiliseCours(d, fx("Une somme de deux carrés de même signe n'est nulle que si chaque carré est nul"), COURS_REDUCTION),
         calcul(d, [ligne(`${decale("x", e.centre.x)}=0\\ \\text{et}\\ ${decale("y", e.centre.y)}=0`)]),
         avecFigureConique(resultat(d, fx(`L'ensemble est réduit au point $${centre}$.`)), figure(e)),
         piege(b, fx("On ne divise jamais par un second membre nul : la forme « $=1$ » n'existe pas ici.")),
@@ -275,7 +275,7 @@ function corrigeB(e: ExerciceIdB): EtapeCorrection[] {
     case "droitesSecantes": {
       const d = L(e, "bDroites");
       out.push(
-        utiliseCours(d, fx("Une différence de deux carrés nulle : les deux nombres sont égaux ou opposés"), COURS_EXCENTRICITE),
+        utiliseCours(d, fx("Une différence de deux carrés nulle : les deux nombres sont égaux ou opposés"), COURS_REDUCTION),
         calcul(d, lignesDroitesSecantes(e.A, e.B, e.centre.x, e.centre.y)),
         avecFigureConique(resultat(d, fx(`Deux droites sécantes en $${centre}$ : $${latexDroite(e.droites[0])}$ et $${latexDroite(e.droites[1])}$.`)), figure(e)),
         piege(b, fx("On ne divise jamais par un second membre nul : ce n'est pas une hyperbole, mais deux droites.")),
@@ -286,7 +286,7 @@ function corrigeB(e: ExerciceIdB): EtapeCorrection[] {
       if (c?.type !== "cercle") return out;
       const d = L(e, "bCentreRayon");
       out.push(
-        utiliseCours(d, fx("Cercle de centre $\\Omega(h\\,;k)$ et de rayon $r$ : $(x-h)^2+(y-k)^2=r^2$"), COURS_IDENTIFIER),
+        utiliseCours(d, fx("Cercle de centre $\\Omega(h\\,;k)$ et de rayon $r$ : $(x-h)^2+(y-k)^2=r^2$"), COURS_ELLIPSE),
         calcul(d, [ligne(`r^2=${lq(c.r2)}`, "second membre de la forme réduite"), ligneRacine("r", c.r2)]),
         avecFigureConique(resultat(d, fx(`Cercle de centre $${centre}$ et de rayon $r=${latexRacine(c.r2)}$.`)), figure(e)),
         piege(d, fx("$(x-h)^2$ donne l'abscisse $h$ du centre, de signe opposé au nombre écrit dans la parenthèse.")),
@@ -298,10 +298,10 @@ function corrigeB(e: ExerciceIdB): EtapeCorrection[] {
       const d = L(e, "bCentreDemiAxes");
       const f = L(e, "bFoyers");
       out.push(
-        utiliseCours(d, fx(c.type === "ellipse" ? "Centre : $\\Omega(h\\,;k)$ lu dans $(x-h)^2$ et $(y-k)^2$ ; $a^2$ est le plus grand dénominateur et $c^2=a^2-b^2$" : "Centre : $\\Omega(h\\,;k)$ lu dans $(x-h)^2$ et $(y-k)^2$ ; $a^2$ est sous le carré précédé de « + » et $c^2=a^2+b^2$"), COURS_IDENTIFIER),
+        utiliseCours(d, fx(c.type === "ellipse" ? "Centre : $\\Omega(h\\,;k)$ lu dans $(x-h)^2$ et $(y-k)^2$ ; $a^2$ est le plus grand dénominateur et $c^2=a^2-b^2$" : "Centre : $\\Omega(h\\,;k)$ lu dans $(x-h)^2$ et $(y-k)^2$ ; $a^2$ est sous le carré précédé de « + » et $c^2=a^2+b^2$"), coursConique(c.type)),
         calcul(d, lignesDemiAxes(c)),
         resultat(d, fx(`Centre $${centre}$ ; $a=${latexRacine(c.a2)}$, $b=${latexRacine(c.b2)}$, $c=${latexRacine(c2Conique(c))}$.`)),
-        utiliseCours(f, fx(c.type === "ellipse" ? "Les foyers sont sur l'axe focal, à la distance $c$ du centre $\\Omega$" : "Les foyers sont sur l'axe focal, à la distance $c$ du centre $\\Omega$ ; les asymptotes passent par $\\Omega$, de pentes $\\pm\\frac{b}{a}$ (axe focal horizontal) ou $\\pm\\frac{a}{b}$ (vertical)"), COURS_IDENTIFIER),
+        utiliseCours(f, fx(c.type === "ellipse" ? "Les foyers sont sur l'axe focal, à la distance $c$ du centre $\\Omega$" : "Les foyers sont sur l'axe focal, à la distance $c$ du centre $\\Omega$ ; les asymptotes passent par $\\Omega$, de pentes $\\pm\\frac{b}{a}$ (axe focal horizontal) ou $\\pm\\frac{a}{b}$ (vertical)"), coursConique(c.type)),
         calcul(f, lignesFoyers(c)),
         avecFigureConique(resultat(f, fx(resultatFoyers(c))), figure(e)),
         piege(a, fx("En complétant, on ajoute aux deux membres le carré multiplié par le coefficient mis en évidence, et pas le carré seul.")),
@@ -336,16 +336,16 @@ function corrigeC(e: ExerciceIdC): EtapeCorrection[] {
   const partie = `${e.nature === "ellipse" ? "la moitié de l'ellipse" : "la partie de l'hyperbole"} où $${vi}${sens}${e.k}$`;
   const coefM = coefDevant(m2);
   return [
-    utiliseCours(a, fx(`La racine est isolée : une racine carrée est positive, donc l'équation impose $${vi}${sens}${e.k}$ ; on élève ensuite les deux membres au carré`), COURS_EXCENTRICITE),
+    utiliseCours(a, fx(`La racine est isolée : une racine carrée est positive, donc l'équation impose $${vi}${sens}${e.k}$ ; on élève ensuite les deux membres au carré`), COURS_REDUCTION),
     calcul(a, [ligne(equationC(e), "équation donnée"), ligne(`${carreV}=${coefM}\\left(${sous}\\right)`, "on élève les deux membres au carré")]),
     resultat(a, fx(`$${carreV}=${coefM}\\left(${sous}\\right)$, avec la condition $${vi}${sens}${e.k}$.`)),
-    utiliseCours(b, fx("On complète le carré sous la racine, puis on regroupe les deux carrés dans le même membre"), COURS_EXCENTRICITE),
+    utiliseCours(b, fx("On complète le carré sous la racine, puis on regroupe les deux carrés dans le même membre"), COURS_REDUCTION),
     calcul(b, [ligne(`${sous}=${complete}`, "on complète le carré"), ligne(`${carreV}=${coefM}\\left(${complete}\\right)`, "on remplace"), ligne(forme, `on développe${ci === 1 ? "" : `, on multiplie par ${ci}`} et on regroupe les carrés`)]),
     resultat(b, fx(`$${forme}$.`)),
-    utiliseCours(n, fx("On divise par le second membre pour lire la nature ; la condition de la première étape ne garde qu'une partie de la courbe"), COURS_EXCENTRICITE),
+    utiliseCours(n, fx("On divise par le second membre pour lire la nature ; la condition de la première étape ne garde qu'une partie de la courbe"), COURS_REDUCTION),
     calcul(n, [ligne(latexConique(c), `on divise par ${M}`)]),
     resultat(n, fx(`Ces points sont sur ${e.nature === "ellipse" ? "une ellipse" : "une hyperbole"} ; avec la condition $${vi}${sens}${e.k}$, la courbe $\\Gamma$ est ${partie}, pas la conique entière.`)),
-    utiliseCours(d, fx(e.nature === "ellipse" ? "Centre lu dans les carrés ; $a$ est le demi-grand axe (plus grand dénominateur), $b$ le demi-petit axe" : "Centre lu dans les carrés ; $a$ est la racine du dénominateur du carré précédé de « + » (axe focal)"), COURS_IDENTIFIER),
+    utiliseCours(d, fx(e.nature === "ellipse" ? "Centre lu dans les carrés ; $a$ est le demi-grand axe (plus grand dénominateur), $b$ le demi-petit axe" : "Centre lu dans les carrés ; $a$ est la racine du dénominateur du carré précédé de « + » (axe focal)"), coursConique(e.nature)),
     calcul(d, [ligneRacine("a", c.a2), ligneRacine("b", c.b2)]),
     avecFigureConique(resultat(d, fx(`Conique complète : centre $\\Omega${latexPoint(c.centre)}$, $a=${latexRacine(c.a2)}$, $b=${latexRacine(c.b2)}$ ; $\\Gamma$ en est ${partie} (en trait plein sur la figure).`)), figure(e)),
     piege(n, fx("Élever au carré ajoute l'autre partie de la conique (celle de l'autre signe devant la racine) : $\\Gamma$ n'est pas la conique entière.")),

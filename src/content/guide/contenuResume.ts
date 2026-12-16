@@ -6,13 +6,13 @@ export const CONTENU: ResumeContenu = {
  "chiffres": {
   "annees": 5,
   "chapitres": 41,
-  "points": 420,
+  "points": 424,
   "exercices": 650,
   "quiz": 35,
   "ateliers": 293,
-  "exemples": 1454,
-  "demonstrations": 396,
-  "cartes": 1519,
+  "exemples": 1457,
+  "demonstrations": 397,
+  "cartes": 1528,
   "mots": 2139,
   "figures": 744
  },
@@ -448,11 +448,11 @@ export const CONTENU: ResumeContenu = {
     {
      "slug": "coniques",
      "titre": "Les coniques",
-     "points": 6,
+     "points": 10,
      "exercices": 19,
      "ateliers": 12,
-     "exemples": 17,
-     "cartes": 23,
+     "exemples": 20,
+     "cartes": 32,
      "mots": 54
     }
    ]

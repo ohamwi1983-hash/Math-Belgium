@@ -1384,7 +1384,7 @@ export const FORMULES_6E: BanqueFormules = {
 
   // ── Ch. 10 — Les coniques ──────────────────────────────────────────────────────────────────────
   coniques: {
-    identifier: [
+    'caracteriser-parabole': [
       {
         id: r`$y^2=2px$`,
         enonce: r`Une parabole a pour foyer $F$ et pour directrice $d$. Qu'appelle-t-on son paramètre $p$ ? Donne l'équation réduite de la parabole d'axe focal $Ox$, de sommet l'origine et ouverte vers les $x$ positifs, ainsi que son foyer et sa directrice.`,
@@ -1395,6 +1395,8 @@ export const FORMULES_6E: BanqueFormules = {
         enonce: r`Donne le foyer et la directrice de la parabole $x^2=-2py$ ($p>0$). Qu'est-ce qui, dans les équations $y^2=\pm2px$ et $x^2=\pm2py$, indique l'axe focal et le sens d'ouverture ?`,
         corrige: r`$x^2=-2py$ : foyer $F\left(0\,;-\dfrac{p}{2}\right)$, directrice $y=\dfrac{p}{2}$. La variable au carré donne l'axe focal ($y^2$ : axe $Ox$ ; $x^2$ : axe $Oy$) ; le signe donne le sens d'ouverture.`,
       },
+    ],
+    'caracteriser-ellipse': [
       {
         id: r`$|PF|+|PF'|=2a$`,
         enonce: r`Donne la définition d'une ellipse de foyers $F$ et $F'$, avec $|FF'| = 2c$. À quelle condition sur $a$ et $c$ existe-t-elle ? Que décrit la même condition si $a=c$ ?`,
@@ -1405,6 +1407,13 @@ export const FORMULES_6E: BanqueFormules = {
         enonce: r`Donne l'équation réduite d'une ellipse de foyers $(\pm c\,;0)$, la relation entre $a$, $b$ et $c$, et ses quatre sommets. Que devient l'équation si les foyers sont $(0\,;\pm c)$ ?`,
         corrige: r`$\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$ avec $b^2=a^2-c^2$ ; sommets $(\pm a\,;0)$ et $(0\,;\pm b)$. Foyers $(0\,;\pm c)$ : $\dfrac{y^2}{a^2}+\dfrac{x^2}{b^2}=1$ ($a^2$ reste le plus grand dénominateur).`,
       },
+      {
+        id: r`$\text{aire}=\pi ab$`,
+        enonce: r`Quelle est l'aire de l'ellipse $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$ ? Explique-la à partir du cercle de rayon $a$.`,
+        corrige: r`$\pi ab$ : l'ellipse est le disque de rayon $a$ (aire $\pi a^2$) aplati du facteur $\dfrac{b}{a}$, qui multiplie aussi l'aire par $\dfrac{b}{a}$.`,
+      },
+    ],
+    'caracteriser-hyperbole': [
       {
         id: r`$\big||PF|-|PF'|\big|=2a$`,
         enonce: r`Donne la définition d'une hyperbole de foyers $F$ et $F'$, avec $|FF'| = 2c$. À quelle condition sur $a$ et $c$ existe-t-elle ?`,
@@ -1431,7 +1440,7 @@ export const FORMULES_6E: BanqueFormules = {
         corrige: r`$a^2=2k$, donc $a=\sqrt{2k}$ ; sommets $(\sqrt{k}\,;\sqrt{k})$ et $(-\sqrt{k}\,;-\sqrt{k})$ ; foyers $(\sqrt{2k}\,;\sqrt{2k})$ et $(-\sqrt{2k}\,;-\sqrt{2k})$, à la distance $c=2\sqrt{k}$ du centre.`,
       },
     ],
-    excentricite: [
+    'caracteristiques-communes': [
       {
         id: r`$e = c/a$`,
         enonce: r`Donne l'excentricité $e$ d'une ellipse ou d'une hyperbole en fonction de $a$ et $c$, et la propriété foyer–directrice qui la fait apparaître. Comment la valeur de $e$ distingue-t-elle les coniques ?`,
@@ -1447,6 +1456,8 @@ export const FORMULES_6E: BanqueFormules = {
         enonce: r`On donne le foyer $F(x_F\,;y_F)$, la directrice $d\equiv ux+vy+w=0$ et l'excentricité $e$ d'une conique. Quelle égalité, sans racine ni valeur absolue, donne son équation ?`,
         corrige: r`$(x-x_F)^2+(y-y_F)^2=e^2\cdot\dfrac{(ux+vy+w)^2}{u^2+v^2}$ (ne pas oublier le carré de $e$).`,
       },
+    ],
+    'reduire-equation': [
       {
         id: r`$(y-k)^2=2p(x-h)$`,
         enonce: r`Donne le sommet, le foyer et la directrice de la parabole $(y-k)^2=2p(x-h)$, avec $p>0$.`,
@@ -1495,7 +1506,7 @@ export const FORMULES_6E: BanqueFormules = {
         corrige: r`On substitue l'équation de la droite dans celle de la conique. Équation du second degré : $\Delta > 0$ sécante (deux points), $\Delta = 0$ tangente, $\Delta < 0$ extérieure. Coefficient de $x^2$ nul (droite parallèle à une asymptote ou à l'axe d'une parabole) : un seul point, sans tangence.`,
       },
     ],
-    tangentes: [
+    'tangente-en-un-point': [
       {
         id: r`$\dfrac{xx_P}{a^2} \pm \dfrac{yy_P}{b^2} = 1$`,
         enonce: r`Donne l'équation de la tangente au point $P(x_P\,;y_P)$ de l'ellipse $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$, puis au point $P$ de l'hyperbole $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$ (forme dédoublée).`,
@@ -1511,13 +1522,20 @@ export const FORMULES_6E: BanqueFormules = {
         enonce: r`Donne la pente de la tangente au point $P(x_P\,;y_P)$, avec $y_P \neq 0$, de l'ellipse $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$, puis de l'hyperbole $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$.`,
         corrige: r`Ellipse : $-\dfrac{b^2x_P}{a^2y_P}$ ; hyperbole : $\dfrac{b^2x_P}{a^2y_P}$.`,
       },
+    ],
+    'tangentes-pente-et-point': [
       {
         id: r`$k^2=a^2m^2\pm b^2$`,
         enonce: r`À quelle condition la droite $y=mx+k$ est-elle tangente à l'ellipse $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$ ? À l'hyperbole $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$ ? À la parabole $y^2=2px$ ?`,
         corrige: r`Ellipse : $k^2=a^2m^2+b^2$ ; hyperbole : $k^2=a^2m^2-b^2$ (il faut $|m|>\dfrac{b}{a}$) ; parabole : $k=\dfrac{p}{2m}$ ($m\neq0$).`,
       },
+      {
+        id: r`$y=mx+\dfrac{p}{2m}$`,
+        enonce: r`Donne l'équation de la tangente de pente $m\neq0$ à la parabole $y^2=2px$, et son point de contact. Combien une ellipse a-t-elle de tangentes de pente $m$ ?`,
+        corrige: r`$y=mx+\dfrac{p}{2m}$, de point de contact $\left(\dfrac{p}{2m^2}\,;\dfrac{p}{m}\right)$. Une ellipse en a toujours deux, $y=mx\pm\sqrt{a^2m^2+b^2}$, symétriques par rapport au centre.`,
+      },
     ],
-    optique: [
+    'proprietes-optiques': [
       {
         id: r`$PF$ et $PF'$ font des angles égaux avec la tangente en $P$`,
         enonce: r`Énonce la propriété optique de l'ellipse et de l'hyperbole de foyers $F$ et $F'$ : que peut-on dire des droites $PF$, $PF'$ et de la tangente en un point $P$ ? Que devient un rayon issu d'un foyer, pour chacune des deux ?`,

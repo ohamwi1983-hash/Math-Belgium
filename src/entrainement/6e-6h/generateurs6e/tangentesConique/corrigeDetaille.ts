@@ -7,7 +7,7 @@ import { latexDroite, latexPoint, latexQ, latexRacine, latexSomme, q, qAdd, qDiv
 import type { Q } from "../../moteur6e/algebreLieux";
 import { latexConique, penteAsymptote, ppcmDen, racineQ } from "../../moteur6e/algebreConiques";
 import { calcul, finaliserCombinatoire, fx, ligne, piege, resultat, utiliseCours, verification } from "../../ui6e/corrigeCombinatoire";
-import { COURS_TANGENTES, avecFigureConique, carreL, decale, milliersDans, lignesDiscriminant, lignesSolutions, parQ, yMK } from "../../ui6e/corrigeConiques";
+import { COURS_TANGENTE_POINT, COURS_TANGENTES_PENTE, avecFigureConique, carreL, decale, milliersDans, lignesDiscriminant, lignesSolutions, parQ, yMK } from "../../ui6e/corrigeConiques";
 import { latex, texte } from "../../../export/corrigeTableau";
 import { milliers } from "../../ui6e/fragmentsCombinatoire";
 import { figure6gen62 } from "../../ui6e/formatTangentesConique";
@@ -76,7 +76,7 @@ function corrigeA(e: ExerciceTangenteA): EtapeCorrection[] {
     const s = p.n < 0n ? "-" : "";
     const pa = lq(p.n < 0n ? qMul(q(-1), p) : p);
     out.push(
-      utiliseCours(a, fx(c.axe === "x" ? `La pente de la tangente s'obtient en dérivant : de $${eq}$, on tire $2y\\,y'=${lq(qMul(q(2), p))}$, donc la pente en $P$ vaut $m=${s}\\dfrac{${pa}}{y_P}$` : `La parabole est le graphique de $y=${s}\\dfrac{x^2}{${lq(qMul(q(2), p.n < 0n ? qMul(q(-1), p) : p))}}$ ; sa dérivée en $x_P$ donne la pente : $m=${s}\\dfrac{x_P}{${pa}}$`), COURS_TANGENTES),
+      utiliseCours(a, fx(c.axe === "x" ? `La pente de la tangente s'obtient en dérivant : de $${eq}$, on tire $2y\\,y'=${lq(qMul(q(2), p))}$, donc la pente en $P$ vaut $m=${s}\\dfrac{${pa}}{y_P}$` : `La parabole est le graphique de $y=${s}\\dfrac{x^2}{${lq(qMul(q(2), p.n < 0n ? qMul(q(-1), p) : p))}}$ ; sa dérivée en $x_P$ donne la pente : $m=${s}\\dfrac{x_P}{${pa}}$`), COURS_TANGENTE_POINT),
       calcul(a, [ligne(c.axe === "x" ? `m=${s}\\dfrac{${pa}}{${parQ(e.P.y)}}=${lq(e.pente)}` : `m=${s}\\dfrac{${parQ(e.P.x)}}{${pa}}=${lq(e.pente)}`)], fx(`$P${latexPoint(e.P)}$ est bien sur $\\Gamma$ : $${verifPoint(e)}$.`)),
     );
   } else if (c.type === "ellipse" || c.type === "hyperbole") {
@@ -84,13 +84,13 @@ function corrigeA(e: ExerciceTangenteA): EtapeCorrection[] {
     const signe = c.type === "ellipse" ? "-" : "";
     const [num, den] = c.axe === "x" ? ["b^2", "a^2"] : ["a^2", "b^2"];
     out.push(
-      utiliseCours(a, fx(`On dérive la branche qui contient $P$ ; pour $${latexConique(c)}$, la pente de la tangente en $P(x_P\\,;y_P)$ vaut $m=${signe}\\dfrac{${num}\\,x_P}{${den}\\,y_P}$`), COURS_TANGENTES),
+      utiliseCours(a, fx(`On dérive la branche qui contient $P$ ; pour $${latexConique(c)}$, la pente de la tangente en $P(x_P\\,;y_P)$ vaut $m=${signe}\\dfrac{${num}\\,x_P}{${den}\\,y_P}$`), COURS_TANGENTE_POINT),
       calcul(a, [ligne(`m=${signe}\\dfrac{${lq(f.Y)}\\cdot ${parQ(e.P.x)}}{${lq(f.X)}\\cdot ${parQ(e.P.y)}}=${lq(e.pente)}`)], fx(`$P${latexPoint(e.P)}$ est bien sur $\\Gamma$ : $${verifPoint(e)}$.`)),
     );
   }
   out.push(resultat(a, fx(`La pente de la tangente en $P$ vaut $m=${lq(e.pente)}$.`)));
   out.push(
-    utiliseCours(b, fx("La tangente est la droite de pente $m$ qui passe par $P$ : $y-y_P=m(x-x_P)$"), COURS_TANGENTES),
+    utiliseCours(b, fx("La tangente est la droite de pente $m$ qui passe par $P$ : $y-y_P=m(x-x_P)$"), COURS_TANGENTE_POINT),
     calcul(b, [ligne(`${decale("y", e.P.y)}=${lq(e.pente)}\\left(${decale("x", e.P.x)}\\right)`, "droite de pente m passant par P"), ligne(yMK(e.pente, k), "on développe")]),
     avecFigureConique(resultat(b, fx(`La tangente à $\\Gamma$ en $P$ a pour équation $${yMK(e.pente, k)}$, soit $${latexDroite(e.tangente)}$.`)), figure(e)),
     verification(b, fx(`La forme dédoublée en $P$ donne la même droite : $${dedoublee(e)}$, soit $${latexDroite(e.tangente)}$.`)),
@@ -134,10 +134,10 @@ function corrigeB(e: ExerciceTangenteB): EtapeCorrection[] {
   const b = L(e, "bNombre");
   const c = e.conique;
   const out: EtapeCorrection[] = [
-    utiliseCours(a, fx(`Les droites parallèles à $d$ s'écrivent $y=${latexSomme([[e.d.m, "x"]])}+k$. Condition de tangence : ${conditionTexte(c)}`), COURS_TANGENTES),
+    utiliseCours(a, fx(`Les droites parallèles à $d$ s'écrivent $y=${latexSomme([[e.d.m, "x"]])}+k$. Condition de tangence : ${conditionTexte(c)}`), COURS_TANGENTES_PENTE),
     calcul(a, lignesConditionK(c, e.d.m, e.k2)),
     resultat(a, fx(`Une parallèle à $d$ est tangente à $\\Gamma$ si et seulement si $k^2=${lq(e.k2)}$.`)),
-    utiliseCours(b, fx("Un carré n'est jamais négatif : l'équation $k^2=K$ a deux solutions si $K>0$, aucune si $K<0$"), COURS_TANGENTES),
+    utiliseCours(b, fx("Un carré n'est jamais négatif : l'équation $k^2=K$ a deux solutions si $K>0$, aucune si $K<0$"), COURS_TANGENTES_PENTE),
   ];
   const pa = penteAsymptote(c);
   const pente = `|m|=${lq(e.d.m.n < 0n ? qNeg(e.d.m) : e.d.m)}`;
@@ -155,7 +155,7 @@ function corrigeB(e: ExerciceTangenteB): EtapeCorrection[] {
   const cc = L(e, "bTangentes");
   const K = racineQ(e.k2);
   out.push(
-    utiliseCours(cc, fx("Chaque valeur de $k$ donne une tangente $y=mx+k$"), COURS_TANGENTES),
+    utiliseCours(cc, fx("Chaque valeur de $k$ donne une tangente $y=mx+k$"), COURS_TANGENTES_PENTE),
     calcul(cc, [ligne(`k_1=\\sqrt{${lq(e.k2)}}=${lq(K)}`), ligne(`k_2=-\\sqrt{${lq(e.k2)}}=${lq(qNeg(K))}`)]),
     avecFigureConique(resultat(cc, fx(`Les deux tangentes parallèles à $d$ : $${yMK(e.d.m, K)}$ et $${yMK(e.d.m, qNeg(K))}$.`)), figure(e)),
     piege(a, fx(c.axe === "y" ? "L'axe focal est vertical : la condition est $k^2=a^2-b^2m^2$, pas $a^2m^2-b^2$." : "Pour l'hyperbole, $k^2=a^2m^2-b^2$ : un « − », contrairement à l'ellipse.")),
@@ -191,10 +191,10 @@ function corrigeC(e: ExerciceTangenteC): EtapeCorrection[] {
   const disc = lignesDiscriminant(eqM, "m");
   const valeur = qAdd(qDiv(qMul(e.P.x, e.P.x), f.X), qDiv(qMul(e.P.y, e.P.y), f.Y));
   const out: EtapeCorrection[] = [
-    utiliseCours(a, fx(`Une droite non verticale qui passe par $P$ s'écrit $y=mx+k$ avec $k=y_P-m\\,x_P$ ; par la condition de tangence, elle est tangente à l'ellipse $${latexConique(c)}$ si $k^2=${lq(f.X)}m^2+${lq(f.Y)}$`), COURS_TANGENTES),
+    utiliseCours(a, fx(`Une droite non verticale qui passe par $P$ s'écrit $y=mx+k$ avec $k=y_P-m\\,x_P$ ; par la condition de tangence, elle est tangente à l'ellipse $${latexConique(c)}$ si $k^2=${lq(f.X)}m^2+${lq(f.Y)}$`), COURS_TANGENTES_PENTE),
     calcul(a, lignesA),
     resultat(a, fx(`L'équation en $m$ : $${trin(e.eqM[0], e.eqM[1], e.eqM[2])}$.`)),
-    utiliseCours(b, fx("Le nombre de tangentes issues de $P$ est le nombre de solutions de l'équation en $m$ : on regarde le signe de son discriminant"), COURS_TANGENTES),
+    utiliseCours(b, fx("Le nombre de tangentes issues de $P$ est le nombre de solutions de l'équation en $m$ : on regarde le signe de son discriminant"), COURS_TANGENTES_PENTE),
     calcul(b, disc.lignes),
   ];
   const termesP = [e.P.x.n !== 0n ? fracCarre(e.P.x, f.X) : "", e.P.y.n !== 0n ? fracCarre(e.P.y, f.Y) : ""].filter((t) => t).join("+");
@@ -214,7 +214,7 @@ function corrigeC(e: ExerciceTangenteC): EtapeCorrection[] {
   const k1 = kDe(e.P, m1);
   const k2 = kDe(e.P, m2);
   out.push(
-    utiliseCours(cc, fx("Chaque solution $m$ donne une tangente $y=mx+k$, avec $k=y_P-m\\,x_P$"), COURS_TANGENTES),
+    utiliseCours(cc, fx("Chaque solution $m$ donne une tangente $y=mx+k$, avec $k=y_P-m\\,x_P$"), COURS_TANGENTES_PENTE),
     calcul(cc, [...sol.lignes, ligne(`k_1=${lq(e.P.y)}-${parQ(m1)}\\cdot ${parQ(e.P.x)}=${lq(k1)}`), ligne(`k_2=${lq(e.P.y)}-${parQ(m2)}\\cdot ${parQ(e.P.x)}=${lq(k2)}`)]),
     avecFigureConique(resultat(cc, fx(`Les deux tangentes issues de $P$ : $${yMK(m1, k1)}$ et $${yMK(m2, k2)}$.`)), figure(e)),
     piege(cc, fx("Il y a deux tangentes : une seule droite ne suffit pas, l'équation en $m$ a deux solutions.")),
@@ -281,10 +281,10 @@ function corrigeD(e: ExerciceTangenteD): EtapeCorrection[] {
   const vB = fracCarre(e.P.y, beta);
   const verifP = `${xp2.n === 0n ? `${f.sy < 0 ? "-" : ""}${vB}` : yp2.n === 0n ? `${f.sx < 0 ? "-" : ""}${vA}` : f.sx > 0 ? `${vA}${f.sy > 0 ? "+" : "-"}${vB}` : `${vB}-${vA}`}=${lq(valeurP)}`;
   return [
-    utiliseCours(a, fx(`On écrit deux conditions sur $\\alpha$ et $\\beta$ dans $${forme}$ : $P$ vérifie l'équation, et $d\\,:\\ y=mx+k$ est tangente (condition de tangence ${tangenceTexte})`), COURS_TANGENTES),
+    utiliseCours(a, fx(`On écrit deux conditions sur $\\alpha$ et $\\beta$ dans $${forme}$ : $P$ vérifie l'équation, et $d\\,:\\ y=mx+k$ est tangente (condition de tangence ${tangenceTexte})`), COURS_TANGENTES_PENTE),
     calcul(a, lignesA),
     resultat(a, fx(`$\\alpha=${lq(alpha)}$ et $\\beta=${lq(beta)}$${alphas.length > 1 ? " : la seule solution avec $\\alpha>0$ et $\\beta>0$" : ""}.`)),
-    utiliseCours(b, fx(`On remplace $\\alpha$ et $\\beta$ dans $${forme}$`), COURS_TANGENTES),
+    utiliseCours(b, fx(`On remplace $\\alpha$ et $\\beta$ dans $${forme}$`), COURS_TANGENTES_PENTE),
     avecFigureConique(resultat(b, fx(`${nature === "l'ellipse" ? "L'ellipse" : "L'hyperbole"} cherchée a pour équation $${latexConique(e.conique)}$.`)), figure(e)),
     verification(b, fx(`$P$ vérifie l'équation : $${verifP}$.`)),
     piege(a, fx(alphas.length > 1 ? "Garder les deux solutions : une seule donne $\\alpha>0$ et $\\beta>0$, les dénominateurs d'une équation réduite." : e.conique.type === "ellipse" ? "Écrire la condition de tangence de l'hyperbole (avec un « − ») pour une ellipse." : "Oublier le « − » de la condition de tangence d'une hyperbole.")),
@@ -323,10 +323,10 @@ function corrigeE(e: ExerciceTangenteE): EtapeCorrection[] {
     lignesA.push(ligne(quot(`x_{${nomT(j)}}`, numX, T[j].x), j === 0 ? "point de contact de y = mx + k" : undefined), ligne(quot(`y_{${nomT(j)}}`, numY, T[j].y)));
   });
   return [
-    utiliseCours(a, fx(`Le point de $\\Gamma$ le plus proche de $d$ est le point de contact d'une tangente parallèle à $d$. Condition de tangence de $y=mx+k$ : ${conditionTexte(c)} ; la tangente en $T(x_T\\,;y_T)$, de forme dédoublée $${dedT}$, s'écrit $y=mx+k$ si $x_T=\\dfrac{${lq(numX)}}{k}$ et $y_T=\\dfrac{${lq(numY)}}{k}$`), COURS_TANGENTES),
+    utiliseCours(a, fx(`Le point de $\\Gamma$ le plus proche de $d$ est le point de contact d'une tangente parallèle à $d$. Condition de tangence de $y=mx+k$ : ${conditionTexte(c)} ; la tangente en $T(x_T\\,;y_T)$, de forme dédoublée $${dedT}$, s'écrit $y=mx+k$ si $x_T=\\dfrac{${lq(numX)}}{k}$ et $y_T=\\dfrac{${lq(numY)}}{k}$`), COURS_TANGENTES_PENTE),
     calcul(a, lignesA),
     resultat(a, fx(`Les points de contact des deux tangentes parallèles à $d$ : $${nomT(0)}${latexPoint(T[0])}$ et $${nomT(1)}${latexPoint(T[1])}$.`)),
-    utiliseCours(b, fx(`La distance de deux droites parallèles $y=mx+k$ et $y=mx+k_d$ vaut $\\dfrac{|k-k_d|}{\\sqrt{m^2+1}}$ : le point le plus proche de $d$ est sur la tangente dont l'ordonnée à l'origine $k$ est la plus proche de $k_d=${lq(e.d.k)}$`), COURS_TANGENTES),
+    utiliseCours(b, fx(`La distance de deux droites parallèles $y=mx+k$ et $y=mx+k_d$ vaut $\\dfrac{|k-k_d|}{\\sqrt{m^2+1}}$ : le point le plus proche de $d$ est sur la tangente dont l'ordonnée à l'origine $k$ est la plus proche de $k_d=${lq(e.d.k)}$`), COURS_TANGENTES_PENTE),
     calcul(b, ks.map((k, j) => ligne(`|k_${j + 1}-k_d|=\\left|${lq(k)}-${parQ(e.d.k)}\\right|=${lq(ecarts[j])}`, j === 0 ? "tangente en T₁" : "tangente en T₂"))),
     avecFigureConique(resultat(b, fx(`Le point de $\\Gamma$ le plus proche de $d$ est $${nomT(i)}${latexPoint(T[i])}$.`)), figure(e)),
     piege(b, fx("Seuls les points de contact des tangentes parallèles à $d$ sont candidats ; on compare les deux, sans oublier les valeurs absolues.")),

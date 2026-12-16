@@ -7,7 +7,7 @@ import { estCarreParfait, latexQ, latexRacine, q, qAdd, qMul, qSub } from "../..
 import { latex, texte } from "../../../export/corrigeTableau";
 import type { Q } from "../../moteur6e/algebreLieux";
 import { calcul, finaliserCombinatoire, fx, ligne, piege, resultat, utiliseCours, verification } from "../../ui6e/corrigeCombinatoire";
-import { COURS_AIRE, COURS_EXCENTRICITE, approxRacine, avecFigureConique, carreL, parQ } from "../../ui6e/corrigeConiques";
+import { COURS_RAYONS_FOCAUX, COURS_FOYER_DIRECTRICE, approxRacine, avecFigureConique, carreL, parQ } from "../../ui6e/corrigeConiques";
 import { figure6gen60 } from "../../ui6e/formatAireExcentriciteConique";
 
 /**
@@ -64,7 +64,7 @@ function corrigeA(e: ExerciceAireA): EtapeCorrection[] {
   const droit = e.cos.n === 0n;
   const tanLigne: LigneCalcul[] = [ligne(`b^2\\cdot\\dfrac{\\sin\\theta}{1+\\cos\\theta}=${b2}\\cdot${droit ? " 1" : `\\dfrac{${sin}}{1${e.cos.n < 0n ? "" : "+"}${lq(e.cos)}}`}=${aire}`, "b² · tan(θ/2), avec tan(θ/2) = sin θ / (1 + cos θ)")];
   return [
-    utiliseCours(a, fx("Pour tout point $P$ de l'ellipse, la somme des rayons focaux vaut $2a$ : $|PF|+|PF'|=2a$"), COURS_AIRE),
+    utiliseCours(a, fx("Pour tout point $P$ de l'ellipse, la somme des rayons focaux vaut $2a$ : $|PF|+|PF'|=2a$"), COURS_RAYONS_FOCAUX),
     calcul(a, [
       ligne(`|PF|+|PF'|=2a=${2 * e.a}`, `a² = ${a2}, donc a = ${e.a}`),
       ligne(`${lq(e.k)}\\,|PF'|+|PF'|=${2 * e.a}`, [texte("on remplace "), latex(`|PF|=${lq(e.k)}\\,|PF'|`)]),
@@ -74,7 +74,7 @@ function corrigeA(e: ExerciceAireA): EtapeCorrection[] {
     ]),
     resultat(a, fx(`$|PF|=${lq(e.pf)}$ et $|PF'|=${lq(e.pfp)}$.`)),
     verification(a, fx(`$|PF|+|PF'|=${lq(e.pf)}+${lq(e.pfp)}=${2 * e.a}=2a$.`)),
-    utiliseCours(b, fx("Loi des cosinus dans le triangle $FPF'$, dont le troisième côté vaut $|FF'|=2c$ : $\\cos\\theta=\\dfrac{|PF|^2+|PF'|^2-4c^2}{2\\,|PF|\\cdot|PF'|}$, avec $\\theta=\\widehat{FPF'}$ et $c^2=a^2-b^2$"), COURS_AIRE),
+    utiliseCours(b, fx("Loi des cosinus dans le triangle $FPF'$, dont le troisième côté vaut $|FF'|=2c$ : $\\cos\\theta=\\dfrac{|PF|^2+|PF'|^2-4c^2}{2\\,|PF|\\cdot|PF'|}$, avec $\\theta=\\widehat{FPF'}$ et $c^2=a^2-b^2$"), COURS_RAYONS_FOCAUX),
     calcul(b, [
       ligne(`4c^2=4(a^2-b^2)=4\\cdot(${a2}-${b2})=${c4}`, "on n'a pas besoin de c lui-même"),
       ...(e.pf.d === 1n && e.pfp.d === 1n
@@ -84,7 +84,7 @@ function corrigeA(e: ExerciceAireA): EtapeCorrection[] {
       ligne(`\\cos\\theta=${fracQ(num, den)}=${lq(e.cos)}`),
     ]),
     resultat(b, fx(`$\\cos\\theta=${lq(e.cos)}$${angle ? ` : $\\theta=${angle}^\\circ$` : ""}.`)),
-    utiliseCours(c, fx("Aire d'un triangle à partir de deux côtés et de l'angle compris : $\\mathcal{A}=\\dfrac{1}{2}\\,|PF|\\cdot|PF'|\\sin\\theta$, avec $\\sin\\theta=\\sqrt{1-\\cos^2\\theta}$ (l'angle est entre $0^\\circ$ et $180^\\circ$ : son sinus est positif)"), COURS_AIRE),
+    utiliseCours(c, fx("Aire d'un triangle à partir de deux côtés et de l'angle compris : $\\mathcal{A}=\\dfrac{1}{2}\\,|PF|\\cdot|PF'|\\sin\\theta$, avec $\\sin\\theta=\\sqrt{1-\\cos^2\\theta}$ (l'angle est entre $0^\\circ$ et $180^\\circ$ : son sinus est positif)"), COURS_RAYONS_FOCAUX),
     calcul(c, [
       ...(droit ? [ligne("\\sin\\theta=1", "θ = 90°")] : [ligne(`\\sin^2\\theta=1-${carreL(e.cos)}=${lq(sin2)}`), ligne(`\\sin\\theta=\\sqrt{${lq(sin2)}}${sin === `\\sqrt{${lq(sin2)}}` ? "" : `=${sin}`}`)]),
       ligne(`\\mathcal{A}=\\dfrac{1}{2}\\cdot ${parQ(e.pf)}\\cdot ${parQ(e.pfp)}${droit ? "" : `\\cdot ${sin}`}=${aire}`),
@@ -152,10 +152,10 @@ function corrigeB(e: ExerciceAireB): EtapeCorrection[] {
   }
   lignesE.push(ligne(brut === eL ? `e=${brut}` : `e=${brut}=${eL}`, "e > 0"));
   return [
-    utiliseCours(a, fx(utilise), e.sousType === "distanceDirectrices" ? COURS_EXCENTRICITE : COURS_AIRE),
+    utiliseCours(a, fx(utilise), e.sousType === "distanceDirectrices" ? COURS_FOYER_DIRECTRICE : COURS_RAYONS_FOCAUX),
     calcul(a, lignesR),
     resultat(a, fx(`La condition se traduit par $${relation}$.`)),
-    utiliseCours(b, fx("Excentricité de l'ellipse : $e=\\dfrac{c}{a}$, avec $b^2=a^2-c^2$ ; on exprime tout en fonction de $c$ et de $a$"), COURS_EXCENTRICITE),
+    utiliseCours(b, fx("Excentricité de l'ellipse : $e=\\dfrac{c}{a}$, avec $b^2=a^2-c^2$ ; on exprime tout en fonction de $c$ et de $a$"), COURS_FOYER_DIRECTRICE),
     calcul(b, lignesE),
     avecFigureConique(resultat(b, fx(`L'excentricité de l'ellipse vaut $e=${eL}${estCarreParfait(e2) ? "" : approxRacine(e2)}$.`)), figure(e)),
     verification(b, fx(`$0<e<1$ : c'est bien une ellipse.`)),
