@@ -3,7 +3,7 @@ import type { ExerciceDenombCombA, ExerciceDenombCombB, ExerciceDenombCombC, Exe
 import { combinaisonBig, factorielleBig } from "../../moteur6e/saisieCombinatoire";
 import { milliers } from "../../ui6e/fragmentsCombinatoire";
 import { formuleB44, formuleMultinomiale44, termesD44 } from "../../ui6e/formatDenombrementCombine";
-import { CC, COURS_COMBINE, COURS_FONDAMENTAL, calcul, finaliserCombinatoire, fx, ligne, lignesCombinaison, piege, produit, resultat, utiliseCours, verification } from "../../ui6e/corrigeCombinatoire";
+import { CC, COURS_ARRANGEMENTS_REPETITION, COURS_COMBINAISONS, COURS_COMBINAISONS_REPETITION, COURS_COMBINES, COURS_PERMUTATIONS_REPETITION, calcul, finaliserCombinatoire, fx, ligne, lignesCombinaison, piege, produit, resultat, utiliseCours, verification } from "../../ui6e/corrigeCombinatoire";
 
 /**
  * Corrigé détaillé « comme au tableau » de `6gen44` (6e ch. 7, § 2), une lettre par écran — MÊME
@@ -30,10 +30,10 @@ function corrigeA(e: ExerciceDenombCombA): EtapeCorrection[] {
   else lignesB.push(...lignesCombinaison(cs[0].n, cs[0].k, false));
   if (cs.length > 1) lignesB.push(ligne(`=${milliers(e.resultat)}`));
   const out: EtapeCorrection[] = [
-    utiliseCours("a", fx("Répartition de $n$ personnes en groupes nommés de tailles imposées, sans ordre dans un groupe : $\\dfrac{n!}{n_1!\\times n_2!\\times\\cdots}$"), COURS_COMBINE),
+    utiliseCours("a", fx("Répartition de $n$ personnes en groupes nommés de tailles imposées, sans ordre dans un groupe : $\\dfrac{n!}{n_1!\\times n_2!\\times\\cdots}$"), COURS_PERMUTATIONS_REPETITION),
     calcul("a", [ligne(`${e.tailles.join("+")}=${e.n}`, `${e.objets} : ${e.noms.map((nom, i) => `${nom} ${e.tailles[i]}`).join(", ")}`), ligne(`N=${formule}`, "formule multinomiale")]),
     resultat("a", fx(`$N=${formule}$`)),
-    utiliseCours("b", fx("Même nombre en choisissant les équipes l'une après l'autre parmi les personnes restantes, par le principe multiplicatif"), COURS_FONDAMENTAL),
+    utiliseCours("b", fx("Même nombre en choisissant les équipes l'une après l'autre parmi les personnes restantes, par le principe multiplicatif"), COURS_PERMUTATIONS_REPETITION),
     calcul("b", lignesB),
     resultat("b", fx(`$N=${milliers(e.resultat)}$ répartitions.`)),
   ];
@@ -86,10 +86,10 @@ function corrigeB(e: ExerciceDenombCombB): EtapeCorrection[] {
       break;
   }
   return [
-    utiliseCours("a", fx("« Et » (deux choix faits ensemble) se traduit par un produit, « ou » (l'un, ou bien l'autre) par une somme ; un rôle à part se choisit d'abord ; choisir une partie peut fixer le reste"), COURS_COMBINE),
+    utiliseCours("a", fx("« Et » (deux choix faits ensemble) se traduit par un produit, « ou » (l'un, ou bien l'autre) par une somme ; un rôle à part se choisit d'abord ; choisir une partie peut fixer le reste"), COURS_COMBINES),
     calcul("a", [ligne(`N=${formule}`, RAISON_B[e.sousType])]),
     resultat("a", fx(`$N=${formule}$`)),
-    utiliseCours("b", fx("On calcule chaque combinaison $C_n^k=\\dfrac{n!}{k!\\,(n-k)!}$, puis on les combine"), COURS_FONDAMENTAL),
+    utiliseCours("b", fx("On calcule chaque combinaison $C_n^k=\\dfrac{n!}{k!\\,(n-k)!}$, puis on les combine"), COURS_COMBINAISONS),
     calcul("b", lignesB),
     resultat("b", fx(`$N=${milliers(e.resultat)}$ choix.`)),
     piege("b", fx(PIEGE_B[e.sousType])),
@@ -100,10 +100,10 @@ function corrigeC(e: ExerciceDenombCombC): EtapeCorrection[] {
   const N = e.n + e.p - 1;
   if (e.sousType === "comparaison" && e.discernables) {
     return [
-      utiliseCours("a", fx("Objets que l'on distingue : un résultat est une liste ordonnée où une face peut revenir, un arrangement avec répétition $B_n^p=n^p$"), COURS_FONDAMENTAL),
+      utiliseCours("a", fx("Objets que l'on distingue : un résultat est une liste ordonnée où une face peut revenir, un arrangement avec répétition $B_n^p=n^p$"), COURS_ARRANGEMENTS_REPETITION),
       calcul("a", [ligne(`n=${e.n}`, "faces"), ligne(`p=${e.p}`, "dés de couleurs différentes : on note la face de chacun"), ligne(`N=B_{${e.n}}^{${e.p}}=${e.n}^{${e.p}}`, "arrangement avec répétition")]),
       resultat("a", fx(`$N=${e.n}^{${e.p}}$`)),
-      utiliseCours("b", fx("Puissance : $p$ facteurs égaux à $n$"), COURS_FONDAMENTAL),
+      utiliseCours("b", fx("Puissance : $p$ facteurs égaux à $n$"), COURS_ARRANGEMENTS_REPETITION),
       calcul("b", [ligne(`N=${e.n}^{${e.p}}=${Array(e.p).fill(e.n).join("\\times ")}`), ligne(`=${milliers(e.resultat)}`)]),
       resultat("b", fx(`$N=${milliers(e.resultat)}$ résultats.`)),
       piege("b", fx(`Compter des collections ($\\Gamma_{${e.n}}^{${e.p}}$) : les dés se distinguent, obtenir 1 avec le rouge et 2 avec le bleu n'est pas obtenir 2 avec le rouge et 1 avec le bleu.`)),
@@ -114,11 +114,11 @@ function corrigeC(e: ExerciceDenombCombC): EtapeCorrection[] {
     utiliseCours(
       "a",
       fx(indiscernables ? "Objets indiscernables : seul compte combien de fois chaque face sort, une combinaison avec répétition $\\Gamma_n^p=C_{n+p-1}^{p}$" : "Choix sans ordre, avec répétition possible : combinaison avec répétition $\\Gamma_n^p=C_{n+p-1}^{p}$"),
-      COURS_FONDAMENTAL,
+      COURS_COMBINAISONS_REPETITION,
     ),
     calcul("a", [ligne(`n=${e.n}`, indiscernables ? "faces" : "sortes possibles"), ligne(`p=${e.p}`, indiscernables ? "dés identiques" : "éléments choisis"), ligne(`N=\\Gamma_{${e.n}}^{${e.p}}=${CC(`${e.n}+${e.p}-1`, e.p)}`, "combinaison avec répétition"), ligne(`=${CC(N, e.p)}`)]),
     resultat("a", fx(`$N=\\Gamma_{${e.n}}^{${e.p}}=${CC(N, e.p)}$`)),
-    utiliseCours("b", fx("$C_n^k=\\dfrac{n!}{k!\\,(n-k)!}$ : produit de $k$ facteurs décroissants sur $k!$"), COURS_FONDAMENTAL),
+    utiliseCours("b", fx("$C_n^k=\\dfrac{n!}{k!\\,(n-k)!}$ : produit de $k$ facteurs décroissants sur $k!$"), COURS_COMBINAISONS),
     calcul("b", lignesCombinaison(N, e.p).map((l, i) => (i === 0 ? { ...l, latex: `N=${l.latex}` } : l))),
     resultat("b", fx(`$N=${milliers(e.resultat)}$ ${indiscernables ? "résultats" : "choix"}.`)),
     piege("b", fx(indiscernables ? `Compter $${e.n}^{${e.p}}$ : les dés sont indiscernables, deux résultats qui ne diffèrent que par l'ordre sont le même.` : `Prendre $${CC(e.n, e.p)}$ (sans répétition) ou $${e.n}^{${e.p}}$ (ordre compté) : un même élément peut revenir et l'ordre ne compte pas.`)),
@@ -131,13 +131,13 @@ function corrigeD(e: ExerciceDenombCombD): EtapeCorrection[] {
   const formule = exclusion ? `${a}-${b}` : `${a}+${b}`;
   const [n1, k1, n2, k2] = exclusion ? [e.n, e.k, e.n - 2, e.k - 2] : [e.n - 2, e.k - 2, e.n - 2, e.k];
   return [
-    utiliseCours("a", fx("« Jamais ensemble » : on compte tout, puis on retire les choix où les deux sont présents ; « ensemble ou pas du tout » : on additionne les deux cas permis"), COURS_COMBINE),
+    utiliseCours("a", fx("« Jamais ensemble » : on compte tout, puis on retire les choix où les deux sont présents ; « ensemble ou pas du tout » : on additionne les deux cas permis"), COURS_COMBINES),
     calcul("a", [ligne(`N=${formule}`, exclusion ? "tous les choix, moins ceux qui contiennent les deux" : "les deux choisis (il reste k − 2 places), plus aucun des deux")]),
     resultat("a", fx(`$N=${formule}$`)),
-    utiliseCours("b", fx("$C_n^k=\\dfrac{n!}{k!\\,(n-k)!}$ ; une fois les deux personnes placées ou écartées, il reste $n-2$ personnes"), COURS_FONDAMENTAL),
+    utiliseCours("b", fx("$C_n^k=\\dfrac{n!}{k!\\,(n-k)!}$ ; une fois les deux personnes placées ou écartées, il reste $n-2$ personnes"), COURS_COMBINAISONS),
     calcul("b", [...lignesCombinaison(n1, k1), ...lignesCombinaison(n2, k2)]),
     resultat("b", fx(`$${a}=${milliers(e.terme1)}$ ; $${b}=${milliers(e.terme2)}$`)),
-    utiliseCours("c", fx(exclusion ? "On retire du total les choix interdits" : "On additionne les deux cas permis"), COURS_COMBINE),
+    utiliseCours("c", fx(exclusion ? "On retire du total les choix interdits" : "On additionne les deux cas permis"), COURS_COMBINES),
     calcul("c", [ligne(`N=${milliers(e.terme1)}${exclusion ? "-" : "+"}${milliers(e.terme2)}`), ligne(`=${milliers(e.resultatFinal)}`)]),
     resultat("c", fx(`$N=${milliers(e.resultatFinal)}$ choix.`)),
     piege("c", fx(exclusion ? "Additionner les choix interdits au lieu de les retirer." : `Retirer $${a}$ du total : ici les deux personnes peuvent venir, à condition de venir ensemble.`)),
@@ -150,13 +150,13 @@ function corrigeE(e: ExerciceDenombCombE): EtapeCorrection[] {
   const num = factorielleBig(e.n);
   const den = e.repetitions.reduce((a, r) => a * factorielleBig(r.fois), 1n);
   return [
-    utiliseCours("a", fx("Mots formés avec toutes les lettres, certaines répétées : permutation avec répétition $\\dfrac{n!}{n_1!\\times n_2!\\times\\cdots}$"), COURS_COMBINE),
+    utiliseCours("a", fx("Mots formés avec toutes les lettres, certaines répétées : permutation avec répétition $\\dfrac{n!}{n_1!\\times n_2!\\times\\cdots}$"), COURS_PERMUTATIONS_REPETITION),
     calcul("a", [ligne(`${e.n}=${lettres.map((x) => x.f).join("+")}`, lettres.map((x) => `${x.c} : ${x.f}`).join(", ")), ligne(`N=${formule}`, "on divise par les ordres des lettres identiques")]),
     resultat("a", fx(`$N=${formule}$`)),
-    utiliseCours("b", fx("On calcule les factorielles, puis on divise"), COURS_COMBINE),
+    utiliseCours("b", fx("On calcule les factorielles, puis on divise"), COURS_PERMUTATIONS_REPETITION),
     calcul("b", [ligne(`N=\\dfrac{${milliers(num)}}{${e.repetitions.map((r) => milliers(factorielleBig(r.fois))).join("\\times ")}}`, fx(`$${e.n}!=${milliers(num)}$`)), ...(e.repetitions.length > 1 ? [ligne(`=\\dfrac{${milliers(num)}}{${milliers(den)}}`)] : []), ligne(`=${milliers(e.nombreMots)}`)]),
     resultat("b", fx(`$N=${milliers(e.nombreMots)}$ mots.`)),
-    utiliseCours("c", fx("Une anagramme est un mot différent du mot de départ"), COURS_COMBINE),
+    utiliseCours("c", fx("Une anagramme est un mot différent du mot de départ"), COURS_PERMUTATIONS_REPETITION),
     calcul("c", [ligne(`${milliers(e.nombreMots)}-1=${milliers(e.nombreMots - 1)}`, "on retire le mot lui-même")]),
     resultat("c", fx(`Le mot ${e.mot} a $${milliers(e.nombreMots - 1)}$ anagrammes.`)),
     piege("c", fx(`Garder le mot ${e.mot} lui-même : une anagramme est un autre mot.`)),

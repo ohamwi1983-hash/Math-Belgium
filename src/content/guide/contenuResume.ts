@@ -6,14 +6,14 @@ export const CONTENU: ResumeContenu = {
  "chiffres": {
   "annees": 5,
   "chapitres": 41,
-  "points": 407,
+  "points": 415,
   "exercices": 650,
   "quiz": 35,
   "ateliers": 293,
-  "exemples": 1438,
-  "demonstrations": 393,
-  "cartes": 1486,
-  "mots": 2138,
+  "exemples": 1445,
+  "demonstrations": 396,
+  "cartes": 1507,
+  "mots": 2139,
   "figures": 740
  },
  "annees": [
@@ -418,12 +418,12 @@ export const CONTENU: ResumeContenu = {
     {
      "slug": "analyse-combinatoire",
      "titre": "Analyse combinatoire",
-     "points": 6,
+     "points": 14,
      "exercices": 17,
      "ateliers": 9,
-     "exemples": 40,
-     "cartes": 21,
-     "mots": 54
+     "exemples": 47,
+     "cartes": 42,
+     "mots": 55
     },
     {
      "slug": "variables-aleatoires",

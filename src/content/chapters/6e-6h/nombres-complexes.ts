@@ -1407,7 +1407,7 @@ export const nombresComplexes: ChapterContent = {
         { question: 'Comment s\'écrit $\\sin x$ avec les formules d\'Euler ?', reponse: '$\\sin x = \\dfrac{e^{ix}-e^{-ix}}{2i}$.' },
       ],
       utilise: [
-        { cible: '6e-6h/analyse-combinatoire#binomenewton', poids: 'indispensable', rappel: '$(a+b)^n = \\displaystyle\\sum_{k=0}^{n} C_n^k \\times a^{n-k} \\times b^k$, de terme général $T_{k+1} = C_n^k \\times a^{n-k} \\times b^k$. Relation de Pascal $C_n^k = C_{n-1}^{k-1}+C_{n-1}^k$ ; symétrie $C_n^k = C_n^{n-k}$ ; la somme d\'une ligne vaut $2^n$.' },
+        { cible: '6e-6h/analyse-combinatoire#binome-newton', poids: 'indispensable', rappel: '$(a+b)^n = \\displaystyle\\sum_{k=0}^{n} C_n^k \\times a^{n-k} \\times b^k$, de terme général $T_{k+1} = C_n^k \\times a^{n-k} \\times b^k$. Relation de Pascal $C_n^k = C_{n-1}^{k-1}+C_{n-1}^k$ ; symétrie $C_n^k = C_n^{n-k}$ ; la somme d\'une ligne vaut $2^n$.' },
         { cible: '6e-6h/primitives-integrales#primitives-usuelles', poids: 'utile', rappel: 'Une primitive de $f(ax+b)$ est $\\dfrac{1}{a}F(ax+b)$ : $\\int \\cos(2x)\\,dx = \\dfrac{\\sin(2x)}{2} + C$.' },
       ],
       blocks: [

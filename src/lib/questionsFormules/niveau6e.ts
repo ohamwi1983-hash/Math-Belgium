@@ -842,27 +842,28 @@ export const FORMULES_6E: BanqueFormules = {
   'analyse-combinatoire': {
     // Notation du cours (audit 6e ch. 7, lot A) : n éléments disponibles, p choisis ; k = rang d'un
     // terme ou nombre de succès ; r = nombre de types. Ids gardés quand la question existait déjà.
-    denombrementfondamental: [
+    'denombrer-groupements': [
       {
         id: r`$n! = n \times (n-1) \times \ldots \times 1$`,
         enonce: r`Que vaut $n!$ ? Et $0!$ ?`,
         corrige: r`$n! = n \times (n-1) \times \ldots \times 1$ et $0! = 1$.`,
       },
+    ],
+    'arrangements-simples': [
       {
         id: r`$A_n^k = \dfrac{n!}{(n-k)!}$`,
         enonce: r`On choisit $p$ éléments parmi $n$ et l'ordre compte. Donne le nombre d'arrangements $A_n^p$ à l'aide de factorielles.`,
         corrige: r`$A_n^p = \dfrac{n!}{(n-p)!} = n \times (n-1) \times \ldots \times (n-p+1)$.`,
       },
+    ],
+    'arrangements-repetition': [
       {
-        id: r`$C_n^k = \dfrac{n!}{k!(n-k)!} = \dfrac{A_n^k}{k!}$`,
-        enonce: r`On choisit $p$ éléments parmi $n$ et l'ordre ne compte pas. Donne le nombre de combinaisons $C_n^p$ à l'aide de factorielles, puis à l'aide de $A_n^p$.`,
-        corrige: r`$C_n^p = \dfrac{n!}{p!\,(n-p)!} = \dfrac{A_n^p}{p!}$.`,
+        id: r`$B_n^p = n^p$`,
+        enonce: r`On choisit $p$ éléments parmi $n$, avec répétition autorisée. Combien de choix si l'ordre compte ? Et si l'ordre ne compte pas ?`,
+        corrige: r`L'ordre compte : $B_n^p = n^p$. L'ordre ne compte pas : $\Gamma_n^p = C_{n+p-1}^p$.`,
       },
-      {
-        id: r`$C_n^k = C_n^{n-k}$`,
-        enonce: r`Quelle autre combinaison d'éléments parmi $n$ est toujours égale à $C_n^p$ ? Pourquoi ?`,
-        corrige: r`$C_n^p = C_n^{n-p}$ : choisir les $p$ éléments que l'on garde revient à choisir les $n-p$ éléments que l'on laisse.`,
-      },
+    ],
+    'permutations-simples': [
       {
         id: r`$P_n = n!$`,
         enonce: r`De combien de façons peut-on ranger, dans un ordre, les $n$ éléments distincts d'un ensemble (permutation simple $P_n$) ?`,
@@ -873,28 +874,8 @@ export const FORMULES_6E: BanqueFormules = {
         enonce: r`De combien de façons peut-on disposer $n$ objets distincts autour d'une table ronde (rotations équivalentes) ? Et sur un collier (rotations et réflexions équivalentes, $n \geq 3$) ?`,
         corrige: r`Table : $(n-1)!$ ; collier : $\dfrac{(n-1)!}{2}$.`,
       },
-      {
-        id: r`$B_n^p = n^p$`,
-        enonce: r`On choisit $p$ éléments parmi $n$, avec répétition autorisée. Combien de choix si l'ordre compte ? Et si l'ordre ne compte pas ?`,
-        corrige: r`L'ordre compte : $B_n^p = n^p$. L'ordre ne compte pas : $\Gamma_n^p = C_{n+p-1}^p$.`,
-      },
-      {
-        id: r`au moins un de chaque type : $C_{p-1}^{n-1}$`,
-        enonce: r`On choisit $p$ objets parmi $n$ types, avec répétition et sans ordre, et chaque type doit apparaître au moins une fois ($p \geq n$). Combien de choix sont possibles ?`,
-        corrige: r`$\Gamma_n^{p-n} = C_{p-1}^{p-n} = C_{p-1}^{n-1}$ (on place d'abord un objet de chaque type).`,
-      },
-      {
-        id: r`$D(n) = \dfrac{n(n-3)}{2}$`,
-        enonce: r`Combien de diagonales a un polygone convexe à $n$ côtés ?`,
-        corrige: r`$D(n) = \dfrac{n(n-3)}{2}$.`,
-      },
-      {
-        id: r`$\dfrac{(n+1)!}{(n-1)!} = n(n+1)$`,
-        enonce: r`Simplifie $\dfrac{(n+1)!}{(n-1)!}$, puis écris $A_n^2$ et $C_n^2$ comme des polynômes en $n$.`,
-        corrige: r`$\dfrac{(n+1)!}{(n-1)!} = n(n+1)$ ; $A_n^2 = n(n-1)$ ; $C_n^2 = \dfrac{n(n-1)}{2}$.`,
-      },
     ],
-    denombrementcombine: [
+    'permutations-repetition': [
       {
         id: r`$\dfrac{n!}{n_1! \times n_2! \times \ldots \times n_k!}$`,
         enonce: r`$n$ personnes sont réparties en $r$ groupes nommés, de tailles fixées $n_1, n_2, \ldots, n_r$ (avec $n_1 + \ldots + n_r = n$). Donne le nombre de répartitions possibles. Que compte encore ce nombre pour un mot de $n$ lettres ?`,
@@ -915,6 +896,54 @@ export const FORMULES_6E: BanqueFormules = {
         enonce: r`Comment compte-t-on les rangements de lettres où certaines lettres doivent rester côte à côte ? Et ceux où deux lettres ne doivent jamais être côte à côte ?`,
         corrige: r`Côte à côte : (rangements du bloc et des autres lettres) $\times$ (ordres dans le bloc). Jamais côte à côte : total $-$ (rangements où elles forment un bloc).`,
       },
+    ],
+    'combinaisons-simples': [
+      {
+        id: r`$C_n^k = \dfrac{n!}{k!(n-k)!} = \dfrac{A_n^k}{k!}$`,
+        enonce: r`On choisit $p$ éléments parmi $n$ et l'ordre ne compte pas. Donne le nombre de combinaisons $C_n^p$ à l'aide de factorielles, puis à l'aide de $A_n^p$.`,
+        corrige: r`$C_n^p = \dfrac{n!}{p!\,(n-p)!} = \dfrac{A_n^p}{p!}$.`,
+      },
+      {
+        id: r`$C_n^k = C_n^{n-k}$`,
+        enonce: r`Quelle autre combinaison d'éléments parmi $n$ est toujours égale à $C_n^p$ ? Pourquoi ?`,
+        corrige: r`$C_n^p = C_n^{n-p}$ : choisir les $p$ éléments que l'on garde revient à choisir les $n-p$ éléments que l'on laisse.`,
+      },
+      {
+        id: r`$D(n) = \dfrac{n(n-3)}{2}$`,
+        enonce: r`Combien de diagonales a un polygone convexe à $n$ côtés ?`,
+        corrige: r`$D(n) = \dfrac{n(n-3)}{2}$.`,
+      },
+      {
+        id: r`$\dfrac{(n+1)!}{(n-1)!} = n(n+1)$`,
+        enonce: r`Simplifie $\dfrac{(n+1)!}{(n-1)!}$, puis écris $A_n^2$ et $C_n^2$ comme des polynômes en $n$.`,
+        corrige: r`$\dfrac{(n+1)!}{(n-1)!} = n(n+1)$ ; $A_n^2 = n(n-1)$ ; $C_n^2 = \dfrac{n(n-1)}{2}$.`,
+      },
+    ],
+    'combinaisons-repetition': [
+      {
+        id: r`au moins un de chaque type : $C_{p-1}^{n-1}$`,
+        enonce: r`On choisit $p$ objets parmi $n$ types, avec répétition et sans ordre, et chaque type doit apparaître au moins une fois ($p \geq n$). Combien de choix sont possibles ?`,
+        corrige: r`$\Gamma_n^{p-n} = C_{p-1}^{p-n} = C_{p-1}^{n-1}$ (on place d'abord un objet de chaque type).`,
+      },
+      {
+        id: r`$C_n^2 + n = C_{n+1}^2$`,
+        enonce: r`On choisit 2 valeurs parmi $n$, sans ordre, une même valeur pouvant être prise deux fois (comme les deux moitiés d'un domino). Combien de choix ?`,
+        corrige: r`$C_n^2 + n = C_{n+1}^2 = \Gamma_n^2$.`,
+      },
+      {
+        id: r`$\Gamma_n^p = C_{n+p-1}^p$`,
+        enonce: r`On choisit $p$ objets parmi $n$ types, sans ordre, un même type pouvant revenir. Donne le nombre de choix $\Gamma_n^p$ à l'aide d'une combinaison simple.`,
+        corrige: r`$\Gamma_n^p = C_{n+p-1}^p = \dfrac{(n+p-1)!}{p!\,(n-1)!}$ (étoiles et barres).`,
+      },
+    ],
+    'choisir-groupement': [
+      {
+        id: r`tirages dans une urne`,
+        enonce: r`On tire $p$ boules dans une urne de $n$ boules numérotées. Quel groupement, et quel nombre, pour un tirage avec remise en notant l'ordre ? Sans remise en notant l'ordre ? Sans remise sans noter l'ordre ? Avec remise sans noter l'ordre ?`,
+        corrige: r`Avec remise, ordre noté : $B_n^p = n^p$. Sans remise, ordre noté : $A_n^p$. Sans remise, ordre non noté : $C_n^p$. Avec remise, ordre non noté : $\Gamma_n^p$.`,
+      },
+    ],
+    'denombrements-combines': [
       {
         id: r`ET indépendant $\Rightarrow$ multiplier`,
         enonce: r`Dans un dénombrement en plusieurs choix, quand multiplie-t-on les nombres de possibilités ? Quand les additionne-t-on ?`,
@@ -935,28 +964,8 @@ export const FORMULES_6E: BanqueFormules = {
         enonce: r`Comment compte-t-on les objets qui ont à la fois la propriété $A$ et la propriété $B$, à partir de ceux qui ratent $A$, de ceux qui ratent $B$ et de ceux qui ratent les deux ?`,
         corrige: r`$N(A \text{ et } B) = \text{total} - N(\text{pas } A) - N(\text{pas } B) + N(\text{ni } A \text{ ni } B)$.`,
       },
-      {
-        id: r`$C_n^2 + n = C_{n+1}^2$`,
-        enonce: r`On choisit 2 valeurs parmi $n$, sans ordre, une même valeur pouvant être prise deux fois (comme les deux moitiés d'un domino). Combien de choix ?`,
-        corrige: r`$C_n^2 + n = C_{n+1}^2 = \Gamma_n^2$.`,
-      },
     ],
-    binomenewton: [
-      {
-        id: r`$(a+b)^n = \displaystyle\sum_{k=0}^{n} C_n^k \, a^{n-k} b^k$`,
-        enonce: r`Écris la formule du binôme de Newton : $(a+b)^n = \ldots$`,
-        corrige: r`$(a+b)^n = \displaystyle\sum_{k=0}^{n} C_n^k \, a^{n-k} b^k$.`,
-      },
-      {
-        id: r`$T_{k+1} = C_n^k \times a^{n-k} \times b^k$`,
-        enonce: r`Donne le terme général $T_{k+1}$ (de rang $k+1$) du développement de $(a+b)^n$.`,
-        corrige: r`$T_{k+1} = C_n^k \times a^{n-k} \times b^k$.`,
-      },
-      {
-        id: r`terme indépendant de $x$`,
-        enonce: r`Comment trouve-t-on le terme indépendant de $x$ dans le développement d'un binôme comme $\left(x^2 - \dfrac{2}{x}\right)^n$ ?`,
-        corrige: r`On écrit le terme général $T_{k+1}$, on réduit la puissance de $x$, et on cherche l'entier $k$ ($0 \leq k \leq n$) qui rend cet exposant nul ; s'il n'existe pas, il n'y a pas de terme indépendant.`,
-      },
+    'triangle-de-pascal': [
       {
         id: r`$C_n^k = C_{n-1}^{k-1}+C_{n-1}^k$`,
         enonce: r`Énonce la relation de Pascal : $C_n^k = \ldots$ (à l'aide de deux combinaisons de $n-1$ éléments), en précisant pour quels $k$ elle est valable.`,
@@ -971,6 +980,28 @@ export const FORMULES_6E: BanqueFormules = {
         id: r`chemins : $C_{m+n}^n$`,
         enonce: r`Sur un quadrillage de $m$ cases de large et $n$ de haut, combien de chemins vont d'un coin au coin opposé en avançant uniquement d'une case vers la droite ou vers le haut ?`,
         corrige: r`$C_{m+n}^n$ : on choisit les $n$ pas vers le haut parmi les $m+n$ pas.`,
+      },
+      {
+        id: r`$C_n^0 = C_n^n = 1$`,
+        enonce: r`Que valent $C_n^0$ et $C_n^n$ ? Que veut dire ce résultat dans le triangle de Pascal ?`,
+        corrige: r`$C_n^0 = C_n^n = 1$ (car $0! = 1$) : chaque ligne du triangle commence et finit par 1.`,
+      },
+    ],
+    'binome-newton': [
+      {
+        id: r`$(a+b)^n = \displaystyle\sum_{k=0}^{n} C_n^k \, a^{n-k} b^k$`,
+        enonce: r`Écris la formule du binôme de Newton : $(a+b)^n = \ldots$`,
+        corrige: r`$(a+b)^n = \displaystyle\sum_{k=0}^{n} C_n^k \, a^{n-k} b^k$.`,
+      },
+      {
+        id: r`$T_{k+1} = C_n^k \times a^{n-k} \times b^k$`,
+        enonce: r`Donne le terme général $T_{k+1}$ (de rang $k+1$) du développement de $(a+b)^n$.`,
+        corrige: r`$T_{k+1} = C_n^k \times a^{n-k} \times b^k$.`,
+      },
+      {
+        id: r`terme indépendant de $x$`,
+        enonce: r`Comment trouve-t-on le terme indépendant de $x$ dans le développement d'un binôme comme $\left(x^2 - \dfrac{2}{x}\right)^n$ ?`,
+        corrige: r`On écrit le terme général $T_{k+1}$, on réduit la puissance de $x$, et on cherche l'entier $k$ ($0 \leq k \leq n$) qui rend cet exposant nul ; s'il n'existe pas, il n'y a pas de terme indépendant.`,
       },
       {
         id: r`$(1+\varepsilon)^n \approx 1+n\varepsilon$`,

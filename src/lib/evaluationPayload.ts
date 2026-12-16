@@ -291,9 +291,9 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'probabilites', sectionId: 'arbre-pondere', quizTheme: 'tiragesArbres', label: 'Tirages, arbres et dénombrement', quizChapitre: 6 },
   { chapitreSlug: 'probabilites', sectionId: 'probabilites-totales-bayes', quizTheme: 'independanceBayes', label: 'Indépendance, conditionnement et Bayes', quizChapitre: 6 },
   { chapitreSlug: 'probabilites', sectionId: 'probabilitesproblemes', quizTheme: 'probabilitesProblemes', label: '', quizChapitre: 6 },
-  { chapitreSlug: 'analyse-combinatoire', sectionId: 'denombrementfondamental', quizTheme: 'denombrementFondamental', label: '', quizChapitre: 7 },
-  { chapitreSlug: 'analyse-combinatoire', sectionId: 'denombrementcombine', quizTheme: 'denombrementCombine', label: '', quizChapitre: 7 },
-  { chapitreSlug: 'analyse-combinatoire', sectionId: 'binomenewton', quizTheme: 'binomeNewton', label: '', quizChapitre: 7 },
+  { chapitreSlug: 'analyse-combinatoire', sectionId: 'denombrer-groupements', quizTheme: 'denombrementFondamental', label: 'Dénombrement fondamental et arrangements', quizChapitre: 7 },
+  { chapitreSlug: 'analyse-combinatoire', sectionId: 'denombrements-combines', quizTheme: 'denombrementCombine', label: 'Dénombrement combiné et sélections contraintes', quizChapitre: 7 },
+  { chapitreSlug: 'analyse-combinatoire', sectionId: 'binome-newton', quizTheme: 'binomeNewton', label: 'Binôme de Newton', quizChapitre: 7 },
   { chapitreSlug: 'analyse-combinatoire', sectionId: 'denombrementproblemes', quizTheme: 'denombrementProblemes', label: '', quizChapitre: 7 },
   { chapitreSlug: 'analyse-combinatoire', sectionId: 'probabilitehypergeometrique', quizTheme: 'probabiliteHypergeometrique', label: '', quizChapitre: 7 },
   { chapitreSlug: 'analyse-combinatoire', sectionId: 'binomialesequence', quizTheme: 'binomialeSequence', label: '', quizChapitre: 7 },
@@ -2720,53 +2720,80 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
     // Appariement PAR CLÉ (build strict : `CHAPITRES_ENONCES_VERIFIES`, audit 6e ch. 7, lot F) — la
     // clé est le badge (`exemple`) ou le label (`exempleLibre`) du bloc ; chaque énoncé reprend les
     // nombres du cours ; une démonstration dit QUOI démontrer, jamais la méthode.
-    denombrementfondamental: [
-      { cle: 'Aₙᵖ = n! ÷ (n − p)!', enonce: "Démontre que le nombre d'arrangements de $p$ éléments choisis parmi $n$ vaut $A_n^p = \\dfrac{n!}{(n-p)!}$." },
-      { cle: 'symétrie Cₙᵖ = Cₙⁿ⁻ᵖ', enonce: "Démontre que, pour $0 \\leq p \\leq n$, $C_n^p = C_n^{n-p}$." },
-      { cle: 'aligner ou emporter 3 livres parmi 8', enonce: "Tu possèdes 8 livres. De combien de façons peux-tu en aligner 3 sur une étagère ? De combien de façons peux-tu en emporter 3 dans ton sac ? Explique le lien entre les deux résultats." },
-      { cle: 'Aₙᵖ = Cₙᵖ × p!', enonce: "Démontre que $A_n^p = C_n^p \\times p!$." },
+    // Redécoupage du 16/12/2026 : les anciens « denombrementfondamental », « denombrementcombine » et « binomenewton »
+    // répartis entre les points 1 à 11 (clés inchangées, chaque énoncé suit son exemple).
+    'denombrer-groupements': [
       { cle: 'nombres de 4 chiffres tous différents', enonce: "Combien de nombres de 4 chiffres ont leurs 4 chiffres tous différents ?" },
       { cle: 'nombres pairs de 3 chiffres', enonce: "Combien de nombres pairs de 3 chiffres ont leurs 3 chiffres tous différents ?" },
+      { cle: 'décrire quatre groupements', enonce: "Décris chacun des groupements suivants : utilise-t-il tous les éléments ou une partie ? Est-il ordonné ou non ? Est-il simple ou avec répétition ? Un tiercé avec 12 chevaux, un code de carte bancaire à 4 chiffres, une main de 5 cartes, le rangement de 6 livres sur une étagère." },
+    ],
+    'arrangements-simples': [
+      { cle: 'Aₙᵖ = n! ÷ (n − p)!', enonce: "Démontre que le nombre d'arrangements de $p$ éléments choisis parmi $n$ vaut $A_n^p = \\dfrac{n!}{(n-p)!}$." },
+      { cle: 'bureau de 3 rôles parmi 15 membres', enonce: "Un club de 15 membres choisit un président, un secrétaire et un trésorier, une même personne ne pouvant pas avoir deux rôles. Combien de bureaux différents sont possibles ?" },
+    ],
+    'arrangements-repetition': [
       { cle: 'écrits avec 1, 2, 5, 7, 8 et 9', enonce: "Avec les chiffres 1, 2, 5, 7, 8 et 9, combien de nombres de 4 chiffres peux-tu écrire si chaque chiffre ne sert qu'une fois ? Et si un chiffre peut être répété ?" },
+      { cle: 'Bₙᵖ = nᵖ', enonce: "Démontre que le nombre d'arrangements avec répétition de $n$ éléments pris $p$ à $p$ vaut $B_n^p = n^p$." },
+    ],
+    'permutations-simples': [
       { cle: 'mots de 4 lettres avec A, E, M, R', enonce: "Combien de mots (avec ou sans sens) peux-tu écrire en utilisant une fois chacune des lettres A, E, M et R ?" },
-      { cle: 'D(n) = n(n − 3) ÷ 2', enonce: "Démontre qu'un polygone convexe à $n$ côtés possède $D(n) = \\dfrac{n(n-3)}{2}$ diagonales." },
-      { cle: "diagonales d'un polygone à 9 côtés", enonce: "Combien de diagonales a un polygone convexe à 9 côtés ? Quel polygone convexe a exactement 27 diagonales ?" },
-      { cle: 'tournoi de 45 matchs', enonce: "Dans un tournoi, chaque équipe rencontre une fois chacune des autres, et 45 matchs ont été joués en tout. Combien d'équipes participent ?" },
       { cle: "dispositions autour d'une table ronde", enonce: "Démontre que $n$ objets distincts peuvent être disposés de $(n-1)!$ façons différentes autour d'une table ronde, deux dispositions qui se déduisent l'une de l'autre par une rotation étant considérées comme identiques." },
       { cle: 'table ronde et collier à 7 éléments', enonce: "De combien de façons 7 personnes peuvent-elles s'asseoir autour d'une table ronde, si seules les places relatives comptent ? De combien de façons peut-on enfiler 7 perles toutes différentes sur un collier fermé ?" },
-      { cle: 'groupes de 3 lettres parmi 5', enonce: "Combien de groupes de 3 lettres, sans ordre et avec répétition, peut-on former avec les lettres A, B, C, D et E ? Compte-les de deux façons différentes." },
-      { cle: 'par les étoiles et les barres', enonce: "Démontre que le nombre de façons de choisir $p$ éléments parmi $n$ types, avec répétition et sans tenir compte de l'ordre, vaut $\\Gamma_n^p = C_{n+p-1}^p$." },
-      { cle: 'cornets de 3 boules parmi 4 parfums', enonce: "Un glacier propose 4 parfums. Combien de cornets de 3 boules différents peux-tu commander, si un parfum peut être répété et si l'ordre des boules ne compte pas ?" },
     ],
-    denombrementcombine: [
+    'permutations-repetition': [
       { cle: '10 personnes en 3 groupes nommés', enonce: "10 élèves sont répartis en trois équipes : 5 au football, 3 au volley et 2 au tennis. Combien de répartitions sont possibles ? Calcule ce nombre de deux façons différentes." },
       { cle: 'la multinomiale comme produit de combinaisons', enonce: "Démontre que, si $n = n_1 + n_2 + \\ldots + n_r$, alors $C_n^{n_1} \\times C_{n-n_1}^{n_2} \\times \\ldots \\times C_{n_r}^{n_r} = \\dfrac{n!}{n_1! \\times n_2! \\times \\ldots \\times n_r!}$." },
       { cle: '6 personnes en 3 binômes', enonce: "De combien de façons peut-on répartir 6 élèves en 3 binômes, les binômes n'ayant ni nom ni numéro ?" },
       { cle: 'anagrammes du mot MISSISSIPPI', enonce: "Combien de mots différents peut-on écrire en permutant les 11 lettres du mot MISSISSIPPI ? Combien d'anagrammes ce mot possède-t-il ?" },
       { cle: 'anagrammes de CAHIER', enonce: "On permute les 6 lettres du mot CAHIER. Combien de mots obtient-on si les voyelles A, I et E restent côte à côte ? Combien si les lettres C et R ne sont jamais côte à côte ?" },
-      { cle: '1 président et 2 vice-présidents', enonce: "Un club de 10 membres élit un président et 2 vice-présidents ; les deux vice-présidents ont le même rôle. Combien de bureaux différents sont possibles ?" },
-      { cle: 'comité mixte', enonce: "Combien de comités différents peut-on former avec 2 hommes choisis parmi 8 et 2 femmes choisies parmi 6 ?" },
-      { cle: 'toutes de la même section', enonce: "Une association a deux sections, l'une de 10 membres, l'autre de 15. De combien de façons peut-on choisir 3 personnes qui appartiennent toutes à la même section ?" },
+    ],
+    'combinaisons-simples': [
+      { cle: 'symétrie Cₙᵖ = Cₙⁿ⁻ᵖ', enonce: "Démontre que, pour $0 \\leq p \\leq n$, $C_n^p = C_n^{n-p}$." },
+      { cle: 'aligner ou emporter 3 livres parmi 8', enonce: "Tu possèdes 8 livres. De combien de façons peux-tu en aligner 3 sur une étagère ? De combien de façons peux-tu en emporter 3 dans ton sac ? Explique le lien entre les deux résultats." },
+      { cle: 'Aₙᵖ = Cₙᵖ × p!', enonce: "Démontre que $A_n^p = C_n^p \\times p!$." },
+      { cle: 'D(n) = n(n − 3) ÷ 2', enonce: "Démontre qu'un polygone convexe à $n$ côtés possède $D(n) = \\dfrac{n(n-3)}{2}$ diagonales." },
+      { cle: "diagonales d'un polygone à 9 côtés", enonce: "Combien de diagonales a un polygone convexe à 9 côtés ? Quel polygone convexe a exactement 27 diagonales ?" },
+      { cle: 'tournoi de 45 matchs', enonce: "Dans un tournoi, chaque équipe rencontre une fois chacune des autres, et 45 matchs ont été joués en tout. Combien d'équipes participent ?" },
+      { cle: 'mains de 5 cartes dans un jeu de 32', enonce: "Combien de mains différentes de 5 cartes peut-on recevoir dans un jeu de 32 cartes ?" },
+    ],
+    'combinaisons-repetition': [
+      { cle: 'groupes de 3 lettres parmi 5', enonce: "Combien de groupes de 3 lettres, sans ordre et avec répétition, peut-on former avec les lettres A, B, C, D et E ? Compte-les de deux façons différentes." },
+      { cle: 'par les étoiles et les barres', enonce: "Démontre que le nombre de façons de choisir $p$ éléments parmi $n$ types, avec répétition et sans tenir compte de l'ordre, vaut $\\Gamma_n^p = C_{n+p-1}^p$." },
+      { cle: 'cornets de 3 boules parmi 4 parfums', enonce: "Un glacier propose 4 parfums. Combien de cornets de 3 boules différents peux-tu commander, si un parfum peut être répété et si l'ordre des boules ne compte pas ?" },
       { cle: 'dominos à 6 valeurs', enonce: "Chaque moitié d'un domino porte une valeur de 0 à 5, et un domino peut se retourner. Combien de dominos différents existe-t-il ?" },
       { cle: 'Cₙ² + n = Cₙ₊₁²', enonce: "Démontre que, pour tout entier $n \\geq 1$, $C_n^2 + n = C_{n+1}^2$." },
       { cle: 'résultats de 2 dés', enonce: "On lance deux dés à 6 faces. Combien de résultats différents peut-on noter si les dés sont discernables ? Et s'ils sont indiscernables ? Les résultats obtenus avec des dés indiscernables sont-ils équiprobables ?" },
+    ],
+    'choisir-groupement': [
+      { cle: 'reconnaître le groupement, puis compter', enonce: "Pour chaque situation, reconnais le type de groupement, puis compte : (a) les podiums d'une course de 10 coureurs ; (b) les codes de 3 lettres prises parmi A, B, C, D et E, une lettre pouvant revenir ; (c) les délégations de 3 élèves dans une classe de 20 ; (d) les cornets de 2 boules choisies parmi 5 parfums, un parfum pouvant revenir." },
+    ],
+    'denombrements-combines': [
+      { cle: '1 président et 2 vice-présidents', enonce: "Un club de 10 membres élit un président et 2 vice-présidents ; les deux vice-présidents ont le même rôle. Combien de bureaux différents sont possibles ?" },
+      { cle: 'comité mixte', enonce: "Combien de comités différents peut-on former avec 2 hommes choisis parmi 8 et 2 femmes choisies parmi 6 ?" },
+      { cle: 'toutes de la même section', enonce: "Une association a deux sections, l'une de 10 membres, l'autre de 15. De combien de façons peut-on choisir 3 personnes qui appartiennent toutes à la même section ?" },
       { cle: 'Xavier et Yann', enonce: "On forme un comité de 6 personnes parmi 20, dont Xavier et Yann. Combien de comités sont possibles si Xavier et Yann refusent de siéger ensemble ? Et s'ils refusent de siéger l'un sans l'autre ?" },
       { cle: 'au moins une femme', enonce: "Un club compte 8 hommes et 6 femmes. Combien de comités de 3 personnes comprennent au moins une femme ?" },
       { cle: 'contenant un 0 et un 9', enonce: "Un code de cadenas compte 4 chiffres de 0 à 9, répétitions permises. Combien de codes contiennent au moins un 0 et au moins un 9 ?" },
     ],
-    binomenewton: [
-      { cle: 'formule du binôme, par dénombrement', enonce: "Démontre que, dans le développement de $(a+b)^4$, le coefficient du terme en $a^{4-i}b^i$ est $C_4^i$, puis généralise ce résultat à $(a+b)^n$." },
-      { cle: 'Développement complet de (2x − 1)⁵', enonce: "Développe complètement $(2x-1)^5$ à l'aide de la formule du binôme de Newton, puis vérifie ton résultat en $x=1$." },
+    'triangle-de-pascal': [
       { cle: 'relation de Pascal, par dénombrement', enonce: "Démontre que $C_n^k = C_{n-1}^{k-1}+C_{n-1}^k$ pour $1 \\leq k \\leq n-1$." },
       { cle: 'relation de Pascal, par le calcul', enonce: "Démontre que $C_{n-1}^{k-1}+C_{n-1}^k = C_n^k$ pour $1 \\leq k \\leq n-1$." },
       { cle: 'Retour au § 1', enonce: "Vérifie, en appliquant la relation de Pascal, que $C_5^3+2 \\times C_5^2+C_5^1 = C_7^3$, puis interprète ce résultat à l'aide de $\\Gamma_5^3$." },
       { cle: 'les trois propriétés sur la ligne n = 5', enonce: "Sur la ligne $n=5$ du triangle de Pascal, calcule $C_5^2$ à partir de la ligne 4, donne l'autre coefficient de la ligne qui lui est égal, puis vérifie que la somme de la ligne vaut $2^5$." },
-      { cle: "la somme d'une ligne vaut 2ⁿ", enonce: "Démontre que $C_n^0+C_n^1+\\ldots+C_n^n = 2^n$." },
       { cle: 'un ensemble à n éléments a 2ⁿ parties', enonce: "Démontre qu'un ensemble à $n$ éléments possède $2^n$ parties." },
       { cle: 'chemins de A à B', enonce: "Sur un quadrillage de 4 cases de large et 3 de haut, on va du coin A(0 ; 0) au coin B(4 ; 3) en avançant d'une case vers la droite ou vers le haut. Combien de chemins existe-t-il ? Combien passent par P(2 ; 1) ? Combien évitent P ?" },
+      { cle: 'Cₙ⁰ = Cₙⁿ = 1', enonce: "Démontre que, pour tout entier $n$, $C_n^0 = C_n^n = 1$." },
+      { cle: 'planche de Galton à 5 rangées', enonce: "Une planche de Galton a 5 rangées de clous et 6 cases ; la case $k$ reçoit les billes parties $k$ fois à droite. Combien de chemins mènent à chaque case ? Si l'on lâche 3 200 billes, combien en attend-on environ dans chaque case ?" },
+    ],
+    'binome-newton': [
+      { cle: 'formule du binôme, par dénombrement', enonce: "Démontre que, dans le développement de $(a+b)^4$, le coefficient du terme en $a^{4-i}b^i$ est $C_4^i$, puis généralise ce résultat à $(a+b)^n$." },
+      { cle: 'Développement complet de (2x − 1)⁵', enonce: "Développe complètement $(2x-1)^5$ à l'aide de la formule du binôme de Newton, puis vérifie ton résultat en $x=1$." },
+      { cle: "la somme d'une ligne vaut 2ⁿ", enonce: "Démontre que $C_n^0+C_n^1+\\ldots+C_n^n = 2^n$." },
       { cle: 'terme en x² de (2x − 1)⁵', enonce: "Sans développer complètement, donne le terme en $x^2$ de $(2x-1)^5$." },
       { cle: 'terme indépendant de x', enonce: "Le développement de $\\left(x^2-\\dfrac{2}{x}\\right)^6$ possède-t-il un terme indépendant de $x$ ? Si oui, calcule-le. Même question pour $\\left(x^2-\\dfrac{2}{x}\\right)^5$." },
       { cle: 'valeur approchée de 1,01⁴', enonce: "Donne, sans calculatrice, une valeur approchée de $1{,}01^4$, puis compare-la à la valeur exacte $1{,}04060401$." },
+      { cle: 'formule du binôme, par récurrence', enonce: "Démontre par récurrence que, pour tout entier $n \\geq 1$, $(a+b)^n = \\displaystyle\\sum_{i=0}^{n} C_n^i\\,a^{n-i}b^i$." },
+      { cle: 'binôme et nombres complexes', enonce: "Développe $(1+i)^4$ à l'aide du binôme de Newton, puis vérifie le résultat avec la formule de Moivre." },
     ],
     denombrementproblemes: [
       { cle: 'mains « carré »', enonce: "On distribue 5 cartes d'un jeu de 32 cartes (8 hauteurs, 4 couleurs). Combien de mains contiennent un carré, c'est-à-dire les 4 cartes d'une même hauteur ?" },
@@ -2782,6 +2809,7 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
       { cle: "composition = nombre d'ordres", enonce: "Pour une urne de 5 boules rouges et 5 boules bleues (3 tirages sans remise), démontre que la probabilité de la composition « 2 rouges et 1 bleue » est égale à $C_3^2$ fois la probabilité d'une séquence précise, et retrouve ainsi $\\dfrac{5}{12}$." },
       { cle: "deviner l'ordre exact", enonce: "Neuf jetons portent les lettres A à I. On en tire 4, l'un après l'autre, sans remise. Calcule la probabilité d'obtenir exactement la séquence B, A, C, H, puis la probabilité de deviner en plus la 5e lettre tirée." },
       { cle: 'petit loto', enonce: "Dans un petit loto, 4 numéros gagnants sont tirés parmi 10 ; tu coches 2 numéros et tu gagnes la grille s'ils sont tous les deux gagnants. Indépendamment, un numéro bonus est tiré parmi 5 et tu en coches 1. Calcule la probabilité de gagner la grille et le bonus." },
+      { cle: 'piles usées', enonce: "Une boîte contient 12 piles, dont 3 sont usées. On en prend 4 au hasard, sans remise. Calcule la probabilité de n'avoir aucune pile usée, d'en avoir au moins une, puis d'en avoir au plus une." },
     ],
     binomialesequence: [
       { cle: 'les Nₖ chemins sont Cₙᵏ', enonce: "On répète $n$ fois, de façon indépendante, une épreuve dont le succès a une probabilité $p$. Démontre que la probabilité d'obtenir exactement $k$ succès vaut $P(X=k) = C_n^k \\times p^k \\times (1-p)^{n-k}$." },
@@ -7307,40 +7335,47 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
     ],
   },
   'analyse-combinatoire': {
-    denombrementfondamental: [
-      {
-        enonce: "Qu'est-ce qui distingue un arrangement d'une combinaison ? Quelle question faut-il toujours se poser en premier ?",
-        corrige:
-          "La question à se poser est : permuter les éléments choisis change-t-il le résultat ? Si oui (un podium, un mot de passe), c'est un arrangement $A_n^p$ : l'ordre fait partie du résultat. Si non (un comité, une main de cartes), c'est une combinaison $C_n^p$ : seul l'ensemble choisi compte, peu importe l'ordre dans lequel on l'a composé. « Choisir 3 parmi 8 » peut ainsi donner 336 résultats différents (arrangement) ou seulement 56 (combinaison), selon cette seule question.",
-      },
-      {
-        enonce: "Pourquoi $C_n^p$ s'obtient-il en divisant $A_n^p$ par $p!$, et pas par un autre nombre ?",
-        corrige:
-          "Choisir $p$ éléments puis les ordonner revient exactement à les arranger directement : chaque groupe non ordonné de $p$ éléments se décline en $p!$ ordres différents, tous comptés séparément par $A_n^p$. Diviser par $p!$ retire précisément ces réordonnancements internes d'un même groupe, qui ne produisent plus de résultat distinct une fois l'ordre ignoré — d'où $C_n^p=\\dfrac{A_n^p}{p!}$, une division et non une soustraction.",
-      },
-    ],
-    denombrementcombine: [
-      {
-        enonce: "Pourquoi un « ET » entre deux choix indépendants se traduit-il par une multiplication, et un « OU » exclusif par une addition ?",
-        corrige:
-          "Un « ET » signifie que les deux choix doivent se réaliser ensemble, en se combinant librement l'un avec l'autre : chaque option du premier choix rencontre chaque option du second, exactement le principe multiplicatif — 2 personnes parmi 8 hommes ET 2 parmi 6 femmes donne $C_8^2 \\times C_6^2$. Un « OU » exclusif signifie au contraire que les deux cas ne se recouvrent jamais (jamais un mélange) : ils forment deux groupes disjoints de possibilités qui s'ajoutent simplement l'une à l'autre, sans qu'aucune possibilité ne soit comptée dans les deux à la fois.",
-      },
+    // Redécoupage du 16/12/2026 : chaque question suit le point où se trouve sa notion.
+    'permutations-repetition': [
       {
         enonce: "Dans une répartition multinomiale, pourquoi chaque étape doit-elle puiser dans le nombre de personnes RESTANTES, et jamais répéter le total de départ ?",
         corrige:
           "Si chaque étape choisissait à nouveau parmi les $n$ personnes d'origine, une même personne pourrait être comptée dans plusieurs groupes différents à la fois — ce qui n'a aucun sens pour une répartition où chacun appartient à un seul groupe. En puisant dans le nombre restant après les choix précédents ($C_n^{n_1}\\times C_{n-n_1}^{n_2}\\times\\ldots$), chaque personne n'est affectée qu'une seule fois. Avec 10 personnes en groupes de 5, 3 et 2, $C_{10}^5\\times C_{10}^3\\times C_{10}^2$ compterait ainsi beaucoup trop de répartitions, contrairement à $C_{10}^5\\times C_5^3\\times C_2^2=2520$.",
       },
     ],
-    binomenewton: [
+    'combinaisons-simples': [
       {
-        enonce: "Pourquoi $(a-b)^n \\neq a^n - b^n$ en général ?",
+        enonce: "Pourquoi $C_n^p$ s'obtient-il en divisant $A_n^p$ par $p!$, et pas par un autre nombre ?",
         corrige:
-          "Élever une somme ou une différence à la puissance $n$ ne se distribue jamais terme à terme sur chaque élément pris isolément — il faut développer le produit complet des $n$ facteurs $(a+b)$, ce qui fait apparaître TOUS les produits croisés $a^{n-k}b^k$, pas seulement les deux termes extrêmes $a^n$ et $b^n$. Le binôme de Newton donne la somme exacte de ces $n+1$ termes ; en isoler seulement deux revient à ignorer tous les termes intermédiaires, qui ne sont nuls que dans des cas très particuliers.",
+          "Choisir $p$ éléments puis les ordonner revient exactement à les arranger directement : chaque groupe non ordonné de $p$ éléments se décline en $p!$ ordres différents, tous comptés séparément par $A_n^p$. Diviser par $p!$ retire précisément ces réordonnancements internes d'un même groupe, qui ne produisent plus de résultat distinct une fois l'ordre ignoré — d'où $C_n^p=\\dfrac{A_n^p}{p!}$, une division et non une soustraction.",
       },
+    ],
+    'choisir-groupement': [
+      {
+        enonce: "Qu'est-ce qui distingue un arrangement d'une combinaison ? Quelle question faut-il toujours se poser en premier ?",
+        corrige:
+          "La question à se poser est : permuter les éléments choisis change-t-il le résultat ? Si oui (un podium, un mot de passe), c'est un arrangement $A_n^p$ : l'ordre fait partie du résultat. Si non (un comité, une main de cartes), c'est une combinaison $C_n^p$ : seul l'ensemble choisi compte, peu importe l'ordre dans lequel on l'a composé. « Choisir 3 parmi 8 » peut ainsi donner 336 résultats différents (arrangement) ou seulement 56 (combinaison), selon cette seule question.",
+      },
+    ],
+    'denombrements-combines': [
+      {
+        enonce: "Pourquoi un « ET » entre deux choix indépendants se traduit-il par une multiplication, et un « OU » exclusif par une addition ?",
+        corrige:
+          "Un « ET » signifie que les deux choix doivent se réaliser ensemble, en se combinant librement l'un avec l'autre : chaque option du premier choix rencontre chaque option du second, exactement le principe multiplicatif — 2 personnes parmi 8 hommes ET 2 parmi 6 femmes donne $C_8^2 \\times C_6^2$. Un « OU » exclusif signifie au contraire que les deux cas ne se recouvrent jamais (jamais un mélange) : ils forment deux groupes disjoints de possibilités qui s'ajoutent simplement l'une à l'autre, sans qu'aucune possibilité ne soit comptée dans les deux à la fois.",
+      },
+    ],
+    'triangle-de-pascal': [
       {
         enonce: "Pourquoi la somme de tous les coefficients d'une ligne du triangle de Pascal vaut-elle toujours $2^n$ ?",
         corrige:
           "En posant $a=b=1$ dans la formule du binôme, chaque terme $C_n^k\\times a^{n-k}\\times b^k$ devient simplement $C_n^k$ (puisque 1 à toute puissance vaut 1), donc $(1+1)^n=\\sum_{k=0}^n C_n^k$. Le membre de gauche vaut $2^n$, ce qui montre que la somme des coefficients d'une ligne — c'est-à-dire des nombres du triangle de Pascal — est exactement $2^n$, sans qu'il s'agisse d'une coïncidence numérique observée sur le triangle.",
+      },
+    ],
+    'binome-newton': [
+      {
+        enonce: "Pourquoi $(a-b)^n \\neq a^n - b^n$ en général ?",
+        corrige:
+          "Élever une somme ou une différence à la puissance $n$ ne se distribue jamais terme à terme sur chaque élément pris isolément — il faut développer le produit complet des $n$ facteurs $(a+b)$, ce qui fait apparaître TOUS les produits croisés $a^{n-k}b^k$, pas seulement les deux termes extrêmes $a^n$ et $b^n$. Le binôme de Newton donne la somme exacte de ces $n+1$ termes ; en isoler seulement deux revient à ignorer tous les termes intermédiaires, qui ne sont nuls que dans des cas très particuliers.",
       },
     ],
     denombrementproblemes: [

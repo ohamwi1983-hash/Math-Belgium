@@ -18,7 +18,9 @@ const l = lx;
 
 export { phases101 };
 
-const COURS = "(cours, point 1)";
+const COURS_FACTORIELLE = "(cours, point 1)";
+const COURS_ARRANGEMENT = "(cours, point 2)";
+const COURS_COMBINAISON = "(cours, point 6)";
 
 /** n + s écrit proprement (« n », « n+1 », « n-1 »). */
 export const nPlus = (s: number) => (s === 0 ? "n" : s > 0 ? `n+${s}` : `n-${-s}`);
@@ -183,15 +185,15 @@ export function messageIllisible101(_e: E, p: P): string {
 export function aide1_101(e: E, p: P): AideEcran {
   switch (p) {
     case "polynome":
-      if (e.variante === "quotient") return { texte: [t(`Factorielle ${COURS} : on écrit la plus grande factorielle jusqu'à la plus petite, puis on simplifie :`)], latex: "(m+1)!=(m+1)\\times m!" };
-      if (e.variante === "arrangement") return { texte: [t(`Arrangement ${COURS} :`)], latex: `${AL("n", "k")}=\\dfrac{n!}{(n-k)!}=n\\times(n-1)\\times\\cdots\\times(n-k+1)` };
-      return { texte: [t(`Combinaison ${COURS} :`)], latex: `${CL("n", "k")}=\\dfrac{n!}{k!\\,(n-k)!}` };
+      if (e.variante === "quotient") return { texte: [t(`Factorielle ${COURS_FACTORIELLE} : on écrit la plus grande factorielle jusqu'à la plus petite, puis on simplifie :`)], latex: "(m+1)!=(m+1)\\times m!" };
+      if (e.variante === "arrangement") return { texte: [t(`Arrangement ${COURS_ARRANGEMENT} :`)], latex: `${AL("n", "k")}=\\dfrac{n!}{(n-k)!}=n\\times(n-1)\\times\\cdots\\times(n-k+1)` };
+      return { texte: [t(`Combinaison ${COURS_COMBINAISON} :`)], latex: `${CL("n", "k")}=\\dfrac{n!}{k!\\,(n-k)!}` };
     case "racines":
       return { texte: [t("On ramène tout dans un membre (on multiplie d'abord par 2 s'il y a un dénominateur 2), puis on résout avec le discriminant :")], latex: "\\Delta=b^2-4ac,\\quad n=\\dfrac{-b\\pm\\sqrt{\\Delta}}{2a}" };
     case "admissible":
       return { texte: [t("L'inconnue est un nombre naturel, et le membre de gauche doit être défini (pas de factorielle d'un nombre négatif, "), l("C_n^k"), t(" et "), l("A_n^k"), t(" demandent "), l("n\\ge k"), t(").")] };
     case "propriete":
-      return { texte: [t(`Symétrie ${COURS} : choisir k éléments revient à laisser les autres de côté :`)], latex: `${CL("n", "k")}=${CL("n", "n-k")}` };
+      return { texte: [t(`Symétrie ${COURS_COMBINAISON} : choisir k éléments revient à laisser les autres de côté :`)], latex: `${CL("n", "k")}=${CL("n", "n-k")}` };
     case "valeur":
       return { texte: [t("Applique la relation obtenue à l'écran précédent.")] };
   }

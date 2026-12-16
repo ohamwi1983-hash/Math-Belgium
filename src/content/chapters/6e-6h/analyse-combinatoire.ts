@@ -1,6 +1,8 @@
 import type { ChapterContent } from '../../types'
 import { lexiqueAnalyseCombinatoire } from '../../lexiques/6e-6h/analyse-combinatoire'
 
+const R = String.raw
+
 export const analyseCombinatoire: ChapterContent = {
   level: '6e (6h)',
   levelSlug: '6e-6h',
@@ -12,32 +14,66 @@ export const analyseCombinatoire: ChapterContent = {
 
   sections: [
     {
-      id: 'denombrementfondamental',
+      id: 'denombrer-groupements',
       number: 1,
-      title: 'Dénombrement fondamental et arrangements',
-      kicker: 'Aₙᵖ : choisir et ordonner ; Cₙᵖ : choisir seulement',
-      titreCourt: 'Arrangements et combinaisons',
-      partie: 'Compter : les outils',
+      title: R`Que veut dire dénombrer ? Décrire un groupement`,
+      kicker: R`tous ou une partie ? ordonné ou non ? avec ou sans répétition ? — puis le principe multiplicatif`,
+      titreCourt: R`Dénombrer, groupements`,
+      partie: 'Dénombrer : les groupements',
+      // Redécoupage du 16/12/2026 (synthèses du manuel) : héritier principal de l'ancien point « denombrementfondamental ».
+      anciensIds: ['denombrementfondamental'],
       essentiel: [
-        'Tu choisis $p$ éléments parmi $n$ : si l\'**ordre compte**, c\'est un arrangement $A_n^p = \\dfrac{n!}{(n-p)!}$ ; sinon, une combinaison $C_n^p = \\dfrac{A_n^p}{p!}$.',
-        'Avec répétition : $B_n^p = n^p$ si l\'ordre compte, $\\Gamma_n^p = C_{n+p-1}^p$ sinon ; tous les éléments rangés : $P_n = n!$.',
-        'Autour d\'une table ronde, $(n-1)!$ dispositions ; sur un collier, $\\dfrac{(n-1)!}{2}$.',
+        R`**Dénombrer**, c'est compter les groupements possibles sans les écrire. Trois questions décrivent un groupement : tous les éléments ou une partie ? ordonné ou non ? avec ou sans répétition ?`,
+        R`Des choix qui se suivent se **multiplient** : c'est le principe multiplicatif. Les petites cases l'appliquent case par case, en commençant par la case qui a une contrainte.`,
+        R`$n! = n \times (n-1) \times \ldots \times 1$ compte les rangements de $n$ objets différents. Par convention, $0! = 1$.`,
       ],
       enTroisPhrases: [
-        'On compte de combien de façons on peut choisir $p$ éléments parmi $n$.',
-        'Si l\'**ordre compte**, c\'est un arrangement $A_n^p = \\dfrac{n!}{(n-p)!}$ ; sinon, une combinaison $C_n^p$.',
-        'Autour d\'une table ronde, il y a $(n-1)!$ façons de placer $n$ personnes.',
+        R`**Dénombrer**, c'est compter toutes les possibilités sans les écrire une à une.`,
+        R`Des choix qui se suivent se multiplient : c'est le principe multiplicatif.`,
+        R`Remplis d'abord la case qui a une contrainte, par exemple un premier chiffre différent de 0.`,
       ],
       cartes: [
-        { question: 'Combien de podiums (1er, 2e, 3e) peut-on former avec 8 coureurs ?', reponse: '$A_8^3 = 8 \\times 7 \\times 6 = 336$.' },
-        { question: 'Combien de comités de 3 personnes peut-on former parmi 8 ?', reponse: '$C_8^3 = \\dfrac{336}{3!} = 56$.' },
-        { question: 'Combien de cornets de 3 boules avec 4 parfums (répétition permise, sans ordre) ?', reponse: '$\\Gamma_4^3 = C_6^3 = 20$.' },
-        { question: 'Combien de diagonales a un polygone convexe à 9 côtés ?', reponse: '$D(9) = \\dfrac{9 \\times 6}{2} = 27$.' },
+        { question: R`Quelles trois questions décrivent un groupement ?`, reponse: R`Prend-on tous les éléments ou une partie ? L'ordre compte-t-il ? Un élément peut-il revenir ?` },
+        { question: R`Combien de nombres de 4 chiffres ont leurs 4 chiffres tous différents ?`, reponse: R`$9 \times 9 \times 8 \times 7 = 4\,536$ : le premier chiffre n'est pas 0.` },
+        { question: R`Que vaut $5!$ ? Et $0!$ ?`, reponse: R`$5! = 5 \times 4 \times 3 \times 2 \times 1 = 120$ et $0! = 1$, par convention.` },
       ],
+      origineCartes: [null, null, null],
+      origineBlocs: ['denombrementfondamental:0', null, null, null, null, 'denombrementfondamental:3', 'denombrementfondamental:4', 'denombrementfondamental:5', null, 'denombrementfondamental:24', 'denombrementfondamental:25', 'denombrementfondamental:26', 'denombrementfondamental:27', 'denombrementfondamental:28', 'denombrementfondamental:29', 'denombrementfondamental:63', 'denombrementfondamental:64'],
       blocks: [
         { kind: 'video', title: 'Dénombrement fondamental et arrangements (1/3) — principe multiplicatif, Aₙᵖ et Cₙᵖ', youtubeId: 'NvocfnB8t2c' },
-        { kind: 'video', title: 'Dénombrement fondamental et arrangements (2/3) — démonstration, chiffres distincts, répétitions, diagonales', youtubeId: '17zeoRHG2fM' },
-        { kind: 'video', title: 'Dénombrement fondamental et arrangements (3/3) — permutations circulaires, symétrie, combinaisons avec répétitions', youtubeId: '4fc2G-gI66A' },
+        {
+          kind: 'intuition',
+          label: 'Compter sans tout écrire',
+          text: R`Pour calculer une probabilité, il faut compter les résultats possibles. Un arbre ou un tableau suffit tant qu'il reste petit. Mais un code de 4 chiffres a déjà 10 000 possibilités. Personne ne les écrit une par une. Ce chapitre donne des méthodes pour compter sans tout écrire.`,
+        },
+        {
+          kind: 'definition',
+          label: 'Dénombrer, un groupement',
+          items: [
+            R`Dans ce chapitre, **dénombrer** veut dire calculer combien il y a de façons de grouper des éléments. On ne cherche pas la liste de ces groupements : seulement leur nombre.`,
+            R`Un **groupement** est une façon de choisir des éléments parmi ceux qui sont donnés. Trois questions suffisent à le décrire.`,
+          ],
+        },
+        {
+          kind: 'list',
+          items: [
+            R`**Combien d'éléments prend-on ?** Tous les éléments donnés, ou une partie seulement.`,
+            R`**L'ordre a-t-il de l'importance ?** Oui : le groupement est **ordonné** (ABC et CAB sont deux résultats différents). Non : il est **non ordonné** (ABC et CAB donnent le même groupe).`,
+            R`**Un même élément peut-il être pris plusieurs fois ?** Oui : c'est un groupement **avec répétition**. Non : c'est un groupement **simple**.`,
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: R`décrire quatre groupements`,
+          formula: R`Décris chaque groupement à l'aide des trois questions. (a) Un tiercé avec 12 chevaux. (b) Un code de carte bancaire à 4 chiffres. (c) Une main de 5 cartes. (d) 6 livres rangés sur une étagère.`,
+          steps: [
+            { tag: R`(a) tiercé`, text: R`3 chevaux parmi 12 : une partie. Le 1er, le 2e et le 3e ne sont pas à la même place : ordonné. Un cheval n'arrive qu'une fois : simple.` },
+            { tag: R`(b) code de carte bancaire`, text: R`4 chiffres parmi 10 : une partie. 1234 et 4321 sont deux codes différents : ordonné. Le code 1111 est permis : avec répétition.` },
+            { tag: R`(c) main de 5 cartes`, text: R`5 cartes parmi le jeu : une partie. L'ordre où tu reçois les cartes ne change pas la main : non ordonné. Une carte n'est qu'une fois dans la main : simple.` },
+            { tag: R`(d) 6 livres sur une étagère`, text: R`Les 6 livres : tous. Leur ordre sur l'étagère compte : ordonné. Chaque livre est rangé une fois : simple.` },
+          ],
+          result: { tag: R`à retenir`, text: R`Les réponses aux trois questions disent quel groupement compter. Les points suivants donnent la formule de chacun.` },
+        },
         {
           kind: 'definition',
           label: 'Définition — principe multiplicatif et factorielle',
@@ -54,174 +90,16 @@ export const analyseCombinatoire: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Dans tout ce chapitre, $n$ est le nombre d\'éléments **disponibles** et $p$ le nombre d\'éléments **choisis**. La lettre $k$ sert plus tard. Elle numérote les termes du binôme (point [[#binomenewton]]) et compte des succès (points [[#probabilitehypergeometrique,#binomialesequence]]).',
-        },
-        {
-          kind: 'definition',
-          label: 'Arrangement Aₙᵖ — choisir et ordonner',
-          items: [
-            'Tu choisis $p$ éléments parmi $n$, et l\'**ordre compte** (un podium, un mot de passe, une suite de rôles) ? C\'est un arrangement : $A_n^p = \\dfrac{n!}{(n-p)!}$ $= n \\times (n-1) \\times \\ldots \\times (n-p+1)$. Un arrangement est donc une liste ordonnée d\'éléments tous différents.',
-          ],
-        },
-        {
-          kind: 'exempleLibre',
-          label: 'Démonstration — Aₙᵖ = n! ÷ (n − p)!',
-          blocks: [
-            {
-              kind: 'para',
-              text:
-                'Remplis les $p$ places une à une. Tu as $n$ choix pour la 1re place et $n-1$ pour la 2e (un élément est déjà pris). Et ainsi de suite jusqu\'à la $p$-ième place : $n-p+1$ choix. D\'où $A_n^p = n \\times (n-1) \\times \\ldots \\times (n-p+1)$. Raison : le **principe multiplicatif**.',
-            },
-            {
-              kind: 'para',
-              text:
-                'Multiplie et divise ce produit par $(n-p)! = (n-p) \\times \\ldots \\times 1$ : $A_n^p = \\dfrac{n \\times \\ldots \\times (n-p+1) \\times (n-p)!}{(n-p)!}$. Raison : **un nombre ne change pas si on le multiplie puis le divise par un même nombre non nul**.',
-            },
-            {
-              kind: 'para',
-              text:
-                'Le numérateur est le produit de tous les entiers de $n$ à 1. C\'est $n!$, par **définition de la factorielle** : $A_n^p = \\dfrac{n!}{(n-p)!}$. Pour $p=n$, on retrouve $\\dfrac{n!}{0!} = n!$ grâce à $0!=1$.',
-            },
-          ],
-        },
-        {
-          kind: 'intuition',
-          label: 'Les poignées de main',
-          text:
-            'Imagine une pièce où tout le monde se serre la main, une fois chacun. A serre la main de B : c\'est **exactement** la même poignée de main que B serre la main de A. C\'est un seul événement, pas deux ! Compter les poignées de main, c\'est donc choisir 2 personnes, sans se soucier de qui « commence ». L\'ordre n\'a aucun sens ici. C\'est justement ce que compte une combinaison.',
-        },
-        {
-          kind: 'definition',
-          label: 'Combinaison Cₙᵖ — choisir seulement',
-          items: [
-            'Tu choisis $p$ éléments parmi $n$, mais cette fois l\'**ordre ne compte pas** (un comité, une main de cartes) ? C\'est une combinaison : $C_n^p = \\dfrac{n!}{p!\\,(n-p)!} = \\dfrac{A_n^p}{p!}$. Une combinaison est donc un groupe d\'éléments, sans ordre.',
-            'Pourquoi diviser par $p!$ ? $A_n^p$ compte chaque groupe de $p$ éléments plusieurs fois : une fois par ordre possible. Diviser par $p!$ retire ces changements d\'ordre à l\'intérieur du groupe. Ils ne comptent plus quand l\'ordre n\'a pas d\'importance.',
-            'Choisir les $p$ éléments que l\'on garde revient à choisir les $n-p$ éléments que l\'on laisse : $C_n^p = C_n^{n-p}$ (**symétrie**).',
-          ],
-        },
-        {
-          kind: 'astuce',
-          label: 'La symétrie Cₙᵖ = Cₙⁿ⁻ᵖ, un raccourci de calcul',
-          text:
-            'Calcule toujours le côté le plus simple : $C_{20}^{14}=C_{20}^{6}$, bien plus rapide à développer à la main. Si tes deux calculs ne donnent pas le même nombre, tu as fait une erreur de calcul.',
-        },
-        {
-          kind: 'exempleLibre',
-          label: 'Démonstration — symétrie Cₙᵖ = Cₙⁿ⁻ᵖ',
-          blocks: [
-            {
-              kind: 'para',
-              text:
-                'Par la formule : $C_n^{n-p} = \\dfrac{n!}{(n-p)!\\,\\big(n-(n-p)\\big)!}$ $= \\dfrac{n!}{(n-p)!\\,p!}$. Raison : la **définition de** $C_n^p$ **appliquée à** $n-p$.',
-            },
-            {
-              kind: 'para',
-              text:
-                'Le dénominateur contient les mêmes factorielles que celui de $C_n^p = \\dfrac{n!}{p!\\,(n-p)!}$, dans l\'autre ordre. Donc $C_n^{n-p} = C_n^p$. Raison : **un produit ne dépend pas de l\'ordre de ses facteurs**.',
-            },
-            {
-              kind: 'para',
-              text:
-                'Par dénombrement (en comptant les cas) : garder $p$ éléments, c\'est la même chose que laisser les $n-p$ autres. **À chaque groupe gardé correspond un seul groupe laissé, et inversement.** Les deux nombres sont donc égaux.',
-            },
-          ],
-        },
-        { kind: 'subheading', text: "Reconnaître le type de groupement — vue d'ensemble" },
-        {
-          kind: 'para',
-          text:
-            'Avant tout calcul, pose-toi 3 questions, toujours dans le même ordre. Elles te donnent le type exact de groupement, et donc la bonne formule. Un groupement, c\'est la façon dont on choisit les éléments : avec ou sans ordre, avec ou sans répétition.',
+            'Dans tout ce chapitre, $n$ est le nombre d\'éléments **disponibles** et $p$ le nombre d\'éléments **choisis**. La lettre $k$ sert plus tard. Elle numérote les termes du binôme (point [[#binome-newton]]) et compte des succès (points [[#probabilitehypergeometrique,#binomialesequence]]).',
         },
         {
           kind: 'methode',
-          label: 'Méthode — 3 questions, toujours dans cet ordre',
+          label: 'Le procédé des petites cases',
           items: [
-            '**L\'ordre compte-t-il ?** Si tu changes l\'ordre des éléments choisis, le résultat change-t-il ?',
-            '**La répétition est-elle autorisée ?** Un même élément peut-il être choisi plusieurs fois ?',
-            '**Tous les** $n$ **éléments sont-ils utilisés ?** (autrement dit, $p=n$) Cette 3e question se pose seulement si l\'ordre compte. Sans ordre, seule la répétition sépare les 2 cas possibles.',
+            R`Dessine une case par élément à choisir, dans l'ordre des choix.`,
+            R`Écris dans chaque case le nombre de choix encore possibles. Commence par la case qui a une contrainte.`,
+            R`Multiplie les nombres écrits dans les cases : c'est le principe multiplicatif. Un arbre donnerait le même nombre, mais il devient vite trop grand pour être dessiné.`,
           ],
-        },
-        {
-          kind: 'featureTable',
-          headers: ['Groupement', 'Ordre', 'Répétition', 'p = n ?', 'Formule'],
-          rows: [
-            ['Permutation simple', 'compte', 'non', 'oui', '$P_n=n!$'],
-            ['Arrangement simple', 'compte', 'non', 'non', '$A_n^p=\\dfrac{n!}{(n-p)!}$'],
-            ['Permutation avec répétition', 'compte', 'oui', 'oui', '$\\dfrac{n!}{n_1! \\ldots n_r!}$'],
-            ['Arrangement avec répétition', 'compte', 'oui', 'non', '$B_n^p=n^p$'],
-            ['Combinaison simple', 'ne compte pas', 'non', '—', '$C_n^p=\\dfrac{n!}{p!(n-p)!}$'],
-            ['Combinaison avec répétition', 'ne compte pas', 'oui', '—', '$\\Gamma_n^p=C_{n+p-1}^p$'],
-          ],
-        },
-        {
-          kind: 'astuce',
-          label: 'La question 1 coupe le tableau en 2 grandes familles',
-          text:
-            '« L\'ordre compte » (permutation, arrangement) et « l\'ordre ne compte pas » (combinaison) forment 2 familles bien séparées. Ne mélange jamais leurs mots pour un même groupement. Les questions 2 et 3 précisent ensuite chaque famille. $A_n^p$ et $C_n^p$, déjà vus plus haut, sont les 2 cas sans répétition. Les 4 autres lignes du tableau arrivent dans la suite du chapitre. Elles couvrent les cas avec répétition et les 2 cas de permutation.',
-        },
-        {
-          kind: 'atelier',
-          tag: 'ordre-repetition-widget',
-          label: 'Manipule toi-même : ordre et répétition',
-          caption:
-            'Choisis n lettres et la longueur p des groupements : tous les groupements s\'affichent en tuiles. Quand l\'ordre compte, les mots faits des mêmes lettres sont rangés dans un même cadre. Coupe l\'ordre : chaque cadre devient une seule tuile, d\'où Aₙᵖ = Cₙᵖ × p!. Active la répétition : les cadres n\'ont plus tous la même taille. Le tableau des quatre compteurs montre alors pourquoi Γₙᵖ a sa propre formule.',
-        },
-        {
-          kind: 'piege',
-          label: 'Piège classique — distinguer choisir-et-ordonner de choisir-seulement',
-          text:
-            'Devant un énoncé de dénombrement (une question « combien de… ? »), pose-toi d\'abord une question. « Si je change l\'ordre des éléments choisis, le résultat change-t-il ? » Exemple : un podium (1er, 2e, 3e) → $A_n^p$. Changer l\'ordre change qui est 1er ! Un comité de 3 personnes sans rôles différents → $C_n^p$. Changer l\'ordre des 3 personnes choisies ne change rien au comité.',
-        },
-        {
-          kind: 'intuition',
-          label: 'Pizza ou tiercé ?',
-          text:
-            'Tu composes ta pizza avec 3 garnitures parmi 8. Peu importe si tu dis « olives, champignons, jambon » ou « jambon, olives, champignons » : c\'est **la même** pizza. L\'ordre ne compte pas → une combinaison, $C_8^3$. Un tiercé, au contraire, sépare le 1er, le 2e et le 3e cheval. Les mêmes 3 chevaux dans un autre ordre donnent un tiercé **différent**. L\'ordre compte → un arrangement, $A_8^3$. C\'est « choisir 3 parmi 8 » dans les deux cas, mais avec deux résultats très différents !',
-        },
-        { kind: 'subheading', text: "L'ordre compte-t-il ? Étagère ou sac de voyage" },
-        {
-          kind: 'exemple',
-          badge: 'aligner ou emporter 3 livres parmi 8',
-          formula:
-            'Tu possèdes 8 livres. De combien de façons peux-tu en aligner 3 sur une étagère, de ' +
-            'gauche à droite ? De combien de façons peux-tu en emporter 3 dans ton sac de voyage ?',
-          steps: [
-            { tag: 'étagère : l\'ordre compte', text: '$A_8^3 = 8 \\times 7 \\times 6 = 336$' },
-            {
-              tag: 'sac : l\'ordre ne compte pas',
-              text: '$C_8^3 = \\dfrac{A_8^3}{3!} = \\dfrac{336}{6} = 56$',
-            },
-          ],
-          result: {
-            tag: 'conclusion',
-            text: '336 alignements, mais seulement 56 sacs : chaque sac correspond à $3! = 6$ alignements.',
-          },
-        },
-        {
-          kind: 'exempleLibre',
-          label: 'Démonstration — Aₙᵖ = Cₙᵖ × p!',
-          blocks: [
-            {
-              kind: 'para',
-              text:
-                'Choisir $p$ éléments sans ordre : $C_n^p$ façons. Raison : la **définition de la combinaison**.',
-            },
-            {
-              kind: 'para',
-              text:
-                'Ordonner ensuite ces $p$ éléments choisis : $p!$ façons pour chaque groupe. Raison : on **permute un groupe déjà fixé**.',
-            },
-            {
-              kind: 'para',
-              text:
-                'Choisir puis ordonner revient à « arranger directement ». Chaque groupe sans ordre donne $p!$ ordres possibles, d\'où $A_n^p=C_n^p \\times p!$. C\'est **une multiplication, jamais une somme**.',
-            },
-          ],
-        },
-        {
-          kind: 'piege',
-          text:
-            '$A_n^p=C_n^p+p!$ est **faux** : ça confond addition et multiplication ! Avec l\'exemple plus haut, on obtiendrait 56+6=62, très loin des 336 vrais alignements.',
         },
         { kind: 'subheading', text: 'Nombres à chiffres tous différents — principe multiplicatif position par position' },
         {
@@ -278,6 +156,160 @@ export const analyseCombinatoire: ChapterContent = {
           ],
           result: { tag: 'conclusion', text: '328 nombres pairs de 3 chiffres tous différents.' },
         },
+        {
+          kind: 'application',
+          titre: 'Compter le nombre de mots de passe possibles',
+          image: {
+            src: '/images/application/padlock.png',
+            alt: 'Illustration d\'un cadenas, symbole de sécurité informatique',
+            caption: 'AJ Ashton, domaine public (CC0), via Wikimedia Commons.',
+          },
+          illustrations: [
+            {
+              kind: 'categoricalBarChart',
+              scale: 'log',
+              logMin: 6,
+              bars: [
+                { label: '4 car.', value: 26873856, valueLabel: '27 millions', tone: 'faint' },
+                { label: '6 car.', value: 139314069504, valueLabel: '139 milliards', tone: 'faint' },
+                { label: '8 car.', value: 722204136308736, valueLabel: '722 mille milliards', tone: 'accent' },
+              ],
+              xAxisLabel: 'longueur du mot de passe (72 caractères possibles)',
+              yAxisLabel: 'nombre de mots de passe',
+              footnote: 'échelle logarithmique',
+              caption: 'Chaque caractère ajouté **multiplie** l\'espace des clés par 72. À 8 caractères (l\'exemple du texte), il y a déjà plus de 722 mille milliards de combinaisons.',
+            },
+            {
+              kind: 'categoricalBarChart',
+              scale: 'log',
+              logMin: 4,
+              bars: [
+                { label: '4 minuscules', value: 456976, valueLabel: '457 mille', tone: 'faint' },
+                { label: '8 car. variés', value: 722204136308736, valueLabel: '722 mille milliards', tone: 'accent' },
+              ],
+              xAxisLabel: 'type de mot de passe',
+              yAxisLabel: 'espace des clés',
+              footnote: 'échelle logarithmique',
+              caption: 'Un mot de passe « faible » (4 lettres minuscules) contre un « fort » (8 caractères variés). L\'espace des clés est environ 1,6 milliard de fois plus grand ($72^8 \\div 26^4 \\approx 1{,}6 \\times 10^9$) : c\'est bien plus qu\'« un peu plus dur ».',
+            },
+          ],
+          text:
+            'Le principe multiplicatif que tu viens de voir sert aussi en informatique : il mesure la solidité d\'un mot de passe. Prends un mot de passe de 8 caractères. Chaque caractère est choisi parmi 26 lettres minuscules, 26 majuscules, 10 chiffres et environ 10 symboles courants. Cela fait 72 caractères possibles à chaque position, donc $72^8$ possibilités : plus de 722 mille milliards. Ce nombre s\'appelle l\'**espace des clés**. Un pirate devrait l\'explorer en entier pour deviner le mot de passe en essayant tout. Plus il est grand, plus l\'attaque prend du temps. Ajouter un seul caractère ne fait pas qu\'ajouter un peu de travail : il **multiplie** l\'espace des clés par 72. C\'est exactement le principe multiplicatif de ce point, appliqué à la sécurité informatique.',
+          domaines: ['Informatique', 'Cybersécurité'],
+        },
+        {
+          kind: 'entrainement',
+          title: 'Dénombrement fondamental et arrangements',
+          generatorId: '6gen43',
+          description: [
+            'Entraîne-toi sur le principe multiplicatif, la factorielle, les arrangements et les combinaisons. Tu travailles aussi les permutations circulaires, les diagonales et les combinaisons avec répétition.',
+          ],
+          chantier: '6e-6h',
+          whereLabel: '6e (6h) → « 43. Dénombrement fondamental et arrangements »',
+        },
+      ],
+    },
+    {
+      id: 'arrangements-simples',
+      number: 2,
+      title: R`Qu'est-ce qu'un arrangement simple ?`,
+      kicker: R`liste ordonnée d'éléments tous différents : Aₙᵖ = n(n − 1)…(n − p + 1) = n! ÷ (n − p)!`,
+      titreCourt: R`Arrangements simples`,
+      partie: 'Dénombrer : les groupements',
+      essentiel: [
+        R`Un **arrangement simple** est une liste ordonnée de $p$ éléments tous différents, choisis parmi $n$.`,
+        R`$A_n^p = n \times (n-1) \times \ldots \times (n-p+1) = \dfrac{n!}{(n-p)!}$.`,
+      ],
+      enTroisPhrases: [
+        R`Un arrangement simple range $p$ éléments différents, choisis parmi $n$.`,
+        R`L'ordre compte : ABC et CAB sont deux arrangements différents.`,
+        R`$A_n^p = \dfrac{n!}{(n-p)!}$ : un produit de $p$ nombres qui diminuent de 1.`,
+      ],
+      cartes: [
+        { question: 'Combien de podiums (1er, 2e, 3e) peut-on former avec 8 coureurs ?', reponse: '$A_8^3 = 8 \\times 7 \\times 6 = 336$.' },
+        { question: R`Un club de 15 membres élit un président, un secrétaire et un trésorier. Combien de bureaux ?`, reponse: R`$A_{15}^3 = 15 \times 14 \times 13 = 2730$.` },
+        { question: R`Écris $A_n^p$ à l'aide de factorielles.`, reponse: R`$A_n^p = \dfrac{n!}{(n-p)!}$.` },
+      ],
+      origineCartes: ['denombrementfondamental:0', null, null],
+      origineBlocs: ['denombrementfondamental:1', null, 'denombrementfondamental:6', 'denombrementfondamental:7', null],
+      blocks: [
+        { kind: 'video', title: 'Dénombrement fondamental et arrangements (2/3) — démonstration, chiffres distincts, répétitions, diagonales', youtubeId: '17zeoRHG2fM' },
+        {
+          kind: 'definition',
+          label: 'Arrangement simple',
+          items: [
+            R`On prend $p$ éléments parmi $n$ éléments tous différents ($p \leq n$). On les place **dans un ordre**, sans reprendre deux fois le même. Cette liste ordonnée s'appelle un **arrangement simple** de $n$ éléments pris $p$ à $p$.`,
+            R`Deux arrangements sont différents s'ils n'ont pas les mêmes éléments. Ils le sont aussi s'ils ont les mêmes éléments dans un autre ordre.`,
+          ],
+        },
+        {
+          kind: 'definition',
+          label: 'Arrangement Aₙᵖ — choisir et ordonner',
+          items: [
+            'Tu choisis $p$ éléments parmi $n$, et l\'**ordre compte** (un podium, un mot de passe, une suite de rôles) ? C\'est un arrangement : $A_n^p = \\dfrac{n!}{(n-p)!}$ $= n \\times (n-1) \\times \\ldots \\times (n-p+1)$. Un arrangement est donc une liste ordonnée d\'éléments tous différents.',
+          ],
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Démonstration — Aₙᵖ = n! ÷ (n − p)!',
+          blocks: [
+            {
+              kind: 'para',
+              text:
+                'Remplis les $p$ places une à une. Tu as $n$ choix pour la 1re place et $n-1$ pour la 2e (un élément est déjà pris). Et ainsi de suite jusqu\'à la $p$-ième place : $n-p+1$ choix. D\'où $A_n^p = n \\times (n-1) \\times \\ldots \\times (n-p+1)$. Raison : le **principe multiplicatif**.',
+            },
+            {
+              kind: 'para',
+              text:
+                'Multiplie et divise ce produit par $(n-p)! = (n-p) \\times \\ldots \\times 1$ : $A_n^p = \\dfrac{n \\times \\ldots \\times (n-p+1) \\times (n-p)!}{(n-p)!}$. Raison : **un nombre ne change pas si on le multiplie puis le divise par un même nombre non nul**.',
+            },
+            {
+              kind: 'para',
+              text:
+                'Le numérateur est le produit de tous les entiers de $n$ à 1. C\'est $n!$, par **définition de la factorielle** : $A_n^p = \\dfrac{n!}{(n-p)!}$. Pour $p=n$, on retrouve $\\dfrac{n!}{0!} = n!$ grâce à $0!=1$.',
+            },
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: R`bureau de 3 rôles parmi 15 membres`,
+          formula: R`Un club de 15 membres choisit un président, un secrétaire et un trésorier. Une même personne ne peut pas avoir deux rôles. Combien de bureaux différents sont possibles ?`,
+          steps: [
+            { tag: R`décrire le groupement`, text: R`3 personnes parmi 15 : une partie. Les rôles sont différents : ordonné. Une personne n'a qu'un rôle : simple. C'est un arrangement simple.` },
+            { tag: R`petites cases`, text: R`15 choix pour le président, puis 14 pour le secrétaire, puis 13 pour le trésorier` },
+            { tag: R`formule`, text: R`$A_{15}^3 = \dfrac{15!}{12!} = 15 \times 14 \times 13 = 2730$` },
+          ],
+          result: { tag: R`conclusion`, text: R`2 730 bureaux possibles.` },
+        },
+      ],
+    },
+    {
+      id: 'arrangements-repetition',
+      number: 3,
+      title: R`Arrangements avec répétitions`,
+      kicker: R`liste ordonnée où un élément peut revenir : Bₙᵖ = nᵖ`,
+      titreCourt: R`Arrangements avec répétitions`,
+      partie: 'Dénombrer : les groupements',
+      essentiel: [
+        R`Un **arrangement avec répétition** est une liste ordonnée de $p$ éléments choisis parmi $n$, où un élément peut revenir : $B_n^p = n^p$.`,
+        R`Chaque place garde ses $n$ choix. Le nombre $p$ peut même dépasser $n$.`,
+      ],
+      enTroisPhrases: [
+        R`Ici, un même élément peut revenir plusieurs fois dans la liste.`,
+        R`Chaque place garde ses $n$ choix : $B_n^p = n^p$.`,
+        R`La base est le nombre de choix, l'exposant le nombre de places.`,
+      ],
+      cartes: [
+        { question: R`Combien de codes de 4 chiffres (de 0 à 9) si un chiffre peut revenir ?`, reponse: R`$B_{10}^4 = 10^4 = 10\,000$.` },
+        { question: R`Avec les chiffres 1, 2, 5, 7, 8 et 9, combien de nombres de 4 chiffres si un chiffre peut revenir ?`, reponse: R`$B_6^4 = 6^4 = 1296$ (contre $A_6^4 = 360$ sans répétition).` },
+      ],
+      origineCartes: [null, null],
+      origineBlocs: [null, 'denombrementfondamental:30', 'denombrementfondamental:31', 'denombrementfondamental:32', null, 'denombrementfondamental:33', 'denombrementfondamental:34'],
+      blocks: [
+        {
+          kind: 'para',
+          text: R`Au point [[#arrangements-simples]], un élément choisi ne revenait jamais. Ici, il peut revenir. Un **arrangement avec répétition** de $n$ éléments pris $p$ à $p$ est une liste ordonnée de $p$ éléments choisis parmi $n$, pas forcément différents. Le nombre $p$ peut même dépasser $n$ : un mot de 5 lettres écrit avec A et B seulement.`,
+        },
         { kind: 'subheading', text: "Arrangement avec répétitions — contraste direct avec l'exemple précédent" },
         {
           kind: 'intuition',
@@ -290,6 +322,15 @@ export const analyseCombinatoire: ChapterContent = {
           label: 'Définition — arrangement avec répétition Bₙᵖ = nᵖ',
           items: [
             'La répétition est **autorisée** quand un même élément peut revenir à plusieurs positions. Chaque position ne dépend alors plus des précédentes. Il y a **toujours** $n$ choix, quelle que soit la position : $B_n^p = n^p$. C\'est un arrangement avec répétition.',
+          ],
+        },
+        {
+          kind: 'exempleLibre',
+          label: R`Démonstration — Bₙᵖ = nᵖ`,
+          blocks: [
+            { kind: 'para', text: R`Remplis les $p$ places une à une. Pour la 1re place, tu as $n$ choix.` },
+            { kind: 'para', text: R`L'élément choisi peut revenir. La 2e place a donc encore $n$ choix, et ainsi de suite pour chaque place. Raison : **la répétition est permise**.` },
+            { kind: 'para', text: R`Par le **principe multiplicatif** : $n \times n \times \ldots \times n = n^p$, avec $p$ facteurs. Donc $B_n^p = n^p$. Pour le mot de 5 lettres écrit avec A et B : $B_2^5 = 2^5 = 32$ mots.` },
           ],
         },
         {
@@ -314,6 +355,33 @@ export const analyseCombinatoire: ChapterContent = {
           text:
             '1296 > 360, et ce n\'est pas un hasard. Autoriser la répétition ne peut **qu\'augmenter** le nombre de possibilités (ou le laisser égal). Avec répétition, chaque position a au moins autant de choix que sans répétition. Elle en a même plus dès la 2e position.',
         },
+      ],
+    },
+    {
+      id: 'permutations-simples',
+      number: 4,
+      title: R`Permutations simples et permutations circulaires`,
+      kicker: R`ranger tous les éléments : Pₙ = n! ; en cercle : (n − 1)!, sur un collier (n − 1)! ÷ 2`,
+      titreCourt: R`Permutations simples`,
+      partie: 'Dénombrer : les groupements',
+      essentiel: [
+        R`Une **permutation simple** range **tous** les $n$ éléments, tous différents : $P_n = A_n^n = n!$.`,
+        R`Autour d'une table ronde, il y a $(n-1)!$ dispositions ; sur un collier, $\dfrac{(n-1)!}{2}$ (pour $n \geq 3$).`,
+      ],
+      enTroisPhrases: [
+        R`Une permutation range tous les éléments dans un certain ordre.`,
+        R`Avec $n$ éléments différents, il y a $P_n = n!$ permutations.`,
+        R`Autour d'une table ronde, il y a $(n-1)!$ façons de placer $n$ personnes.`,
+      ],
+      cartes: [
+        { question: R`De combien de façons peut-on ranger 6 livres différents sur une étagère ?`, reponse: R`$P_6 = 6! = 720$.` },
+        { question: R`De combien de façons 7 personnes peuvent-elles s'asseoir autour d'une table ronde ?`, reponse: R`$(7-1)! = 6! = 720$.` },
+        { question: R`Combien de colliers différents avec 7 perles toutes différentes ?`, reponse: R`$\dfrac{6!}{2} = 360$ : on peut aussi retourner le collier.` },
+      ],
+      origineCartes: [null, null, null],
+      origineBlocs: ['denombrementfondamental:2', 'denombrementfondamental:35', 'denombrementfondamental:36', 'denombrementfondamental:37', 'denombrementfondamental:38', null, 'denombrementfondamental:48', 'denombrementfondamental:49', 'denombrementfondamental:50', 'denombrementfondamental:51', 'denombrementfondamental:52', 'denombrementfondamental:53', 'denombrementfondamental:54'],
+      blocks: [
+        { kind: 'video', title: 'Dénombrement fondamental et arrangements (3/3) — permutations circulaires, symétrie, combinaisons avec répétitions', youtubeId: '4fc2G-gI66A' },
         { kind: 'subheading', text: "Permutation simple — un arrangement qui utilise **tous** les éléments" },
         {
           kind: 'definition',
@@ -340,106 +408,10 @@ export const analyseCombinatoire: ChapterContent = {
           text:
             'Pose $p=n$ dans la formule de l\'arrangement : tu retrouves directement $P_n$. En effet, $A_n^n = \\dfrac{n!}{(n-n)!} = \\dfrac{n!}{0!} = n!$ (grâce à $0!=1$). Inutile de retenir une autre formule !',
         },
-        { kind: 'subheading', text: "Diagonales d'un polygone" },
         {
-          kind: 'definition',
-          items: [
-            'Un polygone convexe n\'a pas de « creux » : tous ses sommets pointent vers l\'extérieur. S\'il a $n$ côtés, il a $C_n^2=\\dfrac{n(n-1)}{2}$ segments qui relient 2 sommets (côtés **et** diagonales). Une diagonale relie deux sommets qui ne sont pas voisins. Retire les $n$ côtés : il reste $D(n) = \\dfrac{n(n-3)}{2}$ diagonales.',
-          ],
-        },
-        {
-          kind: 'exempleLibre',
-          label: 'Démonstration — D(n) = n(n − 3) ÷ 2',
-          blocks: [
-            {
-              kind: 'para',
-              text:
-                'Un segment qui relie deux sommets est connu dès qu\'on connaît ses deux bouts, sans ordre. Il y en a donc $C_n^2 = \\dfrac{n(n-1)}{2}$. Raison : c\'est une **combinaison de 2 sommets parmi** $n$.',
-            },
-            {
-              kind: 'para',
-              text:
-                'Parmi ces segments, $n$ sont des côtés. Tous les autres relient deux sommets qui ne se suivent pas : c\'est la **définition d\'une diagonale**.',
-            },
-            {
-              kind: 'para',
-              text:
-                '$D(n) = \\dfrac{n(n-1)}{2} - n$ $= \\dfrac{n(n-1)-2n}{2} = \\dfrac{n(n-3)}{2}$. On a mis **au même dénominateur, puis mis** $n$ **en évidence**. Autre lecture : de chaque sommet partent $n-3$ diagonales (ni vers lui-même ni vers ses deux voisins). Chaque diagonale est comptée deux fois, une fois par bout.',
-            },
-          ],
-        },
-        {
-          kind: 'exemple',
-          badge: 'diagonales d\'un polygone à 9 côtés, puis le sens inverse',
-          formula:
-            'Combien de diagonales a un polygone convexe à 9 côtés ? Dans l\'autre sens, quel polygone convexe a exactement 27 diagonales ?',
-          steps: [
-            { tag: 'formule', text: '$D(9) = \\dfrac{9 \\times 6}{2} = 27$' },
-            {
-              tag: 'sens inverse : l\'équation',
-              text: '$\\dfrac{n(n-3)}{2} = 27$, donc $n^2-3n-54=0$ (on multiplie par 2)',
-            },
-            {
-              tag: 'discriminant',
-              text:
-                '$\\Delta = (-3)^2 - 4 \\times 1 \\times (-54)$ $= 225 = 15^2$, donc ' +
-                '$n=\\dfrac{3+15}{2}=9$ ou $n=\\dfrac{3-15}{2}=-6$',
-            },
-          ],
-          result: {
-            tag: 'conclusion',
-            text: 'Le polygone à 9 côtés a 27 diagonales, et c\'est le seul : la racine $-6$ est rejetée.',
-          },
-        },
-        {
-          kind: 'astuce',
-          label: 'Ne garder que la racine positive',
-          text:
-            'L\'équation $n^2-3n-54=0$ a aussi la racine $n=-6$. Mais un nombre de côtés n\'est jamais négatif ! Seule la racine **positive** a un sens ici. L\'autre est rejetée tout de suite, sans calcul en détail.',
-        },
-        {
-          kind: 'illustration',
-          illustration: {
-            kind: 'polygonDiagonals',
-            sides: 9,
-            summaryLabel: 'D(9) = 27 diagonales',
-            caption:
-              'Nonagone (9 côtés) : les 9 côtés en trait plein, les 27 diagonales en trait fin — ' +
-              "$D(9)=27$, exactement l'exemple résolu ci-dessus.",
-          },
-        },
-        { kind: 'subheading', text: 'Retrouver n : factorielles et équations combinatoires' },
-        {
-          kind: 'methode',
-          label: 'Méthode — simplifier, puis ne garder que les solutions admissibles',
-          items: [
-            'Pour simplifier un quotient de factorielles, écris la plus grande comme un produit ' +
-              'qui contient la plus petite : $\\dfrac{(n+1)!}{(n-1)!} = \\dfrac{(n+1) \\times n ' +
-              '\\times (n-1)!}{(n-1)!}$ $= n(n+1)$.',
-            'Dans une équation, remplace $C_n^p$ ou $A_n^p$ par son produit ($A_n^2 = n(n-1)$, $C_n^2 = \\dfrac{n(n-1)}{2}$). Résous, puis garde seulement les solutions **entières** avec $n \\geq p$.',
-            'Si $C_n^p=C_n^q$ avec $p\\neq q$, la symétrie $C_n^k=C_n^{n-k}$ impose $p+q=n$ : ' +
-              'par exemple, $C_n^3=C_n^5$ donne $n=8$.',
-          ],
-        },
-        {
-          kind: 'exemple',
-          badge: 'tournoi de 45 matchs : résoudre Cₙ² = 45',
-          formula:
-            'Dans un tournoi, chaque équipe rencontre une fois chacune des autres. 45 matchs ont ' +
-            'été joués en tout. Combien d\'équipes participent ?',
-          steps: [
-            {
-              tag: 'traduire',
-              text: 'un match = une paire d\'équipes, sans ordre : $C_n^2 = 45$, soit $\\dfrac{n(n-1)}{2} = 45$',
-            },
-            {
-              tag: 'équation du 2e degré',
-              text:
-                '$n^2-n-90=0$ ; $\\Delta = 1+360 = 361 = 19^2$ ; $n=\\dfrac{1+19}{2}=10$ ou ' +
-                '$n=\\dfrac{1-19}{2}=-9$',
-            },
-          ],
-          result: { tag: 'conclusion', text: '10 équipes (la racine $-9$ est rejetée). Vérification : $C_{10}^2 = 45$.' },
+          kind: 'intuition',
+          label: 'Pourquoi poser 0! = 1 ?',
+          text: R`Une permutation est un arrangement qui prend tous les éléments : $P_n = A_n^n = \dfrac{n!}{(n-n)!} = \dfrac{n!}{0!}$. Cette égalité doit redonner $n!$. Il faut donc $0! = 1$ : c'est la raison de cette convention. Elle a aussi un sens en comptant : il y a une seule façon de ranger zéro objet, ne rien faire.`,
         },
         { kind: 'subheading', text: 'Permutations circulaires — table et collier' },
         {
@@ -513,195 +485,40 @@ export const analyseCombinatoire: ChapterContent = {
           caption:
             'Tourne et retourne une disposition de n personnes ou perles, ou touche-en deux pour les échanger. Le widget dit si c\'est encore la même table (ou le même collier). Il liste aussi les n files qui se lisent sur une même table. Toutes les dispositions sont affichées pour n ≤ 5. Il y en a (n − 1)! pour une table et (n − 1)! ÷ 2 pour un collier (n ≥ 3). Essaie aussi n = 2 : retourner ne change rien.',
         },
-        { kind: 'subheading', text: 'Combinaison avec répétitions — dernier cas de la classification' },
-        {
-          kind: 'definition',
-          label: 'Définition — combinaison avec répétition Γₙᵖ',
-          items: [
-            'Tu choisis $p$ éléments parmi $n$, sans tenir compte de l\'ordre. La répétition est **autorisée** : un même élément peut être choisi plusieurs fois. C\'est une combinaison avec répétition, le dernier des 6 types de groupement du tableau. Le résultat revient à une combinaison simple de $p$ places parmi $n+p-1$ (démonstration plus bas) : $\\Gamma_n^p = C_{n+p-1}^p = \\dfrac{(n+p-1)!}{p!\\,(n-1)!}$.',
-          ],
-        },
-        {
-          kind: 'exemple',
-          badge: 'groupes de 3 lettres parmi 5, répétition autorisée',
-          formula:
-            'Avec les 5 lettres A, B, C, D et E, combien de groupes de 3 lettres peut-on former ? Une lettre peut être répétée, et l\'ordre des lettres ne compte pas.',
-          steps: [
-            {
-              tag: 'par décomposition (3 distinctes, 2 + 1, 3 identiques)',
-              text: '$C_5^3 + 2 \\times C_5^2 + C_5^1$ $= 10+2 \\times 10+5 = 35$',
-            },
-            { tag: 'par la formule (n = 5, p = 3)', text: '$\\Gamma_5^3 = C_{5+3-1}^3 = C_7^3 = 35$' },
-          ],
-          result: { tag: 'conclusion', text: '35 groupes de 3 lettres : les deux méthodes donnent le même nombre.' },
-        },
-        {
-          kind: 'exempleLibre',
-          label: 'Démonstration — Γₙᵖ = Cₙ₊ₚ₋₁ᵖ, par les étoiles et les barres',
-          blocks: [
-            {
-              kind: 'para',
-              text:
-                'Tu choisis $p$ éléments parmi $n$ types, avec répétition et sans ordre. Ce choix est connu dès qu\'on sait combien d\'exemplaires on prend de chaque type. Raison : **l\'ordre ne compte pas, seuls les nombres d\'exemplaires comptent**.',
-            },
-            {
-              kind: 'para',
-              text:
-                'Écris ce choix avec $p$ étoiles (les éléments choisis) et $n-1$ barres (les séparations entre les $n$ types). Les étoiles avant la 1re barre sont du type 1. Celles entre la 1re et la 2e barre sont du type 2, et ainsi de suite. Prends les 5 lettres A, B, C, D, E et $p=3$. Alors $\\star\\star|\\star|||$ code A, A, B et $||\\star|\\star|\\star$ code C, D, E. **Chaque choix donne une seule rangée, et chaque rangée un seul choix.**',
-            },
-            {
-              kind: 'para',
-              text:
-                'Une rangée a $p+(n-1)$ places. Elle est connue dès qu\'on connaît les $p$ places des étoiles. C\'est une **combinaison de** $p$ **places parmi** $n+p-1$.',
-            },
-            {
-              kind: 'para',
-              text:
-                'Donc $\\Gamma_n^p = C_{n+p-1}^p$. Pour $n=5$ et $p=3$ : $C_7^3=35$, le même nombre que le comptage cas par cas plus haut.',
-            },
-          ],
-        },
-        {
-          kind: 'piege',
-          label: 'Piège classique — confondre Γₙᵖ et Cₙᵖ',
-          text:
-            '$C_5^3=10$ seul (sans répétition) est bien plus petit que $\\Gamma_5^3=35$ (avec répétition) ! N\'utilise jamais $C_n^p$ quand l\'énoncé dit clairement qu\'un même élément peut être répété dans le groupe.',
-        },
-        {
-          kind: 'exemple',
-          badge: 'cornets de 3 boules parmi 4 parfums',
-          formula:
-            'Un glacier propose 4 parfums. Tu commandes un cornet de 3 boules : un parfum peut être ' +
-            'répété, et l\'ordre des boules ne compte pas. Combien de cornets différents peux-tu commander ?',
-          steps: [
-            { tag: 'identifier n et p', text: '$n=4$ parfums (les types), $p=3$ boules (les éléments choisis)' },
-            { tag: 'sans ordre, avec répétition', text: '$\\Gamma_4^3 = C_{4+3-1}^3 = C_6^3 = 20$' },
-          ],
-          result: { tag: 'conclusion', text: '20 cornets différents.' },
-        },
-        {
-          kind: 'astuce',
-          label: 'Au moins un de chaque type',
-          text:
-            'Chaque type doit apparaître au moins une fois ($p \\geq n$) ? Donne d\'abord un exemplaire à chaque type. Il reste $p-n$ éléments à répartir librement, d\'où $\\Gamma_n^{p-n} = C_{p-1}^{p-n} = C_{p-1}^{n-1}$. Un cornet de 6 boules avec les 4 parfums présents : $C_5^3 = 10$. C\'est aussi le nombre de solutions entières plus grandes que 0 de $x_1+x_2+x_3+x_4 = 6$. Et $\\Gamma_4^6$ est le nombre de solutions positives ou nulles.',
-        },
-        {
-          kind: 'atelier',
-          tag: 'etoiles-barres-widget',
-          label: 'Manipule toi-même : étoiles et barres',
-          caption:
-            'Glisse les barres (à la souris ou au doigt) entre les boules de glace. Chaque barre sépare deux parfums, et la répartition se lit en direct. Les p + n − 1 places sont fixes : il suffit de choisir les places des p étoiles. D\'où Γₙᵖ = Cₙ₊ₚ₋₁ᵖ répartitions. Le mode « au moins un de chaque » interdit les barres au bord ou collées.',
-        },
-        {
-          kind: 'application',
-          titre: 'Compter le nombre de mots de passe possibles',
-          image: {
-            src: '/images/application/padlock.png',
-            alt: 'Illustration d\'un cadenas, symbole de sécurité informatique',
-            caption: 'AJ Ashton, domaine public (CC0), via Wikimedia Commons.',
-          },
-          illustrations: [
-            {
-              kind: 'categoricalBarChart',
-              scale: 'log',
-              logMin: 6,
-              bars: [
-                { label: '4 car.', value: 26873856, valueLabel: '27 millions', tone: 'faint' },
-                { label: '6 car.', value: 139314069504, valueLabel: '139 milliards', tone: 'faint' },
-                { label: '8 car.', value: 722204136308736, valueLabel: '722 mille milliards', tone: 'accent' },
-              ],
-              xAxisLabel: 'longueur du mot de passe (72 caractères possibles)',
-              yAxisLabel: 'nombre de mots de passe',
-              footnote: 'échelle logarithmique',
-              caption: 'Chaque caractère ajouté **multiplie** l\'espace des clés par 72. À 8 caractères (l\'exemple du texte), il y a déjà plus de 722 mille milliards de combinaisons.',
-            },
-            {
-              kind: 'categoricalBarChart',
-              scale: 'log',
-              logMin: 4,
-              bars: [
-                { label: '4 minuscules', value: 456976, valueLabel: '457 mille', tone: 'faint' },
-                { label: '8 car. variés', value: 722204136308736, valueLabel: '722 mille milliards', tone: 'accent' },
-              ],
-              xAxisLabel: 'type de mot de passe',
-              yAxisLabel: 'espace des clés',
-              footnote: 'échelle logarithmique',
-              caption: 'Un mot de passe « faible » (4 lettres minuscules) contre un « fort » (8 caractères variés). L\'espace des clés est environ 1,6 milliard de fois plus grand ($72^8 \\div 26^4 \\approx 1{,}6 \\times 10^9$) : c\'est bien plus qu\'« un peu plus dur ».',
-            },
-          ],
-          text:
-            'Le principe multiplicatif que tu viens de voir sert aussi en informatique : il mesure la solidité d\'un mot de passe. Prends un mot de passe de 8 caractères. Chaque caractère est choisi parmi 26 lettres minuscules, 26 majuscules, 10 chiffres et environ 10 symboles courants. Cela fait 72 caractères possibles à chaque position, donc $72^8$ possibilités : plus de 722 mille milliards. Ce nombre s\'appelle l\'**espace des clés**. Un pirate devrait l\'explorer en entier pour deviner le mot de passe en essayant tout. Plus il est grand, plus l\'attaque prend du temps. Ajouter un seul caractère ne fait pas qu\'ajouter un peu de travail : il **multiplie** l\'espace des clés par 72. C\'est exactement le principe multiplicatif de ce point, appliqué à la sécurité informatique.',
-          domaines: ['Informatique', 'Cybersécurité'],
-        },
-        {
-          kind: 'entrainement',
-          title: 'Dénombrement fondamental et arrangements',
-          generatorId: '6gen43',
-          description: [
-            'Entraîne-toi sur le principe multiplicatif, la factorielle, les arrangements et les combinaisons. Tu travailles aussi les permutations circulaires, les diagonales et les combinaisons avec répétition.',
-          ],
-          chantier: '6e-6h',
-          whereLabel: '6e (6h) → « 43. Dénombrement fondamental et arrangements »',
-        },
-        {
-          kind: 'entrainement',
-          title: 'Quelle formule ? Reconnaître le groupement',
-          generatorId: '6gen100',
-          description: [
-            'Avant de calculer, reconnais le groupement : l\'ordre compte-t-il ? La répétition est-elle permise ? Tous les éléments sont-ils utilisés ? Choisis ensuite le bon type : arrangement, combinaison, permutation (simple, avec répétition, circulaire) ou répartition multinomiale. Puis fais le calcul.',
-          ],
-          chantier: '6e-6h',
-          whereLabel: '6e (6h) → « 100. Quelle formule ? Reconnaître le groupement »',
-        },
-        {
-          kind: 'entrainement',
-          title: 'Factorielles et équations combinatoires',
-          generatorId: '6gen101',
-          description: [
-            'Simplifie un quotient de factorielles. Résous Aₙ² = 56, Cₙ² = 45 ou Cₙ² + n = 21 en rejetant la solution négative. Utilise la symétrie pour Cₙ³ = Cₙ⁵.',
-          ],
-          chantier: '6e-6h',
-          whereLabel: '6e (6h) → « 101. Factorielles et équations combinatoires »',
-        },
-        {
-          kind: 'entrainement',
-          title: 'Étoiles et barres',
-          generatorId: '6gen104',
-          description: [
-            'Boules de glace, bonbons dans des boîtes, votes, solutions entières de x₁ + … + xₙ = p. Écris la répartition avec des étoiles et des barres. Compte ensuite avec Γₙᵖ = Cₙ₊ₚ₋₁ᵖ, y compris avec au moins un objet par case.',
-          ],
-          chantier: '6e-6h',
-          whereLabel: '6e (6h) → « 104. Étoiles et barres »',
-        },
       ],
     },
-
     {
-      id: 'denombrementcombine',
-      number: 2,
-      title: 'Dénombrement combiné et sélections contraintes',
-      kicker: '« et » indépendant → multiplier ; « ou » exclusif → additionner',
-      titreCourt: 'Dénombrements combinés',
-      partie: 'Compter : les outils',
+      id: 'permutations-repetition',
+      number: 5,
+      title: R`Permutations avec répétitions et groupes nommés`,
+      kicker: R`des éléments identiques : n! ÷ (n₁! · n₂! ⋯ nᵣ!) — anagrammes, groupes nommés, méthode du bloc`,
+      titreCourt: R`Permutations avec répétitions`,
+      partie: 'Dénombrer : les groupements',
+      // Redécoupage du 16/12/2026 (synthèses du manuel) : héritier principal de l'ancien point « denombrementcombine ».
+      anciensIds: ['denombrementcombine'],
       essentiel: [
-        '$n$ personnes en groupes **nommés** de tailles $n_1, \\ldots, n_r$ : $\\dfrac{n!}{n_1! \\times n_2! \\times \\ldots \\times n_r!}$ répartitions — la même formule compte les mots aux lettres répétées.',
-        'Un « ET » entre choix indépendants **multiplie** ; un « OU » exclusif **additionne**.',
-        '« Au moins un » se compte par le complément : total − aucun.',
+        R`$n$ éléments dont $n_1, \ldots, n_r$ sont identiques : $\dfrac{n!}{n_1! \times n_2! \times \ldots \times n_r!}$ permutations. La même formule compte les répartitions en groupes **nommés**.`,
+        R`Une **anagramme** est un mot différent du mot de départ : on retire 1.`,
+        R`Groupes de même taille sans nom : on divise par $r!$. Lettres côte à côte : un bloc, puis les ordres dans le bloc.`,
       ],
       enTroisPhrases: [
-        'On compte des choix faits en plusieurs parties, avec des contraintes.',
-        'Un « et » entre choix indépendants **multiplie** ; un « ou » qui exclut l\'autre **additionne**.',
-        '« Au moins un » se compte par le complément : total − aucun.',
+        R`Ici, certains éléments à ranger sont identiques, comme les lettres d'un mot.`,
+        R`On divise $n!$ par les factorielles des nombres d'éléments identiques.`,
+        R`Une anagramme est un mot différent du mot de départ : on retire 1.`,
       ],
       cartes: [
         { question: 'Combien d\'anagrammes a le mot MISSISSIPPI (1 M, 4 I, 4 S, 2 P) ?', reponse: '$\\dfrac{11!}{4! \\times 4! \\times 2!} - 1 = 34\\,650 - 1 = 34\\,649$.' },
         { question: 'De combien de façons peut-on former 3 binômes (sans nom) avec 6 élèves ?', reponse: '$\\dfrac{6!}{2! \\times 2! \\times 2!} \\div 3! = \\dfrac{90}{6} = 15$.' },
-        { question: 'Comités de 3 parmi 8 hommes et 6 femmes, avec au moins une femme ?', reponse: '$C_{14}^3 - C_8^3 = 364 - 56 = 308$.' },
-        { question: 'Combien de dominos différents avec les valeurs de 0 à 5 ?', reponse: '$C_6^2 + 6 = 15 + 6 = 21$.' },
+        { question: R`10 élèves sont répartis en équipes de 5, 3 et 2 (football, volley, tennis). Combien de répartitions ?`, reponse: R`$\dfrac{10!}{5! \times 3! \times 2!} = 2520$.` },
       ],
+      origineCartes: ['denombrementcombine:0', 'denombrementcombine:1', null],
+      origineBlocs: ['denombrementcombine:0', null, 'denombrementcombine:2', 'denombrementcombine:3', 'denombrementcombine:4', 'denombrementcombine:5', 'denombrementcombine:6', 'denombrementcombine:7', 'denombrementcombine:8', 'denombrementcombine:9', 'denombrementcombine:10', 'denombrementcombine:11', 'denombrementcombine:12', null, 'denombrementcombine:13', 'denombrementcombine:14', 'denombrementcombine:15', 'denombrementcombine:16', 'denombrementcombine:17', 'denombrementcombine:18', 'denombrementcombine:19', 'denombrementcombine:20', 'denombrementcombine:21', 'denombrementcombine:22', 'denombrementcombine:55'],
       blocks: [
         { kind: 'video', title: 'Dénombrement combiné et sélections contraintes (1/2) — multinomiale, anagrammes, rôles distingués', youtubeId: 'zUXzGhnlZgE' },
-        { kind: 'video', title: 'Dénombrement combiné et sélections contraintes (2/2) — ET / OU, dominos, dés, exclusion', youtubeId: 'TB-ZNUQoI6o' },
+        {
+          kind: 'para',
+          text: R`Ce point compte des rangements où certains éléments sont **identiques**, comme les lettres de MISSISSIPPI. Le même calcul sert à répartir des personnes en groupes qui portent un nom. On commence par ces groupes, puis on passe aux lettres.`,
+        },
         {
           kind: 'definition',
           label: 'Définition — répartition multinomiale',
@@ -817,6 +634,10 @@ export const analyseCombinatoire: ChapterContent = {
           ],
         },
         {
+          kind: 'para',
+          text: R`On écrit aussi ce nombre $Q_n^{n_1, n_2, \ldots, n_r} = \dfrac{n!}{n_1! \times n_2! \times \ldots \times n_r!}$. Une permutation avec répétition est une liste ordonnée de **tous** les $n$ éléments. Deux éléments identiques échangés ne donnent pas une nouvelle liste.`,
+        },
+        {
           kind: 'exemple',
           badge: 'anagrammes du mot MISSISSIPPI',
           formula:
@@ -928,77 +749,383 @@ export const analyseCombinatoire: ChapterContent = {
             },
           ],
           text:
-            'L\'ADN s\'écrit avec seulement 4 « lettres » : A, T, C et G, les quatre bases azotées. Deux questions différentes se posent, et elles ne se calculent pas de la même façon. **Combien de séquences de longueur** $L$ **en tout ?** Une séquence est une suite de lettres dans un ordre précis. Chaque position reçoit une des 4 bases, et la répétition est permise. Il y a donc $4^L$ séquences : c\'est un arrangement avec répétition (point [[#denombrementfondamental]]). On en a déjà $4^{10} = 1\\,048\\,576$ pour 10 bases. **Combien de séquences d\'une composition donnée ?** La composition dit combien de fois chaque lettre apparaît. Imposons 4 A, 3 T, 2 C et 1 G. On ne fait plus que ranger ces 10 lettres. C\'est une permutation avec répétition, comme pour MISSISSIPPI : il y en a $\\dfrac{10!}{4! \\times 3! \\times 2! \\times 1!} = 12\\,600$. Un vrai gène est long de milliers de bases. Pour lui, $4^L$ dépasse de très loin le nombre d\'atomes de l\'univers observable : environ $10^{80}$, déjà dépassé dès $L=133$.',
+            'L\'ADN s\'écrit avec seulement 4 « lettres » : A, T, C et G, les quatre bases azotées. Deux questions différentes se posent, et elles ne se calculent pas de la même façon. **Combien de séquences de longueur** $L$ **en tout ?** Une séquence est une suite de lettres dans un ordre précis. Chaque position reçoit une des 4 bases, et la répétition est permise. Il y a donc $4^L$ séquences : c\'est un arrangement avec répétition (point [[#arrangements-repetition]]). On en a déjà $4^{10} = 1\\,048\\,576$ pour 10 bases. **Combien de séquences d\'une composition donnée ?** La composition dit combien de fois chaque lettre apparaît. Imposons 4 A, 3 T, 2 C et 1 G. On ne fait plus que ranger ces 10 lettres. C\'est une permutation avec répétition, comme pour MISSISSIPPI : il y en a $\\dfrac{10!}{4! \\times 3! \\times 2! \\times 1!} = 12\\,600$. Un vrai gène est long de milliers de bases. Pour lui, $4^L$ dépasse de très loin le nombre d\'atomes de l\'univers observable : environ $10^{80}$, déjà dépassé dès $L=133$.',
           domaines: ['Biologie', 'Génétique'],
         },
-        { kind: 'subheading', text: "Rôles différents — quand les éléments choisis n'ont pas tous le même rôle" },
         {
-          kind: 'methode',
-          items: [
-            'Parfois, un des $k$ éléments choisis a un **rôle particulier**. Par exemple : un président parmi des membres, une carte « pivot » dans une main. Choisis ce rôle **à part**, puis le reste par une combinaison ordinaire. Une simple $C_n^k$ oublierait que ce rôle est différent.',
+          kind: 'entrainement',
+          title: 'Anagrammes et contraintes',
+          generatorId: '6gen103',
+          description: [
+            'Mots réels à lettres répétées : nombre d\'anagrammes (sans oublier le mot lui-même), mots qui commencent par une lettre donnée. Puis voyelles groupées en un bloc, et deux lettres identiques jamais côte à côte (par le complément).',
           ],
+          chantier: '6e-6h',
+          whereLabel: '6e (6h) → « 103. Anagrammes et contraintes »',
         },
-        {
-          kind: 'exemple',
-          badge: '1 président et 2 vice-présidents parmi 10',
-          formula:
-            'Un club de 10 membres élit un président et 2 vice-présidents ; les deux vice-présidents ' +
-            'ont le même rôle. Combien de bureaux différents sont possibles ?',
-          steps: [
-            { tag: 'le rôle à part', text: '10 choix pour le président' },
-            { tag: 'puis le reste, sans ordre', text: '2 vice-présidents parmi les 9 autres : $C_9^2 = 36$' },
-            { tag: 'principe multiplicatif', text: '$10 \\times 36 = 360$' },
-          ],
-          result: { tag: 'conclusion', text: '360 bureaux possibles.' },
-        },
-        {
-          kind: 'piege',
-          text:
-            'Écrire $C_{10}^3=120$ (« on choisit 3 personnes parmi 10 ») est faux. Le président a un rôle **différent** de celui des 2 vice-présidents ! La bonne valeur, 360, est 3 fois plus grande. Ce facteur 3 vient du choix du président parmi les 3 personnes choisies.',
-        },
-        { kind: 'subheading', text: 'Choix indépendants (ET) vs choix exclusifs (OU)' },
+      ],
+    },
+    {
+      id: 'combinaisons-simples',
+      number: 6,
+      title: R`Qu'est-ce qu'une combinaison simple ?`,
+      kicker: R`un groupe sans ordre : Cₙᵖ = Aₙᵖ ÷ Pₚ = n! ÷ (p! (n − p)!) ; symétrie, diagonales, équations`,
+      titreCourt: R`Combinaisons simples`,
+      partie: 'Dénombrer : les groupements',
+      essentiel: [
+        R`Une **combinaison simple** est un groupe de $p$ éléments différents choisis parmi $n$, sans ordre : $C_n^p = \dfrac{A_n^p}{p!} = \dfrac{n!}{p!\,(n-p)!}$.`,
+        R`Symétrie : $C_n^p = C_n^{n-p}$, car garder $p$ éléments, c'est laisser les $n-p$ autres.`,
+        R`Un polygone convexe à $n$ côtés a $D(n) = \dfrac{n(n-3)}{2}$ diagonales. Dans une équation, garde seulement les solutions entières avec $n \geq p$.`,
+      ],
+      enTroisPhrases: [
+        R`Une combinaison est un groupe d'éléments choisis, sans ordre.`,
+        R`$C_n^p = \dfrac{A_n^p}{p!}$ : on divise par les $p!$ ordres d'un même groupe.`,
+        R`Choisir ceux qu'on garde, c'est choisir ceux qu'on laisse : $C_n^p = C_n^{n-p}$.`,
+      ],
+      cartes: [
+        { question: 'Combien de comités de 3 personnes peut-on former parmi 8 ?', reponse: '$C_8^3 = \\dfrac{336}{3!} = 56$.' },
+        { question: 'Combien de diagonales a un polygone convexe à 9 côtés ?', reponse: '$D(9) = \\dfrac{9 \\times 6}{2} = 27$.' },
+        { question: R`Combien de mains de 5 cartes peut-on recevoir dans un jeu de 32 cartes ?`, reponse: R`$C_{32}^5 = 201\,376$.` },
+      ],
+      origineCartes: ['denombrementfondamental:1', 'denombrementfondamental:3', null],
+      origineBlocs: ['denombrementfondamental:8', 'denombrementfondamental:9', null, 'denombrementfondamental:10', 'denombrementfondamental:11', 'denombrementfondamental:20', 'denombrementfondamental:21', 'denombrementfondamental:22', 'denombrementfondamental:23', null, 'denombrementfondamental:39', 'denombrementfondamental:40', 'denombrementfondamental:41', 'denombrementfondamental:42', 'denombrementfondamental:43', 'denombrementfondamental:44', 'denombrementfondamental:45', 'denombrementfondamental:46', 'denombrementfondamental:47', 'denombrementfondamental:66', null],
+      blocks: [
         {
           kind: 'intuition',
-          label: 'Menu du jour ou carte des desserts ?',
+          label: 'Les poignées de main',
           text:
-            'Au restaurant, un menu impose une entrée **et** un plat. Chaque paire entrée-plat est un choix différent : le nombre de menus se **multiplie** (3 entrées × 4 plats = 12 menus). Pour le dessert, tu en prends un seul. Tu le prends parmi ceux du jour **ou** ceux de la carte, jamais les deux à la fois. Là, le nombre de choix s\'**additionne**. On multiplie pour un « ET » qui assemble, on additionne pour un « OU » qui exclut. C\'est exactement la logique des deux cas qui suivent.',
+            'Imagine une pièce où tout le monde se serre la main, une fois chacun. A serre la main de B : c\'est **exactement** la même poignée de main que B serre la main de A. C\'est un seul événement, pas deux ! Compter les poignées de main, c\'est donc choisir 2 personnes, sans se soucier de qui « commence ». L\'ordre n\'a aucun sens ici. C\'est justement ce que compte une combinaison.',
         },
         {
-          kind: 'methode',
+          kind: 'definition',
+          label: 'Combinaison Cₙᵖ — choisir seulement',
           items: [
-            'Un « ET » entre 2 choix **indépendants** se traduit par une **multiplication**. Indépendants veut dire : un choix ne change pas les possibilités de l\'autre (2 groupes séparés, chacun apporte sa part).',
-            'Un « OU » **exclusif** se traduit par une **addition**. Exclusif veut dire que les cas ne se recouvrent jamais. Par exemple : tous dans le groupe A, ou tous dans le groupe B, jamais un mélange. On dit aussi que les cas sont disjoints.',
+            'Tu choisis $p$ éléments parmi $n$, mais cette fois l\'**ordre ne compte pas** (un comité, une main de cartes) ? C\'est une combinaison : $C_n^p = \\dfrac{n!}{p!\\,(n-p)!} = \\dfrac{A_n^p}{p!}$. Une combinaison est donc un groupe d\'éléments, sans ordre.',
+            'Pourquoi diviser par $p!$ ? $A_n^p$ compte chaque groupe de $p$ éléments plusieurs fois : une fois par ordre possible. Diviser par $p!$ retire ces changements d\'ordre à l\'intérieur du groupe. Ils ne comptent plus quand l\'ordre n\'a pas d\'importance.',
+            'Choisir les $p$ éléments que l\'on garde revient à choisir les $n-p$ éléments que l\'on laisse : $C_n^p = C_n^{n-p}$ (**symétrie**).',
           ],
         },
         {
+          kind: 'definition',
+          label: 'Combinaison simple : un sous-ensemble',
+          items: [
+            R`Une **combinaison simple** de $n$ éléments pris $p$ à $p$ ($p \leq n$) est un **ensemble** de $p$ éléments différents, pris parmi les $n$ éléments donnés. Il n'y a ni ordre ni répétition.`,
+            R`Deux combinaisons du même nombre d'éléments sont différentes seulement si elles n'ont pas les mêmes éléments. L'ordre ne sert jamais à les distinguer.`,
+            R`Autre écriture, pratique pour calculer : $C_n^p = \dfrac{n \times (n-1) \times \ldots \times (n-p+1)}{p \times (p-1) \times \ldots \times 1}$. Le haut et le bas ont chacun $p$ facteurs.`,
+          ],
+        },
+        {
+          kind: 'astuce',
+          label: 'La symétrie Cₙᵖ = Cₙⁿ⁻ᵖ, un raccourci de calcul',
+          text:
+            'Calcule toujours le côté le plus simple : $C_{20}^{14}=C_{20}^{6}$, bien plus rapide à développer à la main. Si tes deux calculs ne donnent pas le même nombre, tu as fait une erreur de calcul.',
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Démonstration — symétrie Cₙᵖ = Cₙⁿ⁻ᵖ',
+          blocks: [
+            {
+              kind: 'para',
+              text:
+                'Par la formule : $C_n^{n-p} = \\dfrac{n!}{(n-p)!\\,\\big(n-(n-p)\\big)!}$ $= \\dfrac{n!}{(n-p)!\\,p!}$. Raison : la **définition de** $C_n^p$ **appliquée à** $n-p$.',
+            },
+            {
+              kind: 'para',
+              text:
+                'Le dénominateur contient les mêmes factorielles que celui de $C_n^p = \\dfrac{n!}{p!\\,(n-p)!}$, dans l\'autre ordre. Donc $C_n^{n-p} = C_n^p$. Raison : **un produit ne dépend pas de l\'ordre de ses facteurs**.',
+            },
+            {
+              kind: 'para',
+              text:
+                'Par dénombrement (en comptant les cas) : garder $p$ éléments, c\'est la même chose que laisser les $n-p$ autres. **À chaque groupe gardé correspond un seul groupe laissé, et inversement.** Les deux nombres sont donc égaux.',
+            },
+          ],
+        },
+        { kind: 'subheading', text: "L'ordre compte-t-il ? Étagère ou sac de voyage" },
+        {
           kind: 'exemple',
-          badge: 'comité mixte : 2 hommes parmi 8 et 2 femmes parmi 6',
+          badge: 'aligner ou emporter 3 livres parmi 8',
           formula:
-            'Un comité compte 2 hommes choisis parmi 8 et 2 femmes choisies parmi 6. Combien de ' +
-            'comités différents peut-on former ?',
-          steps: [{ tag: 'ET → multiplier', text: '$C_8^2 \\times C_6^2 = 28 \\times 15 = 420$' }],
-          result: { tag: 'conclusion', text: '420 comités mixtes.' },
+            'Tu possèdes 8 livres. De combien de façons peux-tu en aligner 3 sur une étagère, de ' +
+            'gauche à droite ? De combien de façons peux-tu en emporter 3 dans ton sac de voyage ?',
+          steps: [
+            { tag: 'étagère : l\'ordre compte', text: '$A_8^3 = 8 \\times 7 \\times 6 = 336$' },
+            {
+              tag: 'sac : l\'ordre ne compte pas',
+              text: '$C_8^3 = \\dfrac{A_8^3}{3!} = \\dfrac{336}{6} = 56$',
+            },
+          ],
+          result: {
+            tag: 'conclusion',
+            text: '336 alignements, mais seulement 56 sacs : chaque sac correspond à $3! = 6$ alignements.',
+          },
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Démonstration — Aₙᵖ = Cₙᵖ × p!',
+          blocks: [
+            {
+              kind: 'para',
+              text:
+                'Choisir $p$ éléments sans ordre : $C_n^p$ façons. Raison : la **définition de la combinaison**.',
+            },
+            {
+              kind: 'para',
+              text:
+                'Ordonner ensuite ces $p$ éléments choisis : $p!$ façons pour chaque groupe. Raison : on **permute un groupe déjà fixé**.',
+            },
+            {
+              kind: 'para',
+              text:
+                'Choisir puis ordonner revient à « arranger directement ». Chaque groupe sans ordre donne $p!$ ordres possibles, d\'où $A_n^p=C_n^p \\times p!$. C\'est **une multiplication, jamais une somme**.',
+            },
+          ],
         },
         {
           kind: 'piege',
           text:
-            'Additionner $C_8^2+C_6^2=28+15=43$ pour ce même ET est faux ! À **chacun** des 28 choix d\'hommes, on peut associer chacun des 15 choix de femmes. Un ET entre choix indépendants **multiplie**. L\'addition oublie presque toutes les possibilités (43 au lieu de $28 \\times 15 = 420$).',
+            '$A_n^p=C_n^p+p!$ est **faux** : ça confond addition et multiplication ! Avec l\'exemple plus haut, on obtiendrait 56+6=62, très loin des 336 vrais alignements.',
         },
         {
           kind: 'exemple',
-          badge: '3 personnes toutes de la même section (10 ou 15 membres)',
+          badge: R`mains de 5 cartes dans un jeu de 32`,
+          formula: R`On distribue 5 cartes d'un jeu de 32 cartes. Combien de mains différentes peut-on recevoir ?`,
+          steps: [
+            { tag: R`décrire le groupement`, text: R`5 cartes parmi 32 : une partie. L'ordre de réception ne change pas la main : non ordonné. Une carte ne revient pas : simple.` },
+            { tag: R`formule`, text: R`$C_{32}^5 = \dfrac{32 \times 31 \times 30 \times 29 \times 28}{5 \times 4 \times 3 \times 2 \times 1}$ $= \dfrac{24\,165\,120}{120} = 201\,376$` },
+          ],
+          result: { tag: R`conclusion`, text: R`$201\,376$ mains différentes. Ce total sert au point [[#denombrementproblemes]] pour classer les mains de poker.` },
+        },
+        { kind: 'subheading', text: "Diagonales d'un polygone" },
+        {
+          kind: 'definition',
+          items: [
+            'Un polygone convexe n\'a pas de « creux » : tous ses sommets pointent vers l\'extérieur. S\'il a $n$ côtés, il a $C_n^2=\\dfrac{n(n-1)}{2}$ segments qui relient 2 sommets (côtés **et** diagonales). Une diagonale relie deux sommets qui ne sont pas voisins. Retire les $n$ côtés : il reste $D(n) = \\dfrac{n(n-3)}{2}$ diagonales.',
+          ],
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Démonstration — D(n) = n(n − 3) ÷ 2',
+          blocks: [
+            {
+              kind: 'para',
+              text:
+                'Un segment qui relie deux sommets est connu dès qu\'on connaît ses deux bouts, sans ordre. Il y en a donc $C_n^2 = \\dfrac{n(n-1)}{2}$. Raison : c\'est une **combinaison de 2 sommets parmi** $n$.',
+            },
+            {
+              kind: 'para',
+              text:
+                'Parmi ces segments, $n$ sont des côtés. Tous les autres relient deux sommets qui ne se suivent pas : c\'est la **définition d\'une diagonale**.',
+            },
+            {
+              kind: 'para',
+              text:
+                '$D(n) = \\dfrac{n(n-1)}{2} - n$ $= \\dfrac{n(n-1)-2n}{2} = \\dfrac{n(n-3)}{2}$. On a mis **au même dénominateur, puis mis** $n$ **en évidence**. Autre lecture : de chaque sommet partent $n-3$ diagonales (ni vers lui-même ni vers ses deux voisins). Chaque diagonale est comptée deux fois, une fois par bout.',
+            },
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'diagonales d\'un polygone à 9 côtés, puis le sens inverse',
           formula:
-            'Une association a deux sections : l\'une de 10 membres, l\'autre de 15. On choisit 3 ' +
-            'personnes qui doivent **toutes** appartenir à la même section. Combien de choix sont possibles ?',
-          steps: [{ tag: 'OU exclusif → additionner', text: '$C_{10}^3+C_{15}^3 = 120+455 = 575$' }],
-          result: { tag: 'conclusion', text: '575 choix possibles.' },
+            'Combien de diagonales a un polygone convexe à 9 côtés ? Dans l\'autre sens, quel polygone convexe a exactement 27 diagonales ?',
+          steps: [
+            { tag: 'formule', text: '$D(9) = \\dfrac{9 \\times 6}{2} = 27$' },
+            {
+              tag: 'sens inverse : l\'équation',
+              text: '$\\dfrac{n(n-3)}{2} = 27$, donc $n^2-3n-54=0$ (on multiplie par 2)',
+            },
+            {
+              tag: 'discriminant',
+              text:
+                '$\\Delta = (-3)^2 - 4 \\times 1 \\times (-54)$ $= 225 = 15^2$, donc ' +
+                '$n=\\dfrac{3+15}{2}=9$ ou $n=\\dfrac{3-15}{2}=-6$',
+            },
+          ],
+          result: {
+            tag: 'conclusion',
+            text: 'Le polygone à 9 côtés a 27 diagonales, et c\'est le seul : la racine $-6$ est rejetée.',
+          },
+        },
+        {
+          kind: 'astuce',
+          label: 'Ne garder que la racine positive',
+          text:
+            'L\'équation $n^2-3n-54=0$ a aussi la racine $n=-6$. Mais un nombre de côtés n\'est jamais négatif ! Seule la racine **positive** a un sens ici. L\'autre est rejetée tout de suite, sans calcul en détail.',
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'polygonDiagonals',
+            sides: 9,
+            summaryLabel: 'D(9) = 27 diagonales',
+            caption:
+              'Nonagone (9 côtés) : les 9 côtés en trait plein, les 27 diagonales en trait fin — ' +
+              "$D(9)=27$, exactement l'exemple résolu ci-dessus.",
+          },
+        },
+        { kind: 'subheading', text: 'Retrouver n : factorielles et équations combinatoires' },
+        {
+          kind: 'methode',
+          label: 'Méthode — simplifier, puis ne garder que les solutions admissibles',
+          items: [
+            'Pour simplifier un quotient de factorielles, écris la plus grande comme un produit ' +
+              'qui contient la plus petite : $\\dfrac{(n+1)!}{(n-1)!} = \\dfrac{(n+1) \\times n ' +
+              '\\times (n-1)!}{(n-1)!}$ $= n(n+1)$.',
+            'Dans une équation, remplace $C_n^p$ ou $A_n^p$ par son produit ($A_n^2 = n(n-1)$, $C_n^2 = \\dfrac{n(n-1)}{2}$). Résous, puis garde seulement les solutions **entières** avec $n \\geq p$.',
+            'Si $C_n^p=C_n^q$ avec $p\\neq q$, la symétrie $C_n^k=C_n^{n-k}$ impose $p+q=n$ : ' +
+              'par exemple, $C_n^3=C_n^5$ donne $n=8$.',
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'tournoi de 45 matchs : résoudre Cₙ² = 45',
+          formula:
+            'Dans un tournoi, chaque équipe rencontre une fois chacune des autres. 45 matchs ont ' +
+            'été joués en tout. Combien d\'équipes participent ?',
+          steps: [
+            {
+              tag: 'traduire',
+              text: 'un match = une paire d\'équipes, sans ordre : $C_n^2 = 45$, soit $\\dfrac{n(n-1)}{2} = 45$',
+            },
+            {
+              tag: 'équation du 2e degré',
+              text:
+                '$n^2-n-90=0$ ; $\\Delta = 1+360 = 361 = 19^2$ ; $n=\\dfrac{1+19}{2}=10$ ou ' +
+                '$n=\\dfrac{1-19}{2}=-9$',
+            },
+          ],
+          result: { tag: 'conclusion', text: '10 équipes (la racine $-9$ est rejetée). Vérification : $C_{10}^2 = 45$.' },
+        },
+        {
+          kind: 'entrainement',
+          title: 'Factorielles et équations combinatoires',
+          generatorId: '6gen101',
+          description: [
+            'Simplifie un quotient de factorielles. Résous Aₙ² = 56, Cₙ² = 45 ou Cₙ² + n = 21 en rejetant la solution négative. Utilise la symétrie pour Cₙ³ = Cₙ⁵.',
+          ],
+          chantier: '6e-6h',
+          whereLabel: '6e (6h) → « 101. Factorielles et équations combinatoires »',
+        },
+        {
+          kind: 'historique',
+          titre: R`Compter des combinaisons, bien avant l'Europe`,
+          text: R`Au 12e siècle, en Inde, **Bhāskara II** écrit un livre de calcul, le « Lilavati ». Il y compte les mélanges possibles de six saveurs : sucré, acide, salé, amer, piquant et astringent. Il trouve 63 mélanges d'au moins une saveur : $6 + 15 + 20 + 15 + 6 + 1$. En 1321, en Provence, **Levi ben Gershom** démontre les formules des permutations, des arrangements et des combinaisons. Il raisonne déjà d'un nombre au suivant, comme dans une récurrence.`,
+        },
+      ],
+    },
+    {
+      id: 'combinaisons-repetition',
+      number: 7,
+      title: R`Combinaisons avec répétitions`,
+      kicker: R`un groupe sans ordre où un élément peut revenir : Γₙᵖ = Cₙ₊ₚ₋₁ᵖ ; dominos, dés indiscernables`,
+      titreCourt: R`Combinaisons avec répétitions`,
+      partie: 'Dénombrer : les groupements',
+      essentiel: [
+        R`Une **combinaison avec répétition** est un groupe de $p$ éléments choisis parmi $n$ types, sans ordre, où un type peut revenir : $\Gamma_n^p = C_{n+p-1}^p$.`,
+        R`Paires avec doubles, comme les dominos : $C_n^2 + n = C_{n+1}^2 = \Gamma_n^2$. Avec deux dés identiques, ces résultats ne sont pas équiprobables.`,
+      ],
+      enTroisPhrases: [
+        R`Ici, on choisit sans ordre, et un même élément peut revenir.`,
+        R`$\Gamma_n^p = C_{n+p-1}^p$ : on place $p$ étoiles parmi $n+p-1$ places.`,
+        R`Avec deux dés identiques, les 21 résultats n'ont pas tous la même chance.`,
+      ],
+      cartes: [
+        { question: 'Combien de cornets de 3 boules avec 4 parfums (répétition permise, sans ordre) ?', reponse: '$\\Gamma_4^3 = C_6^3 = 20$.' },
+        { question: 'Combien de dominos différents avec les valeurs de 0 à 5 ?', reponse: '$C_6^2 + 6 = 15 + 6 = 21$.' },
+        { question: R`Combien de groupes de 3 lettres parmi A, B, C, D, E, sans ordre et avec répétition ?`, reponse: R`$\Gamma_5^3 = C_7^3 = 35$.` },
+      ],
+      origineCartes: ['denombrementfondamental:2', 'denombrementcombine:3', null],
+      origineBlocs: ['denombrementfondamental:55', 'denombrementfondamental:56', null, 'denombrementfondamental:57', 'denombrementfondamental:58', 'denombrementfondamental:59', 'denombrementfondamental:60', 'denombrementfondamental:61', 'denombrementfondamental:62', 'denombrementcombine:33', 'denombrementcombine:34', 'denombrementcombine:35', 'denombrementcombine:36', 'denombrementcombine:37', 'denombrementcombine:38', 'denombrementcombine:39', 'denombrementcombine:40', 'denombrementcombine:41', 'denombrementfondamental:67'],
+      blocks: [
+        { kind: 'subheading', text: 'Combinaison avec répétitions — dernier cas de la classification' },
+        {
+          kind: 'definition',
+          label: 'Définition — combinaison avec répétition Γₙᵖ',
+          items: [
+            'Tu choisis $p$ éléments parmi $n$, sans tenir compte de l\'ordre. La répétition est **autorisée** : un même élément peut être choisi plusieurs fois. C\'est une combinaison avec répétition, le dernier des 6 types de groupement (tableau du point [[#choisir-groupement]]). Le résultat revient à une combinaison simple de $p$ places parmi $n+p-1$ (démonstration plus bas) : $\\Gamma_n^p = C_{n+p-1}^p = \\dfrac{(n+p-1)!}{p!\\,(n-1)!}$.',
+          ],
+        },
+        {
+          kind: 'para',
+          text: R`Le symbole $\Gamma_n^p$ se lit « gamma $n$ $p$ ». La lettre $\Gamma$ est le G majuscule de l'alphabet grec.`,
+        },
+        {
+          kind: 'exemple',
+          badge: 'groupes de 3 lettres parmi 5, répétition autorisée',
+          formula:
+            'Avec les 5 lettres A, B, C, D et E, combien de groupes de 3 lettres peut-on former ? Une lettre peut être répétée, et l\'ordre des lettres ne compte pas.',
+          steps: [
+            {
+              tag: 'par décomposition (3 distinctes, 2 + 1, 3 identiques)',
+              text: '$C_5^3 + 2 \\times C_5^2 + C_5^1$ $= 10+2 \\times 10+5 = 35$',
+            },
+            { tag: 'par la formule (n = 5, p = 3)', text: '$\\Gamma_5^3 = C_{5+3-1}^3 = C_7^3 = 35$' },
+          ],
+          result: { tag: 'conclusion', text: '35 groupes de 3 lettres : les deux méthodes donnent le même nombre.' },
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Démonstration — Γₙᵖ = Cₙ₊ₚ₋₁ᵖ, par les étoiles et les barres',
+          blocks: [
+            {
+              kind: 'para',
+              text:
+                'Tu choisis $p$ éléments parmi $n$ types, avec répétition et sans ordre. Ce choix est connu dès qu\'on sait combien d\'exemplaires on prend de chaque type. Raison : **l\'ordre ne compte pas, seuls les nombres d\'exemplaires comptent**.',
+            },
+            {
+              kind: 'para',
+              text:
+                'Écris ce choix avec $p$ étoiles (les éléments choisis) et $n-1$ barres (les séparations entre les $n$ types). Les étoiles avant la 1re barre sont du type 1. Celles entre la 1re et la 2e barre sont du type 2, et ainsi de suite. Prends les 5 lettres A, B, C, D, E et $p=3$. Alors $\\star\\star|\\star|||$ code A, A, B et $||\\star|\\star|\\star$ code C, D, E. **Chaque choix donne une seule rangée, et chaque rangée un seul choix.**',
+            },
+            {
+              kind: 'para',
+              text:
+                'Une rangée a $p+(n-1)$ places. Elle est connue dès qu\'on connaît les $p$ places des étoiles. C\'est une **combinaison de** $p$ **places parmi** $n+p-1$.',
+            },
+            {
+              kind: 'para',
+              text:
+                'Donc $\\Gamma_n^p = C_{n+p-1}^p$. Pour $n=5$ et $p=3$ : $C_7^3=35$, le même nombre que le comptage cas par cas plus haut.',
+            },
+          ],
+        },
+        {
+          kind: 'piege',
+          label: 'Piège classique — confondre Γₙᵖ et Cₙᵖ',
+          text:
+            '$C_5^3=10$ seul (sans répétition) est bien plus petit que $\\Gamma_5^3=35$ (avec répétition) ! N\'utilise jamais $C_n^p$ quand l\'énoncé dit clairement qu\'un même élément peut être répété dans le groupe.',
+        },
+        {
+          kind: 'exemple',
+          badge: 'cornets de 3 boules parmi 4 parfums',
+          formula:
+            'Un glacier propose 4 parfums. Tu commandes un cornet de 3 boules : un parfum peut être ' +
+            'répété, et l\'ordre des boules ne compte pas. Combien de cornets différents peux-tu commander ?',
+          steps: [
+            { tag: 'identifier n et p', text: '$n=4$ parfums (les types), $p=3$ boules (les éléments choisis)' },
+            { tag: 'sans ordre, avec répétition', text: '$\\Gamma_4^3 = C_{4+3-1}^3 = C_6^3 = 20$' },
+          ],
+          result: { tag: 'conclusion', text: '20 cornets différents.' },
+        },
+        {
+          kind: 'astuce',
+          label: 'Au moins un de chaque type',
+          text:
+            'Chaque type doit apparaître au moins une fois ($p \\geq n$) ? Donne d\'abord un exemplaire à chaque type. Il reste $p-n$ éléments à répartir librement, d\'où $\\Gamma_n^{p-n} = C_{p-1}^{p-n} = C_{p-1}^{n-1}$. Un cornet de 6 boules avec les 4 parfums présents : $C_5^3 = 10$. C\'est aussi le nombre de solutions entières plus grandes que 0 de $x_1+x_2+x_3+x_4 = 6$. Et $\\Gamma_4^6$ est le nombre de solutions positives ou nulles.',
+        },
+        {
+          kind: 'atelier',
+          tag: 'etoiles-barres-widget',
+          label: 'Manipule toi-même : étoiles et barres',
+          caption:
+            'Glisse les barres (à la souris ou au doigt) entre les boules de glace. Chaque barre sépare deux parfums, et la répartition se lit en direct. Les p + n − 1 places sont fixes : il suffit de choisir les places des p étoiles. D\'où Γₙᵖ = Cₙ₊ₚ₋₁ᵖ répartitions. Le mode « au moins un de chaque » interdit les barres au bord ou collées.',
         },
         { kind: 'subheading', text: 'Répétition autorisée, ordre libre — séparer les doubles' },
         {
           kind: 'methode',
           items: [
             'Tu choisis 2 valeurs parmi $n$, avec répétition et sans ordre (comme les 2 faces d\'un domino). Sépare les paires de valeurs **différentes** ($C_n^2$) des paires « doubles » ($n$ possibilités, une par valeur). Tu obtiens $C_n^2+n = C_{n+1}^2$.',
-            'C\'est exactement une combinaison avec répétition du point [[#denombrementfondamental]] : $\\Gamma_n^2 = C_{n+2-1}^2 = C_{n+1}^2$. Les deux méthodes donnent le même nombre.',
+            'C\'est exactement une combinaison avec répétition, vue plus haut dans ce point : $\\Gamma_n^2 = C_{n+2-1}^2 = C_{n+1}^2$. Les deux méthodes donnent le même nombre.',
           ],
         },
         {
@@ -1069,6 +1196,235 @@ export const analyseCombinatoire: ChapterContent = {
           label: 'Compter des issues n\'est pas compter des chances égales',
           text:
             'Les 21 résultats de deux dés indiscernables ne sont **pas équiprobables** : ils n\'ont pas tous la même chance de sortir. Un double comme « 3 et 3 » sort d\'une seule façon sur 36 ($\\frac{1}{36}$). Une paire comme « 3 et 5 » sort de deux façons ($\\frac{2}{36}$). Pour une probabilité, compte toujours des issues **équiprobables**. Une issue est un résultat possible de l\'expérience. Avec des dés, prends les résultats ordonnés (dés discernables). C\'est tout le problème des trois dés de Galilée (point [[#denombrementproblemes]]).',
+        },
+        {
+          kind: 'entrainement',
+          title: 'Étoiles et barres',
+          generatorId: '6gen104',
+          description: [
+            'Boules de glace, bonbons dans des boîtes, votes, solutions entières de x₁ + … + xₙ = p. Écris la répartition avec des étoiles et des barres. Compte ensuite avec Γₙᵖ = Cₙ₊ₚ₋₁ᵖ, y compris avec au moins un objet par case.',
+          ],
+          chantier: '6e-6h',
+          whereLabel: '6e (6h) → « 104. Étoiles et barres »',
+        },
+      ],
+    },
+    {
+      id: 'choisir-groupement',
+      number: 8,
+      title: R`Comment aborder un exercice de dénombrement ?`,
+      kicker: R`l'ordre compte-t-il ? un élément peut-il revenir ? tous les éléments ? — puis la formule`,
+      titreCourt: R`Reconnaître le groupement`,
+      partie: 'Dénombrer : les groupements',
+      essentiel: [
+        R`Avant de compter, reconnais le groupement par trois questions, dans l'ordre : l'ordre compte-t-il ? un élément peut-il revenir ? prend-on tous les éléments ?`,
+        R`Tirages dans une urne : avec remise, la répétition est permise ; en notant l'ordre, le groupement est ordonné.`,
+      ],
+      enTroisPhrases: [
+        R`Avant de calculer, on reconnaît le type de groupement.`,
+        R`Pose trois questions : l'ordre, la répétition, puis tous les éléments ou non.`,
+        R`Chaque suite de réponses mène à une seule formule du tableau.`,
+      ],
+      cartes: [
+        { question: R`Quelle question faut-il se poser en premier devant un dénombrement ?`, reponse: R`L'ordre compte-t-il ? Si on échange deux éléments choisis, le résultat change-t-il ?` },
+        { question: R`On tire 3 boules sans remise en notant l'ordre. Quel groupement ?`, reponse: R`Un arrangement simple : $A_n^3$.` },
+        { question: R`On tire des boules avec remise, sans noter l'ordre. Quel groupement ?`, reponse: R`Une combinaison avec répétition : $\Gamma_n^p$.` },
+      ],
+      origineCartes: [null, null, null],
+      origineBlocs: [null, 'denombrementfondamental:12', 'denombrementfondamental:13', 'denombrementfondamental:14', 'denombrementfondamental:15', 'denombrementfondamental:16', 'denombrementfondamental:17', 'denombrementfondamental:18', 'denombrementfondamental:19', null, null, null, null, 'denombrementfondamental:65'],
+      blocks: [
+        {
+          kind: 'para',
+          text: R`Les six groupements ont maintenant chacun leur formule (points [[#arrangements-simples..#combinaisons-repetition]]). Devant un exercice, le plus difficile est de choisir la bonne. Lis l'énoncé avec attention. Réponds ensuite aux questions de ce point, toujours dans le même ordre.`,
+        },
+        { kind: 'subheading', text: "Reconnaître le type de groupement — vue d'ensemble" },
+        {
+          kind: 'para',
+          text:
+            'Avant tout calcul, pose-toi 3 questions, toujours dans le même ordre. Elles te donnent le type exact de groupement, et donc la bonne formule. Un groupement, c\'est la façon dont on choisit les éléments : avec ou sans ordre, avec ou sans répétition.',
+        },
+        {
+          kind: 'methode',
+          label: 'Méthode — 3 questions, toujours dans cet ordre',
+          items: [
+            '**L\'ordre compte-t-il ?** Si tu changes l\'ordre des éléments choisis, le résultat change-t-il ?',
+            '**La répétition est-elle autorisée ?** Un même élément peut-il être choisi plusieurs fois ?',
+            '**Tous les** $n$ **éléments sont-ils utilisés ?** (autrement dit, $p=n$) Cette 3e question se pose seulement si l\'ordre compte. Sans ordre, seule la répétition sépare les 2 cas possibles.',
+          ],
+        },
+        {
+          kind: 'featureTable',
+          headers: ['Groupement', 'Ordre', 'Répétition', 'p = n ?', 'Formule'],
+          rows: [
+            ['Permutation simple', 'compte', 'non', 'oui', '$P_n=n!$'],
+            ['Arrangement simple', 'compte', 'non', 'non', '$A_n^p=\\dfrac{n!}{(n-p)!}$'],
+            ['Permutation avec répétition', 'compte', 'oui', 'oui', '$\\dfrac{n!}{n_1! \\ldots n_r!}$'],
+            ['Arrangement avec répétition', 'compte', 'oui', 'non', '$B_n^p=n^p$'],
+            ['Combinaison simple', 'ne compte pas', 'non', '—', '$C_n^p=\\dfrac{n!}{p!(n-p)!}$'],
+            ['Combinaison avec répétition', 'ne compte pas', 'oui', '—', '$\\Gamma_n^p=C_{n+p-1}^p$'],
+          ],
+        },
+        {
+          kind: 'astuce',
+          label: 'La question 1 coupe le tableau en 2 grandes familles',
+          text:
+            '« L\'ordre compte » (permutation, arrangement) et « l\'ordre ne compte pas » (combinaison) forment 2 familles bien séparées. Ne mélange jamais leurs mots pour un même groupement. Les questions 2 et 3 précisent ensuite chaque famille. $A_n^p$ et $C_n^p$ (points [[#arrangements-simples,#combinaisons-simples]]) prennent une partie des éléments, sans répétition. Les 4 autres lignes couvrent les cas avec répétition et les 2 cas de permutation (points [[#arrangements-repetition,#permutations-simples,#permutations-repetition,#combinaisons-repetition]]).',
+        },
+        {
+          kind: 'atelier',
+          tag: 'ordre-repetition-widget',
+          label: 'Manipule toi-même : ordre et répétition',
+          caption:
+            'Choisis n lettres et la longueur p des groupements : tous les groupements s\'affichent en tuiles. Quand l\'ordre compte, les mots faits des mêmes lettres sont rangés dans un même cadre. Coupe l\'ordre : chaque cadre devient une seule tuile, d\'où Aₙᵖ = Cₙᵖ × p!. Active la répétition : les cadres n\'ont plus tous la même taille. Le tableau des quatre compteurs montre alors pourquoi Γₙᵖ a sa propre formule.',
+        },
+        {
+          kind: 'piege',
+          label: 'Piège classique — distinguer choisir-et-ordonner de choisir-seulement',
+          text:
+            'Devant un énoncé de dénombrement (une question « combien de… ? »), pose-toi d\'abord une question. « Si je change l\'ordre des éléments choisis, le résultat change-t-il ? » Exemple : un podium (1er, 2e, 3e) → $A_n^p$. Changer l\'ordre change qui est 1er ! Un comité de 3 personnes sans rôles différents → $C_n^p$. Changer l\'ordre des 3 personnes choisies ne change rien au comité.',
+        },
+        {
+          kind: 'intuition',
+          label: 'Pizza ou tiercé ?',
+          text:
+            'Tu composes ta pizza avec 3 garnitures parmi 8. Peu importe si tu dis « olives, champignons, jambon » ou « jambon, olives, champignons » : c\'est **la même** pizza. L\'ordre ne compte pas → une combinaison, $C_8^3$. Un tiercé, au contraire, sépare le 1er, le 2e et le 3e cheval. Les mêmes 3 chevaux dans un autre ordre donnent un tiercé **différent**. L\'ordre compte → un arrangement, $A_8^3$. C\'est « choisir 3 parmi 8 » dans les deux cas, mais avec deux résultats très différents !',
+        },
+        {
+          kind: 'para',
+          text: R`Beaucoup d'énoncés parlent de tirages dans une urne qui contient $n$ boules numérotées. Tirer **avec remise**, c'est remettre la boule dans l'urne avant le tirage suivant. Tirer **sans remise**, c'est la garder dehors. Chaque façon de tirer correspond à un groupement.`,
+        },
+        {
+          kind: 'featureTable',
+          caption: R`Tirer $p$ boules dans une urne de $n$ boules numérotées : le groupement qui correspond.`,
+          headers: ['Façon de tirer', 'Groupement', 'Nombre'],
+          rows: [
+            [R`avec remise, en notant l'ordre`, R`arrangement avec répétition`, R`$B_n^p = n^p$`],
+            [R`sans remise, en notant l'ordre`, R`arrangement simple`, R`$A_n^p$`],
+            [R`les $n$ boules, sans remise, en notant l'ordre`, R`permutation simple`, R`$P_n = n!$`],
+            [R`sans remise, sans noter l'ordre, ou $p$ boules d'un coup`, R`combinaison simple`, R`$C_n^p$`],
+            [R`avec remise, sans noter l'ordre`, R`combinaison avec répétition`, R`$\Gamma_n^p$`],
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: R`reconnaître le groupement, puis compter`,
+          formula: R`Pour chaque situation, réponds aux trois questions, puis compte. (a) Les podiums d'une course de 10 coureurs. (b) Les codes de 3 lettres prises parmi A, B, C, D et E, une lettre pouvant revenir. (c) Les délégations de 3 élèves dans une classe de 20. (d) Les cornets de 2 boules choisies parmi 5 parfums, un parfum pouvant revenir.`,
+          steps: [
+            { tag: R`(a) podiums`, text: R`l'ordre compte, sans répétition, une partie : $A_{10}^3 = 10 \times 9 \times 8 = 720$` },
+            { tag: R`(b) codes`, text: R`l'ordre compte, avec répétition : $B_5^3 = 5^3 = 125$` },
+            { tag: R`(c) délégations`, text: R`l'ordre ne compte pas, sans répétition : $C_{20}^3 = \dfrac{20 \times 19 \times 18}{3 \times 2 \times 1} = 1140$` },
+            { tag: R`(d) cornets`, text: R`l'ordre ne compte pas, avec répétition : $\Gamma_5^2 = C_6^2 = 15$` },
+          ],
+          result: { tag: R`méthode`, text: R`Les trois questions, posées dans l'ordre, mènent chaque fois à une seule ligne du tableau.` },
+        },
+        {
+          kind: 'astuce',
+          label: 'Pas toujours besoin d\'une formule',
+          text: R`Certains exercices se règlent avec les petites cases, un arbre ou un peu de bon sens. Par exemple, parmi 13 personnes, deux au moins sont nées le même mois. En effet, il n'y a que 12 mois. Aucune formule n'est nécessaire.`,
+        },
+        {
+          kind: 'entrainement',
+          title: 'Quelle formule ? Reconnaître le groupement',
+          generatorId: '6gen100',
+          description: [
+            'Avant de calculer, reconnais le groupement : l\'ordre compte-t-il ? La répétition est-elle permise ? Tous les éléments sont-ils utilisés ? Choisis ensuite le bon type : arrangement, combinaison, permutation (simple, avec répétition, circulaire) ou répartition multinomiale. Puis fais le calcul.',
+          ],
+          chantier: '6e-6h',
+          whereLabel: '6e (6h) → « 100. Quelle formule ? Reconnaître le groupement »',
+        },
+      ],
+    },
+    {
+      id: 'denombrements-combines',
+      number: 9,
+      title: R`Dénombrements combinés et sélections contraintes`,
+      kicker: R`« et » indépendant → multiplier ; « ou » exclusif → additionner ; « au moins un » → complément`,
+      titreCourt: R`Dénombrements combinés`,
+      partie: 'Dénombrer : les groupements',
+      essentiel: [
+        'Un « ET » entre choix indépendants **multiplie** ; un « OU » exclusif **additionne**.',
+        '« Au moins un » se compte par le complément : total − aucun.',
+        R`Un rôle à part se choisit d'abord. Deux conditions à la fois se comptent par l'inclusion-exclusion.`,
+      ],
+      enTroisPhrases: [
+        'On compte des choix faits en plusieurs parties, avec des contraintes.',
+        'Un « et » entre choix indépendants **multiplie** ; un « ou » qui exclut l\'autre **additionne**.',
+        '« Au moins un » se compte par le complément : total − aucun.',
+      ],
+      cartes: [
+        { question: 'Comités de 3 parmi 8 hommes et 6 femmes, avec au moins une femme ?', reponse: '$C_{14}^3 - C_8^3 = 364 - 56 = 308$.' },
+        { question: R`Comité de 2 hommes choisis parmi 8 et 2 femmes choisies parmi 6 ?`, reponse: R`$C_8^2 \times C_6^2 = 28 \times 15 = 420$ : un « et » multiplie.` },
+        { question: R`Un club de 10 membres élit 1 président et 2 vice-présidents. Combien de bureaux ?`, reponse: R`$10 \times C_9^2 = 10 \times 36 = 360$ : le président à part.` },
+      ],
+      origineCartes: ['denombrementcombine:2', null, null],
+      origineBlocs: ['denombrementcombine:1', null, 'denombrementcombine:23', 'denombrementcombine:24', 'denombrementcombine:25', 'denombrementcombine:26', 'denombrementcombine:27', 'denombrementcombine:28', 'denombrementcombine:29', 'denombrementcombine:30', 'denombrementcombine:31', 'denombrementcombine:32', 'denombrementcombine:42', 'denombrementcombine:43', 'denombrementcombine:44', 'denombrementcombine:45', 'denombrementcombine:46', 'denombrementcombine:47', 'denombrementcombine:48', 'denombrementcombine:49', 'denombrementcombine:50', 'denombrementcombine:51', 'denombrementcombine:52', 'denombrementcombine:53', 'denombrementcombine:54', 'denombrementcombine:56'],
+      blocks: [
+        { kind: 'video', title: 'Dénombrement combiné et sélections contraintes (2/2) — ET / OU, dominos, dés, exclusion', youtubeId: 'TB-ZNUQoI6o' },
+        {
+          kind: 'para',
+          text: R`Un vrai problème mélange souvent plusieurs groupements : un rôle à part, deux groupes, une personne à écarter… On le découpe alors en morceaux simples, que l'on sait compter. Puis on les assemble par un produit, une somme ou un complément.`,
+        },
+        { kind: 'subheading', text: "Rôles différents — quand les éléments choisis n'ont pas tous le même rôle" },
+        {
+          kind: 'methode',
+          items: [
+            'Parfois, un des $k$ éléments choisis a un **rôle particulier**. Par exemple : un président parmi des membres, une carte « pivot » dans une main. Choisis ce rôle **à part**, puis le reste par une combinaison ordinaire. Une simple $C_n^k$ oublierait que ce rôle est différent.',
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: '1 président et 2 vice-présidents parmi 10',
+          formula:
+            'Un club de 10 membres élit un président et 2 vice-présidents ; les deux vice-présidents ' +
+            'ont le même rôle. Combien de bureaux différents sont possibles ?',
+          steps: [
+            { tag: 'le rôle à part', text: '10 choix pour le président' },
+            { tag: 'puis le reste, sans ordre', text: '2 vice-présidents parmi les 9 autres : $C_9^2 = 36$' },
+            { tag: 'principe multiplicatif', text: '$10 \\times 36 = 360$' },
+          ],
+          result: { tag: 'conclusion', text: '360 bureaux possibles.' },
+        },
+        {
+          kind: 'piege',
+          text:
+            'Écrire $C_{10}^3=120$ (« on choisit 3 personnes parmi 10 ») est faux. Le président a un rôle **différent** de celui des 2 vice-présidents ! La bonne valeur, 360, est 3 fois plus grande. Ce facteur 3 vient du choix du président parmi les 3 personnes choisies.',
+        },
+        { kind: 'subheading', text: 'Choix indépendants (ET) vs choix exclusifs (OU)' },
+        {
+          kind: 'intuition',
+          label: 'Menu du jour ou carte des desserts ?',
+          text:
+            'Au restaurant, un menu impose une entrée **et** un plat. Chaque paire entrée-plat est un choix différent : le nombre de menus se **multiplie** (3 entrées × 4 plats = 12 menus). Pour le dessert, tu en prends un seul. Tu le prends parmi ceux du jour **ou** ceux de la carte, jamais les deux à la fois. Là, le nombre de choix s\'**additionne**. On multiplie pour un « ET » qui assemble, on additionne pour un « OU » qui exclut. C\'est exactement la logique des deux cas qui suivent.',
+        },
+        {
+          kind: 'methode',
+          items: [
+            'Un « ET » entre 2 choix **indépendants** se traduit par une **multiplication**. Indépendants veut dire : un choix ne change pas les possibilités de l\'autre (2 groupes séparés, chacun apporte sa part).',
+            'Un « OU » **exclusif** se traduit par une **addition**. Exclusif veut dire que les cas ne se recouvrent jamais. Par exemple : tous dans le groupe A, ou tous dans le groupe B, jamais un mélange. On dit aussi que les cas sont disjoints.',
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'comité mixte : 2 hommes parmi 8 et 2 femmes parmi 6',
+          formula:
+            'Un comité compte 2 hommes choisis parmi 8 et 2 femmes choisies parmi 6. Combien de ' +
+            'comités différents peut-on former ?',
+          steps: [{ tag: 'ET → multiplier', text: '$C_8^2 \\times C_6^2 = 28 \\times 15 = 420$' }],
+          result: { tag: 'conclusion', text: '420 comités mixtes.' },
+        },
+        {
+          kind: 'piege',
+          text:
+            'Additionner $C_8^2+C_6^2=28+15=43$ pour ce même ET est faux ! À **chacun** des 28 choix d\'hommes, on peut associer chacun des 15 choix de femmes. Un ET entre choix indépendants **multiplie**. L\'addition oublie presque toutes les possibilités (43 au lieu de $28 \\times 15 = 420$).',
+        },
+        {
+          kind: 'exemple',
+          badge: '3 personnes toutes de la même section (10 ou 15 membres)',
+          formula:
+            'Une association a deux sections : l\'une de 10 membres, l\'autre de 15. On choisit 3 ' +
+            'personnes qui doivent **toutes** appartenir à la même section. Combien de choix sont possibles ?',
+          steps: [{ tag: 'OU exclusif → additionner', text: '$C_{10}^3+C_{15}^3 = 120+455 = 575$' }],
+          result: { tag: 'conclusion', text: '575 choix possibles.' },
         },
         { kind: 'subheading', text: 'Sélection sous contrainte — exclusion et couple indissociable' },
         {
@@ -1175,16 +1531,6 @@ export const analyseCombinatoire: ChapterContent = {
         },
         {
           kind: 'entrainement',
-          title: 'Anagrammes et contraintes',
-          generatorId: '6gen103',
-          description: [
-            'Mots réels à lettres répétées : nombre d\'anagrammes (sans oublier le mot lui-même), mots qui commencent par une lettre donnée. Puis voyelles groupées en un bloc, et deux lettres identiques jamais côte à côte (par le complément).',
-          ],
-          chantier: '6e-6h',
-          whereLabel: '6e (6h) → « 103. Anagrammes et contraintes »',
-        },
-        {
-          kind: 'entrainement',
           title: 'Au moins un : le complément',
           generatorId: '6gen105',
           description: [
@@ -1195,121 +1541,35 @@ export const analyseCombinatoire: ChapterContent = {
         },
       ],
     },
-
     {
-      id: 'binomenewton',
-      number: 3,
-      title: 'Binôme de Newton',
-      kicker: "(a + b)ⁿ = ∑ Cₙᵏ · aⁿ⁻ᵏ · bᵏ — l'exposant de a décroît, celui de b croît",
-      titreCourt: 'Binôme de Newton',
-      partie: 'Le binôme et les problèmes',
+      id: 'triangle-de-pascal',
+      number: 10,
+      title: R`Propriétés des Cₙᵖ et triangle de Pascal`,
+      kicker: R`Cₙ⁰ = Cₙⁿ = 1, symétrie, relation de Pascal ; chemins, planche de Galton, 2ⁿ parties`,
+      titreCourt: R`Triangle de Pascal`,
+      partie: 'Triangle de Pascal, binôme et problèmes',
       essentiel: [
-        '$(a+b)^n = \\displaystyle\\sum_{k=0}^{n} C_n^k \\times a^{n-k} \\times b^k$, de terme général $T_{k+1} = C_n^k \\times a^{n-k} \\times b^k$.',
         'Relation de Pascal $C_n^k = C_{n-1}^{k-1}+C_{n-1}^k$ ; symétrie $C_n^k = C_n^{n-k}$ ; la somme d\'une ligne vaut $2^n$.',
-        '$(1+\\varepsilon)^n \\approx 1+n\\varepsilon$ quand $n\\varepsilon$ est petit.',
+        R`$C_n^0 = C_n^n = 1$ : chaque ligne commence et finit par 1. Ces nombres comptent aussi les chemins d'un quadrillage ou d'une planche de Galton.`,
+        R`Un ensemble à $n$ éléments a $2^n$ parties.`,
       ],
       enTroisPhrases: [
-        'Le binôme de Newton développe $(a+b)^n$ sans tout multiplier.',
-        'Le terme général est $C_n^k \\times a^{n-k} \\times b^k$, pour $k$ de 0 à $n$.',
-        'Les coefficients $C_n^k$ se lisent dans le triangle de Pascal ; une ligne a pour somme $2^n$.',
+        R`Le triangle de Pascal range les nombres $C_n^k$ ligne par ligne.`,
+        R`Chaque nombre est la somme des deux nombres juste au-dessus de lui.`,
+        R`La ligne $n$ a pour somme $2^n$ : un ensemble à $n$ éléments a $2^n$ parties.`,
       ],
       cartes: [
-        { question: 'Quel est le terme en $x^2$ de $(2x-1)^5$ ?', reponse: '$C_5^3 \\times (2x)^2 \\times (-1)^3 = -40x^2$.' },
         { question: 'Que vaut $C_4^1 + C_4^2$ ?', reponse: '$C_5^2 = 10$ (relation de Pascal).' },
         { question: 'Combien de parties possède un ensemble à 5 éléments ?', reponse: '$2^5 = 32$.' },
         { question: 'Combien de chemins (droite ou haut) de A(0 ; 0) à B(4 ; 3) ?', reponse: '$C_7^3 = 35$.' },
+        { question: R`Planche de Galton à 5 rangées : combien de chemins mènent à la case des billes parties 2 fois à droite ?`, reponse: R`$C_5^2 = 10$ chemins sur $2^5 = 32$.` },
       ],
+      origineCartes: ['binomenewton:1', 'binomenewton:2', 'binomenewton:3', null],
+      origineBlocs: [null, 'binomenewton:8', 'binomenewton:9', null, null, 'binomenewton:10', 'binomenewton:11', 'binomenewton:12', 'binomenewton:13', 'binomenewton:14', 'binomenewton:15', 'binomenewton:16', 'binomenewton:17', 'binomenewton:18', 'binomenewton:19', 'binomenewton:21', 'binomenewton:22', 'binomenewton:23', 'binomenewton:24', 'binomenewton:25', 'binomenewton:26', 'binomenewton:27', null, null, null, 'binomenewton:41', null],
       blocks: [
-        { kind: 'video', title: 'Binôme de Newton — formule, triangle de Pascal, terme précis, approximation', youtubeId: 'ZcnSsK93GQg' },
         {
-          kind: 'definition',
-          label: 'Définition — formule du binôme de Newton',
-          items: [
-            'Un binôme est une somme de deux termes (deux morceaux ajoutés). Développer $(a+b)^n$, c\'est l\'écrire comme une somme : ce développement a $n+1$ termes. Le coefficient d\'un terme est le nombre écrit devant les lettres. Ici, chaque coefficient est un coefficient binomial, un nombre de combinaisons : $(a+b)^n = \\displaystyle\\sum_{k=0}^{n} C_n^k \\times a^{n-k} \\times b^k$.',
-            'Le rang d\'un terme est son numéro dans le développement. Le **terme général** (de rang $k+1$) est $T_{k+1}=C_n^k \\times a^{n-k} \\times b^k$. D\'un terme au suivant, l\'exposant de $a$ **diminue** ($n-k$) et celui de $b$ **augmente** ($k$).',
-          ],
-        },
-        {
-          kind: 'historique',
-          titre: 'Le binôme qui ne porte pas le nom de son premier auteur',
-          text:
-            'La formule que tu viens de voir, avec un exposant $n$ **entier**, était connue bien avant **Isaac Newton**. On la trouve, sous une forme ou une autre, chez des mathématiciens arabes, chinois et européens des siècles précédents. Newton apporte autre chose, vers 1665. Il ne le publie pas lui-même. Il l\'explique en 1676 dans deux lettres à Leibniz, et John Wallis l\'imprime en 1685. Cet apport va beaucoup plus loin. Newton étend la formule à des exposants **non entiers**, fractionnaires ou même négatifs. La somme finie des $C_n^k$ devient alors une somme sans fin. C\'est cette extension hardie qui porte vraiment la marque de Newton, bien plus que la formule de ce chapitre. Son nom est donc attaché à un résultat qu\'il n\'a pas trouvé le premier, mais qu\'il a beaucoup approfondi.',
-          image: {
-            src: '/images/historique/newton.jpg',
-            alt: 'Portrait d\'Isaac Newton',
-            caption: 'Isaac Newton (1642–1727), portrait par Godfrey Kneller, 1689.',
-          },
-        },
-        {
-          kind: 'piege',
-          text:
-            '$(a-b)^n \\neq a^n-b^n$ ! Tu ne peux **jamais** couper la puissance d\'une somme (ou d\'une différence) en puissances de chaque terme. Il faut toujours passer par le développement complet du binôme.',
-        },
-        {
-          kind: 'exempleLibre',
-          label: 'Démonstration — formule du binôme, par dénombrement',
-          blocks: [
-            {
-              kind: 'para',
-              text: '$(a+b)^4 = (a+b)(a+b)(a+b)(a+b)$ : ce sont **4 facteurs identiques**.',
-            },
-            {
-              kind: 'para',
-              text:
-                'Développe sans réduire. Tu obtiens 16 mots de 4 lettres ($a$ ou $b$) : un par façon de choisir un terme dans chaque facteur. Raison : le **principe multiplicatif, 2 choix × 4 facteurs =** $2^4=16$.',
-            },
-            {
-              kind: 'para',
-              text:
-                'Range les 16 mots selon leur nombre de $b$. Il y a 1 mot à 0 $b$, 4 mots à 1 $b$, 6 mots à 2 $b$, 4 mots à 3 $b$, 1 mot à 4 $b$. On a **écrit les 16 mots un par un**.',
-            },
-            {
-              kind: 'para',
-              text:
-                'Compte les mots qui ont exactement $i$ lettres $b$ (et $4-i$ lettres $a$). C\'est le nombre de façons de choisir les $i$ positions des $b$ parmi les 4 positions du mot : exactement $C_4^i$. Pas besoin d\'écrire les mots : 1, 4, 6, 4, 1 sont exactement $C_4^0$ à $C_4^4$. D\'où $(a+b)^4 = C_4^0a^4b^0 + C_4^1a^3b^1$ $+ C_4^2a^2b^2$ $+ C_4^3a^1b^3 + C_4^4a^0b^4$.',
-            },
-            {
-              kind: 'para',
-              text:
-                'Passe à n\'importe quel $n$ : développer $(a+b)^n$ ($n$ facteurs) donne des termes $a^{n-i}b^i$. On obtient chacun en choisissant, parmi les $n$ facteurs, ceux qui donnent le $b$. Il y a $C_n^i$ façons de faire ce choix pour chaque $i$ : c\'est exactement le coefficient de la formule.',
-            },
-          ],
-        },
-        {
-          kind: 'atelier',
-          tag: 'mots-binome-widget',
-          label: 'Manipule toi-même : les 2ⁿ mots de (a + b)ⁿ',
-          caption:
-            'Développe (a + b)ⁿ sans réduire. Chaque mot de n lettres a ou b dit dans quel facteur on a pris a ou b. Range les 2ⁿ mots selon leur nombre de b. Les colonnes ont pour hauteurs Cₙ⁰, Cₙ¹, …, Cₙⁿ : c\'est la ligne n du triangle de Pascal. Touche un mot pour voir à quel terme du développement il participe.',
-        },
-        { kind: 'subheading', text: 'Développer un binôme terme par terme' },
-        {
-          kind: 'exempleLibre',
-          label: 'Développement complet de (2x − 1)⁵ : a = 2x, b = −1, n = 5',
-          blocks: [
-            {
-              kind: 'para',
-              text: 'Terme par terme, avec $T_{k+1}=C_5^k \\times (2x)^{5-k} \\times (-1)^k$ :',
-            },
-            {
-              kind: 'featureTable',
-              headers: ['k', 'C₅ᵏ', '(2x)⁵⁻ᵏ', '(−1)ᵏ', 'Terme'],
-              rows: [
-                ['0', '1', '$32x^5$', '1', '$32x^5$'],
-                ['1', '5', '$16x^4$', '−1', '$-80x^4$'],
-                ['2', '10', '$8x^3$', '1', '$80x^3$'],
-                ['3', '10', '$4x^2$', '−1', '$-40x^2$'],
-                ['4', '5', '$2x$', '1', '$10x$'],
-                ['5', '1', '$1$', '−1', '$-1$'],
-              ],
-            },
-            {
-              kind: 'para',
-              text:
-                '$(2x-1)^5$ $= 32x^5-80x^4+80x^3$ $-40x^2+10x-1$. Vérification en $x=1$ : la somme des ' +
-                '6 termes doit redonner $(2-1)^5=1$, et $32-80+80-40+10-1=1$ ✓.',
-            },
-          ],
+          kind: 'para',
+          text: R`Trois questions donnent les mêmes nombres. Combien de chemins mènent une bille à chaque case d'une planche de Galton ? Quels sont les coefficients de $(a+b)^n$ (point [[#binome-newton]]) ? Combien de sous-ensembles à $p$ éléments a un ensemble à $n$ éléments ? Chaque fois, on trouve les nombres $C_n^p$. On les range dans le triangle de Pascal.`,
         },
         { kind: 'subheading', text: 'Le triangle de Pascal' },
         {
@@ -1323,8 +1583,20 @@ export const analyseCombinatoire: ChapterContent = {
         },
         {
           kind: 'para',
+          text: R`Ajoute deux faits à cette liste. D'abord, $C_n^0 = C_n^n = 1$ : chaque ligne du triangle commence et finit par 1. Ensuite, la relation de Pascal s'écrit aussi $C_n^p + C_n^{p+1} = C_{n+1}^{p+1}$, pour $p+1 \leq n$. Deux voisins d'une ligne donnent le nombre placé juste sous eux.`,
+        },
+        {
+          kind: 'exempleLibre',
+          label: R`Démonstration — Cₙ⁰ = Cₙⁿ = 1`,
+          blocks: [
+            { kind: 'para', text: R`Par la formule : $C_n^0 = \dfrac{n!}{0! \times n!} = 1$ et $C_n^n = \dfrac{n!}{n! \times 0!} = 1$. Raison : **par convention,** $0! = 1$.` },
+            { kind: 'para', text: R`Par dénombrement : il n'y a qu'une façon de ne rien choisir, et une seule façon de tout prendre.` },
+          ],
+        },
+        {
+          kind: 'para',
           text:
-            'Au point [[#binomenewton]], $k$ numérote les termes. $C_n^k$ est le nombre de façons de choisir $k$ éléments parmi $n$. C\'est aussi le coefficient du terme de rang $k+1$ du binôme.',
+            'Au point [[#binome-newton]], $k$ numérote les termes. $C_n^k$ est le nombre de façons de choisir $k$ éléments parmi $n$. C\'est aussi le coefficient du terme de rang $k+1$ du binôme.',
         },
         {
           kind: 'exempleLibre',
@@ -1380,7 +1652,7 @@ export const analyseCombinatoire: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Au point [[#denombrementfondamental]], on comptait les groupes de 3 lettres parmi 5, avec répétition, par $C_5^3 + 2 \\times C_5^2 + C_5^1$. Applique deux fois la relation de Pascal : $C_5^3+C_5^2 = C_6^3$ et $C_5^2+C_5^1 = C_6^2$.',
+                'Au point [[#combinaisons-repetition]], on comptait les groupes de 3 lettres parmi 5, avec répétition, par $C_5^3 + 2 \\times C_5^2 + C_5^1$. Applique deux fois la relation de Pascal : $C_5^3+C_5^2 = C_6^3$ et $C_5^2+C_5^1 = C_6^2$.',
             },
             {
               kind: 'para',
@@ -1390,7 +1662,7 @@ export const analyseCombinatoire: ChapterContent = {
             {
               kind: 'para',
               text:
-                'On retrouve $\\Gamma_5^3 = C_7^3 = 35$. C\'est une vérification sur cet exemple. La démonstration générale reste celle des étoiles et des barres (point [[#denombrementfondamental]]).',
+                'On retrouve $\\Gamma_5^3 = C_7^3 = 35$. C\'est une vérification sur cet exemple. La démonstration générale reste celle des étoiles et des barres (point [[#combinaisons-repetition]]).',
             },
           ],
         },
@@ -1457,29 +1729,6 @@ export const analyseCombinatoire: ChapterContent = {
         },
         {
           kind: 'exempleLibre',
-          label: "Démonstration — la somme d'une ligne vaut 2ⁿ, par le binôme",
-          blocks: [
-            {
-              kind: 'para',
-              text:
-                '$(a+b)^n = \\displaystyle\\sum_{k=0}^{n} C_n^ka^{n-k}b^k$ : c\'est la **formule du binôme, cas général**.',
-            },
-            { kind: 'para', text: 'On remplace les deux lettres par 1 : $a=b=1$.' },
-            {
-              kind: 'para',
-              text:
-                '$(1+1)^n = \\displaystyle\\sum_{k=0}^{n} C_n^k \\times 1 \\times 1$ — **1 élevé ' +
-                'à toute puissance vaut 1**.',
-            },
-            {
-              kind: 'para',
-              text:
-                'Le côté gauche de l\'égalité devient $2^n$. Le côté droit devient exactement la somme des coefficients de la ligne $n$. D\'où $C_n^0+C_n^1+\\ldots+C_n^n=2^n$.',
-            },
-          ],
-        },
-        {
-          kind: 'exempleLibre',
           label: 'Démonstration — un ensemble à n éléments a 2ⁿ parties',
           blocks: [
             {
@@ -1495,7 +1744,7 @@ export const analyseCombinatoire: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Range-les selon leur nombre d\'éléments : $C_n^0$ parties à 0 élément, $C_n^1$ à 1 élément, …, $C_n^n$ à $n$ éléments. **Chaque partie est comptée une fois.** Donc $C_n^0 + C_n^1 + \\ldots + C_n^n = 2^n$ : c\'est une deuxième preuve, en comptant. Sans la partie vide (au moins un élément), il en reste $2^n - 1$.',
+                'Range-les selon leur nombre d\'éléments : $C_n^0$ parties à 0 élément, $C_n^1$ à 1 élément, …, $C_n^n$ à $n$ éléments. **Chaque partie est comptée une fois.** Donc $C_n^0 + C_n^1 + \\ldots + C_n^n = 2^n$ : on le prouve ainsi en comptant. Le binôme en donne une autre preuve (point [[#binome-newton]]). Sans la partie vide (au moins un élément), il en reste $2^n - 1$.',
             },
           ],
         },
@@ -1575,6 +1824,222 @@ export const analyseCombinatoire: ChapterContent = {
           label: 'Le triangle de Pascal est caché dans le quadrillage',
           text:
             'Écris à chaque nœud (croisement) le nombre de chemins qui y mènent depuis A. Chaque nœud reçoit la somme de son voisin de gauche et de son voisin du dessous. En effet, on y arrive par l\'un ou par l\'autre. C\'est exactement la relation de Pascal : le nœud $(i\\,;\\,j)$ porte $C_{i+j}^j$.',
+        },
+        { kind: 'subheading', text: R`La planche de Galton` },
+        {
+          kind: 'para',
+          text: R`Une **planche de Galton** est une planche penchée, garnie de clous en rangées décalées. On lâche une bille en haut. À chaque rangée, elle heurte un clou et part à gauche ou à droite. Elle finit dans une des cases du bas.`,
+        },
+        {
+          kind: 'exemple',
+          badge: R`planche de Galton à 5 rangées`,
+          formula: R`Une planche a 5 rangées de clous et 6 cases. La case $k$ reçoit les billes qui sont parties $k$ fois à droite ($k$ de 0 à 5). Combien de chemins mènent à chaque case ? On lâche 3 200 billes : combien en attend-on environ dans chaque case ?`,
+          steps: [
+            { tag: R`tous les chemins`, text: R`5 rangées, 2 choix à chaque fois : $2^5 = 32$ chemins` },
+            { tag: R`vers la case k`, text: R`un chemin choisit les $k$ rangées où la bille part à droite : $C_5^k$ chemins` },
+            { tag: R`ligne 5 du triangle`, text: R`$C_5^0$ à $C_5^5$ : 1, 5, 10, 10, 5 et 1 chemins` },
+            { tag: R`3 200 billes`, text: R`si gauche et droite ont la même chance, chaque chemin a la probabilité $\dfrac{1}{32}$. Case 2 : $3200 \times \dfrac{10}{32} = 1000$ billes environ` },
+          ],
+          result: { tag: R`résultat`, text: R`environ 100, 500, 1 000, 1 000, 500 et 100 billes : beaucoup au milieu, peu sur les bords` },
+          illustration: {
+            kind: 'categoricalBarChart',
+            bars: [
+              { label: '0', value: 100, valueLabel: '100' },
+              { label: '1', value: 500, valueLabel: '500' },
+              { label: '2', value: 1000, valueLabel: '1 000', tone: 'good' },
+              { label: '3', value: 1000, valueLabel: '1 000' },
+              { label: '4', value: 500, valueLabel: '500' },
+              { label: '5', value: 100, valueLabel: '100' },
+            ],
+            maxValue: 1100,
+            xAxisLabel: 'case k (rebonds à droite)',
+            yAxisLabel: 'billes attendues',
+            caption: R`Sur 3 200 billes, environ $3200 \times \dfrac{C_5^k}{32}$ arrivent dans la case $k$ : la ligne 5 du triangle de Pascal, multipliée par 100.`,
+          },
+        },
+        {
+          kind: 'entrainement',
+          title: 'Triangle de Pascal et propriétés',
+          generatorId: '6gen102',
+          description: [
+            'Complète une ligne du triangle, utilise la symétrie et la relation de Pascal. Compte les parties d\'un ensemble (2ⁿ, 2ⁿ − 1…). Dis si une égalité entre coefficients est vraie ou fausse.',
+          ],
+          chantier: '6e-6h',
+          whereLabel: '6e (6h) → « 102. Triangle de Pascal et propriétés »',
+        },
+        {
+          kind: 'historique',
+          titre: R`Galton et sa planche à billes`,
+          text: R`L'Anglais **Francis Galton** (1822–1911) fait construire cette planche dans les années 1870. Il la décrit en 1889 dans son livre « Natural Inheritance » (« L'hérédité naturelle »). Galton étudie les tailles des parents et de leurs enfants. Sa planche montre pourquoi tant de mesures forment une cloche : beaucoup de valeurs au milieu, peu aux extrémités. Cette cloche, c'est la loi normale ([[6e-6h/variables-aleatoires#loinormale]]).`,
+        },
+      ],
+    },
+    {
+      id: 'binome-newton',
+      number: 11,
+      title: R`Binôme de Newton`,
+      kicker: R`(a + b)ⁿ = ∑ Cₙᵏ · aⁿ⁻ᵏ · bᵏ — l'exposant de a décroît, celui de b croît`,
+      titreCourt: R`Binôme de Newton`,
+      partie: 'Triangle de Pascal, binôme et problèmes',
+      // Redécoupage du 16/12/2026 (synthèses du manuel) : héritier principal de l'ancien point « binomenewton ».
+      anciensIds: ['binomenewton'],
+      essentiel: [
+        '$(a+b)^n = \\displaystyle\\sum_{k=0}^{n} C_n^k \\times a^{n-k} \\times b^k$, de terme général $T_{k+1} = C_n^k \\times a^{n-k} \\times b^k$.',
+        '$(1+\\varepsilon)^n \\approx 1+n\\varepsilon$ quand $n\\varepsilon$ est petit.',
+      ],
+      enTroisPhrases: [
+        'Le binôme de Newton développe $(a+b)^n$ sans tout multiplier.',
+        'Le terme général est $C_n^k \\times a^{n-k} \\times b^k$, pour $k$ de 0 à $n$.',
+        R`Pour un terme précis, calcule seulement $T_{k+1}$, sans tout développer.`,
+      ],
+      cartes: [
+        { question: 'Quel est le terme en $x^2$ de $(2x-1)^5$ ?', reponse: '$C_5^3 \\times (2x)^2 \\times (-1)^3 = -40x^2$.' },
+        { question: R`Développe $(a+b)^3$.`, reponse: R`$a^3 + 3a^2b + 3ab^2 + b^3$ : coefficients 1, 3, 3, 1 (ligne 3 du triangle).` },
+        { question: R`Combien de termes a le développement de $(a+b)^n$ ?`, reponse: R`$n+1$ termes, pour $k$ allant de 0 à $n$.` },
+      ],
+      origineCartes: ['binomenewton:0', null, null],
+      origineBlocs: ['binomenewton:0', 'binomenewton:1', null, 'binomenewton:2', 'binomenewton:3', 'binomenewton:4', null, 'binomenewton:5', 'binomenewton:6', 'binomenewton:7', null, 'binomenewton:20', 'binomenewton:28', 'binomenewton:29', 'binomenewton:30', 'binomenewton:31', 'binomenewton:32', 'binomenewton:33', 'binomenewton:34', 'binomenewton:35', 'binomenewton:36', 'binomenewton:37', 'binomenewton:38', 'binomenewton:39', 'binomenewton:40', 'binomenewton:42'],
+      blocks: [
+        { kind: 'video', title: 'Binôme de Newton — formule, triangle de Pascal, terme précis, approximation', youtubeId: 'ZcnSsK93GQg' },
+        {
+          kind: 'definition',
+          label: 'Définition — formule du binôme de Newton',
+          items: [
+            'Un binôme est une somme de deux termes (deux morceaux ajoutés). Développer $(a+b)^n$, c\'est l\'écrire comme une somme : ce développement a $n+1$ termes. Le coefficient d\'un terme est le nombre écrit devant les lettres. Ici, chaque coefficient est un coefficient binomial, un nombre de combinaisons : $(a+b)^n = \\displaystyle\\sum_{k=0}^{n} C_n^k \\times a^{n-k} \\times b^k$.',
+            'Le rang d\'un terme est son numéro dans le développement. Le **terme général** (de rang $k+1$) est $T_{k+1}=C_n^k \\times a^{n-k} \\times b^k$. D\'un terme au suivant, l\'exposant de $a$ **diminue** ($n-k$) et celui de $b$ **augmente** ($k$).',
+          ],
+        },
+        {
+          kind: 'para',
+          text: R`Le symbole $\displaystyle\sum_{k=0}^{n}$ se lit « somme pour $k$ allant de 0 à $n$ ». On remplace $k$ par 0, puis 1, 2, …, jusqu'à $n$. On additionne ensuite tous les termes obtenus.`,
+        },
+        {
+          kind: 'historique',
+          titre: 'Le binôme qui ne porte pas le nom de son premier auteur',
+          text:
+            'La formule que tu viens de voir, avec un exposant $n$ **entier**, était connue bien avant **Isaac Newton**. On la trouve, sous une forme ou une autre, chez des mathématiciens arabes, chinois et européens des siècles précédents. Newton apporte autre chose, vers 1665. Il ne le publie pas lui-même. Il l\'explique en 1676 dans deux lettres à Leibniz, et John Wallis l\'imprime en 1685. Cet apport va beaucoup plus loin. Newton étend la formule à des exposants **non entiers**, fractionnaires ou même négatifs. La somme finie des $C_n^k$ devient alors une somme sans fin. C\'est cette extension hardie qui porte vraiment la marque de Newton, bien plus que la formule de ce chapitre. Son nom est donc attaché à un résultat qu\'il n\'a pas trouvé le premier, mais qu\'il a beaucoup approfondi.',
+          image: {
+            src: '/images/historique/newton.jpg',
+            alt: 'Portrait d\'Isaac Newton',
+            caption: 'Isaac Newton (1642–1727), portrait par Godfrey Kneller, 1689.',
+          },
+        },
+        {
+          kind: 'piege',
+          text:
+            '$(a-b)^n \\neq a^n-b^n$ ! Tu ne peux **jamais** couper la puissance d\'une somme (ou d\'une différence) en puissances de chaque terme. Il faut toujours passer par le développement complet du binôme.',
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Démonstration — formule du binôme, par dénombrement',
+          blocks: [
+            {
+              kind: 'para',
+              text: '$(a+b)^4 = (a+b)(a+b)(a+b)(a+b)$ : ce sont **4 facteurs identiques**.',
+            },
+            {
+              kind: 'para',
+              text:
+                'Développe sans réduire. Tu obtiens 16 mots de 4 lettres ($a$ ou $b$) : un par façon de choisir un terme dans chaque facteur. Raison : le **principe multiplicatif, 2 choix × 4 facteurs =** $2^4=16$.',
+            },
+            {
+              kind: 'para',
+              text:
+                'Range les 16 mots selon leur nombre de $b$. Il y a 1 mot à 0 $b$, 4 mots à 1 $b$, 6 mots à 2 $b$, 4 mots à 3 $b$, 1 mot à 4 $b$. On a **écrit les 16 mots un par un**.',
+            },
+            {
+              kind: 'para',
+              text:
+                'Compte les mots qui ont exactement $i$ lettres $b$ (et $4-i$ lettres $a$). C\'est le nombre de façons de choisir les $i$ positions des $b$ parmi les 4 positions du mot : exactement $C_4^i$. Pas besoin d\'écrire les mots : 1, 4, 6, 4, 1 sont exactement $C_4^0$ à $C_4^4$. D\'où $(a+b)^4 = C_4^0a^4b^0 + C_4^1a^3b^1$ $+ C_4^2a^2b^2$ $+ C_4^3a^1b^3 + C_4^4a^0b^4$.',
+            },
+            {
+              kind: 'para',
+              text:
+                'Passe à n\'importe quel $n$ : développer $(a+b)^n$ ($n$ facteurs) donne des termes $a^{n-i}b^i$. On obtient chacun en choisissant, parmi les $n$ facteurs, ceux qui donnent le $b$. Il y a $C_n^i$ façons de faire ce choix pour chaque $i$ : c\'est exactement le coefficient de la formule.',
+            },
+          ],
+        },
+        {
+          kind: 'exempleLibre',
+          label: R`Démonstration — formule du binôme, par récurrence`,
+          blocks: [
+            { kind: 'para', text: R`**Départ.** Pour $n = 1$ : $(a+b)^1 = a + b = C_1^0\,a^1b^0 + C_1^1\,a^0b^1$. La formule est vraie. Elle l'est aussi pour $n = 0$ : $(a+b)^0 = 1 = C_0^0$.` },
+            { kind: 'para', text: R`**D'un entier au suivant.** Suppose la formule vraie pour un entier $k$ : $(a+b)^k = \displaystyle\sum_{i=0}^{k} C_k^i\,a^{k-i}b^i$. Montrons qu'elle est vraie pour $k+1$.` },
+            { kind: 'para', text: R`On écrit $(a+b)^{k+1} = (a+b)^k \times (a+b)$. On multiplie chaque terme de la somme par $a$, puis par $b$.` },
+            { kind: 'para', text: R`Pour $1 \leq i \leq k$, le terme en $a^{k+1-i}b^i$ vient de deux produits : $C_k^i\,a^{k-i}b^i \times a$ et $C_k^{i-1}\,a^{k+1-i}b^{i-1} \times b$. Son coefficient vaut donc $C_k^{i-1} + C_k^i$.` },
+            { kind: 'para', text: R`Par la **relation de Pascal**, $C_k^{i-1} + C_k^i = C_{k+1}^i$. Les deux termes du bout gardent le coefficient 1 : $C_k^0 = C_{k+1}^0$ et $C_k^k = C_{k+1}^{k+1}$.` },
+            { kind: 'para', text: R`On obtient $(a+b)^{k+1} = \displaystyle\sum_{i=0}^{k+1} C_{k+1}^i\,a^{k+1-i}b^i$ : la formule est vraie pour $k+1$. Elle est vraie pour 1, donc pour 2, puis pour 3… Elle est vraie pour tout entier $n$.` },
+          ],
+        },
+        {
+          kind: 'atelier',
+          tag: 'mots-binome-widget',
+          label: 'Manipule toi-même : les 2ⁿ mots de (a + b)ⁿ',
+          caption:
+            'Développe (a + b)ⁿ sans réduire. Chaque mot de n lettres a ou b dit dans quel facteur on a pris a ou b. Range les 2ⁿ mots selon leur nombre de b. Les colonnes ont pour hauteurs Cₙ⁰, Cₙ¹, …, Cₙⁿ : c\'est la ligne n du triangle de Pascal. Touche un mot pour voir à quel terme du développement il participe.',
+        },
+        { kind: 'subheading', text: 'Développer un binôme terme par terme' },
+        {
+          kind: 'exempleLibre',
+          label: 'Développement complet de (2x − 1)⁵ : a = 2x, b = −1, n = 5',
+          blocks: [
+            {
+              kind: 'para',
+              text: 'Terme par terme, avec $T_{k+1}=C_5^k \\times (2x)^{5-k} \\times (-1)^k$ :',
+            },
+            {
+              kind: 'featureTable',
+              headers: ['k', 'C₅ᵏ', '(2x)⁵⁻ᵏ', '(−1)ᵏ', 'Terme'],
+              rows: [
+                ['0', '1', '$32x^5$', '1', '$32x^5$'],
+                ['1', '5', '$16x^4$', '−1', '$-80x^4$'],
+                ['2', '10', '$8x^3$', '1', '$80x^3$'],
+                ['3', '10', '$4x^2$', '−1', '$-40x^2$'],
+                ['4', '5', '$2x$', '1', '$10x$'],
+                ['5', '1', '$1$', '−1', '$-1$'],
+              ],
+            },
+            {
+              kind: 'para',
+              text:
+                '$(2x-1)^5$ $= 32x^5-80x^4+80x^3$ $-40x^2+10x-1$. Vérification en $x=1$ : la somme des ' +
+                '6 termes doit redonner $(2-1)^5=1$, et $32-80+80-40+10-1=1$ ✓.',
+            },
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: R`binôme et nombres complexes : (1 + i)⁴`,
+          formula: R`La formule du binôme reste vraie avec des nombres complexes. Développe $(1+i)^4$, puis vérifie le résultat avec la formule de Moivre ([[6e-6h/nombres-complexes#formulemoivre]]).`,
+          steps: [
+            { tag: R`binôme, ligne 4 : 1, 4, 6, 4, 1`, text: R`$(1+i)^4 = 1 + 4i + 6i^2 + 4i^3 + i^4$` },
+            { tag: R`puissances de i`, text: R`$i^2 = -1$, $i^3 = -i$ et $i^4 = 1$ : $1 + 4i - 6 - 4i + 1 = -4$` },
+            { tag: R`vérification avec Moivre`, text: R`$1 + i = \sqrt{2}\,e^{i\frac{\pi}{4}}$, donc $(1+i)^4 = (\sqrt{2})^4\,e^{i\pi} = 4 \times (-1) = -4$` },
+          ],
+          result: { tag: R`résultat`, text: R`$(1+i)^4 = -4$ : les deux méthodes donnent le même nombre.` },
+        },
+        {
+          kind: 'exempleLibre',
+          label: "Démonstration — la somme d'une ligne vaut 2ⁿ, par le binôme",
+          blocks: [
+            {
+              kind: 'para',
+              text:
+                '$(a+b)^n = \\displaystyle\\sum_{k=0}^{n} C_n^ka^{n-k}b^k$ : c\'est la **formule du binôme, cas général**.',
+            },
+            { kind: 'para', text: 'On remplace les deux lettres par 1 : $a=b=1$.' },
+            {
+              kind: 'para',
+              text:
+                '$(1+1)^n = \\displaystyle\\sum_{k=0}^{n} C_n^k \\times 1 \\times 1$ — **1 élevé ' +
+                'à toute puissance vaut 1**.',
+            },
+            {
+              kind: 'para',
+              text:
+                'Le côté gauche de l\'égalité devient $2^n$. Le côté droit devient exactement la somme des coefficients de la ligne $n$. D\'où $C_n^0+C_n^1+\\ldots+C_n^n=2^n$.',
+            },
+          ],
         },
         { kind: 'subheading', text: 'Trouver un terme précis sans tout développer' },
         {
@@ -1679,16 +2144,6 @@ export const analyseCombinatoire: ChapterContent = {
         },
         {
           kind: 'entrainement',
-          title: 'Triangle de Pascal et propriétés',
-          generatorId: '6gen102',
-          description: [
-            'Complète une ligne du triangle, utilise la symétrie et la relation de Pascal. Compte les parties d\'un ensemble (2ⁿ, 2ⁿ − 1…). Dis si une égalité entre coefficients est vraie ou fausse.',
-          ],
-          chantier: '6e-6h',
-          whereLabel: '6e (6h) → « 102. Triangle de Pascal et propriétés »',
-        },
-        {
-          kind: 'entrainement',
           title: 'Terme indépendant',
           generatorId: '6gen107',
           description: [
@@ -1699,14 +2154,13 @@ export const analyseCombinatoire: ChapterContent = {
         },
       ],
     },
-
     {
       id: 'denombrementproblemes',
-      number: 4,
+      number: 12,
       title: 'Dénombrement combinatoire pur : problèmes',
       kicker: 'identifier chaque étape, puis multiplier les étapes indépendantes',
       titreCourt: 'Problèmes de dénombrement',
-      partie: 'Le binôme et les problèmes',
+      partie: 'Triangle de Pascal, binôme et problèmes',
       essentiel: [
         'Repère chaque étape, calcule son nombre de choix, puis **multiplie** les étapes indépendantes.',
         'Pour une probabilité, compte des issues **équiprobables** (qui ont la même chance). Avec trois dés, 25 triplets ordonnés donnent 9 et 27 donnent 10.',
@@ -1991,10 +2445,9 @@ export const analyseCombinatoire: ChapterContent = {
         },
       ],
     },
-
     {
       id: 'probabilitehypergeometrique',
-      number: 5,
+      number: 13,
       title: 'Probabilité hypergéométrique et séquence exacte (tirage sans remise)',
       kicker: 'succès parmi les succès × échecs parmi les échecs ÷ tous les tirages — sans remise',
       titreCourt: 'Tirages sans remise',
@@ -2207,7 +2660,7 @@ export const analyseCombinatoire: ChapterContent = {
           label: 'Définition — séquence exacte sans remise',
           items: [
             'Tu as $n$ éléments **tous différents**. Tu en tires $p$ l\'un après l\'autre, **sans remise**, et tu veux un **ordre précis** donné à l\'avance. À chaque tirage, un seul élément parmi ceux qui restent convient : $\\dfrac{1}{n} \\times \\dfrac{1}{n-1} \\times \\ldots \\times \\dfrac{1}{n-p+1} = \\dfrac{1}{A_n^p}$.',
-            'Le dénominateur est exactement le nombre d\'arrangements du point [[#denombrementfondamental]]. Il y a $A_n^p$ séquences ordonnées possibles, toutes équiprobables, et une seule convient.',
+            'Le dénominateur est exactement le nombre d\'arrangements du point [[#arrangements-simples]]. Il y a $A_n^p$ séquences ordonnées possibles, toutes équiprobables, et une seule convient.',
           ],
         },
         {
@@ -2291,12 +2744,23 @@ export const analyseCombinatoire: ChapterContent = {
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 47. Probabilité hypergéométrique »',
         },
+        {
+          kind: 'exemple',
+          badge: R`piles usées : aucune, au moins une, au plus une`,
+          formula: R`Une boîte contient 12 piles, dont 3 sont usées. On en prend 4 au hasard, sans remise. Quelle est la probabilité de n'avoir aucune pile usée ? D'en avoir au moins une ? D'en avoir au plus une ?`,
+          steps: [
+            { tag: R`tous les tirages`, text: R`$C_{12}^4 = 495$ groupes de 4 piles, tous équiprobables` },
+            { tag: R`aucune pile usée`, text: R`$P(0) = \dfrac{C_3^0 \times C_9^4}{495} = \dfrac{126}{495} = \dfrac{14}{55} \approx 0{,}255$` },
+            { tag: R`au moins une : par le complément`, text: R`$1 - P(0) = 1 - \dfrac{14}{55} = \dfrac{41}{55} \approx 0{,}745$` },
+            { tag: R`au plus une : deux cas qui s'additionnent`, text: R`$P(0) + P(1) = \dfrac{126 + C_3^1 \times C_9^3}{495}$ $= \dfrac{126 + 252}{495} = \dfrac{42}{55} \approx 0{,}764$` },
+          ],
+          result: { tag: R`conclusion`, text: R`$\dfrac{14}{55}$ pour aucune, $\dfrac{41}{55}$ pour au moins une, $\dfrac{42}{55}$ pour au plus une.` },
+        },
       ],
     },
-
     {
       id: 'binomialesequence',
-      number: 6,
+      number: 14,
       title: 'Probabilité binomiale (épreuves indépendantes)',
       kicker: 'P(X = k) = Cₙᵏ · pᵏ · (1 − p)ⁿ⁻ᵏ',
       titreCourt: 'Loi binomiale',
@@ -2460,12 +2924,12 @@ export const analyseCombinatoire: ChapterContent = {
             {
               kind: 'para',
               text:
-                'C\'est le développement de $(a+b)^n = \\displaystyle\\sum_{k=0}^{n} C_n^k\\, a^{n-k} b^k$ avec $a = 1-p$ et $b = p$. Raison : la **formule du binôme de Newton (point [[#binomenewton]])**.',
+                'C\'est le développement de $(a+b)^n = \\displaystyle\\sum_{k=0}^{n} C_n^k\\, a^{n-k} b^k$ avec $a = 1-p$ et $b = p$. Raison : la **formule du binôme de Newton (point [[#binome-newton]])**.',
             },
             {
               kind: 'para',
               text:
-                'Donc la somme vaut $\\big((1-p)+p\\big)^n = 1^n = 1$, pour toute valeur de $p$. **Le binôme relie le point [[#binomenewton]] au point [[#binomialesequence]].**',
+                'Donc la somme vaut $\\big((1-p)+p\\big)^n = 1^n = 1$, pour toute valeur de $p$. **Le binôme relie le point [[#binome-newton]] au point [[#binomialesequence]].**',
             },
           ],
         },
@@ -2589,6 +3053,7 @@ export const analyseCombinatoire: ChapterContent = {
           { text: '$(a+b)^n = \\displaystyle\\sum_{k=0}^{n} C_n^k \\, a^{n-k} b^k$' },
           { text: '$T_{k+1} = C_n^k \\times a^{n-k} \\times b^k$', condition: 'terme général, rang $k+1$' },
           { text: 'terme indépendant de $x$ : exposant de $x$ dans $T_{k+1}$ égal à 0', condition: '$k$ entier, $0 \\leq k \\leq n$' },
+          { text: '$C_n^0 = C_n^n = 1$', condition: 'chaque ligne du triangle commence et finit par 1' },
           { text: '$C_n^k = C_{n-1}^{k-1}+C_{n-1}^k$', condition: 'relation de Pascal, $1 \\leq k \\leq n-1$' },
           { text: '$\\displaystyle\\sum_{k=0}^{n} C_n^k = 2^n$' },
           { text: '$(1+\\varepsilon)^n \\approx 1+n\\varepsilon$', condition: '$n\\varepsilon$ petit' },
@@ -2622,6 +3087,7 @@ export const analyseCombinatoire: ChapterContent = {
         ['Combinaison', '$C_n^p=\\dfrac{A_n^p}{p!}$ — choisir SEULEMENT ; $C_n^p = C_n^{n-p}$'],
         ['Permutation', '$P_n = n!$ — tous les éléments, ordre compte'],
         ['Avec répétition', 'ordre compte : $B_n^p = n^p$ ; sans ordre : $\\Gamma_n^p = C_{n+p-1}^p$ (étoiles et barres)'],
+        ['Reconnaître le groupement', 'l\'ordre compte-t-il ? un élément peut-il revenir ? prend-on tous les éléments ? — tirage avec remise : répétition ; ordre noté : groupement ordonné'],
         ['Diagonales, chemins, parties', '$D(n)=\\dfrac{n(n-3)}{2}$ ; chemins $C_{m+n}^n$ ; $2^n$ parties'],
         ['Permutations circulaires', 'table $(n-1)!$ ; collier $\\dfrac{(n-1)!}{2}$'],
         ['Multinomiale, anagrammes', '$\\dfrac{n!}{n_1!\\,n_2!\\cdots n_r!}$ — groupes nommés ou lettres répétées ; anagrammes : $-1$ ; groupes non nommés : $\\div r!$'],
@@ -2631,7 +3097,7 @@ export const analyseCombinatoire: ChapterContent = {
         ['Complément, inclusion-exclusion, bloc', '« au moins un » = total − aucun ; retirer « pas $A$ », « pas $B$ », rajouter « ni l\'un ni l\'autre » ; bloc × ordres internes'],
         ['Issues équiprobables', 'compter des issues de même probabilité (dés discernables) — trois dés de Galilée : 25 contre 27'],
         ['Binôme de Newton', '$(a+b)^n=\\sum C_n^k\\,a^{n-k}b^k$ ; $T_{k+1} = C_n^k\\,a^{n-k}b^k$ ; terme indépendant : exposant de $x$ nul'],
-        ['Triangle de Pascal', '$C_n^k=C_{n-1}^{k-1}+C_{n-1}^k$ ; symétrie ; somme de ligne $=2^n$'],
+        ['Triangle de Pascal', '$C_n^0=C_n^n=1$ ; $C_n^k=C_{n-1}^{k-1}+C_{n-1}^k$ ; symétrie ; somme de ligne $=2^n$ ; planche de Galton'],
         ['Approximation', '$(1+\\varepsilon)^n \\approx 1+n\\varepsilon$ si $n\\varepsilon$ est petit'],
         ['Loi hypergéométrique', '$P(k)=\\dfrac{C_K^k\\,C_{N-K}^{n-k}}{C_N^n}$ — tirage SANS remise'],
         ['Séquence vs composition', 'séquence = 1 ordre précis, $\\dfrac{1}{A_n^p}$ pour des éléments distincts ; composition = tous les ordres, formule hypergéométrique'],

@@ -9684,8 +9684,8 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
   "points": [
    {
     "n": 1,
-    "id": "denombrementfondamental",
-    "titre": "Arrangements et combinaisons",
+    "id": "denombrer-groupements",
+    "titre": "Dénombrer, groupements",
     "exercices": [
      {
       "titre": "Dénombrement fondamental et arrangements",
@@ -9694,15 +9694,62 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
        "Appliquer"
       ],
       "href": "/entrainement/6e-6h/6gen43"
-     },
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 2,
+    "id": "arrangements-simples",
+    "titre": "Arrangements simples",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 3,
+    "id": "arrangements-repetition",
+    "titre": "Arrangements avec répétitions",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 4,
+    "id": "permutations-simples",
+    "titre": "Permutations simples",
+    "exercices": [],
+    "ateliers": [
      {
-      "titre": "Quelle formule ? Reconnaître le groupement",
-      "code": "6gen100",
+      "nom": "Table ronde et collier",
+      "tag": "table-ronde-collier-widget"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "id": "permutations-repetition",
+    "titre": "Permutations avec répétitions",
+    "exercices": [
+     {
+      "titre": "Anagrammes et contraintes",
+      "code": "6gen103",
       "competences": [
        "Appliquer"
       ],
-      "href": "/entrainement/6e-6h/6gen100"
-     },
+      "href": "/entrainement/6e-6h/6gen103"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Anagrammes",
+      "tag": "anagrammes-fusion-widget"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "id": "combinaisons-simples",
+    "titre": "Combinaisons simples",
+    "exercices": [
      {
       "titre": "Factorielles et équations combinatoires",
       "code": "6gen101",
@@ -9710,7 +9757,15 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
        "Appliquer"
       ],
       "href": "/entrainement/6e-6h/6gen101"
-     },
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 7,
+    "id": "combinaisons-repetition",
+    "titre": "Combinaisons avec répétitions",
+    "exercices": [
      {
       "titre": "Étoiles et barres",
       "code": "6gen104",
@@ -9722,22 +9777,35 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ],
     "ateliers": [
      {
-      "nom": "Ordre et répétition",
-      "tag": "ordre-repetition-widget"
-     },
-     {
-      "nom": "Table ronde et collier",
-      "tag": "table-ronde-collier-widget"
-     },
-     {
       "nom": "Étoiles et barres",
       "tag": "etoiles-barres-widget"
      }
     ]
    },
    {
-    "n": 2,
-    "id": "denombrementcombine",
+    "n": 8,
+    "id": "choisir-groupement",
+    "titre": "Reconnaître le groupement",
+    "exercices": [
+     {
+      "titre": "Quelle formule ? Reconnaître le groupement",
+      "code": "6gen100",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-6h/6gen100"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Ordre et répétition",
+      "tag": "ordre-repetition-widget"
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "id": "denombrements-combines",
     "titre": "Dénombrements combinés",
     "exercices": [
      {
@@ -9749,14 +9817,6 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
       "href": "/entrainement/6e-6h/6gen44"
      },
      {
-      "titre": "Anagrammes et contraintes",
-      "code": "6gen103",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-6h/6gen103"
-     },
-     {
       "titre": "Au moins un : le complément",
       "code": "6gen105",
       "competences": [
@@ -9765,16 +9825,32 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
       "href": "/entrainement/6e-6h/6gen105"
      }
     ],
+    "ateliers": []
+   },
+   {
+    "n": 10,
+    "id": "triangle-de-pascal",
+    "titre": "Triangle de Pascal",
+    "exercices": [
+     {
+      "titre": "Triangle de Pascal et propriétés",
+      "code": "6gen102",
+      "competences": [
+       "Connaître"
+      ],
+      "href": "/entrainement/6e-6h/6gen102"
+     }
+    ],
     "ateliers": [
      {
-      "nom": "Anagrammes",
-      "tag": "anagrammes-fusion-widget"
+      "nom": "Le triangle de Pascal vivant",
+      "tag": "pascal-vivant-widget"
      }
     ]
    },
    {
-    "n": 3,
-    "id": "binomenewton",
+    "n": 11,
+    "id": "binome-newton",
     "titre": "Binôme de Newton",
     "exercices": [
      {
@@ -9784,14 +9860,6 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
        "Appliquer"
       ],
       "href": "/entrainement/6e-6h/6gen45"
-     },
-     {
-      "titre": "Triangle de Pascal et propriétés",
-      "code": "6gen102",
-      "competences": [
-       "Connaître"
-      ],
-      "href": "/entrainement/6e-6h/6gen102"
      },
      {
       "titre": "Terme indépendant",
@@ -9808,17 +9876,13 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
       "tag": "mots-binome-widget"
      },
      {
-      "nom": "Le triangle de Pascal vivant",
-      "tag": "pascal-vivant-widget"
-     },
-     {
       "nom": "(1 + ε)ⁿ ≈ 1 + nε",
       "tag": "approximation-binome-widget"
      }
     ]
    },
    {
-    "n": 4,
+    "n": 12,
     "id": "denombrementproblemes",
     "titre": "Problèmes de dénombrement",
     "exercices": [
@@ -9847,7 +9911,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 5,
+    "n": 13,
     "id": "probabilitehypergeometrique",
     "titre": "Tirages sans remise",
     "exercices": [
@@ -9868,7 +9932,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 6,
+    "n": 14,
     "id": "binomialesequence",
     "titre": "Loi binomiale",
     "exercices": [

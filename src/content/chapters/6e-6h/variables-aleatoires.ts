@@ -641,8 +641,8 @@ export const variablesAleatoires: ChapterContent = {
       utilise: [
         { cible: '6e-6h/analyse-combinatoire#binomialesequence', poids: 'indispensable', rappel: '$P(X=k) = C_n^k \\times p^k \\times (1-p)^{n-k}$ pour $n$ épreuves **indépendantes** de même probabilité de succès $p$. « Exactement $k$ », « aucun » ou « tous » : un seul terme ; « au moins » ou « au plus » : une somme ou le complément, selon le nombre de termes.' },
         { cible: '6e-6h/fonctions-logarithmes#inequations', poids: 'indispensable', rappel: '$\\ln(u) > 0 \\iff u > 1$ et $\\ln(u) < 0 \\iff 0 < u < 1$. Diviser par un logarithme négatif, comme $\\ln(0{,}8)$, inverse le sens.' },
-        { cible: '6e-6h/analyse-combinatoire#binomenewton', poids: 'utile', rappel: '$(a+b)^n = \\displaystyle\\sum_{k=0}^{n} C_n^k \\times a^{n-k} \\times b^k$, de terme général $T_{k+1} = C_n^k \\times a^{n-k} \\times b^k$.' },
-        { cible: '6e-6h/analyse-combinatoire#denombrementfondamental', poids: 'utile', rappel: 'Combinaisons : $C_n^k = \\dfrac{n!}{k!\\,(n-k)!}$, le nombre de façons de choisir k éléments parmi n sans ordre.' },
+        { cible: '6e-6h/analyse-combinatoire#binome-newton', poids: 'utile', rappel: '$(a+b)^n = \\displaystyle\\sum_{k=0}^{n} C_n^k \\times a^{n-k} \\times b^k$, de terme général $T_{k+1} = C_n^k \\times a^{n-k} \\times b^k$.' },
+        { cible: '6e-6h/analyse-combinatoire#combinaisons-simples', poids: 'utile', rappel: 'Combinaisons : $C_n^k = \\dfrac{n!}{k!\\,(n-k)!}$, le nombre de façons de choisir k éléments parmi n sans ordre.' },
         { cible: '6e-6h/probabilites#probabilitesproblemes', poids: 'utile', rappel: 'Pour trouver $P(X=k)$, il suffit de **compter** combien de chemins de l\'arbre contiennent $k$ succès, puis de multiplier ce nombre par la probabilité commune à chacun d\'eux : $P(X=k) = N_k \\times p^k(1-p)^{n-k}$. « Au moins un succès » se calcule par le complément de « aucun succès », **jamais** en additionnant des probabilités individuelles : $P(\\text{au moins 1}) = 1 - P(X=0) = 1-(1-p)^n$.' },
       ],
       blocks: [
@@ -771,7 +771,7 @@ export const variablesAleatoires: ChapterContent = {
             },
             {
               kind: 'para',
-              text: "C'est le développement de $(a+b)^n=\\displaystyle\\sum_{k=0}^{n}C_n^k\\,a^{n-k}b^k$ avec $a=1-p$ et $b=p$ — **binôme de Newton** ([[6e-6h/analyse-combinatoire#binomenewton]]).",
+              text: "C'est le développement de $(a+b)^n=\\displaystyle\\sum_{k=0}^{n}C_n^k\\,a^{n-k}b^k$ avec $a=1-p$ et $b=p$ — **binôme de Newton** ([[6e-6h/analyse-combinatoire#binome-newton]]).",
             },
             {
               kind: 'para',
@@ -807,7 +807,7 @@ export const variablesAleatoires: ChapterContent = {
           blocks: [
             {
               kind: 'para',
-              text: "Pour $1\\leq k\\leq n$ : $k\\,C_n^k=k\\times\\dfrac{n!}{k!\\,(n-k)!}$ $=n\\times\\dfrac{(n-1)!}{(k-1)!\\,(n-k)!}$ $=n\\,C_{n-1}^{k-1}$ — **définition de** $C_n^k$ ([[6e-6h/analyse-combinatoire#denombrementfondamental]]).",
+              text: "Pour $1\\leq k\\leq n$ : $k\\,C_n^k=k\\times\\dfrac{n!}{k!\\,(n-k)!}$ $=n\\times\\dfrac{(n-1)!}{(k-1)!\\,(n-k)!}$ $=n\\,C_{n-1}^{k-1}$ — **définition de** $C_n^k$ ([[6e-6h/analyse-combinatoire#combinaisons-simples]]).",
             },
             {
               kind: 'para',

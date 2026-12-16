@@ -105,13 +105,13 @@ export function correctionDetaillee100(e: E): EtapeCorrection[] {
   const rep = REPONSES_100[e.type];
   phases100(e).forEach((ph, i) => {
     const sq = lettreEtape(i);
-    if (ph === "ordre") out.push(utilise(sq, fr([t("Question 1 du cours (point 1) : si on échange deux éléments choisis, le résultat change-t-il ?")])), resultat(sq, fr([t(r.ordre)])));
-    else if (ph === "repetition") out.push(utilise(sq, fr([t("Question 2 du cours (point 1) : un même élément peut-il être choisi, ou apparaître, plusieurs fois ?")])), resultat(sq, fr([t(r.repetition)])));
-    else if (ph === "tous") out.push(utilise(sq, fr([t("Question 3 du cours (point 1), posée car l'ordre compte : place-t-on tous les éléments disponibles ?")])), resultat(sq, fr([t(r.tous)])));
+    if (ph === "ordre") out.push(utilise(sq, fr([t("Question 1 du cours (point 8) : si on échange deux éléments choisis, le résultat change-t-il ?")])), resultat(sq, fr([t(r.ordre)])));
+    else if (ph === "repetition") out.push(utilise(sq, fr([t("Question 2 du cours (point 8) : un même élément peut-il être choisi, ou apparaître, plusieurs fois ?")])), resultat(sq, fr([t(r.repetition)])));
+    else if (ph === "tous") out.push(utilise(sq, fr([t("Question 3 du cours (point 8), posée car l'ordre compte : place-t-on tous les éléments disponibles ?")])), resultat(sq, fr([t(r.tous)])));
     else if (ph === "type") {
       const oui = (b: boolean | null) => (b ? "oui" : "non");
       out.push(
-        utilise(sq, fr([t("Tableau des groupements (cours, point 1) : ordre, répétition, tous utilisés donnent la ligne ; en cercle, seules les positions relatives comptent.")])),
+        utilise(sq, fr([t("Tableau des groupements (cours, point 8) : ordre, répétition, tous utilisés donnent la ligne ; en cercle, seules les positions relatives comptent.")])),
         resultat(
           sq,
           fr([

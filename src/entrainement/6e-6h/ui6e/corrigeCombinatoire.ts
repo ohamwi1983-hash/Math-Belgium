@@ -17,12 +17,22 @@ import { arrondiLatex, decimalesAffichage, fractionLatex, milliers } from "./fra
  *   annoncé (au millième, davantage pour une très petite probabilité) — une transformation par ligne.
  */
 
-export const COURS_FONDAMENTAL = "cours, point 1";
-export const COURS_COMBINE = "cours, point 2";
-export const COURS_BINOME = "cours, point 3";
-export const COURS_PROBLEMES = "cours, point 4";
-export const COURS_HYPERGEO = "cours, point 5";
-export const COURS_BINOMIALE = "cours, point 6";
+// Redécoupage du 16/12/2026 (14 points, synthèses du manuel) : une constante par point, choisie PAR SENS à chaque
+// renvoi (les anciennes `COURS_FONDAMENTAL`, `COURS_COMBINE` et `COURS_BINOME` sont retirées).
+export const COURS_GROUPEMENTS = "cours, point 1";
+export const COURS_ARRANGEMENTS = "cours, point 2";
+export const COURS_ARRANGEMENTS_REPETITION = "cours, point 3";
+export const COURS_PERMUTATIONS = "cours, point 4";
+export const COURS_PERMUTATIONS_REPETITION = "cours, point 5";
+export const COURS_COMBINAISONS = "cours, point 6";
+export const COURS_COMBINAISONS_REPETITION = "cours, point 7";
+export const COURS_RECONNAITRE = "cours, point 8";
+export const COURS_COMBINES = "cours, point 9";
+export const COURS_TRIANGLE_PASCAL = "cours, point 10";
+export const COURS_BINOME_NEWTON = "cours, point 11";
+export const COURS_PROBLEMES = "cours, point 12";
+export const COURS_HYPERGEO = "cours, point 13";
+export const COURS_BINOMIALE = "cours, point 14";
 
 export { calcul, latex, ligne, piege, resultat, texte, utilise, verification };
 

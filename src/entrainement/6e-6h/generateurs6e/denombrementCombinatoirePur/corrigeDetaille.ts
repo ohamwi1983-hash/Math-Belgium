@@ -3,7 +3,7 @@ import type { ExerciceDenombCombPurA, ExerciceDenombCombPurB, ExerciceDenombComb
 import { combinaisonBig, factorielleBig } from "../../moteur6e/saisieCombinatoire";
 import { milliers } from "../../ui6e/fragmentsCombinatoire";
 import { tripletLatex46 } from "../../ui6e/formatDenombrementCombinatoirePur";
-import { CC, COURS_COMBINE, COURS_FONDAMENTAL, COURS_PROBLEMES, calcul, finaliserCombinatoire, fx, ligne, piege, resultat, utiliseCours, verification } from "../../ui6e/corrigeCombinatoire";
+import { CC, COURS_ARRANGEMENTS_REPETITION, COURS_GROUPEMENTS, COURS_PERMUTATIONS_REPETITION, COURS_PROBLEMES, calcul, finaliserCombinatoire, fx, ligne, piege, resultat, utiliseCours, verification } from "../../ui6e/corrigeCombinatoire";
 
 /**
  * Corrigé détaillé « comme au tableau » de `6gen46` (6e ch. 7, § 4, Transférer), une lettre par écran —
@@ -68,7 +68,7 @@ function corrigeA(e: ExerciceDenombCombPurA): EtapeCorrection[] {
     utiliseCours("b", fx("Les cartes qui complètent la main sont de hauteurs différentes entre elles et de celles déjà prises"), COURS_PROBLEMES),
     calcul("b", l2),
     resultat("b", fx(`$N_2=${milliers(e.etape2)}$ façons de compléter la main.`)),
-    utiliseCours("c", fx("Principe multiplicatif : on multiplie les nombres de façons des deux étapes"), COURS_FONDAMENTAL),
+    utiliseCours("c", fx("Principe multiplicatif : on multiplie les nombres de façons des deux étapes"), COURS_GROUPEMENTS),
     calcul("c", [ligne(`N=N_1\\times N_2`), ligne(`=${milliers(e.etape1)}\\times ${milliers(e.etape2)}`), ligne(`=${milliers(e.resultatFinal)}`)]),
     resultat("c", fx(`$N=${milliers(e.resultatFinal)}$ mains.`)),
     piege("c", fx(PIEGE_A[e.sousType])),
@@ -80,10 +80,10 @@ function corrigeB(e: ExerciceDenombCombPurB): EtapeCorrection[] {
   const ft = factorielleBig(e.t);
   const fm = factorielleBig(e.m);
   return [
-    utiliseCours("a", fx("Si les groupes portaient un nom, ce serait une répartition en groupes nommés : $\\dfrac{n!}{n_1!\\times n_2!\\times\\cdots}$"), COURS_COMBINE),
+    utiliseCours("a", fx("Si les groupes portaient un nom, ce serait une répartition en groupes nommés : $\\dfrac{n!}{n_1!\\times n_2!\\times\\cdots}$"), COURS_PERMUTATIONS_REPETITION),
     calcul("a", [ligne(`N'=\\dfrac{${e.n}!}{(${e.t}!)^{${e.m}}}`, `${e.m} groupes de ${e.t}`), ligne(`=\\dfrac{${milliers(fn)}}{${milliers(ft ** BigInt(e.m))}}`, fx(`$${e.n}!=${milliers(fn)}$ et $(${e.t}!)^{${e.m}}=${ft}^{${e.m}}$`)), ligne(`=${milliers(e.nommes)}`)]),
     resultat("a", fx(`$N'=${milliers(e.nommes)}$ répartitions en groupes nommés.`)),
-    utiliseCours("b", fx(`Sans nom, deux répartitions qui ne diffèrent que par l'ordre des groupes sont les mêmes : chacune a été comptée $m!$ fois`), COURS_PROBLEMES),
+    utiliseCours("b", fx(`Sans nom, deux répartitions qui ne diffèrent que par l'ordre des groupes sont les mêmes : chacune a été comptée $m!$ fois`), COURS_PERMUTATIONS_REPETITION),
     calcul("b", [ligne(`N=\\dfrac{N'}{${e.m}!}`, `${e.m} groupes : ${e.m}! ordres`), ligne(`=\\dfrac{${milliers(e.nommes)}}{${fm}}`), ligne(`=${milliers(e.resultat)}`)]),
     resultat("b", fx(`$N=${milliers(e.resultat)}$ répartitions.`)),
     piege("b", fx(`Garder $${milliers(e.nommes)}$ : ce nombre distingue les groupes, alors qu'ils n'ont ni nom ni numéro.`)),
@@ -92,7 +92,7 @@ function corrigeB(e: ExerciceDenombCombPurB): EtapeCorrection[] {
 
 function corrigeC(e: ExerciceDenombCombPurC): EtapeCorrection[] {
   return [
-    utiliseCours("a", fx("Chaque élément se règle indépendamment des autres, avec répétition possible : arrangement avec répétition $B_n^k=n^k$"), COURS_FONDAMENTAL),
+    utiliseCours("a", fx("Chaque élément se règle indépendamment des autres, avec répétition possible : arrangement avec répétition $B_n^k=n^k$"), COURS_ARRANGEMENTS_REPETITION),
     calcul("a", [ligne(`n=${e.n}`, "possibilités pour chaque élément"), ligne(`k=${e.k}`, "éléments"), ligne(`N=${e.n}^{${e.k}}`, "principe multiplicatif"), ligne(`=${milliers(e.resultat)}`)]),
     resultat("a", fx(`$N=${milliers(e.resultat)}$ possibilités.`)),
     piege("a", fx(`Inverser base et exposant ($${e.k}^{${e.n}}$) : la base est le nombre de possibilités de chaque élément, l'exposant le nombre d'éléments.`)),
@@ -108,7 +108,7 @@ function corrigeD(e: ExerciceDenombCombPurD): EtapeCorrection[] {
     utiliseCours("a", fx("On écrit chaque somme avec trois nombres de 1 à 6 rangés par ordre croissant, pour n'en oublier aucune ni en compter deux fois"), COURS_PROBLEMES),
     calcul("a", [ligneSomme(e.s1, e.decompositionsS1), ligneSomme(e.s2, e.decompositionsS2)]),
     resultat("a", fx(`Somme ${e.s1} : ${liste(e.decompositionsS1)} ; somme ${e.s2} : ${liste(e.decompositionsS2)}.`)),
-    utiliseCours("b", fx("Trois nombres différents donnent $3!=6$ triplets ordonnés, deux égaux et un différent en donnent 3, trois égaux 1"), COURS_FONDAMENTAL),
+    utiliseCours("b", fx("Trois nombres différents donnent $3!=6$ triplets ordonnés, deux égaux et un différent en donnent 3, trois égaux 1"), COURS_PERMUTATIONS_REPETITION),
     calcul("b", [...ordres(e.decompositionsS1), ...ordres(e.decompositionsS2)]),
     resultat("b", fx(`Somme ${e.s1} : ${e.decompositionsS1.map((d) => d.arrangements).join(", ")} ordres ; somme ${e.s2} : ${e.decompositionsS2.map((d) => d.arrangements).join(", ")} ordres.`)),
     utiliseCours("c", fx("Les triplets d'une somme sont ceux de toutes ses décompositions : on additionne"), COURS_PROBLEMES),
