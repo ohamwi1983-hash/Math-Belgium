@@ -7,6 +7,7 @@
  *   CHAPITRE_VERIF=integrales … : même contrôle pour le 6e (6h) « Intégrales et primitives » redécoupé en 17 points (16/12/2026).
  *   CHAPITRE_VERIF=combinatoire … : même contrôle pour le 6e (6h) « Analyse combinatoire » redécoupé en 14 points (16/12/2026).
  *   CHAPITRE_VERIF=variables-aleatoires … : même contrôle pour le 6e (6h) « Variables aléatoires » redécoupé en 13 points (16/12/2026).
+ *   CHAPITRE_VERIF=coniques … : même contrôle pour le 6e (6h) « Les coniques » redécoupé en 10 points (16/12/2026).
  * Carte, les 11 points, Réviser, S'entraîner — 390 × 844 et 1 280 × 800, clair et sombre : aucun « $ » visible, aucune
  * formule KaTeX en erreur, aucun débordement horizontal, 0 erreur console. Captures (panneaux fermés) : carte après (et avant
  * si le build d'avant est donné), points 6 à 9 sur téléphone et ordinateur (complexes : points 1 à 10, et 2, 3, 9 sur téléphone).
@@ -72,6 +73,15 @@ const CONFIGS = {
     // téléphone (tableaux, figures).
     captures: [0, 1, 2, 3, 6, 7, 8, 9, 10, 11, 12],
     telephone: [0, 3, 9],
+  },
+  coniques: {
+    annee: '6e-6h',
+    ch: '/6e-6h/coniques',
+    points: ['caracteriser-parabole', 'caracteriser-ellipse', 'caracteriser-hyperbole', 'caracteristiques-communes', 'reduire-equation', 'airefocale', 'intersection', 'tangente-en-un-point', 'tangentes-pente-et-point', 'proprietes-optiques'],
+    partie: /trois courbes, trois définitions/i,
+    // Captures : les 8 points nés du redécoupage (ordinateur), trois d'entre eux sur téléphone (figures, formules longues).
+    captures: [0, 1, 2, 3, 4, 7, 8, 9],
+    telephone: [0, 3, 8],
   },
 }
 const CONFIG = CONFIGS[process.env.CHAPITRE_VERIF || '4e']
