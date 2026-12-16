@@ -1032,12 +1032,14 @@ export const FORMULES_6E: BanqueFormules = {
 
   // ── Ch. 8 — Variables aléatoires et lois de probabilités ───────────────────────────────────────
   'variables-aleatoires': {
-    variablesdiscretes: [
+    'loi-et-repartition': [
       {
         id: r`$F(x) = P(X \le x)$`,
         enonce: r`Donne la définition de la fonction de répartition $F$ d'une variable aléatoire $X$, puis $P(a < X \le b)$ et $P(X > a)$ à l'aide de $F$.`,
         corrige: r`$F(x) = P(X \le x)$ ; $P(a < X \le b) = F(b) - F(a)$ et $P(X > a) = 1 - F(a)$.`,
       },
+    ],
+    'esperance-ecart-type': [
       {
         id: r`$E(X) = \displaystyle\sum_i x_i \times P(X=x_i)$`,
         enonce: r`Une variable aléatoire discrète $X$ prend les valeurs $x_1, \ldots, x_n$. Donne la formule de son espérance $E(X)$.`,
@@ -1053,18 +1055,25 @@ export const FORMULES_6E: BanqueFormules = {
         enonce: r`$a$ et $b$ sont deux réels. Exprime $E(aX+b)$, $V(aX+b)$ et $\sigma(aX+b)$ à l'aide de $E(X)$, $V(X)$ et $\sigma(X)$.`,
         corrige: r`$E(aX+b) = a\,E(X)+b$ ; $V(aX+b) = a^2\,V(X)$ ; $\sigma(aX+b) = |a|\,\sigma(X)$.`,
       },
-      {
-        id: r`$E(X) = nK/N$`,
-        enonce: r`On tire $n$ éléments sans remise dans une population de $N$ éléments dont $K$ sont des succès ; $X$ compte les succès (loi hypergéométrique). Que vaut $E(X)$ ?`,
-        corrige: r`$E(X) = \dfrac{nK}{N}$.`,
-      },
+    ],
+    'uniforme-discrete': [
       {
         id: r`$E(X) = \dfrac{n+1}{2} \quad V(X) = \dfrac{n^2-1}{12}$`,
         enonce: r`$X$ suit la loi uniforme discrète sur les valeurs $1, 2, \ldots, n$ (toutes de probabilité $\dfrac{1}{n}$). Donne $E(X)$ et $V(X)$.`,
         corrige: r`$E(X) = \dfrac{n+1}{2}$ et $V(X) = \dfrac{n^2-1}{12}$ (pour les valeurs $1, 2, \ldots, n$ seulement).`,
       },
     ],
-    loibinomiale: [
+    'bernoulli-binomiale': [
+      {
+        id: r`$E(X) = nK/N$`,
+        enonce: r`On tire $n$ éléments sans remise dans une population de $N$ éléments dont $K$ sont des succès ; $X$ compte les succès (loi hypergéométrique). Que vaut $E(X)$ ?`,
+        corrige: r`$E(X) = \dfrac{nK}{N}$.`,
+      },
+      {
+        id: r`$E(X) = p \quad V(X) = p(1-p)$`,
+        enonce: r`$X$ est la variable d'une épreuve de Bernoulli : elle vaut 1 (succès) avec la probabilité $p$, et 0 sinon. Donne sa loi, son espérance et sa variance.`,
+        corrige: r`$P(X=1) = p$ et $P(X=0) = 1-p$ ; $E(X) = p$ et $V(X) = p(1-p)$.`,
+      },
       {
         id: r`$P(X=k) = C(n,k) \times p^k \times (1-p)^{n-k}$`,
         enonce: r`$X$ suit la loi binomiale $\mathcal{B}(n\,;p)$. Donne $P(X=k)$, pour $k = 0, 1, \ldots, n$.`,
@@ -1121,8 +1130,20 @@ export const FORMULES_6E: BanqueFormules = {
         enonce: r`$X$ suit la loi uniforme continue sur $[a\,;b]$, et l'on connaît $E(X)$ et $V(X)$. Quelles relations donnent $a+b$ et $b-a$ ?`,
         corrige: r`$a+b = 2E(X)$ et $b-a = \sqrt{12\,V(X)}$.`,
       },
+      {
+        id: r`$F(x) = \dfrac{x-a}{b-a}$`,
+        enonce: r`$X$ suit la loi uniforme continue sur $[a\,;b]$. Donne sa fonction de répartition $F$. Que deviennent $F$, $E(X)$ et $V(X)$ pour la loi uniforme sur $[0\,;1]$ ?`,
+        corrige: r`$F(x) = 0$ si $x < a$, $F(x) = \dfrac{x-a}{b-a}$ si $a \le x \le b$, $F(x) = 1$ si $x > b$. Sur $[0\,;1]$ : $F(x) = x$, $E(X) = \dfrac{1}{2}$ et $V(X) = \dfrac{1}{12}$.`,
+      },
     ],
-    loinormale: [
+    'courbe-de-gauss': [
+      {
+        id: r`règle empirique`,
+        enonce: r`$X\sim\mathcal{N}(\mu\,;\sigma)$. Énonce la règle empirique : quelle proportion des valeurs se trouve dans $[\mu-\sigma\,;\mu+\sigma]$, dans $[\mu-2\sigma\,;\mu+2\sigma]$ et dans $[\mu-3\sigma\,;\mu+3\sigma]$ ?`,
+        corrige: r`Environ $68{,}3\,\%$, $95{,}4\,\%$ et $99{,}7\,\%$ (d'un seul côté hors de l'intervalle : la moitié du reste).`,
+      },
+    ],
+    'calculer-avec-phi': [
       {
         id: r`$Z = \dfrac{X-\mu}{\sigma}$`,
         enonce: r`$X$ suit la loi normale $\mathcal{N}(\mu\,;\sigma)$, de moyenne $\mu$ et d'écart-type $\sigma$. Quelle variable $Z$ suit la loi normale centrée réduite ? Comment revient-on d'une valeur $z$ à la valeur $x$ correspondante ?`,
@@ -1139,22 +1160,12 @@ export const FORMULES_6E: BanqueFormules = {
         corrige: r`$P(a \le Z \le b) = \Phi(b)-\Phi(a)$ ; $P(0 \le Z \le t) = \Phi(t)-0{,}5$ ; $P(-k \le Z \le k) = 2\Phi(k)-1$.`,
       },
       {
-        id: r`règle empirique`,
-        enonce: r`$X\sim\mathcal{N}(\mu\,;\sigma)$. Énonce la règle empirique : quelle proportion des valeurs se trouve dans $[\mu-\sigma\,;\mu+\sigma]$, dans $[\mu-2\sigma\,;\mu+2\sigma]$ et dans $[\mu-3\sigma\,;\mu+3\sigma]$ ?`,
-        corrige: r`Environ $68{,}3\,\%$, $95{,}4\,\%$ et $99{,}7\,\%$ (d'un seul côté hors de l'intervalle : la moitié du reste).`,
-      },
-      {
         id: r`lire la table de $\Phi$`,
         enonce: r`Comment lit-on $\Phi(z)$ dans la table pour $z = 1{,}23$ ? Et comment lit-on la table « à l'envers », quand on connaît $\Phi(z)$ et qu'on cherche $z$ ?`,
         corrige: r`Ligne $1{,}2$, colonne $0{,}03$ ($z$ arrondi au centième). À l'envers : la case dont la valeur est la plus proche, puis on lit $z$ en marge ; si $\Phi(z) < 0{,}5$, on cherche $1-\Phi(z)$ et on change le signe.`,
       },
     ],
-    extensionsbayes: [
-      {
-        id: r`$P_{totale} = \displaystyle\sum_i q_i \times r_i$`,
-        enonce: r`Une population est partagée en catégories $C_1$, $C_2$, $C_3$ ; dans la catégorie $C_i$, un critère $S$ survient avec la probabilité $P(S \mid C_i)$. Donne $P(S)$, puis la probabilité d'appartenir à la catégorie $C_j$ sachant que le critère est survenu.`,
-        corrige: r`$P(S) = \displaystyle\sum_i P(C_i)\,P(S\mid C_i)$ et $P(C_j \mid S) = \dfrac{P(C_j)\,P(S\mid C_j)}{P(S)}$ (Bayes).`,
-      },
+    'binomiale-vers-normale': [
       {
         id: r`$\mu=np \quad \sigma=\sqrt{np(1-p)}$`,
         enonce: r`Par quelle loi normale (donne $\mu$ et $\sigma$) approche-t-on une loi binomiale $\mathcal{B}(n\,;p)$ ? À quelles conditions, dans ce cours ?`,
@@ -1164,6 +1175,13 @@ export const FORMULES_6E: BanqueFormules = {
         id: r`correction de continuité`,
         enonce: r`$X\sim\mathcal{B}(n\,;p)$ est approchée par la loi normale de paramètres $\mu$ et $\sigma$. Avec la correction de continuité, comment estime-t-on $P(X \le k)$ et $P(X \ge k)$ ?`,
         corrige: r`$P(X \le k) \approx \Phi\!\left(\dfrac{k+0{,}5-\mu}{\sigma}\right)$ et $P(X \ge k) \approx 1-\Phi\!\left(\dfrac{k-0{,}5-\mu}{\sigma}\right)$.`,
+      },
+    ],
+    'epreuves-composees-bayes': [
+      {
+        id: r`$P_{totale} = \displaystyle\sum_i q_i \times r_i$`,
+        enonce: r`Une population est partagée en catégories $C_1$, $C_2$, $C_3$ ; dans la catégorie $C_i$, un critère $S$ survient avec la probabilité $P(S \mid C_i)$. Donne $P(S)$, puis la probabilité d'appartenir à la catégorie $C_j$ sachant que le critère est survenu.`,
+        corrige: r`$P(S) = \displaystyle\sum_i P(C_i)\,P(S\mid C_i)$ et $P(C_j \mid S) = \dfrac{P(C_j)\,P(S\mid C_j)}{P(S)}$ (Bayes).`,
       },
     ],
     loipoisson: [

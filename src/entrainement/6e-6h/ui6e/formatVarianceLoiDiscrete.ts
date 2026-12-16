@@ -15,7 +15,7 @@ type E = Exercice110;
 type P = Phase110;
 const t = tx;
 const l = lx;
-const C1 = COURS(1);
+const C2 = COURS(2);
 
 const probaTexte = (p: number) => dt(p / 100);
 const probaLatex = (p: number) => dl(p / 100);
@@ -183,16 +183,16 @@ export function aide1_110(_e: E, p: P): AideEcran {
   switch (p) {
     case "esperance":
     case "esperances":
-      return { texte: [t(`Espérance ${C1} : la moyenne des valeurs, pondérée par leurs probabilités :`)], latex: "E(X)=\\sum x_i\\times P(X=x_i)" };
+      return { texte: [t(`Espérance ${C2} : la moyenne des valeurs, pondérée par leurs probabilités :`)], latex: "E(X)=\\sum x_i\\times P(X=x_i)" };
     case "carres":
-      return { texte: [t(`Même somme pondérée ${C1}, mais avec les carrés des valeurs :`)], latex: "E(X^2)=\\sum x_i^2\\times P(X=x_i)" };
+      return { texte: [t(`Même somme pondérée ${C2}, mais avec les carrés des valeurs :`)], latex: "E(X^2)=\\sum x_i^2\\times P(X=x_i)" };
     case "variance":
     case "variances":
-      return { texte: [t(`Formule de König ${C1} :`)], latex: "V(X)=E(X^2)-[E(X)]^2" };
+      return { texte: [t(`Formule de König ${C2} :`)], latex: "V(X)=E(X^2)-[E(X)]^2" };
     case "ecartType":
-      return { texte: [t(`L'écart-type ${C1} est la racine carrée de la variance :`)], latex: "\\sigma(X)=\\sqrt{V(X)}" };
+      return { texte: [t(`L'écart-type ${C2} est la racine carrée de la variance :`)], latex: "\\sigma(X)=\\sqrt{V(X)}" };
     case "verdict":
-      return { texte: [t(`La variance ${C1} mesure la dispersion des valeurs autour de l'espérance : à espérance égale, le jeu le plus risqué est celui dont la variance (ou l'écart-type) est la plus grande.`)] };
+      return { texte: [t(`La variance ${C2} mesure la dispersion des valeurs autour de l'espérance : à espérance égale, le jeu le plus risqué est celui dont la variance (ou l'écart-type) est la plus grande.`)] };
   }
 }
 

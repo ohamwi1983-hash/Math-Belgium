@@ -16,7 +16,7 @@ type E = Exercice113;
 type P = Phase113;
 const t = tx;
 const l = lx;
-const C3 = COURS(3);
+const C5 = COURS(5);
 
 /** g(x) en LaTeX (« x », « x^2 », « 4-x », « x(4-x) »). */
 export function gLatex(g: G113, L: number): string {
@@ -137,15 +137,15 @@ export function aide1_113(e: E, p: P): AideEcran {
   switch (p) {
     case "k":
       return e.variante === "trace"
-        ? { texte: [t(`Une densité ${C3} est positive et l'aire totale sous sa courbe vaut 1.`)] }
-        : { texte: [t(`Une densité ${C3} est positive et l'aire totale sous sa courbe vaut 1 :`)], latex: `\\int_0^{${e.L}}f(x)\\,dx=1` };
+        ? { texte: [t(`Une densité ${C5} est positive et l'aire totale sous sa courbe vaut 1.`)] }
+        : { texte: [t(`Une densité ${C5} est positive et l'aire totale sous sa courbe vaut 1 :`)], latex: `\\int_0^{${e.L}}f(x)\\,dx=1` };
     case "intervalle":
     case "queue":
       return e.variante === "trace"
-        ? { texte: [t(`Probabilité d'un intervalle ${C3} : c'est l'aire sous la courbe de f entre ses bornes ; découpe-la en triangles, rectangles ou trapèzes.`)] }
-        : { texte: [t(`Probabilité d'un intervalle ${C3} :`)], latex: "P(a\\leq X\\leq b)=\\int_a^b f(x)\\,dx" };
+        ? { texte: [t(`Probabilité d'un intervalle ${C5} : c'est l'aire sous la courbe de f entre ses bornes ; découpe-la en triangles, rectangles ou trapèzes.`)] }
+        : { texte: [t(`Probabilité d'un intervalle ${C5} :`)], latex: "P(a\\leq X\\leq b)=\\int_a^b f(x)\\,dx" };
     case "esperance":
-      return { texte: [t(`Espérance d'une variable continue ${C3} :`)], latex: `E(X)=\\int_0^{${e.L}}x\\,f(x)\\,dx` };
+      return { texte: [t(`Espérance d'une variable continue ${C5} :`)], latex: `E(X)=\\int_0^{${e.L}}x\\,f(x)\\,dx` };
   }
 }
 

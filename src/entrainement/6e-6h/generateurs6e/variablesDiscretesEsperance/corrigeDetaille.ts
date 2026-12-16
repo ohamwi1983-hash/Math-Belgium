@@ -5,7 +5,7 @@ import { combinaisonBig, versNombre } from "../../moteur6e/saisieCombinatoire";
 import type { Rationnel } from "../../moteur6e/saisieCombinatoire";
 import { predicatFragments } from "../../ui6e/formatVariablesDiscretesEsperance";
 import { calcul, decimalExact, finaliserCombinatoire, fx, ligne, piege, resultat, utiliseCours, verification } from "../../ui6e/corrigeCombinatoire";
-import { COURS_DISCRETES, ar, dl } from "../../ui6e/corrigeVariablesAleatoires";
+import { COURS_BINOMIALE_BERNOULLI, COURS_ESPERANCE_VARIANCE, COURS_LOI_REPARTITION, ar, dl } from "../../ui6e/corrigeVariablesAleatoires";
 import { fractionLatex, milliers } from "../../ui6e/fragmentsCombinatoire";
 import { esperanceB, loiB } from "./familleB";
 import { esperanceBruteC, esperanceNetteC } from "./familleC";
@@ -46,7 +46,7 @@ function etapeP(e: ExerciceEsperanceA, lettre: "a" | "b"): EtapeCorrection[] {
   const nom = lettre === "a" ? "E_1" : "E_2";
   const pr = probabiliteEvenementA(e, ind);
   return [
-    utiliseCours(lettre, fx("La probabilité d'un événement est la somme des probabilités des valeurs de $X$ qui le réalisent"), COURS_DISCRETES),
+    utiliseCours(lettre, fx("La probabilité d'un événement est la somme des probabilités des valeurs de $X$ qui le réalisent"), COURS_LOI_REPARTITION),
     calcul(lettre, [
       ligne(`${nom}\\iff X\\in${ensemble(e, ind)}`, [{ type: "texte", valeur: "valeurs qui vérifient « " }, ...predicatFragments(pred), { type: "texte", valeur: " »" }]),
       ligne(`P(${nom})=${ind.map((i) => dl(e.poids[i] / 20)).join("+")}`, "probabilités lues dans le tableau"),
@@ -68,7 +68,7 @@ function corrigeA(e: ExerciceEsperanceA): EtapeCorrection[] {
   return [
     ...etapeP(e, "a"),
     ...etapeP(e, "b"),
-    utiliseCours("c", fx("Deux événements sont contraires si, à la fois, ils n'ont aucune valeur commune et, ensemble, ils couvrent toutes les valeurs de $X$"), COURS_DISCRETES),
+    utiliseCours("c", fx("Deux événements sont contraires si, à la fois, ils n'ont aucune valeur commune et, ensemble, ils couvrent toutes les valeurs de $X$"), COURS_LOI_REPARTITION),
     calcul("c", lignesC),
     resultat("c", fx(e.contraires ? "Aucune valeur commune et toutes les valeurs couvertes : $E_1$ et $E_2$ sont contraires." : `${inter.length ? "Ils ont une valeur commune" : ""}${inter.length && manque.length ? " et " : ""}${manque.length ? `${inter.length ? "une" : "Une"} valeur n'est couverte par aucun des deux` : ""} : $E_1$ et $E_2$ ne sont pas contraires.`)),
     piege("c", fx(Math.abs(s - 1) < 1e-9 && !e.contraires ? "Ici $P(E_1)+P(E_2)=1$, et pourtant ils ne sont pas contraires : la somme ne suffit pas, il faut comparer les valeurs." : "Conclure avec la seule somme $P(E_1)+P(E_2)$ : elle peut valoir 1 sans que les événements soient contraires.")),
@@ -98,13 +98,13 @@ function corrigeB(e: ExerciceEsperanceB): EtapeCorrection[] {
       e.sousType === "hypergeometrique"
         ? fx(`On tire $n=${e.n}$ objets sans remise parmi $N=${e.N}$, dont $K=${e.K}$ « succès » : $P(X=k)=\\dfrac{C_K^k\\,C_{N-K}^{n-k}}{C_N^n}$`)
         : fx(`Les ${e.total} issues sont équiprobables : $P(X=x)$ = nombre d'issues qui donnent $x$, divisé par ${e.total}`),
-      COURS_DISCRETES,
+      e.sousType === "hypergeometrique" ? COURS_BINOMIALE_BERNOULLI : COURS_LOI_REPARTITION,
     ),
     calcul("a", lignesLoi),
     resultat("a", fx(`Loi de $X$ : ${loi.map((l) => `$P(X=${l.valeur})=${proba(l.p)}$`).join(" ; ")}.`)),
     verification("a", fx("La somme des probabilités vaut 1.")),
     ...(e.sousType === "hypergeometrique" ? [piege("a", fx(`Au dénominateur, $C_{${e.N}}^{${e.n}}$ : le nombre de groupes de ${e.n} objets parmi ${e.N}.`))] : []),
-    utiliseCours("b", fx("Espérance : moyenne des valeurs pondérée par leurs probabilités, $E(X)=\\sum x_i\\,P(X=x_i)$"), COURS_DISCRETES),
+    utiliseCours("b", fx("Espérance : moyenne des valeurs pondérée par leurs probabilités, $E(X)=\\sum x_i\\,P(X=x_i)$"), COURS_ESPERANCE_VARIANCE),
     calcul("b", [ligne(`E(X)=${termes.join("+")}`, loi.some((x) => x.valeur === 0) ? "valeurs × probabilités (le terme de la valeur 0 est nul)" : "valeurs × probabilités"), ligne(`=${valeur(esp)}`)]),
     resultat("b", fx(`$E(X)=${valeur(esp)}$${e.sousType === "contexteDirect" && e.unite ? ` ${e.unite}` : ""}.`)),
   ];
@@ -132,22 +132,22 @@ function corrigeC(e: ExerciceEsperanceC): EtapeCorrection[] {
   const regle = fx("Un jeu est équitable si l'espérance du gain net est nulle, favorable au joueur si elle est positive, défavorable si elle est négative");
   if (e.sousType === "verifier")
     return [
-      utiliseCours("a", fx("Gain net = montant reçu − mise ; la mise est payée à chaque partie : $E(X)=E(G)-\\text{mise}$, avec $G$ le montant reçu"), COURS_DISCRETES),
+      utiliseCours("a", fx("Gain net = montant reçu − mise ; la mise est payée à chaque partie : $E(X)=E(G)-\\text{mise}$, avec $G$ le montant reçu"), COURS_ESPERANCE_VARIANCE),
       calcul("a", [...lignesEG(e), ligne(`E(X)=${valeur(eg)}-${mise}=${dl(enN)}`, "on retire la mise")]),
       resultat("a", fx(`$E(X)=${dl(enN)}$ €.`)),
       piege("a", fx("Oublier de retirer la mise : $E(G)$ est le montant reçu moyen, pas le gain net.")),
-      utiliseCours("b", regle, COURS_DISCRETES),
+      utiliseCours("b", regle, COURS_ESPERANCE_VARIANCE),
       resultat("b", fx(`$E(X)=${dl(enN)}$ ${enN > 1e-9 ? "> 0" : enN < -1e-9 ? "< 0" : "= 0"} : le jeu est ${verdict(enN)}.`)),
     ];
   return [
-    utiliseCours("a", fx("Espérance du montant reçu $G$ : $E(G)=\\sum g_i\\,P(G=g_i)$ (probabilités = effectifs ÷ total)"), COURS_DISCRETES),
+    utiliseCours("a", fx("Espérance du montant reçu $G$ : $E(G)=\\sum g_i\\,P(G=g_i)$ (probabilités = effectifs ÷ total)"), COURS_ESPERANCE_VARIANCE),
     calcul("a", lignesEG(e)),
     resultat("a", fx(`$E(G)=${valeur(eg)}$ €.`)),
-    utiliseCours("b", fx("Le jeu est équitable quand le gain net moyen est nul : $E(G)-m=0$"), COURS_DISCRETES),
+    utiliseCours("b", fx("Le jeu est équitable quand le gain net moyen est nul : $E(G)-m=0$"), COURS_ESPERANCE_VARIANCE),
     calcul("b", [ligne(`E(G)-m=0`, "gain net moyen nul"), ligne(`m=${dl(egN)}`)]),
     resultat("b", fx(`Mise équitable : $m=${dl(egN)}$ €.`)),
     piege("b", fx("Prendre le plus grand gain, ou la moyenne simple des montants, pour la mise équitable.")),
-    utiliseCours("c", regle, COURS_DISCRETES),
+    utiliseCours("c", regle, COURS_ESPERANCE_VARIANCE),
     calcul("c", [ligne(`E(G)-${mise}=${dl(egN)}-${mise}=${dl(enN)}`, "gain net moyen avec la mise fixée")]),
     resultat("c", fx(`Mise fixée ${e.mise > egN + 1e-9 ? "plus grande que" : e.mise < egN - 1e-9 ? "plus petite que" : "égale à"} la mise équitable : le jeu est ${verdict(enN)}.`)),
   ];

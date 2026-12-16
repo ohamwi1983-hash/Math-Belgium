@@ -6,7 +6,7 @@ import { esperanceEtVariance } from "../../moteur6e/verificationLoiBinomiale";
 import { phasesPourExercice } from "../../moteur6e/typesLoiBinomiale";
 import type { PhaseLoiBinomiale } from "../../moteur6e/typesLoiBinomiale";
 import { decimalExact, finaliserCombinatoire, fx, ligne, calcul, piege, resultat, utiliseCours, verification } from "../../ui6e/corrigeCombinatoire";
-import { BIN, COURS_BINOMIALE_8, ar, dl, versLettresPapier } from "../../ui6e/corrigeVariablesAleatoires";
+import { BIN, COURS_BINOMIALE_BERNOULLI, ar, dl, versLettresPapier } from "../../ui6e/corrigeVariablesAleatoires";
 import { fractionLatex, milliers } from "../../ui6e/fragmentsCombinatoire";
 import { LIBELLES_CONDITION } from "./contextes";
 import { loiBinomialeExacte } from "./familleB";
@@ -51,7 +51,7 @@ function corrigeA(e: ExerciceLoiBinomialeA): EtapeCorrection[] {
         ? "Le résultat d'une épreuve (ou son rang) modifie la probabilité de succès : les épreuves ne sont pas identiques et indépendantes."
         : "$X$ additionne des valeurs qui ne sont pas des succès (plus de deux issues, ou des valeurs différentes de 1) : elle ne compte pas des succès.";
   const out: EtapeCorrection[] = [
-    utiliseCours("a", fx("$X$ suit une loi binomiale si l'on répète un nombre $n$ fixé d'épreuves identiques et indépendantes, à deux issues (succès / échec), et si $X$ compte les succès"), COURS_BINOMIALE_8),
+    utiliseCours("a", fx("$X$ suit une loi binomiale si l'on répète un nombre $n$ fixé d'épreuves identiques et indépendantes, à deux issues (succès / échec), et si $X$ compte les succès"), COURS_BINOMIALE_BERNOULLI),
   ];
   if (e.binomiale) {
     out.push(
@@ -59,7 +59,7 @@ function corrigeA(e: ExerciceLoiBinomialeA): EtapeCorrection[] {
       resultat("a", fx("Les épreuves sont identiques et indépendantes (le résultat de l'une ne change pas les autres), chacune a deux issues (succès ou échec) et $X$ compte les succès : les conditions sont réunies, $X$ suit une loi binomiale.")),
     );
     out.push(
-      utiliseCours("b", fx("$n$ = nombre d'épreuves, $p$ = probabilité d'un succès à une épreuve"), COURS_BINOMIALE_8),
+      utiliseCours("b", fx("$n$ = nombre d'épreuves, $p$ = probabilité d'un succès à une épreuve"), COURS_BINOMIALE_BERNOULLI),
       calcul("b", [ligne(`n=${e.n}`, "nombre d'épreuves"), ligne(`p=${pLatexA(e)}`, "probabilité du succès à chaque épreuve")]),
       resultat("b", fx(`$X\\sim${BIN(e.n, pLatexA(e))}$.`)),
       piege("b", fx("Prendre pour $p$ la probabilité de l'échec, ou pour $n$ le nombre de succès espérés.")),
@@ -67,7 +67,7 @@ function corrigeA(e: ExerciceLoiBinomialeA): EtapeCorrection[] {
   } else {
     out.push(resultat("a", fx(`${raison} $X$ ne suit donc pas une loi binomiale.`)));
     out.push(
-      utiliseCours("b", fx("Il suffit qu'une seule condition échoue pour que la loi ne soit pas binomiale"), COURS_BINOMIALE_8),
+      utiliseCours("b", fx("Il suffit qu'une seule condition échoue pour que la loi ne soit pas binomiale"), COURS_BINOMIALE_BERNOULLI),
       resultat("b", fx(`Condition non respectée : ${((c) => (c.startsWith("X ") ? c.replace(/^X /, "$X$ ") : c[0].toLowerCase() + c.slice(1)))(LIBELLES_CONDITION[e.condition ?? "nombre"])}`)),
       piege("b", fx("Conclure « binomiale » parce qu'il y a des répétitions : le nombre d'épreuves doit être fixé, les épreuves indépendantes, et $X$ doit compter des succès.")),
     );
@@ -91,17 +91,17 @@ function corrigeB(e: ExerciceLoiBinomialeB): EtapeCorrection[] {
   const { E: esp, V } = esperanceEtVariance(e.n, e.p);
   const mode = loi.map((r) => Number(r.n) / Number(r.d)).reduce((m, x, i, t) => (x > t[m] ? i : m), 0);
   return [
-    utiliseCours("a", fx(`$X\\sim${BIN(e.n, dl(e.p))}$ : pour $k=0,\\ldots,${e.n}$, $P(X=k)=C_n^k\\,p^k\\,(1-p)^{n-k}$`), COURS_BINOMIALE_8),
+    utiliseCours("a", fx(`$X\\sim${BIN(e.n, dl(e.p))}$ : pour $k=0,\\ldots,${e.n}$, $P(X=k)=C_n^k\\,p^k\\,(1-p)^{n-k}$`), COURS_BINOMIALE_BERNOULLI),
     calcul("a", Array.from({ length: e.n + 1 }, (_, k) => terme(e, k)).flat()),
     resultat("a", fx(`Loi de $X$ : ${loi.map((r, k) => `$P(X=${k})=${dec(r)}$`).join(" ; ")}.`)),
     verification("a", fx(`Les ${e.n + 1} probabilités ont pour somme 1.`)),
     piege("a", fx("Oublier $C_n^k$ : $p^k(1-p)^{n-k}$ n'est la probabilité que d'un seul ordre des succès et des échecs.")),
-    utiliseCours("b", fx("Le sommet du diagramme en barres est la valeur la plus probable, proche de $n\\times p$"), COURS_BINOMIALE_8),
+    utiliseCours("b", fx("Le sommet du diagramme en barres est la valeur la plus probable, proche de $n\\times p$"), COURS_BINOMIALE_BERNOULLI),
     resultat("b", fx(`Valeur la plus probable : $k=${mode}$, proche de $n\\times p=${dl(e.n * e.p)}$ ; ${e.p < 0.5 ? "le sommet est à gauche, les barres s'étirent vers la droite" : "le sommet est à droite, les barres s'étirent vers la gauche"}.`)),
-    utiliseCours("c", fx("Pour une loi binomiale : $E(X)=n\\,p$ et $V(X)=n\\,p\\,(1-p)$"), COURS_BINOMIALE_8),
+    utiliseCours("c", fx("Pour une loi binomiale : $E(X)=n\\,p$ et $V(X)=n\\,p\\,(1-p)$"), COURS_BINOMIALE_BERNOULLI),
     calcul("c", [ligne(`E(X)=${e.n}\\times ${dl(e.p)}=${dl(esp)}`, "n p"), ligne(`V(X)=${e.n}\\times ${dl(e.p)}\\times ${dl(1 - e.p)}=${dl(V)}`, "n p (1 − p)")]),
     resultat("c", fx(`$E(X)=${dl(esp)}$ et $V(X)=${dl(V)}$.`)),
-    utiliseCours("d", fx("L'écart-type est la racine carrée de la variance : $\\sigma(X)=\\sqrt{V(X)}$"), COURS_BINOMIALE_8),
+    utiliseCours("d", fx("L'écart-type est la racine carrée de la variance : $\\sigma(X)=\\sqrt{V(X)}$"), COURS_BINOMIALE_BERNOULLI),
     calcul("d", [ligne(`\\sigma(X)=\\sqrt{${dl(V)}}`, "racine de la variance"), ligne(suiteSigma(V), sigmaExact(V) ? "racine exacte" : "arrondi au centième")]),
     resultat("d", fx(`$\\sigma(X)${suiteSigma(V)}$.`)),
   ];
@@ -114,10 +114,10 @@ function corrigeC(e: ExerciceLoiBinomialeC): EtapeCorrection[] {
   const fr = frontiereC(e.p, e.seuil);
   const n = e.valeurN;
   return [
-    utiliseCours("a", fx("Sur $n$ épreuves indépendantes de même probabilité de succès $p$, « au moins un succès » est le contraire de « aucun succès » : $P=1-(1-p)^n$"), COURS_BINOMIALE_8),
+    utiliseCours("a", fx("Sur $n$ épreuves indépendantes de même probabilité de succès $p$, « au moins un succès » est le contraire de « aucun succès » : $P=1-(1-p)^n$"), COURS_BINOMIALE_BERNOULLI),
     calcul("a", [ligne(`P(\\text{aucun succès})=${q}^{n}`, `chaque épreuve échoue avec la probabilité 1 − p = ${q.replace("{,}", ",")}`), ligne(`P(\\text{au moins un succès})=1-${q}^{n}`, "événement contraire")]),
     resultat("a", fx(`On cherche le plus petit entier $n$ tel que $1-${q}^{n}>${s}$.`)),
-    utiliseCours("b", fx("On isole la puissance, puis on prend le logarithme : $\\ln(a^n)=n\\ln a$ ; diviser par un nombre négatif change le sens de l'inégalité"), COURS_BINOMIALE_8),
+    utiliseCours("b", fx("On isole la puissance, puis on prend le logarithme : $\\ln(a^n)=n\\ln a$ ; diviser par un nombre négatif change le sens de l'inégalité"), COURS_BINOMIALE_BERNOULLI),
     calcul("b", [
       ligne(`1-${q}^{n}>${s}`),
       ligne(`${q}^{n}<${u}`, "on isole la puissance"),
@@ -127,7 +127,7 @@ function corrigeC(e: ExerciceLoiBinomialeC): EtapeCorrection[] {
     ]),
     resultat("b", fx(`$n>${ar(fr, 2)}$ (environ).`)),
     piege("b", fx(`Garder le sens « $<$ » après la division : $\\ln(${q})$ est négatif, le sens de l'inégalité change.`)),
-    utiliseCours("c", fx("$n$ est un nombre entier : on prend le premier entier qui vérifie l'inéquation"), COURS_BINOMIALE_8),
+    utiliseCours("c", fx("$n$ est un nombre entier : on prend le premier entier qui vérifie l'inéquation"), COURS_BINOMIALE_BERNOULLI),
     calcul("c", [ligne(`n=${n}`, `premier entier au-delà de ${ar(fr, 2).replace("{,}", ",")}`)]),
     resultat("c", fx(`Il faut au minimum ${n} ${uniteC(e)}.`)),
     verification("c", fx(`$1-${q}^{${n - 1}}\\approx ${ar(1 - (1 - e.p) ** (n - 1), 4)}<${s}$ et $1-${q}^{${n}}\\approx ${ar(1 - (1 - e.p) ** n, 4)}>${s}$.`)),

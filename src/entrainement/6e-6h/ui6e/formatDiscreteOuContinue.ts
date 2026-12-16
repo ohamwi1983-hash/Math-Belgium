@@ -14,7 +14,7 @@ type E = Exercice114;
 type P = Phase114;
 const t = tx;
 const l = lx;
-const C4 = COURS(4);
+const C6 = COURS(6);
 
 export const nomNature = (n: Nature114) => (n === "discrete" ? "discrète" : "continue");
 
@@ -108,11 +108,11 @@ export function piegeTexte114(e: E, p: P, choix: string): Frag[] | null {
 export function aide1_114(_e: E, p: P): AideEcran {
   switch (p) {
     case "nature":
-      return { texte: [t(`Cours ${C4} : une variable discrète prend des valeurs qu'on peut énumérer une à une (en nombre fini ou non) — souvent, on compte ; une variable continue prend toutes les valeurs réelles d'un intervalle — on mesure exactement.`)] };
+      return { texte: [t(`Cours ${C6} : une variable discrète prend des valeurs qu'on peut énumérer une à une (en nombre fini ou non) — souvent, on compte ; une variable continue prend toutes les valeurs réelles d'un intervalle — on mesure exactement.`)] };
     case "valeurs":
       return { texte: [t("Une variable discrète a un ensemble de valeurs isolées (entre accolades) ; une variable continue a pour valeurs tout un intervalle.")] };
     case "outil":
-      return { texte: [t(`Tableau du cours ${C4} : en discret, la loi donne la probabilité de chaque valeur (on additionne) ; en continu, la densité donne la probabilité d'un intervalle (on intègre).`)] };
+      return { texte: [t(`Tableau du cours ${C6} : en discret, la loi donne la probabilité de chaque valeur (on additionne) ; en continu, la densité donne la probabilité d'un intervalle (on intègre).`)] };
   }
 }
 

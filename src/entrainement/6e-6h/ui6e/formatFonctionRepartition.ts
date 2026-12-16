@@ -241,13 +241,13 @@ export function aide1_112(_e: E, p: P): AideEcran {
     case "queue":
       return { texte: [t(`Événement contraire ${COURS(1)} : `), l("P(X>a)=1-F(a)"), t(" ; « au moins k » est le contraire de « au plus la valeur juste avant k ».")] };
     case "choix":
-      return { texte: [t(`Une fonction de répartition ${COURS(3)} est croissante, vaut 0 à gauche, 1 à droite, et (pour une variable continue) ne fait aucun saut.`)] };
+      return { texte: [t(`Une fonction de répartition ${COURS(5)} est croissante, vaut 0 à gauche, 1 à droite, et (pour une variable continue) ne fait aucun saut.`)] };
     case "proba":
-      return { texte: [t(`Propriétés de F ${COURS(3)} :`)], latex: "P(X\\leq a)=F(a)\\qquad P(X>a)=1-F(a)" };
+      return { texte: [t(`Propriétés de F ${COURS(5)} :`)], latex: "P(X\\leq a)=F(a)\\qquad P(X>a)=1-F(a)" };
     case "intervalleC":
-      return { texte: [t(`Propriétés de F ${COURS(3)} : strict ou large ne change rien en continu :`)], latex: "P(a<X<b)=F(b)-F(a)" };
+      return { texte: [t(`Propriétés de F ${COURS(5)} : strict ou large ne change rien en continu :`)], latex: "P(a<X<b)=F(b)-F(a)" };
     case "densite":
-      return { texte: [t(`La densité est la dérivée de la fonction de répartition ${COURS(3)} :`)], latex: "f=F'" };
+      return { texte: [t(`La densité est la dérivée de la fonction de répartition ${COURS(5)} :`)], latex: "f=F'" };
   }
 }
 

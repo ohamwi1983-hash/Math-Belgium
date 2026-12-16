@@ -297,10 +297,10 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'analyse-combinatoire', sectionId: 'denombrementproblemes', quizTheme: 'denombrementProblemes', label: '', quizChapitre: 7 },
   { chapitreSlug: 'analyse-combinatoire', sectionId: 'probabilitehypergeometrique', quizTheme: 'probabiliteHypergeometrique', label: '', quizChapitre: 7 },
   { chapitreSlug: 'analyse-combinatoire', sectionId: 'binomialesequence', quizTheme: 'binomialeSequence', label: '', quizChapitre: 7 },
-  { chapitreSlug: 'variables-aleatoires', sectionId: 'variablesdiscretes', quizTheme: 'variablesDiscretesEsperance', label: '', quizChapitre: 8 },
-  { chapitreSlug: 'variables-aleatoires', sectionId: 'loibinomiale', quizTheme: 'loiBinomiale', label: '', quizChapitre: 8 },
-  { chapitreSlug: 'variables-aleatoires', sectionId: 'loinormale', quizTheme: 'loiNormale', label: '', quizChapitre: 8 },
-  { chapitreSlug: 'variables-aleatoires', sectionId: 'extensionsbayes', quizTheme: 'extensionsBinomialeNormaleBayes', label: '', quizChapitre: 8 },
+  { chapitreSlug: 'variables-aleatoires', sectionId: 'esperance-ecart-type', quizTheme: 'variablesDiscretesEsperance', label: 'Variables aléatoires discrètes et espérance', quizChapitre: 8 },
+  { chapitreSlug: 'variables-aleatoires', sectionId: 'bernoulli-binomiale', quizTheme: 'loiBinomiale', label: 'Loi binomiale', quizChapitre: 8 },
+  { chapitreSlug: 'variables-aleatoires', sectionId: 'calculer-avec-phi', quizTheme: 'loiNormale', label: 'Loi normale', quizChapitre: 8 },
+  { chapitreSlug: 'variables-aleatoires', sectionId: 'epreuves-composees-bayes', quizTheme: 'extensionsBinomialeNormaleBayes', label: 'Extensions : binomiale, normale et Bayes', quizChapitre: 8 },
   { chapitreSlug: 'variables-aleatoires', sectionId: 'loipoisson', quizTheme: 'loiPoisson', label: '', quizChapitre: 8 },
   { chapitreSlug: 'variables-aleatoires', sectionId: 'variablecontinue', quizTheme: 'densiteUniformeContinue', label: '', quizChapitre: 8 },
   { chapitreSlug: 'lieux-geometriques', sectionId: 'points-droites-remarquables', quizTheme: 'pointsDroitesRemarquablesTriangle', label: '' },
@@ -2940,24 +2940,31 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
     // Appariement PAR CLÉ (build strict : `CHAPITRES_ENONCES_VERIFIES`, audit 6e ch. 8, lot F) — la
     // clé est le badge (`exemple`) ou le label (`exempleLibre`) du bloc ; chaque énoncé reprend les
     // nombres du cours ; une démonstration dit QUOI démontrer, jamais la méthode.
-    variablesdiscretes: [
+    'loi-et-repartition': [
+      { cle: 'le plus grand de deux dés', enonce: "On lance deux dés équilibrés ; $X$ est le plus grand des deux résultats (le nombre commun si les dés sont égaux). Établis la loi de probabilité de $X$ et son diagramme en bâtons, puis calcule $F(4)$, $P(X\\geq5)$ et $P(2<X\\leq5)$." },
+    ],
+    'esperance-ecart-type': [
       { cle: 'construire la loi, calculer E(X), V(X) et σ(X)', enonce: "Une variable aléatoire $X$ prend les valeurs $2$, $3$, $4$, $5$, $6$ avec les probabilités $0{,}15$ ; $0{,}25$ ; $0{,}30$ ; $0{,}20$ ; $0{,}10$. Vérifie que cette loi est valide, puis calcule $E(X)$, $V(X)$ et $\\sigma(X)$." },
       { cle: 'formule de König', enonce: "Démontre que, pour toute variable aléatoire discrète $X$, $V(X)=E(X^2)-[E(X)]^2$." },
       { cle: 'ce jeu est-il favorable', enonce: "À un jeu, le gain net du joueur vaut $-2$ € avec la probabilité $0{,}4$, $3$ € avec la probabilité $0{,}35$ et $5$ € avec la probabilité $0{,}25$. Ce jeu est-il favorable, équitable ou défavorable au joueur ? Justifie." },
       { cle: 'trouver la mise m qui rend le jeu équitable', enonce: "Un jeu offre un gain brut de $10$ € (probabilité $0{,}2$), de $4$ € (probabilité $0{,}3$) ou de $-6$ € (probabilité $0{,}5$). L'organisateur demande une mise $m$, retirée du gain brut. Détermine la mise qui rend le jeu équitable." },
-      { cle: 'tirage sans remise (10 boules, dont 4 rouges)', enonce: "Une urne contient 10 boules, dont 4 rouges. On tire 3 boules sans remise, et $X$ compte les boules rouges obtenues. Détermine la loi de probabilité de $X$, puis $E(X)$." },
-      { cle: "résultat d'un dé équilibré", enonce: "On lance un dé équilibré à 6 faces ; $X$ est le résultat obtenu. Calcule $E(X)$ et $V(X)$." },
-      { cle: 'loi uniforme sur 1, 2, …, n', enonce: "Soit $X$ une variable aléatoire uniforme sur les entiers $1, 2, \\ldots, n$. Démontre que $E(X)=\\dfrac{n+1}{2}$ et que $V(X)=\\dfrac{n^2-1}{12}$ (tu peux utiliser $\\sum_{k=1}^{n}k^2=\\dfrac{n(n+1)(2n+1)}{6}$)." },
       { cle: 'E(aX + b) = aE(X) + b', enonce: "Soit $X$ une variable aléatoire discrète et $a$, $b$ deux réels. Démontre que $E(aX+b)=a\\,E(X)+b$, que $V(aX+b)=a^2\\,V(X)$ et que $\\sigma(aX+b)=|a|\\,\\sigma(X)$." },
       { cle: 'des points aux euros', enonce: "À un jeu, le nombre de points $X$ gagnés a pour espérance $3$ et pour écart-type $2$. Chaque point rapporte $0{,}50$ €, et la partie coûte $1$ €. Calcule l'espérance, la variance et l'écart-type du gain net en euros, sans reconstruire sa loi." },
     ],
-    loibinomiale: [
+    'uniforme-discrete': [
+      { cle: "résultat d'un dé équilibré", enonce: "On lance un dé équilibré à 6 faces ; $X$ est le résultat obtenu. Calcule $E(X)$ et $V(X)$." },
+      { cle: 'loi uniforme sur 1, 2, …, n', enonce: "Soit $X$ une variable aléatoire uniforme sur les entiers $1, 2, \\ldots, n$. Démontre que $E(X)=\\dfrac{n+1}{2}$ et que $V(X)=\\dfrac{n^2-1}{12}$ (tu peux utiliser $\\sum_{k=1}^{n}k^2=\\dfrac{n(n+1)(2n+1)}{6}$)." },
+      { cle: 'une roue à 5 secteurs égaux', enonce: "Une roue de loterie a 5 secteurs de même taille, qui rapportent 10 €, 20 €, 30 €, 40 € et 50 €. $X$ est le gain d'un tour de roue. Calcule $E(X)$ et $V(X)$ avec les formules de la loi uniforme discrète, puis vérifie $V(X)$ par la définition." },
+    ],
+    'bernoulli-binomiale': [
+      { cle: 'tirage sans remise (10 boules, dont 4 rouges)', enonce: "Une urne contient 10 boules, dont 4 rouges. On tire 3 boules sans remise, et $X$ compte les boules rouges obtenues. Détermine la loi de probabilité de $X$, puis $E(X)$." },
       { cle: 'loi complète, espérance et écart-type de 5 tirs', enonce: "Une joueuse réussit un tir avec la probabilité $0{,}4$ ; elle tire 5 fois, ses tirs étant indépendants, et $X$ compte ses tirs réussis. Établis la loi de probabilité complète de $X$, puis calcule $E(X)$, $V(X)$ et $\\sigma(X)$." },
       { cle: 'la somme des probabilités binomiales vaut 1', enonce: "Soit $X\\sim\\mathcal{B}(n\\,;p)$. Démontre que $\\displaystyle\\sum_{k=0}^{n}P(X=k)=1$." },
       { cle: 'E(X) = 3p et V(X) = 3p(1 − p)', enonce: "Soit $X\\sim\\mathcal{B}(3\\,;p)$. Démontre que $E(X)=3p$ et que $V(X)=3p(1-p)$." },
       { cle: 'E(X) = np pour toute loi binomiale', enonce: "Soit $X\\sim\\mathcal{B}(n\\,;p)$. Démontre que $E(X)=np$." },
       { cle: 'combien de tickets pour dépasser 90 %', enonce: "Un ticket à gratter est gagnant avec la probabilité $0{,}1$, indépendamment des autres. Combien de tickets faut-il acheter, au minimum, pour que la probabilité d'avoir au moins un ticket gagnant dépasse $0{,}9$ ?" },
       { cle: 'le plus petit n tel que', enonce: "Soit $0<p<1$ et $0<s<1$. Démontre que le plus petit entier $n$ tel que $1-(1-p)^n>s$ est le plus petit entier strictement supérieur à $\\dfrac{\\ln(1-s)}{\\ln(1-p)}$." },
+      { cle: 'avec ou sans remise : même espérance', enonce: "Une urne contient 10 boules, dont 4 rouges ; on tire 3 boules et $X$ compte les boules rouges. Compare la loi de $X$ quand on tire sans remise, puis avec remise, ainsi que leurs espérances et leurs variances." },
     ],
     variablecontinue: [
       { cle: 'P(a < X ≤ b) = F(b) − F(a) et P(X = a) = 0', enonce: "Soit $X$ une variable aléatoire continue de densité $f$ et de fonction de répartition $F$. Démontre que $P(a<X\\leq b)=F(b)-F(a)=\\displaystyle\\int_a^b f(t)\\,dt$, puis que $P(X=a)=0$." },
@@ -2971,9 +2978,12 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
       { cle: 'loi uniforme sur [a ; b]', enonce: "Soit $X$ une variable aléatoire uniforme sur $[a\\,;b]$. Démontre que sa densité vaut $\\dfrac{1}{b-a}$, puis que $E(X)=\\dfrac{a+b}{2}$ et $V(X)=\\dfrac{(b-a)^2}{12}$." },
       { cle: "temps d'attente d'un bus", enonce: "Un bus passe toutes les 20 minutes ; ton temps d'attente $X$ (en minutes) suit la loi uniforme sur $[0\\,;20]$. Calcule la probabilité d'attendre au plus 5 minutes, puis plus de 12 minutes, ainsi que $E(X)$ et $\\sigma(X)$." },
       { cle: 'un intervalle qui déborde', enonce: "Un train arrive au hasard entre 7 h 10 et 7 h 30 : le nombre de minutes $X$ après 7 h suit la loi uniforme sur $[10\\,;30]$. Calcule $P(X\\leq15)$, la probabilité que le train arrive entre 7 h 20 et 7 h 40, et $E(X)$." },
+      { cle: 'un nombre au hasard dans [0 ; 1]', enonce: "Un tableur tire au hasard un nombre $X$ de $[0\\,;1]$, selon la loi uniforme. Calcule $P(0{,}25\\leq X\\leq0{,}7)$, $P(X>0{,}9)$ et $F(0{,}4)$, puis $E(X)$ et $\\sigma(X)$." },
     ],
-    loinormale: [
+    'courbe-de-gauss': [
       { cle: 'hors de [30 ; 70]', enonce: "Les résultats à un test suivent la loi $\\mathcal{N}(50\\,;10)$. À l'aide de la règle empirique, estime la proportion des candidats dont le score est en dehors de $[30\\,;70]$, puis celle des candidats qui dépassent 70." },
+    ],
+    'calculer-avec-phi': [
       { cle: 'Z = (X − μ) ÷ σ', enonce: "Soit $X$ une variable aléatoire d'espérance $\\mu$ et d'écart-type $\\sigma>0$. Démontre que $Z=\\dfrac{X-\\mu}{\\sigma}$ a une espérance nulle et un écart-type égal à 1." },
       { cle: 'P(X ≤ 65), P(X ≥ 65), P(X ≤ 35)', enonce: "Les résultats à un test suivent la loi $\\mathcal{N}(50\\,;10)$. À l'aide de la table de $\\Phi$, calcule $P(X\\leq65)$, $P(X\\geq65)$ et $P(X\\leq35)$." },
       { cle: 'Φ(−z) = 1 − Φ(z)', enonce: "Soit $Z\\sim\\mathcal{N}(0\\,;1)$ et $\\Phi$ sa fonction de répartition. Démontre que $\\Phi(-z)=1-\\Phi(z)$ pour tout réel $z$, puis que $P(-k\\leq Z\\leq k)=2\\Phi(k)-1$ pour tout $k>0$." },
@@ -2983,13 +2993,21 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
       { cle: 'retrouver la moyenne μ', enonce: "La taille d'adultes suit une loi normale d'écart-type $6$ cm, et 10 % d'entre eux mesurent plus de 185 cm. Détermine la taille moyenne $\\mu$." },
       { cle: "retrouver l'écart-type σ", enonce: "Une machine remplit des paquets de masse moyenne 500 g, selon une loi normale ; 2 % des paquets pèsent moins de 490 g. Détermine l'écart-type $\\sigma$ de la masse." },
       { cle: 'deux proportions : retrouver μ et σ', enonce: "Une variable $X$ suit une loi normale, avec $P(X\\leq40)=0{,}1587$ et $P(X\\geq80)=0{,}0228$. Détermine $\\mu$ et $\\sigma$." },
+      { cle: "de part et d'autre de la moyenne", enonce: "Le temps de trajet $X$ (en minutes) d'un élève suit la loi $\\mathcal{N}(20\\,;4)$. À l'aide de la table de $\\Phi$, calcule la probabilité que le trajet dure entre 17 et 26 minutes." },
+      { cle: 'intervalle centré de probabilité donnée', enonce: "La durée de vie $X$ (en heures) d'une ampoule suit la loi $\\mathcal{N}(1\\,000\\,;80)$. Détermine le réel $a>0$ tel que $P(1\\,000-a\\leq X\\leq1\\,000+a)=0{,}7$." },
     ],
-    extensionsbayes: [
+    'tester-normalite': [
+      { cle: '500 pains', enonce: "Une boulangerie pèse 500 pains : moyenne 402 g, médiane 401 g, mode 401 g, écart-type 6 g ; 340 pains pèsent entre 396 et 408 g, 478 entre 390 et 414 g, 499 entre 384 et 420 g. Peut-on accepter que la masse suive la loi $\\mathcal{N}(402\\,;6)$ ? Estime ensuite le nombre de pains de moins de 390 g." },
+      { cle: 'une série qui ne suit pas une loi normale', enonce: "On relève l'attente de 200 clients à un guichet : moyenne 6 min, médiane 4 min, mode 2 min, écart-type 5 min. Peut-on accepter le modèle $\\mathcal{N}(6\\,;5)$ ? Justifie." },
+    ],
+    'binomiale-vers-normale': [
+      { cle: "100 lancers d'une pièce : approcher P(X ≤ 55)", enonce: "On lance 100 fois une pièce équilibrée ; $X$ compte les « pile ». Vérifie que l'on peut approcher la loi de $X$ par une loi normale, détermine ses paramètres, puis estime $P(X\\leq55)$." },
+      { cle: 'au moins 60 « pile », puis exactement 50', enonce: "On lance 100 fois une pièce équilibrée ; $X$ compte les « pile ». Estime $P(X\\geq60)$ et $P(X=50)$ par une loi normale, avec la correction de continuité." },
+    ],
+    'epreuves-composees-bayes': [
       { cle: 'un badge à deux épreuves indépendantes', enonce: "Pour obtenir un badge, il faut réussir deux épreuves indépendantes, de probabilités de réussite $0{,}5$ et $0{,}3$. Calcule la probabilité d'obtenir le badge en une tentative, puis le nombre minimal de tentatives indépendantes pour que la probabilité de l'obtenir au moins une fois dépasse $0{,}8$." },
       { cle: 'assurance, 3 profils de risque', enonce: "Une compagnie d'assurance classe ses clients en 3 catégories : $30\\,\\%$ à faible risque (probabilité de sinistre $0{,}10$), $45\\,\\%$ à risque moyen ($0{,}20$) et $25\\,\\%$ à haut risque ($0{,}40$). Calcule la probabilité qu'un client ait un sinistre, puis la probabilité qu'un client sinistré soit à haut risque." },
       { cle: 'formule de Bayes à 3 catégories', enonce: "Une population est partagée en trois catégories $C_1$, $C_2$, $C_3$, et $S$ est un événement de probabilité non nulle. Démontre que $P(C_j\\mid S)=\\dfrac{P(C_j)\\,P(S\\mid C_j)}{P(C_1)\\,P(S\\mid C_1)+P(C_2)\\,P(S\\mid C_2)+P(C_3)\\,P(S\\mid C_3)}$." },
-      { cle: "100 lancers d'une pièce : approcher P(X ≤ 55)", enonce: "On lance 100 fois une pièce équilibrée ; $X$ compte les « pile ». Vérifie que l'on peut approcher la loi de $X$ par une loi normale, détermine ses paramètres, puis estime $P(X\\leq55)$." },
-      { cle: 'au moins 60 « pile », puis exactement 50', enonce: "On lance 100 fois une pièce équilibrée ; $X$ compte les « pile ». Estime $P(X\\geq60)$ et $P(X=50)$ par une loi normale, avec la correction de continuité." },
       { cle: 'offre à 3 formules', enonce: "Une entreprise propose 3 formules d'abonnement : Basique à 15 € ($20\\,\\%$ des clients), Standard à 35 € ($30\\,\\%$) et Premium à 60 € (les autres clients). Calcule le prix moyen payé par un client, puis la recette attendue pour 500 clients." },
     ],
     loipoisson: [
@@ -3000,6 +3018,7 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
       { cle: 'tend vers exp(−λ)', enonce: "Soit $\\lambda>0$. Démontre que $\\left(1-\\dfrac{\\lambda}{n}\\right)^n$ tend vers $e^{-\\lambda}$ quand $n$ tend vers $+\\infty$." },
       { cle: 'E(X) = λ pour une loi de Poisson', enonce: "Soit $X$ une variable aléatoire de Poisson de paramètre $\\lambda$. En admettant que $\\displaystyle\\sum_{j=0}^{+\\infty}\\dfrac{\\lambda^j}{j!}=e^{\\lambda}$, démontre que $E(X)=\\lambda$." },
       { cle: "λ inconnu, puis le seuil d'alerte", enonce: "Dans une région, la probabilité qu'aucun cas d'une maladie rare ne soit signalé un mois donné vaut $0{,}135$ ; le nombre de cas par mois suit une loi de Poisson. Détermine son paramètre, la valeur la plus probable, puis le plus petit nombre de cas $k$ tel que $P(X\\geq k)<0{,}05$." },
+      { cle: "défauts d'un rouleau de tissu", enonce: "Un rouleau de 300 m de tissu a 180 petits défauts, répartis au hasard ; le nombre $X$ de défauts sur un mètre suit une loi de Poisson. Détermine $\\lambda$, puis $P(X=0)$ et $P(X\\geq2)$. Combien de mètres sans défaut attend-on sur le rouleau ?" },
     ],
   },
   // 5e (6h), « Nombres réels et suites », partie « Les nombres réels » (chantier A, 26/11/2026) — appariement PAR CLÉ
@@ -7421,7 +7440,15 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
     ],
   },
   'variables-aleatoires': {
-    variablesdiscretes: [
+    'loi-et-repartition': [
+      {
+        enonce:
+          "« Au moins $k$ » et « au plus $k$ » ne sont presque jamais des événements contraires. Pourquoi, et quel est le véritable contraire de « au moins $k$ » ?",
+        corrige:
+          "Deux événements sont contraires seulement s'ils ne partagent aucune valeur ET couvrent ensemble toutes les valeurs possibles. « Au moins $k$ » et « au plus $k$ » partagent toujours la valeur $X=k$ elle-même — ils ne sont donc jamais disjoints, même si leurs probabilités semblent parfois s'additionner à 1. Le vrai contraire de « au moins $k$ » est « au plus $k-1$ », qui exclut cette fois complètement la valeur frontière.",
+      },
+    ],
+    'esperance-ecart-type': [
       {
         enonce:
           "Pourquoi l'espérance $E(X)$ ne tombe-t-elle presque jamais sur une des valeurs que $X$ peut réellement prendre ?",
@@ -7434,14 +7461,8 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
         corrige:
           "L'espérance ne renseigne que sur le résultat moyen à long terme, jamais sur la dispersion des résultats individuels autour de cette moyenne. Deux jeux équitables (espérance nulle) peuvent avoir des gains très différents en valeur absolue — ±1 € pour l'un, ±100 € pour l'autre — sans que l'espérance s'en aperçoive. C'est l'écart-type $\\sigma(X)$ qui mesure cette dispersion : plus il est grand, plus les résultats individuels s'éloignent typiquement de la moyenne, donc plus le jeu est risqué.",
       },
-      {
-        enonce:
-          "« Au moins $k$ » et « au plus $k$ » ne sont presque jamais des événements contraires. Pourquoi, et quel est le véritable contraire de « au moins $k$ » ?",
-        corrige:
-          "Deux événements sont contraires seulement s'ils ne partagent aucune valeur ET couvrent ensemble toutes les valeurs possibles. « Au moins $k$ » et « au plus $k$ » partagent toujours la valeur $X=k$ elle-même — ils ne sont donc jamais disjoints, même si leurs probabilités semblent parfois s'additionner à 1. Le vrai contraire de « au moins $k$ » est « au plus $k-1$ », qui exclut cette fois complètement la valeur frontière.",
-      },
     ],
-    loibinomiale: [
+    'bernoulli-binomiale': [
       {
         enonce:
           "Pourquoi le coefficient $C_n^k$ est-il indispensable dans la formule de la loi binomiale, alors que $p^k(1-p)^{n-k}$ donne déjà une probabilité ?",
@@ -7497,13 +7518,15 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
           "Comme la densité est constante, aucune valeur n'est plus probable qu'une autre : la distribution est parfaitement symétrique par rapport au centre de $[a;b]$. L'espérance, étant une moyenne pondérée, coïncide alors nécessairement avec ce centre de symétrie — exactement comme la moyenne d'une série de points également espacés et équiprobables tombe toujours en leur milieu.",
       },
     ],
-    loinormale: [
+    'courbe-de-gauss': [
       {
         enonce:
           "La règle empirique dit qu'environ $95{,}4\\,\\%$ des valeurs sont dans $[\\mu-2\\sigma\\,;\\mu+2\\sigma]$, donc environ $4{,}6\\,\\%$ en dehors. Pourquoi la probabilité d'être seulement au-dessus de $\\mu+2\\sigma$ (un seul côté) vaut-elle la moitié de ce complément, et pas le complément entier ?",
         corrige:
           "La courbe de la loi normale est symétrique par rapport à $\\mu$ : la zone « en dehors de l'intervalle » se compose de deux queues, une au-dessus de $\\mu+2\\sigma$ et une au-dessous de $\\mu-2\\sigma$, parfaitement identiques par symétrie. Le complément total (environ $4{,}6\\,\\%$) se partage donc également entre les deux ; isoler un seul côté revient à ne garder que l'une des deux moitiés, soit environ $2{,}3\\,\\%$.",
       },
+    ],
+    'calculer-avec-phi': [
       {
         enonce:
           "Pourquoi est-il nécessaire de standardiser $X$ (calculer $Z=(X-\\mu)/\\sigma$) avant de pouvoir utiliser la table de $\\Phi$ ?",
@@ -7517,7 +7540,15 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
           "$\\Phi(z)$ n'est pas la densité elle-même, mais l'aire **cumulée à gauche** de $z$ — et cette aire cumulée n'a aucune raison d'être symétrique même si la courbe qu'elle mesure l'est. $\\Phi(-z)$ est la petite aire de la queue gauche, $\\Phi(z)$ (pour $z>0$) est la grande aire qui inclut toute la partie gauche plus la moitié droite jusqu'à $z$ : la vraie relation issue de cette symétrie est $\\Phi(-z)=1-\\Phi(z)$, une symétrie par rapport au point $(0\\,;0{,}5)$, pas par rapport à l'axe des ordonnées.",
       },
     ],
-    extensionsbayes: [
+    'binomiale-vers-normale': [
+      {
+        enonce:
+          "Avec les conventions de ce cours, les approximations binomiale → normale ($n>30$, $0{,}3<p<0{,}7$) et binomiale → Poisson ($n\\geq30$, $p\\leq0{,}1$, $np\\leq15$) ne se recouvrent pas. Pourquoi chacune convient-elle à son régime, et que faire pour un $p$ intermédiaire comme $p=0{,}2$ ?",
+        corrige:
+          "Chaque approximation remplace la binomiale par une loi dont la forme lui ressemble dans un régime particulier : la loi normale, symétrique, convient quand $p$ n'est pas trop proche de 0 ou de 1 (la binomiale devient alors presque symétrique) ; la loi de Poisson modélise des comptages d'événements rares et convient quand $p$ est proche de 0. Pour un $p$ intermédiaire, les conditions du cours ne valident aucune des deux : on calcule avec la loi binomiale exacte (à la calculatrice). Ces conditions sont des conventions prudentes : pour un très grand $n$ (par exemple $n=1000$, $p=0{,}2$), l'approximation normale serait en fait excellente.",
+      },
+    ],
+    'epreuves-composees-bayes': [
       {
         enonce:
           "Pourquoi la probabilité que deux épreuves indépendantes réussissent TOUTES LES DEUX se calcule-t-elle en multipliant leurs probabilités, et jamais en les additionnant ?",
@@ -7529,12 +7560,6 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
           "Quelle est la différence entre une probabilité a priori et une probabilité a posteriori dans le théorème de Bayes, et pourquoi les confondre est une erreur ?",
         corrige:
           "La probabilité a priori ($P(C_j)$) décrit la proportion de la catégorie $C_j$ avant toute observation — ce qu'on sait sur la population en général. La probabilité a posteriori ($P(C_j\\mid S)$) intègre l'information apportée par un critère effectivement observé, et peut donc être très différente de $P(C_j)$ si ce critère est plus ou moins fréquent selon la catégorie. Répondre $P(C_j)$ à une question posée après observation du critère revient à ignorer complètement cette information nouvelle, alors que c'est justement elle que le théorème de Bayes permet d'exploiter.",
-      },
-      {
-        enonce:
-          "Avec les conventions de ce cours, les approximations binomiale → normale ($n>30$, $0{,}3<p<0{,}7$) et binomiale → Poisson ($n\\geq30$, $p\\leq0{,}1$, $np\\leq15$) ne se recouvrent pas. Pourquoi chacune convient-elle à son régime, et que faire pour un $p$ intermédiaire comme $p=0{,}2$ ?",
-        corrige:
-          "Chaque approximation remplace la binomiale par une loi dont la forme lui ressemble dans un régime particulier : la loi normale, symétrique, convient quand $p$ n'est pas trop proche de 0 ou de 1 (la binomiale devient alors presque symétrique) ; la loi de Poisson modélise des comptages d'événements rares et convient quand $p$ est proche de 0. Pour un $p$ intermédiaire, les conditions du cours ne valident aucune des deux : on calcule avec la loi binomiale exacte (à la calculatrice). Ces conditions sont des conventions prudentes : pour un très grand $n$ (par exemple $n=1000$, $p=0{,}2$), l'approximation normale serait en fait excellente.",
       },
     ],
     loipoisson: [

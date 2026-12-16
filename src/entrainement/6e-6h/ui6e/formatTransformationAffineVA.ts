@@ -14,7 +14,7 @@ type E = Exercice111;
 type P = Phase111;
 const t = tx;
 const l = lx;
-const C1 = COURS(1);
+const C2 = COURS(2);
 
 /** Donnée de dispersion de X, en KaTeX (« V(X)=6{,}25 » ou « \sigma(X)=2{,}5 »), unité éventuelle. */
 function dispersion(e: E, unite: string): Frag[] {
@@ -110,11 +110,11 @@ export function aide1_111(_e: E, p: P): AideEcran {
     case "coefficients":
       return { texte: [t("Exprime la quantité Y à l'aide de X, comme dans la situation : a multiplie X, b est la partie fixe (ajoutée ou retirée).")] };
     case "esperance":
-      return { texte: [t(`Linéarité de l'espérance ${C1} :`)], latex: "E(aX+b)=a\\,E(X)+b" };
+      return { texte: [t(`Linéarité de l'espérance ${C2} :`)], latex: "E(aX+b)=a\\,E(X)+b" };
     case "variance":
-      return { texte: [t(`Variance d'une transformation affine ${C1} : b décale toutes les valeurs sans changer leur dispersion, a la multiplie, et la variance porte le carré :`)], latex: "V(aX+b)=a^2\\,V(X)" };
+      return { texte: [t(`Variance d'une transformation affine ${C2} : b décale toutes les valeurs sans changer leur dispersion, a la multiplie, et la variance porte le carré :`)], latex: "V(aX+b)=a^2\\,V(X)" };
     case "ecartType":
-      return { texte: [t(`Écart-type ${C1} : racine carrée de la variance, donc positif :`)], latex: "\\sigma(aX+b)=|a|\\,\\sigma(X)" };
+      return { texte: [t(`Écart-type ${C2} : racine carrée de la variance, donc positif :`)], latex: "\\sigma(aX+b)=|a|\\,\\sigma(X)" };
   }
 }
 

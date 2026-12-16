@@ -1870,7 +1870,7 @@ export const analyseCombinatoire: ChapterContent = {
         {
           kind: 'historique',
           titre: R`Galton et sa planche à billes`,
-          text: R`L'Anglais **Francis Galton** (1822–1911) fait construire cette planche dans les années 1870. Il la décrit en 1889 dans son livre « Natural Inheritance » (« L'hérédité naturelle »). Galton étudie les tailles des parents et de leurs enfants. Sa planche montre pourquoi tant de mesures forment une cloche : beaucoup de valeurs au milieu, peu aux extrémités. Cette cloche, c'est la loi normale ([[6e-6h/variables-aleatoires#loinormale]]).`,
+          text: R`L'Anglais **Francis Galton** (1822–1911) fait construire cette planche dans les années 1870. Il la décrit en 1889 dans son livre « Natural Inheritance » (« L'hérédité naturelle »). Galton étudie les tailles des parents et de leurs enfants. Sa planche montre pourquoi tant de mesures forment une cloche : beaucoup de valeurs au milieu, peu aux extrémités. Cette cloche, c'est la loi normale ([[6e-6h/variables-aleatoires#courbe-de-gauss]]).`,
         },
       ],
     },
@@ -2953,7 +2953,7 @@ export const analyseCombinatoire: ChapterContent = {
         {
           kind: 'para',
           text:
-            'La loi binomiale revient dans [[6e-6h/variables-aleatoires#loibinomiale]]. Tu y calculeras aussi le nombre moyen de succès : l\'espérance $E(X) = np$.',
+            'La loi binomiale revient dans [[6e-6h/variables-aleatoires#bernoulli-binomiale]]. Tu y calculeras aussi le nombre moyen de succès : l\'espérance $E(X) = np$.',
         },
         {
           kind: 'entrainement',

@@ -3,7 +3,7 @@ import type { ExerciceLoiPoisson, ExerciceLoiPoissonA, ExerciceLoiPoissonB } fro
 import { lambdaA } from "../../moteur6e/verificationLoiPoisson";
 import { evenementB } from "../../ui6e/formatLoiPoisson";
 import { calcul, finaliserCombinatoire, fx, ligne, piege, resultat, utiliseCours, verification } from "../../ui6e/corrigeCombinatoire";
-import { BIN, COURS_POISSON, ar, dl } from "../../ui6e/corrigeVariablesAleatoires";
+import { BIN, COURS_POISSON_13, ar, dl } from "../../ui6e/corrigeVariablesAleatoires";
 import { resultatB } from "./familles";
 import { probabilitePoisson } from "./poisson";
 
@@ -39,16 +39,16 @@ function formule(lam: number, k: number): LigneCalcul[] {
 function corrigeA(e: ExerciceLoiPoissonA): EtapeCorrection[] {
   const lam = lambdaA(e);
   const out: EtapeCorrection[] = [
-    utiliseCours("a", fx(`$X\\sim${BIN(e.n, dl(e.pCentiemes / 100))}$ ; on peut l'approcher par une loi de Poisson si $n\\geq 30$, $p\\leq 0{,}1$ et $n\\times p\\leq 15$, conventions du cours`), COURS_POISSON),
+    utiliseCours("a", fx(`$X\\sim${BIN(e.n, dl(e.pCentiemes / 100))}$ ; on peut l'approcher par une loi de Poisson si $n\\geq 30$, $p\\leq 0{,}1$ et $n\\times p\\leq 15$, conventions du cours`), COURS_POISSON_13),
     calcul("a", conditions(e)),
   ];
   if (e.approximable) {
     out.push(
       resultat("a", fx("Les trois conditions sont vérifiées : on peut approcher la loi de $X$ par une loi de Poisson.")),
-      utiliseCours("b", fx("L'approximation garde la même espérance : $\\lambda=n\\times p$"), COURS_POISSON),
+      utiliseCours("b", fx("L'approximation garde la même espérance : $\\lambda=n\\times p$"), COURS_POISSON_13),
       calcul("b", [ligne(`\\lambda=${e.n}\\times ${dl(e.pCentiemes / 100)}=${dl(lam)}`, "n × p")]),
       resultat("b", fx(`$\\lambda=${dl(lam)}$.`)),
-      utiliseCours("c", fx("Loi de Poisson : $P(X=k)=e^{-\\lambda}\\,\\dfrac{\\lambda^{k}}{k!}$"), COURS_POISSON),
+      utiliseCours("c", fx("Loi de Poisson : $P(X=k)=e^{-\\lambda}\\,\\dfrac{\\lambda^{k}}{k!}$"), COURS_POISSON_13),
       calcul("c", formule(lam, e.k)),
       resultat("c", fx(`$P(X=${e.k})\\approx ${p4(probabilitePoisson(lam, e.k))}$.`)),
       piege("c", fx("Calculer avec $p$ au lieu de $\\lambda=n\\,p$, ou oublier le facteur $e^{-\\lambda}$.")),
@@ -57,7 +57,7 @@ function corrigeA(e: ExerciceLoiPoissonA): EtapeCorrection[] {
     const quelle = e.condition === "n" ? "$n\\geq 30$" : e.condition === "p" ? "$p\\leq 0{,}1$" : "$n\\times p\\leq 15$";
     out.push(
       resultat("a", fx(`Une condition n'est pas vérifiée : l'approximation par une loi de Poisson n'est pas justifiée.`)),
-      utiliseCours("b", fx("Les trois conditions doivent être vérifiées toutes à la fois"), COURS_POISSON),
+      utiliseCours("b", fx("Les trois conditions doivent être vérifiées toutes à la fois"), COURS_POISSON_13),
       resultat("b", fx(`La condition ${quelle} n'est pas vérifiée.`)),
       piege("b", fx("S'arrêter aux deux premières conditions : $n\\times p\\leq 15$ se vérifie aussi.")),
     );
@@ -83,7 +83,7 @@ function corrigeB(e: ExerciceLoiPoissonB): EtapeCorrection[] {
   const res = resultatB(e);
   const sansAjustement = /\\dfrac\{([^}]*)\}\{\1\}/.test(e.calculLambda);
   const out: EtapeCorrection[] = [
-    utiliseCours("a", fx("$\\lambda$ est le nombre moyen d'événements sur la durée (ou l'effectif) de la question : on adapte le taux donné à cette échelle"), COURS_POISSON),
+    utiliseCours("a", fx("$\\lambda$ est le nombre moyen d'événements sur la durée (ou l'effectif) de la question : on adapte le taux donné à cette échelle"), COURS_POISSON_13),
     calcul("a", [ligne(`\\lambda=${e.calculLambda}`, "taux × (échelle de la question ÷ échelle du taux)"), ligne(`=${L}`)]),
     resultat("a", fx(`$X$ suit une loi de Poisson de paramètre $\\lambda=${L}$.`)),
     ...(e.typeQuestion === "auMoins"
@@ -124,7 +124,7 @@ function corrigeB(e: ExerciceLoiPoissonB): EtapeCorrection[] {
       break;
   }
   out.push(
-    utiliseCours("b", fx(intro), COURS_POISSON),
+    utiliseCours("b", fx(intro), COURS_POISSON_13),
     calcul("b", lignes),
     resultat("b", fx(`$${ev}\\approx ${p4(res)}$.`)),
   );

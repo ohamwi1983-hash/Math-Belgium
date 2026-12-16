@@ -6,15 +6,15 @@ export const CONTENU: ResumeContenu = {
  "chiffres": {
   "annees": 5,
   "chapitres": 41,
-  "points": 415,
+  "points": 420,
   "exercices": 650,
   "quiz": 35,
   "ateliers": 293,
-  "exemples": 1445,
+  "exemples": 1454,
   "demonstrations": 396,
-  "cartes": 1507,
+  "cartes": 1519,
   "mots": 2139,
-  "figures": 740
+  "figures": 744
  },
  "annees": [
   {
@@ -428,11 +428,11 @@ export const CONTENU: ResumeContenu = {
     {
      "slug": "variables-aleatoires",
      "titre": "Variables aléatoires et lois de probabilités",
-     "points": 8,
+     "points": 13,
      "exercices": 19,
      "ateliers": 15,
-     "exemples": 30,
-     "cartes": 27,
+     "exemples": 39,
+     "cartes": 39,
      "mots": 53
     },
     {

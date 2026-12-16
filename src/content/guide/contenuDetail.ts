@@ -9979,8 +9979,15 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
   "points": [
    {
     "n": 1,
-    "id": "variablesdiscretes",
-    "titre": "Variables discrètes",
+    "id": "loi-et-repartition",
+    "titre": "Loi et répartition",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 2,
+    "id": "esperance-ecart-type",
+    "titre": "Espérance et variance",
     "exercices": [
      {
       "titre": "Variables aléatoires discrètes et espérance",
@@ -10019,8 +10026,15 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 2,
-    "id": "loibinomiale",
+    "n": 3,
+    "id": "uniforme-discrete",
+    "titre": "Loi uniforme discrète",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 4,
+    "id": "bernoulli-binomiale",
     "titre": "Loi binomiale",
     "exercices": [
      {
@@ -10044,7 +10058,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 3,
+    "n": 5,
     "id": "variablecontinue",
     "titre": "Densité de probabilité",
     "exercices": [
@@ -10081,7 +10095,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 4,
+    "n": 6,
     "id": "discreteoucontinue",
     "titre": "Discrète ou continue",
     "exercices": [
@@ -10097,7 +10111,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     "ateliers": []
    },
    {
-    "n": 5,
+    "n": 7,
     "id": "loiuniformecontinue",
     "titre": "Loi uniforme continue",
     "exercices": [
@@ -10113,9 +10127,34 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     "ateliers": []
    },
    {
-    "n": 6,
-    "id": "loinormale",
-    "titre": "Loi normale",
+    "n": 8,
+    "id": "courbe-de-gauss",
+    "titre": "Courbe de Gauss",
+    "exercices": [
+     {
+      "titre": "Courbe de Gauss : aires et règle empirique",
+      "code": "6gen117",
+      "competences": [
+       "Connaître"
+      ],
+      "href": "/entrainement/6e-6h/6gen117"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "La règle empirique",
+      "tag": "regle-empirique-widget"
+     },
+     {
+      "nom": "Règle empirique et garantie de Tchebychev",
+      "tag": "tchebychev-garantie-widget"
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "id": "calculer-avec-phi",
+    "titre": "Calculer avec Φ",
     "exercices": [
      {
       "titre": "Loi normale",
@@ -10134,14 +10173,6 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
       "href": "/entrainement/6e-6h/6gen116"
      },
      {
-      "titre": "Courbe de Gauss : aires et règle empirique",
-      "code": "6gen117",
-      "competences": [
-       "Connaître"
-      ],
-      "href": "/entrainement/6e-6h/6gen117"
-     },
-     {
       "titre": "Loi normale : retrouver μ ou σ",
       "code": "6gen120",
       "competences": [
@@ -10151,14 +10182,6 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      }
     ],
     "ateliers": [
-     {
-      "nom": "La règle empirique",
-      "tag": "regle-empirique-widget"
-     },
-     {
-      "nom": "Règle empirique et garantie de Tchebychev",
-      "tag": "tchebychev-garantie-widget"
-     },
      {
       "nom": "Deux échelles, x et z",
       "tag": "deux-echelles-standardisation-widget"
@@ -10170,18 +10193,17 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 7,
-    "id": "extensionsbayes",
-    "titre": "Bayes et approximation normale",
+    "n": 10,
+    "id": "tester-normalite",
+    "titre": "Vérifier la normalité",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 11,
+    "id": "binomiale-vers-normale",
+    "titre": "Binomiale vers normale",
     "exercices": [
-     {
-      "titre": "Extensions binomiale, normale et Bayes",
-      "code": "6gen52",
-      "competences": [
-       "Transférer"
-      ],
-      "href": "/entrainement/6e-6h/6gen52"
-     },
      {
       "titre": "Approximation normale avec correction de continuité",
       "code": "6gen118",
@@ -10193,21 +10215,38 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ],
     "ateliers": [
      {
-      "nom": "Bayes à deux catégories (rappel)",
-      "tag": "bayes-test-medical-widget"
-     },
-     {
-      "nom": "Bayes à 3 catégories",
-      "tag": "bayes-trois-categories-widget"
-     },
-     {
       "nom": "De la binomiale à la normale",
       "tag": "binomiale-vers-normale-widget"
      }
     ]
    },
    {
-    "n": 8,
+    "n": 12,
+    "id": "epreuves-composees-bayes",
+    "titre": "Composées et Bayes",
+    "exercices": [
+     {
+      "titre": "Extensions binomiale, normale et Bayes",
+      "code": "6gen52",
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/6e-6h/6gen52"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Bayes à deux catégories (rappel)",
+      "tag": "bayes-test-medical-widget"
+     },
+     {
+      "nom": "Bayes à 3 catégories",
+      "tag": "bayes-trois-categories-widget"
+     }
+    ]
+   },
+   {
+    "n": 13,
     "id": "loipoisson",
     "titre": "Loi de Poisson et choix du modèle",
     "exercices": [

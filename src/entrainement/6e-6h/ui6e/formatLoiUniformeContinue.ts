@@ -15,7 +15,7 @@ type E = Exercice115;
 type P = Phase115;
 const t = tx;
 const l = lx;
-const C5 = COURS(5);
+const C7 = COURS(7);
 
 /** « 7 h 10 », « 11 h », « 11 h 05 » : m minutes après h0 heures. */
 function hm(h0: number, m: number): string {
@@ -161,18 +161,18 @@ export const messageIllisible115 = (): string => "Nombre non reconnu : écris un
 export function aide1_115(_e: E, p: P): AideEcran {
   switch (p) {
     case "densite":
-      return { texte: [t(`Loi uniforme ${C5} : la densité est constante sur l'intervalle (l'aire totale, un rectangle, vaut 1) :`)], latex: "f(x)=\\dfrac{1}{b-a}" };
+      return { texte: [t(`Loi uniforme ${C7} : la densité est constante sur l'intervalle (l'aire totale, un rectangle, vaut 1) :`)], latex: "f(x)=\\dfrac{1}{b-a}" };
     case "proba":
     case "probaInv":
-      return { texte: [t(`Loi uniforme ${C5} : seule la longueur compte (pour un intervalle contenu dans `), l("[a\\,;b]"), t(") :")], latex: "P(c\\leq X\\leq d)=\\dfrac{d-c}{b-a}" };
+      return { texte: [t(`Loi uniforme ${C7} : seule la longueur compte (pour un intervalle contenu dans `), l("[a\\,;b]"), t(") :")], latex: "P(c\\leq X\\leq d)=\\dfrac{d-c}{b-a}" };
     case "esperance":
-      return { texte: [t(`Loi uniforme ${C5} : l'espérance est le milieu de l'intervalle :`)], latex: "E(X)=\\dfrac{a+b}{2}" };
+      return { texte: [t(`Loi uniforme ${C7} : l'espérance est le milieu de l'intervalle :`)], latex: "E(X)=\\dfrac{a+b}{2}" };
     case "dispersion":
-      return { texte: [t(`Loi uniforme ${C5} :`)], latex: "V(X)=\\dfrac{(b-a)^2}{12}\\qquad \\sigma(X)=\\sqrt{V(X)}" };
+      return { texte: [t(`Loi uniforme ${C7} :`)], latex: "V(X)=\\dfrac{(b-a)^2}{12}\\qquad \\sigma(X)=\\sqrt{V(X)}" };
     case "longueur":
-      return { texte: [t(`La variance ${C5} ne dépend que de la longueur de l'intervalle :`)], latex: "V(X)=\\dfrac{(b-a)^2}{12}" };
+      return { texte: [t(`La variance ${C7} ne dépend que de la longueur de l'intervalle :`)], latex: "V(X)=\\dfrac{(b-a)^2}{12}" };
     case "bornes":
-      return { texte: [t(`L'espérance ${C5} est le milieu de l'intervalle :`)], latex: "E(X)=\\dfrac{a+b}{2}" };
+      return { texte: [t(`L'espérance ${C7} est le milieu de l'intervalle :`)], latex: "E(X)=\\dfrac{a+b}{2}" };
   }
 }
 

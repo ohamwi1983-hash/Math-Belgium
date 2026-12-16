@@ -4,7 +4,7 @@ import { valeurTablePhi } from "../../../../lib/tablePhi";
 import { effectifReference, equationJusteDe, probabilitesAcceptees, zAcceptes } from "../../moteur6e/verificationLoiNormale";
 import { aArrondis, equationLatex, evenementDirect, latexForme, xL, zL } from "../../ui6e/formatLoiNormale";
 import { calcul, finaliserCombinatoire, fx, ligne, piege, resultat, utiliseCours, verification } from "../../ui6e/corrigeCombinatoire";
-import { COURS_NORMALE, dl } from "../../ui6e/corrigeVariablesAleatoires";
+import { COURS_CALCULER_PHI, COURS_COURBE_GAUSS, dl } from "../../ui6e/corrigeVariablesAleatoires";
 import { milliers } from "../../ui6e/fragmentsCombinatoire";
 import { arrondir, bornesZ, formeAttendue, POURCENTAGE_REGLE } from "./calculs";
 
@@ -79,7 +79,7 @@ function formeEtTable(e: ExerciceLoiNormaleA | ExerciceLoiNormaleB, lf: string, 
   const evZ = e.famille === "A" ? ev : e.sousType === "inferieur" ? `P(Z\\leq ${zL(z1)})` : e.sousType === "superieur" ? `P(Z\\geq ${zL(z1)})` : `P(${zL(z1)}\\leq Z\\leq ${zL(z2 as number)})`;
   const calc = calculTable(forme, z1, z2);
   const out: EtapeCorrection[] = [
-    utiliseCours(lf, fx(RELATIONS), COURS_NORMALE),
+    utiliseCours(lf, fx(RELATIONS), COURS_CALCULER_PHI),
     calcul(lf, [...(e.famille === "B" ? [ligne(`${ev}=${evZ}`, "on standardise")] : []), ligne(`${e.famille === "B" ? "" : ev}=${ecriture}`, raisonForme(forme, z1))]),
     resultat(lf, fx(`$${ev}=${ecriture}$.`)),
   ];
@@ -91,7 +91,7 @@ function formeEtTable(e: ExerciceLoiNormaleA | ExerciceLoiNormaleB, lf: string, 
   else if (e.famille === "A" && forme === "diff") out.push(piege(lf, fx("Soustraire dans le mauvais ordre : une probabilité n'est jamais négative.")));
   else if (e.famille === "A") out.push(piege(lf, fx("Lire la mauvaise case : ligne = unités et dixième de $t$, colonne = centième.")));
   out.push(
-    utiliseCours(lp, fx("On lit chaque $\\Phi(t)$ dans la table (ligne : unités et dixième ; colonne : centième), puis on calcule"), COURS_NORMALE),
+    utiliseCours(lp, fx("On lit chaque $\\Phi(t)$ dans la table (ligne : unités et dixième ; colonne : centième), puis on calcule"), COURS_CALCULER_PHI),
     calcul(lp, [...lectures(z1, z2), ligne(`${ev}=${calc}`, "valeurs de la table"), ...(calc === p4(pt) ? [] : [ligne(`=${p4(pt)}`)])]),
     resultat(lp, fx(`$${ev}\\approx ${p4(pt)}$.`)),
   );
@@ -107,7 +107,7 @@ function corrigeB(e: ExerciceLoiNormaleB): EtapeCorrection[] {
   const { z1, z2 } = bornesZ(e);
   const ligneZ = (x: number, z: number, nom: string) => ligne(`${nom}=\\dfrac{${xL(x)}-${xL(e.mu)}}{${xL(e.sigma)}}=${zL(z)}`, "on centre (− μ) puis on réduit (÷ σ)");
   const out: EtapeCorrection[] = [
-    utiliseCours("a", fx("Si $X\\sim\\mathcal{N}(\\mu\\,;\\sigma)$, alors $Z=\\dfrac{X-\\mu}{\\sigma}$ suit $\\mathcal{N}(0\\,;1)$"), COURS_NORMALE),
+    utiliseCours("a", fx("Si $X\\sim\\mathcal{N}(\\mu\\,;\\sigma)$, alors $Z=\\dfrac{X-\\mu}{\\sigma}$ suit $\\mathcal{N}(0\\,;1)$"), COURS_CALCULER_PHI),
     calcul("a", z2 === null ? [ligneZ(e.x1, z1, "z")] : [ligneZ(e.x1, z1, "z_1"), ligneZ(e.x2 as number, z2, "z_2")]),
     resultat("a", fx(z2 === null ? `$z=${zL(z1)}$.` : `$z_1=${zL(z1)}$ et $z_2=${zL(z2)}$.`)),
     ...(z1 < 0 || (z2 !== null && z2 < 0) ? [] : [piege("a", fx("Diviser par la variance au lieu de l'écart-type : $z=\\dfrac{x-\\mu}{\\sigma}$."))]),
@@ -116,7 +116,7 @@ function corrigeB(e: ExerciceLoiNormaleB): EtapeCorrection[] {
   if (e.population !== null) {
     const pt = probabilitesAcceptees(e)[0];
     out.push(
-      utiliseCours("d", fx("Effectif attendu = taille du groupe × proportion"), COURS_NORMALE),
+      utiliseCours("d", fx("Effectif attendu = taille du groupe × proportion"), COURS_CALCULER_PHI),
       calcul("d", [ligne(`${milliers(e.population)}\\times ${p4(pt)}=${dl(arrondir(e.population * pt, 2))}`, "probabilité de l'étape précédente")]),
       resultat("d", fx(`Environ ${effectifReference(e)} ${e.contexte.individus}.`)),
     );
@@ -166,14 +166,14 @@ function equationEtLecture(e: ExerciceLoiNormaleC | ExerciceLoiNormaleD): EtapeC
   const lus = zs.map((z) => zL(Math.abs(z))).join("\\ \\text{ou}\\ ");
   const valeurs: Fr = fx(raisonEquation(q.id, l));
   const out: EtapeCorrection[] = [
-    utiliseCours("a", fx(`${RELATIONS} ; $P(-t\\leq Z\\leq t)=2\\Phi(t)-1$ et $P(0\\leq Z\\leq t)=\\Phi(t)-0{,}5$`), COURS_NORMALE),
+    utiliseCours("a", fx(`${RELATIONS} ; $P(-t\\leq Z\\leq t)=2\\Phi(t)-1$ et $P(0\\leq Z\\leq t)=\\Phi(t)-0{,}5$`), COURS_CALCULER_PHI),
     calcul("a", [
       ...(e.famille === "D" ? [ligne(`z=\\dfrac{a-${xL(e.mu)}}{${xL(e.sigma)}}`, "on standardise la borne cherchée")] : []),
       ligne(equationLatex(q, l), valeurs),
     ]),
     resultat("a", fx(`$${equationLatex(q, l)}$.`)),
     piege("a", fx(piegeEquation(q.id, l))),
-    utiliseCours("b", fx("Lecture inverse : on cherche dans la table la case égale (ou la plus proche) de la valeur ; la borne vaut ligne + colonne"), COURS_NORMALE),
+    utiliseCours("b", fx("Lecture inverse : on cherche dans la table la case égale (ou la plus proche) de la valeur ; la borne vaut ligne + colonne"), COURS_CALCULER_PHI),
     calcul("b", [
       ligne(`\\Phi(${lus})\\approx ${p4(q.valeur)}`, zs.length > 1 ? "la valeur tombe entre deux cases : les deux sont acceptées" : "case la plus proche"),
       ...(q.oppose ? [ligne(`-${l}=${zL(Math.abs(zs[0]))}`, "la table donne l'opposé"), ligne(`${l}=${zL(zs[0])}`, "on change le signe")] : []),
@@ -197,7 +197,7 @@ function corrigeD(e: ExerciceLoiNormaleD): EtapeCorrection[] {
       : [ligne(`a=\\mu+z\\,\\sigma=${xL(e.mu)}+${z < 0 ? `(${zL(z)})` : zL(z)}\\times ${xL(e.sigma)}`, "on revient à la variable de départ"), ligne(`=${dl(arrondir(e.mu + z * e.sigma, 4))}`), ...(arrondir(e.mu + z * e.sigma, 4) === as[0] ? [] : [ligne(`\\approx ${xL(as[0])}`, "au dixième")])];
   return [
     ...equationEtLecture(e),
-    utiliseCours("c", fx("On revient à la variable de départ : $a=\\mu+z\\,\\sigma$"), COURS_NORMALE),
+    utiliseCours("c", fx("On revient à la variable de départ : $a=\\mu+z\\,\\sigma$"), COURS_CALCULER_PHI),
     calcul("c", lignes),
     resultat("c", fx(`$a\\approx ${as.map(xL).join("\\ \\text{ou}\\ ")}$ (${e.contexte.unite}).`)),
   ];
@@ -209,10 +209,10 @@ function corrigeE(e: ExerciceLoiNormaleE): EtapeCorrection[] {
   const prop = probabilitesAcceptees(e)[0];
   const hors = arrondir(1 - POURCENTAGE_REGLE[e.k], 3);
   const out: EtapeCorrection[] = [
-    utiliseCours("a", fx("Nombre d'écarts-types = écart à la moyenne divisé par $\\sigma$"), COURS_NORMALE),
+    utiliseCours("a", fx("Nombre d'écarts-types = écart à la moyenne divisé par $\\sigma$"), COURS_COURBE_GAUSS),
     calcul("a", [ligne(`\\dfrac{${xL(haut)}-${xL(e.mu)}}{${xL(e.sigma)}}=${e.k}`, "borne supérieure"), ...(e.unCote && e.coteDemande === "superieur" ? [] : [ligne(`\\dfrac{${xL(e.mu)}-${xL(bas)}}{${xL(e.sigma)}}=${e.k}`, "borne inférieure (symétrique)")])]),
     resultat("a", fx(`Les bornes sont à $${e.k}$ écart${e.k > 1 ? "s" : ""}-type${e.k > 1 ? "s" : ""} de la moyenne : intervalle $[\\mu-${e.k}\\sigma\\,;\\mu+${e.k}\\sigma]$.`)),
-    utiliseCours("b", fx("Règle empirique : environ 68,3 % des valeurs à moins d'un écart-type de la moyenne, 95,4 % à moins de deux, 99,7 % à moins de trois ; la courbe est symétrique"), COURS_NORMALE),
+    utiliseCours("b", fx("Règle empirique : environ 68,3 % des valeurs à moins d'un écart-type de la moyenne, 95,4 % à moins de deux, 99,7 % à moins de trois ; la courbe est symétrique"), COURS_COURBE_GAUSS),
     calcul("b", [
       ligne(`P(\\text{hors de l'intervalle})\\approx 1-${dl(POURCENTAGE_REGLE[e.k])}=${dl(hors)}`, "complément de la règle"),
       ...(e.unCote ? [ligne(`P(${e.coteDemande === "superieur" ? `X>${xL(haut)}` : `X<${xL(bas)}`})\\approx ${dl(hors)}\\div 2=${dl(prop)}`, "un seul côté : la moitié, par symétrie")] : []),
@@ -222,7 +222,7 @@ function corrigeE(e: ExerciceLoiNormaleE): EtapeCorrection[] {
   ];
   if (e.population !== null)
     out.push(
-      utiliseCours("c", fx("Effectif attendu = taille du groupe × proportion"), COURS_NORMALE),
+      utiliseCours("c", fx("Effectif attendu = taille du groupe × proportion"), COURS_CALCULER_PHI),
       calcul("c", [ligne(`${milliers(e.population)}\\times ${dl(prop)}=${dl(arrondir(e.population * prop, 2))}`, "proportion de l'étape précédente")]),
       resultat("c", fx(`Environ ${effectifReference(e)} ${e.contexte.individus}.`)),
     );
