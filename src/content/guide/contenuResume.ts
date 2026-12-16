@@ -6,15 +6,15 @@ export const CONTENU: ResumeContenu = {
  "chiffres": {
   "annees": 5,
   "chapitres": 41,
-  "points": 415,
+  "points": 419,
   "exercices": 650,
   "quiz": 35,
   "ateliers": 293,
-  "exemples": 1445,
-  "demonstrations": 396,
-  "cartes": 1507,
-  "mots": 2139,
-  "figures": 740
+  "exemples": 1453,
+  "demonstrations": 397,
+  "cartes": 1521,
+  "mots": 2140,
+  "figures": 746
  },
  "annees": [
   {
@@ -438,12 +438,12 @@ export const CONTENU: ResumeContenu = {
     {
      "slug": "lieux-geometriques",
      "titre": "Lieux géométriques",
-     "points": 6,
+     "points": 10,
      "exercices": 14,
      "ateliers": 14,
-     "exemples": 29,
-     "cartes": 21,
-     "mots": 59
+     "exemples": 37,
+     "cartes": 35,
+     "mots": 60
     },
     {
      "slug": "coniques",

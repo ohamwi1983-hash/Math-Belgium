@@ -303,8 +303,8 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'variables-aleatoires', sectionId: 'extensionsbayes', quizTheme: 'extensionsBinomialeNormaleBayes', label: '', quizChapitre: 8 },
   { chapitreSlug: 'variables-aleatoires', sectionId: 'loipoisson', quizTheme: 'loiPoisson', label: '', quizChapitre: 8 },
   { chapitreSlug: 'variables-aleatoires', sectionId: 'variablecontinue', quizTheme: 'densiteUniformeContinue', label: '', quizChapitre: 8 },
-  { chapitreSlug: 'lieux-geometriques', sectionId: 'points-droites-remarquables', quizTheme: 'pointsDroitesRemarquablesTriangle', label: '' },
-  { chapitreSlug: 'lieux-geometriques', sectionId: 'cercles', quizTheme: 'cercles', label: '' },
+  { chapitreSlug: 'lieux-geometriques', sectionId: 'triangle-coordonnees', quizTheme: 'pointsDroitesRemarquablesTriangle', label: 'Points et droites remarquables du triangle' },
+  { chapitreSlug: 'lieux-geometriques', sectionId: 'equation-cercle', quizTheme: 'cercles', label: 'Cercles' },
   { chapitreSlug: 'lieux-geometriques', sectionId: 'lieux-elimination', quizTheme: 'lieuxGeometriquesParametres', label: '' },
   { chapitreSlug: 'lieux-geometriques', sectionId: 'methode-generatrices', quizTheme: 'methodeGeneratrices', label: '' },
   { chapitreSlug: 'lieux-geometriques', sectionId: 'methode-generale-demonstration', quizTheme: 'methodeDemonstrationLieuParametrique', label: '' },
@@ -2822,9 +2822,18 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
     // Appariement PAR CLÉ (build strict : `CHAPITRES_ENONCES_VERIFIES`, audit 6e ch. 9, lot F) — la
     // clé est le badge (`exemple`) ou le label (`exempleLibre`) du bloc ; chaque énoncé reprend les
     // nombres du cours ; une démonstration dit QUOI démontrer, jamais la méthode (ni le repère).
-    'points-droites-remarquables': [
+    'choisir-repere': [
+      { cle: "quel repère choisir ?", enonce: "Pour chacun des problèmes suivants, dis s'il faut un repère orthonormé ou si un repère affine suffit, et justifie : (1) montrer que les médianes d'un triangle sont concourantes ; (2) montrer que les diagonales d'un losange sont perpendiculaires ; (3) trouver le cercle qui passe par trois points." },
+    ],
+    'caracteriser-droite': [
+      { cle: "parallèle et perpendiculaire par un point", enonce: "Dans un repère orthonormé, on donne la droite $d \\equiv 2x-3y+5=0$ et le point $A(1\\,;4)$. Écris une équation de la parallèle et de la perpendiculaire à $d$ qui passent par $A$." },
+    ],
+    'problemes-droite': [
       { cle: 'distance point-droite', enonce: "Calcule la distance du point $P(2\\,;-1)$ à la droite $d \\equiv 3x-4y+12=0$, puis les coordonnées du pied $H$ de la perpendiculaire menée de $P$ à $d$." },
       { cle: "Démonstration — distance d'un point à une droite", enonce: "Dans un repère orthonormé, démontre que la distance du point $P(x_P\\,;y_P)$ à la droite $d \\equiv ax+by+c=0$ vaut $\\dfrac{|ax_P+by_P+c|}{\\sqrt{a^2+b^2}}$." },
+      { cle: "un sommet, un côté et une hauteur", enonce: "Dans un repère orthonormé, le triangle $ABC$ a pour sommet $A(0\\,;4)$ ; son côté $[BC]$ est sur la droite $x-2y+1=0$ et sa hauteur issue de $B$ est la droite $3x-2y+3=0$. Détermine les sommets $B$ et $C$, une équation de $(AB)$ et l'aire du triangle." },
+    ],
+    'triangle-coordonnees': [
       { cle: 'G, O, H du triangle', enonce: "Pour le triangle $A(0\\,;0)$, $B(8\\,;0)$, $C(1\\,;7)$, détermine le centre de gravité $G$, le centre $O$ du cercle circonscrit et l'orthocentre $H$, puis montre que $O$, $G$ et $H$ sont alignés." },
       { cle: 'les trois médianes sont concourantes', enonce: "Démontre que les trois médianes d'un triangle $ABC$ sont concourantes, et que leur point commun $G$ a pour coordonnées la moyenne des coordonnées des sommets." },
       { cle: 'la médiatrice de [AB] est exactement', enonce: "Démontre que l'ensemble des points équidistants de deux points distincts $A$ et $B$ est exactement la médiatrice de $[AB]$." },
@@ -2838,7 +2847,7 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
       { cle: 'aire variable', enonce: "On donne $A(1\\,;1)$ et $B(5\\,;1)$. Le point $C$ parcourt la droite $d \\equiv x=3$. Détermine les positions de $C$ pour lesquelles le triangle $ABC$ a une aire égale à $6$." },
       { cle: 'symétrique', enonce: "Détermine le symétrique $Q$ du point $P(1\\,;5)$ par rapport à la droite $(AB)$, avec $A(0\\,;0)$ et $B(2\\,;1)$." },
     ],
-    cercles: [
+    'equation-cercle': [
       { cle: 'cercle, point ou vide ?', enonce: "Détermine la nature de l'ensemble des points $(x\\,;y)$ tels que $2x^2+2y^2-8x+4y+10=0$." },
       { cle: 'cercle par 3 points', enonce: "Détermine le centre et le rayon du cercle qui passe par $A(5\\,;3)$, $B(-3\\,;-1)$ et $C(2\\,;-6)$." },
       { cle: '2 points, rayon donné', enonce: "Détermine les centres des cercles de rayon $5$ qui passent par $A(0\\,;0)$ et $B(6\\,;0)$." },
@@ -2846,15 +2855,20 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
       { cle: 'corde de longueur donnée', enonce: "Le cercle de centre $\\Omega(1\\,;2)$ découpe sur la droite $d \\equiv 3x-4y+15=0$ une corde de longueur $8$. Détermine une équation de ce cercle." },
       { cle: 'cercle inscrit', enonce: "Détermine le centre et le rayon du cercle inscrit au triangle $A(0\\,;0)$, $B(3\\,;0)$, $C(0\\,;4)$, puis le centre et le rayon de son cercle exinscrit opposé à $A$." },
       { cle: 'est équidistant des trois côtés', enonce: "Dans un triangle $ABC$, on note $a=BC$, $b=CA$ et $c=AB$. Démontre que le point $\\dfrac{aA+bB+cC}{a+b+c}$ est équidistant des trois côtés du triangle." },
+      { cle: "trois points : par les médiatrices", enonce: "Détermine le centre et le rayon du cercle qui passe par $A(5\\,;3)$, $B(-3\\,;-1)$ et $C(2\\,;-6)$, en cherchant le point de concours de deux médiatrices du triangle $ABC$." },
+    ],
+    'tangentes-cercle': [
       { cle: 'tangentes depuis un point', enonce: "Détermine les équations des tangentes au cercle $x^2+y^2=25$ menées par le point $P(0\\,;13)$, leurs points de contact et la longueur $PT$." },
       { cle: 'une tangente verticale', enonce: "Détermine les équations des tangentes au cercle $x^2+y^2=25$ menées par le point $P(5\\,;3)$." },
       { cle: 'longueur d’une tangente', enonce: "Depuis un point $P$ extérieur à un cercle de centre $O$ et de rayon $r$, on mène les deux tangentes, de points de contact $T_1$ et $T_2$. Démontre que $PT_1=PT_2=\\sqrt{OP^2-r^2}$." },
+      { cle: "tangentes et points de contact", enonce: "Détermine les équations des tangentes au cercle $x^2+y^2-2x+4y-5=0$ menées par le point $P(11\\,;-2)$, puis leurs points de contact." },
     ],
     'methode-generale-demonstration': [
       { cle: "les diagonales d'un parallélogramme", enonce: "Démontre que les diagonales d'un parallélogramme se coupent en leur milieu." },
       { cle: '(Varignon)', enonce: "Démontre que les milieux des côtés d'un quadrilatère quelconque forment un parallélogramme." },
       { cle: "la médiane issue de l'angle droit", enonce: "Démontre que, dans un triangle rectangle, la médiane issue du sommet de l'angle droit mesure la moitié de l'hypoténuse." },
       { cle: 'un angle inscrit dans un demi-cercle', enonce: "Soit $P$ un point d'un cercle de diamètre $[AB]$, distinct de $A$ et de $B$. Démontre que le triangle $APB$ est rectangle en $P$." },
+      { cle: "trois droites concourantes ou parallèles", enonce: "$ABCD$ est un parallélogramme et $K$ un point de la diagonale $[AC]$, autre que $A$ et $C$. La parallèle à $(AB)$ menée par $K$ coupe $[BC]$ en $E$ et $[AD]$ en $F$ ; la parallèle à $(AD)$ menée par $K$ coupe $[AB]$ en $U$ et $[CD]$ en $V$. Démontre que les droites $(AC)$, $(EU)$ et $(FV)$ sont concourantes ou parallèles, et précise quand elles sont parallèles." },
     ],
     'lieux-elimination': [
       { cle: 'somme de carrés : PA² + PB² = 54', enonce: "On donne $A(2\\,;-2)$ et $B(-4\\,;4)$. Détermine le lieu des points $P$ tels que $PA^2+PB^2=54$." },
@@ -2868,6 +2882,7 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
       { cle: "l'angle APB est droit", enonce: "Soit $A$ et $B$ deux points distincts. Démontre que l'ensemble des points $P$ tels que l'angle $\\widehat{APB}$ est droit est le cercle de diamètre $[AB]$, privé de $A$ et de $B$." },
       { cle: 'carré plein ou octogone', enonce: "Pour le carré $[-2\\,;2]^2$, détermine le lieu des points dont la somme des distances aux quatre droites qui portent les côtés vaut $8$, puis $12$." },
       { cle: 'bande pleine ou deux droites', enonce: "Détermine le lieu des points dont la somme des distances aux droites parallèles $x=0$ et $x=5$ vaut $5$, puis $8$." },
+      { cle: "somme des distances à une droite et à un point", enonce: "On donne une droite $d$ et un point $M$ qui n'est pas sur $d$. Détermine et dessine le lieu des points $P$ tels que $\\mathrm{dist}(P\\,;d)+PM=2\\,\\mathrm{dist}(M\\,;d)$." },
     ],
     'methode-generatrices': [
       { cle: 'Un rectangle et deux droites qui pivotent', enonce: "Pour le rectangle $A(0\\,;0)$, $B(4\\,;0)$, $C(4\\,;6)$, $D(0\\,;6)$, les points $Z(0\\,;\\alpha)\\in\\,]AD[$ et $Y(4\\,;\\alpha)\\in\\,]BC[$ définissent les droites $(AY)$ et $(BZ)$. Détermine le lieu du point d'intersection de $(AY)$ et $(BZ)$ lorsque $\\alpha$ parcourt $]0\\,;6[$, et précise la partie réellement décrite." },
@@ -2876,11 +2891,13 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
       { cle: 'Des angles α et 2α', enonce: "On donne $A(0\\,;0)$, $B(4\\,;0)$ et $\\alpha\\in\\,]0^\\circ\\,;90^\\circ[$. La droite $a$ passe par $A$ et fait l'angle $\\alpha$ avec $(AB)$ ; la droite $b$ passe par $B$ et fait l'angle $2\\alpha$ avec $(AB)$ (angles mesurés à partir du sens des $x$ croissants). Détermine le lieu du point d'intersection de $a$ et $b$, et précise la partie réellement décrite." },
       { cle: 'Une échelle qui glisse', enonce: "Une échelle de 6 m glisse : son pied reste sur le sol (axe des abscisses) et son sommet contre le mur (axe des ordonnées). Détermine le lieu du milieu de l'échelle." },
       { cle: "Le centre de gravité d'un triangle dont un sommet glisse", enonce: "On donne $B(0\\,;0)$ et $C(6\\,;0)$. Le point $A(3\\,;\\alpha)$ parcourt la droite $x=3$, avec $\\alpha\\neq0$. Détermine le lieu du centre de gravité du triangle $ABC$." },
+      { cle: "les centres des rectangles inscrits", enonce: "$ABC$ est un triangle dont les angles en $A$ et en $B$ sont aigus. Un rectangle $MNPQ$ est inscrit dans le triangle, avec $M$ et $N$ sur $[AB]$, $P$ sur $[BC]$ et $Q$ sur $[CA]$. Détermine le lieu du centre de ce rectangle quand il varie, et précise la partie réellement décrite." },
     ],
     'lieu-parametrique': [
       { cle: "l'astroïde", enonce: "Détermine une équation cartésienne du lieu des points $\\left(\\cos^3\\lambda\\,;\\sin^3\\lambda\\right)$ quand $\\lambda$ parcourt $[0\\,;2\\pi[$, et précise la partie décrite." },
       { cle: 'un arc de parabole', enonce: "Détermine le lieu des points $(\\cos t\\,;\\cos 2t)$ quand $t$ parcourt $\\mathbb{R}$ : équation cartésienne et partie décrite." },
       { cle: "une droite privée d'un point", enonce: "Détermine le lieu des points $\\left(\\dfrac{1}{t+1}\\,;\\dfrac{t+3}{t+1}\\right)$ quand $t$ parcourt $\\mathbb{R}\\setminus\\{-1\\}$." },
+      { cle: "des pieds de perpendiculaires", enonce: "Un point $P$ parcourt le cercle de centre $O$ et de rayon 1. $Q$ et $R$ sont les pieds des perpendiculaires menées de $P$ à deux diamètres perpendiculaires, et $M$ est le pied de la perpendiculaire menée de $P$ à $(QR)$. Détermine une représentation paramétrique du lieu de $M$." },
     ],
   },
   coniques: {
@@ -7559,13 +7576,15 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
     ],
   },
   'lieux-geometriques': {
-    'points-droites-remarquables': [
+    'choisir-repere': [
       {
         enonce:
           "Pourquoi un repère seulement affine ne permet-il pas de calculer une distance ou une équation de cercle, alors qu'il permet encore de vérifier un alignement ou un milieu ?",
         corrige:
           "Distance, angle et équation de cercle reposent sur une notion de longueur identique dans toutes les directions (Pythagore, produit scalaire), ce qui suppose deux axes perpendiculaires et une même unité sur les deux. Alignement, parallélisme, milieu et barycentre sont des notions affines, qui restent vraies même si le repère n'est pas orthonormé — c'est pour ça qu'elles survivent au changement de repère, pas les autres.",
       },
+    ],
+    'triangle-coordonnees': [
       {
         enonce:
           "Pourquoi la bissectrice issue d'un sommet ne coupe-t-elle le côté opposé en son milieu que si le triangle est isocèle en ce sommet ?",
@@ -7579,7 +7598,7 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
           "L'aire s'exprime via une valeur absolue $|K+Mt|=2k$, car la hauteur réelle (une distance) ne peut jamais être négative, alors que l'expression algébrique $K+Mt$ peut l'être. Résoudre cette égalité revient à résoudre deux équations ($K+Mt=2k$ et $K+Mt=-2k$) : deux positions, de part et d'autre de $(AB)$, symétriques par rapport au point où la droite parcourue coupe $(AB)$ (là où l'aire est nulle). Si cette droite est parallèle à $(AB)$, l'aire est constante : tous ses points conviennent, ou aucun.",
       },
     ],
-    cercles: [
+    'equation-cercle': [
       {
         enonce:
           "Pourquoi un cercle passant par deux points donnés et de rayon fixé a-t-il, en général, deux solutions plutôt qu'une seule ?",
@@ -7592,6 +7611,8 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
         corrige:
           "Le centre de gravité pondère les trois sommets de façon égale (moyenne simple), car il traduit un équilibre de masses identiques. L'incentre, lui, doit être équidistant des TROIS côtés — une contrainte qui dépend de la longueur de chaque côté opposé, donc chaque sommet doit être pondéré par le côté qui lui est opposé (a, b, c), une moyenne pondérée et non simple. Les deux points ne coïncident que pour un triangle équilatéral.",
       },
+    ],
+    'tangentes-cercle': [
       {
         enonce:
           "Pourquoi existe-t-il toujours exactement deux tangentes à un cercle depuis un point extérieur, et aucune depuis un point intérieur ?",

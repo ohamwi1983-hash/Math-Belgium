@@ -19,11 +19,17 @@ import type { FormatCombinatoire } from "./fragmentsCombinatoire";
  *   titres « Étape n — … » du corrigé papier.
  */
 
-export const COURS_DROITES = "cours, point 1";
-export const COURS_CERCLES = "cours, point 2";
-export const COURS_ELIMINATION = "cours, point 4";
-export const COURS_GENERATRICES = "cours, point 5";
-export const COURS_PARAMETRIQUE = "cours, point 6";
+// Redécoupage du 16/12/2026 (10 points, synthèses du manuel) : `COURS_DROITES` (ancien point 1) et
+// `COURS_CERCLES` (ancien point 2) RETIRÉES pour que `tsc` signale chaque usage, réattribué par sens.
+export const COURS_REPERE = "cours, point 1";
+export const COURS_DROITE = "cours, point 2";
+export const COURS_PROBLEMES_DROITE = "cours, point 3";
+export const COURS_TRIANGLE = "cours, point 4";
+export const COURS_CERCLE = "cours, point 5";
+export const COURS_TANGENTES = "cours, point 6";
+export const COURS_ELIMINATION = "cours, point 8";
+export const COURS_GENERATRICES = "cours, point 9";
+export const COURS_PARAMETRIQUE = "cours, point 10";
 
 type Fragments = FragmentConsigne[];
 
