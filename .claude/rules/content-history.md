@@ -5234,6 +5234,70 @@ pas touché.
   « Formule », démonstrations, compréhension, tables, stockages, carnet, ordre, plans, corrections), `navigateur-integrales.mjs`
   (Playwright, faux Supabase) et `chapitre.mjs` avec `CHAPITRE_VERIF=integrales`.
 
+## 6e (6h), Chapitre 9 — Lieux géométriques : redécoupage en 10 points sur les synthèses du manuel (16/12/2026)
+
+Septième chapitre redécoupé (même mécanisme, `content-authoring.md`, « Redécouper un chapitre »). 6 points → 10, sur les
+synthèses 1–7 du manuel 6e (6h) (chapitre « Lieux géométriques », p. 162–180, exercices p. 185–191). Fait en même temps que
+« Variables aléatoires » (autre worktree) : ajouts localisés dans les fichiers partagés.
+- **Plan** : « Outils de la géométrie analytique » : 1 `choisir-repere` (S1 : repère affine (O, A, B) ⁄ orthonormé, formules de
+  base, règle de choix), 2 `caracteriser-droite` (S2 a–c : trois écritures, pente, normale, parallèles ⁄ perpendiculaires),
+  3 `problemes-droite` (S2 d : distance d'un point à une droite, boîte à outils) ; « Le triangle et le cercle en coordonnées » :
+  4 `triangle-coordonnees` (`anciensIds: ['points-droites-remarquables']` : G, O, H, droite d'Euler, neuf points, milieux,
+  bissectrice, aire variable, symétrique, trois constructions, cartes 6gen54 et 6gen124), 5 `equation-cercle`
+  (`anciensIds: ['cercles']` : équation, 3 points, 2 points et un rayon, trois autres façons, inscrit ⁄ exinscrits), 6
+  `tangentes-cercle` (S3 b : position, tangente en un point, tangentes d'un point extérieur, carte 6gen126) ; « Démontrer et
+  traduire » : 7 `methode-generale-demonstration`, 8 `lieux-elimination` ; « Lieux en mouvement » : 9 `methode-generatrices`,
+  10 `lieu-parametrique` (GARDÉS : blocs et cartes ajoutés à la fin, renvois retouchés). 75 + 46 blocs répartis sans perte,
+  ordre relatif gardé dans chaque héritier.
+- **Choix** : le triangle forme un point à part (47 blocs ne tenaient pas dans « problèmes sur la droite ») ; le cercle est coupé
+  en deux (équation ⁄ tangentes, 46 blocs) ; l'angle de deux droites reste au point 2 (bloc « pente, parallélisme,
+  perpendicularité, angle » indivisible) ; la distance d'un point à une droite précède la boîte à outils (ordre du site gardé) ;
+  héritier principal de `points-droites-remarquables` = le triangle (titre, « L'essentiel », 47 blocs, les deux générateurs) et
+  non le point 1 (qui reçoit la vidéo 1/2) ; les points 1 à 3 reçoivent assez de blocs d'origine pour hériter de l'ancien point.
+- **Ajouts depuis le manuel** (30 blocs, français facile, aucun texte ni photo du manuel, chaque calcul refait dans `verifs.py`
+  du dossier de travail, 48 contrôles) : point 1 — introduction, définition « un repère, ce sont trois points », formules de base
+  (tout repère ⁄ orthonormé seulement, cos θ), « Quel repère choisir ? », exemple « quel repère choisir ? » ; point 2 — trois
+  écritures d'une droite (ordonnée à l'origine, au lexique), « Calculer une pente » (Δy ⁄ Δx, −a ⁄ b, tan α), astuce
+  ax + by + c′ = 0 ⁄ bx − ay + c′ = 0, exemple « parallèle et perpendiculaire par un point » ; point 3 — introduction,
+  compléments (alignement par $\overrightarrow{AC}=k\overrightarrow{AB}$, appartenance et intersection de lieux), exemple « un
+  sommet, un côté et une hauteur » (B(−1 ; 0), C(3 ; 2), (AB) ≡ 4x − y + 4 = 0, aire 7) et sa figure ; point 5 — « D'où vient
+  l'équation du cercle ? » (réciproque fausse), exemple « trois points : par les médiatrices » (même cercle que le système) ;
+  point 6 — introduction, exemple « tangentes et points de contact » (cercle x² + y² − 2x + 4y − 5 = 0, P(11 ; −2) : x + 3y − 5 = 0,
+  x − 3y − 17 = 0, T₁(2 ; 1), T₂(2 ; −5)) et sa figure ; point 7 — démonstration « dans un parallélogramme, trois droites
+  concourantes ou parallèles » (repère affine, cas λ = 1⁄2, autres lettres que le manuel) et sa figure ; point 8 — « Des lieux que
+  tu connais déjà », récapitulatif des 4 étapes de la traduction, exemple « somme des distances à une droite et à un point »
+  (deux arcs de parabole, nombres changés : 2 dist(M ; d) au lieu de 3) et sa figure ; point 9 — « Lieu singulier, lieu parasite,
+  lieu proprement dit », exemple « les centres des rectangles inscrits » (médianes puis diagonales, segment ouvert ]IK[) et sa
+  figure ; point 10 — exemple « des pieds de perpendiculaires autour d'un cercle » (l'astroïde par les génératrices, système
+  résolu) et sa figure, « Le sais-tu ? » (hypocycloïde, cissoïde de Dioclès, Agnesi 1748). Cartes nouvelles (14), formulaire
+  (pente par deux points) et synthèse (méthode de traduction) complétés.
+- **Retouches** (11, formules identiques) : renvois `[[#…]]` vers le bon héritier (« démontrée au point [[#problemes-droite]] »
+  au lieu de « plus bas », cercle inscrit → [[#equation-cercle]], médiatrices ⁄ bissectrice → [[#triangle-coordonnees]],
+  « Les tangentes viennent au point [[#tangentes-cercle]] », distance → [[#problemes-droite]]), titre de vidéo « suite de la
+  vidéo sur la méthode des génératrices » (au lieu de « section 5 »). Aucun sous-titre renommé.
+- **Suivi** : lexique (toutes les `etape`, mot « ordonnée à l'origine ») ; `generateursPilote.ts` (6gen54, 6gen124 →
+  `triangle-coordonnees` ; 6gen55, 6gen125 → `equation-cercle` ; 6gen126 → `tangentes-cercle`) ; thèmes vrai ⁄ faux
+  (`pointsDroitesRemarquablesTriangle` → triangle, `cercles` → cercle, `label` = ancien nom) ; `ENONCES_DEMONSTRATION` par point
+  (+ 9 énoncés), `QUESTIONS_COMPREHENSION`, « Formule » (`niveau6e.ts`, ids gardés + 4 : choix du repère, cos θ, pente par deux
+  points, bx − ay + c′ = 0) ; `coniques.ts` (`utilise` et lien → `choisir-repere`, `problemes-droite`) ; renvois des générateurs
+  par sens : `corrigeLieux.ts` (`COURS_DROITES` et `COURS_CERCLES` retirées → `COURS_REPERE`, `COURS_DROITE`,
+  `COURS_PROBLEMES_DROITE`, `COURS_TRIANGLE`, `COURS_CERCLE`, `COURS_TANGENTES` ; élimination 8, génératrices 9, paramétrique 10)
+  dans les corrigés de 6gen54–57 ; renvois écrits en clair de 6gen123–131 (formats, corrigés, détective : 82 renvois).
+- **Erreurs ⁄ imprécisions du manuel relevées** (non reprises) : p. 178, 2ᵉ méthode des génératrices — le facteur y = 0 vient de
+  λ = 0, exclu (λ ∈ ]0 ; 1[), mais la droite (AB) est dite « lieu singulier » puis aussi « lieu parasite » ; le site dit qu'un
+  morceau singulier n'est dans le lieu que si sa valeur du paramètre est permise ; p. 177, H = milieu de la hauteur issue de C
+  alors que H désigne l'orthocentre ailleurs (le site : K, et E pour le centre) ; p. 176, « angles en A et B non obtus » alors que
+  le repère exige a < 0 < b (un angle droit en A donne a = 0 : le site dit « aigus ») ; p. 170, « voir exercice 7 » (aucun renvoi à
+  un exercice du manuel sur le site). Vérifiés exacts : exploration 1 (B(−1 ; −1)), S3 (a = −4⁄3, b = −14⁄3, c = −4⁄3, C(2⁄3 ; 7⁄3),
+  r = √65⁄3 ; tangentes de P(8 ; −1) : m = 4⁄3 ou −3⁄4, contacts (5 ; −5) et (4 ; 2)), S4 (MR, NS, I), S5 (arcs y = −x²⁄4 + 2 et
+  y = x²⁄8 − 1), S6 (segment ]HI[ par les deux méthodes), S7 (x = cos³λ, y = sin³λ), ex. 1 b (forme en déterminant avec m).
+- **Preuves** : `scripts/verif-revision-points/purs-lieux-geometriques.mjs` (990 contrôles : 228 anciens blocs, 217 identiques,
+  11 retouchés, 30 nouveaux ; cartes, « Formule », démonstrations, compréhension, tables, stockages, carnet, ordre, plans,
+  corrections), `navigateur-lieux-geometriques.mjs` (Playwright, faux Supabase : 35 contrôles) et `chapitre.mjs` avec
+  `CHAPITRE_VERIF=lieux` (216 contrôles : 390 ⁄ 1 280 px, clair ⁄ sombre, 0 « $ », 0 erreur KaTeX, 0 débordement, 0 erreur
+  console). Non-régression : `purs*.mjs` et `navigateur*.mjs` des cinq redécoupages précédents, `verif-espace` (382),
+  `verif-guide` (1 417), `verif-contenu` (539), `verif-galeries` (225), `npm run build` complet.
+
 ## 6e (6h), Chapitre 7 — Analyse combinatoire : redécoupage en 14 points sur les synthèses du manuel (16/12/2026)
 
 Cinquième chapitre redécoupé (après le 4e « Cercle trigonométrique », les 6e (6h) « Nombres complexes », « Les probabilités »

@@ -365,6 +365,20 @@ Leçons du quatrième redécoupage (6e (6h) « Intégrales et primitives », 7 �
 - un `utilise` d'un AUTRE chapitre déjà redécoupé (complexes → `#primitives`) se suit vers l'héritier : adapter alors la
   comparaison « inchangé » du `purs-*.mjs` de cet autre chapitre (`purs-complexes.mjs`, fonction `suivi`).
 
+Leçons du redécoupage des « Lieux géométriques » (6e (6h), 6 → 10 points, 2 anciens points éclatés en 6, 16/12/2026) :
+- l'héritier PRINCIPAL se choisit par le sens quand le début de l'ancien point part ailleurs : `points-droites-remarquables`
+  → `triangle-coordonnees` (titre, « L'essentiel », la plupart des blocs, les cartes des générateurs), pas `choisir-repere` qui
+  ne reçoit que la vidéo 1/2 ; un lien partagé `#ancien` mène ainsi au contenu que le professeur visait ;
+- un point GARDÉ peut recevoir à la fin une MÉTHODE récapitulative (« Récapitulatif — la méthode de traduction en 4 étapes »)
+  et une définition de vocabulaire, pas seulement des exemples : `purs-*.mjs` accepte alors `definition` ⁄ `methode` ⁄
+  `illustration` en fin de point ; le bloc se présente comme un récapitulatif, puisqu'il vient après les cartes « S'entraîner » ;
+- un titre de VIDÉO (« suite de la vidéo de la section 5 ») est un texte lu : il suit la numérotation comme un renvoi (retouche
+  annoncée) ; chercher aussi `section [0-9]` dans les champs `title` ;
+- un nouveau badge ⁄ label d'exemple ne doit pas CONTENIR une clé d'`ENONCES_DEMONSTRATION` déjà présente dans le même point
+  (« l'astroïde », « cercle par 3 points ») : l'appariement est une recherche de sous-chaîne, deux blocs trouvés = énoncé orphelin ;
+- un mot du lexique écrit seulement en **gras** n'est jamais repéré (le contrôle échoue) : l'écrire au moins une fois hors gras ;
+- `chapitre.mjs` : `CHAPITRE_VERIF=lieux`.
+
 Leçons du cinquième redécoupage (6e (6h) « Analyse combinatoire », 6 → 14 points, 3 anciens points éclatés en 11) :
 - un id nouveau ne reprend pas l'id d'une section d'un chapitre COPIÉ d'une autre année (6e (4h) `combinatoire` : `groupements`,
   `triangle-pascal`, `reconnaitre-groupement`…) : `scripts/verif-6e4h/ch6-B-panneau.ts` exige des sections de générateurs
