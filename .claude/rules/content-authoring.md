@@ -334,7 +334,7 @@ Leçons du deuxième redécoupage (6e (6h) « Nombres complexes », 9 → 15 poi
 - renvois des générateurs : réattribuer PAR SENS (une addition vers le point « addition », un quotient vers « inverse et
   quotient »), pas par simple décalage de numéro — y compris les renvois groupés (`cours(n)` de 6gen42) ;
 - tests par chapitre : copier `purs.mjs` / `navigateur.mjs` en `purs-<chapitre>.mjs` / `navigateur-<chapitre>.mjs` (ceux
-  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`, `integrales`) et découpe
+  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`, `integrales`, `combinatoire`) et découpe
   les captures en tranches de 7 500 px.
 
 Leçons du troisième redécoupage (6e (6h) « Les probabilités », 4 → 12 points, 3 anciens points éclatés sur 4) :
@@ -364,6 +364,23 @@ Leçons du quatrième redécoupage (6e (6h) « Intégrales et primitives », 7 �
 - un point gardé peut changer de `partie` (les « Applications » regroupées) : seuls ses blocs et leurs rangs sont figés ;
 - un `utilise` d'un AUTRE chapitre déjà redécoupé (complexes → `#primitives`) se suit vers l'héritier : adapter alors la
   comparaison « inchangé » du `purs-*.mjs` de cet autre chapitre (`purs-complexes.mjs`, fonction `suivi`).
+
+Leçons du cinquième redécoupage (6e (6h) « Analyse combinatoire », 6 → 14 points, 3 anciens points éclatés en 11) :
+- un id nouveau ne reprend pas l'id d'une section d'un chapitre COPIÉ d'une autre année (6e (4h) `combinatoire` : `groupements`,
+  `triangle-pascal`, `reconnaitre-groupement`…) : `scripts/verif-6e4h/ch6-B-panneau.ts` exige des sections de générateurs
+  distinctes entre les deux années ; d'où `denombrer-groupements`, `triangle-de-pascal`, `choisir-groupement` ;
+- un bloc qui dit « la même formule que plus haut » fixe l'ORDRE des notions : les groupes nommés suivent les permutations avec
+  répétitions dans le même point (pas de renvoi en avant), même si le plan proposé les mettait plus loin ;
+- un point peut recevoir des blocs de DEUX anciens points (`combinaisons-repetition` ← dénombrement fondamental et dénombrement
+  combiné) : il figure parmi les héritiers des deux ; un « Mon ordre des points » traduit le place au rang du PREMIER ancien
+  point cité, puis les autres héritiers suivent sans doublon (vérifié dans `navigateur-combinatoire.mjs`) ;
+- un sous-titre gardé qui devient le PREMIER bloc d'un point (« … contraste direct avec l'exemple précédent ») garde son texte
+  (clé du carnet) ; un paragraphe nouveau placé avant lui rétablit le contexte ;
+- deux preuves d'un même résultat qui partent dans deux points (2ⁿ par le binôme ⁄ par les parties) : celle qui utilise une
+  notion venue plus tard suit cette notion, l'autre renvoie à elle (retouche annoncée) ;
+- renvois des corrigés : RENOMMER aussi une constante dont seul le numéro change de sens (`COURS_BINOME` → `COURS_BINOME_NEWTON`
+  et `COURS_TRIANGLE_PASCAL`) pour que `tsc` force la revue de chaque usage ; les renvois écrits en clair se cherchent aussi
+  dans les formats (`ui6e/format*.ts`) et le modèle du détective (`moteur6e/modeleDetective*.ts`), pas seulement les corrigés.
 
 ## Chapitres autonomes : jamais de numéro de chapitre, liens nommés, champ `utilise`
 

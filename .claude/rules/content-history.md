@@ -5234,6 +5234,77 @@ pas touché.
   « Formule », démonstrations, compréhension, tables, stockages, carnet, ordre, plans, corrections), `navigateur-integrales.mjs`
   (Playwright, faux Supabase) et `chapitre.mjs` avec `CHAPITRE_VERIF=integrales`.
 
+## 6e (6h), Chapitre 7 — Analyse combinatoire : redécoupage en 14 points sur les synthèses du manuel (16/12/2026)
+
+Cinquième chapitre redécoupé (après le 4e « Cercle trigonométrique », les 6e (6h) « Nombres complexes », « Les probabilités »
+et « Intégrales et primitives »), même mécanisme (`content-authoring.md`, « Redécouper un chapitre »). 6 points → 14, sur les
+synthèses 1–6 du manuel 6e (6h), ch. 9. Le 6e (4h) `combinatoire` et ses générateurs 64gen ne sont pas touchés.
+- **Plan** : « Dénombrer : les groupements » : 1 `denombrer-groupements` (`anciensIds: ['denombrementfondamental']` ; dénombrer,
+  groupement décrit par trois questions, principe multiplicatif, factorielle, petites cases, chiffres tous différents, mot de
+  passe), 2 `arrangements-simples`, 3 `arrangements-repetition`, 4 `permutations-simples` (permutations circulaires comprises),
+  5 `permutations-repetition` (`anciensIds: ['denombrementcombine']` ; groupes nommés et non nommés, MISSISSIPPI, bloc, ADN),
+  6 `combinaisons-simples` (symétrie, étagère ou sac, Aₙᵖ = Cₙᵖ × p!, diagonales, équations), 7 `combinaisons-repetition`
+  (étoiles et barres, dominos, dés discernables ou non), 8 `choisir-groupement` (« Comment aborder un exercice ? » : trois
+  questions, tableau, tirages dans une urne), 9 `denombrements-combines` (rôles, ET ⁄ OU, exclusion, complément,
+  inclusion-exclusion) ; « Triangle de Pascal, binôme et problèmes » : 10 `triangle-de-pascal` (propriétés des Cₙᵖ, chemins,
+  planche de Galton, 2ⁿ parties), 11 `binome-newton` (`anciensIds: ['binomenewton']`), 12 `denombrementproblemes` (GARDÉ) ;
+  « Des comptages aux probabilités » : 13 `probabilitehypergeometrique`, 14 `binomialesequence` (GARDÉS). Les 3 anciens points
+  (68, 57 et 43 blocs) sont répartis sans perte, ordre relatif gardé dans chaque héritier ; `combinaisons-repetition` reçoit des
+  blocs de deux anciens points ; 12 anciennes cartes réparties, 27 nouvelles.
+- **Écarts au plan proposé** : ids `denombrer-groupements`, `choisir-groupement`, `triangle-de-pascal` (et non `groupements`,
+  `reconnaitre-groupement`, `triangle-pascal`, déjà pris par le 6e (4h) `combinatoire` : `scripts/verif-6e4h/ch6-B-panneau.ts`
+  exige des sections de générateurs distinctes entre 4h et 6h) ; les répartitions en groupes nommés vont au point 5 avec les
+  permutations avec répétitions (« la même formule que plus haut » : on ne pouvait pas les envoyer au point 9 sans renvoi en
+  avant) ; la méthode du bloc aussi (anagrammes de CAHIER, carte 6gen103) ; dominos et dés discernables ⁄ indiscernables au
+  point 7 (ce sont des Γₙ²) ; la notation et la factorielle restent au point 1 (bloc « principe multiplicatif et factorielle »
+  indivisible) ; la démonstration « somme d'une ligne = 2ⁿ, par le binôme » part au point 11 (elle utilise le binôme), la
+  preuve par les parties reste au point 10 et renvoie à l'autre ; la carte 6gen106 (chemins) reste au point 12 (point gardé).
+- **Ajouts depuis le manuel** (33 blocs, français facile, aucun texte ni photo du manuel, chaque calcul refait) : « Compter sans
+  tout écrire », définition de « dénombrer » et du groupement (tous ⁄ une partie, ordonné ⁄ non ordonné, simple ⁄ avec
+  répétition), exemple « décrire quatre groupements », procédé des petites cases (point 1) ; définition de l'arrangement
+  simple, exemple « bureau de 3 rôles parmi 15 » (2 730) (point 2) ; définition de l'arrangement avec répétition et
+  démonstration Bₙᵖ = nᵖ (B₂⁵ = 32) (point 3) ; « Pourquoi poser 0! = 1 ? » (point 4) ; notation $Q_n^{n_1,\ldots,n_r}$ et
+  introduction (point 5) ; combinaison = sous-ensemble, autre écriture de Cₙᵖ, exemple « mains de 5 cartes parmi 32 »
+  (201 376), « Le sais-tu ? » Bhāskara II (Lilavati, six saveurs, 63 mélanges) et Levi ben Gershom (1321) (point 6) ;
+  « Γ se lit gamma » (point 7) ; introduction, tirages dans une urne (tableau des cinq façons de tirer), exemple « reconnaître
+  puis compter » (720, 125, 1 140, 15), « pas toujours besoin d'une formule » (point 8) ; introduction (point 9) ; « les mêmes
+  nombres dans trois questions », Cₙ⁰ = Cₙⁿ = 1 et la forme $C_n^p + C_n^{p+1} = C_{n+1}^{p+1}$ avec démonstration, planche de
+  Galton (5 rangées, 3 200 billes : 100, 500, 1 000, 1 000, 500, 100), « Le sais-tu ? » Galton (1822–1911, années 1870,
+  « Natural Inheritance » 1889) (point 10) ; lecture de Σ, démonstration du binôme par récurrence (départ n = 1 et n = 0),
+  exemple (1 + i)⁴ = −4 vérifié par Moivre (point 11) ; exemple « piles usées : aucune, au moins une, au plus une » (14⁄55,
+  41⁄55, 42⁄55) en fin du point 13. Formulaire (Cₙ⁰ = Cₙⁿ = 1) et synthèse (ligne « Reconnaître le groupement ») complétés.
+- **Retouches** (10, formules identiques) : renvois `[[#…]]` vers le bon héritier (notation n, p, k ; tableau des groupements
+  — « les 4 autres lignes » ne viennent plus « dans la suite » ; Γ « tableau du point [[#choisir-groupement]] » ; ADN ;
+  dominos « vue plus haut dans ce point » ; triangle « Au point [[#binome-newton]] » ; « Retour au § 1 » ; 2ⁿ parties « Le
+  binôme en donne une autre preuve » ; séquence exacte « arrangements du point [[#arrangements-simples]] » ; somme des P(X = k)).
+  Aucun sous-titre renommé ; le sous-titre « Arrangement avec répétitions — contraste direct avec l'exemple précédent », devenu
+  le début du point 3, est précédé d'un paragraphe nouveau qui rappelle le point 2.
+- **Suivi** : lexique (toutes les `etape`, mot « planche de Galton ») ; `generateursPilote.ts` (6gen43 → point 1, 6gen100 → 8,
+  6gen101 → 6, 6gen104 → 7, 6gen44 et 6gen105 → 9, 6gen103 → 5, 6gen45 et 6gen107 → 11, 6gen102 → 10) ; thèmes vrai/faux de
+  6gen70 au point de la carte de leur générateur (`label` = ancien nom) ; `ENONCES_DEMONSTRATION` par point (+ 10 énoncés
+  nouveaux), `QUESTIONS_COMPREHENSION`, questions « Formule » (`niveau6e.ts`, ids gardés + 3 nouvelles : Γₙᵖ, tirages dans une
+  urne, Cₙ⁰ = Cₙⁿ = 1) ; liens et `utilise` de `variables-aleatoires.ts` (→ `binome-newton`, `combinaisons-simples`) et
+  `nombres-complexes.ts` (→ `binome-newton`, suivi dans `purs-complexes.mjs`) ; renvois « (cours, point n) » attribués PAR SENS :
+  `corrigeCombinatoire.ts` passe de 6 à 14 constantes (`COURS_FONDAMENTAL`, `COURS_COMBINE` et `COURS_BINOME` retirées pour
+  que `tsc` signale chaque usage) dans les corrigés de 6gen43–48, et les renvois écrits en clair de 6gen100–109 (formats,
+  corrigés, détective). Les copies 6e (4h) n'importent aucune de ces constantes.
+- **Erreurs ⁄ imprécisions du manuel relevées** (non reprises) : p. 322, « Mississipi » (10 lettres, 1 p ; le mot s'écrit
+  Mississippi : 11 lettres, 11!⁄(4!·4!·2!) = 34 650 — le site garde l'orthographe juste) ; p. 323, formule de Pascal écrite
+  « $C_n^p + C_{n+1}^p = C_{n+1}^{p+1}$ » (au lieu de $C_n^p + C_n^{p+1}$, forme juste en 9.13) ; p. 326, « quatre termes avec
+  un a et deux b : abbb… » (trois b) ; p. 332, ex. 5, fig. 7 numérotée à partir de « ligne 1 » alors que la synthèse numérote à
+  partir de 0 (le site : ligne $n$ ↔ $C_n^p$, à partir de 0) ; p. 331, ex. 4 b, $C_n^p = \frac{n}{p}C_{n-1}^{p-1}$ annoncé pour
+  $p \leq n$ (faux pour $p = 0$ : il faut $1 \leq p \leq n$) ; p. 326, récurrence du binôme commencée à $n = 1$ alors que la
+  formule est énoncée pour tout $n \in \mathbb{N}$ (le cas $n = 0$ est ajouté au site) ; introduction p. 313 (Fermat « vers
+  1640 », carrés magiques, formule des combinaisons « avant 1636 », d'après un ouvrage de vulgarisation) et légende p. 316 (triangle
+  « connu des Chinois dès 1303 ») : affirmations douteuses ou trop tardives (Jia Xian vers 1050, Yang Hui 1261 ; formules des
+  combinaisons chez Bhāskara II, 1150, et Levi ben Gershom, 1321) ; convention « anagramme » du manuel (mot de départ exclu,
+  6 300 − 1) dite clairement au site. Vérifiés exacts : 360 et 1 296 (p. 320), 24 (p. 321), 6 300 pour le mot mal écrit
+  (p. 322), 120 (p. 323), 35 = $C_5^3 + 2C_5^2 + C_5^1 = C_7^3$ (p. 323), démonstration de 9.13 (p. 325), 27 216 (ex. 6),
+  $(2x-3)^5$ (ex. 16), table du Lotto 45 numéros (ex. 27 : 18, 64, 48, 579, 772, 14 290, 35 724, 1 357 510, 8 145 060).
+- **Preuves** : `scripts/verif-revision-points/purs-combinatoire.mjs` (1 072 contrôles : 241 anciens blocs, 231 identiques,
+  10 retouchés, 33 nouveaux ; cartes, « Formule », démonstrations, compréhension, tables, stockages, carnet, ordre, plans,
+  corrections), `navigateur-combinatoire.mjs` (Playwright, faux Supabase) et `chapitre.mjs` avec `CHAPITRE_VERIF=combinatoire`.
+
 ## 5e (4h), Chapitre 2 — lots B, C et D de l'audit (générateurs 5gen6–5gen13)
 
 Lot B (retours de saisie) : illisible sans tentative et message par nature de champ, messages ciblés,
