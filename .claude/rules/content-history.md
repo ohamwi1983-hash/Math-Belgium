@@ -5430,6 +5430,67 @@ touchés.
 - **Preuves** : `scripts/verif-revision-points/purs-variables-aleatoires.mjs` (1 020 contrôles), `navigateur-variables-aleatoires.mjs`
   (Playwright, faux Supabase, ancienne adresse) et `chapitre.mjs` avec `CHAPITRE_VERIF=variables-aleatoires`.
 
+## 6e (6h), Chapitre 10 — Les coniques : redécoupage en 10 points sur les synthèses du manuel (16/12/2026)
+
+Huitième chapitre redécoupé (après le 4e « Cercle trigonométrique », les 6e (6h) « Nombres complexes », « Les probabilités »,
+« Intégrales et primitives », « Analyse combinatoire » et « Variables aléatoires » ; « Lieux géométriques » en même temps, dans
+une autre branche), même mécanisme (`content-authoring.md`, « Redécouper un chapitre »). 6 points → 10, sur les synthèses du
+manuel 6e (6h), ch. 6. Les 5 liens vers « Lieux géométriques » (`[[6e-6h/lieux-geometriques#…]]` et `utilise`) sont laissés tels
+quels (réconciliés à la fusion).
+- **Plan** : « Trois courbes, trois définitions » : 1 `caracteriser-parabole` (`anciensIds: ['identifier']` ; foyer ⁄
+  directrice, construction, y² = 2px, les quatre positions, choix du repère ; garde les `utilise` de l'ancien point), 2
+  `caracteriser-ellipse` (somme 2a, équation, sommets, lien avec le cercle, aire πab), 3 `caracteriser-hyperbole` (différence
+  2a, génératrices, asymptotes, équilatère) ; « Un seul nombre e » : 4 `caracteristiques-communes` (`anciensIds:
+  ['excentricite']` ; excentricité, directrices, caractérisation focale, équation générale, Dandelin-Quetelet), 5
+  `reduire-equation` (translation, parabole, cas dégénérés), 6 `airefocale` (GARDÉ : le brief laissait le choix, ses rayons
+  focaux et son aire s'appuient sur les trois coniques ET sur e, d'où sa place après le point 5) ; « Droites et tangentes » : 7
+  `intersection` (GARDÉ, intersection de deux coniques comprise), 8 `tangente-en-un-point` (`anciensIds: ['tangentes']` ;
+  dérivation, dédoublement), 9 `tangentes-pente-et-point` (condition de tangence, points de contact, tangentes issues d'un
+  point) ; « Miroirs et applications » : 10 `proprietes-optiques` (`anciensIds: ['optique']`). 4 anciens points (230 blocs, 16
+  cartes) répartis sans perte, ordre relatif gardé ; 13 blocs nouveaux, 9 cartes nouvelles.
+- **Choix** : l'ancien `optique` ne perd aucun bloc mais reçoit la démonstration par les pentes AU MILIEU (après la propriété
+  de la parabole) : nouvel id `proprietes-optiques` (un point gardé ne gagne des blocs qu'à la fin). Les « un seul point
+  commun ≠ tangente » et la forme dédoublée restent au point 8, la condition de tangence et les points de contact au point 9
+  (le brief proposait un seul point « tangentes », trop long : 27 blocs + 5 nouveaux). Dandelin-Quetelet suit l'excentricité
+  (point 4), comme dans le manuel ; la réduction et les cas dégénérés forment le point 5.
+- **Ajouts depuis le manuel** (13 blocs, français facile, aucun texte ni photo du manuel, chaque calcul refait) : « Le sais-tu ? »
+  Ménechme (vers −380 – vers −320, duplication du cube x³ = 2a³ par deux paraboles) et « À quoi ça sert ? » trajectoire d'un
+  objet lancé (parabole de paramètre p = v₀²⁄g, figure) (point 1) ; astuce « aire d'une ellipse πab » (5 et 4 : 20π ≈ 62,8)
+  (point 2) ; exemple « conique centrée retrouvée par son excentricité » (F(0 ; 5), e = 5⁄3 → y²⁄9 − x²⁄16 = 1, directrices
+  y = ±9⁄5 ; ellipse c = 4, e = 4⁄5 → x²⁄25 + y²⁄9 = 1, directrices x = ±25⁄4), « À quoi ça sert ? » orbites (excentricités
+  sûres seulement : Vénus 0,007, Terre 0,017, Mars 0,093, Mercure 0,206, comète de Halley 0,967 ; Terre 147,1 ⁄ 152,1 millions
+  de km), « Le sais-tu ? » Pappus (vers 300, foyer et directrice) (point 4) ; « Le sais-tu ? » Descartes (La Géométrie, 1637)
+  (point 5) ; exemple « droites qui n'ont qu'un point commun avec une hyperbole » (x² − y² = 16 : tangente 5x − 3y = 16 en
+  (5 ; 3), parallèles aux asymptotes y = x − 2 et y = −x + 8, un seul point commun sans être tangentes) (point 8) ; définition
+  des points de contact (formules des trois coniques, dérivées de la condition de tangence), exemple « tangentes à y² = 4x issues
+  de Q(−2 ; 1) » (y = −x − 1 en (1 ; −2), y = x⁄2 + 2 en (4 ; 4)) (point 9) ; démonstration « l'égalité des angles sur la
+  parabole, par les pentes » (tan α = tan β = p⁄|y_P|, repliable), « À quoi ça sert ? » four solaire d'Odeillo (1970, 63
+  héliostats, miroir parabolique de 54 m × 48 m, plus de 3 000 °C), « Le sais-tu ? » télescope de Cassegrain (1672 ; Newton,
+  réflecteur de 1668) (point 10). Formulaire (aire πab ; tangentes de pente m à la parabole y = mx + p⁄(2m) avec point de
+  contact) et synthèse (ligne « Cercle et ellipse » : aire πab ; ligne « Tangentes issues d'un point ») complétés.
+- **Retouches** (20, formules identiques) : renvois `[[#…]]` vers le bon héritier (« Ce point les parcourt toutes les trois »
+  → « Les points [[#caracteriser-parabole..#caracteriser-hyperbole]] les parcourent… » ; « partie C » → « point
+  [[#caracteriser-hyperbole]] » ; renvois de l'excentricité, des rayons focaux, de l'intersection, des tangentes et de l'optique
+  vers `#caracteriser-*`, `#caracteristiques-communes`, `#reduire-equation`, `#tangente-en-un-point`,
+  `#tangentes-pente-et-point`). Aucun sous-titre renommé ; titres d'origine gardés pour `airefocale` et `intersection`.
+- **Suivi** : lexique (54 `etape`) ; `generateursPilote.ts` (6gen58, 132, 133, 137 → point 3 ; 6gen59, 135 → 4 ; 6gen134 → 5 ;
+  6gen138 → 8 ; 6gen62, 139 → 9 ; 6gen63, 140, 142, 143 → 10 ; 6gen60, 136, 141 et 6gen61 inchangés) ; thèmes vrai⁄faux au
+  point de la carte de leur générateur (`label` = ancien nom) ; `ENONCES_DEMONSTRATION` par point (+ 4 énoncés nouveaux),
+  `QUESTIONS_COMPREHENSION` (dont « (point 6 : triangle isocèle » → « (triangle isocèle »), questions « Formule »
+  (`niveau6e.ts`, + 2 : aire πab, tangente de pente m à la parabole) ; renvois « (cours, point n) » PAR SENS :
+  `ui6e/corrigeConiques.ts` (anciennes constantes retirées, une par point, `coursConique(type)`), corrigés de 17 générateurs,
+  12 formats, `moteur6e/modeleDetectiveConiques.ts` (dont gabarits `${ell ? 2 : 3}` pour « ellipse ou hyperbole ») ; fixture
+  `scripts/verif-corrections/donnees-admin.ts` (cibles `s:identifier/…`, `s:excentricite/…` → nouvelles coordonnées).
+- **Erreurs ⁄ imprécisions du manuel relevées** (non reprises) : celles du brief, toutes confirmées — p. 209 domaine
+  « ]−∞ ; a] ∪ [a ; +∞[ » et signe « dans ]−∞ ; a[ » (−a) ; p. 214 deux foyers notés F ; p. 216 fig. 43 ne place ni P ≈ (1,36 ;
+  −4,02), ni Q ≈ (−5,98 ; 1,48), ni le centre (−2 ; −2) (la figure du site trace la vraie conique : sommets (1 ; −2) et
+  (−5 ; −2)) ; p. 192 « parabole » attribué à Archimède (Apollonius) ; p. 212 cône « solide » (surface) ; Newton 1642 ⁄ 1643
+  (le site garde 1642–1727, déjà employé ailleurs) ; renvois « exercice 3b », « chapitre 5, exercice 7 », « exercices 4e et
+  11 », « exploration 8 » et notes « source Wikipédia » (p. 212, p. 235) non repris. Nouvelle : p. 234, excentricités des
+  planètes arrondies de façon inégale — le site ne garde que les valeurs sûres.
+- **Preuves** : `scripts/verif-revision-points/purs-coniques.mjs` (1 040 contrôles), `navigateur-coniques.mjs` (Playwright,
+  faux Supabase, anciennes adresses, 43 contrôles) et `chapitre.mjs` avec `CHAPITRE_VERIF=coniques`.
+
 ## 5e (4h), Chapitre 2 — lots B, C et D de l'audit (générateurs 5gen6–5gen13)
 
 Lot B (retours de saisie) : illisible sans tentative et message par nature de champ, messages ciblés,

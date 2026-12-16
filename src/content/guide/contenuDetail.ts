@@ -10566,8 +10566,40 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
   "points": [
    {
     "n": 1,
-    "id": "identifier",
-    "titre": "Les trois coniques",
+    "id": "caracteriser-parabole",
+    "titre": "La parabole",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "Trace un lieu (rappel)",
+      "tag": "trace-lieu-widget"
+     },
+     {
+      "nom": "La parabole, foyer et directrice (rappel)",
+      "tag": "parabole-foyer-widget"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "id": "caracteriser-ellipse",
+    "titre": "L'ellipse",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "Le jardinier, somme ou différence",
+      "tag": "jardinier-coniques-widget"
+     },
+     {
+      "nom": "Un cercle aplati par les unités (rappel)",
+      "tag": "repere-affine-widget"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "id": "caracteriser-hyperbole",
+    "titre": "L'hyperbole",
     "exercices": [
      {
       "titre": "Identifier et caractériser une conique",
@@ -10602,29 +10634,12 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
       "href": "/entrainement/6e-6h/6gen137"
      }
     ],
-    "ateliers": [
-     {
-      "nom": "Trace un lieu (rappel)",
-      "tag": "trace-lieu-widget"
-     },
-     {
-      "nom": "La parabole, foyer et directrice (rappel)",
-      "tag": "parabole-foyer-widget"
-     },
-     {
-      "nom": "Le jardinier, somme ou différence",
-      "tag": "jardinier-coniques-widget"
-     },
-     {
-      "nom": "Un cercle aplati par les unités (rappel)",
-      "tag": "repere-affine-widget"
-     }
-    ]
+    "ateliers": []
    },
    {
-    "n": 2,
-    "id": "excentricite",
-    "titre": "Excentricité et réduction",
+    "n": 4,
+    "id": "caracteristiques-communes",
+    "titre": "Excentricité et directrices",
     "exercices": [
      {
       "titre": "Équation d'une conique depuis ses caractéristiques",
@@ -10633,14 +10648,6 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
        "Appliquer"
       ],
       "href": "/entrainement/6e-6h/6gen59"
-     },
-     {
-      "titre": "Réduire par translation et donner tous les éléments",
-      "code": "6gen134",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-6h/6gen134"
      },
      {
       "titre": "Équation depuis foyer, directrice et excentricité",
@@ -10659,7 +10666,24 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "nom": "Section du cône et sphères de Dandelin",
       "tag": "dandelin-cone-widget"
-     },
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "id": "reduire-equation",
+    "titre": "Réduire une équation",
+    "exercices": [
+     {
+      "titre": "Réduire par translation et donner tous les éléments",
+      "code": "6gen134",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-6h/6gen134"
+     }
+    ],
+    "ateliers": [
      {
       "nom": "Réduire par translation",
       "tag": "reduire-translation-widget"
@@ -10667,7 +10691,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 3,
+    "n": 6,
     "id": "airefocale",
     "titre": "Rayons focaux et aire",
     "exercices": [
@@ -10704,7 +10728,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 4,
+    "n": 7,
     "id": "intersection",
     "titre": "Droite et conique",
     "exercices": [
@@ -10725,18 +10749,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 5,
-    "id": "tangentes",
-    "titre": "Tangentes",
+    "n": 8,
+    "id": "tangente-en-un-point",
+    "titre": "Tangente en un point",
     "exercices": [
-     {
-      "titre": "Tangentes à une conique",
-      "code": "6gen62",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-6h/6gen62"
-     },
      {
       "titre": "Tangente par la dérivée et forme dédoublée",
       "code": "6gen138",
@@ -10744,14 +10760,6 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
        "Appliquer"
       ],
       "href": "/entrainement/6e-6h/6gen138"
-     },
-     {
-      "titre": "Position d'une droite et d'une conique selon un paramètre",
-      "code": "6gen139",
-      "competences": [
-       "Transférer"
-      ],
-      "href": "/entrainement/6e-6h/6gen139"
      }
     ],
     "ateliers": [
@@ -10762,8 +10770,32 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 6,
-    "id": "optique",
+    "n": 9,
+    "id": "tangentes-pente-et-point",
+    "titre": "Pente ou point donné",
+    "exercices": [
+     {
+      "titre": "Tangentes à une conique",
+      "code": "6gen62",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-6h/6gen62"
+     },
+     {
+      "titre": "Position d'une droite et d'une conique selon un paramètre",
+      "code": "6gen139",
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/6e-6h/6gen139"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 10,
+    "id": "proprietes-optiques",
     "titre": "Propriétés optiques",
     "exercices": [
      {

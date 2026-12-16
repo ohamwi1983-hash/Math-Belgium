@@ -85,7 +85,7 @@ export const IDS = {
 export const VALEUR_MOY = `${moy} Pour la calculer, on multiplie chaque valeur par son effectif.`
 export const VALEUR_ESS = remplacer(ess, 'vaut n et 100 %', 'vaut $n$ et 100 %')
 export const VALEUR_AJOUT = 'Retiens l’ordre : on multiplie d’abord, on additionne ensuite, on divise à la fin.'
-const coPara = (b: number) => txt(co, `s:identifier/blocks/${b}/text`)
+const coPara = (b: number) => txt(co, `s:caracteriser-parabole/blocks/${b}/text`)
 
 export function versionsFictives(): VersionCorrection[] {
   const m = sec(st, 'moyenne').blocks
@@ -106,12 +106,12 @@ export function versionsFictives(): VersionCorrection[] {
     v(12, ST, 's:histogramme/blocks/apres/3/1', 'ajout', 'f1:deadbeef', null, 'Un paragraphe ajouté dont le bloc d’ancrage a changé.', '2026-12-02T09:00:00Z'),
     v(13, ST, 's:position/blocks/80/text', 'texte', empreinteTexte('Un texte qui n’existe plus.'), 'Un texte qui n’existe plus.', 'Un texte corrigé qui n’existe plus.', '2026-12-02T09:30:00Z'),
     v(14, SD, C_CARTE, 'texte', empreinteTexte(carte), carte, 'Que t’apprend le signe de $a$ ?', '2026-12-02T09:12:00Z'),
-    v(15, CO, 's:identifier/blocks/5/text', 'texte', empreinteTexte(coPara(5)), coPara(5), `${coPara(5)} (corrigé 1)`, '2026-10-20T08:00:00Z'),
-    v(16, CO, 's:identifier/blocks/18/text', 'texte', empreinteTexte(coPara(18)), coPara(18), `${coPara(18)} (corrigé 2)`, '2026-11-28T08:00:00Z'),
-    v(17, CO, 's:identifier/blocks/20/text', 'texte', empreinteTexte(coPara(20)), coPara(20), `${coPara(20)} (corrigé 3)`, '2026-11-28T08:10:00Z'),
-    v(18, CO, 's:identifier/blocks/23/text', 'texte', empreinteTexte(coPara(23)), coPara(23), `${coPara(23)} (corrigé 4)`, '2026-11-28T08:20:00Z'),
-    v(19, CO, 's:identifier/blocks/27/text', 'texte', empreinteTexte(coPara(27)), coPara(27), `${coPara(27)} (corrigé 5)`, '2026-11-28T08:30:00Z'),
-    v(20, CO, 's:excentricite/blocks/3/text', 'texte', 'f1:00000000', 'Texte archivé.', 'Texte archivé corrigé.', '2026-11-10T08:00:00Z', 'integree'),
+    v(15, CO, 's:caracteriser-parabole/blocks/1/text', 'texte', empreinteTexte(coPara(1)), coPara(1), `${coPara(1)} (corrigé 1)`, '2026-10-20T08:00:00Z'),
+    v(16, CO, 's:caracteriser-parabole/blocks/14/text', 'texte', empreinteTexte(coPara(14)), coPara(14), `${coPara(14)} (corrigé 2)`, '2026-11-28T08:00:00Z'),
+    v(17, CO, 's:caracteriser-parabole/blocks/16/text', 'texte', empreinteTexte(coPara(16)), coPara(16), `${coPara(16)} (corrigé 3)`, '2026-11-28T08:10:00Z'),
+    v(18, CO, 's:caracteriser-parabole/blocks/19/text', 'texte', empreinteTexte(coPara(19)), coPara(19), `${coPara(19)} (corrigé 4)`, '2026-11-28T08:20:00Z'),
+    v(19, CO, 's:caracteriser-parabole/blocks/23/text', 'texte', empreinteTexte(coPara(23)), coPara(23), `${coPara(23)} (corrigé 5)`, '2026-11-28T08:30:00Z'),
+    v(20, CO, 's:caracteristiques-communes/blocks/2/text', 'texte', 'f1:00000000', 'Texte archivé.', 'Texte archivé corrigé.', '2026-11-10T08:00:00Z', 'integree'),
     v(21, ST, C_BOITE, 'texte', empreinteTexte(BOITE_ANCIEN), BOITE_ANCIEN, remplacer(BOITE_ANCIEN, 'en cinq nombres seulement', 'en cinq nombres'), '2026-12-02T10:00:00Z'),
     v(22, SD, C_SD_PARA, 'texte', empreinteTexte('ancien'), 'Texte d’avant l’intégration.', sdPara, '2026-11-29T09:00:00Z'),
   ]

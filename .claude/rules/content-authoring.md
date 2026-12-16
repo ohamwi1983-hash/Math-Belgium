@@ -334,7 +334,7 @@ Leçons du deuxième redécoupage (6e (6h) « Nombres complexes », 9 → 15 poi
 - renvois des générateurs : réattribuer PAR SENS (une addition vers le point « addition », un quotient vers « inverse et
   quotient »), pas par simple décalage de numéro — y compris les renvois groupés (`cours(n)` de 6gen42) ;
 - tests par chapitre : copier `purs.mjs` / `navigateur.mjs` en `purs-<chapitre>.mjs` / `navigateur-<chapitre>.mjs` (ceux
-  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`, `integrales`, `combinatoire`, `variables-aleatoires`) et découpe
+  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`, `integrales`, `combinatoire`, `variables-aleatoires`, `coniques`) et découpe
   les captures en tranches de 7 500 px.
 
 Leçons du troisième redécoupage (6e (6h) « Les probabilités », 4 → 12 points, 3 anciens points éclatés sur 4) :
@@ -410,6 +410,22 @@ Leçons du sixième redécoupage (6e (6h) « Variables aléatoires et lois de pr
   aussi `COURS(` dans `ui6e/format*.ts`, pas seulement les textes « (cours, point n) » ;
 - tableur : le manuel peut dater (noms Excel d'avant 2010) ou se tromper (LOI.NORMALE « non cumulative » ne donne pas une
   probabilité) ; donner le nom actuel ET l'ancien, et dire ce que la fonction renvoie vraiment.
+
+Leçons du huitième redécoupage (6e (6h) « Les coniques », 6 → 10 points, 3 anciens points éclatés et 1 renommé) :
+- un point qui ne perd AUCUN bloc mais en reçoit un au MILIEU (démonstration insérée après la propriété qu'elle prouve) change
+  d'id comme un point éclaté (`optique` → `proprietes-optiques`, `anciensIds`) : sinon les rangs `id:n` d'après l'insertion
+  deviendraient ambigus ;
+- un renvoi de générateur qui dépend de la conique tirée s'écrit en gabarit dans UN nœud de texte (`` `(cours, point ${ell ?
+  2 : 3})` ``, helper `coursConique(type)`) : la traduction à l'affichage lit le texte rendu ; garder la forme « (cours, point
+  n) » complète dans le gabarit ;
+- la fixture des corrections du cours (`scripts/verif-corrections/donnees-admin.ts`) écrit ses cibles avec les ids ACTUELS
+  (`lireTexte` ne traduit pas) : la mettre à jour quand son chapitre est redécoupé (`s:identifier/blocks/5` →
+  `s:caracteriser-parabole/blocks/1`) ;
+- la légende d'un atelier n'est lue comme RichText que dans le parcours (`ContenuEtape`) ; `BlockRenderer` (impression, où les
+  ateliers ne sortent pas) la rend brute : un renvoi `[[#…]]` y est permis, mais vérifier le rendu dans le parcours ;
+- un bloc qui cite un AUTRE chapitre redécoupé en parallèle dans une autre branche (« Lieux géométriques ») est laissé tel quel
+  (texte ET `utilise`), même s'il dit « plus bas » : la branche qui redécoupe la cible le met à jour, la fusion réconcilie ;
+- `chapitre.mjs` : `CHAPITRE_VERIF=coniques`.
 
 ## Chapitres autonomes : jamais de numéro de chapitre, liens nommés, champ `utilise`
 

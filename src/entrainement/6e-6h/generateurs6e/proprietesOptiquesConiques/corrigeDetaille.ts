@@ -8,7 +8,7 @@ import type { Droite, Pt } from "../../moteur6e/algebreLieux";
 import { c2Conique } from "../../moteur6e/algebreConiques";
 import { calcul, finaliserCombinatoire, fx, ligne, piege, resultat, utiliseCours, verification } from "../../ui6e/corrigeCombinatoire";
 import { lignesDroiteDeuxPoints } from "../../ui6e/corrigeLieux";
-import { COURS_IDENTIFIER, COURS_OPTIQUE, avecFigureConique, carreL, decale, lignesDiscriminant, lignesSolutions, ligneRacine, milliersDans, parQ, trinome, yMK } from "../../ui6e/corrigeConiques";
+import { COURS_DROITE_CONIQUE, COURS_MIROIRS, COURS_PARABOLE, coursConique, avecFigureConique, carreL, decale, lignesDiscriminant, lignesSolutions, ligneRacine, milliersDans, parQ, trinome, yMK } from "../../ui6e/corrigeConiques";
 import { figure6gen63 } from "../../ui6e/formatProprietesOptiquesConiques";
 import { entiers, quadratique } from "../intersectionsConiques";
 
@@ -53,7 +53,7 @@ function corrigeFoyers(e: E, a: string): EtapeCorrection[] {
   const c = e.conique;
   if (c.type === "parabole") {
     return [
-      utiliseCours(a, fx("Parabole $y^2=2px$ ($p>0$) : le foyer est $F\\left(\\frac{p}{2}\\,;0\\right)$"), COURS_IDENTIFIER),
+      utiliseCours(a, fx("Parabole $y^2=2px$ ($p>0$) : le foyer est $F\\left(\\frac{p}{2}\\,;0\\right)$"), COURS_PARABOLE),
       calcul(a, [ligne(`2p=${lq(qMul(q(2), c.p))}`, "coefficient de x"), ligne(`p=${lq(c.p)}`), ligne(`\\dfrac{p}{2}=${lq(qDiv(c.p, q(2)))}`)]),
       resultat(a, fx(`Le foyer est $F${latexPoint(e.F)}$.`)),
     ];
@@ -62,7 +62,7 @@ function corrigeFoyers(e: E, a: string): EtapeCorrection[] {
   const c2 = c2Conique(c);
   const op = c.type === "ellipse" ? "-" : "+";
   return [
-    utiliseCours(a, fx(`Les foyers sont sur l'axe focal (ici l'axe des abscisses), à la distance $c$ du centre, avec $c^2=a^2${op}b^2$ (${c.type})`), COURS_IDENTIFIER),
+    utiliseCours(a, fx(`Les foyers sont sur l'axe focal (ici l'axe des abscisses), à la distance $c$ du centre, avec $c^2=a^2${op}b^2$ (${c.type})`), coursConique(c.type)),
     calcul(a, [ligne(`c^2=${lq(c.a2)}${op}${lq(c.b2)}=${lq(c2)}`), ligneRacine("c", c2)]),
     resultat(a, fx(`$F${latexPoint(e.F)}$ (le foyer d'abscisse négative, d'où part le rayon) et $F'${latexPoint(e.Fp!)}$.`)),
   ];
@@ -73,7 +73,7 @@ function corrigeImpact(e: E, b: string): EtapeCorrection[] {
     const c = e.conique as Extract<E["conique"], { type: "parabole" }>;
     const deuxP = qMul(q(2), c.p);
     return [
-      utiliseCours(b, fx("Le point d'impact est sur la droite du rayon et sur le miroir : on remplace $y$ dans l'équation de $\\Gamma$"), COURS_OPTIQUE),
+      utiliseCours(b, fx("Le point d'impact est sur la droite du rayon et sur le miroir : on remplace $y$ dans l'équation de $\\Gamma$"), COURS_DROITE_CONIQUE),
       calcul(b, [ligne(`${carreL(e.R.y)}=${lq(deuxP)}x`, `on remplace y par ${e.R.y.n < 0n ? "−" + lq(qNeg(e.R.y)) : lq(e.R.y)}`), ligne(`x=\\dfrac{${lq(qMul(e.R.y, e.R.y))}}{${lq(deuxP)}}=${lq(e.R.x)}`)]),
       resultat(b, fx(`Le rayon atteint le miroir en $R${latexPoint(e.R)}$.`)),
     ];
@@ -94,7 +94,7 @@ function corrigeImpact(e: E, b: string): EtapeCorrection[] {
     ligne(`y_R=${lq(e.m)}\\cdot ${parQ(e.R.x)}${k.n === 0n ? "" : `${k.n < 0n ? "-" : "+"}${lq(k.n < 0n ? qNeg(k) : k)}`}=${lq(e.R.y)}`, "ordonnée du point retenu"),
   ];
   return [
-    utiliseCours(b, fx(`Le rayon suit la droite de pente $m=${lq(e.m)}$ issue de $F$ ; ses points communs avec le miroir s'obtiennent en remplaçant $y$ dans l'équation de $\\Gamma$ (cours, point 4) ; le rayon va vers ${sensTexte} : il atteint le point commun situé de ce côté de $F$`), COURS_OPTIQUE),
+    utiliseCours(b, fx(`Le rayon suit la droite de pente $m=${lq(e.m)}$ issue de $F$ ; ses points communs avec le miroir s'obtiennent en remplaçant $y$ dans l'équation de $\\Gamma$ (cours, point 7) ; le rayon va vers ${sensTexte} : il atteint le point commun situé de ce côté de $F$`), COURS_MIROIRS),
     calcul(b, lignes),
     resultat(b, fx(`${devant.length === 1 ? `Seule l'abscisse $${lq(e.R.x)}$ est du côté où va le rayon` : `Le rayon atteint d'abord le point d'abscisse $${lq(e.R.x)}$`} : le rayon atteint le miroir en $R${latexPoint(e.R)}$${e.autre ? ` (l'autre point commun, $${latexPoint(e.autre)}$, n'est pas sur son trajet)` : ""}.`)),
   ];
@@ -123,7 +123,7 @@ function corrigeReflechi(e: E, d: string): EtapeCorrection[] {
     if (droite !== latexDroite(r.droite)) lignes.push(ligne(droite, "on isole y"));
   }
   out.push(
-    utiliseCours(d, fx(e.propriete === "paralleleAxe" ? "Le rayon réfléchi passe par $R$ et est parallèle à l'axe focal" : `Le rayon réfléchi est porté par la droite $(R${e.propriete === "passeParF" ? "F" : "F'"})$`), COURS_OPTIQUE),
+    utiliseCours(d, fx(e.propriete === "paralleleAxe" ? "Le rayon réfléchi passe par $R$ et est parallèle à l'axe focal" : `Le rayon réfléchi est porté par la droite $(R${e.propriete === "passeParF" ? "F" : "F'"})$`), COURS_MIROIRS),
     calcul(d, lignes),
     avecFigureConique(resultat(d, fx(`Le rayon réfléchi est porté par la droite $${droite}$ ; il parcourt ${trajetReflechi(e)}.`)), figure(e)),
   );
@@ -148,7 +148,7 @@ export function correctionDetailleeProprietesOptiquesConiques(e: E): EtapeCorrec
     ...corrigeFoyers(e, a),
     ...corrigeImpact(e, b),
     ...verif,
-    utiliseCours(c, fx("Propriétés optiques du cours"), COURS_OPTIQUE),
+    utiliseCours(c, fx("Propriétés optiques du cours"), COURS_MIROIRS),
     resultat(c, fx(PROPRIETE[e.propriete])),
     ...corrigeReflechi(e, d),
     pg(sqPiege),

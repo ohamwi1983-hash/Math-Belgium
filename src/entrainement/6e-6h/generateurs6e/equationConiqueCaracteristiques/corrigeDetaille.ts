@@ -7,7 +7,7 @@ import { latexPoint, latexQ, q, qDiv, qMul, qNum, qSub } from "../../moteur6e/al
 import type { Q } from "../../moteur6e/algebreLieux";
 import { foyersConique, latexConique, qAbs } from "../../moteur6e/algebreConiques";
 import { calcul, finaliserCombinatoire, fx, ligne, piege, resultat, utiliseCours, verification } from "../../ui6e/corrigeCombinatoire";
-import { COURS_EXCENTRICITE, COURS_IDENTIFIER, avecFigureConique, carreL, decale, parQ } from "../../ui6e/corrigeConiques";
+import { COURS_ELLIPSE, COURS_FOYER_DIRECTRICE, COURS_HYPERBOLE, COURS_PARABOLE, coursConique, avecFigureConique, carreL, decale, parQ } from "../../ui6e/corrigeConiques";
 import { figure6gen59 } from "../../ui6e/formatEquationConiqueCaracteristiques";
 
 /**
@@ -28,8 +28,8 @@ const axeTexte = (axe: "x" | "y") => (axe === "x" ? "l'axe des abscisses" : "l'a
 
 function utiliseEquation(e: E, sq: string): EtapeCorrection {
   const c = e.conique;
-  if (c.type === "parabole") return utiliseCours(sq, fx("On remplace $p$ dans la forme choisie"), COURS_IDENTIFIER);
-  return utiliseCours(sq, fx(`Centre $O$ : $a^2$ va sous le carré de la variable de l'axe focal (${axeTexte(c.type === "ellipse" || c.type === "hyperbole" ? c.axe : "x")}) ; les carrés s'ajoutent pour une ellipse, se soustraient pour une hyperbole`), COURS_IDENTIFIER);
+  if (c.type === "parabole") return utiliseCours(sq, fx("On remplace $p$ dans la forme choisie"), COURS_PARABOLE);
+  return utiliseCours(sq, fx(`Centre $O$ : $a^2$ va sous le carré de la variable de l'axe focal (${axeTexte(c.type === "ellipse" || c.type === "hyperbole" ? c.axe : "x")}) ; les carrés s'ajoutent pour une ellipse, se soustraient pour une hyperbole`), coursConique(c.type));
 }
 
 function etapeEquation(e: E, sq: string, verif: string | null, calculs: LigneCalcul[] = []): EtapeCorrection[] {
@@ -58,10 +58,10 @@ function corrigeA(e: Extract<E, { famille: "A" }>): EtapeCorrection[] {
     const c = L(e, "equation");
     const ell = e.nature === "ellipse";
     return [
-      utiliseCours(a, fx("Pour une ellipse, les foyers sont entre les sommets de l'axe focal ($c<a$) ; pour une hyperbole, ils sont au-delà ($c>a$)"), COURS_IDENTIFIER),
+      utiliseCours(a, fx("Pour une ellipse, les foyers sont entre les sommets de l'axe focal ($c<a$) ; pour une hyperbole, ils sont au-delà ($c>a$)"), ell ? COURS_ELLIPSE : COURS_HYPERBOLE),
       calcul(a, [ligne(`OS=${e.a}`, "distance du centre au sommet"), ligne(`OF=${e.c}`, "distance du centre au foyer")]),
       resultat(a, fx(ell ? `$OF<OS$ : le foyer est entre le centre et le sommet, c'est une ellipse.` : `$OF>OS$ : le foyer est au-delà du sommet, c'est une hyperbole.`)),
-      utiliseCours(b, fx(ell ? "$a=OS$, $c=OF$ et, pour une ellipse, $b^2=a^2-c^2$" : "$a=OS$, $c=OF$ et, pour une hyperbole, $b^2=c^2-a^2$"), COURS_IDENTIFIER),
+      utiliseCours(b, fx(ell ? "$a=OS$, $c=OF$ et, pour une ellipse, $b^2=a^2-c^2$" : "$a=OS$, $c=OF$ et, pour une hyperbole, $b^2=c^2-a^2$"), ell ? COURS_ELLIPSE : COURS_HYPERBOLE),
       calcul(b, [ligne(`a=${e.a}`), ligne(`c=${e.c}`), ligne(ell ? `b^2=a^2-c^2=${e.a * e.a}-${e.c * e.c}=${lq(e.conique.b2)}` : `b^2=c^2-a^2=${e.c * e.c}-${e.a * e.a}=${lq(e.conique.b2)}`)]),
       resultat(b, fx(`$a=${e.a}$, $c=${e.c}$, $b^2=${lq(e.conique.b2)}$.`)),
       ...etapeEquation(e, c, verifSommet(e, e.S)),
@@ -73,9 +73,9 @@ function corrigeA(e: Extract<E, { famille: "A" }>): EtapeCorrection[] {
     const b = L(e, "pValeurs");
     const c = L(e, "equation");
     return [
-      utiliseCours(a, fx("Les foyers sont toujours sur l'axe focal ; un sommet de l'axe non focal est sur l'autre axe"), COURS_IDENTIFIER),
+      utiliseCours(a, fx("Les foyers sont toujours sur l'axe focal ; un sommet de l'axe non focal est sur l'autre axe"), COURS_ELLIPSE),
       resultat(a, fx(`Le foyer $F${latexPoint(e.F)}$ est sur ${axeTexte(e.axeFocal)} : c'est l'axe focal (le sommet $S$ est sur l'autre axe).`)),
-      utiliseCours(b, fx("Le sommet de l'axe non focal donne $b=OS$, le foyer donne $c=OF$ ; pour une ellipse, $a^2=b^2+c^2$"), COURS_IDENTIFIER),
+      utiliseCours(b, fx("Le sommet de l'axe non focal donne $b=OS$, le foyer donne $c=OF$ ; pour une ellipse, $a^2=b^2+c^2$"), COURS_ELLIPSE),
       calcul(b, [ligne(`b=OS=${e.b}`), ligne(`c=OF=${e.c}`), ligne(`a^2=b^2+c^2=${e.b * e.b}+${e.c * e.c}=${e.b * e.b + e.c * e.c}`)]),
       resultat(b, fx(`$b=${e.b}$, $c=${e.c}$, $a^2=${e.b * e.b + e.c * e.c}$.`)),
       ...etapeEquation(e, c, null),
@@ -87,7 +87,7 @@ function corrigeA(e: Extract<E, { famille: "A" }>): EtapeCorrection[] {
   const p = Math.abs(qNum(e.S.x));
   const r = Math.abs(qNum(e.Sp.y));
   return [
-    utiliseCours(a, fx("$a$ est le demi-grand axe : l'axe focal est celui du sommet le plus éloigné du centre"), COURS_IDENTIFIER),
+    utiliseCours(a, fx("$a$ est le demi-grand axe : l'axe focal est celui du sommet le plus éloigné du centre"), COURS_ELLIPSE),
     calcul(a, [ligne(`OS=${p}`), ligne(`OS'=${r}`), ligne(`a=${e.a}\\ \\text{et}\\ b=${e.b}`, `le plus grand des deux est a : axe focal = ${axeTexte(p > r ? "x" : "y")}`)]),
     resultat(a, fx(`$a=${e.a}$, $b=${e.b}$ ; l'axe focal est ${axeTexte(p > r ? "x" : "y")}.`)),
     ...etapeEquation(e, c, verifSommet(e, p > r ? e.S : e.Sp, p > r ? "S" : "S'")),
@@ -125,9 +125,9 @@ function corrigeB(e: ExerciceEqParabole): EtapeCorrection[] {
   }
   const verif = e.donnee === "point" ? `$P${latexPoint(e.P!)}$ vérifie l'équation.` : `Le foyer est à la distance $\\frac{p}{2}=${lq(qDiv(cn.p, q(2)))}$ du sommet, du côté de l'ouverture : $F${latexPoint(e.F)}$.`;
   return [
-    utiliseCours(a, fx("Parabole de sommet $S(h\\,;k)$ : le carré porte sur la variable perpendiculaire à l'axe, et le signe de $2p$ ($p>0$) donne le sens d'ouverture — vers le foyer, ou vers le point donné"), COURS_IDENTIFIER),
+    utiliseCours(a, fx("Parabole de sommet $S(h\\,;k)$ : le carré porte sur la variable perpendiculaire à l'axe, et le signe de $2p$ ($p>0$) donne le sens d'ouverture — vers le foyer, ou vers le point donné"), COURS_PARABOLE),
     resultat(a, fx(`${e.donnee === "foyer" ? `$S$ et $F$ sont sur une parallèle à ${axeTexte(cn.axe)}` : `L'axe est parallèle à ${axeTexte(cn.axe)}`} et la parabole s'ouvre ${ouverture} : $${formeParabole(e)}$.`)),
-    utiliseCours(b, fx(e.donnee === "foyer" ? "$p$ est la distance du foyer à la directrice ; le sommet est au milieu, donc $p=2\\cdot SF$" : "Le point $P$ est sur la parabole : ses coordonnées vérifient l'équation"), COURS_IDENTIFIER),
+    utiliseCours(b, fx(e.donnee === "foyer" ? "$p$ est la distance du foyer à la directrice ; le sommet est au milieu, donc $p=2\\cdot SF$" : "Le point $P$ est sur la parabole : ses coordonnées vérifient l'équation"), COURS_PARABOLE),
     calcul(b, lignesP),
     resultat(b, fx(`$p=${lq(cn.p)}$.`)),
     ...etapeEquation(e, c, verif),
@@ -161,13 +161,13 @@ function corrigeC(e: ExerciceEqC): EtapeCorrection[] {
   const ell = e.nature === "ellipse";
   const b2 = Math.abs(e.a * e.a - e.c * e.c);
   return [
-    utiliseCours(a, fx("Relations du cours : $2c$ est la distance focale, $2a$ la distance entre les sommets de l'axe focal, $e=\\frac{c}{a}$, et les directrices sont à la distance $\\frac{a^2}{c}$ du centre, donc distantes de $\\frac{2a^2}{c}$"), COURS_EXCENTRICITE),
+    utiliseCours(a, fx("Relations du cours : $2c$ est la distance focale, $2a$ la distance entre les sommets de l'axe focal, $e=\\frac{c}{a}$, et les directrices sont à la distance $\\frac{a^2}{c}$ du centre, donc distantes de $\\frac{2a^2}{c}$"), COURS_FOYER_DIRECTRICE),
     calcul(a, lignesValeursC(e)),
     resultat(a, fx(`$a=${e.a}$ et $c=${e.c}$.`)),
-    utiliseCours(b, fx("Ellipse : $e<1$ ($c<a$) ; hyperbole : $e>1$ ($c>a$)"), COURS_EXCENTRICITE),
+    utiliseCours(b, fx("Ellipse : $e<1$ ($c<a$) ; hyperbole : $e>1$ ($c>a$)"), COURS_FOYER_DIRECTRICE),
     calcul(b, [ligne(`e=\\dfrac{c}{a}=\\dfrac{${e.c}}{${e.a}}${lq(q(e.c, e.a)) === `\\frac{${e.c}}{${e.a}}` ? "" : `=${lq(q(e.c, e.a))}`}`)]),
     resultat(b, fx(`$e${ell ? "<" : ">"}1$ : c'est ${ell ? "une ellipse" : "une hyperbole"}.`)),
-    utiliseCours(c, fx(ell ? "Pour une ellipse, $b^2=a^2-c^2$ ; $a^2$ va sous le carré de la variable de l'axe focal" : "Pour une hyperbole, $b^2=c^2-a^2$ ; $a^2$ va sous le carré de la variable de l'axe focal"), COURS_IDENTIFIER),
+    utiliseCours(c, fx(ell ? "Pour une ellipse, $b^2=a^2-c^2$ ; $a^2$ va sous le carré de la variable de l'axe focal" : "Pour une hyperbole, $b^2=c^2-a^2$ ; $a^2$ va sous le carré de la variable de l'axe focal"), ell ? COURS_ELLIPSE : COURS_HYPERBOLE),
     calcul(c, [ligne(ell ? `b^2=a^2-c^2=${e.a * e.a}-${e.c * e.c}=${b2}` : `b^2=c^2-a^2=${e.c * e.c}-${e.a * e.a}=${b2}`)]),
     avecFigureConique(resultat(c, fx(`${ell ? "L'ellipse" : "L'hyperbole"} a pour équation $${latexConique(e.conique)}$.`)), figure(e)),
     piege(b, fx("On ne suppose jamais la nature : on la déduit de $e=\\frac{c}{a}$ (inférieure ou supérieure à 1).")),
@@ -195,7 +195,7 @@ function corrigeD(e: ExerciceEqD): EtapeCorrection[] {
   }
   const F = foyersConique(e.conique)[0];
   return [
-    utiliseCours(a, fx("Asymptotes : $y=\\pm\\frac{b}{a}x$ si l'axe focal est horizontal, $y=\\pm\\frac{a}{b}x$ s'il est vertical ; et $c^2=a^2+b^2$"), COURS_IDENTIFIER),
+    utiliseCours(a, fx("Asymptotes : $y=\\pm\\frac{b}{a}x$ si l'axe focal est horizontal, $y=\\pm\\frac{a}{b}x$ s'il est vertical ; et $c^2=a^2+b^2$"), COURS_HYPERBOLE),
     calcul(a, lignes),
     resultat(a, fx(`$a=${e.a}$ et $b=${e.b}$.`)),
     ...etapeEquation(e, c, e.donnee === "foyer" ? `$c^2=a^2+b^2=${c2}$ : le foyer $F${F.latex}$ convient.` : verifSommet(e, axe === "x" ? { x: q(e.a), y: q(0) } : { x: q(0), y: q(e.a) })),
