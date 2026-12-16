@@ -135,7 +135,9 @@ try {
       const nouveau = sectionBrute(place.section).blocks[place.rang]
       blocsCompares++
       const cle = `${s.id}:${i}`
-      if (JSON.stringify(nouveau) === JSON.stringify(b)) {
+      // Liens vers un AUTRE chapitre redécoupé depuis (6e 6h « Variables aléatoires », 16/12/2026) : suivis vers l'héritier.
+      const suiviVA = (j) => j.replaceAll('variables-aleatoires#bernoulli-binomiale', 'variables-aleatoires#loibinomiale').replaceAll('variables-aleatoires#courbe-de-gauss', 'variables-aleatoires#loinormale')
+      if (suiviVA(JSON.stringify(nouveau)) === JSON.stringify(b)) {
         identiques++
         verifier(!RETOUCHES.has(cle), `${cle} : retouche annoncée mais bloc identique`)
       } else {

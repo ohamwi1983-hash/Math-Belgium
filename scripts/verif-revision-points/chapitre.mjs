@@ -6,6 +6,7 @@
  *   CHAPITRE_VERIF=probabilites … : même contrôle pour le 6e (6h) « Les probabilités » redécoupé en 12 points (15/12/2026).
  *   CHAPITRE_VERIF=integrales … : même contrôle pour le 6e (6h) « Intégrales et primitives » redécoupé en 17 points (16/12/2026).
  *   CHAPITRE_VERIF=combinatoire … : même contrôle pour le 6e (6h) « Analyse combinatoire » redécoupé en 14 points (16/12/2026).
+ *   CHAPITRE_VERIF=variables-aleatoires … : même contrôle pour le 6e (6h) « Variables aléatoires » redécoupé en 13 points (16/12/2026).
  * Carte, les 11 points, Réviser, S'entraîner — 390 × 844 et 1 280 × 800, clair et sombre : aucun « $ » visible, aucune
  * formule KaTeX en erreur, aucun débordement horizontal, 0 erreur console. Captures (panneaux fermés) : carte après (et avant
  * si le build d'avant est donné), points 6 à 9 sur téléphone et ordinateur (complexes : points 1 à 10, et 2, 3, 9 sur téléphone).
@@ -61,6 +62,16 @@ const CONFIGS = {
     // Captures : les 11 points nés du redécoupage (ordinateur), trois d'entre eux sur téléphone (tableaux, figures).
     captures: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
     telephone: [0, 7, 9],
+  },
+  'variables-aleatoires': {
+    annee: '6e-6h',
+    ch: '/6e-6h/variables-aleatoires',
+    points: ['loi-et-repartition', 'esperance-ecart-type', 'uniforme-discrete', 'bernoulli-binomiale', 'variablecontinue', 'discreteoucontinue', 'loiuniformecontinue', 'courbe-de-gauss', 'calculer-avec-phi', 'tester-normalite', 'binomiale-vers-normale', 'epreuves-composees-bayes', 'loipoisson'],
+    partie: /variables aléatoires discrètes/i,
+    // Captures : les 9 points nés du redécoupage et les 2 points gardés qui gagnent des blocs (ordinateur), trois sur
+    // téléphone (tableaux, figures).
+    captures: [0, 1, 2, 3, 6, 7, 8, 9, 10, 11, 12],
+    telephone: [0, 3, 9],
   },
 }
 const CONFIG = CONFIGS[process.env.CHAPITRE_VERIF || '4e']
