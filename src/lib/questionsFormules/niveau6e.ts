@@ -451,7 +451,57 @@ export const FORMULES_6E: BanqueFormules = {
 
   // ── Ch. 4 — Intégrales et primitives ───────────────────────────────────────────────────────────
   'primitives-integrales': {
-    primitives: [
+    'integrale-definie': [
+      {
+        id: r`encadrement-rectangles`,
+        enonce: r`$f$ est continue et positive sur $[a\,;b]$, partagé en $n$ sous-intervalles de longueur $\Delta x$ ; $m_i$ et $M_i$ sont la plus petite et la plus grande valeur de $f$ sur le $i$-ième. Encadre l'aire $A$ sous la courbe.`,
+        corrige: r`$\Delta x \sum_{i=1}^{n} m_i \le A \le \Delta x \sum_{i=1}^{n} M_i$ ; quand $n$ grandit sans fin, les deux sommes tendent vers $\int_a^b f(x) \, dx$.`,
+      },
+    ],
+    'approximation-numerique': [
+      {
+        id: r`point-milieu`,
+        enonce: r`On partage $[a\,;b]$ en $n$ sous-intervalles de même longueur $\Delta x$ ; $a_i$ est le milieu du $i$-ième. Écris la valeur approchée de $\int_a^b f(x) \, dx$ par la méthode du point milieu.`,
+        corrige: r`$\int_a^b f(x) \, dx \approx \Delta x\,\big[f(a_1)+f(a_2)+\ldots+f(a_n)\big]$.`,
+      },
+      {
+        id: r`$\int_a^b f(x) dx \approx \dfrac{\Delta x}{2}[f(x_0)+f(x_n)+2(f(x_1)+\ldots+f(x_{n-1}))]$`,
+        enonce: r`On partage $[a\,;b]$ en $n$ intervalles de même largeur $\Delta x$, de bornes $x_0 = a, x_1, \ldots, x_n = b$. Écris l'approximation de $\int_a^b f(x) \, dx$ par la méthode des trapèzes.`,
+        corrige: r`$\int_a^b f(x) \, dx \approx \dfrac{\Delta x}{2}\big[f(x_0)+f(x_n)+2\big(f(x_1)+\ldots+f(x_{n-1})\big)\big]$.`,
+      },
+    ],
+    'proprietes-integrale': [
+      {
+        id: r`$\int_a^a f(x) dx = 0 \qquad \int_a^b f(x) dx = -\int_b^a f(x) dx$`,
+        enonce: r`Complète : $\int_a^a f(x) \, dx = \ldots$, $\int_b^a f(x) \, dx = \ldots$ (à l'aide de $\int_a^b f(x) \, dx$) et $\int_a^c f(x) \, dx + \int_c^b f(x) \, dx = \ldots$`,
+        corrige: r`$\int_a^a f(x) \, dx = 0$ ; $\int_b^a f(x) \, dx = -\int_a^b f(x) \, dx$ ; $\int_a^c f(x) \, dx + \int_c^b f(x) \, dx = \int_a^b f(x) \, dx$ (additivité).`,
+      },
+    ],
+    'notion-primitive': [
+      {
+        id: r`structure-primitives`,
+        enonce: r`$F$ est une primitive de $f$ sur un intervalle $I$. À quelle condition une fonction $G$ est-elle aussi une primitive de $f$ sur $I$ ?`,
+        corrige: r`Si et seulement s'il existe un réel $k$ tel que $G(x) = F(x) + k$ pour tout $x$ de $I$.`,
+      },
+    ],
+    'theoreme-fondamental': [
+      {
+        id: r`$\int_a^b f(x) dx = F(b) - F(a)$`,
+        enonce: r`Si $f$ est continue sur $[a\,;b]$ et $F$ est une primitive de $f$, que vaut $\int_a^b f(x) \, dx$ (théorème fondamental) ?`,
+        corrige: r`$\int_a^b f(x) \, dx = [F(x)]_a^b = F(b) - F(a)$, quelle que soit la primitive $F$ choisie.`,
+      },
+      {
+        id: r`$A(x) = \int_a^x f(t)dt \implies A'(x) = f(x)$`,
+        enonce: r`Si $f$ est continue et $A(x) = \int_a^x f(t) \, dt$, que vaut $A'(x)$ ?`,
+        corrige: r`$A'(x) = f(x)$ : la fonction aire est une primitive de $f$.`,
+      },
+      {
+        id: r`valeur moyenne $= \dfrac{1}{b-a}\int_a^b f(x) dx$`,
+        enonce: r`Donne la formule de la valeur moyenne d'une fonction $f$ sur $[a\,;b]$.`,
+        corrige: r`Valeur moyenne $= \dfrac{1}{b-a}\int_a^b f(x) \, dx$.`,
+      },
+    ],
+    'primitives-usuelles': [
       {
         id: r`$\int x^n dx = \dfrac{x^{n+1}}{n+1} + C$`,
         enonce: r`Donne les primitives de $x^n$ (avec $n \neq -1$) et celles de $\dfrac{1}{x}$.`,
@@ -468,11 +518,6 @@ export const FORMULES_6E: BanqueFormules = {
         corrige: r`$\int \cos(x) \, dx = \sin(x) + C$, $\int \sin(x) \, dx = -\cos(x) + C$, $\int \dfrac{1}{\cos^2(x)} \, dx = \tan(x) + C$.`,
       },
       {
-        id: r`$\int \ln(x) dx = x\ln(x) - x + C \qquad \int \dfrac{1}{\cos^2(x)} dx = \tan(x) + C$`,
-        enonce: r`Donne les primitives de $\ln(x)$ sur $]0\,;+\infty[$.`,
-        corrige: r`$\int \ln(x) \, dx = x\ln(x) - x + C$.`,
-      },
-      {
         id: r`$\int \dfrac{1}{1+x^2} dx = \arctan(x) + C \qquad \int \dfrac{1}{\sqrt{1-x^2}} dx = \arcsin(x) + C$`,
         enonce: r`Donne les primitives de $\dfrac{1}{1+x^2}$ et celles de $\dfrac{1}{\sqrt{1-x^2}}$.`,
         corrige: r`$\int \dfrac{1}{1+x^2} \, dx = \arctan(x) + C$ et $\int \dfrac{1}{\sqrt{1-x^2}} \, dx = \arcsin(x) + C$.`,
@@ -481,11 +526,6 @@ export const FORMULES_6E: BanqueFormules = {
         id: r`$u'e^u \to e^u + C \qquad \dfrac{u'}{u} \to \ln|u| + C \qquad u'u^n \to \dfrac{u^{n+1}}{n+1} + C$`,
         enonce: r`Donne une primitive de $u'e^u$, de $\dfrac{u'}{u}$ et de $u'u^n$ (avec $n \neq -1$), où $u$ est une fonction dérivable.`,
         corrige: r`$u'e^u \to e^u + C$ ; $\dfrac{u'}{u} \to \ln|u| + C$ ; $u'u^n \to \dfrac{u^{n+1}}{n+1} + C$.`,
-      },
-      {
-        id: r`$\int f(x) \cdot g'(x) dx = f(x) \cdot g(x) - \int f'(x) \cdot g(x) dx$`,
-        enonce: r`Énonce la formule d'intégration par parties : $\int f(x) \cdot g'(x) \, dx = \ldots$`,
-        corrige: r`$\int f(x) \cdot g'(x) \, dx = f(x) \cdot g(x) - \int f'(x) \cdot g(x) \, dx$.`,
       },
       {
         id: r`$\int f(ax+b)dx = \dfrac{1}{a}F(ax+b) + C$`,
@@ -500,36 +540,56 @@ export const FORMULES_6E: BanqueFormules = {
         corrige: r`Toutes les primitives s'écrivent $F(x) + C$, $C \in \mathbb{R}$ ; on résout $F(x_0) + C = y_0$ en $C$.`,
       },
     ],
-    integralesdefinies: [
+    substitution: [
       {
-        id: r`$\int_a^b f(x) dx = F(b) - F(a)$`,
-        enonce: r`Si $f$ est continue sur $[a\,;b]$ et $F$ est une primitive de $f$, que vaut $\int_a^b f(x) \, dx$ (théorème fondamental) ?`,
-        corrige: r`$\int_a^b f(x) \, dx = [F(x)]_a^b = F(b) - F(a)$, quelle que soit la primitive $F$ choisie.`,
+        id: r`substitution`,
+        enonce: r`Avec la substitution $t = g(x)$, que devient $\int f\big(g(x)\big) \cdot g'(x) \, dx$ ?`,
+        corrige: r`$\int f(t) \, dt = F(t) + C = F\big(g(x)\big) + C$, où $F$ est une primitive de $f$.`,
+      },
+    ],
+    'changement-variable': [
+      {
+        id: r`changements-variable-classiques`,
+        enonce: r`Quel changement de variable fait disparaître une racine $\sqrt{a^2-x^2}$ ? Et une racine $\sqrt{a^2+x^2}$ ?`,
+        corrige: r`$x = a\sin(\alpha)$ pour $\sqrt{a^2-x^2}$ ; $x = a\tan(\alpha)$ pour $\sqrt{a^2+x^2}$, avec $\alpha$ entre $-\dfrac{\pi}{2}$ et $\dfrac{\pi}{2}$.`,
+      },
+    ],
+    'integration-parties': [
+      {
+        id: r`$\int \ln(x) dx = x\ln(x) - x + C \qquad \int \dfrac{1}{\cos^2(x)} dx = \tan(x) + C$`,
+        enonce: r`Donne les primitives de $\ln(x)$ sur $]0\,;+\infty[$.`,
+        corrige: r`$\int \ln(x) \, dx = x\ln(x) - x + C$.`,
       },
       {
-        id: r`$\int_a^a f(x) dx = 0 \qquad \int_a^b f(x) dx = -\int_b^a f(x) dx$`,
-        enonce: r`Complète : $\int_a^a f(x) \, dx = \ldots$, $\int_b^a f(x) \, dx = \ldots$ (à l'aide de $\int_a^b f(x) \, dx$) et $\int_a^c f(x) \, dx + \int_c^b f(x) \, dx = \ldots$`,
-        corrige: r`$\int_a^a f(x) \, dx = 0$ ; $\int_b^a f(x) \, dx = -\int_a^b f(x) \, dx$ ; $\int_a^c f(x) \, dx + \int_c^b f(x) \, dx = \int_a^b f(x) \, dx$ (additivité).`,
+        id: r`$\int f(x) \cdot g'(x) dx = f(x) \cdot g(x) - \int f'(x) \cdot g(x) dx$`,
+        enonce: r`Énonce la formule d'intégration par parties : $\int f(x) \cdot g'(x) \, dx = \ldots$`,
+        corrige: r`$\int f(x) \cdot g'(x) \, dx = f(x) \cdot g(x) - \int f'(x) \cdot g(x) \, dx$.`,
       },
+    ],
+    'fonctions-trigonometriques': [
       {
-        id: r`$A(x) = \int_a^x f(t)dt \implies A'(x) = f(x)$`,
-        enonce: r`Si $f$ est continue et $A(x) = \int_a^x f(t) \, dt$, que vaut $A'(x)$ ?`,
-        corrige: r`$A'(x) = f(x)$ : la fonction aire est une primitive de $f$.`,
+        id: r`abaisser-degre`,
+        enonce: r`Exprime $\cos^2(x)$ et $\sin^2(x)$ à l'aide de $\cos(2x)$, pour en trouver une primitive.`,
+        corrige: r`$\cos^2(x) = \dfrac{1+\cos(2x)}{2}$ et $\sin^2(x) = \dfrac{1-\cos(2x)}{2}$.`,
+      },
+    ],
+    'fractions-rationnelles': [
+      {
+        id: r`fractions-simples`,
+        enonce: r`Le dénominateur d'une fraction rationnelle vaut $(x-r_1)(x-r_2)$, avec $r_1 \neq r_2$, et son numérateur est de degré au plus 1. Sous quelle forme la décompose-t-on, et que donne chaque terme ?`,
+        corrige: r`$\dfrac{A}{x-r_1} + \dfrac{B}{x-r_2}$ ; une primitive est $A\ln|x-r_1| + B\ln|x-r_2| + C$.`,
+      },
+    ],
+    'calcul-integrale-definie': [
+      {
+        id: r`substitution-bornes`,
+        enonce: r`Avec la substitution $t = g(x)$, que devient l'intégrale définie $\int_a^b f\big(g(x)\big) \cdot g'(x) \, dx$ ?`,
+        corrige: r`$\int_{g(a)}^{g(b)} f(t) \, dt$ : on change aussi les bornes, et on ne revient plus à $x$.`,
       },
       {
         id: r`$\int_{-a}^{a} f = 0$ si f impaire $\qquad \int_{-a}^{a} f = 2\int_0^a f$ si f paire`,
         enonce: r`Que vaut $\int_{-a}^{a} f(x) \, dx$ si $f$ est impaire ? Et si $f$ est paire ?`,
         corrige: r`$f$ impaire : $\int_{-a}^{a} f(x) \, dx = 0$ ; $f$ paire : $\int_{-a}^{a} f(x) \, dx = 2\int_0^a f(x) \, dx$.`,
-      },
-      {
-        id: r`$\int_a^b f(x) dx \approx \dfrac{\Delta x}{2}[f(x_0)+f(x_n)+2(f(x_1)+\ldots+f(x_{n-1}))]$`,
-        enonce: r`On partage $[a\,;b]$ en $n$ intervalles de même largeur $\Delta x$, de bornes $x_0 = a, x_1, \ldots, x_n = b$. Écris l'approximation de $\int_a^b f(x) \, dx$ par la méthode des trapèzes.`,
-        corrige: r`$\int_a^b f(x) \, dx \approx \dfrac{\Delta x}{2}\big[f(x_0)+f(x_n)+2\big(f(x_1)+\ldots+f(x_{n-1})\big)\big]$.`,
-      },
-      {
-        id: r`valeur moyenne $= \dfrac{1}{b-a}\int_a^b f(x) dx$`,
-        enonce: r`Donne la formule de la valeur moyenne d'une fonction $f$ sur $[a\,;b]$.`,
-        corrige: r`Valeur moyenne $= \dfrac{1}{b-a}\int_a^b f(x) \, dx$.`,
       },
     ],
     aires: [

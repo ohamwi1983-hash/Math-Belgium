@@ -5,7 +5,7 @@ import { abscissesAttendues, aireTotale, integraleMorceau, integraleTotale, inte
 import type { ValeurExacte } from "../../moteur6e/verificationIntegraleGraphique";
 import { bornes, bornesDonnee, bornesInconnue, bornesInversees, calculAireLatex, exactDansSomme, exactLatex, formatReponseAttenduePhaseLatex, integraleLatex, intervalleLatex, nomFigure, positionFigure } from "../../ui6e/formatIntegraleGraphique";
 import { figureIntegraleGraphiqueSvg } from "../../ui6e/figureIntegraleGraphique";
-import { COURS_INTEGRALES, integraleTexte, listeFormules, moinsTexte, sommeTermes } from "../../ui6e/corrigeIntegrales2";
+import { COURS_PROPRIETES_INTEGRALE, integraleTexte, listeFormules, moinsTexte, sommeTermes } from "../../ui6e/corrigeIntegrales2";
 
 /**
  * Corrigé détaillé « comme au tableau » de `6gen77` (l'intégrale lue sur un graphique) — règle
@@ -107,7 +107,7 @@ function etapesCalcul(e: E): EtapeCorrection[] {
   const valeurs = e.morceaux.map(integraleMorceau);
   const total = integraleTotale(e);
   return [
-    utilise("a", [t(`On coupe à chaque sommet de la courbe (changement de direction, début ou fin d'un arc de cercle) et là où elle traverse l'axe des abscisses : chaque morceau est alors une figure simple d'un seul signe ${COURS_INTEGRALES}.`)]),
+    utilise("a", [t(`On coupe à chaque sommet de la courbe (changement de direction, début ou fin d'un arc de cercle) et là où elle traverse l'axe des abscisses : chaque morceau est alors une figure simple d'un seul signe ${COURS_PROPRIETES_INTEGRALE}.`)]),
     calcul(
       "a",
       e.morceaux.slice(1).map((m, k) => ligne(`x=${m.x0}`, raisonCoupe(e, k + 1))),
@@ -119,7 +119,7 @@ function etapesCalcul(e: E): EtapeCorrection[] {
     calcul("b", e.morceaux.flatMap(lignesMorceau), [t("Figure par figure (une case du quadrillage mesure une unité) :")]),
     { ...resultat("b", listeFormules(formatReponseAttenduePhaseLatex(e, "ecran2"))), figureHtml: figureIntegraleGraphiqueSvg(e, true) },
     piege("b", piegeDisqueOuSigne(e.morceaux)),
-    utilise("c", [t(`Additivité (relation de Chasles) : l'intégrale sur `), f(intervalleLatex(a, b)), t(` est la somme des intégrales des morceaux, chacune avec son signe ${COURS_INTEGRALES}.`)]),
+    utilise("c", [t(`Additivité (relation de Chasles) : l'intégrale sur `), f(intervalleLatex(a, b)), t(` est la somme des intégrales des morceaux, chacune avec son signe ${COURS_PROPRIETES_INTEGRALE}.`)]),
     calcul("c", [
       chasles(
         integraleLatex(a, b),
@@ -146,7 +146,7 @@ function methodeAires(morceaux: Morceau[]): FragmentConsigne[] {
     else ajouter("\\mathcal{A}_{\\text{quart de disque}}=\\dfrac{\\pi r^2}{4}");
   }
   return [
-    t(`Sur un intervalle où f garde un signe constant, l'intégrale vaut l'aire de la région entre la courbe et l'axe, comptée positivement au-dessus de l'axe et négativement en dessous ${COURS_INTEGRALES}. Aires utiles : `),
+    t(`Sur un intervalle où f garde un signe constant, l'intégrale vaut l'aire de la région entre la courbe et l'axe, comptée positivement au-dessus de l'axe et négativement en dessous ${COURS_PROPRIETES_INTEGRALE}. Aires utiles : `),
     ...listeFormules(formules),
     t("."),
   ];
@@ -198,7 +198,7 @@ function etapesAireIntegrale(e: E): EtapeCorrection[] {
     lectures.push(ligne(`x\\in${intervalleLatex(i.x0, i.x1)}`, i.signe > 0 ? "courbe au-dessus de l'axe : f ≥ 0" : "courbe sous l'axe : f ≤ 0"));
   });
   return [
-    utilise("a", [t(`f change de signe là où sa courbe TRAVERSE l'axe des abscisses (elle passe d'au-dessus à en dessous, ou l'inverse) ${COURS_INTEGRALES}.`)]),
+    utilise("a", [t(`f change de signe là où sa courbe TRAVERSE l'axe des abscisses (elle passe d'au-dessus à en dessous, ou l'inverse) ${COURS_PROPRIETES_INTEGRALE}.`)]),
     calcul("a", lectures, [t("On lit le signe de f de gauche à droite :")]),
     resultat("a", [t(zeros.length === 1 ? "Un changement de signe : " : `${zeros.length} changements de signe : `), ...listeFormules(zeros.map((x) => `x=${x}`)), t(".")]),
     utilise("b", methodeAires(e.morceaux)),
@@ -207,7 +207,7 @@ function etapesAireIntegrale(e: E): EtapeCorrection[] {
     piege("b", piegeDisqueOuSigne(e.morceaux)),
     utilise("c", [
       t("L'intégrale additionne les intégrales signées des intervalles (relation de Chasles) ; l'aire additionne leurs valeurs absolues, car une aire est toujours positive "),
-      t(`${COURS_INTEGRALES}.`),
+      t(`${COURS_PROPRIETES_INTEGRALE}.`),
     ]),
     calcul("c", [chasles(integraleLatex(a, b), intervalles.map((i) => [i.x0, i.x1])), ...lignesSomme(valeurs, "valeurs de l'étape 2")], [], "Intégrale"),
     calcul("c", [ligne(`\\mathcal{A}=${intervalles.map((i) => `\\left|${exactLatex(i.valeur)}\\right|`).join("+")}`, "somme des valeurs absolues"), ...lignesSomme(valeurs.map(valeurAbsolue), "valeurs absolues")], [], "Aire"),
@@ -241,7 +241,7 @@ function etapesProprietes(e: Proprietes): EtapeCorrection[] {
     calcul("a", lecture, [t("Sur la partie tracée, figure par figure :")]),
     { ...resultat("a", [f(`${integraleLatex(e.c, e.d)}=${exactLatex(lu)}`)]), figureHtml: figureIntegraleGraphiqueSvg(e, true) },
     piege("a", piegeDisqueOuSigne(e.morceaux)),
-    utilise("b", [t("Additivité (relation de Chasles) : pour "), f(`${Math.min(gd, dd)}\\le c\\le ${Math.max(gd, dd)}`), t(", "), f(`\\int_{${gd}}^{${dd}} f(x)\\,dx=\\int_{${gd}}^{c} f(x)\\,dx+\\int_{c}^{${dd}} f(x)\\,dx`), t(` ${COURS_INTEGRALES}.`)]),
+    utilise("b", [t("Additivité (relation de Chasles) : pour "), f(`${Math.min(gd, dd)}\\le c\\le ${Math.max(gd, dd)}`), t(", "), f(`\\int_{${gd}}^{${dd}} f(x)\\,dx=\\int_{${gd}}^{c} f(x)\\,dx+\\int_{c}^{${dd}} f(x)\\,dx`), t(` ${COURS_PROPRIETES_INTEGRALE}.`)]),
     calcul("b", [
       ligne(`${integraleLatex(gd, dd)}=${somme2.join("+")}`, `relation de Chasles en x = ${moinsTexte(e.cote === "gauche" ? e.c : e.d)}`),
       ligne(`${D}=${avecInconnue}`, "valeur donnée et valeur lue à l'étape 1"),
@@ -251,7 +251,7 @@ function etapesProprietes(e: Proprietes): EtapeCorrection[] {
     resultat("b", [f(`${integraleLatex(g, d)}=${inc}`)]),
     verification("b", [t("On recompose l'intégrale donnée :")], [ligne(`${e.cote === "gauche" ? `${inc.startsWith("-") ? `(${inc})` : inc}+${L}` : `${L}+${inc.startsWith("-") ? `(${inc})` : inc}`}=${D}`, "c'est bien la valeur donnée ✓")]),
     piege("b", [t("Ajouter l'intégrale lue au lieu de la retrancher, ou se tromper de sous-intervalle : écris d'abord la relation de Chasles avec les bornes, puis isole l'inconnue.")]),
-    utilise("c", [t("Échanger les bornes d'une intégrale change son signe : "), f("\\int_b^a f(x)\\,dx=-\\int_a^b f(x)\\,dx"), t(` ${COURS_INTEGRALES}.`)]),
+    utilise("c", [t("Échanger les bornes d'une intégrale change son signe : "), f("\\int_b^a f(x)\\,dx=-\\int_a^b f(x)\\,dx"), t(` ${COURS_PROPRIETES_INTEGRALE}.`)]),
     calcul("c", [
       ligne(`${integraleLatex(hi, lo)}=-${integraleTexte(lo, hi)}`, "bornes échangées"),
       ligne(`=-${inc.startsWith("-") ? `(${inc})` : inc}`, "valeur de l'étape 2"),

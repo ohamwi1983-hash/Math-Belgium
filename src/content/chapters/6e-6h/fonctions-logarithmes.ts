@@ -2002,7 +2002,7 @@ export const fonctionsLogarithmes: ChapterContent = {
               '\\dfrac{1}{x}$ (règle de la chaîne).',
             "Plus généralement, $(\\ln|u(x)|)' = \\dfrac{u'(x)}{u(x)}$ là où $u(x) \\neq 0$. Le domaine " +
               "de $\\ln|u|$ est l'ensemble des x tels que $u(x) \\neq 0$.",
-            "Lien avec les primitives ([[6e-6h/primitives-integrales#primitives]]) : lue à l'envers, " +
+            "Lien avec les primitives ([[6e-6h/primitives-integrales#primitives-usuelles]]) : lue à l'envers, " +
               "$(\\ln|x|)' = \\dfrac{1}{x}$ dit qu'une primitive de $\\dfrac{1}{x}$ est $\\ln|x|$.",
           ],
         },
@@ -3912,7 +3912,7 @@ export const fonctionsLogarithmes: ChapterContent = {
     },
     forward:
       "$\\ln$ et $\\exp$ se défont l'une l'autre, et $\\ln$ est dominée par toute puissance de " +
-      '$x$ en $+\\infty$. Dans [[6e-6h/primitives-integrales#primitives]], la dérivée ' +
+      '$x$ en $+\\infty$. Dans [[6e-6h/primitives-integrales#primitives-usuelles]], la dérivée ' +
       "$(\\ln|x|)' = \\dfrac{1}{x}$ se lira à l'envers : une primitive de $\\dfrac{1}{x}$ est " +
       '$\\ln|x|$. Le logarithme reviendra dans toutes les intégrales de la forme ' +
       "$\\dfrac{u'}{u}$.",

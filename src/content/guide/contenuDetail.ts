@@ -8827,8 +8827,88 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
   "points": [
    {
     "n": 1,
-    "id": "primitives",
-    "titre": "Calcul de primitives",
+    "id": "integrale-definie",
+    "titre": "Intégrale définie",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 2,
+    "id": "approximation-numerique",
+    "titre": "Approcher une intégrale",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "Plus n grandit, plus c'est précis",
+      "tag": "sommes-riemann-widget"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "id": "proprietes-integrale",
+    "titre": "Propriétés",
+    "exercices": [
+     {
+      "titre": "L'intégrale lue sur un graphique (aire signée)",
+      "code": "6gen77",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-6h/6gen77"
+     },
+     {
+      "titre": "Comparer et encadrer des intégrales",
+      "code": "6gen79",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-6h/6gen79"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 4,
+    "id": "notion-primitive",
+    "titre": "Primitive",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "Fais glisser C",
+      "tag": "famille-primitives-widget"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "id": "theoreme-fondamental",
+    "titre": "Théorème fondamental",
+    "exercices": [
+     {
+      "titre": "La fonction aire",
+      "code": "6gen78",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-6h/6gen78"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "La fonction aire",
+      "tag": "fonction-aire-widget"
+     },
+     {
+      "nom": "Le rectangle de même aire",
+      "tag": "rectangle-valeur-moyenne-widget"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "id": "primitives-usuelles",
+    "titre": "Primitives usuelles",
     "exercices": [
      {
       "titre": "Calcul de primitives",
@@ -8839,19 +8919,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
       "href": "/entrainement/6e-6h/6gen23"
      }
     ],
-    "ateliers": [
-     {
-      "nom": "Fais glisser C",
-      "tag": "famille-primitives-widget"
-     },
-     {
-      "nom": "Quel facteur dériver ?",
-      "tag": "ipp-choix-widget"
-     }
-    ]
+    "ateliers": []
    },
    {
-    "n": 2,
+    "n": 7,
     "id": "conditioninitiale",
     "titre": "Condition initiale",
     "exercices": [
@@ -8872,26 +8943,50 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 3,
-    "id": "integralesdefinies",
-    "titre": "Intégrale définie",
+    "n": 8,
+    "id": "substitution",
+    "titre": "Substitution",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 9,
+    "id": "changement-variable",
+    "titre": "Changement de variable",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 10,
+    "id": "integration-parties",
+    "titre": "Par parties",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "Quel facteur dériver ?",
+      "tag": "ipp-choix-widget"
+     }
+    ]
+   },
+   {
+    "n": 11,
+    "id": "fonctions-trigonometriques",
+    "titre": "Fonctions trigonométriques",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 12,
+    "id": "fractions-rationnelles",
+    "titre": "Fractions rationnelles",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 13,
+    "id": "calcul-integrale-definie",
+    "titre": "Calculer une intégrale",
     "exercices": [
-     {
-      "titre": "La fonction aire",
-      "code": "6gen78",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-6h/6gen78"
-     },
-     {
-      "titre": "L'intégrale lue sur un graphique (aire signée)",
-      "code": "6gen77",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-6h/6gen77"
-     },
      {
       "titre": "Intégrales définies, paramètre et valeur moyenne",
       "code": "6gen25",
@@ -8899,33 +8994,12 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
        "Appliquer"
       ],
       "href": "/entrainement/6e-6h/6gen25"
-     },
-     {
-      "titre": "Comparer et encadrer des intégrales",
-      "code": "6gen79",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-6h/6gen79"
      }
     ],
-    "ateliers": [
-     {
-      "nom": "La fonction aire",
-      "tag": "fonction-aire-widget"
-     },
-     {
-      "nom": "Plus n grandit, plus c'est précis",
-      "tag": "sommes-riemann-widget"
-     },
-     {
-      "nom": "Le rectangle de même aire",
-      "tag": "rectangle-valeur-moyenne-widget"
-     }
-    ]
+    "ateliers": []
    },
    {
-    "n": 4,
+    "n": 14,
     "id": "aires",
     "titre": "Calcul d'aires",
     "exercices": [
@@ -8954,7 +9028,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 5,
+    "n": 15,
     "id": "volumes",
     "titre": "Volumes de révolution",
     "exercices": [
@@ -8983,7 +9057,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 6,
+    "n": 16,
     "id": "longueurarc",
     "titre": "Longueur d'un arc",
     "exercices": [
@@ -9004,7 +9078,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 7,
+    "n": 17,
     "id": "problemes",
     "titre": "Problèmes en contexte",
     "exercices": [

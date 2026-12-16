@@ -42,7 +42,7 @@ import { coefficients, dominant, factoriseLatex } from "./papierCommun";
 const LETTRES = "abcdefgh";
 const t = (s: string): FragmentConsigne => texte(s);
 const f = (s: string): FragmentConsigne => latex(s);
-const C4 = cours(4);
+const C4 = cours(14); // point « Calcul d'aires » (14e point depuis le redécoupage du 16/12/2026)
 
 interface Contenu {
   utilise: FragmentConsigne[];

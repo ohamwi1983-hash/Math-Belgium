@@ -46,7 +46,7 @@ function etapeFinale(e: ExerciceQuellePrimitive, sq: string): EtapeCorrection[] 
   }
   const reponse = formatReponseAttenduePhaseLatexQuellePrimitive(e, "final");
   const etapes: EtapeCorrection[] = [
-    utilise(sq, [texte(`La condition initiale fixe la constante ${cours(2)} : on remplace x par `), latex(aL), texte(" dans la primitive générale "), latex("F(x)+C"), texte(", on égale à "), latex(`${e.b}`), texte(" et on isole "), latex("C"), texte(".")]),
+    utilise(sq, [texte(`La condition initiale fixe la constante ${cours(7)} : on remplace x par `), latex(aL), texte(" dans la primitive générale "), latex("F(x)+C"), texte(", on égale à "), latex(`${e.b}`), texte(" et on isole "), latex("C"), texte(".")]),
     calcul(sq, lignes),
     resultat(sq, [latex(reponse.join(",\\quad "))]),
   ];

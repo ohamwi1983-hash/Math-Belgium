@@ -8,7 +8,7 @@ import { decimalLatex, fractionLatex, pgcdEntier, valeurExacteLatex } from "./fo
  * (« Corrigé détaillé — comme au tableau »). SANS `docx` : importé par les adaptateurs papier ET
  * par les générateurs interactifs (corrigé d'une étape échouée).
  *
- * - `cours(n)` : renvoi « (cours, § n) » au chapitre « Intégrales et primitives » ;
+ * - `cours(n)` : renvoi « (cours, point n) » au chapitre « Intégrales et primitives » ;
  * - rationnels exacts (`Q`) pour les calculs polynomiaux (bornes, coefficients, volumes) ;
  * - `substituer` : remplace la variable d'une expression LaTeX par une valeur (parenthèses quand
  *   il le faut, « \cdot » entre deux nombres juxtaposés) — sert à écrire F(b) et F(a) « valeurs

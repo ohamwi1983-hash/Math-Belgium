@@ -60,7 +60,14 @@ import { cours, par, q, qP, qTerme } from "../../ui6e/corrigeIntegrales1";
 type Fr = FragmentConsigne[];
 const t = (s: string): FragmentConsigne => texte(s);
 const f = (s: string): FragmentConsigne => latex(s);
-const C1 = cours(1);
+// Renvois au cours, attribués PAR SENS (redécoupage du 16/12/2026 : l'ancien point 1 « Calcul de primitives » est
+// réparti entre les points 6 et 8 à 12 du chapitre « Intégrales et primitives »).
+const C_USUELLES = cours(6);
+const C_SUBSTITUTION = cours(8);
+const C_CHANGEMENT = cours(9);
+const C_PARTIES = cours(10);
+const C_TRIGO = cours(11);
+const C_FRACTIONS = cours(12);
 
 /** « \int corps\,dx », avec parenthèses si le corps est une somme ou commence par « − ». */
 function intg(corps: string, v = "x"): string {
@@ -184,7 +191,7 @@ function contenuA(e: ExerciceFamilleA, phase: PhaseCalculPrimitives): Contenu {
   if (e.sousType === "direct") {
     const types = [...new Set(e.termes.map((x) => x.type))];
     return {
-      utilise: [t(`Linéarité : on primitive terme à terme, chaque terme avec sa primitive usuelle ${C1} : `), f(types.map((x) => FORMULE_PRIMITIVE_TERME[x]).join(",\\quad "))],
+      utilise: [t(`Linéarité : on primitive terme à terme, chaque terme avec sa primitive usuelle ${C_USUELLES} : `), f(types.map((x) => FORMULE_PRIMITIVE_TERME[x]).join(",\\quad "))],
       calcul: [...e.termes.flatMap((_, i) => lignesTermeA(e, i)), final],
     };
   }
@@ -194,7 +201,7 @@ function contenuA(e: ExerciceFamilleA, phase: PhaseCalculPrimitives): Contenu {
       const xr = puissanceX(e.r);
       const deuxieme = `${b < 0 ? "-" : "+"}\\dfrac{${monome(Math.abs(b), 1, puissanceX(qq), true)}}{${xr}}`;
       return {
-        utilise: [t(`On divise chaque terme du numérateur par le dénominateur, avec la règle des exposants ${C1} : `), f("\\dfrac{x^a}{x^b}=x^{a-b}")],
+        utilise: [t(`On divise chaque terme du numérateur par le dénominateur, avec la règle des exposants ${C_USUELLES} : `), f("\\dfrac{x^a}{x^b}=x^{a-b}")],
         calcul: [
           ligne(`f(x)=\\dfrac{${monome(a, 1, puissanceX(p), true)}}{${xr}}${deuxieme}`, "on divise chaque terme par le dénominateur"),
           ligne(`=${formeReecriteA(e)}`, [f("\\dfrac{x^a}{x^b}=x^{a-b}")]),
@@ -202,7 +209,7 @@ function contenuA(e: ExerciceFamilleA, phase: PhaseCalculPrimitives): Contenu {
       };
     }
     return {
-      utilise: [t(`On écrit la racine comme une puissance, puis on additionne les exposants ${C1} : `), f("\\sqrt{x}=x^{1/2},\\qquad x^a\\cdot x^b=x^{a+b}")],
+      utilise: [t(`On écrit la racine comme une puissance, puis on additionne les exposants ${C_USUELLES} : `), f("\\sqrt{x}=x^{1/2},\\qquad x^a\\cdot x^b=x^{a+b}")],
       calcul: [
         ligne(`f(x)=${monome(e.c, 1, `${puissanceX(e.k)}\\cdot x^{1/2}`, true)}`, [f("\\sqrt{x}=x^{1/2}")]),
         ligne(`=${formeReecriteA(e)}`, [f(`x^{${e.k}}\\cdot x^{1/2}=x^{${e.k}+1/2}`)]),
@@ -216,12 +223,12 @@ function contenuA(e: ExerciceFamilleA, phase: PhaseCalculPrimitives): Contenu {
       { c: e.b, n: e.q - e.r },
     ].filter((x) => x.c !== 0);
     return {
-      utilise: [t(`Primitive d'une puissance de x, terme à terme ${C1} : `), f("x^n\\to\\dfrac{x^{n+1}}{n+1}\\quad(n\\neq-1)")],
+      utilise: [t(`Primitive d'une puissance de x, terme à terme ${C_USUELLES} : `), f("x^n\\to\\dfrac{x^{n+1}}{n+1}\\quad(n\\neq-1)")],
       calcul: [...termes.flatMap((x) => lignesMonomeA(x.c, x.n, 1)), final],
     };
   }
   return {
-    utilise: [t(`Primitive d'une puissance de x, même pour un exposant fractionnaire ${C1} : `), f("x^n\\to\\dfrac{x^{n+1}}{n+1}\\quad(n\\neq-1)")],
+    utilise: [t(`Primitive d'une puissance de x, même pour un exposant fractionnaire ${C_USUELLES} : `), f("x^n\\to\\dfrac{x^{n+1}}{n+1}\\quad(n\\neq-1)")],
     calcul: [...lignesMonomeA(e.c, 2 * e.k + 1, 2), final],
   };
 }
@@ -245,7 +252,7 @@ function contenuB(e: ExerciceFamilleB, phase: PhaseCalculPrimitives): Contenu {
   const up = uPrimeLatexB(e);
   if (phase === "bEcran1") {
     return {
-      utilise: [t(`Primitive d'une fonction composée ${C1} : on repère la fonction intérieure u, puis on la dérive. La formule à appliquer est `), f("\\int u'(x)\\,g\\big(u(x)\\big)\\,dx=G\\big(u(x)\\big)+C"), t(".")],
+      utilise: [t(`Primitive d'une fonction composée ${C_USUELLES} : on repère la fonction intérieure u, puis on la dérive. La formule à appliquer est `), f("\\int u'(x)\\,g\\big(u(x)\\big)\\,dx=G\\big(u(x)\\big)+C"), t(".")],
       calcul: [ligne(`u(x)=${u}`, `expression à l'intérieur de ${NOM_G[e.typeG]}`), ligne(`u'(x)=${up}`, "on dérive u")],
     };
   }
@@ -256,7 +263,7 @@ function contenuB(e: ExerciceFamilleB, phase: PhaseCalculPrimitives): Contenu {
     const lam = facteurLatexB(e);
     if (lam !== `\\dfrac{${e.k}}{${e.mCoef}}`) lignes.push(ligne(`=${lam}`, "on simplifie"));
     return {
-      utilise: [t(`La formule exige exactement u′(x) en facteur ; on écrit le facteur de f comme λ fois u′(x) ${C1} : `), f("f(x)=\\lambda\\cdot u'(x)\\,g\\big(u(x)\\big)")],
+      utilise: [t(`La formule exige exactement u′(x) en facteur ; on écrit le facteur de f comme λ fois u′(x) ${C_USUELLES} : `), f("f(x)=\\lambda\\cdot u'(x)\\,g\\big(u(x)\\big)")],
       calcul: lignes,
     };
   }
@@ -269,7 +276,7 @@ function contenuB(e: ExerciceFamilleB, phase: PhaseCalculPrimitives): Contenu {
   const P = primitiveLatex(e);
   if (P !== produit) lignes.push(ligne(`=${P}+C`, "on simplifie"));
   return {
-    utilise: [t(`On multiplie par λ la primitive G de g, évaluée en u(x) ${C1} ; ici `), f(`g(u)=${gCorpsLatex(e.typeG, "u", e.nG)}`), t(", donc "), f(`G(u)=${Gu}`), t(".")],
+    utilise: [t(`On multiplie par λ la primitive G de g, évaluée en u(x) ${C_USUELLES} ; ici `), f(`g(u)=${gCorpsLatex(e.typeG, "u", e.nG)}`), t(", donc "), f(`G(u)=${Gu}`), t(".")],
     calcul: lignes,
   };
 }
@@ -301,7 +308,7 @@ function contenuC(e: ExerciceFamilleC, phase: PhaseCalculPrimitives): Contenu {
         lignes.push(ligne("du=e^{x}\\,dx", [t("dérivée de "), f("e^{x}+1")]), ligne(`dx=${p.dx}`, "on isole dx"));
         break;
     }
-    return { utilise: [t(`Changement de variable ${C1} : on pose u, on le dérive, puis on isole dx : `), f("du=u'(x)\\,dx\\ \\Longrightarrow\\ dx=\\dfrac{du}{u'(x)}")], calcul: lignes };
+    return { utilise: [t(`Changement de variable ${C_SUBSTITUTION} : on pose u, on le dérive, puis on isole dx : `), f("du=u'(x)\\,dx\\ \\Longrightarrow\\ dx=\\dfrac{du}{u'(x)}")], calcul: lignes };
   }
   if (phase === "cEcran2") {
     const debut = intg(integrandeLatexSansDomaine(e));
@@ -340,7 +347,7 @@ function contenuC(e: ExerciceFamilleC, phase: PhaseCalculPrimitives): Contenu {
         ];
         break;
     }
-    return { utilise: [t(`On remplace x, l'expression intérieure et dx par leur expression en u : il ne doit plus rester de x ${C1}.`)], calcul: lignes };
+    return { utilise: [t(`On remplace x, l'expression intérieure et dx par leur expression en u : il ne doit plus rester de x ${C_SUBSTITUTION}.`)], calcul: lignes };
   }
   if (phase === "cEcran3") {
     const debut = intg(p.integrandeU, "u");
@@ -374,10 +381,10 @@ function contenuC(e: ExerciceFamilleC, phase: PhaseCalculPrimitives): Contenu {
           ligne(`=${p.primitiveU}`, [f("u^{1/2}=\\sqrt{u}")]),
         ];
     }
-    return { utilise: [t(`Primitive usuelle, appliquée à la variable u ${C1} : `), f(p.formuleAide)], calcul: lignes };
+    return { utilise: [t(`Primitive usuelle, appliquée à la variable u ${C_SUBSTITUTION} : `), f(p.formuleAide)], calcul: lignes };
   }
   return {
-    utilise: [t(`On revient à la variable x en remplaçant u par son expression ${C1}.`)],
+    utilise: [t(`On revient à la variable x en remplaçant u par son expression ${C_SUBSTITUTION}.`)],
     calcul: [ligne(`u=${p.u}`, "changement de variable de l'étape 1"), ligne(`F(x)=${primitiveLatex(e)}+C`, [t("on remplace u par "), f(p.u), t(" dans "), f(p.primitiveU)])],
   };
 }
@@ -399,7 +406,7 @@ function contenuD(e: ExerciceFamilleD, phase: PhaseCalculPrimitives): Contenu {
     const { base, k } = e;
     const coef = k === 1 ? "" : `${k}\\cdot `;
     return {
-      utilise: [t(`Deux exponentielles multipliées se combinent en une seule ${C1} : `), f("a^x\\cdot e^x=(ae)^x"), t(" ; et une primitive de "), f("b^x"), t(" est "), f("\\dfrac{b^x}{\\ln(b)}"), t(". Aucune intégration par parties n'est nécessaire.")],
+      utilise: [t(`Deux exponentielles multipliées se combinent en une seule ${C_USUELLES} : `), f("a^x\\cdot e^x=(ae)^x"), t(" ; et une primitive de "), f("b^x"), t(" est "), f("\\dfrac{b^x}{\\ln(b)}"), t(". Aucune intégration par parties n'est nécessaire.")],
       calcul: [
         ligne(`f(x)=${coef}(${base}e)^{x}`, [f("a^x\\cdot e^x=(ae)^x")]),
         ligne(`F(x)=${coef}\\dfrac{(${base}e)^{x}}{\\ln(${base}e)}+C`, jPrimitive("b^x", "\\dfrac{b^x}{\\ln(b)}")),
@@ -419,7 +426,7 @@ function contenuD(e: ExerciceFamilleD, phase: PhaseCalculPrimitives): Contenu {
     };
     return {
       utilise: [
-        t(`Intégration par parties (IPP) ${C1} : `),
+        t(`Intégration par parties (IPP) ${C_PARTIES} : `),
         f(FORMULE_IPP),
         t(". Pour u, priorité au logarithme, puis à la fonction cyclométrique, au polynôme, et enfin à la fonction trigonométrique ou exponentielle : u doit se simplifier en le dérivant, dv doit se primitiver facilement."),
       ],
@@ -431,7 +438,7 @@ function contenuD(e: ExerciceFamilleD, phase: PhaseCalculPrimitives): Contenu {
     const vLignes: LigneCalcul[] = [ligne(`v=${intg(g)}`, "v est une primitive de dv")];
     vLignes.push(ligne(`=${p.v}`, g === "1" ? jPrimitive("1", "x") : "primitive usuelle (constante nulle)"));
     return {
-      utilise: [t("On dérive u ("), f("du=u'(x)\\,dx"), t(`) et on primitive dv, avec une constante nulle ${C1}.`)],
+      utilise: [t("On dérive u ("), f("du=u'(x)\\,dx"), t(`) et on primitive dv, avec une constante nulle ${C_PARTIES}.`)],
       calcul: [ligne(`du=${p.du}`, "on dérive u"), ...vLignes],
     };
   }
@@ -440,7 +447,7 @@ function contenuD(e: ExerciceFamilleD, phase: PhaseCalculPrimitives): Contenu {
     const du = sansDx(p.du);
     const vdu = du === "" ? par(p.v) : `${par(p.v)}\\cdot ${par(du)}`;
     return {
-      utilise: [t(`Formule de l'intégration par parties ${C1} : `), f(FORMULE_IPP)],
+      utilise: [t(`Formule de l'intégration par parties ${C_PARTIES} : `), f(FORMULE_IPP)],
       calcul: [ligne(`${intg(integrande)}=${par(p.u)}\\cdot ${par(p.v)}-\\int ${vdu}\\,dx`, "on remplace u, v et du"), ligne(`=${p.uv}-${intg(p.vDu)}`, "on simplifie")],
     };
   }
@@ -455,7 +462,7 @@ function contenuD(e: ExerciceFamilleD, phase: PhaseCalculPrimitives): Contenu {
       const I = trig === "cos" ? monome(-a, kTrig * kTrig, `\\cos(${arg})`, true) : monome(-a, kTrig * kTrig, `\\sin(${arg})`, true);
       const jf = trig === "cos" ? jPrimitive(`\\sin(${arg})`, kTrig === 1 ? "-\\cos(x)" : `-\\dfrac{\\cos(${arg})}{${kTrig}}`) : jPrimitive(`\\cos(${arg})`, kTrig === 1 ? "\\sin(x)" : `\\dfrac{\\sin(${arg})}{${kTrig}}`);
       void autre;
-      return { utilise: [t(`On calcule la nouvelle intégrale (primitive usuelle), puis on assemble ${C1} : `), f("F(x)=uv-\\int v\\,du")], calcul: [ligne(`${intg(p.vDu)}=${I}`, jf), ...assembler(I)] };
+      return { utilise: [t(`On calcule la nouvelle intégrale (primitive usuelle), puis on assemble ${C_PARTIES} : `), f("F(x)=uv-\\int v\\,du")], calcul: [ligne(`${intg(p.vDu)}=${I}`, jf), ...assembler(I)] };
     }
     case "2": {
       const { c, kExp: k } = e;
@@ -470,7 +477,7 @@ function contenuD(e: ExerciceFamilleD, phase: PhaseCalculPrimitives): Contenu {
       const c2 = coefDevant(2, k);
       const I = `${c2}\\left(${J}\\right)`;
       return {
-        utilise: [t(`La nouvelle intégrale contient encore un polynôme : une deuxième IPP ${C1}, avec `), f(`u=${P1}`), t(" et "), f(`dv=${ex}\\,dx`), t(", donc "), f("du=dx"), t(" et "), f(`v=${v2}`), t(".")],
+        utilise: [t(`La nouvelle intégrale contient encore un polynôme : une deuxième IPP ${C_PARTIES}, avec `), f(`u=${P1}`), t(" et "), f(`dv=${ex}\\,dx`), t(", donc "), f("du=dx"), t(" et "), f(`v=${v2}`), t(".")],
         calcul: [
           ligne(`${intg(p.vDu)}=${c2}\\int(${P1})${ex}\\,dx`, "on sort la constante"),
           ligne(`\\int(${P1})${ex}\\,dx=${J1}-${intg(v2)}`, [t("2ᵉ IPP : "), f(`u=${P1}`), t(", "), f(`dv=${ex}\\,dx`)]),
@@ -492,12 +499,12 @@ function contenuD(e: ExerciceFamilleD, phase: PhaseCalculPrimitives): Contenu {
       const { k } = e;
       if (e.cyclo === "ln") {
         const I = monome(k, 1, "x", true);
-        return { utilise: [t(`La nouvelle intégrale est celle d'une constante ${C1} : `), f("\\int k\\,dx=kx")], calcul: [ligne(`${intg(p.vDu)}=${I}`, jPrimitive("k", "kx")), ...assembler(I)] };
+        return { utilise: [t(`La nouvelle intégrale est celle d'une constante ${C_PARTIES} : `), f("\\int k\\,dx=kx")], calcul: [ligne(`${intg(p.vDu)}=${I}`, jPrimitive("k", "kx")), ...assembler(I)] };
       }
       const I = monome(k, 2, "\\ln(1+x^2)", true);
       const ck = coefDevant(k, 2);
       return {
-        utilise: [t(`La nouvelle intégrale est de la forme u′/u (avec u = 1 + x²), au facteur près ${C1} : `), f("\\int\\dfrac{u'}{u}\\,dx=\\ln|u|+C")],
+        utilise: [t(`La nouvelle intégrale est de la forme u′/u (avec u = 1 + x²), au facteur près ${C_PARTIES} : `), f("\\int\\dfrac{u'}{u}\\,dx=\\ln|u|+C")],
         calcul: [
           ligne(`${intg(p.vDu)}=${ck}${ck === "" || ck === "-" ? "" : "\\cdot "}\\int\\dfrac{2x}{1+x^2}\\,dx`, [t("on fait apparaître "), f("u'=2x")]),
           ligne(`=${I}`, [t("primitive de u′/u : "), f("\\ln|u|"), t(", et "), f("1+x^2>0")]),
@@ -534,7 +541,7 @@ function contenuD(e: ExerciceFamilleD, phase: PhaseCalculPrimitives): Contenu {
         utilise: [
           t(`Une deuxième IPP fait réapparaître l'intégrale de départ, notée `),
           f(`I=\\int ${integrande}\\,dx`),
-          t(` : on obtient une équation d'inconnue I, que l'on résout ${C1}.`),
+          t(` : on obtient une équation d'inconnue I, que l'on résout ${C_PARTIES}.`),
         ],
         calcul: [
           ligne(`${debutJ}=${monome(1, k, `${ex}${autre}`, true)}${signeJ > 0 ? "+" : "-"}${ik}${ik === "" ? "" : "\\,"}${reste}`, [t("2ᵉ IPP : "), f(`u=${autre}`), t(", "), f(`dv=${ex}\\,dx`)]),
@@ -561,7 +568,7 @@ function contenuE(e: ExerciceFamilleE, phase: PhaseCalculPrimitives): Contenu {
   const sinus = e.sousType === "sinus";
   if (phase === "eEcran1") {
     return {
-      utilise: [t(`Substitution trigonométrique ${C1}, selon la racine : `), f("\\sqrt{a^2-x^2}:\\ x=a\\sin(\\theta)\\qquad\\sqrt{a^2+x^2}:\\ x=a\\tan(\\theta)")],
+      utilise: [t(`Substitution trigonométrique ${C_CHANGEMENT}, selon la racine : `), f("\\sqrt{a^2-x^2}:\\ x=a\\sin(\\theta)\\qquad\\sqrt{a^2+x^2}:\\ x=a\\tan(\\theta)")],
       calcul: sinus
         ? [ligne(`x=${p.xTheta}`, [t("racine "), f(`\\sqrt{${a2}-x^2}`), t(", avec "), f(`a=${a}`)]), ligne(`dx=${p.dx}`, [t("on dérive : "), f(`(${a}\\sin\\theta)'=${a}\\cos\\theta`)])]
         : [ligne(`x=${p.xTheta}`, [t("racine "), f(`\\sqrt{${a2}+x^2}`), t(", avec "), f(`a=${a}`)]), ligne(`dx=${p.dx}`, [t("on dérive : "), f(`(${a}\\tan\\theta)'=\\dfrac{${a}}{\\cos^2\\theta}`)])],
@@ -570,7 +577,7 @@ function contenuE(e: ExerciceFamilleE, phase: PhaseCalculPrimitives): Contenu {
   if (phase === "eEcran2") {
     return sinus
       ? {
-          utilise: [t(`Identité pythagoricienne ${C1} : `), f("1-\\sin^2(\\theta)=\\cos^2(\\theta)")],
+          utilise: [t(`Identité pythagoricienne ${C_CHANGEMENT} : `), f("1-\\sin^2(\\theta)=\\cos^2(\\theta)")],
           calcul: [
             ligne(`\\sqrt{${a2}-x^2}=\\sqrt{${a2}-${a2}\\sin^2(\\theta)}`, [t("on remplace x par "), f(p.xTheta)]),
             ligne(`=\\sqrt{${a2}\\left(1-\\sin^2(\\theta)\\right)}`, [t("on met "), f(`${a2}`), t(" en évidence")]),
@@ -579,7 +586,7 @@ function contenuE(e: ExerciceFamilleE, phase: PhaseCalculPrimitives): Contenu {
           ],
         }
       : {
-          utilise: [t(`Identité ${C1} : `), f("1+\\tan^2(\\theta)=\\dfrac{1}{\\cos^2(\\theta)}")],
+          utilise: [t(`Identité ${C_CHANGEMENT} : `), f("1+\\tan^2(\\theta)=\\dfrac{1}{\\cos^2(\\theta)}")],
           calcul: [
             ligne(`\\sqrt{${a2}+x^2}=\\sqrt{${a2}+${a2}\\tan^2(\\theta)}`, [t("on remplace x par "), f(p.xTheta)]),
             ligne(`=\\sqrt{${a2}\\left(1+\\tan^2(\\theta)\\right)}`, [t("on met "), f(`${a2}`), t(" en évidence")]),
@@ -591,7 +598,7 @@ function contenuE(e: ExerciceFamilleE, phase: PhaseCalculPrimitives): Contenu {
   if (phase === "eEcran3") {
     return sinus
       ? {
-          utilise: [t(`On multiplie la racine simplifiée par le facteur de dθ, puis on abaisse le degré ${C1} : `), f("\\cos^2(\\theta)=\\dfrac{1+\\cos(2\\theta)}{2}")],
+          utilise: [t(`On multiplie la racine simplifiée par le facteur de dθ, puis on abaisse le degré ${C_TRIGO} : `), f("\\cos^2(\\theta)=\\dfrac{1+\\cos(2\\theta)}{2}")],
           calcul: [
             ligne(`\\int\\sqrt{${a2}-x^2}\\,dx=\\int ${a}\\cos(\\theta)\\cdot ${a}\\cos(\\theta)\\,d\\theta`, [t("racine simplifiée et "), f(`dx=${p.dx}`)]),
             ligne(`=\\int ${a2}\\cos^2(\\theta)\\,d\\theta`),
@@ -601,7 +608,7 @@ function contenuE(e: ExerciceFamilleE, phase: PhaseCalculPrimitives): Contenu {
           ],
         }
       : {
-          utilise: [t(`On remplace x, dx et la racine, on simplifie avec `), f("\\tan\\theta=\\dfrac{\\sin\\theta}{\\cos\\theta}"), t(`, puis on reconnaît la forme u′/u² avec u = sin θ ${C1} : `), f("\\dfrac{u'}{u^2}\\to-\\dfrac{1}{u}")],
+          utilise: [t(`On remplace x, dx et la racine, on simplifie avec `), f("\\tan\\theta=\\dfrac{\\sin\\theta}{\\cos\\theta}"), t(`, puis on reconnaît la forme u′/u² avec u = sin θ ${C_CHANGEMENT} : `), f("\\dfrac{u'}{u^2}\\to-\\dfrac{1}{u}")],
           calcul: [
             ligne(`\\int\\dfrac{1}{x^2\\sqrt{${a2}+x^2}}\\,dx=\\int\\dfrac{1}{${a2}\\tan^2(\\theta)}\\cdot\\dfrac{\\cos(\\theta)}{${a}}\\cdot\\dfrac{${a}}{\\cos^2(\\theta)}\\,d\\theta`, [f(`x^2=${a2}\\tan^2\\theta`), t(", "), f(`\\dfrac{1}{\\sqrt{\\ldots}}=\\dfrac{\\cos\\theta}{${a}}`), t(", "), f("dx")]),
             ligne(`=\\int\\dfrac{1}{${a2}\\tan^2(\\theta)\\cos(\\theta)}\\,d\\theta`, [t("on simplifie par "), f(`${a}`), t(" et par "), f("\\cos\\theta")]),
@@ -613,7 +620,7 @@ function contenuE(e: ExerciceFamilleE, phase: PhaseCalculPrimitives): Contenu {
   // eEcran4 — retour à x.
   if (sinus) {
     return {
-      utilise: [t(`On revient à x grâce au triangle rectangle de référence (hypoténuse ${a}, côté opposé x) ${C1} : `), f(`\\sin\\theta=\\dfrac{x}{${a}},\\quad\\cos\\theta=\\dfrac{\\sqrt{${a2}-x^2}}{${a}}`)],
+      utilise: [t(`On revient à x grâce au triangle rectangle de référence (hypoténuse ${a}, côté opposé x) ${C_CHANGEMENT} : `), f(`\\sin\\theta=\\dfrac{x}{${a}},\\quad\\cos\\theta=\\dfrac{\\sqrt{${a2}-x^2}}{${a}}`)],
       calcul: [
         ligne(`\\theta=\\arcsin\\left(\\dfrac{x}{${a}}\\right)`, [t("car "), f(`x=${a}\\sin\\theta`)]),
         ligne(`\\sin(2\\theta)=2\\sin(\\theta)\\cos(\\theta)`, "formule de duplication"),
@@ -625,7 +632,7 @@ function contenuE(e: ExerciceFamilleE, phase: PhaseCalculPrimitives): Contenu {
     };
   }
   return {
-    utilise: [t(`On revient à x grâce au triangle rectangle de référence (côtés x et ${a}, hypoténuse `), f(`\\sqrt{${a2}+x^2}`), t(`) ${C1}.`)],
+    utilise: [t(`On revient à x grâce au triangle rectangle de référence (côtés x et ${a}, hypoténuse `), f(`\\sqrt{${a2}+x^2}`), t(`) ${C_CHANGEMENT}.`)],
     calcul: [
       ligne(`\\sin(\\theta)=\\dfrac{x}{\\sqrt{${a2}+x^2}}`, [t("car "), f(`\\tan\\theta=\\dfrac{x}{${a}}`)]),
       ligne(`F(x)=-\\dfrac{1}{${a2}}\\cdot\\dfrac{\\sqrt{${a2}+x^2}}{x}+C`, [t("on remplace "), f("\\dfrac{1}{\\sin\\theta}")]),
@@ -646,18 +653,18 @@ function contenuF(e: ExerciceFamilleF, phase: PhaseCalculPrimitives): Contenu {
   if (phase === "fEcran1") {
     switch (e.sousType) {
       case "tan":
-        return { utilise: [t(`La tangente est le quotient du sinus par le cosinus ${C1} : `), f("\\tan(x)=\\dfrac{\\sin(x)}{\\cos(x)}")], calcul: [ligne(`f(x)=${fx}`), ligne(`=${forme}`, [f("\\tan x=\\dfrac{\\sin x}{\\cos x}")])] };
+        return { utilise: [t(`La tangente est le quotient du sinus par le cosinus ${C_USUELLES} : `), f("\\tan(x)=\\dfrac{\\sin(x)}{\\cos(x)}")], calcul: [ligne(`f(x)=${fx}`), ligne(`=${forme}`, [f("\\tan x=\\dfrac{\\sin x}{\\cos x}")])] };
       case "angleDoubleSin":
       case "angleDoubleCos": {
         const sin = e.sousType === "angleDoubleSin";
         const brut = `${facteur(k)}\\dfrac{1${sin ? "-" : "+"}\\cos(2x)}{2}`;
         const lignes = [ligne(`f(x)=${fx}`), ligne(`=${brut}`, [t("car "), f(sin ? "\\cos(2x)=1-2\\sin^2(x)" : "\\cos(2x)=2\\cos^2(x)-1")])];
         if (brut !== forme) lignes.push(ligne(`=${forme}`, "on simplifie"));
-        return { utilise: [t(`Formule de duplication du cosinus, d'où l'on isole le carré ${C1} : `), f(sin ? "\\sin^2(x)=\\dfrac{1-\\cos(2x)}{2}" : "\\cos^2(x)=\\dfrac{1+\\cos(2x)}{2}")], calcul: lignes };
+        return { utilise: [t(`Formule de duplication du cosinus, d'où l'on isole le carré ${C_TRIGO} : `), f(sin ? "\\sin^2(x)=\\dfrac{1-\\cos(2x)}{2}" : "\\cos^2(x)=\\dfrac{1+\\cos(2x)}{2}")], calcul: lignes };
       }
       case "pythagoreanFactor":
         return {
-          utilise: [t(`Identité pythagoricienne ${C1} : `), f("\\sin^2(x)=1-\\cos^2(x)"), t(", puis l'identité remarquable "), f("a^2-b^2=(a-b)(a+b)"), t(".")],
+          utilise: [t(`Identité pythagoricienne ${C_TRIGO} : `), f("\\sin^2(x)=1-\\cos^2(x)"), t(", puis l'identité remarquable "), f("a^2-b^2=(a-b)(a+b)"), t(".")],
           calcul: [
             ligne(`f(x)=${fx}`),
             ligne(`=${c}\\dfrac{1-\\cos^2(x)}{1-\\cos(x)}`, [f("\\sin^2x=1-\\cos^2x")]),
@@ -670,7 +677,7 @@ function contenuF(e: ExerciceFamilleF, phase: PhaseCalculPrimitives): Contenu {
         const s = e.sousType === "oddPowerSin";
         const fn = s ? "\\sin" : "\\cos";
         return {
-          utilise: [t(`On sépare un facteur ${s ? "sin x" : "cos x"}, puis on utilise l'identité pythagoricienne ${C1} : `), f("\\sin^2(x)+\\cos^2(x)=1")],
+          utilise: [t(`On sépare un facteur ${s ? "sin x" : "cos x"}, puis on utilise l'identité pythagoricienne ${C_TRIGO} : `), f("\\sin^2(x)+\\cos^2(x)=1")],
           calcul: [ligne(`f(x)=${fx}`), ligne(`=${c}${fn}(x)\\cdot ${fn}^2(x)`, [t("on sépare un facteur "), f(`${fn}(x)`)]), ligne(`=${forme}`, [f(s ? "\\sin^2x=1-\\cos^2x" : "\\cos^2x=1-\\sin^2x")])],
         };
       }
@@ -682,7 +689,7 @@ function contenuF(e: ExerciceFamilleF, phase: PhaseCalculPrimitives): Contenu {
     case "tan": {
       const moinsK = k === 1 ? "-" : `-${k}`;
       return {
-        utilise: [t(`Le quotient est de la forme u′/u au signe près, avec u = cos x ${C1} : `), f("\\int\\dfrac{u'}{u}\\,dx=\\ln|u|+C")],
+        utilise: [t(`Le quotient est de la forme u′/u au signe près, avec u = cos x ${C_USUELLES} : `), f("\\int\\dfrac{u'}{u}\\,dx=\\ln|u|+C")],
         calcul: [ligne(`${intg(forme)}=${moinsK}\\int\\dfrac{-\\sin(x)}{\\cos(x)}\\,dx`, [t("on fait apparaître "), f("u'=-\\sin(x)")]), ligne(`=${P}`, [t("primitive de u′/u : "), f("\\ln|u|")]), finale],
       };
     }
@@ -692,7 +699,7 @@ function contenuF(e: ExerciceFamilleF, phase: PhaseCalculPrimitives): Contenu {
       const ck = coefDevant(k, 2);
       const fac = ck;
       return {
-        utilise: [t(`Primitive d'un cosinus d'argument 2x ${C1} : `), f("\\cos(2x)\\to\\dfrac{\\sin(2x)}{2}")],
+        utilise: [t(`Primitive d'un cosinus d'argument 2x ${C_USUELLES} : `), f("\\cos(2x)\\to\\dfrac{\\sin(2x)}{2}")],
         calcul: [
           ligne(`${intg(forme)}=${fac}\\int\\left(1${sin ? "-" : "+"}\\cos(2x)\\right)dx`, "on sort la constante"),
           ligne(`=${fac}\\left(x${sin ? "-" : "+"}\\dfrac{\\sin(2x)}{2}\\right)`, jPrimitive("\\cos(2x)", "\\dfrac{\\sin(2x)}{2}")),
@@ -702,10 +709,10 @@ function contenuF(e: ExerciceFamilleF, phase: PhaseCalculPrimitives): Contenu {
       };
     }
     case "pythagoreanFactor":
-      return { utilise: [t(`Primitives immédiates ${C1} : `), f("1\\to x,\\qquad\\cos(x)\\to\\sin(x)")], calcul: [ligne(`${intg(forme)}=${P}`, [t("primitives de "), f("1"), t(" et de "), f("\\cos(x)")]), finale] };
+      return { utilise: [t(`Primitives immédiates ${C_USUELLES} : `), f("1\\to x,\\qquad\\cos(x)\\to\\sin(x)")], calcul: [ligne(`${intg(forme)}=${P}`, [t("primitives de "), f("1"), t(" et de "), f("\\cos(x)")]), finale] };
     case "oddPowerSin":
       return {
-        utilise: [t(`Le second terme est de la forme u′·u² (au signe près), avec u = cos x ${C1} : `), f("\\sin(x)\\cos^2(x)\\to-\\dfrac{\\cos^3(x)}{3}")],
+        utilise: [t(`Le second terme est de la forme u′·u² (au signe près), avec u = cos x ${C_USUELLES} : `), f("\\sin(x)\\cos^2(x)\\to-\\dfrac{\\cos^3(x)}{3}")],
         calcul: [
           ligne(`${intg(forme)}=${c}${c === "" ? "" : "\\cdot "}\\int\\left(\\sin(x)-\\sin(x)\\cos^2(x)\\right)dx`, "on distribue"),
           ligne(`=${c === "" ? "-\\cos(x)+\\dfrac{\\cos^3(x)}{3}" : `${c}\\left(-\\cos(x)+\\dfrac{\\cos^3(x)}{3}\\right)`}`, [t("primitives de "), f("\\sin x"), t(" et de "), f("\\sin x\\cos^2x=-u'u^2")]),
@@ -714,7 +721,7 @@ function contenuF(e: ExerciceFamilleF, phase: PhaseCalculPrimitives): Contenu {
       };
     case "oddPowerCos":
       return {
-        utilise: [t(`Le second terme est de la forme u′·u², avec u = sin x ${C1} : `), f("\\cos(x)\\sin^2(x)\\to\\dfrac{\\sin^3(x)}{3}")],
+        utilise: [t(`Le second terme est de la forme u′·u², avec u = sin x ${C_USUELLES} : `), f("\\cos(x)\\sin^2(x)\\to\\dfrac{\\sin^3(x)}{3}")],
         calcul: [
           ligne(`${intg(forme)}=${c}${c === "" ? "" : "\\cdot "}\\int\\left(\\cos(x)-\\cos(x)\\sin^2(x)\\right)dx`, "on distribue"),
           ligne(`=${c === "" ? "\\sin(x)-\\dfrac{\\sin^3(x)}{3}" : `${c}\\left(\\sin(x)-\\dfrac{\\sin^3(x)}{3}\\right)`}`, [t("primitives de "), f("\\cos x"), t(" et de "), f("\\cos x\\sin^2x=u'u^2")]),
@@ -735,7 +742,7 @@ function contenuG(e: ExerciceFamilleG, phase: PhaseCalculPrimitives): Contenu {
     const N = polynomeLatex([1, d - r, reste - r * d]);
     const den = facteurAffine(-r);
     return {
-      utilise: [t(`Le degré du numérateur (2) dépasse celui du dénominateur (1) : division euclidienne ${C1}, `), f("N(x)=D(x)\\cdot Q(x)+R"), t(".")],
+      utilise: [t(`Le degré du numérateur (2) dépasse celui du dénominateur (1) : division euclidienne ${C_FRACTIONS}, `), f("N(x)=D(x)\\cdot Q(x)+R"), t(".")],
       calcul: [
         ligne(`${N}=${den}(${xPlus(d)})${qTerme(q(reste))}`, [t("quotient "), f(xPlus(d)), t(", reste "), f(`${reste}`)]),
         ligne(`f(x)=\\dfrac{${den}(${xPlus(d)})${qTerme(q(reste))}}{${xPlus(-r)}}`, "on remplace le numérateur"),
@@ -749,7 +756,7 @@ function contenuG(e: ExerciceFamilleG, phase: PhaseCalculPrimitives): Contenu {
         const { r1, r2 } = e;
         const fact = `${facteurAffine(-r1)}${facteurAffine(-r2)}`;
         return {
-          utilise: [t(`On factorise le dénominateur, puis on pose un élément simple par facteur du premier degré ${C1} : `), f("\\dfrac{A}{x-r_1}+\\dfrac{B}{x-r_2}")],
+          utilise: [t(`On factorise le dénominateur, puis on pose un élément simple par facteur du premier degré ${C_FRACTIONS} : `), f("\\dfrac{A}{x-r_1}+\\dfrac{B}{x-r_2}")],
           calcul: [
             ligne(`${denominateurG1(e)}=${fact}`, [t("racines "), f(`${r1}`), t(" et "), f(`${r2}`), t(" (somme "), f(`${r1 + r2}`), t(", produit "), f(`${r1 * r2}`), t(")")]),
             ligne(`f(x)=\\dfrac{${numerateurG1(e)}}{${fact}}`, "dénominateur factorisé"),
@@ -759,19 +766,19 @@ function contenuG(e: ExerciceFamilleG, phase: PhaseCalculPrimitives): Contenu {
       }
       case "2":
         return {
-          utilise: [t(`La fraction propre a un dénominateur du premier degré : un seul élément simple ${C1}.`)],
+          utilise: [t(`La fraction propre a un dénominateur du premier degré : un seul élément simple ${C_FRACTIONS}.`)],
           calcul: [ligne(`${fractionSignee(e.e, xPlus(-e.r))}=${decompositionPoseeG(e)}`, "élément simple posé, A à déterminer")],
         };
       case "3":
         return {
-          utilise: [t("Le facteur "), f("x^2+1"), t(" n'a pas de racine réelle : on pose "), f("\\dfrac{A}{x}"), t(" pour le facteur x et "), f("\\dfrac{Bx+D}{x^2+1}"), t(` pour le facteur irréductible ${C1}.`)],
+          utilise: [t("Le facteur "), f("x^2+1"), t(" n'a pas de racine réelle : on pose "), f("\\dfrac{A}{x}"), t(" pour le facteur x et "), f("\\dfrac{Bx+D}{x^2+1}"), t(` pour le facteur irréductible ${C_FRACTIONS}.`)],
           calcul: [ligne("x^3+x=x(x^2+1)", "mise en évidence de x"), ligne(`f(x)=\\dfrac{${numerateurG3(e)}}{x(x^2+1)}`, "dénominateur factorisé"), ligne(`=${decompositionPoseeG(e)}`, "A, B et D à déterminer")],
         };
       case "4": {
         const { p, q: qq } = e;
         const delta = p * p - 4 * qq;
         return {
-          utilise: [t(`Le dénominateur n'a pas de racine réelle : on complète le carré ${C1}, `), f("x^2+px+q=\\left(x+\\dfrac{p}{2}\\right)^2+q-\\dfrac{p^2}{4}"), t(".")],
+          utilise: [t(`Le dénominateur n'a pas de racine réelle : on complète le carré ${C_FRACTIONS}, `), f("x^2+px+q=\\left(x+\\dfrac{p}{2}\\right)^2+q-\\dfrac{p^2}{4}"), t(".")],
           calcul: [
             ligne(`\\Delta=${qP(q(p))}^2-4\\cdot ${qq}`, "discriminant du dénominateur"),
             ligne(`=${delta}`, "Δ < 0 : pas de racine réelle"),
@@ -787,7 +794,7 @@ function contenuG(e: ExerciceFamilleG, phase: PhaseCalculPrimitives): Contenu {
       case "1": {
         const { A, B, r1, r2 } = e;
         return {
-          utilise: [t(`On réduit au même dénominateur et on identifie les numérateurs ; remplacer x par une racine annule un des deux termes ${C1}.`)],
+          utilise: [t(`On réduit au même dénominateur et on identifie les numérateurs ; remplacer x par une racine annule un des deux termes ${C_FRACTIONS}.`)],
           calcul: [
             ligne(`A${facteurAffine(-r2)}+B${facteurAffine(-r1)}=${numerateurG1(e)}`, "même dénominateur, numérateurs égaux"),
             ligne(`${monome(r1 - r2, 1, "A", true)}=${A * (r1 - r2)}`, [t("on remplace x par "), f(`${r1}`)]),
@@ -798,11 +805,11 @@ function contenuG(e: ExerciceFamilleG, phase: PhaseCalculPrimitives): Contenu {
         };
       }
       case "2":
-        return { utilise: [t(`On identifie avec la fraction propre trouvée à l'étape 1 ${C1}.`)], calcul: [ligne(`A=${e.e}`, "même dénominateur, numérateurs égaux")] };
+        return { utilise: [t(`On identifie avec la fraction propre trouvée à l'étape 1 ${C_FRACTIONS}.`)], calcul: [ligne(`A=${e.e}`, "même dénominateur, numérateurs égaux")] };
       case "3": {
         const { A, B, D } = e;
         return {
-          utilise: [t(`On réduit au même dénominateur, on développe, puis on identifie les coefficients des mêmes puissances de x ${C1}.`)],
+          utilise: [t(`On réduit au même dénominateur, on développe, puis on identifie les coefficients des mêmes puissances de x ${C_FRACTIONS}.`)],
           calcul: [
             ligne(`A(x^2+1)+(Bx+D)\\,x=${numerateurG3(e)}`, "même dénominateur, numérateurs égaux"),
             ligne(`(A+B)x^2+Dx+A=${numerateurG3(e)}`, "on développe et on ordonne"),
@@ -817,7 +824,7 @@ function contenuG(e: ExerciceFamilleG, phase: PhaseCalculPrimitives): Contenu {
       case "4": {
         const { p, q: qq, h, m } = e;
         return {
-          utilise: [t(`On développe le carré complété et on identifie avec le dénominateur ${C1}.`)],
+          utilise: [t(`On développe le carré complété et on identifie avec le dénominateur ${C_FRACTIONS}.`)],
           calcul: [
             ligne("(x+h)^2+m^2=x^2+2hx+h^2+m^2", "on développe"),
             ligne(`2h=${p}`, "coefficients de x"),
@@ -838,7 +845,7 @@ function contenuG(e: ExerciceFamilleG, phase: PhaseCalculPrimitives): Contenu {
     case "1": {
       const { A, B, r1, r2 } = e;
       return {
-        utilise: [t(`Primitive d'un élément simple du premier degré ${C1} : `), f("\\dfrac{A}{x-r}\\to A\\ln|x-r|")],
+        utilise: [t(`Primitive d'un élément simple du premier degré ${C_FRACTIONS} : `), f("\\dfrac{A}{x-r}\\to A\\ln|x-r|")],
         calcul: [
           ligne(`${intg(fractionSignee(A, xPlus(-r1)))}=${monome(A, 1, `\\ln|${xPlus(-r1)}|`, true)}`, jPrimitive(`\\dfrac{1}{${xPlus(-r1)}}`, `\\ln|${xPlus(-r1)}|`)),
           ligne(`${intg(fractionSignee(B, xPlus(-r2)))}=${monome(B, 1, `\\ln|${xPlus(-r2)}|`, true)}`, jPrimitive(`\\dfrac{1}{${xPlus(-r2)}}`, `\\ln|${xPlus(-r2)}|`)),
@@ -849,7 +856,7 @@ function contenuG(e: ExerciceFamilleG, phase: PhaseCalculPrimitives): Contenu {
     case "2": {
       const { d, e: reste, r } = e;
       return {
-        utilise: [t(`Primitives d'un polynôme et d'un élément simple du premier degré ${C1} : `), f("\\dfrac{A}{x-r}\\to A\\ln|x-r|")],
+        utilise: [t(`Primitives d'un polynôme et d'un élément simple du premier degré ${C_FRACTIONS} : `), f("\\dfrac{A}{x-r}\\to A\\ln|x-r|")],
         calcul: [
           ligne(`${intg(xPlus(d))}=${sommeLatex([{ num: 1, den: 2, corps: "x^{2}" }, { num: d, corps: "x" }])}`, jPrimitive("x", "\\dfrac{x^{2}}{2}")),
           ligne(`${intg(fractionSignee(reste, xPlus(-r)))}=${monome(reste, 1, `\\ln|${xPlus(-r)}|`, true)}`, jPrimitive(`\\dfrac{1}{${xPlus(-r)}}`, `\\ln|${xPlus(-r)}|`)),
@@ -866,7 +873,7 @@ function contenuG(e: ExerciceFamilleG, phase: PhaseCalculPrimitives): Contenu {
       const cb = coefDevant(B, 2);
       const termeD = `${D < 0 ? "-" : "+"}${coefDevant(Math.abs(D))}${Math.abs(D) === 1 ? "" : "\\cdot "}\\int\\dfrac{1}{x^2+1}\\,dx`;
       return {
-        utilise: [t(`Primitives des éléments simples ${C1} : `), f("\\dfrac{1}{x}\\to\\ln|x|,\\quad\\dfrac{2x}{x^2+1}\\to\\ln(x^2+1),\\quad\\dfrac{1}{x^2+1}\\to\\arctan(x)")],
+        utilise: [t(`Primitives des éléments simples ${C_FRACTIONS} : `), f("\\dfrac{1}{x}\\to\\ln|x|,\\quad\\dfrac{2x}{x^2+1}\\to\\ln(x^2+1),\\quad\\dfrac{1}{x^2+1}\\to\\arctan(x)")],
         calcul: [
           ligne(`${intg(fractionSignee(A, "x"))}=${monome(A, 1, "\\ln|x|", true)}`, jPrimitive("\\dfrac{1}{x}", "\\ln|x|")),
           ligne(`\\int\\dfrac{${bx}}{x^2+1}\\,dx=${cb}${cb === "" || cb === "-" ? "" : "\\cdot "}\\int\\dfrac{2x}{x^2+1}\\,dx${termeD}`, [t("on sépare et on fait apparaître u′/u, "), f("u=x^2+1")]),
@@ -885,7 +892,7 @@ function contenuG(e: ExerciceFamilleG, phase: PhaseCalculPrimitives): Contenu {
         lignes.push(ligne(`${intg(fractionSignee(gamma, carre))}=${facteur(gamma)}\\dfrac{1}{${m}}\\arctan\\left(${arg}\\right)`, jPrimitive("\\dfrac{1}{(x+h)^2+m^2}", "\\dfrac{1}{m}\\arctan\\left(\\dfrac{x+h}{m}\\right)")));
         lignes.push(ligne(`=${P}`, "on simplifie"));
       }
-      return { utilise: [t(`Primitive de l'élément simple ${C1} : `), f("\\dfrac{1}{(x+h)^2+m^2}\\to\\dfrac{1}{m}\\arctan\\left(\\dfrac{x+h}{m}\\right)")], calcul: [...lignes, finale] };
+      return { utilise: [t(`Primitive de l'élément simple ${C_FRACTIONS} : `), f("\\dfrac{1}{(x+h)^2+m^2}\\to\\dfrac{1}{m}\\arctan\\left(\\dfrac{x+h}{m}\\right)")], calcul: [...lignes, finale] };
     }
   }
   void fx;

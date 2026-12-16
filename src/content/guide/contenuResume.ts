@@ -6,14 +6,14 @@ export const CONTENU: ResumeContenu = {
  "chiffres": {
   "annees": 5,
   "chapitres": 41,
-  "points": 397,
+  "points": 407,
   "exercices": 650,
   "quiz": 35,
   "ateliers": 293,
-  "exemples": 1425,
-  "demonstrations": 391,
-  "cartes": 1456,
-  "mots": 2135,
+  "exemples": 1438,
+  "demonstrations": 393,
+  "cartes": 1486,
+  "mots": 2138,
   "figures": 740
  },
  "annees": [
@@ -388,12 +388,12 @@ export const CONTENU: ResumeContenu = {
     {
      "slug": "primitives-integrales",
      "titre": "Intégrales et primitives",
-     "points": 7,
+     "points": 17,
      "exercices": 16,
      "ateliers": 10,
-     "exemples": 43,
-     "cartes": 28,
-     "mots": 52
+     "exemples": 56,
+     "cartes": 58,
+     "mots": 55
     },
     {
      "slug": "nombres-complexes",

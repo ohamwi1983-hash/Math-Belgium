@@ -32,7 +32,7 @@ import type { Q } from "../../ui6e/corrigeIntegrales1";
 const LETTRES = "abcdefgh";
 const t = (s: string): FragmentConsigne => texte(s);
 const f = (s: string): FragmentConsigne => latex(s);
-const C6 = cours(6);
+const C6 = cours(16); // point « Longueur d'un arc » (16e point depuis le redécoupage du 16/12/2026)
 const FORMULE = "L=\\int_a^b\\sqrt{1+[f'(x)]^2}\\,dx";
 
 interface Contenu {

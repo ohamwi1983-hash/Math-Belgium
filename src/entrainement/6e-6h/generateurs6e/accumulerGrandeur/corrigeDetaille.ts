@@ -7,7 +7,7 @@ import { energieInstallation, modeleNumerique } from "../../moteur6e/verificatio
 import { dl, fiche, formatReponseAttenduePhaseLatex, primitivePolyLatex } from "../../ui6e/formatAccumulerGrandeur";
 import { figureAccumulerGrandeurSvg, legendeAire } from "../../ui6e/figureAccumulerGrandeur";
 import { fractionDepuisValeur, fractionLatex } from "../../ui6e/nombresExactsIntegrales";
-import { COURS_PRIMITIVES, COURS_PROBLEMES, crochet, integraleTexte } from "../../ui6e/corrigeIntegrales2";
+import { COURS_PRIMITIVES_USUELLES, COURS_PROBLEMES, crochet, integraleTexte } from "../../ui6e/corrigeIntegrales2";
 
 /**
  * Corrigé détaillé « comme au tableau » de `6gen80` (accumuler une grandeur) — règle
@@ -125,7 +125,7 @@ function cuve(e: ExerciceCuve): Contenu {
       ligne(`=${e.V0}+${int(0, T, "\\big(e(t)-s(t)\\big)")}`, [t("car "), f(`V(0)=${e.V0}`)]),
     ],
     primitive: {
-      utilise: [t("Primitive terme à terme d'une fonction du premier degré : "), f("\\int (a-ct)\\,dt=at-\\dfrac{c}{2}t^2+C"), t(` ${COURS_PRIMITIVES}.`)],
+      utilise: [t("Primitive terme à terme d'une fonction du premier degré : "), f("\\int (a-ct)\\,dt=at-\\dfrac{c}{2}t^2+C"), t(` ${COURS_PRIMITIVES_USUELLES}.`)],
       lignes: [ligne(`r(t)=${e.E}-(${e.s0}+${coef(e.c)}t)`, "débit net"), ligne(`=${a}-${coef(e.c)}t`), ligne(`R(t)=${R}`, "primitive terme à terme (on prend C = 0)")],
       verif: [ligne(`R'(t)=${a}-${coef(e.c)}t`, "on dérive"), ligne(`=r(t)`, "✓")],
     },
@@ -179,7 +179,7 @@ function salle(e: ExerciceSalle): Contenu {
       ligne(`=${e.N0}+${int(0, T, "r(t)")}`, [t("car "), f(`N(0)=${e.N0}`)]),
     ],
     primitive: {
-      utilise: [t("Primitive terme à terme d'une fonction du premier degré : "), f("\\int (a+bt)\\,dt=at+\\dfrac{b}{2}t^2+C"), t(` ${COURS_PRIMITIVES}.`)],
+      utilise: [t("Primitive terme à terme d'une fonction du premier degré : "), f("\\int (a+bt)\\,dt=at+\\dfrac{b}{2}t^2+C"), t(` ${COURS_PRIMITIVES_USUELLES}.`)],
       lignes: [ligne(`r(t)=${e.a}+${coef(e.b)}t`, "rythme d'entrée"), ligne(`R(t)=${R}`, "primitive terme à terme (on prend C = 0)")],
       verif: [ligne(`R'(t)=${e.a}+${coef(e.b)}t`, "on dérive"), ligne(`=r(t)`, "✓")],
     },
@@ -218,7 +218,7 @@ function solaireSeuil(e: ExerciceSolaireSeuil): Contenu {
   return {
     modele: [ligne(`E=${int(e.t1, e.t2, "P(t)")}`, `énergie = intégrale de la puissance entre ${e.t1} h et ${e.t2} h (W × h = W·h)`)],
     primitive: {
-      utilise: [t("Primitive d'un sinus : "), f("\\int \\sin(\\omega t+\\varphi)\\,dt=-\\dfrac{1}{\\omega}\\cos(\\omega t+\\varphi)+C"), t(", ici "), f(`\\omega=\\dfrac{\\pi}{${e.D}}`), t(` ${COURS_PRIMITIVES}.`)],
+      utilise: [t("Primitive d'un sinus : "), f("\\int \\sin(\\omega t+\\varphi)\\,dt=-\\dfrac{1}{\\omega}\\cos(\\omega t+\\varphi)+C"), t(", ici "), f(`\\omega=\\dfrac{\\pi}{${e.D}}`), t(` ${COURS_PRIMITIVES_USUELLES}.`)],
       lignes: [ligne(`F(t)=${e.Pm}\\times\\left(-\\dfrac{${e.D}}{\\pi}\\right)${cos("t")}`, [t("on divise par "), f(`\\omega=\\dfrac{\\pi}{${e.D}}`)]), ligne(`=-${amp}${cos("t")}`)],
       verif: [ligne(`F'(t)=${amp}\\times\\dfrac{\\pi}{${e.D}}${sin}`, "on dérive"), ligne(`=P(t)`, "✓")],
     },
@@ -271,7 +271,7 @@ function solaireComparer(e: ExerciceSolaireComparer): Contenu {
   return {
     modele: [ligne(`E_A=${int(e.A.debut, e.A.fin, "P_A(t)")}`, `énergie = intégrale de la puissance sur les heures de production de A (W × h = W·h)`)],
     primitive: {
-      utilise: [t("On développe le produit, puis primitive terme à terme : "), f("\\int (-t^2+bt-c)\\,dt=-\\dfrac{t^3}{3}+\\dfrac{b}{2}t^2-ct+C"), t(` ${COURS_PRIMITIVES}.`)],
+      utilise: [t("On développe le produit, puis primitive terme à terme : "), f("\\int (-t^2+bt-c)\\,dt=-\\dfrac{t^3}{3}+\\dfrac{b}{2}t^2-ct+C"), t(` ${COURS_PRIMITIVES_USUELLES}.`)],
       lignes: [
         ligne(`P_A(t)=${e.A.k}(t-${e.A.debut})(${e.A.fin}-t)`, "donnée"),
         ligne(`=${e.A.k}\\left(-t^2+${e.A.debut + e.A.fin}t-${e.A.debut * e.A.fin}\\right)`, "on développe"),
@@ -300,7 +300,7 @@ function pluieSeuil(e: ExercicePluieSeuil): Contenu {
   return {
     modele: [ligne(`H=${int(0, e.D, "i(t)")}`, `hauteur = intégrale de l'intensité pendant les ${e.D} h de l'averse (mm/h × h = mm)`)],
     primitive: {
-      utilise: [t("Primitive d'une exponentielle : "), f("\\int e^{at}\\,dt=\\dfrac{1}{a}e^{at}+C"), t(", ici "), f(`a=-${dl(e.k)}`), t(` ${COURS_PRIMITIVES}.`)],
+      utilise: [t("Primitive d'une exponentielle : "), f("\\int e^{at}\\,dt=\\dfrac{1}{a}e^{at}+C"), t(", ici "), f(`a=-${dl(e.k)}`), t(` ${COURS_PRIMITIVES_USUELLES}.`)],
       lignes: [ligne(`F(t)=${e.I0}\\times\\left(-\\dfrac{1}{${dl(e.k)}}\\right)${ex("t")}`, [t("on divise par "), f(`-${dl(e.k)}`)]), ligne(`=-${q}${ex("t")}`)],
       verif: [ligne(`F'(t)=-${q}\\times(-${dl(e.k)})${ex("t")}`, "on dérive"), ligne(`=i(t)`, "✓")],
     },
@@ -334,7 +334,7 @@ function pluieComparer(e: ExercicePluieComparer): Contenu {
   return {
     modele: [ligne(`H_1=${int(0, e.D, "i(t)")}`, `hauteur = intégrale de l'intensité pendant les ${e.D} h de l'orage (mm/h × h = mm)`)],
     primitive: {
-      utilise: [t("On développe, puis primitive terme à terme : "), f("\\int t^n\\,dt=\\dfrac{t^{n+1}}{n+1}+C"), t(` ${COURS_PRIMITIVES}.`)],
+      utilise: [t("On développe, puis primitive terme à terme : "), f("\\int t^n\\,dt=\\dfrac{t^{n+1}}{n+1}+C"), t(` ${COURS_PRIMITIVES_USUELLES}.`)],
       lignes: [
         ligne(`i(t)=${e.c}t(${e.D}-t)`, "donnée"),
         ligne(`=${e.c * e.D}t-${coef(e.c)}t^2`, "on développe"),
@@ -378,7 +378,7 @@ function co2(e: ExerciceCo2): Contenu {
       ligne(`=${e.Q0}+${int(0, e.T, "r(t)")}`, [t("car "), f(`Q(0)=${e.Q0}`)]),
     ],
     primitive: {
-      utilise: [t("Primitive d'une exponentielle : "), f("\\int e^{kt}\\,dt=\\dfrac{1}{k}e^{kt}+C"), t(` ${COURS_PRIMITIVES}.`)],
+      utilise: [t("Primitive d'une exponentielle : "), f("\\int e^{kt}\\,dt=\\dfrac{1}{k}e^{kt}+C"), t(` ${COURS_PRIMITIVES_USUELLES}.`)],
       lignes: [ligne(`F(t)=${e.r0}\\times\\dfrac{1}{${k}}\\,e^{${k}t}`, [t("on divise par "), f(`k=${k}`)]), ligne(`=${q}e^{${k}t}`)],
       verif: [ligne(`F'(t)=${q}\\times ${k}\\,e^{${k}t}`, "on dérive"), ligne(`=r(t)`, "✓")],
     },

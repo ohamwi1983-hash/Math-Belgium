@@ -77,10 +77,12 @@ try {
       if (payload.apparierEnoncesDemonstration(ch.slug, { id: a, blocks: [] }).orphelins.length) cite('énoncés de démonstration', a)
     }
     for (const m of ch.lexique ?? []) if (m.etape) cite(`lexique « ${m.mot} »`, m.etape)
+    // Fin d'id : ni lettre, ni chiffre, ni tiret (« #primitives » ne doit pas trouver « #primitives-usuelles »).
+    const finId = '(?![a-z0-9-])'
     for (const autre of tousChapitres) {
       const texte = JSON.stringify(autre.sections)
-      for (const a of tousAnciens) if (texte.includes(`${ch.levelSlug}/${ch.slug}#${a}`)) cite(`${autre.levelSlug}/${autre.slug} (lien nommé ou « utilise »)`, a)
-      if (autre === ch) for (const a of tousAnciens) if (new RegExp(`\\[\\[[^\\]]*#${a}\\b`).test(texte)) cite('un renvoi [[#…]] du chapitre', a)
+      for (const a of tousAnciens) if (new RegExp(`${ch.levelSlug}/${ch.slug}#${a}${finId}`).test(texte)) cite(`${autre.levelSlug}/${autre.slug} (lien nommé ou « utilise »)`, a)
+      if (autre === ch) for (const a of tousAnciens) if (new RegExp(`\\[\\[[^\\]]*#${a}${finId}`).test(texte)) cite('un renvoi [[#…]] du chapitre', a)
     }
   }
 } finally {

@@ -6,7 +6,7 @@ import type { PhaseEncadrerIntegrales } from "../../moteur6e/typesEncadrerIntegr
 import { cibles } from "../../moteur6e/verificationEncadrerIntegrales";
 import { bornesOrdonnees, formatReponseAttendueLatex, integraleLatex, intervalle, longueurDetaillee, optionCorrecteFragments } from "../../ui6e/formatEncadrerIntegrales";
 import { figureCorrigeSvg } from "../../ui6e/figureEncadrerIntegrales";
-import { COURS_INTEGRALES, lignesDepuisJustification, listeFormules } from "../../ui6e/corrigeIntegrales2";
+import { COURS_PROPRIETES_INTEGRALE, lignesDepuisJustification, listeFormules } from "../../ui6e/corrigeIntegrales2";
 
 /**
  * Corrigé détaillé « comme au tableau » de `6gen79` (comparer et encadrer des intégrales) — règle
@@ -95,13 +95,13 @@ function etapesSigne(e: Extract<E, { variante: "signe" }>): EtapeCorrection[] {
   if (e.inverse) {
     const s2 = lettre(e, "signeOrdonne");
     etapes.push(
-      utilise(s2, [t("Positivité : si "), f("a\\le b"), t(" et "), f("f\\ge 0"), t(" sur "), f("[a\\,;\\,b]"), t(", alors "), f("\\int_a^b f(x)\\,dx\\ge 0"), t(` (et ≤ 0 si f ≤ 0) ${COURS_INTEGRALES}.`)]),
+      utilise(s2, [t("Positivité : si "), f("a\\le b"), t(" et "), f("f\\ge 0"), t(" sur "), f("[a\\,;\\,b]"), t(", alors "), f("\\int_a^b f(x)\\,dx\\ge 0"), t(` (et ≤ 0 si f ≤ 0) ${COURS_PROPRIETES_INTEGRALE}.`)]),
       calcul(s2, proprieteOrdonnee()),
       resultat(s2, reponse(e, "signeOrdonne")),
     );
     const s3 = lettre(e, "conclusionSigne");
     etapes.push(
-      utilise(s3, [t("Échanger les bornes change le signe d'une intégrale : "), f("\\int_b^a f(x)\\,dx=-\\int_a^b f(x)\\,dx"), t(` ${COURS_INTEGRALES}.`)]),
+      utilise(s3, [t("Échanger les bornes change le signe d'une intégrale : "), f("\\int_b^a f(x)\\,dx=-\\int_a^b f(x)\\,dx"), t(` ${COURS_PROPRIETES_INTEGRALE}.`)]),
       calcul(s3, [
         ligne(`I=${integraleLatex(e)}`, "les bornes de I sont dans l'ordre décroissant"),
         ligne(`=-${integraleOrdonnee(e)}`, "bornes échangées"),
@@ -113,7 +113,7 @@ function etapesSigne(e: Extract<E, { variante: "signe" }>): EtapeCorrection[] {
   } else {
     const s2 = lettre(e, "conclusionSigne");
     etapes.push(
-      utilise(s2, [t("Positivité : si "), f("a\\le b"), t(" et "), f("f\\ge 0"), t(" sur "), f("[a\\,;\\,b]"), t(", alors "), f("\\int_a^b f(x)\\,dx\\ge 0"), t(` (et ≤ 0 si f ≤ 0) ${COURS_INTEGRALES}.`)]),
+      utilise(s2, [t("Positivité : si "), f("a\\le b"), t(" et "), f("f\\ge 0"), t(" sur "), f("[a\\,;\\,b]"), t(", alors "), f("\\int_a^b f(x)\\,dx\\ge 0"), t(` (et ≤ 0 si f ≤ 0) ${COURS_PROPRIETES_INTEGRALE}.`)]),
       calcul(s2, [...proprieteOrdonnee().slice(0, 2), ligne(`I=${integraleLatex(e)}${rel} 0`, pos ? "positivité de l'intégrale" : "positivité de l'intégrale, appliquée à −f")]),
       resultat(s2, reponse(e, "conclusionSigne")),
       piege(s2, [t("Conclure à partir du signe de f en un seul point : il faut que f garde le même signe sur tout l'intervalle.")]),
@@ -189,7 +189,7 @@ function etapesComparer(e: Extract<E, { variante: "comparer" }>): EtapeCorrectio
     const x2 = essais(z, q.valeur);
     const cmp = (x: { latex: string; valeur: number }) => (h(x.valeur) > 0 ? ">" : "<");
     etapes.push(
-      utilise(s2, [t("Propriété de comparaison : si "), f("a\\le b"), t(" et "), f("f\\le g"), t(" sur TOUT "), f("[a\\,;\\,b]"), t(", alors "), f("\\int_a^b f(x)\\,dx\\le\\int_a^b g(x)\\,dx"), t(` ${COURS_INTEGRALES}.`)]),
+      utilise(s2, [t("Propriété de comparaison : si "), f("a\\le b"), t(" et "), f("f\\le g"), t(" sur TOUT "), f("[a\\,;\\,b]"), t(", alors "), f("\\int_a^b f(x)\\,dx\\le\\int_a^b g(x)\\,dx"), t(` ${COURS_PROPRIETES_INTEGRALE}.`)]),
       calcul(
         s2,
         [
@@ -204,7 +204,7 @@ function etapesComparer(e: Extract<E, { variante: "comparer" }>): EtapeCorrectio
   } else {
     const rel = e.issue === "fInfG" ? "\\le" : "\\ge";
     etapes.push(
-      utilise(s2, [t("Propriété de comparaison (croissance de l'intégrale) : si "), f("a\\le b"), t(" et "), f("f\\le g"), t(" sur "), f("[a\\,;\\,b]"), t(", alors "), f("\\int_a^b f(x)\\,dx\\le\\int_a^b g(x)\\,dx"), t(` ${COURS_INTEGRALES}.`)]),
+      utilise(s2, [t("Propriété de comparaison (croissance de l'intégrale) : si "), f("a\\le b"), t(" et "), f("f\\le g"), t(" sur "), f("[a\\,;\\,b]"), t(", alors "), f("\\int_a^b f(x)\\,dx\\le\\int_a^b g(x)\\,dx"), t(` ${COURS_PROPRIETES_INTEGRALE}.`)]),
       calcul(s2, [
         ligne(`${p.latex}<${q.latex}`, "bornes dans l'ordre croissant"),
         ligne(`f(x)${rel} g(x)`, [t("pour tout x de "), f(intervalle(p, q)), t(" (étape 1)")]),
@@ -280,7 +280,7 @@ function etapesEncadrer(e: ExerciceEncadrerIntegrale): EtapeCorrection[] {
         const [inf, sup] = cibles(e, phase);
         const I = phase === "bornes" ? "I" : integraleLatex(e);
         etapes.push(
-          utilise(sq, [t("Pour tout x de "), f(intervalle(e.a, e.b)), t(", "), f("m\\le f(x)\\le M"), t(" ; la croissance de l'intégrale donne "), f("m(b-a)\\le\\int_a^b f(x)\\,dx\\le M(b-a)"), t(` ${COURS_INTEGRALES}.`)]),
+          utilise(sq, [t("Pour tout x de "), f(intervalle(e.a, e.b)), t(", "), f("m\\le f(x)\\le M"), t(" ; la croissance de l'intégrale donne "), f("m(b-a)\\le\\int_a^b f(x)\\,dx\\le M(b-a)"), t(` ${COURS_PROPRIETES_INTEGRALE}.`)]),
           calcul(sq, [
             ligne(longueurDetaillee(e), "longueur de l'intervalle"),
             ligne(`${e.m.latex}\\le f(x)\\le ${e.M.latex}`, [t("pour tout x de "), f(intervalle(e.a, e.b))]),
@@ -297,7 +297,7 @@ function etapesEncadrer(e: ExerciceEncadrerIntegrale): EtapeCorrection[] {
       case "bornesMoyenne": {
         const I = integraleLatex(e);
         etapes.push(
-          utilise(sq, [t("Valeur moyenne : "), f("\\mu=\\dfrac{1}{b-a}\\int_a^b f(x)\\,dx"), t(` ; on divise chaque membre de l'encadrement de l'intégrale par b − a > 0 ${COURS_INTEGRALES}.`)]),
+          utilise(sq, [t("Valeur moyenne : "), f("\\mu=\\dfrac{1}{b-a}\\int_a^b f(x)\\,dx"), t(` ; on divise chaque membre de l'encadrement de l'intégrale par b − a > 0 ${COURS_PROPRIETES_INTEGRALE}.`)]),
           calcul(sq, [
             ligne(`\\mu=\\dfrac{1}{${L}}${I}`, "définition de la valeur moyenne"),
             ligne(`\\dfrac{${e.borneInf.latex}}{${L}}\\le\\mu\\le\\dfrac{${e.borneSup.latex}}{${L}}`, [t("on divise l'étape précédente par "), f(`${L}>0`)]),

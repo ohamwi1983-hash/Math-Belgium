@@ -10,13 +10,16 @@ const t = texte;
  * papier ET par les générateurs interactifs (étape échouée).
  */
 
-/** Renvois aux sections du chapitre « Intégrales et primitives » (numéros `number` du contenu). */
-export const COURS_PRIMITIVES = "(cours, point 1)";
-export const COURS_CONDITION_INITIALE = "(cours, point 2)";
-export const COURS_INTEGRALES = "(cours, point 3)";
-export const COURS_AIRES = "(cours, point 4)";
-export const COURS_VOLUMES = "(cours, point 5)";
-export const COURS_PROBLEMES = "(cours, point 7)";
+/** Renvois aux points du chapitre « Intégrales et primitives » (numéros `number` du contenu, redécoupage du
+ * 16/12/2026 en 17 points : les anciennes constantes `COURS_PRIMITIVES` et `COURS_INTEGRALES` sont retirées,
+ * chaque renvoi est attribué PAR SENS). */
+export const COURS_PROPRIETES_INTEGRALE = "(cours, point 3)";
+export const COURS_THEOREME_FONDAMENTAL = "(cours, point 5)";
+export const COURS_PRIMITIVES_USUELLES = "(cours, point 6)";
+export const COURS_CONDITION_INITIALE = "(cours, point 7)";
+export const COURS_AIRES = "(cours, point 14)";
+export const COURS_VOLUMES = "(cours, point 15)";
+export const COURS_PROBLEMES = "(cours, point 17)";
 
 /** Formules séparées par un texte (« ; » par défaut) : listes de résultats d'une étape. */
 export function listeFormules(formules: string[], separateur = " ; "): FragmentConsigne[] {

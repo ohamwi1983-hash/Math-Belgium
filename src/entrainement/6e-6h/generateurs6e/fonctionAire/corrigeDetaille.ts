@@ -24,7 +24,7 @@ import type { PhaseFonctionAire } from "../../moteur6e/typesFonctionAire";
 import { abscissesValeursA, intervallesAires, pentesAttendues, valeursExactesAttendues } from "../../moteur6e/verificationFonctionAire";
 import { figureCorrigeExercice } from "../../ui6e/figureFonctionAire";
 import { aLatex, equationTangenteLatex, integraleLatex, intervalleLatex, libelleNature, nombreLatex, nombreTexte, reponseAttendue, valeurLatex } from "../../ui6e/formatFonctionAire";
-import { COURS_INTEGRALES, sommeTermes } from "../../ui6e/corrigeIntegrales2";
+import { COURS_THEOREME_FONDAMENTAL, sommeTermes } from "../../ui6e/corrigeIntegrales2";
 
 /**
  * Corrigé détaillé « comme au tableau » de `6gen78` (la fonction aire) — règle
@@ -170,7 +170,7 @@ function rappelA(e: E): FragmentConsigne[] {
     f(`${aLatex(e.a)}=0`),
     t(" ; par additivité, on ajoute les intégrales de proche en proche ; pour x < a, on échange les bornes : "),
     f(`A(x)=-\\int_x^{${n(e.a)}} f(t)\\,dt`),
-    t(` ${COURS_INTEGRALES}.`),
+    t(` ${COURS_THEOREME_FONDAMENTAL}.`),
   ];
 }
 
@@ -182,7 +182,7 @@ function etapeAires(e: E): EtapeCorrection[] {
       t("Sur un intervalle, l'intégrale vaut l'aire au-dessus de l'axe moins l'aire en dessous ; on découpe la région en triangles, rectangles, trapèzes"),
       t(disque ? " et portions de disque (aire " : " (aire d'un trapèze "),
       f(disque ? "\\dfrac{\\pi r^2}{2}" : "\\dfrac{(B+b)\\times h}{2}"),
-      t(`) ${COURS_INTEGRALES}.`),
+      t(`) ${COURS_THEOREME_FONDAMENTAL}.`),
     ]),
     calcul(
       sq,
@@ -224,7 +224,7 @@ function etapeSens(e: E): EtapeCorrection[] {
   const sq = lettre(e, "sens");
   const p = intervallePiegeSens(e);
   return [
-    utilise(sq, [t("La fonction aire est une primitive de f : "), f("A'(x)=f(x)"), t(`. A est croissante là où f est positive, décroissante là où f est négative — c'est le signe de f qui compte, pas son sens de variation ${COURS_INTEGRALES}.`)]),
+    utilise(sq, [t("La fonction aire est une primitive de f : "), f("A'(x)=f(x)"), t(`. A est croissante là où f est positive, décroissante là où f est négative — c'est le signe de f qui compte, pas son sens de variation ${COURS_THEOREME_FONDAMENTAL}.`)]),
     calcul(
       sq,
       intervallesSens(e).map((i) => {
@@ -297,7 +297,7 @@ function etapeNature(e: E): EtapeCorrection[] {
   const contact = zerosInterieurs(e).find((z) => !z.changeSigne);
   const pic = changementsSensF(e)[0];
   return [
-    utilise(sq, [t("A′ = f : A admet un extremum local là où f change de signe — maximum si f passe de + à −, minimum si f passe de − à + "), t(`${COURS_INTEGRALES}.`)]),
+    utilise(sq, [t("A′ = f : A admet un extremum local là où f change de signe — maximum si f passe de + à −, minimum si f passe de − à + "), t(`${COURS_THEOREME_FONDAMENTAL}.`)]),
     calcul(
       sq,
       candidatsExtremums(e).map((x) => {
@@ -329,7 +329,7 @@ function etapePentes(e: E): EtapeCorrection[] {
   const sq = lettre(e, "pentes");
   const m = pentesAttendues(e);
   return [
-    utilise(sq, [t("La pente de la tangente à la courbe de A au point d'abscisse p est "), f("A'(p)=f(p)"), t(` : on lit l'ordonnée sur la courbe de f ${COURS_INTEGRALES}.`)]),
+    utilise(sq, [t("La pente de la tangente à la courbe de A au point d'abscisse p est "), f("A'(p)=f(p)"), t(` : on lit l'ordonnée sur la courbe de f ${COURS_THEOREME_FONDAMENTAL}.`)]),
     calcul(
       sq,
       e.points.flatMap((p, i) => [ligne(`A'(${n(p)})=f(${n(p)})`, "A est une primitive de f"), ligne(`=${n(m[i]!)}`, `ordonnée lue sur la courbe de f en x = ${nombreTexte(p)}`)]),
@@ -356,7 +356,7 @@ function etapeTangente(e: E): EtapeCorrection[] {
   ];
   if (`y=${pente}${cst}` !== developpee) tangente.push(ligne(`=${developpee.slice(2)}`, "on développe"));
   return [
-    utilise(sq, [t("Tangente au point d'abscisse p : "), f("y=A'(p)\\,(x-p)+A(p)"), t(", avec "), f("A'(p)=f(p)"), t(` et A(p) calculée par les aires signées ${COURS_INTEGRALES}.`)]),
+    utilise(sq, [t("Tangente au point d'abscisse p : "), f("y=A'(p)\\,(x-p)+A(p)"), t(", avec "), f("A'(p)=f(p)"), t(` et A(p) calculée par les aires signées ${COURS_THEOREME_FONDAMENTAL}.`)]),
     calcul(sq, lignesA(e, p), [], `Valeur de ${"A"} en ${nombreTexte(p)}`),
     calcul(sq, tangente, [], "Tangente"),
     { ...resultat(sq, reponseAttendue(e, "tangente")), figureHtml: figureCorrigeExercice(e) },
@@ -375,7 +375,7 @@ function etapeChoixGraphique(e: E): EtapeCorrection[] {
     ligne("A'(x)=f(x)", positif ? `A croît là où f est positive, par exemple sur [${nombreTexte(positif.de)} ; ${nombreTexte(positif.a)}] ; le graphique ${num(3)} y décroît : éliminé` : `A croît là où f est positive ; le graphique ${num(3)} a les variations inversées : éliminé`),
   ];
   return [
-    utilise(sq, [t("La courbe de A passe par "), f(`(${n(e.a)}\\,;\\,0)`), t(" car "), f(`${aLatex(e.a)}=0`), t(" ; elle monte là où f est positive, descend là où f est négative, et ses extremums sont aux zéros où f change de signe "), t(`${COURS_INTEGRALES}.`)]),
+    utilise(sq, [t("La courbe de A passe par "), f(`(${n(e.a)}\\,;\\,0)`), t(" car "), f(`${aLatex(e.a)}=0`), t(" ; elle monte là où f est positive, descend là où f est négative, et ses extremums sont aux zéros où f change de signe "), t(`${COURS_THEOREME_FONDAMENTAL}.`)]),
     calcul(sq, lignes, [t("On teste chaque condition sur les quatre graphiques :")]),
     { ...resultat(sq, [t(`C'est le graphique ${num(0)}.`)]), figureHtml: figureCorrigeExercice(e) },
     piege(sq, [

@@ -3,7 +3,7 @@ import { calcul, latex, ligne, lignesDepuisChaine, piege as lignePiege, resultat
 import type { ExerciceDetectiveIntegrales } from "../../core6e/detectiveIntegrales.types";
 import { bornesG1, bornesL1, correction, descriptionCorrecte, fonctionLatex, indiceLigneFausse, parN, valeursAttendues } from "../../moteur6e/modeleDetectiveIntegrales";
 import { constat, descriptionFragments, piege, souderPonctuation, valeurFragments } from "../../ui6e/formatDetectiveIntegrales";
-import { COURS_AIRES, COURS_CONDITION_INITIALE, COURS_INTEGRALES, COURS_PRIMITIVES, COURS_PROBLEMES, COURS_VOLUMES, lignesDepuisJustification } from "../../ui6e/corrigeIntegrales2";
+import { COURS_AIRES, COURS_CONDITION_INITIALE, COURS_PRIMITIVES_USUELLES, COURS_PROBLEMES, COURS_THEOREME_FONDAMENTAL, COURS_VOLUMES, lignesDepuisJustification } from "../../ui6e/corrigeIntegrales2";
 
 /**
  * Corrigé détaillé « comme au tableau » de `6gen84` (détective d'erreurs : intégrales et
@@ -38,9 +38,11 @@ function renvoi(e: E): string {
       return COURS_PROBLEMES;
     case "A1":
     case "A2":
-      return COURS_PRIMITIVES;
-    default:
-      return COURS_INTEGRALES;
+    case "L1":
+    case "G1":
+      return COURS_PRIMITIVES_USUELLES;
+    case "B1":
+      return COURS_THEOREME_FONDAMENTAL;
   }
 }
 

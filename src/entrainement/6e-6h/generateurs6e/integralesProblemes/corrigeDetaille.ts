@@ -31,7 +31,7 @@ import { blocsVolumeA } from "../volumesRevolution/corrigeDetaille";
 const LETTRES = "abcdefgh";
 const t = (s: string): FragmentConsigne => texte(s);
 const f = (s: string): FragmentConsigne => latex(s);
-const C7 = cours(7);
+const C7 = cours(17); // point « Problèmes » (17e point depuis le redécoupage du 16/12/2026)
 
 interface Contenu {
   utilise: FragmentConsigne[];

@@ -44,7 +44,7 @@ import { coefficients } from "../calculAires/papierCommun";
 const LETTRES = "abcdefgh";
 const t = (s: string): FragmentConsigne => texte(s);
 const f = (s: string): FragmentConsigne => latex(s);
-const C5 = cours(5);
+const C5 = cours(15); // point « Volumes de révolution » (15e point depuis le redécoupage du 16/12/2026)
 
 interface Contenu {
   utilise: FragmentConsigne[];

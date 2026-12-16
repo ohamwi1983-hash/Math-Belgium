@@ -271,9 +271,9 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   // `lib/banquesVraiFaux.ts` mais jamais câblées ici — un thème par générateur, donc par section.
   // `quizChapitre` = numéro du chapitre (sert seulement à l'URL plateforme-maths) ; omis pour les
   // chapitres 9 et 10, hors du type `ChapitreFonctionnel` (1–8) et sans page distante.
-  { chapitreSlug: 'primitives-integrales', sectionId: 'primitives', quizTheme: 'calculPrimitives', label: '', quizChapitre: 4 },
+  { chapitreSlug: 'primitives-integrales', sectionId: 'primitives-usuelles', quizTheme: 'calculPrimitives', label: 'Calcul de primitives', quizChapitre: 4 },
   { chapitreSlug: 'primitives-integrales', sectionId: 'conditioninitiale', quizTheme: 'quellePrimitive', label: '', quizChapitre: 4 },
-  { chapitreSlug: 'primitives-integrales', sectionId: 'integralesdefinies', quizTheme: 'integralesDefinies', label: '', quizChapitre: 4 },
+  { chapitreSlug: 'primitives-integrales', sectionId: 'calcul-integrale-definie', quizTheme: 'integralesDefinies', label: 'Intégrales définies', quizChapitre: 4 },
   { chapitreSlug: 'primitives-integrales', sectionId: 'aires', quizTheme: 'calculAires', label: '', quizChapitre: 4 },
   { chapitreSlug: 'primitives-integrales', sectionId: 'volumes', quizTheme: 'volumesRevolution', label: '', quizChapitre: 4 },
   { chapitreSlug: 'primitives-integrales', sectionId: 'longueurarc', quizTheme: 'longueurArc', label: '', quizChapitre: 4 },
@@ -2451,20 +2451,33 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
   'primitives-integrales': {
   // Appariement PAR CLÉ (build strict : `CHAPITRES_ENONCES_VERIFIES`) — la clé est le badge
   // (`exemple`), le label (`exempleLibre`) ou, sans label, un extrait du premier paragraphe.
-  primitives: [
+  // Redécoupage du 16/12/2026 : les anciens « primitives » et « integralesdefinies » répartis entre les points 1 à 6 et 8 à 13.
+  'approximation-numerique': [
+    { cle: "point milieu : x² − 1 sur [−2 ; 2]", enonce: "Approche $\\int_{-2}^{2}\\left(x^2-1\\right)dx$ par la méthode du point milieu, avec 8 sous-intervalles." },
+    { cle: 'par la méthode des trapèzes, avec 4 sous-intervalles', enonce: "Approche $\\int_0^4 x^2 \\, dx$ par la méthode des trapèzes avec 4 sous-intervalles ($\\Delta x=1$), puis compare le résultat à la valeur exacte." },
+  ],
+  'proprietes-integrale': [
+    { cle: 'calculer avec les propriétés, sans primitive', enonce: "Sachant que $\\int_0^5 f(x)dx = 7$ et $\\int_3^5 f(x)dx = 2$, calcule $\\int_0^3 f(x)dx$, $\\int_3^0 f(x)dx$ et $\\int_0^5 \\big(2f(x) + 1\\big)dx$, sans chercher de primitive." },
+    { cle: 'encadrer une intégrale sans primitive', enonce: "Sans calculer l'intégrale, encadre $\\int_0^1 e^{x^2}\\,dx$ à l'aide du minimum et du maximum de la fonction intégrée sur $[0;1]$, puis compare-la à $\\int_0^1 e^x\\,dx$ pour améliorer la borne supérieure." },
+  ],
+  'notion-primitive': [
+    { cle: "vérifier qu'une fonction est une primitive", enonce: "Vérifie que $F(x) = \\ln(5x)$ est une primitive de $f(x) = \\dfrac{1}{x}$ sur $]0;+\\infty[$, puis que $G(x) = \\arcsin\\left(\\dfrac{x}{2}\\right)$ est une primitive de $g(x) = \\dfrac{1}{\\sqrt{4-x^2}}$ sur $]-2;2[$." },
+    { cle: "deux primitives de f diffèrent d'une constante", enonce: "Soit $F$ une primitive de $f$ sur un intervalle $I$. Démontre que $G$ est une primitive de $f$ sur $I$ si et seulement s'il existe un réel $k$ tel que $G(x) = F(x) + k$ pour tout $x$ de $I$." },
+  ],
+  'theoreme-fondamental': [
+    { cle: 'le résultat ne dépend pas du choix de la primitive', enonce: "Démontre que la valeur de $\\int_a^b f(x)dx$ ne dépend pas du choix de la primitive utilisée pour la calculer." },
+    { cle: 'la fonction aire est une primitive', enonce: "Démontre que, pour f continue, la fonction aire $A(x) = \\int_a^x f(t)dt$ est une primitive de f, puis déduis-en que $\\int_a^b f(x)dx = F(b) - F(a)$ pour toute primitive F de f." },
+    { cle: 'théorème de la moyenne', enonce: "Démontre que la valeur moyenne d'une fonction f continue sur $[a;b]$ est effectivement atteinte par f en un point de $[a;b]$ (théorème de la moyenne)." },
+    { cle: '$f(x) = x$ sur $[0\\,;4]$', enonce: "Calcule la valeur moyenne de $f(x) = x$ sur $[0;4]$." },
+    { cle: 'valeur moyenne de sin sur [0 ; π]', enonce: "Calcule la valeur moyenne de $f(x) = \\sin(x)$ sur $[0;\\pi]$, puis détermine les points de $[0;\\pi]$ où f atteint cette valeur." },
+  ],
+  'primitives-usuelles': [
     { cle: 'linéarité', enonce: "Calcule $\\int \\left(3x^2 - \\dfrac{4}{x} + 2\\cos(x)\\right)dx$." },
     { cle: 'composée affine f(ax + b)', enonce: "Calcule $\\int \\cos(3x)\\,dx$, $\\int e^{2x+1}\\,dx$ et $\\int (2x+1)^5\\,dx$, puis vérifie la dernière primitive en la dérivant." },
     { cle: 'ici $u(x)=x^2$', enonce: "Calcule $\\int 2x \\cdot e^{x^2} \\, dx$ en identifiant la forme $u'e^u$ (avec $u(x)=x^2$)." },
     { cle: 'forme u′⁄u', enonce: "Calcule $\\int \\dfrac{2x}{x^2+1}\\,dx$ et $\\int \\tan(x)\\,dx$ en reconnaissant la forme $\\dfrac{u'}{u}$." },
     { cle: 'forme u′·uⁿ', enonce: "Calcule $\\int 3x^2\\left(x^3+1\\right)^4dx$." },
-    { cle: "formule de l'intégration par parties", enonce: "Démontre la formule d'intégration par parties $\\int f(x) \\cdot g'(x) \\, dx = f(x) \\cdot g(x) - \\int f'(x) \\cdot g(x) \\, dx$." },
-    { cle: 'e^x dx$ : pose', enonce: "Calcule $\\int x \\cdot e^x \\, dx$ par intégration par parties." },
-    { cle: '∫ ln(x) dx : le facteur caché 1', enonce: "Calcule $\\int \\ln(x)\\,dx$ sur $]0;+\\infty[$ par intégration par parties." },
-    { cle: 'deux intégrations par parties successives', enonce: "Calcule $\\int x^2 \\cdot \\sin(x) \\, dx$ en effectuant deux intégrations par parties successives." },
-    { cle: 'changement de variable x = φ(u)', enonce: "Calcule $\\int x\\sqrt{x+1}\\,dx$ à l'aide du changement de variable $u = x+1$." },
-    { cle: 'puissances de sin et cos', enonce: "Calcule $\\int \\cos^2(x)\\,dx$ et $\\int \\sin^3(x)\\,dx$." },
-    { cle: 'éléments simples', enonce: "Calcule $\\int \\dfrac{1}{x^2-1}\\,dx$ sur $]1;+\\infty[$ en décomposant la fraction en éléments simples." },
-    { cle: 'intégration par parties cyclique', enonce: "Calcule $\\int e^x\\cos(x)\\,dx$ par deux intégrations par parties successives." },
+    { cle: 'ajuster un facteur numérique', enonce: "Calcule $\\int x\\,e^{3x^2+1}\\,dx$ et $\\int \\dfrac{5}{1+4x^2}\\,dx$ en faisant apparaître la dérivée de la fonction intérieure." },
   ],
   conditioninitiale: [
     { cle: 'f(x) = 2x, F(0) = 5', enonce: "Détermine la primitive particulière F de $f(x) = 2x$ telle que $F(0) = 5$." },
@@ -2473,17 +2486,37 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
     { cle: 'une fonction trigonométrique', enonce: "Détermine la primitive F de $f(x) = \\cos(x)$ telle que $F(\\pi) = 1$." },
     { cle: 'une condition pour x < 0', enonce: "Détermine la primitive F de $f(x) = \\dfrac{1}{x}$ sur $]-\\infty;0[$ telle que $F(-1) = 2$." },
   ],
-  integralesdefinies: [
-    { cle: 'le résultat ne dépend pas du choix de la primitive', enonce: "Démontre que la valeur de $\\int_a^b f(x)dx$ ne dépend pas du choix de la primitive utilisée pour la calculer." },
-    { cle: 'la fonction aire est une primitive', enonce: "Démontre que, pour f continue, la fonction aire $A(x) = \\int_a^x f(t)dt$ est une primitive de f, puis déduis-en que $\\int_a^b f(x)dx = F(b) - F(a)$ pour toute primitive F de f." },
+  substitution: [
+    { cle: 'substitution t = eˣ', enonce: "Calcule $\\int \\dfrac{e^x}{e^{2x}+1}\\,dx$ à l'aide de la substitution $t = e^x$." },
+  ],
+  'changement-variable': [
+    { cle: 'changement de variable x = φ(u)', enonce: "Calcule $\\int x\\sqrt{x+1}\\,dx$ à l'aide du changement de variable $u = x+1$." },
+    { cle: 'changement de variable x = 2 tan α', enonce: "Calcule $\\int \\dfrac{1}{\\left(4+x^2\\right)\\sqrt{4+x^2}}\\,dx$ à l'aide du changement de variable $x = 2\\tan(\\alpha)$." },
+    { cle: 'changement de variable x = 2 sin α', enonce: "Calcule $\\int \\dfrac{x^3}{\\sqrt{4-x^2}}\\,dx$ sur $]-2;2[$ à l'aide du changement de variable $x = 2\\sin(\\alpha)$." },
+  ],
+  'integration-parties': [
+    { cle: "formule de l'intégration par parties", enonce: "Démontre la formule d'intégration par parties $\\int f(x) \\cdot g'(x) \\, dx = f(x) \\cdot g(x) - \\int f'(x) \\cdot g(x) \\, dx$." },
+    { cle: 'e^x dx$ : pose', enonce: "Calcule $\\int x \\cdot e^x \\, dx$ par intégration par parties." },
+    { cle: '∫ ln(x) dx : le facteur caché 1', enonce: "Calcule $\\int \\ln(x)\\,dx$ sur $]0;+\\infty[$ par intégration par parties." },
+    { cle: 'deux intégrations par parties successives', enonce: "Calcule $\\int x^2 \\cdot \\sin(x) \\, dx$ en effectuant deux intégrations par parties successives." },
+    { cle: 'x·arctan(x) : une fraction à transformer', enonce: "Calcule $\\int x\\arctan(x)\\,dx$ par intégration par parties." },
+    { cle: 'intégration par parties cyclique', enonce: "Calcule $\\int e^x\\cos(x)\\,dx$ par deux intégrations par parties successives." },
+  ],
+  'fonctions-trigonometriques': [
+    { cle: 'puissances de sin et cos', enonce: "Calcule $\\int \\cos^2(x)\\,dx$ et $\\int \\sin^3(x)\\,dx$." },
+    { cle: 'puissances de tan', enonce: "Calcule $\\int \\tan^2(x)\\,dx$, puis $\\int \\tan^3(x)\\,dx$." },
+  ],
+  'fractions-rationnelles': [
+    { cle: 'forme canonique : un logarithme et un arctan', enonce: "Calcule $\\int \\dfrac{2x+3}{x^2+2x+5}\\,dx$ en écrivant le dénominateur sous forme canonique." },
+    { cle: 'éléments simples', enonce: "Calcule $\\int \\dfrac{1}{x^2-1}\\,dx$ sur $]1;+\\infty[$ en décomposant la fraction en éléments simples." },
+    { cle: "division euclidienne d'abord", enonce: "Calcule $\\int \\dfrac{x^2+3}{x+1}\\,dx$ en commençant par une division euclidienne." },
+  ],
+  'calcul-integrale-definie': [
     { cle: 'substitution avec changement de bornes', enonce: "Calcule $\\int_1^2 \\dfrac{2x}{x^2+1}\\,dx$ à l'aide de la substitution $u = x^2+1$, en changeant les bornes." },
+    { cle: 'changement de variable avec ses bornes', enonce: "Calcule $\\int_0^1 \\sqrt{1-x^2}\\,dx$ à l'aide du changement de variable $x = \\sin(\\alpha)$, en changeant les bornes." },
+    { cle: 'intégration par parties avec des bornes', enonce: "Calcule $\\int_0^\\pi x\\sin(x)\\,dx$ par intégration par parties." },
     { cle: 'parité', enonce: "Calcule $\\int_{-2}^{2}\\left(x^3 - 5x\\right)dx$ et $\\int_{-1}^{1}\\left(x^2 + 1\\right)dx$ en exploitant la parité des fonctions intégrées." },
-    { cle: 'par la méthode des trapèzes, avec 4 sous-intervalles', enonce: "Approche $\\int_0^4 x^2 \\, dx$ par la méthode des trapèzes avec 4 sous-intervalles ($\\Delta x=1$), puis compare le résultat à la valeur exacte." },
-    { cle: 'théorème de la moyenne', enonce: "Démontre que la valeur moyenne d'une fonction f continue sur $[a;b]$ est effectivement atteinte par f en un point de $[a;b]$ (théorème de la moyenne)." },
-    { cle: '$f(x) = x$ sur $[0\\,;4]$', enonce: "Calcule la valeur moyenne de $f(x) = x$ sur $[0;4]$." },
-    { cle: 'valeur moyenne de sin sur [0 ; π]', enonce: "Calcule la valeur moyenne de $f(x) = \\sin(x)$ sur $[0;\\pi]$, puis détermine les points de $[0;\\pi]$ où f atteint cette valeur." },
     { cle: 'Tu cherches m > 0', enonce: "Détermine $m > 0$ tel que $\\int_0^m 2x \\, dx = 9$." },
-    { cle: 'encadrer une intégrale sans primitive', enonce: "Sans calculer l'intégrale, encadre $\\int_0^1 e^{x^2}\\,dx$ à l'aide du minimum et du maximum de la fonction intégrée sur $[0;1]$, puis compare-la à $\\int_0^1 e^x\\,dx$ pour améliorer la borne supérieure." },
   ],
   aires: [
     { cle: 'f(x) = x sur [−2;3]', enonce: "Calcule l'aire comprise entre la courbe de $f(x) = x$ et l'axe des abscisses, sur $[-2;3]$." },
@@ -2493,6 +2526,7 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
     { cle: 'sous ln(x) entre 1 et e', enonce: "Calcule l'aire comprise entre la courbe de $\\ln$, l'axe des abscisses et les droites $x = 1$ et $x = e$." },
     { cle: 'Région bordée par y=x, y=6−x', enonce: "Calcule l'aire de la région bordée par $y=x$, $y=6-x$ et l'axe des abscisses." },
     { cle: "l'aire d'un disque", enonce: "Démontre que l'aire d'un disque de rayon r vaut $\\pi r^2$." },
+    { cle: "l'aire d'un trapèze", enonce: "Démontre, à l'aide d'une intégrale, que l'aire d'un trapèze de grande base $B$, de petite base $b$ et de hauteur $h$ vaut $\\dfrac{(B+b)h}{2}$." },
   ],
   volumes: [
     { cle: "d'où vient le carré", enonce: "Démontre que le volume engendré par la rotation, autour de l'axe des abscisses, de la région sous une courbe $f\\ge0$ sur $[a;b]$, vaut $V = \\pi\\int_a^b [f(x)]^2 dx$." },
@@ -6923,19 +6957,23 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
     ],
   },
   'primitives-integrales': {
-    primitives: [
+    'notion-primitive': [
       {
         enonce:
           "Pourquoi une fonction qui admet une primitive sur un intervalle en admet-elle alors une infinité, et jamais exactement une seule ?",
         corrige:
           "Si F est une primitive de f, alors pour tout C∈ℝ, F+C en est aussi une : la dérivée de F+C vaut toujours F'=f, quelle que soit la constante ajoutée. Dès qu'une primitive existe, on peut donc en construire une infinité en faisant varier C — il ne peut jamais y en avoir exactement une seule.",
       },
+    ],
+    'primitives-usuelles': [
       {
         enonce:
           "Pourquoi la primitive de 1/x s'écrit-elle ln|x| (avec une valeur absolue), alors que ce n'est jamais nécessaire pour la primitive de xⁿ ?",
         corrige:
           "1/x est définie aussi bien sur ]0;+∞[ que sur ]−∞;0[, deux domaines séparés par le point interdit x=0. Or ln(x) seul n'est défini que pour x>0 : il ne pourrait jamais servir de primitive sur la partie négative. La valeur absolue permet d'étendre la primitive aux deux domaines à la fois, un problème qui ne se pose pas pour la plupart des puissances xⁿ.",
       },
+    ],
+    'integration-parties': [
       {
         enonce:
           "Dans l'intégration par parties, pourquoi le choix de la partie à dériver (f) et de la partie à primitiver (g') change-t-il la difficulté du calcul, alors que la formule reste valable quel que soit ce choix ?",
@@ -6957,24 +6995,28 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
           "Fixer C=0 reviendrait à choisir déjà, arbitrairement, une primitive particulière avant même de connaître la condition. L'équation F(x₀)+C=y₀ n'aurait alors plus de sens : C serait déjà « utilisé », et on ne pourrait plus résoudre pour trouver la vraie valeur de C qui fait réellement passer la courbe par (x₀;y₀).",
       },
     ],
-    integralesdefinies: [
-      {
-        enonce:
-          "Pourquoi le résultat de $\\int_a^b f(x)dx$ ne dépend-il jamais du choix de la primitive F utilisée pour le calculer ?",
-        corrige:
-          "Deux primitives quelconques de f ne différent que d'une constante C. En calculant G(b)-G(a) avec G=F+C au lieu de F(b)-F(a), le C s'ajoute aux deux termes puis s'annule exactement par la soustraction. Le choix de primitive n'a donc jamais d'incidence sur le nombre final obtenu.",
-      },
+    'integrale-definie': [
       {
         enonce:
           "Pourquoi une intégrale définie peut-elle être négative, alors qu'une aire géométrique ne l'est jamais ?",
         corrige:
           "L'intégrale définie est une somme SIGNÉE : son signe suit celui de f sur l'intervalle, elle mesure une accumulation orientée, pas une grandeur physique. Une aire, elle, est toujours positive ou nulle par construction géométrique. Les deux ne coïncident que lorsque f garde un signe constant sur tout l'intervalle.",
       },
+    ],
+    'approximation-numerique': [
       {
         enonce:
           "Pourquoi la méthode des trapèzes surestime-t-elle systématiquement $\\int_0^4 x^2 dx$, et qu'est-ce qui changerait sur une courbe de concavité opposée ?",
         corrige:
           "Chaque trapèze relie deux points de la courbe par une corde. Sur une fonction convexe (comme x², dont la concavité est tournée vers le haut), toute corde passe AU-DESSUS de la courbe, donc l'aire de chaque trapèze surestime l'aire réelle. Sur une courbe concave (tournée vers le bas), la corde passerait en dessous de la courbe, et l'approximation sous-estimerait au contraire la valeur exacte.",
+      },
+    ],
+    'theoreme-fondamental': [
+      {
+        enonce:
+          "Pourquoi le résultat de $\\int_a^b f(x)dx$ ne dépend-il jamais du choix de la primitive F utilisée pour le calculer ?",
+        corrige:
+          "Deux primitives quelconques de f ne différent que d'une constante C. En calculant G(b)-G(a) avec G=F+C au lieu de F(b)-F(a), le C s'ajoute aux deux termes puis s'annule exactement par la soustraction. Le choix de primitive n'a donc jamais d'incidence sur le nombre final obtenu.",
       },
     ],
     aires: [

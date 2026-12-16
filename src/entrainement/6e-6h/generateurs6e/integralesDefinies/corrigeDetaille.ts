@@ -27,7 +27,10 @@ import type { ValeurExacte } from "../../moteur6e/valeurExacteIntegrale";
 const LETTRES = "abcdefghij";
 const t = (s: string): FragmentConsigne => texte(s);
 const f = (s: string): FragmentConsigne => latex(s);
-const C3 = cours(3);
+// Renvois au cours, attribués PAR SENS (redécoupage du 16/12/2026) : théorème fondamental et valeur moyenne au
+// point 5, paramètre retrouvé depuis une intégrale au point 13 « Calculer exactement une intégrale définie ».
+const C_THEOREME = cours(5);
+const C_CALCUL = cours(13);
 
 export function piegeIntegralesDefinies(e: ExerciceIntegralesDefinies, phase: PhaseIntegralesDefinies): string | null {
   if (phase === "finalIntegrale") return "Soustraire dans le mauvais ordre : c'est F(borne supérieure) − F(borne inférieure).";
@@ -137,7 +140,7 @@ function lignesResoudre(e: ExerciceIntegraleParametre): { utilise: FragmentConsi
         lignes.push(...lignesFin(so.val, null));
       });
     }
-    return { utilise: [t(`On ramène l'équation à une équation du second degré en m, puis on la résout ${C3} : `), f("am^{2}+bm+c=0,\\quad m=\\dfrac{-b\\pm\\sqrt{\\Delta}}{2a}")], lignes };
+    return { utilise: [t(`On ramène l'équation à une équation du second degré en m, puis on la résout ${C_CALCUL} : `), f("am^{2}+bm+c=0,\\quad m=\\dfrac{-b\\pm\\sqrt{\\Delta}}{2a}")], lignes };
   }
   if (e.technique === "exponentielle" && e.primitive.famille === "B") {
     const k = e.primitive.k;
@@ -154,7 +157,7 @@ function lignesResoudre(e: ExerciceIntegraleParametre): { utilise: FragmentConsi
     else if (interieur !== droite) lignes.push(ligne(`e^{m}=${interieur}`, "on réduit"));
     lignes.push(ligne(`m=${sol}`, [t("on applique ln (le second membre est positif) : "), f("e^{m}=A\\iff m=\\ln(A)")]));
     lignes.push(...lignesFin(e.m, sol));
-    return { utilise: [t(`On isole l'exponentielle, puis on applique le logarithme népérien ${C3} : `), f("e^{m}=A\\iff m=\\ln(A)\\quad(A>0)")], lignes };
+    return { utilise: [t(`On isole l'exponentielle, puis on applique le logarithme népérien ${C_CALCUL} : `), f("e^{m}=A\\iff m=\\ln(A)\\quad(A>0)")], lignes };
   }
   // trigonométrique
   const cosU = e.primitive.famille === "B" && e.primitive.typeG === "cosU";
@@ -173,7 +176,7 @@ function lignesResoudre(e: ExerciceIntegraleParametre): { utilise: FragmentConsi
   if (vL !== somme) lignes.push(ligne(`=${vL}`, "on calcule"));
   lignes.push(ligne(`m=${arc}\\left(${vL}\\right)`, [t("m dans "), f(cosU ? "\\left[-\\frac{\\pi}{2}\\,;\\frac{\\pi}{2}\\right]" : "\\left[0\\,;\\pi\\right]"), t(" : branche principale")]));
   lignes.push(ligne(`=${mL}`, "valeur remarquable"));
-  return { utilise: [t(`On isole ${cosU ? "le sinus" : "le cosinus"} de m, puis on revient à m dans l'intervalle imposé ${C3} : `), f(cosU ? "\\sin(m)=v\\iff m=\\arcsin(v)" : "\\cos(m)=v\\iff m=\\arccos(v)")], lignes };
+  return { utilise: [t(`On isole ${cosU ? "le sinus" : "le cosinus"} de m, puis on revient à m dans l'intervalle imposé ${C_CALCUL} : `), f(cosU ? "\\sin(m)=v\\iff m=\\arcsin(v)" : "\\cos(m)=v\\iff m=\\arccos(v)")], lignes };
 }
 
 function etapesPropres(e: ExerciceIntegralesDefinies, phase: PhaseIntegralesDefinies, sq: string): EtapeCorrection[] {
@@ -186,7 +189,7 @@ function etapesPropres(e: ExerciceIntegralesDefinies, phase: PhaseIntegralesDefi
     const Fa = e.primitive.primitiveReference(e.a);
     const Fb = e.primitive.primitiveReference(e.b);
     etapes.push(
-      utilise(sq, [t(`Théorème fondamental ${C3} : `), f("\\int_a^b f(x)\\,dx=F(b)-F(a)"), t(", avec la primitive trouvée (la constante disparaît dans la différence).")]),
+      utilise(sq, [t(`Théorème fondamental ${C_THEOREME} : `), f("\\int_a^b f(x)\\,dx=F(b)-F(a)"), t(", avec la primitive trouvée (la constante disparaît dans la différence).")]),
       calcul(sq, avecValeurExacte([ligne(`\\int_{${aL}}^{${bL}} f(x)\\,dx=${crochet(P, aL, bL)}`, "primitive de l'étape précédente"), ...lignesCrochet({ F: P, aL, bL, Fa, Fb, gauche: "" })], valeurExacteIntegraleDefinie(e))),
     );
   } else if (phase === "valeurMoyenne" && e.scenario === "moyenne") {
@@ -205,11 +208,11 @@ function etapesPropres(e: ExerciceIntegralesDefinies, phase: PhaseIntegralesDefi
     if (exacteM && !exacteM.rationnel) {
       lignes.push(ligne(`=${exacteM.latex}`, "on divise"), ligne(`\\approx ${decimalLatex(moyenne, 2)}`, "valeur approchée"));
     } else lignes.push(...lignesFin(moyenne, null, "on divise"));
-    etapes.push(utilise(sq, [t(`Valeur moyenne de f sur [a ; b] ${C3} : `), f("\\mu=\\dfrac{1}{b-a}\\int_a^b f(x)\\,dx")]), calcul(sq, lignes));
+    etapes.push(utilise(sq, [t(`Valeur moyenne de f sur [a ; b] ${C_THEOREME} : `), f("\\mu=\\dfrac{1}{b-a}\\int_a^b f(x)\\,dx")]), calcul(sq, lignes));
   } else if (phase === "poserEquationM" && e.scenario === "parametre") {
     const { lignes, equation } = equationM(e);
     etapes.push(
-      utilise(sq, [t(`On écrit l'intégrale avec la primitive ${C3}, dans le bon ordre (borne supérieure moins borne inférieure), puis on l'égale à la valeur donnée.`)]),
+      utilise(sq, [t(`On écrit l'intégrale avec la primitive ${C_CALCUL}, dans le bon ordre (borne supérieure moins borne inférieure), puis on l'égale à la valeur donnée.`)]),
       calcul(sq, [...lignes, ligne(equation, "on égale à la valeur donnée")]),
     );
   } else if (phase === "resoudreM" && e.scenario === "parametre") {
