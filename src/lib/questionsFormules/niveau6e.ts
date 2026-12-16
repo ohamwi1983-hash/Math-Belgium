@@ -1210,7 +1210,19 @@ export const FORMULES_6E: BanqueFormules = {
 
   // ── Ch. 9 — Lieux géométriques ─────────────────────────────────────────────────────────────────
   'lieux-geometriques': {
-    'points-droites-remarquables': [
+    'choisir-repere': [
+      {
+        id: 'choix-repere',
+        enonce: r`Dans quel repère les formules de la distance, du produit scalaire et de l'angle de deux vecteurs sont-elles valables ? Et celles des composantes de $\overrightarrow{AB}$ et du milieu ?`,
+        corrige: r`Distance, produit scalaire et angle : seulement dans un repère orthonormé. Composantes de $\overrightarrow{AB}$ et milieu : dans tout repère, affine ou orthonormé.`,
+      },
+      {
+        id: r`$\cos\theta=\dfrac{\vec{u}\cdot\vec{v}}{\|\vec{u}\|\,\|\vec{v}\|}$`,
+        enonce: r`Dans un repère orthonormé, comment calcule-t-on le cosinus de l'angle $\theta$ de deux vecteurs non nuls $\vec{u}=(x_u\,;y_u)$ et $\vec{v}=(x_v\,;y_v)$ ?`,
+        corrige: r`$\cos\theta=\dfrac{\vec{u}\cdot\vec{v}}{\|\vec{u}\|\,\|\vec{v}\|}=\dfrac{x_ux_v+y_uy_v}{\sqrt{x_u^2+y_u^2}\,\sqrt{x_v^2+y_v^2}}$.`,
+      },
+    ],
+    'caracteriser-droite': [
       {
         id: r`$m = -a/b$`,
         enonce: r`Quelle est la pente de la droite d'équation $ax+by+c=0$, si $b \neq 0$ ?`,
@@ -1227,10 +1239,24 @@ export const FORMULES_6E: BanqueFormules = {
         corrige: r`$\tan\theta=\left|\dfrac{m_2-m_1}{1+m_1m_2}\right|$ ; si $1+m_1m_2=0$, les droites sont perpendiculaires ($\theta=90^\circ$).`,
       },
       {
+        id: 'pente-deux-points',
+        enonce: r`Donne la pente de la droite qui passe par $A(x_A\,;y_A)$ et $B(x_B\,;y_B)$, avec $x_A\neq x_B$. À quoi est-elle égale dans un repère orthonormé ?`,
+        corrige: r`$m=\dfrac{y_B-y_A}{x_B-x_A}$ ; en repère orthonormé, $m=\tan\alpha$, où $\alpha$ est l'angle orienté de l'axe des abscisses vers la droite.`,
+      },
+      {
+        id: r`$bx-ay+c'=0$`,
+        enonce: r`On donne $d \equiv ax+by+c=0$. Quelle forme a l'équation d'une parallèle à $d$ ? D'une perpendiculaire à $d$, en repère orthonormé ?`,
+        corrige: r`Parallèle : $ax+by+c'=0$. Perpendiculaire : $bx-ay+c'=0$ ; on trouve $c'$ avec un point de la droite.`,
+      },
+    ],
+    'problemes-droite': [
+      {
         id: r`$dist(P;d) = \dfrac{|ax_P+by_P+c|}{\sqrt{a^2+b^2}}$`,
         enonce: r`Dans un repère orthonormé, donne la distance du point $P(x_P\,;y_P)$ à la droite $d \equiv ax+by+c=0$.`,
         corrige: r`$\mathrm{dist}(P\,;d) = \dfrac{|ax_P+by_P+c|}{\sqrt{a^2+b^2}}$.`,
       },
+    ],
+    'triangle-coordonnees': [
       {
         id: 'centre-gravite',
         enonce: r`Donne les coordonnées du centre de gravité $G$ d'un triangle $ABC$ en fonction de celles des sommets. Où se trouve $G$ sur chaque médiane ?`,
@@ -1267,7 +1293,7 @@ export const FORMULES_6E: BanqueFormules = {
         corrige: r`$Q = 2H-P$ ($H$ est le milieu de $[PQ]$).`,
       },
     ],
-    cercles: [
+    'equation-cercle': [
       {
         id: r`$x^2+y^2+Dx+Ey+F=0$`,
         enonce: r`Donne la forme générale de l'équation d'un cercle, puis son centre et son rayon en fonction des coefficients de cette équation.`,
@@ -1303,6 +1329,8 @@ export const FORMULES_6E: BanqueFormules = {
         enonce: r`Combien de cercles sont tangents aux trois droites qui portent les côtés d'un triangle $ABC$ ? Donne le centre et le rayon du cercle exinscrit opposé à $A$ ($a=BC$, $b=CA$, $c=AB$, $p$ demi-périmètre).`,
         corrige: r`Quatre : le cercle inscrit et trois exinscrits. $J_A=\dfrac{-aA+bB+cC}{-a+b+c}$, rayon $\dfrac{\text{aire}}{p-a}$.`,
       },
+    ],
+    'tangentes-cercle': [
       {
         id: 'position-droite-cercle',
         enonce: r`Un cercle a pour centre $\Omega$ et pour rayon $r$ ; $\delta$ est la distance de $\Omega$ à une droite $d$. Combien la droite et le cercle ont-ils de points communs, selon $\delta$ et $r$ ?`,

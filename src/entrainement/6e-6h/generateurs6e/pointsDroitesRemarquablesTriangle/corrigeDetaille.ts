@@ -6,7 +6,7 @@ import type { PhasePointsDroitesRemarquablesTriangle } from "../../moteur6e/type
 import { latexQ, milieu, perpendiculaire, q, qAdd, qB, qMul, qNeg, qSub, surDroite } from "../../moteur6e/algebreLieux";
 import type { Droite, Pt, Q } from "../../moteur6e/algebreLieux";
 import { calcul, finaliserCombinatoire, fx, ligne, piege, resultat, utiliseCours, verification } from "../../ui6e/corrigeCombinatoire";
-import { COURS_DROITES, avecFigure, dQ, equationLineaire, ld, lignesDroiteDeuxPoints, lignesDroiteNormale, lignesIntersection, lignesSymetrique, lignesSysteme, lp, nomPt, parQ, vecteur } from "../../ui6e/corrigeLieux";
+import { COURS_DROITE, COURS_PROBLEMES_DROITE, COURS_REPERE, COURS_TRIANGLE, avecFigure, dQ, equationLineaire, ld, lignesDroiteDeuxPoints, lignesDroiteNormale, lignesIntersection, lignesSymetrique, lignesSysteme, lp, nomPt, parQ, vecteur } from "../../ui6e/corrigeLieux";
 import { figure6gen54 } from "../../ui6e/formatPointsDroitesRemarquablesTriangle";
 
 /**
@@ -42,10 +42,10 @@ function corrigeA(e: Extract<E, { famille: "A" }>): EtapeCorrection[] {
   const a = L(e, "aSommetA");
   const b = L(e, "aSommetsBC");
   return [
-    utiliseCours(a, fx("Théorème des milieux : $AC'A'B'$ est un parallélogramme, donc $\\overrightarrow{AB'}=\\overrightarrow{C'A'}$ et $A=B'+C'-A'$"), COURS_DROITES),
+    utiliseCours(a, fx("Théorème des milieux : $AC'A'B'$ est un parallélogramme, donc $\\overrightarrow{AB'}=\\overrightarrow{C'A'}$ et $A=B'+C'-A'$"), COURS_TRIANGLE),
     calcul(a, lignesSommet("A", e.Bp, e.Cp, e.Ap, "B'", "C'", "A'", e.A)),
     resultat(a, fx(`$${nomPt("A", e.A)}$.`)),
-    utiliseCours(b, fx("Même raisonnement pour chaque sommet : $B=A'+C'-B'$ et $C=A'+B'-C'$"), COURS_DROITES),
+    utiliseCours(b, fx("Même raisonnement pour chaque sommet : $B=A'+C'-B'$ et $C=A'+B'-C'$"), COURS_TRIANGLE),
     calcul(b, [...lignesSommet("B", e.Ap, e.Cp, e.Bp, "A'", "C'", "B'", e.B), ...lignesSommet("C", e.Ap, e.Bp, e.Cp, "A'", "B'", "C'", e.C)]),
     avecFigure(resultat(b, fx(`$${nomPt("B", e.B)}$ et $${nomPt("C", e.C)}$.`)), figure(e)),
     verification(b, fx(`Le milieu de $[BC]$ est $${lp(milieu(e.B, e.C))}=A'$.`)),
@@ -61,13 +61,13 @@ function corrigeB(e: Extract<E, { famille: "B" }>): EtapeCorrection[] {
   const ac = moins(e.C, e.A);
   const k = q(e.AB, e.AB + e.BC);
   return [
-    utiliseCours(a, fx("Distance de deux points : $AB=\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}$"), COURS_DROITES),
+    utiliseCours(a, fx("Distance de deux points : $AB=\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}$"), COURS_REPERE),
     calcul(a, [
       ligne(`AB=\\sqrt{${parQ(ab.x)}^2+${parQ(ab.y)}^2}=\\sqrt{${e.AB * e.AB}}=${e.AB}`),
       ligne(`BC=\\sqrt{${parQ(bc.x)}^2+${parQ(bc.y)}^2}=\\sqrt{${e.BC * e.BC}}=${e.BC}`),
     ]),
     resultat(a, fx(`$AB=${e.AB}$ et $BC=${e.BC}$.`)),
-    utiliseCours(b, fx("Théorème de la bissectrice : $I$ partage $[AC]$ dans le rapport des côtés adjacents, $\\dfrac{AI}{IC}=\\dfrac{AB}{BC}$, donc $\\overrightarrow{AI}=\\dfrac{AB}{AB+BC}\\,\\overrightarrow{AC}$"), COURS_DROITES),
+    utiliseCours(b, fx("Théorème de la bissectrice : $I$ partage $[AC]$ dans le rapport des côtés adjacents, $\\dfrac{AI}{IC}=\\dfrac{AB}{BC}$, donc $\\overrightarrow{AI}=\\dfrac{AB}{AB+BC}\\,\\overrightarrow{AC}$"), COURS_TRIANGLE),
     calcul(b, [
       ligne(`\\dfrac{AI}{AC}=\\dfrac{${e.AB}}{${e.AB}+${e.BC}}=${lq(k)}`, "AI/IC = AB/BC"),
       ligne(`\\overrightarrow{AC}=${vec(ac)}`),
@@ -100,7 +100,7 @@ function corrigeC(e: Extract<E, { famille: "C" }>): EtapeCorrection[] {
   const t1 = q(2 * e.k - e.K, e.M);
   const t2 = q(-2 * e.k - e.K, e.M);
   return [
-    utiliseCours(a, fx("Aire d'un triangle dans un repère orthonormé : la moitié de la valeur absolue de $\\det\\left(\\overrightarrow{AB},\\overrightarrow{AC}\\right)=x_{\\overrightarrow{AB}}\\,y_{\\overrightarrow{AC}}-y_{\\overrightarrow{AB}}\\,x_{\\overrightarrow{AC}}$, avec $C=C(t)$"), COURS_DROITES),
+    utiliseCours(a, fx("Aire d'un triangle dans un repère orthonormé : la moitié de la valeur absolue de $\\det\\left(\\overrightarrow{AB},\\overrightarrow{AC}\\right)=x_{\\overrightarrow{AB}}\\,y_{\\overrightarrow{AC}}-y_{\\overrightarrow{AB}}\\,x_{\\overrightarrow{AC}}$, avec $C=C(t)$"), COURS_TRIANGLE),
     calcul(a, [
       ligne(`\\overrightarrow{AB}=${vec(ab)}`),
       ligne(`\\overrightarrow{AC}=\\begin{pmatrix}${acx}\\\\ ${acy}\\end{pmatrix}`, [{ type: "latex", valeur: "C=C(t)" }]),
@@ -108,14 +108,14 @@ function corrigeC(e: Extract<E, { famille: "C" }>): EtapeCorrection[] {
       ligne(`\\text{Aire}(t)=\\frac{1}{2}\\left|${expr}\\right|`),
     ]),
     resultat(a, fx(`$\\text{Aire}(t)=\\frac{1}{2}\\left|${expr}\\right|$.`)),
-    utiliseCours(b, fx("Une valeur absolue égale à un nombre positif donne deux équations : $|u|=2k\\iff u=2k$ ou $u=-2k$"), COURS_DROITES),
+    utiliseCours(b, fx("Une valeur absolue égale à un nombre positif donne deux équations : $|u|=2k\\iff u=2k$ ou $u=-2k$"), COURS_TRIANGLE),
     calcul(b, [
       ligne(`\\frac{1}{2}\\left|${expr}\\right|=${e.k}\\iff\\left|${expr}\\right|=${2 * e.k}`),
       ligne(`${expr}=${2 * e.k}\\iff t=${lq(t1)}`),
       ligne(`${expr}=-${2 * e.k}\\iff t=${lq(t2)}`),
     ]),
     resultat(b, fx(`$t=${lq(t1)}$ ou $t=${lq(t2)}$.`)),
-    utiliseCours(c, fx("On remplace chaque valeur de $t$ dans le paramétrage $C(t)$ de $d$"), COURS_DROITES),
+    utiliseCours(c, fx("On remplace chaque valeur de $t$ dans le paramétrage $C(t)$ de $d$"), COURS_TRIANGLE),
     calcul(c, [ligne(`C(${lq(t1)})=${lp(e.C[0])}`), ligne(`C(${lq(t2)})=${lp(e.C[1])}`)]),
     avecFigure(resultat(c, fx(`Deux points conviennent : $${nomPt("C_1", e.C[0])}$ et $${nomPt("C_2", e.C[1])}$.`)), figure(e)),
     verification(c, fx("Les deux points sont de part et d'autre de $(AB)$, symétriques par rapport au point où $d$ coupe $(AB)$.")),
@@ -147,13 +147,13 @@ function corrigeD(e: Extract<E, { famille: "D" }>): EtapeCorrection[] {
   const BC = lignesDroiteDeuxPoints(e.B, e.C, "B", "C", "(BC)");
   const CA = lignesDroiteDeuxPoints(e.C, e.A, "C", "A", "(CA)");
   return [
-    utiliseCours(a, fx("$B(x\\,;y)$ est sur la médiane issue de $B$, et le milieu de $[AB]$ est sur la médiane issue de $C$ : deux équations, un système"), COURS_DROITES),
+    utiliseCours(a, fx("$B(x\\,;y)$ est sur la médiane issue de $B$, et le milieu de $[AB]$ est sur la médiane issue de $C$ : deux équations, un système"), COURS_TRIANGLE),
     calcul(a, B.lignes),
     resultat(a, fx(`$${nomPt("B", e.B)}$.`)),
-    utiliseCours(b, fx("Même méthode : $C$ est sur sa médiane, et le milieu de $[AC]$ est sur la médiane issue de $B$"), COURS_DROITES),
+    utiliseCours(b, fx("Même méthode : $C$ est sur sa médiane, et le milieu de $[AC]$ est sur la médiane issue de $B$"), COURS_TRIANGLE),
     calcul(b, C.lignes),
     resultat(b, fx(`$${nomPt("C", e.C)}$.`)),
-    utiliseCours(c, fx("Droite par deux points : un vecteur directeur $\\begin{pmatrix}u\\\\ v\\end{pmatrix}$ donne le vecteur normal $\\begin{pmatrix}v\\\\ -u\\end{pmatrix}$"), COURS_DROITES),
+    utiliseCours(c, fx("Droite par deux points : un vecteur directeur $\\begin{pmatrix}u\\\\ v\\end{pmatrix}$ donne le vecteur normal $\\begin{pmatrix}v\\\\ -u\\end{pmatrix}$"), COURS_DROITE),
     calcul(c, [...AB.lignes.slice(1), ...BC.lignes.slice(1), ...CA.lignes.slice(1)], fx(`$\\overrightarrow{AB}=${vec(moins(e.B, e.A))}$, $\\overrightarrow{BC}=${vec(moins(e.C, e.B))}$, $\\overrightarrow{CA}=${vec(moins(e.A, e.C))}$ :`)),
     avecFigure(resultat(c, fx(`$(AB)\\,:\\ ${ld(e.AB)}$ ; $(BC)\\,:\\ ${ld(e.BC)}$ ; $(CA)\\,:\\ ${ld(e.CA)}$.`)), figure(e)),
     verification(c, fx("Chaque sommet vérifie les équations des deux côtés qui y passent.")),
@@ -168,7 +168,7 @@ function corrigeE(e: Extract<E, { famille: "E" }>): EtapeCorrection[] {
   const sur = surDroite(e.P, ab.droite);
   const val = qAdd(qAdd(qMul(qB(ab.droite.a), e.P.x), qMul(qB(ab.droite.b), e.P.y)), qB(ab.droite.c));
   const out: EtapeCorrection[] = [
-    utiliseCours(a, fx("Une droite est à égale distance de $A$ et de $B$ si et seulement si elle est parallèle à $(AB)$ ou passe par le milieu $I$ de $[AB]$"), COURS_DROITES),
+    utiliseCours(a, fx("Une droite est à égale distance de $A$ et de $B$ si et seulement si elle est parallèle à $(AB)$ ou passe par le milieu $I$ de $[AB]$"), COURS_TRIANGLE),
     calcul(a, [
       ...ab.lignes,
       ligne(`I=${lp(I)}`, "milieu de [AB]"),
@@ -190,7 +190,7 @@ function corrigeE(e: Extract<E, { famille: "E" }>): EtapeCorrection[] {
   const b = L(e, "eDroites");
   if (e.position === "surAB") {
     out.push(
-      utiliseCours(b, fx("La seule droite qui convient est $(AB)$"), COURS_DROITES),
+      utiliseCours(b, fx("La seule droite qui convient est $(AB)$"), COURS_TRIANGLE),
       calcul(b, [ligne(`(AB)\\,:\\ ${ld(ab.droite)}`, "calculée à l'étape 1")]),
       avecFigure(resultat(b, fx(`Une seule droite : $(AB)\\,:\\ ${ld(ab.droite)}$.`)), figure(e)),
       piege(b, fx("Donner deux droites : quand $P$ est sur $(AB)$, la parallèle et la droite par le milieu sont la même droite $(AB)$.")),
@@ -200,7 +200,7 @@ function corrigeE(e: Extract<E, { famille: "E" }>): EtapeCorrection[] {
   const par = lignesDroiteNormale(e.P, qB(ab.droite.a), qB(ab.droite.b), "parallèle à (AB) : même vecteur normal, passe par P", "d_1");
   const pi = lignesDroiteDeuxPoints(e.P, I, "P", "I", "d_2");
   out.push(
-    utiliseCours(b, fx("Les deux droites : la parallèle à $(AB)$ passant par $P$ (même vecteur normal), et la droite $(PI)$"), COURS_DROITES),
+    utiliseCours(b, fx("Les deux droites : la parallèle à $(AB)$ passant par $P$ (même vecteur normal), et la droite $(PI)$"), COURS_TRIANGLE),
     calcul(b, [...par.lignes, ...pi.lignes]),
     avecFigure(resultat(b, fx(`$d_1\\,:\\ ${ld(par.droite)}$ et $d_2\\,:\\ ${ld(pi.droite)}$.`)), figure(e)),
     piege(b, fx("Oublier la parallèle à $(AB)$ : elle laisse aussi $A$ et $B$ à égale distance, sans passer par le milieu.")),
@@ -217,13 +217,13 @@ function corrigeF(e: Extract<E, { famille: "F" }>): EtapeCorrection[] {
   const H = lignesIntersection(e.droiteAB, e.perpendiculaire);
   const AB = lignesDroiteDeuxPoints(e.A, e.B, "A", "B", "(AB)");
   return [
-    utiliseCours(a, fx("$\\overrightarrow{AB}$ est un vecteur normal de toute perpendiculaire à $(AB)$"), COURS_DROITES),
+    utiliseCours(a, fx("$\\overrightarrow{AB}$ est un vecteur normal de toute perpendiculaire à $(AB)$"), COURS_DROITE),
     calcul(a, perp.lignes),
     resultat(a, fx(`$${ld(e.perpendiculaire)}$.`)),
-    utiliseCours(b, fx("$H$ est sur $(AB)$ et sur la perpendiculaire : on résout le système de leurs deux équations"), COURS_DROITES),
+    utiliseCours(b, fx("$H$ est sur $(AB)$ et sur la perpendiculaire : on résout le système de leurs deux équations"), COURS_PROBLEMES_DROITE),
     calcul(b, [...AB.lignes.slice(1), ...H.lignes]),
     resultat(b, fx(`$${nomPt("H", e.H)}$.`)),
-    utiliseCours(c, fx("$H$ est le milieu de $[PQ]$ : $Q=2H-P$"), COURS_DROITES),
+    utiliseCours(c, fx("$H$ est le milieu de $[PQ]$ : $Q=2H-P$"), COURS_TRIANGLE),
     calcul(c, lignesSymetrique("Q", e.H, e.P, "H", "P")),
     avecFigure(resultat(c, fx(`$${nomPt("Q", e.Q)}$.`)), figure(e)),
     piege(c, fx("Écrire $Q=2P-H$ : c'est $H$ le milieu de $[PQ]$, pas $P$.")),
@@ -244,13 +244,13 @@ function corrigeG(e: Extract<E, { famille: "G" }>): EtapeCorrection[] {
     const O = lignesIntersection(e.droiteBD, perp);
     const OA = moins(e.A, e.O);
     return [
-      utiliseCours(a, fx("Les diagonales d'un carré sont perpendiculaires et se coupent en leur milieu : $O$ est le pied de la perpendiculaire à $(BD)$ passant par $A$"), COURS_DROITES),
+      utiliseCours(a, fx("Les diagonales d'un carré sont perpendiculaires et se coupent en leur milieu : $O$ est le pied de la perpendiculaire à $(BD)$ passant par $A$"), COURS_TRIANGLE),
       calcul(a, [...pl.lignes, ...O.lignes]),
       resultat(a, fx(`$${nomPt("O", e.O)}$.`)),
-      utiliseCours(b, fx("$O$ est le milieu de la diagonale $[AC]$ : $C=2O-A$"), COURS_DROITES),
+      utiliseCours(b, fx("$O$ est le milieu de la diagonale $[AC]$ : $C=2O-A$"), COURS_TRIANGLE),
       calcul(b, lignesSymetrique("C", e.O, e.A, "O", "A")),
       resultat(b, fx(`$${nomPt("C", e.C)}$.`)),
-      utiliseCours(c, fx("Les diagonales ont même longueur et sont perpendiculaires : $\\overrightarrow{OB}$ et $\\overrightarrow{OD}$ s'obtiennent en faisant tourner $\\overrightarrow{OA}$ d'un quart de tour, dans un sens puis dans l'autre ($\\begin{pmatrix}u\\\\ v\\end{pmatrix}\\mapsto\\begin{pmatrix}-v\\\\ u\\end{pmatrix}$)"), COURS_DROITES),
+      utiliseCours(c, fx("Les diagonales ont même longueur et sont perpendiculaires : $\\overrightarrow{OB}$ et $\\overrightarrow{OD}$ s'obtiennent en faisant tourner $\\overrightarrow{OA}$ d'un quart de tour, dans un sens puis dans l'autre ($\\begin{pmatrix}u\\\\ v\\end{pmatrix}\\mapsto\\begin{pmatrix}-v\\\\ u\\end{pmatrix}$)"), COURS_TRIANGLE),
       calcul(c, [
         ligne(`\\overrightarrow{OA}=${vec(OA)}`),
         ligne(`O+${vec(rot(OA))}=${lp(plus(e.O, rot(OA)))}`, "quart de tour dans un sens"),
@@ -265,13 +265,13 @@ function corrigeG(e: Extract<E, { famille: "G" }>): EtapeCorrection[] {
   const M = lignesIntersection(e.droiteAB, perpendiculaire(e.droiteAB, e.P));
   const MP = moins(e.P, e.M);
   return [
-    utiliseCours(a, fx("Le centre est à égale distance des côtés : le milieu $M$ de $[AB]$ est le pied de la perpendiculaire à $(AB)$ passant par $P$"), COURS_DROITES),
+    utiliseCours(a, fx("Le centre est à égale distance des côtés : le milieu $M$ de $[AB]$ est le pied de la perpendiculaire à $(AB)$ passant par $P$"), COURS_TRIANGLE),
     calcul(a, [...pl.lignes, ...M.lignes]),
     resultat(a, fx(`$${nomPt("M", e.M)}$.`)),
-    utiliseCours(b, fx("Dans un carré, $MA=MB=MP$ (la moitié du côté) et $(AB)\\perp(MP)$ : $\\overrightarrow{MA}$ et $\\overrightarrow{MB}$ s'obtiennent en faisant tourner $\\overrightarrow{MP}$ d'un quart de tour, dans un sens puis dans l'autre"), COURS_DROITES),
+    utiliseCours(b, fx("Dans un carré, $MA=MB=MP$ (la moitié du côté) et $(AB)\\perp(MP)$ : $\\overrightarrow{MA}$ et $\\overrightarrow{MB}$ s'obtiennent en faisant tourner $\\overrightarrow{MP}$ d'un quart de tour, dans un sens puis dans l'autre"), COURS_TRIANGLE),
     calcul(b, [ligne(`\\overrightarrow{MP}=${vec(MP)}`), ligne(`M+${vec(rot(MP))}=${lp(plus(e.M, rot(MP)))}`, "quart de tour dans un sens"), ligne(`M-${vec(rot(MP))}=${lp(moins(e.M, rot(MP)))}`, "dans l'autre sens")]),
     resultat(b, fx(`Les sommets du côté porté par $(AB)$ : $${lp(e.A)}$ et $${lp(e.B)}$.`)),
-    utiliseCours(c, fx("$P$ est le milieu des deux diagonales : chaque sommet a pour opposé son symétrique par rapport à $P$"), COURS_DROITES),
+    utiliseCours(c, fx("$P$ est le milieu des deux diagonales : chaque sommet a pour opposé son symétrique par rapport à $P$"), COURS_TRIANGLE),
     calcul(c, [...lignesSymetrique("C", e.P, e.A, "P", "A"), ...lignesSymetrique("D", e.P, e.B, "P", "B")]),
     avecFigure(resultat(c, fx(`Les quatre sommets : $${lp(e.A)}$, $${lp(e.B)}$, $${lp(e.C)}$, $${lp(e.D)}$ (dans cet ordre, ils se suivent sur le carré ; toute autre façon de les nommer en tournant autour du carré convient).`)), figure(e)),
     piege(c, fx("Prendre le symétrique de $A$ par rapport à $M$ : les sommets opposés sont symétriques par rapport au centre $P$.")),
@@ -287,10 +287,10 @@ function corrigeH(e: Extract<E, { famille: "H" }>): EtapeCorrection[] {
   const ray = lignesDroiteDeuxPoints(e.Pp, e.M, "P'", "M", "r");
   const billard = e.contexte === "billard";
   return [
-    utiliseCours(a, fx("Symétrique par rapport à une droite : perpendiculaire à $d$ passant par $P$, pied $H$ (intersection avec $d$), puis $P'=2H-P$"), COURS_DROITES),
+    utiliseCours(a, fx("Symétrique par rapport à une droite : perpendiculaire à $d$ passant par $P$, pied $H$ (intersection avec $d$), puis $P'=2H-P$"), COURS_TRIANGLE),
     calcul(a, [...pl.lignes, ...H.lignes, ligne(`H=${lp(H.point)}`, "pied de la perpendiculaire"), ...lignesSymetrique("P'", H.point, e.P, "H", "P")]),
     resultat(a, fx(`$${nomPt("P'", e.Pp)}$.`)),
-    utiliseCours(b, fx(`Loi de la réflexion : ${billard ? "après le rebond, la boule" : "le rayon réfléchi"} semble venir du symétrique $P'$ de $P$ ; ${billard ? "sa trajectoire" : "il"} est portée par la droite $(P'M)$`), COURS_DROITES),
+    utiliseCours(b, fx(`Loi de la réflexion : ${billard ? "après le rebond, la boule" : "le rayon réfléchi"} semble venir du symétrique $P'$ de $P$ ; ${billard ? "sa trajectoire" : "il"} est portée par la droite $(P'M)$`), COURS_TRIANGLE),
     calcul(b, ray.lignes),
     avecFigure(resultat(b, fx(`$${ld(e.rayonReflechi)}$.`)), figure(e)),
     piege(b, fx(billard ? "Donner la droite $(PM)$ suivie avant le rebond, ou la bande $d$ elle-même : après le rebond, la boule suit $(P'M)$." : "Donner la droite $(PM)$ du rayon incident, ou le miroir $d$ lui-même : le rayon réfléchi est porté par $(P'M)$.")),

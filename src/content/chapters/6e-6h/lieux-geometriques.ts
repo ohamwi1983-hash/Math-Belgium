@@ -1,6 +1,8 @@
 import type { ChapterContent } from '../../types'
 import { lexiqueLieuxGeometriques } from '../../lexiques/6e-6h/lieux-geometriques'
 
+const R = String.raw
+
 export const lieuxGeometriques: ChapterContent = {
   level: '6e (6h)',
   levelSlug: '6e-6h',
@@ -17,56 +19,41 @@ export const lieuxGeometriques: ChapterContent = {
 
   sections: [
     {
-      id: 'points-droites-remarquables',
+      id: 'choisir-repere',
       number: 1,
-      title: 'Points et droites remarquables du triangle',
-      kicker: 'toute droite en ax+by+c=0 — distance, médianes, médiatrices, hauteurs, G, O, H, droite d’Euler, bissectrice, symétrique',
-      titreCourt: "Points remarquables",
-      partie: "Le triangle et le cercle en coordonnées",
+      title: R`Choisir un repère dans le plan`,
+      kicker: R`repère affine (O, A, B) ou orthonormé — composantes et milieu partout ; distance, produit scalaire et angle en orthonormé`,
+      titreCourt: R`Choisir un repère`,
+      partie: 'Outils de la géométrie analytique',
       essentiel: [
-        "Dans tout ce chapitre, une droite s'écrit $ax+by+c=0$ ; deux équations de la même droite sont **proportionnelles**, et $\\mathrm{dist}(P\\,;d)=\\dfrac{|ax_P+by_P+c|}{\\sqrt{a^2+b^2}}$.",
-        'Les médianes se coupent en $G=\\dfrac{A+B+C}{3}$, les médiatrices en $O$ (centre du cercle ' +
-          'circonscrit), les hauteurs en $H$. Les points $O$, $G$, $H$ sont alignés : $\\overrightarrow{OH}=3\\,\\overrightarrow{OG}$ ' +
-          '(droite d\'Euler).',
-        'La bissectrice issue de $B$ coupe $[AC]$ en $I$ tel que $\\dfrac{AI}{IC}=\\dfrac{AB}{BC}$. Le ' +
-          'symétrique de $P$ par rapport à une droite est $Q=2H-P$.',
+        R`Dans **tout** repère : composantes de $\overrightarrow{AB}$ et milieu de $[AB]$. **Seulement** en repère orthonormé : distance, produit scalaire et angle.`,
+        R`L'énoncé parle de distance, de perpendiculaires, d'angle ou de produit scalaire : repère orthonormé. Sinon, un repère affine suffit.`,
       ],
       enTroisPhrases: [
-        'On calcule les points et les droites remarquables d\'un triangle avec des coordonnées.',
-        'Les médianes se coupent au centre de gravité $G=\\dfrac{A+B+C}{3}$.',
-        'La distance d\'un point à une droite vaut $\\dfrac{|ax_P+by_P+c|}{\\sqrt{a^2+b^2}}$.',
+        R`Un repère donne deux nombres à chaque point : ses coordonnées.`,
+        R`Un repère orthonormé a des axes perpendiculaires et la même unité sur les deux axes.`,
+        R`Les distances et les angles ne se calculent qu'en repère orthonormé.`,
       ],
       cartes: [
-        { question: "Quelle normale utilise-t-on pour la hauteur issue de $A$ ?", reponse: "$\\overrightarrow{BC}$, le côté opposé ; la droite passe par $A$." },
-        { question: "Triangle $A(0\\,;0)$, $B(8\\,;0)$, $C(1\\,;7)$, avec $O(4\\,;3)$ : que vaut $H$ ?", reponse: "$H=A+B+C-2O=(9-8\\,;7-6)=(1\\,;1)$." },
-        { question: "Distance de $P(2\\,;-1)$ à la droite $3x-4y+12=0$ ?", reponse: "$\\dfrac{|6+4+12|}{5}=4{,}4$." },
-        { question: "$C$ parcourt une droite non parallèle à $(AB)$ : combien de positions donnent une aire $k>0$ ?", reponse: "Deux, symétriques par rapport au point où la droite coupe $(AB)$." },
+        { question: R`Quand un repère affine suffit-il ?`, reponse: R`Quand le problème ne parle que de points alignés, de parallèles, de milieux ou de droites qui se coupent.` },
+        { question: R`Dans un repère affine, $\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}$ donne-t-il la longueur $AB$ ?`, reponse: R`Non : cette formule ne marche qu'en repère orthonormé.` },
+        { question: R`Que vaut le milieu de $[AB]$ pour $A(1\,;5)$ et $B(3\,;-1)$ ?`, reponse: R`$(2\,;2)$, dans n'importe quel repère.` },
       ],
+      origineCartes: [null, null, null],
+      origineBlocs: ['points-droites-remarquables:0', null, null, 'points-droites-remarquables:4', 'points-droites-remarquables:5', 'points-droites-remarquables:6', null, null, 'points-droites-remarquables:7', null],
       blocks: [
         { kind: 'video', title: 'Points et droites remarquables (1/2) : repère, forme implicite, pente, distance', youtubeId: 'IxrD4EpvX88' },
-        { kind: 'video', title: 'Points et droites remarquables (2/2) : milieux, bissectrice, aire variable', youtubeId: 'cGborW9oZH8' },
         {
           kind: 'para',
-          text:
-            'Un triangle cache plusieurs points remarquables. Le **centre de gravité** $G$ est le point ' +
-              'où se coupent les médianes. Le centre $O$ du **cercle circonscrit** est le point où se coupent ' +
-              'les médiatrices. L\'**orthocentre** $H$ est le point où se coupent les hauteurs. Le centre ' +
-              '$I$ du **cercle inscrit** est le point où se coupent les bissectrices. Tu calculeras aussi ' +
-              'le pied d\'une bissectrice et le symétrique d\'un point. Tu retrouveras un triangle à partir ' +
-              'de ses milieux. La géométrie analytique les retrouve tous avec le même outil : une droite ' +
-              'écrite sous forme implicite. Tous ses termes sont du même côté du signe « = ». Jamais sous ' +
-              'forme explicite (« y égale… »).',
+          text: R`Pour calculer en géométrie, on place d'abord un repère. Il donne à chaque point deux nombres : ses coordonnées. Il existe deux sortes de repères. Ce point explique comment choisir le bon, avant tout calcul.`,
         },
         {
-          kind: 'intuition',
-          label: 'Le prolongement direct de 4e',
-          text:
-            'Tu as déjà presque tous les outils : une droite en $ax+by+c=0$, un vecteur directeur, une ' +
-              'normale. Un vecteur directeur donne la direction de la droite ; une normale (ou vecteur normal) ' +
-              'lui est perpendiculaire. Tu as construit ces outils en géométrie analytique plane, en 4e. ' +
-              'Ce chapitre les utilise sur des figures plus riches : triangle, cercle, lieu. Il ajoute ce ' +
-              'qui manquait : la distance d\'un point à une droite (démontrée plus bas). Et aussi les points ' +
-              'remarquables du triangle.',
+          kind: 'definition',
+          label: 'Un repère, ce sont trois points',
+          items: [
+            R`Trois points $O$, $A$, $B$ non alignés forment un **repère affine** $(O, A, B)$. L'axe des abscisses est la droite $OA$, graduée avec $O$ en 0 et $A$ en 1. L'axe des ordonnées est la droite $OB$, graduée avec $O$ en 0 et $B$ en 1.`,
+            R`Si, en plus, les droites $OA$ et $OB$ sont perpendiculaires et si $|OA|=|OB|$, le repère est **orthonormé**. Ses deux axes se coupent à angle droit et ont la même unité.`,
+          ],
         },
         {
           kind: 'definition',
@@ -136,11 +123,87 @@ export const lieuxGeometriques: ChapterContent = {
               'vraie longueur OM.',
         },
         {
+          kind: 'definition',
+          label: 'Les formules de base, et où elles marchent',
+          items: [
+            R`**Dans tout repère**, affine ou orthonormé, prends $A(x_A\,;y_A)$ et $B(x_B\,;y_B)$. Le vecteur $\overrightarrow{AB}$ a pour composantes $(x_B-x_A\,;y_B-y_A)$. Le milieu de $[AB]$ est $M\left(\dfrac{x_A+x_B}{2}\,;\dfrac{y_A+y_B}{2}\right)$.`,
+            R`**Seulement dans un repère orthonormé**, la distance vaut $|AB|=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}$. Pour $\vec{u}=(x_u\,;y_u)$ et $\vec{v}=(x_v\,;y_v)$, le produit scalaire vaut $\vec{u}\cdot\vec{v}=x_ux_v+y_uy_v$.`,
+            R`L'angle $\theta$ de deux vecteurs non nuls se calcule aussi en repère orthonormé : $\cos\theta=\dfrac{\vec{u}\cdot\vec{v}}{\|\vec{u}\|\,\|\vec{v}\|}$. Ici, $\|\vec{u}\|$ est la longueur du vecteur $\vec{u}$.`,
+          ],
+        },
+        {
+          kind: 'methode',
+          label: 'Quel repère choisir ?',
+          items: [
+            R`L'énoncé parle de distance, de perpendiculaires, d'angle ou de produit scalaire ? Choisis un **repère orthonormé**.`,
+            R`L'énoncé ne parle que de points alignés, de parallèles, de milieux ou de droites qui se coupent ? Un **repère affine** suffit. Tu peux alors prendre trois points de la figure comme repère.`,
+            R`Dans les deux cas, construis le repère sur les données **fixes** du problème, jamais sur un point qui bouge.`,
+          ],
+        },
+        {
           kind: 'astuce',
           text:
             'Avant d\'écrire $\\mathrm{dist}(P\\,;d)=\\ldots$ ou une équation de cercle $x^2+y^2+Dx+Ey+F=0$, ' +
               'vérifie que l\'énoncé annonce bien un repère **orthonormé** ! Tout ce chapitre (cercles, distances, ' +
               'angles) suppose ce repère, sauf si l\'énoncé dit le contraire.',
+        },
+        {
+          kind: 'exemple',
+          badge: 'quel repère choisir ?',
+          formula: R`Pour chaque problème, choisis un repère affine ou un repère orthonormé. (1) Montrer que les médianes d'un triangle se coupent en un même point. (2) Montrer que les diagonales d'un losange sont perpendiculaires. (3) Trouver le cercle qui passe par trois points.`,
+          steps: [
+            { tag: '(1) médianes', text: R`Des milieux et des droites qui se coupent : aucune longueur, aucun angle. Un repère affine suffit, par exemple $(A, B, C)$ : $A(0\,;0)$, $B(1\,;0)$, $C(0\,;1)$.` },
+            { tag: '(2) losange', text: R`« Perpendiculaires » parle d'un angle droit : il faut un repère orthonormé.` },
+            { tag: '(3) cercle', text: R`Un cercle se définit par une distance, son rayon : il faut un repère orthonormé.` },
+          ],
+          result: { tag: 'règle', text: R`distance, angle droit, angle ou produit scalaire : repère orthonormé. Sinon, un repère affine suffit.` },
+        },
+      ],
+    },
+    {
+      id: 'caracteriser-droite',
+      number: 2,
+      title: R`Caractériser une droite (rappels)`,
+      kicker: R`y = mx + p, x = k ou ax + by + c = 0 — pente, vecteurs directeur et normal, parallèles et perpendiculaires`,
+      titreCourt: R`La droite (rappels)`,
+      partie: 'Outils de la géométrie analytique',
+      essentiel: [
+        R`Une droite s'écrit $y=mx+p$, $x=k$ ou $ax+by+c=0$. Sa pente vaut $\dfrac{y_B-y_A}{x_B-x_A}$ ou $-\dfrac{a}{b}$, et $\tan\alpha$ en repère orthonormé.`,
+        R`Parallèles : même pente, dans tout repère ; $ax+by+c'=0$. Perpendiculaires, en repère orthonormé : $m\cdot m'=-1$ ; $bx-ay+c'=0$.`,
+      ],
+      enTroisPhrases: [
+        R`Une droite s'écrit avec une équation du premier degré en $x$ et $y$.`,
+        R`Sa pente dit de combien elle monte quand on avance de 1.`,
+        R`Deux droites perpendiculaires ont des pentes dont le produit vaut $-1$.`,
+      ],
+      cartes: [
+        { question: R`Quelle est la pente de la droite qui passe par $A(1\,;2)$ et $B(4\,;8)$ ?`, reponse: R`$m=\dfrac{8-2}{4-1}=2$.` },
+        { question: R`Comment s'écrit une perpendiculaire à $3x-y+2=0$ ?`, reponse: R`$x+3y+c'=0$ (forme $bx-ay+c'=0$), en repère orthonormé.` },
+        { question: R`Quelle est la pente de la droite $x=4$ ?`, reponse: R`Elle n'en a pas : une droite verticale n'a pas de pente.` },
+      ],
+      origineCartes: [null, null, null],
+      origineBlocs: ['points-droites-remarquables:3', null, 'points-droites-remarquables:8', 'points-droites-remarquables:9', 'points-droites-remarquables:10', 'points-droites-remarquables:11', 'points-droites-remarquables:12', 'points-droites-remarquables:13', 'points-droites-remarquables:14', 'points-droites-remarquables:15', null, 'points-droites-remarquables:16', 'points-droites-remarquables:17', null, 'points-droites-remarquables:18', 'points-droites-remarquables:19', null],
+      blocks: [
+        {
+          kind: 'intuition',
+          label: 'Le prolongement direct de 4e',
+          text:
+            'Tu as déjà presque tous les outils : une droite en $ax+by+c=0$, un vecteur directeur, une ' +
+              'normale. Un vecteur directeur donne la direction de la droite ; une normale (ou vecteur normal) ' +
+              'lui est perpendiculaire. Tu as construit ces outils en géométrie analytique plane, en 4e. ' +
+              'Ce chapitre les utilise sur des figures plus riches : triangle, cercle, lieu. Il ajoute ce ' +
+              'qui manquait : la distance d\'un point à une droite (démontrée au point [[#problemes-droite]]). Et aussi les points ' +
+              'remarquables du triangle.',
+        },
+        {
+          kind: 'definition',
+          label: "Trois écritures d'une droite",
+          items: [
+            R`Dans n'importe quel repère, une droite est l'ensemble des points $P(x\,;y)$ qui vérifient une équation du premier degré en $x$ et en $y$.`,
+            R`Si $d$ n'est pas parallèle à l'axe des ordonnées : $d \equiv y=mx+p$. Le nombre $m$ est la **pente** de $d$. Le nombre $p$ est son ordonnée à l'origine : $d$ coupe l'axe des ordonnées au point $(0\,;p)$.`,
+            R`Si $d$ est parallèle à l'axe des ordonnées : $d \equiv x=k$, où $k$ est l'abscisse de chacun de ses points.`,
+            R`Les deux cas tiennent dans une seule écriture : $d \equiv ax+by+c=0$, avec $(a\,;b)\neq(0\,;0)$. C'est elle qu'on utilise dans ce chapitre.`,
+          ],
         },
         {
           kind: 'definition',
@@ -238,6 +301,15 @@ export const lieuxGeometriques: ChapterContent = {
         { kind: 'subheading', text: 'Caractériser une droite par sa pente' },
         {
           kind: 'methode',
+          label: 'Calculer une pente',
+          items: [
+            R`Avec deux points $A(x_A\,;y_A)$ et $B(x_B\,;y_B)$ tels que $x_A\neq x_B$ : $m=\dfrac{\Delta y}{\Delta x}=\dfrac{y_B-y_A}{x_B-x_A}$.`,
+            R`Avec une équation $ax+by+c=0$ où $b\neq0$ : $m=-\dfrac{a}{b}$.`,
+            R`Dans un repère orthonormé, $m=\tan\alpha$. L'angle $\alpha$ va de l'axe des abscisses à la droite, en tournant dans le sens contraire des aiguilles d'une montre.`,
+          ],
+        },
+        {
+          kind: 'methode',
           label: 'Pente, parallélisme, perpendicularité, angle',
           items: [
             'Si $b \\neq 0$, la droite $ax+by+c=0$ a pour pente $m=-\\dfrac{a}{b}$. La pente dit de combien ' +
@@ -267,6 +339,15 @@ export const lieuxGeometriques: ChapterContent = {
           },
         },
         {
+          kind: 'astuce',
+          text: R`Pour écrire tout de suite une droite $d'$ parallèle ou perpendiculaire à $d \equiv ax+by+c=0$ :`,
+          items: [
+            R`$d' \parallel d$, dans tout repère : $d' \equiv ax+by+c'=0$. On garde $a$ et $b$, seul le terme $c$ change.`,
+            R`$d' \perp d$, en repère orthonormé seulement : $d' \equiv bx-ay+c'=0$. On échange $a$ et $b$, et on change un signe.`,
+            R`On trouve ensuite $c'$ en écrivant qu'un point connu est sur $d'$.`,
+          ],
+        },
+        {
           kind: 'attention',
           label: "Piège classique — une droite verticale n'a pas de pente",
           text:
@@ -282,6 +363,48 @@ export const lieuxGeometriques: ChapterContent = {
             points: [{ x: 2, y: -1.2, label: 'x=k', tone: 'accent', node: false, labelPos: 'right' }],
             caption: 'droite verticale $x=k$ : aucune pente n\'est définie',
           },
+        },
+        {
+          kind: 'exemple',
+          badge: 'parallèle et perpendiculaire par un point',
+          formula: R`Dans un repère orthonormé, on donne la droite $d \equiv 2x-3y+5=0$ et le point $A(1\,;4)$. Écris la parallèle et la perpendiculaire à $d$ qui passent par $A$.`,
+          steps: [
+            { tag: 'pente de d', text: R`$m=-\dfrac{2}{-3}=\dfrac{2}{3}$` },
+            { tag: 'parallèle', text: R`$2x-3y+c'=0$, et $A$ est dessus : $2-12+c'=0$, donc $c'=10$` },
+            { tag: 'perpendiculaire', text: R`on échange les coefficients et on change un signe : $3x+2y+c'=0$. $A$ est dessus : $3+8+c'=0$, donc $c'=-11$` },
+          ],
+          result: { tag: 'deux droites', text: R`parallèle : $2x-3y+10=0$ ; perpendiculaire : $3x+2y-11=0$, de pente $-\dfrac{3}{2}$. Contrôle : $\dfrac{2}{3}\times\left(-\dfrac{3}{2}\right)=-1$ ✓` },
+        },
+      ],
+    },
+    {
+      id: 'problemes-droite',
+      number: 3,
+      title: R`Résoudre un problème sur des droites`,
+      kicker: R`distance d'un point à une droite, appartenance, intersection, droites concourantes, points alignés`,
+      titreCourt: R`Problèmes sur les droites`,
+      partie: 'Outils de la géométrie analytique',
+      essentiel: [
+        R`En repère orthonormé, $\mathrm{dist}(P\,;d)=\dfrac{|ax_P+by_P+c|}{\sqrt{a^2+b^2}}$ : c'est la plus courte distance de $P$ à un point de $d$.`,
+        R`Un point est sur une droite si ses coordonnées vérifient son équation. Le point commun de deux droites s'obtient en résolvant un système.`,
+        R`Concourantes : le point commun de deux droites est sur la troisième. Alignés : le troisième point est sur la droite des deux autres.`,
+      ],
+      enTroisPhrases: [
+        R`Avec des équations, chaque question sur des droites devient un calcul.`,
+        R`La distance d'un point à une droite vaut $\dfrac{|ax_P+by_P+c|}{\sqrt{a^2+b^2}}$.`,
+        R`Pour le point commun de deux droites, résous le système de leurs équations.`,
+      ],
+      cartes: [
+        { question: "Distance de $P(2\\,;-1)$ à la droite $3x-4y+12=0$ ?", reponse: "$\\dfrac{|6+4+12|}{5}=4{,}4$." },
+        { question: R`Comment prouver que trois droites sont concourantes ?`, reponse: R`Trouve le point commun de deux d'entre elles, puis vérifie qu'il est sur la troisième.` },
+        { question: R`Avec les vecteurs, quand $A$, $B$, $C$ sont-ils alignés ?`, reponse: R`Quand $\overrightarrow{AC}=k\cdot\overrightarrow{AB}$ pour un réel $k$.` },
+      ],
+      origineCartes: ['points-droites-remarquables:2', null, null],
+      origineBlocs: [null, 'points-droites-remarquables:20', 'points-droites-remarquables:21', 'points-droites-remarquables:22', 'points-droites-remarquables:23', 'points-droites-remarquables:24', 'points-droites-remarquables:25', 'points-droites-remarquables:26', 'points-droites-remarquables:27', null, null, null],
+      blocks: [
+        {
+          kind: 'para',
+          text: R`Une fois les droites écrites en équations, chaque question de géométrie devient un calcul. Ce point rassemble les questions classiques. Un point est-il sur une droite ? Où se coupent deux droites ? Trois droites sont-elles concourantes ? Trois points sont-ils alignés ? À quelle distance d'une droite se trouve un point ?`,
         },
         { kind: 'subheading', text: "Distance d'un point à une droite" },
         {
@@ -392,6 +515,91 @@ export const lieuxGeometriques: ChapterContent = {
               'eux. Puis vérifie que le 3e point la vérifie aussi.',
           ],
         },
+        {
+          kind: 'astuce',
+          text: R`Deux compléments à la boîte à outils :`,
+          items: [
+            R`**Points alignés, avec les vecteurs** : $A$, $B$, $C$ sont alignés si $\overrightarrow{AC}=k\cdot\overrightarrow{AB}$ pour un réel $k$. Les vecteurs $\overrightarrow{AB}$ et $\overrightarrow{AC}$ sont alors colinéaires.`,
+            R`**Pour tout lieu, pas seulement une droite** : un point est sur un cercle ou sur une courbe si ses coordonnées vérifient son équation. Les points communs à deux lieux s'obtiennent en résolvant le système de leurs équations.`,
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'un sommet, un côté et une hauteur',
+          formula: R`Dans un repère orthonormé, le triangle $ABC$ a pour sommet $A(0\,;4)$. Son côté $[BC]$ est sur la droite $x-2y+1=0$. Sa hauteur issue de $B$ est la droite $h_B \equiv 3x-2y+3=0$. Détermine $B$, $C$, une équation de $(AB)$ et l'aire du triangle.`,
+          steps: [
+            { tag: 'sommet B', text: R`$B$ est sur $(BC)$ et sur $h_B$. On soustrait les deux équations : $2x+2=0$, donc $x=-1$, puis $y=0$ : $B(-1\,;0)$` },
+            { tag: 'droite (AC)', text: R`$(AC)$ est perpendiculaire à $h_B$. Le vecteur $(2\,;3)$ dirige $h_B$, il est donc normal à $(AC)$ : $2x+3(y-4)=0$, soit $2x+3y-12=0$` },
+            { tag: 'sommet C', text: R`$C$ est sur $(AC)$ et sur $(BC)$. On remplace $x=2y-1$ : $2(2y-1)+3y-12=0$, donc $y=2$ et $x=3$ : $C(3\,;2)$` },
+            { tag: 'droite (AB)', text: R`$\overrightarrow{AB}=(-1\,;-4)$, donc la normale $(4\,;-1)$ : $4x-(y-4)=0$, soit $4x-y+4=0$` },
+          ],
+          result: { tag: 'aire', text: R`$BC=\sqrt{4^2+2^2}=2\sqrt{5}$ et $\mathrm{dist}(A\,;(BC))=\dfrac{|0-8+1|}{\sqrt{5}}=\dfrac{7}{\sqrt{5}}$ ; aire $=\dfrac{1}{2}\times2\sqrt{5}\times\dfrac{7}{\sqrt{5}}=7$` },
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'vectorPlane',
+            xMin: -3, xMax: 5, yMin: -2, yMax: 5.5,
+            vectors: [
+              { from: { x: 0, y: 4 }, to: { x: -1, y: 0 }, tone: 'ink', arrow: false },
+              { from: { x: -1, y: 0 }, to: { x: 3, y: 2 }, tone: 'ink', arrow: false },
+              { from: { x: 3, y: 2 }, to: { x: 0, y: 4 }, tone: 'ink', arrow: false },
+              { from: { x: -7 / 3, y: -2 }, to: { x: 8 / 3, y: 5.5 }, tone: 'accent', dashed: true, arrow: false },
+            ],
+            rightAngleMarkers: [{ vertex: { x: 15 / 13, y: 42 / 13 }, arm1: { x: 3, y: 2 }, arm2: { x: -1, y: 0 } }],
+            points: [
+              { x: 0, y: 4, label: 'A', tone: 'ink', labelPos: 'left' },
+              { x: -1, y: 0, label: 'B', tone: 'ink', labelPos: 'below' },
+              { x: 3, y: 2, label: 'C', tone: 'ink', labelPos: 'right' },
+              { x: 2.3, y: 4.4, label: 'hauteur', tone: 'accent', node: false, labelPos: 'right' },
+            ],
+            caption: R`triangle $A(0\,;4)$, $B(-1\,;0)$, $C(3\,;2)$ : la hauteur $h_B$ (en pointillés) passe par $B$ et coupe $(AC)$ à angle droit`,
+          },
+        },
+      ],
+    },
+    {
+      id: 'triangle-coordonnees',
+      number: 4,
+      title: R`Le triangle en coordonnées`,
+      kicker: R`médianes, médiatrices, hauteurs, G, O, H, droite d’Euler, cercle des neuf points, milieux, bissectrice, aire, symétrique`,
+      titreCourt: R`Points remarquables`,
+      partie: 'Le triangle et le cercle en coordonnées',
+      // Redécoupage du 16/12/2026 (synthèses du manuel) : héritier principal de l'ancien point « points-droites-remarquables ».
+      anciensIds: ['points-droites-remarquables'],
+      essentiel: [
+        'Les médianes se coupent en $G=\\dfrac{A+B+C}{3}$, les médiatrices en $O$ (centre du cercle ' +
+          'circonscrit), les hauteurs en $H$. Les points $O$, $G$, $H$ sont alignés : $\\overrightarrow{OH}=3\\,\\overrightarrow{OG}$ ' +
+          '(droite d\'Euler).',
+        'La bissectrice issue de $B$ coupe $[AC]$ en $I$ tel que $\\dfrac{AI}{IC}=\\dfrac{AB}{BC}$. Le ' +
+          'symétrique de $P$ par rapport à une droite est $Q=2H-P$.',
+      ],
+      enTroisPhrases: [
+        'On calcule les points et les droites remarquables d\'un triangle avec des coordonnées.',
+        'Les médianes se coupent au centre de gravité $G=\\dfrac{A+B+C}{3}$.',
+        R`La hauteur et la médiatrice ont la même normale, mais elles ne passent pas par le même point.`,
+      ],
+      cartes: [
+        { question: "Quelle normale utilise-t-on pour la hauteur issue de $A$ ?", reponse: "$\\overrightarrow{BC}$, le côté opposé ; la droite passe par $A$." },
+        { question: "Triangle $A(0\\,;0)$, $B(8\\,;0)$, $C(1\\,;7)$, avec $O(4\\,;3)$ : que vaut $H$ ?", reponse: "$H=A+B+C-2O=(9-8\\,;7-6)=(1\\,;1)$." },
+        { question: "$C$ parcourt une droite non parallèle à $(AB)$ : combien de positions donnent une aire $k>0$ ?", reponse: "Deux, symétriques par rapport au point où la droite coupe $(AB)$." },
+      ],
+      origineCartes: ['points-droites-remarquables:0', 'points-droites-remarquables:1', 'points-droites-remarquables:3'],
+      origineBlocs: ['points-droites-remarquables:1', 'points-droites-remarquables:2', 'points-droites-remarquables:28', 'points-droites-remarquables:29', 'points-droites-remarquables:30', 'points-droites-remarquables:31', 'points-droites-remarquables:32', 'points-droites-remarquables:33', 'points-droites-remarquables:34', 'points-droites-remarquables:35', 'points-droites-remarquables:36', 'points-droites-remarquables:37', 'points-droites-remarquables:38', 'points-droites-remarquables:39', 'points-droites-remarquables:40', 'points-droites-remarquables:41', 'points-droites-remarquables:42', 'points-droites-remarquables:43', 'points-droites-remarquables:44', 'points-droites-remarquables:45', 'points-droites-remarquables:46', 'points-droites-remarquables:47', 'points-droites-remarquables:48', 'points-droites-remarquables:49', 'points-droites-remarquables:50', 'points-droites-remarquables:51', 'points-droites-remarquables:52', 'points-droites-remarquables:53', 'points-droites-remarquables:54', 'points-droites-remarquables:55', 'points-droites-remarquables:56', 'points-droites-remarquables:57', 'points-droites-remarquables:58', 'points-droites-remarquables:59', 'points-droites-remarquables:60', 'points-droites-remarquables:61', 'points-droites-remarquables:62', 'points-droites-remarquables:63', 'points-droites-remarquables:64', 'points-droites-remarquables:65', 'points-droites-remarquables:66', 'points-droites-remarquables:67', 'points-droites-remarquables:68', 'points-droites-remarquables:69', 'points-droites-remarquables:70', 'points-droites-remarquables:71', 'points-droites-remarquables:72', 'points-droites-remarquables:73', 'points-droites-remarquables:74'],
+      blocks: [
+        { kind: 'video', title: 'Points et droites remarquables (2/2) : milieux, bissectrice, aire variable', youtubeId: 'cGborW9oZH8' },
+        {
+          kind: 'para',
+          text:
+            'Un triangle cache plusieurs points remarquables. Le **centre de gravité** $G$ est le point ' +
+              'où se coupent les médianes. Le centre $O$ du **cercle circonscrit** est le point où se coupent ' +
+              'les médiatrices. L\'**orthocentre** $H$ est le point où se coupent les hauteurs. Le centre ' +
+              '$I$ du **cercle inscrit** est le point où se coupent les bissectrices. Tu calculeras aussi ' +
+              'le pied d\'une bissectrice et le symétrique d\'un point. Tu retrouveras un triangle à partir ' +
+              'de ses milieux. La géométrie analytique les retrouve tous avec le même outil : une droite ' +
+              'écrite sous forme implicite. Tous ses termes sont du même côté du signe « = ». Jamais sous ' +
+              'forme explicite (« y égale… »).',
+        },
         { kind: 'subheading', text: 'Les points remarquables du triangle : G, O, H et la droite d’Euler' },
         {
           kind: 'definition',
@@ -406,7 +614,7 @@ export const lieuxGeometriques: ChapterContent = {
             'La **hauteur** issue d\'un sommet est la perpendiculaire au côté opposé qui passe par ce sommet. ' +
               'Les trois hauteurs se coupent en $H$, l\'**orthocentre**.',
             'La **bissectrice** d\'un angle le partage en deux angles égaux. Les trois bissectrices se coupent ' +
-              'en $I$, équidistant des trois côtés. C\'est le centre du **cercle inscrit** (point [[#cercles]]) : le ' +
+              'en $I$, équidistant des trois côtés. C\'est le centre du **cercle inscrit** (point [[#equation-cercle]]) : le ' +
               'cercle qui touche les trois côtés, à l\'intérieur du triangle.',
             '**Droite d\'Euler** : $O$, $G$ et $H$ sont alignés, avec $\\overrightarrow{OH}=3\\,\\overrightarrow{OG}$ ' +
               '(donc $GH=2\\,OG$). Autrement dit, $H=A+B+C-2O$.',
@@ -1152,20 +1360,20 @@ export const lieuxGeometriques: ChapterContent = {
         },
       ],
     },
-
     {
-      id: 'cercles',
-      number: 2,
-      title: 'Cercles',
-      kicker: 'x² + y² + Dx + Ey + F = 0 ↔ centre (−D⁄2 ; −E⁄2) — 3 points, 2 points et un rayon, corde, inscrit, exinscrits, tangentes',
-      titreCourt: "Cercles",
-      partie: "Le triangle et le cercle en coordonnées",
+      id: 'equation-cercle',
+      number: 5,
+      title: R`Le cercle : équation et construction`,
+      kicker: R`(x − x₀)² + (y − y₀)² = r² ou x² + y² + Dx + Ey + F = 0 — cercle, point ou vide ; 3 points, 2 points et un rayon, corde, inscrit, exinscrits`,
+      titreCourt: R`Cercles`,
+      partie: 'Le triangle et le cercle en coordonnées',
+      // Redécoupage du 16/12/2026 (synthèses du manuel) : héritier principal de l'ancien point « cercles ».
+      anciensIds: ['cercles'],
       essentiel: [
         '$x^2+y^2+Dx+Ey+F=0$ : centre $\\left(-\\dfrac{D}{2}\\,;-\\dfrac{E}{2}\\right)$, rayon $\\sqrt{\\dfrac{D^2}{4}+\\dfrac{E^2}{4}-F}$. ' +
           'Avec $m(x^2+y^2)$, on obtient un cercle, un point ou le vide.',
         'Cercle par 2 points et un rayon : deux centres si $2r>AB$, un si $2r=AB$, aucun si $2r<AB$. ' +
           'L\'incentre vaut $\\dfrac{aA+bB+cC}{a+b+c}$.',
-        "Tangentes depuis $P$ extérieur : droite $a(x-x_P)+b(y-y_P)=0$ et $\\mathrm{dist}(O\\,;d)=r$, verticale comprise ; $PT=\\sqrt{OP^2-r^2}$.",
       ],
       enTroisPhrases: [
         'On étudie les cercles à partir de leur équation.',
@@ -1178,6 +1386,8 @@ export const lieuxGeometriques: ChapterContent = {
         { question: "Une corde de longueur $L$ est à la distance $\\delta$ du centre. Que vaut le rayon ?", reponse: "$r^2=\\delta^2+\\left(\\dfrac{L}{2}\\right)^2$." },
         { question: "Combien de cercles sont tangents aux trois droites qui portent les côtés d'un triangle ?", reponse: "Quatre : le cercle inscrit et trois cercles exinscrits." },
       ],
+      origineCartes: ['cercles:0', 'cercles:1', 'cercles:2', 'cercles:3'],
+      origineBlocs: ['cercles:0', 'cercles:1', 'cercles:2', null, 'cercles:3', 'cercles:4', 'cercles:5', 'cercles:6', 'cercles:7', 'cercles:8', null, 'cercles:9', 'cercles:10', 'cercles:11', 'cercles:12', 'cercles:13', 'cercles:14', 'cercles:15', 'cercles:16', 'cercles:17', 'cercles:18', 'cercles:19', 'cercles:20', 'cercles:21', 'cercles:22', 'cercles:23', 'cercles:24', 'cercles:25', 'cercles:26', 'cercles:27', 'cercles:28', 'cercles:29', 'cercles:30', 'cercles:43', 'cercles:44'],
       blocks: [
         { kind: 'video', title: 'Cercles : équation, 3 points, 2 points et rayon, inscrit, tangentes', youtubeId: 'jt_aOsw6y4k' },
         {
@@ -1186,8 +1396,7 @@ export const lieuxGeometriques: ChapterContent = {
             'Un cercle s\'écrit sous deux formes. La forme générale est utile quand le centre est encore ' +
               'inconnu ; l\'autre est la forme centre-rayon. Les grands classiques de ce point s\'y ramènent ' +
               'tous. Cercle par 3 points, par 2 points et un rayon, cercle qui découpe une corde donnée. ' +
-              'Il y a aussi les cercles inscrit et exinscrits d\'un triangle, et les tangentes menées d\'un ' +
-              'point extérieur.',
+              'Il y a aussi les cercles inscrit et exinscrits d\'un triangle. Les tangentes viennent au point [[#tangentes-cercle]].',
         },
         {
           kind: 'intuition',
@@ -1197,6 +1406,15 @@ export const lieuxGeometriques: ChapterContent = {
               'cercle autour de lui. C\'est le lieu géométrique le plus simple. C\'est l\'ensemble des points ' +
               'à une distance fixe (le rayon) d\'un point fixe (le centre). Pense à une corde tendue autour ' +
               'd\'un piquet planté au centre. Tout ce point n\'est que la version algébrique de cette idée.',
+        },
+        {
+          kind: 'definition',
+          label: "D'où vient l'équation du cercle ?",
+          items: [
+            R`Le cercle de centre $\Omega$ et de rayon $r>0$ est le lieu des points situés à la distance $r$ de $\Omega$.`,
+            R`En repère orthonormé, prends $\Omega(x_0\,;y_0)$ et $P(x\,;y)$. $P$ est sur le cercle ⟺ $\Omega P=r$ ⟺ $\Omega P^2=r^2$ ⟺ $(x-x_0)^2+(y-y_0)^2=r^2$.`,
+            R`En développant les carrés, on obtient une équation $x^2+y^2+Dx+Ey+F=0$. La réciproque est fausse : une telle équation peut aussi décrire un seul point, ou aucun point. Tu vas voir comment le reconnaître.`,
+          ],
         },
         {
           kind: 'definition',
@@ -1244,7 +1462,7 @@ export const lieuxGeometriques: ChapterContent = {
             'Remplace chaque point dans $x^2+y^2+Dx+Ey+F=0$ : tu obtiens un système de 3 équations du **premier ' +
               'degré** en $(D\\,;E\\,;F)$. Pour chaque point, le terme $x^2+y^2$ est un nombre connu : passe-le ' +
               'du côté droit de l\'égalité. Trois points non alignés donnent toujours un seul cercle. Son ' +
-              'centre est le point de concours des médiatrices (point [[#points-droites-remarquables]]).',
+              'centre est le point de concours des médiatrices (point [[#triangle-coordonnees]]).',
           ],
         },
         {
@@ -1256,6 +1474,18 @@ export const lieuxGeometriques: ChapterContent = {
             { tag: 'résolution', text: 'par soustractions successives : $D=-4$, $E=2$, $F=-20$' },
           ],
           result: { tag: 'centre et rayon', text: 'centre $(2\\,;-1)$, rayon $\\sqrt{4+1+20}=\\sqrt{25}=5$' },
+        },
+        {
+          kind: 'exemple',
+          badge: 'trois points : par les médiatrices',
+          formula: R`Retrouve le cercle qui passe par $A(5\,;3)$, $B(-3\,;-1)$ et $C(2\,;-6)$ par une autre méthode : son centre est le point de concours des médiatrices.`,
+          steps: [
+            { tag: 'médiatrice de [AB]', text: R`milieu $(1\,;1)$, normale $\overrightarrow{AB}=(-8\,;-4)$, ou $(2\,;1)$ : $2(x-1)+(y-1)=0$, soit $2x+y-3=0$` },
+            { tag: 'médiatrice de [BC]', text: R`milieu $\left(-\dfrac{1}{2}\,;-\dfrac{7}{2}\right)$, normale $\overrightarrow{BC}=(5\,;-5)$, ou $(1\,;-1)$ : $x-y-3=0$` },
+            { tag: 'centre', text: R`on additionne les deux équations : $3x-6=0$, donc $x=2$ et $y=-1$ : $\Omega(2\,;-1)$` },
+            { tag: 'rayon', text: R`$r=\Omega A=\sqrt{3^2+4^2}=5$` },
+          ],
+          result: { tag: 'même cercle', text: R`$(x-2)^2+(y+1)^2=25$, le même cercle qu'avec le système. Les médiatrices donnent d'abord le centre ; le système donne d'abord $D$, $E$ et $F$.` },
         },
         {
           kind: 'illustration',
@@ -1290,7 +1520,7 @@ export const lieuxGeometriques: ChapterContent = {
           label: 'Pourquoi le centre est-il sur la médiatrice ?',
           text:
             'La médiatrice de $[AB]$ est l\'ensemble de tous les points à **égale distance** de $A$ et de ' +
-              '$B$ (point [[#points-droites-remarquables]]). Le centre d\'un cercle qui passe par $A$ et $B$ est à la même distance (le rayon) ' +
+              '$B$ (point [[#triangle-coordonnees]]). Le centre d\'un cercle qui passe par $A$ et $B$ est à la même distance (le rayon) ' +
               'des deux points. Il est donc forcément sur cette médiatrice.',
         },
         {
@@ -1527,7 +1757,7 @@ export const lieuxGeometriques: ChapterContent = {
               kind: 'para',
               text:
                 'La bissectrice issue de $A$ coupe $[BC]$ en $I_A$ tel que $\\dfrac{BI_A}{I_AC}=\\dfrac{AB}{AC}=\\dfrac{c}{b}$, ' +
-                  'donc $I_A=\\dfrac{bB+cC}{b+c}$. Règle utilisée : **théorème de la bissectrice (point [[#points-droites-remarquables]])**.',
+                  'donc $I_A=\\dfrac{bB+cC}{b+c}$. Règle utilisée : **théorème de la bissectrice (point [[#triangle-coordonnees]])**.',
             },
             {
               kind: 'para',
@@ -1582,6 +1812,58 @@ export const lieuxGeometriques: ChapterContent = {
               'l\'incentre $I(1\\,;1)$ (moyenne pondérée par les côtés opposés) et le centre de gravité $G\\left(1\\,;\\dfrac{4}{3}\\right)$ ' +
                 '(moyenne simple) sont deux points différents',
           },
+        },
+        {
+          kind: 'entrainement',
+          title: 'Cercles',
+          generatorId: '6gen55',
+          description: [
+            'Construis un cercle par 3 points, ou par 2 points et un rayon donné. Construis aussi le cercle ' +
+              'inscrit à un triangle, ou les tangentes menées d\'un point extérieur.',
+          ],
+          chantier: '6e-6h',
+          whereLabel: '6e (6h) → « 55. Cercles »',
+        },
+        {
+          kind: 'entrainement',
+          title: 'Reconnaître droites, points et cercles remarquables',
+          generatorId: '6gen125',
+          description: [
+            'Sur une figure codée, nomme la droite, le point ou le cercle remarquable tracé. Donne ensuite ' +
+              'la propriété qui le caractérise : point de concours, distances égales, centre.',
+          ],
+          chantier: '6e-6h',
+          whereLabel: '6e (6h) → « 125. Reconnaître droites, points et cercles remarquables »',
+        },
+      ],
+    },
+    {
+      id: 'tangentes-cercle',
+      number: 6,
+      title: R`Droite et cercle : les tangentes`,
+      kicker: R`position d'une droite et d'un cercle, tangente en un point, tangentes menées d'un point extérieur, PT = √(OP² − r²)`,
+      titreCourt: R`Tangentes`,
+      partie: 'Le triangle et le cercle en coordonnées',
+      essentiel: [
+        R`Pour savoir si une droite $d$ coupe un cercle, compare $\mathrm{dist}(\Omega\,;d)$ au rayon $r$. S'ils sont égaux, $d$ est tangente et perpendiculaire au rayon $[\Omega T]$.`,
+        "Tangentes depuis $P$ extérieur : droite $a(x-x_P)+b(y-y_P)=0$ et $\\mathrm{dist}(O\\,;d)=r$, verticale comprise ; $PT=\\sqrt{OP^2-r^2}$.",
+      ],
+      enTroisPhrases: [
+        R`Une tangente touche le cercle en un seul point.`,
+        R`Elle est à la distance $r$ du centre et perpendiculaire au rayon.`,
+        R`Depuis un point extérieur, il y a deux tangentes : pense aussi à la droite verticale.`,
+      ],
+      cartes: [
+        { question: R`À quelle condition une droite $d$ est-elle tangente au cercle de centre $\Omega$ et de rayon $r$ ?`, reponse: R`$\mathrm{dist}(\Omega\,;d)=r$. Elle est alors perpendiculaire au rayon $[\Omega T]$.` },
+        { question: R`Combien de tangentes à un cercle passent par un point intérieur ? Par un point extérieur ?`, reponse: R`Aucune pour un point intérieur, deux pour un point extérieur (une seule pour un point du cercle).` },
+        { question: R`$P$ est à la distance 13 du centre d'un cercle de rayon 5. Que vaut $PT$ ?`, reponse: R`$PT=\sqrt{13^2-5^2}=12$.` },
+      ],
+      origineCartes: [null, null, null],
+      origineBlocs: [null, 'cercles:31', 'cercles:32', 'cercles:33', 'cercles:34', 'cercles:35', 'cercles:36', 'cercles:37', 'cercles:38', 'cercles:39', 'cercles:40', null, null, 'cercles:41', 'cercles:42', 'cercles:45'],
+      blocks: [
+        {
+          kind: 'para',
+          text: R`Une droite et un cercle peuvent avoir deux points communs, un seul ou aucun. Quand il n'y en a qu'un, la droite est tangente au cercle. Ce point apprend à reconnaître ce cas, puis à écrire les tangentes à un cercle.`,
         },
         { kind: 'subheading', text: 'Droite et cercle : position relative, tangente en un point' },
         {
@@ -1722,6 +2004,44 @@ export const lieuxGeometriques: ChapterContent = {
           ],
         },
         {
+          kind: 'exemple',
+          badge: 'tangentes et points de contact',
+          formula: R`On donne le cercle $x^2+y^2-2x+4y-5=0$ et le point $P(11\,;-2)$. Écris les tangentes au cercle menées par $P$, puis trouve leurs points de contact.`,
+          steps: [
+            { tag: 'centre et rayon', text: R`$(x-1)^2+(y+2)^2=10$ : centre $\Omega(1\,;-2)$, rayon $\sqrt{10}$. $\Omega P=10>\sqrt{10}$ : deux tangentes` },
+            { tag: 'droite par P', text: R`$a(x-11)+b(y+2)=0$ ; $\mathrm{dist}(\Omega\,;d)=\dfrac{|-10a|}{\sqrt{a^2+b^2}}=\sqrt{10}$` },
+            { tag: 'équation en a, b', text: R`$100a^2=10(a^2+b^2)$, soit $b^2=9a^2$ : $b=3a$ ou $b=-3a$ ($a=0$ donnerait aussi $b=0$, impossible)` },
+            { tag: 'tangentes', text: R`$a=1$, $b=3$ : $x+3y-5=0$ ; $a=1$, $b=-3$ : $x-3y-17=0$` },
+            { tag: 'premier contact', text: R`dans l'équation du cercle, $x=5-3y$ donne $10y^2-20y+10=0$, soit $(y-1)^2=0$ : une seule solution, $T_1(2\,;1)$` },
+          ],
+          result: { tag: 'second contact', text: R`de même, $x=17+3y$ donne $(y+5)^2=0$ : $T_2(2\,;-5)$. Une seule solution à chaque fois : la droite touche bien le cercle en un seul point. Contrôle : $PT_1=\sqrt{81+9}=\sqrt{90}$ et $\sqrt{\Omega P^2-r^2}=\sqrt{100-10}$ ✓` },
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'vectorPlane',
+            xMin: -3, xMax: 12.6, yMin: -9.3125, yMax: 5.3125,
+            circle: { cx: 1, cy: -2, r: Math.sqrt(10), tone: 'accent' },
+            vectors: [
+              { from: { x: -1, y: 2 }, to: { x: 11, y: -2 }, tone: 'ink', arrow: false },
+              { from: { x: -1, y: -6 }, to: { x: 11, y: -2 }, tone: 'ink', arrow: false },
+              { from: { x: 1, y: -2 }, to: { x: 2, y: 1 }, tone: 'faint', dashed: true, arrow: false },
+              { from: { x: 1, y: -2 }, to: { x: 2, y: -5 }, tone: 'faint', dashed: true, arrow: false },
+            ],
+            rightAngleMarkers: [
+              { vertex: { x: 2, y: 1 }, arm1: { x: 1, y: -2 }, arm2: { x: 11, y: -2 } },
+              { vertex: { x: 2, y: -5 }, arm1: { x: 1, y: -2 }, arm2: { x: 11, y: -2 } },
+            ],
+            points: [
+              { x: 1, y: -2, label: 'Ω', tone: 'accent', labelPos: 'left' },
+              { x: 11, y: -2, label: 'P', tone: 'ink', labelPos: 'right' },
+              { x: 2, y: 1, label: 'T₁', tone: 'good', labelPos: 'above' },
+              { x: 2, y: -5, label: 'T₂', tone: 'good', labelPos: 'below' },
+            ],
+            caption: R`cercle de centre $\Omega(1\,;-2)$ et de rayon $\sqrt{10}$. Les tangentes menées par $P(11\,;-2)$ le touchent en $T_1(2\,;1)$ et en $T_2(2\,;-5)$. Elles y sont perpendiculaires aux rayons`,
+          },
+        },
+        {
           kind: 'atelier',
           tag: 'tangentes-point-widget',
           label: 'Manipule toi-même : tangentes menées par un point',
@@ -1744,28 +2064,6 @@ export const lieuxGeometriques: ChapterContent = {
         },
         {
           kind: 'entrainement',
-          title: 'Cercles',
-          generatorId: '6gen55',
-          description: [
-            'Construis un cercle par 3 points, ou par 2 points et un rayon donné. Construis aussi le cercle ' +
-              'inscrit à un triangle, ou les tangentes menées d\'un point extérieur.',
-          ],
-          chantier: '6e-6h',
-          whereLabel: '6e (6h) → « 55. Cercles »',
-        },
-        {
-          kind: 'entrainement',
-          title: 'Reconnaître droites, points et cercles remarquables',
-          generatorId: '6gen125',
-          description: [
-            'Sur une figure codée, nomme la droite, le point ou le cercle remarquable tracé. Donne ensuite ' +
-              'la propriété qui le caractérise : point de concours, distances égales, centre.',
-          ],
-          chantier: '6e-6h',
-          whereLabel: '6e (6h) → « 125. Reconnaître droites, points et cercles remarquables »',
-        },
-        {
-          kind: 'entrainement',
           title: 'Tangentes et position relative droite–cercle',
           generatorId: '6gen126',
           description: [
@@ -1777,10 +2075,9 @@ export const lieuxGeometriques: ChapterContent = {
         },
       ],
     },
-
     {
       id: 'methode-generale-demonstration',
-      number: 3,
+      number: 7,
       title: 'Démontrer une propriété par la géométrie analytique',
       kicker: 'méthode générale en 4 étapes — repère adapté, paramètres génériques, traduire, développer',
       titreCourt: "Démontrer en coordonnées",
@@ -1800,13 +2097,14 @@ export const lieuxGeometriques: ChapterContent = {
         { question: "Pourquoi un exemple numérique ne démontre-t-il rien ?", reponse: 'Il ne vérifie la propriété que pour une figure. Des lettres couvrent tous les cas.' },
         { question: "Quel repère choisir pour un parallélogramme $ABCD$ ?", reponse: "$A(0\\,;0)$, $B(2a\\,;0)$, $D(2b\\,;2c)$, puis $C=B+D-A$." },
         { question: "$P$ et $Q$ sont les milieux de $[AB]$ et de $[BC]$. Que vaut $\\overrightarrow{PQ}$ ?", reponse: '$\\dfrac{1}{2}\\overrightarrow{AC}$, d\'où le parallélogramme de Varignon.' },
+        { question: R`Quel repère affine est naturel pour un parallélogramme $ABCD$ ?`, reponse: R`$(A, B, D)$ : $A(0\,;0)$, $B(1\,;0)$, $D(0\,;1)$, donc $C(1\,;1)$.` },
       ],
       blocks: [
         { kind: 'video', title: 'Démontrer par la géométrie analytique (la vidéo traite aussi le début des lieux)', youtubeId: 'zBLg2ppOiN4' },
         {
           kind: 'para',
           text:
-            'Au point [[#points-droites-remarquables]], tu as déjà démontré deux propriétés par le calcul. Les hauteurs d\'un triangle ' +
+            'Au point [[#triangle-coordonnees]], tu as déjà démontré deux propriétés par le calcul. Les hauteurs d\'un triangle ' +
               'sont concourantes, et $O$, $G$, $H$ sont alignés. Ce point donne la méthode commune à toutes ' +
               'ces démonstrations. Il l\'applique ensuite à quatre propriétés connues : du parallélogramme, ' +
               'du quadrilatère, du triangle rectangle et du cercle.',
@@ -1983,7 +2281,7 @@ export const lieuxGeometriques: ChapterContent = {
               kind: 'para',
               text:
                 'Donc $AM=\\dfrac{BC}{2}$, pour tous $b$ et $c$. Conséquence : $MA=MB=MC$. Le milieu de l\'hypoténuse ' +
-                  'est donc le centre du cercle circonscrit (point [[#points-droites-remarquables]]).',
+                  'est donc le centre du cercle circonscrit (point [[#triangle-coordonnees]]).',
             },
           ],
         },
@@ -2043,12 +2341,76 @@ export const lieuxGeometriques: ChapterContent = {
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 123. Démontrer par la géométrie analytique »',
         },
+        {
+          kind: 'exempleLibre',
+          label: 'Démonstration — dans un parallélogramme, trois droites concourantes ou parallèles',
+          blocks: [
+            {
+              kind: 'para',
+              text: R`**Situation.** $ABCD$ est un parallélogramme et $K$ un point de la diagonale $[AC]$, autre que $A$ et $C$. La parallèle à $(AB)$ menée par $K$ coupe $[BC]$ en $E$ et $[AD]$ en $F$. La parallèle à $(AD)$ menée par $K$ coupe $[AB]$ en $U$ et $[CD]$ en $V$. On montre que $(AC)$, $(EU)$ et $(FV)$ sont concourantes ou parallèles.`,
+            },
+            {
+              kind: 'para',
+              text: R`**Étape 1 — le repère.** Le problème ne parle que de parallèles et de droites qui se coupent. Un repère affine suffit (point [[#choisir-repere]]). On prend $(A, B, D)$ : $A(0\,;0)$, $B(1\,;0)$, $D(0\,;1)$, donc $C(1\,;1)$.`,
+            },
+            {
+              kind: 'para',
+              text: R`**Étape 2 — traduire les données.** $(AC) \equiv y=x$, donc $K(\lambda\,;\lambda)$ avec $\lambda\in\,]0\,;1[$. La parallèle à $(AB)$ est $y=\lambda$ : $E(1\,;\lambda)$ et $F(0\,;\lambda)$. La parallèle à $(AD)$ est $x=\lambda$ : $U(\lambda\,;0)$ et $V(\lambda\,;1)$. On obtient $(EU) \equiv \lambda x+(\lambda-1)y-\lambda^2=0$ et $(FV) \equiv (\lambda-1)x+\lambda y-\lambda^2=0$.`,
+            },
+            {
+              kind: 'para',
+              text: R`**Étape 3 — la preuve, avec deux cas.** La pente de $(AC)$ vaut 1, celle de $(EU)$ vaut $\dfrac{\lambda}{1-\lambda}$. Elles sont égales si et seulement si $\lambda=1-\lambda$, soit $\lambda=\dfrac{1}{2}$.`,
+            },
+            {
+              kind: 'para',
+              text: R`**Si** $\lambda=\dfrac{1}{2}$, les trois droites ont la même pente 1 : $(AC) \equiv x-y=0$, $(EU) \equiv x-y-\dfrac{1}{2}=0$ et $(FV) \equiv x-y+\dfrac{1}{2}=0$. Elles sont parallèles.`,
+            },
+            {
+              kind: 'para',
+              text: R`**Si** $\lambda\neq\dfrac{1}{2}$, on remplace $y=x$ dans l'équation de $(EU)$ : $(2\lambda-1)x=\lambda^2$. Le point commun de $(AC)$ et $(EU)$ est $I\left(\dfrac{\lambda^2}{2\lambda-1}\,;\dfrac{\lambda^2}{2\lambda-1}\right)$. Dans l'équation de $(FV)$, ce point donne $(2\lambda-1)\cdot\dfrac{\lambda^2}{2\lambda-1}-\lambda^2=0$ ✓. Les trois droites passent par $I$ : elles sont concourantes.`,
+            },
+            {
+              kind: 'para',
+              text: R`**Conclusion.** Si $K$ est le milieu de $[AC]$, les trois droites sont parallèles. Sinon, elles sont concourantes. Le paramètre $\lambda$ et son intervalle ont permis de séparer les deux cas.`,
+            },
+          ],
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'vectorPlane',
+            xMin: -2.5, xMax: 6.5, yMin: -2.2, yMax: 6.2375,
+            vectors: [
+              { from: { x: 0, y: 0 }, to: { x: 4, y: 0 }, tone: 'ink', arrow: false },
+              { from: { x: 4, y: 0 }, to: { x: 5.5, y: 3 }, tone: 'ink', arrow: false },
+              { from: { x: 5.5, y: 3 }, to: { x: 1.5, y: 3 }, tone: 'ink', arrow: false },
+              { from: { x: 1.5, y: 3 }, to: { x: 0, y: 0 }, tone: 'ink', arrow: false },
+              { from: { x: 0.5, y: 1 }, to: { x: 4.5, y: 1 }, tone: 'faint', dashed: true, arrow: false },
+              { from: { x: 4 / 3, y: 0 }, to: { x: 17 / 6, y: 3 }, tone: 'faint', dashed: true, arrow: false },
+              { from: { x: -11 / 6, y: -1 }, to: { x: 5.5, y: 3 }, tone: 'accent', arrow: false },
+              { from: { x: -11 / 6, y: -1 }, to: { x: 4.5, y: 1 }, tone: 'good', arrow: false },
+              { from: { x: -11 / 6, y: -1 }, to: { x: 17 / 6, y: 3 }, tone: 'bad', arrow: false },
+            ],
+            points: [
+              { x: 0, y: 0, label: 'A', tone: 'ink', labelPos: 'below' },
+              { x: 4, y: 0, label: 'B', tone: 'ink', labelPos: 'below' },
+              { x: 5.5, y: 3, label: 'C', tone: 'ink', labelPos: 'right' },
+              { x: 1.5, y: 3, label: 'D', tone: 'ink', labelPos: 'left' },
+              { x: 11 / 6, y: 1, label: 'K', tone: 'accent', labelPos: 'above' },
+              { x: 4.5, y: 1, label: 'E', tone: 'good', labelPos: 'right' },
+              { x: 0.5, y: 1, label: 'F', tone: 'bad', labelPos: 'left' },
+              { x: 4 / 3, y: 0, label: 'U', tone: 'good', labelPos: 'below' },
+              { x: 17 / 6, y: 3, label: 'V', tone: 'bad', labelPos: 'above' },
+              { x: -11 / 6, y: -1, label: 'I', tone: 'ink', labelPos: 'left' },
+            ],
+            caption: R`parallélogramme $ABCD$ et $K$ au tiers de $[AC]$ ($\lambda=\dfrac{1}{3}$) : $(AC)$, $(EU)$ et $(FV)$ se coupent en $I$, hors du parallélogramme`,
+          },
+        },
       ],
     },
-
     {
       id: 'lieux-elimination',
-      number: 4,
+      number: 8,
       title: 'Lieux par traduction directe',
       kicker: 'traduire une condition en (x ; y), sans paramètre à éliminer — natures, seuils, points exclus',
       titreCourt: "Lieux directs",
@@ -2072,6 +2434,7 @@ export const lieuxGeometriques: ChapterContent = {
         { question: "Sommets du losange $|x-2|+|y+1|=3$ ?", reponse: "$(5\\,;-1)$, $(-1\\,;-1)$, $(2\\,;2)$ et $(2\\,;-4)$." },
         { question: "$A(2\\,;-2)$, $B(-4\\,;4)$ : seuil du lieu $PA^2+PB^2=k$ ?", reponse: "$\\dfrac{AB^2}{2}=\\dfrac{72}{2}=36$." },
         { question: "Carré $[-2\\,;2]^2$ : lieu « somme des distances aux côtés $=8$ » ?", reponse: "$8=4c$ : tout le carré plein, bords compris." },
+        { question: R`Quelles sont les 4 étapes de la méthode de traduction ?`, reponse: R`Repère, traduction des données, équation du lieu, analyse du lieu.` },
       ],
       blocks: [
         { kind: 'video', title: 'Lieux (1/2) : natures et valeurs absolues (suite de la vidéo précédente)', youtubeId: 'zBLg2ppOiN4' },
@@ -2127,7 +2490,7 @@ export const lieuxGeometriques: ChapterContent = {
               '**deux** choses. Tout point qui vérifie la condition est dans $E$. **Et** tout point de $E$ ' +
               'vérifie la condition : c\'est la **réciproque**.',
             'En coordonnées, une chaîne d\'**équivalences** (⟺) fait les deux d\'un coup. On l\'a fait pour ' +
-              'la médiatrice au point [[#points-droites-remarquables]]. Attention aux étapes qui ne sont pas des équivalences. Par exemple ' +
+              'la médiatrice au point [[#triangle-coordonnees]]. Attention aux étapes qui ne sont pas des équivalences. Par exemple ' +
               ': élever au carré une égalité dont les côtés peuvent avoir des signes différents. Ou diviser ' +
               'par une expression qui peut valoir 0. Ou parler d\'un angle, d\'une droite ou d\'un triangle ' +
               'qui n\'existe pas pour certains points.',
@@ -2511,7 +2874,7 @@ export const lieuxGeometriques: ChapterContent = {
               text:
                 'Note $n_1=\\sqrt{a_1^2+b_1^2}$ et $n_2=\\sqrt{a_2^2+b_2^2}$. $P$ est équidistant de $d_1$ et ' +
                   '$d_2$ ⟺ $\\dfrac{|a_1x+b_1y+c_1|}{n_1}=\\dfrac{|a_2x+b_2y+c_2|}{n_2}$. Règle utilisée : **distance ' +
-                  'd\'un point à une droite (point [[#points-droites-remarquables]])**.',
+                  'd\'un point à une droite (point [[#problemes-droite]])**.',
             },
             {
               kind: 'para',
@@ -2785,12 +3148,82 @@ export const lieuxGeometriques: ChapterContent = {
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 127. Quelle est la nature du lieu ? »',
         },
+        {
+          kind: 'definition',
+          label: 'Des lieux que tu connais déjà',
+          items: [
+            R`La **médiatrice** d'un segment : les points à égale distance de ses deux extrémités.`,
+            R`Le **cercle** de centre $\Omega$ et de rayon $r$ : les points à la distance $r$ de $\Omega$.`,
+            R`L'**arc capable** d'un segment : les points d'où l'on voit ce segment sous un angle donné.`,
+            R`La **bissectrice** d'un angle : les points à égale distance des deux côtés de l'angle.`,
+          ],
+        },
+        {
+          kind: 'methode',
+          label: 'Récapitulatif — la méthode de traduction en 4 étapes',
+          items: [
+            R`**Repère** : affine ou orthonormé selon le problème (point [[#choisir-repere]]), construit sur les données fixes.`,
+            R`**Traduction des données** : écris les coordonnées des points donnés et les équations des droites ou des cercles donnés.`,
+            R`**Équation du lieu** : pour un point $P(x\,;y)$ du plan, écris la condition « $P$ est dans le lieu ». Tu obtiens une équation en $x$ et $y$.`,
+            R`**Analyse du lieu** : reconnais sa nature, précise les points à retirer, puis dessine-le.`,
+          ],
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Exemple — somme des distances à une droite et à un point',
+          blocks: [
+            {
+              kind: 'para',
+              text: R`**Énoncé.** On donne une droite $d$ et un point $M$ qui n'est pas sur $d$. Cherche le lieu des points $P$ tels que $\mathrm{dist}(P\,;d)+PM=2\,\mathrm{dist}(M\,;d)$.`,
+            },
+            {
+              kind: 'para',
+              text: R`**(1) Repère.** Il y a des distances : repère orthonormé. On prend $d$ comme axe des abscisses et la perpendiculaire à $d$ par $M$ comme axe des ordonnées. L'unité est $\mathrm{dist}(M\,;d)$.`,
+            },
+            {
+              kind: 'para',
+              text: R`**(2) Données.** $d \equiv y=0$ et $M(0\,;1)$, donc $\mathrm{dist}(M\,;d)=1$. Pour $P(x\,;y)$ : $\mathrm{dist}(P\,;d)=|y|$ et $PM=\sqrt{x^2+(y-1)^2}$.`,
+            },
+            {
+              kind: 'para',
+              text: R`**(3) Équation.** $|y|+\sqrt{x^2+(y-1)^2}=2$ ⟺ $\sqrt{x^2+(y-1)^2}=2-|y|$. On élève au carré, à condition que $2-|y|\geq0$ : $x^2+y^2-2y+1=4-4|y|+y^2$. Le lieu a pour équation $x^2-3=2y-4|y|$, avec $-2\leq y\leq2$.`,
+            },
+            {
+              kind: 'para',
+              text: R`**(4) Analyse.** Si $y\geq0$ : $x^2-3=-2y$, soit $y=\dfrac{3-x^2}{2}$. Si $y\leq0$ : $x^2-3=6y$, soit $y=\dfrac{x^2-3}{6}$. Dans les deux cas, le signe de $y$ impose $-\sqrt{3}\leq x\leq\sqrt{3}$, et $-2\leq y\leq2$ est alors vérifié.`,
+            },
+            {
+              kind: 'para',
+              text: R`**Conclusion.** Le lieu est formé de deux arcs de parabole, qui se rejoignent en $\left(-\sqrt{3}\,;0\right)$ et en $\left(\sqrt{3}\,;0\right)$. Il forme une courbe fermée autour de $M$.`,
+            },
+          ],
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'vectorPlane',
+            xMin: -2.4, xMax: 2.4, yMin: -1.2, yMax: 3.3,
+            curves: [
+              { fn: (x) => (3 - x * x) / 2, tone: 'accent', xMin: -Math.sqrt(3), xMax: Math.sqrt(3) },
+              { fn: (x) => (x * x - 3) / 6, tone: 'accent', xMin: -Math.sqrt(3), xMax: Math.sqrt(3) },
+            ],
+            vectors: [
+              { from: { x: 1, y: 1 }, to: { x: 0, y: 1 }, tone: 'good', dashed: true, arrow: false },
+              { from: { x: 1, y: 1 }, to: { x: 1, y: 0 }, tone: 'good', dashed: true, arrow: false },
+            ],
+            points: [
+              { x: 0, y: 1, label: 'M', tone: 'ink', labelPos: 'left' },
+              { x: 1, y: 1, label: 'P', tone: 'good', labelPos: 'right' },
+              { x: -2.1, y: 0, label: 'd', tone: 'ink', node: false, labelPos: 'above' },
+            ],
+            caption: R`lieu des points $P$ tels que $\mathrm{dist}(P\,;d)+PM=2$, avec $d$ l'axe des abscisses et $M(0\,;1)$ : deux arcs de parabole. Par exemple, $P(1\,;1)$ est à la distance 1 de $d$ et à la distance 1 de $M$`,
+          },
+        },
       ],
     },
-
     {
       id: 'methode-generatrices',
-      number: 5,
+      number: 9,
       title: 'Problèmes de lieux : méthode des génératrices',
       kicker: 'deux droites mobiles, un paramètre commun α — éliminer, factoriser, trier singulier/parasite/propre, restreindre',
       titreCourt: "Génératrices",
@@ -2810,6 +3243,7 @@ export const lieuxGeometriques: ChapterContent = {
         { question: "Rectangle $A(0\\,;0)$, $B(4\\,;0)$, $C(4\\,;6)$, $D(0\\,;6)$ : lieu de $(AY)\\cap(BZ)$ ?", reponse: 'Le segment ouvert (sans ses extrémités) de $(2\\,;0)$ à $(2\\,;3)$, sur la droite $x=2$.' },
         { question: "Qu'est-ce qu'un morceau singulier ?", reponse: "Un morceau où les deux génératrices coïncident pour une valeur précise de $\\alpha$." },
         { question: "Lieu du milieu d'une échelle de 6 m qui glisse contre un mur ?", reponse: "Le quart de cercle $x^2+y^2=9$, avec $x\\geq0$ et $y\\geq0$." },
+        { question: R`Un morceau singulier fait-il toujours partie du lieu ?`, reponse: R`Non : seulement si la valeur du paramètre qui le donne est permise par l'énoncé.` },
       ],
       blocks: [
         { kind: 'video', title: 'Méthode des génératrices (la vidéo traite aussi la représentation paramétrique)', youtubeId: 'YeIGZS6xZs0' },
@@ -3309,12 +3743,88 @@ export const lieuxGeometriques: ChapterContent = {
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 130. Lieux en contexte : un point qui bouge »',
         },
+        {
+          kind: 'definition',
+          label: 'Lieu singulier, lieu parasite, lieu proprement dit',
+          items: [
+            R`Pour trier les morceaux trouvés, on parle aussi de lieu singulier, de lieu parasite et de lieu proprement dit.`,
+            R`**Lieu singulier** : pour une valeur précise du paramètre, les deux génératrices sont confondues. Ce morceau n'est dans le lieu que si cette valeur du paramètre est permise par l'énoncé.`,
+            R`**Lieu parasite** : des points qui vérifient l'équation, mais pas les conditions de l'énoncé. L'intervalle du paramètre permet de les repérer.`,
+            R`**Lieu proprement dit** : ce qui reste, les points qui répondent vraiment à l'énoncé. C'est la partie « propre » du tri.`,
+          ],
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Exemple — les centres des rectangles inscrits dans un triangle',
+          blocks: [
+            {
+              kind: 'para',
+              text: R`**Énoncé.** $ABC$ est un triangle dont les angles en $A$ et en $B$ sont aigus. Un rectangle $MNPQ$ est inscrit dans le triangle : $M$ et $N$ sont sur $[AB]$, $P$ sur $[BC]$ et $Q$ sur $[CA]$. Cherche le lieu du centre $E$ du rectangle quand il change.`,
+            },
+            {
+              kind: 'para',
+              text: R`**(1) Repère.** Il y a des angles droits : repère orthonormé. L'axe des abscisses est $(AB)$, l'axe des ordonnées est la hauteur issue de $C$. On prend $C(0\,;1)$, $A(a\,;0)$ et $B(b\,;0)$, avec $a<0<b$.`,
+            },
+            {
+              kind: 'para',
+              text: R`**(2) Données.** $(AC) \equiv x+ay-a=0$ et $(BC) \equiv x+by-b=0$. Le côté $[QP]$ est sur une droite $y=\lambda$, avec $\lambda\in\,]0\,;1[$. Donc $Q(a(1-\lambda)\,;\lambda)$ et $P(b(1-\lambda)\,;\lambda)$, puis $M(a(1-\lambda)\,;0)$ et $N(b(1-\lambda)\,;0)$.`,
+            },
+            {
+              kind: 'para',
+              text: R`**(3) Équation, avec les médianes du rectangle.** Le centre $E$ est sur la médiane horizontale $y=\dfrac{\lambda}{2}$ et sur la médiane verticale $x=\dfrac{a+b}{2}(1-\lambda)$. La première donne $\lambda=2y$. On remplace dans la seconde : $2x=(a+b)(1-2y)$, soit $2x+2(a+b)y-(a+b)=0$.`,
+            },
+            {
+              kind: 'para',
+              text: R`**(4) Analyse.** C'est la droite qui passe par $I\left(\dfrac{a+b}{2}\,;0\right)$, le milieu de $[AB]$, et par $K\left(0\,;\dfrac{1}{2}\right)$, le milieu de la hauteur issue de $C$. Mais $\lambda\in\,]0\,;1[$ impose $0<y<\dfrac{1}{2}$. Le lieu proprement dit est le segment ouvert $]IK[$ ; le reste de la droite est un lieu parasite.`,
+            },
+            {
+              kind: 'para',
+              text: R`**Autre choix : les diagonales.** On peut prendre les diagonales $(MP)$ et $(NQ)$ comme génératrices : $\lambda x+(a-b)(1-\lambda)y-\lambda a(1-\lambda)=0$ et $\lambda x-(a-b)(1-\lambda)y-\lambda b(1-\lambda)=0$. En les soustrayant : $(a-b)(1-\lambda)(2y-\lambda)=0$. Comme $a\neq b$ et $\lambda\neq1$, il reste $\lambda=2y$.`,
+            },
+            {
+              kind: 'para',
+              text: R`On remplace $\lambda$ par $2y$ dans la première diagonale et on factorise : $y\left(2x+2(a+b)y-(a+b)\right)=0$. Le facteur $y$ vient de $\lambda=2y=0$ : pour $\lambda=0$, les deux diagonales seraient toutes les deux la droite $(AB)$. Mais $\lambda=0$ est exclu, car le rectangle serait aplati. La droite $(AB)$ ne fait donc pas partie du lieu : on retrouve le segment ouvert $]IK[$.`,
+            },
+          ],
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'vectorPlane',
+            xMin: -2.6, xMax: 3.6, yMin: -0.8, yMax: 5.0125,
+            vectors: [
+              { from: { x: -2, y: 0 }, to: { x: 3, y: 0 }, tone: 'ink', arrow: false },
+              { from: { x: 3, y: 0 }, to: { x: 0, y: 3 }, tone: 'ink', arrow: false },
+              { from: { x: 0, y: 3 }, to: { x: -2, y: 0 }, tone: 'ink', arrow: false },
+              { from: { x: 0, y: 0 }, to: { x: 0, y: 3 }, tone: 'faint', dashed: true, arrow: false },
+              { from: { x: -1.2, y: 0 }, to: { x: 1.8, y: 0 }, tone: 'accent', arrow: false },
+              { from: { x: 1.8, y: 0 }, to: { x: 1.8, y: 1.2 }, tone: 'accent', arrow: false },
+              { from: { x: 1.8, y: 1.2 }, to: { x: -1.2, y: 1.2 }, tone: 'accent', arrow: false },
+              { from: { x: -1.2, y: 1.2 }, to: { x: -1.2, y: 0 }, tone: 'accent', arrow: false },
+              { from: { x: -1.2, y: 0.6 }, to: { x: 1.8, y: 0.6 }, tone: 'faint', dashed: true, arrow: false },
+              { from: { x: 0.3, y: 0 }, to: { x: 0.3, y: 1.2 }, tone: 'faint', dashed: true, arrow: false },
+              { from: { x: 0.5, y: 0 }, to: { x: 0, y: 1.5 }, tone: 'good', arrow: false },
+            ],
+            points: [
+              { x: -2, y: 0, label: 'A', tone: 'ink', labelPos: 'below' },
+              { x: 3, y: 0, label: 'B', tone: 'ink', labelPos: 'below' },
+              { x: 0, y: 3, label: 'C', tone: 'ink', labelPos: 'above' },
+              { x: -1.2, y: 0, label: 'M', tone: 'accent', labelPos: 'below' },
+              { x: 1.8, y: 0, label: 'N', tone: 'accent', labelPos: 'below' },
+              { x: 1.8, y: 1.2, label: 'P', tone: 'accent', labelPos: 'right' },
+              { x: -1.2, y: 1.2, label: 'Q', tone: 'accent', labelPos: 'left' },
+              { x: 0.3, y: 0.6, label: 'E', tone: 'bad', labelPos: 'right' },
+              { x: 0.5, y: 0, label: 'I', tone: 'good', labelPos: 'right', open: true },
+              { x: 0, y: 1.5, label: 'K', tone: 'good', labelPos: 'left', open: true },
+            ],
+            caption: R`un rectangle $MNPQ$ inscrit dans le triangle : son centre $E$ est toujours sur le segment ouvert $]IK[$, en vert. $I$ est le milieu de $[AB]$, $K$ le milieu de la hauteur issue de $C$`,
+          },
+        },
       ],
     },
-
     {
       id: 'lieu-parametrique',
-      number: 6,
+      number: 10,
       title: 'Lieux définis par une représentation paramétrique',
       kicker: 'x = f(t), y = g(t) — éliminer t par une identité, puis décrire la partie réellement balayée',
       titreCourt: "Lieux paramétriques",
@@ -3336,7 +3846,7 @@ export const lieuxGeometriques: ChapterContent = {
         { question: "$x=\\dfrac{1}{t+1}$ : quelle valeur $x$ ne prend-il jamais ?", reponse: '$0$ : le point qui correspond est exclu du lieu.' },
       ],
       blocks: [
-        { kind: 'video', title: 'Lieu défini par une représentation paramétrique (suite de la vidéo de la section 5)', youtubeId: 'YeIGZS6xZs0' },
+        { kind: 'video', title: 'Lieu défini par une représentation paramétrique (suite de la vidéo sur la méthode des génératrices)', youtubeId: 'YeIGZS6xZs0' },
         {
           kind: 'definition',
           items: [
@@ -3518,6 +4028,64 @@ export const lieuxGeometriques: ChapterContent = {
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 131. Détective d\'erreurs : lieux, droites et cercles »',
         },
+        {
+          kind: 'exempleLibre',
+          label: 'Exemple — des pieds de perpendiculaires autour d’un cercle',
+          blocks: [
+            {
+              kind: 'para',
+              text: R`**Énoncé.** Un point $P$ parcourt le cercle de centre $O$ et de rayon 1. On note $Q$ et $R$ les pieds des perpendiculaires menées de $P$ à deux diamètres perpendiculaires. $M$ est le pied de la perpendiculaire menée de $P$ à la droite $(QR)$. Quel chemin suit $M$ ?`,
+            },
+            {
+              kind: 'para',
+              text: R`**Repère et paramètre.** Repère orthonormé de centre $O$, avec les deux diamètres sur les axes. $P(\cos\lambda\,;\sin\lambda)$, avec $\lambda\in[0\,;2\pi[$. Donc $Q(\cos\lambda\,;0)$ et $R(0\,;\sin\lambda)$.`,
+            },
+            {
+              kind: 'para',
+              text: R`**Les deux génératrices.** $(QR) \equiv (\sin\lambda)\,x+(\cos\lambda)\,y-\sin\lambda\cos\lambda=0$. La perpendiculaire à $(QR)$ menée par $P$ : $(\cos\lambda)\,x-(\sin\lambda)\,y-\cos^2\lambda+\sin^2\lambda=0$.`,
+            },
+            {
+              kind: 'para',
+              text: R`**Résoudre plutôt qu'éliminer.** Éliminer $\lambda$ serait très long. On résout plutôt le système en $x$ et $y$. On multiplie la première équation par $\sin\lambda$, la seconde par $\cos\lambda$, et on additionne : $x=\cos^3\lambda$. De la même façon, on trouve $y=\sin^3\lambda$.`,
+            },
+            {
+              kind: 'para',
+              text: R`**Conclusion.** On obtient une représentation paramétrique du lieu : $x=\cos^3\lambda$, $y=\sin^3\lambda$. C'est l'astroïde de l'exemple résolu plus haut. La méthode des génératrices peut donc mener à une représentation paramétrique plutôt qu'à une équation cartésienne.`,
+            },
+          ],
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'vectorPlane',
+            xMin: -1.6, xMax: 1.6, yMin: -1.5, yMax: 1.5,
+            circle: { cx: 0, cy: 0, r: 1, tone: 'faint' },
+            curves: [
+              { fn: (x) => Math.pow(Math.max(0, 1 - Math.pow(Math.abs(x), 2 / 3)), 1.5), tone: 'accent', xMin: -1, xMax: 1 },
+              { fn: (x) => -Math.pow(Math.max(0, 1 - Math.pow(Math.abs(x), 2 / 3)), 1.5), tone: 'accent', xMin: -1, xMax: 1 },
+            ],
+            vectors: [
+              { from: { x: 0.6428, y: 0 }, to: { x: 0, y: 0.766 }, tone: 'ink', arrow: false },
+              { from: { x: 0.6428, y: 0.766 }, to: { x: 0.6428, y: 0 }, tone: 'faint', dashed: true, arrow: false },
+              { from: { x: 0.6428, y: 0.766 }, to: { x: 0, y: 0.766 }, tone: 'faint', dashed: true, arrow: false },
+              { from: { x: 0.6428, y: 0.766 }, to: { x: 0.2656, y: 0.4495 }, tone: 'good', dashed: true, arrow: false },
+            ],
+            rightAngleMarkers: [{ vertex: { x: 0.2656, y: 0.4495 }, arm1: { x: 0, y: 0.766 }, arm2: { x: 0.6428, y: 0.766 } }],
+            points: [
+              { x: 0, y: 0, label: 'O', tone: 'ink', labelPos: 'below' },
+              { x: 0.6428, y: 0.766, label: 'P', tone: 'ink', labelPos: 'right' },
+              { x: 0.6428, y: 0, label: 'Q', tone: 'ink', labelPos: 'below' },
+              { x: 0, y: 0.766, label: 'R', tone: 'ink', labelPos: 'left' },
+              { x: 0.2656, y: 0.4495, label: 'M', tone: 'good', labelPos: 'below' },
+            ],
+            caption: R`pour $\lambda=50^\circ$ : $M$, pied de la perpendiculaire menée de $P$ à $(QR)$, est sur l'astroïde $x=\cos^3\lambda$, $y=\sin^3\lambda$`,
+          },
+        },
+        {
+          kind: 'historique',
+          titre: R`Des courbes qui portent un nom`,
+          text: R`L'astroïde peut aussi se tracer autrement. Un petit cercle roule sans glisser à l'intérieur d'un cercle quatre fois plus grand. Un point du petit cercle trace alors l'astroïde, avec ses quatre pointes : c'est une **hypocycloïde**. D'autres lieux célèbres portent un nom. La **cissoïde de Dioclès** vient de la Grèce antique : Dioclès s'en servait pour doubler le volume d'un cube. La **courbe d'Agnesi** porte le nom de **Maria Gaetana Agnesi**, qui l'étudie dans un livre d'analyse publié à Milan en 1748.`,
+        },
       ],
     },
   ],
@@ -3529,6 +4097,7 @@ export const lieuxGeometriques: ChapterContent = {
         formulas: [
           { text: '$ax+by+c=0$', condition: 'forme implicite — jamais $y=mx+p$ ; normale $(a\\,;b)$' },
           { text: '$m = -\\dfrac{a}{b}$', condition: 'pente, si $b\\neq0$' },
+          { text: '$m = \\dfrac{y_B-y_A}{x_B-x_A}$', condition: 'pente de la droite $(AB)$, si $x_A\\neq x_B$ ; $m=\\tan\\alpha$ en repère orthonormé' },
           { text: '$a_1b_2-a_2b_1=0$', condition: 'parallèles — ou $m_1=m_2$' },
           { text: '$a_1a_2+b_1b_2=0$', condition: 'perpendiculaires — ou $m_1 \\cdot m_2=-1$' },
           { text: '$\\tan\\theta=\\left|\\dfrac{m_2-m_1}{1+m_1m_2}\\right|$', condition: 'angle aigu entre deux droites, si $1+m_1m_2\\neq0$' },
@@ -3635,6 +4204,7 @@ export const lieuxGeometriques: ChapterContent = {
         ['Cercles inscrit et exinscrits', 'incentre $=\\dfrac{aA+bB+cC}{a+b+c}$ — jamais le centre de gravité ; 4 cercles tangents aux 3 côtés'],
         ['Tangentes depuis un point extérieur', '2, via $\\mathrm{dist}(O\\,;d)=r$ avec $a(x-x_P)+b(y-y_P)=0$ (verticale comprise) ; longueur $\\sqrt{OP^2-r^2}$'],
         ['Démontrer une propriété analytiquement', '4 étapes : repère adapté (sans perdre la généralité), paramètres génériques, traduire, développer'],
+        ['Méthode de traduction', '4 étapes : repère, traduction des données, équation du lieu, analyse du lieu (nature, points retirés)'],
         ['Démontrer un lieu', 'les deux inclusions (réciproque comprise), points exclus, lieu complet ou partie'],
         ['Natures fréquentes d’un lieu', 'vide, point, droite(s), demi-droites ou segment, cercle (privé de points), bande, polygone — et d’autres courbes'],
         ['$|x-p|+|y-q|=k$ vs $|x-p|-|y-q|=k$', 'losange borné vs lieu non borné (4 demi-droites)'],

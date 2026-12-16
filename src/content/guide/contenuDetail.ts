@@ -10306,7 +10306,43 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
   "points": [
    {
     "n": 1,
-    "id": "points-droites-remarquables",
+    "id": "choisir-repere",
+    "titre": "Choisir un repère",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "Repère orthonormé ou affine ?",
+      "tag": "repere-affine-widget"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "id": "caracteriser-droite",
+    "titre": "La droite (rappels)",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "Parallèles, perpendiculaires ou sécantes ?",
+      "tag": "relations-droites-widget"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "id": "problemes-droite",
+    "titre": "Problèmes sur les droites",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "La plus courte distance",
+      "tag": "distance-droite-widget"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "id": "triangle-coordonnees",
     "titre": "Points remarquables",
     "exercices": [
      {
@@ -10328,18 +10364,6 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ],
     "ateliers": [
      {
-      "nom": "Repère orthonormé ou affine ?",
-      "tag": "repere-affine-widget"
-     },
-     {
-      "nom": "Parallèles, perpendiculaires ou sécantes ?",
-      "tag": "relations-droites-widget"
-     },
-     {
-      "nom": "La plus courte distance",
-      "tag": "distance-droite-widget"
-     },
-     {
       "nom": "Les points remarquables du triangle",
       "tag": "points-remarquables-widget"
      },
@@ -10350,8 +10374,8 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 2,
-    "id": "cercles",
+    "n": 5,
+    "id": "equation-cercle",
     "titre": "Cercles",
     "exercices": [
      {
@@ -10369,14 +10393,6 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
        "Connaître"
       ],
       "href": "/entrainement/6e-6h/6gen125"
-     },
-     {
-      "titre": "Tangentes et position relative droite–cercle",
-      "code": "6gen126",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-6h/6gen126"
      }
     ],
     "ateliers": [
@@ -10391,7 +10407,24 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "nom": "Cercles de rayon r par deux points",
       "tag": "cercles-deux-points-widget"
-     },
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "id": "tangentes-cercle",
+    "titre": "Tangentes",
+    "exercices": [
+     {
+      "titre": "Tangentes et position relative droite–cercle",
+      "code": "6gen126",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-6h/6gen126"
+     }
+    ],
+    "ateliers": [
      {
       "nom": "Tangentes menées par un point",
       "tag": "tangentes-point-widget"
@@ -10403,7 +10436,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 3,
+    "n": 7,
     "id": "methode-generale-demonstration",
     "titre": "Démontrer en coordonnées",
     "exercices": [
@@ -10419,7 +10452,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     "ateliers": []
    },
    {
-    "n": 4,
+    "n": 8,
     "id": "lieux-elimination",
     "titre": "Lieux directs",
     "exercices": [
@@ -10456,7 +10489,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 5,
+    "n": 9,
     "id": "methode-generatrices",
     "titre": "Génératrices",
     "exercices": [
@@ -10489,7 +10522,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 6,
+    "n": 10,
     "id": "lieu-parametrique",
     "titre": "Lieux paramétriques",
     "exercices": [

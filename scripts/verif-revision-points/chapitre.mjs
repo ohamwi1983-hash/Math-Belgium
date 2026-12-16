@@ -5,6 +5,7 @@
  *   CHAPITRE_VERIF=complexes … : même contrôle pour le 6e (6h) « Nombres complexes » redécoupé en 15 points (15/12/2026).
  *   CHAPITRE_VERIF=probabilites … : même contrôle pour le 6e (6h) « Les probabilités » redécoupé en 12 points (15/12/2026).
  *   CHAPITRE_VERIF=integrales … : même contrôle pour le 6e (6h) « Intégrales et primitives » redécoupé en 17 points (16/12/2026).
+ *   CHAPITRE_VERIF=lieux … : même contrôle pour le 6e (6h) « Lieux géométriques » redécoupé en 10 points (16/12/2026).
  *   CHAPITRE_VERIF=combinatoire … : même contrôle pour le 6e (6h) « Analyse combinatoire » redécoupé en 14 points (16/12/2026).
  *   CHAPITRE_VERIF=variables-aleatoires … : même contrôle pour le 6e (6h) « Variables aléatoires » redécoupé en 13 points (16/12/2026).
  * Carte, les 11 points, Réviser, S'entraîner — 390 × 844 et 1 280 × 800, clair et sombre : aucun « $ » visible, aucune
@@ -53,6 +54,16 @@ const CONFIGS = {
     // Captures : les 12 points nés du redécoupage (ordinateur), trois d'entre eux sur téléphone (formules longues).
     captures: [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12],
     telephone: [1, 8, 11],
+  },
+  lieux: {
+    annee: '6e-6h',
+    ch: '/6e-6h/lieux-geometriques',
+    points: ['choisir-repere', 'caracteriser-droite', 'problemes-droite', 'triangle-coordonnees', 'equation-cercle', 'tangentes-cercle', 'methode-generale-demonstration', 'lieux-elimination', 'methode-generatrices', 'lieu-parametrique'],
+    partie: /outils de la géométrie analytique/i,
+    // Captures : les 6 points nés du redécoupage et les 4 points gardés qui reçoivent des blocs à la fin (ordinateur),
+    // trois points nouveaux sur téléphone (formules, figures).
+    captures: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    telephone: [0, 2, 5],
   },
   combinatoire: {
     annee: '6e-6h',

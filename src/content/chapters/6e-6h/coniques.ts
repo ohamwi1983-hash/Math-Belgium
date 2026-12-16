@@ -51,7 +51,7 @@ export const coniques: ChapterContent = {
       ],
       utilise: [
         { cible: '6e-6h/lieux-geometriques#lieux-elimination', poids: 'utile', rappel: 'Démontrer un lieu, c\'est prouver les deux inclusions (réciproque comprise) et exclure les points où la condition n\'a pas de sens.' },
-        { cible: '6e-6h/lieux-geometriques#points-droites-remarquables', poids: 'utile', rappel: 'Dans un repère dont les axes n\'ont pas la même unité, $x^2+y^2 = 4$ ne décrit plus un cercle : la formule de distance $\\sqrt{x^2+y^2}$ suppose un repère orthonormé.' },
+        { cible: '6e-6h/lieux-geometriques#choisir-repere', poids: 'utile', rappel: 'Dans un repère dont les axes n\'ont pas la même unité, $x^2+y^2 = 4$ ne décrit plus un cercle : la formule de distance $\\sqrt{x^2+y^2}$ suppose un repère orthonormé.' },
       ],
       blocks: [
         { kind: 'video', title: 'Identifier une conique (1/5) : la parabole — lampe de poche, foyer-directrice, construction', youtubeId: 'rvNL1CDMuNE' },
@@ -442,7 +442,7 @@ export const coniques: ChapterContent = {
           tag: 'repere-affine-widget',
           label: 'Manipule toi-même : un cercle aplati par les unités (rappel)',
           caption:
-            'Rappel de [[6e-6h/lieux-geometriques#points-droites-remarquables]]. Choisis le préréglage « Unités différentes » : les deux axes n’ont plus la même unité. Les points dont les coordonnées vérifient x² + y² = 4 ne forment plus un cercle. C’est une ellipse : le « cercle aplati » ci-dessus, vu autrement. Règle aussi l’angle entre les axes.',
+            'Rappel de [[6e-6h/lieux-geometriques#choisir-repere]]. Choisis le préréglage « Unités différentes » : les deux axes n’ont plus la même unité. Les points dont les coordonnées vérifient x² + y² = 4 ne forment plus un cercle. C’est une ellipse : le « cercle aplati » ci-dessus, vu autrement. Règle aussi l’angle entre les axes.',
         },
         {
           kind: 'exempleLibre',
@@ -730,7 +730,7 @@ export const coniques: ChapterContent = {
         { question: R`Sommet, foyer et directrice de $(y-2)^2=8(x-3)$ ?`, reponse: R`$2p=8$, $p=4$ : sommet $(3\,;2)$, foyer $(5\,;2)$, directrice $x=1$.` },
       ],
       utilise: [
-        { cible: '6e-6h/lieux-geometriques#points-droites-remarquables', poids: 'utile', rappel: 'Distance d\'un point à une droite $ax+by+c=0$ : $\\mathrm{dist}(P\\,;d) = \\dfrac{|ax_P+by_P+c|}{\\sqrt{a^2+b^2}}$ ; pour une verticale $x = k$, c\'est $|x_P - k|$.' },
+        { cible: '6e-6h/lieux-geometriques#problemes-droite', poids: 'utile', rappel: 'Distance d\'un point à une droite $ax+by+c=0$ : $\\mathrm{dist}(P\\,;d) = \\dfrac{|ax_P+by_P+c|}{\\sqrt{a^2+b^2}}$ ; pour une verticale $x = k$, c\'est $|x_P - k|$.' },
       ],
       blocks: [
         { kind: 'video', title: 'Excentricité (1/3) : un seul curseur e, trois courbes, caractérisation focale, équation générale', youtubeId: 'c1b3hbCqCl8' },
