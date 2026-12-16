@@ -134,7 +134,9 @@ try {
     if (!ANCIENS[s.id]) {
       const ajout = s.id === 'equationscomplexes' ? 1 : 0
       egal(sectionApres(s.id).blocks.length, s.blocks.length + ajout, `${s.id} : même nombre de blocs (+${ajout} à la fin)`)
-      for (const champ of ['essentiel', 'enTroisPhrases', 'cartes', 'utilise', 'title', 'kicker', 'titreCourt']) egal(sectionBrute(s.id)[champ], s[champ], `${s.id} : « ${champ} » inchangé`)
+      // Prérequis vers un AUTRE chapitre redécoupé depuis : cible suivie vers son héritier (6e 6h intégrales, 16/12/2026).
+      const suivi = (u) => u?.map((x) => ({ ...x, cible: x.cible.replace(/^6e-6h\/primitives-integrales#primitives$/, '6e-6h/primitives-integrales#primitives-usuelles') }))
+      for (const champ of ['essentiel', 'enTroisPhrases', 'cartes', 'utilise', 'title', 'kicker', 'titreCourt']) egal(sectionBrute(s.id)[champ], champ === 'utilise' ? suivi(s[champ]) : s[champ], `${s.id} : « ${champ} » inchangé`)
     }
   }
   egal(RETOUCHES.size, retouches.length, 'toutes les retouches annoncées sont faites')

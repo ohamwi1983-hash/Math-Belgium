@@ -4,6 +4,7 @@
  *   PORT_VERIF=4196 node scripts/verif-revision-points/chapitre.mjs <dist> [dossier des captures] [dist d'avant]
  *   CHAPITRE_VERIF=complexes … : même contrôle pour le 6e (6h) « Nombres complexes » redécoupé en 15 points (15/12/2026).
  *   CHAPITRE_VERIF=probabilites … : même contrôle pour le 6e (6h) « Les probabilités » redécoupé en 12 points (15/12/2026).
+ *   CHAPITRE_VERIF=integrales … : même contrôle pour le 6e (6h) « Intégrales et primitives » redécoupé en 17 points (16/12/2026).
  * Carte, les 11 points, Réviser, S'entraîner — 390 × 844 et 1 280 × 800, clair et sombre : aucun « $ » visible, aucune
  * formule KaTeX en erreur, aucun débordement horizontal, 0 erreur console. Captures (panneaux fermés) : carte après (et avant
  * si le build d'avant est donné), points 6 à 9 sur téléphone et ordinateur (complexes : points 1 à 10, et 2, 3, 9 sur téléphone).
@@ -41,6 +42,15 @@ const CONFIGS = {
     // Captures : les 11 points nés du redécoupage (ordinateur), trois d'entre eux sur téléphone (tableaux larges).
     captures: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
     telephone: [0, 2, 6],
+  },
+  integrales: {
+    annee: '6e-6h',
+    ch: '/6e-6h/primitives-integrales',
+    points: ['integrale-definie', 'approximation-numerique', 'proprietes-integrale', 'notion-primitive', 'theoreme-fondamental', 'primitives-usuelles', 'conditioninitiale', 'substitution', 'changement-variable', 'integration-parties', 'fonctions-trigonometriques', 'fractions-rationnelles', 'calcul-integrale-definie', 'aires', 'volumes', 'longueurarc', 'problemes'],
+    partie: /méthodes d'intégration/i,
+    // Captures : les 12 points nés du redécoupage (ordinateur), trois d'entre eux sur téléphone (formules longues).
+    captures: [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12],
+    telephone: [1, 8, 11],
   },
 }
 const CONFIG = CONFIGS[process.env.CHAPITRE_VERIF || '4e']
