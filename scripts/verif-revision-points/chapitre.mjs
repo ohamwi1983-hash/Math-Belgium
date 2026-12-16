@@ -5,6 +5,7 @@
  *   CHAPITRE_VERIF=complexes … : même contrôle pour le 6e (6h) « Nombres complexes » redécoupé en 15 points (15/12/2026).
  *   CHAPITRE_VERIF=probabilites … : même contrôle pour le 6e (6h) « Les probabilités » redécoupé en 12 points (15/12/2026).
  *   CHAPITRE_VERIF=integrales … : même contrôle pour le 6e (6h) « Intégrales et primitives » redécoupé en 17 points (16/12/2026).
+ *   CHAPITRE_VERIF=combinatoire … : même contrôle pour le 6e (6h) « Analyse combinatoire » redécoupé en 14 points (16/12/2026).
  * Carte, les 11 points, Réviser, S'entraîner — 390 × 844 et 1 280 × 800, clair et sombre : aucun « $ » visible, aucune
  * formule KaTeX en erreur, aucun débordement horizontal, 0 erreur console. Captures (panneaux fermés) : carte après (et avant
  * si le build d'avant est donné), points 6 à 9 sur téléphone et ordinateur (complexes : points 1 à 10, et 2, 3, 9 sur téléphone).
@@ -51,6 +52,15 @@ const CONFIGS = {
     // Captures : les 12 points nés du redécoupage (ordinateur), trois d'entre eux sur téléphone (formules longues).
     captures: [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12],
     telephone: [1, 8, 11],
+  },
+  combinatoire: {
+    annee: '6e-6h',
+    ch: '/6e-6h/analyse-combinatoire',
+    points: ['denombrer-groupements', 'arrangements-simples', 'arrangements-repetition', 'permutations-simples', 'permutations-repetition', 'combinaisons-simples', 'combinaisons-repetition', 'choisir-groupement', 'denombrements-combines', 'triangle-de-pascal', 'binome-newton', 'denombrementproblemes', 'probabilitehypergeometrique', 'binomialesequence'],
+    partie: /dénombrer : les groupements/i,
+    // Captures : les 11 points nés du redécoupage (ordinateur), trois d'entre eux sur téléphone (tableaux, figures).
+    captures: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    telephone: [0, 7, 9],
   },
 }
 const CONFIG = CONFIGS[process.env.CHAPITRE_VERIF || '4e']

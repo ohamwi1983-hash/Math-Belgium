@@ -1295,7 +1295,7 @@ export const analyseCombinatoire: ChapterContent = {
         },
         {
           kind: 'featureTable',
-          caption: R`Tirer $p$ boules dans une urne de $n$ boules numérotées : le groupement qui correspond.`,
+          caption: R`Tirer p boules dans une urne de n boules numérotées : le groupement qui correspond.`,
           headers: ['Façon de tirer', 'Groupement', 'Nombre'],
           rows: [
             [R`avec remise, en notant l'ordre`, R`arrangement avec répétition`, R`$B_n^p = n^p$`],
