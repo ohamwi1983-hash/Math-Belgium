@@ -47,13 +47,25 @@ export type ChoixFacettes = (string | null)[];
 const LETTRE = /^\s*(?:(?:[Ff]amille\s+)?(?:[A-Z]\d{0,2}|\d{1,2})\s*(?:·|—|–|:|\))|\d{1,2}[a-z]?\.)\s+/;
 const TIRET = /\s+[—–]\s+/;
 
-/** Lettre ou numéro de famille en tête, retiré (« A · Jet d'eau » → « Jet d'eau »). */
+const LETTRE_SEULE = /^[A-Z]\d{0,2}$/;
+
+/**
+ * Lettre ou numéro de famille en tête retiré (« A · Jet d'eau » → « Jet d'eau »), et lettre seule entre deux « — »
+ * (« Exponentielle — A — Même base » → « Exponentielle — Même base »).
+ */
 export function sansLettre(libelle: string): string {
-  const t = libelle.trim();
+  let t = libelle.trim();
   const m = LETTRE.exec(t);
-  if (!m) return t;
-  const reste = t.slice(m[0].length).trim();
-  return reste.length > 0 ? reste : t;
+  if (m) {
+    const reste = t.slice(m[0].length).trim();
+    if (reste.length > 0) t = reste;
+  }
+  const parties = t.split(TIRET);
+  if (parties.length > 2) {
+    const gardees = parties.filter((p, i) => i === 0 || i === parties.length - 1 || !LETTRE_SEULE.test(p.trim()));
+    if (gardees.length !== parties.length) t = gardees.join(" — ");
+  }
+  return t;
 }
 
 /** Précision finale entre parenthèses mise à part (« Équation (seuil ponctuel) » → « Équation » + « seuil ponctuel »). */
