@@ -179,7 +179,7 @@ try {
     await page.goto(`${BASE}${CH}#reviser`)
     await page.waitForSelector('.teste-toi-portee', { timeout: 10000 }).catch(() => {})
     const portee = await page.locator('.teste-toi-portee').first().innerText().catch(() => '')
-    verifier(/points 2, 3, 5, 6 et 12/.test(portee), `${nom} : Réviser → cartes des points lus 2, 3, 5, 6 et 12 (« ${portee.slice(0, 120)} »)`)
+    verifier(/points 2, 3, 5, 6, 12 et 13/.test(portee), `${nom} : Réviser → cartes des points lus (héritiers de « lire », « algebrique ») et du dernier ouvert (« transformations », par l'ancienne adresse) : 2, 3, 5, 6, 12 et 13 (« ${portee.slice(0, 120)} »)`)
     verifier(erreurs.length === 0, `${nom} : 0 erreur console (${erreurs.slice(0, 3).join(' | ')})`)
     await ctx.close()
   }

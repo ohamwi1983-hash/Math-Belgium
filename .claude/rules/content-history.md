@@ -5989,8 +5989,17 @@ exercices 1–13).
   ou égaux » : le site écrit « 3 (compris) ») ; p. 79, « on résout l'équation y = 0 » (le site : f(x) = 0) ; p. 82, « un
   changement du graphique » (il manque « de concavité ») ; p. 86, tableau des transformations muet sur un k négatif (le site
   l'ajoute) ; numérotation « 4.1 … 4.10 », « fiche support », « fig. » non repris.
-- **Preuves** : `scripts/verif-revision-points/purs-fonctions-reference.mjs` (PURS contrôles), `navigateur-fonctions-reference.mjs`
-  (NAV contrôles) et `chapitre.mjs` avec `CHAPITRE_VERIF=fonctions-reference` (CHAP contrôles). RESTE
+- **Fusion avec « La fonction du second degré » redécoupée** (75dfdaf6) : ses liens dans ce chapitre (intuition de
+  l'ancienne introduction, `utilise` et paragraphe de `transformations`) visent `#translations` au lieu de `#transformer` ;
+  `purs-fonctions-reference.mjs` les ramène à l'ancienne cible avant de comparer (`versAvantSD`). Les liens vers
+  « Équations et inéquations du second degré » ne changent pas (`#algebrique` gardé : rien à suivre).
+- **Preuves** : `scripts/verif-revision-points/purs-fonctions-reference.mjs` (511 contrôles), `navigateur-fonctions-reference.mjs`
+  (35 contrôles : ancienne progression, anciennes adresses, page de classe et plan d'avant, carnet, ordre des points 0023, annotations
+  de projection) et `chapitre.mjs` avec `CHAPITRE_VERIF=fonctions-reference` (363 contrôles : 390 ⁄ 1 280, clair ⁄ sombre,
+  0 « $ », 0 erreur KaTeX, 0 débordement, 0 erreur console). Aussi : build complet, `verifier-correspondance-points` (15
+  chapitres, 40 anciens points), `verifier-liens-chapitres`, `controle:lisibilite`, `controle:lecture` (66 904 formules),
+  `test:lecture` (231 ⁄ 231), `verifier-enonces-evaluation`, guide (`verif-guide` 1 417, `verif-contenu` 539, `verif-galeries`
+  225), `tester-page-classe-eleve` (82), `verif-espace/verif.mjs` (382) et `verif-pas-compris.mjs` (867) sur un build de test, tous les `purs-*.mjs` et `ajouts-calcul-vectoriel.mjs` l'un après l'autre (0 échec).
 
 ## 5e (4h), Chapitre 2 — lots B, C et D de l'audit (générateurs 5gen6–5gen13)
 
