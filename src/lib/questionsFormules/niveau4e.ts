@@ -818,12 +818,14 @@ export const FORMULES_4E: BanqueFormules = {
         corrige: r`Si deux droites sécantes de l'un sont parallèles à deux droites de l'autre.`,
       },
     ],
-    percee: [
+    'point-de-percee': [
       {
         id: 'percee-plan-auxiliaire',
         enonce: r`Décris la méthode du plan auxiliaire pour trouver le point de percée d'une droite $d$ dans un plan $\alpha$.`,
         corrige: r`On choisit un plan auxiliaire $\pi$ qui contient $d$ et qui coupe $\alpha$ ; on détermine la droite $b$ commune à $\pi$ et $\alpha$ ; le point de percée est l'intersection de $d$ et $b$, coplanaires dans $\pi$.`,
       },
+    ],
+    'intersection-plans': [
       {
         id: 'percee-theoreme-toit',
         enonce: r`Énonce le théorème du toit : deux plans sécants contiennent chacun une droite, et ces deux droites sont parallèles. Que peut-on dire de la droite d'intersection des deux plans ?`,

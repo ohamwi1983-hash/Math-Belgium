@@ -1,7 +1,7 @@
 import type { EtapeCorrection, LigneCalcul } from "../../../export/genererFeuilleExercices";
 import { calcul, ligne, piege, resultat, texte, utilise } from "../../../export/corrigeTableau";
 import type { ExercicePercee } from "../../core/perceePlanAuxiliaire.types";
-import { COURS_PERCEE, droiteTex, lignePointPlan, lignesPointCommun, phrase, planTex, type FigureEspace, type PointDefini } from "../../ui/corrigeEspace1";
+import { COURS_POINT_DE_PERCEE, droiteTex, lignePointPlan, lignesPointCommun, phrase, planTex, type FigureEspace, type PointDefini } from "../../ui/corrigeEspace1";
 import { figurePerceeSvg } from "../../ui/figurePercee";
 import { elementsFinaux, faceDuPlan, legendeFinale, nomB, nomDroite, nomPlan, phraseNomsConstruits, phrasePositionPercee, pointsDeLaPaire } from "../../ui/formatPercee";
 
@@ -54,15 +54,15 @@ export function correctionDetailleePercee(e: E, optionIndex: number = e.referenc
     ligne(`${d}\\cap${ALPHA}=\\{P\\}`, "point de percée de d dans α"),
   ];
   return [
-    utilise("a", phrase(`On choisit un plan auxiliaire $\\pi$ qui contient la droite $d$ ${COURS_PERCEE} : il suffit qu'il contienne deux de ses points. Il coupe alors $\\alpha$ suivant une droite $b$, et le point de percée est l'intersection de $d$ et $b$, deux droites du plan $\\pi$.`)),
+    utilise("a", phrase(`On choisit un plan auxiliaire $\\pi$ qui contient la droite $d$ ${COURS_POINT_DE_PERCEE} : il suffit qu'il contienne deux de ses points. Il coupe alors $\\alpha$ suivant une droite $b$, et le point de percée est l'intersection de $d$ et $b$, deux droites du plan $\\pi$.`)),
     calcul("a", lignesA),
     resultat("a", phrase(`$\\pi=${PI}$${face ? ` (${face})` : ""} contient $d=${d}$.`)),
     piege("a", [texte("Un plan qui ne contient qu'un seul point de d ne convient pas : d le percerait, au lieu d'y être contenue.")]),
-    utilise("b", phrase(`Deux points distincts communs à $\\pi$ et $\\alpha$ donnent leur droite d'intersection $b$ ${COURS_PERCEE} : un point nommé qui est dans les deux plans, ou le point de rencontre de deux droites d'une même face, l'une dans $\\pi$, l'autre dans $\\alpha$.`)),
+    utilise("b", phrase(`Deux points distincts communs à $\\pi$ et $\\alpha$ donnent leur droite d'intersection $b$ ${COURS_POINT_DE_PERCEE} : un point nommé qui est dans les deux plans, ou le point de rencontre de deux droites d'une même face, l'une dans $\\pi$, l'autre dans $\\alpha$.`)),
     calcul("b", lignesB),
     resultat("b", phrase(`${phraseNomsConstruits(s, paire)} La droite commune à $\\pi$ et $\\alpha$ est $b=${bT}$.`.trim())),
     piege("b", [texte("Deux droites qui se croisent sur le dessin sans être dans une même face peuvent être gauches : leur « point de rencontre » n'existe pas.")]),
-    utilise("c", phrase(`$d$ et $b$ sont deux droites du plan $\\pi$, non parallèles : elles se coupent en un point $P$, qui est sur $b$, donc dans $\\alpha$ ${COURS_PERCEE}.`)),
+    utilise("c", phrase(`$d$ et $b$ sont deux droites du plan $\\pi$, non parallèles : elles se coupent en un point $P$, qui est sur $b$, donc dans $\\alpha$ ${COURS_POINT_DE_PERCEE}.`)),
     calcul("c", lignesC),
     {
       ...resultat("c", phrase(`$P=${d}\\cap${bT}$ est le point de percée de $d=${nomDroite(e)}$ dans $\\alpha=${nomPlan(alpha)}$. ${phrasePositionPercee(e)} ${legendeFinale()}`)),

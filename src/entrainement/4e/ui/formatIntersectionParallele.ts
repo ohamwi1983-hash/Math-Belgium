@@ -301,7 +301,7 @@ function aides(e: E): F[][] {
   const d = e.direction!;
   return [
     [[T("Un point commun à deux plans : la rencontre de deux droites, une de chaque plan, tracées dans une même face (cours, point 5).")], [T(`Cherche dans la face ${face(e.face0)} une droite de chaque plan.`)]],
-    [[T("Théorème du toit (cours, point 8) : si deux plans sécants contiennent deux droites parallèles, leur droite d'intersection est parallèle à ces droites.")], [T(`Cherche dans chaque plan une droite parallèle à une arête : ${droite(d.cotesAxe[0])} et ${droite(d.cotesAxe[1])}.`)]],
+    [[T("Théorème du toit (cours, point 9) : si deux plans sécants contiennent deux droites parallèles, leur droite d'intersection est parallèle à ces droites.")], [T(`Cherche dans chaque plan une droite parallèle à une arête : ${droite(d.cotesAxe[0])} et ${droite(d.cotesAxe[1])}.`)]],
     [[T("La droite d'intersection passe par K avec la direction trouvée : elle traverse le solide jusqu'à la face opposée.")], [T(`Dans la face ${face(e.face1)}, les côtés des deux plans se coupent en un second point commun.`)]],
   ];
 }

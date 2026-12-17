@@ -301,7 +301,7 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'geometrie-dans-espace', sectionId: 'trois-plans', generatorId: 'gen101', label: 'Positions de deux plans et de trois plans (gen101)', processus: 2 },
   { chapitreSlug: 'geometrie-dans-espace', sectionId: 'trois-plans', generatorId: 'gen135', label: 'Réalité ou illusion ? (gen135)', processus: 3 },
   { chapitreSlug: 'geometrie-dans-espace', sectionId: 'parallelisme', generatorId: 'gen103', label: 'Démontrer un parallélisme (gen103)', processus: 3 },
-  { chapitreSlug: 'geometrie-dans-espace', sectionId: 'percee', generatorId: 'gen102', label: 'Point de percée par plan auxiliaire (gen102)', processus: 2 },
+  { chapitreSlug: 'geometrie-dans-espace', sectionId: 'point-de-percee', generatorId: 'gen102', label: 'Point de percée par plan auxiliaire (gen102)', processus: 2 },
   { chapitreSlug: 'geometrie-dans-espace', sectionId: 'cavaliere', generatorId: 'gen104', label: 'Dessiner en perspective cavalière (gen104)', processus: 2 },
   { chapitreSlug: 'geometrie-dans-espace', sectionId: 'cavaliere', generatorId: 'gen133', label: 'Lire un solide en perspective : vocabulaire et positions (gen133)', processus: 1 },
   { chapitreSlug: 'geometrie-dans-espace', sectionId: 'deux-plans', generatorId: 'gen134', label: 'Intersection de deux plans par parallélisme (gen134)', processus: 2 },

@@ -99,5 +99,5 @@ export const adaptateurEvaluationIntersectionParallele: AdaptateurFeuilleExercic
   correctionDetaillee: correctionDetailleeIntersectionParallele,
   bareme,
   enoncePapier,
-  titrePapier: (e) => (e.variante === "faces-paralleles" ? { titre: "Positions de deux plans", sectionId: "deux-plans" } : { titre: "Intersection de deux plans", sectionId: "percee" }),
+  titrePapier: (e) => (e.variante === "faces-paralleles" ? { titre: "Positions de deux plans", sectionId: "deux-plans" } : { titre: "Intersection de deux plans", sectionId: "intersection-plans" }),
 };

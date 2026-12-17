@@ -6,15 +6,15 @@ export const CONTENU: ResumeContenu = {
  "chiffres": {
   "annees": 5,
   "chapitres": 41,
-  "points": 448,
+  "points": 449,
   "exercices": 650,
   "quiz": 35,
   "ateliers": 293,
-  "exemples": 1505,
-  "demonstrations": 400,
-  "cartes": 1601,
-  "mots": 2141,
-  "figures": 762
+  "exemples": 1507,
+  "demonstrations": 402,
+  "cartes": 1606,
+  "mots": 2142,
+  "figures": 769
  },
  "annees": [
   {
@@ -94,12 +94,12 @@ export const CONTENU: ResumeContenu = {
     {
      "slug": "geometrie-dans-espace",
      "titre": "Géométrie dans l'espace",
-     "points": 13,
+     "points": 14,
      "exercices": 15,
      "ateliers": 11,
-     "exemples": 14,
-     "cartes": 44,
-     "mots": 46
+     "exemples": 16,
+     "cartes": 49,
+     "mots": 47
     }
    ]
   },

@@ -14,6 +14,8 @@
  *   CHAPITRE_VERIF=exponentielles … : même contrôle pour le 6e (6h) « Fonctions exponentielles » redécoupé en 12 points (17/12/2026).
  *   CHAPITRE_VERIF=calcul-vectoriel … : même contrôle pour le 4e « Calcul vectoriel » enrichi sans redécoupage (17/12/2026).
  *   CHAPITRE_VERIF=geometrie-analytique … : même contrôle pour le 4e « Géométrie analytique plane » redécoupé en 15 points (17/12/2026).
+ *   CHAPITRE_VERIF=geometrie-espace … : même contrôle pour le 4e « Géométrie dans l'espace » redécoupé en 14 points (17/12/2026) ;
+ *     blocs repliés OUVERTS avant chaque capture (`ouvrir`), pour montrer les blocs nouveaux.
  * Carte, les 11 points, Réviser, S'entraîner — 390 × 844 et 1 280 × 800, clair et sombre : aucun « $ » visible, aucune
  * formule KaTeX en erreur, aucun débordement horizontal, 0 erreur console. Captures (panneaux fermés) : carte après (et avant
  * si le build d'avant est donné), points 6 à 9 sur téléphone et ordinateur (complexes : points 1 à 10, et 2, 3, 9 sur téléphone).
@@ -148,6 +150,17 @@ const CONFIGS = {
     captures: [0, 1, 2, 3, 5, 6, 11, 12],
     telephone: [0, 3, 12],
   },
+  'geometrie-espace': {
+    annee: '4e',
+    ch: '/4e/geometrie-dans-espace',
+    points: ['cavaliere', 'determiner-plan', 'deux-droites', 'position', 'deux-plans', 'trois-plans', 'parallelisme', 'point-de-percee', 'intersection-plans', 'section', 'fenetre-durer', 'point-de-fuite', 'ombre', 'revision'],
+    partie: /constructions sur un solide/i,
+    // Captures : les 2 points nés du redécoupage et les 8 points gardés qui gagnent des blocs (ordinateur), trois sur
+    // téléphone (point de percée, intersection, point de fuite), blocs repliés ouverts.
+    captures: [0, 1, 2, 4, 6, 7, 8, 9, 10, 11],
+    telephone: [7, 8, 11],
+    ouvrir: true,
+  },
 }
 const CONFIG = CONFIGS[process.env.CHAPITRE_VERIF || '4e']
 const CH = CONFIG.ch
@@ -218,7 +231,24 @@ try {
       verifier(visible, `${nom} : point ${i + 1} (${p}) affiché`)
       await page.waitForTimeout(250)
       await controles(page, `${nom} point ${i + 1}`)
-      if (!sombre && (mobile ? CONFIG.telephone : CONFIG.captures).includes(i)) await capturer(page, join(CAPTURES, `point-${i + 1}-${p}-${mobile ? 'telephone' : 'ordinateur'}`))
+      if (!sombre && (mobile ? CONFIG.telephone : CONFIG.captures).includes(i)) {
+        if (CONFIG.ouvrir) {
+          // Blocs repliés (exemples, démonstrations) ouverts pour la capture, puis mêmes contrôles une fois ouverts.
+          await page.evaluate((id) => {
+            const zone = document.getElementById(id)?.closest('.chapter-layout') ?? document
+            for (const d of zone.querySelectorAll('details:not([open])')) d.open = true
+            for (const b of zone.querySelectorAll('.tiroir-bouton[aria-expanded="false"]')) b.click()
+          }, p)
+          await page.waitForTimeout(400)
+          // Pas à pas des exemples : « Tout montrer » dans chaque tiroir ouvert.
+          await page.evaluate(() => {
+            for (const b of document.querySelectorAll('button')) if (/^\s*Tout montrer\s*$/.test(b.textContent ?? '')) b.click()
+          })
+          await page.waitForTimeout(500)
+          await controles(page, `${nom} point ${i + 1} ouvert`)
+        }
+        await capturer(page, join(CAPTURES, `point-${i + 1}-${p}-${mobile ? 'telephone' : 'ordinateur'}`))
+      }
     }
     for (const vue of ['reviser', 'entrainer']) {
       await page.goto(`http://localhost:${PORT}${CH}#${vue}`)

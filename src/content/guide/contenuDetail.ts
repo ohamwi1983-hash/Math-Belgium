@@ -2065,7 +2065,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
    },
    {
     "n": 8,
-    "id": "percee",
+    "id": "point-de-percee",
     "titre": "Point de percée",
     "exercices": [
      {
@@ -2075,14 +2075,6 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
        "Appliquer"
       ],
       "href": "/entrainement/4e/gen102"
-     },
-     {
-      "titre": "Intersection de deux plans : un point et une direction",
-      "code": "gen134",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/4e/gen134"
      }
     ],
     "ateliers": [
@@ -2094,6 +2086,22 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
    },
    {
     "n": 9,
+    "id": "intersection-plans",
+    "titre": "Intersection de deux plans",
+    "exercices": [
+     {
+      "titre": "Intersection de deux plans : un point et une direction",
+      "code": "gen134",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/4e/gen134"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 10,
     "id": "section",
     "titre": "Section plane",
     "exercices": [
@@ -2114,7 +2122,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 10,
+    "n": 11,
     "id": "fenetre-durer",
     "titre": "La fenêtre de Dürer",
     "exercices": [],
@@ -2126,7 +2134,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 11,
+    "n": 12,
     "id": "point-de-fuite",
     "titre": "Point de fuite",
     "exercices": [
@@ -2147,7 +2155,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 12,
+    "n": 13,
     "id": "ombre",
     "titre": "Ombre au soleil",
     "exercices": [
@@ -2176,7 +2184,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 13,
+    "n": 14,
     "id": "revision",
     "titre": "Révision : vrai ou faux",
     "exercices": [

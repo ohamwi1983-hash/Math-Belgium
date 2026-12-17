@@ -5792,6 +5792,70 @@ S1–S11 du manuel 4e (chapitre « Géométrie analytique plane », p. 171–198
   0 débordement, 0 erreur console). `purs-coniques.mjs` ramène le lien suivi à `#parabole` avant de comparer (`versAvantGeo`). Espace professeur : les fixtures de `verif-espace` ne citaient pas ce chapitre (rien à réécrire) ;
   `verif.mjs` (382), `verif-pas-compris` (867), `tester-page-classe-eleve` (82) repassent. Non-régression : tous les `purs*.mjs`
   (l'un après l'autre), `verif-guide` (1 417), `verif-contenu` (539), `verif-galeries` (225), inventaire du guide à jour,
+
+## 4e, Chapitre 8 — Géométrie dans l'espace : redécoupage en 14 points sur les synthèses du manuel (17/12/2026)
+
+Douzième chapitre redécoupé (même mécanisme, `content-authoring.md`, « Redécouper un chapitre »). 13 points → 14, sur les
+synthèses S1–S12 du manuel (chapitre « Géométrie dans l'espace », p. 95–114 ; explorations 1–9 p. 97–104 ; exercices 1–11
+p. 115–122). Le site suivait déjà les synthèses une à une, sauf S8 et S9 réunies dans le point `percee` : c'est le seul point
+coupé. Ids comparés aux sections des autres années (6e (4h) `analytique-espace` a déjà `intersection-deux-plans`).
+- **Plan** : « Dessiner l'espace, positionner droites et plans » 1–7 GARDÉS (`cavaliere` … `parallelisme`) ; « Constructions
+  sur un solide » : 8 `point-de-percee` (`anciensIds: ['percee']`, S8 : titre « Point de percée d'une droite dans un plan »,
+  première phrase de « L'essentiel », blocs 0–5 et carte gen102), 9 `intersection-plans` (S9 : le sous-titre « Intersection de
+  deux plans » GARDÉ en tête — clé du carnet —, « 2 méthodes », théorème du toit et sa démonstration, les deux exemples, carte
+  gen134 « un point et une direction »), 10 `section` ; « Perspective centrale et ombres » 11–14 GARDÉS. Les deux héritiers
+  reçoivent leurs blocs nouveaux AVANT leur carte « S'entraîner » (un point né du découpage n'a pas de rangs à garder).
+- **Ajouts depuis le manuel** (25 blocs, français facile, aucune photo ni phrase du manuel ; figures calculées : vraie
+  projection cavalière ou centrale, intersections vérifiées) : point 1 — la perspective cavalière est une **perspective
+  parallèle**, tableau « ce que garde la perspective parallèle » (appartenance, alignement, parallélisme, intersection, rapport
+  sur une droite), « Le tableau se lit dans un seul sens » (alignés ⁄ sécants ⁄ parallèles sur le dessin ≠ dans la réalité, non
+  alignés → non alignés, vraie grandeur seulement dans un plan parallèle à la feuille), « Le sais-tu ? » « cavalière » (butte
+  de terre des forteresses, rouleaux peints de Chine et du Japon, Fra Filippo Lippi à Prato, vers 1452–1465, « Le Banquet
+  d'Hérode ») ; point 2 — trois pieds de longueurs différentes : le tabouret penche sans boiter, piquets sous une planche ;
+  « Dessiner un plan, une droite » (parallélogramme, deux points ne fixent ni plan ni cercle) ; point 3 — exemple « trois paires
+  de droites dans le cube » ((AG) ⁄ (CE) sécantes, (BD) ⁄ (FH) parallèles, (EB) ⁄ (DG) gauches, avec figure) et l'astuce de
+  l'exploration 2 « Deux bâtons se touchent-ils ? Passe par le sol » (pieds, croisement des traces, verticale) ; point 5 —
+  démonstration par l'absurde « la droite commune passe par le point commun » (S5 a) ; point 7 — « Les critères marchent aussi
+  dans l'autre sens » (S7 « si et seulement si ») et « Vrai ou faux ? » de l'exploration 4 (contre-exemples dans le cube) ;
+  point 8 — exemple « une perche au-dessus du sol » (plan vertical, pieds M₁ et N₁ : le « plan projetant » de S8) et figure ;
+  point 9 — démonstration « trois points alignés sur une pyramide » (exercice 11 : I, J, K dans (MNP) et (ABC) ; cas
+  (MP) ∥ (AC) par le théorème du toit ; aucun point : plans parallèles) et figure ; point 10 — tableau des faces (exercices 6
+  et 7, sur l'exemple du tétraèdre du site) et sa lecture, « Un solide avec un creux » (exercice 8) ; point 11 — « Le sais-tu ? »
+  « Dürer dessine les machines à dessiner » (Instruction sur la manière de mesurer, 1525 ; le voile d'Alberti, De pictura,
+  1435 ; perspicere), gravure du luth de 1525 (domaine public, Wikimedia Commons, `public/images/historique/durer-luth.jpg`) ;
+  point 12 — deux points de fuite (boîte vue par un coin, figure en vraie perspective centrale) et plan incliné (rampe, toit :
+  point de fuite au-dessus ⁄ en dessous de la ligne d'horizon, à la verticale de F, et pourquoi), figure. Cartes nouvelles (5),
+  mot du lexique « perspective parallèle ». Le cas « trois plans qui ont une même droite commune », oublié par le manuel (S6),
+  était déjà au point 6 (texte, figure du livre ouvert, démonstration) ; « Réalité ou illusion ? » (exercice 1) a déjà gen135.
+- **Retouches** (2, formules identiques) : renvoi du point 5 vers la droite d'intersection → `[[#intersection-plans]]` ; encart
+  Alberti du point 12 : « De pictura (1435), en latin » au lieu de « Della Pittura (1435) » (la version italienne date de 1436).
+- **Suivi** : lexique (`point de percée`, `plan auxiliaire` → 8 ; `théorème du toit`, `faîtage` → 9) ; `generateursPilote.ts`
+  (gen102 → `point-de-percee`) ; `ENONCES_DEMONSTRATION` par point (+ 4 énoncés : trois paires de droites, droite commune, perche,
+  trois points alignés), `QUESTIONS_COMPREHENSION` (une par héritier), « Formule » (`niveau4e.ts`, ids gardés) ; `titrePapier` de
+  gen103 « alignés » et gen134 (`sectionId: "intersection-plans"`) ; liens nommés de 5e (6h) et 6e (4h) → `#point-de-percee` ;
+  renvois des générateurs PAR SENS : `COURS_PERCEE` retirée de `corrigeEspace1.ts` et `corrigeEspace2.ts`, remplacée par
+  `COURS_POINT_DE_PERCEE` (point 8 : plan auxiliaire et droite b de gen102) et `COURS_INTERSECTION_PLANS` (point 9 : deux points
+  communs de gen101 et gen40, théorème du toit de gen103) ; `COURS_SECTION` 9 → 10, `COURS_DURER` 10 → 11, `COURS_FUITE` 11 → 12,
+  `COURS_OMBRE` 12 → 13 ; « théorème du toit (cours, point 8) » → point 9 en clair dans `formatIntersectionParallele.ts`,
+  `formatTroisPointsAlignes.ts`, `intersectionParallele/corrigeDetaille.ts`.
+- **Erreurs ⁄ imprécisions du manuel relevées** (non reprises) : p. 113, « Ce dispositif fut inventé par Dürer. La « fenêtre
+  de Dürer » (1471-1528) » — ce sont les dates de sa vie, et le dispositif est plus ancien (voile d'Alberti, 1435 ; Dürer l'a
+  dessiné en 1525) ; p. 109 (S6), trois plans : « soit sécantes, soit parallèles », le cas d'une droite commune est oublié ;
+  p. 112, renvois « énoncé 10.7 » et « exploration 4 m » inexistants, « pyramide » puis « tétraèdre » pour la même figure ;
+  p. 105, « les rapports … est k » (accord) ; p. 95, référence de l'estampe japonaise non vérifiée (non reprise : le site parle des
+  rouleaux peints en général) ; p. 121, « Il Campanile … construit au XVIIe siècle » (tour du IXe–XIIe siècle, effondrée en 1902,
+  reconstruite à l'identique et inaugurée en 1912, environ 98,6 m ; non repris) ; renvois « fiche support », « fig. », numéros
+  d'énoncés non repris.
+- **Preuves** : `scripts/verif-revision-points/purs-geometrie-espace.mjs` (794 contrôles : 159 anciens blocs (157 identiques,
+  2 retouchés), 25 nouveaux ; cartes, « Formule », démonstrations, compréhension, tables, stockages, carnet — la sous-partie
+  « Intersection de deux plans » va au point 9 —, ordre, plans, corrections, liens des autres années),
+  `navigateur-geometrie-espace.mjs` (Playwright, faux Supabase, classe 4e C, anciennes adresses : 28 contrôles) et
+  `chapitre.mjs` avec `CHAPITRE_VERIF=geometrie-espace` (319 contrôles : 390 ⁄ 1 280 px, clair ⁄ sombre, 0 « $ », 0 erreur
+  KaTeX, 0 débordement, 0 erreur console ; tiroirs et pas à pas ouverts avant capture : option `ouvrir`). Pièges trouvés au
+  rendu : la légende (`caption`) d'un `featureTable` est du texte BRUT (des « $ » restaient visibles) ; « F′ » dans une
+  formule s'écrit `$F'$` (le caractère ′ y donnait « F/ »). Espace professeur : `verif.mjs` (382) et `verif-pas-compris.mjs`
+  (867) repassent sans fixture à changer (elles ne citent pas ce chapitre). Non-régression : les douze `purs*.mjs` des
+  redécoupages précédents (l'un après l'autre), `verif-guide` (1 417), `verif-contenu` (539), `verif-galeries` (225),
   `npm run build` complet (144 pages).
 
 ## 5e (4h), Chapitre 2 — lots B, C et D de l'audit (générateurs 5gen6–5gen13)
