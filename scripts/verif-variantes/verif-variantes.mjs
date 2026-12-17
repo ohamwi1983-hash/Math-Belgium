@@ -145,6 +145,11 @@ async function finirExercice(p, delai = 90000) {
     if (n === 0) {
       const choix = p.locator('.entrainement main .options-grid button:visible:enabled, .entrainement main [role="radio"]:visible')
       if (await choix.count()) await choix.first().click().catch(() => {})
+      else {
+        // Autre écran à boutons (signes, choix en ligne…) : le premier bouton qui n'est ni une aide ni un outil.
+        const autres = p.locator('.entrainement main button:visible:enabled').filter({ hasNotText: /Aide|Écouter|Type|Je bloque|Lire|Revoir|Valider|Vérifier|Fermer/ })
+        if (await autres.count()) await autres.nth(k % Math.max(1, Math.min(3, await autres.count()))).click().catch(() => {})
+      }
     }
     const valider = p.locator(
       '[data-barre="principal"]:visible:enabled, .entrainement main button.btn-primary:visible:enabled, .entrainement main button:visible:enabled:text-is("Valider"), .entrainement main button:visible:enabled:text-is("Vérifier")',
