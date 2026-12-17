@@ -16,6 +16,10 @@ import { writeFileSync, rmSync } from 'node:fs'
 import { createServer } from 'vite'
 
 const REF = process.argv[2] ?? 'a77c39a2'
+// La « fonction du second degré » a été redécoupée en parallèle (fusionnée après REF) : ses nouveaux ids, écrits par l'autre
+// branche dans les liens de ce chapitre, sont ramenés à ses anciens points avant de comparer (comme `versAvantGeo`).
+const FSD = { etudier: ['allure-parabole', 'lire-coefficients', 'tableau-valeurs', 'sommet-axe', 'domaine-image', 'zeros', 'signes-variations'], transformer: ['translations', 'etirement-symetrie', 'forme-canonique', 'trois-ecritures'], utiliser: ['modeliser', 'optimum'] }
+const versAvantFsd = (t) => Object.entries(FSD).reduce((x, [ancien, nouveaux]) => x.replace(new RegExp(`fonction-second-degre#(${nouveaux.join('|')})(?![a-z0-9-])`, 'g'), `fonction-second-degre#${ancien}`), t)
 const SLUG = 'equations-inequations-second-degre'
 const NIVEAU = '4e'
 const CHEMIN = `src/content/chapters/${NIVEAU}/${SLUG}.ts`
@@ -145,7 +149,7 @@ try {
       const nouveau = sectionBrute(place.section).blocks[place.rang]
       blocsCompares++
       const cle = `${s.id}:${i}`
-      if (JSON.stringify(nouveau) === JSON.stringify(b)) {
+      if (versAvantFsd(JSON.stringify(nouveau)) === JSON.stringify(b)) {
         identiques++
         verifier(!RETOUCHES.has(cle), `${cle} : retouche annoncée mais bloc identique`)
       } else {
@@ -165,7 +169,7 @@ try {
     if (!ANCIENS[s.id]) {
       const { ajout, partie, cartes: nCartes } = GARDES[s.id]
       egal(sectionApres(s.id).blocks.length, s.blocks.length + ajout, `${s.id} : même nombre de blocs (+${ajout} à la fin)`)
-      for (const champ of ['essentiel', 'enTroisPhrases', 'utilise', 'title', 'kicker', 'titreCourt']) egal(sectionBrute(s.id)[champ], s[champ], `${s.id} : « ${champ} » inchangé`)
+      for (const champ of ['essentiel', 'enTroisPhrases', 'utilise', 'title', 'kicker', 'titreCourt']) egal(JSON.parse(versAvantFsd(JSON.stringify(sectionBrute(s.id)[champ] ?? null))) ?? undefined, s[champ], `${s.id} : « ${champ} » inchangé`)
       egal(sectionBrute(s.id).cartes.slice(0, s.cartes.length), s.cartes, `${s.id} : cartes d'avant inchangées, à leur rang`)
       egal(sectionBrute(s.id).cartes.length, s.cartes.length + nCartes, `${s.id} : +${nCartes} carte(s) à la fin`)
       egal(sectionBrute(s.id).partie, partie, `${s.id} : partie « ${partie} »`)

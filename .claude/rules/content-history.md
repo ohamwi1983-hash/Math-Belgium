@@ -5981,8 +5981,11 @@ leur id (numéro et partie changés).
   `factorisationGenerale` → 4 ; `inequations` → 7) ; `ENONCES_DEMONSTRATION` par point (+ 12 énoncés), `QUESTIONS_COMPREHENSION`
   (méthodes rapides → 1, même Δ → 2, Viète → 3, signe entre les racines → 6, crochets et inégalité large → 7), « Formule »
   (`niveau4e.ts`, ids gardés) ; liens des autres chapitres PAR SENS (calcul vectoriel ×3, caractéristiques, géométrie analytique ×2 :
-  rappel du discriminant → 2 ; 6e (4h) probabilité ×2, symbole ∪ → 7 ; fonction du second degré : « Il faut résoudre h(t) = 0 » → 2,
-  commit séparé) ; renvois des générateurs PAR SENS : un jeu `COURS_*` par point dans `corrigeSecondDegre1.ts` (réexporté par
+  rappel du discriminant → 2 ; 6e (4h) probabilité ×2, symbole ∪ → 7 ; fonction du second degré, redécoupée en parallèle et fusionnée
+  avant la fin : « Il faut résoudre h(t) = 0 » (point `optimum`) et « Une formule générale donne alors les zéros » (point `zeros`) →
+  `#formule-discriminant`, commit séparé ; `#contexte` et `#revision` visent des points gardés. `purs-second-degre.mjs` ramène ce
+  lien à `#resoudre` avant de comparer (`versAvantEq`) ; `purs-equations-second-degre.mjs` ramène les nouveaux ids de la fonction du
+  second degré (`#zeros`, `#forme-canonique`, `#optimum`…) à `#etudier` ⁄ `#transformer` ⁄ `#utiliser` (`versAvantFsd`)) ; renvois des générateurs PAR SENS : un jeu `COURS_*` par point dans `corrigeSecondDegre1.ts` (réexporté par
   `corrigeSecondDegre2.ts`), jeu à espace insécable dans `corrigeTransfertSecondDegre.ts`, anciennes constantes retirées (tsc signale
   chaque usage), `COURS_SIGNE_ET_INEQUATION` = « (cours, points 6 et 7) » ; 15 corrigés réécrits (raccourcis, produit nul, cas caché →
   1 ; Δ et formule → 2 ; racine évidente et vérification de Viète → 3 ; factorisation et x² − Sx + P → 4 ; changement de variable,

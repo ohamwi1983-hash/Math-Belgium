@@ -58,6 +58,9 @@ const RETOUCHES = new Map([
   [`${UT}:11`, 'cas 1 : « (l’enclos du point [[#modeliser]]) » (au lieu de « ci-dessus »)'],
   [`${RV}:1`, 'présentation du quiz : thèmes par points (plages et listes `[[#…]]`)'],
 ])
+// Liens vers les « Équations et inéquations du second degré », redécoupées après ce chapitre (17/12/2026) : l'ancien
+// point `resoudre` a pour héritier, ici, `formule-discriminant` (résoudre h(t) = 0). Ramenés à l'ancien id avant de comparer.
+const versAvantEq = (t) => t.replace(/equations-inequations-second-degre#formule-discriminant(?![a-z0-9-])/g, 'equations-inequations-second-degre#resoudre')
 // Blocs nouveaux attendus (place après le redécoupage).
 const NOUVEAUX = [`${P1}:9`, `${P1}:10`, `${P3}:5`, `${P4}:11`, `${P6}:6`, `${P6}:7`, `${P9}:7`, `${P13}:7`]
 // Questions de compréhension nouvelles (aucune).
@@ -130,7 +133,7 @@ try {
       const nouveau = sectionBrute(place.section).blocks[place.rang]
       blocsCompares++
       const cle = `${s.id}:${i}`
-      if (JSON.stringify(nouveau) === JSON.stringify(b)) {
+      if (versAvantEq(JSON.stringify(nouveau)) === JSON.stringify(b)) {
         identiques++
         verifier(!RETOUCHES.has(cle), `${cle} : retouche annoncée mais bloc identique`)
       } else {
