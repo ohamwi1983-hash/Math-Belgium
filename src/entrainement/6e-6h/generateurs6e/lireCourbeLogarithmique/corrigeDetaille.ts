@@ -19,7 +19,7 @@ import {
   pointUn,
 } from "../../ui6e/formatLireCourbeLogarithmique";
 import { figureLecture, figuresAssocier } from "../../ui6e/figureCourbeLogarithmique";
-import { COURS_PARAMETRES, COURS_PROPRIETES } from "../../ui6e/corrigeLogarithmes2";
+import { COURS_GRAPHIQUE_LOG, COURS_PARAMETRES_LOG } from "../../ui6e/corrigeLogarithmes2";
 
 /**
  * Corrigé détaillé « comme au tableau » de `6gen85` (lire une courbe logarithmique) — règle
@@ -77,22 +77,22 @@ function corrigeLecture(e: ExerciceLectureCourbeLog): EtapeCorrection[] {
       : null;
   return [
     // a) asymptote
-    utilise("a", [t("Un logarithme n'est défini que pour un argument strictement positif : l'asymptote verticale est la droite où l'argument "), f("x-c"), t(` s'annule ${COURS_PARAMETRES}.`)]),
+    utilise("a", [t("Un logarithme n'est défini que pour un argument strictement positif : l'asymptote verticale est la droite où l'argument "), f("x-c"), t(` s'annule ${COURS_PARAMETRES_LOG}.`)]),
     calcul("a", [ligne(`x=${c}`, `droite en pointillés : elle coupe l'axe des abscisses en ${nb(c)}`), ligne(`${argumentLatex(c)}=0`, "l'argument s'annule sur l'asymptote")]),
     resultat("a", [t("Asymptote verticale : "), ...rep(e, "asymptote")]),
     ...(piegeA ? [piege("a", piegeA)] : []),
     // b) domaine
-    utilise("b", [t("Le domaine est l'ensemble des réels pour lesquels l'argument est strictement positif ; la courbe n'existe qu'à droite de l'asymptote, sans la toucher " + COURS_PROPRIETES + ".")]),
+    utilise("b", [t("Le domaine est l'ensemble des réels pour lesquels l'argument est strictement positif ; la courbe n'existe qu'à droite de l'asymptote, sans la toucher " + COURS_GRAPHIQUE_LOG + ".")]),
     calcul("b", [ligne(`${argumentLatex(c)}>0`, "argument strictement positif"), ligne(`x>${c}`, c === 0 ? "" : c > 0 ? `on ajoute ${c}` : `on retranche ${-c}`)]),
     resultat("b", [...rep(e, "domaine"), t(` : la borne ${nb(c)} est exclue.`)]),
     // c) base
-    utilise("c", [t(`Au point d'abscisse ${nb(c + 1)}, l'argument vaut 1 et `), f("\\log_a(1)=0"), t(" : l'ordonnée est d. Une unité plus haut (courbe croissante, a > 1) ou plus bas (courbe décroissante, 0 < a < 1), le logarithme vaut ±1, ce qui donne la base " + COURS_PARAMETRES + ".")]),
+    utilise("c", [t(`Au point d'abscisse ${nb(c + 1)}, l'argument vaut 1 et `), f("\\log_a(1)=0"), t(" : l'ordonnée est d. Une unité plus haut (courbe croissante, a > 1) ou plus bas (courbe décroissante, 0 < a < 1), le logarithme vaut ±1, ce qui donne la base " + COURS_PARAMETRES_LOG + ".")]),
     calcul("c", [ligne(croissante ? "x_1<x_2\\Rightarrow f(x_1)<f(x_2)" : "x_1<x_2\\Rightarrow f(x_1)>f(x_2)", croissante ? "la courbe monte : a > 1" : "la courbe descend : 0 < a < 1"), ...lignesBase(k, pointF)]),
     { ...resultat("c", [t("Base : "), ...rep(e, "base")]), figureHtml: figureLecture(e, "corrige") },
     verification("c", [t("On recalcule le point lu : "), f(`\\log_{${baseLatex(k.base).replace("\\dfrac", "\\frac")}}(${entierBase(k.base)})=${croissante ? "1" : "-1"}`), t(" ✓")]),
     ...(piegeC ? [piege("c", piegeC)] : []),
     // d) expression
-    utilise("d", [t("On assemble la forme "), f("f(x)=\\log_a(x-c)+d"), t(" avec c (asymptote), a (base) et d, l'ordonnée du point d'abscisse c + 1 " + COURS_PARAMETRES + ".")]),
+    utilise("d", [t("On assemble la forme "), f("f(x)=\\log_a(x-c)+d"), t(" avec c (asymptote), a (base) et d, l'ordonnée du point d'abscisse c + 1 " + COURS_PARAMETRES_LOG + ".")]),
     calcul("d", [
       ligne(`d=f(${c + 1})`, [f("\\log_a(1)=0")]),
       ligne(`=${d}`, `ordonnée lue au point d'abscisse ${nb(c + 1)}`),
@@ -124,7 +124,7 @@ function corrigeAssocier(e: ExerciceAssocierCourbesLog): EtapeCorrection[] {
       ligne(`y=${expressionLatex(k)}`, `expression ${LETTRES_EXPRESSIONS[i]}`),
     ];
     const etapes: EtapeCorrection[] = [
-      utilise(sq, [t("Pour chaque courbe : l'asymptote x = c, le sens de variation (croissante si a > 1, décroissante si 0 < a < 1), le point d'abscisse c + 1 (ordonnée d) et le point une unité plus haut ou plus bas, qui donne la base " + COURS_PARAMETRES + ".")]),
+      utilise(sq, [t("Pour chaque courbe : l'asymptote x = c, le sens de variation (croissante si a > 1, décroissante si 0 < a < 1), le point d'abscisse c + 1 (ordonnée d) et le point une unité plus haut ou plus bas, qui donne la base " + COURS_PARAMETRES_LOG + ".")]),
       calcul(sq, lignes),
       { ...resultat(sq, [t(`Courbe ${j + 1} : `), ...rep(e, phase)]), ...(j === 0 ? { figureHtml: `<div class="grille-graphes-cyclo">${figuresAssocier(e, "corrige").join("")}</div>` } : {}) },
     ];

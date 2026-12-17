@@ -5,7 +5,7 @@ import { calcul, latex, ligne, piege, resultat, texte, utilise } from "../../../
 import { phaseApres, phaseInitiale, type PhaseInequationLogarithmique } from "../../moteur6e/typesInequationsLogarithmiques";
 import { baseLatex, contenuRecapPhase, formatAffineLatex, formatCarreXMoinsR, formatCombinaisonC, formatEnonceLatex, formatQuadratiqueYLatex, inverserComparateurLatex, logBaseLatex, puissanceBaseLatex, symboleComparateurLatex } from "../../ui6e/formatInequationsLogarithmiques";
 import { formatEnsembleReelLatex } from "../../ui6e/formatEnsembleReel";
-import { COURS_INEQUATIONS, finaliserCorrige, justif } from "../../ui6e/corrigeLogarithmes1";
+import { COURS_INEQUATIONS_LOG, finaliserCorrige, justif } from "../../ui6e/corrigeLogarithmes1";
 import type { Poly, Q } from "../../ui6e/corrigeIntegrales1";
 import { lignesTrinome, polyL, polyMul, polySub, q, qDiv, qL, qSub, qVal } from "../../ui6e/corrigeIntegrales1";
 
@@ -61,7 +61,7 @@ function utiliseSens(ex: { baseSuperieureA1: boolean; base: BaseLog }, avant: st
   return [
     texte(avant),
     ...(ex.baseSuperieureA1 ? [texte("Base "), latex(`${b}>1`), texte(" : le logarithme est croissant, le sens de l'inégalité est conservé")] : [texte("Base "), latex(`0<${b}<1`), texte(" : le logarithme est décroissant, le sens de l'inégalité est inversé")]),
-    texte(` ; on ne garde que les x de la CE ${COURS_INEQUATIONS}.`),
+    texte(` ; on ne garde que les x de la CE ${COURS_INEQUATIONS_LOG}.`),
   ];
 }
 
@@ -96,7 +96,7 @@ function resultatCE(sq: string, ce: EnsembleReelGuide): EtapeCorrection {
 }
 
 function utiliseCE(sq: string, deux: boolean): EtapeCorrection {
-  return utilise(sq, [texte(`${deux ? "Chacun des deux arguments" : "L'argument du logarithme"} doit être strictement positif ${COURS_INEQUATIONS}${deux ? " ; la CE est l'intersection des conditions" : ""}.`)]);
+  return utilise(sq, [texte(`${deux ? "Chacun des deux arguments" : "L'argument du logarithme"} doit être strictement positif ${COURS_INEQUATIONS_LOG}${deux ? " ; la CE est l'intersection des conditions" : ""}.`)]);
 }
 
 /** Polynôme à coefficients entiers (degré → coefficient). */
@@ -235,7 +235,7 @@ function correctionC(ex: ExerciceLogC): EtapeCorrection[] {
     utiliseCE("a", true),
     calcul("a", [...lignesCondition(ex.f.m, ex.f.n), ...lignesCondition(ex.g.m, ex.g.n)]),
     resultatCE("a", ex.ceEcran1),
-    utilise("b", [texte(ex.sousType === "produit" ? "Somme de logarithmes de même base : " : "Différence de logarithmes de même base : "), latex(ex.sousType === "produit" ? "\\log_b(f)+\\log_b(g)=\\log_b(f\\cdot g)" : "\\log_b(f)-\\log_b(g)=\\log_b\\!\\left(\\dfrac{f}{g}\\right)"), texte(` ${COURS_INEQUATIONS}.`)]),
+    utilise("b", [texte(ex.sousType === "produit" ? "Somme de logarithmes de même base : " : "Différence de logarithmes de même base : "), latex(ex.sousType === "produit" ? "\\log_b(f)+\\log_b(g)=\\log_b(f\\cdot g)" : "\\log_b(f)-\\log_b(g)=\\log_b\\!\\left(\\dfrac{f}{g}\\right)"), texte(` ${COURS_INEQUATIONS_LOG}.`)]),
     calcul("b", [
       ligne(`${logBaseLatex(b, f)}${op}${logBaseLatex(b, g)}${sym(ex.comparateur)}${logBaseLatex(b, String(ex.k))}`, "inéquation de départ"),
       ligne(`${combiLigne}${sym(ex.comparateur)}${logBaseLatex(b, String(ex.k))}`, ex.sousType === "produit" ? "propriété du produit" : "propriété du quotient"),
@@ -286,7 +286,7 @@ function correctionD(ex: ExerciceLogD): EtapeCorrection[] {
     utiliseCE("a", false),
     calcul("a", [ligne("x>0", justif("argument de ", { l: `\\log_{${b}} x` }))]),
     resultatCE("a", ex.ceEcran1),
-    utilise("b", [texte("Changement de variable : on pose "), latex(`y=\\log_{${b}}(x)`), texte(`, l'inéquation devient du second degré en y ${COURS_INEQUATIONS}.`)]),
+    utilise("b", [texte("Changement de variable : on pose "), latex(`y=\\log_{${b}}(x)`), texte(`, l'inéquation devient du second degré en y ${COURS_INEQUATIONS_LOG}.`)]),
     calcul("b", [ligne(`y=\\log_{${b}}(x)`, "on pose"), ligne(`\\left(\\log_{${b}} x\\right)^2=y^{2}`, "on remplace"), ligne(`${formatEnonceLatex(ex).split(/\\geq|\\leq|<|>/)[0]}=${quad}`, justif("on remplace ", { l: `\\log_{${b}} x` }, " par y"))]),
     resultat("b", [latex(`${quad} ${sym(ex.comparateur)} 0`)]),
     utilise("c", [texte("Inéquation du second degré : racines par le discriminant, puis signe du trinôme (signe de a à l'extérieur des racines).")]),
@@ -318,7 +318,7 @@ function correctionE(ex: ExerciceLogE): EtapeCorrection[] {
   const u = aff(1, -ex.p);
   const v = aff(-1, ex.r);
   const conditions = [...lignesCondition(1, -ex.p), ...lignesCondition(-1, ex.r)];
-  const etapes: EtapeCorrection[] = [utilise("a", [texte(`Avant de résoudre : chaque argument doit être strictement positif ; on regarde si les deux conditions peuvent être vraies en même temps ${COURS_INEQUATIONS}.`)])];
+  const etapes: EtapeCorrection[] = [utilise("a", [texte(`Avant de résoudre : chaque argument doit être strictement positif ; on regarde si les deux conditions peuvent être vraies en même temps ${COURS_INEQUATIONS_LOG}.`)])];
   if (!ex.ceCompatible) {
     etapes.push(
       calcul("a", [...conditions, ligne(`${ex.r}\\leq ${ex.p}`, justif("aucun réel n'est à la fois ", { l: `>${ex.p}` }, " et ", { l: `<${ex.r}` }))]),
@@ -369,7 +369,7 @@ function correctionF(ex: ExerciceLogF): EtapeCorrection[] {
     utilise("b", [texte("On compare les deux arguments en calculant leur différence ; on y reconnaît un carré parfait.")]),
     calcul("b", [ligne(`f(x)-g(x)=\\left(${g}+${carre}\\right)-\\left(${g}\\right)`, justif("f : argument de droite, g : argument de gauche")), ligne(`=${carre}`, "les termes en g se simplifient")]),
     resultat("b", [latex(`f(x)-g(x)=${carre}`)]),
-    utilise("c", [texte("Base "), latex("a>1"), texte(" : le logarithme est croissant (sens conservé) ; "), latex("0<a<1"), texte(" : décroissant (sens inversé). On traite les deux cas, sur la CE "), texte(COURS_INEQUATIONS), texte(".")]),
+    utilise("c", [texte("Base "), latex("a>1"), texte(" : le logarithme est croissant (sens conservé) ; "), latex("0<a<1"), texte(" : décroissant (sens inversé). On traite les deux cas, sur la CE "), texte(COURS_INEQUATIONS_LOG), texte(".")]),
     calcul("c", cas(true), [], "Cas a > 1"),
     calcul("c", cas(false), [], "Cas 0 < a < 1"),
     resultat("c", [texte("si "), latex("a>1"), texte(" : "), latex(`S=${ens(casSup)}`), texte(" ; si "), latex("0<a<1"), texte(" : "), latex(`S=${ens(casInf)}`)]),

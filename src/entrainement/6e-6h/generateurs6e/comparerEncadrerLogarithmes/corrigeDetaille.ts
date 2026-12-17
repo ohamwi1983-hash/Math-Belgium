@@ -23,7 +23,7 @@ import {
   termeLatex,
   valeursDonneesLatex,
 } from "../../ui6e/formatComparerEncadrerLogarithmes";
-import { COURS_PROPRIETES, dec, sansRepetition, vaut } from "../../ui6e/corrigeLogarithmes2";
+import { COURS_CHANGEMENT_BASE, dec, sansRepetition, vaut } from "../../ui6e/corrigeLogarithmes2";
 
 /**
  * Corrigé détaillé « comme au tableau » de `6gen86` (comparer et encadrer des logarithmes sans
@@ -93,7 +93,7 @@ function utiliseEncadrement(inf1: boolean): FragmentConsigne[] {
   return [
     t("On encadre l'argument entre deux puissances consécutives de la base, puis on applique le logarithme aux trois membres : il est strictement croissant si la base est supérieure à 1, strictement décroissant (l'ordre s'inverse) si elle est comprise entre 0 et 1 ; enfin (P3) "),
     f("\\log_b\\left(b^{r}\\right)=r"),
-    t(` ${COURS_PROPRIETES}.`),
+    t(` ${COURS_CHANGEMENT_BASE}.`),
     ...(inf1 ? [t(" Ici la base est inférieure à 1.")] : []),
   ];
 }
@@ -111,13 +111,13 @@ function etapesEncadrer(e: E & { variante: "encadrer" }, phase: PhaseComparerEnc
     for (let j = debut; j <= e.k + 1; j++) lignes.push(ligne(`${e.a}^{${j}}=${entierLatex(Math.pow(e.a, j))}`, j === e.k ? `encore inférieur à ${entierTexte(e.N)}` : j === e.k + 1 ? `dépasse ${entierTexte(e.N)}` : ""));
     lignes.push(ligne(`${e.a}^{${e.k}}<${entierLatex(e.N)}<${e.a}^{${e.k + 1}}`, "deux puissances consécutives"));
     return [
-      utilise(sq, [t(`On écrit les puissances successives de ${e.a} jusqu'à dépasser ${entierTexte(e.N)} : l'entier k cherché vérifie `), f(`${e.a}^{k}<${entierLatex(e.N)}<${e.a}^{k+1}`), t(` ${COURS_PROPRIETES}.`)]),
+      utilise(sq, [t(`On écrit les puissances successives de ${e.a} jusqu'à dépasser ${entierTexte(e.N)} : l'entier k cherché vérifie `), f(`${e.a}^{k}<${entierLatex(e.N)}<${e.a}^{k+1}`), t(` ${COURS_CHANGEMENT_BASE}.`)]),
       calcul(sq, lignes),
       resultat(sq, [t("Encadrement : "), ...reponse(e, phase)]),
     ];
   }
   return [
-    utilise(sq, [f(log), t(" est strictement croissante (base supérieure à 1) : on l'applique aux trois membres, puis (P3) "), f("\\log_a\\left(a^{r}\\right)=r"), t(` ${COURS_PROPRIETES}.`)]),
+    utilise(sq, [f(log), t(" est strictement croissante (base supérieure à 1) : on l'applique aux trois membres, puis (P3) "), f("\\log_a\\left(a^{r}\\right)=r"), t(` ${COURS_CHANGEMENT_BASE}.`)]),
     calcul(sq, [
       ligne(`${e.a}^{${e.k}}<${entierLatex(e.N)}<${e.a}^{${e.k + 1}}`, "étape 1"),
       ligne(`${log}\\left(${e.a}^{${e.k}}\\right)<${logN}<${log}\\left(${e.a}^{${e.k + 1}}\\right)`, `${e.a === 10 ? "log" : `log de base ${e.a}`} strictement croissante`),
@@ -141,7 +141,7 @@ function lignesVerdict(e: ExerciceComparerLog): { utilise: FragmentConsigne[]; l
     const borne = petit.plancher + 1;
     const milieu = borne === grand.plancher ? `<${entierLatex(borne)}<` : `<${entierLatex(borne)}\\leq ${entierLatex(grand.plancher)}<`;
     return {
-      utilise: [t("Les deux encadrements se séparent : tout nombre du premier intervalle est plus petit que tout nombre du second " + COURS_PROPRIETES + ".")],
+      utilise: [t("Les deux encadrements se séparent : tout nombre du premier intervalle est plus petit que tout nombre du second " + COURS_CHANGEMENT_BASE + ".")],
       lignes: [ligne(`${termeLatex(petit)}${milieu}${termeLatex(grand)}`, "étapes 1 et 2 : les intervalles ne se chevauchent pas"), ligne(`A${e.verdict}B`)],
     };
   }
@@ -174,7 +174,7 @@ function lignesVerdict(e: ExerciceComparerLog): { utilise: FragmentConsigne[]; l
     utilise: [
       t("Les deux encadrements sont identiques : ils ne suffisent pas. On ramène les deux logarithmes à la même base (changement de base "),
       f("\\log_{b^{n}}(x)=\\dfrac{\\log_b(x)}{n}"),
-      t(`), puis on compare les arguments ${COURS_PROPRIETES}.`),
+      t(`), puis on compare les arguments ${COURS_CHANGEMENT_BASE}.`),
     ],
   };
 }
@@ -227,7 +227,7 @@ function etapesRanger(e: ExerciceRangerLog, phase: PhaseComparerEncadrerLog, sq:
   const ordre = [...e.nombres.keys()].sort((a, b) => valeurNombre(e.nombres[a]!) - valeurNombre(e.nombres[b]!));
   lignes.push(ligne(ordre.map((i) => textes[i]).join("<"), "on range les intervalles"));
   return [
-    utilise(sq, [t("Chaque logarithme est dans son intervalle entre deux entiers consécutifs (étape 1) ; l'entier ou la fraction se place parmi ces intervalles (une fraction s'écrit sous forme décimale) " + COURS_PROPRIETES + ".")]),
+    utilise(sq, [t("Chaque logarithme est dans son intervalle entre deux entiers consécutifs (étape 1) ; l'entier ou la fraction se place parmi ces intervalles (une fraction s'écrit sous forme décimale) " + COURS_CHANGEMENT_BASE + ".")]),
     calcul(sq, lignes),
     resultat(sq, [t("Ordre croissant : "), ...reponse(e, phase)]),
   ];
@@ -293,7 +293,7 @@ function etapesChangementBase(e: ExerciceChangementBaseLog, phase: PhaseComparer
   const quotient = `\\dfrac{${logDonneLatex(e, e.N)}}{${logDonneLatex(e, e.a)}}`;
   if (phase === "formule")
     return [
-      utilise(sq, [t(`Changement de base vers la base ${e.mode === "log" ? "10" : "e"} : `), f(`\\log_a(x)=\\dfrac{${s}(x)}{${s}(a)}`), t(` ${COURS_PROPRIETES}.`)]),
+      utilise(sq, [t(`Changement de base vers la base ${e.mode === "log" ? "10" : "e"} : `), f(`\\log_a(x)=\\dfrac{${s}(x)}{${s}(a)}`), t(` ${COURS_CHANGEMENT_BASE}.`)]),
       calcul(sq, [ligne(`${cible}=${quotient}`, "argument au numérateur, base au dénominateur")]),
       resultat(sq, [t("Changement de base : "), ...reponse(e, phase)]),
     ];
@@ -308,7 +308,7 @@ function etapesChangementBase(e: ExerciceChangementBaseLog, phase: PhaseComparer
         f(`${s}\\left(\\dfrac{x}{y}\\right)=${s}(x)-${s}(y)`),
         t(" et "),
         f(`${s}\\left(x^{n}\\right)=n\\,${s}(x)`),
-        t(` ${COURS_PROPRIETES}.`),
+        t(` ${COURS_CHANGEMENT_BASE}.`),
       ]),
       calcul(sq, lignesValeur(e, e.N), [], "Numérateur"),
       calcul(sq, lignesValeur(e, e.a), [], "Dénominateur"),
@@ -316,7 +316,7 @@ function etapesChangementBase(e: ExerciceChangementBaseLog, phase: PhaseComparer
     ];
   const approche = e.logNMilli / e.logAMilli;
   return [
-    utilise(sq, [t("On remplace chaque logarithme par sa valeur approchée (étape 2) dans le changement de base, puis on arrondit au centième " + COURS_PROPRIETES + ".")]),
+    utilise(sq, [t("On remplace chaque logarithme par sa valeur approchée (étape 2) dans le changement de base, puis on arrondit au centième " + COURS_CHANGEMENT_BASE + ".")]),
     calcul(sq, [
       ligne(`${cible}=${quotient}`, "étape 1"),
       ligne(`\\approx\\dfrac{${milliemesLatex(e.logNMilli)}}{${milliemesLatex(e.logAMilli)}}`, "valeurs de l'étape 2"),

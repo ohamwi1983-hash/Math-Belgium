@@ -6,7 +6,7 @@ import type { PhaseEtudeFonctionLogarithme } from "../../moteur6e/typesEtudeFonc
 import { PHASES_ETUDE_LOG } from "../../moteur6e/typesEtudeFonctionLogarithme";
 import { calculerViewBox, contenuRecapLatex, deriveePremiereLatex, deriveeSecondeLatex, evaluerCandidat, formatFonctionLatex, formeDistribueeALatex } from "../../ui6e/formatEtudeFonctionLogarithme";
 import { carreXMoinsLatex, coefFoisLatex, coefficientLatex, fractionCoefLatex, puissanceELatex, trinomeLatex } from "./familles/latex";
-import { COURS_ETUDE, finaliserCorrige, justif, sommeTermes } from "../../ui6e/corrigeLogarithmes1";
+import { COURS_ETUDE_LOG, finaliserCorrige, justif, sommeTermes } from "../../ui6e/corrigeLogarithmes1";
 
 /**
  * Corrigé détaillé « comme au tableau » de `6gen21` (étude complète d'une fonction logarithme) —
@@ -132,7 +132,7 @@ function etudeA(e: ExerciceEtudeLogA): Etude {
       ligne(`x<${xi}\\Rightarrow f''(x)${k > 0 ? "<" : ">"}0`, "f″ change de signe : point d'inflexion"),
     ],
     graphique: [],
-    utilise: { ...UTILISE_COMMUN, croissance: [texte("Dérivée d'un quotient "), latex("\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}"), texte(", puis signe du numérateur ("), latex("x^2>0"), texte(") "), texte(COURS_ETUDE), texte(".")] },
+    utilise: { ...UTILISE_COMMUN, croissance: [texte("Dérivée d'un quotient "), latex("\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}"), texte(", puis signe du numérateur ("), latex("x^2>0"), texte(") "), texte(COURS_ETUDE_LOG), texte(".")] },
     piege: { phase: "limites", texte: [texte("En +∞, "), latex("\\dfrac{\\ln(x)}{x}\\to 0"), texte(" (croissances comparées) : ne pas conclure à +∞.")] },
   };
 }
@@ -173,7 +173,7 @@ function etudeB(e: ExerciceEtudeLogB): Etude {
       ligne("f''(x)>0", justif("g > 0, un carré ≥ 0 et ", { l: `\\dfrac{${a}}{x}>0` }, " : f convexe partout")),
     ],
     graphique: [],
-    utilise: { ...UTILISE_COMMUN, croissance: [texte("Dérivation logarithmique : on pose "), latex("g=f-c"), texte(", "), latex("\\ln g=v\\ln u\\Rightarrow\\dfrac{g'}{g}=v'\\ln u+v\\dfrac{u'}{u}"), texte(` ${COURS_ETUDE}.`)] },
+    utilise: { ...UTILISE_COMMUN, croissance: [texte("Dérivation logarithmique : on pose "), latex("g=f-c"), texte(", "), latex("\\ln g=v\\ln u\\Rightarrow\\dfrac{g'}{g}=v'\\ln u+v\\dfrac{u'}{u}"), texte(` ${COURS_ETUDE_LOG}.`)] },
     piege: { phase: "asymptotes", texte: [texte("La limite en 0⁺ est finie et 0 est une borne finie du domaine : "), latex("x=0"), texte(" n'est pas une asymptote.")] },
   };
 }
@@ -222,7 +222,7 @@ function etudeC(e: ExerciceEtudeLogC): Etude {
       ligne(`f''(x)${posInf ? "<" : ">"}0`, justif("signe de ", { l: `${-2 * m}` }, ` : f ${posInf ? "concave" : "convexe"} sur chaque intervalle du domaine`)),
     ],
     graphique: [],
-    utilise: { ...UTILISE_COMMUN, croissance: [latex("\\left(\\ln|u|\\right)'=\\dfrac{u'}{u}"), texte(", puis tableau de signes du numérateur et du trinôme sur les quatre intervalles "), texte(COURS_ETUDE), texte(".")] },
+    utilise: { ...UTILISE_COMMUN, croissance: [latex("\\left(\\ln|u|\\right)'=\\dfrac{u'}{u}"), texte(", puis tableau de signes du numérateur et du trinôme sur les quatre intervalles "), texte(COURS_ETUDE_LOG), texte(".")] },
     piege: { phase: "domaine", texte: [latex("\\ln|u|"), texte(" n'exige que "), latex("u\\neq 0"), texte(" : on exclut seulement les deux zéros du trinôme, pas tout l'intervalle où il est négatif.")] },
   };
 }
@@ -249,7 +249,7 @@ function etudeD(e: ExerciceEtudeLogD): Etude {
       ligne(`${p - a}<x<${p + a}\\Rightarrow f''(x)${m > 0 ? ">" : "<"}0`, "f″ change de signe en chacun : deux points d'inflexion"),
     ],
     graphique: [],
-    utilise: { ...UTILISE_COMMUN, croissance: [latex("\\left(\\ln(u)\\right)'=\\dfrac{u'}{u}"), texte(` ; le dénominateur est strictement positif ${COURS_ETUDE}.`)] },
+    utilise: { ...UTILISE_COMMUN, croissance: [latex("\\left(\\ln(u)\\right)'=\\dfrac{u'}{u}"), texte(` ; le dénominateur est strictement positif ${COURS_ETUDE_LOG}.`)] },
     piege: { phase: "asymptotes", texte: [texte("Des limites infinies en ±∞ ne donnent ni asymptote verticale ni asymptote horizontale (domaine ℝ).")] },
   };
 }
@@ -280,7 +280,7 @@ function etudeE(e: ExerciceEtudeLogE): Etude {
       ligne(`x<${2 * c}\\Rightarrow f''(x)${m > 0 ? ">" : "<"}0`, "f″ change de signe : point d'inflexion"),
     ],
     graphique: [],
-    utilise: { ...UTILISE_COMMUN, croissance: [texte("On dérive terme à terme ("), latex("\\left(\\dfrac{c}{x}\\right)'=-\\dfrac{c}{x^2}"), texte(`) et on met au même dénominateur ${COURS_ETUDE}.`)] },
+    utilise: { ...UTILISE_COMMUN, croissance: [texte("On dérive terme à terme ("), latex("\\left(\\dfrac{c}{x}\\right)'=-\\dfrac{c}{x^2}"), texte(`) et on met au même dénominateur ${COURS_ETUDE_LOG}.`)] },
     piege: { phase: "limites", texte: [texte("En 0⁺, "), latex("\\ln(x)+\\dfrac{c}{x}"), texte(" est une forme indéterminée : il faut la lever (même dénominateur) avant de conclure.")] },
   };
 }
@@ -303,8 +303,8 @@ function etude(e: ExerciceEtudeFonctionLogarithme): Etude {
 /** Ajoute le renvoi « (cours, § 9) » en fin de phrase (avant le point final). */
 function avecCours(u: FragmentConsigne[]): FragmentConsigne[] {
   const d = u[u.length - 1];
-  if (d.type !== "texte") return [...u, texte(` ${COURS_ETUDE}.`)];
-  return [...u.slice(0, -1), texte(`${d.valeur.replace(/\.$/, "")} ${COURS_ETUDE}.`)];
+  if (d.type !== "texte") return [...u, texte(` ${COURS_ETUDE_LOG}.`)];
+  return [...u.slice(0, -1), texte(`${d.valeur.replace(/\.$/, "")} ${COURS_ETUDE_LOG}.`)];
 }
 
 /** Étape f : chaque conclusion confrontée aux graphiques (une ligne par critère). */

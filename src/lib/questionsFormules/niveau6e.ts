@@ -323,12 +323,34 @@ export const FORMULES_6E: BanqueFormules = {
 
   // ── Ch. 3 — Fonctions logarithmes ──────────────────────────────────────────────────────────────
   'fonctions-logarithmes': {
-    proprietes: [
+    // Redécoupage du 16/12/2026 : ids gardés, chaque question dans le point qui la traite (+ 5 questions nouvelles).
+    'definir-logarithme': [
       {
         id: r`$\log_a(x) = y \iff a^y = x$`,
         enonce: r`Donne la définition de $\log_a(x)$ (pour $a > 0$, $a \neq 1$ et $x > 0$) à l'aide d'une puissance de $a$.`,
         corrige: r`$\log_a(x) = y \iff a^y = x$ : $\log_a(x)$ est l'exposant à donner à $a$ pour obtenir $x$.`,
       },
+      {
+        id: r`$\log(10^k) = k$`,
+        enonce: r`Qu'est-ce que le logarithme décimal ? Que vaut $\log(10^k)$ pour un réel $k$ ?`,
+        corrige: r`C'est le logarithme de base 10, noté $\log$ : $\log(x) = y \iff 10^y = x$, donc $\log(10^k) = k$.`,
+      },
+    ],
+    'caracteristiques-graphiques': [
+      {
+        id: r`$\text{dom}\ \log_a = \mathbb{R}_0^+ \qquad \text{im}\ \log_a = \mathbb{R}$`,
+        enonce: r`Donne le domaine et l'ensemble image de $\log_a$, deux points de son graphique et son asymptote.`,
+        corrige: r`$\text{dom}\ \log_a = \mathbb{R}_0^+$ et $\text{im}\ \log_a = \mathbb{R}$ ; le graphique passe par $(1\,;0)$ et $(a\,;1)$ ; asymptote verticale $x = 0$.`,
+      },
+    ],
+    'echelle-logarithmique': [
+      {
+        id: r`$\text{distance}(N) = \log(N)$`,
+        enonce: r`Sur une échelle logarithmique d'origine 1, à quelle distance de l'origine place-t-on le nombre $N$ ?`,
+        corrige: r`À la distance $\log(N)$ : par exemple, $1\,000$ est à 3 unités de l'origine, car $\log(1\,000) = 3$.`,
+      },
+    ],
+    'calculer-logarithmes': [
       {
         id: r`$\log_a(1) = 0 \qquad \log_a(a) = 1$`,
         enonce: r`Que valent $\log_a(1)$, $\log_a(a)$, $\log_a(a^r)$ et $a^{\log_a(x)}$ (avec $x > 0$) ?`,
@@ -344,6 +366,15 @@ export const FORMULES_6E: BanqueFormules = {
         enonce: r`Pour $x > 0$ et $r$ réel, complète : $\log_a(x^r) = \ldots$`,
         corrige: r`$\log_a(x^r) = r \cdot \log_a(x)$.`,
       },
+    ],
+    'changement-de-base': [
+      {
+        id: r`$\log_a(x) = \dfrac{\log_b(x)}{\log_b(a)} \qquad a^x = b^{x \cdot \log_b(a)}$`,
+        enonce: r`Écris $\log_a(x)$ et $a^x$ à l'aide d'une autre base $b$ ($b>0$, $b \neq 1$).`,
+        corrige: r`$\log_a(x) = \dfrac{\log_b(x)}{\log_b(a)}$ et $a^x = b^{x \cdot \log_b(a)}$.`,
+      },
+    ],
+    'logarithme-neperien': [
       {
         id: r`$\log_a(x) = \dfrac{\ln(x)}{\ln(a)}$`,
         enonce: r`Exprime $\log_a(x)$ à l'aide du logarithme népérien (formule du changement de base).`,
@@ -364,7 +395,7 @@ export const FORMULES_6E: BanqueFormules = {
         corrige: r`Si $a > 1$ : $\log_a(u) \le \log_a(v) \iff u \le v$ (sens conservé). Si $0 < a < 1$ : $\log_a(u) \le \log_a(v) \iff u \ge v$ (sens inversé).`,
       },
     ],
-    derivee: [
+    'deriver-logarithmes': [
       {
         id: r`$(\ln(x))' = \dfrac{1}{x}$`,
         enonce: r`Donne la dérivée de $\ln(x)$ et celle de $\log_a(x)$.`,
@@ -375,13 +406,8 @@ export const FORMULES_6E: BanqueFormules = {
         enonce: r`Donne la dérivée de $\ln(u(x))$ et celle de $\ln|u(x)|$, où $u$ est dérivable. Où chaque formule est-elle valable ?`,
         corrige: r`$(\ln(u(x)))' = \dfrac{u'(x)}{u(x)}$ là où $u(x) > 0$ ; $(\ln|u(x)|)' = \dfrac{u'(x)}{u(x)}$ là où $u(x) \neq 0$ (en particulier $(\ln|x|)' = \dfrac{1}{x}$).`,
       },
-      {
-        id: r`$((g(x))^{h(x)})' = \left(h'(x)\ln(g(x)) + \dfrac{h(x)g'(x)}{g(x)}\right)(g(x))^{h(x)}$`,
-        enonce: r`Par dérivation logarithmique, donne la dérivée de $(g(x))^{h(x)}$, avec $g(x) > 0$.`,
-        corrige: r`$((g(x))^{h(x)})' = \left(h'(x)\ln(g(x)) + \dfrac{h(x)g'(x)}{g(x)}\right)(g(x))^{h(x)}$.`,
-      },
     ],
-    limites: [
+    'croissances-comparees': [
       {
         id: r`$\lim_{x \to 0^+} \log_a(x) = -\infty \quad \lim_{x \to +\infty} \log_a(x) = +\infty$`,
         enonce: r`Donne les limites de $\log_a(x)$ en $0^+$ et en $+\infty$, d'abord si $a > 1$, puis si $0 < a < 1$.`,
@@ -399,6 +425,18 @@ export const FORMULES_6E: BanqueFormules = {
         id: r`$\displaystyle\lim_{x \to 0^+} x\ln(x) = 0 \qquad \lim_{u \to 0} \dfrac{\ln(1+u)}{u} = 1$`,
         enonce: r`Donne $\displaystyle\lim_{x \to 0^+} x\ln(x)$ et $\displaystyle\lim_{u \to 0} \dfrac{\ln(1+u)}{u}$.`,
         corrige: r`$\displaystyle\lim_{x \to 0^+} x\ln(x) = 0$ et $\displaystyle\lim_{u \to 0} \dfrac{\ln(1+u)}{u} = 1$.`,
+      },
+    ],
+    'exprimer-avec-exp': [
+      {
+        id: r`$a^x = e^{x\ln(a)}$`,
+        enonce: r`Écris $a^x$ ($a>0$) à l'aide de l'exponentielle de base $e$.`,
+        corrige: r`$a^x = e^{x\ln(a)}$ : par exemple, $2^x = e^{x\ln(2)}$.`,
+      },
+      {
+        id: r`$((g(x))^{h(x)})' = \left(h'(x)\ln(g(x)) + \dfrac{h(x)g'(x)}{g(x)}\right)(g(x))^{h(x)}$`,
+        enonce: r`Par dérivation logarithmique, donne la dérivée de $(g(x))^{h(x)}$, avec $g(x) > 0$.`,
+        corrige: r`$((g(x))^{h(x)})' = \left(h'(x)\ln(g(x)) + \dfrac{h(x)g'(x)}{g(x)}\right)(g(x))^{h(x)}$.`,
       },
       {
         id: r`$f(x)^{g(x)} = e^{g(x)\ln f(x)}$`,

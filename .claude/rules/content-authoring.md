@@ -334,7 +334,7 @@ Leçons du deuxième redécoupage (6e (6h) « Nombres complexes », 9 → 15 poi
 - renvois des générateurs : réattribuer PAR SENS (une addition vers le point « addition », un quotient vers « inverse et
   quotient »), pas par simple décalage de numéro — y compris les renvois groupés (`cours(n)` de 6gen42) ;
 - tests par chapitre : copier `purs.mjs` / `navigateur.mjs` en `purs-<chapitre>.mjs` / `navigateur-<chapitre>.mjs` (ceux
-  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`, `integrales`, `combinatoire`, `variables-aleatoires`, `coniques`) et découpe
+  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`, `integrales`, `combinatoire`, `variables-aleatoires`, `lieux`, `coniques`, `logarithmes`) et découpe
   les captures en tranches de 7 500 px.
 
 Leçons du troisième redécoupage (6e (6h) « Les probabilités », 4 → 12 points, 3 anciens points éclatés sur 4) :
@@ -426,6 +426,29 @@ Leçons du huitième redécoupage (6e (6h) « Les coniques », 6 → 10 points, 
 - un bloc qui cite un AUTRE chapitre redécoupé en parallèle dans une autre branche (« Lieux géométriques ») est laissé tel quel
   (texte ET `utilise`), même s'il dit « plus bas » : la branche qui redécoupe la cible le met à jour, la fusion réconcilie ;
 - `chapitre.mjs` : `CHAPITRE_VERIF=coniques`.
+
+Leçons du redécoupage des « Fonctions logarithmes » (6e (6h), 10 → 16 points, 3 anciens points éclatés en 9, 16/12/2026) :
+- l'ORDRE des points suit ce que les blocs gardés écrivent, pas seulement le manuel : les équations et inéquations (points
+  gardés) écrivent déjà $\ln$, donc le point « logarithme népérien » vient AVANT elles (choix dit dans l'historique) ;
+- ce chapitre est celui des tests de l'espace professeur (`scripts/verif-espace/` : `donnees.mjs`, `verif.mjs`,
+  `verif-classe-eleve.mjs`, `verif-ordre-points.mjs`) : les fixtures et les attentes décrivent des points PRÉCIS (point 2 masqué,
+  « 10 segments », séance « commencée »). Les réécrire avec les points d'aujourd'hui en gardant le scénario (un point vu en entier
+  ET un point commencé, le point 5 du site en tête, le point 2 masqué) ; la lecture des anciennes données reste prouvée par
+  `navigateur-<chapitre>.mjs`. Un ancien sous-titre devenu le SEUL sous-titre d'un point se lit « point vu en entier » (le
+  « commencée » d'avant disparaît : voulu) ;
+- `verifier-correspondance-points.mjs` cherchait un ancien id dans tout renvoi `[[…#id]]` : un lien nommé vers un AUTRE chapitre
+  qui a une section du même nom (`[[6e-6h/fonctions-exponentielles#derivee]]`) était signalé à tort ; seuls les renvois internes
+  `[[#…]]` comptent maintenant ;
+- une constante de renvoi importée par les copies d'une AUTRE année (6e (4h) : `COURS_PROPRIETES`… de `corrigeLogarithmes1.ts`)
+  ne se retire pas : garder l'ancienne constante pour elles, en créer une par point pour l'année redécoupée et remplacer chaque
+  usage de cette année (`tsc` ne force rien ici : tout chercher) ;
+- dans `navigateur-<chapitre>.mjs`, une annotation de projection se pose sur un bloc qui EST une diapo (un `exemple`, pas une
+  démonstration `exempleLibre`) ; le contrôle « aucun lien vers un ancien point » ne regarde que les liens de CE chapitre (la carte
+  « Ce chapitre utilise… » mène à d'autres chapitres qui ont un `#derivee`) ;
+- figures semi-logarithmiques (`curvePlot`, `yTickLabels` en puissances de 10) : `xMin: 0` pour que l'axe horizontal ne
+  barre pas l'étiquette du bas (« 1 », « 10⁵ ») et des courbes qui commencent à la valeur 1 ; une étiquette de courbe au-dessus
+  du trait, jamais dessus ;
+- `chapitre.mjs` : `CHAPITRE_VERIF=logarithmes`.
 
 ## Chapitres autonomes : jamais de numéro de chapitre, liens nommés, champ `utilise`
 

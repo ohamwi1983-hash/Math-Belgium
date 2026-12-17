@@ -3,7 +3,7 @@ import { calcul, latex, ligne, lignesDepuisChaine, piege, resultat, texte, utili
 import { AGE_UNIVERS_ANNEES, DUREES, basesCommunes, donneesTaille, ecritureScientifique, logPuissance, logsComparer, logsDuree, premierEstPlusGrand } from "../../core6e/grandsNombresLog";
 import type { ExerciceChiffres, ExerciceComparer, ExerciceGrandsNombres, ExercicePremierChiffre, ExerciceTempsDuree, ExerciceTempsTaille } from "../../core6e/grandsNombresLog";
 import { comparaisonLatex, logPuissanceLatex, nbLatex, nbTexte, puissanceLatex, reponseFragments, scientifiqueLatex } from "../../ui6e/formatGrandsNombresLog";
-import { COURS_PROPRIETES } from "../../ui6e/corrigeLogarithmes2";
+import { COURS_CALCULER_LOG } from "../../ui6e/corrigeLogarithmes2";
 
 /**
  * Corrigé détaillé « comme au tableau » de `6gen92` (grands nombres et logarithme décimal) — règle
@@ -18,7 +18,7 @@ type E = ExerciceGrandsNombres;
 const t = texte;
 const f = latex;
 
-const LOG_PUISSANCE: FragmentConsigne[] = [f("\\log\\left(a^{n}\\right)=n\\log(a)"), t(` ${COURS_PROPRIETES}`)];
+const LOG_PUISSANCE: FragmentConsigne[] = [f("\\log\\left(a^{n}\\right)=n\\log(a)"), t(` ${COURS_CALCULER_LOG}`)];
 
 function lignesLog(a: number, n: number): LigneCalcul[] {
   return [ligne(`\\log(${puissanceLatex(a, n)})=${nbLatex(n, 0)}\\log(${a})`, "log(aⁿ) = n log a"), ligne(`\\approx ${nbLatex(logPuissance(a, n))}`, `log(${a}) non arrondi avant de multiplier`)];
@@ -41,7 +41,7 @@ function corrigeChiffres(e: ExerciceChiffres): EtapeCorrection[] {
     utilise("b", [t("La partie entière d'un nombre est le plus grand entier qui lui est inférieur ou égal : on encadre "), f(`\\log(${P})`), t(" entre deux entiers consécutifs.")]),
     calcul("b", [ligne(`\\log(${P})\\approx ${nbLatex(L)}`, "étape 1"), ligne(`${s.E}\\leq ${nbLatex(L)}<${s.E + 1}`, "entre deux entiers consécutifs")]),
     resultat("b", reponseFragments(e, "partieEntiere")),
-    utilise("c", [t("Un entier "), f("N"), t(" compte "), f("k"), t(" chiffres lorsque "), f("10^{k-1}\\leq N<10^{k}"), t(", c'est-à-dire "), f("k-1\\leq\\log(N)<k"), t(` ${COURS_PROPRIETES}.`)]),
+    utilise("c", [t("Un entier "), f("N"), t(" compte "), f("k"), t(" chiffres lorsque "), f("10^{k-1}\\leq N<10^{k}"), t(", c'est-à-dire "), f("k-1\\leq\\log(N)<k"), t(` ${COURS_CALCULER_LOG}.`)]),
     calcul("c", [
       ligne(`${s.E}\\leq\\log(${P})<${s.E + 1}`, "étape 2"),
       ligne(`10^{${s.E}}\\leq ${P}<10^{${s.E + 1}}`, "on applique 10ˣ, strictement croissante"),
@@ -63,7 +63,7 @@ function corrigePremierChiffre(e: ExercicePremierChiffre): EtapeCorrection[] {
   const s = ecritureScientifique(L);
   return [
     ...etapeLog(e, "a"),
-    utilise("b", [t("Si "), f("\\log(N)=E+f"), t(" avec "), f("E"), t(" entier et "), f("0\\leq f<1"), t(", alors "), f("N=10^{f}\\times 10^{E}"), t(" avec "), f("1\\leq 10^{f}<10"), t(" : c'est l'écriture scientifique de "), f("N"), t(` ${COURS_PROPRIETES}.`)]),
+    utilise("b", [t("Si "), f("\\log(N)=E+f"), t(" avec "), f("E"), t(" entier et "), f("0\\leq f<1"), t(", alors "), f("N=10^{f}\\times 10^{E}"), t(" avec "), f("1\\leq 10^{f}<10"), t(" : c'est l'écriture scientifique de "), f("N"), t(` ${COURS_CALCULER_LOG}.`)]),
     calcul("b", [
       ligne(`\\log(${P})\\approx ${s.E}+${nbLatex(s.f, 4)}`, "partie entière + partie décimale (gardée au dix-millième)"),
       ligne(`${P}\\approx 10^{${s.E}+${nbLatex(s.f, 4)}}`, "N = 10 puissance log(N)"),
@@ -91,7 +91,7 @@ function corrigeComparer(e: ExerciceComparer): EtapeCorrection[] {
     const k = e.k ?? 1;
     const ecrire = (a: number, n: number, base: number): LigneCalcul[] => (n / k === 1 ? [ligne(`${puissanceLatex(a, n)}=${base}^{${k}}`, "déjà d'exposant " + k)] : lignesDepuisChaine(`${puissanceLatex(a, n)}=\\left(${a}^{${n / k}}\\right)^{${k}}=${base}^{${k}}`, [`(aᵖ)ᵏ = aᵖᵏ : ${nbTexte(n, 0)} = ${n / k} × ${k}`, `${a}${sup(n / k)} = ${nbTexte(base, 0)}`]));
     return [
-      utilise("a", [t(`Les exposants ${nbTexte(e.n, 0)} et ${nbTexte(e.m, 0)} sont tous deux des multiples de ${k} : on écrit les deux nombres comme des puissances d'exposant ${k}, grâce à `), f("\\left(a^{p}\\right)^{k}=a^{pk}"), t(` ${COURS_PROPRIETES}.`)]),
+      utilise("a", [t(`Les exposants ${nbTexte(e.n, 0)} et ${nbTexte(e.m, 0)} sont tous deux des multiples de ${k} : on écrit les deux nombres comme des puissances d'exposant ${k}, grâce à `), f("\\left(a^{p}\\right)^{k}=a^{pk}"), t(` ${COURS_CALCULER_LOG}.`)]),
       calcul("a", [...ecrire(e.a, e.n, A), ...ecrire(e.b, e.m, B)]),
       resultat("a", reponseFragments(e, "memeExposant")),
       utilise("b", [t("La fonction "), f(`x\\mapsto x^{${k}}`), t(" est strictement croissante sur "), f("\\left[0\\,;+\\infty\\right["), t(" : deux puissances de même exposant sont rangées comme leurs bases.")]),
@@ -106,7 +106,7 @@ function corrigeComparer(e: ExerciceComparer): EtapeCorrection[] {
     calcul("a", lignesLog(e.a, e.n), [], "Premier nombre"),
     calcul("a", lignesLog(e.b, e.m), [], "Second nombre"),
     resultat("a", reponseFragments(e, "logsDeux")),
-    utilise("b", [t("La fonction log est strictement croissante : les nombres sont rangés comme leurs logarithmes " + COURS_PROPRIETES + ".")]),
+    utilise("b", [t("La fonction log est strictement croissante : les nombres sont rangés comme leurs logarithmes " + COURS_CALCULER_LOG + ".")]),
     calcul("b", [ligne(`${nbLatex(l1)}${grand ? ">" : "<"}${nbLatex(l2)}`, "logarithmes de l'étape 1"), ligne(`\\log(${x})${grand ? ">" : "<"}\\log(${y})`), ligne(comparaisonLatex(e), "log strictement croissante")]),
     resultat("b", reponseFragments(e, "verdict")),
     piege("b", [t("Juger sur l'exposant seul ou sur la base seule : "), f(x), t(" et "), f(y), t(` ont des logarithmes très proches, seul leur calcul (sans arrondir les logarithmes des bases avant de multiplier) permet de trancher.`)]),
@@ -125,7 +125,7 @@ function corrigeDuree(e: ExerciceTempsDuree): EtapeCorrection[] {
   const rapportUnivers = L.annees - Math.log10(AGE_UNIVERS_ANNEES);
   return [
     ...etapeLog({ a: 2, n: e.n }, "a"),
-    utilise("b", [t("Durée = nombre d'opérations divisé par le nombre d'opérations par seconde ; en logarithme, la division devient une soustraction : "), f("\\log\\left(\\dfrac{a}{b}\\right)=\\log a-\\log b"), t(` ${COURS_PROPRIETES}.`)]),
+    utilise("b", [t("Durée = nombre d'opérations divisé par le nombre d'opérations par seconde ; en logarithme, la division devient une soustraction : "), f("\\log\\left(\\dfrac{a}{b}\\right)=\\log a-\\log b"), t(` ${COURS_CALCULER_LOG}.`)]),
     calcul("b", [
       ligne(`T=\\dfrac{${P}}{10^{${e.p}}}`, "opérations ÷ opérations par seconde"),
       ligne(`\\log(T)=${nbLatex(e.n, 0)}\\log(2)-${e.p}`, "log du quotient, log(10ᵖ) = p"),
@@ -162,7 +162,7 @@ function corrigeTaille(e: ExerciceTempsTaille): EtapeCorrection[] {
     utilise("a", [t(`Durée en secondes : `), f(D.calculLatex), t(" ; on multiplie par le nombre d'opérations effectuées en une seconde.")]),
     calcul("a", [ligne(`N=10^{${e.p}}\\times ${nbLatex(D.secondes, 0)}`, "opérations par seconde × secondes"), ligne(`=${nbLatex(sN.m, 4)}\\times 10^{${sN.E}}`, "écriture scientifique")]),
     resultat("a", reponseFragments(e, "operations")),
-    utilise("b", [t("Il faut "), f("2^{n}\\leq N"), t(". La fonction log est croissante : on l'applique aux deux membres, puis on divise par "), f("\\log(2)>0"), t(` sans changer le sens ${COURS_PROPRIETES}.`)]),
+    utilise("b", [t("Il faut "), f("2^{n}\\leq N"), t(". La fonction log est croissante : on l'applique aux deux membres, puis on divise par "), f("\\log(2)>0"), t(` sans changer le sens ${COURS_CALCULER_LOG}.`)]),
     calcul("b", [
       ligne(eqBorne[0]!, "le calcul doit se terminer à temps"),
       ligne(eqBorne[1]!, "log croissante et log(2ⁿ) = n log 2"),

@@ -1,6 +1,8 @@
 import type { ChapterContent } from '../../types'
 import { lexiqueFonctionsLogarithmes } from '../../lexiques/6e-6h/fonctions-logarithmes'
 
+const R = String.raw
+
 const E = Math.E
 
 export const fonctionsLogarithmes: ChapterContent = {
@@ -18,40 +20,35 @@ export const fonctionsLogarithmes: ChapterContent = {
 
   sections: [
     {
-      id: 'proprietes',
+      id: 'definir-logarithme',
       number: 1,
-      title: 'Propriétés du logarithme',
-      kicker: 'réciproque de expₐ, propriétés algébriques, changement de base',
-      titreCourt: 'Propriétés du logarithme',
-      partie: 'Propriétés, équations, inéquations',
+      title: R`Définir le logarithme de base a`,
+      kicker: R`réciproque de expₐ, principe d’équivalence fondamental, logarithme décimal`,
+      titreCourt: R`Définition`,
+      partie: 'Définir et représenter',
       essentiel: [
-        'Pour $a>0$, $a \\neq 1$ et $x>0$ : $\\log_a(x) = y \\iff a^y = x$. $\\log_a$ est la ' +
-          'réciproque de $\\exp_a$, définie sur $]0;+\\infty[$. Son graphique passe par $(1;0)$.',
-        '$\\log_a(xy) = \\log_a(x) + \\log_a(y)$, $\\log_a(x/y) = \\log_a(x) - \\log_a(y)$ et ' +
-          '$\\log_a(x^r) = r \\cdot \\log_a(x)$. Mais $\\log_a(x+y)$ ne se sépare jamais.',
-        'Changement de base : $\\log_a(x) = \\dfrac{\\ln(x)}{\\ln(a)}$, avec $\\ln = \\log_e$. Le nombre de chiffres d\'un entier N est la partie entière de $\\log(N)$, plus 1.',
+        R`Pour $a>0$ et $a \neq 1$, $\log_a$ est la fonction réciproque de $\exp_a$. Elle est définie sur $]0\,;+\infty[$.`,
+        R`Principe d'équivalence fondamental : $\log_a(x) = y \iff a^y = x$, pour $x>0$ et $y$ réel.`,
+        R`Le logarithme décimal $\log$ est le logarithme de base 10 : $\log(10^k) = k$.`,
       ],
       enTroisPhrases: [
         'Le logarithme répond à la question : à quelle puissance élever $a$ pour obtenir $x$ ?',
-        'Le logarithme d\'un produit est la somme des logarithmes : $\\log_a(xy) = \\log_a(x) + \\log_a(y)$.',
-        'Piège : $\\log_a(x+y)$ ne se sépare jamais.',
+        R`$\log_a(x) = y$ veut dire exactement $a^y = x$.`,
+        R`Le logarithme décimal, noté $\log$, est le logarithme de base 10.`,
       ],
       cartes: [
-        { question: 'Calcule $\\log_4(8)$ sans calculatrice.', reponse: '$8 = 4^{3/2}$, donc $\\log_4(8) = \\dfrac{3}{2}$.' },
-        { question: 'Écris $2\\ln(3) - \\ln(6) + \\ln(4)$ en un seul logarithme.', reponse: '$\\ln\\left(\\dfrac{9\\times4}{6}\\right) = \\ln(6)$.' },
-        { question: '$\\ln\\left(x^2\\right) = 2\\ln(x)$ : est-ce toujours vrai ?', reponse: 'Seulement si $x > 0$. Pour tout $x \\neq 0$, $\\ln\\left(x^2\\right) = 2\\ln|x|$.' },
-        { question: 'Combien de chiffres compte $2^{1000}$ ?', reponse: '$1000\\log(2) \\approx 301{,}03$ : $301 + 1 = 302$ chiffres.' },
+        { question: R`Que veut dire $\log_a(x) = y$ ?`, reponse: R`$a^y = x$ : $y$ est l'exposant à donner à $a$ pour obtenir $x$.` },
+        { question: R`Calcule $\log(10\,000)$ et $\log(0{,}1)$.`, reponse: R`$4$ et $-1$, car $10^4 = 10\,000$ et $10^{-1} = 0{,}1$.` },
+        { question: R`Pourquoi $\log_2(-8)$ n'existe-t-il pas ?`, reponse: R`Une puissance de 2 est toujours plus grande que 0 : aucune ne vaut $-8$.` },
       ],
+      origineCartes: [null, null, null],
       utilise: [
-        { cible: '6e-6h/fonctions-exponentielles#limites', poids: 'indispensable', rappel: 'Pour $a>0$ : $a^p \\cdot a^q = a^{p+q}$, $\\dfrac{a^p}{a^q} = a^{p-q}$, $(a^p)^r = a^{pr}$, pour tous exposants réels ; $a^x$ est toujours strictement positif.' },
         { cible: '6e-6h/fonctions-exponentielles#derivee', poids: 'indispensable', rappel: '$(a^x)\' = \\ln(a) \\cdot a^x$ ; comme $\\ln(e) = 1$, $(e^x)\' = e^x$. Exposant composé : $\\left(a^{f(x)}\\right)\' = f\'(x) \\cdot a^{f(x)} \\cdot \\ln(a)$. $\\ln(a)$ est, par définition, la pente de la tangente à la courbe de $a^x$ en $(0\\,;1)$ : positif si $a > 1$ (croissante), négatif si $0 < a < 1$ (décroissante).' },
         { cible: '6e-6h/fonctions-reciproques-cyclometriques#reciproques', poids: 'utile', rappel: 'f est **injective** si deux entrées différentes ne donnent jamais la même image : toute droite horizontale coupe son graphe en au plus un point. Seule une fonction bijective a une réciproque $f^{-1}$, qui « défait » f : $f^{-1}(f(x)) = x$. dom($f^{-1}$) = Image($f$) et Image($f^{-1}$) = dom($f$) ; les deux graphes sont symétriques par rapport à $y = x$. Pour trouver $f^{-1}$ : permute x et y dans $y = f(x)$, puis isole y.' },
       ],
+      origineBlocs: ['proprietes:0', 'proprietes:4', 'proprietes:5', 'proprietes:6', 'proprietes:7', null, null, 'proprietes:8'],
       blocks: [
         { kind: 'video', title: 'Définition du logarithme et premières propriétés (1/4)', youtubeId: 'Xg5LQ6_GBRg' },
-        { kind: 'video', title: 'Propriétés algébriques : produit, quotient, puissance (2/4)', youtubeId: 'nei3-hTjJl4' },
-        { kind: 'video', title: 'Changement de base (3/4)', youtubeId: 'tXCMV-nBNVk' },
-        { kind: 'video', title: 'Le logarithme népérien ln = log_e (4/4)', youtubeId: 's1JTV94t6D8' },
         { kind: 'subheading', text: 'Définition : l\'exposant qu\'il faut donner à a' },
         {
           kind: 'intuition',
@@ -87,6 +84,25 @@ export const fonctionsLogarithmes: ChapterContent = {
           ],
         },
         {
+          kind: 'definition',
+          label: 'Le logarithme décimal',
+          items: [
+            R`Le logarithme de base 10 s'appelle le **logarithme décimal**. On l'écrit simplement $\log$, sans le 10 en indice.`,
+            R`Le principe d'équivalence devient : $\log(x) = y \iff 10^y = x$. Par exemple, $\log(1\,000) = 3$ car $10^3 = 1\,000$. Et $\log(0{,}01) = -2$ car $10^{-2} = 0{,}01$.`,
+            R`Pour tout réel $k$, $\log(10^k) = k$ : le logarithme décimal d'une puissance de 10 est son exposant. Ta calculatrice donne les autres valeurs avec la touche « log ».`,
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'logarithme décimal sans calculatrice',
+          formula: R`Sans calculatrice, calcule $\log(100\,000)$, $\log(1)$, $\log\left(\sqrt{10}\right)$, $\log\left(\sqrt[3]{100}\right)$ et $\log\left(10^{5/3}\right)$.`,
+          steps: [
+            { tag: 'écrire chaque nombre comme une puissance de 10', text: R`$100\,000 = 10^5$, $1 = 10^0$, $\sqrt{10} = 10^{1/2}$ et $\sqrt[3]{100} = \left(10^2\right)^{1/3} = 10^{2/3}$` },
+            { tag: 'principe d’équivalence', text: R`Le logarithme décimal d'une puissance de 10 est son exposant : $\log(10^k) = k$.` },
+          ],
+          result: { tag: 'résultat', text: R`$\log(100\,000) = 5$, $\log(1) = 0$, $\log\left(\sqrt{10}\right) = \dfrac{1}{2}$, $\log\left(\sqrt[3]{100}\right) = \dfrac{2}{3}$ et $\log\left(10^{5/3}\right) = \dfrac{5}{3}$.` },
+        },
+        {
           kind: 'historique',
           titre: 'Vingt ans de calculs pour en épargner aux autres',
           text:
@@ -103,40 +119,36 @@ export const fonctionsLogarithmes: ChapterContent = {
             caption: "John Napier (1550–1617), portrait d'époque, auteur du logarithme.",
           },
         },
-        {
-          kind: 'definition',
-          label: 'Propriétés immédiates',
-          items: [
-            "Quatre égalités se lisent directement sur le principe d'équivalence ci-dessus. Elles " +
-              'sont vraies pour toute base $a>0$, $a \\neq 1$, tout $x>0$ et tout $r \\in \\mathbb{R}$ :',
-            '**(P1)** $\\log_a(1) = 0$ — car $a^0 = 1$.',
-            '**(P2)** $\\log_a(a) = 1$ — car $a^1 = a$.',
-            '**(P3)** $\\log_a(a^r) = r$ — logique : l\'exposant à donner à $a$ pour obtenir ' +
-              '$a^r$, c\'est $r$ ! $\\log_a$ **défait** $\\exp_a$.',
-            '**(P4)** $a^{\\log_a(x)} = x$ — pose $y = \\log_a(x)$ : le principe ' +
-              'd\'équivalence donne directement $a^y = x$. $\\exp_a$ **défait** $\\log_a$.',
-            "Retiens bien ces quatre propriétés. Tu t'appuieras dessus dans **toutes** les " +
-              'démonstrations de ce chapitre, citées par leur numéro, (P1) à (P4).',
-          ],
-        },
-        {
-          kind: 'exemple',
-          badge: 'calculer un logarithme',
-          formula:
-            'Calcule, sans calculatrice : $\\log_2(32)$, $\\log_3\\left(\\dfrac{1}{81}\\right)$, ' +
-            '$\\log_4(8)$, $\\log_{1/2}(8)$ et $\\log(0{,}001)$.',
-          steps: [
-            { tag: 'écrire l\'argument comme une puissance de la base', text: '$32 = 2^5$ et $\\dfrac{1}{81} = 3^{-4}$' },
-            { tag: 'une base qui n\'est pas « visible »', text: '$8 = 2^3 = \\left(4^{1/2}\\right)^3 = 4^{3/2}$ et $8 = 2^3 = \\left(\\dfrac{1}{2}\\right)^{-3}$' },
-            { tag: 'puissance de 10', text: '$0{,}001 = 10^{-3}$' },
-          ],
-          result: {
-            tag: 'résultat — lire l\'exposant (P3)',
-            text:
-              '$\\log_2(32) = 5$, $\\log_3\\left(\\dfrac{1}{81}\\right) = -4$, $\\log_4(8) = \\dfrac{3}{2}$, ' +
-              '$\\log_{1/2}(8) = -3$, $\\log(0{,}001) = -3$.',
-          },
-        },
+      ],
+    },
+    {
+      id: 'caracteristiques-graphiques',
+      number: 2,
+      title: R`Les caractéristiques graphiques des logarithmes`,
+      kicker: R`symétrie avec expₐ par rapport à y = x, points (1 ; 0) et (a ; 1), asymptote x = 0, sens selon la base`,
+      titreCourt: R`Le graphique`,
+      partie: 'Définir et représenter',
+      essentiel: [
+        R`Les graphiques de $\exp_a$ et de $\log_a$ sont symétriques par rapport à la droite $y = x$ : si $(r\,;s)$ est sur l'un, $(s\,;r)$ est sur l'autre.`,
+        R`$\text{dom}\ \log_a = ]0\,;+\infty[$ et $\text{im}\ \log_a = \mathbb{R}$. Le graphique passe par $(1\,;0)$ et $(a\,;1)$. La droite $x = 0$ est asymptote verticale.`,
+        R`Si $a>1$, $\log_a$ est croissante. Si $0<a<1$, elle est décroissante.`,
+      ],
+      enTroisPhrases: [
+        R`Le graphique de $\log_a$ est le reflet de celui de $\exp_a$ dans la droite $y = x$.`,
+        R`Il passe toujours par $(1\,;0)$ et a l'axe $Oy$ pour asymptote verticale.`,
+        R`La base décide du sens : croissante si $a>1$, décroissante si $0<a<1$.`,
+      ],
+      cartes: [
+        { question: R`Par quel point passent toutes les fonctions logarithmes ?`, reponse: R`$(1\,;0)$, car $\log_a(1) = 0$ pour toute base $a$.` },
+        { question: R`$(r\,;s)$ est sur le graphique de $\exp_a$. Quel point est sur celui de $\log_a$ ?`, reponse: R`$(s\,;r)$ : les deux graphiques sont symétriques par rapport à $y = x$.` },
+        { question: R`Quelle est la concavité de $\log_a$ si $a>1$ ?`, reponse: R`Tournée vers le bas : la courbe monte de moins en moins vite.` },
+      ],
+      origineCartes: [null, null, null],
+      utilise: [
+        { cible: '6e-6h/fonctions-reciproques-cyclometriques#reciproques', poids: 'utile', rappel: 'f est **injective** si deux entrées différentes ne donnent jamais la même image : toute droite horizontale coupe son graphe en au plus un point. Seule une fonction bijective a une réciproque $f^{-1}$, qui « défait » f : $f^{-1}(f(x)) = x$. dom($f^{-1}$) = Image($f$) et Image($f^{-1}$) = dom($f$) ; les deux graphes sont symétriques par rapport à $y = x$. Pour trouver $f^{-1}$ : permute x et y dans $y = f(x)$, puis isole y.' },
+      ],
+      origineBlocs: ['proprietes:11', 'proprietes:12', 'proprietes:13', 'proprietes:14', 'proprietes:15', 'proprietes:16', null, 'proprietes:17', 'proprietes:18', 'proprietes:19', 'proprietes:20', null],
+      blocks: [
         { kind: 'subheading', text: 'Graphique et réciprocité avec expₐ' },
         {
           kind: 'illustration',
@@ -206,6 +218,15 @@ export const fonctionsLogarithmes: ChapterContent = {
             ['Concavité', 'tournée vers le haut (convexe)', 'tournée vers le bas (concave)'],
             ['lim en x→0⁺', '+∞', '−∞'],
             ['lim en x→+∞', '−∞', '+∞'],
+          ],
+        },
+        {
+          kind: 'definition',
+          label: 'Deux points à repérer : (1 ; 0) et (a ; 1)',
+          items: [
+            R`Le graphique de $\log_a$ passe toujours par $(1\,;0)$, car $\log_a(1) = 0$. Il passe aussi par $(a\,;1)$, car $\log_a(a) = 1$.`,
+            R`Si $a>1$ : quand $x$ va de $0$ à $+\infty$, $\log_a(x)$ part de $-\infty$, vaut $0$ en $x = 1$, vaut $1$ en $x = a$, puis tend vers $+\infty$.`,
+            R`Si $0<a<1$ : $\log_a(x)$ part de $+\infty$, vaut $1$ en $x = a$ (avant 1), vaut $0$ en $x = 1$, puis tend vers $-\infty$.`,
           ],
         },
         {
@@ -289,7 +310,248 @@ export const fonctionsLogarithmes: ChapterContent = {
             '$(a^r\\,;r)$ sur $\\log_a$. Coche « Afficher les tangentes » : elles sont symétriques ' +
             'elles aussi. Leurs pentes sont inverses ($m$ et $\\dfrac{1}{m}$). Appuie sur « a = e » : ' +
             "la pente de $\\ln$ en $x$ vaut exactement $\\dfrac{1}{x}$. C'est $(\\ln x)' = " +
-            '\\dfrac{1}{x}$, démontré au point [[#derivee]].',
+            '\\dfrac{1}{x}$, démontré au point [[#deriver-logarithmes]].',
+        },
+        {
+          kind: 'exemple',
+          badge: 'trouver la base sur un graphique',
+          formula: R`Le graphique d'une fonction $\log_a$ passe par le point $(9\,;2)$. Trouve la base $a$. Même question si le graphique passe par $\left(\dfrac{1}{4}\,;2\right)$.`,
+          steps: [
+            { tag: 'principe d’équivalence', text: R`$\log_a(9) = 2 \iff a^2 = 9$` },
+            { tag: 'une base est plus grande que 0', text: R`$a = 3$ : on rejette $-3$. Pour le second point, $a^2 = \dfrac{1}{4}$ donne $a = \dfrac{1}{2}$.` },
+          ],
+          result: { tag: 'résultat', text: R`$a = 3$ : la fonction $\log_3$ est croissante. $a = \dfrac{1}{2}$ : la fonction $\log_{1/2}$ est décroissante.` },
+        },
+      ],
+    },
+    {
+      id: 'echelle-logarithmique',
+      number: 3,
+      title: R`Échelle logarithmique et repère semi-logarithmique`,
+      kicker: R`même distance = même rapport : N est placé à la distance log N ; une croissance exponentielle devient une droite`,
+      titreCourt: R`Échelle logarithmique`,
+      partie: 'Définir et représenter',
+      essentiel: [
+        R`Sur une échelle logarithmique, la même distance sépare deux nombres de même rapport. Le nombre $N$ est placé à la distance $\log(N)$ de l'origine, qui est le nombre 1.`,
+        R`Dans un repère semi-logarithmique, une croissance exponentielle devient une droite. Des taux de croissance égaux donnent des segments parallèles.`,
+      ],
+      enTroisPhrases: [
+        R`Une échelle logarithmique place chaque nombre selon son logarithme.`,
+        R`Le nombre $N$ est à la distance $\log(N)$ de l'origine, qui est le nombre 1.`,
+        R`En repère semi-logarithmique, une croissance exponentielle se voit comme une droite.`,
+      ],
+      cartes: [
+        { question: R`Sur une échelle logarithmique d'origine 1 et d'unité 1 cm, où est placé $1\,000$ ?`, reponse: R`À 3 cm de l'origine, car $\log(1\,000) = 3$.` },
+        { question: R`Que devient $y = 5 \cdot 2^t$ dans un repère semi-logarithmique ?`, reponse: R`Une droite, de pente $\log(2) \approx 0{,}30$.` },
+        { question: R`Deux grandeurs augmentent chacune de 3 % par an. Que voit-on en repère semi-logarithmique ?`, reponse: R`Deux segments parallèles, de même pente $\log(1{,}03)$.` },
+      ],
+      origineCartes: [null, null, null],
+      origineBlocs: ['proprietes:52', null, null, 'proprietes:53', null, null, 'proprietes:54', null, null, null, 'proprietes:55', 'proprietes:56', null],
+      blocks: [
+        { kind: 'subheading', text: 'Échelles logarithmiques' },
+        {
+          kind: 'para',
+          text: R`Sur une règle ordinaire, la même distance sépare 1 et 2, 2 et 3, 3 et 4 : la **différence** est toujours la même. Une échelle logarithmique fonctionne autrement. La même distance sépare deux nombres qui ont le même **rapport** : 1 et 10, 10 et 100, 100 et 1 000.`,
+        },
+        {
+          kind: 'methode',
+          label: 'Construire une échelle logarithmique',
+          items: [
+            R`Choisis une unité, par exemple 1 cm. Le nombre $N$ est placé à la distance $\log(N)$ de l'origine, en centimètres.`,
+            R`L'origine de l'échelle est le nombre 1, car $\log(1) = 0$. Le nombre $1\,000$ est à 3 cm au-dessus, car $\log(1\,000) = 3$. Le nombre $0{,}1$ est à 1 cm en dessous, car $\log(0{,}1) = -1$.`,
+            R`Entre 1 et 10, les graduations se resserrent : 2 est à $\log(2) \approx 0{,}30$ cm et 3 à $\log(3) \approx 0{,}48$ cm. Entre 10 et 100, le même dessin recommence : 20 est à $\log(20) \approx 1{,}30$ cm.`,
+            R`Une autre unité donne une autre échelle logarithmique. Cela revient à remplacer $\log(N)$ par $\log_a(N)$ pour une autre base $a$. En pratique, on garde presque toujours la base 10.`,
+          ],
+        },
+        {
+          kind: 'astuce',
+          label: 'Pour aller plus loin — repère semi-logarithmique',
+          text:
+            'Un repère **semi-logarithmique** gradue un axe (souvent $Oy$) selon une **échelle ' +
+            'logarithmique**. Sur cette échelle, une même distance sépare deux graduations de même ' +
+            "**rapport**, et non de même différence. Il y a autant de place entre 1 et 10 qu'entre " +
+            '10 et 100, ou entre 100 et 1 000. Une telle échelle se construit avec le logarithme de ' +
+            "base 10. La distance entre l'origine et une valeur $N$ vaut $\\log(N)$. L'origine est " +
+            'donc en 1, car $\\log(1)=0$. Ce repère montre un phénomène exponentiel par une droite. ' +
+            'Il permet aussi de comparer des taux de croissance très différents sur un même ' +
+            'graphique.',
+        },
+        {
+          kind: 'definition',
+          label: 'À quoi sert un repère semi-logarithmique ?',
+          items: [
+            R`Dans un repère semi-logarithmique, un axe garde une échelle ordinaire, souvent l'axe $Ox$ du temps. L'autre axe, souvent $Oy$, reçoit une échelle logarithmique.`,
+            R`Un phénomène exponentiel y devient une droite.`,
+            R`Des taux de croissance égaux y donnent des segments de même pente : on compare des vitesses de croissance d'un seul coup d'œil.`,
+            R`Des valeurs très étalées, de 1 à un million, tiennent sur un seul graphique. Les petites valeurs restent lisibles.`,
+          ],
+        },
+        {
+          kind: 'intuition',
+          label: 'Pourquoi une exponentielle devient une droite',
+          text: R`Prends $y = C \cdot q^t$, avec $C>0$ et $q>0$. Sur l'axe logarithmique, le point est placé à la hauteur $\log(y)$. Or $\log(y) = \log(C) + t \cdot \log(q)$, par les propriétés du point [[#calculer-logarithmes]]. C'est une fonction du premier degré en $t$, de pente $\log(q)$. Deux grandeurs qui augmentent du même pourcentage ont le même $q$ : leurs segments ont la même pente.`,
+        },
+        {
+          kind: 'atelier',
+          tag: 'echelle-semi-log-widget',
+          label: 'Manipule toi-même — repère normal ou semi-logarithmique',
+          caption:
+            'La même croissance exponentielle, dans deux repères. En repère normal, la courbe se ' +
+            'creuse et une série en écrase vite une autre. En repère semi-logarithmique, chaque ' +
+            'série devient une droite. Sa pente donne directement le taux r. Ajoute une 2ᵉ série ' +
+            'pour comparer deux taux.',
+        },
+        {
+          kind: 'exemple',
+          badge: 'deux entreprises, même taux de croissance',
+          formula: R`Deux entreprises ont un chiffre d'affaires de $200\,000$ € et de $3\,000\,000$ €. Chacun augmente de 12 % par an, pendant 5 ans. Comment ces deux évolutions se présentent-elles dans un repère semi-logarithmique ?`,
+          steps: [
+            { tag: 'modèle', text: R`$y_1 = 200\,000 \cdot 1{,}12^t$ et $y_2 = 3\,000\,000 \cdot 1{,}12^t$, avec $t$ en années` },
+            { tag: 'hauteurs sur l’axe logarithmique', text: R`$\log(y_1) \approx 5{,}30 + 0{,}049\,t$ et $\log(y_2) \approx 6{,}48 + 0{,}049\,t$` },
+            { tag: 'lecture', text: R`Même pente $\log(1{,}12) \approx 0{,}049$ par an. L'écart vertical reste $\log(15) \approx 1{,}18$, car l'un vaut toujours 15 fois l'autre.` },
+          ],
+          result: { tag: 'résultat', text: R`Deux segments parallèles : le même taux de croissance, même si les montants sont très différents.` },
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'curvePlot',
+            curves: [
+              { fn: (t) => Math.log10(200000 * Math.pow(1.12, t)) - 5, tone: 'accent', xMin: 0, xMax: 5 },
+              { fn: (t) => Math.log10(3000000 * Math.pow(1.12, t)) - 5, tone: 'good', xMin: 0, xMax: 5 },
+            ],
+            xMin: 0,
+            xMax: 5.6,
+            xTicks: [1, 2, 3, 4, 5],
+            yTicks: [0, 1, 2],
+            yTickLabels: { 0: '10⁵', 1: '10⁶', 2: '10⁷' },
+            fixedYRange: { min: -0.25, max: 2.35 },
+            textLabels: [
+              { x: 3.0, y: 0.74, text: '200 000 · 1,12ᵗ', tone: 'accent', anchor: 'start' },
+              { x: 3.2, y: 1.96, text: '3 000 000 · 1,12ᵗ', tone: 'good', anchor: 'start' },
+            ],
+            xAxisLabel: 't (années)',
+            yAxisLabel: 'y (€)',
+            caption: R`Les deux chiffres d'affaires dans un repère semi-logarithmique : l'axe vertical est gradué en puissances de 10. Les deux segments sont parallèles, de pente $\log(1{,}12) \approx 0{,}049$ par an.`,
+          },
+        },
+        {
+          kind: 'exemple',
+          badge: 'lire et placer sur une échelle logarithmique',
+          formula: R`Sur une échelle logarithmique d'unité 1 cm et d'origine 1, quel nombre est placé à 2,5 cm de l'origine ? À quelle distance de l'origine place-t-on $150\,000$ ?`,
+          steps: [
+            { tag: 'principe d’équivalence', text: R`$\log(N) = 2{,}5 \iff N = 10^{2{,}5} \approx 316$` },
+            { tag: 'distance d’un nombre', text: R`$\log(150\,000) \approx 5{,}18$` },
+          ],
+          result: { tag: 'résultat', text: R`Le nombre $316$ environ est à 2,5 cm. Le nombre $150\,000$ est à 5,18 cm environ, entre $100\,000$ (5 cm) et $1\,000\,000$ (6 cm).` },
+        },
+        {
+          kind: 'historique',
+          titre: 'Une règle à calcul... construite entièrement sur cette propriété',
+          text:
+            "Dès 1622, l'Anglais **William Oughtred** utilise directement la propriété $\\log(ab) = " +
+            '\\log(a) + \\log(b)$. Il invente ainsi la règle à calcul : deux réglettes graduées selon ' +
+            "une échelle logarithmique. On les fait glisser l'une contre l'autre. Une multiplication " +
+            "devient alors une simple addition de longueurs. L'outil reste indispensable pendant " +
+            'plus de trois siècles : ingénieurs, architectes, et même les équipes de la mission ' +
+            "Apollo s'en servent. Dans les années 1970, les calculatrices électroniques de poche le " +
+            'remplacent presque du jour au lendemain.',
+          image: {
+            src: '/images/historique/oughtred.jpg',
+            alt: 'Portrait de William Oughtred',
+            caption:
+              'William Oughtred (1574–1660), gravure de Wenceslaus Hollar, inventeur de la ' +
+              'règle à calcul.',
+          },
+        },
+        {
+          kind: 'atelier',
+          tag: 'regle-a-calcul-widget',
+          label: 'Manipule toi-même — la règle à calcul',
+          caption:
+            'La règle à calcul transforme une multiplication en addition de longueurs : chaque ' +
+            "nombre N est placé à la distance log N. Place l'index de la réglette mobile sous a, " +
+            'puis lis au-dessus de b : log a + log b = log(ab). Si le produit dépasse 10, prends ' +
+            "l'index 10 et multiplie la lecture par 10.",
+        },
+        {
+          kind: 'historique',
+          titre: 'Kepler et la droite des planètes',
+          text: R`**Johannes Kepler** (1571–1630) est l'un des premiers grands utilisateurs des logarithmes. En 1624, il publie même ses propres tables. En 1619, il avait énoncé sa troisième loi. Le carré de la durée $T$ d'un tour d'une planète autour du Soleil est proportionnel au cube de sa distance moyenne $a$ au Soleil. Mets les deux axes en échelle logarithmique : les planètes s'alignent. En effet, $T^2 = k \cdot a^3$ donne $\log(T) = 1{,}5 \cdot \log(a) + c$, avec $c$ constant. Par exemple, Jupiter est environ 5,2 fois plus loin du Soleil que la Terre. Son année dure donc environ $5{,}2^{1{,}5} \approx 11{,}9$ années terrestres.`,
+          image: {
+            src: '/images/historique/kepler.jpg',
+            alt: 'Portrait de Johannes Kepler',
+            caption: "Johannes Kepler (1571–1630), portrait d'après un original de 1620.",
+          },
+        },
+      ],
+    },
+    {
+      id: 'calculer-logarithmes',
+      number: 4,
+      title: R`Calculer avec les logarithmes`,
+      kicker: R`propriétés immédiates, logarithme d’un produit, d’une puissance, d’un quotient ; nombre de chiffres d’un grand nombre`,
+      titreCourt: R`Propriétés du logarithme`,
+      partie: 'Calculer avec les logarithmes',
+      // Redécoupage du 16/12/2026 (synthèses du manuel) : héritier principal de l'ancien point « proprietes ».
+      anciensIds: ['proprietes'],
+      essentiel: [
+        R`Propriétés immédiates : $\log_a(1) = 0$, $\log_a(a) = 1$, $\log_a(a^r) = r$ et $a^{\log_a(x)} = x$.`,
+        '$\\log_a(xy) = \\log_a(x) + \\log_a(y)$, $\\log_a(x/y) = \\log_a(x) - \\log_a(y)$ et ' +
+          '$\\log_a(x^r) = r \\cdot \\log_a(x)$. Mais $\\log_a(x+y)$ ne se sépare jamais.',
+        R`Le nombre de chiffres d'un entier $N$ est la partie entière de $\log(N)$, plus 1.`,
+      ],
+      enTroisPhrases: [
+        'Le logarithme d\'un produit est la somme des logarithmes : $\\log_a(xy) = \\log_a(x) + \\log_a(y)$.',
+        R`L'exposant descend devant le logarithme : $\log_a(x^r) = r \cdot \log_a(x)$.`,
+        'Piège : $\\log_a(x+y)$ ne se sépare jamais.',
+      ],
+      cartes: [
+        { question: 'Calcule $\\log_4(8)$ sans calculatrice.', reponse: '$8 = 4^{3/2}$, donc $\\log_4(8) = \\dfrac{3}{2}$.' },
+        { question: R`Complète : $\log_a(xy) = \ldots$ et $\log_a\left(\dfrac{x}{y}\right) = \ldots$, pour $x,y>0$.`, reponse: R`$\log_a(x) + \log_a(y)$ et $\log_a(x) - \log_a(y)$.` },
+        { question: R`Vrai ou faux : $\log_a(x+y) = \log_a(x) + \log_a(y)$.`, reponse: R`Faux : la règle porte sur un produit, jamais sur une somme.` },
+        { question: 'Combien de chiffres compte $2^{1000}$ ?', reponse: '$1000\\log(2) \\approx 301{,}03$ : $301 + 1 = 302$ chiffres.' },
+      ],
+      origineCartes: ['proprietes:0', null, null, 'proprietes:3'],
+      utilise: [
+        { cible: '6e-6h/fonctions-exponentielles#limites', poids: 'indispensable', rappel: 'Pour $a>0$ : $a^p \\cdot a^q = a^{p+q}$, $\\dfrac{a^p}{a^q} = a^{p-q}$, $(a^p)^r = a^{pr}$, pour tous exposants réels ; $a^x$ est toujours strictement positif.' },
+      ],
+      origineBlocs: ['proprietes:1', 'proprietes:9', 'proprietes:10', 'proprietes:21', 'proprietes:22', 'proprietes:23', 'proprietes:24', 'proprietes:25', 'proprietes:26', 'proprietes:27', 'proprietes:28', null, 'proprietes:57', 'proprietes:58', 'proprietes:59', 'proprietes:60', 'proprietes:61', 'proprietes:63'],
+      blocks: [
+        { kind: 'video', title: 'Propriétés algébriques : produit, quotient, puissance (2/4)', youtubeId: 'nei3-hTjJl4' },
+        {
+          kind: 'definition',
+          label: 'Propriétés immédiates',
+          items: [
+            "Quatre égalités se lisent directement sur le principe d'équivalence fondamental (point [[#definir-logarithme]]). Elles " +
+              'sont vraies pour toute base $a>0$, $a \\neq 1$, tout $x>0$ et tout $r \\in \\mathbb{R}$ :',
+            '**(P1)** $\\log_a(1) = 0$ — car $a^0 = 1$.',
+            '**(P2)** $\\log_a(a) = 1$ — car $a^1 = a$.',
+            '**(P3)** $\\log_a(a^r) = r$ — logique : l\'exposant à donner à $a$ pour obtenir ' +
+              '$a^r$, c\'est $r$ ! $\\log_a$ **défait** $\\exp_a$.',
+            '**(P4)** $a^{\\log_a(x)} = x$ — pose $y = \\log_a(x)$ : le principe ' +
+              'd\'équivalence donne directement $a^y = x$. $\\exp_a$ **défait** $\\log_a$.',
+            "Retiens bien ces quatre propriétés. Tu t'appuieras dessus dans **toutes** les " +
+              'démonstrations de ce chapitre, citées par leur numéro, (P1) à (P4).',
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'calculer un logarithme',
+          formula:
+            'Calcule, sans calculatrice : $\\log_2(32)$, $\\log_3\\left(\\dfrac{1}{81}\\right)$, ' +
+            '$\\log_4(8)$, $\\log_{1/2}(8)$ et $\\log(0{,}001)$.',
+          steps: [
+            { tag: 'écrire l\'argument comme une puissance de la base', text: '$32 = 2^5$ et $\\dfrac{1}{81} = 3^{-4}$' },
+            { tag: 'une base qui n\'est pas « visible »', text: '$8 = 2^3 = \\left(4^{1/2}\\right)^3 = 4^{3/2}$ et $8 = 2^3 = \\left(\\dfrac{1}{2}\\right)^{-3}$' },
+            { tag: 'puissance de 10', text: '$0{,}001 = 10^{-3}$' },
+          ],
+          result: {
+            tag: 'résultat — lire l\'exposant (P3)',
+            text:
+              '$\\log_2(32) = 5$, $\\log_3\\left(\\dfrac{1}{81}\\right) = -4$, $\\log_4(8) = \\dfrac{3}{2}$, ' +
+              '$\\log_{1/2}(8) = -3$, $\\log(0{,}001) = -3$.',
+          },
         },
         { kind: 'subheading', text: 'Propriétés algébriques' },
         {
@@ -478,36 +740,112 @@ export const fonctionsLogarithmes: ChapterContent = {
         },
         {
           kind: 'exemple',
-          badge: 'développer un logarithme',
-          formula: 'Développe $\\ln\\left(\\dfrac{x^3\\sqrt{y}}{z^2}\\right)$, pour $x,y,z>0$.',
+          badge: 'trouver des logarithmes à partir de deux autres',
+          formula: R`On sait que $\log_a(2) \approx 0{,}431$ et $\log_a(3) \approx 0{,}683$. Sans connaître $a$, calcule $\log_a(6)$, $\log_a(18)$, $\log_a\left(\dfrac{2}{3}\right)$ et $\log_a\left(\sqrt{3}\right)$.`,
           steps: [
-            { tag: 'quotient', text: '$\\ln\\left(\\dfrac{x^3\\sqrt{y}}{z^2}\\right) = \\ln\\left(x^3\\sqrt{y}\\right) - \\ln\\left(z^2\\right)$' },
-            { tag: 'produit', text: '$= \\ln\\left(x^3\\right) + \\ln\\left(\\sqrt{y}\\right) - \\ln\\left(z^2\\right)$' },
+            { tag: 'produit', text: R`$\log_a(6) = \log_a(2 \cdot 3) = \log_a(2) + \log_a(3) \approx 1{,}11$` },
+            { tag: 'produit et puissance', text: R`$\log_a(18) = \log_a\left(2 \cdot 3^2\right) = \log_a(2) + 2\log_a(3) \approx 1{,}80$` },
+            { tag: 'quotient', text: R`$\log_a\left(\dfrac{2}{3}\right) = \log_a(2) - \log_a(3) \approx -0{,}25$` },
+            { tag: 'une racine est une puissance 1⁄2', text: R`$\log_a\left(\sqrt{3}\right) = \dfrac{1}{2}\log_a(3) \approx 0{,}34$` },
           ],
-          result: { tag: 'puissance et racine', text: '$= 3\\ln(x) + \\dfrac{1}{2}\\ln(y) - 2\\ln(z)$' },
+          result: { tag: 'résultat', text: R`$\log_a(6) \approx 1{,}11$, $\log_a(18) \approx 1{,}80$, $\log_a\left(\dfrac{2}{3}\right) \approx -0{,}25$ et $\log_a\left(\sqrt{3}\right) \approx 0{,}34$.` },
+        },
+        { kind: 'subheading', text: 'Le logarithme décimal et les très grands nombres' },
+        {
+          kind: 'methode',
+          label: 'Méthode — nombre de chiffres, écriture scientifique et comparaison',
+          items: [
+            'Un entier $N$ compte $k$ chiffres quand $10^{k-1} \\le N < 10^{k}$, autrement dit quand ' +
+              '$k-1 \\le \\log(N) < k$. Le **nombre de chiffres** de $N$ est donc la **partie entière** ' +
+              'de $\\log(N)$, **plus 1**.',
+            'Pour $N = a^n$, trop grand pour la calculatrice, la règle de la puissance donne ' +
+              "$\\log(a^n) = n\\log(a)$. Calcule ce produit d'un seul coup, sans arrondir $\\log(a)$ " +
+              'avant.',
+            'Si $\\log(N) = E + f$ avec $E$ entier et $0 \\le f < 1$, alors $N = 10^{f} \\times 10^{E}$ ' +
+              "avec $1 \\le 10^{f} < 10$. C'est l'**écriture scientifique** de $N$. Le premier chiffre " +
+              'de $N$ est celui de $10^{f}$.',
+            'Pour **comparer** $a^n$ et $b^m$, compare $n\\log(a)$ et $m\\log(b)$. En effet, la ' +
+              'fonction $\\log$ est strictement croissante.',
+          ],
         },
         {
           kind: 'exemple',
-          badge: 'réduire en un seul logarithme',
-          formula: 'Écris $2\\ln(3) - \\ln(6) + \\ln(4)$ sous la forme d\'un seul logarithme.',
+          badge: 'nombre de chiffres de 2¹⁰⁰⁰',
+          formula: 'Combien de chiffres compte $2^{1000}$ ? Par quel chiffre commence-t-il ?',
           steps: [
-            { tag: 'faire rentrer les coefficients (puissance)', text: '$2\\ln(3) = \\ln\\left(3^2\\right) = \\ln(9)$' },
-            { tag: 'regrouper (produit et quotient)', text: '$\\ln(9) - \\ln(6) + \\ln(4) = \\ln\\left(\\dfrac{9\\times4}{6}\\right)$' },
+            { tag: 'propriété de la puissance', text: '$\\log\\left(2^{1000}\\right) = 1000\\log(2) \\approx 301{,}030$' },
+            { tag: 'partie entière', text: '$301 \\le \\log\\left(2^{1000}\\right) < 302$, donc $10^{301} \\le 2^{1000} < 10^{302}$' },
+            { tag: 'écriture scientifique', text: '$2^{1000} \\approx 10^{0{,}030} \\times 10^{301} \\approx 1{,}07 \\times 10^{301}$' },
           ],
-          result: { tag: 'résultat', text: '$2\\ln(3) - \\ln(6) + \\ln(4) = \\ln(6)$' },
+          result: { tag: 'conclusion', text: '$2^{1000}$ compte $301 + 1 = 302$ chiffres et commence par 1.' },
         },
         {
-          kind: 'attention',
-          label: 'Attention — les propriétés supposent des arguments strictement positifs',
+          kind: 'piege',
           text:
-            "$\\ln\\left(x^2\\right) = 2\\ln(x)$ n'est vrai que si $x > 0$. Or $\\ln\\left(x^2\\right)$ " +
-            'existe pour tout $x \\neq 0$. La bonne écriture est donc $\\ln\\left(x^2\\right) = 2\\ln|x|$ ' +
-            '(avec la valeur absolue : le nombre sans son signe). De même, $\\ln\\big(x(x-3)\\big)$ ' +
-            "existe si $x < 0$ ou $x > 3$. Mais $\\ln(x) + \\ln(x-3)$ n'existe que si $x > 3$. " +
-            "Regrouper ou séparer des logarithmes peut donc **changer le domaine**. C'est de là que " +
-            'viennent les fausses solutions du point [[#equations]].',
+            'N\'oublie pas le « + 1 » : $100 = 10^2$ compte **trois** chiffres, alors que ' +
+            '$\\log(100) = 2$. Et la partie entière n\'est pas l\'arrondi : celle de $126{,}76$ est $126$.',
         },
+        {
+          kind: 'entrainement',
+          title: 'Propriétés du logarithme',
+          generatorId: '6gen13',
+          description: [
+            "Reconnais à chaque étape la propriété qui s'applique : produit, quotient, puissance, " +
+              'racine ou changement de base. Puis applique-la pour décomposer une expression avec des ' +
+              'logarithmes, étape par étape.',
+          ],
+          chantier: '6e-6h',
+          whereLabel: '6e (6h) → « 13. Propriétés du logarithme »',
+        },
+        {
+          kind: 'entrainement',
+          title: 'Grands nombres et logarithme décimal',
+          generatorId: '6gen92',
+          description: [
+            'Le logarithme décimal pour des nombres trop grands pour la calculatrice. Nombre de ' +
+              'chiffres de aⁿ, comparaison de deux grands nombres (avec ou sans calculatrice), ' +
+              "écriture scientifique et premier chiffre. Temps de calcul d'un algorithme en 2ⁿ " +
+              'opérations.',
+          ],
+          chantier: '6e-6h',
+          whereLabel: '6e (6h) → « 92. Grands nombres et logarithme décimal »',
+        },
+      ],
+    },
+    {
+      id: 'changement-de-base',
+      number: 5,
+      title: R`Changer de base`,
+      kicker: R`aˣ = b^(x·log_b a) et logₐ x = log_b x ⁄ log_b a ; encadrer et comparer sans calculatrice`,
+      titreCourt: R`Changement de base`,
+      partie: 'Calculer avec les logarithmes',
+      essentiel: [
+        R`Changement de base : $a^x = b^{x \cdot \log_b(a)}$ et $\log_a(x) = \dfrac{\log_b(x)}{\log_b(a)}$.`,
+        R`Toutes les fonctions logarithmes sont des multiples les unes des autres : $\log_a = \dfrac{1}{\log_b(a)} \cdot \log_b$.`,
+        R`Pour encadrer $\log_a(x)$ sans calculatrice, encadre $x$ entre deux puissances de $a$ qui se suivent.`,
+      ],
+      enTroisPhrases: [
+        R`Le changement de base écrit un logarithme avec une autre base.`,
+        R`$\log_a(x) = \dfrac{\log_b(x)}{\log_b(a)}$ : on divise par le logarithme de l'ancienne base.`,
+        R`Pour comparer sans calculatrice, encadre chaque logarithme entre deux entiers.`,
+      ],
+      cartes: [
+        { question: R`Complète : $a^x = b^{\ldots}$ et $\log_a(x) = \ldots$`, reponse: R`$a^x = b^{x \cdot \log_b(a)}$ et $\log_a(x) = \dfrac{\log_b(x)}{\log_b(a)}$.` },
+        { question: R`Calcule $\log_2(10)$ avec la touche « log ».`, reponse: R`$\log_2(10) = \dfrac{\log(10)}{\log(2)} = \dfrac{1}{\log(2)} \approx 3{,}32$.` },
+        { question: R`Sans calculatrice, compare $\log_2(10)$ et $\log_3(10)$.`, reponse: R`$3 < \log_2(10) < 4$ et $2 < \log_3(10) < 3$, donc $\log_3(10) < \log_2(10)$.` },
+      ],
+      origineCartes: [null, null, null],
+      utilise: [
+        { cible: '6e-6h/fonctions-exponentielles#limites', poids: 'indispensable', rappel: 'Pour $a>0$ : $a^p \\cdot a^q = a^{p+q}$, $\\dfrac{a^p}{a^q} = a^{p-q}$, $(a^p)^r = a^{pr}$, pour tous exposants réels ; $a^x$ est toujours strictement positif.' },
+      ],
+      origineBlocs: ['proprietes:2', 'proprietes:32', null, 'proprietes:33', 'proprietes:34', 'proprietes:35', 'proprietes:36', 'proprietes:37', 'proprietes:38', null, 'proprietes:39', 'proprietes:40', 'proprietes:41', 'proprietes:42', 'proprietes:43', 'proprietes:44', 'proprietes:62'],
+      blocks: [
+        { kind: 'video', title: 'Changement de base (3/4)', youtubeId: 'tXCMV-nBNVk' },
         { kind: 'subheading', text: 'Changement de base' },
+        {
+          kind: 'para',
+          text: R`Changer de base est souvent utile. On s'en sert pour simplifier un calcul. On s'en sert aussi pour passer à une base de la calculatrice : 10 (touche « log ») ou $e$ (touche « ln »).`,
+        },
         {
           kind: 'definition',
           label: 'Changement de base — pour les exponentielles',
@@ -687,6 +1025,17 @@ export const fonctionsLogarithmes: ChapterContent = {
           },
         },
         {
+          kind: 'exemple',
+          badge: 'un logarithme comme multiple d’un autre',
+          formula: R`Écris $\log_8(x)$ comme un multiple de $\log_2(x)$. Puis trouve la base $a$ telle que $5\log_3(x) = \log_a(x)$ pour tout $x>0$.`,
+          steps: [
+            { tag: 'changement de base vers la base 2', text: R`$\log_8(x) = \dfrac{\log_2(x)}{\log_2(8)} = \dfrac{\log_2(x)}{3}$` },
+            { tag: 'le coefficient vaut 1 sur log₃(a)', text: R`$\log_a(x) = \dfrac{1}{\log_3(a)} \cdot \log_3(x)$ : il faut $\dfrac{1}{\log_3(a)} = 5$, soit $\log_3(a) = \dfrac{1}{5}$` },
+            { tag: 'principe d’équivalence', text: R`$a = 3^{1/5} = \sqrt[5]{3} \approx 1{,}25$` },
+          ],
+          result: { tag: 'résultat', text: R`$\log_8 = \dfrac{1}{3} \cdot \log_2$ et $5\log_3 = \log_{\sqrt[5]{3}}$ : chaque multiple non nul d'un logarithme est encore un logarithme.` },
+        },
+        {
           kind: 'historique',
           titre: 'Un simple choix de base, devenu la norme mondiale',
           text:
@@ -755,6 +1104,51 @@ export const fonctionsLogarithmes: ChapterContent = {
           ],
           result: { tag: 'résultat', text: '$\\log_6(12) \\approx \\dfrac{1{,}079}{0{,}778} \\approx 1{,}39$' },
         },
+        {
+          kind: 'entrainement',
+          title: 'Comparer et encadrer des logarithmes sans calculatrice',
+          generatorId: '6gen86',
+          description: [
+            'Encadre un logarithme entre deux entiers qui se suivent, grâce aux puissances de la ' +
+              "base. Compare deux logarithmes de bases différentes. Range des nombres dans l'ordre " +
+              'croissant. Calcule une valeur approchée par le changement de base. Le tout sans ' +
+              'calculatrice.',
+          ],
+          chantier: '6e-6h',
+          whereLabel: '6e (6h) → « 86. Comparer et encadrer des logarithmes sans calculatrice »',
+        },
+      ],
+    },
+    {
+      id: 'logarithme-neperien',
+      number: 6,
+      title: R`Le logarithme népérien ln`,
+      kicker: R`ln = logₑ, points (1 ; 0) et (e ; 1), mêmes propriétés que tout logarithme, logₐ = ln ⁄ ln a`,
+      titreCourt: R`Logarithme népérien`,
+      partie: 'Calculer avec les logarithmes',
+      essentiel: [
+        R`$\ln = \log_e$ : $\ln(x) = y \iff e^y = x$. Son graphique passe par $(1\,;0)$ et $(e\,;1)$.`,
+        R`$\ln$ a toutes les propriétés des logarithmes, et $\log_a(x) = \dfrac{\ln(x)}{\ln(a)}$.`,
+        R`$\ln\left(x^2\right) = 2\ln|x|$ pour $x \neq 0$ : regrouper ou séparer des logarithmes peut changer le domaine.`,
+      ],
+      enTroisPhrases: [
+        R`Le logarithme népérien $\ln$ est le logarithme de base $e$.`,
+        R`Il a toutes les propriétés des logarithmes : $\ln(xy) = \ln(x) + \ln(y)$.`,
+        R`Tout logarithme s'écrit avec $\ln$ : $\log_a(x) = \dfrac{\ln(x)}{\ln(a)}$.`,
+      ],
+      cartes: [
+        { question: R`Que valent $\ln(1)$, $\ln(e)$ et $\ln\left(e^5\right)$ ?`, reponse: R`$0$, $1$ et $5$.` },
+        { question: 'Écris $2\\ln(3) - \\ln(6) + \\ln(4)$ en un seul logarithme.', reponse: '$\\ln\\left(\\dfrac{9\\times4}{6}\\right) = \\ln(6)$.' },
+        { question: '$\\ln\\left(x^2\\right) = 2\\ln(x)$ : est-ce toujours vrai ?', reponse: 'Seulement si $x > 0$. Pour tout $x \\neq 0$, $\\ln\\left(x^2\\right) = 2\\ln|x|$.' },
+        { question: R`Comment montre-t-on que $\ln = \log_e$ ?`, reponse: R`On dérive $a^x$ de deux façons : $a^x \cdot \log_e(a) = a^x \cdot \ln(a)$, donc $\log_e(a) = \ln(a)$.` },
+      ],
+      origineCartes: [null, 'proprietes:1', 'proprietes:2', null],
+      utilise: [
+        { cible: '6e-6h/fonctions-exponentielles#derivee', poids: 'indispensable', rappel: '$(a^x)\' = \\ln(a) \\cdot a^x$ ; comme $\\ln(e) = 1$, $(e^x)\' = e^x$. Exposant composé : $\\left(a^{f(x)}\\right)\' = f\'(x) \\cdot a^{f(x)} \\cdot \\ln(a)$. $\\ln(a)$ est, par définition, la pente de la tangente à la courbe de $a^x$ en $(0\\,;1)$ : positif si $a > 1$ (croissante), négatif si $0 < a < 1$ (décroissante).' },
+      ],
+      origineBlocs: ['proprietes:3', 'proprietes:45', 'proprietes:46', 'proprietes:47', 'proprietes:48', 'proprietes:49', null, null, 'proprietes:29', 'proprietes:30', 'proprietes:31', 'proprietes:51'],
+      blocks: [
+        { kind: 'video', title: 'Le logarithme népérien ln = log_e (4/4)', youtubeId: 's1JTV94t6D8' },
         { kind: 'subheading', text: 'Le logarithme népérien' },
         {
           kind: 'astuce',
@@ -767,7 +1161,7 @@ export const fonctionsLogarithmes: ChapterContent = {
             "nombre qui apparaît dans la dérivée $(a^x)' = a^x \\cdot \\ln(a)$. Ces deux fonctions, " +
             "définies chacune de leur côté, sont en fait **la même**. C'est ce que dit le théorème " +
             'démontré juste après. Tu notes donc $\\ln$ plutôt que $\\log_e$. Le changement de base ' +
-            'ci-dessus, avec $b=e$, écrit alors **tout** logarithme avec $\\ln$ seulement : ' +
+            '(point [[#changement-de-base]]), avec $b=e$, écrit alors **tout** logarithme avec $\\ln$ seulement : ' +
             "$\\log_a(x) = \\dfrac{\\ln(x)}{\\ln(a)}$. C'est pour cela que $\\ln$ est si pratique : une " +
             "calculatrice n'a souvent qu'une touche $\\ln$. Pour obtenir $\\log_2(10)$, par exemple, " +
             'tu calcules $\\ln(10)/\\ln(2) \\approx 3{,}32$.',
@@ -790,7 +1184,7 @@ export const fonctionsLogarithmes: ChapterContent = {
             {
               kind: 'para',
               text:
-                '**Premier calcul** : avec le changement de base. Le théorème démontré plus haut, avec ' +
+                '**Premier calcul** : avec le changement de base. Le théorème démontré au point [[#changement-de-base]], avec ' +
                 '$b=e$, donne $a^x = e^{\\,x \\cdot \\log_e(a)}$. Dérive cette écriture :',
             },
             {
@@ -873,64 +1267,54 @@ export const fonctionsLogarithmes: ChapterContent = {
           },
         },
         {
-          kind: 'exempleLibre',
-          label: 'Exemple résolu — réécrire une exponentielle avec une base choisie',
-          blocks: [
-            {
-              kind: 'para',
-              text:
-                'Toute fonction $f(x) = r \\cdot a^{sx+t}$ ($a>0$, $a \\neq 1$, et $r,s,t$ réels) peut ' +
-                "s'écrire $f(x) = C \\cdot b^{kx}$ dans n'importe quelle autre base $b>0$, $b \\neq 1$. " +
-                'Voici pourquoi, ligne par ligne :',
-            },
-            { kind: 'para', text: '$f(x) = r \\cdot a^{sx+t}$' },
-            {
-              kind: 'para',
-              text:
-                "$= \\left(r \\cdot a^{t}\\right) \\cdot a^{sx}$ — on **sépare l'exposant** : par $a^{p+q} = " +
-                "a^p \\cdot a^q$, $a^{sx+t} = a^{sx} \\cdot a^{t}$. Et $a^{t}$ est une constante, que l'on " +
-                'regroupe avec $r$',
-            },
-            {
-              kind: 'para',
-              text:
-                '$= \\left(r \\cdot a^{t}\\right) \\cdot b^{\\,(s \\cdot \\log_b(a))\\,x}$ — changement de base ' +
-                'des exponentielles appliqué à $a^{sx} = \\left(a^{s}\\right)^{x}$, ou directement $a^{u} ' +
-                '= b^{\\,u \\cdot \\log_b(a)}$ avec $u = sx$',
-            },
-            {
-              kind: 'para',
-              text:
-                '$= C \\cdot b^{kx}$ — en **posant** $C = r \\cdot a^{t}$ et $k = s \\cdot \\log_b(a)$. Ce ' +
-                'sont deux constantes, qui ne dépendent pas de $x$. $\\qquad \\blacksquare$',
-            },
-            {
-              kind: 'para',
-              text:
-                'Application numérique en base $e$, avec $f(x) = 4 \\cdot 3^{5x+2}$ (donc $r=4$, ' +
-                '$a=3$, $s=5$, $t=2$) :',
-            },
-            {
-              kind: 'para',
-              text:
-                '$f(x) = 4 \\cdot 3^{5x+2} = \\left(4 \\cdot 3^{2}\\right) \\cdot 3^{5x} = ' +
-                '36 \\cdot 3^{5x}$ — séparation de l\'exposant, avec $4 \\cdot 3^2 = 36$',
-            },
-            {
-              kind: 'para',
-              text:
-                '$= 36 \\cdot e^{\\,(5\\ln(3))\\,x} \\approx 36 \\cdot e^{5{,}493\\,x}$ — ' +
-                'changement de base vers $e$, avec $k = 5\\ln(3) \\approx 5{,}493$',
-            },
-            {
-              kind: 'para',
-              text:
-                'Le coefficient obtenu est ici un logarithme, ensuite arrondi. En pratique, on ajuste ' +
-                'souvent un modèle sur des données réelles. Rien ne dit alors que les constantes de $r ' +
-                '\\cdot a^{sx+t}$ soient plus « simples » que celles de $C \\cdot e^{kx}$. Les deux ' +
-                'modèles sont exactement équivalents.',
-            },
+          kind: 'definition',
+          label: 'Le graphique de ln',
+          items: [
+            R`$\text{dom}\ \ln = \mathbb{R}_0^+$ et $\text{im}\ \ln = \mathbb{R}$. Comme $e \approx 2{,}718 > 1$, la fonction $\ln$ est strictement croissante. Sa concavité est tournée vers le bas.`,
+            R`Deux points à retenir : $(1\,;0)$, car $\ln(1) = 0$, et $(e\,;1)$, car $\ln(e) = 1$.`,
+            R`L'axe $Oy$ est asymptote verticale ($x = 0$). Il n'y a aucune autre asymptote : $\ln(x)$ tend vers $+\infty$ en $+\infty$, très lentement.`,
           ],
+        },
+        {
+          kind: 'methode',
+          label: 'Les propriétés de ln',
+          items: [
+            R`Puisque $\ln = \log_e$, toutes les propriétés des logarithmes valent pour $\ln$. Pour tous $x,y>0$ et tout réel $r$ :`,
+            R`$\ln(1) = 0 \qquad \ln(e) = 1 \qquad \ln(e^r) = r \qquad e^{\ln(x)} = x$`,
+            R`$\ln(xy) = \ln(x) + \ln(y) \qquad \ln\left(\dfrac{x}{y}\right) = \ln(x) - \ln(y) \qquad \ln(x^r) = r \cdot \ln(x)$`,
+            R`Pour toute base $a>0$, $a \neq 1$ : $\log_a(x) = \dfrac{\ln(x)}{\ln(a)}$. Chaque fonction logarithme est donc un multiple de $\ln$ : $\log_a = \dfrac{1}{\ln(a)} \cdot \ln$.`,
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'développer un logarithme',
+          formula: 'Développe $\\ln\\left(\\dfrac{x^3\\sqrt{y}}{z^2}\\right)$, pour $x,y,z>0$.',
+          steps: [
+            { tag: 'quotient', text: '$\\ln\\left(\\dfrac{x^3\\sqrt{y}}{z^2}\\right) = \\ln\\left(x^3\\sqrt{y}\\right) - \\ln\\left(z^2\\right)$' },
+            { tag: 'produit', text: '$= \\ln\\left(x^3\\right) + \\ln\\left(\\sqrt{y}\\right) - \\ln\\left(z^2\\right)$' },
+          ],
+          result: { tag: 'puissance et racine', text: '$= 3\\ln(x) + \\dfrac{1}{2}\\ln(y) - 2\\ln(z)$' },
+        },
+        {
+          kind: 'exemple',
+          badge: 'réduire en un seul logarithme',
+          formula: 'Écris $2\\ln(3) - \\ln(6) + \\ln(4)$ sous la forme d\'un seul logarithme.',
+          steps: [
+            { tag: 'faire rentrer les coefficients (puissance)', text: '$2\\ln(3) = \\ln\\left(3^2\\right) = \\ln(9)$' },
+            { tag: 'regrouper (produit et quotient)', text: '$\\ln(9) - \\ln(6) + \\ln(4) = \\ln\\left(\\dfrac{9\\times4}{6}\\right)$' },
+          ],
+          result: { tag: 'résultat', text: '$2\\ln(3) - \\ln(6) + \\ln(4) = \\ln(6)$' },
+        },
+        {
+          kind: 'attention',
+          label: 'Attention — les propriétés supposent des arguments strictement positifs',
+          text:
+            "$\\ln\\left(x^2\\right) = 2\\ln(x)$ n'est vrai que si $x > 0$. Or $\\ln\\left(x^2\\right)$ " +
+            'existe pour tout $x \\neq 0$. La bonne écriture est donc $\\ln\\left(x^2\\right) = 2\\ln|x|$ ' +
+            '(avec la valeur absolue : le nombre sans son signe). De même, $\\ln\\big(x(x-3)\\big)$ ' +
+            "existe si $x < 0$ ou $x > 3$. Mais $\\ln(x) + \\ln(x-3)$ n'existe que si $x > 3$. " +
+            "Regrouper ou séparer des logarithmes peut donc **changer le domaine**. C'est de là que " +
+            'viennent les fausses solutions du point [[#equations]].',
         },
         {
           kind: 'application',
@@ -976,141 +1360,15 @@ export const fonctionsLogarithmes: ChapterContent = {
             'Elle sert aussi à choisir la taille des mots mémoire des ordinateurs.',
           domaines: ['Informatique', 'Théorie de l\'information'],
         },
-        { kind: 'subheading', text: 'Échelles logarithmiques' },
-        {
-          kind: 'astuce',
-          label: 'Pour aller plus loin — repère semi-logarithmique',
-          text:
-            'Un repère **semi-logarithmique** gradue un axe (souvent $Oy$) selon une **échelle ' +
-            'logarithmique**. Sur cette échelle, une même distance sépare deux graduations de même ' +
-            "**rapport**, et non de même différence. Il y a autant de place entre 1 et 10 qu'entre " +
-            '10 et 100, ou entre 100 et 1 000. Une telle échelle se construit avec le logarithme de ' +
-            "base 10. La distance entre l'origine et une valeur $N$ vaut $\\log(N)$. L'origine est " +
-            'donc en 1, car $\\log(1)=0$. Ce repère montre un phénomène exponentiel par une droite. ' +
-            'Il permet aussi de comparer des taux de croissance très différents sur un même ' +
-            'graphique.',
-        },
-        {
-          kind: 'atelier',
-          tag: 'echelle-semi-log-widget',
-          label: 'Manipule toi-même — repère normal ou semi-logarithmique',
-          caption:
-            'La même croissance exponentielle, dans deux repères. En repère normal, la courbe se ' +
-            'creuse et une série en écrase vite une autre. En repère semi-logarithmique, chaque ' +
-            'série devient une droite. Sa pente donne directement le taux r. Ajoute une 2ᵉ série ' +
-            'pour comparer deux taux.',
-        },
-        {
-          kind: 'historique',
-          titre: 'Une règle à calcul... construite entièrement sur cette propriété',
-          text:
-            "Dès 1622, l'Anglais **William Oughtred** utilise directement la propriété $\\log(ab) = " +
-            '\\log(a) + \\log(b)$. Il invente ainsi la règle à calcul : deux réglettes graduées selon ' +
-            "une échelle logarithmique. On les fait glisser l'une contre l'autre. Une multiplication " +
-            "devient alors une simple addition de longueurs. L'outil reste indispensable pendant " +
-            'plus de trois siècles : ingénieurs, architectes, et même les équipes de la mission ' +
-            "Apollo s'en servent. Dans les années 1970, les calculatrices électroniques de poche le " +
-            'remplacent presque du jour au lendemain.',
-          image: {
-            src: '/images/historique/oughtred.jpg',
-            alt: 'Portrait de William Oughtred',
-            caption:
-              'William Oughtred (1574–1660), gravure de Wenceslaus Hollar, inventeur de la ' +
-              'règle à calcul.',
-          },
-        },
-        {
-          kind: 'atelier',
-          tag: 'regle-a-calcul-widget',
-          label: 'Manipule toi-même — la règle à calcul',
-          caption:
-            'La règle à calcul transforme une multiplication en addition de longueurs : chaque ' +
-            "nombre N est placé à la distance log N. Place l'index de la réglette mobile sous a, " +
-            'puis lis au-dessus de b : log a + log b = log(ab). Si le produit dépasse 10, prends ' +
-            "l'index 10 et multiplie la lecture par 10.",
-        },
-        { kind: 'subheading', text: 'Le logarithme décimal et les très grands nombres' },
-        {
-          kind: 'methode',
-          label: 'Méthode — nombre de chiffres, écriture scientifique et comparaison',
-          items: [
-            'Un entier $N$ compte $k$ chiffres quand $10^{k-1} \\le N < 10^{k}$, autrement dit quand ' +
-              '$k-1 \\le \\log(N) < k$. Le **nombre de chiffres** de $N$ est donc la **partie entière** ' +
-              'de $\\log(N)$, **plus 1**.',
-            'Pour $N = a^n$, trop grand pour la calculatrice, la règle de la puissance donne ' +
-              "$\\log(a^n) = n\\log(a)$. Calcule ce produit d'un seul coup, sans arrondir $\\log(a)$ " +
-              'avant.',
-            'Si $\\log(N) = E + f$ avec $E$ entier et $0 \\le f < 1$, alors $N = 10^{f} \\times 10^{E}$ ' +
-              "avec $1 \\le 10^{f} < 10$. C'est l'**écriture scientifique** de $N$. Le premier chiffre " +
-              'de $N$ est celui de $10^{f}$.',
-            'Pour **comparer** $a^n$ et $b^m$, compare $n\\log(a)$ et $m\\log(b)$. En effet, la ' +
-              'fonction $\\log$ est strictement croissante.',
-          ],
-        },
-        {
-          kind: 'exemple',
-          badge: 'nombre de chiffres de 2¹⁰⁰⁰',
-          formula: 'Combien de chiffres compte $2^{1000}$ ? Par quel chiffre commence-t-il ?',
-          steps: [
-            { tag: 'propriété de la puissance', text: '$\\log\\left(2^{1000}\\right) = 1000\\log(2) \\approx 301{,}030$' },
-            { tag: 'partie entière', text: '$301 \\le \\log\\left(2^{1000}\\right) < 302$, donc $10^{301} \\le 2^{1000} < 10^{302}$' },
-            { tag: 'écriture scientifique', text: '$2^{1000} \\approx 10^{0{,}030} \\times 10^{301} \\approx 1{,}07 \\times 10^{301}$' },
-          ],
-          result: { tag: 'conclusion', text: '$2^{1000}$ compte $301 + 1 = 302$ chiffres et commence par 1.' },
-        },
-        {
-          kind: 'piege',
-          text:
-            'N\'oublie pas le « + 1 » : $100 = 10^2$ compte **trois** chiffres, alors que ' +
-            '$\\log(100) = 2$. Et la partie entière n\'est pas l\'arrondi : celle de $126{,}76$ est $126$.',
-        },
-        {
-          kind: 'entrainement',
-          title: 'Propriétés du logarithme',
-          generatorId: '6gen13',
-          description: [
-            "Reconnais à chaque étape la propriété qui s'applique : produit, quotient, puissance, " +
-              'racine ou changement de base. Puis applique-la pour décomposer une expression avec des ' +
-              'logarithmes, étape par étape.',
-          ],
-          chantier: '6e-6h',
-          whereLabel: '6e (6h) → « 13. Propriétés du logarithme »',
-        },
-        {
-          kind: 'entrainement',
-          title: 'Comparer et encadrer des logarithmes sans calculatrice',
-          generatorId: '6gen86',
-          description: [
-            'Encadre un logarithme entre deux entiers qui se suivent, grâce aux puissances de la ' +
-              "base. Compare deux logarithmes de bases différentes. Range des nombres dans l'ordre " +
-              'croissant. Calcule une valeur approchée par le changement de base. Le tout sans ' +
-              'calculatrice.',
-          ],
-          chantier: '6e-6h',
-          whereLabel: '6e (6h) → « 86. Comparer et encadrer des logarithmes sans calculatrice »',
-        },
-        {
-          kind: 'entrainement',
-          title: 'Grands nombres et logarithme décimal',
-          generatorId: '6gen92',
-          description: [
-            'Le logarithme décimal pour des nombres trop grands pour la calculatrice. Nombre de ' +
-              'chiffres de aⁿ, comparaison de deux grands nombres (avec ou sans calculatrice), ' +
-              "écriture scientifique et premier chiffre. Temps de calcul d'un algorithme en 2ⁿ " +
-              'opérations.',
-          ],
-          chantier: '6e-6h',
-          whereLabel: '6e (6h) → « 92. Grands nombres et logarithme décimal »',
-        },
       ],
     },
     {
       id: 'equations',
-      number: 2,
+      number: 7,
       title: 'Résoudre une équation exponentielle ou logarithmique',
       kicker: 'appliquer logₐ ou expₐ aux deux côtés',
       titreCourt: 'Résoudre une équation',
-      partie: 'Propriétés, équations, inéquations',
+      partie: 'Résoudre des équations et des inéquations',
       essentiel: [
         '$a^x = b$ (avec $b>0$) donne $x = \\log_a(b) = \\dfrac{\\ln(b)}{\\ln(a)}$. $\\log_a(u) = b$ ' +
           'donne $u = a^b$.',
@@ -1130,6 +1388,7 @@ export const fonctionsLogarithmes: ChapterContent = {
         { question: 'Résous $\\ln(2x-1) = 3$.', reponse: '$2x - 1 = e^3$, donc $x = \\dfrac{e^3+1}{2} \\approx 10{,}54$.' },
         { question: 'Résous $\\log_2(x) + \\log_2(x-2) = 3$.', reponse: 'CE : $x > 2$. $x(x-2) = 8$ donne 4 ou −2. On rejette −2 : $S = \\{4\\}$.' },
         { question: 'Résous $(\\ln(x))^2 - \\ln(x) - 2 = 0$.', reponse: 'Avec $t = \\ln(x)$ : $t = 2$ ou $t = -1$, donc $x = e^2$ ou $x = e^{-1}$.' },
+        { question: R`Résous $\log_x(27) = \dfrac{3}{2}$.`, reponse: R`$x>0$ et $x \neq 1$ ; $x^{3/2} = 27$ donne $x = 9$.` },
       ],
       utilise: [
         { cible: '6e-6h/fonctions-exponentielles#equations', poids: 'utile', rappel: 'Même base : $a^x = a^y \\iff x = y$ (pour $a > 0$, $a \\neq 1$), car une exponentielle est injective. Substitution : si $a^x$ et son carré apparaissent, pose $t = a^x$ ; rejette toute racine $t \\le 0$.' },
@@ -1422,15 +1681,56 @@ export const fonctionsLogarithmes: ChapterContent = {
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 14. Résoudre une équation exponentielle ou logarithmique »',
         },
+        {
+          kind: 'exemple',
+          badge: 'isoler la puissance avant le logarithme',
+          formula: R`Résous $4 \cdot 3^{2x-1} + 7 = 15$.`,
+          steps: [
+            { tag: 'isoler la puissance', text: R`$4 \cdot 3^{2x-1} = 8$, donc $3^{2x-1} = 2$` },
+            { tag: 'principe d’équivalence', text: R`$2x - 1 = \log_3(2)$` },
+            { tag: 'isoler x', text: R`$x = \dfrac{1 + \log_3(2)}{2} = \dfrac{1}{2} + \dfrac{\ln(2)}{2\ln(3)} \approx 0{,}815$` },
+          ],
+          result: { tag: 'résultat', text: R`$S = \left\{\dfrac{1 + \log_3(2)}{2}\right\}$` },
+        },
+        {
+          kind: 'exemple',
+          badge: 'la base est l’inconnue',
+          formula: R`Résous $\log_x(27) = \dfrac{3}{2}$.`,
+          steps: [
+            { tag: 'condition d’existence d’une base', text: R`La base doit vérifier $x>0$ et $x \neq 1$.` },
+            { tag: 'principe d’équivalence', text: R`$x^{3/2} = 27$` },
+            { tag: 'élever à la puissance 2⁄3', text: R`$x = 27^{2/3} = \left(\sqrt[3]{27}\right)^2 = 3^2 = 9$` },
+          ],
+          result: { tag: 'résultat', text: R`$9 > 0$ et $9 \neq 1$ : $S = \{9\}$.` },
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Exemple résolu — base inconnue : changer de base, puis poser t',
+          blocks: [
+            { kind: 'para', text: R`$\log_x(16) - \log_2(x) = 3$` },
+            {
+              kind: 'para',
+              text: R`CE : $x>0$ et $x \neq 1$, car $x$ est une base. Écris tout en base 2 : $\log_x(16) = \dfrac{\log_2(16)}{\log_2(x)} = \dfrac{4}{\log_2(x)}$.`,
+            },
+            {
+              kind: 'para',
+              text: R`Pose $t = \log_2(x)$, avec $t \neq 0$ car $x \neq 1$. L'équation devient $\dfrac{4}{t} - t = 3$. Multiplie par $t$ : $4 - t^2 = 3t$, donc $t^2 + 3t - 4 = 0$ et $(t+4)(t-1) = 0$.`,
+            },
+            {
+              kind: 'para',
+              text: R`$t = 1$ donne $x = 2$ et $t = -4$ donne $x = 2^{-4} = \dfrac{1}{16}$. Les deux respectent la CE. Vérification pour $x = 2$ : $\log_2(16) - \log_2(2) = 4 - 1 = 3$. $S = \left\{\dfrac{1}{16}\,;2\right\}$.`,
+            },
+          ],
+        },
       ],
     },
     {
       id: 'inequations',
-      number: 3,
+      number: 8,
       title: 'Résoudre une inéquation logarithmique',
       kicker: 'le sens dépend de la base — domaine d\'abord, toujours',
       titreCourt: 'Inéquations logarithmiques',
-      partie: 'Propriétés, équations, inéquations',
+      partie: 'Résoudre des équations et des inéquations',
       essentiel: [
         "Le domaine d'abord, toujours. Puis on résout l'inégalité à l'intérieur de ce domaine.",
         "Si $a>1$ : $\\log_a(u) \\le \\log_a(v) \\iff u \\le v$. Si $0<a<1$, le sens s'inverse. Avec " +
@@ -1447,6 +1747,7 @@ export const fonctionsLogarithmes: ChapterContent = {
         { question: 'Résous $\\ln(x-1) > 0$.', reponse: 'Domaine $x > 1$. Puis $x - 1 > 1$, donc $S = ]2\\,;\\,+\\infty[$.' },
         { question: 'Résous $\\log_{0,5}(x) \\le 2$.', reponse: 'Base < 1, sens inversé : $x \\ge 0{,}5^2 = 0{,}25$, soit $S = [0{,}25\\,;+\\infty[$.' },
         { question: 'À partir de quel entier n a-t-on $0{,}8^n < 0{,}05$ ?', reponse: '$n > \\dfrac{\\ln(0{,}05)}{\\ln(0{,}8)} \\approx 13{,}4$ (sens inversé), donc $n \\ge 14$.' },
+        { question: R`Résous $\left(e^x - 2\right)\left(4 - e^x\right) \le 0$.`, reponse: R`$S = \left]-\infty\,;\ln(2)\right] \cup \left[\ln(4)\,;+\infty\right[$.` },
       ],
       utilise: [
         { cible: '6e-6h/fonctions-exponentielles#inequations', poids: 'indispensable', rappel: 'Si $a > 1$, l\'inégalité sur les exposants garde le même sens ; si $0 < a < 1$, il faut **inverser** le comparateur.' },
@@ -1511,7 +1812,7 @@ export const fonctionsLogarithmes: ChapterContent = {
               kind: 'para',
               text:
                 '**2) Sens** $\\impliedby$, cette fois avec $\\log_a$ elle-même. Puisque $0<a<1$, la ' +
-                'fonction $\\log_a$ est strictement **décroissante** sur $\\mathbb{R}_0^+$ (point [[#proprietes]]). De ' +
+                'fonction $\\log_a$ est strictement **décroissante** sur $\\mathbb{R}_0^+$ (point [[#caracteristiques-graphiques]]). De ' +
                 '$u > v$ (avec $u,v>0$), on tire directement $\\log_a(u) < \\log_a(v)$. $\\qquad ' +
                 '\\blacksquare$',
             },
@@ -1556,7 +1857,7 @@ export const fonctionsLogarithmes: ChapterContent = {
               kind: 'para',
               text:
                 '**2) Sens** $\\impliedby$. Puisque $a>1$, la fonction $\\log_a$ est strictement ' +
-                '**croissante** sur $\\mathbb{R}_0^+$ (point [[#proprietes]]). De $u < v$ (avec $u,v>0$), on tire ' +
+                '**croissante** sur $\\mathbb{R}_0^+$ (point [[#caracteristiques-graphiques]]). De $u < v$ (avec $u,v>0$), on tire ' +
                 'directement $\\log_a(u) < \\log_a(v)$. $\\qquad \\blacksquare$',
             },
             {
@@ -1690,7 +1991,7 @@ export const fonctionsLogarithmes: ChapterContent = {
           items: [
             '$\\ln(u) > 0 \\iff u > 1$. $\\ln(u) = 0 \\iff u = 1$. $\\ln(u) < 0 \\iff 0 < u < 1$.',
             "C'est pareil pour toute base $a > 1$. Pour $0 < a < 1$, les signes sont échangés. Tu " +
-              "t'en serviras dans chaque étude de signe (points [[#derivee,#graphique,#etude]]).",
+              "t'en serviras dans chaque étude de signe (points [[#deriver-logarithmes,#graphique,#etude]]).",
           ],
         },
         {
@@ -1786,25 +2087,54 @@ export const fonctionsLogarithmes: ChapterContent = {
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 15. Résoudre une inéquation logarithmique »',
         },
+        {
+          kind: 'exempleLibre',
+          label: 'Exemple résolu — comparer à une constante, dans deux bases',
+          blocks: [
+            { kind: 'para', text: R`Résous $\log_{0{,}5}(4x-2) \ge 3$, puis $\ln(4x-2) > 1$.` },
+            { kind: 'para', text: R`Domaine commun : $4x - 2 > 0$, donc $x > \dfrac{1}{2}$.` },
+            {
+              kind: 'para',
+              text: R`**Base 0,5 < 1 (sens inversé)** : $4x - 2 \le 0{,}5^3 = \dfrac{1}{8}$, donc $4x \le \dfrac{17}{8}$ et $x \le \dfrac{17}{32}$. Avec le domaine : $S = \left]\dfrac{1}{2}\,;\dfrac{17}{32}\right]$.`,
+            },
+            {
+              kind: 'para',
+              text: R`**Base e > 1 (sens gardé)** : $4x - 2 > e^1 = e$, donc $x > \dfrac{e+2}{4} \approx 1{,}18$. Ces valeurs sont toutes dans le domaine : $S = \left]\dfrac{e+2}{4}\,;+\infty\right[$.`,
+            },
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'signe d’un produit avec des exponentielles',
+          formula: R`Résous $\left(e^x - 2\right)\left(4 - e^x\right) \le 0$.`,
+          steps: [
+            { tag: 'zéro de chaque facteur', text: R`$e^x - 2 = 0 \iff x = \ln(2)$ et $4 - e^x = 0 \iff x = \ln(4)$` },
+            { tag: 'signe de chaque facteur (ln est croissante)', text: R`$e^x - 2 > 0 \iff x > \ln(2)$ et $4 - e^x > 0 \iff x < \ln(4)$` },
+            { tag: 'tableau de signes', text: R`Le produit est négatif pour $x < \ln(2)$, positif entre $\ln(2)$ et $\ln(4)$, puis négatif pour $x > \ln(4)$.` },
+          ],
+          result: { tag: 'résultat', text: R`$S = \left]-\infty\,;\ln(2)\right] \cup \left[\ln(4)\,;+\infty\right[$` },
+        },
       ],
     },
     {
-      id: 'derivee',
-      number: 4,
-      title: 'Domaine, dérivée et dérivation logarithmique',
-      kicker: "(ln x)' = 1⁄x, dérivation logarithmique, exposant variable",
-      titreCourt: 'Dérivée du logarithme',
-      partie: 'Dérivée, limites, paramètres',
+      id: 'deriver-logarithmes',
+      number: 9,
+      title: R`Domaine, dérivée et dérivation logarithmique`,
+      kicker: R`(ln x)′ = 1⁄x, (logₐ x)′ = 1⁄(x ln a), (ln u)′ = u′⁄u, tangentes`,
+      titreCourt: R`Dérivée du logarithme`,
+      partie: 'Dériver et comparer',
+      // Redécoupage du 16/12/2026 (synthèses du manuel) : héritier principal de l'ancien point « derivee ».
+      anciensIds: ['derivee'],
       essentiel: [
         '$(\\ln(x))\' = \\dfrac{1}{x}$ et $(\\log_a(x))\' = \\dfrac{1}{x \\cdot \\ln(a)}$, pour $x > 0$.',
         "$(\\ln(u(x)))' = \\dfrac{u'(x)}{u(x)}$ là où $u(x) > 0$. $(\\ln|u(x)|)' = " +
           "\\dfrac{u'(x)}{u(x)}$ là où $u(x) \\neq 0$.",
-        'Exposant variable : $(g(x))^{h(x)} = e^{h(x) \\cdot \\ln(g(x))}$, puis la règle de la chaîne.',
+        R`$\left(\log_a(u(x))\right)' = \dfrac{u'(x)}{u(x) \cdot \ln(a)}$ là où $u(x)>0$.`,
       ],
       enTroisPhrases: [
         'On dérive une fonction logarithme.',
         '$(\\ln(x))\' = \\dfrac{1}{x}$, et $(\\ln(u(x)))\' = \\dfrac{u\'(x)}{u(x)}$ là où $u(x) > 0$.',
-        'Avec un exposant variable, écris $(g(x))^{h(x)} = e^{h(x) \\cdot \\ln(g(x))}$ avant de dériver.',
+        R`Le signe de $\log_a'(x) = \dfrac{1}{x\ln(a)}$ donne le sens de variation de $\log_a$.`,
       ],
       cartes: [
         { question: 'Dérive $\\ln(x^2+1)$.', reponse: '$\\dfrac{2x}{x^2+1}$, sur $\\mathbb{R}$.' },
@@ -1812,10 +2142,12 @@ export const fonctionsLogarithmes: ChapterContent = {
         { question: '$f(x) = x\\ln(x) - x$ : où est son minimum ?', reponse: "$f'(x) = \\ln(x)$ vaut 0 en 1 : minimum $f(1) = -1$." },
         { question: 'Quelle tangente à la courbe de ln passe par l\'origine ?', reponse: '$y = \\dfrac{x}{e}$, la tangente au point $(e\\,;1)$.' },
       ],
+      origineCartes: ['derivee:0', 'derivee:1', 'derivee:2', 'derivee:3'],
       utilise: [
         { cible: '6e-6h/fonctions-reciproques-cyclometriques#reciproques', poids: 'indispensable', rappel: 'Dérivée d\'une réciproque : $(f^{-1})\'(x) = \\dfrac{1}{f\'(f^{-1}(x))}$, si $f\'(f^{-1}(x)) \\neq 0$ — la pente s\'inverse.' },
         { cible: '6e-6h/fonctions-exponentielles#derivee', poids: 'indispensable', rappel: '$(a^x)\' = \\ln(a) \\cdot a^x$ ; comme $\\ln(e) = 1$, $(e^x)\' = e^x$. Exposant composé : $\\left(a^{f(x)}\\right)\' = f\'(x) \\cdot a^{f(x)} \\cdot \\ln(a)$.' },
       ],
+      origineBlocs: ['derivee:0', 'derivee:1', 'derivee:2', 'derivee:3', 'derivee:4', 'derivee:5', 'derivee:6', 'derivee:7', 'derivee:8', null, 'derivee:9', 'derivee:10', 'derivee:11', 'derivee:12', 'derivee:13', 'derivee:14', 'derivee:15', 'derivee:16', 'derivee:20', 'derivee:21', 'derivee:22'],
       blocks: [
         { kind: 'video', title: 'Domaine, dérivée et dérivation logarithmique', youtubeId: 'Pnu9FWGFghw' },
         {
@@ -1850,7 +2182,7 @@ export const fonctionsLogarithmes: ChapterContent = {
               kind: 'para',
               text:
                 '**Étape 1.** Applique ce théorème à $f = \\exp$, dont la réciproque est $f^{-1} = \\ln$ ' +
-                '(point [[#proprietes]]). Remplace $f$ par $\\exp$ et $f^{-1}$ par $\\ln$ :',
+                '(point [[#logarithme-neperien]]). Remplace $f$ par $\\exp$ et $f^{-1}$ par $\\ln$ :',
             },
             { kind: 'para', text: '$\\ln\'(x) = \\dfrac{1}{\\exp\'(\\ln(x))}$' },
             {
@@ -1952,11 +2284,11 @@ export const fonctionsLogarithmes: ChapterContent = {
               kind: 'para',
               text:
                 'Cette formule redonne, sans aucun graphique, tous les résultats de sens de variation et ' +
-                "de concavité du point [[#proprietes]]. Comme $x>0$, le signe de $\\log_a'(x)$ est celui de $\\ln(a)$. " +
+                "de concavité du point [[#caracteristiques-graphiques]]. Comme $x>0$, le signe de $\\log_a'(x)$ est celui de $\\ln(a)$. " +
                 'Il est **positif** si $a>1$ (donc $\\log_a$ croissante), **négatif** si $0<a<1$ (donc ' +
                 "décroissante). On dérive une deuxième fois : $\\log_a''(x) = \\dfrac{-1}{x^2 \\cdot " +
                 '\\ln(a)}$, de signe **opposé**. La concavité est donc tournée vers le bas si $a>1$, vers ' +
-                'le haut si $0<a<1$. Tu retrouves ligne par ligne le tableau du point [[#proprietes]].',
+                'le haut si $0<a<1$. Tu retrouves ligne par ligne le tableau du point [[#caracteristiques-graphiques]].',
             },
             {
               kind: 'para',
@@ -1992,6 +2324,14 @@ export const fonctionsLogarithmes: ChapterContent = {
           kind: 'piege',
           text: "$(\\ln(x))'$ **n'est pas** x : c'est $\\dfrac{1}{x}$ ! Quand on se presse, on confond " +
             'souvent la fonction avec sa dérivée.',
+        },
+        {
+          kind: 'methode',
+          label: 'Dériver logₐ(u(x))',
+          items: [
+            R`Pour $u$ dérivable et plus grande que 0 : $\left(\log_a(u(x))\right)' = \dfrac{u'(x)}{u(x) \cdot \ln(a)}$. C'est la règle de la chaîne, avec en plus le facteur $\dfrac{1}{\ln(a)}$.`,
+            R`Par exemple, $\left(\log_2\left(3x^2+1\right)\right)' = \dfrac{6x}{\left(3x^2+1\right)\ln(2)}$, sur $\mathbb{R}$ tout entier.`,
+          ],
         },
         {
           kind: 'methode',
@@ -2053,7 +2393,7 @@ export const fonctionsLogarithmes: ChapterContent = {
           formula: 'Étudie les variations de $f(x) = x\\ln(x) - x$ sur $]0;+\\infty[$.',
           steps: [
             { tag: 'dérivée — règle du produit', text: '$f\'(x) = \\ln(x) + x\\cdot\\dfrac{1}{x} - 1 = \\ln(x)$' },
-            { tag: 'signe de ln (section 3)', text: '$f\'(x) < 0$ sur $]0;1[$ et $f\'(x) > 0$ sur $]1;+\\infty[$' },
+            { tag: 'signe de ln (point [[#inequations]])', text: '$f\'(x) < 0$ sur $]0;1[$ et $f\'(x) > 0$ sur $]1;+\\infty[$' },
           ],
           result: { tag: 'résultat', text: 'f décroît puis croît : **minimum en x = 1**, $f(1) = 0 - 1 = -1$.' },
         },
@@ -2131,126 +2471,8 @@ export const fonctionsLogarithmes: ChapterContent = {
             'économistes tracent souvent $\\ln(f(t))$ plutôt que $f(t)$. Sur un tel graphique, une ' +
             'croissance à taux constant (exponentielle) devient une simple droite. Sa pente **est** ' +
             "directement ce taux de croissance. C'est le même principe que le repère " +
-            'semi-logarithmique du point [[#proprietes]].',
+            'semi-logarithmique du point [[#echelle-logarithmique]].',
           domaines: ['Économie', 'Finance'],
-        },
-        {
-          kind: 'methode',
-          label: 'Pour aller plus loin — exposant lui-même variable',
-          items: [
-            "Prends une fonction $f(x) = (g(x))^{h(x)}$ (avec $g(x)>0$) : l'exposant dépend lui " +
-              'aussi de x. Aucune règle de dérivation « de base » ne couvre ce cas. Mais on peut ' +
-              "toujours écrire $f(x) = e^{h(x) \\cdot \\ln(g(x))}$. On obtient une composée, que l'on " +
-              'dérive par la règle de la chaîne :',
-            '$((g(x))^{h(x)})\' = \\left(h\'(x) \\cdot \\ln(g(x)) + \\dfrac{h(x) \\cdot g\'(x)}{g(x)}\\right) \\cdot (g(x))^{h(x)}$',
-          ],
-        },
-        {
-          kind: 'exempleLibre',
-          label: 'Démonstration — dérivée d\'une puissance à exposant variable',
-          blocks: [
-            {
-              kind: 'para',
-              text:
-                'Prends $g$ une fonction dérivable et **toujours plus grande que 0**, et $h$ une ' +
-                "fonction dérivable. Il faut absolument que $g$ soit plus grande que 0 : c'est ce qui " +
-                "permet d'écrire $\\ln(g(x))$.",
-            },
-            {
-              kind: 'para',
-              text:
-                '**Étape 1.** Réécris la puissance en base $e$. Par **(P4)** en base $e$, $g(x) = ' +
-                'e^{\\ln(g(x))}$. Élève à la puissance $h(x)$ et multiplie les exposants :',
-            },
-            {
-              kind: 'para',
-              text: '$\\left((g(x))^{h(x)}\\right)\' = \\left(e^{\\,h(x) \\cdot \\ln(g(x))}\\right)\'$',
-            },
-            {
-              kind: 'para',
-              text:
-                '**Étape 2.** C\'est maintenant une composée $e^{u(x)}$, avec ' +
-                '$u(x) = h(x) \\cdot \\ln(g(x))$. La règle de la chaîne, avec $\\exp\'=\\exp$, ' +
-                'donne $(e^{u})\' = u\' \\cdot e^{u}$ :',
-            },
-            {
-              kind: 'para',
-              text:
-                '$= \\left(h(x) \\cdot \\ln(g(x))\\right)\' \\cdot e^{\\,h(x) \\cdot \\ln(g(x))}$',
-            },
-            {
-              kind: 'para',
-              text:
-                "**Étape 3.** L'exposant $u$ est un **produit** de deux fonctions. On le dérive par la " +
-                "règle du produit $(pq)' = p'q + pq'$, avec $p = h$ et $q = \\ln \\circ\\, g$ :",
-            },
-            {
-              kind: 'para',
-              text:
-                '$\\left(h(x) \\cdot \\ln(g(x))\\right)\' = h\'(x) \\cdot \\ln(g(x)) + h(x) ' +
-                '\\cdot \\left(\\ln(g(x))\\right)\'$',
-            },
-            {
-              kind: 'para',
-              text:
-                '**Étape 4.** Le dernier morceau se dérive par la règle de la chaîne vue plus haut : ' +
-                "$\\left(\\ln(g(x))\\right)' = \\dfrac{g'(x)}{g(x)}$. En remplaçant :",
-            },
-            {
-              kind: 'para',
-              text:
-                '$= h\'(x) \\cdot \\ln(g(x)) + \\dfrac{h(x) \\cdot g\'(x)}{g(x)}$',
-            },
-            {
-              kind: 'para',
-              text:
-                '**Étape 5.** Il reste à revenir de $e^{\\,h(x) \\cdot \\ln(g(x))}$ à $(g(x))^{h(x)}$ : ' +
-                "c'est l'étape 1 lue dans l'autre sens. En regroupant :",
-            },
-            {
-              kind: 'para',
-              text:
-                '$\\left((g(x))^{h(x)}\\right)\' = \\left(h\'(x) \\cdot \\ln(g(x)) + ' +
-                '\\dfrac{h(x) \\cdot g\'(x)}{g(x)}\\right) \\cdot (g(x))^{h(x)} ' +
-                '\\qquad \\blacksquare$',
-            },
-            {
-              kind: 'para',
-              text:
-                "Vérifions sur deux cas connus. Si $h$ est **constante** égale à $n$, alors $h'=0$. Il " +
-                "reste $\\dfrac{n \\cdot g'}{g} \\cdot g^{n} = n \\cdot g^{n-1} \\cdot g'$ : la dérivée d'une " +
-                "puissance habituelle. Si $g$ est **constante** égale à $a>0$, alors $g'=0$. Il reste " +
-                "$h' \\cdot \\ln(a) \\cdot a^{h}$ : la dérivée d'une exponentielle composée " +
-                '([[6e-6h/fonctions-exponentielles#derivee]]). La formule générale contient bien les ' +
-                'deux règles connues comme cas particuliers.',
-            },
-          ],
-        },
-        {
-          kind: 'exempleLibre',
-          label: 'Exemple résolu — exposant variable, dérivée logarithmique complète',
-          blocks: [
-            {
-              kind: 'para',
-              text:
-                '$f(x) = (1+\\sqrt{x})^{2x}$, pour $x>0$. Écris $f(x) = e^{2x \\cdot \\ln(1+\\sqrt{x})}$.',
-            },
-            {
-              kind: 'para',
-              text:
-                "Dérive d'abord l'exposant, par la règle du produit puis celle de la chaîne : $(2x \\cdot " +
-                "\\ln(1+\\sqrt{x}))' = 2\\ln(1+\\sqrt{x}) + 2x \\cdot \\dfrac{1}{2\\sqrt{x}} \\cdot " +
-                '\\dfrac{1}{1+\\sqrt{x}} = 2\\ln(1+\\sqrt{x}) + \\dfrac{\\sqrt{x}}{1+\\sqrt{x}}$.',
-            },
-            {
-              kind: 'para',
-              text:
-                "D'où $f'(x) = \\left(2\\ln(1+\\sqrt{x}) + \\dfrac{\\sqrt{x}}{1+\\sqrt{x}}\\right) \\cdot " +
-                '(1+\\sqrt{x})^{2x}$. On peut aussi tout mettre au même dénominateur : $[2(1+\\sqrt{x}) ' +
-                '\\cdot \\ln(1+\\sqrt{x}) + \\sqrt{x}] \\cdot (1+\\sqrt{x})^{2x-1}$. Ces dérivées, obtenues ' +
-                "avec $\\ln$, s'appellent des **dérivées logarithmiques**.",
-            },
-          ],
         },
         {
           kind: 'entrainement',
@@ -2298,17 +2520,18 @@ export const fonctionsLogarithmes: ChapterContent = {
       ],
     },
     {
-      id: 'limites',
-      number: 5,
-      title: 'Calculer des limites',
-      kicker: 'limites fondamentales, croissance comparée, classement complet',
-      titreCourt: 'Calculer des limites',
-      partie: 'Dérivée, limites, paramètres',
+      id: 'croissances-comparees',
+      number: 10,
+      title: R`Limites et croissances comparées`,
+      kicker: R`exponentielles ≫ puissances ≫ logarithmes, en limites et en dérivées ; formes ∞ − ∞ et 0 × ∞`,
+      titreCourt: R`Croissances comparées`,
+      partie: 'Dériver et comparer',
+      // Redécoupage du 16/12/2026 (synthèses du manuel) : héritier principal de l'ancien point « limites ».
+      anciensIds: ['limites'],
       essentiel: [
         'Pour $a>1$ : $\\log_a(x)$ tend vers −∞ en $0^+$ et vers +∞ en +∞ (très lentement). La ' +
           'droite $x = 0$ est asymptote verticale.',
         'Croissance comparée : $\\lim\\limits_{x \\to +\\infty} \\dfrac{\\ln(x)}{x^k} = 0$ pour $k>0$, et $\\lim\\limits_{x \\to 0^+} x\\ln(x) = 0$. Les exponentielles dominent les puissances, qui dominent les logarithmes.',
-        '$\\lim\\limits_{u \\to 0} \\dfrac{\\ln(1+u)}{u} = 1$. Formes $1^{\\infty}$, $0^{0}$, $(+\\infty)^{0}$ : écris $f(x)^{g(x)} = e^{g(x)\\ln f(x)}$.',
       ],
       enTroisPhrases: [
         'On cherche les limites des fonctions logarithmes.',
@@ -2316,14 +2539,16 @@ export const fonctionsLogarithmes: ChapterContent = {
         'Les exponentielles dominent les puissances, qui dominent les logarithmes.',
       ],
       cartes: [
-        { question: '$\\lim\\limits_{x \\to 0^+} x^{x}$ ?', reponse: '$x^{x} = e^{x\\ln x}$ et $x\\ln x \\to 0$ : la limite vaut $e^0 = 1$.' },
-        { question: '$\\lim\\limits_{x \\to +\\infty} \\left(1+\\dfrac{1}{x}\\right)^{x}$ ?', reponse: '$e$ : la forme $1^{\\infty}$ ne vaut pas 1.' },
         { question: '$\\lim\\limits_{x \\to +\\infty} x\\ln(x)$ : est-ce une forme indéterminée ?', reponse: 'Non : les deux facteurs tendent vers +∞, donc le produit aussi.' },
         { question: '$\\lim\\limits_{x \\to +\\infty} \\left(x - \\ln(x)\\right)$ ?', reponse: '$x\\left(1 - \\dfrac{\\ln(x)}{x}\\right) \\to +\\infty$.' },
+        { question: R`Range $e^x$, $x^{10}$ et $\ln(x)$ pour $x$ très grand.`, reponse: R`$\ln(x) < x^{10} < e^x$ pour $x$ assez grand.` },
+        { question: R`$\lim\limits_{x \to +\infty} \dfrac{\ln(x)}{\sqrt{x}}$ ?`, reponse: R`$0$ : croissance comparée avec $k = \dfrac{1}{2}$.` },
       ],
+      origineCartes: ['limites:2', 'limites:3', null, null],
       utilise: [
         { cible: '6e-6h/fonctions-exponentielles#limites', poids: 'indispensable', rappel: 'Dominance ($a > 1$) : $\\lim\\limits_{x \\to +\\infty} \\dfrac{x^n}{a^x} = 0$. Limite fondamentale : $\\lim\\limits_{x \\to 0} \\dfrac{e^x - 1}{x} = 1$.' },
       ],
+      origineBlocs: ['limites:0', 'limites:1', 'limites:2', 'limites:3', 'limites:4', 'limites:5', 'limites:6', 'limites:7', 'limites:8', null, null, 'limites:9', 'limites:10', 'limites:11', 'limites:12', null, 'limites:13', 'limites:17', null],
       blocks: [
         { kind: 'video', title: 'Calculer des limites', youtubeId: '7sw4Ch5blnY' },
         {
@@ -2331,7 +2556,7 @@ export const fonctionsLogarithmes: ChapterContent = {
           label: 'Limites fondamentales',
           items: [
             "Pour toute base a>0, a≠1, le sens des limites dépend de a. C'est exactement comme le " +
-              'sens de variation vu au point [[#proprietes]] :',
+              'sens de variation vu au point [[#caracteristiques-graphiques]] :',
             'Si $a>1$ : $\\displaystyle\\lim_{x \\to 0^+} \\log_a(x) = -\\infty$, ' +
               '$\\displaystyle\\lim_{x \\to +\\infty} \\log_a(x) = +\\infty$.',
             'Si $0<a<1$ : $\\displaystyle\\lim_{x \\to 0^+} \\log_a(x) = +\\infty$, ' +
@@ -2532,6 +2757,42 @@ export const fonctionsLogarithmes: ChapterContent = {
           },
         },
         {
+          kind: 'definition',
+          label: 'Le même classement pour les dérivées',
+          items: [
+            R`Prends une base $a>1$, un degré $n>0$ et une base $b>1$. Les trois fonctions $a^x$, $x^n$ et $\log_b(x)$ tendent vers $+\infty$ en $+\infty$.`,
+            R`Leurs dérivées se classent dans le même ordre : $\displaystyle\lim_{x \to +\infty} \dfrac{\left(a^x\right)'}{\left(x^n\right)'} = +\infty$ et $\displaystyle\lim_{x \to +\infty} \dfrac{\left(x^n\right)'}{\left(\log_b(x)\right)'} = +\infty$.`,
+            R`Autrement dit, loin vers la droite, une exponentielle monte infiniment plus vite qu'une puissance. Et une puissance monte infiniment plus vite qu'un logarithme.`,
+          ],
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'curvePlot',
+            curves: [
+              { fn: (x) => Math.log10(x), tone: 'faint', xMin: 1 },
+              { fn: (x) => 2 * Math.log10(x), tone: 'good', xMin: 1 },
+              { fn: (x) => 3 * Math.log10(x), tone: 'bad', xMin: 1 },
+              { fn: (x) => x * Math.LOG10E, tone: 'accent', xMin: 0, xMax: 9.2 },
+            ],
+            xMin: 0,
+            xMax: 12.5,
+            xTicks: [2, 4, 6, 8, 10, 12],
+            yTicks: [0, 1, 2, 3, 4],
+            yTickLabels: { 0: '1', 1: '10', 2: '100', 3: '1 000', 4: '10 000' },
+            fixedYRange: { min: -0.25, max: 4.2 },
+            textLabels: [
+              { x: 7.0, y: 3.85, text: 'y=eˣ', tone: 'accent', anchor: 'start' },
+              { x: 11.0, y: 3.55, text: 'y=x³', tone: 'bad', anchor: 'start' },
+              { x: 11.0, y: 2.45, text: 'y=x²', tone: 'good', anchor: 'start' },
+              { x: 11.0, y: 1.3, text: 'y=x', tone: 'faint', anchor: 'start' },
+            ],
+            xAxisLabel: 'x',
+            yAxisLabel: 'y',
+            caption: R`Les mêmes fonctions $x$, $x^2$, $x^3$ et $e^x$ dans un repère semi-logarithmique : l'axe vertical est gradué en puissances de 10. La courbe de $e^x$ devient une droite. Les puissances, elles, s'aplatissent. Après $x \approx 4{,}5$, $e^x$ dépasse $x^3$ et ne se fait plus jamais rattraper.`,
+          },
+        },
+        {
           kind: 'exempleLibre',
           label: 'Exemple résolu — forme indéterminée 0 × (−∞)',
           blocks: [
@@ -2576,11 +2837,253 @@ export const fonctionsLogarithmes: ChapterContent = {
           result: { tag: 'résultat', text: '$\\displaystyle\\lim_{x \\to +\\infty} \\dfrac{(\\ln x)^2}{x} = 0^2 = 0$' },
         },
         {
+          kind: 'exemple',
+          badge: 'une exponentielle au dénominateur',
+          formula: R`Calcule $\displaystyle\lim_{x \to +\infty} \dfrac{4x^3 + 5x^2}{3x^2 + 1{,}5^x}$.`,
+          steps: [
+            { tag: 'repérer le terme qui domine', text: R`En haut, une puissance : $4x^3$. En bas, une exponentielle de base $1{,}5 > 1$ : $1{,}5^x$ domine $3x^2$.` },
+            { tag: 'mettre ces termes en évidence', text: R`$\dfrac{4x^3 + 5x^2}{3x^2 + 1{,}5^x} = \dfrac{x^3}{1{,}5^x} \cdot \dfrac{4 + \frac{5}{x}}{\frac{3x^2}{1{,}5^x} + 1}$` },
+            { tag: 'croissance comparée', text: R`$\dfrac{x^3}{1{,}5^x} \to 0$ et $\dfrac{3x^2}{1{,}5^x} \to 0$ : la seconde fraction tend vers $4$.` },
+          ],
+          result: { tag: 'résultat', text: R`$\displaystyle\lim_{x \to +\infty} \dfrac{4x^3 + 5x^2}{3x^2 + 1{,}5^x} = 0 \cdot 4 = 0$` },
+        },
+        {
           kind: 'piege',
           text:
             "$\\displaystyle\\lim_{x \\to +\\infty} x \\cdot \\ln(x)$ **n'est pas** une forme indéterminée " +
             '! Les deux facteurs tendent vers +∞, donc leur produit tend directement vers +∞. ' +
             "Inutile (et faux) d'utiliser la croissance comparée ici.",
+        },
+        {
+          kind: 'astuce',
+          label: 'Un domaine, pas une frontière',
+          text:
+            "$\\ln$ n'existe tout simplement pas pour les réels négatifs. Une expression comme " +
+            "$\\displaystyle\\lim_{x \\to -\\infty} \\ln(x)$ n'a donc **aucun sens** : ni +∞, ni −∞, ni " +
+            "0. C'est la question elle-même qui est mal posée.",
+        },
+        {
+          kind: 'astuce',
+          label: 'Dans une même famille',
+          text: R`Compare deux fonctions de la même famille, pour $x$ assez grand. Entre deux exponentielles, la plus grande base gagne. Entre deux puissances, le plus grand degré gagne. Entre deux logarithmes de base plus grande que 1, c'est la plus **petite** base qui gagne : $\log_2(x) > \log_{10}(x)$ dès que $x>1$.`,
+        },
+      ],
+    },
+    {
+      id: 'exprimer-avec-exp',
+      number: 11,
+      title: R`Exprimer une fonction avec l’exponentielle de base e`,
+      kicker: R`aˣ = e^(x ln a), r·a^(sx+t) = C·e^(kx), g(x)^h(x) = e^(h(x)·ln g(x)) ; dérivées logarithmiques et formes 1^∞, 0⁰, ∞⁰`,
+      titreCourt: R`Passer par la base e`,
+      partie: 'Dériver et comparer',
+      essentiel: [
+        R`$a^x = e^{x\ln(a)}$ et, si $g(x)>0$, $(g(x))^{h(x)} = e^{h(x)\ln(g(x))}$. On dérive alors par la règle de la chaîne.`,
+        '$\\lim\\limits_{u \\to 0} \\dfrac{\\ln(1+u)}{u} = 1$. Formes $1^{\\infty}$, $0^{0}$, $(+\\infty)^{0}$ : écris $f(x)^{g(x)} = e^{g(x)\\ln f(x)}$.',
+      ],
+      enTroisPhrases: [
+        R`Toute exponentielle s'écrit avec $e$ : $a^x = e^{x\ln(a)}$.`,
+        'Avec un exposant variable, écris $(g(x))^{h(x)} = e^{h(x) \\cdot \\ln(g(x))}$ avant de dériver.',
+        R`Les formes $1^{\infty}$, $0^{0}$ et $(+\infty)^{0}$ se calculent aussi avec cette écriture.`,
+      ],
+      cartes: [
+        { question: R`Écris $3^x$ avec l'exponentielle de base $e$.`, reponse: R`$3^x = e^{x\ln(3)}$.` },
+        { question: R`Comment dériver $x^x$, pour $x>0$ ?`, reponse: R`$x^x = e^{x\ln(x)}$, donc $\left(x^x\right)' = \left(\ln(x) + 1\right) \cdot x^x$.` },
+        { question: '$\\lim\\limits_{x \\to 0^+} x^{x}$ ?', reponse: '$x^{x} = e^{x\\ln x}$ et $x\\ln x \\to 0$ : la limite vaut $e^0 = 1$.' },
+        { question: '$\\lim\\limits_{x \\to +\\infty} \\left(1+\\dfrac{1}{x}\\right)^{x}$ ?', reponse: '$e$ : la forme $1^{\\infty}$ ne vaut pas 1.' },
+      ],
+      origineCartes: [null, null, 'limites:0', 'limites:1'],
+      utilise: [
+        { cible: '6e-6h/fonctions-exponentielles#derivee', poids: 'indispensable', rappel: '$(a^x)\' = \\ln(a) \\cdot a^x$ ; comme $\\ln(e) = 1$, $(e^x)\' = e^x$. Exposant composé : $\\left(a^{f(x)}\\right)\' = f\'(x) \\cdot a^{f(x)} \\cdot \\ln(a)$.' },
+        { cible: '6e-6h/fonctions-exponentielles#limites', poids: 'indispensable', rappel: 'Dominance ($a > 1$) : $\\lim\\limits_{x \\to +\\infty} \\dfrac{x^n}{a^x} = 0$. Limite fondamentale : $\\lim\\limits_{x \\to 0} \\dfrac{e^x - 1}{x} = 1$.' },
+      ],
+      origineBlocs: [null, 'proprietes:50', 'derivee:17', 'derivee:18', 'derivee:19', 'limites:14', 'limites:15', 'limites:16', 'limites:18', 'limites:19', 'limites:20', 'limites:21', 'limites:22', 'limites:23', null, null, 'limites:24', 'limites:25'],
+      blocks: [
+        {
+          kind: 'definition',
+          label: 'Toute exponentielle s’écrit avec e',
+          items: [
+            R`Le changement de base des exponentielles, avec $b = e$, donne pour $a>0$ et tout réel $x$ : $a^x = e^{x\ln(a)}$. Par exemple, $2^x = e^{x\ln(2)} \approx e^{0{,}693\,x}$.`,
+            R`Le graphique de $\exp_a$ s'obtient donc à partir de celui de $\exp$ : on divise toutes les abscisses par $\ln(a)$.`,
+            R`De même, si $g(x)>0$, une puissance dont l'exposant contient $x$ s'écrit $(g(x))^{h(x)} = e^{h(x)\ln(g(x))}$. Cette écriture sert à dériver et à calculer des limites.`,
+          ],
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Exemple résolu — réécrire une exponentielle avec une base choisie',
+          blocks: [
+            {
+              kind: 'para',
+              text:
+                'Toute fonction $f(x) = r \\cdot a^{sx+t}$ ($a>0$, $a \\neq 1$, et $r,s,t$ réels) peut ' +
+                "s'écrire $f(x) = C \\cdot b^{kx}$ dans n'importe quelle autre base $b>0$, $b \\neq 1$. " +
+                'Voici pourquoi, ligne par ligne :',
+            },
+            { kind: 'para', text: '$f(x) = r \\cdot a^{sx+t}$' },
+            {
+              kind: 'para',
+              text:
+                "$= \\left(r \\cdot a^{t}\\right) \\cdot a^{sx}$ — on **sépare l'exposant** : par $a^{p+q} = " +
+                "a^p \\cdot a^q$, $a^{sx+t} = a^{sx} \\cdot a^{t}$. Et $a^{t}$ est une constante, que l'on " +
+                'regroupe avec $r$',
+            },
+            {
+              kind: 'para',
+              text:
+                '$= \\left(r \\cdot a^{t}\\right) \\cdot b^{\\,(s \\cdot \\log_b(a))\\,x}$ — changement de base ' +
+                'des exponentielles appliqué à $a^{sx} = \\left(a^{s}\\right)^{x}$, ou directement $a^{u} ' +
+                '= b^{\\,u \\cdot \\log_b(a)}$ avec $u = sx$',
+            },
+            {
+              kind: 'para',
+              text:
+                '$= C \\cdot b^{kx}$ — en **posant** $C = r \\cdot a^{t}$ et $k = s \\cdot \\log_b(a)$. Ce ' +
+                'sont deux constantes, qui ne dépendent pas de $x$. $\\qquad \\blacksquare$',
+            },
+            {
+              kind: 'para',
+              text:
+                'Application numérique en base $e$, avec $f(x) = 4 \\cdot 3^{5x+2}$ (donc $r=4$, ' +
+                '$a=3$, $s=5$, $t=2$) :',
+            },
+            {
+              kind: 'para',
+              text:
+                '$f(x) = 4 \\cdot 3^{5x+2} = \\left(4 \\cdot 3^{2}\\right) \\cdot 3^{5x} = ' +
+                '36 \\cdot 3^{5x}$ — séparation de l\'exposant, avec $4 \\cdot 3^2 = 36$',
+            },
+            {
+              kind: 'para',
+              text:
+                '$= 36 \\cdot e^{\\,(5\\ln(3))\\,x} \\approx 36 \\cdot e^{5{,}493\\,x}$ — ' +
+                'changement de base vers $e$, avec $k = 5\\ln(3) \\approx 5{,}493$',
+            },
+            {
+              kind: 'para',
+              text:
+                'Le coefficient obtenu est ici un logarithme, ensuite arrondi. En pratique, on ajuste ' +
+                'souvent un modèle sur des données réelles. Rien ne dit alors que les constantes de $r ' +
+                '\\cdot a^{sx+t}$ soient plus « simples » que celles de $C \\cdot e^{kx}$. Les deux ' +
+                'modèles sont exactement équivalents.',
+            },
+          ],
+        },
+        {
+          kind: 'methode',
+          label: 'Pour aller plus loin — exposant lui-même variable',
+          items: [
+            "Prends une fonction $f(x) = (g(x))^{h(x)}$ (avec $g(x)>0$) : l'exposant dépend lui " +
+              'aussi de x. Aucune règle de dérivation « de base » ne couvre ce cas. Mais on peut ' +
+              "toujours écrire $f(x) = e^{h(x) \\cdot \\ln(g(x))}$. On obtient une composée, que l'on " +
+              'dérive par la règle de la chaîne :',
+            '$((g(x))^{h(x)})\' = \\left(h\'(x) \\cdot \\ln(g(x)) + \\dfrac{h(x) \\cdot g\'(x)}{g(x)}\\right) \\cdot (g(x))^{h(x)}$',
+          ],
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Démonstration — dérivée d\'une puissance à exposant variable',
+          blocks: [
+            {
+              kind: 'para',
+              text:
+                'Prends $g$ une fonction dérivable et **toujours plus grande que 0**, et $h$ une ' +
+                "fonction dérivable. Il faut absolument que $g$ soit plus grande que 0 : c'est ce qui " +
+                "permet d'écrire $\\ln(g(x))$.",
+            },
+            {
+              kind: 'para',
+              text:
+                '**Étape 1.** Réécris la puissance en base $e$. Par **(P4)** en base $e$, $g(x) = ' +
+                'e^{\\ln(g(x))}$. Élève à la puissance $h(x)$ et multiplie les exposants :',
+            },
+            {
+              kind: 'para',
+              text: '$\\left((g(x))^{h(x)}\\right)\' = \\left(e^{\\,h(x) \\cdot \\ln(g(x))}\\right)\'$',
+            },
+            {
+              kind: 'para',
+              text:
+                '**Étape 2.** C\'est maintenant une composée $e^{u(x)}$, avec ' +
+                '$u(x) = h(x) \\cdot \\ln(g(x))$. La règle de la chaîne, avec $\\exp\'=\\exp$, ' +
+                'donne $(e^{u})\' = u\' \\cdot e^{u}$ :',
+            },
+            {
+              kind: 'para',
+              text:
+                '$= \\left(h(x) \\cdot \\ln(g(x))\\right)\' \\cdot e^{\\,h(x) \\cdot \\ln(g(x))}$',
+            },
+            {
+              kind: 'para',
+              text:
+                "**Étape 3.** L'exposant $u$ est un **produit** de deux fonctions. On le dérive par la " +
+                "règle du produit $(pq)' = p'q + pq'$, avec $p = h$ et $q = \\ln \\circ\\, g$ :",
+            },
+            {
+              kind: 'para',
+              text:
+                '$\\left(h(x) \\cdot \\ln(g(x))\\right)\' = h\'(x) \\cdot \\ln(g(x)) + h(x) ' +
+                '\\cdot \\left(\\ln(g(x))\\right)\'$',
+            },
+            {
+              kind: 'para',
+              text:
+                '**Étape 4.** Le dernier morceau se dérive par la règle de la chaîne (point [[#deriver-logarithmes]]) : ' +
+                "$\\left(\\ln(g(x))\\right)' = \\dfrac{g'(x)}{g(x)}$. En remplaçant :",
+            },
+            {
+              kind: 'para',
+              text:
+                '$= h\'(x) \\cdot \\ln(g(x)) + \\dfrac{h(x) \\cdot g\'(x)}{g(x)}$',
+            },
+            {
+              kind: 'para',
+              text:
+                '**Étape 5.** Il reste à revenir de $e^{\\,h(x) \\cdot \\ln(g(x))}$ à $(g(x))^{h(x)}$ : ' +
+                "c'est l'étape 1 lue dans l'autre sens. En regroupant :",
+            },
+            {
+              kind: 'para',
+              text:
+                '$\\left((g(x))^{h(x)}\\right)\' = \\left(h\'(x) \\cdot \\ln(g(x)) + ' +
+                '\\dfrac{h(x) \\cdot g\'(x)}{g(x)}\\right) \\cdot (g(x))^{h(x)} ' +
+                '\\qquad \\blacksquare$',
+            },
+            {
+              kind: 'para',
+              text:
+                "Vérifions sur deux cas connus. Si $h$ est **constante** égale à $n$, alors $h'=0$. Il " +
+                "reste $\\dfrac{n \\cdot g'}{g} \\cdot g^{n} = n \\cdot g^{n-1} \\cdot g'$ : la dérivée d'une " +
+                "puissance habituelle. Si $g$ est **constante** égale à $a>0$, alors $g'=0$. Il reste " +
+                "$h' \\cdot \\ln(a) \\cdot a^{h}$ : la dérivée d'une exponentielle composée " +
+                '([[6e-6h/fonctions-exponentielles#derivee]]). La formule générale contient bien les ' +
+                'deux règles connues comme cas particuliers.',
+            },
+          ],
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Exemple résolu — exposant variable, dérivée logarithmique complète',
+          blocks: [
+            {
+              kind: 'para',
+              text:
+                '$f(x) = (1+\\sqrt{x})^{2x}$, pour $x>0$. Écris $f(x) = e^{2x \\cdot \\ln(1+\\sqrt{x})}$.',
+            },
+            {
+              kind: 'para',
+              text:
+                "Dérive d'abord l'exposant, par la règle du produit puis celle de la chaîne : $(2x \\cdot " +
+                "\\ln(1+\\sqrt{x}))' = 2\\ln(1+\\sqrt{x}) + 2x \\cdot \\dfrac{1}{2\\sqrt{x}} \\cdot " +
+                '\\dfrac{1}{1+\\sqrt{x}} = 2\\ln(1+\\sqrt{x}) + \\dfrac{\\sqrt{x}}{1+\\sqrt{x}}$.',
+            },
+            {
+              kind: 'para',
+              text:
+                "D'où $f'(x) = \\left(2\\ln(1+\\sqrt{x}) + \\dfrac{\\sqrt{x}}{1+\\sqrt{x}}\\right) \\cdot " +
+                '(1+\\sqrt{x})^{2x}$. On peut aussi tout mettre au même dénominateur : $[2(1+\\sqrt{x}) ' +
+                '\\cdot \\ln(1+\\sqrt{x}) + \\sqrt{x}] \\cdot (1+\\sqrt{x})^{2x-1}$. Ces dérivées, obtenues ' +
+                "avec $\\ln$, s'appellent des **dérivées logarithmiques**.",
+            },
+          ],
         },
         { kind: 'subheading', text: 'La limite fondamentale en 1' },
         {
@@ -2588,7 +3091,7 @@ export const fonctionsLogarithmes: ChapterContent = {
           label: 'À retenir — spécifique à la base e',
           items: [
             'Pour une base a>0, a≠1 au choix, $\\displaystyle\\lim_{u \\to 0} \\log_a(1+u)/u$ vaut ' +
-              "$\\log_a'(1) = 1/\\ln(a)$ (point [[#derivee]]). Cette valeur ne vaut exactement 1 que si $\\ln(a)=1$, " +
+              "$\\log_a'(1) = 1/\\ln(a)$ (point [[#deriver-logarithmes]]). Cette valeur ne vaut exactement 1 que si $\\ln(a)=1$, " +
               "autrement dit pour a=e. C'est justement ce qui rend la base e si pratique :",
             '$\\displaystyle\\lim_{u \\to 0} \\dfrac{\\ln(1+u)}{u} = 1$',
             "C'est le nombre dérivé de $\\ln$ en 1. Cette limite ressemble exactement à la limite " +
@@ -2599,14 +3102,6 @@ export const fonctionsLogarithmes: ChapterContent = {
         {
           kind: 'exempleLibre',
           blocks: [{ kind: 'para', text: '$\\displaystyle\\lim_{x \\to 1} \\dfrac{\\ln(x)}{x-1} = 1$ (poser $u = x-1 \\to 0$)' }],
-        },
-        {
-          kind: 'astuce',
-          label: 'Un domaine, pas une frontière',
-          text:
-            "$\\ln$ n'existe tout simplement pas pour les réels négatifs. Une expression comme " +
-            "$\\displaystyle\\lim_{x \\to -\\infty} \\ln(x)$ n'a donc **aucun sens** : ni +∞, ni −∞, ni " +
-            "0. C'est la question elle-même qui est mal posée.",
         },
         { kind: 'subheading', text: 'Puissances : les formes $1^{\\infty}$, $0^{0}$ et $(+\\infty)^{0}$' },
         {
@@ -2641,7 +3136,7 @@ export const fonctionsLogarithmes: ChapterContent = {
             'Réécrire la puissance avec l\'exponentielle : $f(x)^{g(x)} = e^{g(x)\\ln f(x)}$ (valable ' +
               'car $f(x)>0$).',
             "Calculer $L = \\lim g(x)\\ln f(x)$ : c'est une forme « l'infini fois 0 ». On la lève avec " +
-              'les outils de ce point. Par exemple, la limite fondamentale $\\dfrac{\\ln(1+u)}{u} \\to 1$ ' +
+              'les outils de ce point et du point [[#croissances-comparees]]. Par exemple, la limite fondamentale $\\dfrac{\\ln(1+u)}{u} \\to 1$ ' +
               '(forme $1^{\\infty}$). Ou les croissances comparées $x\\ln x \\to 0$ en $0^+$ et ' +
               '$\\dfrac{\\ln x}{x^{k}} \\to 0$ en $+\\infty$. Ou encore $\\ln\\left(e^{u}\\right)=u$.',
             "Conclure grâce à la continuité de l'exponentielle : sa courbe se trace sans lever le " +
@@ -2674,9 +3169,32 @@ export const fonctionsLogarithmes: ChapterContent = {
           steps: [
             { tag: 'reconnaître la forme', text: 'La base $x$ et l\'exposant $x$ tendent tous les deux vers 0 : forme indéterminée $0^{0}$.' },
             { tag: 'réécrire avec l\'exponentielle', text: '$x^{x} = e^{x\\ln x}$, car $x>0$' },
-            { tag: 'croissance comparée', text: '$\\displaystyle\\lim_{x \\to 0^+} x\\ln x = 0$ (forme 0 × (−∞) résolue plus haut)' },
+            { tag: 'croissance comparée', text: '$\\displaystyle\\lim_{x \\to 0^+} x\\ln x = 0$ (forme 0 × (−∞), point [[#croissances-comparees]])' },
           ],
           result: { tag: 'résultat', text: '$\\displaystyle\\lim_{x \\to 0^+} x^{x} = e^{0} = 1$' },
+        },
+        {
+          kind: 'exemple',
+          badge: 'forme ∞⁰ : x exposant 1⁄x',
+          formula: R`Calcule $\displaystyle\lim_{x \to +\infty} x^{1/x}$.`,
+          steps: [
+            { tag: 'reconnaître la forme', text: R`La base $x$ tend vers $+\infty$ et l'exposant $\dfrac{1}{x}$ tend vers 0 : forme indéterminée $(+\infty)^{0}$.` },
+            { tag: 'réécrire avec l’exponentielle', text: R`$x^{1/x} = e^{\frac{\ln(x)}{x}}$, car $x>0$` },
+            { tag: 'croissance comparée', text: R`$\dfrac{\ln(x)}{x} \to 0$, donc l'exposant tend vers 0.` },
+          ],
+          result: { tag: 'résultat', text: R`$\displaystyle\lim_{x \to +\infty} x^{1/x} = e^{0} = 1$` },
+        },
+        {
+          kind: 'exemple',
+          badge: 'forme 1 exposant l’infini avec un cosinus',
+          formula: R`Calcule $\displaystyle\lim_{x \to 0} \left(\cos^2(x)\right)^{\frac{1}{x^2}}$.`,
+          steps: [
+            { tag: 'reconnaître la forme', text: R`$\cos^2(x) \to 1$ et $\dfrac{1}{x^2} \to +\infty$ : forme $1^{+\infty}$. Près de 0, la base est plus grande que 0.` },
+            { tag: 'réécrire avec l’exponentielle', text: R`$\left(\cos^2(x)\right)^{\frac{1}{x^2}} = e^{\frac{\ln\left(\cos^2(x)\right)}{x^2}}$` },
+            { tag: 'faire apparaître ln(1 + u) ⁄ u', text: R`$\cos^2(x) = 1 - \sin^2(x)$. Avec $u = -\sin^2(x)$, qui tend vers 0 : $\dfrac{\ln(1+u)}{x^2} = \dfrac{\ln(1+u)}{u} \cdot \left(-\left(\dfrac{\sin(x)}{x}\right)^2\right)$` },
+            { tag: 'limites connues', text: R`$\dfrac{\ln(1+u)}{u} \to 1$ et $\dfrac{\sin(x)}{x} \to 1$ : l'exposant tend vers $-1$.` },
+          ],
+          result: { tag: 'résultat', text: R`$\displaystyle\lim_{x \to 0} \left(\cos^2(x)\right)^{\frac{1}{x^2}} = e^{-1} = \dfrac{1}{e}$` },
         },
         {
           kind: 'piege',
@@ -2704,11 +3222,11 @@ export const fonctionsLogarithmes: ChapterContent = {
     },
     {
       id: 'parametres',
-      number: 6,
+      number: 12,
       title: 'Paramètres depuis des conditions graphiques',
       kicker: 'f(x) = a + b·ln(x) — f(1)=a, f\'(1)=b',
       titreCourt: 'Retrouver des paramètres',
-      partie: 'Dérivée, limites, paramètres',
+      partie: 'Pour aller plus loin',
       essentiel: [
         'Pour $f(x) = a + b \\cdot \\ln(x)$ : $f(1) = a$, car $\\ln(1)=0$, et $f\'(1) = b$.',
         'Un point en $x = e$ donne $f(e) = a + b$, et non a, car $\\ln(e)=1$.',
@@ -2890,11 +3408,11 @@ export const fonctionsLogarithmes: ChapterContent = {
     },
     {
       id: 'hyperboliques',
-      number: 7,
+      number: 13,
       title: 'Sinus et cosinus hyperboliques',
       kicker: 'ch²−sh²=1, dérivées croisées, rien à voir avec les angles',
       titreCourt: 'Fonctions hyperboliques',
-      partie: 'Étudier, puis appliquer',
+      partie: 'Pour aller plus loin',
       essentiel: [
         '$\\text{ch}(x) = \\dfrac{e^x+e^{-x}}{2}$, paire, toujours $\\ge 1$. $\\text{sh}(x) = ' +
           '\\dfrac{e^x-e^{-x}}{2}$, impaire.',
@@ -3085,11 +3603,11 @@ export const fonctionsLogarithmes: ChapterContent = {
     },
     {
       id: 'graphique',
-      number: 8,
+      number: 14,
       title: 'Graphique de la fonction dérivée',
       kicker: 'le signe de f\' donne la variation, jamais directement la concavité',
       titreCourt: 'Graphique de la dérivée',
-      partie: 'Étudier, puis appliquer',
+      partie: 'Pour aller plus loin',
       essentiel: [
         'f′ > 0 : f croissante. f′ < 0 : f décroissante. f′ vaut 0 en changeant de signe : extremum de f.',
         "Un extremum de f′ donne un point d'inflexion de f. La concavité se lit sur f″, jamais " +
@@ -3220,11 +3738,11 @@ export const fonctionsLogarithmes: ChapterContent = {
     },
     {
       id: 'etude',
-      number: 9,
+      number: 15,
       title: 'Étudier une fonction (synthèse)',
       kicker: 'domaine, limites et asymptotes, dérivée, concavité — dans l\'ordre',
       titreCourt: 'Étude complète',
-      partie: 'Étudier, puis appliquer',
+      partie: 'Pour aller plus loin',
       essentiel: [
         "Dans l'ordre : domaine, limites et asymptotes, dérivée et variations, concavité. " +
           "Vérifie à la fois ce qu'impose le logarithme et ce qu'impose un dénominateur.",
@@ -3370,7 +3888,7 @@ export const fonctionsLogarithmes: ChapterContent = {
         {
           kind: 'exemple',
           badge: 'étude de ln|x² − 4|',
-          formula: 'Étudie les variations de $f(x) = \\ln\\left|x^2 - 4\\right|$ (dérivée calculée au point [[#derivee]]).',
+          formula: 'Étudie les variations de $f(x) = \\ln\\left|x^2 - 4\\right|$ (dérivée calculée au point [[#deriver-logarithmes]]).',
           steps: [
             { tag: 'domaine, parité, asymptotes', text: '$\\mathbb{R}\\setminus\\{-2;2\\}$. f est paire. Asymptotes verticales $x = \\pm2$ ($f \\to ' +
               '-\\infty$), et $f \\to +\\infty$ en $\\pm\\infty$' },
@@ -3446,11 +3964,11 @@ export const fonctionsLogarithmes: ChapterContent = {
     },
     {
       id: 'problemes',
-      number: 10,
+      number: 16,
       title: 'Logarithmes : problèmes',
       kicker: 'échelles logarithmiques, demi-vie, croissance logistique',
       titreCourt: 'Échelles et demi-vie',
-      partie: 'Étudier, puis appliquer',
+      partie: 'Pour aller plus loin',
       essentiel: [
         'Échelle logarithmique $L = a \\cdot \\log(X) + b$ : multiplier X par k **ajoute** $a \\cdot \\log(k)$ à L. Deux sources sonores identiques : environ +3 dB.',
         'Demi-vie de $N(t) = N_0 \\cdot e^{-\\lambda t}$ : $T = \\dfrac{\\ln(2)}{\\lambda}$, qui ne ' +
@@ -3799,6 +4317,16 @@ export const fonctionsLogarithmes: ChapterContent = {
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 89. Linéariser des données »',
         },
+        {
+          kind: 'historique',
+          titre: 'Verhulst, le Bruxellois de la courbe logistique',
+          text: R`En 1838, le mathématicien bruxellois **Pierre-François Verhulst** (1804–1849) propose un modèle de population qui ne grandit pas sans fin. Il part d'une idée d'Adolphe Quetelet : plus une population grandit, plus des obstacles freinent sa croissance. Au début, la population croît presque comme une exponentielle. Puis la place et la nourriture manquent, et la croissance ralentit jusqu'à un plafond. En 1845, Verhulst donne à sa courbe le nom de courbe logistique. Elle sert aujourd'hui en biologie, en médecine et en économie.`,
+          image: {
+            src: '/images/historique/quetelet.jpg',
+            alt: 'Portrait d’Adolphe Quételet',
+            caption: 'Adolphe Quételet (1796–1874), dont les idées ont inspiré Verhulst. Photographie d’époque.',
+          },
+        },
       ],
     },
   ],
@@ -3820,6 +4348,8 @@ export const fonctionsLogarithmes: ChapterContent = {
           { text: '$\\log_a(x/y) = \\log_a(x) - \\log_a(y)$' },
           { text: '$\\log_a(x^r) = r \\cdot \\log_a(x)$' },
           { text: '$\\log_a(x) = \\dfrac{\\ln(x)}{\\ln(a)}$', condition: 'changement de base' },
+          { text: R`$\log_a(x) = \dfrac{\log_b(x)}{\log_b(a)} \qquad a^x = b^{x \cdot \log_b(a)}$`, condition: R`changement de base vers une base $b>0$, $b \neq 1$` },
+          { text: R`$a^x = e^{x\ln(a)}$`, condition: R`toute exponentielle s'écrit avec $e$` },
         ],
       },
       {
@@ -3836,6 +4366,7 @@ export const fonctionsLogarithmes: ChapterContent = {
           { text: "$(\\ln(x))' = \\dfrac{1}{x}$" },
           { text: "$(\\log_a(x))' = \\dfrac{1}{x \\cdot \\ln(a)}$" },
           { text: "$(\\ln(u(x)))' = \\dfrac{u'(x)}{u(x)}$" },
+          { text: R`$\left(\log_a(u(x))\right)' = \dfrac{u'(x)}{u(x) \cdot \ln(a)}$`, condition: R`là où $u(x)>0$` },
           { text: "$(\\ln|u(x)|)' = \\dfrac{u'(x)}{u(x)}$", condition: 'là où $u(x) \\neq 0$ — en particulier $(\\ln|x|)\' = \\dfrac{1}{x}$' },
           {
             text: "$((g(x))^{h(x)})' = \\left(h'(x)\\ln(g(x)) + \\dfrac{h(x)g'(x)}{g(x)}\\right)(g(x))^{h(x)}$",

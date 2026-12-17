@@ -31,7 +31,7 @@ import {
   blocDonnees,
 } from "../../ui6e/formatDomaineDeriveeLogarithme";
 import { formatEnsembleReelLatex } from "../../ui6e/formatEnsembleReel";
-import { COURS_DERIVEE, finaliserCorrige, frac, justif } from "../../ui6e/corrigeLogarithmes1";
+import { COURS_DERIVER_LOG, COURS_NEPERIEN, COURS_PASSER_PAR_E, finaliserCorrige, frac, justif } from "../../ui6e/corrigeLogarithmes1";
 import { sansRepetition } from "../../ui6e/corrigeIntegrales1";
 
 /**
@@ -91,11 +91,11 @@ function lignesPositif(m: number, n: number, quoi: string | FragmentConsigne[], 
 }
 
 function etapeDomaine(sq: string, lignes: LigneCalcul[], domaine: string, quoi = "les conditions d'existence (argument d'un logarithme strictement positif, radicande positif, dénominateur non nul)"): EtapeCorrection[] {
-  return [utilise(sq, [texte(`On écrit ${quoi}, puis on les résout et on les croise ${COURS_DERIVEE}.`)]), calcul(sq, lignes), resultat(sq, [latex(`D_f=${domaine}`)])];
+  return [utilise(sq, [texte(`On écrit ${quoi}, puis on les résout et on les croise ${COURS_DERIVER_LOG}.`)]), calcul(sq, lignes), resultat(sq, [latex(`D_f=${domaine}`)])];
 }
 
 function etapeDerivee(sq: string, formule: FragmentConsigne[], lignes: LigneCalcul[], rep: string | null): EtapeCorrection[] {
-  return [utilise(sq, [...formule, texte(` ${COURS_DERIVEE}.`)]), calcul(sq, sansRepetition(lignes)), resultat(sq, [latex(rep ?? "")])];
+  return [utilise(sq, [...formule, texte(` ${COURS_DERIVER_LOG}.`)]), calcul(sq, sansRepetition(lignes)), resultat(sq, [latex(rep ?? "")])];
 }
 
 function finale(rep: string | null, deja: string, justification: string | FragmentConsigne[] = "on simplifie"): LigneCalcul[] {
@@ -211,10 +211,10 @@ function correctionC(e: ExerciceDomaineDeriveeLogC): EtapeCorrection[] {
   const sub = `${p(uPrime)}\\cdot ${v}+${p(u)}\\cdot ${p(vPrime)}`;
   return [
     ...etapeDomaine("a", dom, domaineL(e)),
-    utilise("b", [texte("f est un produit "), latex("u\\cdot v"), texte(" : on dérive chaque facteur séparément, avec les dérivées de référence et "), latex(REGLE_LN), texte(` ${COURS_DERIVEE}.`)]),
+    utilise("b", [texte("f est un produit "), latex("u\\cdot v"), texte(" : on dérive chaque facteur séparément, avec les dérivées de référence et "), latex(REGLE_LN), texte(` ${COURS_DERIVER_LOG}.`)]),
     calcul("b", [ligne(`u(x)=${u}`, "premier facteur"), ligne(`u'(x)=${uPrime}`, regleU), ligne(`v(x)=${v}`, "second facteur"), ligne(`v'(x)=${vPrime}`, regleV)]),
     resultat("b", [latex(repF ?? "")]),
-    utilise("c", [texte("Dérivée d'un produit : "), latex("(uv)'=u'v+uv'"), texte(` ${COURS_DERIVEE}.`)]),
+    utilise("c", [texte("Dérivée d'un produit : "), latex("(uv)'=u'v+uv'"), texte(` ${COURS_DERIVER_LOG}.`)]),
     calcul("c", sansRepetition([ligne(`f'(x)=u'(x)v(x)+u(x)v'(x)`, "dérivée d'un produit"), ligne(`=${sub}`, "on remplace u, u′, v, v′"), ...finale(rep, sub)])),
     resultat("c", [latex(rep ?? "")]),
   ];
@@ -246,7 +246,7 @@ function correctionD(e: ExerciceDomaineDeriveeLogD): EtapeCorrection[] {
   }
   return [
     ...etapeDomaine("a", dom, domaineL(e)),
-    utilise("b", [texte("f est un quotient "), latex("\\dfrac{N}{D}"), texte(" : on dérive le numérateur et le dénominateur séparément "), texte(COURS_DERIVEE), texte(".")]),
+    utilise("b", [texte("f est un quotient "), latex("\\dfrac{N}{D}"), texte(" : on dérive le numérateur et le dénominateur séparément "), texte(COURS_DERIVER_LOG), texte(".")]),
     calcul("b", [
       ligne(`N(x)=${n}`, "numérateur"),
       ligne(`N'(x)=${nPrime}`, e.sousType === "expoSurLn" ? justif("", { l: "(a^x)'=\\ln(a)\\cdot a^x" }) : justif("", { l: e.sousType === "sommeLog" && lnB ? "(\\log_b x)'=\\dfrac{1}{x\\ln(b)}" : "(\\ln x)'=\\dfrac{1}{x}" })),
@@ -254,7 +254,7 @@ function correctionD(e: ExerciceDomaineDeriveeLogD): EtapeCorrection[] {
       ligne(`D'(x)=${dPrime}`, e.sousType === "expoSurLn" ? justif("", { l: "(\\ln x)'=\\dfrac{1}{x}" }) : "on dérive"),
     ]),
     resultat("b", [latex(reponseAttendueLatex(e, "dND") ?? "")]),
-    utilise("c", [texte("Dérivée d'un quotient : "), latex("\\left(\\dfrac{N}{D}\\right)'=\\dfrac{N'D-ND'}{D^2}"), texte(` ${COURS_DERIVEE}.`)]),
+    utilise("c", [texte("Dérivée d'un quotient : "), latex("\\left(\\dfrac{N}{D}\\right)'=\\dfrac{N'D-ND'}{D^2}"), texte(` ${COURS_DERIVER_LOG}.`)]),
     calcul("c", sansRepetition([ligne("f'(x)=\\dfrac{N'(x)D(x)-N(x)D'(x)}{D(x)^2}", "dérivée d'un quotient"), ...assemblage])),
     resultat("c", [latex(rep ?? "")]),
     ...(e.sousType === "expoSurLn" ? [piege("a", [texte("Le dénominateur "), latex("\\ln(x)"), texte(" s'annule en "), latex("x=1"), texte(" : ce point est exclu du domaine.")])] : []),
@@ -315,10 +315,10 @@ function correctionE(e: ExerciceDomaineDeriveeLogE): EtapeCorrection[] {
   return [
     ...etapeDomaine("a", dom, domaineL(e), "les conditions d'existence sur l'expression de départ (avant toute simplification)"),
     piege("a", [texte("Le domaine se lit sur l'expression de départ, avant toute simplification : la forme simplifiée a parfois un domaine différent.")]),
-    utilise("b", [texte("Propriétés du logarithme : "), latex("\\ln(a^n)=n\\ln(a)"), texte(", "), latex("\\ln\\!\\left(\\dfrac{a}{b}\\right)=\\ln(a)-\\ln(b)"), texte(" ; une puissance paire fait apparaître une valeur absolue "), texte(COURS_DERIVEE), texte(".")]),
+    utilise("b", [texte("Propriétés du logarithme : "), latex("\\ln(a^n)=n\\ln(a)"), texte(", "), latex("\\ln\\!\\left(\\dfrac{a}{b}\\right)=\\ln(a)-\\ln(b)"), texte(" ; une puissance paire fait apparaître une valeur absolue "), texte(COURS_NEPERIEN), texte(".")]),
     calcul("b", simpl),
     resultat("b", [latex(repS ?? "")]),
-    utilise("c", [texte("On dérive la forme simplifiée, terme à terme, avec "), latex(REGLE_LN), texte(` ${COURS_DERIVEE}.`)]),
+    utilise("c", [texte("On dérive la forme simplifiée, terme à terme, avec "), latex(REGLE_LN), texte(` ${COURS_DERIVER_LOG}.`)]),
     calcul("c", sansRepetition([ligne(`f(x)=${simple}`, "forme simplifiée de l'étape 2"), ...der, ...finale(rep, d0)])),
     resultat("c", [latex(rep ?? "")]),
   ];
@@ -414,10 +414,10 @@ function correctionG(e: ExerciceDomaineDeriveeLogG): EtapeCorrection[] {
         ];
   fpf.push(...finale(repF, fpf[fpf.length - 1].latex.slice(1)));
   return [
-    utilise("a", [texte("On ramène f à une seule base variable élevée à un seul exposant variable, avec les propriétés des puissances "), texte(COURS_DERIVEE), texte(".")]),
+    utilise("a", [texte("On ramène f à une seule base variable élevée à un seul exposant variable, avec les propriétés des puissances "), texte(COURS_PASSER_PAR_E), texte(".")]),
     calcul("a", ident),
     resultat("a", [latex(repI ?? "")]),
-    utilise("b", [texte("Dérivation logarithmique : "), latex("\\ln f=v\\ln u\\;\\Rightarrow\\;\\dfrac{f'}{f}=v'\\ln u+v\\dfrac{u'}{u}"), texte(` ${COURS_DERIVEE}.`)]),
+    utilise("b", [texte("Dérivation logarithmique : "), latex("\\ln f=v\\ln u\\;\\Rightarrow\\;\\dfrac{f'}{f}=v'\\ln u+v\\dfrac{u'}{u}"), texte(` ${COURS_PASSER_PAR_E}.`)]),
     calcul("b", [ligne(`u(x)=${u}`, "base"), ligne(`u'(x)=${uPrime}`, "on dérive la base"), ligne(`v(x)=${v}`, "exposant"), ligne(`v'(x)=${vPrime}`, "on dérive l'exposant"), ...sansRepetition(fpf)], [], "Calcul"),
     resultat("b", [latex(repF ?? "")]),
     piege("b", [texte("On ne dérive pas "), latex("u^v"), texte(" comme une puissance à exposant constant ("), latex("v\\cdot u^{v-1}"), texte(") ni comme une exponentielle à base constante ("), latex("u^v\\ln u"), texte(") : base et exposant varient, il faut les deux termes.")]),

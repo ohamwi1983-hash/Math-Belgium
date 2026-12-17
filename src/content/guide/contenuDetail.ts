@@ -8541,39 +8541,29 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
   "points": [
    {
     "n": 1,
-    "id": "proprietes",
-    "titre": "Propriétés du logarithme",
-    "exercices": [
-     {
-      "titre": "Propriétés du logarithme",
-      "code": "6gen13",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-6h/6gen13"
-     },
-     {
-      "titre": "Comparer et encadrer des logarithmes sans calculatrice",
-      "code": "6gen86",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-6h/6gen86"
-     },
-     {
-      "titre": "Grands nombres et logarithme décimal",
-      "code": "6gen92",
-      "competences": [
-       "Transférer"
-      ],
-      "href": "/entrainement/6e-6h/6gen92"
-     }
-    ],
+    "id": "definir-logarithme",
+    "titre": "Définition",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 2,
+    "id": "caracteristiques-graphiques",
+    "titre": "Le graphique",
+    "exercices": [],
     "ateliers": [
      {
       "nom": "Le miroir expₐ / logₐ",
       "tag": "log-exp-miroir-widget"
-     },
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "id": "echelle-logarithmique",
+    "titre": "Échelle logarithmique",
+    "exercices": [],
+    "ateliers": [
      {
       "nom": "Repère normal ou semi-logarithmique",
       "tag": "echelle-semi-log-widget"
@@ -8585,7 +8575,54 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 2,
+    "n": 4,
+    "id": "calculer-logarithmes",
+    "titre": "Propriétés du logarithme",
+    "exercices": [
+     {
+      "titre": "Propriétés du logarithme",
+      "code": "6gen13",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-6h/6gen13"
+     },
+     {
+      "titre": "Grands nombres et logarithme décimal",
+      "code": "6gen92",
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/6e-6h/6gen92"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 5,
+    "id": "changement-de-base",
+    "titre": "Changement de base",
+    "exercices": [
+     {
+      "titre": "Comparer et encadrer des logarithmes sans calculatrice",
+      "code": "6gen86",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-6h/6gen86"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 6,
+    "id": "logarithme-neperien",
+    "titre": "Logarithme népérien",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 7,
     "id": "equations",
     "titre": "Résoudre une équation",
     "exercices": [
@@ -8606,7 +8643,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 3,
+    "n": 8,
     "id": "inequations",
     "titre": "Inéquations logarithmiques",
     "exercices": [
@@ -8627,8 +8664,8 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 4,
-    "id": "derivee",
+    "n": 9,
+    "id": "deriver-logarithmes",
     "titre": "Dérivée du logarithme",
     "exercices": [
      {
@@ -8651,9 +8688,21 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     "ateliers": []
    },
    {
-    "n": 5,
-    "id": "limites",
-    "titre": "Calculer des limites",
+    "n": 10,
+    "id": "croissances-comparees",
+    "titre": "Croissances comparées",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "Qui finit par gagner ?",
+      "tag": "croissance-comparee-log-widget"
+     }
+    ]
+   },
+   {
+    "n": 11,
+    "id": "exprimer-avec-exp",
+    "titre": "Passer par la base e",
     "exercices": [
      {
       "titre": "Calculer des limites",
@@ -8664,15 +8713,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
       "href": "/entrainement/6e-6h/6gen17"
      }
     ],
-    "ateliers": [
-     {
-      "nom": "Qui finit par gagner ?",
-      "tag": "croissance-comparee-log-widget"
-     }
-    ]
+    "ateliers": []
    },
    {
-    "n": 6,
+    "n": 12,
     "id": "parametres",
     "titre": "Retrouver des paramètres",
     "exercices": [
@@ -8701,7 +8745,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 7,
+    "n": 13,
     "id": "hyperboliques",
     "titre": "Fonctions hyperboliques",
     "exercices": [
@@ -8722,7 +8766,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 8,
+    "n": 14,
     "id": "graphique",
     "titre": "Graphique de la dérivée",
     "exercices": [
@@ -8743,7 +8787,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 9,
+    "n": 15,
     "id": "etude",
     "titre": "Étude complète",
     "exercices": [
@@ -8767,7 +8811,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     "ateliers": []
    },
    {
-    "n": 10,
+    "n": 16,
     "id": "problemes",
     "titre": "Échelles et demi-vie",
     "exercices": [

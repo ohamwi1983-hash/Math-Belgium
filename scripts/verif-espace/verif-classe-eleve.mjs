@@ -45,13 +45,16 @@ function verifier(cond, quoi) {
 
 const point = (id, numero, titre, precision = '', exercices = []) => ({ id, numero, titre, precision, exercices })
 const LOG = { niveau: '6e-6h', chapitre: 'fonctions-logarithmes' }
+// Redécoupage des « Fonctions logarithmes » en 16 points (16/12/2026) : page publiée avec les points d'aujourd'hui (point 4
+// « Calculer avec les logarithmes », point 7 « Résoudre une équation »). Une page publiée AVANT (anciens ids) est vérifiée
+// par verif-revision-points/navigateur-logarithmes.mjs.
 const INTERRO = {
   date: '2026-12-01',
   heure: '2e heure',
   type: 'interro',
   titre: 'Fonctions logarithmes',
   ...LOG,
-  etapes: [point('proprietes', 1, 'Propriétés du logarithme'), point('equations', 2, 'Résoudre une équation exponentielle ou logarithmique')],
+  etapes: [point('calculer-logarithmes', 4, 'Calculer avec les logarithmes'), point('equations', 7, 'Résoudre une équation exponentielle ou logarithmique')],
   generateurs: [],
   id: 'a0000000-0000-4000-8000-0000000006c1',
   nom: 'Interro',
@@ -62,11 +65,11 @@ const INTERRO = {
       titre: 'Fonctions logarithmes',
       connaitre: null,
       points: [
-        point('proprietes', 1, 'Propriétés du logarithme', '', [
+        point('calculer-logarithmes', 4, 'Calculer avec les logarithmes', '', [
           { id: '6gen13', titre: 'Propriétés du logarithme', competence: 2 },
-          { id: '6gen86', titre: 'Comparer et encadrer des logarithmes sans calculatrice', competence: 2 },
+          { id: '6gen92', titre: 'Grands nombres et logarithme décimal', competence: 3 },
         ]),
-        point('equations', 2, 'Résoudre une équation exponentielle ou logarithmique', '', [{ id: '6gen14', titre: 'Résoudre une équation exponentielle ou logarithmique', competence: 2 }]),
+        point('equations', 7, 'Résoudre une équation exponentielle ou logarithmique', '', [{ id: '6gen14', titre: 'Résoudre une équation exponentielle ou logarithmique', competence: 2 }]),
       ],
     },
   ],
@@ -76,11 +79,11 @@ const DEVOIRS = [
   { pour: '2026-12-03', donne_le: '2026-11-25', texte: 'Finir la fiche « Équations » :\nexercices 1 à 6.', ...LOG, generateurs: [] },
 ]
 const SEANCES = [
-  { date: '2026-11-26', heure: '3e heure', ...LOG, titre: 'Logarithmes', etapes: [point('equations', 2, 'Résoudre une équation exponentielle ou logarithmique')] },
-  { date: '2026-11-25', heure: '2e heure', ...LOG, titre: 'Logarithmes', etapes: [point('proprietes', 1, 'Propriétés du logarithme', 'la définition, le produit et le quotient')] },
+  { date: '2026-11-26', heure: '3e heure', ...LOG, titre: 'Logarithmes', etapes: [point('equations', 7, 'Résoudre une équation exponentielle ou logarithmique')] },
+  { date: '2026-11-25', heure: '2e heure', ...LOG, titre: 'Logarithmes', etapes: [point('calculer-logarithmes', 4, 'Calculer avec les logarithmes', 'la définition, le produit et le quotient')] },
   { date: '2026-11-23', heure: '4e heure', niveau: '6e-6h', chapitre: 'fonctions-exponentielles', titre: 'Exponentielles', etapes: [point('problemes', 7, 'Exponentielles : problèmes')] },
   // Séance antérieure du chapitre en cours (publiée depuis le 04/12/2026 pour « Le chapitre en cours »), jamais dans « Mes dernières séances ».
-  { date: '2026-11-05', heure: '3e heure', ...LOG, titre: 'Logarithmes', etapes: [point('proprietes', 1, 'Propriétés du logarithme')] },
+  { date: '2026-11-05', heure: '3e heure', ...LOG, titre: 'Logarithmes', etapes: [point('calculer-logarithmes', 4, 'Calculer avec les logarithmes')] },
 ]
 
 function donneesPage(etat, { pasCompris = false, sansAnnonces = false } = {}) {
@@ -125,7 +128,7 @@ async function contexte(browser, { mobile = false, sombre = false, etat = 'plein
   await ctx.addInitScript(
     `try { if (!sessionStorage.getItem('verif:init')) { sessionStorage.setItem('verif:init', '1'); localStorage.setItem('accueil:visite', '1');
       ${codeGarde ? `localStorage.setItem('classe:code', '${CODE_6B}');` : ''}
-      ${progression ? `localStorage.setItem('parcours:6e-6h/fonctions-logarithmes', JSON.stringify({ lues: ['proprietes'], derniere: 'equations' }));` : ''} } } catch {}`,
+      ${progression ? `localStorage.setItem('parcours:6e-6h/fonctions-logarithmes', JSON.stringify({ lues: ['calculer-logarithmes'], derniere: 'equations' }));` : ''} } } catch {}`,
   )
   const page = await ctx.newPage()
   await page.clock.setFixedTime(new Date(MAINTENANT))
@@ -242,9 +245,9 @@ async function etatPlein(browser, { mobile, sombre }) {
   verifier(/Interro · 2e heure/i.test(carte) && /Fonctions logarithmes/.test(carte) && /Mardi 1er décembre/.test(carte), 'carte de nuit : interro, heure, chapitre, date')
   verifier((await page.locator('.cl-decompte').getAttribute('aria-label')) === 'dans 4 jours', 'compte à rebours « dans 4 jours »')
   verifier(/✓ compris/.test(carte) && /en cours/.test(carte), 'points à savoir avec l’état de l’élève')
-  verifier((await page.locator('.cl-interro a.cl-gen').count()) === 3 && carte.includes('6gen86'), 'exercices de l’interro (3, codes)')
+  verifier((await page.locator('.cl-interro a.cl-gen').count()) === 3 && carte.includes('6gen92'), 'exercices de l’interro (3, codes)')
   const plan = await page.locator('.cl-interro a.cl-preparer').getAttribute('href')
-  verifier(/^\/suivi\/plan\?date=2026-12-01/.test(plan ?? '') && /etapes=proprietes,equations/.test(plan ?? ''), `« Préparer mon interro » → plan (${plan})`)
+  verifier(/^\/suivi\/plan\?date=2026-12-01/.test(plan ?? '') && /etapes=calculer-logarithmes,equations/.test(plan ?? ''), `« Préparer mon interro » → plan (${plan})`)
   const c = await contrastesNuit(page)
   verifier(c && c.fond < 0.03, `carte de nuit sombre (luminance ${c?.fond?.toFixed(3)})`)
   const faibles = c ? Object.entries(c).filter(([k, x]) => k !== 'fond' && x < 4.5) : [['carte', 0]]
@@ -254,17 +257,17 @@ async function etatPlein(browser, { mobile, sombre }) {
   const chap = await page.locator('.cl-chapitre').innerText()
   verifier(/Le chapitre en cours/.test(chap) && /Fonctions logarithmes/.test(chap), 'chapitre en cours : titre')
   verifier((await page.locator('.cl-chap-sur').count()) === 0, 'pas de « Chapitre n » (aucun numéro du professeur publié)')
-  verifier((await page.locator('.cl-segments > span').count()) === 10, 'barre : 10 segments (un par point)')
-  verifier(JSON.stringify(await page.locator('.cl-segments > span').evaluateAll((s) => s.map((x) => x.className))) === JSON.stringify(['ok', 'cours', '', '', '', '', '', '', '', '']), 'segments : compris, en cours, rien')
-  verifier((await page.locator('.cl-segments').getAttribute('aria-label')) === 'Toi : 1 point compris. Ta classe : 2 points vus sur 10.', 'barre lue en mots')
+  verifier((await page.locator('.cl-segments > span').count()) === 16, 'barre : 16 segments (un par point)')
+  verifier(JSON.stringify(await page.locator('.cl-segments > span').evaluateAll((s) => s.map((x) => x.className))) === JSON.stringify(['', '', '', 'ok', '', '', 'cours', '', '', '', '', '', '', '', '', '']), 'segments : compris, en cours, rien')
+  verifier((await page.locator('.cl-segments').getAttribute('aria-label')) === 'Toi : 1 point compris. Ta classe : 2 points vus sur 16.', 'barre lue en mots')
   verifier(/ta classe en est ici/.test(chap), 'repère « ta classe en est ici »')
-  verifier(/Toi : 1 point compris/.test(chap) && /Ta classe : 2 points vus sur 10/.test(chap), 'légende Toi / Ta classe')
+  verifier(/Toi : 1 point compris/.test(chap) && /Ta classe : 2 points vus sur 16/.test(chap), 'légende Toi / Ta classe')
   verifier((await page.locator('.cl-points > li').count()) === 2, 'deux points vus en classe (séance antérieure comprise, sans doublon)')
   verifier(/vu en classe mercredi/.test(chap) && /vu en classe hier/.test(chap), '« vu en classe mercredi / hier »')
   verifier((await page.locator('.cl-points .cl-pill.interro').count()) === 2 && /interro mardi/.test(chap), 'pastille « interro mardi » sur les deux points (emprunt à B)')
-  verifier(/Reprendre au point 2/.test(chap), '« Reprendre au point 2 »')
+  verifier(/Reprendre au point 7/.test(chap), '« Reprendre au point 7 »')
   verifier((await page.locator('.cl-chapitre .cl-actions a', { hasText: 'M’entraîner sur ce point' }).getAttribute('href'))?.includes('6gen14'), '« M’entraîner sur ce point » → 6gen14')
-  verifier((await page.locator('.cl-chapitre a', { hasText: 'Voir les 10 points du chapitre' }).getAttribute('href')) === '/6e-6h/fonctions-logarithmes', '« Voir les 10 points du chapitre »')
+  verifier((await page.locator('.cl-chapitre a', { hasText: 'Voir les 16 points du chapitre' }).getAttribute('href')) === '/6e-6h/fonctions-logarithmes', '« Voir les 16 points du chapitre »')
   verifier(!/Prévenir sans mon nom/.test(chap), '« Prévenir sans mon nom » absent (option coupée)')
   verifier(/Ta progression reste sur cet appareil\. Rien n’est envoyé\./.test(chap), '« Ta progression reste sur cet appareil »')
 
@@ -407,7 +410,7 @@ async function autres(browser) {
     verifier(/Aperçu professeur/.test(await page.locator('.cl-apercu').innerText()), 'aperçu : bandeau')
     verifier((await page.locator('button', { hasText: 'Quitter cette classe' }).count()) === 0, 'aperçu : pas de « Quitter »')
     verifier((await page.locator('.cl-pill.ok, .cl-etat-nuit').count()) === 0, 'aperçu : la progression de l’appareil n’est pas montrée')
-    verifier(/Commencer au point 1/.test(await page.locator('.cl-chapitre').innerText()), 'aperçu : « Commencer au point 1 »')
+    verifier(/Commencer au point 4/.test(await page.locator('.cl-chapitre').innerText()), 'aperçu : « Commencer au point 4 » (premier point vu en classe)')
     await page.locator('.cl-ticket').first().locator('.cl-fait-input').check()
     await page.waitForTimeout(200)
     verifier(await page.locator('.cl-ticket').first().evaluate((t) => t.classList.contains('est-fait')), 'aperçu : la case se coche')

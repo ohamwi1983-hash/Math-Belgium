@@ -82,7 +82,9 @@ try {
     for (const autre of tousChapitres) {
       const texte = JSON.stringify(autre.sections)
       for (const a of tousAnciens) if (new RegExp(`${ch.levelSlug}/${ch.slug}#${a}${finId}`).test(texte)) cite(`${autre.levelSlug}/${autre.slug} (lien nommé ou « utilise »)`, a)
-      if (autre === ch) for (const a of tousAnciens) if (new RegExp(`\\[\\[[^\\]]*#${a}${finId}`).test(texte)) cite('un renvoi [[#…]] du chapitre', a)
+      // Renvoi INTERNE seulement (« [[#a]] », « [[#a,#b]] », « [[#a..#b]] ») : un lien vers un autre chapitre qui a un point de
+      // même id (« [[6e-6h/fonctions-exponentielles#derivee]] » depuis les logarithmes) n'est pas un reste.
+      if (autre === ch) for (const a of tousAnciens) if (new RegExp(`\\[\\[#(?:[^\\]]*(?:,|\\.\\.)#)?${a}${finId}`).test(texte)) cite('un renvoi [[#…]] du chapitre', a)
     }
   }
 } finally {

@@ -3,7 +3,7 @@ import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } f
 import type { ExerciceLogarithmesProblemes, ExerciceLogProbA, ExerciceLogProbB, ExerciceLogProbC, ExerciceLogProbE, ExerciceLogProbF } from "../../core6e/logarithmesProblemes.types";
 import type { PhaseLogarithmesProblemes } from "../../moteur6e/typesLogarithmesProblemes";
 import { aideNiveau1, coefDevantLatex, coefVariableLatex, formatReponseAttenduePhaseLatex, phasesPourExercice, produitLatex } from "../../ui6e/formatLogarithmesProblemes";
-import { COURS_PROBLEMES, COURS_PROPRIETES, arrondi, dec, estExact, fragmentsAide, nt, par, sci, vaut } from "../../ui6e/corrigeLogarithmes2";
+import { COURS_CALCULER_LOG, COURS_DEFINITION_LOG, COURS_NEPERIEN, COURS_PROBLEMES_LOG, arrondi, dec, estExact, fragmentsAide, nt, par, sci, vaut } from "../../ui6e/corrigeLogarithmes2";
 import { CONTEXTES_A_CROISSANCE, CONTEXTES_A_DECROISSANCE, CONTEXTES_A_TAUX, CONTEXTES_A_TAUX_DECROISSANCE, CONTEXTES_B, CONTEXTES_F } from "./contextes";
 
 /**
@@ -60,7 +60,7 @@ function relA(e: ExerciceLogProbA & { sousType: "resoudreT" }): string {
 }
 
 function etapeA(e: ExerciceLogProbA, phase: PhaseLogarithmesProblemes): Etape {
-  const aide = fragmentsAide(aideNiveau1(e, phase), COURS_PROBLEMES);
+  const aide = fragmentsAide(aideNiveau1(e, phase), COURS_PROBLEMES_LOG);
   if (e.sousType === "resoudreT") {
     const r = dec(e.r, 4);
     const rel = relA(e);
@@ -85,7 +85,7 @@ function etapeA(e: ExerciceLogProbA, phase: PhaseLogarithmesProblemes): Etape {
     }
     if (phase === "aEcran2") {
       return {
-        utilise: [t("On divise les deux membres par "), f(`Q_0=${e.Q0}`), t(` : c'est un nombre strictement positif, le sens de l'inégalité ne change pas ${COURS_PROBLEMES}.`)],
+        utilise: [t("On divise les deux membres par "), f(`Q_0=${e.Q0}`), t(` : c'est un nombre strictement positif, le sens de l'inégalité ne change pas ${COURS_PROBLEMES_LOG}.`)],
         blocs: [
           {
             lignes: [
@@ -142,7 +142,7 @@ function etapeA(e: ExerciceLogProbA, phase: PhaseLogarithmesProblemes): Etape {
       return ok(apres, true) && ok(avant, false);
     });
     return {
-      utilise: [t("On applique ln aux deux membres (ln est strictement croissante, le sens est conservé), puis "), f("\\ln\\left(a^{n}\\right)=n\\ln a"), t(` ; on isole t ${COURS_PROPRIETES}. Une période entamée ne compte pas : on arrondit à l'entier supérieur.`)],
+      utilise: [t("On applique ln aux deux membres (ln est strictement croissante, le sens est conservé), puis "), f("\\ln\\left(a^{n}\\right)=n\\ln a"), t(` ; on isole t ${COURS_NEPERIEN}. Une période entamée ne compte pas : on arrondit à l'entier supérieur.`)],
       blocs,
       resultat: e.variante === "simple" ? [t(`Nombre entier de périodes (${unite}) : `), f(rep(e, phase)[0]!)] : [t(`Nombres entiers de périodes (${unite}) : `), f(rep(e, phase)[0]!), t(" et "), f(rep(e, phase)[1]!)],
       ...(toutesSures ? { verification: { texte: [t("On calcule la quantité juste après et juste avant :")], lignes: verifLignes } } : {}),
@@ -160,13 +160,13 @@ function etapeA(e: ExerciceLogProbA, phase: PhaseLogarithmesProblemes): Etape {
       };
     if (phase === "aEcran2")
       return {
-        utilise: fragmentsAide(aideNiveau1(e, phase), COURS_PROBLEMES),
+        utilise: fragmentsAide(aideNiveau1(e, phase), COURS_PROBLEMES_LOG),
         blocs: [{ lignes: [ligne(`${e.Q0}\\cdot(1+i)^{${e.n}}=${e.cibleAffiche}`, "étape 1"), ligne(`(1+i)^{${e.n}}=\\dfrac{${e.cibleAffiche}}{${e.Q0}}`, `on divise par ${e.Q0}`), ligne(vaut(e.cibleAffiche / e.Q0, 4), "arrondi au dix-millième")] }],
         resultat: [t("Puissance isolée : "), f(rep(e, phase)[0]!)],
         pieges: [],
       };
     return {
-      utilise: [t(`L'inconnue est dans la base : on prend la racine ${e.n}-ième des deux membres (1 + i > 0), comme `), f("x^{n}=c\\iff x=\\sqrt[n]{c}"), t(` pour x > 0 ${COURS_PROBLEMES}.`)],
+      utilise: [t(`L'inconnue est dans la base : on prend la racine ${e.n}-ième des deux membres (1 + i > 0), comme `), f("x^{n}=c\\iff x=\\sqrt[n]{c}"), t(` pour x > 0 ${COURS_PROBLEMES_LOG}.`)],
       blocs: [
         {
           lignes: [
@@ -202,13 +202,13 @@ function etapeA(e: ExerciceLogProbA, phase: PhaseLogarithmesProblemes): Etape {
     };
   if (phase === "aEcran2")
     return {
-      utilise: fragmentsAide(aideNiveau1(e, phase), COURS_PROBLEMES),
+      utilise: fragmentsAide(aideNiveau1(e, phase), COURS_PROBLEMES_LOG),
       blocs: [{ lignes: [ligne(`${e.Q0}\\cdot e^{-${e.h}k}=${dec(reste, 2)}`, "étape 1"), ligne(`e^{-${e.h}k}=\\dfrac{${dec(reste, 2)}}{${e.Q0}}`, `on divise par ${e.Q0}`), ligne(`=${dec(e.fraction, 2)}`)] }],
       resultat: [t("Exponentielle isolée : "), f(rep(e, phase)[0]!)],
       pieges: [],
     };
   return {
-    utilise: [t("ln est la réciproque de exp : "), f("e^{X}=c\\iff X=\\ln c"), t(` pour c > 0 ; puis on isole k ${COURS_PROBLEMES}.`)],
+    utilise: [t("ln est la réciproque de exp : "), f("e^{X}=c\\iff X=\\ln c"), t(` pour c > 0 ; puis on isole k ${COURS_PROBLEMES_LOG}.`)],
     blocs: [
       {
         lignes: [
@@ -230,7 +230,7 @@ function etapeA(e: ExerciceLogProbA, phase: PhaseLogarithmesProblemes): Etape {
 // ============================================================================
 
 function etapeB(e: ExerciceLogProbB, phase: PhaseLogarithmesProblemes): Etape {
-  const aide = fragmentsAide(aideNiveau1(e, phase), COURS_PROBLEMES);
+  const aide = fragmentsAide(aideNiveau1(e, phase), COURS_PROBLEMES_LOG);
   const dt = e.t2 - e.t1;
   const r = dec(e.r, 3);
   const v2 = dec(e.v2Affiche, 1);
@@ -249,7 +249,7 @@ function etapeB(e: ExerciceLogProbB, phase: PhaseLogarithmesProblemes): Etape {
     }
     case "bEcran2":
       return {
-        utilise: [t("Le modèle "), f("Q(t)=Q_0\\cdot r^{t}"), t(" passe par le point connu "), f(`(${e.t1}\\,;\\,${e.v1})`), t(` : on remplace, puis on isole Q₀ ${COURS_PROBLEMES}.`)],
+        utilise: [t("Le modèle "), f("Q(t)=Q_0\\cdot r^{t}"), t(" passe par le point connu "), f(`(${e.t1}\\,;\\,${e.v1})`), t(` : on remplace, puis on isole Q₀ ${COURS_PROBLEMES_LOG}.`)],
         blocs: [
           {
             lignes: [
@@ -283,7 +283,7 @@ function etapeB(e: ExerciceLogProbB, phase: PhaseLogarithmesProblemes): Etape {
     }
     case "bEcran4":
       return {
-        utilise: [t(`La grandeur est multipliée par ${e.k} : `), f(`Q_0\\cdot r^{t}=${e.k}\\cdot Q(${e.tRef})`), t(` ; on divise par Q₀, on applique ln (strictement croissante) et `), f("\\ln(ab)=\\ln a+\\ln b"), t(", "), f("\\ln\\left(a^{n}\\right)=n\\ln a"), t(` ${COURS_PROPRIETES}.`)],
+        utilise: [t(`La grandeur est multipliée par ${e.k} : `), f(`Q_0\\cdot r^{t}=${e.k}\\cdot Q(${e.tRef})`), t(` ; on divise par Q₀, on applique ln (strictement croissante) et `), f("\\ln(ab)=\\ln a+\\ln b"), t(", "), f("\\ln\\left(a^{n}\\right)=n\\ln a"), t(` ${COURS_NEPERIEN}.`)],
         blocs: [
           {
             lignes: [
@@ -314,7 +314,7 @@ function superscript(n: string): string {
 // ============================================================================
 
 function etapeC(e: ExerciceLogProbC, phase: PhaseLogarithmesProblemes): Etape {
-  const aide = fragmentsAide(aideNiveau1(e, phase), COURS_PROBLEMES);
+  const aide = fragmentsAide(aideNiveau1(e, phase), COURS_PROBLEMES_LOG);
   const lambdaL = sci(e.lambda, 3);
   if (phase === "cEcran1") {
     const lignes =
@@ -349,7 +349,7 @@ function etapeC(e: ExerciceLogProbC, phase: PhaseLogarithmesProblemes): Etape {
     };
   }
   return {
-    utilise: [t("Tous les âges calculés sont proportionnels à la demi-vie utilisée : le facteur correctif est le quotient de la nouvelle demi-vie par l'ancienne " + COURS_PROBLEMES + ".")],
+    utilise: [t("Tous les âges calculés sont proportionnels à la demi-vie utilisée : le facteur correctif est le quotient de la nouvelle demi-vie par l'ancienne " + COURS_PROBLEMES_LOG + ".")],
     blocs: [{ lignes: [ligne(`\\text{facteur}=\\dfrac{T_2}{T_1}`, "nouvelle valeur sur ancienne"), ligne(`=\\dfrac{${dec(e.T2, 2)}}{${dec(e.T1, 2)}}`), ligne(`\\approx ${dec(e.facteurCorrectif, 3)}`)] }],
     resultat: [t("Facteur correctif : "), f(rep(e, phase)[0]!)],
     verification: { texte: [t(`Une durée de 1000 ${e.unite} calculée avec T₁ devient `), f(`1000\\times ${dec(e.facteurCorrectif, 3)}\\approx ${dec(1000 * e.facteurCorrectif, 0)}`), t(` ${e.unite} avec T₂${e.T2 > e.T1 ? ", plus longue car T₂ > T₁" : ", plus courte car T₂ < T₁"}.`)] },
@@ -366,7 +366,7 @@ function singulier(unite: string): string {
 // ============================================================================
 
 function etapeE(e: ExerciceLogProbE, phase: PhaseLogarithmesProblemes): Etape {
-  const aide = fragmentsAide(aideNiveau1(e, phase), COURS_PROBLEMES);
+  const aide = fragmentsAide(aideNiveau1(e, phase), COURS_PROBLEMES_LOG);
   const magnitude = e.contexteE === "magnitude";
   // a = 2/3 (Richter) : écrit exactement, sinon 0,667 × n fausserait le centième.
   const aL = magnitude ? "\\dfrac{2}{3}" : dec(e.a, 3);
@@ -412,7 +412,7 @@ function etapeE(e: ExerciceLogProbE, phase: PhaseLogarithmesProblemes): Etape {
     if (e.sensEcran2 === "versL") {
       const n0 = n(e.X0);
       return {
-        utilise: [...aide.slice(0, -1), t(", avec "), f("\\log\\left(10^{n}\\right)=n"), t(` ${COURS_PROPRIETES}.`)],
+        utilise: [...aide.slice(0, -1), t(", avec "), f("\\log\\left(10^{n}\\right)=n"), t(` ${COURS_DEFINITION_LOG}.`)],
         blocs: [
           {
             lignes: [
@@ -434,7 +434,7 @@ function etapeE(e: ExerciceLogProbE, phase: PhaseLogarithmesProblemes): Etape {
     const lignesLogX: LigneCalcul[] = [ligne(`\\log(X)=${logX}`, e.a === -1 ? "on multiplie par −1" : `on divise par ${nt(e.a, 3)}`)];
     if (logX !== dec(y, 3)) lignesLogX.push(ligne(vaut(y, 3)));
     return {
-      utilise: [t("On remplace L, on isole "), f("\\log(X)"), t(", puis "), f("\\log(X)=y\\iff X=10^{y}"), t(` ${COURS_PROPRIETES}.`)],
+      utilise: [t("On remplace L, on isole "), f("\\log(X)"), t(", puis "), f("\\log(X)=y\\iff X=10^{y}"), t(` ${COURS_DEFINITION_LOG}.`)],
       blocs: [
         {
           lignes: [
@@ -452,7 +452,7 @@ function etapeE(e: ExerciceLogProbE, phase: PhaseLogarithmesProblemes): Etape {
   if (phase === "eEcran3") {
     if (e.sensEcran3 === "versDeltaL") {
       return {
-        utilise: [...aide.slice(0, -1), t(", car "), f("\\log(kX)=\\log k+\\log X"), t(` ${COURS_PROPRIETES}.`)],
+        utilise: [...aide.slice(0, -1), t(", car "), f("\\log(kX)=\\log k+\\log X"), t(` ${COURS_CALCULER_LOG}.`)],
         blocs: [
           {
             lignes: [
@@ -470,7 +470,7 @@ function etapeE(e: ExerciceLogProbE, phase: PhaseLogarithmesProblemes): Etape {
     const dL = dec(e.deltaLDonnee, 2);
     const y = e.deltaLDonnee / e.a;
     return {
-      utilise: [...aide.slice(0, -1), t(", puis "), f("\\log(k)=y\\iff k=10^{y}"), t(` ${COURS_PROPRIETES}.`)],
+      utilise: [...aide.slice(0, -1), t(", puis "), f("\\log(k)=y\\iff k=10^{y}"), t(` ${COURS_DEFINITION_LOG}.`)],
       blocs: [
         {
           lignes: [
@@ -494,7 +494,7 @@ function etapeE(e: ExerciceLogProbE, phase: PhaseLogarithmesProblemes): Etape {
   const y1 = e.L1e4 / 10;
   const y2 = e.L2e4 / 10;
   return {
-    utilise: fragmentsAide(aideNiveau1(e, phase), COURS_PROBLEMES),
+    utilise: fragmentsAide(aideNiveau1(e, phase), COURS_PROBLEMES_LOG),
     blocs: [
       {
         lignes: [
@@ -519,7 +519,7 @@ function etapeE(e: ExerciceLogProbE, phase: PhaseLogarithmesProblemes): Etape {
 // ============================================================================
 
 function etapeF(e: ExerciceLogProbF, phase: PhaseLogarithmesProblemes): Etape {
-  const aide = fragmentsAide(aideNiveau1(e, phase), COURS_PROBLEMES);
+  const aide = fragmentsAide(aideNiveau1(e, phase), COURS_PROBLEMES_LOG);
   const y0 = dec(e.y0, 1);
   const r = dec(e.r, 4);
   const aL = dec(e.a, 3);
@@ -546,7 +546,7 @@ function etapeF(e: ExerciceLogProbF, phase: PhaseLogarithmesProblemes): Etape {
     };
   if (phase === "fEcran2")
     return {
-      utilise: [t("La croissance d'une courbe logistique est maximale à la moitié de la capacité : on résout "), f(`y(t)=\\dfrac{k}{2}`), t(`, puis on applique ln ${COURS_PROBLEMES}.`)],
+      utilise: [t("La croissance d'une courbe logistique est maximale à la moitié de la capacité : on résout "), f(`y(t)=\\dfrac{k}{2}`), t(`, puis on applique ln ${COURS_PROBLEMES_LOG}.`)],
       blocs: [
         {
           lignes: [
@@ -564,7 +564,7 @@ function etapeF(e: ExerciceLogProbF, phase: PhaseLogarithmesProblemes): Etape {
       pieges: [[t("La croissance est maximale pour "), f("y(t)=\\dfrac{k}{2}"), t(" (moitié de la capacité), pas pour "), f("y(t)=k"), t(".")]],
     };
   return {
-    utilise: [...aide.slice(0, -1), t(` (r > 0) ${COURS_PROBLEMES}.`)],
+    utilise: [...aide.slice(0, -1), t(` (r > 0) ${COURS_PROBLEMES_LOG}.`)],
     blocs: [
       {
         lignes: [

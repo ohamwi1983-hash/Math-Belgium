@@ -9,6 +9,7 @@
  *   CHAPITRE_VERIF=combinatoire … : même contrôle pour le 6e (6h) « Analyse combinatoire » redécoupé en 14 points (16/12/2026).
  *   CHAPITRE_VERIF=variables-aleatoires … : même contrôle pour le 6e (6h) « Variables aléatoires » redécoupé en 13 points (16/12/2026).
  *   CHAPITRE_VERIF=coniques … : même contrôle pour le 6e (6h) « Les coniques » redécoupé en 10 points (16/12/2026).
+ *   CHAPITRE_VERIF=logarithmes … : même contrôle pour le 6e (6h) « Fonctions logarithmes » redécoupé en 16 points (16/12/2026).
  * Carte, les 11 points, Réviser, S'entraîner — 390 × 844 et 1 280 × 800, clair et sombre : aucun « $ » visible, aucune
  * formule KaTeX en erreur, aucun débordement horizontal, 0 erreur console. Captures (panneaux fermés) : carte après (et avant
  * si le build d'avant est donné), points 6 à 9 sur téléphone et ordinateur (complexes : points 1 à 10, et 2, 3, 9 sur téléphone).
@@ -93,6 +94,16 @@ const CONFIGS = {
     // Captures : les 8 points nés du redécoupage (ordinateur), trois d'entre eux sur téléphone (figures, formules longues).
     captures: [0, 1, 2, 3, 4, 7, 8, 9],
     telephone: [0, 3, 8],
+  },
+  logarithmes: {
+    annee: '6e-6h',
+    ch: '/6e-6h/fonctions-logarithmes',
+    points: ['definir-logarithme', 'caracteristiques-graphiques', 'echelle-logarithmique', 'calculer-logarithmes', 'changement-de-base', 'logarithme-neperien', 'equations', 'inequations', 'deriver-logarithmes', 'croissances-comparees', 'exprimer-avec-exp', 'parametres', 'hyperboliques', 'graphique', 'etude', 'problemes'],
+    partie: /définir et représenter/i,
+    // Captures : les 9 points nés du redécoupage et les 3 points gardés qui gagnent des blocs (ordinateur), trois sur
+    // téléphone (échelle et figure semi-logarithmique, formules longues).
+    captures: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15],
+    telephone: [2, 9, 10],
   },
 }
 const CONFIG = CONFIGS[process.env.CHAPITRE_VERIF || '4e']

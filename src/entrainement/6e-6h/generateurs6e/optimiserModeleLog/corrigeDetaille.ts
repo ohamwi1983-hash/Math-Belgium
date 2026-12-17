@@ -6,7 +6,7 @@ import type { PhaseOptimiserLog } from "../../moteur6e/typesOptimiserModeleLog";
 import { modeleNumerique } from "../../moteur6e/verificationOptimiserModeleLog";
 import { fiche, formatReponseAttenduePhaseLatex } from "../../ui6e/formatOptimiserModeleLog";
 import { figureOptimiserLogSvg } from "../../ui6e/figureOptimiserModeleLog";
-import { COURS_ETUDE, arrondi, dec, fragmentsAide, vaut } from "../../ui6e/corrigeLogarithmes2";
+import { COURS_ETUDE_LOG, arrondi, dec, fragmentsAide, vaut } from "../../ui6e/corrigeLogarithmes2";
 
 /**
  * Corrigé détaillé « comme au tableau » de `6gen91` (optimiser un modèle logarithmique) — règle
@@ -179,14 +179,14 @@ export function correctionDetailleeOptimiserLog(e: E): EtapeCorrection[] {
     const p = piege(sq, piegeFragments(e, phase, fi.pieges[phase]));
     switch (phase) {
       case "domaine":
-        return [utilise(sq, [t("Le logarithme n'existe que pour un argument strictement positif ; on croise avec les contraintes de la situation " + COURS_ETUDE + ".")]), calcul(sq, lignesDomaine(e)), resultat(sq, [t("Domaine dans le contexte : "), ...rep]), p];
+        return [utilise(sq, [t("Le logarithme n'existe que pour un argument strictement positif ; on croise avec les contraintes de la situation " + COURS_ETUDE_LOG + ".")]), calcul(sq, lignesDomaine(e)), resultat(sq, [t("Domaine dans le contexte : "), ...rep]), p];
       case "derivee":
-        return [utilise(sq, fragmentsAide(fi.aides.derivee[0], COURS_ETUDE)), calcul(sq, eclater(fi.calculs.derivee, REGLES[e.variante].derivee)), resultat(sq, [t("Dérivée : "), ...rep]), p];
+        return [utilise(sq, fragmentsAide(fi.aides.derivee[0], COURS_ETUDE_LOG)), calcul(sq, eclater(fi.calculs.derivee, REGLES[e.variante].derivee)), resultat(sq, [t("Dérivée : "), ...rep]), p];
       case "zero":
-        return [utilise(sq, fragmentsAide(fi.aides.zero[0], COURS_ETUDE)), calcul(sq, eclater(fi.calculs.zero, REGLES[e.variante].zero)), resultat(sq, [t("La dérivée s'annule en "), ...rep]), p];
+        return [utilise(sq, fragmentsAide(fi.aides.zero[0], COURS_ETUDE_LOG)), calcul(sq, eclater(fi.calculs.zero, REGLES[e.variante].zero)), resultat(sq, [t("La dérivée s'annule en "), ...rep]), p];
       case "nature":
         return [
-          utilise(sq, fragmentsAide(fi.aides.nature[0], COURS_ETUDE)),
+          utilise(sq, fragmentsAide(fi.aides.nature[0], COURS_ETUDE_LOG)),
           calcul(sq, eclater(fi.calculs.nature, REGLES[e.variante].nature), [], "Forme factorisée"),
           calcul(sq, lignesSigne(e), [], "Valeurs test"),
           resultat(sq, [t("Signe et nature : "), ...rep]),
@@ -194,7 +194,7 @@ export function correctionDetailleeOptimiserLog(e: E): EtapeCorrection[] {
         ];
       case "valeur":
         return [
-          utilise(sq, fragmentsAide(fi.aides.valeur[0], COURS_ETUDE)),
+          utilise(sq, fragmentsAide(fi.aides.valeur[0], COURS_ETUDE_LOG)),
           calcul(sq, eclater(fi.calculs.valeur, REGLES[e.variante].valeur)),
           ...lignesUnites(e),
           { ...resultat(sq, [t("Optimum : "), ...rep]), figureHtml: figureOptimiserLogSvg(e) },

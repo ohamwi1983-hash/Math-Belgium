@@ -5,7 +5,7 @@ import { typeQuestion } from "../../core6e/echellesLogarithmiques.types";
 import { PHASES_ECHELLES } from "../../moteur6e/typesEchellesLogarithmiques";
 import type { PhaseEchelles } from "../../moteur6e/typesEchellesLogarithmiques";
 import { fiche, formatReponseAttenduePhaseLatex } from "../../ui6e/formatEchellesLogarithmiques";
-import { COURS_PROBLEMES, fragmentsAide } from "../../ui6e/corrigeLogarithmes2";
+import { COURS_PROBLEMES_LOG, fragmentsAide } from "../../ui6e/corrigeLogarithmes2";
 
 /**
  * Corrigé détaillé « comme au tableau » de `6gen90` (échelles logarithmiques : rapports et sommes) —
@@ -114,7 +114,7 @@ export function correctionDetailleeEchellesLogarithmiques(e: E): EtapeCorrection
     const lignes = eclater(fi.calculs[phase], regles);
     const rep = formatReponseAttenduePhaseLatex(e, phase).map(f);
     return [
-      utilise(sq, fragmentsAide(fi.aides[phase][0], COURS_PROBLEMES)),
+      utilise(sq, fragmentsAide(fi.aides[phase][0], COURS_PROBLEMES_LOG)),
       calcul(sq, lignes),
       resultat(sq, phase === "traduire" ? [t("Relation : "), ...rep] : phase === "reponse" && typeQuestion(e.variante) === "combien" ? [t("Nombre minimal : "), ...rep] : rep),
       piege(sq, [t(fi.pieges[phase])]),

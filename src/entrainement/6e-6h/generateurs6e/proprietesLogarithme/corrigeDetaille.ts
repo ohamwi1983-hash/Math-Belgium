@@ -5,7 +5,7 @@ import type { Caracteristique, EtatDecomposition, Fraction, Noeud } from "../../
 import { arbreVersLatexLogA, calculerEtatsArgument, etatVersLatexAvecLogPendant, resteVersLatexLogA } from "../../core6e/decompositionLogarithme";
 import { caracteristiqueDeLEtape, nombreEtapesAlgebriques } from "../../moteur6e/typesProprietesLogarithme";
 import { FORMULE_PROPRIETE, formatReponseAttenduePhaseLatex, membreGaucheCorrigeLatex, nomProprieteDeLEtape, phaseTransformationDeLEtape } from "../../ui6e/formatProprietesLogarithme";
-import { COURS_PROPRIETES, finaliserCorrige } from "../../ui6e/corrigeLogarithmes1";
+import { COURS_CALCULER_LOG, COURS_CHANGEMENT_BASE, finaliserCorrige } from "../../ui6e/corrigeLogarithmes1";
 import { sansRepetition } from "../../ui6e/corrigeIntegrales1";
 
 /**
@@ -219,7 +219,7 @@ export function correctionDetailleeProprietesLogarithme(exercice: ExercicePropri
     if (caract === "changementBase") {
       const V = etatVersLatexAvecLogPendant(etats[etats.length - 1]);
       const Vp = etats[etats.length - 1].termes.length > 1 ? `\\left(${V}\\right)` : V;
-      etapes.push(utilise(sq, [texte(`Changement de base ${COURS_PROPRIETES}, appliqué à l'expression entière : `), latex(FORMULE_PROPRIETE.changementBase), texte(".")]));
+      etapes.push(utilise(sq, [texte(`Changement de base ${COURS_CHANGEMENT_BASE}, appliqué à l'expression entière : `), latex(FORMULE_PROPRIETE.changementBase), texte(".")]));
       etapes.push(
         calcul(sq, [
           ligne(`${logB}=${logA}\\cdot\\log_${exercice.b}(a)`, "changement de base"),
@@ -234,7 +234,7 @@ export function correctionDetailleeProprietesLogarithme(exercice: ExercicePropri
         utilise(sq, [
           texte("L'opération la plus extérieure de "),
           latex(reste),
-          texte(` est ${OPERATION[caract]} : ${nomProprieteDeLEtape(exercice, etape).toLowerCase()} ${COURS_PROPRIETES}, `),
+          texte(` est ${OPERATION[caract]} : ${nomProprieteDeLEtape(exercice, etape).toLowerCase()} ${COURS_CALCULER_LOG}, `),
           latex(FORMULE_PROPRIETE[caract]),
           texte("."),
         ]),

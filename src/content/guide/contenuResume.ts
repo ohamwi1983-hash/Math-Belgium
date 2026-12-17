@@ -6,15 +6,15 @@ export const CONTENU: ResumeContenu = {
  "chiffres": {
   "annees": 5,
   "chapitres": 41,
-  "points": 428,
+  "points": 434,
   "exercices": 650,
   "quiz": 35,
   "ateliers": 293,
-  "exemples": 1465,
+  "exemples": 1479,
   "demonstrations": 398,
-  "cartes": 1542,
+  "cartes": 1564,
   "mots": 2140,
-  "figures": 750
+  "figures": 752
  },
  "annees": [
   {
@@ -378,11 +378,11 @@ export const CONTENU: ResumeContenu = {
     {
      "slug": "fonctions-logarithmes",
      "titre": "Fonctions logarithmes",
-     "points": 10,
+     "points": 16,
      "exercices": 19,
      "ateliers": 10,
-     "exemples": 52,
-     "cartes": 40,
+     "exemples": 66,
+     "cartes": 62,
      "mots": 57
     },
     {

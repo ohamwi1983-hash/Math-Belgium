@@ -3,7 +3,7 @@ import type { EtapeCorrection, LigneCalcul } from "../../../export/genererFeuill
 import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } from "../../../export/corrigeTableau";
 import { construireSvgFonction } from "../../../export/svgGraph";
 import { calculerViewBoxGraphique, evaluerCandidat, formatDeriveeCorrecteLatex } from "../../ui6e/formatGraphiqueDeriveeLogarithme";
-import { COURS_GRAPHIQUE_DERIVEE, finaliserCorrige, justif } from "../../ui6e/corrigeLogarithmes1";
+import { COURS_GRAPHIQUE_DERIVEE_LOG, finaliserCorrige, justif } from "../../ui6e/corrigeLogarithmes1";
 
 /**
  * Corrigé détaillé « comme au tableau » de `6gen20` (graphique de la fonction dérivée) — règle
@@ -74,7 +74,7 @@ export function correctionDetailleeGraphiqueDeriveeLog(e: ExerciceGraphiqueDeriv
     resA = `Graphique ${lettre} : f′ ${maximum ? "positive puis négative" : "négative puis positive"}, nulle à l'abscisse de l'extremum de f.`;
   }
   const etapes: EtapeCorrection[] = [
-    utilise("a", [latex("f"), texte(" croissante ⇔ "), latex("f'(x)>0"), texte(" ; "), latex("f"), texte(" décroissante ⇔ "), latex("f'(x)<0"), texte(" ; en un extremum de "), latex("f"), texte(", "), latex("f'(x)=0"), texte(` ${COURS_GRAPHIQUE_DERIVEE}. On lit les variations de `), latex("f"), texte(`, puis on cherche le graphique qui a ces signes${xe === null ? "" : " et ce zéro"}.`)]),
+    utilise("a", [latex("f"), texte(" croissante ⇔ "), latex("f'(x)>0"), texte(" ; "), latex("f"), texte(" décroissante ⇔ "), latex("f'(x)<0"), texte(" ; en un extremum de "), latex("f"), texte(", "), latex("f'(x)=0"), texte(` ${COURS_GRAPHIQUE_DERIVEE_LOG}. On lit les variations de `), latex("f"), texte(`, puis on cherche le graphique qui a ces signes${xe === null ? "" : " et ce zéro"}.`)]),
     calcul("a", la),
     { ...resultat("a", [texte(resA)]), figureHtml: grilleCandidats(e) },
     piege("a", [texte("Le graphique de "), latex("f'"), texte(" n'a pas la même forme que celui de "), latex("f"), texte(" : on lit le signe de "), latex("f'"), texte(" sur les variations de "), latex("f"), texte(", pas sur le signe de "), latex("f"), texte(".")]),
@@ -123,7 +123,7 @@ export function correctionDetailleeGraphiqueDeriveeLog(e: ExerciceGraphiqueDeriv
       ligne(`=${rep.replace(/^f'\(x\) = /, "")}`, "on distribue"),
     );
   }
-  etapes.push(utilise("b", [texte(`${utiliseB} : `), latex(formule), texte(` ${COURS_GRAPHIQUE_DERIVEE}.`)]), calcul("b", lb), resultat("b", [latex(rep)]));
+  etapes.push(utilise("b", [texte(`${utiliseB} : `), latex(formule), texte(` ${COURS_GRAPHIQUE_DERIVEE_LOG}.`)]), calcul("b", lb), resultat("b", [latex(rep)]));
   if (e.famille === "B") etapes.push(verification("b", [latex(`${e.a === 1 ? "e^{x}" : `e^{${e.a}x}`}>0`), texte(" et "), latex(`${e.a === 1 ? "" : e.a}\\ln(x)+\\dfrac{1}{x}>0`), texte(" sur "), latex("]0\\,;+\\infty["), texte(" : "), latex("f'"), texte(" a le signe de "), latex("k"), texte(`, ici ${e.k > 0 ? "positif" : "négatif"} ; elle ne s'annule jamais — cela confirme le graphique ${lettre}.`)]));
   else if (e.famille === "A") etapes.push(verification("b", [texte("En "), latex("x=e"), texte(`, on retrouve le zéro (graphique ${lettre}) :`)], [ligne(`f'(e)=\\dfrac{${coef(e.k)}(1-\\ln(e))}{e^{2}${e.baseEstE ? "" : `\\ln(${e.base})`}}`, "on remplace x par e"), ligne("=0", justif("car ", { l: "\\ln(e)=1" }))]));
   else if (e.famille === "C" && xe !== null) etapes.push(verification("b", [texte(`À l'abscisse de l'extremum, on retrouve le zéro (graphique ${lettre}) :`)], [ligne(`f'(${xe})=${coef(e.k)}\\ln\\left(${xe}\\right)${e.k + e.p === 0 ? "" : e.k + e.p > 0 ? `+${e.k + e.p}` : `${e.k + e.p}`}`, "on remplace x"), ligne("=0", justif("car ", { l: `\\ln\\left(${xe}\\right)=${xe === "1" ? "0" : xe.slice(3, -1)}` }))]));
