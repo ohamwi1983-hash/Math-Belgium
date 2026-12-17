@@ -1506,7 +1506,8 @@ export interface ChapterSection {
    * principal ; jamais l'id d'un point qui existe encore. Lu par `lib/correspondancePoints.ts`. */
   anciensIds?: string[]
   /** Redécoupage : pour CHAQUE bloc de ce point (même rang), son origine `'idAncien:rang'` (bloc du point d'avant
-   * `idAncien`, au rang `rang` de ses `blocks`), ou `null` pour un bloc nouveau. Présent ⟹ même longueur que `blocks`.
+   * `idAncien`, au rang `rang` de ses `blocks` ; `intro:rang` = bloc de l'ancienne introduction, quand elle a été redécoupée
+   * en points), ou `null` pour un bloc nouveau. Présent ⟹ même longueur que `blocks`.
    * Sert à retrouver annotations de projection, passages « pas compris », corrections du cours et sous-parties vues du
    * carnet. Absent : les blocs de ce point n'ont jamais bougé (un point gardé ne gagne des blocs qu'à la FIN). */
   origineBlocs?: (string | null)[]

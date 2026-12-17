@@ -9,6 +9,7 @@ import {
   lireCibleAjout,
   lireCibleMasque,
   lireTexte,
+  traduireCibleCorrection,
   type CorrectionPublique,
   type LigneListe,
   type NatureCorrection,
@@ -187,8 +188,10 @@ function titrePointDe(s: ChapterContent['sections'][number]): string {
 }
 
 /** Lieu lisible d'une cible dans le chapitre d'origine. */
-export function decrireCible(ch: ChapterContent | undefined, cible: string, nature: NatureCorrection): LieuCorrection {
-  if (!ch) return { titre: cible, sousTitre: 'chapitre introuvable dans le code', ancre: '', rang: 0 }
+export function decrireCible(ch: ChapterContent | undefined, cibleEcrite: string, nature: NatureCorrection): LieuCorrection {
+  if (!ch) return { titre: cibleEcrite, sousTitre: 'chapitre introuvable dans le code', ancre: '', rang: 0 }
+  // Cible écrite pour un ancien point (ou une ancienne introduction) d'un chapitre redécoupé : décrite à sa place actuelle.
+  const cible = traduireCibleCorrection(ch, cibleEcrite)
   const { conteneur, segments } = decouperCible(cible)
 
   const decrireDansBlocs = (blocs: Block[], prefixe: string, titreZone: string, ancre: string, rang: number): LieuCorrection => {

@@ -7,6 +7,7 @@
 // - les rangs d'un ancien point ne sont pas 0, 1, …, n−1 exactement une fois (un bloc perdu ou dédoublé), même chose pour
 //   ses cartes ;
 // - un ancien id n'a pas exactement UN héritier principal (`anciensIds`), ou cet héritier n'a reçu aucun de ses blocs ;
+// - l'introduction a été redécoupée en points (origines « intro:n ») alors que le chapitre a encore une `intro` ;
 // - un ancien id est encore cité par une table du site (générateurs du panneau, thèmes vrai/faux, questions « Formule »,
 //   compréhension, énoncés de démonstration, lexique, cible `utilise` ou lien nommé d'un AUTRE chapitre).
 // Même mécanisme que scripts/verifier-liens-chapitres.mjs (`vite.ssrLoadModule`).
@@ -56,6 +57,9 @@ try {
       }
     }
     const tousAnciens = new Set([...principaux.keys(), ...blocs.keys(), ...cartes.keys()])
+    // Introduction redécoupée en points (pseudo-id « intro », `correspondancePoints.ts`) : le chapitre ne doit plus avoir
+    // d'introduction, sinon une correction du cours « intro/blocks/n » serait ambiguë (ancien ou nouveau bloc ?).
+    if (tousAnciens.has('intro') && ch.intro) erreur(`${lieu} — l'introduction est redécoupée en points (origines « intro:n ») mais le chapitre a encore une introduction`)
     for (const a of tousAnciens) {
       anciens++
       const p = principaux.get(a) ?? []

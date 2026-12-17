@@ -347,11 +347,14 @@ function dernieresParCible(corrections: CorrectionPublique[]): CorrectionPubliqu
  * bloc i » et masquage du bloc i de même ; carte « Teste-toi » → sa carte actuelle ; autre champ du point (essentiel,
  * 3 phrases…) → l'héritier principal (le texte d'origine y est cherché ; introuvable → « mise de côté », jamais écrasé).
  * Cible d'un point qui existe encore ou sans correspondance : rendue telle quelle.
+ * Introduction redécoupée en points (le chapitre n'a plus d'`intro`, ses blocs portent `origineBlocs` « intro:n ») : une
+ * cible `intro/…` est relue comme celle d'un ancien point nommé `intro` (4e « Fonctions de référence », 17/12/2026).
  */
 export function traduireCibleCorrection(chapitre: ChapterContent, cible: string): string {
   const { conteneur, segments } = decouperCible(cible)
-  if (!conteneur.startsWith('s:')) return cible
-  const ancien = conteneur.slice(2)
+  const introRedecoupee = conteneur === 'intro' && !chapitre.intro
+  if (!conteneur.startsWith('s:') && !introRedecoupee) return cible
+  const ancien = introRedecoupee ? 'intro' : conteneur.slice(2)
   const principal = pointActuel(chapitre, ancien)
   if (!principal || principal === ancien) return cible
   const [champ, a, b, c] = segments

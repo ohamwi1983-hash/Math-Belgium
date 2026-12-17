@@ -24,7 +24,7 @@ import { CLE_CODE_CLASSE, CLE_ORDRE_POINTS_CLASSE, EVENEMENT_ORDRE_CLASSE, lireO
 import { cleChapitrePoints, type OrdrePoints, type ReglagePoints } from './ordrePointsLecture'
 import { renvoisNumerotes } from './renvoisPoints'
 import { findChapter } from '../content/chaptersIndex'
-import { aDesAnciensPoints, traduireIdsPoints } from './correspondancePoints'
+import { aDesAnciensPoints, placerHeritiersIntroduction, traduireIdsPoints } from './correspondancePoints'
 
 export { cleChapitrePoints, lireOrdrePoints, lireReglagePoints, type OrdrePoints, type ReglagePoints } from './ordrePointsLecture'
 
@@ -49,7 +49,8 @@ export function reglageTraduit(r: ReglagePoints, chapitre: { levelSlug: string; 
   const c = findChapter(chapitre.levelSlug, chapitre.slug)
   let res = r
   if (c && aDesAnciensPoints(c) && r.ordre.some((id) => !c.sections.some((s) => s.id === id))) {
-    const ordre = traduireIdsPoints(c, r.ordre, true)
+    // Une introduction redécoupée en points n'était pas dans l'ordre enregistré : ses héritiers prennent leur place du site.
+    const ordre = placerHeritiersIntroduction(c, traduireIdsPoints(c, r.ordre, true))
     const masques = traduireIdsPoints(c, r.masques, true).filter((m) => ordre.includes(m))
     res = { ordre, masques: masques.length >= ordre.length ? [] : masques }
   }
