@@ -1133,7 +1133,7 @@
 }
 
 /* "Ce qu'on sait déjà" (`RecapitulatifPanel.tsx`) — fond blanc/surface + bordure, même traitement
- * que `.selecteur-variante` (seule section de l'écran à mériter réellement une boîte propre : elle
+ * que l’ancien sélecteur de variante (seule section de l'écran à mériter réellement une boîte propre : elle
  * résume un état PASSÉ, distinct visuellement de l'exercice en cours qui suit). Padding latéral
  * réduit (même principe que `.equation-box` : les valeurs du récap peuvent être des fractions
  * aussi larges qu'une équation — chaque pixel gagné réduit d'autant le besoin de scroll
@@ -1245,7 +1245,7 @@
  * une affordance distincte dit "choisis dans une liste" plutôt que "tape une réponse" avant même
  * le tap. Nécessite un wrapper (`.select-souligne-wrap`) autour de chaque `<select>` concerné car
  * un `<select>` natif ne peut pas recevoir son propre `::after` de façon fiable cross-navigateur —
- * même technique de chevron (bordure pivotée) que `.selecteur-variante-select-wrap` plus bas. */
+ * chevron en bordure pivotée. */
 .entrainement .select-souligne-wrap {
   position: relative;
   display: block;
@@ -1674,154 +1674,8 @@
   background: var(--color-primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.4 2.4 4.6-5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 11px no-repeat;
 }
 
-/* Sélecteur de variante — replié par défaut derrière `.selecteur-variante-toggle` (voir le
- * commentaire des 3 composants `SelecteurVarianteDev`), un vrai combobox soigné à l'identique du
- * reste de l'UI (`.card`/`.text-input`/`.btn-primary`) une fois déplié, jamais le cadre pointillé
- * couleur avertissement qui signalait auparavant un outil de debug. Un seul bloc ici, partagé par
- * les 3 chantiers (4e/5e-4h/6e-6h) qui réutilisent tous exactement les mêmes classes. */
-.entrainement .selecteur-variante-bloc {
-  margin-top: 18px;
-}
-
-/* Déclencheur à chevron — même technique de chevron pivoté que `.selecteur-variante-select-wrap`
- * ci-dessous/`.select-souligne-wrap` plus haut, jamais une icône importée. */
-.entrainement .selecteur-variante-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  color: var(--color-text-muted);
-}
-
-.entrainement .selecteur-variante-toggle:hover {
-  color: var(--color-primary);
-}
-
-.entrainement .selecteur-variante-toggle-chevron {
-  width: 7px;
-  height: 7px;
-  flex: none;
-  border-right: 1.6px solid currentColor;
-  border-bottom: 1.6px solid currentColor;
-  transform: rotate(45deg);
-  transition: transform 0.15s ease;
-}
-
-.entrainement .selecteur-variante-toggle[aria-expanded="true"] .selecteur-variante-toggle-chevron {
-  transform: rotate(225deg);
-}
-
-/* `grid-template-rows: 0fr → 1fr` : anime la hauteur d'un contenu dont la hauteur finale n'est pas
- * connue à l'avance (nombre de variantes variable), sans JS ni mesure de hauteur manuelle — truc
- * standard, cf. `.selecteur-variante-reveal-inner` qui fournit l'`overflow: hidden` nécessaire. */
-.entrainement .selecteur-variante-reveal {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.2s ease;
-}
-
-.entrainement .selecteur-variante-reveal.est-ouvert {
-  grid-template-rows: 1fr;
-}
-
-.entrainement .selecteur-variante-reveal-inner {
-  overflow: hidden;
-  min-height: 0;
-}
-
-.entrainement .selecteur-variante {
-  margin-top: 10px;
-  padding: 16px 18px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-}
-
-.entrainement .selecteur-variante-label {
-  display: block;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-  margin: 0 0 10px;
-}
-
-.entrainement .selecteur-variante-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-/* Combobox personnalisé : le <select> natif perd sa flèche par défaut (`appearance: none`), une
- * flèche dessinée en CSS (::after sur le conteneur, jamais une image) la remplace — pas une icône
- * importée, même principe que le chevron ci-dessous (`.selecteur-variante-toggle-chevron`). */
-.entrainement .selecteur-variante-select-wrap {
-  position: relative;
-  flex: 1 1 200px;
-  min-width: 0;
-}
-
-.entrainement .selecteur-variante-select {
-  appearance: none;
-  -webkit-appearance: none;
-  width: 100%;
-  padding: 11px 36px 11px 13px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font-family: inherit;
-  font-size: 16px;
-  cursor: pointer;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.entrainement .selecteur-variante-select:hover {
-  border-color: var(--color-primary);
-}
-
-.entrainement .selecteur-variante-select:focus-visible {
-  outline: none;
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px var(--color-primary-bg);
-}
-
-.entrainement .selecteur-variante-select-wrap::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  right: 14px;
-  width: 8px;
-  height: 8px;
-  margin-top: -5px;
-  border-right: 2px solid var(--color-text-muted);
-  border-bottom: 2px solid var(--color-text-muted);
-  transform: rotate(45deg);
-  pointer-events: none;
-}
-
-.entrainement .selecteur-variante-bouton {
-  flex: none;
-  padding: 11px 20px;
-  font-size: 16px;
-  font-weight: 600;
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--on-accent);
-}
-
-.entrainement .selecteur-variante-bouton:hover {
-  background: var(--color-primary-hover);
-  border-color: var(--color-primary-hover);
-}
+/* Sélecteur de variante : depuis le 17/12/2026, « Type d'exercice » en pastilles — styles dans
+ * `components/choixTypeExercice.css` (importé par `ChoixTypeExercice.tsx`). */
 
 /* `.morceau-row` (ex. "[ borne  -∞ ; +∞  borne ]" d'un intervalle — EnsembleReelGuideBuilder,
  * MorceauFractionInput, MorceauIntervalleInput, communs à 4e/5e/6e) : ligne compacte tenant sur une

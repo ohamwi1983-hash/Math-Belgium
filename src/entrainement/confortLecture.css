@@ -18,7 +18,7 @@
  * Échelles : texte 1 · 1,08 · 1,18 · 1,35 · 1,55 (l'énoncé, 18 px, vaut alors 19,4 / 21,2 / 24,3 /
  * 27,9 px ≈ le corps du cours, 17 px × 1,12 / 1,25 / 1,45 / 1,7) ; interface `--l-echelle-ui`
  * (1 · 1,05 · 1,1 · 1,2 · 1,2 : la barre du bas et la barre du haut restent sur une ligne) ; titre
- * plafonné. La calculatrice (panneau) et `SelecteurVarianteDev` gardent leur taille (seul le bouton
+ * plafonné. La calculatrice (panneau) garde sa taille (le « Type d’exercice » suit l’interface, `--g-ui` ; seul le bouton
  * flottant de la calculatrice suit l'interface). */
 
 @media screen {

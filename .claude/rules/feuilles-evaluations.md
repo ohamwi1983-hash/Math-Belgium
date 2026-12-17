@@ -46,7 +46,9 @@ générateur par générateur. Décisions de l'utilisateur : ce sont des règles
   Hyperlegible), grand interligne, une question par page, mêmes points. Il n'y a plus de champ
   `enonceAmenage` dans le contrat.
 - Générateurs d'apprentissage : ni points ni pénalités affichés à l'écran.
-- **Sélecteurs de variantes (`SelecteurVarianteDev`) : ne jamais les masquer ni les modifier.**
+- **Sélecteurs de variantes (`SelecteurVarianteDev`) : ne jamais les masquer, ni retirer une option, ni changer un id.** Depuis le
+  17/12/2026, le composant est rendu en pastilles « Type d'exercice » (`ChoixTypeExercice`, `cote-eleve.md`, « Choix du type
+  d'exercice ») ; ses LIBELLÉS sont lus tels quels et ne se réécrivent que par lots validés par le professeur.
 - Tout est poussé sur la branche ET `main` (fast-forward), à chaque lot.
 
 ## Contrat d'adaptateur (`export/genererFeuilleExercices.ts`)

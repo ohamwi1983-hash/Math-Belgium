@@ -295,24 +295,6 @@
   letter-spacing: 0;
 }
 
-.entrainement .selecteur-variante-bloc {
-  margin-top: 2px;
-}
-
-.entrainement .selecteur-variante-toggle {
-  min-height: 44px;
-  font-size: 12px;
-}
-
-.entrainement .selecteur-variante-label {
-  font-size: 12px;
-}
-
-.entrainement .selecteur-variante-select,
-.entrainement .selecteur-variante-bouton {
-  min-height: 48px;
-}
-
 /* Carte de l'exercice : plus de filet orange ni de marge propre (la gouttière est celle de la page). */
 .entrainement .card {
   max-width: none;
@@ -1559,7 +1541,6 @@
   }
 
   .entrainement .entete-exercice-chevron,
-  .entrainement .selecteur-variante-reveal,
   .entrainement .btn {
     transition: none;
   }
