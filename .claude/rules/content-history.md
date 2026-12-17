@@ -67,6 +67,7 @@ paths:
   processus 2 / 3 / 2). Notation du cours : a(x − x_S)² + y_S, S(x_S ; y_S), im f ; aucun « Δ ».
   Détail papier : `.claude/rules/feuilles-evaluations.md`, « 4e ch. 1, lot H ».
   - **Encarts, second lot (14/12/2026)** : +1 « À quoi ça sert ? » au point 1 (`etudier`, distance d'arrêt $d(v)=v+\frac{v^2}{14}$, avec figure `curvePlot`), ajouté en fin de point.
+  - **Redécoupage en 14 points (17/12/2026)** : les points `etudier`, `transformer`, `utiliser` n'existent plus (héritiers principaux `allure-parabole`, `translations`, `modeliser`) — voir la section « 4e, Chapitre 1 — La fonction du second degré : redécoupage en 14 points » ; les « § n » de cette entrée parlent des anciens points.
 - **4e, Chapitre 2 — Équations et inéquations du second degré** (`equations-inequations-second-degre`) :
   chapitre déjà en place (5 techniques de résolution, tableau de signes, signe d'un produit,
   fractions rationnelles, inconnue au dénominateur, inéquations rationnelles — souvent plus complet
@@ -5792,7 +5793,141 @@ S1–S11 du manuel 4e (chapitre « Géométrie analytique plane », p. 171–198
   0 débordement, 0 erreur console). `purs-coniques.mjs` ramène le lien suivi à `#parabole` avant de comparer (`versAvantGeo`). Espace professeur : les fixtures de `verif-espace` ne citaient pas ce chapitre (rien à réécrire) ;
   `verif.mjs` (382), `verif-pas-compris` (867), `tester-page-classe-eleve` (82) repassent. Non-régression : tous les `purs*.mjs`
   (l'un après l'autre), `verif-guide` (1 417), `verif-contenu` (539), `verif-galeries` (225), inventaire du guide à jour,
+
+## 4e, Chapitre 8 — Géométrie dans l'espace : redécoupage en 14 points sur les synthèses du manuel (17/12/2026)
+
+Douzième chapitre redécoupé (même mécanisme, `content-authoring.md`, « Redécouper un chapitre »). 13 points → 14, sur les
+synthèses S1–S12 du manuel (chapitre « Géométrie dans l'espace », p. 95–114 ; explorations 1–9 p. 97–104 ; exercices 1–11
+p. 115–122). Le site suivait déjà les synthèses une à une, sauf S8 et S9 réunies dans le point `percee` : c'est le seul point
+coupé. Ids comparés aux sections des autres années (6e (4h) `analytique-espace` a déjà `intersection-deux-plans`).
+- **Plan** : « Dessiner l'espace, positionner droites et plans » 1–7 GARDÉS (`cavaliere` … `parallelisme`) ; « Constructions
+  sur un solide » : 8 `point-de-percee` (`anciensIds: ['percee']`, S8 : titre « Point de percée d'une droite dans un plan »,
+  première phrase de « L'essentiel », blocs 0–5 et carte gen102), 9 `intersection-plans` (S9 : le sous-titre « Intersection de
+  deux plans » GARDÉ en tête — clé du carnet —, « 2 méthodes », théorème du toit et sa démonstration, les deux exemples, carte
+  gen134 « un point et une direction »), 10 `section` ; « Perspective centrale et ombres » 11–14 GARDÉS. Les deux héritiers
+  reçoivent leurs blocs nouveaux AVANT leur carte « S'entraîner » (un point né du découpage n'a pas de rangs à garder).
+- **Ajouts depuis le manuel** (25 blocs, français facile, aucune photo ni phrase du manuel ; figures calculées : vraie
+  projection cavalière ou centrale, intersections vérifiées) : point 1 — la perspective cavalière est une **perspective
+  parallèle**, tableau « ce que garde la perspective parallèle » (appartenance, alignement, parallélisme, intersection, rapport
+  sur une droite), « Le tableau se lit dans un seul sens » (alignés ⁄ sécants ⁄ parallèles sur le dessin ≠ dans la réalité, non
+  alignés → non alignés, vraie grandeur seulement dans un plan parallèle à la feuille), « Le sais-tu ? » « cavalière » (butte
+  de terre des forteresses, rouleaux peints de Chine et du Japon, Fra Filippo Lippi à Prato, vers 1452–1465, « Le Banquet
+  d'Hérode ») ; point 2 — trois pieds de longueurs différentes : le tabouret penche sans boiter, piquets sous une planche ;
+  « Dessiner un plan, une droite » (parallélogramme, deux points ne fixent ni plan ni cercle) ; point 3 — exemple « trois paires
+  de droites dans le cube » ((AG) ⁄ (CE) sécantes, (BD) ⁄ (FH) parallèles, (EB) ⁄ (DG) gauches, avec figure) et l'astuce de
+  l'exploration 2 « Deux bâtons se touchent-ils ? Passe par le sol » (pieds, croisement des traces, verticale) ; point 5 —
+  démonstration par l'absurde « la droite commune passe par le point commun » (S5 a) ; point 7 — « Les critères marchent aussi
+  dans l'autre sens » (S7 « si et seulement si ») et « Vrai ou faux ? » de l'exploration 4 (contre-exemples dans le cube) ;
+  point 8 — exemple « une perche au-dessus du sol » (plan vertical, pieds M₁ et N₁ : le « plan projetant » de S8) et figure ;
+  point 9 — démonstration « trois points alignés sur une pyramide » (exercice 11 : I, J, K dans (MNP) et (ABC) ; cas
+  (MP) ∥ (AC) par le théorème du toit ; aucun point : plans parallèles) et figure ; point 10 — tableau des faces (exercices 6
+  et 7, sur l'exemple du tétraèdre du site) et sa lecture, « Un solide avec un creux » (exercice 8) ; point 11 — « Le sais-tu ? »
+  « Dürer dessine les machines à dessiner » (Instruction sur la manière de mesurer, 1525 ; le voile d'Alberti, De pictura,
+  1435 ; perspicere), gravure du luth de 1525 (domaine public, Wikimedia Commons, `public/images/historique/durer-luth.jpg`) ;
+  point 12 — deux points de fuite (boîte vue par un coin, figure en vraie perspective centrale) et plan incliné (rampe, toit :
+  point de fuite au-dessus ⁄ en dessous de la ligne d'horizon, à la verticale de F, et pourquoi), figure. Cartes nouvelles (5),
+  mot du lexique « perspective parallèle ». Le cas « trois plans qui ont une même droite commune », oublié par le manuel (S6),
+  était déjà au point 6 (texte, figure du livre ouvert, démonstration) ; « Réalité ou illusion ? » (exercice 1) a déjà gen135.
+- **Retouches** (2, formules identiques) : renvoi du point 5 vers la droite d'intersection → `[[#intersection-plans]]` ; encart
+  Alberti du point 12 : « De pictura (1435), en latin » au lieu de « Della Pittura (1435) » (la version italienne date de 1436).
+- **Suivi** : lexique (`point de percée`, `plan auxiliaire` → 8 ; `théorème du toit`, `faîtage` → 9) ; `generateursPilote.ts`
+  (gen102 → `point-de-percee`) ; `ENONCES_DEMONSTRATION` par point (+ 4 énoncés : trois paires de droites, droite commune, perche,
+  trois points alignés), `QUESTIONS_COMPREHENSION` (une par héritier), « Formule » (`niveau4e.ts`, ids gardés) ; `titrePapier` de
+  gen103 « alignés » et gen134 (`sectionId: "intersection-plans"`) ; liens nommés de 5e (6h) et 6e (4h) → `#point-de-percee` ;
+  renvois des générateurs PAR SENS : `COURS_PERCEE` retirée de `corrigeEspace1.ts` et `corrigeEspace2.ts`, remplacée par
+  `COURS_POINT_DE_PERCEE` (point 8 : plan auxiliaire et droite b de gen102) et `COURS_INTERSECTION_PLANS` (point 9 : deux points
+  communs de gen101 et gen40, théorème du toit de gen103) ; `COURS_SECTION` 9 → 10, `COURS_DURER` 10 → 11, `COURS_FUITE` 11 → 12,
+  `COURS_OMBRE` 12 → 13 ; « théorème du toit (cours, point 8) » → point 9 en clair dans `formatIntersectionParallele.ts`,
+  `formatTroisPointsAlignes.ts`, `intersectionParallele/corrigeDetaille.ts`.
+- **Erreurs ⁄ imprécisions du manuel relevées** (non reprises) : p. 113, « Ce dispositif fut inventé par Dürer. La « fenêtre
+  de Dürer » (1471-1528) » — ce sont les dates de sa vie, et le dispositif est plus ancien (voile d'Alberti, 1435 ; Dürer l'a
+  dessiné en 1525) ; p. 109 (S6), trois plans : « soit sécantes, soit parallèles », le cas d'une droite commune est oublié ;
+  p. 112, renvois « énoncé 10.7 » et « exploration 4 m » inexistants, « pyramide » puis « tétraèdre » pour la même figure ;
+  p. 105, « les rapports … est k » (accord) ; p. 95, référence de l'estampe japonaise non vérifiée (non reprise : le site parle des
+  rouleaux peints en général) ; p. 121, « Il Campanile … construit au XVIIe siècle » (tour du IXe–XIIe siècle, effondrée en 1902,
+  reconstruite à l'identique et inaugurée en 1912, environ 98,6 m ; non repris) ; renvois « fiche support », « fig. », numéros
+  d'énoncés non repris.
+- **Preuves** : `scripts/verif-revision-points/purs-geometrie-espace.mjs` (794 contrôles : 159 anciens blocs (157 identiques,
+  2 retouchés), 25 nouveaux ; cartes, « Formule », démonstrations, compréhension, tables, stockages, carnet — la sous-partie
+  « Intersection de deux plans » va au point 9 —, ordre, plans, corrections, liens des autres années),
+  `navigateur-geometrie-espace.mjs` (Playwright, faux Supabase, classe 4e C, anciennes adresses : 28 contrôles) et
+  `chapitre.mjs` avec `CHAPITRE_VERIF=geometrie-espace` (319 contrôles : 390 ⁄ 1 280 px, clair ⁄ sombre, 0 « $ », 0 erreur
+  KaTeX, 0 débordement, 0 erreur console ; tiroirs et pas à pas ouverts avant capture : option `ouvrir`). Pièges trouvés au
+  rendu : la légende (`caption`) d'un `featureTable` est du texte BRUT (des « $ » restaient visibles) ; « F′ » dans une
+  formule s'écrit `$F'$` (le caractère ′ y donnait « F/ »). Espace professeur : `verif.mjs` (382) et `verif-pas-compris.mjs`
+  (867) repassent sans fixture à changer (elles ne citent pas ce chapitre). Non-régression : les douze `purs*.mjs` des
+  redécoupages précédents (l'un après l'autre), `verif-guide` (1 417), `verif-contenu` (539), `verif-galeries` (225),
   `npm run build` complet (144 pages).
+
+## 4e, Chapitre 1 — La fonction du second degré : redécoupage en 14 points sur les synthèses du manuel (17/12/2026)
+
+Onzième chapitre redécoupé (même mécanisme, `content-authoring.md`, « Redécouper un chapitre »). 4 points très longs → 14, sur les
+synthèses S1–S9 du manuel 4e (chapitre 1 « La fonction du deuxième degré » : introduction p. 1, explorations p. 2–7, synthèses
+p. 8–13, exercices p. 14–20). L'`intro` (rappel du premier degré S1, fonction de référence x² S2, forme générale S3) reste l'intro,
+inchangée : ses blocs n'ont pas de rang de point.
+- **Plan** : « Reconnaître et lire une parabole » : 1 `allure-parabole` (`anciensIds: ['etudier']`, S2 ⁄ S4 : rôle de a, Galilée,
+  vidéo 1/2), 2 `lire-coefficients` (S7 : a, c = f(0), b ; carte gen123), 3 `tableau-valeurs` (S5 ; carte gen124), 4 `sommet-axe`
+  (S8 ; démonstration de x_S, atelier a, b, c), 5 `domaine-image` (vidéo 2/2), 6 `zeros` (S9 ; tablette babylonienne), 7
+  `signes-variations` (tableaux, carte gen7, distance d'arrêt) ; « Transformer une parabole » : 8 `translations` (`anciensIds:
+  ['transformer']`, vidéo et « toutes les paraboles viennent de y = x² »), 9 `etirement-symetrie` (S6 ; carte gen8), 10
+  `forme-canonique` (compléter le carré, deux démonstrations, al-Khwarizmi, carte gen9 venue de la fin de l'ancien point), 11
+  `trois-ecritures` (trois écritures, retrouver l'équation ; cartes gen125, gen126, gen128) ; « S'en servir, puis réviser » : 12
+  `modeliser` (`anciensIds: ['utiliser']`), 13 `optimum` (carte gen55), 14 `revision` (GARDÉ). 120 anciens blocs répartis sans perte,
+  ordre relatif gardé dans chaque héritier ; 11 anciennes cartes réparties, 18 nouvelles.
+- **Choix** : les héritiers principaux sont les points qui ouvrent l'ancien point (titre, vidéo d'ouverture, adresse d'un lien
+  partagé) : un `#etudier` mène à l'allure, un `#transformer` aux translations, un `#utiliser` à la modélisation. L'ordre du plan
+  proposé est gardé : « Lire a, b et c » (point 2) vient avant « Sommet et axe » (point 4) alors que sa méthode utilise $x_S =
+  -\frac{b}{2a}$ — la méthode donne la formule sur place (comme avant le redécoupage), et l'atelier « fais varier a, b et c » (défi
+  des signes) reste au point 4, où il montre aussi les zéros et l'image. La vidéo 2/2 (« domaine, image, zéros, signes et
+  variations ») ouvre le point 5. Le thème vrai ⁄ faux « Domaine, image et tableaux » va au point 5, « Transformations graphiques »
+  au point 8 ; le thème « optimisation », qui prenait le titre du point (`label: ''`), reçoit le libellé « Optimisation ».
+- **Ajouts depuis le manuel** (8 blocs, français facile, aucune phrase ni photo du manuel, 22 contrôles sympy dans `verifs.py` du
+  dossier de travail) : point 1 — « À retenir — comparer avec y = x² » (concavité, plus étroite ⁄ plus large que y = x², même a =
+  même forme ; mot « concavité » ajouté au lexique) et « À quoi ça sert ? » choc frontal ($h \approx \frac{v^2}{254}$ : 50 km/h → 10 m,
+  100 km/h → 39 m, 120 km/h → 57 m ; vitesse doublée, hauteur × 4 ; figure) ; point 3 — exemple « une bille qui tombe » (0, 5, 20,
+  45, 80 → différences secondes 10, $d = 5t^2$, remarque sur les vraies mesures et 4,9) ; point 4 — exemple « le sommet par le
+  milieu des zéros » ($h(t) = 20t - 5t^2$ : zéros 0 et 4, sommet (2 ; 20), le maximum est $y_S$) ; point 6 — exemple « combien de
+  zéros ? la place du sommet » ($x^2 - 4x + 7$ : aucun ; $-x^2 + 2x + 3$ : −1 et 3 ; $x^2 - 6x + 9$ : zéro double 3 = $x_S$) et
+  paragraphe « un seul zéro = $x_S$ ; formule générale dans [[4e/equations-inequations-second-degre#resoudre]] » (S9, sans numéro de
+  chapitre) ; point 9 — tableau récapitulatif des quatre changements de y = x² (S6 : kx², −x², x² + k, (x + k)²) ; point 13 —
+  exemple « deux rangées de fil le long d'une rivière » (2(2a + b) = 600, a = 75 m, b = 150 m, 11 250 m²). Cartes « Teste-toi »
+  nouvelles, dont le vrai ⁄ faux « si a < b alors a² < b² » (faux : −3 < 1). Déjà au site, non repris : cabinet médical (l'enclos
+  dit la même chose), jet de pierre $30t - 5t^2$ (le ballon des points 4 et 13), trébuchet ⁄ Galilée (encart historique et atelier
+  de Galilée déjà là), ligne d'horizon (non retenue).
+- **Retouches** (6, formules identiques) : renvois `[[#…]]` vers le bon héritier (ballon lancé → point 13, application directe →
+  « (point [[#forme-canonique]]) » au lieu de « plus loin dans ce chapitre », démonstration de la forme canonique → point 4, règle de
+  l'image → point 5, « l'enclos ci-dessus » → « l'enclos du point [[#modeliser]] »), présentation du quiz de révision (thèmes par
+  plages de points). Aucun sous-titre renommé.
+- **Suivi** : lexique (38 `etape` reportées, + « concavité ») ; `generateursPilote.ts` (gen123 → 2, gen124 → 3, gen7 → 7, gen8 → 9,
+  gen9 → 10, gen125 ⁄ gen126 ⁄ gen128 → 11, gen55 → 13) ; thèmes vrai ⁄ faux ; `ENONCES_DEMONSTRATION` par point (+ 4 énoncés) ;
+  `QUESTIONS_COMPREHENSION` (8, par point) ; « Formule » (`niveau4e.ts`, 15 questions, ids gardés) ; liens nommés et `utilise` des
+  autres chapitres PAR SENS (caractéristiques → `translations` ×3 ; équations : zéros → `zeros` ×3, al-Khwarizmi →
+  `forme-canonique`, signe du trinôme → `signes-variations`, « on lit des valeurs » → `lire-coefficients`, modéliser ⁄ optimum →
+  `modeliser` ⁄ `optimum` ; statistique à deux variables 5e (4h) et 5e (6h) : sommet d'une parabole → `sommet-axe` ; géométrie
+  analytique (commit séparé) : compléter le carré → `forme-canonique`, allure → `allure-parabole` ×2) ; renvois des générateurs
+  PAR SENS : `corrigeParabole.ts` (une constante par point, `COURS_ALLURE` … `COURS_OPTIMUM`, et `COURS_ALLURE_ET_AXE` « points 1
+  et 2 », `COURS_LIRE_ET_ZEROS` « points 2 et 6 » ; anciennes `COURS_ETUDIER` ⁄ `COURS_TRANSFORMER` ⁄ `COURS_UTILISER` retirées),
+  corrigés de gen7 (7 renvois : allure et axe, sommet, image, zéros ×3, signes), gen8 (étirement), gen9 (forme canonique,
+  translations ×2, étirement), gen55 (modéliser ×4, optimum ×2), gen123 (lire, sommet, lire et zéros, image), gen124 (point 3),
+  gen125 (point 11), gen126 (constantes locales retirées : trois écritures, forme canonique, sommet), gen128 (point 11), format du
+  détective gen127 (sommet, forme canonique ×2, image, optimum) ; fixture des corrections du cours (`s:allure-parabole/blocks/5`,
+  `cartes/0`) ; séance du 23/11 de `verif-espace/donnees.mjs` écrite avec le point d'aujourd'hui (`allure-parabole`).
+- **Erreurs ⁄ imprécisions du manuel relevées** (non reprises) : p. 1, la photo légendée « baliste … du Moyen-Âge mue par des
+  ressorts » montre un trébuchet à contrepoids (la baliste est une arme antique à torsion) ; p. 6, « t est la durée … de la chute
+  depuis le jet » (c'est le temps écoulé depuis le lancer ; $30t - 5t^2$ suppose $g \approx 10$) ; p. 7, « cotés » ; p. 13, renvoi
+  « formule qui sera établie au chapitre 2 » (le site nomme le chapitre) ; p. 19, table du choc frontal : 120 km/h ↔ 58 m (le calcul
+  $v^2 ⁄ (2g)$ donne 56,6 m ; 140 km/h ↔ 77 m, 300 m ↔ 276 km/h) ; p. 17 et p. 20, coefficients de tableur (y = −0,1007x² + …,
+  y = 0,004x^2,0015) non repris ; renvois « fiche support », « fig. », numéros d'exploration. Vérifiés exacts : S8 (f₁, f₂, f₃ :
+  −3,125, −2,125, −4,125, axe x = −1,25), S9 (exemples de zéros), exploration 2 d (différences premières −5, −3, −1, 1, 3, 5 ;
+  secondes 2), exercice 10 (a = 75, b = 150, 11 250 m²), ligne d'horizon (102 m → ≈ 35,7 km).
+- **Preuves** : `scripts/verif-revision-points/purs-second-degre.mjs` (653 contrôles : 125 anciens blocs (119 identiques, 6
+  retouchés), 8 nouveaux ; cartes, « Formule », démonstrations, compréhension, tables, stockages, carnet, ordre, plans,
+  corrections), `navigateur-second-degre.mjs` (Playwright, faux Supabase, anciennes adresses, page de classe d'avant, carnet,
+  lanceur : 36 contrôles) et `chapitre.mjs` avec `CHAPITRE_VERIF=second-degre` (280 contrôles : 390 ⁄ 1 280 px,
+  clair ⁄ sombre, 0 « $ », 0 erreur KaTeX, 0 débordement, 0 erreur console). Non-régression : tous les `purs*.mjs` (0 échec),
+  `verif-espace/verif.mjs` (382) et `verif-pas-compris.mjs` (867) sur le build de test, `tester-page-classe-eleve.mjs` (82),
+  guide (`verif-guide` 1 417, `verif-contenu` 539, `verif-galeries` 225), `controle:lisibilite`, `controle:lecture`,
+  `test:lecture` (231), `verifier-enonces-evaluation`, `npm run build` (144 pages). Toutes les valeurs refaites avec sympy.
 
 ## 4e, Chapitre 2 — Équations et inéquations du second degré : redécoupage en 13 points sur les synthèses du manuel (17/12/2026)
 

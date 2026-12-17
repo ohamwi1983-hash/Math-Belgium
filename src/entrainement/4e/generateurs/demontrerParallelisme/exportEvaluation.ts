@@ -210,7 +210,7 @@ export const adaptateurEvaluationDemontrerParallelisme: AdaptateurFeuilleExercic
   // toit) plutôt que des critères de parallélisme (§ 7) ; les deux autres variantes gardent le titre
   // de leur section.
   titrePapier: (e) =>
-    e.variante !== "alignes" ? null : e.cas === "general" ? { titre: "Positions de deux plans", sectionId: "deux-plans" } : { titre: "Intersection de deux plans", sectionId: "percee" },
+    e.variante !== "alignes" ? null : e.cas === "general" ? { titre: "Positions de deux plans", sectionId: "deux-plans" } : { titre: "Intersection de deux plans", sectionId: "intersection-plans" },
   titreDocument: "Démontrer un parallélisme — Évaluation",
   nomFichierBase: "demontrer-parallelisme",
   genererInstance: genererExerciceDemontrerParallelisme,

@@ -16,6 +16,13 @@ export const lexiqueGeometrieDansEspace: MotDuCours[] = [
     etape: 'cavaliere',
   },
   {
+    mot: 'perspective parallèle',
+    formes: ['perspectives parallèles'],
+    definition: 'Un dessin où chaque point est envoyé sur la feuille en suivant une même direction. La perspective cavalière en est une.',
+    exemple: 'Trois points alignés dans la réalité restent alignés sur le dessin.',
+    etape: 'cavaliere',
+  },
+  {
     mot: 'convention',
     formes: ['conventions'],
     definition: 'Une règle que tout le monde choisit de suivre, pour que les dessins se lisent tous de la même façon.',
@@ -195,34 +202,34 @@ export const lexiqueGeometrieDansEspace: MotDuCours[] = [
     exemple: 'Dans le triangle $DAB$, $I$ et $J$ sont les milieux de $[DA]$ et $[DB]$ : $(IJ) \\parallel (AB)$.',
     etape: 'parallelisme',
   },
-  // Point 8 : point de percée, intersection de deux plans
+  // Point 8 : point de percée ; point 9 : intersection de deux plans (redécoupage du 17/12/2026)
   {
     mot: 'point de percée',
     formes: ['points de percée'],
     definition: 'Le point où une droite traverse un plan.',
     exemple: 'La droite (AJ) perce le plan (EFGH) au point K, en dehors du cube.',
-    etape: 'percee',
+    etape: 'point-de-percee',
   },
   {
     mot: 'plan auxiliaire',
     formes: ['plans auxiliaires', 'auxiliaire'],
     definition: 'Un plan en plus, qui sert d\'outil. Il contient la droite et coupe le plan donné.',
     exemple: 'Pour la droite (AJ) et le plan (EFGH), la face ABFE sert de plan auxiliaire.',
-    etape: 'percee',
+    etape: 'point-de-percee',
   },
   {
     mot: 'théorème du toit',
     definition: 'Deux plans sécants contiennent deux droites parallèles. Alors leur droite d\'intersection est parallèle à ces deux droites.',
     exemple: 'Le faîtage d\'un toit est parallèle aux deux gouttières.',
-    etape: 'percee',
+    etape: 'intersection-plans',
   },
   {
     mot: 'faîtage',
     definition: 'La ligne tout en haut d\'un toit, là où les deux pans se rejoignent.',
     exemple: 'Dans la maison en perspective, le faîtage SS′ est une fuyante.',
-    etape: 'percee',
+    etape: 'intersection-plans',
   },
-  // Point 9 : section plane
+  // Point 10 : section plane
   {
     mot: 'section',
     formes: ['sections', 'section plane', 'sections planes', 'polygone de section'],
@@ -256,7 +263,7 @@ export const lexiqueGeometrieDansEspace: MotDuCours[] = [
     exemple: 'Dans le tétraèdre ABCD, le point I où se coupent (PQ) et (BC).',
     etape: 'section',
   },
-  // Point 10 : fenêtre de Dürer
+  // Point 11 : fenêtre de Dürer
   {
     mot: 'perspective centrale',
     formes: ['perspective à point de fuite'],
@@ -294,7 +301,7 @@ export const lexiqueGeometrieDansEspace: MotDuCours[] = [
     exemple: 'Un bâton deux fois plus loin et deux fois plus grand a la même taille apparente.',
     etape: 'fenetre-durer',
   },
-  // Point 11 : point de fuite
+  // Point 12 : point de fuite
   {
     mot: 'point de fuite',
     formes: ['points de fuite'],
@@ -308,7 +315,7 @@ export const lexiqueGeometrieDansEspace: MotDuCours[] = [
     exemple: 'Sur une photo, la ligne d\'horizon est à la hauteur de l\'objectif.',
     etape: 'point-de-fuite',
   },
-  // Point 12 : ombres
+  // Point 13 : ombres
   {
     mot: 'projection parallèle',
     definition: 'Une projection où tous les rayons sont parallèles, comme ceux du soleil.',

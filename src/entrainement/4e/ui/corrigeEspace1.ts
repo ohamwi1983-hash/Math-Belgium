@@ -26,9 +26,12 @@ export const COURS_DROITE_PLAN = "(cours, point 4)";
 export const COURS_DEUX_PLANS = "(cours, point 5)";
 export const COURS_TROIS_PLANS = "(cours, point 6)";
 export const COURS_PARALLELISME = "(cours, point 7)";
-export const COURS_PERCEE = "(cours, point 8)";
-export const COURS_SECTION = "(cours, point 9)";
-export const COURS_OMBRE = "(cours, point 12)";
+// Redécoupage du 17/12/2026 : l'ancien point 8 « Point de percée et intersection de deux plans » est coupé en deux
+// (point de percée, puis intersection de deux plans) ; les points suivants avancent d'un rang.
+export const COURS_POINT_DE_PERCEE = "(cours, point 8)";
+export const COURS_INTERSECTION_PLANS = "(cours, point 9)";
+export const COURS_SECTION = "(cours, point 10)";
+export const COURS_OMBRE = "(cours, point 13)";
 
 // --- Notations ---------------------------------------------------------------------------------
 

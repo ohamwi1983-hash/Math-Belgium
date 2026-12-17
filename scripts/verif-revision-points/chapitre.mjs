@@ -16,6 +16,9 @@
  *   CHAPITRE_VERIF=geometrie-analytique … : même contrôle pour le 4e « Géométrie analytique plane » redécoupé en 15 points (17/12/2026).
  *   CHAPITRE_VERIF=equations-second-degre … : même contrôle pour le 4e « Équations et inéquations du second degré » redécoupé en
  *     13 points (17/12/2026).
+ *   CHAPITRE_VERIF=geometrie-espace … : même contrôle pour le 4e « Géométrie dans l'espace » redécoupé en 14 points (17/12/2026) ;
+ *     blocs repliés OUVERTS avant chaque capture (`ouvrir`), pour montrer les blocs nouveaux.
+ *   CHAPITRE_VERIF=second-degre … : même contrôle pour le 4e « La fonction du second degré » redécoupé en 14 points (17/12/2026).
  * Carte, les 11 points, Réviser, S'entraîner — 390 × 844 et 1 280 × 800, clair et sombre : aucun « $ » visible, aucune
  * formule KaTeX en erreur, aucun débordement horizontal, 0 erreur console. Captures (panneaux fermés) : carte après (et avant
  * si le build d'avant est donné), points 6 à 9 sur téléphone et ordinateur (complexes : points 1 à 10, et 2, 3, 9 sur téléphone).
@@ -160,6 +163,27 @@ const CONFIGS = {
     captures: [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11],
     telephone: [0, 1, 6],
   },
+  'geometrie-espace': {
+    annee: '4e',
+    ch: '/4e/geometrie-dans-espace',
+    points: ['cavaliere', 'determiner-plan', 'deux-droites', 'position', 'deux-plans', 'trois-plans', 'parallelisme', 'point-de-percee', 'intersection-plans', 'section', 'fenetre-durer', 'point-de-fuite', 'ombre', 'revision'],
+    partie: /constructions sur un solide/i,
+    // Captures : les 2 points nés du redécoupage et les 8 points gardés qui gagnent des blocs (ordinateur), trois sur
+    // téléphone (point de percée, intersection, point de fuite), blocs repliés ouverts.
+    captures: [0, 1, 2, 4, 6, 7, 8, 9, 10, 11],
+    telephone: [7, 8, 11],
+    ouvrir: true,
+  },
+  'second-degre': {
+    annee: '4e',
+    ch: '/4e/fonction-second-degre',
+    points: ['allure-parabole', 'lire-coefficients', 'tableau-valeurs', 'sommet-axe', 'domaine-image', 'zeros', 'signes-variations', 'translations', 'etirement-symetrie', 'forme-canonique', 'trois-ecritures', 'modeliser', 'optimum', 'revision'],
+    partie: /reconnaître et lire une parabole/i,
+    // Captures : les 13 points nés du redécoupage (ordinateur), trois sur téléphone (choc frontal, exemple des zéros,
+    // tableau récapitulatif des transformations).
+    captures: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    telephone: [0, 5, 8],
+  },
 }
 const CONFIG = CONFIGS[process.env.CHAPITRE_VERIF || '4e']
 const CH = CONFIG.ch
@@ -230,7 +254,24 @@ try {
       verifier(visible, `${nom} : point ${i + 1} (${p}) affiché`)
       await page.waitForTimeout(250)
       await controles(page, `${nom} point ${i + 1}`)
-      if (!sombre && (mobile ? CONFIG.telephone : CONFIG.captures).includes(i)) await capturer(page, join(CAPTURES, `point-${i + 1}-${p}-${mobile ? 'telephone' : 'ordinateur'}`))
+      if (!sombre && (mobile ? CONFIG.telephone : CONFIG.captures).includes(i)) {
+        if (CONFIG.ouvrir) {
+          // Blocs repliés (exemples, démonstrations) ouverts pour la capture, puis mêmes contrôles une fois ouverts.
+          await page.evaluate((id) => {
+            const zone = document.getElementById(id)?.closest('.chapter-layout') ?? document
+            for (const d of zone.querySelectorAll('details:not([open])')) d.open = true
+            for (const b of zone.querySelectorAll('.tiroir-bouton[aria-expanded="false"]')) b.click()
+          }, p)
+          await page.waitForTimeout(400)
+          // Pas à pas des exemples : « Tout montrer » dans chaque tiroir ouvert.
+          await page.evaluate(() => {
+            for (const b of document.querySelectorAll('button')) if (/^\s*Tout montrer\s*$/.test(b.textContent ?? '')) b.click()
+          })
+          await page.waitForTimeout(500)
+          await controles(page, `${nom} point ${i + 1} ouvert`)
+        }
+        await capturer(page, join(CAPTURES, `point-${i + 1}-${p}-${mobile ? 'telephone' : 'ordinateur'}`))
+      }
     }
     for (const vue of ['reviser', 'entrainer']) {
       await page.goto(`http://localhost:${PORT}${CH}#${vue}`)

@@ -27,7 +27,7 @@ export const equationsInequationsSecondDegre: ChapterContent = {
           'trois termes. Une telle équation s\'appelle une **équation du second degré** : x ' +
           'apparaît au carré, sans puissance plus grande. Sur un graphique, ces valeurs se ' +
           'lisent là où la parabole (la courbe en « U ») coupe l\'axe des x. Ce sont ses ' +
-          '**zéros** ([[4e/fonction-second-degre#etudier]]). Ici, tu vas les calculer ' +
+          '**zéros** ([[4e/fonction-second-degre#zeros]]). Ici, tu vas les calculer ' +
           'directement, sans dessiner.',
       },
       {
@@ -275,7 +275,7 @@ export const equationsInequationsSecondDegre: ChapterContent = {
       ],
       origineCartes: ['resoudre:1', null, null],
       utilise: [
-        { cible: '4e/fonction-second-degre#etudier', poids: 'utile', rappel: 'Les **zéros** de $f(x) = ax^2+bx+c$ sont les abscisses des points où la parabole coupe l\'axe des x : il y en a 0, 1 (au sommet) ou 2.' },
+        { cible: '4e/fonction-second-degre#zeros', poids: 'utile', rappel: 'Les **zéros** de $f(x) = ax^2+bx+c$ sont les abscisses des points où la parabole coupe l\'axe des x : il y en a 0, 1 (au sommet) ou 2.' },
       ],
       origineBlocs: ['resoudre:1', null, 'resoudre:12', 'resoudre:13', 'resoudre:14', 'resoudre:15', 'resoudre:16', null, 'resoudre:17', 'resoudre:18', 'resoudre:19', 'resoudre:20', 'resoudre:21', 'resoudre:22', 'resoudre:23', 'resoudre:24', 'resoudre:25', null, 'resoudre:58', 'resoudre:59'],
       blocks: [
@@ -289,7 +289,7 @@ export const equationsInequationsSecondDegre: ChapterContent = {
           kind: 'intuition',
           label: 'Lien avec la parabole',
           text:
-            'Sur une parabole ([[4e/fonction-second-degre#etudier]]), on lit son nombre de ' +
+            'Sur une parabole ([[4e/fonction-second-degre#zeros]]), on lit son nombre de ' +
             'zéros : les points où elle touche l\'axe des x. Elle peut couper l\'axe deux ' +
             'fois, le toucher une seule fois, ou ne jamais le toucher. Si elle le touche une ' +
             'fois, c\'est à son sommet (son point le plus bas ou le plus haut). Le signe de ' +
@@ -536,7 +536,7 @@ export const equationsInequationsSecondDegre: ChapterContent = {
           kind: 'historique',
           titre: 'Un carré, dix racines, trente-neuf : la démonstration en dessin',
           text:
-            '**Al-Khwārizmī** apparaît aussi dans [[4e/fonction-second-degre#transformer]]. ' +
+            '**Al-Khwārizmī** apparaît aussi dans [[4e/fonction-second-degre#forme-canonique]]. ' +
             'Vers 820, il résolvait « un carré et dix racines égalent trente-neuf » ($x^2 + ' +
             '10x = 39$), sans aucune lettre. Voici comment. Il dessine un carré de côté x. ' +
             'Il colle contre lui deux rectangles de largeur 5. Puis il ajoute le petit carré ' +
@@ -1164,7 +1164,7 @@ export const equationsInequationsSecondDegre: ChapterContent = {
       ],
       origineCartes: ['signe-trinome:0', null, null],
       utilise: [
-        { cible: '4e/fonction-second-degre#etudier', poids: 'utile', rappel: 'Le signe de a donne l\'allure : si $a > 0$, la parabole est ouverte vers le haut et a un **minimum** ; si $a < 0$, elle est ouverte vers le bas et a un **maximum**. Le terme c est l\'ordonnée à l\'origine : $f(0) = c$. Tableau de signes : à l\'extérieur des zéros, f(x) a le signe de a ; entre les zéros, le signe opposé.' },
+        { cible: '4e/fonction-second-degre#signes-variations', poids: 'utile', rappel: 'Le signe de a donne l\'allure : si $a > 0$, la parabole est ouverte vers le haut et a un **minimum** ; si $a < 0$, elle est ouverte vers le bas et a un **maximum**. Le terme c est l\'ordonnée à l\'origine : $f(0) = c$. Tableau de signes : à l\'extérieur des zéros, f(x) a le signe de a ; entre les zéros, le signe opposé.' },
       ],
       origineBlocs: ['signe-trinome:0', 'signe-trinome:1', 'signe-trinome:2', 'signe-trinome:3', 'signe-trinome:4', 'signe-trinome:5', null],
       blocks: [
@@ -1546,7 +1546,7 @@ export const equationsInequationsSecondDegre: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Sur une parabole, on lit des valeurs ([[4e/fonction-second-degre#etudier]]). On peut aussi y lire la ' +
+                'Sur une parabole, on lit des valeurs ([[4e/fonction-second-degre#lire-coefficients]]). On peut aussi y lire la ' +
                 'solution d\'une inéquation. Soit $f(x) = -x^2+4x+1$ : pour quelles valeurs de x ' +
                 'a-t-on $f(x) \\geq 4$ ?',
             },
@@ -2539,7 +2539,7 @@ export const equationsInequationsSecondDegre: ChapterContent = {
         { question: 'Comment traduire « l\'aire $A(x) = x(20-x)$ vaut au moins 96 m² » ?', reponse: 'Par l\'inéquation $x(20-x) \\geq 96$ ; ici $x \\in [8;12]$.' },
       ],
       utilise: [
-        { cible: '4e/fonction-second-degre#utiliser', poids: 'utile', rappel: 'Modéliser, toujours en 3 étapes : choisir la variable x, exprimer la grandeur à étudier avec cette seule variable, définir le **domaine de validité**.' },
+        { cible: '4e/fonction-second-degre#modeliser', poids: 'utile', rappel: 'Modéliser, toujours en 3 étapes : choisir la variable x, exprimer la grandeur à étudier avec cette seule variable, définir le **domaine de validité**.' },
       ],
       blocks: [
         {
@@ -2547,7 +2547,7 @@ export const equationsInequationsSecondDegre: ChapterContent = {
           text:
             'Une situation concrète se **modélise** souvent par une fonction du second degré ' +
             ': on la traduit en calcul. On s\'en sert pour trouver la meilleure valeur, la ' +
-            'plus grande ou la plus petite ([[4e/fonction-second-degre#utiliser]]). Avec les ' +
+            'plus grande ou la plus petite ([[4e/fonction-second-degre#optimum]]). Avec les ' +
             'méthodes de ce chapitre, tu peux répondre à une autre question. **Quand** la ' +
             'grandeur atteint-elle, ou dépasse-t-elle, une valeur donnée ?',
         },

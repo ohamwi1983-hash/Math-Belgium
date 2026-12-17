@@ -3,6 +3,7 @@ import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } f
 import type { ExerciceDifferences } from "../../core/differencesSecondes.types";
 import { nombreLatex } from "../../moteur/algebreTransfertSecondDegre";
 import { plusQ, q, qp } from "../../ui/corrigeChapitre3";
+import { COURS_TABLEAU_VALEURS } from "../../ui/corrigeParabole";
 import {
   LIBELLES_VERDICT,
   coefficientsPremier,
@@ -28,7 +29,7 @@ import {
 
 type E = ExerciceDifferences;
 const n = nombreLatex;
-const COURS = "(cours, point 1)";
+const COURS = COURS_TABLEAU_VALEURS;
 
 function moins(a: number, b: number): string {
   return `${n(a)}-${b < 0 ? `(${n(b)})` : n(b)}`;

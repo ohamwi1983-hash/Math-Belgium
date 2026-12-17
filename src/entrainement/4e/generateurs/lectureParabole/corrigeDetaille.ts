@@ -5,6 +5,7 @@ import { nombreLatex } from "../../moteur/algebreTransfertSecondDegre";
 import { coefC, f } from "../../moteur/modeleLectureParabole";
 import { axeLatex, figureAnnotee, imageLatex, reponseImage, reponseIntersections, reponseSignes, reponseSommet } from "../../ui/formatLectureParabole";
 import { etiquettePoint } from "../../ui/figureParaboleGrille";
+import { COURS_DOMAINE_IMAGE, COURS_LIRE_COEFFICIENTS, COURS_LIRE_ET_ZEROS, COURS_SOMMET } from "../../ui/corrigeParabole";
 
 /**
  * Corrigé détaillé « comme au tableau » de gen123 — règle `.claude/rules/feuilles-evaluations.md`,
@@ -15,7 +16,6 @@ import { etiquettePoint } from "../../ui/figureParaboleGrille";
 
 type E = ExerciceLectureParabole;
 const n = nombreLatex;
-const COURS = "(cours, point 1)";
 
 function rel(v: number): string {
   return v > 0 ? ">0" : v < 0 ? "<0" : "=0";
@@ -58,7 +58,7 @@ export function correctionDetailleeLectureParabole(e: E): EtapeCorrection[] {
 
   // a) signes
   sortie.push(
-    utilise("a", [texte("Trois lectures, dans cet ordre : "), latex("a"), texte(" par l'ouverture, "), latex("c=f(0)"), texte(" sur l'axe des y, puis "), latex("b"), texte(" par la position de l'axe, avec "), latex("x_S=-\\dfrac{b}{2a}"), texte(` ${COURS}.`)]),
+    utilise("a", [texte("Trois lectures, dans cet ordre : "), latex("a"), texte(" par l'ouverture, "), latex("c=f(0)"), texte(" sur l'axe des y, puis "), latex("b"), texte(" par la position de l'axe, avec "), latex("x_S=-\\dfrac{b}{2a}"), texte(` ${COURS_LIRE_COEFFICIENTS}.`)]),
     calcul("a", lignesSignes(e)),
     resultat("a", reponseSignes(e)),
     piege("a", [texte("Le signe de "), latex("b"), texte(" ne se lit jamais seul : un axe à gauche de l'axe des y donne "), latex("b>0"), texte(" si "), latex("a>0"), texte(", mais "), latex("b<0"), texte(" si "), latex("a<0"), texte(".")]),
@@ -67,7 +67,7 @@ export function correctionDetailleeLectureParabole(e: E): EtapeCorrection[] {
   // b) sommet et axe
   const h = 2;
   sortie.push(
-    utilise("b", [texte(`Le sommet est le point ${haut ? "le plus bas" : "le plus haut"} de la courbe (`), latex(haut ? "a>0" : "a<0"), texte(") ; l'axe de symétrie est la verticale qui passe par lui, d'équation "), latex("x=x_S"), texte(` ${COURS}.`)]),
+    utilise("b", [texte(`Le sommet est le point ${haut ? "le plus bas" : "le plus haut"} de la courbe (`), latex(haut ? "a>0" : "a<0"), texte(") ; l'axe de symétrie est la verticale qui passe par lui, d'équation "), latex("x=x_S"), texte(` ${COURS_SOMMET}.`)]),
     calcul("b", [
       ligne(`x_S=${n(e.xS)}`, `abscisse du point ${haut ? "le plus bas" : "le plus haut"} de la courbe`),
       ligne(`y_S=${n(e.yS)}`, "ordonnée de ce point"),
@@ -81,7 +81,7 @@ export function correctionDetailleeLectureParabole(e: E): EtapeCorrection[] {
   // c) zéros et ordonnée à l'origine
   const lignesC = [...lignesZeros(e), ligne(`f(0)=${n(c)}`, `la courbe coupe l'axe des y en ${etiquettePoint(0, c)}`)];
   sortie.push(
-    utilise("c", [texte("Les zéros de "), latex("f"), texte(" sont les abscisses des points où la courbe coupe l'axe des x ; l'ordonnée à l'origine est "), latex("f(0)=c"), texte(`, là où elle coupe l'axe des y ${COURS}.`)]),
+    utilise("c", [texte("Les zéros de "), latex("f"), texte(" sont les abscisses des points où la courbe coupe l'axe des x ; l'ordonnée à l'origine est "), latex("f(0)=c"), texte(`, là où elle coupe l'axe des y ${COURS_LIRE_ET_ZEROS}.`)]),
     calcul("c", lignesC),
     resultat("c", reponseIntersections(e)),
   );
@@ -92,7 +92,7 @@ export function correctionDetailleeLectureParabole(e: E): EtapeCorrection[] {
 
   // d) image
   sortie.push(
-    utilise("d", [texte("Si "), latex("a>0"), texte(", le sommet est un minimum et "), latex("\\operatorname{im} f=[y_S\\,;+\\infty\\mathclose{[}"), texte(" ; si "), latex("a<0"), texte(", c'est un maximum et "), latex("\\operatorname{im} f=\\mathopen{]}-\\infty\\,;y_S]"), texte(` ${COURS}.`)]),
+    utilise("d", [texte("Si "), latex("a>0"), texte(", le sommet est un minimum et "), latex("\\operatorname{im} f=[y_S\\,;+\\infty\\mathclose{[}"), texte(" ; si "), latex("a<0"), texte(", c'est un maximum et "), latex("\\operatorname{im} f=\\mathopen{]}-\\infty\\,;y_S]"), texte(` ${COURS_DOMAINE_IMAGE}.`)]),
     calcul("d", [
       ligne(`a${rel(e.a)}`, `parabole ouverte vers ${haut ? "le haut : S est un minimum" : "le bas : S est un maximum"}`),
       ligne(`y_S=${n(e.yS)}`, `valeur ${haut ? "minimale" : "maximale"} de f, atteinte en x = ${String(e.xS).replace("-", "−")}`),

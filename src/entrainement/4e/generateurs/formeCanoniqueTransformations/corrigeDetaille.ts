@@ -4,7 +4,9 @@ import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } f
 import { calculerFormeGenerale, formatFormeGeneraleLatex } from "../../ui/formatFormeCanoniqueTransformations";
 import { finaliserCorrige } from "../../ui/corrigeSecondDegre1";
 import {
-  COURS_TRANSFORMER,
+  COURS_ETIREMENT,
+  COURS_FORME_CANONIQUE,
+  COURS_TRANSLATIONS,
   carreTranslate,
   coefDevant,
   facteurTexte,
@@ -92,7 +94,7 @@ function etapeCanonique(e: E): EtapeCorrection[] {
       latex("y_S=f(x_S)"),
       texte(" ; la forme canonique s'écrit "),
       latex("f(x)=a(x-x_S)^2+y_S"),
-      texte(`, avec le même a que devant x² ${COURS_TRANSFORMER}.`),
+      texte(`, avec le même a que devant x² ${COURS_FORME_CANONIQUE}.`),
     ]),
     calcul(l, lignes, [texte("Sur "), latex(formatFormeGeneraleLatex(e).replace(/\\frac/g, "\\dfrac").replace(/\s+/g, "")), texte(" :")]),
     resultat(l, [texte("Sommet "), latex(pointLatex("S", e.xS, e.yS)), texte(", forme canonique "), latex(`f(x)=${forme}`)]),
@@ -109,7 +111,7 @@ function etapeCanonique(e: E): EtapeCorrection[] {
 function etapeTh(e: E): EtapeCorrection[] {
   const l = "b";
   return [
-    utilise(l, [texte("Une translation horizontale de TH unités remplace x par "), latex("x-\\text{TH}"), texte(" ; elle amène le sommet de "), latex("y=x^2"), texte(" à l'abscisse "), latex("x_S"), texte(", donc "), latex("\\text{TH}=x_S"), texte(` ${COURS_TRANSFORMER}.`)]),
+    utilise(l, [texte("Une translation horizontale de TH unités remplace x par "), latex("x-\\text{TH}"), texte(" ; elle amène le sommet de "), latex("y=x^2"), texte(" à l'abscisse "), latex("x_S"), texte(", donc "), latex("\\text{TH}=x_S"), texte(` ${COURS_TRANSLATIONS}.`)]),
     calcul(l, [
       ligne(`\\text{TH}=x_S=${q(e.xS)}`, translationTexte(e.xS, "horizontale")),
       ligne("y=x^2", "parabole de référence"),
@@ -134,7 +136,7 @@ function etapeEvCvSox(e: E): EtapeCorrection[] {
       latex("|a|<1"),
       texte(" : compression verticale) et "),
       latex("a<0"),
-      texte(` signale une symétrie d'axe Ox (SOX) ${COURS_TRANSFORMER}.`),
+      texte(` signale une symétrie d'axe Ox (SOX) ${COURS_ETIREMENT}.`),
     ]),
     calcul(l, [
       ligne(`a=${q(A)}`, "coefficient de la forme canonique"),
@@ -156,7 +158,7 @@ function etapeTv(e: E): EtapeCorrection[] {
   const l = "d";
   const A = aFormeCanonique(e);
   return [
-    utilise(l, [texte("Une translation verticale de TV unités ajoute TV à la fonction ; elle amène le sommet à l'ordonnée "), latex("y_S"), texte(", donc "), latex("\\text{TV}=y_S"), texte(` ${COURS_TRANSFORMER}.`)]),
+    utilise(l, [texte("Une translation verticale de TV unités ajoute TV à la fonction ; elle amène le sommet à l'ordonnée "), latex("y_S"), texte(", donc "), latex("\\text{TV}=y_S"), texte(` ${COURS_TRANSLATIONS}.`)]),
     calcul(l, [
       ligne(`\\text{TV}=y_S=${q(e.yS)}`, translationTexte(e.yS, "verticale")),
       ligne(`f(x)=${formeCanoniqueLatex(A, e.xS, e.yS)}`, e.yS === 0 ? "aucune translation verticale" : e.yS > 0 ? `on ajoute ${nb(e.yS)}` : `on soustrait ${nb(-e.yS)}`),

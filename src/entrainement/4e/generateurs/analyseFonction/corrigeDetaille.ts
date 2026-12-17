@@ -6,7 +6,11 @@ import { formatFonctionOrdreLatex } from "../../ui/formatAnalyseFonction";
 import { lignesFactorisation, lignesProduitNul, finaliserCorrige } from "../../ui/corrigeSecondDegre1";
 import {
   COURS_DEBUT,
-  COURS_ETUDIER,
+  COURS_ALLURE_ET_AXE,
+  COURS_DOMAINE_IMAGE,
+  COURS_SIGNES_VARIATIONS,
+  COURS_SOMMET,
+  COURS_ZEROS,
   carreLatex,
   facteurLatex,
   lignesAbscisseSommet,
@@ -166,7 +170,7 @@ function etapeAllure(e: E, l: string): EtapeCorrection[] {
       texte(", le signe de "),
       latex("a\\cdot b"),
       texte(" situe l'axe : positif, à gauche de Oy ; négatif, à droite ; nul, sur Oy "),
-      texte(`${COURS_ETUDIER}.`),
+      texte(`${COURS_ALLURE_ET_AXE}.`),
     ]),
     calcul(l, [ligne(`a=${q(a)}${a > 0 ? ">0" : "<0"}`, a > 0 ? "parabole tournée vers le haut" : "parabole tournée vers le bas"), ...lignesAB]),
     resultat(l, [latex(a > 0 ? "a>0" : "a<0"), texte(" et "), latex(`a\\cdot b${ab > 0 ? ">0" : ab < 0 ? "<0" : "=0"}`)]),
@@ -187,7 +191,7 @@ function etapeAxeSommet(e: E, l: string): EtapeCorrection[] {
       latex("x_S"),
       texte(" : "),
       latex("y_S=f(x_S)"),
-      texte(` ${COURS_ETUDIER}.`),
+      texte(` ${COURS_SOMMET}.`),
     ]),
     calcul(l, [...lignesAbscisseSommet(a, b), ...lignesOrdonneeSommet(a, b, c, xS)]),
     resultat(l, [texte("Axe de symétrie "), latex(`x=${q(xS)}`), texte(", sommet "), latex(pointLatex("S", xS, yS))]),
@@ -214,7 +218,7 @@ function etapeImage(e: E, l: string): EtapeCorrection[] {
       latex("a<0"),
       texte(", maximum et "),
       latex("\\operatorname{im} f=]{-\\infty}\\,;\\,y_S]"),
-      texte(` ${COURS_ETUDIER}.`),
+      texte(` ${COURS_DOMAINE_IMAGE}.`),
     ]),
     calcul(l, [
       ligne(`a=${q(a)}${a > 0 ? ">0" : "<0"}`, a > 0 ? "tournée vers le haut : le sommet est le point le plus bas" : "tournée vers le bas : le sommet est le point le plus haut"),
@@ -287,7 +291,7 @@ function etapeMethode(e: E, l: string): EtapeCorrection[] {
       latex("a>0"),
       texte(", en dessous si "),
       latex("a<0"),
-      texte(`) signifie que la courbe ne coupe jamais l'axe Ox ${COURS_ETUDIER}.`),
+      texte(`) signifie que la courbe ne coupe jamais l'axe Ox ${COURS_ZEROS}.`),
     ]),
     calcul(l, lignes),
     resultat(l, [texte(`Méthode : ${LIBELLE_METHODE[cat] ?? ""}.`)]),
@@ -306,7 +310,7 @@ function etapeFactorisation(e: E, l: string): EtapeCorrection[] {
         ? [texte("Différence de deux carrés "), latex("A^2-B^2=(A-B)(A+B)"), texte(", après avoir mis a en évidence")]
         : [texte("Carré parfait "), latex("A^2\\pm 2AB+B^2=(A\\pm B)^2"), texte(", après avoir mis a en évidence")];
   const etapes: EtapeCorrection[] = [
-    utilise(l, [...cours, texte(` ${COURS_ETUDIER}.`)]),
+    utilise(l, [...cours, texte(` ${COURS_ZEROS}.`)]),
     calcul(l, lignesFactorisation(e.exercice, { nom: "f" }, forme, trinomeLatex(a, b, c))),
     resultat(l, [latex(`f(x)=${forme}`)]),
     verification(l, [texte("On redéveloppe la forme factorisée : on retrouve "), latex(`${forme}=${trinomeLatex(a, b, c)}`), texte(" ✓")]),
@@ -326,7 +330,7 @@ function etapeZeros(e: E, l: string): EtapeCorrection[] {
       : [texte("Deux zéros : "), latex(`x=${q(zeros[0]!)}`), texte(" et "), latex(`x=${q(zeros[1]!)}`)];
   const r = zeros[zeros.length - 1]!;
   return [
-    utilise(l, [texte(`Un produit est nul si et seulement si l'un de ses facteurs est nul : on égale chaque facteur contenant x à 0 ${COURS_ETUDIER}.`)]),
+    utilise(l, [texte(`Un produit est nul si et seulement si l'un de ses facteurs est nul : on égale chaque facteur contenant x à 0 ${COURS_ZEROS}.`)]),
     calcul(l, lignesProduitNul(forme), [texte("Sur "), latex(`f(x)=${forme}`), texte(" :")]),
     resultat(l, res),
     verification(l, [texte("On remplace x par un zéro dans f(x) : on doit trouver 0."), texte("")], lignesValeur(a, b, c, r, `f\\left(${q(r)}\\right)`)),
@@ -353,7 +357,7 @@ function etapeTableau(e: E, l: string): EtapeCorrection[] {
       texte("Signe : à l'extérieur des zéros, f(x) a le signe de a ; entre deux zéros, le signe opposé ; sans zéro, le signe de a partout. Variation : f change de sens au sommet, "),
       texte(a > 0 ? "décroissante puis croissante si " : "croissante puis décroissante si "),
       latex(a > 0 ? "a>0" : "a<0"),
-      texte(` ${COURS_ETUDIER}.`),
+      texte(` ${COURS_SIGNES_VARIATIONS}.`),
     ]),
     calcul(l, lignes),
     { ...resultat(l, [texte("Tableau de signes et de variation de f :")]), figureHtml: tableauSigneVariationHtml(e) },

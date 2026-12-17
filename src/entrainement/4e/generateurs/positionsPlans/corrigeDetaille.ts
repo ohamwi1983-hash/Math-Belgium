@@ -4,7 +4,7 @@ import type { ExerciceDeuxPlans, ExercicePositionsPlans, ExerciceTroisPlans } fr
 import {
   COURS_DEUX_PLANS,
   COURS_PARALLELISME,
-  COURS_PERCEE,
+  COURS_INTERSECTION_PLANS,
   COURS_TROIS_PLANS,
   dansPlan,
   droiteTex,
@@ -106,7 +106,7 @@ function etapesDeuxPlans(e: ExerciceDeuxPlans, paireConfirmee: [number, number] 
     const paire = paireConfirmee ?? e.paireAttendue!;
     const fp = avecConstruits(e, f, paire);
     etapes.push(
-      utilise("b", phrase(`Deux points distincts communs aux deux plans donnent leur droite d'intersection ${COURS_PERCEE} : un point nommé qui est dans les deux plans, ou le point de rencontre d'une droite de chaque plan tracées dans une même face.`)),
+      utilise("b", phrase(`Deux points distincts communs aux deux plans donnent leur droite d'intersection ${COURS_INTERSECTION_PLANS} : un point nommé qui est dans les deux plans, ou le point de rencontre d'une droite de chaque plan tracées dans une même face.`)),
       calcul("b", lignesSecants(e, fp, paire)),
       { ...resultat("b", phrase(`La droite d'intersection des plans $${P}$ et $${planTex(q)}$ est $${droiteTex(...paire2(droitePaire(e, paire).slice(1, -1)))}$. ${legendeFigureFinale(e)}`)), figureHtml: figurePositionsPlansSvg(e, { mode: "papier", ...elementsFigureFinale(e, paire) }) },
       piege("b", [texte("Deux droites qui se croisent sur le dessin ne se coupent pas forcément : il faut qu'elles soient dans une même face, sinon elles peuvent être gauches. Et deux triangles qui ne se touchent pas sur le dessin peuvent appartenir à des plans sécants : un plan est infini.")]),

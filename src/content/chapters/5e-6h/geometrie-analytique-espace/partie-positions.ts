@@ -342,7 +342,7 @@ export const sectionsPositions: ChapterSection[] = [
     blocks: [
       {
         kind: 'para',
-        text: R`En 4e, tu as cherché le point de percée d'une droite dans un plan par une construction ([[4e/geometrie-dans-espace#percee]]). Avec les équations, il suffit d'un calcul. On remplace les coordonnées d'un point de la droite, écrites avec $\lambda$, dans l'équation du plan.`,
+        text: R`En 4e, tu as cherché le point de percée d'une droite dans un plan par une construction ([[4e/geometrie-dans-espace#point-de-percee]]). Avec les équations, il suffit d'un calcul. On remplace les coordonnées d'un point de la droite, écrites avec $\lambda$, dans l'équation du plan.`,
       },
       { kind: 'illustration', illustration: figPercee },
       {

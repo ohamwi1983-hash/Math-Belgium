@@ -1,7 +1,7 @@
 import type { EtapeCorrection, LigneCalcul } from "../../../export/genererFeuilleExercices";
 import { calcul, ligne, piege, resultat, texte, utilise } from "../../../export/corrigeTableau";
 import type { ExerciceTroisPointsAlignes, PointIntersectionNomme } from "../../core/demontrerParallelisme.types";
-import { COURS_DEUX_PLANS, COURS_PERCEE, COURS_PLAN, dL, paralleleL } from "../../ui/corrigeEspace2";
+import { COURS_DEUX_PLANS, COURS_INTERSECTION_PLANS, COURS_PLAN, dL, paralleleL } from "../../ui/corrigeEspace2";
 import { figureTroisPointsAlignesSvg } from "../../ui/figureTroisPointsAlignes";
 import { conclusionEcranAlignes, dA, droiteFinale, nomsConstruits, reponseEcranAlignes } from "../../ui/formatTroisPointsAlignes";
 
@@ -70,7 +70,7 @@ function corrigeToit(e: E): EtapeCorrection[] {
   const commun = x.droiteBase.find((s) => y.droiteBase.includes(s))!;
   return [
     utilise("a", [
-      texte(`Théorème du toit : si deux plans sécants contiennent chacun une droite, et que ces deux droites sont parallèles, la droite d'intersection des deux plans est parallèle à ces deux droites ${COURS_PERCEE}.`),
+      texte(`Théorème du toit : si deux plans sécants contiennent chacun une droite, et que ces deux droites sont parallèles, la droite d'intersection des deux plans est parallèle à ces deux droites ${COURS_INTERSECTION_PLANS}.`),
     ]),
     calcul("a", [
       ligne(`${PLAN_HAUT}\\cap${PLAN_BASE}=${dL(D)}`, "à démontrer : étape 2"),
@@ -89,7 +89,7 @@ function corrigeToit(e: E): EtapeCorrection[] {
     ]),
     resultat("b", [texte(conclusionEcranAlignes(e, 1))]),
     piege("b", [texte(`${noms} sont sur les côtés prolongés, en dehors des triangles MNP et ABC : ce sont les plans, illimités, qui les contiennent.`)]),
-    utilise("c", [texte(`Théorème du toit ${COURS_PERCEE}.`)]),
+    utilise("c", [texte(`Théorème du toit ${COURS_INTERSECTION_PLANS}.`)]),
     calcul("c", [
       ligne(`${dL(h)}\\subset${PLAN_HAUT}`, `${h[0]} et ${h[1]} sont deux points du plan ${PLAN_HAUT}`),
       ligne(`${dL(b)}\\subset${PLAN_BASE}`, `${b[0]} et ${b[1]} sont deux points du plan ${PLAN_BASE}`),

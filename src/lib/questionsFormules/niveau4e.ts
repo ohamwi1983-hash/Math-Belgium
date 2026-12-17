@@ -7,22 +7,28 @@ export const FORMULES_4E: BanqueFormules = {
 
   // ── Ch. 1 — La fonction du second degré ────────────────────────────────────────────────────────
   'fonction-second-degre': {
-    etudier: [
+    'allure-parabole': [
       {
         id: r`$a>0$ → minimum — $a<0$ → maximum`,
         enonce: r`Pour la parabole d'équation $y = ax^2+bx+c$, que t'apprend le signe de $a$ ? Que représente $c$ sur le graphique ?`,
         corrige: r`$a > 0$ : la parabole est tournée vers le haut, son sommet est un minimum ; $a < 0$ : tournée vers le bas, son sommet est un maximum. $c = f(0)$ est l'ordonnée à l'origine : la parabole passe par $(0\,;\,c)$.`,
       },
+    ],
+    'lire-coefficients': [
       {
         id: r`axe à gauche de Oy ⟺ a et b de même signe ; axe à droite ⟺ signes opposés ; axe = Oy ⟺ $b = 0$`,
         enonce: r`Comment trouve-t-on le signe de $b$ dans $y = ax^2+bx+c$ à partir de la position de l'axe de symétrie par rapport à l'axe $Oy$ ?`,
         corrige: r`Axe à gauche de $Oy$ ($x_S < 0$) : $a$ et $b$ ont le même signe ; axe à droite ($x_S > 0$) : signes opposés ; axe confondu avec $Oy$ : $b = 0$.`,
       },
+    ],
+    'tableau-valeurs': [
       {
         id: r`différence seconde $= 2a$`,
         enonce: r`Dans un tableau de valeurs où $x$ avance de 1 en 1, à quoi reconnaît-on une fonction du second degré ? Que vaut alors la différence seconde ?`,
         corrige: r`Les différences secondes sont constantes (des différences premières constantes signalent le premier degré) ; la différence seconde vaut $2a$.`,
       },
+    ],
+    'sommet-axe': [
       {
         id: r`$x_S = -\dfrac{b}{2a}$`,
         enonce: r`Donne les coordonnées du sommet $S$ de la parabole d'équation $y = ax^2+bx+c$, puis l'équation de son axe de symétrie.`,
@@ -33,23 +39,29 @@ export const FORMULES_4E: BanqueFormules = {
         enonce: r`Deux points de la parabole ont la même ordonnée : $f(x_1) = f(x_2)$ (par exemple deux zéros). Que vaut alors $x_S$ ?`,
         corrige: r`$x_S = \dfrac{x_1+x_2}{2}$ : l'axe de symétrie passe par le milieu.`,
       },
+    ],
+    'domaine-image': [
       {
         id: r`$\operatorname{dom} f = \mathbb{R}$`,
         enonce: r`Donne le domaine et l'image de $f(x) = ax^2+bx+c$, de sommet $S(x_S\,;\,y_S)$, selon le signe de $a$.`,
         corrige: r`$\operatorname{dom} f = \mathbb{R}$ ; si $a > 0$, $\operatorname{im} f = [y_S\,;\,{+\infty}[$ ; si $a < 0$, $\operatorname{im} f = ]{-\infty}\,;\,y_S]$.`,
       },
+    ],
+    'signes-variations': [
       {
         id: r`entre les zéros : signe opposé à $a$`,
         enonce: r`La fonction $f(x) = ax^2+bx+c$ a deux zéros $x_1 < x_2$. Quel est le signe de $f(x)$ entre les zéros ? À l'extérieur des zéros ? Et si $f$ n'a aucun zéro, ou un zéro double ?`,
         corrige: r`Entre les zéros : signe opposé à celui de $a$ ; à l'extérieur : signe de $a$. Sans zéro : signe de $a$ partout ; zéro double : signe de $a$ des deux côtés.`,
       },
     ],
-    transformer: [
+    'translations': [
       {
         id: r`$y=(x-p)^2+q$ — translation horizontale $p$, verticale $q$`,
         enonce: r`Par rapport à la parabole $y = x^2$, quel est l'effet de $p$ et de $q$ dans $y = (x-p)^2+q$ ? Où se trouve le sommet ?`,
         corrige: r`Translation horizontale de $p$ unités (vers la droite si $p > 0$, vers la gauche si $p < 0$) et translation verticale de $q$ unités ; sommet $(p\,;\,q)$.`,
       },
+    ],
+    'etirement-symetrie': [
       {
         id: r`$|a|>1$ étire (EV), $0<|a|<1$ comprime (CV) ; $a<0$ retourne la courbe (SOX)`,
         enonce: r`Quel est l'effet du coefficient $a$ dans $y = ax^2$ par rapport à $y = x^2$, selon que $|a| > 1$, $0 < |a| < 1$ ou $a < 0$ ?`,
@@ -60,6 +72,8 @@ export const FORMULES_4E: BanqueFormules = {
         enonce: r`Sur le graphique d'une parabole de sommet $S(x_S\,;\,y_S)$, comment lit-on la valeur de $a$ ?`,
         corrige: r`À partir du sommet, on avance de 1 vers la droite : la courbe passe par $(x_S+1\,;\,y_S+a)$, elle monte de $a$ (descend si $a < 0$).`,
       },
+    ],
+    'forme-canonique': [
       {
         id: r`$f(x)=a(x-x_S)^2+y_S$, sommet $S(x_S\,;\,y_S)$`,
         enonce: r`Écris la forme canonique d'une fonction du second degré de coefficient $a$ et de sommet $S(x_S\,;\,y_S)$.`,
@@ -75,13 +89,15 @@ export const FORMULES_4E: BanqueFormules = {
         enonce: r`Écris $ax^2+bx+c$ sous forme canonique, en fonction de $a$, $b$ et $c$.`,
         corrige: r`$ax^2+bx+c = a\left(x+\dfrac{b}{2a}\right)^2+c-\dfrac{b^2}{4a}$.`,
       },
+    ],
+    'trois-ecritures': [
       {
         id: r`$ax^2+bx+c$ (lit c) — $a(x-x_S)^2+y_S$ (lit S) — $a(x-x_1)(x-x_2)$ (lit les zéros)`,
         enonce: r`Donne les trois écritures d'une fonction du second degré (développée, canonique, factorisée) et ce que chacune permet de lire directement.`,
         corrige: r`Développée $ax^2+bx+c$ : le point $(0\,;\,c)$ ; canonique $a(x-x_S)^2+y_S$ : le sommet $S(x_S\,;\,y_S)$ et l'axe $x = x_S$ ; factorisée $a(x-x_1)(x-x_2)$ : les zéros $x_1$ et $x_2$.`,
       },
     ],
-    utiliser: [
+    'optimum': [
       {
         id: r`optimum réel $=$ sommet`,
         enonce: r`Dans un problème d'optimisation modélisé par une fonction du second degré, où se trouve l'optimum ? Que fait-on si le sommet n'est pas dans le domaine de validité ?`,
@@ -89,6 +105,7 @@ export const FORMULES_4E: BanqueFormules = {
       },
     ],
   },
+
 
   // ── Ch. 2 — Équations et inéquations du second degré ───────────────────────────────────────────
   'equations-inequations-second-degre': {
@@ -824,12 +841,14 @@ export const FORMULES_4E: BanqueFormules = {
         corrige: r`Si deux droites sécantes de l'un sont parallèles à deux droites de l'autre.`,
       },
     ],
-    percee: [
+    'point-de-percee': [
       {
         id: 'percee-plan-auxiliaire',
         enonce: r`Décris la méthode du plan auxiliaire pour trouver le point de percée d'une droite $d$ dans un plan $\alpha$.`,
         corrige: r`On choisit un plan auxiliaire $\pi$ qui contient $d$ et qui coupe $\alpha$ ; on détermine la droite $b$ commune à $\pi$ et $\alpha$ ; le point de percée est l'intersection de $d$ et $b$, coplanaires dans $\pi$.`,
       },
+    ],
+    'intersection-plans': [
       {
         id: 'percee-theoreme-toit',
         enonce: r`Énonce le théorème du toit : deux plans sécants contiennent chacun une droite, et ces deux droites sont parallèles. Que peut-on dire de la droite d'intersection des deux plans ?`,
