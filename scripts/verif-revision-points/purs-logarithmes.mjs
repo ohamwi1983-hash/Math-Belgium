@@ -176,7 +176,9 @@ try {
     if (!ANCIENS[s.id]) {
       const { ajout, partie, cartes: nCartes } = GARDES[s.id]
       egal(sectionApres(s.id).blocks.length, s.blocks.length + ajout, `${s.id} : même nombre de blocs (+${ajout} à la fin)`)
-      for (const champ of ['essentiel', 'enTroisPhrases', 'utilise', 'title', 'kicker', 'titreCourt']) egal(sectionBrute(s.id)[champ], s[champ], `${s.id} : « ${champ} » inchangé`)
+      // Prérequis vers « Fonctions réciproques & cyclométriques », redécoupé depuis (17/12/2026) : cible suivie vers son héritier.
+      const suiviRecip = (u) => u?.map((x) => ({ ...x, cible: x.cible.replace(/^6e-6h\/fonctions-reciproques-cyclometriques#reciproques$/, '6e-6h/fonctions-reciproques-cyclometriques#trouver-reciproque') }))
+      for (const champ of ['essentiel', 'enTroisPhrases', 'utilise', 'title', 'kicker', 'titreCourt']) egal(sectionBrute(s.id)[champ], champ === 'utilise' ? suiviRecip(s[champ]) : s[champ], `${s.id} : « ${champ} » inchangé`)
       egal(sectionBrute(s.id).cartes.slice(0, s.cartes.length), s.cartes, `${s.id} : cartes d'avant inchangées, à leur rang`)
       egal(sectionBrute(s.id).cartes.length, s.cartes.length + nCartes, `${s.id} : +${nCartes} carte(s) à la fin`)
       egal(sectionBrute(s.id).partie, partie, `${s.id} : partie « ${partie} »`)
