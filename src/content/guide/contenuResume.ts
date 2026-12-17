@@ -6,15 +6,15 @@ export const CONTENU: ResumeContenu = {
  "chiffres": {
   "annees": 5,
   "chapitres": 41,
-  "points": 434,
+  "points": 439,
   "exercices": 650,
   "quiz": 35,
   "ateliers": 293,
-  "exemples": 1479,
+  "exemples": 1484,
   "demonstrations": 398,
-  "cartes": 1564,
+  "cartes": 1578,
   "mots": 2140,
-  "figures": 752
+  "figures": 757
  },
  "annees": [
   {
@@ -358,11 +358,11 @@ export const CONTENU: ResumeContenu = {
     {
      "slug": "fonctions-reciproques-cyclometriques",
      "titre": "Fonctions réciproques & cyclométriques",
-     "points": 6,
+     "points": 11,
      "exercices": 14,
      "ateliers": 11,
-     "exemples": 22,
-     "cartes": 24,
+     "exemples": 27,
+     "cartes": 38,
      "mots": 53
     },
     {
