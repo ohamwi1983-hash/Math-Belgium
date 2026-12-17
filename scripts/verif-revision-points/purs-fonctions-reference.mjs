@@ -81,7 +81,12 @@ const verifier = (cond, message) => {
 const egal = (a, b, message) => verifier(JSON.stringify(a) === JSON.stringify(b), `${message}\n    attendu ${JSON.stringify(b)}\n    obtenu  ${JSON.stringify(a)}`)
 // « La fonction du second degré » a été redécoupée en parallèle (fusion de 75dfdaf6) : son ancien point « transformer »
 // est devenu « translations », et ses liens dans ce chapitre ont suivi. On les ramène à l'ancienne cible avant de comparer.
-const versAvantSD = (texte) => texte.replaceAll('4e/fonction-second-degre#translations', '4e/fonction-second-degre#transformer')
+const versAvantSD = (texte) =>
+  texte
+    .replaceAll('4e/fonction-second-degre#translations', '4e/fonction-second-degre#transformer')
+    // « Équations et inéquations du second degré », redécoupée elle aussi : son ancien point « resoudre » a pour héritier
+    // principal « formule-discriminant » (lien `utilise` du point gardé « algebrique », suivi par l'agent qui la redécoupe).
+    .replaceAll('4e/equations-inequations-second-degre#formule-discriminant', '4e/equations-inequations-second-degre#resoudre')
 const formules = (x) => [...JSON.stringify(x).matchAll(/\$([^$]+)\$/g)].map((m) => m[1]).sort()
 const somme = (l) => l.reduce((n, x) => n + x, 0)
 
@@ -157,7 +162,7 @@ try {
     if (!ANCIENS[s.id]) {
       const { ajout, partie, cartes: nCartes } = GARDES[s.id]
       egal(sectionApres(s.id).blocks.length, s.blocks.length + ajout, `${s.id} : même nombre de blocs (+${ajout} à la fin)`)
-      for (const champ of ['essentiel', 'enTroisPhrases', 'utilise', 'title', 'kicker', 'titreCourt']) egal(sectionBrute(s.id)[champ], s[champ], `${s.id} : « ${champ} » inchangé`)
+      for (const champ of ['essentiel', 'enTroisPhrases', 'utilise', 'title', 'kicker', 'titreCourt']) egal(JSON.parse(versAvantSD(JSON.stringify(sectionBrute(s.id)[champ] ?? null))), s[champ] ?? null, `${s.id} : « ${champ} » inchangé`)
       egal(sectionBrute(s.id).cartes.slice(0, s.cartes.length), s.cartes, `${s.id} : cartes d'avant inchangées, à leur rang`)
       egal(sectionBrute(s.id).cartes.length, s.cartes.length + nCartes, `${s.id} : +${nCartes} carte(s) à la fin`)
       egal(sectionBrute(s.id).partie, partie, `${s.id} : partie « ${partie} »`)
