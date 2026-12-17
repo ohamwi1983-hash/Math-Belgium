@@ -246,8 +246,9 @@ try {
     const texte = await page.locator('.lanceur-projection').innerText().catch(() => '')
     verifier(/2 diapos annotées dans ces points/.test(texte), `lanceur ?etape=${RE} : 2 diapos annotées d'avant dans « … sans discriminant » (« ${(texte.match(/[^\n]*annotée[^\n]*/) ?? [''])[0]} »)`)
     const coche = await page.locator('input[type="checkbox"]:checked').evaluateAll((l) => l.map((x) => x.closest('label')?.textContent?.trim().slice(0, 50)))
-    verifier(coche.length >= 1 && /sans discriminant/i.test(coche[0] ?? '') && !coche.some((t) => /formule du discriminant/i.test(t ?? '')), `lanceur : l'héritier principal « … sans discriminant » est coché, seul (${coche.slice(0, 5).join(' | ')})`)
-    await page.locator('label').filter({ hasText: /La formule du discriminant/ }).first().click()
+    verifier(coche.length >= 1 && /sans discriminant/i.test(coche[0] ?? '') && !coche.some((t) => /le discriminant/i.test(t ?? '')), `lanceur : l'héritier principal « … sans discriminant » est coché, seul (${coche.slice(0, 5).join(' | ')})`)
+    // Le lanceur affiche les titres COURTS (« Le discriminant »).
+    await page.locator('label.lanceur-etape').filter({ hasText: /Le discriminant/ }).first().click()
     await page.waitForFunction(() => /3 diapos annotées dans ces points/.test(document.body.innerText), null, { timeout: 10000 }).catch(() => {})
     const texte3 = await page.locator('.lanceur-projection').innerText().catch(() => '')
     verifier(/3 diapos annotées dans ces points/.test(texte3), `lanceur : avec « La formule du discriminant », les 3 diapos annotées d'avant (« ${(texte3.match(/[^\n]*annotée[^\n]*/) ?? [''])[0]} »)`)

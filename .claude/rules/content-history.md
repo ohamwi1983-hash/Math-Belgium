@@ -6001,13 +6001,18 @@ leur id (numéro et partie changés).
   Vérifiés exacts : S2 (S = {1,5 ; 1}, {0 ; 1,2}), S7 (]←, −2] ∪ [3,5 ; →[), S8 (13⁄2 et 8, x = 8 rejeté), S9, S10 (deux exemples).
 - **Preuves** : `scripts/verif-revision-points/purs-equations-second-degre.mjs` (762 contrôles : 152 anciens blocs (146 identiques,
   6 retouchés), 18 nouveaux ; cartes, « Formule », démonstrations, compréhension, tables, stockages, carnet, ordre, plans,
-  corrections), `navigateur-equations-second-degre.mjs` (Playwright, faux Supabase, classe 4e C, anciennes adresses : NAV contrôles)
-  et `chapitre.mjs` avec `CHAPITRE_VERIF=equations-second-degre` (CHAP contrôles : 390 ⁄ 1 280 px, clair ⁄ sombre, 0 « $ », 0 erreur
+  corrections), `navigateur-equations-second-degre.mjs` (Playwright, faux Supabase, classe 4e C, anciennes adresses : 34 contrôles)
+  et `chapitre.mjs` avec `CHAPITRE_VERIF=equations-second-degre` (264 contrôles : 390 ⁄ 1 280 px, clair ⁄ sombre, 0 « $ », 0 erreur
   KaTeX, 0 débordement, 0 erreur console). `purs-geometrie-analytique.mjs` (`versAvantEq`) et `ajouts-calcul-vectoriel.mjs` ramènent
   les liens suivis à `#resoudre` avant de comparer (ce dernier ramène aussi `#vectorielle-parametriques` à `#reperer` : il échouait
   depuis le redécoupage de la géométrie analytique). Tests mis à jour : `verif-series/repartition.test.ts` (plus aucun point n'a 3 démonstrations ni 6 questions « Formule » : démonstrations prises au point « orthogonalité » du « Calcul vectoriel », une formule par série), `verif-panneau-eval/purs.test.ts`,
   `verif-projection/verif-annotations-classe.mjs`, `verif-renumerotation/verif-projection-generateur.mjs` (ordre inversé : le point 10
-  « L'inconnue au dénominateur » devient le 4). VERIFS
+  « L'inconnue au dénominateur » devient le 4). Vérifié après la fusion de la fonction du second degré redécoupée :
+  `verif-espace/verif.mjs` (382) et `verif-pas-compris.mjs` (867) sur le build de test, `verif-projection-generateur.mjs` (8),
+  `verif-annotations-classe.mjs` (103), `tester-page-classe-eleve.mjs` (82), `verif-series` (993), `verif-panneau-eval` (73), guide
+  (`verif-guide` 1 417, `verif-contenu` 539, `verif-galeries` 225), les quinze `purs*.mjs` et `ajouts-calcul-vectoriel.mjs` (471)
+  l'un après l'autre, `controle:lisibilite`, `controle:lecture`, `test:lecture` (231), `verifier-enonces-evaluation`, `npm run build`
+  (144 pages). Toutes les valeurs nouvelles refaites avec sympy (45 contrôles).
 
 ## 5e (4h), Chapitre 2 — lots B, C et D de l'audit (générateurs 5gen6–5gen13)
 

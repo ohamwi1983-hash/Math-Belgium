@@ -573,6 +573,8 @@ Leçons du redécoupage de la 4e « Équations et inéquations du second degré 
 - deux chapitres qui se citent, redécoupés EN PARALLÈLE (fonction du second degré ⁄ équations du second degré) : après la fusion, la
   seconde branche met à jour les liens de l'autre chapitre vers elle (commit séparé) et chaque `purs-*.mjs` ramène les ids NOUVEAUX
   de l'autre chapitre à ses anciens points avant de comparer (`versAvantEq`, `versAvantFsd`, many-to-one : table « ancien → nouveaux ») ;
+- dans `navigateur-<chapitre>.mjs`, le lanceur de projection affiche les titres COURTS (`titreCourt` : « Le discriminant »), pas le
+  `title` : y chercher une case par son titre court (`label.lanceur-etape`) ;
 - `chapitre.mjs` : `CHAPITRE_VERIF=equations-second-degre`.
 
 ## Chapitres autonomes : jamais de numéro de chapitre, liens nommés, champ `utilise`

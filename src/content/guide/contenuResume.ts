@@ -6,15 +6,15 @@ export const CONTENU: ResumeContenu = {
  "chiffres": {
   "annees": 5,
   "chapitres": 41,
-  "points": 459,
+  "points": 464,
   "exercices": 650,
   "quiz": 35,
   "ateliers": 293,
-  "exemples": 1511,
-  "demonstrations": 402,
-  "cartes": 1624,
-  "mots": 2143,
-  "figures": 769
+  "exemples": 1522,
+  "demonstrations": 403,
+  "cartes": 1637,
+  "mots": 2144,
+  "figures": 771
  },
  "annees": [
   {
@@ -34,12 +34,12 @@ export const CONTENU: ResumeContenu = {
     {
      "slug": "equations-inequations-second-degre",
      "titre": "Équations et inéquations du second degré",
-     "points": 8,
+     "points": 13,
      "exercices": 18,
      "ateliers": 12,
-     "exemples": 30,
-     "cartes": 24,
-     "mots": 50
+     "exemples": 41,
+     "cartes": 37,
+     "mots": 51
     },
     {
      "slug": "caracteristiques-fonctions-reference",
