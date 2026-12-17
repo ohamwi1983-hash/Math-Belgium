@@ -1357,75 +1357,8 @@ export const statistiqueDescriptive: ChapterContent = {
       ],
     },
     {
-      id: 'etendue',
-      number: 9,
-      title: 'L\'étendue : un premier nombre pour la dispersion',
-      kicker: 'étendue = max − min : rapide, mais deux valeurs seulement',
-      titreCourt: 'L\'étendue',
-      partie: 'Mesurer la dispersion',
-      essentiel: [
-        R`La **dispersion** dit si les valeurs sont serrées ou étalées autour du centre.`,
-        R`Étendue $= \max - \min$. Elle est rapide à calculer, mais elle ne regarde que les deux valeurs extrêmes.`,
-      ],
-      enTroisPhrases: [
-        R`Deux séries de même moyenne peuvent être serrées ou très étalées.`,
-        R`L'étendue mesure cet étalement : la plus grande valeur moins la plus petite.`,
-        R`Une seule valeur extrême suffit à changer toute l'étendue.`,
-      ],
-      origineCartes: [null, null],
-      origineBlocs: ['dispersion:0', 'dispersion:1', 'dispersion:2', 'dispersion:3', 'dispersion:4', null, null],
-      cartes: [
-        { question: R`Notes 8, 11, 12, 15 et 17 : quelle est l'étendue ?`, reponse: R`$17 - 8 = 9$.` },
-        { question: R`Pourquoi l'étendue ne suffit-elle pas pour décrire la dispersion ?`, reponse: R`Elle ne regarde que le minimum et le maximum. Elle ne voit rien de ce qui se passe entre les deux.` },
-      ],
-      blocks: [
-        { kind: 'video', title: 'Étendue, variance et écart-type', youtubeId: 'C7z8U5OC_QI' },
-        {
-          kind: 'intuition',
-          label: 'Pourquoi un nombre pour la dispersion ?',
-          text:
-            'Deux groupes d\'élèves peuvent avoir exactement la même moyenne, 12/20, sans se ressembler du ' +
-            'tout. Dans l\'un, presque tout le monde a entre 10 et 14. Dans l\'autre, la moitié a 20/20 et ' +
-            'l\'autre moitié a 4/20. La moyenne seule ne fait **aucune** différence entre ces deux ' +
-            'groupes. Il faut un autre nombre, qui mesure à quel point les valeurs s\'écartent du centre. ' +
-            'C\'est le sujet de cette partie du chapitre.',
-        },
-        {
-          kind: 'para',
-          text:
-            'La **moyenne** résume le centre d\'une série. Mais deux séries de même moyenne peuvent être ' +
-            'très différentes. L\'une est serrée autour de x̄, l\'autre très étalée. L\'étendue, la variance et l\'écart-type ' +
-            'mesurent justement cet étalement : on l\'appelle la **dispersion**.',
-        },
-        { kind: 'subheading', text: 'L\'étendue' },
-        {
-          kind: 'para',
-          text:
-            'C\'est le plus simple des trois : $\\text{étendue} = \\max - \\min$. Il est rapide à ' +
-            'calculer. Mais il ne tient compte que des deux valeurs extrêmes. Il ne voit rien de ce qui ' +
-            'se passe entre les deux.',
-        },
-        {
-          kind: 'exemple',
-          badge: 'deux séries, même étendue',
-          formula: R`Série A : 2, 10, 10, 10, 10, 18. Série B : 2, 3, 4, 16, 17, 18. Compare leurs moyennes, leurs étendues et leurs valeurs.`,
-          steps: [
-            { tag: 'moyennes', text: R`A : $\dfrac{60}{6} = 10$. B : $\dfrac{60}{6} = 10$. Même moyenne.` },
-            { tag: 'étendues', text: R`A : $18 - 2 = 16$. B : $18 - 2 = 16$. Même étendue.` },
-            { tag: 'regarder les valeurs', text: R`Dans A, quatre valeurs sur six sont pile sur la moyenne. Dans B, aucune n'en est proche : les valeurs sont aux deux bouts.` },
-          ],
-          result: { tag: 'conclusion', text: R`Même moyenne et même étendue, mais pas la même dispersion. Il faut d'autres nombres : l'écart interquartile et l'écart-type.` },
-        },
-        {
-          kind: 'piege',
-          label: 'Une seule valeur accidentelle',
-          text: R`Les notes d'un groupe sont 11, 12, 12, 13 et 14. L'étendue vaut $14 - 11 = 3$. Un élève absent reçoit 0 : l'étendue saute à $14 - 0 = 14$. Les autres notes sont pourtant toujours aussi serrées. Avant de conclure, regarde si une valeur extrême fausse l'étendue.`,
-        },
-      ],
-    },
-    {
       id: 'boite',
-      number: 10,
+      number: 9,
       title: 'La boîte à moustaches',
       kicker: 'min, Q1, médiane, Q3, max — un résumé visuel en 5 nombres',
       titreCourt: 'Boîte à moustaches',
@@ -1623,6 +1556,73 @@ export const statistiqueDescriptive: ChapterContent = {
         {
           kind: 'para',
           text: R`Les trois médianes valent 30. Mais la moitié centrale de B tient entre 25 et 35 : sa boîte est la plus petite. Plus la courbe monte vite autour de 50 %, plus la boîte est étroite. La médiane de B est donc la plus représentative : beaucoup de valeurs sont proches d'elle.`,
+        },
+      ],
+    },
+    {
+      id: 'etendue',
+      number: 10,
+      title: 'L\'étendue : un premier nombre pour la dispersion',
+      kicker: 'étendue = max − min : rapide, mais deux valeurs seulement',
+      titreCourt: 'L\'étendue',
+      partie: 'Mesurer la dispersion',
+      essentiel: [
+        R`La **dispersion** dit si les valeurs sont serrées ou étalées autour du centre.`,
+        R`Étendue $= \max - \min$. Elle est rapide à calculer, mais elle ne regarde que les deux valeurs extrêmes.`,
+      ],
+      enTroisPhrases: [
+        R`Deux séries de même moyenne peuvent être serrées ou très étalées.`,
+        R`L'étendue mesure cet étalement : la plus grande valeur moins la plus petite.`,
+        R`Une seule valeur extrême suffit à changer toute l'étendue.`,
+      ],
+      origineCartes: [null, null],
+      origineBlocs: ['dispersion:0', 'dispersion:1', 'dispersion:2', 'dispersion:3', 'dispersion:4', null, null],
+      cartes: [
+        { question: R`Notes 8, 11, 12, 15 et 17 : quelle est l'étendue ?`, reponse: R`$17 - 8 = 9$.` },
+        { question: R`Pourquoi l'étendue ne suffit-elle pas pour décrire la dispersion ?`, reponse: R`Elle ne regarde que le minimum et le maximum. Elle ne voit rien de ce qui se passe entre les deux.` },
+      ],
+      blocks: [
+        { kind: 'video', title: 'Étendue, variance et écart-type', youtubeId: 'C7z8U5OC_QI' },
+        {
+          kind: 'intuition',
+          label: 'Pourquoi un nombre pour la dispersion ?',
+          text:
+            'Deux groupes d\'élèves peuvent avoir exactement la même moyenne, 12/20, sans se ressembler du ' +
+            'tout. Dans l\'un, presque tout le monde a entre 10 et 14. Dans l\'autre, la moitié a 20/20 et ' +
+            'l\'autre moitié a 4/20. La moyenne seule ne fait **aucune** différence entre ces deux ' +
+            'groupes. Il faut un autre nombre, qui mesure à quel point les valeurs s\'écartent du centre. ' +
+            'C\'est le sujet de ce point et des suivants.',
+        },
+        {
+          kind: 'para',
+          text:
+            'La **moyenne** résume le centre d\'une série. Mais deux séries de même moyenne peuvent être ' +
+            'très différentes. L\'une est serrée autour de x̄, l\'autre très étalée. L\'étendue, la variance et l\'écart-type ' +
+            'mesurent justement cet étalement : on l\'appelle la **dispersion**.',
+        },
+        { kind: 'subheading', text: 'L\'étendue' },
+        {
+          kind: 'para',
+          text:
+            'C\'est le plus simple des trois : $\\text{étendue} = \\max - \\min$. Il est rapide à ' +
+            'calculer. Mais il ne tient compte que des deux valeurs extrêmes. Il ne voit rien de ce qui ' +
+            'se passe entre les deux.',
+        },
+        {
+          kind: 'exemple',
+          badge: 'deux séries, même étendue',
+          formula: R`Série A : 2, 10, 10, 10, 10, 18. Série B : 2, 3, 4, 16, 17, 18. Compare leurs moyennes, leurs étendues et leurs valeurs.`,
+          steps: [
+            { tag: 'moyennes', text: R`A : $\dfrac{60}{6} = 10$. B : $\dfrac{60}{6} = 10$. Même moyenne.` },
+            { tag: 'étendues', text: R`A : $18 - 2 = 16$. B : $18 - 2 = 16$. Même étendue.` },
+            { tag: 'regarder les valeurs', text: R`Dans A, quatre valeurs sur six sont pile sur la moyenne. Dans B, aucune n'en est proche : les valeurs sont aux deux bouts.` },
+          ],
+          result: { tag: 'conclusion', text: R`Même moyenne et même étendue, mais pas la même dispersion. Il faut d'autres nombres : l'écart interquartile et l'écart-type.` },
+        },
+        {
+          kind: 'piege',
+          label: 'Une seule valeur accidentelle',
+          text: R`Les notes d'un groupe sont 11, 12, 12, 13 et 14. L'étendue vaut $14 - 11 = 3$. Un élève absent reçoit 0 : l'étendue saute à $14 - 0 = 14$. Les autres notes sont pourtant toujours aussi serrées. Avant de conclure, regarde si une valeur extrême fausse l'étendue.`,
         },
       ],
     },

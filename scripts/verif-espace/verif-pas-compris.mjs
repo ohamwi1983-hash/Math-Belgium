@@ -60,23 +60,23 @@ function donneesPasCompris(sans0014 = false, sans0015 = false, sans0016 = false,
   // 0015 : passage désigné (rang du bloc + type) ; sans 0015, les colonnes n'existent pas.
   const s = (section, reponse, jour = '2026-11-26', bloc = null, bloc_type = null, question = null, id = `s-${Math.random()}`) => ({ id, classe_id: C4C, proprietaire: UID, chapitre: '4e/statistique-descriptive', section, reponse, jour, ...(sans0015 ? {} : { bloc, bloc_type }), ...(sans0015 || sans0016 ? {} : { question }) })
   d.tables.pas_compris_signalements = [
-    s('position', 'exemple', '2026-11-26', 10, 'exempleLibre', QUESTION_BRUTE, 'q-brute'),
-    s('position', 'exemple', '2026-11-26', 10, 'exempleLibre', 'Je ne vois pas d’où vient le 13.', 'q-treize'),
-    s('position', 'exemple', '2026-11-27', 10, 'exempleLibre'),
-    s('position', 'exemple', '2026-11-27', 4, 'methode'),
-    ...['mot', 'mot', 'avant'].map((r) => s('position', r)),
+    s('mediane-quartiles', 'exemple', '2026-11-26', 5, 'exempleLibre', QUESTION_BRUTE, 'q-brute'),
+    s('mediane-quartiles', 'exemple', '2026-11-26', 5, 'exempleLibre', 'Je ne vois pas d’où vient le 13.', 'q-treize'),
+    s('mediane-quartiles', 'exemple', '2026-11-27', 5, 'exempleLibre'),
+    s('mediane-quartiles', 'exemple', '2026-11-27', 3, 'methode'),
+    ...['mot', 'mot', 'avant'].map((r) => s('mediane-quartiles', r)),
     s('histogramme', 'avant'),
     s('histogramme', 'sais-pas', '2026-11-20'),
     s('frequences', 'mot', '2026-11-01'), // plus de 14 jours : pas compté
   ]
-  // 0017 : point 6 (dispersion), 4 élèves = 4 lots, 10 lignes (un passage chacune) ; 7 passages différents.
+  // 0017 : point 11 (variance et écart-type, redécoupage du 17/12/2026), 4 élèves = 4 lots, 10 lignes (un passage chacune) ; 7 passages différents.
   if (!sans0015) {
-    const lot = (n, bloc, bloc_type) => ({ id: `l-${n}-${bloc}`, classe_id: C4C, proprietaire: UID, chapitre: '4e/statistique-descriptive', section: 'dispersion', reponse: 'exemple', jour: '2026-11-30', bloc, bloc_type, ...(sans0016 ? {} : { question: null }), ...(sans0017 || sans0016 ? {} : { lot: LOTS[n] }) })
+    const lot = (n, bloc, bloc_type) => ({ id: `l-${n}-${bloc}`, classe_id: C4C, proprietaire: UID, chapitre: '4e/statistique-descriptive', section: 'variance-ecart-type', reponse: 'exemple', jour: '2026-11-30', bloc, bloc_type, ...(sans0016 ? {} : { question: null }), ...(sans0017 || sans0016 ? {} : { lot: LOTS[n] }) })
     d.tables.pas_compris_signalements.push(
-      lot(0, 11, 'exempleLibre'), lot(0, 2, 'para'), lot(0, 6, 'definition'),
-      lot(1, 11, 'exempleLibre'), lot(1, 2, 'para'),
-      lot(2, 11, 'exempleLibre'), lot(2, 12, 'atelier'), lot(2, 9, 'attention'), lot(2, 21, 'piege'),
-      lot(3, 4, 'para'),
+      lot(0, 7, 'exempleLibre'), lot(0, 3, 'intuition'), lot(0, 1, 'definition'),
+      lot(1, 7, 'exempleLibre'), lot(1, 3, 'intuition'),
+      lot(2, 7, 'exempleLibre'), lot(2, 8, 'atelier'), lot(2, 5, 'attention'), lot(2, 10, 'rappel'),
+      lot(3, 4, 'rappel'),
     )
   }
   return d
@@ -184,24 +184,24 @@ async function passages(page, { mobile, sombre, combo, principal }) {
   await choisir(page, 'Montre-moi ce que tu n’as pas compris')
   verifier((await titreDialogue(page)) === 'Montre-moi ce que tu n’as pas compris', 'aide « Montre-moi ce que tu n’as pas compris » : titre')
   const boutons = dialogue(page).locator('.pc-passage-bouton')
-  verifier((await boutons.count()) === 21, `liste : les 21 passages du point 4 (${await boutons.count()})`)
+  verifier((await boutons.count()) === 9, `liste : les 9 passages du point 5 (${await boutons.count()})`)
   verifier(norm(await boutons.first().innerText()).startsWith('L’essentiel du point'), 'liste : « L’essentiel du point » en premier')
-  const ex2 = dialogue(page).locator('.pc-passage-bouton[data-passage="10:exempleLibre"]')
-  verifier(norm(await ex2.innerText()).startsWith('Exemple résolu 2 — lire la médiane sur le polygone'), `liste : « Exemple résolu 2 — … » (${norm(await ex2.innerText())})`)
-  verifier(/^« Ces paramètres décrivent/.test(norm(await dialogue(page).locator('.pc-passage-bouton[data-passage="3:para"]').innerText())), 'liste : début du paragraphe en une ligne')
-  verifier(norm(await dialogue(page).locator('.pc-passage-bouton[data-passage="4:methode"]').innerText()).startsWith('Méthode — La règle du seuil'), 'liste : « Méthode — La règle du seuil »')
+  const ex2 = dialogue(page).locator('.pc-passage-bouton[data-passage="5:exempleLibre"]')
+  verifier(norm(await ex2.innerText()).startsWith('Exemple résolu 1 — données discrètes, n = 20'), `liste : « Exemple résolu 1 — … » (${norm(await ex2.innerText())})`)
+  verifier(/^« Ces paramètres décrivent/.test(norm(await dialogue(page).locator('.pc-passage-bouton[data-passage="2:para"]').innerText())), 'liste : début du paragraphe en une ligne')
+  verifier(norm(await dialogue(page).locator('.pc-passage-bouton[data-passage="3:methode"]').innerText()).startsWith('Méthode — La règle du seuil'), 'liste : « Méthode — La règle du seuil »')
   verifier((await dialogue(page).locator('.pc-partie').allInnerTexts()).map(norm).includes('Données en classes : le polygone des effectifs cumulés'), 'liste : rangée par partie du point (sous-titres)')
   verifier((await dialogue(page).locator('.pc-mieux').count()) === 0, 'liste : pas encore de « Ça va mieux ? »')
   await ciblesOk(page, 'dialog.pc-panneau[open] .pc-passage-bouton, dialog.pc-panneau[open] .pc-toucher', 'liste des passages')
   await capture(page, `10-liste-passages-${combo}`)
   await largeurOk(page, 'liste des passages')
 
-  // Exemple 2 choisi dans la liste : refait pas à pas — ce n'est PAS l'exemple de « Je bloque » (« deux modes »).
+  // Exemple 1 choisi dans la liste : refait pas à pas — ce n'est PAS l'exemple de « Je bloque » (« liste rangée… »).
   await ex2.click()
   await page.waitForTimeout(300)
   verifier((await titreDialogue(page)) === 'On refait cet exemple ensemble', 'exemple choisi : « On refait cet exemple ensemble »')
   const titreEx = norm(await dialogue(page).locator('.pc-exemple-titre').innerText())
-  verifier(titreEx.startsWith('Exemple résolu 2') && !/deux modes/.test(titreEx), `exemple 2 (et non celui de « Je bloque ») : ${titreEx}`)
+  verifier(titreEx.startsWith('Exemple résolu 1') && !/liste rangée/.test(titreEx), `exemple 1 (et non celui de « Je bloque ») : ${titreEx}`)
   verifier((await dialogue(page).locator('.pc-exemple .pas-a-pas').count()) === 1, 'exemple refait avec le composant du cours')
   const avant = (await dialogue(page).locator('.pc-exemple').innerText()).length
   await dialogue(page).locator('button', { hasText: 'Montrer l’étape suivante' }).first().click()
@@ -288,7 +288,7 @@ async function passages(page, { mobile, sombre, combo, principal }) {
 
 /* ------------------------------------------- plusieurs passages d'un même point (01/12/2026, 0017) */
 
-const passagesGardes = async (page) => ((await stockage(page))?.p?.['4e/statistique-descriptive#position']?.b ?? []).map((p) => `${p.i}:${p.k}`)
+const passagesGardes = async (page) => ((await stockage(page))?.p?.['4e/statistique-descriptive#mediane-quartiles']?.b ?? []).map((p) => `${p.i}:${p.k}`)
 
 /** Après le premier envoi (méthode « La règle du seuil ») : un 2e passage (liste), un 3e (dans la page), pastilles et
  * résumé, « C'est bon pour celui-ci », « Prévenir aussi pour ce passage » (le nouveau seulement, même lot). */
@@ -297,18 +297,18 @@ async function plusieursPassages(page, { mobile, combo, principal, question, lot
   await page.locator('.ge-clair button', { hasText: 'Pas encore' }).click()
   await page.waitForSelector('dialog.pc-panneau[open]')
   await choisir(page, 'Montre-moi ce que tu n’as pas compris')
-  verifier((await d.locator('.pc-passage-marque').count()) === 1 && (await d.locator('.pc-passage-marque .pc-passage-bouton[data-passage="4:methode"]').count()) === 1, 'liste : pastille sur le passage déjà marqué')
+  verifier((await d.locator('.pc-passage-marque').count()) === 1 && (await d.locator('.pc-passage-marque .pc-passage-bouton[data-passage="3:methode"]').count()) === 1, 'liste : pastille sur le passage déjà marqué')
   verifier(/^1 passage pas encore compris/.test(norm(await d.locator('.pc-resume-marques').innerText())), `résumé « 1 passage pas encore compris » (${norm(await d.locator('.pc-resume-marques').innerText())})`)
-  verifier(/pas encore compris/.test(norm(await d.locator('.pc-passage-bouton[data-passage="4:methode"]').innerText())), 'la pastille est dans le nom du bouton (lue)')
+  verifier(/pas encore compris/.test(norm(await d.locator('.pc-passage-bouton[data-passage="3:methode"]').innerText())), 'la pastille est dans le nom du bouton (lue)')
   // 2e passage, depuis la liste : exemple résolu 2
-  await d.locator('.pc-passage-bouton[data-passage="10:exempleLibre"]').click()
+  await d.locator('.pc-passage-bouton[data-passage="5:exempleLibre"]').click()
   await d.locator('.pc-non').click()
   await page.waitForTimeout(250)
-  verifier(JSON.stringify(await passagesGardes(page)) === '["4:methode","10:exempleLibre"]', `deux passages gardés dans le point (${await passagesGardes(page)})`)
+  verifier(JSON.stringify(await passagesGardes(page)) === '["3:methode","5:exempleLibre"]', `deux passages gardés dans le point (${await passagesGardes(page)})`)
   const garde2 = norm(await d.locator('.pc-garde').innerText())
-  verifier(/— 2 passages : Méthode — La règle du seuil Exemple résolu 2/.test(garde2), `« Ce qui se passe » liste les 2 passages (${garde2.slice(0, 160)})`)
+  verifier(/— 2 passages : Méthode — La règle du seuil Exemple résolu 1/.test(garde2), `« Ce qui se passe » liste les 2 passages (${garde2.slice(0, 160)})`)
   verifier(norm(await d.locator('.pc-prevenir-bouton').innerText()) === 'Prévenir aussi pour ce passage', `« Prévenir aussi pour ce passage » (${norm(await d.locator('.pc-prevenir-bouton').innerText())})`)
-  verifier(/Tu as déjà prévenu ton professeur pour ce point\. Depuis, tu as marqué un autre passage : Exemple résolu 2/.test(norm(await d.locator('.pc-prevenir').innerText())), '« Tu as déjà prévenu… un autre passage : Exemple résolu 2 »')
+  verifier(/Tu as déjà prévenu ton professeur pour ce point\. Depuis, tu as marqué un autre passage : Exemple résolu 1/.test(norm(await d.locator('.pc-prevenir').innerText())), '« Tu as déjà prévenu… un autre passage : Exemple résolu 2 »')
   verifier(/un seul élève/.test(await d.locator('.pc-prevenir').innerText()), '« Tu comptes toujours pour un seul élève »')
   const caseQ = d.locator('.pc-joindre input')
   verifier((await caseQ.count()) === 1 && !(await caseQ.isChecked()) && (await d.locator('.pc-avertissement').isVisible()), '« Prévenir aussi » : mêmes garde-fous (avertissement, case jamais cochée d’office)')
@@ -334,7 +334,7 @@ async function plusieursPassages(page, { mobile, combo, principal, question, lot
   await page.waitForTimeout(250)
   await d.locator('.pc-non').click()
   await page.waitForTimeout(250)
-  verifier(JSON.stringify(await passagesGardes(page)) === '["3:para","4:methode","10:exempleLibre"]', `trois passages gardés, sans doublon (${await passagesGardes(page)})`)
+  verifier(JSON.stringify(await passagesGardes(page)) === '["2:para","3:methode","5:exempleLibre"]', `trois passages gardés, sans doublon (${await passagesGardes(page)})`)
   verifier(norm(await d.locator('.pc-prevenir-bouton').innerText()) === 'Prévenir aussi pour ces 2 passages', `« Prévenir aussi pour ces 2 passages » (${norm(await d.locator('.pc-prevenir-bouton').innerText())})`)
   await d.locator('.pc-autre-passage').click()
   await page.waitForTimeout(200)
@@ -346,16 +346,16 @@ async function plusieursPassages(page, { mobile, combo, principal, question, lot
   await d.locator('.pc-passage-marque').first().evaluate((e) => e.scrollIntoView({ block: 'start' }))
   await capture(page, `20c-pastilles-${combo}`)
   // « C'est bon pour celui-ci » : le paragraphe quitte la liste
-  const retirer = d.locator('.pc-passage-marque', { has: page.locator('[data-passage="3:para"]') }).locator('.pc-passage-retirer')
+  const retirer = d.locator('.pc-passage-marque', { has: page.locator('[data-passage="2:para"]') }).locator('.pc-passage-retirer')
   verifier(/^C’est bon pour celui-ci : « Ces paramètres/.test(norm(await retirer.getAttribute('aria-label'))), 'nom accessible « C’est bon pour celui-ci : … »')
   await retirer.click()
   await page.waitForTimeout(250)
-  verifier(JSON.stringify(await passagesGardes(page)) === '["4:methode","10:exempleLibre"]' && (await d.locator('.pc-passage-marque').count()) === 2 && /^2 passages pas encore compris/.test(norm(await d.locator('.pc-resume-marques').innerText())), 'retrait : 2 passages, 2 pastilles, résumé à jour')
+  verifier(JSON.stringify(await passagesGardes(page)) === '["3:methode","5:exempleLibre"]' && (await d.locator('.pc-passage-marque').count()) === 2 && /^2 passages pas encore compris/.test(norm(await d.locator('.pc-resume-marques').innerText())), 'retrait : 2 passages, 2 pastilles, résumé à jour')
   const focusRetrait = await page.evaluate(() => document.activeElement?.getAttribute('data-passage'))
   verifier(focusRetrait === '3:para', `focus rendu au passage retiré (${focusRetrait})`)
   if (principal) await capture(page, `20b-liste-apres-retrait-${combo}`)
   // Retour sur l'exemple 2 (déjà marqué : pas de doublon) → « Prévenir aussi pour ce passage » → seul le nouveau part, même lot
-  await d.locator('.pc-passage-bouton[data-passage="10:exempleLibre"]').click()
+  await d.locator('.pc-passage-bouton[data-passage="5:exempleLibre"]').click()
   await d.locator('.pc-non').click()
   await page.waitForTimeout(200)
   verifier(norm(await d.locator('.pc-prevenir-bouton').innerText()) === 'Prévenir aussi pour ce passage', 'après retrait : « Prévenir aussi pour ce passage »')
@@ -364,11 +364,11 @@ async function plusieursPassages(page, { mobile, combo, principal, question, lot
   verifier(norm(await d.locator('.pc-prevenir-fait').innerText()) === '✓ C’est envoyé aussi pour ce passage, sans ton nom.', `« C’est envoyé aussi pour ce passage » (${norm(await d.locator('.pc-prevenir-fait').innerText())})`)
   const envois = (await journal(page)).filter((j) => j.table === 'signaler_pas_compris')
   const w = envois[1]?.valeurs ?? {}
-  verifier(envois.length === 2 && w.p_lot === lotPoint4 && w.p_bloc === 10 && w.p_bloc_type === 'exempleLibre' && w.p_question === null, `« Prévenir aussi » : seulement le nouveau passage, MÊME lot (${JSON.stringify(w)})`)
-  const lignesDb = (await page.evaluate(() => window.__MB_FAUX_DB__())).pas_compris_signalements.filter((x) => x.section === 'position' && x.lot === lotPoint4)
+  verifier(envois.length === 2 && w.p_lot === lotPoint4 && w.p_bloc === 5 && w.p_bloc_type === 'exempleLibre' && w.p_question === null, `« Prévenir aussi » : seulement le nouveau passage, MÊME lot (${JSON.stringify(w)})`)
+  const lignesDb = (await page.evaluate(() => window.__MB_FAUX_DB__())).pas_compris_signalements.filter((x) => x.section === 'mediane-quartiles' && x.lot === lotPoint4)
   verifier(lignesDb.length === 2 && new Set(lignesDb.map((x) => x.lot)).size === 1, `base : deux lignes du même lot (un élève) (${lignesDb.length})`)
   const st = await stockage(page)
-  verifier(JSON.stringify(st.l?.['4e/statistique-descriptive#position']?.e) === '["4:methode","10:exempleLibre"]', 'appareil : les deux passages notés « envoyés »')
+  verifier(JSON.stringify(st.l?.['4e/statistique-descriptive#mediane-quartiles']?.e) === '["3:methode","5:exempleLibre"]', 'appareil : les deux passages notés « envoyés »')
   if (principal) await capture(page, `22b-prevenir-aussi-envoye-${combo}`)
   await page.keyboard.press('Escape')
   await page.waitForTimeout(200)
@@ -376,7 +376,7 @@ async function plusieursPassages(page, { mobile, combo, principal, question, lot
   await page.locator('.ge-clair button', { hasText: 'Pas encore' }).click()
   await page.waitForSelector('dialog.pc-panneau[open]')
   await choisir(page, 'Montre-moi ce que tu n’as pas compris')
-  await d.locator('.pc-passage-bouton[data-passage="10:exempleLibre"]').click()
+  await d.locator('.pc-passage-bouton[data-passage="5:exempleLibre"]').click()
   await d.locator('.pc-non').click()
   await page.waitForTimeout(200)
   verifier(norm(await d.locator('.pc-prevenir-bouton').innerText()) === 'Déjà signalé' && (await d.locator('.pc-prevenir-bouton').isDisabled()), 'tout est parti : « Déjà signalé »')
@@ -387,7 +387,7 @@ async function plusieursPassages(page, { mobile, combo, principal, question, lot
 
 /* ------------------------------------------------------------------------------------------ élève */
 
-/** 0016 : « Joindre ma question » sur le point 2 (histogramme), par « Un mot » → « Pas encore ». */
+/** 0016 : « Joindre ma question » sur le point 3 (histogramme), par « Un mot » → « Pas encore ». */
 async function envoyerQuestion(page, { combo, principal }) {
   await aller(page, `${CHAP}#histogramme`, '.ge-clair')
   await page.locator('.ge-clair button', { hasText: 'Pas encore' }).click()
@@ -454,7 +454,7 @@ async function envoyerQuestion(page, { combo, principal }) {
   await page.waitForTimeout(200)
   verifier(norm(await dialogue(page).locator('.pc-prevenir-bouton').innerText()) === 'Déjà signalé' && (await dialogue(page).locator('.pc-joindre').count()) === 0, '0016 : 2e fois « Déjà signalé », plus de case (une question par point et par appareil)')
   await page.keyboard.press('Escape')
-  // Le point 2 quitte la liste « pas encore compris » (la suite du parcours ne suit que le point 4) ; la trace « déjà
+  // Le point 3 quitte la liste « pas encore compris » (la suite du parcours ne suit que le point 5) ; la trace « déjà
   // signalé » reste.
   await page.evaluate(() => {
     const e = JSON.parse(localStorage.getItem('pasCompris:v1'))
@@ -469,8 +469,8 @@ async function parcoursEleve(browser, { mobile, sombre }) {
   const { ctx, page, erreurs } = await contexte(browser, { mobile, sombre, eleve: true })
   const principal = !sombre
 
-  // 1. Fin du point 4 : « Tout est clair dans ce point ? »
-  await aller(page, `${CHAP}#position`, '.ge-fin-etape')
+  // 1. Fin du point 5 : « Tout est clair dans ce point ? »
+  await aller(page, `${CHAP}#mediane-quartiles`, '.ge-fin-etape')
   const clair = page.locator('.ge-clair')
   verifier((await clair.count()) === 1, 'fin du point : bloc « Tout est clair dans ce point ? »')
   verifier(/Tout est clair dans ce point \?/.test(await clair.innerText()), 'texte « Tout est clair dans ce point ? »')
@@ -478,7 +478,7 @@ async function parcoursEleve(browser, { mobile, sombre }) {
     const f = document.querySelector('.ge-fin-etape')
     return [...f.children].map((e) => e.className.split(' ')[0])
   })
-  verifier(ordre[0] === 'ge-fin-bravo' && ordre[1] === 'ge-clair', `juste sous « Tu as fini le point 4 » (${ordre.slice(0, 2).join(', ')})`)
+  verifier(ordre[0] === 'ge-fin-bravo' && ordre[1] === 'ge-clair', `juste sous « Tu as fini le point 5 » (${ordre.slice(0, 2).join(', ')})`)
   await ciblesOk(page, '.ge-clair button', 'fin du point')
   await clair.scrollIntoViewIfNeeded()
   if (principal) await capture(page, `01-fin-du-point-${combo}`)
@@ -526,7 +526,7 @@ async function parcoursEleve(browser, { mobile, sombre }) {
   await choisir(page, 'quelque chose d’avant')
   verifier(/Ce point s’appuie sur/.test(await dialogue(page).locator('h2').innerText()), 'aide « avant » : titre')
   const cartes = await dialogue(page).locator('.pc-avant-carte').allInnerTexts()
-  verifier(cartes.length >= 2 && /Ce chapitre · point 2/.test(cartes.join('\n')) && /Ce chapitre · point 3/.test(cartes.join('\n')), `points d’avant du chapitre (${cartes.length})`)
+  verifier(cartes.length >= 2 && /Ce chapitre · point 3/.test(cartes.join('\n')) && /Ce chapitre · point 4/.test(cartes.join('\n')), `points d’avant du chapitre (${cartes.length})`)
   const lien = dialogue(page).locator('.pc-avant-revoir').first()
   verifier((await lien.getAttribute('target')) === '_blank' && /Revoir le point \d/.test(await lien.innerText()), '« Revoir le point n ↗ » dans un nouvel onglet')
   if (principal) await capture(page, `03c-aide-avant-${combo}`)
@@ -548,7 +548,7 @@ async function parcoursEleve(browser, { mobile, sombre }) {
   // 4. Passage choisi dans la liste (la méthode « La règle du seuil »), puis « Pas encore » → on le garde avec le passage ;
   //    question libre ; prévenir sans nom (le passage part : rang + type, jamais de texte)
   await choisir(page, 'Montre-moi ce que tu n’as pas compris')
-  await dialogue(page).locator('.pc-passage-bouton[data-passage="4:methode"]').click()
+  await dialogue(page).locator('.pc-passage-bouton[data-passage="3:methode"]').click()
   await page.waitForTimeout(250)
   verifier((await dialogue(page).locator('.pc-passage-bloc .callout').count()) === 1, 'méthode montrée seule (encadré du cours)')
   await dialogue(page).locator('.pc-non').click()
@@ -556,7 +556,7 @@ async function parcoursEleve(browser, { mobile, sombre }) {
   verifier(/Ce n’est pas grave\. On le garde pour plus tard\./.test(await dialogue(page).locator('h2').innerText()), '« Ce n’est pas grave. On le garde pour plus tard. »')
   verifier(/passage : Méthode — La règle du seuil/.test(norm(await dialogue(page).locator('.pc-garde').innerText())), '« Ce qui se passe » nomme le passage')
   let st = await stockage(page)
-  verifier(st && st.p['4e/statistique-descriptive#position']?.r === 'exemple' && JSON.stringify(st.p['4e/statistique-descriptive#position']?.b) === '[{"i":4,"k":"methode"}]', `point gardé « pas encore compris » avec la réponse et le passage (${JSON.stringify(st?.p?.['4e/statistique-descriptive#position'])})`)
+  verifier(st && st.p['4e/statistique-descriptive#mediane-quartiles']?.r === 'exemple' && JSON.stringify(st.p['4e/statistique-descriptive#mediane-quartiles']?.b) === '[{"i":3,"k":"methode"}]', `point gardé « pas encore compris » avec la réponse et le passage (${JSON.stringify(st?.p?.['4e/statistique-descriptive#mediane-quartiles'])})`)
   const question = 'Je ne comprends pas pourquoi 13 et pas 5 — (−3,5) ?'
   const champ = dialogue(page).locator('textarea.pc-question')
   verifier((await champ.getAttribute('inputmode')) === null, 'champ libre : pas d’inputmode')
@@ -573,7 +573,7 @@ async function parcoursEleve(browser, { mobile, sombre }) {
   verifier(envoi.length === 1, 'un seul envoi')
   const v = envoi[0]?.valeurs ?? {}
   verifier(
-    JSON.stringify(Object.keys(v).sort()) === JSON.stringify(['p_bloc', 'p_bloc_type', 'p_chapitre', 'p_code', 'p_lot', 'p_question', 'p_reponse', 'p_section']) && v.p_code === CODE_4C && v.p_chapitre === '4e/statistique-descriptive' && v.p_section === 'position' && v.p_reponse === 'exemple' && v.p_bloc === 4 && v.p_bloc_type === 'methode' && v.p_question === null && UUID_RE.test(v.p_lot ?? ''),
+    JSON.stringify(Object.keys(v).sort()) === JSON.stringify(['p_bloc', 'p_bloc_type', 'p_chapitre', 'p_code', 'p_lot', 'p_question', 'p_reponse', 'p_section']) && v.p_code === CODE_4C && v.p_chapitre === '4e/statistique-descriptive' && v.p_section === 'mediane-quartiles' && v.p_reponse === 'exemple' && v.p_bloc === 3 && v.p_bloc_type === 'methode' && v.p_question === null && UUID_RE.test(v.p_lot ?? ''),
     `envoyé : code, chapitre, point, réponse, passage (rang + type), lot aléatoire, pas de question — rien d’autre (${JSON.stringify(v)})`,
   )
   const lotPoint4 = v.p_lot
@@ -584,8 +584,8 @@ async function parcoursEleve(browser, { mobile, sombre }) {
   await page.waitForTimeout(300)
   verifier((await dialogue(page).count()) === 0, '« C’est noté » ferme le panneau')
   st = await stockage(page)
-  verifier(st.p['4e/statistique-descriptive#position']?.q === question && st.s.includes('4e/statistique-descriptive#position'), 'question gardée sur l’appareil, point « déjà signalé »')
-  verifier(st.l?.['4e/statistique-descriptive#position']?.l === lotPoint4 && JSON.stringify(st.l['4e/statistique-descriptive#position'].e) === '["4:methode"]', `lot et passage envoyé gardés sur l’appareil (${JSON.stringify(st.l)})`)
+  verifier(st.p['4e/statistique-descriptive#mediane-quartiles']?.q === question && st.s.includes('4e/statistique-descriptive#mediane-quartiles'), 'question gardée sur l’appareil, point « déjà signalé »')
+  verifier(st.l?.['4e/statistique-descriptive#mediane-quartiles']?.l === lotPoint4 && JSON.stringify(st.l['4e/statistique-descriptive#mediane-quartiles'].e) === '["3:methode"]', `lot et passage envoyé gardés sur l’appareil (${JSON.stringify(st.l)})`)
   const focus = await page.evaluate(() => document.activeElement?.textContent?.trim())
   verifier(focus === 'Pas encore', `focus rendu au bouton « Pas encore » (${focus})`)
 
@@ -612,16 +612,16 @@ async function parcoursEleve(browser, { mobile, sombre }) {
   // 6. Ma progression : « Pas encore compris »
   await aller(page, '/suivi?niveau=4e&chapitre=statistique-descriptive', '.suivi-pas-compris')
   const bloc = page.locator('.suivi-pas-compris')
-  verifier(/Point 4/.test(await bloc.innerText()) && (await bloc.innerText()).includes('13 et pas 5'), 'Ma progression : point 4 et la question')
+  verifier(/Point 5/.test(await bloc.innerText()) && (await bloc.innerText()).includes('13 et pas 5'), 'Ma progression : point 5 et la question')
   const passagesSuivi = (await bloc.locator('.suivi-pas-compris-passages li').allInnerTexts()).map(norm)
   verifier(/2 passages pas encore compris/.test(norm(await bloc.innerText())) && passagesSuivi.length === 2 && passagesSuivi[0].startsWith('Méthode — La règle du seuil') && passagesSuivi[1].startsWith('Exemple résolu 2 — lire la médiane sur le polygone'), `Ma progression : les 2 passages du point, dans l’ordre de la page (${passagesSuivi.join(' | ')})`)
-  verifier(!(await page.locator('.suivi-retravailler').innerText().catch(() => '')).includes('Point 4'), '« À retravailler » ne le répète pas')
+  verifier(!(await page.locator('.suivi-retravailler').innerText().catch(() => '')).includes('Point 5'), '« À retravailler » ne le répète pas')
   await ciblesOk(page, '.suivi-pas-compris a, .suivi-pas-compris button', 'Ma progression')
   if (principal) await capture(page, `07-ma-progression-${combo}`)
   await largeurOk(page, 'Ma progression')
   await bloc.locator('a', { hasText: 'Réessayer les aides' }).click()
   await page.waitForSelector('dialog.pc-panneau[open]', { timeout: 10000 })
-  verifier(new URL(page.url()).search === '' && page.url().endsWith('#position'), '« Réessayer les aides » : panneau ouvert, adresse nettoyée')
+  verifier(new URL(page.url()).search === '' && page.url().endsWith('#mediane-quartiles'), '« Réessayer les aides » : panneau ouvert, adresse nettoyée')
   verifier((await titreDialogue(page)) === 'Montre-moi ce que tu n’as pas compris' && (await dialogue(page).locator('.pc-passage-marque').count()) === 2, `« Réessayer les aides » rouvre sur la liste des passages (2 pastilles) (${await titreDialogue(page)})`)
   await page.keyboard.press('Escape')
   await aller(page, '/suivi?niveau=4e&chapitre=statistique-descriptive', '.suivi-pas-compris')
@@ -629,16 +629,16 @@ async function parcoursEleve(browser, { mobile, sombre }) {
   await page.waitForTimeout(300)
   verifier((await page.locator('.suivi-pas-compris').count()) === 0, '« C’est bon, j’ai compris » : retiré')
   const parcours = await page.evaluate(() => JSON.parse(localStorage.getItem('parcours:4e/statistique-descriptive') || '{}'))
-  verifier(parcours.lues?.includes('position'), 'et le point est compris')
+  verifier(parcours.lues?.includes('mediane-quartiles'), 'et le point est compris')
 
   // 7. Point compris : « ✓ Compris » ; « Oui, j'ai compris » ; « Oui, c'est clair »
-  await aller(page, `${CHAP}#position`, '.ge-fin-etape')
+  await aller(page, `${CHAP}#mediane-quartiles`, '.ge-fin-etape')
   verifier((await page.locator('.ge-clair').count()) === 0 && (await page.locator('.ge-clair-fait').count()) === 1, 'point déjà compris : « ✓ Compris », la question ne revient pas')
   await aller(page, `${CHAP}#boite`, '.ge-clair')
   await page.locator('.ge-clair-oui').click()
   await page.waitForTimeout(200)
   verifier((await page.locator('.ge-clair-fait').count()) === 1 && (await page.locator('.btn-compris.fait').count()) === 1, '« Oui, j’ai compris » = « J’ai compris » de la barre')
-  await aller(page, `${CHAP}#dispersion`, '.ge-clair')
+  await aller(page, `${CHAP}#variance-ecart-type`, '.ge-clair')
   await page.locator('.ge-clair-non').click()
   await page.waitForSelector('dialog.pc-panneau[open]')
   await choisir(page, 'Montre-moi ce que tu n’as pas compris')
@@ -646,7 +646,7 @@ async function parcoursEleve(browser, { mobile, sombre }) {
   await page.waitForTimeout(200)
   await dialogue(page).locator('.pc-oui').click()
   await page.waitForTimeout(250)
-  verifier(/Super ! Le point 6 est compris\./.test(await dialogue(page).locator('h2').innerText()), '« Super ! Le point 6 est compris. »')
+  verifier(/Super ! Le point 11 est compris\./.test(await dialogue(page).locator('h2').innerText()), '« Super ! Le point 11 est compris. »')
   verifier((await dialogue(page).locator('a.pc-exercice').count()) === 1, 'un exercice proposé')
   if (principal) await capture(page, `08-ca-va-mieux-oui-${combo}`)
   await dialogue(page).locator('button', { hasText: 'Revenir au cours' }).click()
@@ -655,13 +655,13 @@ async function parcoursEleve(browser, { mobile, sombre }) {
 
   if (!mobile && !sombre) {
     // 8. Plan de révision : un point « pas encore compris » est signalé et compte comme « à retravailler »
-    await page.evaluate(() => localStorage.setItem('pasCompris:v1', JSON.stringify({ v: 1, p: { '4e/statistique-descriptive#histogramme': { t: Date.now(), r: 'mot' }, '4e/statistique-descriptive#position': { t: Date.now(), r: 'exemple', b: [{ i: 10, k: 'exempleLibre' }, { i: 4, k: 'methode' }] } }, s: [] })))
+    await page.evaluate(() => localStorage.setItem('pasCompris:v1', JSON.stringify({ v: 1, p: { '4e/statistique-descriptive#histogramme': { t: Date.now(), r: 'mot' }, '4e/statistique-descriptive#mediane-quartiles': { t: Date.now(), r: 'exemple', b: [{ i: 10, k: 'exempleLibre' }, { i: 4, k: 'methode' }] } }, s: [] })))
     await aller(page, '/suivi/plan?niveau=4e&chapitre=statistique-descriptive', '.plan-questions, form, main')
     const details = page.locator('details', { hasText: 'Tous les points' })
     if (await details.count()) await details.first().locator('summary').click()
-    verifier((await page.locator('.suivi-pas-compris-pill').count()) >= 1, 'plan de révision : point 2 marqué « pas encore compris »')
+    verifier((await page.locator('.suivi-pas-compris-pill').count()) >= 1, 'plan de révision : point 3 marqué « pas encore compris »')
     const planPassages = norm(await page.locator('.plan-passages').first().innerText().catch(() => ''))
-    verifier(/^2 passages pas encore compris : Méthode — La règle du seuil · Exemple résolu 2/.test(planPassages), `plan de révision : passages du point listés (${planPassages})`)
+    verifier(/^2 passages pas encore compris : Méthode — La règle du seuil · Exemple résolu 1/.test(planPassages), `plan de révision : passages du point listés (${planPassages})`)
     await page.locator('.plan-passages').first().scrollIntoViewIfNeeded()
     await capture(page, `24-plan-passages-${combo}`)
     // 9. Effacer ma progression efface aussi la clé
@@ -678,18 +678,18 @@ async function parcoursEleve(browser, { mobile, sombre }) {
     const titres = (await page.locator('.suivi-pas-compris .suivi-retravail-titre').allInnerTexts()).map(norm)
     verifier(titres.length === 2 && titres.every((t) => !/passage/.test(t)), `anciennes données et passage disparu : affichés sans passage (${titres.join(' | ')})`)
     // Ancien `b` UNIQUE (avant le 01/12/2026) : lu comme une liste d'un passage, pastille dans la liste.
-    await page.evaluate(() => localStorage.setItem('pasCompris:v1', JSON.stringify({ v: 1, p: { '4e/statistique-descriptive#position': { t: Date.now(), r: 'exemple', b: { i: 4, k: 'methode' } } }, s: ['4e/statistique-descriptive#position'] })))
+    await page.evaluate(() => localStorage.setItem('pasCompris:v1', JSON.stringify({ v: 1, p: { '4e/statistique-descriptive#mediane-quartiles': { t: Date.now(), r: 'exemple', b: { i: 3, k: 'methode' } } }, s: ['4e/statistique-descriptive#mediane-quartiles'] })))
     await aller(page, '/suivi?niveau=4e&chapitre=statistique-descriptive', '.suivi-pas-compris')
     verifier(/— passage : Méthode — La règle du seuil/.test(norm(await page.locator('.suivi-pas-compris').innerText())), 'ancien `b` unique : Ma progression nomme le passage')
     await page.locator('.suivi-pas-compris a', { hasText: 'Réessayer les aides' }).click()
     await page.waitForSelector('dialog.pc-panneau[open] .pc-passage-marque', { timeout: 10000 })
-    verifier((await dialogue(page).locator('.pc-passage-marque').count()) === 1 && (await dialogue(page).locator('.pc-passage-marque [data-passage="4:methode"]').count()) === 1 && /1 passage pas encore compris/.test(norm(await dialogue(page).locator('.pc-resume-marques').innerText())), 'ancien `b` unique : une pastille, « 1 passage pas encore compris »')
-    await dialogue(page).locator('.pc-passage-bouton[data-passage="10:exempleLibre"]').click()
+    verifier((await dialogue(page).locator('.pc-passage-marque').count()) === 1 && (await dialogue(page).locator('.pc-passage-marque [data-passage="3:methode"]').count()) === 1 && /1 passage pas encore compris/.test(norm(await dialogue(page).locator('.pc-resume-marques').innerText())), 'ancien `b` unique : une pastille, « 1 passage pas encore compris »')
+    await dialogue(page).locator('.pc-passage-bouton[data-passage="5:exempleLibre"]').click()
     await dialogue(page).locator('.pc-non').click()
     await page.waitForTimeout(200)
     verifier(norm(await dialogue(page).locator('.pc-prevenir-bouton').innerText()) === 'Déjà signalé' && (await dialogue(page).locator('.pc-prevenir-bouton').isDisabled()), 'signalé avant 0017 (sans lot) : « Déjà signalé », jamais « Prévenir aussi » (il compterait deux fois)')
     const anc = await stockage(page)
-    verifier(JSON.stringify(anc.p['4e/statistique-descriptive#position'].b) === '[{"i":4,"k":"methode"},{"i":10,"k":"exempleLibre"}]', `ancien \`b\` unique + nouveau passage → liste (${JSON.stringify(anc.p['4e/statistique-descriptive#position'].b)})`)
+    verifier(JSON.stringify(anc.p['4e/statistique-descriptive#mediane-quartiles'].b) === '[{"i":3,"k":"methode"},{"i":5,"k":"exempleLibre"}]', `ancien \`b\` unique + nouveau passage → liste (${JSON.stringify(anc.p['4e/statistique-descriptive#mediane-quartiles'].b)})`)
     await page.keyboard.press('Escape')
 
     // 11. Démonstration (6e, analyse combinatoire) : refaite pas à pas.
@@ -734,20 +734,20 @@ async function parcoursProfesseur(browser, { mobile, sombre }) {
   verifier(/Signalé par vos élèves, sans nom/.test(texte), 'sous-titre « Signalé par vos élèves, sans nom »')
   const lignes = await carte.locator('.cqc-ligne').allInnerTexts()
   verifier(lignes.length === 3, `trois points (le signalement de plus de 14 jours n’est pas compté) : ${lignes.length}`)
-  verifier(/Statistique descriptive[^·\n]* · point 4/.test(lignes[0] ?? '') && /7\s*élèves/.test(lignes[0] ?? ''), `point 4 · 7 élèves en premier (${(lignes[0] ?? '').replace(/\n/g, ' ')})`)
+  verifier(/Statistique descriptive[^·\n]* · point 5/.test(lignes[0] ?? '') && /7\s*élèves/.test(lignes[0] ?? ''), `point 5 · 7 élèves en premier (${(lignes[0] ?? '').replace(/\n/g, ' ')})`)
   verifier(/4 un passage · 2 un mot · 1 avant/.test(lignes[0] ?? ''), 'répartition par réponse')
   // Un passage par ligne (01/12/2026) : « 3 élèves » | « l'exemple résolu 2 ».
   const lignesP = async (l) => (await l.locator('.cqc-passage').allInnerTexts()).map(norm)
   const detail = (await lignesP(carte.locator('.cqc-ligne').first())).join(' / ')
-  verifier(detail === '3 élèves l’exemple résolu 2 / 1 élève la méthode « La règle du seuil »', `détail par passage, une ligne chacun, libellé recalculé (${detail})`)
+  verifier(detail === '3 élèves l’exemple résolu 1 / 1 élève la méthode « La règle du seuil »', `détail par passage, une ligne chacun, libellé recalculé (${detail})`)
   verifier((await carte.locator('.cqc-ligne').nth(2).locator('.cqc-passages').count()) === 0, 'point sans passage : pas de détail')
-  // 0017 : point 6 — 10 lignes, 4 lots = 4 élèves ; tous les passages, triés, « et 3 autres passages » dépliable.
+  // 0017 : point 11 — 10 lignes, 4 lots = 4 élèves ; tous les passages, triés, « et 3 autres passages » dépliable.
   const l6 = carte.locator('.cqc-ligne').nth(1)
   const t6 = norm(await l6.innerText())
-  verifier(/point 6/.test(t6) && /4 élèves/.test(t6) && /4 un passage/.test(t6), `0017 : un élève = un lot (point 6 : 4 élèves, pas 10) (${t6.slice(0, 120)})`)
+  verifier(/point 11/.test(t6) && /4 élèves/.test(t6) && /4 un passage/.test(t6), `0017 : un élève = un lot (point 11 : 4 élèves, pas 10) (${t6.slice(0, 120)})`)
   const d6l = await lignesP(l6)
   const d6 = d6l.join(' / ')
-  verifier(d6l.length === 4 && /^3 élèves l’exemple résolu 2$/.test(d6l[0]) && /^2 élèves le paragraphe « La moyenne résume/.test(d6l[1]) && /^1 élève /.test(d6l[2]) && /^1 élève la définition « Formules »$/.test(d6l[3]) && norm(await l6.locator('.cqc-autres-passages').innerText()) === 'Et 3 autres passages', `0017 : passages triés du plus cité au moins cité, une ligne chacun, 4 puis « Et 3 autres passages » (${d6})`)
+  verifier(d6l.length === 4 && /^3 élèves l’exemple résolu 2$/.test(d6l[0]) && /^2 élèves l’encadré « Ce que représente/.test(d6l[1]) && /^1 élève la définition « Formules »$/.test(d6l[2]) && /^1 élève le rappel « Convention de calcul/.test(d6l[3]) && norm(await l6.locator('.cqc-autres-passages').innerText()) === 'Et 3 autres passages', `0017 : passages triés du plus cité au moins cité, une ligne chacun, 4 puis « Et 3 autres passages » (${d6})`)
   const autres = l6.locator('.cqc-autres-passages')
   verifier((await autres.getAttribute('aria-expanded')) === 'false', '0017 : « et 3 autres passages » replié (aria-expanded)')
   await ciblesOk(page, '.cqc-autres-passages', '0017 : bouton « et n autres passages »')
@@ -756,8 +756,8 @@ async function parcoursProfesseur(browser, { mobile, sombre }) {
   await autres.click()
   await page.waitForTimeout(150)
   const tous = await l6.locator('.cqc-passage').evaluateAll((els) => els.map((e) => e.getAttribute('data-passage')))
-  verifier(JSON.stringify(tous) === JSON.stringify(['11:exempleLibre', '2:para', '4:para', '6:definition', '9:attention', '12:atelier', '21:piege']), `0017 : déplié, les 7 passages (${tous.join(', ')})`)
-  verifier((await lignesP(l6)).some((t) => /^1 élève le piège/.test(t)) && (await l6.locator('.cqc-autres-passages').getAttribute('aria-expanded')) === 'true', '0017 : « Moins de passages » pour replier')
+  verifier(JSON.stringify(tous) === JSON.stringify(['7:exempleLibre', '3:intuition', '1:definition', '4:rappel', '5:attention', '8:atelier', '10:rappel']), `0017 : déplié, les 7 passages (${tous.join(', ')})`)
+  verifier((await lignesP(l6)).some((t) => /^1 élève l’atelier|^1 élève la mise en garde/.test(t)) && (await l6.locator('.cqc-autres-passages').getAttribute('aria-expanded')) === 'true', '0017 : « Moins de passages » pour replier')
   await l6.scrollIntoViewIfNeeded()
   await l6.screenshot({ path: join(CAPTURES, `21-carte-plusieurs-passages-${combo}.png`) })
   await l6.locator('.cqc-autres-passages').click()
@@ -765,13 +765,13 @@ async function parcoursProfesseur(browser, { mobile, sombre }) {
   verifier((await journal(page)).some((j) => j.op === 'select' && j.table === 'pas_compris_signalements' && /bloc_type/.test(j.cols)), 'lecture avec les colonnes du passage (0015)')
   // 0016 : questions reçues sous le point, texte BRUT.
   const qs = carte.locator('.cqc-ligne').first().locator('.cqc-questions')
-  verifier((await qs.count()) === 1 && (await qs.locator('.cqc-question').count()) === 2, '0016 : deux questions sous le point 4')
+  verifier((await qs.count()) === 1 && (await qs.locator('.cqc-question').count()) === 2, '0016 : deux questions sous le point 5')
   verifier((await carte.locator('.cqc-ligne').nth(1).locator('.cqc-questions').count()) === 0, '0016 : point sans question : rien')
   verifier(norm(await qs.locator('.cqc-questions-note').innerText()) === 'Envoyées sans nom par vos élèves. Supprimez celles qui ne conviennent pas.', '0016 : mention « Envoyées sans nom par vos élèves… »')
   const brute = qs.locator('.cqc-question[data-question="q-brute"]')
   verifier((await brute.locator('.cqc-q-texte').innerText()) === QUESTION_BRUTE, `0016 : question affichée telle quelle (${await brute.locator('.cqc-q-texte').innerText()})`)
   verifier((await brute.locator('.cqc-q-texte b, .cqc-q-texte .katex').count()) === 0, '0016 : jamais interprétée (ni HTML, ni formule)')
-  verifier(/jeu\. 26\/11 · passage : l’exemple résolu 2/.test(norm(await brute.locator('.cqc-q-meta').innerText())), `0016 : jour et passage (${norm(await brute.locator('.cqc-q-meta').innerText())})`)
+  verifier(/jeu\. 26\/11 · passage : l’exemple résolu 1/.test(norm(await brute.locator('.cqc-q-meta').innerText())), `0016 : jour et passage (${norm(await brute.locator('.cqc-q-meta').innerText())})`)
   await ciblesOk(page, '.cqc-q-bouton', '0016 : boutons des questions')
   await qs.scrollIntoViewIfNeeded()
   await page.locator('.cqc').screenshot({ path: join(CAPTURES, `18-questions-carte-${combo}.png`) })
@@ -792,8 +792,8 @@ async function parcoursProfesseur(browser, { mobile, sombre }) {
   verifier((await page.locator('.cqc .cqc-question').count()) === 1 && /7\s*élèves/.test(await page.locator('.cqc .cqc-ligne').first().innerText()), '0016 : question retirée, le signalement reste compté (7 élèves)')
   const focusApres = await page.evaluate(() => document.activeElement?.className ?? '')
   verifier(/cqc-questions-titre/.test(focusApres), `0016 : focus sur le titre des questions après suppression (${focusApres})`)
-  const lien = carte.locator('a', { hasText: 'Projeter le point 4' })
-  verifier((await lien.count()) === 1 && /\/4e\/statistique-descriptive\/projeter\?etapes=position/.test((await lien.getAttribute('href')) ?? ''), '« Projeter le point 4 » (lien de projection)')
+  const lien = carte.locator('a', { hasText: 'Projeter le point 5' })
+  verifier((await lien.count()) === 1 && /\/4e\/statistique-descriptive\/projeter\?etapes=mediane-quartiles/.test((await lien.getAttribute('href')) ?? ''), '« Projeter le point 5 » (lien de projection)')
   await ciblesOk(page, '.cqc a', 'carte du professeur')
   await carte.scrollIntoViewIfNeeded()
   if (!sombre || !mobile) await page.locator('.cqc').screenshot({ path: join(CAPTURES, `09-ce-qui-coince-${combo}.png`) })
@@ -831,7 +831,7 @@ async function parcoursProfesseur(browser, { mobile, sombre }) {
     const t = await contexte(browser, { options: { sans0015: true } })
     await aller(t.page, `/carnet/classe/${C4C}#ce-qui-coince`, '.cqc')
     const l0 = norm(await t.page.locator('.cqc .cqc-ligne').first().innerText())
-    verifier(/point 4/.test(l0) && /7 élèves/.test(l0) && /4 un passage · 2 un mot · 1 avant/.test(l0), `sans 0015 : la carte reste comme avant (${l0})`)
+    verifier(/point 5/.test(l0) && /7 élèves/.test(l0) && /4 un passage · 2 un mot · 1 avant/.test(l0), `sans 0015 : la carte reste comme avant (${l0})`)
     verifier((await t.page.locator('.cqc-passages').count()) === 0, 'sans 0015 : pas de détail par passage')
     const sel = (await journal(t.page)).filter((j) => j.op === 'select' && j.table === 'pas_compris_signalements')
     verifier(sel.length >= 1 && sel.every((j) => !/bloc/.test(j.cols)), 'sans 0015 : relu sans les colonnes du passage')
@@ -842,7 +842,7 @@ async function parcoursProfesseur(browser, { mobile, sombre }) {
     const v17 = await contexte(browser, { options: { sans0017: true } })
     await aller(v17.page, `/carnet/classe/${C4C}#ce-qui-coince`, '.cqc')
     const l17 = norm(await v17.page.locator('.cqc .cqc-ligne').nth(0).innerText())
-    verifier(/point 6/.test(l17) && /10 élèves/.test(l17), `sans 0017 : relu sans lot, une ligne = un élève comme avant (${l17.slice(0, 80)})`)
+    verifier(/point 11/.test(l17) && /10 élèves/.test(l17), `sans 0017 : relu sans lot, une ligne = un élève comme avant (${l17.slice(0, 80)})`)
     const sel17 = (await journal(v17.page)).filter((j) => j.op === 'select' && j.table === 'pas_compris_signalements')
     verifier(sel17.length >= 1 && sel17.every((j) => !/\blot\b/.test(j.cols) && /question/.test(j.cols)), 'sans 0017 : relu sans la colonne lot (question gardée)')
     verifier(v17.erreurs.length === 0, `sans 0017 (professeur) : 0 erreur console ${v17.erreurs.slice(0, 3).join(' | ')}`)
@@ -850,27 +850,27 @@ async function parcoursProfesseur(browser, { mobile, sombre }) {
 
     console.log('\n== Élève sans 0017')
     const x17 = await contexte(browser, { options: { sans0017: true }, eleve: true })
-    await aller(x17.page, `${CHAP}#position`, '.ge-clair')
+    await aller(x17.page, `${CHAP}#mediane-quartiles`, '.ge-clair')
     await x17.page.locator('.ge-clair button', { hasText: 'Pas encore' }).click()
     await x17.page.waitForSelector('dialog.pc-panneau[open]')
     await choisir(x17.page, 'Montre-moi ce que tu n’as pas compris')
-    await dialogue(x17.page).locator('.pc-passage-bouton[data-passage="10:exempleLibre"]').click()
+    await dialogue(x17.page).locator('.pc-passage-bouton[data-passage="5:exempleLibre"]').click()
     await dialogue(x17.page).locator('.pc-non').click()
     await dialogue(x17.page).locator('.pc-autre-passage').click()
-    await dialogue(x17.page).locator('.pc-passage-bouton[data-passage="4:methode"]').click()
+    await dialogue(x17.page).locator('.pc-passage-bouton[data-passage="3:methode"]').click()
     await dialogue(x17.page).locator('.pc-non').click()
     await x17.page.waitForTimeout(150)
     verifier(/quels passages \(2\)/.test(norm(await dialogue(x17.page).locator('.pc-prevenir-texte').first().innerText())), 'sans 0017 : deux passages marqués')
     await dialogue(x17.page).locator('.pc-prevenir-bouton').click()
     await x17.page.waitForSelector('.pc-prevenir-fait', { timeout: 5000 })
     const j17 = (await journal(x17.page)).filter((x) => x.table === 'signaler_pas_compris')
-    verifier(j17.length === 2 && j17[0].op === 'rpc-refuse' && 'p_lot' in j17[0].valeurs && j17[1].op === 'rpc' && JSON.stringify(Object.keys(j17[1].valeurs).sort()) === JSON.stringify(['p_bloc', 'p_bloc_type', 'p_chapitre', 'p_code', 'p_reponse', 'p_section']) && j17[1].valeurs.p_bloc === 4, `sans 0017 : retombe sur six arguments, le premier passage seulement (${j17.map((x) => `${x.op}:${Object.keys(x.valeurs).length}:${x.valeurs.p_bloc}`).join(', ')})`)
+    verifier(j17.length === 2 && j17[0].op === 'rpc-refuse' && 'p_lot' in j17[0].valeurs && j17[1].op === 'rpc' && JSON.stringify(Object.keys(j17[1].valeurs).sort()) === JSON.stringify(['p_bloc', 'p_bloc_type', 'p_chapitre', 'p_code', 'p_reponse', 'p_section']) && j17[1].valeurs.p_bloc === 3, `sans 0017 : retombe sur six arguments, le premier passage seulement (${j17.map((x) => `${x.op}:${Object.keys(x.valeurs).length}:${x.valeurs.p_bloc}`).join(', ')})`)
     verifier(/C’est envoyé, sans ton nom\./.test(await dialogue(x17.page).locator('.pc-prevenir-fait').innerText()), 'sans 0017 : « C’est envoyé, sans ton nom. » (aucune erreur visible)')
     await x17.page.keyboard.press('Escape')
     await x17.page.locator('.ge-clair button', { hasText: 'Pas encore' }).click()
     await x17.page.waitForSelector('dialog.pc-panneau[open]')
     await choisir(x17.page, 'Montre-moi ce que tu n’as pas compris')
-    await dialogue(x17.page).locator('.pc-passage-bouton[data-passage="3:para"]').click()
+    await dialogue(x17.page).locator('.pc-passage-bouton[data-passage="2:para"]').click()
     await dialogue(x17.page).locator('.pc-non').click()
     await x17.page.waitForTimeout(150)
     verifier(norm(await dialogue(x17.page).locator('.pc-prevenir-bouton').innerText()) === 'Déjà signalé', 'sans 0017 : ensuite « Déjà signalé » (pas de lot : jamais compté deux fois)')
@@ -889,11 +889,11 @@ async function parcoursProfesseur(browser, { mobile, sombre }) {
 
     console.log('\n== Élève sans 0016')
     const w = await contexte(browser, { options: { sans0016: true }, eleve: true })
-    await aller(w.page, `${CHAP}#position`, '.ge-clair')
+    await aller(w.page, `${CHAP}#mediane-quartiles`, '.ge-clair')
     await w.page.locator('.ge-clair button', { hasText: 'Pas encore' }).click()
     await w.page.waitForSelector('dialog.pc-panneau[open]')
     await choisir(w.page, 'Montre-moi ce que tu n’as pas compris')
-    await dialogue(w.page).locator('.pc-passage-bouton[data-passage="10:exempleLibre"]').click()
+    await dialogue(w.page).locator('.pc-passage-bouton[data-passage="5:exempleLibre"]').click()
     await dialogue(w.page).locator('.pc-non').click()
     await dialogue(w.page).locator('textarea.pc-question').fill('Ma question')
     await dialogue(w.page).locator('.pc-joindre input').check()
@@ -909,11 +909,11 @@ async function parcoursProfesseur(browser, { mobile, sombre }) {
 
     console.log('\n== Élève sans 0015')
     const e = await contexte(browser, { options: { sans0015: true }, eleve: true })
-    await aller(e.page, `${CHAP}#position`, '.ge-clair')
+    await aller(e.page, `${CHAP}#mediane-quartiles`, '.ge-clair')
     await e.page.locator('.ge-clair button', { hasText: 'Pas encore' }).click()
     await e.page.waitForSelector('dialog.pc-panneau[open]')
     await choisir(e.page, 'Montre-moi ce que tu n’as pas compris')
-    await dialogue(e.page).locator('.pc-passage-bouton[data-passage="10:exempleLibre"]').click()
+    await dialogue(e.page).locator('.pc-passage-bouton[data-passage="5:exempleLibre"]').click()
     await dialogue(e.page).locator('.pc-non').click()
     await dialogue(e.page).locator('.pc-prevenir-bouton').click()
     await e.page.waitForSelector('.pc-prevenir-fait', { timeout: 5000 })

@@ -179,8 +179,8 @@ async function parcoursOrdinateur(browser, sombre) {
   // Groupes, lieux
   const titres = await page.locator('.adco-liste .adco-groupe-tete h3').allInnerTexts()
   verifier(titres.join(' | ') === '4e · La fonction du second degré | 4e · Statistique descriptive à une variable | 6e (6h) · Les coniques', `groupes (${titres.join(' | ')})`)
-  verifier((await ligne(page, IDS.moy).locator('.adco-ou strong').innerText()) === 'Point 3 · paragraphe 1', 'lieu : « Point 3 · paragraphe 1 »')
-  verifier((await ligne(page, IDS.ajout).locator('.adco-ou').innerText()).includes('Point 3 · ajout'), 'lieu : ajout')
+  verifier((await ligne(page, IDS.moy).locator('.adco-ou strong').innerText()) === 'Point 4 · paragraphe 1', 'lieu : « Point 4 · paragraphe 1 »')
+  verifier((await ligne(page, IDS.ajout).locator('.adco-ou').innerText()).includes('Point 4 · ajout'), 'lieu : ajout')
   verifier((await ligne(page, IDS.masque).locator('.adco-change').innerText()).includes('bloc masqué pour les élèves'), 'masquage : « bloc masqué pour les élèves »')
   verifier((await ligne(page, IDS.deplacee).innerText()).includes('texte retrouvé ailleurs dans le point'), 'déplacée signalée')
   verifier((await ligne(page, IDS.retiree).innerText()).includes('retour au texte d’origine'), 'retirée : retour au texte d’origine')

@@ -27,6 +27,7 @@ import {
   PASSAGES_MAX,
 } from '../src/lib/pasCompris'
 import { questionAbsente, passageAbsent, lotAbsent, signalerPasCompris, signalerPasComprisLot, chargerSignalements } from '../src/lib/pageClasseDonnees'
+import { ancienPoint } from '../src/lib/correspondancePoints'
 import { blocDuPassage, debutTexte, motsDuPassage, passageDe, passagesDe, passagesDuPoint, prerequisDuPassage } from '../src/lib/passagesPoint'
 import { aRetravailler, pasEncoreCompris, suiviChapitre } from '../src/lib/suiviChapitres'
 import { pointsDAvant } from '../src/lib/prerequisChapitre'
@@ -168,7 +169,15 @@ test('carte du professeur : regroupement par point, répartition par réponse, a
 
 /* ---------------------------------------------- « Montre-moi ce que tu n'as pas compris » (passage, 30/11/2026) */
 
-const position = stat.sections.find((s) => s.id === 'position') as ChapterSection
+// L'ancien point 4 « position » (24 blocs : vidéos, méthode, exemples, atelier, application) a été éclaté le 17/12/2026
+// (`mediane-quartiles`, `polygone-cumule`, `mode`, `valeur-centrale`). Ces tests de logique PURE gardent un point riche :
+// l'ancien point reconstitué à partir des blocs actuels, à ses anciens rangs (`correspondancePoints.ts::ancienPoint`).
+const position = (() => {
+  const places = ancienPoint(stat, 'position')!
+  const principal = stat.sections.find((s) => s.id === 'mediane-quartiles')!
+  const blocks = places.map((p) => stat.sections.find((s) => s.id === p.section)!.blocks[p.rang])
+  return { ...principal, id: 'position', number: 4, title: 'Médiane, quartiles et mode', blocks, origineBlocs: undefined, anciensIds: undefined } as ChapterSection
+})()
 
 test('passages du point 4 : ordre de l’écran, libellés courts, identifiants stables', () => {
   const p = passagesDuPoint(position)
@@ -322,7 +331,7 @@ test('envoi avec lot : nouveaux passages seulement, même lot, question une fois
 })
 
 test('carte du professeur : un élève = un lot (point, passages, réponses), sans lot comme avant', () => {
-  const l = (lot: string | null, bloc: number | null, bloc_type: string | null, reponse: 'exemple' | 'mot' = 'exemple', id = Math.random()) => ({ classe_id: 'A', chapitre: '4e/statistique-descriptive', section: 'position', reponse, jour: '2026-12-01', id, bloc, bloc_type, ...(lot ? { lot } : {}) })
+  const l = (lot: string | null, bloc: number | null, bloc_type: string | null, reponse: 'exemple' | 'mot' = 'exemple', id = Math.random()) => ({ classe_id: 'A', chapitre: '4e/statistique-descriptive', section: 'moyenne', reponse, jour: '2026-12-01', id, bloc, bloc_type, ...(lot ? { lot } : {}) })
   const A = 'aaaaaaaa-0000-4000-8000-000000000001'
   const B = 'aaaaaaaa-0000-4000-8000-000000000002'
   const C = 'aaaaaaaa-0000-4000-8000-000000000003'
@@ -341,7 +350,7 @@ test('carte du professeur : un élève = un lot (point, passages, réponses), sa
 })
 
 test('carte du professeur : détail par passage (0015), libellé recalculé ; sans 0015 rien de plus', () => {
-  const l = (bloc?: number, bloc_type?: string) => ({ classe_id: 'A', chapitre: '4e/statistique-descriptive', section: 'position', reponse: 'exemple' as const, jour: '2026-11-28', ...(bloc === undefined ? {} : { bloc, bloc_type }) })
+  const l = (bloc?: number, bloc_type?: string) => ({ classe_id: 'A', chapitre: '4e/statistique-descriptive', section: 'moyenne', reponse: 'exemple' as const, jour: '2026-11-28', ...(bloc === undefined ? {} : { bloc, bloc_type }) })
   const g = regrouperSignalements([l(10, 'exempleLibre'), l(3, 'para'), l(10, 'exempleLibre'), l(10, 'exempleLibre'), l(), l(5, null as unknown as string), l(7, 'zzz')], 'A')
   assert.equal(g[0].total, 7)
   assert.deepEqual(g[0].passages, [{ i: 10, k: 'exempleLibre', n: 3 }, { i: 3, k: 'para', n: 1 }, { i: 7, k: 'zzz', n: 1 }])
@@ -384,7 +393,7 @@ test('question envoyée (0016) : nettoyage comme la base, 200 caractères compt�
 })
 
 test('carte du professeur : questions (0016) sous le point, la plus récente d’abord, texte brut, passage gardé', () => {
-  const l = (id: number, jour: string, question?: string | null, bloc?: number, bloc_type?: string) => ({ id, classe_id: 'A', chapitre: '4e/statistique-descriptive', section: 'position', reponse: 'exemple' as const, jour, question, ...(bloc === undefined ? {} : { bloc, bloc_type }) })
+  const l = (id: number, jour: string, question?: string | null, bloc?: number, bloc_type?: string) => ({ id, classe_id: 'A', chapitre: '4e/statistique-descriptive', section: 'moyenne', reponse: 'exemple' as const, jour, question, ...(bloc === undefined ? {} : { bloc, bloc_type }) })
   const g = regrouperSignalements([l(1, '2026-11-26', 'Ancienne'), l(2, '2026-11-28', '<b>x</b> $x$', 10, 'exempleLibre'), l(3, '2026-11-28', null), l(4, '2026-11-27', '   '), l(5, '2026-11-28', 'Même jour')], 'A')
   assert.equal(g[0].total, 5)
   assert.deepEqual(g[0].questions.map((q) => q.id), [5, 2, 1])

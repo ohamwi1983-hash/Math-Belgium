@@ -794,6 +794,13 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
   "points": [
    {
     "n": 1,
+    "id": "vocabulaire",
+    "titre": "Le vocabulaire",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 2,
     "id": "frequences",
     "titre": "Tableau de fréquences",
     "exercices": [
@@ -817,7 +824,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     "ateliers": []
    },
    {
-    "n": 2,
+    "n": 3,
     "id": "histogramme",
     "titre": "Classes et histogramme",
     "exercices": [
@@ -842,7 +849,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 3,
+    "n": 4,
     "id": "moyenne",
     "titre": "Moyenne pondérée",
     "exercices": [
@@ -866,9 +873,28 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     "ateliers": []
    },
    {
-    "n": 4,
-    "id": "position",
-    "titre": "Médiane, quartiles, mode",
+    "n": 5,
+    "id": "mediane-quartiles",
+    "titre": "Médiane et quartiles",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 6,
+    "id": "polygone-cumule",
+    "titre": "Polygone des cumulés",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "Le seuil, en valeurs isolées puis en classes",
+      "tag": "seuil-cumule-widget"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "id": "mode",
+    "titre": "Le mode",
     "exercices": [
      {
       "titre": "Paramètres de position",
@@ -877,7 +903,15 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
        "Appliquer"
       ],
       "href": "/entrainement/4e/gen33"
-     },
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 8,
+    "id": "valeur-centrale",
+    "titre": "Quelle valeur centrale ?",
+    "exercices": [
      {
       "titre": "Moyenne ou médiane ? La valeur aberrante",
       "code": "gen110",
@@ -889,17 +923,13 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ],
     "ateliers": [
      {
-      "nom": "Le seuil, en valeurs isolées puis en classes",
-      "tag": "seuil-cumule-widget"
-     },
-     {
       "nom": "La valeur aberrante",
       "tag": "valeur-aberrante-widget"
      }
     ]
    },
    {
-    "n": 5,
+    "n": 9,
     "id": "boite",
     "titre": "Boîte à moustaches",
     "exercices": [
@@ -920,8 +950,15 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 6,
-    "id": "dispersion",
+    "n": 10,
+    "id": "etendue",
+    "titre": "L'étendue",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 11,
+    "id": "variance-ecart-type",
     "titre": "Variance et écart-type",
     "exercices": [
      {
@@ -931,14 +968,6 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
        "Appliquer"
       ],
       "href": "/entrainement/4e/gen34"
-     },
-     {
-      "titre": "Effet d'une transformation des données",
-      "code": "gen108",
-      "competences": [
-       "Transférer"
-      ],
-      "href": "/entrainement/4e/gen108"
      }
     ],
     "ateliers": [
@@ -949,7 +978,23 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 7,
+    "n": 12,
+    "id": "transformer-donnees",
+    "titre": "Transformer les données",
+    "exercices": [
+     {
+      "titre": "Effet d'une transformation des données",
+      "code": "gen108",
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/4e/gen108"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 13,
     "id": "tchebychev",
     "titre": "Inégalité de Bienaymé-Tchebychev",
     "exercices": [
@@ -970,7 +1015,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 8,
+    "n": 14,
     "id": "comparaison",
     "titre": "Comparer deux séries",
     "exercices": [
@@ -991,7 +1036,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 9,
+    "n": 15,
     "id": "revision",
     "titre": "Révision et synthèse",
     "exercices": [
