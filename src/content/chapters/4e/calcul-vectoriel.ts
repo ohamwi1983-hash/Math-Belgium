@@ -204,6 +204,106 @@ export const calculVectoriel: ChapterContent = {
             caption: 'William Rowan Hamilton (1805–1865), peinture d\'époque.',
           },
         },
+        {
+          kind: 'intuition',
+          label: 'Pour aller plus loin — un papier peint sans fin',
+          text:
+            'Imagine un papier peint qui continue sans fin, dans toutes les directions. Le même motif s\'y ' +
+            'répète, en lignes et en colonnes. Fais glisser tout le papier peint d\'un motif vers la droite : ' +
+            'c\'est une **translation**. Chaque motif arrive exactement sur un autre motif. Le papier peint ' +
+            'semble ne pas avoir bougé ! Relie chaque motif à son image par une flèche. Tu obtiens une ' +
+            'infinité de flèches : même direction, même sens, même longueur. Elles représentent toutes un ' +
+            'seul vecteur $\\vec{u}$, celui de la translation. D\'autres glissements marchent aussi : deux ' +
+            'motifs vers la droite, ou un motif en diagonale, comme $\\vec{t}$. Le mot « vecteur » vient ' +
+            'd\'ailleurs du latin **vector**, « celui qui transporte ». Un vecteur transporte chaque point ' +
+            'vers son image.',
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'vectorPlane',
+            xMin: -0.8,
+            xMax: 8.8,
+            yMin: -1.4,
+            yMax: 7.6,
+            showAxes: false,
+            regions: [0, 2, 4, 6].flatMap((y) =>
+              [0, 2, 4, 6, 8].map((x) => ({
+                polygon: [
+                  { x: x - 0.45, y: y - 0.35 },
+                  { x: x + 0.45, y: y - 0.35 },
+                  { x, y: y + 0.45 },
+                ],
+                tone: 'good' as const,
+              })),
+            ),
+            vectors: [
+              { from: { x: 0, y: 0.45 }, to: { x: 2, y: 0.45 }, tone: 'accent' },
+              { from: { x: 4, y: 2.45 }, to: { x: 6, y: 2.45 }, tone: 'accent' },
+              { from: { x: 2, y: 4.45 }, to: { x: 4, y: 4.45 }, tone: 'accent' },
+              { from: { x: 6, y: 6.45 }, to: { x: 8, y: 6.45 }, tone: 'accent' },
+              { from: { x: 6, y: 0.45 }, to: { x: 8, y: 2.45 }, tone: 'attn' },
+            ],
+            points: [
+              { x: 5, y: 2.9, vectorLabel: [{ text: 'u', vector: true }], tone: 'accent', node: false },
+              { x: 7.35, y: 1.05, vectorLabel: [{ text: 't', vector: true }], tone: 'attn', node: false, labelPos: 'right' },
+            ],
+            caption:
+              'un papier peint sans fin (on n\'en voit qu\'un morceau). Les quatre flèches orange relient un ' +
+              'motif à son image : elles représentent le même vecteur $\\vec{u}$. La translation de vecteur ' +
+              '$\\vec{t}$ envoie aussi chaque motif sur un motif.',
+          },
+        },
+        {
+          kind: 'application',
+          titre: 'Lire une carte des vents',
+          domaines: ['Météorologie', 'Navigation'],
+          illustrations: [
+            {
+              kind: 'vectorPlane',
+              xMin: -1,
+              xMax: 9,
+              yMin: -1.2,
+              yMax: 8.175,
+              showAxes: false,
+              vectors: [
+                { from: { x: -0.5, y: -0.15 }, to: { x: 0.5, y: 0.15 }, tone: 'ink' },
+                { from: { x: 1.5, y: -0.3 }, to: { x: 2.5, y: 0.3 }, tone: 'ink' },
+                { from: { x: 3.6, y: -0.5 }, to: { x: 4.4, y: 0.5 }, tone: 'ink' },
+                { from: { x: 5.75, y: -0.65 }, to: { x: 6.25, y: 0.65 }, tone: 'ink' },
+                { from: { x: 7.95, y: -0.8 }, to: { x: 8.05, y: 0.8 }, tone: 'ink' },
+                { from: { x: -0.55, y: 1.95 }, to: { x: 0.55, y: 2.05 }, tone: 'ink' },
+                { from: { x: 1.4, y: 1.75 }, to: { x: 2.6, y: 2.25 }, tone: 'good' },
+                { from: { x: 3.45, y: 1.55 }, to: { x: 4.55, y: 2.45 }, tone: 'ink' },
+                { from: { x: 5.6, y: 1.35 }, to: { x: 6.4, y: 2.65 }, tone: 'ink' },
+                { from: { x: 7.8, y: 1.2 }, to: { x: 8.2, y: 2.8 }, tone: 'ink' },
+                { from: { x: -0.6, y: 4.05 }, to: { x: 0.6, y: 3.95 }, tone: 'ink' },
+                { from: { x: 1.35, y: 3.85 }, to: { x: 2.65, y: 4.15 }, tone: 'ink' },
+                { from: { x: 3.35, y: 3.6 }, to: { x: 4.65, y: 4.4 }, tone: 'ink' },
+                { from: { x: 5.45, y: 3.35 }, to: { x: 6.55, y: 4.65 }, tone: 'ink' },
+                { from: { x: 7.65, y: 3.15 }, to: { x: 8.35, y: 4.85 }, tone: 'ink' },
+                { from: { x: -0.65, y: 6.2 }, to: { x: 0.65, y: 5.8 }, tone: 'ink' },
+                { from: { x: 1.25, y: 5.95 }, to: { x: 2.75, y: 6.05 }, tone: 'ink' },
+                { from: { x: 3.4, y: 5.75 }, to: { x: 4.6, y: 6.25 }, tone: 'good' },
+                { from: { x: 5.3, y: 5.45 }, to: { x: 6.7, y: 6.55 }, tone: 'ink' },
+                { from: { x: 7.5, y: 5.2 }, to: { x: 8.5, y: 6.8 }, tone: 'ink' },
+              ],
+              points: [{ x: 8.2, y: 7.7, label: 'nord ↑', tone: 'ink', node: false, labelPos: 'left' }],
+              caption:
+                'une flèche par station : la vitesse du vent à cet endroit. Les deux flèches vertes sont ' +
+                'égales : même direction, même sens, même longueur. Le vent est donc le même à ces deux ' +
+                'stations.',
+            },
+          ],
+          text:
+            'Sur une carte des vents, chaque station météo reçoit une flèche. Cette flèche est un vecteur : ' +
+            'la vitesse du vent à cet endroit. Sa direction et son sens montrent où va l\'air. Sa longueur ' +
+            'montre la force du vent : plus la flèche est longue, plus le vent souffle fort. Deux flèches ' +
+            'égales, même dessinées loin l\'une de l\'autre, décrivent le même vent. Attention au ' +
+            'vocabulaire de la météo ! Un « vent d\'ouest » **vient** de l\'ouest : sa flèche pointe donc vers ' +
+            'l\'est. Les pilotes et les marins additionnent ce vecteur à leur propre vitesse pour corriger ' +
+            'leur route (point [[#applications]]).',
+        },
       ],
     },
 
@@ -882,6 +982,83 @@ export const calculVectoriel: ChapterContent = {
             'Dans un long tunnel, le GPS d\'une voiture ne capte plus les satellites. ' +
             'Certains appareils continuent alors à additionner les petits déplacements mesurés par la voiture.',
         },
+        { kind: 'subheading', text: 'Réduire une somme dans un hexagone régulier' },
+        {
+          kind: 'para',
+          text:
+            'Sur une figure, Chasles ne suffit pas toujours : les vecteurs ne se suivent pas forcément. ' +
+            'Remplace alors un vecteur par un vecteur **égal** qui se raccorde au précédent. Dans un ' +
+            'hexagone régulier, ces vecteurs égaux sont faciles à trouver. Les six triangles autour du ' +
+            'centre sont équilatéraux, donc la figure est pleine de parallélogrammes.',
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'vectorPlane',
+            xMin: -2.6,
+            xMax: 2.6,
+            yMin: -2.4375,
+            yMax: 2.4375,
+            showAxes: false,
+            vectors: [
+              { from: { x: 2, y: 0 }, to: { x: 1, y: 1.732 }, tone: 'ink', arrow: false },
+              { from: { x: 1, y: 1.732 }, to: { x: -1, y: 1.732 }, tone: 'ink', arrow: false },
+              { from: { x: -1, y: 1.732 }, to: { x: -2, y: 0 }, tone: 'ink', arrow: false },
+              { from: { x: -2, y: 0 }, to: { x: -1, y: -1.732 }, tone: 'ink', arrow: false },
+              { from: { x: -1, y: -1.732 }, to: { x: 1, y: -1.732 }, tone: 'ink', arrow: false },
+              { from: { x: 1, y: -1.732 }, to: { x: 2, y: 0 }, tone: 'ink', arrow: false },
+              { from: { x: 2, y: 0 }, to: { x: -2, y: 0 }, tone: 'faint', dashed: true, arrow: false },
+              { from: { x: 1, y: 1.732 }, to: { x: -1, y: -1.732 }, tone: 'faint', dashed: true, arrow: false },
+              { from: { x: -1, y: 1.732 }, to: { x: 1, y: -1.732 }, tone: 'faint', dashed: true, arrow: false },
+              { from: { x: 2, y: 0 }, to: { x: 1, y: 1.732 }, tone: 'accent' },
+              { from: { x: 0, y: 0 }, to: { x: -1, y: 1.732 }, tone: 'accent' },
+            ],
+            points: [
+              { x: 2, y: 0, label: 'A', tone: 'ink', labelPos: 'right' },
+              { x: 1, y: 1.732, label: 'B', tone: 'ink', labelPos: 'right' },
+              { x: -1, y: 1.732, label: 'C', tone: 'ink', labelPos: 'left' },
+              { x: -2, y: 0, label: 'D', tone: 'ink', labelPos: 'left' },
+              { x: -1, y: -1.732, label: 'E', tone: 'ink', labelPos: 'left' },
+              { x: 1, y: -1.732, label: 'F', tone: 'ink', labelPos: 'right' },
+              { x: 0, y: 0, label: 'O', tone: 'ink', labelPos: 'below' },
+            ],
+            caption:
+              'hexagone régulier ABCDEF de centre O. Les deux flèches orange sont égales : $\\vec{AB} = ' +
+              '\\vec{OC}$, car OABC est un parallélogramme (et même un losange).',
+          },
+        },
+        {
+          kind: 'exemple',
+          badge: 'sommes dans un hexagone régulier',
+          formula:
+            'ABCDEF est un hexagone régulier de centre O. Écris chaque somme comme un seul vecteur, ' +
+            'nommé par deux points de la figure : $\\vec{OA} + \\vec{OC}$, $\\vec{AB} + \\vec{CD}$ et ' +
+            '$\\vec{AB} + \\vec{DE}$.',
+          steps: [
+            {
+              tag: 'OA + OC (même origine)',
+              text:
+                'OABC est un parallélogramme : la somme est sa diagonale issue de O. Donc $\\vec{OA} + ' +
+                '\\vec{OC} = \\vec{OB}$.',
+            },
+            {
+              tag: 'AB + CD (remplacer, puis Chasles)',
+              text:
+                '$\\vec{AB} = \\vec{OC}$ (parallélogramme OABC). Donc $\\vec{AB} + \\vec{CD} = \\vec{OC} + ' +
+                '\\vec{CD} = \\vec{OD}$.',
+            },
+            {
+              tag: 'AB + DE (côtés opposés)',
+              text:
+                '[AB] et [DE] sont parallèles et de même longueur, mais parcourus en sens contraires. ' +
+                '$\\vec{DE}$ est donc l\'opposé de $\\vec{AB}$, et $\\vec{AB} + \\vec{DE} = \\vec{0}$.',
+            },
+          ],
+          result: {
+            tag: 'résultat',
+            text: '$\\vec{OA} + \\vec{OC} = \\vec{OB}$ ; $\\vec{AB} + \\vec{CD} = \\vec{OD}$ ; $\\vec{AB} + \\vec{DE} = \\vec{0}$',
+          },
+        },
       ],
     },
 
@@ -1077,6 +1254,7 @@ export const calculVectoriel: ChapterContent = {
         { question: 'Comment calcule-t-on les composantes de $\\vec{AB}$ ?', reponse: 'Arrivée moins départ : $\\begin{pmatrix} x_B-x_A \\\\ y_B-y_A \\end{pmatrix}$.' },
         { question: 'A(2 ; −1) et B(5 ; 3) : composantes de $\\vec{AB}$ ?', reponse: '$\\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix}$.' },
         { question: 'Que donne le calcul « départ moins arrivée » (A − B) ?', reponse: 'Les composantes de $\\vec{BA}$, le vecteur opposé.' },
+        { question: 'Le représentant de $\\vec{u}$ qui part de O(0 ; 0) arrive en (−3 ; 5). Composantes de $\\vec{u}$ ?', reponse: '$\\begin{pmatrix} -3 \\\\ 5 \\end{pmatrix}$ : les coordonnées de son extrémité.' },
       ],
       blocks: [
         { kind: 'video', title: 'Composantes, addition, multiplication par un réel, norme et distance', youtubeId: '7edwkWKGw0Y' },
@@ -1147,6 +1325,40 @@ export const calculVectoriel: ChapterContent = {
             'l\'allonger sans changer sa direction. Toute la physique d\'un jeu se programme ainsi, ' +
             'composante par composante : la gravité, les rebonds, les collisions.',
           domaines: ['Informatique', 'Jeux vidéo'],
+        },
+        {
+          kind: 'astuce',
+          label: 'Les composantes, lues depuis l\'origine',
+          text:
+            'Dessine le représentant de $\\vec{u}$ qui part de l\'origine O(0 ; 0). Son extrémité a pour ' +
+            'coordonnées les composantes de $\\vec{u}$. En effet, « arrivée moins départ » donne $x - 0 = x$ ' +
+            'et $y - 0 = y$. Par exemple, la translation de vecteur $\\vec{u}\\begin{pmatrix} 2 \\\\ 4 ' +
+            '\\end{pmatrix}$ envoie O sur le point (2 ; 4). Tout autre représentant de $\\vec{u}$ a les mêmes ' +
+            'composantes, où qu\'il soit dessiné.',
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'vectorPlane',
+            xMin: -0.6,
+            xMax: 6.4,
+            yMin: -0.6,
+            yMax: 5.9625,
+            grid: true,
+            vectors: [
+              { from: { x: 0, y: 0 }, to: { x: 2, y: 4 }, tone: 'accent' },
+              { from: { x: 3, y: 1 }, to: { x: 5, y: 5 }, tone: 'accent' },
+            ],
+            points: [
+              { x: 0, y: 0, label: 'O', tone: 'ink', labelPos: 'below' },
+              { x: 2, y: 4, label: '(2 ; 4)', tone: 'accent', labelPos: 'left' },
+              { x: 3, y: 1, label: 'A(3 ; 1)', tone: 'ink', labelPos: 'right' },
+              { x: 5, y: 5, label: 'B(5 ; 5)', tone: 'ink', labelPos: 'right' },
+            ],
+            caption:
+              'deux représentants de $\\vec{u}\\begin{pmatrix} 2 \\\\ 4 \\end{pmatrix}$. Celui qui part de O ' +
+              'arrive en (2 ; 4). L\'autre va de A(3 ; 1) à B(5 ; 5) : $5 - 3 = 2$ et $5 - 1 = 4$.',
+          },
         },
       ],
     },
@@ -1992,6 +2204,40 @@ export const calculVectoriel: ChapterContent = {
           chantier: '4e',
           whereLabel: '4e → « 85. Démontrer avec des vecteurs »',
         },
+        { kind: 'subheading', text: 'Avec un paramètre : deux cas qui piègent' },
+        {
+          kind: 'para',
+          text:
+            'Retour au calcul dans un repère. Quand une composante dépend d\'un paramètre, résoudre ' +
+            'l\'équation ne suffit pas. Regarde aussi le vecteur obtenu. Deux surprises sont possibles : ' +
+            'le vecteur nul, ou une égalité vraie pour toutes les valeurs.',
+        },
+        {
+          kind: 'exemple',
+          badge: 'vecteur nul ou colinéaires pour tout a',
+          formula:
+            'On donne $\\vec{u}\\begin{pmatrix} -4 \\\\ 6 \\end{pmatrix}$, $\\vec{v}\\begin{pmatrix} a \\\\ 2a ' +
+            '\\end{pmatrix}$ et $\\vec{w}\\begin{pmatrix} 2a \\\\ -3a \\end{pmatrix}$. Pour quelles valeurs ' +
+            'de $a$ le vecteur $\\vec{v}$ est-il colinéaire à $\\vec{u}$ ? Et le vecteur $\\vec{w}$ ?',
+          steps: [
+            { tag: 'critère pour u et v', text: '$-4 \\cdot 2a - 6 \\cdot a$ $= -8a - 6a = -14a$, nul seulement pour $a = 0$' },
+            {
+              tag: 'regarder v',
+              text:
+                'pour $a = 0$, $\\vec{v}\\begin{pmatrix} 0 \\\\ 0 \\end{pmatrix}$ est le vecteur nul. Il est ' +
+                'colinéaire à tous les vecteurs (point [[#multiplicationGeometrique]]). Pour $a \\neq 0$, ' +
+                '$\\vec{v}$ a la direction de $\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}$, jamais celle de $\\vec{u}$.',
+            },
+            { tag: 'critère pour u et w', text: '$-4 \\cdot (-3a) - 6 \\cdot 2a$ $= 12a - 12a = 0$, quel que soit $a$' },
+            { tag: 'contrôle', text: '$\\vec{w} = -\\dfrac{a}{2} \\cdot \\vec{u}$ : par exemple, pour $a = 2$, $\\vec{w}\\begin{pmatrix} 4 \\\\ -6 \\end{pmatrix} = -\\vec{u}$' },
+          ],
+          result: {
+            tag: 'résultat',
+            text:
+              '$\\vec{v}$ : seulement pour $a = 0$, et c\'est alors le vecteur nul. Aucune vraie direction ' +
+              'commune ! $\\vec{w}$ : colinéaire à $\\vec{u}$ pour toutes les valeurs de $a$.',
+          },
+        },
       ],
     },
 
@@ -2392,6 +2638,32 @@ export const calculVectoriel: ChapterContent = {
           ],
           chantier: '4e',
           whereLabel: "4e → « 84. Nature d'un quadrilatère »",
+        },
+        { kind: 'subheading', text: 'Avec un paramètre : deux cas qui piègent' },
+        {
+          kind: 'exemple',
+          badge: 'vecteur nul ou orthogonaux pour tout a',
+          formula:
+            'On donne $\\vec{u}\\begin{pmatrix} 4 \\\\ 1 \\end{pmatrix}$, $\\vec{v}\\begin{pmatrix} a \\\\ 2a ' +
+            '\\end{pmatrix}$ et $\\vec{w}\\begin{pmatrix} a \\\\ -4a \\end{pmatrix}$. Pour quelles valeurs ' +
+            'de $a$ le vecteur $\\vec{v}$ est-il orthogonal à $\\vec{u}$ ? Et le vecteur $\\vec{w}$ ?',
+          steps: [
+            { tag: 'produit scalaire de u et v', text: '$4 \\cdot a + 1 \\cdot 2a = 6a$, nul seulement pour $a = 0$' },
+            {
+              tag: 'regarder v',
+              text:
+                'pour $a = 0$, $\\vec{v}$ est le vecteur nul : il n\'a pas de direction, donc pas d\'angle ' +
+                'droit à voir. Pour $a \\neq 0$, $\\vec{v}$ a la direction de $\\begin{pmatrix} 1 \\\\ 2 ' +
+                '\\end{pmatrix}$, et $4 \\cdot 1 + 1 \\cdot 2 = 6 \\neq 0$.',
+            },
+            { tag: 'produit scalaire de u et w', text: '$4 \\cdot a + 1 \\cdot (-4a)$ $= 4a - 4a = 0$, quel que soit $a$' },
+          ],
+          result: {
+            tag: 'résultat',
+            text:
+              'aucun vrai vecteur $\\vec{v}$ ne fait un angle droit avec $\\vec{u}$ : le calcul ne donne que ' +
+              'le vecteur nul. $\\vec{w}$ est orthogonal à $\\vec{u}$ pour toutes les valeurs $a \\neq 0$.',
+          },
         },
       ],
     },
@@ -3044,6 +3316,103 @@ export const calculVectoriel: ChapterContent = {
             'Le Français **Pierre Varignon** la publie la même année. ' +
             'Pourtant, le mot « vecteur », dans ce sens, n\'existe pas encore. Il n\'arrive qu\'au XIXᵉ siècle. ' +
             'Pendant deux cents ans, on additionne donc des forces comme des vecteurs, sans leur donner ce nom.',
+        },
+        { kind: 'subheading', text: 'Quand les deux vecteurs forment un angle droit' },
+        {
+          kind: 'para',
+          text:
+            'Un cas revient très souvent : les deux vecteurs forment un angle droit. Alors $\\theta = 90°$ ' +
+            'et $\\cos 90° = 0$. La formule devient $R^2 = F_1^2 + F_2^2$ : c\'est le théorème de Pythagore ! ' +
+            'L\'angle entre la résultante et une des deux forces se trouve alors avec la tangente.',
+        },
+        {
+          kind: 'exemple',
+          badge: 'forces perpendiculaires',
+          formula:
+            'Deux cordes tirent sur un même chariot, à angle droit. L\'une tire avec 160 N, l\'autre avec ' +
+            '120 N. Quelle est l\'intensité de la résultante ? Quel angle fait-elle avec la force de 160 N ?',
+          steps: [
+            { tag: 'intensité (Pythagore)', text: '$R^2 = 160^2 + 120^2$ $= 25\\,600 + 14\\,400$ $= 40\\,000$, donc $R = \\sqrt{40\\,000}$ $= 200$ N' },
+            { tag: 'angle (tangente)', text: '$\\tan\\alpha = \\dfrac{120}{160} = 0{,}75$, donc $\\alpha \\approx 36{,}9°$' },
+            {
+              tag: 'contrôle par un dessin',
+              text:
+                'à l\'échelle 1 cm pour 40 N, les forces mesurent 4 cm et 3 cm. La diagonale du rectangle ' +
+                'mesure 5 cm, soit $5 \\times 40 = 200$ N.',
+            },
+          ],
+          result: { tag: 'résultat', text: 'R = 200 N, à environ 36,9° de la force de 160 N' },
+        },
+        {
+          kind: 'exemple',
+          badge: 'viser pour avancer plein sud',
+          formula:
+            'Un hélicoptère vole à 130 km/h par rapport à l\'air : c\'est sa vitesse propre. Un vent d\'est ' +
+            'souffle à 50 km/h. Le pilote veut avancer plein sud. Vers où doit-il viser ? À quelle vitesse ' +
+            'avance-t-il alors au-dessus du sol ?',
+          steps: [
+            {
+              tag: 'repère',
+              text:
+                'axe x vers l\'est, axe y vers le nord. Le vent d\'est vient de l\'est, il pousse donc vers ' +
+                'l\'ouest : $\\vec{v}_{\\text{vent}}\\begin{pmatrix} -50 \\\\ 0 \\end{pmatrix}$.',
+            },
+            {
+              tag: 'plein sud',
+              text:
+                'la vitesse réelle $\\vec{v_R} = \\vec{v_p} + \\vec{v}_{\\text{vent}}$ doit avoir une première composante ' +
+                'nulle. Donc $x_{\\vec{v_p}} - 50 = 0$, soit $x_{\\vec{v_p}} = 50$.',
+            },
+            {
+              tag: 'Pythagore',
+              text:
+                '$\\|\\vec{v_p}\\| = 130$, donc $y_{\\vec{v_p}} = -\\sqrt{130^2 - 50^2}$ $= -\\sqrt{14\\,400}$ ' +
+                '$= -120$ (négatif : vers le sud).',
+            },
+            {
+              tag: 'direction visée',
+              text:
+                '$\\sin\\alpha = \\dfrac{50}{130}$, donc $\\alpha \\approx 22{,}6°$. Le pilote vise un peu vers ' +
+                'l\'est, contre le vent.',
+            },
+            { tag: 'vitesse au sol', text: '$\\vec{v_R}\\begin{pmatrix} 0 \\\\ -120 \\end{pmatrix}$ : il avance à 120 km/h, plein sud' },
+          ],
+          result: {
+            tag: 'résultat',
+            text:
+              'viser à environ 22,6° à l\'est du sud ; vitesse au sol 120 km/h. C\'est la même idée que pour ' +
+              'arriver juste en face, de l\'autre côté d\'une rivière. Elle ne marche que si la vitesse ' +
+              'propre dépasse celle du vent.',
+          },
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'vectorPlane',
+            // vitesses dessinées 10 fois plus petites (130 km/h → 13 unités) ; domaine 15,36 × 14,4 (rapport 320/300)
+            xMin: -5.2,
+            xMax: 10.16,
+            yMin: -13.2,
+            yMax: 1.2,
+            showAxes: false,
+            vectors: [
+              { from: { x: 0, y: 0 }, to: { x: 0, y: -12 }, tone: 'accent' },
+              { from: { x: 0, y: 0 }, to: { x: 5, y: -12 }, tone: 'good' },
+              { from: { x: 5, y: -12 }, to: { x: 0, y: -12 }, tone: 'attn' },
+            ],
+            points: [
+              { x: 0, y: 0, label: 'départ', tone: 'ink', labelPos: 'above' },
+              { x: -0.4, y: -6, vectorLabel: [{ text: 'v', vector: true }, { text: 'R' }], tone: 'accent', node: false, labelPos: 'left' },
+              { x: 3, y: -6, vectorLabel: [{ text: 'v', vector: true }, { text: 'ₚ' }], tone: 'good', node: false, labelPos: 'right' },
+              { x: 2.5, y: -12.4, vectorLabel: [{ text: 'v', vector: true }, { text: 'vent' }], tone: 'attn', node: false, labelPos: 'below' },
+              { x: 8.5, y: 0.2, label: 'nord ↑', tone: 'ink', node: false, labelPos: 'left' },
+            ],
+            angleArcs: [{ cx: 0, cy: 0, fromDeg: -90, toDeg: -67.38, radiusPx: 46, label: 'α', tone: 'accent' }],
+            caption:
+              'bout à bout : la vitesse propre $\\vec{v_p}$ (130 km/h, vers le sud-est) plus le vent ' +
+              '$\\vec{v}_{\\text{vent}}$ (50 km/h, vers l\'ouest) donne $\\vec{v_R}$ (120 km/h, plein sud). ' +
+              'L\'angle α entre la direction visée et le sud vaut environ 22,6°.',
+          },
         },
       ],
     },

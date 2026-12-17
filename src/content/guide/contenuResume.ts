@@ -10,11 +10,11 @@ export const CONTENU: ResumeContenu = {
   "exercices": 650,
   "quiz": 35,
   "ateliers": 293,
-  "exemples": 1495,
+  "exemples": 1500,
   "demonstrations": 398,
-  "cartes": 1591,
+  "cartes": 1592,
   "mots": 2140,
-  "figures": 757
+  "figures": 761
  },
  "annees": [
   {
@@ -77,8 +77,8 @@ export const CONTENU: ResumeContenu = {
      "points": 18,
      "exercices": 23,
      "ateliers": 15,
-     "exemples": 28,
-     "cartes": 61,
+     "exemples": 33,
+     "cartes": 62,
      "mots": 56
     },
     {

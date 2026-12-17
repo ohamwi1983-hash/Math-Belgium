@@ -639,6 +639,27 @@ paths:
   résolu ; re-rendu des 22 chapitres du site sans régression. `tsc -b`/`npm run build`/`npm run lint`
   propres.
   - **Encarts, second lot (14/12/2026)** : +3 « Le sais-tu ? » (`chasles` : Michel Chasles et le faussaire Vrain-Lucas, portrait `chasles.jpg` ; `relation` : Möbius et le calcul barycentrique de 1827, `mobius.jpg` ; `applications` : Stevin 1586, Newton et Varignon 1687) et +3 « À quoi ça sert ? » (`chasles` : navigation à l'estime, figure `vectorPlane` ; `multiplicationReperes` : zoom à deux doigts ; `norme` : podomètre et norme de l'accélération), tous en fin de point.
+  - **Enrichi SANS redécoupage d'après le manuel (17/12/2026)** — décision du professeur (« Enrichir sans redécouper ») :
+    les 18 points suivaient déjà les 15 synthèses du manuel une par une. Aucun id, aucun bloc ni aucune carte d'avant ne bouge
+    (blocs et cartes ajoutés EN FIN de point seulement ; ni `anciensIds` ni `origineBlocs`) ; contrôle
+    `node scripts/verif-revision-points/ajouts-calcul-vectoriel.mjs` (commit de référence `77311a24`). Ajouts : point 1
+    (`definition`) intuition « Pour aller plus loin — un papier peint sans fin » (translation qui laisse un motif infini
+    inchangé : une infinité de flèches pour UN vecteur ; latin **vector**, « celui qui transporte ») + figure `vectorPlane`
+    (motifs en `regions`), « À quoi ça sert ? » « Lire une carte des vents » (une flèche par station, deux flèches égales =
+    même vent, « vent d'ouest » = vient de l'ouest) ; point 6 (`chasles`) sous-titre « Réduire une somme dans un hexagone
+    régulier », paragraphe, figure, exemple « sommes dans un hexagone régulier » (OA + OC = OB, AB + CD = OD, AB + DE = 0) ;
+    point 8 (`composantes`) astuce « Les composantes, lues depuis l'origine » + figure de deux représentants, 1 carte
+    « Teste-toi » (3 → 4) ; point 13 (`colinearite`) et point 14 (`orthogonalite`) sous-titre « Avec un paramètre : deux cas
+    qui piègent » + exemple (le paramètre ne donne que le vecteur NUL, ou l'égalité vaut pour tout a) ; point 17
+    (`applications`) sous-titre « Quand les deux vecteurs forment un angle droit » (θ = 90° : Pythagore), exemples « forces
+    perpendiculaires » (160 N, 120 N → 200 N, ≈ 36,9°) et « viser pour avancer plein sud » (hélicoptère 130 km/h, vent d'est
+    50 km/h → vise ≈ 22,6° à l'est du sud, 120 km/h au sol) + figure. Énoncés par clé ajoutés (`ENONCES_DEMONSTRATION`).
+    Nombres refaits (aucun exercice du manuel recopié), vérifiés avec sympy. Déjà au site, donc pas repris : milieu par
+    IA + IB = 0 (point 6), cas particuliers des vecteurs directeurs (point 15, corrects), nageuse ⁄ avion perpendiculaires
+    (rivière du point 17). Erreurs du manuel NON importées : composantes des vecteurs directeurs parallèles aux axes
+    inversées (p. 163), « vehere = porter de l'information » (p. 149), « IA + IB = 0 » et « v = 0 » sans flèche, « = » entre
+    deux vecteurs opposés (p. 158), x/x′ = y/y′ sans condition (p. 161 : le site garde la forme x·y′ − x′·y = 0), k = −x′/y
+    (p. 162). `chapitre.mjs` : `CHAPITRE_VERIF=calcul-vectoriel`.
 
 - **4e, Chapitre 7 — Géométrie analytique plane** (`geometrie-analytique-plane`, `chapterNumber: 7` —
   seule fois où le numéro annoncé par l'utilisateur correspondait déjà au `chapterNumber` réel) :

@@ -1764,6 +1764,7 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
       { cle: 'un point défini par une égalité', enonce: "Le point $M$ vérifie $2\\vec{MA}+\\vec{MB}=\\vec{0}$. Exprime $\\vec{AM}$ en fonction de $\\vec{AB}$." },
       { cle: 'réordonner et retourner', enonce: "Réduis l'expression $\\vec{AB}+\\vec{CD}+\\vec{BC}-\\vec{AD}$ à l'aide de la relation de Chasles." },
       { cle: 'le milieu par Chasles', enonce: "Soit $I$ le milieu de $[AB]$. Démontre que $\\vec{IA}+\\vec{IB}=\\vec{0}$, puis que, pour tout point $M$, $\\vec{MA}+\\vec{MB}=2\\vec{MI}$." },
+      { cle: 'sommes dans un hexagone régulier', enonce: "$ABCDEF$ est un hexagone régulier de centre $O$. Écris chaque somme comme un seul vecteur, nommé par deux points de la figure : $\\vec{OA}+\\vec{OC}$, $\\vec{AB}+\\vec{CD}$ et $\\vec{AB}+\\vec{DE}$." },
     ],
     composantes: [
       { cle: 'composantes de AB', enonce: "On donne les points $A(2\\,;\\,-1)$ et $B(5\\,;\\,3)$. Calcule les composantes du vecteur $\\vec{AB}$." },
@@ -1796,6 +1797,7 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
       { cle: 'trois points non alignés', enonce: "Les points $A(1\\,;\\,2)$, $B(3\\,;\\,3)$ et $C(6\\,;\\,5)$ sont-ils alignés ? Justifie par le calcul." },
       { cle: 'colinéarité avec un paramètre', enonce: "Détermine les valeurs de $x$ pour lesquelles les vecteurs $\\vec{u}\\begin{pmatrix}2\\\\x\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}x\\\\8\\end{pmatrix}$ sont colinéaires." },
       { cle: 'sans repère : trois points alignés', enonce: "$ABCD$ est un parallélogramme, $I$ est le milieu de $[DC]$ et $E$ est le point tel que $\\vec{DE}=\\dfrac{1}{3}\\vec{DB}$. Démontre que les points $A$, $E$ et $I$ sont alignés." },
+      { cle: 'vecteur nul ou colinéaires pour tout a', enonce: "On donne $\\vec{u}\\begin{pmatrix}-4\\\\6\\end{pmatrix}$, $\\vec{v}\\begin{pmatrix}a\\\\2a\\end{pmatrix}$ et $\\vec{w}\\begin{pmatrix}2a\\\\-3a\\end{pmatrix}$. Pour quelles valeurs de $a$ le vecteur $\\vec{v}$ est-il colinéaire à $\\vec{u}$ ? Et le vecteur $\\vec{w}$ ? Commente les résultats." },
     ],
     orthogonalite: [
       { cle: 'angle droit', enonce: "On donne $\\vec{AB}\\begin{pmatrix}3\\\\4\\end{pmatrix}$ et $\\vec{AC}\\begin{pmatrix}-4\\\\3\\end{pmatrix}$. Le triangle $ABC$ est-il rectangle en $A$ ? Justifie." },
@@ -1805,6 +1807,7 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
       { cle: 'orthogonalité avec un paramètre', enonce: "Détermine la valeur de $x$ pour laquelle les vecteurs $\\vec{u}\\begin{pmatrix}x\\\\3\\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix}4\\\\-2\\end{pmatrix}$ sont orthogonaux." },
       { cle: "nature d'un quadrilatère", enonce: "On donne les points $A(1\\,;\\,0)$, $B(5\\,;\\,2)$, $C(4\\,;\\,4)$ et $D(0\\,;\\,2)$. Détermine la nature du quadrilatère $ABCD$ (parallélogramme, losange, rectangle ou carré). Justifie par des calculs vectoriels." },
       { cle: 'jamais colinéaires et orthogonaux', enonce: "Démontre que deux vecteurs non nuls ne peuvent pas être à la fois colinéaires et orthogonaux." },
+      { cle: 'vecteur nul ou orthogonaux pour tout a', enonce: "On donne $\\vec{u}\\begin{pmatrix}4\\\\1\\end{pmatrix}$, $\\vec{v}\\begin{pmatrix}a\\\\2a\\end{pmatrix}$ et $\\vec{w}\\begin{pmatrix}a\\\\-4a\\end{pmatrix}$. Pour quelles valeurs de $a$ le vecteur $\\vec{v}$ est-il orthogonal à $\\vec{u}$ ? Et le vecteur $\\vec{w}$ ? Commente les résultats." },
     ],
     applications: [
       { cle: 'deux forces', enonce: "Deux forces de normes $F_1 = 50$ N et $F_2 = 30$ N s'appliquent au même point et forment entre elles un angle de 60°. Calcule la norme de leur résultante, puis l'angle qu'elle forme avec la force $\\vec{F_1}$ (au dixième de degré)." },
@@ -1812,6 +1815,8 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
       { cle: 'résultante par les composantes', enonce: "Deux forces de normes $F_1 = 50$ N et $F_2 = 30$ N forment un angle de 60°. En plaçant $\\vec{F_1}$ le long de l'axe horizontal, calcule les composantes de leur résultante, puis sa norme et l'angle qu'elle forme avec $\\vec{F_1}$." },
       { cle: 'traverser une rivière', enonce: "Un nageur traverse une rivière de largeur 40 m, où le courant, parallèle aux rives, va à 0,6 m/s. Il nage perpendiculairement aux rives à 0,8 m/s (vitesse par rapport à l'eau). Combien de temps dure la traversée, à quelle distance du point situé juste en face de son départ accoste-t-il, et quelle est sa vitesse réelle ?" },
       { cle: 'équilibre de trois forces', enonce: "Un lustre immobile est soumis à son poids $\\vec{F_1}\\begin{pmatrix}0\\\\-150\\end{pmatrix}$, à la tension d'un premier câble $\\vec{F_2}\\begin{pmatrix}-80\\\\80\\end{pmatrix}$ et à la tension $\\vec{F_3}$ d'un second câble (composantes en N). Détermine les composantes de $\\vec{F_3}$, son intensité (valeur exacte et arrondie au dixième) et l'angle qu'elle forme avec l'horizontale." },
+      { cle: 'forces perpendiculaires', enonce: "Deux forces perpendiculaires, d'intensités 160 N et 120 N, s'appliquent au même point. Calcule l'intensité de leur résultante, puis l'angle qu'elle forme avec la force de 160 N (au dixième de degré)." },
+      { cle: 'viser pour avancer plein sud', enonce: "Un hélicoptère vole à 130 km/h par rapport à l'air. Un vent d'est souffle à 50 km/h. Le pilote veut avancer plein sud. Détermine l'angle entre la direction qu'il doit viser et le sud (au dixième de degré), puis sa vitesse par rapport au sol." },
     ],
     directeur: [
       { cle: "vecteur directeur à partir de l'équation", enonce: "Donne un vecteur directeur de la droite $d$ d'équation $y = 2x - 1$, puis deux autres vecteurs directeurs de $d$." },
