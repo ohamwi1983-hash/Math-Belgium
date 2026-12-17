@@ -183,7 +183,7 @@ v(memeContenu(contenu, JSON.parse(JSON.stringify(contenu))), 'memeContenu : copi
 v(!memeContenu(contenu, { ...contenu, seances: contenu.seances.slice(0, 3) }), 'memeContenu : ancienne copie à 3 séances ≠ nouvelle (republiée une fois)')
 v(memeContenu(contenu, construireContenuPage({ classe, seances: [...carnet].reverse(), evenements: [], grilles: [], format: 'numero', aujourdhui: AUJ, avecHeure: false })), 'ordre du carnet sans effet')
 // 40 séances de l’année : toutes publiées (250 au plus depuis le 09/12/2026 ; plafond testé dans annotations-classe.test.ts).
-const long = Array.from({ length: 40 }, (_, i) => seance(`l${i}`, `2026-${String(9 + Math.floor(i / 28)).padStart(2, '0')}-${String((i % 28) + 1).padStart(2, '0')}`, 'fonctions-logarithmes', ['proprietes']))
+const long = Array.from({ length: 40 }, (_, i) => seance(`l${i}`, `2026-${String(9 + Math.floor(i / 28)).padStart(2, '0')}-${String((i % 28) + 1).padStart(2, '0')}`, 'fonctions-logarithmes', ['calculer-logarithmes']))
 const gros = construireContenuPage({ classe, seances: long, evenements: [], grilles: [], format: 'numero', aujourdhui: AUJ, avecHeure: false })
 eg(gros.seances.length, 40, '40 séances de l’année publiées')
 v(JSON.stringify(gros).length < 60000, `taille de la copie (${JSON.stringify(gros).length} octets) bien sous 64 Ko`)
@@ -191,7 +191,7 @@ v(JSON.stringify(gros).length < 60000, `taille de la copie (${JSON.stringify(gro
 const lu = lireReponsePageClasse({ statut: 'ok', classe: '6e B', mis_a_jour: null, seances: gros.seances })
 eg(lu && lu.statut === 'ok' ? lu.page.seances?.length : -1, 40, 'lecture élève : 40 séances gardées')
 const luCh = lu && lu.statut === 'ok' && lu.page.seances ? chapitreEnCours(lu.page.seances) : null
-eg(luCh?.points.map((x) => x.id), ['proprietes'], 'chapitre en cours lu depuis la copie publiée')
+eg(luCh?.points.map((x) => x.id), ['calculer-logarithmes'], 'chapitre en cours lu depuis la copie publiée')
 eg(groupesSeances(gros.seances).flatMap((g) => g.seances).length, 3, '« Mes dernières séances » : 3 seulement')
 
 console.log(`${ok} vérifications, ${ko} échec(s)`)
