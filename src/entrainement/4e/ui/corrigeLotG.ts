@@ -22,16 +22,10 @@ import {
 /**
  * Briques du corrigé détaillé « comme au tableau » du lot G du chapitre 7 de 4e (gen92–gen95), sans
  * `docx` (importées par l'appli ET les adaptateurs) : une transformation par ligne, la règle à droite.
- * Renvois au cours : numéros des sections du chapitre (§ 4 parallèles et perpendiculaires, § 5
- * intersection, § 6 distance, § 7 lieux et médiatrice, § 8 cercle).
+ * Renvois au cours : constantes `COURS_*` de `corrigeAnalytique1.ts` (une par point, redécoupage du 17/12/2026).
  */
 
-export const COURS_REPERER = "(cours, point 1)";
-export const COURS_RELATIONS = "(cours, point 4)";
-export const COURS_INTERSECTION = "(cours, point 5)";
-export const COURS_DISTANCE = "(cours, point 6)";
-export const COURS_LIEU = "(cours, point 7)";
-export const COURS_CERCLE = "(cours, point 8)";
+export { COURS_PARAMETRIQUES, COURS_CARTESIENNE, COURS_PENTE, COURS_ECRIRE_EQUATION, COURS_LIRE_TRACER_DROITE, COURS_PARALLELES, COURS_PERPENDICULAIRES, COURS_INTERSECTION_DROITES, COURS_DISTANCE_DROITE, COURS_NOTION_LIEU, COURS_CERCLE_ANALYTIQUE, COURS_PARABOLE_DEFINITION, COURS_PARABOLE_EQUATION, COURS_DEUX_LIEUX, COURS_PARALLELES_PERPENDICULAIRES } from "./corrigeAnalytique1";
 
 /** Coefficient devant une parenthèse en tête : « » (1), « - » (−1), « 3 ». */
 function coefTete(c: number): string {

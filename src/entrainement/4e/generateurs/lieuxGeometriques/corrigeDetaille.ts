@@ -4,7 +4,7 @@ import { rayonLatex } from "../../ui/formatLieuxGeometriques";
 import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } from "../../../export/corrigeTableau";
 import type { ExerciceLieuxGeometriques, Lieu, LieuCercle, LieuDroite, LieuParabole } from "../../core/lieuxGeometriques.types";
 import { moinsH, mono, plusQ, polynome, q, qp, rationnel, sansDoublons, somme } from "../../ui/corrigeChapitre3";
-import { COURS_CERCLE, COURS_LIEU, COURS_LIEUX, COURS_PARABOLE, carreBinome, carreDeveloppe, estFraction, lignesDiscriminant, lignesPointSurCercle, lignesSolutions, moinsGroupe, finaliserAnalytique2 } from "../../ui/corrigeAnalytique2";
+import { COURS_CERCLE_ANALYTIQUE, COURS_DEUX_LIEUX, COURS_NOTION_LIEU, COURS_PARABOLE_EQUATION, carreBinome, carreDeveloppe, estFraction, lignesDiscriminant, lignesPointSurCercle, lignesSolutions, moinsGroupe, finaliserAnalytique2 } from "../../ui/corrigeAnalytique2";
 import { dedoublonner } from "../../ui/corrigeLotG";
 import { formatEquationLieuLatex, formatPointLatex, libelleChampEquation, segmentsDescriptionLieu } from "../../ui/formatLieuxGeometriques";
 
@@ -304,7 +304,7 @@ function etapesLieuxGeometriques(e: E): EtapeCorrection[] {
       latex("y=mx+p"),
       ...(droiteDe(e).abscisse !== undefined ? [texte(" (une abscisse constante k, la droite verticale "), latex("x=k"), texte(")")] : []),
       texte(" ; une distance constante à un point, un cercle (centre et rayon) ; l'équidistance d'un point et d'une droite, une parabole (foyer et directrice) "),
-      texte(`${COURS_LIEU}.`),
+      texte(`${COURS_NOTION_LIEU}.`),
     ]),
     calcul("a", lignesIdentification(e.lieu1), [], "Premier lieu"),
     calcul("a", lignesIdentification(e.lieu2), [], "Second lieu"),
@@ -316,7 +316,7 @@ function etapesLieuxGeometriques(e: E): EtapeCorrection[] {
       latex("y=mx+p"),
       texte(". Cercle : MC = r, élevé au carré, "),
       latex("(x-x_0)^2+(y-y_0)^2=r^2"),
-      texte(` ${COURS_CERCLE}. Parabole : MF = distance de M à la directrice, élevée au carré ${COURS_PARABOLE}.`),
+      texte(` ${COURS_CERCLE_ANALYTIQUE}. Parabole : MF = distance de M à la directrice, élevée au carré ${COURS_PARABOLE_EQUATION}.`),
     ]),
     calcul("b", lignesEquation(e.lieu1), [], "Premier lieu"),
     calcul("b", lignesEquation(e.lieu2), [], "Second lieu"),
@@ -326,12 +326,12 @@ function etapesLieuxGeometriques(e: E): EtapeCorrection[] {
     utilise("c", estParalleleAxe(droiteDe(e)) ? [
       texte(`Les points communs vérifient les deux équations : on remplace ${droiteDe(e).abscisse !== undefined ? "x" : "y"} par la valeur donnée par la droite dans l'équation de la parabole (ramenée à sa forme réduite).`),
       texte(" La droite est parallèle à l'axe de la parabole : l'équation obtenue est du premier degré, il y a un seul point commun, sans tangence "),
-      texte(`${COURS_LIEUX}.`),
+      texte(`${COURS_DEUX_LIEUX}.`),
     ] : [
       texte("Les points communs vérifient les deux équations : on remplace "),
       latex(v === "x" ? "y" : "x"),
       texte(` par son expression tirée de la droite dans l'équation de la ${C.type === "cercle" ? "courbe" : "parabole (ramenée à sa forme réduite)"}, on résout l'équation du second degré obtenue (Δ), puis on calcule ${autre} avec la droite. Δ < 0, aucun point ; Δ = 0, un point (tangente) ; Δ > 0, deux points `),
-      texte(`${COURS_LIEUX}.`),
+      texte(`${COURS_DEUX_LIEUX}.`),
     ]),
     ...etapeResolution(e),
     resultat("c", conclusionLieux(e)),

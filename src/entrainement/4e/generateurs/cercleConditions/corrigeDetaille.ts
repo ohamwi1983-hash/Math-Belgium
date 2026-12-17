@@ -2,9 +2,9 @@ import type { EtapeCorrection } from "../../../export/genererFeuilleExercices";
 import { calcul, latex, piege, resultat, texte, utilise, verification } from "../../../export/corrigeTableau";
 import type { ExerciceCercleConditions } from "../../core/cercleConditions.types";
 import {
-  COURS_CERCLE,
-  COURS_INTERSECTION,
-  COURS_LIEU,
+  COURS_CERCLE_ANALYTIQUE,
+  COURS_INTERSECTION_DROITES,
+  COURS_NOTION_LIEU,
   lignesDroiteNormale,
   lignesEquationCercle,
   lignesIntersection,
@@ -32,7 +32,7 @@ function etapesMediatrice(l: string, p: Pt, q: Pt, np: string, nq: string, nom: 
   const m = milieu(p, q);
   const seg = `[${np}${nq}]`;
   return [
-    utilise(l, [texte(`La médiatrice de ${seg} passe par son milieu M et est perpendiculaire à ${seg} : `), latex(`\\vec{${np}${nq}}`), texte(` en est un vecteur normal ${COURS_LIEU}.`)]),
+    utilise(l, [texte(`La médiatrice de ${seg} passe par son milieu M et est perpendiculaire à ${seg} : `), latex(`\\vec{${np}${nq}}`), texte(` en est un vecteur normal ${COURS_NOTION_LIEU}.`)]),
     calcul(l, [...lignesMilieu("M", p, q), ...lignesVecteur(`${np}${nq}`, p, q), ...lignesDroiteNormale(vecteur(p, q), m, [texte("vecteur normal "), latex(`\\vec{${np}${nq}}`), texte(", point M")])]),
     resultat(l, [latex(`${nom}\\equiv ${droiteLatex(cible)}`)]),
     verification(l, [texte(`Le milieu de ${seg} est sur la médiatrice : `)], lignesPointSurDroite(cible, m, "M")),
@@ -42,7 +42,7 @@ function etapesMediatrice(l: string, p: Pt, q: Pt, np: string, nq: string, nom: 
 
 function etapesCentre(l: string, d1: Droite, d2: Droite, n1: string, n2: string, centre: Pt, j1: string, j2: string): EtapeCorrection[] {
   return [
-    utilise(l, [texte(`Le centre est sur les deux droites : on résout le système de leurs équations ${COURS_INTERSECTION}.`)]),
+    utilise(l, [texte(`Le centre est sur les deux droites : on résout le système de leurs équations ${COURS_INTERSECTION_DROITES}.`)]),
     calcul(l, [...lignesSysteme(d1, d2, j1, j2), ...lignesIntersection(d1, d2, centre, OMEGA)]),
     resultat(l, [latex(pointLatex(OMEGA, centre))]),
     verification(l, [texte(`Ω est bien sur ${n1} et sur ${n2} : `)], [...lignesPointSurDroite(d1, centre, "Ω"), ...lignesPointSurDroite(d2, centre, "Ω")]),
@@ -52,7 +52,7 @@ function etapesCentre(l: string, d1: Droite, d2: Droite, n1: string, n2: string,
 
 function etapesRayon(l: string, e: E, diametre: boolean): EtapeCorrection[] {
   return [
-    utilise(l, diametre ? [texte(`Le rayon est la moitié du diamètre AB, c'est-à-dire la distance du centre Ω à l'extrémité A ${COURS_CERCLE}.`)] : [texte(`Le rayon est la distance du centre à n'importe quel point du cercle : r = ΩA ${COURS_CERCLE}.`)]),
+    utilise(l, diametre ? [texte(`Le rayon est la moitié du diamètre AB, c'est-à-dire la distance du centre Ω à l'extrémité A ${COURS_CERCLE_ANALYTIQUE}.`)] : [texte(`Le rayon est la distance du centre à n'importe quel point du cercle : r = ΩA ${COURS_CERCLE_ANALYTIQUE}.`)]),
     calcul(l, [...lignesVecteur(`${OMEGA} A`, e.centre, e.a), ...lignesNorme(`r=${OMEGA} A`, vecteur(e.centre, e.a))]),
     resultat(l, [latex(`r=${racine(e.r2)}`)]),
     ...(e.variante === "diametre"
@@ -65,7 +65,7 @@ function etapesRayon(l: string, e: E, diametre: boolean): EtapeCorrection[] {
 function etapesEquation(l: string, e: E): EtapeCorrection[] {
   const autres: Pt[] = e.variante === "trois-points" ? [e.b, e.c!] : [e.b];
   return [
-    utilise(l, [texte("Cercle de centre "), latex("(x_0\\,;y_0)"), texte(" et de rayon r : "), latex("(x-x_0)^2+(y-y_0)^2=r^2"), texte(` ${COURS_CERCLE}.`)]),
+    utilise(l, [texte("Cercle de centre "), latex("(x_0\\,;y_0)"), texte(" et de rayon r : "), latex("(x-x_0)^2+(y-y_0)^2=r^2"), texte(` ${COURS_CERCLE_ANALYTIQUE}.`)]),
     calcul(l, lignesEquationCercle(e.centre, e.r2)),
     { ...resultat(l, [latex(cercleLatex(e.centre, e.r2))]), figureHtml: figure(e) },
     verification(l, [texte("Les points donnés vérifient l'équation : ")], [...lignesPointSurCercle(e.centre, e.r2, e.a, "A"), ...autres.flatMap((p, i) => lignesPointSurCercle(e.centre, e.r2, p, i === 0 ? "B" : "C"))]),
@@ -76,7 +76,7 @@ function etapesEquation(l: string, e: E): EtapeCorrection[] {
 export function correctionDetailleeCercleConditions(e: E): EtapeCorrection[] {
   if (e.variante === "diametre") {
     return [
-      utilise("a", [texte(`Le centre d'un cercle de diamètre [AB] est le milieu de [AB] ${COURS_CERCLE}.`)]),
+      utilise("a", [texte(`Le centre d'un cercle de diamètre [AB] est le milieu de [AB] ${COURS_CERCLE_ANALYTIQUE}.`)]),
       calcul("a", lignesMilieu(OMEGA, e.a, e.b)),
       resultat("a", [latex(pointLatex(OMEGA, e.centre))]),
       piege("a", [texte("Le milieu est la moyenne des coordonnées : on additionne et on divise par 2.")]),

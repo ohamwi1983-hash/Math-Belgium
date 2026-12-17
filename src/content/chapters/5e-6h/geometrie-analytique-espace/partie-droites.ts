@@ -106,7 +106,7 @@ export const sectionsDroites: ChapterSection[] = [
     blocks: [
       {
         kind: 'para',
-        text: R`En 4e, tu as décrit une droite du plan avec un point et un vecteur directeur ([[4e/geometrie-analytique-plane#reperer]]). Dans l'espace, l'idée reste la même. Une droite est fixée par **deux points distincts**, ou par **un point et une direction**.`,
+        text: R`En 4e, tu as décrit une droite du plan avec un point et un vecteur directeur ([[4e/geometrie-analytique-plane#vectorielle-parametriques]]). Dans l'espace, l'idée reste la même. Une droite est fixée par **deux points distincts**, ou par **un point et une direction**.`,
       },
       {
         kind: 'intuition',

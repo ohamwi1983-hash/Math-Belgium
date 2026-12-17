@@ -2,7 +2,7 @@ import type { EtapeCorrection } from "../../../export/genererFeuilleExercices";
 import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } from "../../../export/corrigeTableau";
 import type { ExerciceLectureGraphiqueDroite } from "../../core/lectureGraphiqueDroite.types";
 import { q } from "../../ui/corrigeChapitre3";
-import { COURS_DROITE, COURS_LIRE_TRACER, lignesCartesienneParNormale, lignesParametriques, lignesPointSurCartesienne, lignesVecteurDeuxPoints, pt } from "../../ui/corrigeAnalytique1";
+import { COURS_CARTESIENNE, COURS_LIRE_TRACER_DROITE, COURS_PARAMETRIQUES, lignesCartesienneParNormale, lignesParametriques, lignesPointSurCartesienne, lignesVecteurDeuxPoints, pt } from "../../ui/corrigeAnalytique1";
 import { finaliserVecteurs } from "../../ui/corrigeVecteurs2";
 import { formatReponseAttendueLatex } from "../../ui/formatLectureGraphiqueDroite";
 import { pointsEntiersVisibles } from "../../ui/lectureGraphiqueDroiteGraph";
@@ -40,11 +40,11 @@ export function correctionDetailleeLectureGraphiqueDroite(e: E): EtapeCorrection
   return finaliserVecteurs([
     utilise("a", [
       texte("Deux points de la droite à coordonnées entières, lus sur le quadrillage, donnent un vecteur directeur (extrémité − origine) "),
-      texte(`${COURS_LIRE_TRACER} ; `),
+      texte(`${COURS_LIRE_TRACER_DROITE} ; `),
       ...(cartesienne
         ? [texte("une équation cartésienne s'écrit alors "), latex("y_{\\vec{u}}\\,(x-x_A)-x_{\\vec{u}}\\,(y-y_A)=0")]
         : [texte("les équations paramétriques s'écrivent "), latex("x=x_A+x_{\\vec{u}}\\,t"), texte(", "), latex("y=y_A+y_{\\vec{u}}\\,t")]),
-      texte(` ${COURS_DROITE}.`),
+      texte(` ${cartesienne ? COURS_CARTESIENNE : COURS_PARAMETRIQUES}.`),
     ]),
     { ...lecture, figureHtml: construireSvgLectureGraphiqueDroite(e, true) },
     calcul("a", lignesVecteurDeuxPoints("u", a, b), [], "Vecteur directeur"),

@@ -102,7 +102,7 @@ export const coniques: ChapterContent = {
           kind: 'intuition',
           label: 'Ce que tu sais déjà (4e)',
           text:
-            R`En 4e ([[4e/geometrie-analytique-plane#parabole]]), tu as déjà rencontré la parabole. C'était le lieu des points situés à la même distance d'un foyer $F$ et d'une directrice $d$. Tu l'as construite au compas. Son équation était $x^2=2py$ quand le sommet est l'origine et l'axe vertical. Après translation, elle devenait $(x-x_S)^2=2p(y-y_S)$. Ici, on garde la même lettre et le même sens : $p=\text{dist}(F\,;d)$. Il y a une seule différence d'écriture : $p$ est toujours **positif**. C'est un signe dans l'équation ($y^2=-2px$, $x^2=-2py$) qui dit de quel côté la parabole s'ouvre. Cette partie va donc vite. La nouveauté du chapitre, ce sont l'ellipse, l'hyperbole et ce qui réunit les trois.`,
+            R`En 4e ([[4e/geometrie-analytique-plane#foyer-directrice]]), tu as déjà rencontré la parabole. C'était le lieu des points situés à la même distance d'un foyer $F$ et d'une directrice $d$. Tu l'as construite au compas. Son équation était $x^2=2py$ quand le sommet est l'origine et l'axe vertical. Après translation, elle devenait $(x-x_S)^2=2p(y-y_S)$. Ici, on garde la même lettre et le même sens : $p=\text{dist}(F\,;d)$. Il y a une seule différence d'écriture : $p$ est toujours **positif**. C'est un signe dans l'équation ($y^2=-2px$, $x^2=-2py$) qui dit de quel côté la parabole s'ouvre. Cette partie va donc vite. La nouveauté du chapitre, ce sont l'ellipse, l'hyperbole et ce qui réunit les trois.`,
         },
         {
           kind: 'definition',

@@ -4,8 +4,12 @@ import type { DroiteDonneeRelation, ExerciceRelationsDroites } from "../../core/
 import type { Composantes } from "../../core/vecteur.types";
 import { q, qp } from "../../ui/corrigeChapitre3";
 import {
-  COURS_DROITE,
-  COURS_RELATIONS,
+  COURS_CARTESIENNE,
+  COURS_ECRIRE_EQUATION,
+  COURS_PARALLELES,
+  COURS_PARALLELES_PERPENDICULAIRES,
+  COURS_PARAMETRIQUES,
+  COURS_PERPENDICULAIRES,
   col,
   lignesCartesienneParNormale,
   lignesCritereColinearite,
@@ -45,6 +49,12 @@ function vecteurLu(d: DroiteDonneeRelation): Composantes {
     case "parametrique":
       return { x: d.parametriqueEntree!.a, y: d.parametriqueEntree!.b };
   }
+}
+
+/** Point du cours où se lit le vecteur directeur de la forme donnée. */
+function coursForme(d: DroiteDonneeRelation): string {
+  if (d.formeEntree === "parametrique") return COURS_PARAMETRIQUES;
+  return d.formeEntree === "explicite_y" ? COURS_ECRIRE_EQUATION : COURS_CARTESIENNE;
 }
 
 function regle(d: DroiteDonneeRelation, nom: string): Fragments {
@@ -88,7 +98,7 @@ function etapesExtraction(l: string, d: DroiteDonneeRelation, nomDroite: string,
   const lu = vecteurLu(d);
   const egal = lu.x === retenu.x && lu.y === retenu.y;
   return [
-    utilise(l, [...regle(d, nomDroite), texte(" ; tout multiple non nul convient "), texte(`${COURS_DROITE}.`)]),
+    utilise(l, [...regle(d, nomDroite), texte(" ; tout multiple non nul convient "), texte(`${coursForme(d)}.`)]),
     calcul(l, lignesLecture(d, nomV, retenu)),
     resultat(l, [texte(`Vecteur directeur de `), latex(nomDroite), texte(" : "), latex(`\\vec{${nomV}}=${col(retenu)}`), texte(egal ? "." : " (multiple à composantes entières).")]),
     piege(l, d.formeEntree === "implicite" ? [texte("Les coefficients a et b ne sont pas les composantes du vecteur directeur : il faut "), latex("\\begin{pmatrix}-b\\\\a\\end{pmatrix}"), texte(", pas "), latex("\\begin{pmatrix}a\\\\b\\end{pmatrix}"), texte(" (vecteur normal).")] : d.formeEntree === "parametrique" ? [texte("Les constantes des équations paramétriques donnent un POINT de la droite, pas son vecteur directeur.")] : [texte("Le coefficient se place dans la bonne composante : "), latex(d.formeEntree === "explicite_y" ? "\\begin{pmatrix}1\\\\m\\end{pmatrix}" : "\\begin{pmatrix}n\\\\1\\end{pmatrix}"), texte(".")]),
@@ -131,7 +141,7 @@ function etapesConstruction(e: E): EtapeCorrection[] {
   const v = e.vecteurCherche;
   const para = e.critere === "parallele";
   return [
-    utilise("b", para ? [texte("Deux droites parallèles ont le même vecteur directeur (ou des vecteurs colinéaires) "), texte(`${COURS_RELATIONS}.`)] : [texte("Deux droites sont perpendiculaires si leurs vecteurs directeurs sont orthogonaux ; "), latex("\\begin{pmatrix}-y_{\\vec{u}}\\\\x_{\\vec{u}}\\end{pmatrix}"), texte(" est orthogonal à "), latex("\\vec{u}"), texte(` ${COURS_RELATIONS}.`)]),
+    utilise("b", para ? [texte("Deux droites parallèles ont le même vecteur directeur (ou des vecteurs colinéaires) "), texte(`${COURS_PARALLELES}.`)] : [texte("Deux droites sont perpendiculaires si leurs vecteurs directeurs sont orthogonaux ; "), latex("\\begin{pmatrix}-y_{\\vec{u}}\\\\x_{\\vec{u}}\\end{pmatrix}"), texte(" est orthogonal à "), latex("\\vec{u}"), texte(` ${COURS_PERPENDICULAIRES}.`)]),
     calcul(
       "b",
       para
@@ -157,7 +167,7 @@ function etapesEquation(e: E): EtapeCorrection[] {
   const cart = e.formeSortie === "cartesienne";
   const finale = reduireDroite(e.referenceImpliciteSortie);
   return [
-    utilise("c", cart ? [texte("Droite par A de vecteur directeur "), latex("\\vec{v}"), texte(" : "), latex("y_{\\vec{v}}\\,(x-x_A)-x_{\\vec{v}}\\,(y-y_A)=0"), texte(` ${COURS_DROITE}.`)] : [texte("Équations paramétriques par A, de vecteur directeur "), latex("\\vec{v}"), texte(" : "), latex("x=x_A+x_{\\vec{v}}\\,t"), texte(", "), latex("y=y_A+y_{\\vec{v}}\\,t"), texte(` ${COURS_DROITE}.`)]),
+    utilise("c", cart ? [texte("Droite par A de vecteur directeur "), latex("\\vec{v}"), texte(" : "), latex("y_{\\vec{v}}\\,(x-x_A)-x_{\\vec{v}}\\,(y-y_A)=0"), texte(` ${COURS_CARTESIENNE}.`)] : [texte("Équations paramétriques par A, de vecteur directeur "), latex("\\vec{v}"), texte(" : "), latex("x=x_A+x_{\\vec{v}}\\,t"), texte(", "), latex("y=y_A+y_{\\vec{v}}\\,t"), texte(` ${COURS_PARAMETRIQUES}.`)]),
     calcul("c", cart ? lignesCartesienneParNormale(v, a, [texte("vecteur normal "), latex("\\begin{pmatrix}y_{\\vec{v}}\\\\-x_{\\vec{v}}\\end{pmatrix}"), texte(", point A")], true).lignes : lignesParametriques(a, v, "A", "v")),
     { ...resultat("c", [latex(`d'\\equiv ${formatEquationAttendueLatex(e)}`)]), figureHtml: figure(e) },
     ...(cart ? [verification("c", [texte("Le point "), latex(pt("A", a)), texte(" vérifie l'équation de d′ : ")], lignesPointSurDroite(finale, a, "A"))] : [verification("c", [texte("Pour "), latex("t=0"), texte(", on retrouve "), latex(pt("A", a)), texte(" : d′ passe bien par A.")])]),
@@ -179,7 +189,7 @@ function etapesRelation(e: E): EtapeCorrection[] {
         ? [latex("d_1"), texte(" et "), latex("d_2"), texte(" sont perpendiculaires : critère de colinéarité "), latex(`${q(colin)}\\neq 0`), texte(", critère d'orthogonalité nul.")]
         : [latex("d_1"), texte(" et "), latex("d_2"), texte(" ne sont ni parallèles ni perpendiculaires : critères "), latex(`${q(colin)}\\neq 0`), texte(" et "), latex(`${q(ortho)}\\neq 0`), texte(".")];
   return [
-    utilise("c", [texte("D'abord le critère de colinéarité "), latex("x_{\\vec{u}}\\cdot y_{\\vec{v}}-y_{\\vec{u}}\\cdot x_{\\vec{v}}"), texte(" (nul : parallèles) ; sinon le critère d'orthogonalité "), latex("x_{\\vec{u}}\\cdot x_{\\vec{v}}+y_{\\vec{u}}\\cdot y_{\\vec{v}}"), texte(` (nul : perpendiculaires) ${COURS_RELATIONS}.`)]),
+    utilise("c", [texte("D'abord le critère de colinéarité "), latex("x_{\\vec{u}}\\cdot y_{\\vec{v}}-y_{\\vec{u}}\\cdot x_{\\vec{v}}"), texte(" (nul : parallèles) ; sinon le critère d'orthogonalité "), latex("x_{\\vec{u}}\\cdot x_{\\vec{v}}+y_{\\vec{u}}\\cdot y_{\\vec{v}}"), texte(` (nul : perpendiculaires) ${COURS_PARALLELES_PERPENDICULAIRES}.`)]),
     ...blocs,
     resultat("c", res),
     piege("c", [texte("Les deux critères ne se confondent pas : la colinéarité « croise » les composantes, l'orthogonalité multiplie les composantes de même nom.")]),

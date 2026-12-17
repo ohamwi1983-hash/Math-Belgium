@@ -1,19 +1,16 @@
 import { latex, ligne, texte } from "../../export/corrigeTableau";
 import type { EtapeCorrection, FragmentConsigne, LigneCalcul } from "../../export/genererFeuilleExercices";
 import { moinsH, q, qp, racineSimplifiee, rationnel, sansDoublons, somme } from "./corrigeChapitre3";
-import { COURS_CERCLE, COURS_LIEU } from "./corrigeLotG";
 
 /**
  * Briques du corrigé détaillé « comme au tableau » du chapitre 7 de 4e, moitié 2 (gen49–gen54 :
  * cercle, parabole, construction, lieux), sans `docx` (importées par les applis ET les
- * adaptateurs) : une transformation par ligne, la règle à droite. Renvois au cours : § 7 lieu
- * géométrique, § 8 cercle, § 9 parabole, § 10 intersection de deux lieux. Valeurs exactes
+ * adaptateurs) : une transformation par ligne, la règle à droite. Renvois au cours : constantes
+ * `COURS_*` de `corrigeAnalytique1.ts` (une par point, redécoupage du 17/12/2026). Valeurs exactes
  * (fractions, racines simplifiées) ; jamais « déterminant », aucun radian.
  */
 
-export { COURS_CERCLE, COURS_LIEU };
-export const COURS_PARABOLE = "(cours, point 9)";
-export const COURS_LIEUX = "(cours, point 10)";
+export { COURS_PARAMETRIQUES, COURS_CARTESIENNE, COURS_PENTE, COURS_ECRIRE_EQUATION, COURS_LIRE_TRACER_DROITE, COURS_PARALLELES, COURS_PERPENDICULAIRES, COURS_INTERSECTION_DROITES, COURS_DISTANCE_DROITE, COURS_NOTION_LIEU, COURS_CERCLE_ANALYTIQUE, COURS_PARABOLE_DEFINITION, COURS_PARABOLE_EQUATION, COURS_DEUX_LIEUX, COURS_PARALLELES_PERPENDICULAIRES } from "./corrigeAnalytique1";
 
 type Fragments = FragmentConsigne[];
 

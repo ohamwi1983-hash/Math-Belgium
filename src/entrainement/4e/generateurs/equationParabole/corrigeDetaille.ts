@@ -2,7 +2,7 @@ import type { EtapeCorrection } from "../../../export/genererFeuilleExercices";
 import { calcul, latex, ligne, lignesDepuisChaine, piege, resultat, texte, utilise, verification } from "../../../export/corrigeTableau";
 import type { ExerciceEquationParabole } from "../../core/equationParabole.types";
 import { moinsH, q, qp } from "../../ui/corrigeChapitre3";
-import { COURS_PARABOLE, finaliserAnalytique2 } from "../../ui/corrigeAnalytique2";
+import { COURS_PARABOLE_DEFINITION, COURS_PARABOLE_EQUATION, finaliserAnalytique2 } from "../../ui/corrigeAnalytique2";
 import { directriceEquationParabole } from "../../ui/equationParaboleGraph";
 import { formatAideEquationNiveau2Latex, formatEquationAttendueLatex, formatFoyerLatex, formatSommetLatex } from "../../ui/formatEquationParabole";
 import { construireSvgParabole } from "./figure";
@@ -66,7 +66,7 @@ function etapesEquationParabole(e: E): EtapeCorrection[] {
 
   return [
     utilise("a", [
-      texte(`La directrice d est ${vertical ? "horizontale" : "verticale"} : l'axe de la parabole, perpendiculaire à d passant par F, est ${vertical ? "vertical" : "horizontal"}. Il coupe d en K, et le sommet S est le milieu de [KF], à mi-chemin entre le foyer et la directrice ${COURS_PARABOLE}.`),
+      texte(`La directrice d est ${vertical ? "horizontale" : "verticale"} : l'axe de la parabole, perpendiculaire à d passant par F, est ${vertical ? "vertical" : "horizontal"}. Il coupe d en K, et le sommet S est le milieu de [KF], à mi-chemin entre le foyer et la directrice ${COURS_PARABOLE_DEFINITION}.`),
     ]),
     calcul("a", lecture),
     { ...resultat("a", [texte("Sommet "), latex(`S${formatSommetLatex(S)}`), texte(" et foyer "), latex(`F${formatFoyerLatex(F)}`), texte(" (axe en pointillés, K sur d).")]), figureHtml: figure },
@@ -77,7 +77,7 @@ function etapesEquationParabole(e: E): EtapeCorrection[] {
       latex(forme),
       texte(", avec "),
       latex(vertical ? "p=2(y_F-y_S)" : "p=2(x_F-x_S)"),
-      texte(`, signé : positif si le foyer est ${vertical ? "au-dessus du" : "à droite du"} sommet ${COURS_PARABOLE}.`),
+      texte(`, signé : positif si le foyer est ${vertical ? "au-dessus du" : "à droite du"} sommet ${COURS_PARABOLE_EQUATION}.`),
     ]),
     calcul("b", lignesEquation),
     resultat("b", [texte("La parabole a pour équation "), latex(formatEquationAttendueLatex(e)), texte(".")]),

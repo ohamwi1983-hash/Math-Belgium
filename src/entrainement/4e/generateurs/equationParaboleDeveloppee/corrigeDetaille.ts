@@ -2,7 +2,7 @@ import type { EtapeCorrection, LigneCalcul } from "../../../export/genererFeuill
 import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } from "../../../export/corrigeTableau";
 import type { ExerciceEquationParaboleDeveloppee } from "../../core/equationParaboleDeveloppee.types";
 import { moinsH, q, qp, sansDoublons, somme } from "../../ui/corrigeChapitre3";
-import { COURS_PARABOLE, lignesCompleterCarre, finaliserAnalytique2 } from "../../ui/corrigeAnalytique2";
+import { COURS_PARABOLE_EQUATION, lignesCompleterCarre, finaliserAnalytique2 } from "../../ui/corrigeAnalytique2";
 import { formatCompletionLatex, formatDirectriceLatex, formatEquationDeveloppeeLatex, formatFoyerLatex, formatRegroupementLatex, formatSommetLatex } from "../../ui/formatEquationParaboleDeveloppee";
 
 /**
@@ -76,7 +76,7 @@ function etapesEquationParaboleDeveloppee(e: E): EtapeCorrection[] {
 
   const forme = vertical ? "(x-x_S)^2=2p(y-y_S)" : "(y-y_S)^2=2p(x-x_S)";
   return [
-    utilise("a", [texte(`Seul ${u} est au carré : l'axe de la parabole est ${vertical ? "vertical" : "horizontal"}. On garde les termes en ${u} dans le premier membre, tout le reste passe dans le second ${COURS_PARABOLE}.`)]),
+    utilise("a", [texte(`Seul ${u} est au carré : l'axe de la parabole est ${vertical ? "vertical" : "horizontal"}. On garde les termes en ${u} dans le premier membre, tout le reste passe dans le second ${COURS_PARABOLE_EQUATION}.`)]),
     calcul("a", sansDoublons(lignesA)),
     resultat("a", [texte("Termes en "), latex(u), texte(" isolés : "), latex(formatRegroupementLatex(e)), texte(".")]),
     piege("a", [texte("Un terme qui change de membre change de signe ; le terme en "), latex(w), texte(" reste du premier degré, il ne se met jamais au carré.")]),
@@ -88,7 +88,7 @@ function etapesEquationParaboleDeveloppee(e: E): EtapeCorrection[] {
       latex(w),
       texte(" pour obtenir la forme réduite "),
       latex(forme),
-      texte(` ${COURS_PARABOLE}.`),
+      texte(` ${COURS_PARABOLE_EQUATION}.`),
     ]),
     calcul("b", sansDoublons(lignesB)),
     resultat("b", [texte("Forme réduite : "), latex(formatCompletionLatex(e)), texte(".")]),
@@ -108,7 +108,7 @@ function etapesEquationParaboleDeveloppee(e: E): EtapeCorrection[] {
       latex("\\dfrac{p}{2}"),
       texte(" du sommet ; la directrice, perpendiculaire à l'axe, est à "),
       latex("\\dfrac{p}{2}"),
-      texte(` de l'autre côté ${COURS_PARABOLE}.`),
+      texte(` de l'autre côté ${COURS_PARABOLE_EQUATION}.`),
     ]),
     calcul("c", lignesC),
     resultat("c", [latex(`S${formatSommetLatex(sommet)}`), texte(", "), latex(`p=${q(p)}`), texte(", foyer "), latex(`F${formatFoyerLatex(foyer)}`), texte(", directrice "), latex(`d\\equiv ${formatDirectriceLatex(e)}`), texte(".")]),

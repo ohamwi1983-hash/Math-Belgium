@@ -3,7 +3,7 @@ import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } f
 import type { ExerciceConstructionDroite } from "../../core/constructionDroite.types";
 import type { Point } from "../../core/vecteur.types";
 import { nombreTexte, plusQ, q, qp } from "../../ui/corrigeChapitre3";
-import { COURS_DROITE, COURS_LIRE_TRACER, equation, lignesPointCartesienne, lignesPointSurCartesienne, produit, pt, type Fragments } from "../../ui/corrigeAnalytique1";
+import { COURS_LIRE_TRACER_DROITE, COURS_PARAMETRIQUES, equation, lignesPointCartesienne, lignesPointSurCartesienne, produit, pt, type Fragments } from "../../ui/corrigeAnalytique1";
 import { finaliserVecteurs } from "../../ui/corrigeVecteurs2";
 import { formatEnonceLatex } from "../../ui/formatConstructionDroite";
 import { construireSvgConstructionDroite, secondPoint } from "./figure";
@@ -49,13 +49,13 @@ function lignesPoint(e: E, nom: string, p: Point, t: number): LigneCalcul[] {
 function methode(e: E): Fragments {
   switch (e.variante) {
     case "parametrique":
-      return [texte("Chaque valeur du paramètre t donne un point (x ; y) de la droite : on remplace t par la même valeur dans les deux équations "), texte(`${COURS_DROITE}.`)];
+      return [texte("Chaque valeur du paramètre t donne un point (x ; y) de la droite : on remplace t par la même valeur dans les deux équations "), texte(`${COURS_PARAMETRIQUES}.`)];
     case "implicite":
-      return [texte("Un point de la droite vérifie son équation : on fixe une coordonnée (l'abscisse, ou l'ordonnée si la droite est verticale) et on résout pour trouver l'autre "), texte(`${COURS_LIRE_TRACER}.`)];
+      return [texte("Un point de la droite vérifie son équation : on fixe une coordonnée (l'abscisse, ou l'ordonnée si la droite est verticale) et on résout pour trouver l'autre "), texte(`${COURS_LIRE_TRACER_DROITE}.`)];
     case "explicite_y":
-      return [texte("On remplace x par une valeur et on calcule "), latex("y=mx+p"), texte(" ; si m est une fraction, x multiple de son dénominateur donne un y entier "), texte(`${COURS_LIRE_TRACER}.`)];
+      return [texte("On remplace x par une valeur et on calcule "), latex("y=mx+p"), texte(" ; si m est une fraction, x multiple de son dénominateur donne un y entier "), texte(`${COURS_LIRE_TRACER_DROITE}.`)];
     case "explicite_x":
-      return [texte("On remplace y par une valeur et on calcule "), latex("x=ny+q"), texte(" ; si n est une fraction, y multiple de son dénominateur donne un x entier "), texte(`${COURS_LIRE_TRACER}.`)];
+      return [texte("On remplace y par une valeur et on calcule "), latex("x=ny+q"), texte(" ; si n est une fraction, y multiple de son dénominateur donne un x entier "), texte(`${COURS_LIRE_TRACER_DROITE}.`)];
   }
 }
 
@@ -93,7 +93,7 @@ export function correctionDetailleeConstructionDroite(e: E, points?: [Point, Poi
       ? []
       : [verification("a", [texte("Les deux points vérifient l'équation cartésienne "), latex(equation(e.referenceImplicite)), texte(" de d : ")], [...lignesPointSurCartesienne(e.referenceImplicite, a, "A"), ...lignesPointSurCartesienne(e.referenceImplicite, b, "B")])]),
     piege("a", piegeA),
-    utilise("b", [texte("Un point se place en partant de l'origine : l'abscisse sur l'axe horizontal, puis l'ordonnée sur l'axe vertical ; deux points distincts suffisent pour tracer la droite "), texte(`${COURS_LIRE_TRACER}.`)]),
+    utilise("b", [texte("Un point se place en partant de l'origine : l'abscisse sur l'axe horizontal, puis l'ordonnée sur l'axe vertical ; deux points distincts suffisent pour tracer la droite "), texte(`${COURS_LIRE_TRACER_DROITE}.`)]),
     calcul(
       "b",
       [

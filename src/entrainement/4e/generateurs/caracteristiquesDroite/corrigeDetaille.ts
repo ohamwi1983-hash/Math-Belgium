@@ -3,9 +3,11 @@ import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } f
 import type { ExerciceCaracteristiquesDroite } from "../../core/caracteristiquesDroite.types";
 import { plusQ, q, qp } from "../../ui/corrigeAnalytique1";
 import {
-  COURS_CARACTERISTIQUES,
-  COURS_DROITE,
-  COURS_LIRE_TRACER,
+  COURS_CARTESIENNE,
+  COURS_ECRIRE_EQUATION,
+  COURS_LIRE_TRACER_DROITE,
+  COURS_PARAMETRIQUES,
+  COURS_PENTE,
   col,
   dedoublonner,
   equation,
@@ -50,7 +52,7 @@ function etapesExtraction(e: E): EtapeCorrection[] {
   switch (e.variante) {
     case "implicite": {
       const b = second(e);
-      utiliseA = [texte("Deux points de la droite : on fixe une coordonnée (l'abscisse, ou l'ordonnée si la droite est verticale) et on résout l'équation ; un vecteur directeur relie ces deux points "), texte(`${COURS_LIRE_TRACER}.`)];
+      utiliseA = [texte("Deux points de la droite : on fixe une coordonnée (l'abscisse, ou l'ordonnée si la droite est verticale) et on résout l'équation ; un vecteur directeur relie ces deux points "), texte(`${COURS_LIRE_TRACER_DROITE}.`)];
       return [
         utilise("a", utiliseA),
         calcul("a", lignesPointCartesienne(e.impliciteEntree!, "A", a), [], "Premier point"),
@@ -62,7 +64,7 @@ function etapesExtraction(e: E): EtapeCorrection[] {
     }
     case "explicite_y": {
       const { m, p } = e.expliciteYEntree!;
-      utiliseA = [texte("Pour "), latex("y=mx+p"), texte(", un vecteur directeur est "), latex("\\begin{pmatrix}1\\\\m\\end{pmatrix}"), texte(" ; un point s'obtient en choisissant x "), texte(`${COURS_DROITE}.`)];
+      utiliseA = [texte("Pour "), latex("y=mx+p"), texte(", un vecteur directeur est "), latex("\\begin{pmatrix}1\\\\m\\end{pmatrix}"), texte(" ; un point s'obtient en choisissant x "), texte(`${COURS_ECRIRE_EQUATION}.`)];
       lignes = [
         ligne(`\\vec{u}=${col({ x: 1, y: m })}`, [texte("pente "), latex(`m=${q(m)}`)]),
         ...lignesMultipleEntier({ x: 1, y: m }, u),
@@ -73,7 +75,7 @@ function etapesExtraction(e: E): EtapeCorrection[] {
     }
     case "explicite_x": {
       const { n, q: o } = e.expliciteXEntree!;
-      utiliseA = [texte("Pour "), latex("x=ny+q"), texte(", un vecteur directeur est "), latex("\\begin{pmatrix}n\\\\1\\end{pmatrix}"), texte(" ; un point s'obtient en choisissant y "), texte(`${COURS_DROITE}.`)];
+      utiliseA = [texte("Pour "), latex("x=ny+q"), texte(", un vecteur directeur est "), latex("\\begin{pmatrix}n\\\\1\\end{pmatrix}"), texte(" ; un point s'obtient en choisissant y "), texte(`${COURS_CARTESIENNE}.`)];
       lignes = [
         ligne(`\\vec{u}=${col({ x: n, y: 1 })}`, [latex(`n=${q(n)}`)]),
         ...lignesMultipleEntier({ x: n, y: 1 }, u),
@@ -84,7 +86,7 @@ function etapesExtraction(e: E): EtapeCorrection[] {
     }
     case "parametrique": {
       const d = e.parametriqueEntree!;
-      utiliseA = [texte("Dans des équations paramétriques, les constantes donnent un point (t = 0) et les coefficients de t un vecteur directeur "), texte(`${COURS_DROITE}.`)];
+      utiliseA = [texte("Dans des équations paramétriques, les constantes donnent un point (t = 0) et les coefficients de t un vecteur directeur "), texte(`${COURS_PARAMETRIQUES}.`)];
       lignes = [ligne(`x_A=${q(d.x0)}`, "constante de la première équation"), ligne(`y_A=${q(d.y0)}`, "constante de la seconde équation"), ligne(`\\vec{u}=${col({ x: d.a, y: d.b })}`, "coefficients de t")];
       break;
     }
@@ -135,7 +137,7 @@ function etapesCaracteristiques(e: E): EtapeCorrection[] {
     ...(demande === "angleOx" ? [texte(", "), latex("\\tan\\theta=m"), texte(" avec θ entre 0° et 180°")] : demande === "angleOy" ? [texte(", angle avec Oy "), latex("\\theta_{Oy}=90^\\circ-\\tan^{-1}m")] : []),
     texte(" et "),
     latex("p=y_A-m\\cdot x_A"),
-    texte(` ${COURS_CARACTERISTIQUES}.`),
+    texte(` ${COURS_PENTE}.`),
   ];
   if (e.verticale) {
     const L: LigneCalcul[] = [ligne(`x_{\\vec{u}}=0`, "la droite est verticale : la pente n'existe pas")];

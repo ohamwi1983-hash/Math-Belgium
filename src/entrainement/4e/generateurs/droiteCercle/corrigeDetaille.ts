@@ -2,7 +2,7 @@ import type { EtapeCorrection } from "../../../export/genererFeuilleExercices";
 import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } from "../../../export/corrigeTableau";
 import type { ExerciceCercleTangent, ExerciceDroiteCercle, ExercicePositionRelative, ExerciceTangentePoint } from "../../core/droiteCercle.types";
 import { q } from "../../ui/corrigeChapitre3";
-import { COURS_CERCLE, COURS_DISTANCE, lignesCentreRayon, lignesDistance, lignesDroiteNormale, lignesPied, lignesPointSurDroite, lignesVecteur } from "../../ui/corrigeLotG";
+import { COURS_CERCLE_ANALYTIQUE, COURS_DISTANCE_DROITE, lignesCentreRayon, lignesDistance, lignesDroiteNormale, lignesPied, lignesPointSurDroite, lignesVecteur } from "../../ui/corrigeLotG";
 import { LIBELLES_POSITION, figure } from "../../ui/formatDroiteCercle";
 import { carreLatex, cercleLatex, coordonnees, droiteLatex, nb, pointLatex, racine, vecteurLatex } from "../../ui/geometrieLotG";
 
@@ -23,16 +23,16 @@ type E = ExerciceDroiteCercle;
 function etapesTangente(e: ExerciceTangentePoint): EtapeCorrection[] {
   const { centre, p, cp, tangente, r2 } = e;
   return [
-    utilise("a", [texte("Le cercle "), latex("(x-x_0)^2+(y-y_0)^2=r^2"), texte(" a pour centre "), latex("(x_0\\,;y_0)"), texte(` ; composantes d'un vecteur : arrivée moins départ ${COURS_CERCLE}.`)]),
+    utilise("a", [texte("Le cercle "), latex("(x-x_0)^2+(y-y_0)^2=r^2"), texte(" a pour centre "), latex("(x_0\\,;y_0)"), texte(` ; composantes d'un vecteur : arrivée moins départ ${COURS_CERCLE_ANALYTIQUE}.`)]),
     calcul("a", [ligne(`C=${coordonnees(centre)}`, "centre lu dans l'équation : les signes changent"), ...lignesVecteur("CP", centre, p)]),
     resultat("a", [latex(vecteurLatex("CP", cp))]),
     verification("a", [texte("P est bien sur le cercle : ")], [ligne(`CP^2=${carre(cp.x)}+${carre(cp.y)}=${q(r2)}`, "c'est bien r²")]),
     piege("a", [texte("Ne pas inverser : "), latex("\\vec{CP}=P-C"), texte(" va du centre vers le point de contact ; "), latex("\\vec{PC}"), texte(" conviendrait aussi comme vecteur normal, mais ce n'est pas ce qui est demandé.")]),
-    utilise("b", [texte(`La tangente à un cercle en un point P est perpendiculaire au rayon [CP] ${COURS_CERCLE}.`)]),
+    utilise("b", [texte(`La tangente à un cercle en un point P est perpendiculaire au rayon [CP] ${COURS_CERCLE_ANALYTIQUE}.`)]),
     calcul("b", [ligne("\\vec{CP}\\cdot\\vec{PM}=0", "pour tout point M de la tangente : CP est perpendiculaire à la tangente")]),
     resultat("b", [latex("\\vec{CP}"), texte(" est un vecteur normal de la tangente t.")]),
     piege("b", [texte("Pris comme vecteur directeur, "), latex("\\vec{CP}"), texte(" donnerait la droite (CP) elle-même, qui traverse le cercle.")]),
-    utilise("c", [texte("Droite de vecteur normal "), latex("\\begin{pmatrix}a\\\\b\\end{pmatrix}"), texte(" passant par "), latex("P(x_P\\,;y_P)"), texte(" : "), latex("a(x-x_P)+b(y-y_P)=0"), texte(` ${COURS_CERCLE}.`)]),
+    utilise("c", [texte("Droite de vecteur normal "), latex("\\begin{pmatrix}a\\\\b\\end{pmatrix}"), texte(" passant par "), latex("P(x_P\\,;y_P)"), texte(" : "), latex("a(x-x_P)+b(y-y_P)=0"), texte(` ${COURS_CERCLE_ANALYTIQUE}.`)]),
     calcul("c", lignesDroiteNormale(cp, p, [texte("vecteur normal "), latex("\\vec{CP}"), texte(", point P")])),
     { ...resultat("c", [latex(`t\\equiv ${droiteLatex(tangente)}`)]), figureHtml: figure(e) },
     verification("c", [texte("Le point de contact est sur la tangente : ")], lignesPointSurDroite(tangente, p, "P")),
@@ -42,7 +42,7 @@ function etapesTangente(e: ExerciceTangentePoint): EtapeCorrection[] {
 
 function etapesCentreRayon(centre: { x: number; y: number }, r2: number): EtapeCorrection[] {
   return [
-    utilise("a", [texte("Compléter les carrés : "), latex("x^2-2ax=(x-a)^2-a^2"), texte(" ; on obtient "), latex("(x-x_0)^2+(y-y_0)^2=r^2"), texte(", de centre "), latex("(x_0\\,;y_0)"), texte(` et de rayon r ${COURS_CERCLE}.`)]),
+    utilise("a", [texte("Compléter les carrés : "), latex("x^2-2ax=(x-a)^2-a^2"), texte(" ; on obtient "), latex("(x-x_0)^2+(y-y_0)^2=r^2"), texte(", de centre "), latex("(x_0\\,;y_0)"), texte(` et de rayon r ${COURS_CERCLE_ANALYTIQUE}.`)]),
     calcul("a", lignesCentreRayon(centre, r2)),
     resultat("a", [texte("Centre "), latex(pointLatex("C", centre)), texte(", rayon "), latex(`r=${racine(r2)}`), texte(".")]),
     piege("a", [texte("Le centre a pour coordonnées les moitiés des opposés des coefficients de x et de y ; le second membre est "), latex("r^2"), texte(", pas r.")]),
@@ -56,8 +56,8 @@ function etapesPied(e: ExercicePositionRelative | ExerciceCercleTangent, l: stri
     utilise(
       l,
       axiale
-        ? [texte(`Raccourci du cours : la perpendiculaire à une droite verticale est horizontale (et inversement) ${COURS_DISTANCE}.`)]
-        : [texte("La perpendiculaire à "), latex("d\\equiv ax+by+c=0"), texte(" a pour vecteur directeur le vecteur normal "), latex("\\begin{pmatrix}a\\\\b\\end{pmatrix}"), texte(` de d ; le pied H est son intersection avec d ${COURS_DISTANCE}.`)],
+        ? [texte(`Raccourci du cours : la perpendiculaire à une droite verticale est horizontale (et inversement) ${COURS_DISTANCE_DROITE}.`)]
+        : [texte("La perpendiculaire à "), latex("d\\equiv ax+by+c=0"), texte(" a pour vecteur directeur le vecteur normal "), latex("\\begin{pmatrix}a\\\\b\\end{pmatrix}"), texte(` de d ; le pied H est son intersection avec d ${COURS_DISTANCE_DROITE}.`)],
     ),
     calcul(l, lignesPied(d, centre, h)),
     resultat(l, [latex(pointLatex("H", h))]),
@@ -72,11 +72,11 @@ function etapesPosition(e: ExercicePositionRelative): EtapeCorrection[] {
   return [
     ...etapesCentreRayon(centre, r2),
     ...etapesPied(e, "b"),
-    utilise("c", [texte(`La distance du centre à la droite est la longueur CH, norme du vecteur CH ${COURS_DISTANCE}.`)]),
+    utilise("c", [texte(`La distance du centre à la droite est la longueur CH, norme du vecteur CH ${COURS_DISTANCE_DROITE}.`)]),
     calcul("c", lignesDistance(d, centre, h)),
     resultat("c", [latex(`CH=${racine(dist2)}`)]),
     piege("c", [texte("Ne pas s'arrêter à "), latex(`CH^2=${q(dist2)}`), texte(" : la distance est sa racine carrée.")]),
-    utilise("d", [texte("Position relative d'une droite et d'un cercle : "), latex("CH>r"), texte(" extérieure (aucun point commun), "), latex("CH=r"), texte(" tangente (un point), "), latex("CH<r"), texte(` sécante (deux points) ${COURS_CERCLE}.`)]),
+    utilise("d", [texte("Position relative d'une droite et d'un cercle : "), latex("CH>r"), texte(" extérieure (aucun point commun), "), latex("CH=r"), texte(" tangente (un point), "), latex("CH<r"), texte(` sécante (deux points) ${COURS_CERCLE_ANALYTIQUE}.`)]),
     calcul("d", [
       ligne(`CH^2=${q(dist2)}`, "deux longueurs positives se rangent comme leurs carrés"),
       ligne(`r^2=${q(r2)}`),
@@ -91,11 +91,11 @@ function etapesCercleTangent(e: ExerciceCercleTangent): EtapeCorrection[] {
   const { centre, h, d, r2 } = e;
   return [
     ...etapesPied(e, "a"),
-    utilise("b", [texte(`Un cercle de centre C tangent à d la touche au pied H de la perpendiculaire : son rayon est r = CH ${COURS_DISTANCE}.`)]),
+    utilise("b", [texte(`Un cercle de centre C tangent à d la touche au pied H de la perpendiculaire : son rayon est r = CH ${COURS_DISTANCE_DROITE}.`)]),
     calcul("b", lignesDistance(d, centre, h).map((l, i) => (i === 0 ? { ...l, latex: l.latex.replace(/^CH/, "r=CH") } : l))),
     resultat("b", [latex(`r=${racine(r2)}`)]),
     piege("b", [texte("Le rayon n'est pas la distance de C à n'importe quel point de d : seulement au pied H de la perpendiculaire (la plus courte).")]),
-    utilise("c", [texte("Cercle de centre "), latex("(x_0\\,;y_0)"), texte(" et de rayon r : "), latex("(x-x_0)^2+(y-y_0)^2=r^2"), texte(` ${COURS_CERCLE}.`)]),
+    utilise("c", [texte("Cercle de centre "), latex("(x_0\\,;y_0)"), texte(" et de rayon r : "), latex("(x-x_0)^2+(y-y_0)^2=r^2"), texte(` ${COURS_CERCLE_ANALYTIQUE}.`)]),
     calcul("c", [
       ligne(`${carreLatex(centre.x, "x")}+${carreLatex(centre.y, "y")}=${Number.isInteger(Math.sqrt(r2)) ? `${q(Math.sqrt(r2))}^2` : `\\left(${racine(r2)}\\right)^2`}`, `centre (${nb(centre.x)} ; ${nb(centre.y)}), rayon r`),
       ligne(`${carreLatex(centre.x, "x")}+${carreLatex(centre.y, "y")}=${q(r2)}`, "on élève le rayon au carré"),

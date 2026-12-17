@@ -117,7 +117,7 @@ export const statistiqueADeuxVariables: ChapterContent = {
         {
           kind: 'intuition',
           label: 'Ce que tu sais déjà (4e)',
-          text: R`Trois outils vus en 4e servent dans tout ce chapitre. D'abord la **moyenne**, la **variance** et l'**écart-type** d'une série à une variable (4e, [[4e/statistique-descriptive#dispersion]]). On les calcule en divisant par $n$ : $\bar{x} = \dfrac{1}{n}\sum x_i$, $V(x) = \dfrac{1}{n}\sum (x_i-\bar{x})^2$ et $\sigma_x = \sqrt{V(x)}$. Ensuite la **pente** et l'**équation d'une droite** passant par un point (4e, [[4e/geometrie-analytique-plane#reperer]]) : $y - y_1 = a(x - x_1)$. Enfin le **sommet d'une parabole** $y = Ax^2 + Bx + C$ avec $A > 0$, atteint en $x = -\dfrac{B}{2A}$ (4e, [[4e/fonction-second-degre#etudier]]). C'est lui qui démontrera, au point [[#droite-moindres-carres]], les formules de la meilleure droite.`,
+          text: R`Trois outils vus en 4e servent dans tout ce chapitre. D'abord la **moyenne**, la **variance** et l'**écart-type** d'une série à une variable (4e, [[4e/statistique-descriptive#dispersion]]). On les calcule en divisant par $n$ : $\bar{x} = \dfrac{1}{n}\sum x_i$, $V(x) = \dfrac{1}{n}\sum (x_i-\bar{x})^2$ et $\sigma_x = \sqrt{V(x)}$. Ensuite la **pente** et l'**équation d'une droite** passant par un point (4e, [[4e/geometrie-analytique-plane#ecrire-equation]]) : $y - y_1 = a(x - x_1)$. Enfin le **sommet d'une parabole** $y = Ax^2 + Bx + C$ avec $A > 0$, atteint en $x = -\dfrac{B}{2A}$ (4e, [[4e/fonction-second-degre#etudier]]). C'est lui qui démontrera, au point [[#droite-moindres-carres]], les formules de la meilleure droite.`,
         },
         {
           kind: 'para',

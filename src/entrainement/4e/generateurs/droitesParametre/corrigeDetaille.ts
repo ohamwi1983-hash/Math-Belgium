@@ -2,7 +2,7 @@ import type { EtapeCorrection, LigneCalcul } from "../../../export/genererFeuill
 import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } from "../../../export/corrigeTableau";
 import type { ExerciceDroitesParametre } from "../../core/droitesParametre.types";
 import { q, qp, racineCarreeLatex } from "../../ui/corrigeChapitre3";
-import { COURS_RELATIONS, dedoublonner } from "../../ui/corrigeLotG";
+import { COURS_PERPENDICULAIRES, dedoublonner } from "../../ui/corrigeLotG";
 import { NOMS, conditionPosee, directeurD, directeurFamille, equationLatex, familleLatex, valeursFragments } from "../../ui/formatDroitesParametre";
 import { valeurP } from "./index";
 import { nb } from "../../ui/geometrieLotG";
@@ -68,7 +68,7 @@ function lignesControle(e: E): LigneCalcul[] {
 export function correctionDetailleeDroitesParametre(e: E): EtapeCorrection[] {
   const sansSolution = e.racines.length === 0;
   return [
-    utilise("a", [texte(`${PROPRIETE[e.variante]} ${COURS_RELATIONS}.`)]),
+    utilise("a", [texte(`${PROPRIETE[e.variante]} ${COURS_PERPENDICULAIRES}.`)]),
     calcul("a", lignesCondition(e), [texte("Avec "), latex(familleLatex(e)), texte(" :")]),
     resultat("a", [texte(`dₘ ${NOMS[e.variante]} ⟺ `), ...(e.variante === "parallele" ? [texte("critère de colinéarité de "), latex("\\vec{u}_m"), texte(" et "), latex("\\vec{v}"), texte(" nul.")] : e.variante === "perpendiculaire" ? [latex("\\vec{u}_m\\cdot\\vec{v}=0"), texte(".")] : e.variante === "point" ? [texte("les coordonnées de P vérifient l'équation de dₘ.")] : [texte(`le coefficient de ${e.variante === "horizontale" ? "x" : "y"} est nul (et l'autre ne l'est pas).`)])]),
     piege("a", [texte(e.variante === "parallele" || e.variante === "perpendiculaire" ? "Ne pas confondre les deux critères : colinéarité nulle pour des parallèles, produit scalaire nul pour des perpendiculaires." : e.variante === "point" ? "On remplace x par l'abscisse de P et y par son ordonnée, pas l'inverse." : "Horizontale : coefficient de x nul ; verticale : coefficient de y nul — pas l'inverse.")]),

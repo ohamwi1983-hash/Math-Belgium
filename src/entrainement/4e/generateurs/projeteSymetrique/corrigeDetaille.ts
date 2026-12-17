@@ -48,9 +48,9 @@ import {
  */
 
 type E = ExerciceProjeteSymetrique;
-const COURS_REL = "(cours, point 4)";
-const COURS_INT = "(cours, point 5)";
-const COURS_DIST = "(cours, point 6)";
+const COURS_PERP = "(cours, point 7)";
+const COURS_INT = "(cours, point 8)";
+const COURS_DIST = "(cours, point 9)";
 
 /** Lignes « équation cartésienne d'une droite par un point et un vecteur directeur » :
  * a = y_v, b = −x_v, puis le terme constant par le point. */
@@ -122,7 +122,7 @@ const utilisePerp: Fr = [
   t(" ; le vecteur "),
   l(colonne("a", "b")),
   t(" lui est perpendiculaire (produit scalaire nul) : c'est un vecteur directeur de la perpendiculaire "),
-  t(COURS_REL),
+  t(COURS_PERP),
   t("."),
 ];
 
@@ -185,7 +185,7 @@ function correctionReflexion(e: E): EtapeCorrection[] {
   if (g > 1) lignesDroite.push(ligne(`\\vec{w}=${colonne(w.x, w.y)}`, `on divise par ${g} : même direction`));
   const u = unite(e);
   return [
-    utilise("a", [t("Trois temps : la perpendiculaire à d par A (vecteur directeur "), l(colonne("a", "b")), t(") "), t(COURS_REL), t(", son pied H sur d "), t(COURS_DIST), t(", puis A′ tel que H soit le milieu de [AA′].")]),
+    utilise("a", [t("Trois temps : la perpendiculaire à d par A (vecteur directeur "), l(colonne("a", "b")), t(") "), t(COURS_PERP), t(", son pied H sur d "), t(COURS_DIST), t(", puis A′ tel que H soit le milieu de [AA′].")]),
     calcul("a", lignesPerpendiculaire(e), [], "Perpendiculaire"),
     calcul("a", lignesPied(e).slice(0, 3), [], "Pied H"),
     calcul("a", lignesPied(e).slice(3), [], "Coordonnées de H"),
@@ -193,7 +193,7 @@ function correctionReflexion(e: E): EtapeCorrection[] {
     resultat("a", reponseAp(e)),
     verificationMilieu(e, "a"),
     piege("a", [l("x_{A'}=2x_H-x_A"), t(", pas "), l("2x_A-x_H"), t(" : c'est H, le milieu de [AA′].")]),
-    utilise("b", [t("Une droite passant par deux points a pour vecteur directeur le vecteur qui les relie "), t("(cours, point 1)"), t(".")]),
+    utilise("b", [t("Une droite passant par deux points a pour vecteur directeur le vecteur qui les relie "), t("(cours, point 4)"), t(".")]),
     calcul("b", lignesDroite, [], "Vecteur directeur"),
     // La forme « (A′B) ≡ ax + by + c = 0 » en introduction, puis deux grilles (c, équation) : sur un
     // téléphone, le long membre de gauche de la substitution et la longue équation ne s'additionnent plus.

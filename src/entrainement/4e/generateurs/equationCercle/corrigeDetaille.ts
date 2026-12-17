@@ -2,7 +2,7 @@ import type { EtapeCorrection } from "../../../export/genererFeuilleExercices";
 import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } from "../../../export/corrigeTableau";
 import type { ExerciceEquationCercle } from "../../core/equationCercle.types";
 import { q, qp } from "../../ui/corrigeChapitre3";
-import { COURS_CERCLE, lignesEquationCercle, lignesPointSurCercle, lignesRacine, finaliserAnalytique2 } from "../../ui/corrigeAnalytique2";
+import { COURS_CERCLE_ANALYTIQUE, lignesEquationCercle, lignesPointSurCercle, lignesRacine, finaliserAnalytique2 } from "../../ui/corrigeAnalytique2";
 import { formatEquationAttendueLatex, formatEtatActuelCentreLatex, formatRayonLatex } from "../../ui/formatEquationCercle";
 import { formatLongueurIrreductibleLatex } from "../../ui/formatNormeDistance";
 import { construireSvgEquationCercle } from "./figure";
@@ -32,7 +32,7 @@ function etapesEquationCercle(e: E): EtapeCorrection[] {
   const rayonExact = formatLongueurIrreductibleLatex(rayonCarre);
 
   const etapes: EtapeCorrection[] = [
-    utilise("a", [texte(`Le centre C d'un cercle est le point situé à la même distance de tous les points du cercle : le milieu du cercle tracé, de gauche à droite comme de bas en haut ${COURS_CERCLE}.`)]),
+    utilise("a", [texte(`Le centre C d'un cercle est le point situé à la même distance de tous les points du cercle : le milieu du cercle tracé, de gauche à droite comme de bas en haut ${COURS_CERCLE_ANALYTIQUE}.`)]),
     calcul("a", [
       ligne(`x_C=${q(centre.x)}`, `le cercle s'étend autant à gauche qu'à droite de la verticale x = ${nbTexte(centre.x)}`),
       ligne(`y_C=${q(centre.y)}`, `le cercle s'étend autant en dessous qu'au-dessus de l'horizontale y = ${nbTexte(centre.y)}`),
@@ -44,7 +44,7 @@ function etapesEquationCercle(e: E): EtapeCorrection[] {
   if (e.variante === "rayon_direct") {
     const ecart = horizontal ? `|x_P-x_C|=|${q(p.x)}-${qp(centre.x)}|` : `|y_P-y_C|=|${q(p.y)}-${qp(centre.y)}|`;
     etapes.push(
-      utilise("b", [texte(`Le rayon est la distance du centre C à un point du cercle, ici le point marqué P ; P et C sont sur la même ${horizontal ? "horizontale" : "verticale"} : la distance CP se compte en carreaux ${COURS_CERCLE}.`)]),
+      utilise("b", [texte(`Le rayon est la distance du centre C à un point du cercle, ici le point marqué P ; P et C sont sur la même ${horizontal ? "horizontale" : "verticale"} : la distance CP se compte en carreaux ${COURS_CERCLE_ANALYTIQUE}.`)]),
       calcul("b", [
         ligne(`x_P=${q(p.x)}`, "P est sur un nœud de la grille"),
         ligne(`y_P=${q(p.y)}`),
@@ -62,7 +62,7 @@ function etapesEquationCercle(e: E): EtapeCorrection[] {
         latex("\\vec{CP}"),
         texte(" (arrivée moins départ), puis sa norme par Pythagore, "),
         latex("r=\\sqrt{(x_P-x_C)^2+(y_P-y_C)^2}"),
-        texte(` ${COURS_CERCLE}.`),
+        texte(` ${COURS_CERCLE_ANALYTIQUE}.`),
       ]),
       calcul("b", [
         ligne(`x_P=${q(p.x)}`, "P est sur un nœud de la grille"),
@@ -79,7 +79,7 @@ function etapesEquationCercle(e: E): EtapeCorrection[] {
 
   const negatif = centre.x < 0 ? { v: "x", c: centre.x } : centre.y < 0 ? { v: "y", c: centre.y } : null;
   etapes.push(
-    utilise("c", [texte("Un cercle de centre "), latex("(x_0\\,;\\,y_0)"), texte(" et de rayon r a pour équation "), latex("(x-x_0)^2+(y-y_0)^2=r^2"), texte(`, c'est Pythagore ${COURS_CERCLE}.`)]),
+    utilise("c", [texte("Un cercle de centre "), latex("(x_0\\,;\\,y_0)"), texte(" et de rayon r a pour équation "), latex("(x-x_0)^2+(y-y_0)^2=r^2"), texte(`, c'est Pythagore ${COURS_CERCLE_ANALYTIQUE}.`)]),
     calcul("c", lignesEquationCercle(centre, rayonCarre, rayonExact)),
     resultat("c", [texte("Le cercle a pour équation "), latex(formatEquationAttendueLatex(e)), texte(".")]),
     verification("c", [texte("Le point marqué P est sur le cercle : ")], lignesPointSurCercle(centre, rayonCarre, p, "P")),

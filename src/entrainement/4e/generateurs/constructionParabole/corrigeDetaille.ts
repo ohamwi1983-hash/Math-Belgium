@@ -2,7 +2,7 @@ import type { EtapeCorrection, FragmentConsigne, LigneCalcul } from "../../../ex
 import { calcul, ligne, lettreEtape, piege, resultat, utilise } from "../../../export/corrigeTableau";
 import type { ExerciceConstructionParabole } from "../../core/constructionParabole.types";
 import { ecransConstructionParabole, type EcranConstructionParabole } from "../../moteur/modeleConstructionParabole";
-import { COURS_PARABOLE, finaliserAnalytique2 } from "../../ui/corrigeAnalytique2";
+import { COURS_PARABOLE_DEFINITION, finaliserAnalytique2 } from "../../ui/corrigeAnalytique2";
 import { svgConstructionParabole } from "../../ui/figureConstructionParabole";
 import { bilanEcran, fr } from "../../ui/formatConstructionParabole";
 
@@ -32,7 +32,7 @@ function etapesEcran(e: E, ecran: EcranConstructionParabole, l: string): EtapeCo
     case "axe":
       return etape(
         l,
-        fr(`L'axe de la parabole est la perpendiculaire à la directrice $d$ passant par le foyer $F$ ; il coupe $d$ en $K$ ${COURS_PARABOLE}.`),
+        fr(`L'axe de la parabole est la perpendiculaire à la directrice $d$ passant par le foyer $F$ ; il coupe $d$ en $K$ ${COURS_PARABOLE_DEFINITION}.`),
         [
           ligne("\\text{angle}(\\text{axe}\\,;d)=90^\\circ", "équerre : un côté de l'angle droit posé sur d"),
           ligne("F\\in\\text{axe}", "on fait glisser l'équerre le long de d jusqu'à ce que l'autre côté passe par F"),
@@ -44,7 +44,7 @@ function etapesEcran(e: E, ecran: EcranConstructionParabole, l: string): EtapeCo
     case "sommet":
       return etape(
         l,
-        fr(`Le sommet $S$ est le point de l'axe à égale distance de $F$ et de $d$, donc de $F$ et de $K$ : le milieu de $[KF]$, sur la médiatrice de $[KF]$ ${COURS_PARABOLE}.`),
+        fr(`Le sommet $S$ est le point de l'axe à égale distance de $F$ et de $d$, donc de $F$ et de $K$ : le milieu de $[KF]$, sur la médiatrice de $[KF]$ ${COURS_PARABOLE_DEFINITION}.`),
         [
           ligne("MK=MF", "M, M′ : points communs des cercles de centres K et F, de même ouverture (plus grande que la moitié de KF)"),
           ligne("M'K=M'F"),
@@ -57,7 +57,7 @@ function etapesEcran(e: E, ecran: EcranConstructionParabole, l: string): EtapeCo
     case "report":
       return etape(
         l,
-        fr(`Un point $P$ est sur la parabole si et seulement si $PF$ est égale à la distance de $P$ à $d$. On cherche des points à la distance $r$ de $F$ et de $d$ ; on marque d'abord, sur l'axe, le point $A$ à la distance $r$ de $d$ ${COURS_PARABOLE}.`),
+        fr(`Un point $P$ est sur la parabole si et seulement si $PF$ est égale à la distance de $P$ à $d$. On cherche des points à la distance $r$ de $F$ et de $d$ ; on marque d'abord, sur l'axe, le point $A$ à la distance $r$ de $d$ ${COURS_PARABOLE_DEFINITION}.`),
         [
           ligne("r>KS", "ouverture choisie, plus grande que KS"),
           ligne("KA=r", "cercle de centre K (sur d) : il coupe l'axe en A, du côté de F"),
@@ -70,7 +70,7 @@ function etapesEcran(e: E, ecran: EcranConstructionParabole, l: string): EtapeCo
     case "parallele":
       return etape(
         l,
-        fr(`Les points à la distance $r$ de $d$, du côté de $F$, forment la parallèle à $d$ passant par $A$ ; une parallèle à $d$ est perpendiculaire à l'axe ${COURS_PARABOLE}.`),
+        fr(`Les points à la distance $r$ de $d$, du côté de $F$, forment la parallèle à $d$ passant par $A$ ; une parallèle à $d$ est perpendiculaire à l'axe ${COURS_PARABOLE_DEFINITION}.`),
         [
           ligne("\\text{angle}(\\text{parallèle}\\,;\\text{axe})=90^\\circ", "équerre : un côté posé sur l'axe"),
           ligne("A\\in\\text{parallèle}", "on fait glisser l'équerre le long de l'axe jusqu'à A"),
@@ -82,7 +82,7 @@ function etapesEcran(e: E, ecran: EcranConstructionParabole, l: string): EtapeCo
     case "cercleF":
       return etape(
         l,
-        fr(`Les points à la distance $r$ de $F$ forment le cercle de centre $F$ et de rayon $r$ ; ceux qui sont aussi sur la parallèle vérifient $PF$ = distance de $P$ à $d$ ${COURS_PARABOLE}.`),
+        fr(`Les points à la distance $r$ de $F$ forment le cercle de centre $F$ et de rayon $r$ ; ceux qui sont aussi sur la parallèle vérifient $PF$ = distance de $P$ à $d$ ${COURS_PARABOLE_DEFINITION}.`),
         [
           ligne("PF=P'F=r", "cercle de centre F, même ouverture r : il coupe la parallèle en P et P′"),
           ligne("\\text{dist}(P\\,;d)=r", "P et P′ sont sur la parallèle"),
@@ -96,7 +96,7 @@ function etapesEcran(e: E, ecran: EcranConstructionParabole, l: string): EtapeCo
       const differente = n === 2 ? "r_2\\neq r" : "r_3\\neq r_2";
       return etape(
         l,
-        fr(`Même construction qu'au premier couple, avec une ${ORDINAL[n]} ouverture $r_${n}$ plus grande que $KS$ : report depuis $d$, parallèle à l'équerre, cercle de centre $F$ ${COURS_PARABOLE}.`),
+        fr(`Même construction qu'au premier couple, avec une ${ORDINAL[n]} ouverture $r_${n}$ plus grande que $KS$ : report depuis $d$, parallèle à l'équerre, cercle de centre $F$ ${COURS_PARABOLE_DEFINITION}.`),
         [
           ligne(`${differente}`, `nouvelle ouverture, plus grande que KS${n === 3 ? " et différente des deux premières" : ""}`),
           ligne(`KA_${n}=r_${n}`, `cercle de centre K : A${n === 2 ? "₂" : "₃"} sur l'axe, du côté de F`),
@@ -111,7 +111,7 @@ function etapesEcran(e: E, ecran: EcranConstructionParabole, l: string): EtapeCo
     case "perpendiculaireH":
       return etape(
         l,
-        fr(`Si $P$ est sur la parabole et $H_1$ est son projeté orthogonal sur $d$, la distance de $P$ à $d$ est $PH_1$ : $P$ est sur la perpendiculaire à $d$ en $H_1$ ${COURS_PARABOLE}.`),
+        fr(`Si $P$ est sur la parabole et $H_1$ est son projeté orthogonal sur $d$, la distance de $P$ à $d$ est $PH_1$ : $P$ est sur la perpendiculaire à $d$ en $H_1$ ${COURS_PARABOLE_DEFINITION}.`),
         [
           ligne("\\text{angle}(\\text{perpendiculaire}\\,;d)=90^\\circ", "équerre : un côté de l'angle droit posé sur d"),
           ligne("H_1\\in\\text{perpendiculaire}", "on fait glisser l'équerre jusqu'à ce que l'autre côté passe par H₁"),
@@ -123,7 +123,7 @@ function etapesEcran(e: E, ecran: EcranConstructionParabole, l: string): EtapeCo
     case "mediatriceH":
       return etape(
         l,
-        fr(`$P$ doit vérifier $PF = PH_1$ : il est sur la médiatrice de $[FH_1]$, comme le sommet était sur la médiatrice de $[KF]$ ${COURS_PARABOLE}.`),
+        fr(`$P$ doit vérifier $PF = PH_1$ : il est sur la médiatrice de $[FH_1]$, comme le sommet était sur la médiatrice de $[KF]$ ${COURS_PARABOLE_DEFINITION}.`),
         [
           ligne("MF=MH_1", "M, M′ : points communs des cercles de centres F et H₁, de même ouverture"),
           ligne("(MM')\\cap\\text{perpendiculaire}=\\{P_1\\}", "(MM′), tracée à la règle, est la médiatrice de [FH₁]"),
@@ -140,7 +140,7 @@ function etapesEcran(e: E, ecran: EcranConstructionParabole, l: string): EtapeCo
       const hu = i === 2 ? "H₂" : "H₃";
       return etape(
         l,
-        fr(`Même construction qu'avec $H_1$ : perpendiculaire à $d$ en $${h}$ à l'équerre, puis médiatrice de $[F${h}]$ au compas ${COURS_PARABOLE}.`),
+        fr(`Même construction qu'avec $H_1$ : perpendiculaire à $d$ en $${h}$ à l'équerre, puis médiatrice de $[F${h}]$ au compas ${COURS_PARABOLE_DEFINITION}.`),
         [
           ligne(`\\text{dist}(P_${i}\\,;d)=P_${i}${h}`, `P${i === 2 ? "₂" : "₃"} sur la perpendiculaire à d en ${hu}`),
           ligne(`P_${i}F=P_${i}${h}`, `P${i === 2 ? "₂" : "₃"} sur la médiatrice de [F${hu}] : il est sur la parabole`),
@@ -152,7 +152,7 @@ function etapesEcran(e: E, ecran: EcranConstructionParabole, l: string): EtapeCo
     }
     case "trace":
       return [
-        utilise(l, fr(`Une parabole est une courbe lisse, symétrique par rapport à son axe, qui passe par son sommet et s'ouvre du côté du foyer ${COURS_PARABOLE}.`)),
+        utilise(l, fr(`Une parabole est une courbe lisse, symétrique par rapport à son axe, qui passe par son sommet et s'ouvre du côté du foyer ${COURS_PARABOLE_DEFINITION}.`)),
         { ...resultat(l, bilanEcran(ecran)), figureHtml: svgConstructionParabole(e, true) },
         piege(l, fr("On relie les points de proche en proche, d'une extrémité à l'autre en passant par $S$, par une courbe lisse : ni segments, ni pointe au sommet.")),
       ];

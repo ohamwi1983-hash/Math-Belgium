@@ -3,7 +3,9 @@ import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } f
 import type { ExerciceEquationDroite } from "../../core/equationDroite.types";
 import { q } from "../../ui/corrigeAnalytique1";
 import {
-  COURS_DROITE,
+  COURS_CARTESIENNE,
+  COURS_ECRIRE_EQUATION,
+  COURS_PARAMETRIQUES,
   col,
   equation,
   lignesCoefficientsCartesiens,
@@ -104,7 +106,7 @@ function piegeExtraction(e: E): Fragments {
 
 function etapesExtraction(e: E): EtapeCorrection[] {
   return [
-    utilise("a", [...segmentsAideExtractionNiveau1(e), texte(` ${COURS_DROITE}`)]),
+    utilise("a", [...segmentsAideExtractionNiveau1(e), texte(` ${COURS_ECRIRE_EQUATION}`)]),
     calcul("a", lignesExtraction(e)),
     resultat("a", [texte("La droite passe par "), latex(pt("A", e.point)), texte(" et a pour vecteur directeur "), latex(`\\vec{u}=${col(e.vecteur)}`), texte(".")]),
     piege("a", piegeExtraction(e)),
@@ -126,7 +128,7 @@ function etapesCartesienne(e: E, intro: LigneCalcul[] = [], utiliseDebut: Fragme
       texte(" : "),
       latex("\\begin{pmatrix}a\\\\b\\end{pmatrix}=\\begin{pmatrix}y_{\\vec{u}}\\\\-x_{\\vec{u}}\\end{pmatrix}"),
       texte(" est un vecteur normal, et c s'obtient en écrivant que A est sur la droite "),
-      texte(`${COURS_DROITE}.`),
+      texte(`${COURS_CARTESIENNE}.`),
     ]),
     calcul("b", [...intro, ...lignes]),
     resultat("b", [
@@ -143,7 +145,7 @@ function etapesB(e: E): EtapeCorrection[] {
   const controle = pointControle(e);
   if (e.formeCible === "parametrique") {
     return [
-      utilise("b", [texte("Équations paramétriques : "), latex("\\begin{cases}x=x_A+x_{\\vec{u}}\\,t\\\\y=y_A+y_{\\vec{u}}\\,t\\end{cases}"), texte(", le même paramètre t dans les deux équations "), texte(`${COURS_DROITE}.`)]),
+      utilise("b", [texte("Équations paramétriques : "), latex("\\begin{cases}x=x_A+x_{\\vec{u}}\\,t\\\\y=y_A+y_{\\vec{u}}\\,t\\end{cases}"), texte(", le même paramètre t dans les deux équations "), texte(`${COURS_PARAMETRIQUES}.`)]),
       calcul("b", lignesParametriques(e.point, e.vecteur)),
       resultat("b", [latex(`d\\equiv ${formatRepresentationParametriqueLatex(e.point.x, e.vecteur.x, e.point.y, e.vecteur.y)}`)]),
       verification("b", [texte("Pour "), latex("t=1"), texte(" : "), latex(`x=${q(e.point.x)}+${e.vecteur.x < 0 ? `(${q(e.vecteur.x)})` : q(e.vecteur.x)}=${q(controle.p.x)}`), texte(" et "), latex(`y=${q(e.point.y)}+${e.vecteur.y < 0 ? `(${q(e.vecteur.y)})` : q(e.vecteur.y)}=${q(controle.p.y)}`), ...(e.donnees.type === "deux_points" ? [texte(" : on retrouve le point B.")] : [texte(" : c'est le point "), latex("A+\\vec{u}"), texte(", bien sur la droite.")])]),
@@ -183,7 +185,7 @@ function etapesB(e: E): EtapeCorrection[] {
     latex(enY ? "m=\\dfrac{y_{\\vec{u}}}{x_{\\vec{u}}}" : "n=\\dfrac{x_{\\vec{u}}}{y_{\\vec{u}}}"),
     texte(" et "),
     latex(enY ? "p=y_A-m\\cdot x_A" : "q=x_A-n\\cdot y_A"),
-    texte(` ${COURS_DROITE}.`),
+    texte(` ${COURS_CARTESIENNE}.`),
   ];
   if (enY) {
     const { lignes, m, p } = lignesExpliciteY(e.point, e.vecteur);

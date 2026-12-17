@@ -57,7 +57,7 @@ export const sectionsDroitesPlans: ChapterSection[] = [
     blocks: [
       {
         kind: 'para',
-        text: R`En 4e, tu as décrit une droite du plan par un point et un vecteur directeur ([[4e/geometrie-analytique-plane#reperer]]). Dans l'espace, on fait pareil pour les droites, et aussi pour les plans. Il faut d'abord dire ce qu'est la direction d'une droite ou d'un plan.`,
+        text: R`En 4e, tu as décrit une droite du plan par un point et un vecteur directeur ([[4e/geometrie-analytique-plane#vectorielle-parametriques]]). Dans l'espace, on fait pareil pour les droites, et aussi pour les plans. Il faut d'abord dire ce qu'est la direction d'une droite ou d'un plan.`,
       },
       {
         kind: 'definition',

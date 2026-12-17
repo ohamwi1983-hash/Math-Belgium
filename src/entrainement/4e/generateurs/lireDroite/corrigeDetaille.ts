@@ -17,7 +17,7 @@ type E = ExerciceLireDroite;
 const LETTRES = "abcdef";
 const T = texte;
 const L = latex;
-const COURS = "(cours, point 1 à point 3)";
+const COURS = "(cours, points 1 à 5)";
 
 const fig = (svg: string) => `<div style="max-width:6.5cm;margin:6px auto">${svg}</div>`;
 

@@ -86,12 +86,22 @@ export function moinsH(h: number, x = "x"): string {
   return moinsHRat(h, x);
 }
 
-export const COURS_DROITE = "(cours, point 1)";
-export const COURS_LIRE_TRACER = "(cours, point 2)";
-export const COURS_CARACTERISTIQUES = "(cours, point 3)";
-export const COURS_RELATIONS = "(cours, point 4)";
-export const COURS_INTERSECTION = "(cours, point 5)";
-export const COURS_DISTANCE = "(cours, point 6)";
+/* Renvois au cours, un par point (redécoupage du 17/12/2026 sur les synthèses du manuel : 15 points). */
+export const COURS_PARAMETRIQUES = "(cours, point 1)";
+export const COURS_CARTESIENNE = "(cours, point 2)";
+export const COURS_PENTE = "(cours, point 3)";
+export const COURS_ECRIRE_EQUATION = "(cours, point 4)";
+export const COURS_LIRE_TRACER_DROITE = "(cours, point 5)";
+export const COURS_PARALLELES = "(cours, point 6)";
+export const COURS_PERPENDICULAIRES = "(cours, point 7)";
+export const COURS_INTERSECTION_DROITES = "(cours, point 8)";
+export const COURS_DISTANCE_DROITE = "(cours, point 9)";
+export const COURS_NOTION_LIEU = "(cours, point 10)";
+export const COURS_CERCLE_ANALYTIQUE = "(cours, point 11)";
+export const COURS_PARABOLE_DEFINITION = "(cours, point 12)";
+export const COURS_PARABOLE_EQUATION = "(cours, point 13)";
+export const COURS_DEUX_LIEUX = "(cours, point 14)";
+export const COURS_PARALLELES_PERPENDICULAIRES = "(cours, points 6 et 7)";
 
 function net(v: number): number {
   return Object.is(v, -0) || Math.abs(v) < 1e-12 ? 0 : v;
