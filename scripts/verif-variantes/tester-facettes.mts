@@ -40,6 +40,8 @@ verifier(sansLettre("A · Hauteur d'un jet d'eau") === "Hauteur d'un jet d'eau",
 verifier(sansLettre('B2 · Deux nombres') === 'Deux nombres', 'lettre « B2 · » retirée')
 verifier(sansLettre('D — Coefficients depuis une racine donnée') === 'Coefficients depuis une racine donnée', 'lettre « D — » retirée')
 verifier(sansLettre('Famille A — coût degré 2') === 'coût degré 2', '« Famille A — » retiré')
+verifier(sansLettre('1a. Règle de base — sans trig') === 'Règle de base — sans trig', 'numéro « 1a. » retiré')
+verifier(sansLettre('1 exclusion, AV simple') === '1 exclusion, AV simple', '« 1 exclusion » gardé')
 verifier(sansLettre('A avancé — point anguleux') === 'A avancé — point anguleux', '« A avancé » gardé (pas une lettre seule)')
 verifier(sansLettre('Aire du triangle') === 'Aire du triangle', 'mot commençant par une majuscule gardé')
 verifier(egal(separerPrecision('Équation (seuil ponctuel)'), { texte: 'Équation', precision: 'seuil ponctuel' }), 'précision finale mise à part')

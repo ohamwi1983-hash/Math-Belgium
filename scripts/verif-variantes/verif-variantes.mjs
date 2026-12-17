@@ -120,8 +120,9 @@ async function fondDe(p, sel) {
 }
 
 /** Termine l'exercice (réponses quelconques, « Écran suivant ») jusqu'à la carte de fin ; vrai si atteinte. */
-async function finirExercice(p) {
-  for (let k = 0; k < 45; k++) {
+async function finirExercice(p, delai = 90000) {
+  const fin = Date.now() + delai
+  for (let k = 0; k < 45 && Date.now() < fin; k++) {
     if (await p.locator('.ge-fin-ex-carte').count()) return true
     const suivant = p.locator('.entrainement button:visible', { hasText: /^(Écran suivant|Continuer|Voir la suite)/ })
     if (await suivant.count()) {
@@ -175,6 +176,8 @@ async function parcours(gen, { mobile, sombre }) {
   const nom = `${gen.id} ${mobile ? 'téléphone' : 'ordinateur'} ${sombre ? 'sombre' : 'clair'}`
   const ctx = await contexte({ mobile, sombre, dsf: mobile ? 2 : 1 })
   const p = await ctx.newPage()
+  p.setDefaultTimeout(4000)
+  p.setDefaultNavigationTimeout(30000)
   const finErreurs = suivreErreurs(p, nom)
   const url = `${BASE}/entrainement/${gen.chantier}/${gen.id}`
   await p.goto(url, { waitUntil: 'load' })
@@ -231,11 +234,27 @@ async function parcours(gen, { mobile, sombre }) {
   verifier(!(await deborde(p)), `${nom} : rien ne déborde (type choisi)`)
   if (CAPTURES && !mobile && !sombre) await p.screenshot({ path: join(CAPTURES, `apres-${gen.id}-ordi-type-choisi.png`) })
 
-  // « Nouvel exercice » du générateur : par la fin d'exercice (bouton réel), sinon bouton du générateur tel quel.
+  // « Nouvel exercice » du générateur : son bouton réel s'il est déjà dans la page, sinon par la fin d'exercice (« Un autre
+  // exercice » clique ce bouton) — essai borné à 90 s.
   if (!mobile && !sombre) {
-    const fini = await finirExercice(p)
+    const n00 = (await etat(p)).n
+    const direct = await p.evaluate(() => {
+      const re = /^\s*(nouvel exercice|exercice suivant|un autre exercice|nouveau tirage|nouvelle série|nouvelle question)/i
+      const bouton = [...document.querySelectorAll('.entrainement button')].find((x) => !x.closest('.choix-type, .ge-fin-ex') && !x.disabled && re.test(x.textContent ?? ''))
+      if (!bouton) return null
+      bouton.click()
+      return bouton.textContent
+    })
+    if (direct) {
+      await pause(p, 600)
+      e = await etat(p)
+      verifier(e.n === n00 + 1 && compatibles.includes(e.id), `${nom} : « ${direct.trim()} » du générateur → même type (${e.id})`)
+    }
+    const fini = direct ? false : await finirExercice(p)
     const n0 = (await etat(p)).n
-    if (fini) {
+    if (direct) {
+      // déjà vérifié
+    } else if (fini) {
       await p.locator('.ge-fin-ex .ge-bouton-plein', { hasText: 'Un autre exercice' }).click()
       await pause(p, 700)
       e = await etat(p)

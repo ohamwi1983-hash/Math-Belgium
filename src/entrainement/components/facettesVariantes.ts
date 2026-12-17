@@ -3,7 +3,7 @@
  * pastilles — `ChoixTypeExercice.tsx`). Aucun libellé n'est réécrit : ils sont seulement lus.
  *
  * Forme habituelle d'un libellé : « A · Situation (précision) — Ce qu'on cherche (précision) ».
- * - la lettre (ou le numéro) de famille en tête (« A · », « B2 · », « A — ») est ignorée à l'affichage ;
+ * - la lettre (ou le numéro) de famille en tête (« A · », « B2 · », « A — », « 1a. ») est ignorée à l'affichage ;
  * - la partie avant « — » est LA SITUATION, celle d'après CE QU'ON CHERCHE (deux rangées de pastilles) ;
  * - un libellé sans « — » forme un seul axe (une rangée) ;
  * - REPLI sur une liste simple (un libellé = une pastille, sans la lettre) quand le découpage n'est pas net : libellés
@@ -44,7 +44,7 @@ export interface Facettes {
 /** Choix courant : une clé par axe, `null` = « Au hasard » sur cet axe. */
 export type ChoixFacettes = (string | null)[];
 
-const LETTRE = /^\s*(?:[Ff]amille\s+)?(?:[A-Z]\d{0,2}|\d{1,2})\s*(?:·|—|–|:|\))\s+/;
+const LETTRE = /^\s*(?:(?:[Ff]amille\s+)?(?:[A-Z]\d{0,2}|\d{1,2})\s*(?:·|—|–|:|\))|\d{1,2}[a-z]?\.)\s+/;
 const TIRET = /\s+[—–]\s+/;
 
 /** Lettre ou numéro de famille en tête, retiré (« A · Jet d'eau » → « Jet d'eau »). */
