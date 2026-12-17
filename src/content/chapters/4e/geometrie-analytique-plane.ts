@@ -1683,7 +1683,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
       ],
       utilise: [
         { cible: '4e/calcul-vectoriel#norme', poids: 'indispensable', rappel: 'La distance AB est la norme de $\\vec{AB}$ : $AB = \\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}$.' },
-        { cible: '4e/fonction-second-degre#transformer', poids: 'utile', rappel: 'Compléter le carré : $x^2+Dx = \\left(x+\\dfrac{D}{2}\\right)^2-\\dfrac{D^2}{4}$ (c\'est ainsi qu\'on obtient la forme canonique).' },
+        { cible: '4e/fonction-second-degre#forme-canonique', poids: 'utile', rappel: 'Compléter le carré : $x^2+Dx = \\left(x+\\dfrac{D}{2}\\right)^2-\\dfrac{D^2}{4}$ (c\'est ainsi qu\'on obtient la forme canonique).' },
         { cible: '4e/calcul-vectoriel#orthogonalite', poids: 'utile', rappel: 'Les vecteurs $\\vec{u}$ et $\\vec{v}$ sont **orthogonaux** si et seulement si $x_u x_v + y_u y_v = 0$.' },
       ],
       blocks: [
@@ -2039,7 +2039,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
         { question: 'Sommet et p de $(y-3)^2 = 4(x+1)$ ?', reponse: 'S(−1 ; 3) et $2p = 4$, donc $p = 2$ (axe horizontal).' },
       ],
       utilise: [
-        { cible: '4e/fonction-second-degre#etudier', poids: 'utile', rappel: 'Le signe de a donne l\'allure : si $a > 0$, la parabole est ouverte vers le haut et a un **minimum** ; si $a < 0$, elle est ouverte vers le bas et a un **maximum**. Le terme c est l\'ordonnée à l\'origine : $f(0) = c$.' },
+        { cible: '4e/fonction-second-degre#allure-parabole', poids: 'utile', rappel: 'Le signe de a donne l\'allure : si $a > 0$, la parabole est ouverte vers le haut et a un **minimum** ; si $a < 0$, elle est ouverte vers le bas et a un **maximum**. Le terme c est l\'ordonnée à l\'origine : $f(0) = c$.' },
       ],
       blocks: [
         { kind: 'video', title: 'La parabole : foyer, directrice, équation et construction au compas', youtubeId: 'C8pnTijgKro' },
@@ -2154,7 +2154,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
             {
               kind: 'para',
               text:
-                "Pour $y = \\dfrac{x^2}{4}$ (la figure du début du point), $a = \\dfrac{1}{4}$ donne $p = 2$ et $F(0\\,;\\,1)$ : c'est bien le foyer dessiné. Et si $a < 0$, p est négatif : la parabole s'ouvre vers le bas, comme pour la fonction du second degré ([[4e/fonction-second-degre#etudier]]).",
+                "Pour $y = \\dfrac{x^2}{4}$ (la figure du début du point), $a = \\dfrac{1}{4}$ donne $p = 2$ et $F(0\\,;\\,1)$ : c'est bien le foyer dessiné. Et si $a < 0$, p est négatif : la parabole s'ouvre vers le bas, comme pour la fonction du second degré ([[4e/fonction-second-degre#allure-parabole]]).",
             },
           ],
         },
