@@ -44,7 +44,7 @@ export const fonctionsLogarithmes: ChapterContent = {
       origineCartes: [null, null, null],
       utilise: [
         { cible: '6e-6h/fonctions-exponentielles#derivee', poids: 'indispensable', rappel: '$(a^x)\' = \\ln(a) \\cdot a^x$ ; comme $\\ln(e) = 1$, $(e^x)\' = e^x$. Exposant composé : $\\left(a^{f(x)}\\right)\' = f\'(x) \\cdot a^{f(x)} \\cdot \\ln(a)$. $\\ln(a)$ est, par définition, la pente de la tangente à la courbe de $a^x$ en $(0\\,;1)$ : positif si $a > 1$ (croissante), négatif si $0 < a < 1$ (décroissante).' },
-        { cible: '6e-6h/fonctions-reciproques-cyclometriques#reciproques', poids: 'utile', rappel: 'f est **injective** si deux entrées différentes ne donnent jamais la même image : toute droite horizontale coupe son graphe en au plus un point. Seule une fonction bijective a une réciproque $f^{-1}$, qui « défait » f : $f^{-1}(f(x)) = x$. dom($f^{-1}$) = Image($f$) et Image($f^{-1}$) = dom($f$) ; les deux graphes sont symétriques par rapport à $y = x$. Pour trouver $f^{-1}$ : permute x et y dans $y = f(x)$, puis isole y.' },
+        { cible: '6e-6h/fonctions-reciproques-cyclometriques#definir-reciproque', poids: 'utile', rappel: 'f est **injective** si deux entrées différentes ne donnent jamais la même image : toute droite horizontale coupe son graphe en au plus un point. Seule une fonction bijective a une réciproque $f^{-1}$, qui « défait » f : $f^{-1}(f(x)) = x$. dom($f^{-1}$) = Image($f$) et Image($f^{-1}$) = dom($f$) ; les deux graphes sont symétriques par rapport à $y = x$. Pour trouver $f^{-1}$ : permute x et y dans $y = f(x)$, puis isole y.' },
       ],
       origineBlocs: ['proprietes:0', 'proprietes:4', 'proprietes:5', 'proprietes:6', 'proprietes:7', null, null, 'proprietes:8'],
       blocks: [
@@ -145,7 +145,7 @@ export const fonctionsLogarithmes: ChapterContent = {
       ],
       origineCartes: [null, null, null],
       utilise: [
-        { cible: '6e-6h/fonctions-reciproques-cyclometriques#reciproques', poids: 'utile', rappel: 'f est **injective** si deux entrées différentes ne donnent jamais la même image : toute droite horizontale coupe son graphe en au plus un point. Seule une fonction bijective a une réciproque $f^{-1}$, qui « défait » f : $f^{-1}(f(x)) = x$. dom($f^{-1}$) = Image($f$) et Image($f^{-1}$) = dom($f$) ; les deux graphes sont symétriques par rapport à $y = x$. Pour trouver $f^{-1}$ : permute x et y dans $y = f(x)$, puis isole y.' },
+        { cible: '6e-6h/fonctions-reciproques-cyclometriques#trouver-reciproque', poids: 'utile', rappel: 'f est **injective** si deux entrées différentes ne donnent jamais la même image : toute droite horizontale coupe son graphe en au plus un point. Seule une fonction bijective a une réciproque $f^{-1}$, qui « défait » f : $f^{-1}(f(x)) = x$. dom($f^{-1}$) = Image($f$) et Image($f^{-1}$) = dom($f$) ; les deux graphes sont symétriques par rapport à $y = x$. Pour trouver $f^{-1}$ : permute x et y dans $y = f(x)$, puis isole y.' },
       ],
       origineBlocs: ['proprietes:11', 'proprietes:12', 'proprietes:13', 'proprietes:14', 'proprietes:15', 'proprietes:16', null, 'proprietes:17', 'proprietes:18', 'proprietes:19', 'proprietes:20', null],
       blocks: [
@@ -2144,7 +2144,7 @@ export const fonctionsLogarithmes: ChapterContent = {
       ],
       origineCartes: ['derivee:0', 'derivee:1', 'derivee:2', 'derivee:3'],
       utilise: [
-        { cible: '6e-6h/fonctions-reciproques-cyclometriques#reciproques', poids: 'indispensable', rappel: 'Dérivée d\'une réciproque : $(f^{-1})\'(x) = \\dfrac{1}{f\'(f^{-1}(x))}$, si $f\'(f^{-1}(x)) \\neq 0$ — la pente s\'inverse.' },
+        { cible: '6e-6h/fonctions-reciproques-cyclometriques#deriver-reciproque', poids: 'indispensable', rappel: 'Dérivée d\'une réciproque : $(f^{-1})\'(x) = \\dfrac{1}{f\'(f^{-1}(x))}$, si $f\'(f^{-1}(x)) \\neq 0$ — la pente s\'inverse.' },
         { cible: '6e-6h/fonctions-exponentielles#derivee', poids: 'indispensable', rappel: '$(a^x)\' = \\ln(a) \\cdot a^x$ ; comme $\\ln(e) = 1$, $(e^x)\' = e^x$. Exposant composé : $\\left(a^{f(x)}\\right)\' = f\'(x) \\cdot a^{f(x)} \\cdot \\ln(a)$.' },
       ],
       origineBlocs: ['derivee:0', 'derivee:1', 'derivee:2', 'derivee:3', 'derivee:4', 'derivee:5', 'derivee:6', 'derivee:7', 'derivee:8', null, 'derivee:9', 'derivee:10', 'derivee:11', 'derivee:12', 'derivee:13', 'derivee:14', 'derivee:15', 'derivee:16', 'derivee:20', 'derivee:21', 'derivee:22'],
@@ -3434,7 +3434,7 @@ export const fonctionsLogarithmes: ChapterContent = {
       ],
       utilise: [
         { cible: '6e-6h/fonctions-exponentielles#derivee', poids: 'indispensable', rappel: '$(a^x)\' = \\ln(a) \\cdot a^x$ ; comme $\\ln(e) = 1$, $(e^x)\' = e^x$. Exposant composé : $\\left(a^{f(x)}\\right)\' = f\'(x) \\cdot a^{f(x)} \\cdot \\ln(a)$.' },
-        { cible: '6e-6h/fonctions-reciproques-cyclometriques#reciproques', poids: 'utile', rappel: 'dom($f^{-1}$) = Image($f$) et Image($f^{-1}$) = dom($f$) ; les deux graphes sont symétriques par rapport à $y = x$. Pour trouver $f^{-1}$ : permute x et y dans $y = f(x)$, puis isole y.' },
+        { cible: '6e-6h/fonctions-reciproques-cyclometriques#trouver-reciproque', poids: 'utile', rappel: 'dom($f^{-1}$) = Image($f$) et Image($f^{-1}$) = dom($f$) ; les deux graphes sont symétriques par rapport à $y = x$. Pour trouver $f^{-1}$ : permute x et y dans $y = f(x)$, puis isole y.' },
       ],
       blocks: [
         { kind: 'video', title: 'Sinus et cosinus hyperboliques', youtubeId: 'g_DEAA_S8vA' },

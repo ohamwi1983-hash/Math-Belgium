@@ -8095,7 +8095,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
   "points": [
    {
     "n": 1,
-    "id": "reciproques",
+    "id": "definir-reciproque",
     "titre": "Fonction réciproque",
     "exercices": [
      {
@@ -8105,7 +8105,20 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
        "Appliquer"
       ],
       "href": "/entrainement/6e-6h/6gen1"
-     },
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "La droite horizontale",
+      "tag": "droite-horizontale-widget"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "id": "trouver-reciproque",
+    "titre": "Expression et graphique",
+    "exercices": [
      {
       "titre": "Graphe de la réciproque",
       "code": "6gen154",
@@ -8113,7 +8126,31 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
        "Appliquer"
       ],
       "href": "/entrainement/6e-6h/6gen154"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "La machine qui défait",
+      "tag": "machine-reciproque-widget"
      },
+     {
+      "nom": "Le miroir f / f⁻¹",
+      "tag": "reciproque-miroir-widget"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "id": "restreindre-domaine",
+    "titre": "Restreindre le domaine",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 4,
+    "id": "deriver-reciproque",
+    "titre": "Dérivée d'une réciproque",
+    "exercices": [
      {
       "titre": "Dérivée d'une réciproque en un point",
       "code": "6gen155",
@@ -8125,27 +8162,27 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ],
     "ateliers": [
      {
-      "nom": "La droite horizontale",
-      "tag": "droite-horizontale-widget"
-     },
-     {
-      "nom": "Le miroir f / f⁻¹",
-      "tag": "reciproque-miroir-widget"
-     },
-     {
-      "nom": "La machine qui défait",
-      "tag": "machine-reciproque-widget"
-     },
-     {
       "nom": "Des pentes inverses",
       "tag": "pentes-inverses-widget"
      }
     ]
    },
    {
-    "n": 2,
-    "id": "cyclometriques",
+    "n": 5,
+    "id": "definir-arcfonctions",
     "titre": "Fonctions cyclométriques",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "Le même miroir, appliqué à sin/cos/tan",
+      "tag": "cyclometrique-miroir-widget"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "id": "proprietes-arcfonctions",
+    "titre": "Parité et valeurs remarquables",
     "exercices": [
      {
       "titre": "arcsin, arccos, arctan",
@@ -8154,7 +8191,20 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
        "Appliquer"
       ],
       "href": "/entrainement/6e-6h/6gen2"
-     },
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Arcsin(sin θ), arccos(cos θ), arctan(tan θ)",
+      "tag": "arc-de-trig-widget"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "id": "composer-arcfonctions",
+    "titre": "Arcfonction et trigonométrie",
+    "exercices": [
      {
       "titre": "Identités trig∘arc et arc∘trig",
       "code": "6gen153",
@@ -8174,21 +8224,13 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ],
     "ateliers": [
      {
-      "nom": "Le même miroir, appliqué à sin/cos/tan",
-      "tag": "cyclometrique-miroir-widget"
-     },
-     {
-      "nom": "Arcsin(sin θ), arccos(cos θ), arctan(tan θ)",
-      "tag": "arc-de-trig-widget"
-     },
-     {
       "nom": "Réfraction et angle limite",
       "tag": "refraction-widget"
      }
     ]
    },
    {
-    "n": 3,
+    "n": 8,
     "id": "equations",
     "titre": "Équations avec arcfonctions",
     "exercices": [
@@ -8209,7 +8251,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 4,
+    "n": 9,
     "id": "derivees",
     "titre": "Dérivées des arcfonctions",
     "exercices": [
@@ -8242,7 +8284,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 5,
+    "n": 10,
     "id": "graphiques",
     "titre": "Reconnaître le graphe",
     "exercices": [
@@ -8279,7 +8321,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 6,
+    "n": 11,
     "id": "etude",
     "titre": "Étude complète",
     "exercices": [

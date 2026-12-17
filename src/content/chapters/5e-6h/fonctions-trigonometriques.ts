@@ -51,7 +51,7 @@ export const fonctionsTrigonometriques: ChapterContent = {
     forward:
       "En 6e, tu retrouveras $\\arcsin$, $\\arccos$ et $\\arctan$, déjà utilisés ici comme touches de calculatrice. " +
       "Tu les étudieras comme de vraies fonctions, les fonctions cyclométriques " +
-      "([[6e-6h/fonctions-reciproques-cyclometriques#cyclometriques]]). " +
+      "([[6e-6h/fonctions-reciproques-cyclometriques#definir-arcfonctions]]). " +
       "Tu verras aussi les dérivées de sinus et de cosinus, puis celles de ces nouvelles fonctions " +
       "([[6e-6h/fonctions-reciproques-cyclometriques#derivees]]). " +
       "Trouver toutes les solutions d'une équation trigonométrique, enfin, se fera dans un autre chapitre de 5e.",

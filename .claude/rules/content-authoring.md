@@ -334,7 +334,7 @@ Leçons du deuxième redécoupage (6e (6h) « Nombres complexes », 9 → 15 poi
 - renvois des générateurs : réattribuer PAR SENS (une addition vers le point « addition », un quotient vers « inverse et
   quotient »), pas par simple décalage de numéro — y compris les renvois groupés (`cours(n)` de 6gen42) ;
 - tests par chapitre : copier `purs.mjs` / `navigateur.mjs` en `purs-<chapitre>.mjs` / `navigateur-<chapitre>.mjs` (ceux
-  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`, `integrales`, `combinatoire`, `variables-aleatoires`, `lieux`, `coniques`, `logarithmes`) et découpe
+  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`, `integrales`, `combinatoire`, `variables-aleatoires`, `lieux`, `coniques`, `logarithmes`, `reciproques`) et découpe
   les captures en tranches de 7 500 px.
 
 Leçons du troisième redécoupage (6e (6h) « Les probabilités », 4 → 12 points, 3 anciens points éclatés sur 4) :
@@ -449,6 +449,28 @@ Leçons du redécoupage des « Fonctions logarithmes » (6e (6h), 10 → 16 poin
   barre pas l'étiquette du bas (« 1 », « 10⁵ ») et des courbes qui commencent à la valeur 1 ; une étiquette de courbe au-dessus
   du trait, jamais dessus ;
 - `chapitre.mjs` : `CHAPITRE_VERIF=logarithmes`.
+
+Leçons du redécoupage des « Fonctions réciproques & cyclométriques » (6e (6h), 6 → 11 points, 2 anciens points éclatés en 7, 17/12/2026) :
+- le manuel présente les arcfonctions UNE PAR UNE (arcsin, arccos, arctan : définition, caractérisation, graphe, dérivée) ; les
+  blocs du site les traitaient ENSEMBLE (un tableau, une caractérisation à trois lignes, trois graphes côte à côte). Un bloc ne
+  se coupe jamais : quand les blocs gardés sont communs aux objets du manuel, découper par THÈME (définir, propriétés,
+  composer) plutôt que par objet, et le dire dans l'historique ;
+- un point peut GARDER son id en ne changeant que des renvois (`equations`, `derivees` : `[[#cyclometriques]]` →
+  `[[#definir-arcfonctions]]`) : mêmes blocs aux mêmes rangs ; `purs-*.mjs` déclare ces retouches `id:rang` comme les autres ;
+- ses démonstrations fixent la place d'un point gardé : les dérivées des arcfonctions s'appuient sur l'identité arcsin + arccos
+  = π⁄2 (point des équations) et sur cos(arcsin x) = √(1 − x²) (point « composer ») ; le point des dérivées reste donc APRÈS
+  eux, même si le manuel met chaque dérivée avec sa fonction ;
+- « (point précédent) », « au point suivant », « vue plus bas » sont des renvois numérotés déguisés : les remplacer par
+  `[[#…]]` (avec « Mon ordre des points », ils deviendraient faux) ;
+- ce chapitre n'a pas de section « quiz » : le quiz vrai ⁄ faux (6gen64) est la carte `recap.entrainement`, sans id de point ;
+- les constantes `COURS_*` de `ui6e/corrigeReciproques.ts` n'étaient importées par aucune copie 6e (4h) : retirées (tsc signale
+  chaque usage) et remplacées par une constante par point (`COURS_DEFINIR_RECIPROQUE` … `COURS_ETUDE_ARC`) ;
+- un lien d'un AUTRE chapitre déjà redécoupé vers celui-ci, dans un point GARDÉ de cet autre chapitre (logarithmes
+  `hyperboliques`, complexes `problemesavances`), fait échouer la comparaison « `utilise` inchangé » de son `purs-*.mjs` : y
+  ajouter la cible suivie (`suiviRecip` de `purs-logarithmes.mjs`, `suivi` de `purs-complexes.mjs`) ;
+- `purs-*.mjs` écrit ET efface ses copies `__ancien__…` dans `src/` : deux `purs-*.mjs` lancés en même temps se cassent l'un
+  l'autre (fichier effacé pendant le chargement) — toujours les lancer l'un après l'autre ;
+- `chapitre.mjs` : `CHAPITRE_VERIF=reciproques`.
 
 ## Chapitres autonomes : jamais de numéro de chapitre, liens nommés, champ `utilise`
 

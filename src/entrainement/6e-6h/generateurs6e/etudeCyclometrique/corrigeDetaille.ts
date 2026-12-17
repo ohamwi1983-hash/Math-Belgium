@@ -16,8 +16,10 @@ import { svgTableauVariationsCyclo } from "../../ui6e/tableauVariationsCyclo";
 type E = ExerciceEtudeCyclo;
 const t = texte;
 const f = latex;
-const COURS2 = "(cours, point 2)";
-const COURS4 = "(cours, point 4)";
+// Renvois au cours redécoupé le 17/12/2026 : définitions (point 5), valeurs remarquables (point 6), dérivées (point 9).
+const COURS_DEF = "(cours, point 5)";
+const COURS_VAL = "(cours, point 6)";
+const COURS_DER = "(cours, point 9)";
 const etape = (sq: string, u: Parameters<typeof utilise>[1], lignes: LigneCalcul[], e: E, phase: Parameters<typeof reponse>[1], extra: EtapeCorrection[] = []): EtapeCorrection[] => [
   utilise(sq, u),
   calcul(sq, lignes),
@@ -84,10 +86,10 @@ function etapesArctanDroite(e: ExArctanDroite): EtapeCorrection[] {
   const cArg = c.startsWith("\\dfrac") ? `\\left(${c}\\right)` : c;
   const f2 = q(e.d.kn - e.d.kd - 4 * e.d.kd, 5 * e.d.kd);
   return [
-    ...etape("a", [t("arctan est définie sur "), f("\\mathbb{R}"), t(" " + COURS2 + ", un polynôme aussi.")], [ligne(`\\mathrm{dom}\\,f=${domaineL(e)}`, "aucune valeur interdite")], e, "domaine"),
+    ...etape("a", [t("arctan est définie sur "), f("\\mathbb{R}"), t(" " + COURS_DEF + ", un polynôme aussi.")], [ligne(`\\mathrm{dom}\\,f=${domaineL(e)}`, "aucune valeur interdite")], e, "domaine"),
     ...etape(
       "b",
-      [t("Dérivée terme à terme "), t(COURS4), t(" : "), f("(\\arctan x)'=\\dfrac{1}{1+x^{2}}"), t(", "), f("(x)'=1"), t(".")],
+      [t("Dérivée terme à terme "), t(COURS_DER), t(" : "), f("(\\arctan x)'=\\dfrac{1}{1+x^{2}}"), t(", "), f("(x)'=1"), t(".")],
       [ligne(`f'(x)=${k}\\cdot\\dfrac{1}{1+x^{2}}-1`, "dérivée terme à terme"), ligne(`=\\dfrac{${kIn}-(1+x^{2})}{1+x^{2}}`, "même dénominateur"), ligne(`=${deriveeL(e)}`, "on réduit")],
       e,
       "derivee",
@@ -108,7 +110,7 @@ function etapesArctanDroite(e: ExArctanDroite): EtapeCorrection[] {
       e,
       "variations",
     ),
-    utilise("e", [t("Valeurs remarquables "), t(COURS2), t(" : "), f(`\\arctan ${cArg}=${e.d.arctanC.l}`), t(" ; f est impaire ; "), f("\\lim\\limits_{x\\to\\pm\\infty}\\arctan x=\\pm\\dfrac{\\pi}{2}"), t(".")]),
+    utilise("e", [t("Valeurs remarquables "), t(COURS_VAL), t(" : "), f(`\\arctan ${cArg}=${e.d.arctanC.l}`), t(" ; f est impaire ; "), f("\\lim\\limits_{x\\to\\pm\\infty}\\arctan x=\\pm\\dfrac{\\pi}{2}"), t(".")]),
     calcul("e", [
       ligne(`f${parF(c)}=${k}\\arctan ${cArg}-${c}`),
       ligne(`=${k}\\cdot ${e.d.arctanC.l}-${c}`, "valeur remarquable"),
@@ -134,8 +136,8 @@ function etapesXArctan(e: ExXArctan): EtapeCorrection[] {
       : [ligne(`f'(x)=1\\cdot${at("x")}+x\\cdot\\dfrac{\\frac{1}{${k}}}{1+\\frac{x^{2}}{${k * k}}}`, [f("(uv)'=u'v+uv'"), t(", règle de la chaîne")]), ligne(`=${deriveeL(e)}`, [t("on multiplie haut et bas par "), f(String(k * k))])];
   const fp1 = Math.atan(1 / k) + k / (k * k + 1);
   return [
-    ...etape("a", [t("arctan est définie sur "), f("\\mathbb{R}"), t(" " + COURS2 + " : le produit de deux fonctions définies sur "), f("\\mathbb{R}"), t(" l'est aussi.")], [ligne(`\\mathrm{dom}\\,f=${domaineL(e)}`, "aucune valeur interdite")], e, "domaine"),
-    ...etape("b", [t("Règle du produit et dérivée de "), f("\\arctan u"), t(" "), t(COURS4), t(" : "), f("(\\arctan u)'=\\dfrac{u'}{1+u^{2}}"), t(".")], lignesDerivee, e, "derivee", [
+    ...etape("a", [t("arctan est définie sur "), f("\\mathbb{R}"), t(" " + COURS_DEF + " : le produit de deux fonctions définies sur "), f("\\mathbb{R}"), t(" l'est aussi.")], [ligne(`\\mathrm{dom}\\,f=${domaineL(e)}`, "aucune valeur interdite")], e, "domaine"),
+    ...etape("b", [t("Règle du produit et dérivée de "), f("\\arctan u"), t(" "), t(COURS_DER), t(" : "), f("(\\arctan u)'=\\dfrac{u'}{1+u^{2}}"), t(".")], lignesDerivee, e, "derivee", [
       piege("b", [t("Oublier un des deux termes de la règle du produit"), ...(k === 1 ? [] : [t(", ou le facteur "), f(`\\dfrac{1}{${k}}`), t(" de la règle de la chaîne")]), t(".")]),
     ]),
     ...etape(
@@ -153,7 +155,7 @@ function etapesXArctan(e: ExXArctan): EtapeCorrection[] {
       e,
       "variations",
     ),
-    utilise("e", [t("Le minimum est atteint au zéro de f′ ; "), f("\\lim\\limits_{u\\to+\\infty}\\arctan u=\\dfrac{\\pi}{2}"), t(" "), t(COURS2), t(" ; f est paire.")]),
+    utilise("e", [t("Le minimum est atteint au zéro de f′ ; "), f("\\lim\\limits_{u\\to+\\infty}\\arctan u=\\dfrac{\\pi}{2}"), t(" "), t(COURS_DEF), t(" ; f est paire.")]),
     calcul("e", [
       ligne(`f(0)=0\\cdot\\arctan 0`),
       ligne("=0"),
@@ -186,14 +188,14 @@ function etapesArcRacine(e: ExArcRacine): EtapeCorrection[] {
   return [
     ...etape(
       "a",
-      [t(`${d.arc} est définie sur `), f("[-1\\,;\\,1]"), t(" " + COURS2 + " ; la racine demande un radicande positif ou nul.")],
+      [t(`${d.arc} est définie sur `), f("[-1\\,;\\,1]"), t(" " + COURS_DEF + " ; la racine demande un radicande positif ou nul.")],
       [ligne("1-x^{2}\\geq 0\\iff x^{2}\\leq 1", "radicande positif ou nul"), ligne("\\iff -1\\leq x\\leq 1"), ligne(`\\mathrm{dom}\\,f=${domaineL(e)}`, `même condition que pour ${d.arc}`)],
       e,
       "domaine",
     ),
     ...etape(
       "b",
-      [t("Formules du cours "), t(COURS4), t(", valables sur "), f("]-1\\,;\\,1["), t(" : "), f(`(\\${d.arc} x)'=${arcPrime}`), t(" et "), f("(\\sqrt{u})'=\\dfrac{u'}{2\\sqrt{u}}"), t(".")],
+      [t("Formules du cours "), t(COURS_DER), t(", valables sur "), f("]-1\\,;\\,1["), t(" : "), f(`(\\${d.arc} x)'=${arcPrime}`), t(" et "), f("(\\sqrt{u})'=\\dfrac{u'}{2\\sqrt{u}}"), t(".")],
       [
         ligne("(\\sqrt{1-x^{2}})'=\\dfrac{-2x}{2\\sqrt{1-x^{2}}}", [f("u=1-x^{2}"), t(", "), f("u'=-2x")]),
         ligne("=\\dfrac{-x}{\\sqrt{1-x^{2}}}", "on simplifie par 2"),
@@ -214,7 +216,7 @@ function etapesArcRacine(e: ExArcRacine): EtapeCorrection[] {
       e,
       "variations",
     ),
-    utilise("e", [t("Valeurs remarquables "), t(COURS2), t(" ; aux bornes, la racine est nulle. f est continue sur le fermé "), f("[-1\\,;\\,1]"), t(" : ses extremums se lisent dans le tableau.")]),
+    utilise("e", [t("Valeurs remarquables "), t(COURS_VAL), t(" ; aux bornes, la racine est nulle. f est continue sur le fermé "), f("[-1\\,;\\,1]"), t(" : ses extremums se lisent dans le tableau.")]),
     calcul("e", [
       ligne(`f${x0Arg}=\\${d.arc}${x0Arg}${plus}${kA}\\sqrt{1-${x0Arg}^{2}}`),
       ligne(`=${d.arcX0.l}${plus}${kA}\\cdot ${d.racX0.l}`, "valeurs remarquables"),
@@ -240,10 +242,10 @@ function etapesArctanInverse(e: ExArctanInverse): EtapeCorrection[] {
   const fm1 = k > 0 ? `-\\arctan ${k}` : `\\arctan ${-k}`;
   const f1 = k > 0 ? `\\arctan ${k}` : `-\\arctan ${-k}`;
   return [
-    ...etape("a", [t("arctan est définie sur "), f("\\mathbb{R}"), t(" " + COURS2 + " ; le quotient "), f(u), t(" demande un dénominateur non nul.")], [ligne("x\\neq 0", "dénominateur non nul"), ligne(`\\mathrm{dom}\\,f=${domaineL(e)}`, "deux intervalles")], e, "domaine"),
+    ...etape("a", [t("arctan est définie sur "), f("\\mathbb{R}"), t(" " + COURS_DEF + " ; le quotient "), f(u), t(" demande un dénominateur non nul.")], [ligne("x\\neq 0", "dénominateur non nul"), ligne(`\\mathrm{dom}\\,f=${domaineL(e)}`, "deux intervalles")], e, "domaine"),
     ...etape(
       "b",
-      [t("Règle de la chaîne "), t(COURS4), t(" : "), f("(\\arctan u)'=\\dfrac{u'}{1+u^{2}}"), t(" avec "), f(`u=${u}`), t(", "), f(`u'=${uP.replace(/\\frac/g, "\\dfrac")}`), t(".")],
+      [t("Règle de la chaîne "), t(COURS_DER), t(" : "), f("(\\arctan u)'=\\dfrac{u'}{1+u^{2}}"), t(" avec "), f(`u=${u}`), t(", "), f(`u'=${uP.replace(/\\frac/g, "\\dfrac")}`), t(".")],
       [ligne(`f'(x)=\\dfrac{${uP}}{1+\\frac{${k * k}}{x^{2}}}`, "règle de la chaîne"), ligne(`=${deriveeL(e)}`, [t("on multiplie haut et bas par "), f("x^{2}")])],
       e,
       "derivee",
@@ -260,7 +262,7 @@ function etapesArctanInverse(e: ExArctanInverse): EtapeCorrection[] {
       "variations",
       [piege("d", [t(`Écrire « f est ${decr ? "décroissante" : "croissante"} sur `), f("\\mathbb{R}_0"), t(" » : la monotonie se dit sur un intervalle.")])],
     ),
-    utilise("e", [t("Limite de "), f("u"), t(", puis de "), f("\\arctan u"), t(" "), t(COURS2), t(" : "), f("\\lim\\limits_{u\\to\\pm\\infty}\\arctan u=\\pm\\dfrac{\\pi}{2}"), t(", "), f("\\arctan 0=0"), t(".")]),
+    utilise("e", [t("Limite de "), f("u"), t(", puis de "), f("\\arctan u"), t(" "), t(COURS_DEF), t(" : "), f("\\lim\\limits_{u\\to\\pm\\infty}\\arctan u=\\pm\\dfrac{\\pi}{2}"), t(", "), f("\\arctan 0=0"), t(".")]),
     calcul("e", [
       ligne(`\\lim\\limits_{x\\to 0^-}\\arctan ${u}=${vs[0].attendue.l}`, [f("u"), t(" tend vers "), f(k > 0 ? "-\\infty" : "+\\infty")]),
       ligne(`\\lim\\limits_{x\\to 0^+}\\arctan ${u}=${vs[1].attendue.l}`, [f("u"), t(" tend vers "), f(k > 0 ? "+\\infty" : "-\\infty")]),

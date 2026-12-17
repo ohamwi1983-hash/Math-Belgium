@@ -241,9 +241,9 @@ export { GENERATEURS_EVALUATION_PILOTE }
  * chapitre 1 de 4e : 3 thèmes pour « Étudier », 2 pour « Transformer »), scopée par `chapitreSlug`
  * pour la même raison. */
 export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
-  { chapitreSlug: 'fonctions-reciproques-cyclometriques', sectionId: 'reciproques', quizTheme: 'injectiviteSurjectiviteBijectivite', label: '', quizChapitre: 1 },
-  { chapitreSlug: 'fonctions-reciproques-cyclometriques', sectionId: 'cyclometriques', quizTheme: 'fonctionsCyclometriques', label: 'arcsin, arccos, arctan', quizChapitre: 1 },
-  { chapitreSlug: 'fonctions-reciproques-cyclometriques', sectionId: 'cyclometriques', quizTheme: 'compositionsArcTrig', label: 'Composer arcfonction et fonction trigonométrique', quizChapitre: 1 },
+  { chapitreSlug: 'fonctions-reciproques-cyclometriques', sectionId: 'definir-reciproque', quizTheme: 'injectiviteSurjectiviteBijectivite', label: '', quizChapitre: 1 },
+  { chapitreSlug: 'fonctions-reciproques-cyclometriques', sectionId: 'proprietes-arcfonctions', quizTheme: 'fonctionsCyclometriques', label: 'arcsin, arccos, arctan', quizChapitre: 1 },
+  { chapitreSlug: 'fonctions-reciproques-cyclometriques', sectionId: 'composer-arcfonctions', quizTheme: 'compositionsArcTrig', label: 'Composer arcfonction et fonction trigonométrique', quizChapitre: 1 },
   { chapitreSlug: 'fonctions-reciproques-cyclometriques', sectionId: 'equations', quizTheme: 'equationsCyclometriques', label: '', quizChapitre: 1 },
   { chapitreSlug: 'fonctions-reciproques-cyclometriques', sectionId: 'derivees', quizTheme: 'deriveesCyclometriques', label: '', quizChapitre: 1 },
   { chapitreSlug: 'fonctions-reciproques-cyclometriques', sectionId: 'graphiques', quizTheme: 'graphiquesCyclometriques', label: '', quizChapitre: 1 },
@@ -856,21 +856,38 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
   // label du bloc d'exemple du cours (`src/content/chapters/6e-6h/fonctions-reciproques-cyclometriques.ts`).
   // Énoncés de démonstration sans méthode ; les deux démonstrations de arccos′ ont le même énoncé.
   'fonctions-reciproques-cyclometriques': {
-  reciproques: [
+  // Redécoupage du 17/12/2026 : anciens points `reciproques` (→ 4 points) et `cyclometriques` (→ 3 points), énoncés
+  // rangés au point où leur bloc est allé ; énoncés nouveaux pour les exemples tirés du manuel.
+  'definir-reciproque': [
     { cle: 'si f est injective, sa relation réciproque est une fonction', enonce: "Démontre que si $f$ est injective, sa relation réciproque est une fonction." },
     { cle: 'la réciproque de f⁻¹ est f', enonce: "Soit $f$ injective. Démontre que $f^{-1}$ est injective, que $(f^{-1})^{-1} = f$, et que, pour $g$ injective, $g = f^{-1} \\iff f = g^{-1}$." },
+    { cle: 'injective, surjective ou bijective', enonce: "Pour $f(x) = \\dfrac{5}{x-1}$ et $g(x) = x^2$, dis si la fonction est injective, sur quel ensemble elle est surjective, et entre quels ensembles $f$ est une bijection." },
+  ],
+  'trouver-reciproque': [
     { cle: 'décomposition de f', enonce: "Détermine l'expression de $f^{-1}$ pour $f(x) = \\dfrac{5}{x-1}$, en décomposant $f$ en une chaîne d'opérations élémentaires puis en la défaisant dans l'ordre inverse." },
     { cle: 'Exemple résolu — permutation', enonce: "Retrouve $f^{-1}$ pour $f(x) = \\dfrac{5}{x-1}$ par la méthode de la permutation (échanger $x$ et $y$, puis isoler $y$)." },
+    { cle: 'tracer le graphe de f⁻¹', enonce: "Trace le graphe de la réciproque de $f(x) = \\dfrac{5}{x-1}$ à partir de quelques points du graphe de $f$ et de ses asymptotes, puis contrôle avec l'expression de $f^{-1}$." },
+    { cle: 'des degrés Celsius aux degrés Fahrenheit', enonce: "Une température de $c$ degrés Celsius vaut $f(c) = \\dfrac{9}{5}c + 32$ degrés Fahrenheit. Détermine $f^{-1}$, puis la température qui a la même valeur dans les deux échelles." },
+  ],
+  'restreindre-domaine': [
     { cle: 'retour sur y = x²', enonce: "Explique pourquoi $f : \\mathbb{R} \\to \\mathbb{R} : x \\mapsto x^2$ n'a pas de relation réciproque fonctionnelle, et détermine la réciproque de sa restriction à $\\mathbb{R}^+$." },
     { cle: "restreindre un trinôme pour l'inverser", enonce: "Pour $f(x) = x^2 - 4x + 1$, détermine une restriction de $f$ qui admet une réciproque, puis l'expression, le domaine et l'image de cette réciproque." },
+    { cle: 'une balle lancée', enonce: "La hauteur d'une balle, en mètres, vaut $h(t) = 20t - 5t^2$ pour $t \\in [0\\,;4]$ secondes. Choisis une restriction de $h$ qui admet une réciproque, détermine l'instant où la balle monte à une hauteur $x$ donnée, puis les instants où elle est à 15 m." },
+  ],
+  'deriver-reciproque': [
     { cle: 'dérivée de la racine cubique', enonce: "Pour $f(x) = x^3$, calcule $(\\sqrt[3]{x})'$ à l'aide du théorème de la dérivée d'une réciproque." },
     { cle: 'vérification croisée', enonce: "Pour $f(x) = \\dfrac{5}{x-1}$ et $f^{-1}(x) = 1 + \\dfrac{5}{x}$, calcule $(f^{-1})'(-5)$ de deux façons différentes, et vérifie que les deux méthodes concordent." },
     { cle: "nombre dérivé d'une réciproque sans connaître son expression", enonce: "Soit $f(x) = x^3 + x$. Justifie que $f$ admet une réciproque dérivable en $2$, puis calcule $(f^{-1})'(2)$." },
   ],
-  cyclometriques: [
+  'definir-arcfonctions': [
+    { cle: 'la touche sin⁻¹', enonce: "Résous $\\sin(x) = 0{,}75$ en radians. Quelle solution donne la touche $\\sin^{-1}$ de la calculatrice, et comment trouve-t-on toutes les autres ?" },
+  ],
+  'proprietes-arcfonctions': [
     { cle: 'arcsin est impaire', enonce: 'Démontre que arcsin est une fonction impaire.' },
     { cle: 'arccos(x) + arccos(−x) = π', enonce: "Démontre que, pour tout $x \\in [-1;1]$, $\\arccos(x) + \\arccos(-x) = \\pi$." },
     { cle: 'arctan est impaire', enonce: 'Démontre que arctan est une fonction impaire.' },
+  ],
+  'composer-arcfonctions': [
     { cle: 'arcsin(sin θ) = θ exactement', enonce: "Démontre que, pour tout réel $\\theta$, $\\arcsin(\\sin\\theta) = \\theta \\iff \\theta \\in [-\\pi/2 ; \\pi/2]$." },
     { cle: "ramener l'angle dans l'image", enonce: "Calcule, si elles existent : $\\arcsin\\left(\\sin \\dfrac{5\\pi}{6}\\right)$, $\\arccos\\left(\\cos\\left(-\\dfrac{\\pi}{3}\\right)\\right)$, $\\arctan\\left(\\tan \\dfrac{3\\pi}{4}\\right)$ et $\\arcsin\\left(\\tan \\dfrac{\\pi}{3}\\right)$." },
     { cle: 'cos(arcsin x) = √(1 − x²) et sin(arccos x)', enonce: "Démontre que, pour tout $x \\in [-1;1]$, $\\cos(\\arcsin x) = \\sqrt{1-x^2}$ et $\\sin(\\arccos x) = \\sqrt{1-x^2}$, puis déduis-en $\\tan(\\arcsin x)$ et $\\tan(\\arccos x)$." },
@@ -3997,21 +4014,12 @@ interface QuestionOuverteBrute {
 
 const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrute[]>> = {
   'fonctions-reciproques-cyclometriques': {
-  reciproques: [
+  // Redécoupage du 17/12/2026 : chaque question au point qui traite sa notion.
+  'definir-reciproque': [
     {
       enonce: "Pourquoi une fonction non injective ne peut-elle pas avoir de relation réciproque qui soit elle-même une fonction ?",
       corrige:
         "Un même x de Image(f) serait alors associé à plusieurs y distincts (tous ceux qui ont cette image par f) — ce qui contredit la définition d'une fonction, où chaque entrée n'a qu'une seule sortie. C'est exactement ce qui arrive pour f(x)=x² sur ℝ : x=1 a pour image 1, mais -1 aussi ; la relation réciproque associerait donc à la fois -1 et 1 à l'entrée 1.",
-    },
-    {
-      enonce: 'Que représente géométriquement le graphe de f⁻¹ par rapport à celui de f, et pourquoi ?',
-      corrige:
-        "Le graphe de f⁻¹ est le symétrique du graphe de f par rapport à la droite y=x. Cela vient directement de la construction de la relation réciproque : chaque point (a;b) de f devient (b;a) sur f⁻¹ — abscisse et ordonnée échangées, exactement l'effet d'une symétrie par rapport à y=x.",
-    },
-    {
-      enonce: "Pourquoi la restriction d'une fonction non injective à un intervalle plus petit peut-elle redevenir injective, et donc avoir une réciproque ?",
-      corrige:
-        "L'injectivité dépend du domaine considéré : réduire le domaine peut supprimer les paires de valeurs qui donnaient la même image. f(x)=x² n'est pas injective sur ℝ (1 et -1 ont la même image), mais sa restriction à ℝ⁺ l'est (deux réels positifs distincts ont toujours des carrés distincts) — c'est cette restriction qui a une réciproque, √x.",
     },
     {
       enonce: 'f⁻¹(x) et 1/f(x) désignent-ils la même chose ? Justifie.',
@@ -4019,7 +4027,21 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
         "Non — ce sont deux objets sans aucun rapport, malgré la notation qui se ressemble. f⁻¹(x) est la valeur qui, par f, redonne x (la fonction réciproque) ; 1/f(x) est simplement l'inverse numérique de f(x). Pour f(x)=5/(x-1), f⁻¹(x)=1+5/x, alors que 1/f(x)=(x-1)/5 — deux expressions bien distinctes.",
     },
   ],
-  cyclometriques: [
+  'trouver-reciproque': [
+    {
+      enonce: 'Que représente géométriquement le graphe de f⁻¹ par rapport à celui de f, et pourquoi ?',
+      corrige:
+        "Le graphe de f⁻¹ est le symétrique du graphe de f par rapport à la droite y=x. Cela vient directement de la construction de la relation réciproque : chaque point (a;b) de f devient (b;a) sur f⁻¹ — abscisse et ordonnée échangées, exactement l'effet d'une symétrie par rapport à y=x.",
+    },
+  ],
+  'restreindre-domaine': [
+    {
+      enonce: "Pourquoi la restriction d'une fonction non injective à un intervalle plus petit peut-elle redevenir injective, et donc avoir une réciproque ?",
+      corrige:
+        "L'injectivité dépend du domaine considéré : réduire le domaine peut supprimer les paires de valeurs qui donnaient la même image. f(x)=x² n'est pas injective sur ℝ (1 et -1 ont la même image), mais sa restriction à ℝ⁺ l'est (deux réels positifs distincts ont toujours des carrés distincts) — c'est cette restriction qui a une réciproque, √x.",
+    },
+  ],
+  'definir-arcfonctions': [
     {
       enonce: "Pourquoi sin, cos et tan n'ont-elles pas de réciproque sur ℝ tout entier ?",
       corrige:
@@ -4035,6 +4057,8 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
       corrige:
         "Une arcfonction pose la même question à l'envers : sin(π/6)=1/2 était déjà su, donc directement arcsin(1/2)=π/6 — chercher l'arc dont le sinus vaut x, c'est juste relire le cercle trigonométrique dans l'autre sens.",
     },
+  ],
+  'proprietes-arcfonctions': [
     {
       enonce: 'arccos(−x) est-il égal à −arccos(x) ? Justifie à partir de la parité de arccos.',
       corrige:

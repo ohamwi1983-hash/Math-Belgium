@@ -13,18 +13,26 @@ import { formatEnsembleReelLatex } from "./formatEnsembleReel";
  * les générateurs interactifs (corrigé de l'étape révélée).
  *
  * Réutilise les briques des chapitres 2 et 3 (nombres exacts, termes signés, `finaliserCorrige`,
- * `sansRepetition`) ; ajoute les renvois `COURS_*` aux sections du chapitre (§ 1 à 5), les noms et
+ * `sansRepetition`) ; ajoute les renvois `COURS_*` aux points du chapitre (1 à 11), les noms et
  * dérivées des arcfonctions, les valeurs remarquables et l'écriture des ensembles.
  */
 
 export { affine, finaliserCorrige, frac, justif, listeEt, nb, parE, parN, rationnel, sommeTermes, terme } from "./corrigeLogarithmes1";
 export { dec, sansRepetition, vaut } from "./corrigeLogarithmes2";
 
-export const COURS_RECIPROQUE = "(cours, point 1)";
-export const COURS_CYCLO = "(cours, point 2)";
-export const COURS_EQUATIONS = "(cours, point 3)";
-export const COURS_DERIVEES = "(cours, point 4)";
-export const COURS_GRAPHES = "(cours, point 5)";
+// Renvois aux points du cours, redécoupé le 17/12/2026 en 11 points (une constante par point, choisie par le SENS de
+// l'étape ; les anciennes constantes `COURS_RECIPROQUE`, `COURS_CYCLO`… ont été retirées pour que tsc signale chaque usage).
+export const COURS_DEFINIR_RECIPROQUE = "(cours, point 1)";
+export const COURS_TROUVER_RECIPROQUE = "(cours, point 2)";
+export const COURS_RESTREINDRE = "(cours, point 3)";
+export const COURS_DERIVER_RECIPROQUE = "(cours, point 4)";
+export const COURS_DEFINIR_ARC = "(cours, point 5)";
+export const COURS_PROPRIETES_ARC = "(cours, point 6)";
+export const COURS_COMPOSER_ARC = "(cours, point 7)";
+export const COURS_EQUATIONS_ARC = "(cours, point 8)";
+export const COURS_DERIVEES_ARC = "(cours, point 9)";
+export const COURS_GRAPHES_ARC = "(cours, point 10)";
+export const COURS_ETUDE_ARC = "(cours, point 11)";
 
 type Fragments = FragmentConsigne[];
 

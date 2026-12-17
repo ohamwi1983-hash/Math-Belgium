@@ -5561,6 +5561,68 @@ en même temps que « Les coniques » (autre worktree) : ajouts localisés dans 
   (`purs-integrales.mjs` suit les liens vers les nouveaux ids, `suiviLog`), `verif-guide` (1 417), `verif-contenu` (539),
   `verif-galeries` (225), `npm run build` complet (144 pages).
 
+## 6e (6h), Chapitre 1 — Fonctions réciproques & cyclométriques : redécoupage en 11 points sur les synthèses du manuel (17/12/2026)
+
+Onzième chapitre redécoupé (même mécanisme, `content-authoring.md`, « Redécouper un chapitre »). 6 points → 11, sur les
+synthèses S1–S4 du manuel 6e (6h) (chapitre 1, p. 1–14, exercices p. 15–20). Fait en même temps que « Fonctions
+exponentielles » (autre worktree) : dans les fichiers partagés, seuls les liens vers CE chapitre ont été retouchés.
+- **Plan** : « Fonctions réciproques » : 1 `definir-reciproque` (`anciensIds: ['reciproques']`, titre gardé ; S1 a : injective,
+  surjective, bijective, relation et fonction réciproque, f⁻¹ ≠ 1⁄f, dom ⁄ image, (f⁻¹)⁻¹ = f, carte 6gen1), 2
+  `trouver-reciproque` (S1 b–c : décomposition, permutation, homographiques, puis graphique de la réciproque ; carte 6gen154), 3
+  `restreindre-domaine` (S2 : x² ⁄ √x, x³ ⁄ ∛x, trinôme restreint), 4 `deriver-reciproque` (S3 : théorème admis, exemples,
+  remarque ⁵√x, bras robotisé, carte 6gen155) ; « Fonctions cyclométriques » : 5 `definir-arcfonctions` (`anciensIds:
+  ['cyclometriques']`, titre gardé ; S4 a–c sans les dérivées : restrictions, « arc », caractérisation, limites et graphes), 6
+  `proprietes-arcfonctions` (parité, sens de variation, valeurs remarquables, carte 6gen2), 7 `composer-arcfonctions` (arc∘trig,
+  trig∘arc, réfraction, cartes 6gen153 et 6gen159) ; « Équations et dérivées » : 8 `equations`, 9 `derivees` ; « Graphes et
+  études » : 10 `graphiques`, 11 `etude` (les quatre GARDÉS : mêmes blocs aux mêmes rangs, seuls des renvois retouchés). 110
+  anciens blocs de `reciproques` et `cyclometriques` répartis sans perte ; ordre relatif gardé partout sauf au point 2 (le
+  graphique, anciens rangs 24–27, vient après l'expression analytique, 30–36, comme dans le manuel).
+- **Choix** : le manuel range les arcfonctions une par une (définition, caractérisation, graphe, dérivée) ; les blocs du site les
+  traitent ensemble (un tableau, une caractérisation à trois lignes) et un bloc ne se coupe pas : découpage par thème (définir,
+  propriétés, composer) au lieu de « arcsin ⁄ arccos ⁄ arctan ». Les dérivées des arcfonctions (formules ET démonstrations,
+  dont la non-dérivabilité de arcsin en ±1) restent groupées au point 9 `derivees`, après les équations : la démonstration de
+  arccos′ par l'identité complémentaire s'appuie sur arcsin + arccos = π⁄2 (point 8) et le plan des démonstrations sur
+  cos(arcsin x) = √(1 − x²) (point 7). Pas de section « quiz » : le quiz 6gen64 est la carte `recap.entrainement`. Aucun sous-titre
+  renommé ; le point 2 reçoit un sous-titre NOUVEAU « Graphique de la réciproque ».
+- **Ajouts depuis le manuel** (8 blocs, français facile, aucune photo ni phrase du manuel, calculs refaits dans `verifs.py` du
+  dossier de travail, 26 contrôles sympy) : point 1 — exemple « injective, surjective ou bijective ? » (5⁄(x − 1) : bijection de
+  ℝ \ {1} dans ℝ₀, figure ; x² surjective sur ℝ⁺, pas sur ℝ) ; point 2 — sous-titre « Graphique de la réciproque », exemple
+  « tracer le graphe de f⁻¹ à partir de celui de f » (points permutés, asymptotes échangées x = 1 ⁄ y = 1, `vectorPlane` isotrope),
+  exemple « des degrés Celsius aux degrés Fahrenheit, et retour » (deux chaînes d'opérations, point fixe −40), « Le sais-tu ? »
+  Fahrenheit (né en 1686 à Dantzig, mort en 1736, Pays-Bas, article de 1724 et ses trois repères 0 ⁄ 32 ⁄ 96, échelle refixée
+  ensuite à 32 ⁄ 212 ; sans portrait) ; point 3 — exemple « une balle lancée : choisir la restriction » (h(t) = 20t − 5t², montée
+  t = 2 − √(4 − x⁄5), descente avec +) ; point 5 — exemple « la touche sin⁻¹ de la calculatrice » (sin x = 0,75 : arcsin 0,75 ≈ 0,848
+  et π − 0,848, figure du cercle) ; point 6 — figure « arcsin + arccos = π⁄2 » (exercice d'illustration du manuel, renvoi au point
+  8). Cartes nouvelles (14), `essentiel` et `enTroisPhrases` écrits pour les points nouveaux ; une question « Formule » en plus
+  (restriction de x² à ℝ⁺, point 3).
+- **Retouches** (18, formules identiques) : renvois `[[#…]]` vers le bon héritier (dont 9 dans les points gardés `equations` et
+  `derivees`), « plus haut ⁄ ci-dessus ⁄ vue plus bas ⁄ au point suivant ⁄ (point précédent) ⁄ Tu viens de voir » remplacés par
+  un renvoi. Détail : `RETOUCHES` de `scripts/verif-revision-points/purs-reciproques.mjs`.
+- **Suivi** : lexique (39 `etape` reportées) ; `generateursPilote.ts` (6gen1 → 1, 6gen154 → 2, 6gen155 → 4, 6gen2 → 6, 6gen153 et
+  6gen159 → 7) ; thèmes vrai ⁄ faux au point de leur générateur (`label` gardé) ; `ENONCES_DEMONSTRATION` par point (+ 5 énoncés),
+  `QUESTIONS_COMPREHENSION`, « Formule » (`niveau6e.ts`, ids gardés + 1) ; liens et `utilise` entrants : 5e (6h)
+  `fonctions-trigonometriques` (→ 5), `fonctions-logarithmes` (→ 1, 2, 4, 2), `nombres-complexes` (→ 5, deux fois) ; renvois des
+  générateurs par sens : `ui6e/corrigeReciproques.ts` (anciennes constantes retirées, aucune copie 6e (4h) ne les importait ; une
+  par point `COURS_DEFINIR_RECIPROQUE` … `COURS_ETUDE_ARC`) dans les corrigés de 6gen1–5, et les renvois écrits en clair de 6gen152
+  (modèle du détective), 6gen153, 6gen154, 6gen155, 6gen156, 6gen157 (corrigé et format), 6gen158 (« points 5, 6 et 10 »),
+  6gen159.
+- **Erreurs ⁄ imprécisions du manuel relevées** (non reprises) : p. 2, Fahrenheit « physicien allemand » (né à Dantzig, il a
+  surtout vécu aux Pays-Bas) et ses repères « température la plus basse de l'hiver 1708-1709 » ⁄ « sang de cheval » (récits
+  incertains ; son article de 1724 donne un mélange glace, eau et sel d'ammonium, et le corps humain) ; p. 5, 1.4 « bijective dans
+  B » sans « dom f = A » (le cadre de la p. 6 le corrige) ; p. 6, fig. 2, « bijection de ℝ₀ \ {1} dans ℝ₀ » (le domaine est
+  ℝ \ {1} : f(0) = −5) ; p. 10, « synthèse 1 C » pour la partie c ; p. 12, démonstration de 1.10 sans justifier le signe de
+  √(1 − sin²(arcsin x)) (cos ≥ 0 sur [−π⁄2 ; π⁄2], que le site dit) ; p. 14, démonstration de arctan′ « objet de l'exploration 6 »
+  (l'exploration 6 porte sur l'optimisation) ; renvois à des numéros (« page 11 », « exercice 7 », « théorème 1.8 ») non repris.
+  Vérifiés exacts : f⁻¹ de 5⁄(x − 1), (f⁻¹)′(−5) = −1⁄5, ⁵√x ⁄ x⁵, arcsin′ = 1⁄√(1 − x²), °F = 9⁄5 °C + 32.
+- **Preuves** : `scripts/verif-revision-points/purs-reciproques.mjs` (894 contrôles : 189 anciens blocs (171 identiques, 18
+  retouchés), 8 nouveaux ; cartes, « Formule », démonstrations, compréhension, tables, stockages, carnet, ordre, plans,
+  corrections), `navigateur-reciproques.mjs` (Playwright, faux Supabase : 35 contrôles) et `chapitre.mjs` avec
+  `CHAPITRE_VERIF=reciproques` (232 contrôles : 390 ⁄ 1 280 px, clair ⁄ sombre, 0 « $ », 0 erreur KaTeX, 0 débordement, 0 erreur
+  console). Non-régression : tous les `purs*.mjs` (`purs-logarithmes.mjs` et `purs-complexes.mjs` suivent les liens vers les
+  nouveaux ids ; tous à 0 échec), `verif-espace/verif.mjs` (382) et `verif-pas-compris.mjs` (867)
+  sur un build de test, `verif-guide` (1 417), `verif-contenu` (539), `verif-galeries` (225), `npm run build` complet (144 pages).
+  Carte « avant » : le `dist-avant` du redécoupage des exponentielles (même commit de base `0924571e`), recopié.
+
 ## 5e (4h), Chapitre 2 — lots B, C et D de l'audit (générateurs 5gen6–5gen13)
 
 Lot B (retours de saisie) : illisible sans tentative et message par nature de champ, messages ciblés,

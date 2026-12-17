@@ -918,7 +918,7 @@ export const nombresComplexes: ChapterContent = {
       ],
       origineCartes: [null, 'formetrigonometrique:1', null],
       utilise: [
-        { cible: '6e-6h/fonctions-reciproques-cyclometriques#cyclometriques', poids: 'indispensable', rappel: 'arcsin : $[-1 ; 1] \\to [-\\pi/2 ; \\pi/2]$ ; arccos : $[-1 ; 1] \\to [0 ; \\pi]$ ; arctan : $\\mathbb{R} \\to \\; ]-\\pi/2 ; \\pi/2[$. arcsin(x) est l\'**unique** angle de son image dont le sinus vaut x.' },
+        { cible: '6e-6h/fonctions-reciproques-cyclometriques#definir-arcfonctions', poids: 'indispensable', rappel: 'arcsin : $[-1 ; 1] \\to [-\\pi/2 ; \\pi/2]$ ; arccos : $[-1 ; 1] \\to [0 ; \\pi]$ ; arctan : $\\mathbb{R} \\to \\; ]-\\pi/2 ; \\pi/2[$. arcsin(x) est l\'**unique** angle de son image dont le sinus vaut x.' },
       ],
       origineBlocs: ['formetrigonometrique:0', 'formetrigonometrique:1', 'formetrigonometrique:2', 'formetrigonometrique:3', null, 'formetrigonometrique:7', 'formetrigonometrique:8', 'formetrigonometrique:9', 'formetrigonometrique:10', 'formetrigonometrique:11', null],
       blocks: [
@@ -2298,7 +2298,7 @@ export const nombresComplexes: ChapterContent = {
         { question: 'Circuit RLC série : $Z = 40+30j$ sous 230 V. Module et intensité ?', reponse: '$|Z| = 50$ Ω et $I = \\dfrac{230}{50} = 4{,}6$ A.' },
       ],
       utilise: [
-        { cible: '6e-6h/fonctions-reciproques-cyclometriques#cyclometriques', poids: 'utile', rappel: 'arcsin : $[-1 ; 1] \\to [-\\pi/2 ; \\pi/2]$ ; arccos : $[-1 ; 1] \\to [0 ; \\pi]$ ; arctan : $\\mathbb{R} \\to \\; ]-\\pi/2 ; \\pi/2[$. arcsin(x) est l\'**unique** angle de son image dont le sinus vaut x.' },
+        { cible: '6e-6h/fonctions-reciproques-cyclometriques#definir-arcfonctions', poids: 'utile', rappel: 'arcsin : $[-1 ; 1] \\to [-\\pi/2 ; \\pi/2]$ ; arccos : $[-1 ; 1] \\to [0 ; \\pi]$ ; arctan : $\\mathbb{R} \\to \\; ]-\\pi/2 ; \\pi/2[$. arcsin(x) est l\'**unique** angle de son image dont le sinus vaut x.' },
       ],
       blocks: [
         { kind: 'video', title: 'Problèmes avancés et synthèse du chapitre', youtubeId: 'QEzQJzT83TQ' },

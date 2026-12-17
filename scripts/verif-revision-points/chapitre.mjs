@@ -10,6 +10,7 @@
  *   CHAPITRE_VERIF=variables-aleatoires … : même contrôle pour le 6e (6h) « Variables aléatoires » redécoupé en 13 points (16/12/2026).
  *   CHAPITRE_VERIF=coniques … : même contrôle pour le 6e (6h) « Les coniques » redécoupé en 10 points (16/12/2026).
  *   CHAPITRE_VERIF=logarithmes … : même contrôle pour le 6e (6h) « Fonctions logarithmes » redécoupé en 16 points (16/12/2026).
+ *   CHAPITRE_VERIF=reciproques … : même contrôle pour le 6e (6h) « Fonctions réciproques & cyclométriques » redécoupé en 11 points (17/12/2026).
  * Carte, les 11 points, Réviser, S'entraîner — 390 × 844 et 1 280 × 800, clair et sombre : aucun « $ » visible, aucune
  * formule KaTeX en erreur, aucun débordement horizontal, 0 erreur console. Captures (panneaux fermés) : carte après (et avant
  * si le build d'avant est donné), points 6 à 9 sur téléphone et ordinateur (complexes : points 1 à 10, et 2, 3, 9 sur téléphone).
@@ -104,6 +105,15 @@ const CONFIGS = {
     // téléphone (échelle et figure semi-logarithmique, formules longues).
     captures: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15],
     telephone: [2, 9, 10],
+  },
+  reciproques: {
+    annee: '6e-6h',
+    ch: '/6e-6h/fonctions-reciproques-cyclometriques',
+    points: ['definir-reciproque', 'trouver-reciproque', 'restreindre-domaine', 'deriver-reciproque', 'definir-arcfonctions', 'proprietes-arcfonctions', 'composer-arcfonctions', 'equations', 'derivees', 'graphiques', 'etude'],
+    partie: /fonctions réciproques/i,
+    // Captures : les 7 points nés du redécoupage (ordinateur), trois d'entre eux sur téléphone (exemples nouveaux, figures).
+    captures: [0, 1, 2, 3, 4, 5, 6],
+    telephone: [1, 2, 4],
   },
 }
 const CONFIG = CONFIGS[process.env.CHAPITRE_VERIF || '4e']

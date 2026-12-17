@@ -4,7 +4,7 @@ import { calcul, latex, piege, resultat, texte, utilise, verification } from "..
 import { PHASE_INITIALE, phaseApres, type PhaseEquationsCyclometriques } from "../../moteur6e/typesEquationsCyclometriques";
 import { formatEquationNonCycloLatex, formatLineaireLatex, formatQuadratiqueLatex, valeurTrigDepuisAngle } from "../../ui6e/formatEquationsCyclometriques";
 import { type Poly, type Q, lignesTrinome, polyL, polyMul, polySub, q, qAdd, qDepuis, qDiv, qL, qMul, qNeg, qP, qSub, qTerme, qVal, substituer } from "../../ui6e/corrigeIntegrales1";
-import { COURS_CYCLO, COURS_EQUATIONS, IMAGE_ARC, NOM_ARC, NOM_TRIG_DE_ARC, appartientEnsemble, ensembleL, finaliser, justif, ligne, lignesPropres } from "../../ui6e/corrigeReciproques";
+import { COURS_DEFINIR_ARC, COURS_EQUATIONS_ARC, IMAGE_ARC, NOM_ARC, NOM_TRIG_DE_ARC, appartientEnsemble, ensembleL, finaliser, justif, ligne, lignesPropres } from "../../ui6e/corrigeReciproques";
 
 /**
  * Corrigé détaillé « comme au tableau » de `6gen3` (équations cyclométriques) — règle
@@ -112,13 +112,13 @@ function etapeCE(e: E, sq: string): EtapeCorrection[] {
   if (e.variante === "angleLineaire" || e.variante === "angleQuadratique" || e.variante === "memeArcfonction") {
     if (e.arcfonction === "arctan") {
       return [
-        utilise(sq, [texte(`arctan est définie sur ℝ : aucune condition sur son argument ${COURS_CYCLO}.`)]),
+        utilise(sq, [texte(`arctan est définie sur ℝ : aucune condition sur son argument ${COURS_DEFINIR_ARC}.`)]),
         calcul(sq, [ligne("\\text{CE}=\\mathbb{R}", "arctan est définie pour tout réel")]),
         res,
       ];
     }
   }
-  const ut = (detail: Fragments): EtapeCorrection => utilise(sq, [texte("arcsin et arccos ne sont définies que sur "), latex("[-1\\,;\\,1]"), texte(" : chaque argument doit y rester"), ...detail, texte(` ${COURS_EQUATIONS}.`)]);
+  const ut = (detail: Fragments): EtapeCorrection => utilise(sq, [texte("arcsin et arccos ne sont définies que sur "), latex("[-1\\,;\\,1]"), texte(" : chaque argument doit y rester"), ...detail, texte(` ${COURS_EQUATIONS_ARC}.`)]);
   switch (e.variante) {
     case "angleLineaire":
       return [ut([]), calcul(sq, lignesEncadrement(e.arg)), res];
@@ -191,7 +191,7 @@ function etapeCondition(e: ExerciceArcfonctionsDifferentes, sq: string): EtapeCo
         texte(" : s'ils sont égaux, l'angle est dans "),
         latex("\\left[0\\,;\\,\\dfrac{\\pi}{2}\\right]"),
         texte(", où le sinus (u) et le cosinus (v) sont positifs "),
-        texte(`${COURS_EQUATIONS}.`),
+        texte(`${COURS_EQUATIONS_ARC}.`),
       ]),
       calcul(sq, lignesSigne(e.arg1, false), [], "Argument de arcsin positif"),
       calcul(sq, lignesSigne(e.arg2, false), [], "Argument de arccos positif"),
@@ -210,7 +210,7 @@ function etapeCondition(e: ExerciceArcfonctionsDifferentes, sq: string): EtapeCo
         texte("arctan v est un angle de "),
         latex(IMAGE_ARC.arctan),
         texte(" ; sur cet intervalle, sinus et tangente ont le signe de l'angle : u et v doivent avoir le même signe "),
-        texte(`${COURS_EQUATIONS}.`),
+        texte(`${COURS_EQUATIONS_ARC}.`),
       ]),
       calcul(sq, lignesPropres(lignes)),
       res,
@@ -226,7 +226,7 @@ function etapeCondition(e: ExerciceArcfonctionsDifferentes, sq: string): EtapeCo
       texte(" : s'ils sont égaux, l'angle est dans "),
       latex("\\left[0\\,;\\,\\dfrac{\\pi}{2}\\right["),
       texte(", où le cosinus (u) est strictement positif et la tangente (v) positive ou nulle "),
-      texte(`${COURS_EQUATIONS}.`),
+      texte(`${COURS_EQUATIONS_ARC}.`),
     ]),
     calcul(sq, lignesSigne(e.arg1, true), [], "Argument de arccos strictement positif"),
     calcul(sq, lignesSigne(e.arg2, false), [], "Argument de arctan positif"),
@@ -259,7 +259,7 @@ function etapeEquation4(e: E, sq: string): EtapeCorrection[] {
       const arg = e.variante === "angleLineaire" ? lin(e.arg) : formatQuadratiqueLatex(e.arg);
       const T = valeurTrigDepuisAngle(e.arcfonction, e.angle);
       return [
-        utilise(sq, [texte("On applique la fonction trigonométrique aux deux membres : "), latex(`${trig}\\left(${NOM_ARC[e.arcfonction]}\\,u\\right)=u`), texte(` pour u dans le domaine ${COURS_EQUATIONS}.`)]),
+        utilise(sq, [texte("On applique la fonction trigonométrique aux deux membres : "), latex(`${trig}\\left(${NOM_ARC[e.arcfonction]}\\,u\\right)=u`), texte(` pour u dans le domaine ${COURS_EQUATIONS_ARC}.`)]),
         calcul(sq, [
           ligne(`${trig}\\left(${NOM_ARC[e.arcfonction]}\\left(${arg}\\right)\\right)=${trig}\\left(${e.angle.latex}\\right)`, justif("on applique ", { l: trig }, " aux deux membres")),
           ligne(`${arg}=${trig}\\left(${e.angle.latex}\\right)`, justif({ l: `${trig}\\left(${NOM_ARC[e.arcfonction]}\\,u\\right)=u` })),
@@ -271,7 +271,7 @@ function etapeEquation4(e: E, sq: string): EtapeCorrection[] {
     }
     case "memeArcfonction":
       return [
-        utilise(sq, [latex(NOM_ARC[e.arcfonction]), texte(` est injective : deux images égales ont le même antécédent ${COURS_EQUATIONS}.`)]),
+        utilise(sq, [latex(NOM_ARC[e.arcfonction]), texte(` est injective : deux images égales ont le même antécédent ${COURS_EQUATIONS_ARC}.`)]),
         calcul(sq, [ligne(`${lin(e.arg1)}=${lin(e.arg2)}`, justif({ l: `${NOM_ARC[e.arcfonction]}\\,u=${NOM_ARC[e.arcfonction]}\\,v\\Rightarrow u=v` }))]),
         res,
       ];
@@ -281,7 +281,7 @@ function etapeEquation4(e: E, sq: string): EtapeCorrection[] {
       const defs: LigneCalcul[] = [ligne(`u=${lin(e.arg1)}`, "on nomme l'argument du premier membre"), ligne(`v=${lin(e.arg2)}`, "et celui du second membre")];
       if (e.sousCas === "asin_acos")
         return [
-          utilise(sq, [texte("On applique cos aux deux membres, avec "), latex("\\cos(\\arcsin u)=\\sqrt{1-u^{2}}"), texte(" et "), latex("\\cos(\\arccos v)=v"), texte(`, puis on élève au carré ${COURS_EQUATIONS}. Le résultat remplace u et v par leurs expressions en x.`)]),
+          utilise(sq, [texte("On applique cos aux deux membres, avec "), latex("\\cos(\\arcsin u)=\\sqrt{1-u^{2}}"), texte(" et "), latex("\\cos(\\arccos v)=v"), texte(`, puis on élève au carré ${COURS_EQUATIONS_ARC}. Le résultat remplace u et v par leurs expressions en x.`)]),
           calcul(sq, [
             ...defs,
             ligne("\\sqrt{1-u^{2}}=v", justif("on applique cos aux deux membres")),
@@ -293,7 +293,7 @@ function etapeEquation4(e: E, sq: string): EtapeCorrection[] {
         ];
       if (e.sousCas === "asin_atan")
         return [
-          utilise(sq, [texte("On applique tan aux deux membres, avec "), latex("\\tan(\\arcsin u)=\\dfrac{u}{\\sqrt{1-u^{2}}}"), texte(" et "), latex("\\tan(\\arctan v)=v"), texte(`, puis on élève au carré ${COURS_EQUATIONS}. Le résultat remplace u et v par leurs expressions en x.`)]),
+          utilise(sq, [texte("On applique tan aux deux membres, avec "), latex("\\tan(\\arcsin u)=\\dfrac{u}{\\sqrt{1-u^{2}}}"), texte(" et "), latex("\\tan(\\arctan v)=v"), texte(`, puis on élève au carré ${COURS_EQUATIONS_ARC}. Le résultat remplace u et v par leurs expressions en x.`)]),
           calcul(sq, [
             ...defs,
             ligne("\\dfrac{u}{\\sqrt{1-u^{2}}}=v", justif("on applique tan aux deux membres")),
@@ -305,7 +305,7 @@ function etapeEquation4(e: E, sq: string): EtapeCorrection[] {
           piege(sq, [texte("Élever au carré peut ajouter des solutions : la condition de l'étape b les écartera.")]),
         ];
       return [
-        utilise(sq, [texte("On applique tan aux deux membres, avec "), latex("\\tan(\\arccos u)=\\dfrac{\\sqrt{1-u^{2}}}{u}"), texte(" et "), latex("\\tan(\\arctan v)=v"), texte(`, puis on élève au carré ${COURS_EQUATIONS}. Le résultat remplace u et v par leurs expressions en x.`)]),
+        utilise(sq, [texte("On applique tan aux deux membres, avec "), latex("\\tan(\\arccos u)=\\dfrac{\\sqrt{1-u^{2}}}{u}"), texte(" et "), latex("\\tan(\\arctan v)=v"), texte(`, puis on élève au carré ${COURS_EQUATIONS_ARC}. Le résultat remplace u et v par leurs expressions en x.`)]),
         calcul(sq, [
           ...defs,
           ligne("\\dfrac{\\sqrt{1-u^{2}}}{u}=v", justif("on applique tan aux deux membres")),
@@ -343,7 +343,7 @@ function etapeSolutions(e: E, sq: string): EtapeCorrection[] {
       const depart = formatEquationNonCycloLatex(e);
       const l: LigneCalcul[] = [ligne(depart), ligne(`${monoX(a)}=${qL(droite)}`, e.variante === "angleLineaire" ? justifOp(Qx(e.arg.b)) : "on regroupe les termes en x d'un côté, les nombres de l'autre")];
       if (!(a.n === 1 && a.d === 1)) l.push(ligne(`x=${qL(qDiv(droite, a))}`, justif("on divise par ", { l: qL(a) })));
-      return [utilise(sq, [texte(`Équation du premier degré : on isole x ${COURS_EQUATIONS}.`)]), calcul(sq, lignesPropres(l)), res];
+      return [utilise(sq, [texte(`Équation du premier degré : on isole x ${COURS_EQUATIONS_ARC}.`)]), calcul(sq, lignesPropres(l)), res];
     }
     case "angleQuadratique": {
       const { a, b } = e.arg;
@@ -356,7 +356,7 @@ function etapeSolutions(e: E, sq: string): EtapeCorrection[] {
       if (a !== 1) l.push(ligne(`${carre}=${qL(k)}`, `on divise par ${a}`));
       if (k.n < 0) {
         return [
-          utilise(sq, [texte(`On isole le carré : un carré n'est jamais négatif ${COURS_EQUATIONS}.`)]),
+          utilise(sq, [texte(`On isole le carré : un carré n'est jamais négatif ${COURS_EQUATIONS_ARC}.`)]),
           calcul(sq, lignesPropres(l)),
           res,
           piege(sq, [texte("Le second membre est négatif : l'équation n'a aucune solution, inutile de chercher plus loin.")]),
@@ -371,7 +371,7 @@ function etapeSolutions(e: E, sq: string): EtapeCorrection[] {
         l.push(ligne(`${xh}=${qL(r)}`, "seconde racine carrée (positive)"));
         l.push(ligne(`x_{2}=${qL(qAdd(h, r))}`, "on isole x"));
       }
-      return [utilise(sq, [texte(`On isole le carré, puis on prend les deux racines carrées opposées ${COURS_EQUATIONS}.`)]), calcul(sq, lignesPropres(l)), res];
+      return [utilise(sq, [texte(`On isole le carré, puis on prend les deux racines carrées opposées ${COURS_EQUATIONS_ARC}.`)]), calcul(sq, lignesPropres(l)), res];
     }
     case "arcfonctionsDifferentes":
       return etapeSolutionsV4(e, sq, res);
@@ -432,7 +432,7 @@ function etapeSolutionsV4(e: ExerciceArcfonctionsDifferentes, sq: string, res: E
     if (!(facteur.n === 1 && facteur.d === 1)) l.push(ligne(`${polyL(Pk)}=0`, justif("on multiplie par ", { l: qL(facteur) })));
     const t = trinome(Pk);
     l.push(...t.lignes);
-    return [utilise(sq, [texte(`Équation du second degré : on développe, on regroupe, puis discriminant ${COURS_EQUATIONS}.`)]), calcul(sq, lignesPropres(l)), res];
+    return [utilise(sq, [texte(`Équation du second degré : on développe, on regroupe, puis discriminant ${COURS_EQUATIONS_ARC}.`)]), calcul(sq, lignesPropres(l)), res];
   }
   const m = mDe(e);
   const b = Qx(e.arg1.b);
@@ -457,7 +457,7 @@ function etapeSolutionsV4(e: ExerciceArcfonctionsDifferentes, sq: string, res: E
         ligne(`=${qL(xDepuisT(t))}`),
       ]),
     ];
-    return [utilise(sq, [texte(`On pose t égal à l'argument de arcsin pour se ramener à un produit nul ${COURS_EQUATIONS}.`)]), calcul(sq, lignesPropres(l)), res];
+    return [utilise(sq, [texte(`On pose t égal à l'argument de arcsin pour se ramener à un produit nul ${COURS_EQUATIONS_ARC}.`)]), calcul(sq, lignesPropres(l)), res];
   }
   // acos_atan : t²(1 + m²t²) = 1 → m²T² + T − 1 = 0 avec T = t²
   // coefficients entiers : on multiplie par le dénominateur de m²
@@ -487,7 +487,7 @@ function etapeSolutionsV4(e: ExerciceArcfonctionsDifferentes, sq: string, res: E
     ligne(`=${qL(xDepuisT(u0))}`),
   ];
   return [
-    utilise(sq, [texte(`On pose t égal à l'argument de arccos, puis `), latex("T=t^{2}"), texte(` : équation bicarrée, ramenée au second degré ${COURS_EQUATIONS}.`)]),
+    utilise(sq, [texte(`On pose t égal à l'argument de arccos, puis `), latex("T=t^{2}"), texte(` : équation bicarrée, ramenée au second degré ${COURS_EQUATIONS_ARC}.`)]),
     calcul(sq, lignesPropres(l)),
     res,
     piege(sq, [texte("La valeur négative de "), latex("T=t^{2}"), texte(" ne donne aucune solution : un carré n'est jamais négatif.")]),
@@ -545,7 +545,7 @@ function etapeAcceptRejet(e: E, sq: string): EtapeCorrection[] {
       ? [texte("La solution de l'équation sans arcfonction est hors de la CE : elle est rejetée, S est vide.")]
       : null;
   return [
-    utilise(sq, [texte(v4 ? "Une solution est acceptée si elle vérifie la CE et la condition de l'étape b " : "Une solution est acceptée si elle vérifie la CE "), texte(`${COURS_EQUATIONS}.`)]),
+    utilise(sq, [texte(v4 ? "Une solution est acceptée si elle vérifie la CE et la condition de l'étape b " : "Une solution est acceptée si elle vérifie la CE "), texte(`${COURS_EQUATIONS_ARC}.`)]),
     calcul(sq, lignes),
     res,
     ...(veri ? [veri] : []),

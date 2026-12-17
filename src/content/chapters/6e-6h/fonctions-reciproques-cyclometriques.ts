@@ -1,6 +1,8 @@
 import type { ChapterContent } from '../../types'
 import { lexiqueFonctionsReciproquesCyclometriques } from '../../lexiques/6e-6h/fonctions-reciproques-cyclometriques'
 
+const R = String.raw
+
 const PI = Math.PI
 
 /** Réciproque de x ↦ x³ + x (strictement croissante sur ℝ), calculée par dichotomie : aucune
@@ -30,32 +32,34 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
 
   sections: [
     {
-      id: 'reciproques',
+      id: 'definir-reciproque',
       number: 1,
       title: "Fonction réciproque d'une fonction bijective",
       titreCourt: 'Fonction réciproque',
-      partie: 'Réciproques et arcfonctions',
+      partie: 'Fonctions réciproques',
+      // Redécoupage du 17/12/2026 (synthèses du manuel) : héritier principal de l'ancien point « reciproques ».
+      anciensIds: ['reciproques'],
       essentiel: [
         "f est **injective** si deux entrées différentes ne donnent jamais la même image. Autrement " +
         "dit, toute droite horizontale coupe son graphe en un point au plus. Seule une fonction " +
         "bijective a une réciproque $f^{-1}$, qui « défait » f : $f^{-1}(f(x)) = x$.",
-        'dom($f^{-1}$) = Image($f$) et Image($f^{-1}$) = dom($f$) ; les deux graphes sont symétriques par rapport à $y = x$. Pour trouver $f^{-1}$ : permute x et y dans $y = f(x)$, puis isole y.',
-        'Dérivée d\'une réciproque : $(f^{-1})\'(x) = \\dfrac{1}{f\'(f^{-1}(x))}$, si $f\'(f^{-1}(x)) \\neq 0$ — la pente s\'inverse.',
+        R`$f$ est **bijective** de $A$ dans $B$ si dom($f$) = $A$, Image($f$) = $B$ et $f$ est injective. Alors dom($f^{-1}$) = Image($f$) et Image($f^{-1}$) = dom($f$).`,
+        R`$f^{-1}(x)$ n'est pas $\dfrac{1}{f(x)}$. Et la réciproque de $f^{-1}$ redonne $f$ : $(f^{-1})^{-1} = f$.`,
       ],
       enTroisPhrases: [
         'Une fonction réciproque « défait » ce que fait la fonction de départ.',
         'Seule une fonction bijective a une réciproque $f^{-1}$, avec $f^{-1}(f(x)) = x$.',
-        'Pour la trouver, échange $x$ et $y$ dans $y = f(x)$, puis isole $y$.',
+        R`Attention : $f^{-1}(x)$ n'est pas $\dfrac{1}{f(x)}$.`,
       ],
       cartes: [
-        { question: '$f(x) = \\dfrac{5}{x-1}$ : que vaut $f^{-1}(x)$ ?', reponse: '$1 + \\dfrac{5}{x}$, et non $\\dfrac{1}{f(x)} = \\dfrac{x-1}{5}$.' },
-        { question: 'Comment rendre $x \\mapsto x^2$ inversible ?', reponse: 'La restreindre à $\\mathbb{R}^+$ : sa réciproque est alors $\\sqrt{x}$.' },
-        { question: '$f(x) = x^3 + x$ : que vaut $(f^{-1})\'(2)$ ?', reponse: '$f(1) = 2$ et $f\'(1) = 4$, donc $(f^{-1})\'(2) = \\dfrac{1}{4}$.' },
-        { question: 'Le point $(a ; b)$ est sur le graphe de f : quel point est sur celui de $f^{-1}$ ?', reponse: '$(b ; a)$, son symétrique par rapport à $y = x$.' },
+        { question: R`Que veut dire « $f$ est injective » ?`, reponse: R`Deux entrées différentes ne donnent jamais la même image : $f(x_1) = f(x_2) \implies x_1 = x_2$.` },
+        { question: R`$g(x) = x^2$ est-elle surjective sur $\mathbb{R}$ ? Et sur $\mathbb{R}^+$ ?`, reponse: R`Pas sur $\mathbb{R}$ : un carré n'est jamais négatif. Mais oui sur $\mathbb{R}^+$.` },
+        { question: R`Que valent dom($f^{-1}$) et Image($f^{-1}$) ?`, reponse: R`dom($f^{-1}$) = Image($f$) et Image($f^{-1}$) = dom($f$) : les deux ensembles échangent leur rôle.` },
       ],
+      origineCartes: [null, null, null],
+      origineBlocs: ['reciproques:0', 'reciproques:2', 'reciproques:3', 'reciproques:4', 'reciproques:5', 'reciproques:6', 'reciproques:7', 'reciproques:8', null, 'reciproques:9', 'reciproques:10', 'reciproques:11', 'reciproques:12', 'reciproques:13', 'reciproques:14', 'reciproques:15', 'reciproques:16', 'reciproques:17', 'reciproques:18', 'reciproques:19', 'reciproques:20', 'reciproques:21', 'reciproques:22', 'reciproques:23', 'reciproques:28', 'reciproques:29', 'reciproques:52'],
       blocks: [
         { kind: 'video', title: 'Fonction réciproque d\'une fonction bijective (1/2)', youtubeId: 'cljx_XgPpeE' },
-        { kind: 'video', title: 'Fonction réciproque : trouver f⁻¹ et la dériver (2/2)', youtubeId: 'fzLkgKdVM3g' },
         { kind: 'subheading', text: 'Injective, surjective, bijective' },
         {
           kind: 'para',
@@ -175,6 +179,69 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
               xAxisLabel: '',
               yAxisLabel: '',
               caption: 'Deux intersections → non injective.',
+            },
+          ],
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Exemple résolu — injective, surjective ou bijective ?',
+          blocks: [
+            {
+              kind: 'para',
+              text:
+                R`**a)** $f(x) = \dfrac{5}{x-1}$. Seul $x = 1$ annule le dénominateur : dom($f$) = $\mathbb{R} \setminus \{1\}$. ` +
+                R`Attention, $x = 0$ est permis : $f(0) = -5$.`,
+            },
+            {
+              kind: 'para',
+              text:
+                R`**Injective ?** Oui. Si $\dfrac{5}{x_1 - 1} = \dfrac{5}{x_2 - 1}$, alors $x_1 - 1 = x_2 - 1$, donc $x_1 = x_2$.`,
+            },
+            {
+              kind: 'para',
+              text:
+                R`**Surjective ?** Une fraction de numérateur 5 n'est jamais nulle : 0 n'est l'image d'aucun nombre. ` +
+                R`Tout autre réel $y$ est atteint, en $x = 1 + \dfrac{5}{y}$. Donc Image($f$) = $\mathbb{R}_0$. ` +
+                R`$f$ est surjective sur $\mathbb{R}_0$, mais pas sur $\mathbb{R}$.`,
+            },
+            {
+              kind: 'para',
+              text: R`**Conclusion.** $f$ est une bijection de $\mathbb{R} \setminus \{1\}$ dans $\mathbb{R}_0$.`,
+            },
+            {
+              kind: 'illustration',
+              illustration: {
+                kind: 'curvePlot',
+                curves: [
+                  { fn: (x) => 5 / (x - 1), tone: 'accent', xMin: -7, xMax: 0.3 },
+                  { fn: (x) => 5 / (x - 1), tone: 'accent', xMin: 1.7, xMax: 7 },
+                ],
+                xMin: -7,
+                xMax: 7,
+                xTicks: [1, 5],
+                verticalAsymptotes: [{ x: 1 }],
+                testLine: { y: 2.5, points: [{ x: 3 }] },
+                points: [{ x: 0, y: -5, label: '(0 ; −5)', tone: 'accent', labelPos: 'right' }],
+                fixedYRange: { min: -7, max: 7 },
+                xAxisLabel: 'x',
+                yAxisLabel: 'y',
+                caption:
+                  R`$f(x) = \dfrac{5}{x-1}$. Chaque droite horizontale coupe le graphe au plus une fois : $f$ est injective. ` +
+                  R`Seul l'axe $y = 0$ n'est jamais touché : 0 n'est pas une image.`,
+              },
+            },
+            {
+              kind: 'para',
+              text:
+                R`**b)** $g(x) = x^2$, de domaine $\mathbb{R}$. Elle n'est pas injective : $g(-2) = g(2) = 4$. ` +
+                R`Elle n'est pas surjective sur $\mathbb{R}$ : un carré n'est jamais négatif. ` +
+                R`Mais elle est surjective sur $\mathbb{R}^+$ : tout $y \geq 0$ vaut $\left(\sqrt{y}\right)^2$.`,
+            },
+            {
+              kind: 'para',
+              text:
+                R`Une même formule peut donc être surjective sur un ensemble, et pas sur un autre. ` +
+                R`Dis toujours **sur quel ensemble** tu travailles.`,
             },
           ],
         },
@@ -341,52 +408,6 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
             "deux ensembles ont simplement **échangé leur rôle**.",
         },
         {
-          kind: 'para',
-          text:
-            "Cet échange se voit d'un coup d'œil sur les graphiques. Passer de $f$ à $f^{-1}$, c'est " +
-            "échanger l'abscisse et l'ordonnée de chaque point (ses deux coordonnées). Chaque point $(a ; " +
-            "b)$ devient $(b ; a)$. Prends un repère orthonormé : axes perpendiculaires, même unité sur les " +
-            "deux. Les deux graphes y sont **symétriques** par rapport à la droite $y = x$ : l'un est le " +
-            "reflet de l'autre.",
-        },
-        {
-          kind: 'intuition',
-          label: 'Un miroir posé sur y = x',
-          text:
-            "Pose un miroir le long de la droite $y = x$. Le reflet du graphe de $f$ dans ce miroir, c'est " +
-            "exactement le graphe de $f^{-1}$. Chaque point $(a\\,;\\,b)$ de $f$ a son reflet $(b\\,;\\,a)$ sur " +
-            "$f^{-1}$. Retiens cette image : elle marche pour toute fonction réciproque. Elle marche aussi " +
-            "pour arcsin, arccos et arctan, plus loin dans ce chapitre.",
-        },
-        {
-          kind: 'illustration',
-          illustration: {
-            kind: 'curvePlot',
-            curves: [
-              { fn: (x) => 2 * x + 1, tone: 'accent', xMin: -2.5, xMax: 1.5 },
-              { fn: (x) => (x - 1) / 2, tone: 'good' },
-              { fn: (x) => x, tone: 'faint' },
-            ],
-            xMin: -4,
-            xMax: 4,
-            xTicks: [],
-            xAxisLabel: '',
-            yAxisLabel: '',
-            caption:
-              'En orange : $f(x) = 2x+1$. En vert : sa réciproque $f^{-1}(x) = \\dfrac{x-1}{2}$. ' +
-              'Les deux graphes sont symétriques par rapport à la droite $y = x$ (pointillés).',
-          },
-        },
-        {
-          kind: 'atelier',
-          tag: 'reciproque-miroir-widget',
-          label: 'Manipule toi-même — le miroir f / f⁻¹',
-          caption:
-            "Fais glisser le point sur f (en orange). Son symétrique suit tout seul sur f⁻¹ (en vert), de " +
-            "l'autre côté de la droite y = x. Passe d'une fonction linéaire à une fonction cubique. Tu " +
-            "verras que le miroir marche pour toute fonction bijective, pas seulement pour une droite.",
-        },
-        {
           kind: 'definition',
           label: 'Propriétés de la réciproque',
           items: [
@@ -456,6 +477,43 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
             },
           ],
         },
+        {
+          kind: 'entrainement',
+          title: 'Fonctions injectives / surjectives / bijectives',
+          generatorId: '6gen1',
+          description: [
+            "Détermine le domaine d'une fonction et décide si elle est injective. Trouve son image, puis " +
+            "retrouve sa réciproque par décomposition ou permutation.",
+          ],
+          chantier: '6e-6h',
+          whereLabel: '6e (6h) → « 1. Fonctions injectives / surjectives / bijectives »',
+        },
+      ],
+    },
+    {
+      id: 'trouver-reciproque',
+      number: 2,
+      title: R`Trouver l'expression et le graphique de la réciproque`,
+      titreCourt: R`Expression et graphique`,
+      partie: 'Fonctions réciproques',
+      essentiel: [
+        R`Méthode 1 : décompose $f$ en opérations simples, puis défais-les dans l'ordre inverse, en partant de l'image. Méthode 2 : dans $y = f(x)$, permute $x$ et $y$, puis isole $y$.`,
+        R`Dans un repère orthonormé, les graphes de $f$ et de $f^{-1}$ sont symétriques par rapport à la droite $y = x$ : le point $(a ; b)$ devient $(b ; a)$.`,
+      ],
+      enTroisPhrases: [
+        R`Pour trouver $f^{-1}$, on défait $f$ opération par opération.`,
+        'Pour la trouver, échange $x$ et $y$ dans $y = f(x)$, puis isole $y$.',
+        R`Le graphe de $f^{-1}$ est le reflet de celui de $f$ par rapport à la droite $y = x$.`,
+      ],
+      cartes: [
+        { question: '$f(x) = \\dfrac{5}{x-1}$ : que vaut $f^{-1}(x)$ ?', reponse: '$1 + \\dfrac{5}{x}$, et non $\\dfrac{1}{f(x)} = \\dfrac{x-1}{5}$.' },
+        { question: 'Le point $(a ; b)$ est sur le graphe de f : quel point est sur celui de $f^{-1}$ ?', reponse: '$(b ; a)$, son symétrique par rapport à $y = x$.' },
+        { question: R`Quelles sont les deux méthodes pour trouver $f^{-1}$ ?`, reponse: R`Décomposer $f$ en opérations simples et les défaire dans l'ordre inverse. Ou permuter $x$ et $y$ dans $y = f(x)$, puis isoler $y$.` },
+      ],
+      origineCartes: ['reciproques:0', 'reciproques:3', null],
+      origineBlocs: ['reciproques:1', 'reciproques:30', 'reciproques:31', 'reciproques:32', 'reciproques:33', 'reciproques:34', 'reciproques:35', 'reciproques:36', null, 'reciproques:24', 'reciproques:25', 'reciproques:26', 'reciproques:27', null, null, 'reciproques:53', null],
+      blocks: [
+        { kind: 'video', title: 'Fonction réciproque : trouver f⁻¹ et la dériver (2/2)', youtubeId: 'fzLkgKdVM3g' },
         { kind: 'subheading', text: "Trouver l'expression analytique de f⁻¹" },
         {
           kind: 'methode',
@@ -532,6 +590,212 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
             "injective. La même méthode donne $f^{-1}(x) = \\dfrac{-dx+b}{cx-a}$. Et $f^{-1} = f$ exactement " +
             "quand $a = -d$, ou quand $f$ est l'identité ($b = c = 0$ et $a = d$, soit $f(x) = x$).",
         },
+        { kind: 'subheading', text: 'Graphique de la réciproque' },
+        {
+          kind: 'para',
+          text:
+            "L'échange du domaine et de l'image (point [[#definir-reciproque]]) se voit d'un coup d'œil sur les graphiques. Passer de $f$ à $f^{-1}$, c'est " +
+            "échanger l'abscisse et l'ordonnée de chaque point (ses deux coordonnées). Chaque point $(a ; " +
+            "b)$ devient $(b ; a)$. Prends un repère orthonormé : axes perpendiculaires, même unité sur les " +
+            "deux. Les deux graphes y sont **symétriques** par rapport à la droite $y = x$ : l'un est le " +
+            "reflet de l'autre.",
+        },
+        {
+          kind: 'intuition',
+          label: 'Un miroir posé sur y = x',
+          text:
+            "Pose un miroir le long de la droite $y = x$. Le reflet du graphe de $f$ dans ce miroir, c'est " +
+            "exactement le graphe de $f^{-1}$. Chaque point $(a\\,;\\,b)$ de $f$ a son reflet $(b\\,;\\,a)$ sur " +
+            "$f^{-1}$. Retiens cette image : elle marche pour toute fonction réciproque. Elle marche aussi " +
+            "pour arcsin, arccos et arctan, plus loin dans ce chapitre.",
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'curvePlot',
+            curves: [
+              { fn: (x) => 2 * x + 1, tone: 'accent', xMin: -2.5, xMax: 1.5 },
+              { fn: (x) => (x - 1) / 2, tone: 'good' },
+              { fn: (x) => x, tone: 'faint' },
+            ],
+            xMin: -4,
+            xMax: 4,
+            xTicks: [],
+            xAxisLabel: '',
+            yAxisLabel: '',
+            caption:
+              'En orange : $f(x) = 2x+1$. En vert : sa réciproque $f^{-1}(x) = \\dfrac{x-1}{2}$. ' +
+              'Les deux graphes sont symétriques par rapport à la droite $y = x$ (pointillés).',
+          },
+        },
+        {
+          kind: 'atelier',
+          tag: 'reciproque-miroir-widget',
+          label: 'Manipule toi-même — le miroir f / f⁻¹',
+          caption:
+            "Fais glisser le point sur f (en orange). Son symétrique suit tout seul sur f⁻¹ (en vert), de " +
+            "l'autre côté de la droite y = x. Passe d'une fonction linéaire à une fonction cubique. Tu " +
+            "verras que le miroir marche pour toute fonction bijective, pas seulement pour une droite.",
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Exemple résolu — tracer le graphe de f⁻¹ à partir de celui de f',
+          blocks: [
+            {
+              kind: 'para',
+              text:
+                R`Trace le graphe de la réciproque de $f(x) = \dfrac{5}{x-1}$. Pars du graphe de $f$, sans calculer $f^{-1}$ d'abord.`,
+            },
+            {
+              kind: 'para',
+              text:
+                R`**Des points de f.** $(-4 ; -1)$, $(0 ; -5)$, $(2 ; 5)$ et $(6 ; 1)$ sont sur le graphe de $f$. ` +
+                R`Par exemple, $f(6) = \dfrac{5}{5} = 1$.`,
+            },
+            {
+              kind: 'para',
+              text:
+                R`**Permuter les coordonnées.** Le graphe de $f^{-1}$ passe donc par $(-1 ; -4)$, $(-5 ; 0)$, $(5 ; 2)$ et $(1 ; 6)$.`,
+            },
+            {
+              kind: 'para',
+              text:
+                R`**Les asymptotes s'échangent aussi.** Le graphe de $f$ a deux asymptotes : la droite verticale $x = 1$ et l'axe $y = 0$. ` +
+                R`Le miroir $y = x$ les change en $y = 1$ et en l'axe $x = 0$ : ce sont les asymptotes du graphe de $f^{-1}$.`,
+            },
+            {
+              kind: 'illustration',
+              illustration: {
+                kind: 'vectorPlane',
+                xMin: -7.5,
+                xMax: 7.5,
+                yMin: -7.03125,
+                yMax: 7.03125,
+                grid: true,
+                curves: [
+                  { fn: (x) => 5 / (x - 1), tone: 'accent', xMin: -7.5, xMax: 0.29 },
+                  { fn: (x) => 5 / (x - 1), tone: 'accent', xMin: 1.72, xMax: 7.5 },
+                  { fn: (x) => 1 + 5 / x, tone: 'good', xMin: -7.5, xMax: -0.63 },
+                  { fn: (x) => 1 + 5 / x, tone: 'good', xMin: 0.84, xMax: 7.5 },
+                ],
+                vectors: [
+                  { from: { x: -7, y: -7 }, to: { x: 7, y: 7 }, tone: 'faint', dashed: true, arrow: false },
+                  { from: { x: 1, y: -7 }, to: { x: 1, y: 7 }, tone: 'accent', dashed: true, arrow: false },
+                  { from: { x: -7.5, y: 1 }, to: { x: 7.5, y: 1 }, tone: 'good', dashed: true, arrow: false },
+                ],
+                points: [
+                  { x: 2, y: 5, label: '(2 ; 5)', tone: 'accent', labelPos: 'right' },
+                  { x: 5, y: 2, label: '(5 ; 2)', tone: 'good', labelPos: 'above' },
+                  { x: 0, y: -5, label: '(0 ; −5)', tone: 'accent', labelPos: 'right' },
+                  { x: -5, y: 0, label: '(−5 ; 0)', tone: 'good', labelPos: 'above' },
+                  { x: -4, y: -1, tone: 'accent' },
+                  { x: -1, y: -4, tone: 'good' },
+                  { x: 6, y: 1, tone: 'accent' },
+                  { x: 1, y: 6, tone: 'good' },
+                ],
+                caption:
+                  R`En orange : $f(x) = \dfrac{5}{x-1}$ et son asymptote $x = 1$. En vert : $f^{-1}$ et son asymptote $y = 1$. ` +
+                  R`Chaque point $(a ; b)$ de $f$ a son reflet $(b ; a)$ sur $f^{-1}$, de l'autre côté de la droite $y = x$ (en gris).`,
+              },
+            },
+            {
+              kind: 'para',
+              text:
+                R`**Contrôle.** $f^{-1}(x) = 1 + \dfrac{5}{x}$ n'existe pas en $x = 0$. Et elle se rapproche de 1 quand $x$ devient très grand. ` +
+                R`C'est bien ce que montre le graphe.`,
+            },
+          ],
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Exemple résolu — des degrés Celsius aux degrés Fahrenheit, et retour',
+          blocks: [
+            {
+              kind: 'para',
+              text:
+                R`Une température de $c$ degrés Celsius vaut $f(c) = \dfrac{9}{5}c + 32$ degrés Fahrenheit. ` +
+                R`L'eau gèle à $f(0) = 32$ °F et bout à $f(100) = 212$ °F.`,
+            },
+            {
+              kind: 'operationChain',
+              direction: 'forward',
+              nodes: ['$c$', R`$\dfrac{9}{5}c$`, R`$\dfrac{9}{5}c + 32$`],
+              operations: ['× 9⁄5', 'ajouter 32'],
+            },
+            {
+              kind: 'para',
+              text: R`Pour revenir aux degrés Celsius, défais ces opérations dans l'ordre inverse. Pars de la température $x$ en °F :`,
+            },
+            {
+              kind: 'operationChain',
+              direction: 'backward',
+              nodes: [R`$\dfrac{5}{9}(x - 32)$`, '$x - 32$', '$x$'],
+              operations: ['× 5⁄9', 'soustraire 32'],
+            },
+            {
+              kind: 'para',
+              text:
+                R`D'où $f^{-1}(x) = \dfrac{5}{9}(x - 32)$. Contrôle : $f^{-1}(212) = \dfrac{5}{9} \cdot 180 = 100$ ✓. ` +
+                R`La permutation donne la même chose : $x = \dfrac{9}{5}y + 32 \iff y = \dfrac{5}{9}(x - 32)$.`,
+            },
+            {
+              kind: 'para',
+              text:
+                R`Les deux graphes sont deux droites, symétriques par rapport à $y = x$. Elles se coupent sur cette droite, en $(-40 ; -40)$. ` +
+                R`En effet, $f(-40) = -72 + 32 = -40$ : $-40$ °C et $-40$ °F, c'est la même température.`,
+            },
+          ],
+        },
+        {
+          kind: 'entrainement',
+          title: 'Graphe de la réciproque',
+          generatorId: '6gen154',
+          description: [
+            "Sur un quadrillage à la même échelle en x et en y. Le point (a ; b) devient (b ; a), et le " +
+            "domaine et l'image s'échangent (crochets compris). Le graphe de f⁻¹ est symétrique par rapport " +
+            "à y = x. La pente de la tangente à f⁻¹ est l'inverse de celle de f.",
+          ],
+          chantier: '6e-6h',
+          whereLabel: '6e (6h) → « 154. Graphe de la réciproque »',
+        },
+        {
+          kind: 'historique',
+          titre: 'Une échelle de température et sa réciproque',
+          text:
+            R`Le physicien **Daniel Gabriel Fahrenheit** est né en 1686 à Dantzig, aujourd'hui Gdańsk en Pologne. Il est mort en 1736. ` +
+            R`Il a surtout travaillé aux Pays-Bas, où il fabriquait des thermomètres précis, au mercure. ` +
+            R`En 1724, il décrit son échelle de température dans un article. ` +
+            R`Il y donne trois repères. Le 0 est la température d'un mélange de glace, d'eau et de sel d'ammonium. ` +
+            R`Le 32 est celle de la glace qui fond, et le 96 celle du corps humain. ` +
+            R`Après sa mort, on a fixé l'échelle par deux points : l'eau gèle à 32 °F et bout à 212 °F. ` +
+            R`Aujourd'hui, les pays qui gardent les degrés Fahrenheit convertissent sans cesse dans les deux sens. ` +
+            R`Ils utilisent une fonction et sa réciproque, comme dans l'exemple ci-dessus.`,
+        },
+      ],
+    },
+    {
+      id: 'restreindre-domaine',
+      number: 3,
+      title: R`Restreindre le domaine pour obtenir une réciproque`,
+      titreCourt: R`Restreindre le domaine`,
+      partie: 'Fonctions réciproques',
+      essentiel: [
+        R`Une fonction qui n'est pas injective n'a pas de réciproque. On restreint alors son domaine à un intervalle où elle est strictement monotone.`,
+        R`La restriction de $x^2$ à $\mathbb{R}^+$ a pour réciproque $\sqrt{x}$. Elle n'est pas égale à $x \mapsto x^2$ : elles n'ont pas le même domaine.`,
+      ],
+      enTroisPhrases: [
+        R`Restreindre, c'est garder la même formule sur une partie du domaine seulement.`,
+        R`On choisit un intervalle où la fonction est strictement monotone : elle y devient injective.`,
+        R`Exemple : $x^2$ restreinte à $\mathbb{R}^+$ a pour réciproque $\sqrt{x}$.`,
+      ],
+      cartes: [
+        { question: 'Comment rendre $x \\mapsto x^2$ inversible ?', reponse: 'La restreindre à $\\mathbb{R}^+$ : sa réciproque est alors $\\sqrt{x}$.' },
+        { question: R`$x \mapsto x^2$ et sa restriction à $\mathbb{R}^+$ sont-elles la même fonction ?`, reponse: R`Non : même formule, mais pas le même domaine.` },
+        { question: R`Faut-il restreindre $x \mapsto x^3$ pour lui trouver une réciproque ?`, reponse: R`Non : elle est déjà injective sur $\mathbb{R}$. Sa réciproque est $\sqrt[3]{x}$.` },
+      ],
+      origineCartes: ['reciproques:1', null, null],
+      origineBlocs: ['reciproques:37', 'reciproques:38', 'reciproques:39', 'reciproques:40', null],
+      blocks: [
         { kind: 'subheading', text: 'Réparer une fonction non injective en restreignant son domaine' },
         {
           kind: 'exempleLibre',
@@ -540,7 +804,7 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
             {
               kind: 'para',
               text:
-                "Tu as vu plus haut que $f : \\mathbb{R} \\to \\mathbb{R} : x \\mapsto x^2$ n'est pas injective. Sa " +
+                "Tu as vu au point [[#definir-reciproque]] que $f : \\mathbb{R} \\to \\mathbb{R} : x \\mapsto x^2$ n'est pas injective. Sa " +
                 "relation réciproque n'est donc pas une fonction. Sa **restriction** à $\\mathbb{R}^+$, elle, " +
                 "l'est. Une restriction, c'est la même formule, mais sur une partie du domaine seulement :",
             },
@@ -579,7 +843,7 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
             {
               kind: 'para',
               text:
-                "À l'inverse, $g(x) = x^3$ (vue plus bas) est déjà injective sur $\\mathbb{R}$ tout entier. " +
+                "À l'inverse, $g(x) = x^3$ (sa réciproque est dérivée au point [[#deriver-reciproque]]) est déjà injective sur $\\mathbb{R}$ tout entier. " +
                 "Aucune restriction n'est nécessaire pour lui trouver une réciproque.",
             },
             {
@@ -682,6 +946,94 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
             },
           ],
         },
+        {
+          kind: 'exempleLibre',
+          label: 'Exemple résolu — une balle lancée : choisir la restriction',
+          blocks: [
+            {
+              kind: 'para',
+              text:
+                R`On lance une balle vers le haut. Après $t$ secondes, sa hauteur en mètres vaut $h(t) = 20t - 5t^2$, pour $t \in [0 ; 4]$. ` +
+                R`On cherche l'instant où la balle est à une hauteur donnée.`,
+            },
+            {
+              kind: 'para',
+              text:
+                R`**Pas injective.** La balle passe deux fois à la même hauteur : en montant, puis en descendant. ` +
+                R`Par exemple, $h(1) = h(3) = 15$. La relation réciproque n'est donc pas une fonction.`,
+            },
+            {
+              kind: 'illustration',
+              illustration: {
+                kind: 'curvePlot',
+                curves: [
+                  { fn: (t) => 20 * t - 5 * t * t, tone: 'accent', xMin: 0, xMax: 2 },
+                  { fn: (t) => 20 * t - 5 * t * t, tone: 'faint', xMin: 2, xMax: 4 },
+                ],
+                xMin: -0.3,
+                xMax: 4.3,
+                xTicks: [1, 2, 3, 4],
+                testLine: { y: 15, points: [{ x: 1 }, { x: 3 }] },
+                fixedYRange: { min: -2, max: 23 },
+                yTicks: [15, 20],
+                xAxisLabel: 't (s)',
+                yAxisLabel: 'h (m)',
+                caption:
+                  R`La hauteur $h(t)$ de la balle. La droite $h = 15$ coupe le graphe deux fois, en $t = 1$ et en $t = 3$. ` +
+                  R`En orange, la montée, sur $[0 ; 2]$ : là, chaque hauteur n'est atteinte qu'une fois.`,
+              },
+            },
+            {
+              kind: 'para',
+              text:
+                R`**Restreindre.** Forme canonique : $h(t) = 20 - 5(t - 2)^2$. La balle monte jusqu'en $t = 2$, où elle est à 20 m. ` +
+                R`Sur $[0 ; 2]$, $h$ est strictement croissante, d'image $[0 ; 20]$.`,
+            },
+            {
+              kind: 'para',
+              text:
+                R`**Permuter et isoler.** $x = 20 - 5(y - 2)^2$ avec $y \in [0 ; 2]$, soit $(y - 2)^2 = 4 - \dfrac{x}{5}$. ` +
+                R`Comme $y - 2 \leq 0$, on garde la racine **négative** : $y - 2 = -\sqrt{4 - \dfrac{x}{5}}$.`,
+            },
+            {
+              kind: 'para',
+              text:
+                R`D'où, à la montée : $t = 2 - \sqrt{4 - \dfrac{x}{5}}$, pour une hauteur $x \in [0 ; 20]$. Contrôle : pour $x = 15$, $t = 2 - 1 = 1$ ✓. ` +
+                R`À la descente, sur $[2 ; 4]$, on trouverait $t = 2 + \sqrt{4 - \dfrac{x}{5}}$.`,
+            },
+            {
+              kind: 'para',
+              text:
+                R`C'est la question qui choisit la restriction. « Quand la balle monte-t-elle à 15 m ? » : $t = 1$. ` +
+                R`« Quand redescend-elle à 15 m ? » : $t = 3$.`,
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'deriver-reciproque',
+      number: 4,
+      title: R`Dérivée d'une fonction réciproque`,
+      titreCourt: R`Dérivée d'une réciproque`,
+      partie: 'Fonctions réciproques',
+      essentiel: [
+        'Dérivée d\'une réciproque : $(f^{-1})\'(x) = \\dfrac{1}{f\'(f^{-1}(x))}$, si $f\'(f^{-1}(x)) \\neq 0$ — la pente s\'inverse.',
+        R`Le théorème donne une condition suffisante, pas nécessaire : $\sqrt[5]{x}$ n'est pas dérivable en 0, mais sa réciproque $x^5$ l'est.`,
+      ],
+      enTroisPhrases: [
+        R`On dérive $f^{-1}$ à partir de la seule dérivée de $f$.`,
+        R`$(f^{-1})'(x) = \dfrac{1}{f'(f^{-1}(x))}$, si $f'(f^{-1}(x)) \neq 0$ : la pente s'inverse.`,
+        R`Si les hypothèses ne sont pas vérifiées, on ne peut rien conclure.`,
+      ],
+      cartes: [
+        { question: '$f(x) = x^3 + x$ : que vaut $(f^{-1})\'(2)$ ?', reponse: '$f(1) = 2$ et $f\'(1) = 4$, donc $(f^{-1})\'(2) = \\dfrac{1}{4}$.' },
+        { question: R`Que vaut $(f^{-1})'(x)$ ?`, reponse: R`$\dfrac{1}{f'(f^{-1}(x))}$, si $f'(f^{-1}(x)) \neq 0$.` },
+        { question: R`Les hypothèses du théorème ne sont pas vérifiées en un point. $f^{-1}$ y est-elle non dérivable ?`, reponse: R`Pas forcément : $\sqrt[5]{x}$ n'est pas dérivable en 0, mais sa réciproque $x^5$ l'est.` },
+      ],
+      origineCartes: ['reciproques:2', null, null],
+      origineBlocs: ['reciproques:41', 'reciproques:42', 'reciproques:43', 'reciproques:44', 'reciproques:45', 'reciproques:46', 'reciproques:47', 'reciproques:48', 'reciproques:49', 'reciproques:50', 'reciproques:51', 'reciproques:54'],
+      blocks: [
         { kind: 'subheading', text: "Dérivée d'une fonction réciproque" },
         {
           kind: 'para',
@@ -697,7 +1049,7 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
           kind: 'intuition',
           label: "Pourquoi la pente s'inverse",
           text:
-            "Tu viens de voir que les graphes de $f$ et $f^{-1}$ sont symétriques par rapport à $y = x$. Or " +
+            "Tu as vu au point [[#trouver-reciproque]] que les graphes de $f$ et $f^{-1}$ sont symétriques par rapport à $y = x$. Or " +
             "le miroir posé sur $y = x$ échange les deux axes. Une tangente est une droite qui frôle la " +
             "courbe en un point. Après le miroir, une tangente de pente $m$ devient une tangente de pente " +
             "$1/m$. Voilà pourquoi la dérivée de $f^{-1}$ est **l'inverse** de celle de $f$. Le théorème " +
@@ -956,33 +1308,10 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
             "le problème **inverse** est plus dur : retrouver les angles à donner à chaque articulation " +
             "pour atteindre une position voulue. C'est le problème de la fonction réciproque : on connaît " +
             "la sortie, on cherche l'entrée. Ce calcul s'appelle la **cinématique inverse**. Il utilise les " +
-            "fonctions réciproques, souvent cyclométriques (tu les verras au point suivant). Elles " +
+            "fonctions réciproques, souvent cyclométriques (tu les verras à partir du point [[#definir-arcfonctions]]). Elles " +
             "transforment une position cible en 3D en angles d'articulation. Le logiciel d'un robot " +
             "industriel refait ce calcul des dizaines de fois par seconde.",
           domaines: ['Robotique', 'Informatique'],
-        },
-        {
-          kind: 'entrainement',
-          title: 'Fonctions injectives / surjectives / bijectives',
-          generatorId: '6gen1',
-          description: [
-            "Détermine le domaine d'une fonction et décide si elle est injective. Trouve son image, puis " +
-            "retrouve sa réciproque par décomposition ou permutation.",
-          ],
-          chantier: '6e-6h',
-          whereLabel: '6e (6h) → « 1. Fonctions injectives / surjectives / bijectives »',
-        },
-        {
-          kind: 'entrainement',
-          title: 'Graphe de la réciproque',
-          generatorId: '6gen154',
-          description: [
-            "Sur un quadrillage à la même échelle en x et en y. Le point (a ; b) devient (b ; a), et le " +
-            "domaine et l'image s'échangent (crochets compris). Le graphe de f⁻¹ est symétrique par rapport " +
-            "à y = x. La pente de la tangente à f⁻¹ est l'inverse de celle de f.",
-          ],
-          chantier: '6e-6h',
-          whereLabel: '6e (6h) → « 154. Graphe de la réciproque »',
         },
         {
           kind: 'entrainement',
@@ -999,27 +1328,31 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
       ],
     },
     {
-      id: 'cyclometriques',
-      number: 2,
+      id: 'definir-arcfonctions',
+      number: 5,
       title: 'Les fonctions cyclométriques : arcsin, arccos, arctan',
       titreCourt: 'Fonctions cyclométriques',
-      partie: 'Réciproques et arcfonctions',
+      partie: 'Fonctions cyclométriques',
+      // Redécoupage du 17/12/2026 (synthèses du manuel) : héritier principal de l'ancien point « cyclometriques ».
+      anciensIds: ['cyclometriques'],
       essentiel: [
         'arcsin : $[-1 ; 1] \\to [-\\pi/2 ; \\pi/2]$ ; arccos : $[-1 ; 1] \\to [0 ; \\pi]$ ; arctan : $\\mathbb{R} \\to \\; ]-\\pi/2 ; \\pi/2[$. arcsin(x) est l\'**unique** angle de son image dont le sinus vaut x.',
-        'arcsin et arctan sont croissantes et impaires ; arccos est décroissante et vérifie $\\arccos(-x) = \\pi - \\arccos(x)$.',
-        '$\\sin(\\arcsin x) = x$ toujours, mais $\\arcsin(\\sin \\theta) = \\theta$ seulement si θ est dans l\'image. $\\cos(\\arcsin x) = \\sqrt{1 - x^2}$, jamais négatif.',
+        R`Caractérisation : $y = \arcsin(x) \iff \sin(y) = x$ et $y \in [-\pi/2 ; \pi/2]$. De même pour arccos et arctan, chacune avec son image.`,
+        R`$\lim\limits_{x \to \pm\infty} \arctan(x) = \pm\dfrac{\pi}{2}$ : le graphe de arctan a deux asymptotes horizontales.`,
       ],
       enTroisPhrases: [
         'arcsin, arccos et arctan donnent l\'angle qui a un sinus, un cosinus ou une tangente donnés.',
         'arcsin va de $[-1\\,;1]$ vers $[-\\pi/2\\,;\\pi/2]$, et arccos de $[-1\\,;1]$ vers $[0\\,;\\pi]$.',
-        'Piège : $\\arcsin(\\sin \\theta) = \\theta$ seulement si $\\theta$ est dans l\'image de arcsin.',
+        R`arctan existe pour tout réel, et son image est $\left]-\dfrac{\pi}{2}\,;\dfrac{\pi}{2}\right[$.`,
       ],
       cartes: [
-        { question: 'Que vaut $\\arccos\\left(-\\dfrac{1}{2}\\right)$ ?', reponse: '$\\dfrac{2\\pi}{3}$ : arccos ne donne jamais un angle négatif.' },
-        { question: 'Que vaut $\\arcsin\\left(\\sin \\dfrac{5\\pi}{6}\\right)$ ?', reponse: '$\\dfrac{\\pi}{6}$ : même sinus, et $\\dfrac{\\pi}{6}$ est dans $[-\\pi/2 ; \\pi/2]$.' },
-        { question: 'Que vaut $\\cos\\left(\\arcsin \\dfrac{3}{5}\\right)$ ?', reponse: '$\\sqrt{1 - \\dfrac{9}{25}} = \\dfrac{4}{5}$.' },
         { question: '$\\arcsin(2)$ existe-t-il ?', reponse: 'Non : $2 \\notin [-1;1]$, hors du domaine.' },
+        { question: R`$y = \arccos(x)$ veut dire… ?`, reponse: R`$\cos(y) = x$ et $y \in [0 ; \pi]$.` },
+        { question: R`Que vaut $\lim\limits_{x \to +\infty} \arctan(x)$ ?`, reponse: R`$\dfrac{\pi}{2}$ : la droite $y = \dfrac{\pi}{2}$ est une asymptote horizontale.` },
+        { question: R`La touche $\sin^{-1}$ donne $\arcsin(0{,}75) \approx 0{,}848$. Est-ce la seule solution de $\sin(x) = 0{,}75$ ?`, reponse: R`Non : c'est la seule de $\left[-\dfrac{\pi}{2} ; \dfrac{\pi}{2}\right]$. Il y a aussi $\pi - 0{,}848$, et tous les tours en plus.` },
       ],
+      origineCartes: ['cyclometriques:3', null, null, null],
+      origineBlocs: ['cyclometriques:0', 'cyclometriques:1', 'cyclometriques:2', 'cyclometriques:3', 'cyclometriques:4', 'cyclometriques:5', 'cyclometriques:6', 'cyclometriques:7', 'cyclometriques:8', 'cyclometriques:9', 'cyclometriques:10', 'cyclometriques:11', 'cyclometriques:12', 'cyclometriques:13', 'cyclometriques:14', 'cyclometriques:15', 'cyclometriques:16', 'cyclometriques:17', 'cyclometriques:18', 'cyclometriques:19', 'cyclometriques:20', 'cyclometriques:21', 'cyclometriques:22', 'cyclometriques:23', 'cyclometriques:24', null],
       blocks: [
         { kind: 'video', title: 'arcsin, arccos, arctan', youtubeId: 'Z6mRx1Lzgoc' },
         { kind: 'subheading', text: 'Restreindre sin, cos et tan pour les inverser' },
@@ -1036,10 +1369,10 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
           label: 'Pourquoi il faut restreindre le domaine',
           text:
             "sin(0) = 0, mais sin(π) = 0 aussi, et sin(2π) = 0… Une infinité de $x$ donnent la même image. " +
-            "Donc sin n'est pas injective sur ℝ. Et tu l'as vu au point [[#reciproques]] : sans injectivité, pas de " +
+            "Donc sin n'est pas injective sur ℝ. Et tu l'as vu au point [[#definir-reciproque]] : sans injectivité, pas de " +
             "réciproque possible. La solution : garder un seul « tour » de la fonction, le plus court " +
             "possible. Sur ce morceau, elle redevient injective (et même bijective, vers son image). C'est " +
-            "l'idée du point [[#reciproques]], appliquée à sin, cos et tan.",
+            "l'idée du point [[#restreindre-domaine]], appliquée à sin, cos et tan.",
         },
         {
           kind: 'illustration',
@@ -1117,7 +1450,7 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
           kind: 'historique',
           titre: 'Pourquoi « arcsin » et pas seulement « sin⁻¹ » ?',
           text:
-            "Tu as déjà vu, au point [[#reciproques]], que la notation $f^{-1}$ peut se confondre avec $1/f$. En 1813, " +
+            "Tu as déjà vu, au point [[#definir-reciproque]], que la notation $f^{-1}$ peut se confondre avec $1/f$. En 1813, " +
             "l'astronome et mathématicien britannique **John Herschel** introduit la notation " +
             "$\\sin^{-1}(x)$. Elle désigne la réciproque de sin, sur le modèle de la notation générale " +
             "$f^{-1}$. Problème : $\\sin^{-1}(x)$ ressemble beaucoup à $1/\\sin(x)$. Or c'est une fonction " +
@@ -1136,7 +1469,7 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
           kind: 'para',
           text:
             "Le tableau se lit aussi sur les graphes. Chaque arcfonction est le reflet du graphe de sa " +
-            "restriction par rapport à la droite $y = x$. C'est le miroir du point [[#reciproques]]. Le domaine et l'image " +
+            "restriction par rapport à la droite $y = x$. C'est le miroir du point [[#trouver-reciproque]]. Le domaine et l'image " +
             "de l'arcfonction sont ceux de la restriction, échangés :",
         },
         {
@@ -1176,7 +1509,7 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
           caption:
             "Choisis sin, cos ou tan. Le point mobile sur la restriction bijective (en orange) a toujours " +
             "son symétrique sur l'arcfonction (en vert). Le miroir est la droite y = x : c'est celui du " +
-            "point [[#reciproques]], appliqué à sin, cos et tan.",
+            "point [[#trouver-reciproque]], appliqué à sin, cos et tan.",
         },
         { kind: 'subheading', text: "D'où vient le mot « arc » ?" },
         {
@@ -1303,14 +1636,83 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
             "$\\left[-\\dfrac{\\pi}{2}\\,;\\dfrac{\\pi}{2}\\right]$ dont le sinus vaut $x$. Même logique pour " +
             "arccos et arctan, chacune avec sa propre image.",
         },
+        {
+          kind: 'exempleLibre',
+          label: 'Exemple résolu — la touche sin⁻¹ de la calculatrice',
+          blocks: [
+            {
+              kind: 'para',
+              text:
+                R`Résous $\sin(x) = 0{,}75$, en radians. Ta calculatrice a une touche $\sin^{-1}$ (parfois « Asn », ou « shift sin »). ` +
+                R`Elle calcule $\arcsin(0{,}75)$. Ce $\sin^{-1}$ veut dire arcsin, et pas $\dfrac{1}{\sin}$.`,
+            },
+            {
+              kind: 'para',
+              text:
+                R`**Ce que donne la touche.** $\arcsin(0{,}75) \approx 0{,}848$. ` +
+                R`C'est **la seule** solution de l'équation qui est dans $\left[-\dfrac{\pi}{2} ; \dfrac{\pi}{2}\right]$.`,
+            },
+            {
+              kind: 'para',
+              text:
+                R`**Les autres solutions.** Sur le cercle trigonométrique, l'angle $\pi - 0{,}848 \approx 2{,}294$ a le même sinus. ` +
+                R`Et sin se répète tous les $2\pi$. Donc $x \approx 0{,}848 + 2k\pi$ ou $x \approx 2{,}294 + 2k\pi$, avec $k$ entier.`,
+            },
+            {
+              kind: 'illustration',
+              illustration: {
+                kind: 'circleAngles',
+                points: [
+                  { angle: 0.848, label: '0,848', tone: 'good' },
+                  { angle: Math.PI - 0.848, label: '2,294', tone: 'bad' },
+                ],
+                connectPoints: true,
+                angleArcs: [{ from: -Math.PI / 2, to: Math.PI / 2, tone: 'good', radiusPx: 112 }],
+                caption:
+                  R`Les angles $0{,}848$ (vert) et $2{,}294$ (rouge) ont le même sinus $0{,}75$ : la corde qui les relie est horizontale. ` +
+                  R`Seul $0{,}848$ est sur l'arc vert $\left[-\dfrac{\pi}{2} ; \dfrac{\pi}{2}\right]$ : c'est lui que donne la touche.`,
+              },
+            },
+            {
+              kind: 'para',
+              text:
+                R`La calculatrice ne donne donc qu'**une** solution : celle qui est dans l'image de arcsin. Le cercle donne toutes les autres.`,
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'proprietes-arcfonctions',
+      number: 6,
+      title: R`Parité, sens de variation et valeurs remarquables`,
+      titreCourt: R`Parité et valeurs remarquables`,
+      partie: 'Fonctions cyclométriques',
+      essentiel: [
+        'arcsin et arctan sont croissantes et impaires ; arccos est décroissante et vérifie $\\arccos(-x) = \\pi - \\arccos(x)$.',
+        R`Pour calculer $\arcsin(a)$ sans calculatrice : cherche un angle dont le sinus vaut $a$, puis garde le seul qui est dans $[-\pi/2 ; \pi/2]$.`,
+      ],
+      enTroisPhrases: [
+        R`arcsin et arctan sont croissantes et impaires ; arccos est décroissante.`,
+        R`$\arccos(-x) = \pi - \arccos(x)$ : arccos n'est pas impaire.`,
+        R`Les valeurs remarquables se lisent sur le cercle, en gardant l'angle qui est dans l'image.`,
+      ],
+      cartes: [
+        { question: 'Que vaut $\\arccos\\left(-\\dfrac{1}{2}\\right)$ ?', reponse: '$\\dfrac{2\\pi}{3}$ : arccos ne donne jamais un angle négatif.' },
+        { question: R`arcsin est-elle paire ou impaire ?`, reponse: R`Impaire : $\arcsin(-x) = -\arcsin(x)$.` },
+        { question: R`Que vaut $\arctan\left(-\sqrt{3}\right)$ ?`, reponse: R`$-\dfrac{\pi}{3}$, car $\tan\left(-\dfrac{\pi}{3}\right) = -\sqrt{3}$ et $-\dfrac{\pi}{3}$ est dans l'image.` },
+      ],
+      origineCartes: ['cyclometriques:0', null, null],
+      origineBlocs: ['cyclometriques:25', 'cyclometriques:26', 'cyclometriques:27', 'cyclometriques:28', 'cyclometriques:29', 'cyclometriques:30', 'cyclometriques:31', 'cyclometriques:32', 'cyclometriques:33', 'cyclometriques:34', 'cyclometriques:35', 'cyclometriques:36', null, 'cyclometriques:52'],
+      blocks: [
         { kind: 'subheading', text: 'Parité et sens de variation' },
         {
           kind: 'para',
           text:
-            "La caractérisation (l'encadré plus haut) donne les conditions exactes qui définissent chaque " +
+            "La caractérisation (l'encadré du point [[#definir-arcfonctions]]) donne les conditions exactes qui définissent chaque " +
             "arcfonction. Les trois démonstrations qui suivent l'utilisent toutes. Pour prouver que $y$ " +
             "**est** $\\arcsin(x)$, il faut vérifier **deux** choses : $\\sin(y) = x$ **et** $y \\in [-\\pi/2 ; " +
-            "\\pi/2]$. Oublier la seconde, c'est tomber dans le piège ci-dessus.",
+            "\\pi/2]$. Oublier la seconde, c'est tomber dans le piège du point [[#definir-arcfonctions]].",
         },
         {
           kind: 'atelier',
@@ -1470,6 +1872,70 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
             "$\\arcsin(x) + \\arccos(x) = \\dfrac{\\pi}{2}$ (point [[#equations]]).",
           items: ['$\\arcsin(2)$ n\'existe pas : $2 \\notin [-1;1]$ (hors du domaine).'],
         },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'curvePlot',
+            curves: [
+              { fn: Math.asin, tone: 'accent', xMin: -1, xMax: 1 },
+              { fn: Math.acos, tone: 'good', xMin: -1, xMax: 1 },
+              { fn: (x) => Math.asin(x) + Math.acos(x), tone: 'bad', xMin: -1, xMax: 1 },
+            ],
+            xMin: -1.3,
+            xMax: 1.3,
+            xTicks: [-1, 0.5, 1],
+            xTickLabels: { 0.5: '1⁄2' },
+            yTicks: [Math.PI / 6, Math.PI / 3],
+            yTickLabels: { [Math.PI / 6]: 'π⁄6', [Math.PI / 3]: 'π⁄3' },
+            textLabels: [{ x: -1.25, y: Math.PI / 2 + 0.2, text: 'y = π⁄2', tone: 'bad', anchor: 'start' }],
+            points: [
+              { x: 0.5, y: Math.PI / 6, label: '', tone: 'accent' },
+              { x: 0.5, y: Math.PI / 3, label: '', tone: 'good' },
+            ],
+            fixedYRange: { min: -1.9, max: 3.4 },
+            xAxisLabel: 'x',
+            yAxisLabel: 'y',
+            caption:
+              R`En orange : $\arcsin(x)$. En vert : $\arccos(x)$. En rouge : leur somme, une droite horizontale à la hauteur $\dfrac{\pi}{2}$. ` +
+              R`En $x = \dfrac{1}{2}$, par exemple : $\dfrac{\pi}{6} + \dfrac{\pi}{3} = \dfrac{\pi}{2}$. ` +
+              R`Cette égalité $\arcsin(x) + \arccos(x) = \dfrac{\pi}{2}$ est démontrée au point [[#equations]].`,
+          },
+        },
+        {
+          kind: 'entrainement',
+          title: 'arcsin, arccos, arctan',
+          generatorId: '6gen2',
+          description: [
+            "Décide si une expression avec arcsin, arccos ou arctan existe, seule ou composée avec sin, " +
+            "cos, tan. Puis donne sa valeur exacte, sans calculatrice.",
+          ],
+          chantier: '6e-6h',
+          whereLabel: '6e (6h) → « 2. arcsin, arccos, arctan »',
+        },
+      ],
+    },
+    {
+      id: 'composer-arcfonctions',
+      number: 7,
+      title: R`Composer une arcfonction et une fonction trigonométrique`,
+      titreCourt: R`Arcfonction et trigonométrie`,
+      partie: 'Fonctions cyclométriques',
+      essentiel: [
+        '$\\sin(\\arcsin x) = x$ toujours, mais $\\arcsin(\\sin \\theta) = \\theta$ seulement si θ est dans l\'image. $\\cos(\\arcsin x) = \\sqrt{1 - x^2}$, jamais négatif.',
+      ],
+      enTroisPhrases: [
+        R`Une arcfonction défait la fonction trigonométrique qui lui correspond, mais pas dans les deux sens.`,
+        'Piège : $\\arcsin(\\sin \\theta) = \\theta$ seulement si $\\theta$ est dans l\'image de arcsin.',
+        R`$\cos(\arcsin x) = \sqrt{1 - x^2}$ : le signe vient de l'image de arcsin.`,
+      ],
+      cartes: [
+        { question: 'Que vaut $\\arcsin\\left(\\sin \\dfrac{5\\pi}{6}\\right)$ ?', reponse: '$\\dfrac{\\pi}{6}$ : même sinus, et $\\dfrac{\\pi}{6}$ est dans $[-\\pi/2 ; \\pi/2]$.' },
+        { question: 'Que vaut $\\cos\\left(\\arcsin \\dfrac{3}{5}\\right)$ ?', reponse: '$\\sqrt{1 - \\dfrac{9}{25}} = \\dfrac{4}{5}$.' },
+        { question: R`Pour quels $x$ a-t-on $\sin(\arcsin x) = x$ ?`, reponse: R`Pour tout $x \in [-1 ; 1]$, le domaine de arcsin.` },
+      ],
+      origineCartes: ['cyclometriques:1', 'cyclometriques:2', null],
+      origineBlocs: ['cyclometriques:37', 'cyclometriques:38', 'cyclometriques:39', 'cyclometriques:40', 'cyclometriques:41', 'cyclometriques:42', 'cyclometriques:43', 'cyclometriques:44', 'cyclometriques:45', 'cyclometriques:46', 'cyclometriques:47', 'cyclometriques:48', 'cyclometriques:49', 'cyclometriques:50', 'cyclometriques:51', 'cyclometriques:53', 'cyclometriques:54'],
+      blocks: [
         { kind: 'subheading', text: 'Composer une arcfonction et une fonction trigonométrique' },
         {
           kind: 'para',
@@ -1805,17 +2271,6 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
         },
         {
           kind: 'entrainement',
-          title: 'arcsin, arccos, arctan',
-          generatorId: '6gen2',
-          description: [
-            "Décide si une expression avec arcsin, arccos ou arctan existe, seule ou composée avec sin, " +
-            "cos, tan. Puis donne sa valeur exacte, sans calculatrice.",
-          ],
-          chantier: '6e-6h',
-          whereLabel: '6e (6h) → « 2. arcsin, arccos, arctan »',
-        },
-        {
-          kind: 'entrainement',
           title: 'Identités trig∘arc et arc∘trig',
           generatorId: '6gen153',
           description: [
@@ -1841,7 +2296,7 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
     },
     {
       id: 'equations',
-      number: 3,
+      number: 8,
       title: 'Équations avec fonctions cyclométriques',
       titreCourt: 'Équations avec arcfonctions',
       partie: 'Équations et dérivées',
@@ -1905,7 +2360,7 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
             {
               kind: 'para',
               text:
-                "Prends $u \\in [-1 ; 1]$ et $y = \\arccos(u)$. Par la caractérisation (point [[#cyclometriques]]), $\\cos(y) = u$ " +
+                "Prends $u \\in [-1 ; 1]$ et $y = \\arccos(u)$. Par la caractérisation (point [[#definir-arcfonctions]]), $\\cos(y) = u$ " +
                 "et $y \\in [0 ; \\pi]$.",
             },
             {
@@ -2035,7 +2490,7 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
               '$[-\\pi/2 ; \\pi/2]$ pour arcsin, $[0 ; \\pi]$ pour arccos, $]-\\pi/2 ; \\pi/2[$ ' +
               "pour arctan. Sinon, l'équation n'a **aucune solution**.",
             "Si oui, applique la fonction trigonométrique : $\\arcsin(u) = \\alpha \\iff u = \\sin(\\alpha)$ " +
-            "(caractérisation, point [[#cyclometriques]]).",
+            "(caractérisation, point [[#definir-arcfonctions]]).",
             "Résous $u = \\sin(\\alpha)$. Aucune CE à vérifier en plus : $\\sin(\\alpha)$ est " +
               'forcément dans $[-1 ; 1]$.',
           ],
@@ -2083,7 +2538,7 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
             "$\\arccos\\left(\\dfrac{\\sqrt{3}}{2}\\right) = \\dfrac{\\pi}{6}$ : les deux côtés sont égaux, et " +
             "pourtant $\\dfrac{1}{2} \\neq \\dfrac{\\sqrt{3}}{2}$. L'injectivité ne sert que pour **la même** " +
             "arcfonction des deux côtés. Avec deux arcfonctions différentes, on applique une fonction " +
-            "trigonométrique aux deux côtés, puis les identités du point [[#cyclometriques]].",
+            "trigonométrique aux deux côtés, puis les identités du point [[#composer-arcfonctions]].",
         },
         {
           kind: 'methode',
@@ -2217,7 +2672,7 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
     },
     {
       id: 'derivees',
-      number: 4,
+      number: 9,
       title: 'Dérivées des fonctions cyclométriques',
       titreCourt: 'Dérivées des arcfonctions',
       partie: 'Équations et dérivées',
@@ -2279,8 +2734,8 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
           kind: 'para',
           text:
             "Les trois formules du tableau se démontrent toutes de la même façon, en trois temps. D'abord, " +
-            "appliquer le théorème de la dérivée d'une réciproque (point [[#reciproques]]). Ensuite, faire disparaître la " +
-            "fonction trigonométrique en trop grâce à $\\cos^2 + \\sin^2 = 1$ (les identités du point [[#cyclometriques]]). " +
+            "appliquer le théorème de la dérivée d'une réciproque (point [[#deriver-reciproque]]). Ensuite, faire disparaître la " +
+            "fonction trigonométrique en trop grâce à $\\cos^2 + \\sin^2 = 1$ (les identités du point [[#composer-arcfonctions]]). " +
             "Enfin, **choisir le bon signe** en regardant dans quel intervalle se trouve l'arcfonction. " +
             "C'est ce troisième temps qui distingue arcsin de arccos, et qui produit le signe moins.",
         },
@@ -2292,7 +2747,7 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
               kind: 'para',
               text:
                 "**Étape 1 — appliquer le théorème.** arcsin est la réciproque de la restriction " +
-                "$\\sin|_{[-\\pi/2;\\pi/2]}$, dont la dérivée est cos. On applique le théorème du point [[#reciproques]], avec $f " +
+                "$\\sin|_{[-\\pi/2;\\pi/2]}$, dont la dérivée est cos. On applique le théorème du point [[#deriver-reciproque]], avec $f " +
                 "= \\sin|_{[-\\pi/2;\\pi/2]}$ et donc $f' = \\cos$. Il donne, en tout $x$ où le dénominateur ne " +
                 "s'annule pas :",
             },
@@ -2342,7 +2797,7 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
             {
               kind: 'para',
               text:
-                "Grâce à l'identité $\\arccos(x) = \\pi/2 - \\arcsin(x)$ (point précédent), la dérivée de arcsin " +
+                "Grâce à l'identité $\\arccos(x) = \\pi/2 - \\arcsin(x)$ (point [[#equations]]), la dérivée de arcsin " +
                 "suffit :",
             },
             {
@@ -2368,7 +2823,7 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
               kind: 'para',
               text:
                 "**Étape 1 — appliquer le théorème.** arccos est la réciproque de la restriction " +
-                "$\\cos|_{[0;\\pi]}$, dont la dérivée est $-\\sin$. Le théorème du point [[#reciproques]] donne donc :",
+                "$\\cos|_{[0;\\pi]}$, dont la dérivée est $-\\sin$. Le théorème du point [[#deriver-reciproque]] donne donc :",
             },
             {
               kind: 'para',
@@ -2448,7 +2903,7 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
             {
               kind: 'para',
               text:
-                "Le théorème du point [[#reciproques]] donne la même chose. Il s'applique à la restriction " +
+                "Le théorème du point [[#deriver-reciproque]] donne la même chose. Il s'applique à la restriction " +
                 "$\\tan|_{]-\\pi/2;\\pi/2[}$, dont arctan est la réciproque : $\\arctan'(x) = " +
                 "\\dfrac{1}{\\tan'(\\arctan(x))} = \\dfrac{1}{1+\\tan^2(\\arctan(x))}$.",
             },
@@ -2514,7 +2969,7 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
           label: 'Attention à l\'ordre du raisonnement',
           text:
             "La formule $\\dfrac{1}{\\sqrt{1-x^2}}$ n'est pas définie en $x = \\pm 1$. Mais cela ne prouve " +
-            "**rien** à lui seul ! Cette formule vient du théorème du point [[#reciproques]]. Ses hypothèses ne sont pas " +
+            "**rien** à lui seul ! Cette formule vient du théorème du point [[#deriver-reciproque]]. Ses hypothèses ne sont pas " +
             "vérifiées en $\\pm 1$. Or tu as vu que des hypothèses non vérifiées ne prouvent jamais la " +
             "non-dérivabilité (contre-exemple de $\\sqrt[5]{x}$). Seul le raisonnement par l'absurde " +
             "ci-dessus prouve vraiment que arcsin n'est pas dérivable en $\\pm 1$.",
@@ -2735,7 +3190,7 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
     },
     {
       id: 'graphiques',
-      number: 5,
+      number: 10,
       title: 'Reconnaître une fonction cyclométrique à son graphe',
       titreCourt: 'Reconnaître le graphe',
       partie: 'Graphes et études',
@@ -3019,7 +3474,7 @@ export const fonctionsReciproquesCyclometriques: ChapterContent = {
     },
     {
       id: 'etude',
-      number: 6,
+      number: 11,
       title: 'Étudier une fonction cyclométrique',
       titreCourt: 'Étude complète',
       partie: 'Graphes et études',

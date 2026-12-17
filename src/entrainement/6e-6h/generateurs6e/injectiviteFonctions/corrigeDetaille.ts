@@ -14,7 +14,7 @@ import {
 } from "../../ui6e/formatInjectiviteFonctions";
 import { approxFractionLatex } from "../../ui6e/formatFraction";
 import { substituer } from "../../ui6e/corrigeIntegrales1";
-import { COURS_RECIPROQUE, affine, ensembleL, finaliser, justif, ligne, lignesPropres, nb, parN, sommeTermes, terme } from "../../ui6e/corrigeReciproques";
+import { COURS_DEFINIR_RECIPROQUE, COURS_RESTREINDRE, COURS_TROUVER_RECIPROQUE, affine, ensembleL, finaliser, justif, ligne, lignesPropres, nb, parN, sommeTermes, terme } from "../../ui6e/corrigeReciproques";
 import { formatAffineLatex } from "./formatFLatex";
 
 /**
@@ -111,10 +111,10 @@ function etapeDomaine(e: E): EtapeCorrection[] {
   switch (p.famille) {
     case "puissanceAffine": {
       if (p.n > 0) {
-        ut = [texte(`Une puissance d'exposant naturel est définie pour tout réel ${COURS_RECIPROQUE}.`)];
+        ut = [texte(`Une puissance d'exposant naturel est définie pour tout réel ${COURS_DEFINIR_RECIPROQUE}.`)];
         lignes = reel("aucun dénominateur, aucune racine");
       } else {
-        ut = [texte("Un exposant négatif est un quotient : "), latex(`(${affine(p.a, p.b)})^{${p.n}}=\\dfrac{1}{(${affine(p.a, p.b)})^{${-p.n}}}`), texte(`, dont le dénominateur doit être non nul ${COURS_RECIPROQUE}.`)];
+        ut = [texte("Un exposant négatif est un quotient : "), latex(`(${affine(p.a, p.b)})^{${p.n}}=\\dfrac{1}{(${affine(p.a, p.b)})^{${-p.n}}}`), texte(`, dont le dénominateur doit être non nul ${COURS_DEFINIR_RECIPROQUE}.`)];
         lignes = lignesNonNul(p.a, p.b, "valeur où le dénominateur s'annule");
         pg = [texte("Le domaine est ℝ privé d'une valeur : on écrit "), latex(`\\mathbb{R}\\setminus\\{${nb(-p.b / p.a)}\\}`), texte(", pas seulement la valeur interdite.")];
       }
@@ -123,16 +123,16 @@ function etapeDomaine(e: E): EtapeCorrection[] {
     case "racineNieme": {
       const pair = p.n % 2 === 0;
       if (!pair && p.n > 0) {
-        ut = [texte(`Une racine d'indice impair est définie pour tout réel ${COURS_RECIPROQUE}.`)];
+        ut = [texte(`Une racine d'indice impair est définie pour tout réel ${COURS_DEFINIR_RECIPROQUE}.`)];
         lignes = reel("racine d'indice impair");
       } else if (!pair) {
-        ut = [texte("La racine (indice impair) existe toujours, mais elle est au dénominateur : elle doit être non nulle, donc "), latex(`${affine(p.a, p.b)}\\neq 0`), texte(` ${COURS_RECIPROQUE}.`)];
+        ut = [texte("La racine (indice impair) existe toujours, mais elle est au dénominateur : elle doit être non nulle, donc "), latex(`${affine(p.a, p.b)}\\neq 0`), texte(` ${COURS_DEFINIR_RECIPROQUE}.`)];
         lignes = lignesNonNul(p.a, p.b, "valeur où le dénominateur s'annule");
       } else {
         const strict = p.n < 0;
         ut = strict
-          ? [texte("Racine d'indice pair au dénominateur : son radicande doit être strictement positif, "), latex(`${affine(p.a, p.b)}>0`), texte(` ${COURS_RECIPROQUE}.`)]
-          : [texte("Racine d'indice pair : son radicande doit être positif ou nul, "), latex(`${affine(p.a, p.b)}\\geq 0`), texte(` ${COURS_RECIPROQUE}.`)];
+          ? [texte("Racine d'indice pair au dénominateur : son radicande doit être strictement positif, "), latex(`${affine(p.a, p.b)}>0`), texte(` ${COURS_DEFINIR_RECIPROQUE}.`)]
+          : [texte("Racine d'indice pair : son radicande doit être positif ou nul, "), latex(`${affine(p.a, p.b)}\\geq 0`), texte(` ${COURS_DEFINIR_RECIPROQUE}.`)];
         lignes = lignesSigne(p.a, p.b, strict, strict ? "radicande strictement positif" : "radicande positif ou nul");
         pg = p.a < 0 ? [texte("On divise par un nombre négatif : le sens de l'inégalité change.")] : strict ? [texte("La racine est au dénominateur : l'inégalité est stricte, la borne est exclue.")] : null;
       }
@@ -140,29 +140,29 @@ function etapeDomaine(e: E): EtapeCorrection[] {
     }
     case "puissanceMonome": {
       if (p.n > 0) {
-        ut = [texte(`Un polynôme est défini pour tout réel ${COURS_RECIPROQUE}.`)];
+        ut = [texte(`Un polynôme est défini pour tout réel ${COURS_DEFINIR_RECIPROQUE}.`)];
         lignes = reel("aucun dénominateur, aucune racine");
       } else {
         const m = -p.n;
-        ut = [texte("Un exposant négatif est un quotient : "), latex(`x^{${p.n}}=\\dfrac{1}{x^{${m}}}`), texte(`, dont le dénominateur doit être non nul ${COURS_RECIPROQUE}.`)];
+        ut = [texte("Un exposant négatif est un quotient : "), latex(`x^{${p.n}}=\\dfrac{1}{x^{${m}}}`), texte(`, dont le dénominateur doit être non nul ${COURS_DEFINIR_RECIPROQUE}.`)];
         lignes = [ligne(`x^{${m}}=0`, "valeur où le dénominateur s'annule"), ligne("x=0", `seul nombre dont la puissance ${m} est nulle`)];
       }
       break;
     }
     case "racinePlusConstante": {
-      ut = [texte("Racine carrée : son radicande doit être positif ou nul, "), latex(`${affine(p.a, p.b)}\\geq 0`), texte(` ${COURS_RECIPROQUE}.`)];
+      ut = [texte("Racine carrée : son radicande doit être positif ou nul, "), latex(`${affine(p.a, p.b)}\\geq 0`), texte(` ${COURS_DEFINIR_RECIPROQUE}.`)];
       lignes = lignesSigne(p.a, p.b, false, "radicande positif ou nul");
       if (p.a < 0) pg = [texte("On divise par un nombre négatif : le sens de l'inégalité change.")];
       break;
     }
     case "homographique": {
-      ut = [texte("Quotient : le dénominateur doit être non nul, "), latex(`${affine(p.c, p.d)}\\neq 0`), texte(` ${COURS_RECIPROQUE}.`)];
+      ut = [texte("Quotient : le dénominateur doit être non nul, "), latex(`${affine(p.c, p.d)}\\neq 0`), texte(` ${COURS_DEFINIR_RECIPROQUE}.`)];
       lignes = lignesNonNul(p.c, p.d, "valeur où le dénominateur s'annule");
       pg = [texte("Le domaine est ℝ privé d'une valeur : on écrit "), latex(`\\mathbb{R}\\setminus\\{${nb(-p.d / p.c)}\\}`), texte(", pas seulement la valeur interdite.")];
       break;
     }
     case "quadratique": {
-      ut = [texte(`Un polynôme est défini pour tout réel ${COURS_RECIPROQUE}.`)];
+      ut = [texte(`Un polynôme est défini pour tout réel ${COURS_DEFINIR_RECIPROQUE}.`)];
       lignes = reel("aucun dénominateur, aucune racine");
       break;
     }
@@ -330,7 +330,7 @@ function etapeInjectivite(e: E, cote: CoteBranche): EtapeCorrection[] {
   const sq = "b";
   if (e.injective) {
     return [
-      utilise(sq, [texte("f est injective si deux images égales ont forcément le même antécédent : "), latex("f(x_{1})=f(x_{2})\\Rightarrow x_{1}=x_{2}"), texte(` ${COURS_RECIPROQUE}.`)]),
+      utilise(sq, [texte("f est injective si deux images égales ont forcément le même antécédent : "), latex("f(x_{1})=f(x_{2})\\Rightarrow x_{1}=x_{2}"), texte(` ${COURS_DEFINIR_RECIPROQUE}.`)]),
       calcul(sq, lignesInjective(e)),
       resultat(sq, [texte("Oui : f est injective sur "), latex(`\\text{dom}(f)=${ensembleL(e.domaine)}`), texte(".")]),
     ];
@@ -355,7 +355,7 @@ function etapeInjectivite(e: E, cote: CoteBranche): EtapeCorrection[] {
   return [
     utilise(sq, [
       texte("Pour montrer que f n'est pas injective, un contre-exemple suffit : deux réels distincts de même image. Sur une moitié du domaine limitée par l'axe de symétrie, f redevient injective "),
-      texte(`${COURS_RECIPROQUE}.`),
+      texte(`${COURS_RESTREINDRE}.`),
     ]),
     calcul(sq, lignes),
     resultat(sq, [
@@ -496,7 +496,7 @@ function etapeReciproque(e: E, cote: CoteBranche): EtapeCorrection[] {
       texte(", on pose "),
       latex("y=f(x)"),
       texte(", on échange les rôles de x et de y, puis on isole y "),
-      texte(`${COURS_RECIPROQUE}.`),
+      texte(`${COURS_TROUVER_RECIPROQUE}.`),
     ]),
     calcul(sq, lignesIsolerY(e, cote)),
     resultat(sq, [latex(`f^{-1}(x)=${recip}`)]),
@@ -585,8 +585,8 @@ function etapeImage(e: E): EtapeCorrection[] {
   const p = e.parametres;
   const ut: Fragments =
     p.famille === "homographique"
-      ? [texte("L'image de f est le domaine de sa réciproque : "), latex("\\text{Im}(f)=\\text{dom}(f^{-1})"), texte(`, avec la réciproque de l'étape c ${COURS_RECIPROQUE}.`)]
-      : [texte("On encadre f(x) à partir de la fonction de référence qui la compose, puis on vérifie que toutes les valeurs de l'encadrement sont atteintes "), texte(`${COURS_RECIPROQUE}.`)];
+      ? [texte("L'image de f est le domaine de sa réciproque : "), latex("\\text{Im}(f)=\\text{dom}(f^{-1})"), texte(`, avec la réciproque de l'étape c ${COURS_DEFINIR_RECIPROQUE}.`)]
+      : [texte("On encadre f(x) à partir de la fonction de référence qui la compose, puis on vérifie que toutes les valeurs de l'encadrement sont atteintes "), texte(`${COURS_DEFINIR_RECIPROQUE}.`)];
   const pg: Fragments | null =
     p.famille === "quadratique" && canonique(e).a < 0
       ? [texte("Ici a < 0 : la parabole est tournée vers le bas, l'image est limitée vers le haut.")]
@@ -607,7 +607,7 @@ function etapeBijection(e: E, cote: CoteBranche): EtapeCorrection[] {
   const X = ensembleL(intervalleCote(e, cote));
   const Y = ensembleL(e.image);
   return [
-    utilise(sq, [texte("Une fonction injective sur X est une bijection de X sur son image "), latex("Y=f(X)"), texte(` ${COURS_RECIPROQUE}.`)]),
+    utilise(sq, [texte("Une fonction injective sur X est une bijection de X sur son image "), latex("Y=f(X)"), texte(` ${COURS_DEFINIR_RECIPROQUE}.`)]),
     calcul(sq, [ligne(`X=${X}`, e.injective ? "f est injective sur tout son domaine (étape b)" : "intervalle d'injectivité retenu (étape b)"), ligne(`Y=${Y}`, "image (étape d)")]),
     resultat(sq, [texte("f est une bijection de "), latex(X), texte(" sur "), latex(Y), texte(".")]),
     piege(sq, e.injective ? [texte("L'ensemble d'arrivée est l'image de f, pas ℝ : sinon f ne serait pas surjective.")] : [texte("X est la moitié retenue à l'étape b (celle de la réciproque), et l'arrivée est l'image, pas ℝ.")]),

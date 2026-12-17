@@ -4,7 +4,7 @@ import type { EtapeCorrection, FragmentConsigne, LigneCalcul } from "../../../ex
 import { calcul, latex, piege, resultat, texte, utilise, verification } from "../../../export/corrigeTableau";
 import { BANQUES_ARC } from "../cyclometrique/banqueAngles";
 import { formatExpressionLatex } from "../../ui6e/formatFonctionsCyclometriques";
-import { COURS_CYCLO, DOMAINE_ARC, IMAGE_ARC, NOM_ARC, finaliser, justif, ligne } from "../../ui6e/corrigeReciproques";
+import { COURS_COMPOSER_ARC, COURS_PROPRIETES_ARC, DOMAINE_ARC, IMAGE_ARC, NOM_ARC, finaliser, justif, ligne } from "../../ui6e/corrigeReciproques";
 
 /**
  * Corrigé détaillé « comme au tableau » de `6gen2` (valeurs cyclométriques : existence et calcul)
@@ -88,7 +88,7 @@ export function correctionDetailleeFonctionsCyclometriques(e: E): EtapeCorrectio
     case "directe": {
       const v: ValeurExacte = { latex: e.nombreLatex, numerique: e.nombreNumerique };
       etapes.push(
-        utilise(SQ, [...definition(e.arcfonction), texte(` ${COURS_CYCLO}.`)]),
+        utilise(SQ, [...definition(e.arcfonction), texte(` ${COURS_PROPRIETES_ARC}.`)]),
         calcul(SQ, [ligneDomaine(e.arcfonction, v), ligneAngle(e.arcfonction, e.nombreLatex, e.valeurLatex)]),
         resultatEtape(e, []),
       );
@@ -101,7 +101,7 @@ export function correctionDetailleeFonctionsCyclometriques(e: E): EtapeCorrectio
       const lignes: LigneCalcul[] = [ligne(`${NOM_TRIG[e.trigfonction]}\\left(${e.theta.angle.latex}\\right)=${v.latex}`, justifValeur(e.theta)), ligneDomaine(e.arcfonction, v)];
       if (e.existe) lignes.push(ligneAngle(e.arcfonction, v.latex, e.valeurLatex as string));
       etapes.push(
-        utilise(SQ, [texte(`On calcule d'abord ${LETTRES_TRIG[e.trigfonction] === "tangente" ? "la tangente" : `le ${LETTRES_TRIG[e.trigfonction]}`} de l'angle donné, puis on applique la définition : `), ...definition(e.arcfonction), texte(` ${COURS_CYCLO}.`)]),
+        utilise(SQ, [texte(`On calcule d'abord ${LETTRES_TRIG[e.trigfonction] === "tangente" ? "la tangente" : `le ${LETTRES_TRIG[e.trigfonction]}`} de l'angle donné, puis on applique la définition : `), ...definition(e.arcfonction), texte(` ${COURS_COMPOSER_ARC}.`)]),
         calcul(SQ, lignes),
         resultatEtape(e, [latex(`${NOM_ARC[e.arcfonction]}\\left(${v.latex}\\right)`), texte(` n'est pas défini, car ${v.latex.startsWith("-") ? "la valeur est inférieure à −1" : "la valeur dépasse 1"}.`)]),
       );
@@ -141,7 +141,7 @@ export function correctionDetailleeFonctionsCyclometriques(e: E): EtapeCorrectio
         }
       }
       etapes.push(
-        utilise(SQ, [texte("On applique d'abord la définition : "), ...definition(e.arcfonction), texte(", puis on calcule "), texte(`${LETTRES_TRIG[e.trigfonction] === "tangente" ? "la tangente" : `le ${LETTRES_TRIG[e.trigfonction]}`} de cet angle ${COURS_CYCLO}.`)]),
+        utilise(SQ, [texte("On applique d'abord la définition : "), ...definition(e.arcfonction), texte(", puis on calcule "), texte(`${LETTRES_TRIG[e.trigfonction] === "tangente" ? "la tangente" : `le ${LETTRES_TRIG[e.trigfonction]}`} de cet angle ${COURS_COMPOSER_ARC}.`)]),
         calcul(SQ, lignes),
         resultatEtape(e, raison),
       );

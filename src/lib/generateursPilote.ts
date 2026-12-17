@@ -29,11 +29,11 @@ export interface GeneratorConfig {
  * sinon en collision avec celle du chapitre 1 (équations cyclométriques, 6gen3) — toute recherche
  * dans cette table DOIT filtrer sur les deux clés, jamais `sectionId` seul. */
 export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
-  { chapitreSlug: 'fonctions-reciproques-cyclometriques', sectionId: 'reciproques', generatorId: '6gen1', label: '' },
-  { chapitreSlug: 'fonctions-reciproques-cyclometriques', sectionId: 'reciproques', generatorId: '6gen154', label: 'Graphe de la réciproque (6gen154)', processus: 2 },
-  { chapitreSlug: 'fonctions-reciproques-cyclometriques', sectionId: 'reciproques', generatorId: '6gen155', label: "Dérivée d'une réciproque en un point (6gen155)", processus: 2 },
-  { chapitreSlug: 'fonctions-reciproques-cyclometriques', sectionId: 'cyclometriques', generatorId: '6gen2', label: '' },
-  { chapitreSlug: 'fonctions-reciproques-cyclometriques', sectionId: 'cyclometriques', generatorId: '6gen153', label: 'Identités trig∘arc et arc∘trig (6gen153)', processus: 2 },
+  { chapitreSlug: 'fonctions-reciproques-cyclometriques', sectionId: 'definir-reciproque', generatorId: '6gen1', label: '' },
+  { chapitreSlug: 'fonctions-reciproques-cyclometriques', sectionId: 'trouver-reciproque', generatorId: '6gen154', label: 'Graphe de la réciproque (6gen154)', processus: 2 },
+  { chapitreSlug: 'fonctions-reciproques-cyclometriques', sectionId: 'deriver-reciproque', generatorId: '6gen155', label: "Dérivée d'une réciproque en un point (6gen155)", processus: 2 },
+  { chapitreSlug: 'fonctions-reciproques-cyclometriques', sectionId: 'proprietes-arcfonctions', generatorId: '6gen2', label: '' },
+  { chapitreSlug: 'fonctions-reciproques-cyclometriques', sectionId: 'composer-arcfonctions', generatorId: '6gen153', label: 'Identités trig∘arc et arc∘trig (6gen153)', processus: 2 },
   { chapitreSlug: 'fonctions-reciproques-cyclometriques', sectionId: 'equations', generatorId: '6gen3', label: '' },
   { chapitreSlug: 'fonctions-reciproques-cyclometriques', sectionId: 'derivees', generatorId: '6gen4', label: '' },
   { chapitreSlug: 'fonctions-reciproques-cyclometriques', sectionId: 'graphiques', generatorId: '6gen5', label: '', processus: 3 },
@@ -41,7 +41,7 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'fonctions-reciproques-cyclometriques', sectionId: 'derivees', generatorId: '6gen156', label: 'Problèmes avec arcfonctions (6gen156)', processus: 3 },
   { chapitreSlug: 'fonctions-reciproques-cyclometriques', sectionId: 'etude', generatorId: '6gen157', label: 'Étude d\'une fonction cyclométrique (6gen157)', processus: 3 },
   { chapitreSlug: 'fonctions-reciproques-cyclometriques', sectionId: 'graphiques', generatorId: '6gen158', label: 'Lire une transformée c + k·arc(mx + n) (6gen158)', processus: 2 },
-  { chapitreSlug: 'fonctions-reciproques-cyclometriques', sectionId: 'cyclometriques', generatorId: '6gen159', label: 'Restreindre pour inverser (6gen159)', processus: 2 },
+  { chapitreSlug: 'fonctions-reciproques-cyclometriques', sectionId: 'composer-arcfonctions', generatorId: '6gen159', label: 'Restreindre pour inverser (6gen159)', processus: 2 },
   { chapitreSlug: 'fonctions-exponentielles', sectionId: 'limites', generatorId: '6gen6', label: 'Calcul de limites (6gen6)' },
   { chapitreSlug: 'fonctions-exponentielles', sectionId: 'limites', generatorId: '6gen145', label: 'Limites de référence et croissances comparées (6gen145)', processus: 2 },
   { chapitreSlug: 'fonctions-exponentielles', sectionId: 'limites', generatorId: '6gen146', label: 'Puissances à exposant réel sans calculatrice (6gen146)', processus: 1 },
