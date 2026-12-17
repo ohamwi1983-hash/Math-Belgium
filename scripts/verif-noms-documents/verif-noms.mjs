@@ -266,6 +266,33 @@ function baseCoffre(apres) {
 
 const titresListe = (page) => page.locator('.coffre-liste .coffre-ligne-titre').allInnerTexts()
 
+/** Ordinateur : la fiche montre l'aperçu de la copie figée (iframe `srcdoc`, décompressée à la demande) ; on attend que
+ * son texte soit là, puis le rendu des polices, avant une capture (sinon le cadre est photographié vide). */
+async function apercuCharge(page) {
+  const iframe = page.locator('.coffre-fiche .coffre-figees-bloc .coffre-apercu iframe').first()
+  if ((await page.locator('.coffre-fiche .coffre-figees-bloc').count()) === 0) return true
+  await iframe.waitFor({ timeout: 30000 })
+  const cadre = await (await iframe.elementHandle()).contentFrame()
+  await cadre.waitForFunction(() => document.body && document.body.innerText.trim().length > 200, null, { timeout: 30000 })
+  await cadre.evaluate(() => document.fonts?.ready)
+  await page.waitForTimeout(800)
+  return (await cadre.evaluate(() => document.body.innerText.trim().length)) > 200
+}
+
+/** Capture d'une zone plus haute que la fenêtre (ordinateur) : Chromium ne peint pas une iframe hors de la fenêtre (la
+ * capture d'élément « recolle » des morceaux défilés, l'aperçu y restait blanc alors que son texte était chargé) — la
+ * fenêtre est donc agrandie à la hauteur de la zone le temps de la capture, puis remise. */
+async function captureEntiere(page, nom, sel) {
+  const vue = page.viewportSize()
+  const h = await page.locator(sel).first().evaluate((e) => Math.ceil(e.getBoundingClientRect().height))
+  await page.setViewportSize({ width: vue.width, height: Math.min(h + 200, 7800) })
+  await page.waitForTimeout(600)
+  await apercuCharge(page)
+  await capture(page, nom, sel)
+  await page.setViewportSize(vue)
+  await page.waitForTimeout(300)
+}
+
 async function phaseCoffre(browser, apres, { mobile = false, sombre = false } = {}) {
   const suffixe = `${mobile ? 'telephone' : 'ordinateur'}-${sombre ? 'sombre' : 'clair'}`
   console.log(`\n== Mes documents : tri par nom / date, filtre par classe (${suffixe})`)
@@ -276,13 +303,17 @@ async function phaseCoffre(browser, apres, { mobile = false, sombre = false } = 
   await page.locator('select[data-action="trier"]').selectOption('nom')
   const parNom = ['1 – 4e A – Interro second degré', '2 – 4e B – Contrôle fonctions (à corriger)', '3 – Évaluation — La fonction du second degré', '4 – 4e A – Interro second degré', '5 – 4e A – Ancienne interro', '10 – 4e B – Bilan', 'Évaluation — Suites']
   verifier(JSON.stringify(await titresListe(page)) === JSON.stringify(parNom), `nom : tri naturel (${(await titresListe(page)).join(' | ')})`)
-  await capture(page, `02-mes-documents-tri-nom-${suffixe}`, mobile ? undefined : '.coffre-contenu')
+  if (!mobile) verifier(await apercuCharge(page), 'aperçu de la copie figée chargé avant la capture (mes-documents-tri-nom)')
+  if (mobile) await capture(page, `02-mes-documents-tri-nom-${suffixe}`)
+  else await captureEntiere(page, `02-mes-documents-tri-nom-${suffixe}`, '.coffre-contenu')
   await page.locator('select[data-action="trier"]').selectOption('nom-inverse')
   verifier(JSON.stringify(await titresListe(page)) === JSON.stringify([...parNom].reverse()), 'nom : Z → A')
   await page.locator('select[data-action="trier"]').selectOption('anciens')
   verifier(JSON.stringify(await titresListe(page)) === JSON.stringify([...recents].reverse()), 'date : anciens d’abord')
   await page.locator('select[data-action="trier"]').selectOption('recents')
-  await capture(page, `03-mes-documents-tri-date-${suffixe}`, mobile ? undefined : '.coffre-contenu')
+  if (!mobile) verifier(await apercuCharge(page), 'aperçu de la copie figée chargé avant la capture (mes-documents-tri-date)')
+  if (mobile) await capture(page, `03-mes-documents-tri-date-${suffixe}`)
+  else await captureEntiere(page, `03-mes-documents-tri-date-${suffixe}`, '.coffre-contenu')
   await page.locator('select[data-action="trier"]').selectOption('nom')
   await aller(page, '/coffre', '.coffre-liste .coffre-ligne', 1000)
   verifier((await page.locator('select[data-action="trier"]').inputValue()) === 'nom' && (await titresListe(page))[0] === parNom[0], 'tri mémorisé dans le navigateur')
@@ -293,7 +324,9 @@ async function phaseCoffre(browser, apres, { mobile = false, sombre = false } = 
   await page.locator('.coffre-classes button', { hasText: '4e B' }).click()
   verifier(JSON.stringify(await titresListe(page)) === JSON.stringify(['2 – 4e B – Contrôle fonctions (à corriger)', '10 – 4e B – Bilan']), `4e B : ses deux documents (${(await titresListe(page)).join(' | ')})`)
   verifier(/2 documents affichés sur 7/.test(norm(await page.locator('.coffre-compte').innerText())), 'compteur « 2 documents affichés sur 7 »')
-  await capture(page, `04-mes-documents-filtre-classe-${suffixe}`, mobile ? undefined : '.coffre-contenu')
+  if (!mobile) verifier(await apercuCharge(page), 'aperçu de la copie figée chargé avant la capture (mes-documents-filtre-classe)')
+  if (mobile) await capture(page, `04-mes-documents-filtre-classe-${suffixe}`)
+  else await captureEntiere(page, `04-mes-documents-filtre-classe-${suffixe}`, '.coffre-contenu')
   await page.locator('.coffre-classes button', { hasText: '2025-2026' }).click()
   verifier(JSON.stringify(await titresListe(page)) === JSON.stringify(['5 – 4e A – Ancienne interro']), '4e A de l’an passé : distincte de la 4e A de cette année')
   await page.locator('.coffre-classes button', { hasText: 'Sans classe' }).click()
