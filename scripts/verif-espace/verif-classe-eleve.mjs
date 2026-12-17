@@ -81,7 +81,7 @@ const DEVOIRS = [
 const SEANCES = [
   { date: '2026-11-26', heure: '3e heure', ...LOG, titre: 'Logarithmes', etapes: [point('equations', 7, 'Résoudre une équation exponentielle ou logarithmique')] },
   { date: '2026-11-25', heure: '2e heure', ...LOG, titre: 'Logarithmes', etapes: [point('calculer-logarithmes', 4, 'Calculer avec les logarithmes', 'la définition, le produit et le quotient')] },
-  { date: '2026-11-23', heure: '4e heure', niveau: '6e-6h', chapitre: 'fonctions-exponentielles', titre: 'Exponentielles', etapes: [point('problemes', 7, 'Exponentielles : problèmes')] },
+  { date: '2026-11-23', heure: '4e heure', niveau: '6e-6h', chapitre: 'fonctions-exponentielles', titre: 'Exponentielles', etapes: [point('reconnaitre-exponentielle', 5, 'Reconnaître un accroissement de type exponentiel')] },
   // Séance antérieure du chapitre en cours (publiée depuis le 04/12/2026 pour « Le chapitre en cours »), jamais dans « Mes dernières séances ».
   { date: '2026-11-05', heure: '3e heure', ...LOG, titre: 'Logarithmes', etapes: [point('calculer-logarithmes', 4, 'Calculer avec les logarithmes')] },
 ]
