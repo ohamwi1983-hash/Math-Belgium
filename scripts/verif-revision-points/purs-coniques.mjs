@@ -5,7 +5,7 @@
 // (→ tangente en un point, pente ou point donné) et `optique` (→ `proprietes-optiques`, un seul héritier, une démonstration
 // ajoutée au milieu) ; `airefocale` et `intersection` gardent leur id (nouvelle partie, renvois retouchés).
 //
-//   node scripts/verif-revision-points/purs-coniques.mjs [commit-de-reference]   (défaut : 4612db4c)
+//   node scripts/verif-revision-points/purs-coniques.mjs [commit-de-reference]   (défaut : 4be0b236 : main juste avant la fusion, avec les liens vers « Lieux géométriques » déjà mis à jour par leur redécoupage)
 //
 // (a) CONTENU : chaque bloc et chaque carte d'avant est retrouvé à sa place, IDENTIQUE (JSON), sauf les textes retouchés à
 //     dessein (`RETOUCHES`, formules `$…$` gardées) ; questions « Formule », démonstrations et compréhension retrouvées.
@@ -16,7 +16,7 @@ import { execFileSync } from 'node:child_process'
 import { writeFileSync, rmSync } from 'node:fs'
 import { createServer } from 'vite'
 
-const REF = process.argv[2] ?? '4612db4c'
+const REF = process.argv[2] ?? '4be0b236'
 const SLUG = 'coniques'
 const NIVEAU = '6e-6h'
 const CHEMIN = `src/content/chapters/${NIVEAU}/${SLUG}.ts`
