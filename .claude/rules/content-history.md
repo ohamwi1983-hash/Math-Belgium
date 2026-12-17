@@ -5754,8 +5754,14 @@ coupé. Ids comparés aux sections des autres années (6e (4h) `analytique-espac
 - **Preuves** : `scripts/verif-revision-points/purs-geometrie-espace.mjs` (794 contrôles : 159 anciens blocs (157 identiques,
   2 retouchés), 25 nouveaux ; cartes, « Formule », démonstrations, compréhension, tables, stockages, carnet — la sous-partie
   « Intersection de deux plans » va au point 9 —, ordre, plans, corrections, liens des autres années),
-  `navigateur-geometrie-espace.mjs` (Playwright, faux Supabase, classe 4e C, anciennes adresses) et `chapitre.mjs` avec
-  `CHAPITRE_VERIF=geometrie-espace` (390 ⁄ 1 280 px, clair ⁄ sombre, blocs repliés ouverts avant capture : option `ouvrir`).
+  `navigateur-geometrie-espace.mjs` (Playwright, faux Supabase, classe 4e C, anciennes adresses : 28 contrôles) et
+  `chapitre.mjs` avec `CHAPITRE_VERIF=geometrie-espace` (319 contrôles : 390 ⁄ 1 280 px, clair ⁄ sombre, 0 « $ », 0 erreur
+  KaTeX, 0 débordement, 0 erreur console ; tiroirs et pas à pas ouverts avant capture : option `ouvrir`). Pièges trouvés au
+  rendu : la légende (`caption`) d'un `featureTable` est du texte BRUT (des « $ » restaient visibles) ; « F′ » dans une
+  formule s'écrit `$F'$` (le caractère ′ y donnait « F/ »). Espace professeur : `verif.mjs` (382) et `verif-pas-compris.mjs`
+  (867) repassent sans fixture à changer (elles ne citent pas ce chapitre). Non-régression : les douze `purs*.mjs` des
+  redécoupages précédents (l'un après l'autre), `verif-guide` (1 417), `verif-contenu` (539), `verif-galeries` (225),
+  `npm run build` complet (144 pages).
 
 ## 5e (4h), Chapitre 2 — lots B, C et D de l'audit (générateurs 5gen6–5gen13)
 
