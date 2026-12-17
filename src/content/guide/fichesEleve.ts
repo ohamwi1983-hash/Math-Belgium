@@ -84,8 +84,7 @@ export const FICHES_ELEVE: Fiche[] = [
     etapes: [
       'Touche **M’entraîner** (en bas sur téléphone). Choisis ton chapitre.',
       'Commence par les exercices **à revoir**, puis les **nouveaux**. Les exercices **réussis** sont à la fin.',
-      'Écris ta réponse, puis touche **Valider**.',
-      'Tu hésites ? Touche **Aide** : elle rappelle la règle, sans donner la réponse.',
+      'Écris ta réponse, puis touche **Valider**. Tu hésites ? Touche **Aide** : elle rappelle la règle, sans donner la réponse.',
       'À la fin, tu vois ton bilan. Touche **Un autre exercice** pour continuer.',
       'Tu veux un type précis ? Touche **Type d’exercice**, choisis, puis **Nouvel exercice de ce type**. Les suivants restent de ce type.',
       'Tu préfères tout l’énoncé d’un coup ? En haut, touche **Énoncé complet**. Résous sur papier, puis touche **Voir la résolution détaillée**.',
