@@ -5970,7 +5970,7 @@ exercices 1–13).
   point 10 — tableau de 1⁄x, exemple « un rectangle d'aire 12 cm² » (h = 12⁄b, b > 0, b = 4,8 pour h = 2,5), « À quoi ça sert ? »
   prix d'un t-shirt c(x) = 4 + 60⁄x ; point 11 — définition par cas, |x + 2|, |x| − 1, |2x|, exemple |x² − 2x − 3|, attention
   √(x²) = |x| ; point 13 — quatre lignes du tableau S10 sur √x, attention « un k négatif ajoute une symétrie » (√(−2x) par
-  (−2 ; 2), −2√x par (4 ; −4)). Cartes nouvelles (26), synthèse (items « Fonction et domaine », « Parité », ordre des points).
+  (−2 ; 2), −2√x par (4 ; −4)). Cartes nouvelles (24), synthèse (items « Fonction et domaine », « Parité », ordre des points).
 - **Retouches** (5, formules identiques) : titres des deux vidéos sans « Avant de commencer » ; intuition « miroir ou
   demi-tour » : « les deux courbes ci-dessous » (au lieu des 6 courbes, restées dans d'autres points) ; courbe composite « de
   formes différentes » (les familles viennent après) ; révision : piège « vu au point [[#inverse]] » (au lieu de « au début
