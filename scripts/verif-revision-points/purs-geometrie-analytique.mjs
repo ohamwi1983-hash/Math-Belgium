@@ -83,6 +83,13 @@ const NOUVEAUX = [
 // Questions de compréhension nouvelles (points nés du redécoupage sans question d'avant).
 const COMPREHENSION_NOUVELLES = [/deux points de même abscisse/]
 
+// La 4e « La fonction du second degré » a été redécoupée en parallèle (17/12/2026) : ses liens suivis dans les `utilise`
+// de ce chapitre sont ramenés à ses anciens ids avant la comparaison « inchangé ».
+const versAvantSecondDegre = (t) =>
+  t
+    .replace(/fonction-second-degre#forme-canonique(?![a-z0-9-])/g, 'fonction-second-degre#transformer')
+    .replace(/fonction-second-degre#allure-parabole(?![a-z0-9-])/g, 'fonction-second-degre#etudier')
+
 const copies = []
 const copier = (chemin, contenu) => {
   writeFileSync(chemin, contenu)
@@ -170,7 +177,7 @@ try {
     if (!ANCIENS[s.id]) {
       const { ajout, partie, cartes: nCartes } = GARDES[s.id]
       egal(sectionApres(s.id).blocks.length, s.blocks.length + ajout, `${s.id} : même nombre de blocs (+${ajout} à la fin)`)
-      for (const champ of ['essentiel', 'enTroisPhrases', 'utilise', 'title', 'kicker', 'titreCourt']) egal(sectionBrute(s.id)[champ], s[champ], `${s.id} : « ${champ} » inchangé`)
+      for (const champ of ['essentiel', 'enTroisPhrases', 'utilise', 'title', 'kicker', 'titreCourt']) egal(champ === 'utilise' && sectionBrute(s.id)[champ] ? JSON.parse(versAvantSecondDegre(JSON.stringify(sectionBrute(s.id)[champ]))) : sectionBrute(s.id)[champ], s[champ], `${s.id} : « ${champ} » inchangé`)
       egal(sectionBrute(s.id).cartes.slice(0, s.cartes.length), s.cartes, `${s.id} : cartes d'avant inchangées, à leur rang`)
       egal(sectionBrute(s.id).cartes.length, s.cartes.length + nCartes, `${s.id} : +${nCartes} carte(s) à la fin`)
       egal(sectionBrute(s.id).partie, partie, `${s.id} : partie « ${partie} »`)

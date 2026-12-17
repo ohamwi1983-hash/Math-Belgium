@@ -24,7 +24,12 @@ const verifier = (cond, message) => {
   }
 }
 // JSON sans les fonctions (courbes) : les blocs sont des données.
-const j = (x) => JSON.stringify(x, (k, v) => (typeof v === 'function' ? `fn:${v.toString()}` : v))
+// Lien suivi vers la géométrie analytique plane, redécoupée après coup : « reperer » → « vectorielle-parametriques ».
+const j = (x) =>
+  JSON.stringify(x, (k, v) => (typeof v === 'function' ? `fn:${v.toString()}` : v)).replace(
+    /geometrie-analytique-plane#vectorielle-parametriques(?![a-z0-9-])/g,
+    'geometrie-analytique-plane#reperer',
+  )
 
 writeFileSync(COPIE, execFileSync('git', ['show', `${REF}:${CHEMIN}`], { encoding: 'utf8', maxBuffer: 64 << 20 }))
 const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error', optimizeDeps: { noDiscovery: true, entries: [] } })
