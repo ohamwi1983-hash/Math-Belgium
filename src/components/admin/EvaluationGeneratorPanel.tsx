@@ -12,6 +12,8 @@ import { cartoucheDepuisCompte, ecoleParDefaut, messageErreur, plansLocauxAImpor
 import { ajusterUnites, messageAjustement as texteAjustement, type UnitePoints } from '../../lib/ajusterPoints'
 import { documentsRecents, lirePreparation, lireRattachement, texteModifie, titreParDefaut, typesDuPanneau, type GenreDocument, type RattachementDocument } from '../../lib/documentConception'
 import { ajouterVersion, classesDeLAnnee, listerClassesConception, MESSAGE_0021, type ClasseConception } from '../../lib/documentConceptionDonnees'
+import { avecTitreHtml, composerNom, lireNumero, nomAvecNumero, nomFichierDocument, titreFichierDocument, numeroDansNom, numeroDuDocument, prochainNumero, quoiDuDocument, remplacerNumero } from '../../lib/nomDocument'
+import { useFormatNomDocuments } from '../../lib/formatNomCompte'
 import { LEVELS } from '../../content/chaptersIndex'
 import { numeroAffichePoint, ordrePointsCourant, prefixeNumeroPoint, reglagePointsDe } from '../../lib/ordrePoints'
 
@@ -210,10 +212,6 @@ function nombreFrPanneau(x: number): string {
   return String(Math.round(x * 100) / 100).replace('.', ',')
 }
 
-function slugFichier(texte: string): string {
-  return texte.replace(/[\\/:*?"<>|]/g, '-').trim()
-}
-
 /** Compteur +/- partagé par toutes les lignes du tableau (démonstration/compréhension/vrai-faux/
  * exercice) — remplace l'ancien `<input type="number">` brut, plus confortable au doigt. */
 function Stepper({
@@ -326,11 +324,20 @@ export function EvaluationGeneratorPanel({
    * voir `EVALUATION_BASE_URL_PAR_LEVELSLUG`) : coché via `.admin-eval-chapitre-chip`, jamais un
    * `<select>` simple dès que `!verrouille`. En mode `verrouille`, reste figé à `[verrouille.chapitreSlug]`. */
   const [chapitresSlugs, setChapitresSlugs] = useState<string[]>(verrouille ? [verrouille.chapitreSlug] : [CHAPITRE_FONCTIONNEL_SLUG])
-  /** Nom du document (en haut du panneau, 09/12/2026) : tant que le professeur ne l'a pas changé (`titreModifie`
-   * faux), le nom PROPOSÉ (`titreParDefaut` : « Évaluation 4Gb — Fonction du second degré ») suit la classe et les
-   * chapitres ; imprimé en titre des copies, repris dans Mes documents et le nom des fichiers. */
+  /** Titre du document (en haut du panneau, 09/12/2026) : tant que le professeur ne l'a pas changé (`titreModifie`
+   * faux), le titre PROPOSÉ (`titreParDefaut` : « Évaluation 4Gb — Fonction du second degré ») suit la classe et les
+   * chapitres ; imprimé en titre des copies. Depuis le 17/12/2026, ce n'est plus le nom de l'enregistrement. */
   const [titre, setTitre] = useState('')
   const [titreModifie, setTitreModifie] = useState(false)
+  /** Nom du FICHIER (17/12/2026, `lib/nomDocument.ts`) : nom de l'enregistrement dans Mes documents et des fichiers
+   * téléchargés, distinct du titre imprimé. Proposé d'office au format du professeur (« 12 – 4e B – Interro… ») tant
+   * qu'il ne l'a pas modifié (`nomModifie`) ; figé pour un document rouvert ou enregistré (comme le titre). */
+  const [nomSaisi, setNomSaisi] = useState('')
+  const [nomModifie, setNomModifie] = useState(false)
+  /** Numéro du document : automatique (`prochainNumero` : plus grand numéro déjà pris + 1) pour un nouveau document,
+   * celui du document rouvert sinon (`numeroModifie` vrai, saisie vide = ancien document sans numéro). */
+  const [numeroSaisi, setNumeroSaisi] = useState('')
+  const [numeroModifie, setNumeroModifie] = useState(false)
   /** Classe du carnet (professeur connecté) et évaluation annoncée à laquelle le document est rattaché (fiche du
    * carnet → « Préparer le document »). `classeNomGarde` : nom lu dans un document rouvert (classe renommée ou
    * supprimée depuis, ou carnet pas encore lu). `nomCarnet` : nom de l'évaluation annoncée (« Interro »…). */
@@ -381,6 +388,8 @@ export function EvaluationGeneratorPanel({
   /** Plan rechargé dont des questions choisies n'existent plus (`nettoyerChoixIntrouvables`). */
   const [avisPlan, setAvisPlan] = useState<string | null>(null)
   const urlsDocuments = useRef<string[]>([])
+  /** Texte HTML des documents générés (17/12/2026, `blobNomme`). */
+  const textesDocuments = useRef<Map<DocumentGenere, string>>(new Map())
   const blocDocuments = useRef<HTMLDivElement>(null)
   /** Feuille de remédiation (`evaluationRemediation.ts`) : enregistrement dont le formulaire est
    * ouvert, questions cochées (numéros de la copie de la série A, aucune par défaut), exercices par
@@ -972,6 +981,25 @@ export function EvaluationGeneratorPanel({
   const titreAffiche = titreModifie ? titre : titreAuto
   const titreEffectif = (titreModifie && titre.trim()) || titreAuto
 
+  /** Nom du fichier (17/12/2026) : format du professeur (« Mon profil », 0025), numéro automatique tiré de SES documents
+   * (Mes documents, ou ce navigateur sans compte), classe du carnet, titre (retiré de la classe par `composerNom` : « 12 –
+   * 4e B – Évaluation — … », jamais « 12 – 4e B – Évaluation 4e B — … ») ; une remédiation garde son titre. */
+  const formatNom = useFormatNomDocuments(connecte ? compte.client : null, connecte ? compte.profil.id : null)
+  const documentsDuProf = connecte ? (coffre ?? []).map((p) => ({ titre: p.titre, contenu: p.contenu })) : enregistrees.map((e) => ({ titre: e.nom, contenu: e.plan }))
+  const numeroAuto = prochainNumero(documentsDuProf)
+  const numeroDocument = numeroModifie ? lireNumero(numeroSaisi) : numeroAuto
+  const partiesNom = (numero: number | null) => ({
+    numero,
+    classe: classeNom,
+    titre: planCourant?.remediation ? planCourant.entete.titre : titreEffectif,
+    date,
+    type: planCourant?.remediation ? 'Remédiation' : estExamen ? 'Examen' : estExercice ? "Feuille d'exercices" : 'Évaluation',
+    chapitre: chapitres.length === 1 ? titreCourtChapitre(chapitres[0].slug, chapitres[0].title) : chapitres.length > 1 ? `${chapitres.length} chapitres` : '',
+  })
+  const nomAuto = composerNom(formatNom, partiesNom(numeroDocument))
+  const nomAffiche = nomModifie ? nomSaisi : nomAuto
+  const nomEffectif = ((nomModifie && nomSaisi.trim()) || nomAuto).slice(0, 200)
+
   /** Bouton « Aller au réglage » des variantes exclues par la calculatrice (« demande une calculatrice »
    * en interdite, « se fait sans calculatrice » en autorisée) : fait défiler jusqu'au sélecteur
    * « Calculatrice », lui donne le focus et le surligne un instant. Choix : on ne bascule PAS le réglage
@@ -989,17 +1017,23 @@ export function EvaluationGeneratorPanel({
     window.setTimeout(() => setCalculatriceSurlignee(false), 2600)
   }
 
-  /** Nom des fichiers : le nom du document (en haut du panneau) ; une remédiation garde le sien. */
-  function nomBase(plan: PlanDocument): string {
-    return slugFichier(plan.remediation ? plan.entete.titre : titreEffectif || plan.entete.titre)
+  /** Nom des fichiers téléchargés (17/12/2026) : le NOM du fichier (en haut du panneau, « 12 – 4e B – Interro… »),
+   * suivi de ce qu'est le fichier (« série A – corrigé ») ; caractères interdits remplacés (`nomFichierLisible`). */
+  function nomFichier(doc: DocumentGenere): string {
+    return nomFichierDocument(nomEffectif, quoiDuDocument(doc, formatNom.separateur), 'html', formatNom.separateur)
   }
 
-  function nomFichier(plan: PlanDocument, doc: DocumentGenere): string {
-    return `${nomBase(plan)} — ${doc.suffixe}.html`
+  /** Document ouvert, imprimé ou téléchargé : son `<title>` devient le nom du fichier (le navigateur le propose pour le
+   * PDF) ; le corps — titre imprimé compris — ne change pas. Texte lu une fois à la génération (`textesDocuments`) : le
+   * clic reste synchrone (fenêtre ouverte sans blocage). Les documents gardés (copie figée, aperçu) restent tels quels. */
+  function blobNomme(doc: DocumentGenere): Blob {
+    const texte = textesDocuments.current.get(doc)
+    if (texte === undefined) return doc.blob
+    return new Blob([avecTitreHtml(texte, titreFichierDocument(nomEffectif, quoiDuDocument(doc, formatNom.separateur), formatNom.separateur))], { type: doc.blob.type || 'text/html;charset=utf-8' })
   }
 
   function urlDocument(doc: DocumentGenere): string {
-    const url = URL.createObjectURL(doc.blob)
+    const url = URL.createObjectURL(blobNomme(doc))
     urlsDocuments.current.push(url)
     return url
   }
@@ -1008,8 +1042,8 @@ export function EvaluationGeneratorPanel({
     window.open(urlDocument(doc) + (imprimer ? '#imprimer' : ''), '_blank')
   }
 
-  function toutTelecharger(plan: PlanDocument, docs: DocumentGenere[]) {
-    for (const doc of docs) declencherTelechargement(doc.blob, nomFichier(plan, doc))
+  function toutTelecharger(docs: DocumentGenere[]) {
+    for (const doc of docs) declencherTelechargement(blobNomme(doc), nomFichier(doc))
   }
 
   /** Plan avec le cartouche du panneau (connecté : école choisie, nom du profil ; sinon tel quel). */
@@ -1026,6 +1060,10 @@ export function EvaluationGeneratorPanel({
     urlsDocuments.current = []
     setPlanCourant(plan)
     setDocuments(docs)
+    // Texte des documents gardé pour leur donner le nom du fichier à l'ouverture (`blobNomme`).
+    const textes = new Map<DocumentGenere, string>()
+    textesDocuments.current = textes
+    for (const d of docs) void d.blob.text().then((t) => textes.set(d, t), () => undefined)
     setGenereLocalementCompte(docs.length)
     if (nouveau) {
       enregistrerDansHistorique(plan)
@@ -1059,7 +1097,7 @@ export function EvaluationGeneratorPanel({
     setGenereEnCours(true)
     try {
       const blob = await genererDocxDepuisPlan(planCourant, lettre, type)
-      if (blob) declencherTelechargement(blob, `${nomBase(planCourant)} — serie-${lettre}-${type}.docx`)
+      if (blob) declencherTelechargement(blob, nomFichierDocument(nomEffectif, quoiDuDocument({ type: type === 'copie' ? 'enonce' : type, serieLettre: lettre }, formatNom.separateur), 'docx', formatNom.separateur))
     } catch (e) {
       console.error(e)
       setErreur('Erreur pendant la génération du fichier Word.')
@@ -1092,6 +1130,11 @@ export function EvaluationGeneratorPanel({
       return
     }
     await rendrePlan(plan, true)
+    // Une feuille de remédiation est un NOUVEAU document (17/12/2026) : « Enregistrer » ne remplace jamais l'évaluation
+    // ouverte ; son nom est proposé d'office (numéro neuf, titre « Remédiation — … »).
+    setDocumentCourant(null)
+    setNomModifie(false)
+    setNumeroModifie(false)
     const incompletes = plan.remediation?.incompletes ?? []
     setMessage(
       `Feuille de remédiation créée (${remediationCochees.size} question${remediationCochees.size > 1 ? 's' : ''}) — documents ci-dessus.` +
@@ -1104,12 +1147,19 @@ export function EvaluationGeneratorPanel({
 
   /** Recharge un plan enregistré : la sélection du panneau ET les graines (mêmes exercices). `doc` : document du coffre
    * ou du navigateur ainsi ouvert — « Enregistrer » le mettra à jour ; son nom, sa classe et son évaluation du carnet
-   * (`rattachement`) reviennent en haut du panneau. Sans `doc` (import JSON) : nouveau document, nom = titre du plan. */
+   * (`rattachement`) reviennent en haut du panneau. Sans `doc` (import JSON) : nouveau document, nom proposé d'office.
+   * Titre = titre IMPRIMÉ du plan (jamais le nom de l'enregistrement, 17/12/2026) ; nom et numéro = ceux du document
+   * rouvert, figés (un ancien document sans numéro garde son nom, sans numéro). */
   function chargerPlan(plan: PlanDocument, doc?: { id: string; lieu: 'coffre' | 'navigateur'; titre: string; modifie: string }) {
     const rattachement = lireRattachement(plan.rattachement)
     setDocumentCourant(doc ? { ...doc, rattachement } : null)
-    setTitre(doc?.titre ?? plan.entete.titre)
+    setTitre(plan.entete.titre)
     setTitreModifie(true)
+    const numero = doc ? numeroDuDocument(doc.titre, plan) : null
+    setNomSaisi(doc?.titre ?? '')
+    setNomModifie(!!doc)
+    setNumeroSaisi(numero ? String(numero) : '')
+    setNumeroModifie(!!doc)
     setClasseId(connecte ? (rattachement?.classeId ?? null) : null)
     setClasseNomGarde(rattachement?.classeNom ?? null)
     setEvenementId(connecte ? (rattachement?.evenementId ?? null) : null)
@@ -1320,9 +1370,11 @@ export function EvaluationGeneratorPanel({
     setFiltreProcessus('tout')
     setUrlGeneree(null)
     setGenereLocalementCompte(null)
-    // Document NOUVEAU, nom proposé d'office ; classe du carnet (et, depuis une fiche, évaluation rattachée).
+    // Document NOUVEAU, titre et nom proposés d'office ; classe du carnet (et, depuis une fiche, évaluation rattachée).
     setDocumentCourant(null)
     setTitreModifie(false)
+    setNomModifie(false)
+    setNumeroModifie(false)
     if (/^[0-9a-f-]{36}$/i.test(cid)) {
       setClasseId(cid)
       setClasseNomGarde(classe || null)
@@ -1401,17 +1453,35 @@ export function EvaluationGeneratorPanel({
     return Object.keys(r).length > 0 ? r : null
   }
 
-  /** « Enregistrer » (09/12/2026) : sans fenêtre de saisie — le NOM est celui du haut du panneau. Document déjà ouvert
-   * (coffre, navigateur) : il est MIS À JOUR ; sinon (ou `commeNouveau`) : nouveau document. Connecté : chaque
-   * enregistrement garde une version (0021, 10 au plus) et la copie figée des questions (0019). */
+  /** « Enregistrer » (09/12/2026) : sans fenêtre de saisie — le NOM est celui du haut du panneau (« Nom du fichier »,
+   * distinct du titre imprimé depuis le 17/12/2026). Document déjà ouvert (coffre, navigateur) : il est MIS À JOUR et
+   * GARDE son numéro ; sinon (ou `commeNouveau`) : nouveau document, numéro automatique (plus grand numéro de SES
+   * documents + 1, lu au moment d'enregistrer). Connecté : chaque enregistrement garde une version (0021, 10 au plus) et
+   * la copie figée des questions (0019). */
   function enregistrerPlanCourant(commeNouveau = false) {
     if (!planCourant) return
-    const nom = titreEffectif.trim().slice(0, 200)
-    const { rattachement: _ancien, ...sansRattachement } = planCourant
+    const { rattachement: _ancien, numeroDocument: _numero, ...sansRattachement } = planCourant
     void _ancien
+    void _numero
     const ratt = rattachementCourant()
-    const plan: PlanDocument = ratt ? { ...sansRattachement, rattachement: ratt } : sansRattachement
     const cible = commeNouveau ? null : documentCourant
+    const titreFige = titreEffectif
+    /** Numéro et nom de ce qu'on enregistre, d'après la liste à jour des documents du professeur. */
+    const numeroEtNom = (liste: { titre: string; contenu: { numeroDocument?: unknown } | null }[]) => {
+      const numero = cible ? numeroDocument : numeroModifie && !commeNouveau ? lireNumero(numeroSaisi) : prochainNumero(liste)
+      const saisi = nomModifie ? nomSaisi.trim() : ''
+      const nom = !saisi ? composerNom(formatNom, partiesNom(numero)) : numero !== null && numero !== numeroDocument ? nomAvecNumero(saisi, numeroDocument, numero, formatNom) : saisi
+      return { numero, nom: nom.slice(0, 200) }
+    }
+    const planAvec = (numero: number | null): PlanDocument => ({ ...sansRattachement, ...(ratt ? { rattachement: ratt } : {}), ...(numero ? { numeroDocument: numero } : {}) })
+    const apres = (nom: string, numero: number | null) => {
+      setNomSaisi(nom)
+      setNomModifie(true)
+      setNumeroSaisi(numero ? String(numero) : '')
+      setNumeroModifie(true)
+      setTitre(titreFige)
+      setTitreModifie(true)
+    }
     if (connecte) {
       const client = compte.client
       // « Copie figée des questions » (02/12/2026) : le texte exact des documents du panneau (ceux qu'on
@@ -1419,6 +1489,8 @@ export function EvaluationGeneratorPanel({
       // puis gardé à côté (table 0019). Une panne ici n'empêche jamais d'enregistrer le plan.
       const docs = documents
       void (async () => {
+        const { numero, nom } = numeroEtNom(cible ? [] : (coffre ?? (await listerPlans(client))))
+        const plan = planAvec(numero)
         const figees = docs.length > 0 ? await figerDocumentsGeneres(docs).catch(() => null) : null
         const enregistre = cible?.lieu === 'coffre' ? await mettreAJourPlanCoffre(client, cible.id, nom, plan) : await enregistrerPlanCoffre(client, nom, plan)
         const version = await ajouterVersion(client, enregistre.id, nom, plan, cible?.lieu === 'coffre' ? 'enregistrement' : 'creation').catch(() => undefined)
@@ -1437,19 +1509,18 @@ export function EvaluationGeneratorPanel({
         if (version === null) suite += ` ${MESSAGE_0021}`
         setCoffre(await listerPlans(client))
         setDocumentCourant({ id: enregistre.id, lieu: 'coffre', titre: enregistre.titre, modifie: enregistre.modifie_le, rattachement: ratt })
-        setTitre(enregistre.titre)
-        setTitreModifie(true)
+        apres(enregistre.titre, numero)
         setMessage(`« ${nom} » ${cible?.lieu === 'coffre' ? 'mis à jour' : 'enregistré'} dans vos documents${version ? ` (version ${version.numero})` : ''}.${suite}`)
       })().catch((e) => setErreur(messageErreur(e)))
       return
     }
     try {
-      const liste = enregistrerPlan(nom, plan, cible?.lieu === 'navigateur' ? cible.id : undefined)
+      const { numero, nom } = numeroEtNom(cible ? [] : enregistrees.map((e) => ({ titre: e.nom, contenu: e.plan })))
+      const liste = enregistrerPlan(nom, planAvec(numero), cible?.lieu === 'navigateur' ? cible.id : undefined)
       setEnregistrees(liste)
       const entree = liste[0]
       setDocumentCourant({ id: entree.id, lieu: 'navigateur', titre: nom, modifie: entree.enregistreLe, rattachement: null })
-      setTitre(nom)
-      setTitreModifie(true)
+      apres(nom, numero)
       setMessage(`« ${nom} » ${cible?.lieu === 'navigateur' ? 'mis à jour' : 'enregistré'} dans ce navigateur.`)
     } catch (e) {
       setErreur((e as Error).message)
@@ -1475,6 +1546,10 @@ export function EvaluationGeneratorPanel({
       lignes: effacerSelection(),
       titre,
       titreModifie,
+      nomSaisi,
+      nomModifie,
+      numeroSaisi,
+      numeroModifie,
       classeId,
       classeNomGarde,
       evenementId,
@@ -1489,6 +1564,10 @@ export function EvaluationGeneratorPanel({
       setDocumentCourant(null)
       setTitre('')
       setTitreModifie(false)
+      setNomSaisi('')
+      setNomModifie(false)
+      setNumeroSaisi('')
+      setNumeroModifie(false)
       setClasseId(null)
       setClasseNomGarde(null)
       setEvenementId(null)
@@ -1502,12 +1581,16 @@ export function EvaluationGeneratorPanel({
     setConfirmerRemise(null)
     setAnnulable({
       ou: quoi === 'nouveau' ? 'document' : 'panier',
-      texte: quoi === 'nouveau' ? 'Nouveau document : sélection, nom, classe et date remis à zéro (mise en page et école gardées).' : 'Sélection effacée : la mise en page, l’école et le nom du document sont gardés.',
+      texte: quoi === 'nouveau' ? 'Nouveau document : sélection, titre, nom du fichier, classe et date remis à zéro (mise en page et école gardées).' : 'Sélection effacée : la mise en page, l’école et le nom du document sont gardés.',
       restaurer: () => {
         setLignes(avant.lignes)
         if (quoi === 'nouveau') {
           setTitre(avant.titre)
           setTitreModifie(avant.titreModifie)
+          setNomSaisi(avant.nomSaisi)
+          setNomModifie(avant.nomModifie)
+          setNumeroSaisi(avant.numeroSaisi)
+          setNumeroModifie(avant.numeroModifie)
           setClasseId(avant.classeId)
           setClasseNomGarde(avant.classeNomGarde)
           setEvenementId(avant.evenementId)
@@ -1533,7 +1616,7 @@ export function EvaluationGeneratorPanel({
 
   function exporterPlanJson() {
     if (!planCourant) return
-    declencherTelechargement(new Blob([JSON.stringify(planCourant, null, 1)], { type: 'application/json' }), `${nomBase(planCourant)} — configuration.json`)
+    declencherTelechargement(new Blob([JSON.stringify(planCourant, null, 1)], { type: 'application/json' }), nomFichierDocument(nomEffectif, 'configuration', 'json', formatNom.separateur))
   }
 
   async function importerPlanJson(fichier: File) {
@@ -2675,7 +2758,7 @@ export function EvaluationGeneratorPanel({
         {confirmerRemise === 'nouveau' && (
           <ConfirmationRemise
             titre="Commencer un nouveau document ?"
-            texte={`Les ${nombreImprime} ${unite}${nombreImprime > 1 ? 's' : ''} choisi${estExercice ? '' : 'e'}${nombreImprime > 1 ? 's' : ''}, le nom, la classe et la date repartent à zéro${documentCourant ? ` (« ${documentCourant.titre} » reste dans ${documentCourant.lieu === 'coffre' ? 'Mes documents' : 'ce navigateur'})` : ''}. La mise en page et l’école sont gardées.`}
+            texte={`Les ${nombreImprime} ${unite}${nombreImprime > 1 ? 's' : ''} choisi${estExercice ? '' : 'e'}${nombreImprime > 1 ? 's' : ''}, le titre, le nom du fichier, la classe et la date repartent à zéro${documentCourant ? ` (« ${documentCourant.titre} » reste dans ${documentCourant.lieu === 'coffre' ? 'Mes documents' : 'ce navigateur'})` : ''}. La mise en page et l’école sont gardées.`}
             oui="Nouveau document"
             onOui={() => confirmerRemiseAZero('nouveau')}
             onNon={() => setConfirmerRemise(null)}
@@ -2691,7 +2774,7 @@ export function EvaluationGeneratorPanel({
         )}
         <div className="conc-document-champs">
           <div className="admin-eval-tf conc-champ-titre">
-            <label htmlFor="eval-titre">Nom du document</label>
+            <label htmlFor="eval-titre">Titre (imprimé)</label>
             <input
               id="eval-titre"
               type="text"
@@ -2722,7 +2805,7 @@ export function EvaluationGeneratorPanel({
                   </button>
                 </>
               ) : (
-                <>Imprimé en titre{estExercice ? ' de la feuille' : ' des copies'}, repris dans {connecte ? 'Mes documents' : 'la liste des enregistrements'} et le nom des fichiers.</>
+                <>Imprimé en titre{estExercice ? ' de la feuille' : ' des copies'}. Le nom du fichier se règle à part, ci-dessous.</>
               )}
             </span>
           </div>
@@ -2751,6 +2834,81 @@ export function EvaluationGeneratorPanel({
             <label htmlFor="eval-date">Date</label>
             <input id="eval-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} />
           </div>
+        </div>
+        {/* Nom du fichier (17/12/2026) : distinct du titre imprimé ; numéro automatique modifiable. */}
+        <div className="conc-document-champs conc-document-nom">
+          <div className="admin-eval-tf conc-champ-numero">
+            <label htmlFor="eval-numero-document">N° du document</label>
+            <input
+              id="eval-numero-document"
+              type="text"
+              autoComplete="off"
+              value={numeroModifie ? numeroSaisi : String(numeroAuto)}
+              aria-describedby="eval-nom-fichier-aide"
+              onChange={(e) => {
+                const saisie = e.target.value
+                const nouveau = lireNumero(saisie)
+                // Nom modifié à la main : son numéro suit (le morceau qui valait l'ancien numéro).
+                if (nomModifie && nouveau !== null && numeroDocument !== null) {
+                  const remplace = remplacerNumero(nomSaisi, numeroDocument, nouveau)
+                  if (remplace !== null) setNomSaisi(remplace)
+                }
+                setNumeroSaisi(saisie)
+                setNumeroModifie(true)
+              }}
+            />
+          </div>
+          <div className="admin-eval-tf conc-champ-nom-fichier">
+            <label htmlFor="eval-nom-fichier">Nom du fichier</label>
+            <input
+              id="eval-nom-fichier"
+              type="text"
+              autoComplete="off"
+              value={nomAffiche}
+              aria-describedby="eval-nom-fichier-aide"
+              onChange={(e) => {
+                const saisie = e.target.value
+                setNomSaisi(saisie)
+                setNomModifie(true)
+                // Numéro changé dans le nom : le champ « N° » suit.
+                const n = numeroDansNom(saisie)
+                if (formatNom.elements.includes('numero') && n !== null && n !== numeroDocument) {
+                  setNumeroSaisi(String(n))
+                  setNumeroModifie(true)
+                }
+              }}
+              onBlur={() => {
+                if (!nomSaisi.trim()) setNomModifie(false)
+              }}
+            />
+          </div>
+          <span id="eval-nom-fichier-aide" className="conc-document-aide conc-nom-fichier-aide">
+            {nomModifie && nomSaisi.trim() !== nomAuto ? (
+              <>
+                Proposé : « {nomAuto} »{' '}
+                <button
+                  type="button"
+                  className="admin-eval-lien-bouton"
+                  onClick={() => {
+                    setNomSaisi('')
+                    setNomModifie(false)
+                  }}
+                >
+                  Reprendre ce nom
+                </button>
+              </>
+            ) : (
+              <>
+                Nom {connecte ? 'dans Mes documents' : 'dans la liste des enregistrements'} et des fichiers téléchargés (le titre imprimé ne change pas).
+                {connecte && (
+                  <>
+                    {' '}
+                    <Link to="/profil#nom-documents">Régler le format</Link>
+                  </>
+                )}
+              </>
+            )}
+          </span>
         </div>
         {evenementId && (
           <p className="conc-document-lien">
@@ -3540,7 +3698,7 @@ export function EvaluationGeneratorPanel({
                       <button type="button" onClick={() => ouvrirDocument(doc, false)}>
                         Ouvrir
                       </button>
-                      <button type="button" onClick={() => declencherTelechargement(doc.blob, nomFichier(planCourant, doc))}>
+                      <button type="button" onClick={() => declencherTelechargement(blobNomme(doc), nomFichier(doc))}>
                         Télécharger
                       </button>
                       <button type="button" onClick={() => ouvrirDocument(doc, true)}>
@@ -3560,7 +3718,7 @@ export function EvaluationGeneratorPanel({
                 ))}
               </ul>
               <p className="admin-eval-documents-pied">
-                <button type="button" onClick={() => toutTelecharger(planCourant, documents)}>
+                <button type="button" onClick={() => toutTelecharger(documents)}>
                   Tout télécharger
                 </button>
                 <button type="button" onClick={() => enregistrerPlanCourant()}>

@@ -9,6 +9,7 @@ import { LogoEcoleReglage } from '../components/compte/LogoEcoleReglage'
 import { Champ } from '../components/compte/Champ'
 import { MenuEspace } from '../components/compte/MenuEspace'
 import { OrdreChapitresCarte } from '../components/compte/OrdreChapitresCarte'
+import { NomDocumentsCarte } from '../components/compte/NomDocumentsCarte'
 import { EnTeteCompte, PageCompte, PageReservee } from '../components/compte/PageReservee'
 import '../components/compte/profil.css'
 import { estConnecteActif, useCompte } from '../lib/compteContexte'
@@ -398,6 +399,8 @@ function Profil() {
               </section>
 
               <OrdreChapitresCarte client={compte.client} proprietaire={profil.id} />
+
+              <NomDocumentsCarte client={compte.client} proprietaire={profil.id} />
 
               <section className="profil-carte ep-ancre" id="agenda" aria-labelledby={`${id}-agenda`}>
                 <div className="profil-carte-tete">

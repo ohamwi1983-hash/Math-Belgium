@@ -26,6 +26,7 @@
  * migration absente laissent le plan tel quel (le coffre propose alors « Figer les questions »).
  */
 
+import { nomFichierDocument, quoiDuDocument, type SeparateurNom } from './nomDocument'
 /** Marques remplacées au stockage, remises à l'ouverture. */
 export const MARQUE_KATEX = '/*__MB_CSS_KATEX__*/'
 export const MARQUE_STYLE = '/*__MB_STYLE__*/'
@@ -303,16 +304,11 @@ export function documentParDefaut(docs: { type: string; serie?: string }[]): num
   return series.length ? (documentsDeLaSerie(docs, series[0])[0] ?? 0) : 0
 }
 
-/** Nom de fichier ASCII (un accent dans `download` fait perdre le nom dans Chromium). */
-export function nomFichierFige(titre: string, suffixe: string): string {
-  const base =
-    titre
-      .normalize('NFD')
-      .replace(/[̀-ͯ]/g, '')
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-+|-+$/g, '')
-      .slice(0, 60) || 'document'
-  const fin = suffixe.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
-  return `${base}${fin ? `-${fin}` : ''}.html`
+/** Nom du fichier d'une copie figée téléchargée depuis Mes documents (17/12/2026) : même règle que les fichiers du
+ * panneau — le nom du document, puis ce qu'est le fichier (« 12 – 4e B – Interro – série B – version aménagée.html »),
+ * accents gardés, caractères interdits remplacés (`nomDocument.ts::nomFichierDocument`). Avant : nom ASCII
+ * (« interro-serie-b-amenagee.html ») — l'accent « perdu » venait du Chromium de test sans locale UTF-8, pas des
+ * navigateurs des professeurs. */
+export function nomFichierFige(titre: string, doc: { type: string; serie?: string; suffixe: string }, separateur: SeparateurNom = '–'): string {
+  return nomFichierDocument(titre, quoiDuDocument({ type: doc.type, serieLettre: doc.serie, suffixe: doc.suffixe }, separateur), 'html', separateur)
 }

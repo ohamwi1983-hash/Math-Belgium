@@ -2172,6 +2172,13 @@ table.feature-table--synthese { font-family: inherit; font-size: 0.94em; }
 .conc-document-champs .conc-champ-titre input { width: 100%; }
 .conc-champ-classe select { min-width: 9em; }
 .conc-document-aide { display: block; margin-top: 4px; font-size: 0.78rem; color: var(--ink-soft); overflow-wrap: anywhere; }
+/* Nom du fichier (17/12/2026) : N° étroit + nom sur la largeur ; l'aide passe dessous, sur toute la ligne. */
+.conc-document-nom { align-items: flex-end; }
+.conc-champ-numero { flex: 0 0 auto; }
+.conc-champ-numero input { width: 5.5em; }
+.conc-champ-nom-fichier { flex: 1 1 320px; min-width: 0; }
+.conc-champ-nom-fichier input { width: 100%; }
+.conc-nom-fichier-aide { flex: 1 1 100%; margin-top: -4px; }
 .conc-document-lien { margin: 0; font-size: 0.85rem; color: var(--plan-ink, var(--accent-ink)); }
 .conc-recents { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
 .conc-recent {

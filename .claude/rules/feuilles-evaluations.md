@@ -4989,6 +4989,9 @@ coffre, fiche du carnet) : `.claude/rules/comptes.md`, « Document en cours, rat
   aussi ; aucune de l'année → toutes ; « Aucune ») et **Date** (le champ Date de l'en-tête y a été déplacé, comme le Titre).
   Le champ Titre de l'en-tête a disparu : son rôle est repris par le Nom (imprimé en titre des copies, repris dans Mes
   documents ET dans le nom des fichiers — `nomBase` ; une remédiation garde le sien).
+  **Depuis le 17/12/2026, titre ≠ nom** : le champ s'appelle « Titre (imprimé) » (imprimé seulement) ; le nom de
+  l'enregistrement et des fichiers est le champ « Nom du fichier » (+ « N° du document »), proposé au format « numéro –
+  classe – titre » du professeur — voir `.claude/rules/comptes.md`, « Nom des documents, tri et filtre par classe ».
 - **Nom proposé d'office** (`lib/documentConception.ts::titreParDefaut`) : « Évaluation 4Gb — Fonction du second degré »,
   « Contrôle 5e A — Suites » (nom de l'évaluation annoncée, depuis la fiche du carnet), « Examen 4Gb — Session de juin 2027 ».
   **Sans classe : EXACTEMENT le titre d'avant** (« Évaluation — <chapitre> », « … — 2 chapitres », « Examen — <session> ») →

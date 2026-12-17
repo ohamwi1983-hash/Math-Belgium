@@ -132,6 +132,10 @@ export interface PlanDocument {
    * à laquelle il est rattaché, document d'origine d'une version de rattrapage. FACULTATIF : posé seulement à
    * l'enregistrement, jamais lu par le pipeline (documents identiques avec ou sans), jamais partagé. */
   rattachement?: RattachementDocument
+  /** Numéro du document chez son professeur (17/12/2026, `lib/nomDocument.ts` : nom « 12 – 4e B – Interro… ») —
+   * 1, 2, 3… dans l'ordre de création, gardé quand le document est ré-enregistré. FACULTATIF : jamais lu par le pipeline
+   * (documents identiques avec ou sans), jamais partagé (`partages.ts::planSansCartouche`). Absent d'un ancien document. */
+  numeroDocument?: number
 }
 
 /* ----------------------------------------------------------------------------------------------

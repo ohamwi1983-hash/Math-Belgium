@@ -17,6 +17,7 @@ import { lireRangement, type OrdreChapitres } from './ordreChapitres'
 import { lireOrdrePoints, type OrdrePoints } from './ordrePointsLecture'
 import { reglageTraduit } from './ordrePoints'
 import { planSansLogo } from './logoEcole'
+import { estFormatNomDefaut, formatNomValide, lireFormatNom, nomAvecNumero, numeroDuDocument, prochainNumero, type FormatNom } from './nomDocument'
 
 export class ErreurCompte extends Error {
   constructor(brute: unknown) {
@@ -235,6 +236,46 @@ export async function enregistrerOrdrePointsCompte(c: SupabaseClient, proprietai
   return true
 }
 
+/* ------------------------------------------------------------ nom des documents enregistrés (0025) */
+
+/** Colonne `carnet_reglages.nom_documents` inconnue (0025 pas collée), ou table absente : format par défaut, réglage
+ * gardé sur l'appareil seulement. */
+export function nomDocumentsAbsent(erreur: unknown): boolean {
+  const e = (erreur ?? {}) as { code?: string; message?: string }
+  const m = String(e.message ?? '')
+  if (['PGRST205', '42P01'].includes(String(e.code)) || /could not find the table|relation .* does not exist/i.test(m)) return true
+  return /nom_documents/i.test(m) && (e.code === '42703' || e.code === 'PGRST204' || /does not exist|schema cache|could not find/i.test(m))
+}
+
+/** `actif: false` = 0025 pas appliquée ; `format: null` = aucun réglage (format par défaut). Lu À PART des autres
+ * réglages : sans 0025, seul ce réglage manque. */
+export type LectureFormatNom = { actif: true; format: FormatNom | null; ligneExiste: boolean } | { actif: false }
+
+export async function lireFormatNomDocuments(c: SupabaseClient): Promise<LectureFormatNom> {
+  const res = await c.from('carnet_reglages').select('nom_documents').maybeSingle()
+  if (res.error) {
+    if (nomDocumentsAbsent(res.error)) return { actif: false }
+    throw new ErreurCompte(res.error)
+  }
+  const ligne = res.data as { nom_documents?: unknown } | null
+  if (!ligne) return { actif: true, format: null, ligneExiste: false }
+  return { actif: true, format: formatNomValide(ligne.nom_documents) ? lireFormatNom(ligne.nom_documents) : null, ligneExiste: true }
+}
+
+/** Enregistre le format (le défaut est stocké NULL). Ligne de réglages créée si besoin. `false` si 0025 n'est pas
+ * appliquée (rien n'est écrit). */
+export async function enregistrerFormatNomDocuments(c: SupabaseClient, proprietaire: string, format: FormatNom, ligneExiste: boolean): Promise<boolean> {
+  const f = lireFormatNom(format)
+  const valeur = { nom_documents: estFormatNomDefaut(f) ? null : { elements: f.elements, separateur: f.separateur } }
+  const res = ligneExiste ? await c.from('carnet_reglages').update(valeur).eq('proprietaire', proprietaire) : await c.from('carnet_reglages').insert(valeur)
+  if (res.error) {
+    if (nomDocumentsAbsent(res.error)) return false
+    if (!ligneExiste && res.error.code === '23505') return enregistrerFormatNomDocuments(c, proprietaire, format, true)
+    throw new ErreurCompte(res.error)
+  }
+  return true
+}
+
 export async function lireEcoles(c: SupabaseClient): Promise<Ecole[]> {
   return (verifier(await c.from('ecoles').select('id, nom, adresse, par_defaut').order('cree_le', { ascending: true })) ?? []) as Ecole[]
 }
@@ -286,8 +327,14 @@ export async function renommerPlan(c: SupabaseClient, id: string, titre: string)
   verifier(await c.from('plans').update({ titre: titre.trim() }).eq('id', id))
 }
 
-export async function dupliquerPlan(c: SupabaseClient, plan: PlanCoffre): Promise<PlanCoffre> {
-  return enregistrerPlanCoffre(c, `${plan.titre} (copie)`.slice(0, 200), plan.contenu)
+/** « Dupliquer » : une copie avec un numéro NEUF (17/12/2026, `nomDocument.ts`) quand on connaît les autres documents
+ * (`tous`) — « 12 – 4e B – Interro » → « 13 – 4e B – Interro (copie) » ; un ancien nom sans numéro le reçoit en tête si
+ * le format du professeur commence par le numéro. */
+export async function dupliquerPlan(c: SupabaseClient, plan: PlanCoffre, tous?: PlanCoffre[], format?: FormatNom): Promise<PlanCoffre> {
+  if (!tous) return enregistrerPlanCoffre(c, `${plan.titre} (copie)`.slice(0, 200), plan.contenu)
+  const numero = prochainNumero(tous)
+  const nom = nomAvecNumero(plan.titre, numeroDuDocument(plan.titre, plan.contenu), numero, format)
+  return enregistrerPlanCoffre(c, `${nom} (copie)`.slice(0, 200), { ...plan.contenu, numeroDocument: numero })
 }
 
 export async function supprimerPlanCoffre(c: SupabaseClient, id: string): Promise<void> {

@@ -1,0 +1,35 @@
+/* « Nom des documents enregistrés » (17/12/2026, `NomDocumentsCarte.tsx`) : même allure que « Mon ordre des chapitres »
+   (`ordre-chapitres.css`), classes propres pour ne pas se mêler aux sélecteurs de cette carte. */
+.nom-docs-carte .profil-carte-corps { display: flex; flex-direction: column; gap: 12px; }
+.nom-docs-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.nom-docs-ligne {
+  display: flex; align-items: center; gap: 10px; padding: 6px 8px 6px 10px; min-width: 0;
+  border: 1px solid var(--line-soft); border-radius: var(--radius); background: var(--surface-2);
+}
+.nom-docs-numero {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px;
+  border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); font: 700 0.9rem var(--sans);
+}
+.nom-docs-titre { flex: 1 1 auto; min-width: 0; color: var(--ink); font-size: 0.95rem; overflow-wrap: anywhere; }
+.nom-docs-exemple { color: var(--ink-soft); font-weight: 400; }
+.nom-docs-aide { display: block; font-size: 0.76rem; color: var(--ink-soft); }
+.nom-docs-boutons { flex: none; display: flex; gap: 6px; }
+.nom-docs-fleche { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; }
+.nom-docs-fleche > span[aria-hidden] { font-size: 1.1rem; line-height: 1; }
+.nom-docs-ajouter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.nom-docs-ajouter .carnet-bouton { min-height: 44px; }
+.nom-docs-separateur { margin: 0; padding: 8px 12px 10px; border: 1px solid var(--line-soft); border-radius: var(--radius); display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.nom-docs-separateur legend { padding: 0 6px; font-size: 0.85rem; font-weight: 700; color: var(--ink); }
+.nom-docs-case { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; font-size: 0.95rem; color: var(--ink); }
+.nom-docs-case input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--accent); }
+.nom-docs-apercu { margin: 0; display: flex; flex-direction: column; gap: 2px; }
+.nom-docs-apercu-texte { font-weight: 600; color: var(--ink); overflow-wrap: anywhere; font-size: 1.02rem; }
+.nom-docs-fichier { font-size: 0.84rem; color: var(--ink-soft); overflow-wrap: anywhere; }
+.nom-docs-absente { margin: 0; padding: 10px 12px; border-radius: var(--radius); background: var(--attn-soft); color: var(--ink); font-size: 0.9rem; }
+.nom-docs-absente code { overflow-wrap: anywhere; }
+/* Boutons à icône (libellé lu par les lecteurs d'écran : `aria-label`). */
+.nom-docs-fleche-texte { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 559px) {
+  .nom-docs-ligne { padding-left: 8px; gap: 8px; }
+  .nom-docs-boutons { gap: 4px; }
+}

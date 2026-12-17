@@ -33,6 +33,8 @@ if (!BUILD) {
 }
 const MATIERE = '/evaluation?matiere=6e-6h~fonctions-logarithmes:proprietes,equations&classe=6e%20B'
 const TITRE = 'Évaluation figée — logarithmes'
+/** Nom de l'enregistrement (17/12/2026 : « numéro – classe – titre », distinct du titre imprimé ; ici sans classe). */
+const NOM = `1 – ${TITRE}`
 
 let ok = 0
 const echecs = []
@@ -176,9 +178,9 @@ async function phaseFonctionnelle(browser) {
   await bouton.click()
   await page.waitForFunction(() => /enregistré dans vos documents/.test(document.querySelector('.conc-actions')?.textContent ?? ''), null, { timeout: 30000 })
   const message = await page.locator('.conc-actions .admin-eval-lien').last().innerText()
-  verifier(/« Évaluation figée — logarithmes » enregistré dans vos documents(?: \(version \d+\))?\. Questions comprises/.test(message), `message : ${message}`)
+  verifier(/« 1 – Évaluation figée — logarithmes » enregistré dans vos documents(?: \(version \d+\))?\. Questions comprises/.test(message), `message : ${message}`)
   let base = await db(page)
-  const plan = base.plans.find((p) => p.titre === TITRE)
+  const plan = base.plans.find((p) => p.titre === NOM)
   verifier(!!plan, 'plan enregistré')
   const fig = base.plans_questions_figees?.find((f) => f.plan_id === plan?.id)
   verifier(!!fig && fig.format === 'gzip-base64' && fig.documents.length === 8, `copie figée enregistrée (gzip, 8 libellés) — ${fig ? Math.round(fig.donnees.length / 1024) : 0} Ko`)
@@ -233,7 +235,8 @@ async function phaseFonctionnelle(browser) {
   // Télécharger (HTML)
   const [tele] = await Promise.all([page.waitForEvent('download'), page.locator('.coffre-figees-bloc a[data-action="telecharger-fige"]').click()])
   const nom = tele.suggestedFilename()
-  verifier(/^[a-z0-9-]+\.html$/.test(nom) && nom.includes('serie-b-amenagee'), `Télécharger : nom ASCII (${nom})`)
+  // Nom lisible depuis le 17/12/2026 (« <nom> – série B – version aménagée.html ») ; lancer avec LANG=C.UTF-8.
+  verifier(/ – série B – version aménagée\.html$/.test(nom), `Télécharger : nom du document + « série B – version aménagée » (${nom})`)
   const fichier = await readFile(await tele.path(), 'utf8')
   verifier(!/__MB_/.test(fichier) && fichier.includes('KaTeX_Main') && fichier.startsWith('<!doctype html>'), 'fichier téléchargé : document autonome, marques remplacées')
   verifier((await texteHtml(ctx, fichier)) === textesPanneau['Série B — version aménagée'], 'fichier téléchargé = aménagée B du panneau')
@@ -289,7 +292,8 @@ async function phaseFonctionnelle(browser) {
   await page.locator('.coffre-fiche button', { hasText: /^Dupliquer$/ }).click()
   await page.waitForFunction(() => /dupliqué/.test(document.querySelector('.profil-message')?.textContent ?? ''), null, { timeout: 15000 })
   base = await db(page)
-  const copie = base.plans.find((p) => p.titre === `${TITRE} (copie)`)
+  // « Dupliquer » : numéro neuf (17/12/2026).
+  const copie = base.plans.find((p) => p.titre === `2 – ${TITRE} (copie)`)
   const figCopie = base.plans_questions_figees.find((f) => f.plan_id === copie?.id)
   verifier(!!figCopie && figCopie.donnees === fig.donnees, 'Dupliquer : la copie figée suit (mêmes données)')
   await page.waitForSelector('.coffre-figees-bloc .coffre-apercu iframe', { timeout: 30000 })

@@ -6,6 +6,7 @@ import type { PlanCoffre } from '../../lib/compteDonnees'
 import { messageErreur } from '../../lib/compteValidation'
 import { decoderQuestionsFigees, documentParDefaut, documentsDeLaSerie, nomFichierFige, nomTypeDocument, seriesFigees, type InstantaneQuestions } from '../../lib/questionsFigees'
 import { figerDocumentsGeneres, htmlDocumentFige } from '../../lib/questionsFigeesDocuments'
+import { avecTitreHtml, quoiDuDocument, titreFichierDocument, type SeparateurNom } from '../../lib/nomDocument'
 
 /** Largeur de mise en page des documents (viewport `width=820` des documents générés), comme l'aperçu
  * du panneau (`ApercuDocument`). */
@@ -43,6 +44,7 @@ export function QuestionsFigeesBloc({
   cartouche,
   onFige,
   onTableAbsente,
+  separateur,
 }: {
   plan: PlanCoffre
   client: SupabaseClient
@@ -53,6 +55,8 @@ export function QuestionsFigeesBloc({
   cartouche: CartoucheEcole
   onFige: (planId: string, figeLe: string) => void
   onTableAbsente: () => void
+  /** Séparateur du format du nom (17/12/2026) : « 12 – … – série A – énoncé.html ». */
+  separateur?: SeparateurNom
 }) {
   const id = useId()
   const cle = figeLe ? `${plan.id}|${figeLe}` : null
@@ -190,7 +194,7 @@ export function QuestionsFigeesBloc({
               {boutonFiger('Figer à nouveau')}
             </>
           ) : (
-            <Documents inst={lecture.inst} choix={choix} onChoix={setChoix} titre={plan.titre} idBase={id} />
+            <Documents inst={lecture.inst} choix={choix} onChoix={setChoix} titre={plan.titre} idBase={id} separateur={separateur} />
           )}
         </>
       )}
@@ -199,7 +203,7 @@ export function QuestionsFigeesBloc({
 }
 
 /** Choix du document (série, puis copie / corrigé / grille / aménagée), aperçu, Imprimer, Télécharger. */
-function Documents({ inst, choix, onChoix, titre, idBase }: { inst: InstantaneQuestions; choix: number | null; onChoix: (i: number) => void; titre: string; idBase: string }) {
+function Documents({ inst, choix, onChoix, titre, idBase, separateur }: { inst: InstantaneQuestions; choix: number | null; onChoix: (i: number) => void; titre: string; idBase: string; separateur?: SeparateurNom }) {
   const docs = inst.documents
   const i = choix !== null && docs[choix] ? choix : documentParDefaut(docs)
   const doc = docs[i]
@@ -225,17 +229,19 @@ function Documents({ inst, choix, onChoix, titre, idBase }: { inst: InstantaneQu
   // URL blob du document choisi (Imprimer, Télécharger, Ouvrir en grand) ; libérée plus tard : un onglet
   // ouvert par un lien doit avoir eu le temps de la lire.
   const [url, setUrl] = useState<string | null>(null)
+  const titreOnglet = titreFichierDocument(titre, quoiDuDocument({ type: doc.type, serieLettre: doc.serie, suffixe: doc.suffixe }, separateur), separateur)
   useEffect(() => {
     if (!pret) {
       setUrl(null)
       return
     }
-    const u = URL.createObjectURL(new Blob([pret], { type: 'text/html;charset=utf-8' }))
+    // Titre de l'onglet = nom du fichier (17/12/2026) : le navigateur le propose pour le PDF (« Imprimer »).
+    const u = URL.createObjectURL(new Blob([avecTitreHtml(pret, titreOnglet)], { type: 'text/html;charset=utf-8' }))
     setUrl(u)
     return () => {
       window.setTimeout(() => URL.revokeObjectURL(u), 60_000)
     }
-  }, [pret])
+  }, [pret, titreOnglet])
 
   const cadre = useRef<HTMLDivElement>(null)
   const [largeur, setLargeur] = useState(LARGEUR_DOCUMENT)
@@ -297,7 +303,7 @@ function Documents({ inst, choix, onChoix, titre, idBase }: { inst: InstantaneQu
             <a className="carnet-bouton" href={`${url}#imprimer`} target="_blank" rel="noopener" aria-describedby={`${idBase}-doc`} data-action="imprimer-fige">
               Imprimer
             </a>
-            <a className="carnet-bouton" href={url} download={nomFichierFige(titre, doc.suffixe)} aria-describedby={`${idBase}-doc`} data-action="telecharger-fige">
+            <a className="carnet-bouton" href={url} download={nomFichierFige(titre, doc, separateur)} aria-describedby={`${idBase}-doc`} data-action="telecharger-fige">
               Télécharger (HTML)
             </a>
             <a className="carnet-bouton" href={url} target="_blank" rel="noopener" aria-describedby={`${idBase}-doc`}>

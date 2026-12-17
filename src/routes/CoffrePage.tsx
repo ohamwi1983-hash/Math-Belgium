@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type FormEvent, type KeyboardEvent as ClavierReact, type ReactNode } from 'react'
+import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, type FormEvent, type KeyboardEvent as ClavierReact, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import '../components/carnet/carnet.css'
 import { MenuActions } from '../components/carnet/MenuActions'
@@ -10,7 +10,9 @@ import { ProjectionsAnnotees } from '../components/compte/ProjectionsAnnotees'
 import { QuestionsFigeesBloc, type EtatTableFigees } from '../components/compte/QuestionsFigeesBloc'
 import { VersionsDocument } from '../components/compte/VersionsDocument'
 import { lireRattachement, titreRattrapage } from '../lib/documentConception'
-import { ajouterVersion } from '../lib/documentConceptionDonnees'
+import { ajouterVersion, listerClassesCoffre, type ClasseCoffre } from '../lib/documentConceptionDonnees'
+import { nomAvecNumero, numeroDuDocument, prochainNumero, type SeparateurNom } from '../lib/nomDocument'
+import { useFormatNomDocuments } from '../lib/formatNomCompte'
 import { EnTeteCompte, PageCompte, PageReservee } from '../components/compte/PageReservee'
 import '../components/compte/profil.css'
 import '../components/compte/coffre.css'
@@ -20,6 +22,8 @@ import { copierFigees, listerDatesFigees } from '../lib/coffreFigees'
 import { ecolesAvecLogo, useLogosEcoles } from '../lib/logoEcole'
 import {
   chapitresTexte,
+  classesDesDocuments,
+  cleClasseDocument,
   compteType,
   correspondRecherche,
   dateCourte,
@@ -35,9 +39,14 @@ import {
   rangNiveau,
   resumerPlan,
   texteRecherche,
+  lireTriCoffre,
+  SANS_CLASSE,
+  trierCoffre,
+  TRIS_COFFRE,
   TYPES,
   libelleNiveau,
   type ResumePlan,
+  type TriCoffre,
 } from '../lib/coffreResume'
 import { estConnecteActif, useCompte } from '../lib/compteContexte'
 import { dupliquerPlan, enregistrerPlanCoffre, importerPlansLocaux, listerPlans, renommerPlan, supprimerPlanCoffre, type PlanCoffre } from '../lib/compteDonnees'
@@ -48,9 +57,11 @@ const CLE_ENREGISTREES = 'math-belgium-evaluations-enregistrees'
 /** 0009 pas appliquée : texte du bouton « Partager » (décision du 25/11/2026). */
 const MESSAGE_0009 =
   'Appliquez la migration 0009 pour partager : dans Supabase, SQL Editor → New query → collez tout le fichier supabase/migrations/0009_partages_plans.sql → Run. Vos documents restent utilisables en attendant.'
+/** Tri choisi (17/12/2026 : « récents », « anciens », « nom », « nom-inverse », « chapitre » — clé d'avant gardée : un
+ * « chapitre » déjà mémorisé reste valable). */
 const CLE_RANGEMENT = 'math-belgium-coffre-ranger'
 
-type Rangement = 'recents' | 'chapitre'
+type Rangement = TriCoffre
 
 /** Enregistrements du navigateur (même lecture que `evaluationLocal.ts::lirePlansEnregistres`,
  * recopiée ici pour ne pas charger tout le pipeline d'export sur cette page). */
@@ -64,10 +75,10 @@ function lirePlansLocaux(): PlanLocal[] {
   }
 }
 
-/** « Ranger par » mémorisé par appareil (commodité ; rien d'important n'en dépend). */
+/** « Trier par » mémorisé par appareil (commodité ; rien d'important n'en dépend). */
 function lireRangement(): Rangement {
   try {
-    return localStorage.getItem(CLE_RANGEMENT) === 'chapitre' ? 'chapitre' : 'recents'
+    return lireTriCoffre(localStorage.getItem(CLE_RANGEMENT))
   } catch {
     return 'recents'
   }
@@ -130,6 +141,11 @@ function Coffre() {
   const [occupe, setOccupe] = useState(false)
   const [filtreType, setFiltreType] = useState<TypePlan | null>(null)
   const [filtreNiveau, setFiltreNiveau] = useState<string | null>(null)
+  /** Filtre « Classe » (17/12/2026) : clé `cleClasseDocument` (id de la classe du carnet, ou nom gardé), ou `SANS_CLASSE`. */
+  const [filtreClasse, setFiltreClasse] = useState<string | null>(null)
+  /** Classes du carnet, archivées comprises (nom actuel, « an passé ») ; une panne ou un carnet absent : [] (les noms
+   * gardés dans les documents suffisent). */
+  const [classesCarnet, setClassesCarnet] = useState<ClasseCoffre[]>([])
   // `?q=` (et `?niveau=`) : coffre ouvert depuis le carnet (« Choisir dans mon coffre »), filtré sur le
   // chapitre et le niveau de la séance.
   const [recherche, setRecherche] = useState(() => (params.get('q') ?? '').slice(0, 80))
@@ -149,6 +165,8 @@ function Coffre() {
   const [etatFigees, setEtatFigees] = useState<EtatTableFigees>('chargement')
   const connecte = estConnecteActif(compte)
   const etatLogos = useLogosEcoles(connecte ? client : null, connecte ? compte.profil.id : null)
+  // Format du nom des documents (17/12/2026) : séparateur des fichiers téléchargés depuis la fiche (copies figées).
+  const formatNom = useFormatNomDocuments(connecte ? client : null, connecte ? compte.profil.id : null)
   /** Lien qui vient d'être créé : focus sur « Copier le lien » dès que le bloc est rendu. */
   const focusCopie = useRef(false)
   useEffect(() => {
@@ -213,6 +231,17 @@ function Coffre() {
     void rechargerFigees()
   }, [rechargerFigees])
 
+  useEffect(() => {
+    if (!client) return
+    let actif = true
+    listerClassesCoffre(client)
+      .then((k) => actif && setClassesCarnet(k))
+      .catch(() => undefined)
+    return () => {
+      actif = false
+    }
+  }, [client])
+
   // Filtres demandés par l'adresse (carnet) : appliqués une fois les plans lus, puis retirés de l'URL.
   // Le niveau n'est retenu que si le coffre en contient (sinon aucune pastille ne permettrait de l'ôter).
   const filtresUrl = useRef(params.get('niveau') !== null || params.get('q') !== null)
@@ -255,8 +284,13 @@ function Coffre() {
   const resumes = useMemo(() => new Map((plans ?? []).map((p) => [p.id, resumerPlan(p.contenu, p.type)])), [plans])
   const textes = useMemo(() => new Map((plans ?? []).map((p) => [p.id, texteRecherche(p)])), [plans])
   const tous = useMemo(() => parDateDecroissante(plans ?? []), [plans])
-  const avantType = useMemo(() => tous.filter((p) => (filtreNiveau === null || p.contenu.levelSlug === filtreNiveau) && correspondRecherche(textes.get(p.id) ?? '', recherche)), [tous, filtreNiveau, recherche, textes])
-  const visibles = useMemo(() => avantType.filter((p) => filtreType === null || p.type === filtreType), [avantType, filtreType])
+  // Filtres combinés : niveau + recherche, puis classe, puis type ; chaque rangée de pastilles compte ce que les AUTRES
+  // filtres laissent (comme avant pour le type).
+  const base = useMemo(() => tous.filter((p) => (filtreNiveau === null || p.contenu.levelSlug === filtreNiveau) && correspondRecherche(textes.get(p.id) ?? '', recherche)), [tous, filtreNiveau, recherche, textes])
+  const avantType = useMemo(() => base.filter((p) => filtreClasse === null || cleClasseDocument(p) === filtreClasse), [base, filtreClasse])
+  const avantClasse = useMemo(() => base.filter((p) => filtreType === null || p.type === filtreType), [base, filtreType])
+  const visibles = useMemo(() => trierCoffre(avantType.filter((p) => filtreType === null || p.type === filtreType), ranger), [avantType, filtreType, ranger])
+  const classesDocs = useMemo(() => classesDesDocuments(tous, classesCarnet), [tous, classesCarnet])
   const choisi = visibles.find((p) => p.id === idUrl) ?? (telephone ? null : (visibles[0] ?? null))
 
   // Téléphone : un nouveau choix ouvre le tiroir réduit et y place le focus (titre).
@@ -333,6 +367,7 @@ function Coffre() {
   function effacerFiltres() {
     setFiltreType(null)
     setFiltreNiveau(null)
+    setFiltreClasse(null)
     setRecherche('')
   }
 
@@ -383,7 +418,8 @@ function Coffre() {
   async function dupliquer(plan: PlanCoffre) {
     const r = await agir(
       async () => {
-        const copie = await dupliquerPlan(client!, plan)
+        // Numéro neuf (17/12/2026) : « 12 – 4e B – Interro » → « 13 – 4e B – Interro (copie) ».
+        const copie = await dupliquerPlan(client!, plan, plans ?? [], formatNom)
         // La copie figée des questions suit (même texte, même date de copie côté documents).
         if (datesFigees[plan.id]) await copierFigees(client!, plan.id, copie.id)
         return copie
@@ -405,8 +441,11 @@ function Coffre() {
         const { nouveauTirage } = await import('../lib/partageTirage')
         const tire = await nouveauTirage(plan.contenu)
         const ratt = lireRattachement(plan.contenu.rattachement) ?? {}
-        const titre = titreRattrapage(plan.titre)
-        const contenu = { ...tire, entete: { ...tire.entete, titre: titreRattrapage(plan.contenu.entete.titre), ...(plan.contenu.entete.cartouche ? { cartouche: plan.contenu.entete.cartouche } : {}) }, rattachement: { ...ratt, role: 'rattrapage' as const, rattrapageDe: plan.id } }
+        // Numéro neuf (17/12/2026) : « 12 – 4e B – Interro » → « 13 – 4e B – Interro — rattrapage » (un ancien nom sans
+        // numéro le reçoit en tête si le format du professeur commence par le numéro).
+        const numero = prochainNumero(plans ?? [])
+        const titre = titreRattrapage(nomAvecNumero(plan.titre, numeroDuDocument(plan.titre, plan.contenu), numero, formatNom))
+        const contenu = { ...tire, numeroDocument: numero, entete: { ...tire.entete, titre: titreRattrapage(plan.contenu.entete.titre), ...(plan.contenu.entete.cartouche ? { cartouche: plan.contenu.entete.cartouche } : {}) }, rattachement: { ...ratt, role: 'rattrapage' as const, rattrapageDe: plan.id } }
         const cree = await enregistrerPlanCoffre(client!, titre, contenu)
         await ajouterVersion(client!, cree.id, titre, contenu, 'rattrapage').catch(() => null)
         return cree
@@ -489,7 +528,7 @@ function Coffre() {
   const aImporter = plans ? plansLocauxAImporter(locaux, plans) : []
   const comptesTypes = ORDRE_TYPES.map((t) => ({ type: t, total: tous.filter((p) => p.type === t).length, filtre: avantType.filter((p) => p.type === t).length })).filter((c) => c.total > 0)
   const niveaux = [...new Set(tous.map((p) => p.contenu.levelSlug))].sort((a, b) => rangNiveau(a) - rangNiveau(b))
-  const filtresActifs = filtreType !== null || filtreNiveau !== null || recherche.trim() !== ''
+  const filtresActifs = filtreType !== null || filtreNiveau !== null || filtreClasse !== null || recherche.trim() !== ''
   const cartouche = cartoucheEffectif(cartoucheDepuisCompte(compte.profil, ecoleParDefaut(compte.ecoles)))
   // « Figer les questions » d'un enregistrement d'avant : documents produits avec l'école par défaut (et
   // son logo s'il est connu), comme le panneau l'aurait fait.
@@ -499,6 +538,7 @@ function Coffre() {
   const propsFiche = (plan: PlanCoffre) => ({
     plan,
     client,
+    separateur: formatNom.separateur,
     etatFigees,
     figeLe: datesFigees[plan.id],
     cartoucheFiger,
@@ -558,10 +598,11 @@ function Coffre() {
 
   const ligneListe = (plan: PlanCoffre, mode: Rangement, liee = false) => {
     const resume = resumes.get(plan.id)!
+    const classe = plan.contenu.rattachement?.classeNom?.trim() ?? ''
     const meta =
-      mode === 'recents'
-        ? [TYPES[plan.type].singulier, resume.niveau, chapitresTexte(resume.chapitres)]
-        : [TYPES[plan.type].singulier, resume.chapitres.length > 1 && !liee ? chapitresTexte(resume.chapitres) : '', contenuCourt(resume)]
+      mode !== 'chapitre'
+        ? [TYPES[plan.type].singulier, classe, resume.niveau, chapitresTexte(resume.chapitres)]
+        : [TYPES[plan.type].singulier, classe, resume.chapitres.length > 1 && !liee ? chapitresTexte(resume.chapitres) : '', contenuCourt(resume)]
     const partage = etatPartages === 'actif' ? partageDuPlan(partages, plan.id) : null
     if (partage && etatPartage(partage) === 'actif') meta.push('partagé')
     const actif = choisi?.id === plan.id
@@ -599,10 +640,10 @@ function Coffre() {
           Effacer les filtres
         </button>
       </div>
-    ) : ranger === 'recents' ? (
+    ) : ranger !== 'chapitre' ? (
       <ul className="coffre-lignes">
         {visibles.map((p) => (
-          <li key={p.id}>{ligneListe(p, 'recents')}</li>
+          <li key={p.id}>{ligneListe(p, ranger)}</li>
         ))}
       </ul>
     ) : (
@@ -767,6 +808,45 @@ function Coffre() {
                     </>
                   )}
                 </div>
+                {classesDocs.classes.length > 0 && (
+                  <div className="coffre-pastilles coffre-classes" role="group" aria-label="Classe">
+                    <span className="coffre-filtre-titre" aria-hidden="true">
+                      Classe
+                    </span>
+                    <button type="button" className="coffre-pastille" aria-pressed={filtreClasse === null} onClick={() => setFiltreClasse(null)}>
+                      Toutes
+                    </button>
+                    {classesDocs.classes.map((k, i) => {
+                      const n = avantClasse.filter((p) => cleClasseDocument(p) === k.cle).length
+                      const premiereArchivee = k.archivee && !classesDocs.classes[i - 1]?.archivee
+                      return (
+                        <Fragment key={k.cle}>
+                          {premiereArchivee && <span className="coffre-separateur" aria-hidden="true" />}
+                          <button
+                            type="button"
+                            className={`coffre-pastille classe${k.archivee ? ' archivee' : ''}`}
+                            aria-pressed={filtreClasse === k.cle}
+                            aria-label={`${k.nom}${k.archivee ? ` (${k.annee ? `année ${k.annee}` : 'an passé'})` : ''} : ${pluriel(n, 'document')}`}
+                            onClick={() => setFiltreClasse(filtreClasse === k.cle ? null : k.cle)}
+                          >
+                            {k.nom}
+                            {k.archivee && <span className="coffre-pastille-annee">{k.annee ?? 'an passé'}</span>} <b>{n}</b>
+                          </button>
+                        </Fragment>
+                      )
+                    })}
+                    {classesDocs.sansClasse > 0 && (
+                      <button
+                        type="button"
+                        className="coffre-pastille classe"
+                        aria-pressed={filtreClasse === SANS_CLASSE}
+                        onClick={() => setFiltreClasse(filtreClasse === SANS_CLASSE ? null : SANS_CLASSE)}
+                      >
+                        Sans classe <b>{avantClasse.filter((p) => cleClasseDocument(p) === SANS_CLASSE).length}</b>
+                      </button>
+                    )}
+                  </div>
+                )}
               </div>
 
               <div className="coffre-grille">
@@ -786,16 +866,28 @@ function Coffre() {
                       spellCheck={false}
                     />
                     <label className="coffre-ranger">
-                      <span>Ranger par</span>
-                      <select value={ranger} onChange={(e) => changerRangement(e.target.value === 'chapitre' ? 'chapitre' : 'recents')}>
-                        <option value="recents">récents</option>
-                        <option value="chapitre">chapitre</option>
+                      <span>Trier par</span>
+                      <select value={ranger} onChange={(e) => changerRangement(lireTriCoffre(e.target.value))} data-action="trier">
+                        {TRIS_COFFRE.map((t) => (
+                          <option key={t.id} value={t.id}>
+                            {t.libelle}
+                          </option>
+                        ))}
                       </select>
                     </label>
                   </div>
-                  <p className="carnet-sr" aria-live="polite">
-                    {filtresActifs ? `${pluriel(visibles.length, 'enregistrement affiché', 'enregistrements affichés')} sur ${nombre}` : ''}
-                  </p>
+                  {filtresActifs ? (
+                    <p className="coffre-compte" aria-live="polite">
+                      <span>{`${pluriel(visibles.length, 'document affiché', 'documents affichés')} sur ${nombre}`}</span>
+                      {visibles.length > 0 && (
+                        <button type="button" className="profil-lien-bouton" onClick={effacerFiltres}>
+                          Effacer les filtres
+                        </button>
+                      )}
+                    </p>
+                  ) : (
+                    <p className="carnet-sr" aria-live="polite" />
+                  )}
                   {liste}
                 </section>
 
@@ -887,6 +979,8 @@ function contenuCourt(r: ResumePlan): string {
 interface ProprietesFiche {
   plan: PlanCoffre
   client: SupabaseClient
+  /** Séparateur du format du nom des documents (fichiers des copies figées téléchargées). */
+  separateur: SeparateurNom
   etatFigees: EtatTableFigees
   figeLe: string | undefined
   cartoucheFiger: CartoucheEcole
@@ -1060,7 +1154,7 @@ function Fiche(p: ProprietesFiche & { dansTiroir?: boolean }) {
         )}
       </div>
 
-      <QuestionsFigeesBloc plan={plan} client={p.client} etatTable={p.etatFigees} figeLe={p.figeLe} cartouche={p.cartoucheFiger} onFige={p.onFige} onTableAbsente={p.onTableAbsente} />
+      <QuestionsFigeesBloc plan={plan} client={p.client} etatTable={p.etatFigees} figeLe={p.figeLe} cartouche={p.cartoucheFiger} onFige={p.onFige} onTableAbsente={p.onTableAbsente} separateur={p.separateur} />
 
       <VersionsDocument client={p.client} plan={plan} occupe={p.occupe} onRevenu={p.onRevenu} />
 

@@ -50,6 +50,26 @@ export async function listerClassesConception(c: SupabaseClient): Promise<Lectur
   return { actif: true, classes: ((res.data ?? []) as (ClasseConception & { archivee_le?: string | null })[]).filter((x) => !x.archivee_le).map((x) => ({ id: x.id, nom: x.nom, niveau: x.niveau ?? null })) }
 }
 
+/** Toutes les classes du carnet, archivées comprises (filtre « Classe » de Mes documents, 17/12/2026) : une classe de
+ * l'an passé (0024) est marquée par `archivee` et son année scolaire. Sans 0024 : aucune n'est archivée ; carnet (0002)
+ * absent : aucune classe (les noms gardés dans les documents suffisent au filtre). */
+export interface ClasseCoffre {
+  id: string
+  nom: string
+  archivee: boolean
+  annee: string | null
+}
+
+export async function listerClassesCoffre(c: SupabaseClient): Promise<ClasseCoffre[]> {
+  let res: { data: unknown; error: unknown } = await c.from('classes').select('id, nom, archivee_le, annee_scolaire').order('nom', { ascending: true })
+  if (res.error && colonne0024Absente(res.error)) res = await c.from('classes').select('id, nom').order('nom', { ascending: true })
+  if (res.error) {
+    if (tableAbsente(res.error)) return []
+    throw new ErreurCompte(res.error)
+  }
+  return ((res.data ?? []) as { id: string; nom: string; archivee_le?: string | null; annee_scolaire?: string | null }[]).map((x) => ({ id: x.id, nom: x.nom, archivee: !!x.archivee_le, annee: x.annee_scolaire ?? null }))
+}
+
 /** Classes proposées pour une année : celles de cette année (ou sans année) ; aucune → toutes. */
 export function classesDeLAnnee(classes: ClasseConception[], levelSlug: string | null): ClasseConception[] {
   const siennes = classes.filter((x) => !x.niveau || x.niveau === levelSlug)
