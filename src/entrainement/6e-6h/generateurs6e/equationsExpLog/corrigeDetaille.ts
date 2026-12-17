@@ -3,7 +3,7 @@ import type { PhaseEquationsExpLog } from "../../moteur6e/typesEquationsExpLog";
 import type { EtapeCorrection, FragmentConsigne, LigneCalcul } from "../../../export/genererFeuilleExercices";
 import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } from "../../../export/corrigeTableau";
 import { ceELatex, ceIdentiteLatex, combinaisonLnLatex, exposantExactA, formatAffineLatex, formatBaseLatex, formatCLatex, formatDecimal, formatReponseAttenduePhaseLatex, polynomeELatex, xExactA, xExactC, xExactD } from "../../ui6e/formatEquationsExpLog";
-import { affine, COURS_EQUATIONS, finaliserCorrige, frac, justif, logBase, nb, parN, sommeTermes } from "../../ui6e/corrigeLogarithmes1";
+import { affine, COURS_EQUATIONS_LOG, finaliserCorrige, frac, justif, logBase, nb, parN, sommeTermes } from "../../ui6e/corrigeLogarithmes1";
 import { lignesTrinome, q, sansRepetition } from "../../ui6e/corrigeIntegrales1";
 
 /**
@@ -65,7 +65,7 @@ function correctionA(ex: ExerciceEqLogA): EtapeCorrection[] {
   const la: LigneCalcul[] = [];
   if (ex.estPuissancePropre) {
     const p = ex.p as number;
-    etapes.push(utilise("a", [texte(`Le second membre est une puissance de ${b} : on l'écrit sous la forme `), latex(`${b}^{p}`), texte(` puis on égale les exposants (même base) ${COURS_EQUATIONS}. Aucun logarithme n'est utile.`)]));
+    etapes.push(utilise("a", [texte(`Le second membre est une puissance de ${b} : on l'écrit sous la forme `), latex(`${b}^{p}`), texte(` puis on égale les exposants (même base) ${COURS_EQUATIONS_LOG}. Aucun logarithme n'est utile.`)]));
     la.push(ligne(`${b}^{${u}}=${formatCLatex(ex)}`, "équation de départ"));
     if (p < 0) la.push(ligne(`=${b}^{${p}}`, justif("car ", { l: `\\dfrac{1}{${b}^{${-p}}}=${b}^{${p}}` })));
     else la.push(ligne(`=${b}^{${p}}`, p === 0 ? justif("car ", { l: `${b}^{0}=1` }) : justif("car ", { l: `${b}^{${p}}=${ex.C}` })));
@@ -76,7 +76,7 @@ function correctionA(ex: ExerciceEqLogA): EtapeCorrection[] {
         latex(String(ex.C)),
         texte(` n'est pas une puissance entière de ${b} : on prend le logarithme de base ${b}, `),
         latex(`${b}^{u}=C\\iff u=${logBase(b)}(C)=\\dfrac{\\ln(C)}{\\ln(${b})}`),
-        texte(` ${COURS_EQUATIONS}.`),
+        texte(` ${COURS_EQUATIONS_LOG}.`),
       ]),
     );
     la.push(ligne(`${b}^{${u}}=${ex.C}`, "équation de départ"));
@@ -136,7 +136,7 @@ function correctionB(ex: ExerciceEqLogB): EtapeCorrection[] {
   const u1 = formatAffineLatex(ex.m1, ex.n1);
   const u2 = formatAffineLatex(ex.m2, ex.n2);
   const etapes: EtapeCorrection[] = [];
-  etapes.push(utilise("a", [texte(`Bases différentes (${ex.base1} et ${ex.base2}) : on prend ln des deux membres (ln est strictement croissante, donc injective), puis `), latex("\\ln(a^u)=u\\cdot\\ln(a)"), texte(` ${COURS_EQUATIONS}.`)]));
+  etapes.push(utilise("a", [texte(`Bases différentes (${ex.base1} et ${ex.base2}) : on prend ln des deux membres (ln est strictement croissante, donc injective), puis `), latex("\\ln(a^u)=u\\cdot\\ln(a)"), texte(` ${COURS_EQUATIONS_LOG}.`)]));
   etapes.push(
     calcul("a", [
       ligne(`${ex.base1}^{${u1}}=${ex.base2}^{${u2}}`, "équation de départ"),
@@ -191,7 +191,7 @@ function correctionC(ex: ExerciceEqLogC): EtapeCorrection[] {
   };
   const depart = `${termeT(ex.A, `${b}^{2x}`, true)}${termeT(ex.B, `${b}^{x}`, false)}${ex.Cc === 0 ? "" : ex.Cc > 0 ? `+${ex.Cc}` : `-${-ex.Cc}`}=0`;
   const intermediaire = `${termeT(ex.A, `(${b}^{x})^{2}`, true)}${termeT(ex.B, `${b}^{x}`, false)}${ex.Cc === 0 ? "" : ex.Cc > 0 ? `+${ex.Cc}` : `-${-ex.Cc}`}=0`;
-  etapes.push(utilise("a", [texte("Changement de variable : on pose "), latex(`t=${b}^{x}`), texte(", alors "), latex(`${b}^{2x}=\\left(${b}^{x}\\right)^{2}=t^{2}`), texte(` ${COURS_EQUATIONS}.`)]));
+  etapes.push(utilise("a", [texte("Changement de variable : on pose "), latex(`t=${b}^{x}`), texte(", alors "), latex(`${b}^{2x}=\\left(${b}^{x}\\right)^{2}=t^{2}`), texte(` ${COURS_EQUATIONS_LOG}.`)]));
   etapes.push(
     calcul("a", [
       ligne(`${b}^{2x}=\\left(${b}^{x}\\right)^{2}`, justif("", { l: "a^{2x}=(a^{x})^{2}" })),
@@ -217,7 +217,7 @@ function correctionC(ex: ExerciceEqLogC): EtapeCorrection[] {
   etapes.push(resultat("b", ex.tValides.length === 0 ? [texte("Aucune valeur de t ne convient : "), latex("S=\\varnothing")] : ex.tValides.flatMap((t, i) => [...(i ? [texte(" ou ")] : []), latex(`t=${nb(t)}`)])));
   if (racines.some((t) => t <= 0)) etapes.push(piege("b", [texte("Une racine "), latex("t\\le 0"), texte(" ne donne aucune solution : "), latex(`${b}^{x}`), texte(" n'est jamais négatif ni nul.")]));
   // c)
-  etapes.push(utilise("c", [latex(`${b}^{x}=t\\iff x=${logBase(ex.base)}(t)`), texte(Math.abs(ex.base - Math.E) < 1e-9 ? ` (t > 0) ${COURS_EQUATIONS}.` : ` (t > 0), et `), ...(Math.abs(ex.base - Math.E) < 1e-9 ? [] : [latex(`${logBase(ex.base)}(t)=\\dfrac{\\ln(t)}{\\ln(${b})}`), texte(` ${COURS_EQUATIONS}.`)])]));
+  etapes.push(utilise("c", [latex(`${b}^{x}=t\\iff x=${logBase(ex.base)}(t)`), texte(Math.abs(ex.base - Math.E) < 1e-9 ? ` (t > 0) ${COURS_EQUATIONS_LOG}.` : ` (t > 0), et `), ...(Math.abs(ex.base - Math.E) < 1e-9 ? [] : [latex(`${logBase(ex.base)}(t)=\\dfrac{\\ln(t)}{\\ln(${b})}`), texte(` ${COURS_EQUATIONS_LOG}.`)])]));
   const lc: LigneCalcul[] = [];
   if (ex.tValides.length === 0) lc.push(ligne("S=\\varnothing", "aucune valeur de t strictement positive à l'étape 2"));
   ex.tValides.forEach((t, i) => {
@@ -245,10 +245,10 @@ function correctionD(ex: ExerciceEqLogD): EtapeCorrection[] {
   const L = logBase(ex.a);
   const xe = xExactD(ex);
   return [
-    utilise("a", [texte(`L'argument d'un logarithme doit être strictement positif ${COURS_EQUATIONS}.`)]),
+    utilise("a", [texte(`L'argument d'un logarithme doit être strictement positif ${COURS_EQUATIONS_LOG}.`)]),
     calcul("a", [ligne("x>0", justif("argument de ", { l: `${L}(x)` }))]),
     resultat("a", [latex(`\\text{CE} : x\\in ${rep(ex, "dEcran1")[0]}`)]),
-    utilise("b", [texte("Un logarithme et une exponentielle de même base se défont : "), latex(`${L}(x)=k\\iff x=${ex.a}^{k}`), texte(` ${COURS_EQUATIONS}.`)]),
+    utilise("b", [texte("Un logarithme et une exponentielle de même base se défont : "), latex(`${L}(x)=k\\iff x=${ex.a}^{k}`), texte(` ${COURS_EQUATIONS_LOG}.`)]),
     calcul(
       "b",
       sansRepetition([
@@ -281,11 +281,11 @@ function correctionE(ex: ExerciceEqLogE): EtapeCorrection[] {
   const B = affine(1, -ex.q);
   const D = affine(ex.e, ex.d);
   const etapes: EtapeCorrection[] = [];
-  etapes.push(utilise("a", [texte(`Chaque argument de chaque logarithme doit être strictement positif ; la CE est l'intersection des trois conditions ${COURS_EQUATIONS}.`)]));
+  etapes.push(utilise("a", [texte(`Chaque argument de chaque logarithme doit être strictement positif ; la CE est l'intersection des trois conditions ${COURS_EQUATIONS_LOG}.`)]));
   etapes.push(calcul("a", [...lignesCondition(1, -ex.p), ...lignesCondition(1, -ex.q), ...lignesCondition(ex.e, ex.d)]));
   etapes.push(resultat("a", [latex(`\\text{CE} : ${ceELatex(ex)}`)]));
   const eq2 = rep(ex, "eEcran2")[0];
-  etapes.push(utilise("b", [texte("Somme de logarithmes de même base : "), latex(`${L}(A)+${L}(B)=${L}(A\\cdot B)`), texte(", puis deux logarithmes de même base sont égaux si et seulement si leurs arguments le sont "), texte(COURS_EQUATIONS), texte(".")]));
+  etapes.push(utilise("b", [texte("Somme de logarithmes de même base : "), latex(`${L}(A)+${L}(B)=${L}(A\\cdot B)`), texte(", puis deux logarithmes de même base sont égaux si et seulement si leurs arguments le sont "), texte(COURS_EQUATIONS_LOG), texte(".")]));
   etapes.push(
     calcul("b", [
       ligne(`${L}(${A})+${L}(${B})=${L}(${D})`, "équation de départ"),
@@ -343,7 +343,7 @@ function correctionG(ex: ExerciceEqLogG): EtapeCorrection[] {
     const u2 = formatAffineLatex(ex.m2, ex.n2);
     const x0 = (ex.n2 - ex.n1) / (ex.m1 - ex.m2);
     const v = ex.m1 * x0 + ex.n1;
-    etapes.push(utilise("a", [texte(`Deux logarithmes de même base sont égaux si et seulement si leurs arguments le sont ${COURS_EQUATIONS}.`)]));
+    etapes.push(utilise("a", [texte(`Deux logarithmes de même base sont égaux si et seulement si leurs arguments le sont ${COURS_EQUATIONS_LOG}.`)]));
     etapes.push(calcul("a", [ligne(`${L}(${u1})=${L}(${u2})`, "équation de départ"), ligne(simplifiee, "même base : on égale les arguments")]));
     etapes.push(resultat("a", [latex(simplifiee)]));
     const dm = ex.m1 - ex.m2;
@@ -369,7 +369,7 @@ function correctionG(ex: ExerciceEqLogG): EtapeCorrection[] {
     const u1 = formatAffineLatex(ex.m1, ex.n1);
     const u2 = formatAffineLatex(ex.m2, ex.n2);
     const produit = `(${u1})(${u2})`;
-    etapes.push(utilise("a", [texte("Propriété du produit au membre de gauche : "), latex(`${L}(A)+${L}(B)=${L}(A\\cdot B)`), texte(", puis on égale les arguments "), texte(COURS_EQUATIONS), texte(".")]));
+    etapes.push(utilise("a", [texte("Propriété du produit au membre de gauche : "), latex(`${L}(A)+${L}(B)=${L}(A\\cdot B)`), texte(", puis on égale les arguments "), texte(COURS_EQUATIONS_LOG), texte(".")]));
     etapes.push(
       calcul("a", [
         ligne(`${L}(${u1})+${L}(${u2})=${L}\\big(${produit}\\big)`, "équation de départ"),
@@ -385,7 +385,7 @@ function correctionG(ex: ExerciceEqLogG): EtapeCorrection[] {
     etapes.push(piege("b", [texte("« Vrai pour tout x » ne veut pas dire "), latex("S=\\mathbb{R}"), texte(" : seulement les x de la CE.")]));
     return etapes;
   }
-  etapes.push(utilise("a", [texte(`Même base des deux côtés : deux logarithmes de même base sont égaux si et seulement si leurs arguments le sont ${COURS_EQUATIONS}.`)]));
+  etapes.push(utilise("a", [texte(`Même base des deux côtés : deux logarithmes de même base sont égaux si et seulement si leurs arguments le sont ${COURS_EQUATIONS_LOG}.`)]));
   etapes.push(calcul("a", [ligne(`${L}(x^{2}+${ex.b0})=${L}(${ex.c0})`, "équation de départ"), ligne(`x^{2}+${ex.b0}=${ex.c0}`, "même base : on égale les arguments"), ligne(simplifiee, `on soustrait ${ex.b0}`)]));
   etapes.push(resultat("a", [latex(simplifiee)]));
   etapes.push(utilise("b", [texte("Un carré n'est jamais négatif ; la CE "), latex(`x^{2}+${ex.b0}>0`), texte(" est vraie pour tout réel x (elle n'exclut rien).")]));

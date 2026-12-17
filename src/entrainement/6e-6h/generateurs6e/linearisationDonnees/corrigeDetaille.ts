@@ -7,7 +7,7 @@ import type { PhaseLinearisation } from "../../moteur6e/typesLinearisation";
 import { OPTIONS_CHOIX, unitePrevision } from "../../moteur6e/verificationLinearisation";
 import { approxLatex, formatReponseAttenduePhaseLatex, grandeurXLatex, grandeurYLatex, nombreLatex, nomPrevisionLatex, precisionTexte, reponseChoix, uniteLatex, varX, varY } from "../../ui6e/formatLinearisation";
 import { figureCorrigeSvg } from "../../ui6e/figureLinearisation";
-import { COURS_PROBLEMES, COURS_PROPRIETES, arrondi, dec, par } from "../../ui6e/corrigeLogarithmes2";
+import { COURS_NEPERIEN, COURS_PROBLEMES_LOG, arrondi, dec, par } from "../../ui6e/corrigeLogarithmes2";
 
 /**
  * Corrigé détaillé « comme au tableau » de `6gen89` (linéariser des données) — règle
@@ -56,7 +56,7 @@ function etapes(e: E, phase: PhaseLinearisation, sq: string): EtapeCorrection[] 
     case "choix": {
       const n = e.xs.length;
       return [
-        utilise(sq, [t("Dans la représentation qui aligne les points, la pente entre deux points voisins est la même partout : on la calcule au début et à la fin du tableau, dans les trois représentations " + COURS_PROBLEMES + ".")]),
+        utilise(sq, [t("Dans la représentation qui aligne les points, la pente entre deux points voisins est la même partout : on la calcule au début et à la fin du tableau, dans les trois représentations " + COURS_PROBLEMES_LOG + ".")]),
         ...OPTIONS_CHOIX.map((m) =>
           calcul(
             sq,
@@ -75,7 +75,7 @@ function etapes(e: E, phase: PhaseLinearisation, sq: string): EtapeCorrection[] 
     case "logs": {
       const v = formatReponseAttenduePhaseLatex(e, "logs");
       return [
-        utilise(sq, e.modele === "exponentiel" ? [t("Représentation semi-logarithmique : on garde "), f(x), t(` en abscisse et on remplace chaque mesure par son logarithme népérien ${COURS_PROBLEMES}.`)] : [t(`Représentation log-log : on remplace l'abscisse et la mesure par leur logarithme népérien ${COURS_PROBLEMES}.`)]),
+        utilise(sq, e.modele === "exponentiel" ? [t("Représentation semi-logarithmique : on garde "), f(x), t(` en abscisse et on remplace chaque mesure par son logarithme népérien ${COURS_PROBLEMES_LOG}.`)] : [t(`Représentation log-log : on remplace l'abscisse et la mesure par leur logarithme népérien ${COURS_PROBLEMES_LOG}.`)]),
         calcul(sq, v.map((l, k) => ligne(l, k === 0 ? `ligne ${x} = ${nombreLatex(e.xs[i]!).replace("{,}", ",")}` : k === v.length / 2 ? `ligne ${x} = ${nombreLatex(e.xs[j]!).replace("{,}", ",")}` : ""))),
         resultat(sq, [t("Logarithmes arrondis au millième : "), ...reponse(e, phase)]),
         piege(sq, [t("Calculer avec le logarithme décimal log : la droite reste une droite, mais on ne pourrait plus revenir au modèle avec l'exponentielle de base e.")]),
@@ -83,7 +83,7 @@ function etapes(e: E, phase: PhaseLinearisation, sq: string): EtapeCorrection[] 
     }
     case "pente":
       return [
-        utilise(sq, [t("Pente de la droite qui passe par les deux points transformés : "), f("m=\\dfrac{Y_2-Y_1}{X_2-X_1}"), t(` ${COURS_PROBLEMES}.`)]),
+        utilise(sq, [t("Pente de la droite qui passe par les deux points transformés : "), f("m=\\dfrac{Y_2-Y_1}{X_2-X_1}"), t(` ${COURS_PROBLEMES_LOG}.`)]),
         calcul(sq, [ligne(`m=\\dfrac{${yL(e, j)}-${yL(e, i)}}{${xL(e, j)}-${xL(e, i)}}`, "points des deux lignes désignées"), ligne(approxLatex(c.m), "calculatrice, logarithmes non arrondis")]),
         resultat(sq, [t("Pente : "), ...reponse(e, phase)]),
         piege(sq, [t("Inverser le quotient (écart des abscisses sur écart des ordonnées) ou calculer la pente sur les mesures brutes au lieu des valeurs transformées.")]),
@@ -94,7 +94,7 @@ function etapes(e: E, phase: PhaseLinearisation, sq: string): EtapeCorrection[] 
       const calc2 = arrondi(arrondi(c.m, 3) * X2 + arrondi(c.p, 3), 6);
       const pile = Math.abs(calc2 - arrondi(c.Y[1], 3)) < 1e-9;
       return [
-        utilise(sq, [t("Un point de la droite vérifie son équation : "), f("Y=m\\,X+p\\iff p=Y-m\\,X"), t(` ${COURS_PROBLEMES}.`)]),
+        utilise(sq, [t("Un point de la droite vérifie son équation : "), f("Y=m\\,X+p\\iff p=Y-m\\,X"), t(` ${COURS_PROBLEMES_LOG}.`)]),
         calcul(sq, [ligne("p=Y_1-m\\,X_1", "premier point"), ligne(`=${yL(e, i)}-m\\times ${par(xL(e, i))}`, "m de l'étape précédente"), ligne(approxLatex(c.p), "calculatrice, valeurs non arrondies")]),
         { ...resultat(sq, [t("Droite : "), f(droite)]), figureHtml: figureCorrigeSvg(e) },
         verification(sq, [
@@ -129,7 +129,7 @@ function etapes(e: E, phase: PhaseLinearisation, sq: string): EtapeCorrection[] 
               ligne(approxLatex(c.parametre)),
             ];
       return [
-        utilise(sq, [t("On applique l'exponentielle aux deux membres de l'équation de la droite, puis on identifie avec le modèle cherché " + COURS_PROPRIETES + ".")]),
+        utilise(sq, [t("On applique l'exponentielle aux deux membres de l'équation de la droite, puis on identifie avec le modèle cherché " + COURS_NEPERIEN + ".")]),
         calcul(sq, lignes),
         resultat(sq, [t("Modèle : "), ...reponse(e, phase)]),
         piege(sq, e.modele === "exponentiel" ? [t("Prendre "), f("k=p"), t(" ou "), f("a=m"), t(" : ce sont leurs logarithmes qui valent p et m.")] : [t("Prendre "), f("k=p"), t(" (c'est "), f("\\ln(k)"), t(" qui vaut p) ou calculer "), f("n=e^{m}"), t(" : en log-log, l'exposant est la pente elle-même.")]),
@@ -167,7 +167,7 @@ function etapes(e: E, phase: PhaseLinearisation, sq: string): EtapeCorrection[] 
         lignes.push(ligne(approxLatex(c.prevision, prec), e.modele === "exponentiel" ? "calculatrice, k et a non arrondis" : "calculatrice, k et n non arrondis"));
       }
       return [
-        utilise(sq, e.variante === "choisir" ? [t("On calcule l'ordonnée de la droite pour l'abscisse demandée, puis on revient à la mesure (exponentielle si elle a été transformée) " + COURS_PROBLEMES + ".")] : [t("On utilise le modèle obtenu à l'étape précédente, avec les valeurs non arrondies de la calculatrice " + COURS_PROBLEMES + ".")]),
+        utilise(sq, e.variante === "choisir" ? [t("On calcule l'ordonnée de la droite pour l'abscisse demandée, puis on revient à la mesure (exponentielle si elle a été transformée) " + COURS_PROBLEMES_LOG + ".")] : [t("On utilise le modèle obtenu à l'étape précédente, avec les valeurs non arrondies de la calculatrice " + COURS_PROBLEMES_LOG + ".")]),
         calcul(sq, lignes),
         resultat(sq, [f(`${nomPrevisionLatex(e)}${approxLatex(c.prevision, prec)}\\,${unite}`), t(` (arrondi ${precisionTexte(prec)}).`)]),
         piege(

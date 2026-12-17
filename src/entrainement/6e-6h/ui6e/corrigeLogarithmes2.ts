@@ -9,15 +9,25 @@ import { latex, ligne, texte } from "../../export/corrigeTableau";
  * (corrigé d'une étape échouée).
  */
 
-/** Renvois aux sections du chapitre « Fonctions logarithmes » (numéros `number` du contenu). */
-export const COURS_PROPRIETES = "(cours, point 1)";
-export const COURS_EQUATIONS = "(cours, point 2)";
-export const COURS_INEQUATIONS = "(cours, point 3)";
-export const COURS_DERIVEE = "(cours, point 4)";
-export const COURS_LIMITES = "(cours, point 5)";
-export const COURS_PARAMETRES = "(cours, point 6)";
-export const COURS_ETUDE = "(cours, point 9)";
-export const COURS_PROBLEMES = "(cours, point 10)";
+/** Renvois aux points du chapitre « Fonctions logarithmes » (16 points, 16/12/2026) : une seule source, `corrigeLogarithmes1.ts`. */
+export {
+  COURS_DEFINITION_LOG,
+  COURS_GRAPHIQUE_LOG,
+  COURS_ECHELLE_LOG,
+  COURS_CALCULER_LOG,
+  COURS_CHANGEMENT_BASE,
+  COURS_NEPERIEN,
+  COURS_EQUATIONS_LOG,
+  COURS_INEQUATIONS_LOG,
+  COURS_DERIVER_LOG,
+  COURS_CROISSANCES_COMPAREES,
+  COURS_PASSER_PAR_E,
+  COURS_PARAMETRES_LOG,
+  COURS_HYPERBOLIQUES_LOG,
+  COURS_GRAPHIQUE_DERIVEE_LOG,
+  COURS_ETUDE_LOG,
+  COURS_PROBLEMES_LOG,
+} from "./corrigeLogarithmes1";
 
 /** Arrondi à `d` décimales (sans artefact flottant). */
 export function arrondi(v: number, d: number): number {

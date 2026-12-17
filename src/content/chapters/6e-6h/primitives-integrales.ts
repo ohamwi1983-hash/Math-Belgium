@@ -733,7 +733,7 @@ export const primitivesIntegrales: ChapterContent = {
       origineCartes: ['primitives:0', 'primitives:1', 'primitives:2', null],
       utilise: [
         { cible: '6e-6h/fonctions-exponentielles#derivee', poids: 'indispensable', rappel: '$(a^x)\' = \\ln(a) \\cdot a^x$ ; comme $\\ln(e) = 1$, $(e^x)\' = e^x$. Exposant composé : $\\left(a^{f(x)}\\right)\' = f\'(x) \\cdot a^{f(x)} \\cdot \\ln(a)$.' },
-        { cible: '6e-6h/fonctions-logarithmes#derivee', poids: 'indispensable', rappel: '$(\\ln(x))\' = \\dfrac{1}{x}$ et $(\\log_a(x))\' = \\dfrac{1}{x \\cdot \\ln(a)}$, pour $x > 0$. $(\\ln(u(x)))\' = \\dfrac{u\'(x)}{u(x)}$ là où $u(x) > 0$ ; $(\\ln|u(x)|)\' = \\dfrac{u\'(x)}{u(x)}$ là où $u(x) \\neq 0$.' },
+        { cible: '6e-6h/fonctions-logarithmes#deriver-logarithmes', poids: 'indispensable', rappel: '$(\\ln(x))\' = \\dfrac{1}{x}$ et $(\\log_a(x))\' = \\dfrac{1}{x \\cdot \\ln(a)}$, pour $x > 0$. $(\\ln(u(x)))\' = \\dfrac{u\'(x)}{u(x)}$ là où $u(x) > 0$ ; $(\\ln|u(x)|)\' = \\dfrac{u\'(x)}{u(x)}$ là où $u(x) \\neq 0$.' },
         { cible: '6e-6h/fonctions-reciproques-cyclometriques#derivees', poids: 'indispensable', rappel: '$(\\arcsin u)\' = \\dfrac{u\'}{\\sqrt{1-u^2}}$, $(\\arccos u)\' = -\\dfrac{u\'}{\\sqrt{1-u^2}}$ et $(\\arctan u)\' = \\dfrac{u\'}{1+u^2}$.' },
       ],
       origineBlocs: ['primitives:10', 'primitives:11', 'primitives:12', 'primitives:13', 'primitives:14', 'primitives:15', 'primitives:16', 'primitives:17', 'primitives:18', 'primitives:19', 'primitives:20', 'primitives:21', null, null, 'primitives:22', 'primitives:31', 'primitives:32', 'primitives:37'],
@@ -915,7 +915,7 @@ export const primitivesIntegrales: ChapterContent = {
         { question: 'Vitesse $v(t) = 6t$ et position $x(0) = 10$ : que vaut x(t) ?', reponse: '$x(t) = 3t^2 + 10$.' },
       ],
       utilise: [
-        { cible: '6e-6h/fonctions-logarithmes#proprietes', poids: 'utile', rappel: 'Pour $a>0$, $a\\neq1$ : $\\log_a(1) = 0$ et $\\log_a(a) = 1$ ; en particulier $\\ln 1 = 0$ et $\\ln e = 1$.' },
+        { cible: '6e-6h/fonctions-logarithmes#calculer-logarithmes', poids: 'utile', rappel: 'Pour $a>0$, $a\\neq1$ : $\\log_a(1) = 0$ et $\\log_a(a) = 1$ ; en particulier $\\ln 1 = 0$ et $\\ln e = 1$.' },
       ],
       blocks: [
         { kind: 'video', title: 'Quelle primitive ? Condition initiale', youtubeId: '8XP9SUOn69c' },
@@ -1308,7 +1308,7 @@ export const primitivesIntegrales: ChapterContent = {
           result: {
             tag: 'résultat',
             text:
-              '$\\int \\ln(x)dx = x\\ln(x) - x + C$. Tu retrouves la fonction $x\\ln(x) - x$ ([[6e-6h/fonctions-logarithmes#derivee]]), dont la dérivée était justement $\\ln(x)$.',
+              '$\\int \\ln(x)dx = x\\ln(x) - x + C$. Tu retrouves la fonction $x\\ln(x) - x$ ([[6e-6h/fonctions-logarithmes#deriver-logarithmes]]), dont la dérivée était justement $\\ln(x)$.',
           },
         },
         {
@@ -1534,7 +1534,7 @@ export const primitivesIntegrales: ChapterContent = {
       ],
       origineCartes: ['integralesdefinies:1', null, null],
       utilise: [
-        { cible: '6e-6h/fonctions-logarithmes#proprietes', poids: 'utile', rappel: '$\\log_a(xy) = \\log_a(x) + \\log_a(y)$, $\\log_a(x/y) = \\log_a(x) - \\log_a(y)$ et $\\log_a(x^r) = r \\cdot \\log_a(x)$ ; mais $\\log_a(x+y)$ ne se sépare jamais.' },
+        { cible: '6e-6h/fonctions-logarithmes#calculer-logarithmes', poids: 'utile', rappel: '$\\log_a(xy) = \\log_a(x) + \\log_a(y)$, $\\log_a(x/y) = \\log_a(x) - \\log_a(y)$ et $\\log_a(x^r) = r \\cdot \\log_a(x)$ ; mais $\\log_a(x+y)$ ne se sépare jamais.' },
       ],
       origineBlocs: [null, 'integralesdefinies:19', 'integralesdefinies:20', null, null, 'integralesdefinies:21', 'integralesdefinies:22', 'integralesdefinies:36', 'integralesdefinies:37', 'integralesdefinies:39'],
       blocks: [
@@ -1644,7 +1644,7 @@ export const primitivesIntegrales: ChapterContent = {
         { question: 'Aire sous la courbe de ln entre $x = 1$ et $x = e$ ?', reponse: '$[x\\ln(x) - x]_1^e = 1$.' },
       ],
       utilise: [
-        { cible: '6e-6h/fonctions-logarithmes#derivee', poids: 'utile', rappel: 'Une primitive de $\\ln x$ est $x\\ln x - x$ (dérive-la : tu retrouves $\\ln x$).' },
+        { cible: '6e-6h/fonctions-logarithmes#deriver-logarithmes', poids: 'utile', rappel: 'Une primitive de $\\ln x$ est $x\\ln x - x$ (dérive-la : tu retrouves $\\ln x$).' },
       ],
       blocks: [
         { kind: 'video', title: 'Calcul d\'aires par intégrale', youtubeId: '0LDrwlZLcoY' },

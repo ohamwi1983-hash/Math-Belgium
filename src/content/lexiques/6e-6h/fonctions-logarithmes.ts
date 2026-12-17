@@ -7,20 +7,20 @@ import type { MotDuCours } from '../../types'
  * mots du cours ».
  */
 export const lexiqueFonctionsLogarithmes: MotDuCours[] = [
-  // Point 1 : définition, propriétés, changement de base
+  // Points 1 à 6 : définition, graphique, échelle, propriétés, changement de base, ln (redécoupage du 16/12/2026)
   {
     mot: 'logarithme',
     formes: ['logarithmes', 'fonction logarithme', 'fonctions logarithmes'],
     definition: 'Le logarithme de base a d\'un nombre x plus grand que 0, c\'est l\'exposant à donner à a pour obtenir x.',
     exemple: '$\\log_2(32) = 5$, car $2^5 = 32$.',
-    etape: 'proprietes',
+    etape: 'definir-logarithme',
   },
   {
     mot: 'base',
     formes: ['bases'],
     definition: 'Le nombre a que l\'on élève à une puissance, dans $a^x$ ou dans $\\log_a$. Il est plus grand que 0 et différent de 1.',
     exemple: 'Dans $\\log_3(81) = 4$, la base est 3.',
-    etape: 'proprietes',
+    etape: 'definir-logarithme',
     pasDans: ['base de données', 'bases de données', 'à la base', 'de base »'],
   },
   {
@@ -28,104 +28,104 @@ export const lexiqueFonctionsLogarithmes: MotDuCours[] = [
     formes: ['exponentielles', 'exponentiel', 'exponentiels'],
     definition: 'Une fonction de la forme $a^x$ : la base reste fixe et c\'est l\'exposant qui varie.',
     exemple: '$2^x$, $0{,}5^x$ et $e^x$ sont des exponentielles.',
-    etape: 'proprietes',
+    etape: 'definir-logarithme',
   },
   {
     mot: 'fonction réciproque',
     formes: ['fonctions réciproques', 'réciproque', 'réciproques'],
     definition: 'La fonction qui fait le chemin inverse : elle défait ce que fait l\'autre. Leurs deux courbes sont symétriques par rapport à la droite y = x.',
     exemple: '$\\log_a$ est la réciproque de $a^x$ : $\\log_2(2^5) = 5$.',
-    etape: 'proprietes',
+    etape: 'definir-logarithme',
   },
   {
     mot: 'strictement',
     formes: ['strictement croissante', 'strictement décroissante', 'strictement positif', 'strictement positive'],
     definition: 'Sans égalité possible. « Strictement croissante » : elle monte toujours, sans jamais rester à plat ; « strictement positif » : plus grand que 0.',
     exemple: '$\\ln$ est strictement croissante sur $]0\\,;+\\infty[$.',
-    etape: 'proprietes',
+    etape: 'definir-logarithme',
   },
   {
     mot: 'monotone',
     formes: ['monotones'],
     definition: 'Une fonction monotone va toujours dans le même sens : toujours croissante, ou toujours décroissante.',
     exemple: '$\\log_a$ est monotone : croissante si $a>1$, décroissante si $0<a<1$.',
-    etape: 'proprietes',
+    etape: 'definir-logarithme',
   },
   {
     mot: 'injective',
     formes: ['injectives'],
     definition: 'Une fonction injective donne toujours deux images différentes à deux nombres différents.',
     exemple: 'Deux nombres différents n\'ont jamais le même logarithme.',
-    etape: 'proprietes',
+    etape: 'definir-logarithme',
   },
   {
     mot: 'image',
     formes: ['images'],
     definition: 'Le nombre f(x) que la fonction donne quand on lui donne x.',
     exemple: 'L\'image de 8 par $\\log_2$ est 3.',
-    etape: 'proprietes',
+    etape: 'definir-logarithme',
   },
   {
     mot: 'domaine',
     formes: ['domaine de validité', 'domaine de définition'],
     definition: 'L\'ensemble des valeurs de x pour lesquelles on peut calculer f(x).',
     exemple: 'Le domaine de $\\ln$ est $]0\\,;+\\infty[$ : on ne peut pas prendre le logarithme de 0 ni d\'un nombre négatif.',
-    etape: 'proprietes',
+    etape: 'caracteristiques-graphiques',
   },
   {
     mot: 'ensemble image',
     definition: 'L\'ensemble de toutes les valeurs que prend f(x).',
     exemple: 'L\'ensemble image de $\\log_a$ est $\\mathbb{R}$ tout entier.',
-    etape: 'proprietes',
+    etape: 'caracteristiques-graphiques',
   },
   {
     mot: 'asymptote verticale',
     formes: ['asymptotes verticales'],
     definition: 'Une droite verticale dont la courbe s\'approche sans jamais la toucher, en montant ou en descendant sans fin.',
     exemple: 'L\'axe $Oy$ ($x = 0$) est l\'asymptote verticale de toute fonction logarithme.',
-    etape: 'proprietes',
+    etape: 'caracteristiques-graphiques',
   },
   {
     mot: 'symétrie',
     formes: ['symétries', 'symétrique', 'symétriques'],
     definition: 'Deux courbes symétriques se superposent quand on plie la feuille le long d\'une droite (ou autour d\'un point).',
     exemple: 'Les courbes de $2^x$ et de $\\log_2$ sont symétriques par rapport à la droite $y = x$.',
-    etape: 'proprietes',
+    etape: 'caracteristiques-graphiques',
   },
   {
     mot: 'croissante',
     formes: ['croissantes'],
     definition: 'Une fonction croissante monte de gauche à droite : quand x augmente, f(x) augmente.',
     exemple: '$\\log_a$ est croissante quand la base $a$ est plus grande que 1.',
-    etape: 'proprietes',
+    etape: 'definir-logarithme',
   },
   {
     mot: 'décroissante',
     formes: ['décroissantes'],
     definition: 'Une fonction décroissante descend de gauche à droite : quand x augmente, f(x) diminue.',
     exemple: '$\\log_{0{,}5}$ est décroissante, car sa base est entre 0 et 1.',
-    etape: 'proprietes',
+    etape: 'definir-logarithme',
   },
   {
     mot: 'abscisse',
     formes: ['abscisses'],
     definition: 'La première coordonnée d\'un point : sa position de gauche à droite (x).',
     exemple: 'Le point $(1\\,;0)$ a pour abscisse 1.',
-    etape: 'proprietes',
+    etape: 'changement-de-base',
   },
   {
     mot: 'ordonnée',
     formes: ['ordonnées'],
     definition: 'La deuxième coordonnée d\'un point : sa hauteur (y).',
     exemple: 'Le point $(e\\,;1)$ a pour ordonnée 1.',
-    etape: 'proprietes',
+    etape: 'changement-de-base',
   },
   {
     mot: 'argument',
     formes: ['arguments'],
     definition: 'Le nombre (ou l\'expression) écrit dans la parenthèse d\'un logarithme.',
     exemple: 'Dans $\\ln(2x-1)$, l\'argument est $2x-1$ : il doit être plus grand que 0.',
-    etape: 'proprietes',
+    etape: 'calculer-logarithmes',
     pasDans: ['un autre argument', 'argument sinus hyperbolique'],
   },
   {
@@ -133,56 +133,56 @@ export const lexiqueFonctionsLogarithmes: MotDuCours[] = [
     formes: ['quotients'],
     definition: 'Le résultat d\'une division.',
     exemple: 'Le logarithme d\'un quotient : $\\log_a(x/y) = \\log_a(x) - \\log_a(y)$.',
-    etape: 'proprietes',
+    etape: 'calculer-logarithmes',
   },
   {
     mot: 'valeur absolue',
     definition: 'Le nombre sans son signe : on garde sa distance à 0.',
     exemple: '$|-3| = 3$, d\'où $\\ln\\left(x^2\\right) = 2\\ln|x|$ pour tout $x \\neq 0$.',
-    etape: 'proprietes',
+    etape: 'logarithme-neperien',
   },
   {
     mot: 'changement de base',
     formes: ['changements de base'],
     definition: 'La formule qui écrit un logarithme avec une autre base : $\\log_a(x) = \\dfrac{\\ln(x)}{\\ln(a)}$.',
     exemple: '$\\log_2(10) = \\dfrac{\\ln(10)}{\\ln(2)} \\approx 3{,}32$.',
-    etape: 'proprietes',
+    etape: 'changement-de-base',
   },
   {
     mot: 'logarithme népérien',
     formes: ['logarithmes népériens'],
     definition: 'Le logarithme de base e (e ≈ 2,718), noté ln. C\'est la réciproque de $e^x$.',
     exemple: '$\\ln(e) = 1$ et $\\ln(1) = 0$.',
-    etape: 'proprietes',
+    etape: 'logarithme-neperien',
   },
   {
     mot: 'logarithme décimal',
     formes: ['logarithmes décimaux'],
     definition: 'Le logarithme de base 10, noté log.',
     exemple: '$\\log(1000) = 3$, car $10^3 = 1000$.',
-    etape: 'proprietes',
+    etape: 'definir-logarithme',
   },
   {
     mot: 'règle de la chaîne',
     definition: 'La règle pour dériver une fonction placée dans une autre : on multiplie par la dérivée de l\'intérieur.',
     exemple: '$\\left(\\ln(x^2+1)\\right)\' = \\dfrac{2x}{x^2+1}$.',
-    etape: 'proprietes',
+    etape: 'logarithme-neperien',
   },
   {
     mot: 'échelle logarithmique',
     formes: ['échelles logarithmiques'],
     definition: 'Une graduation où une même distance correspond à une même multiplication, et non à une même addition.',
     exemple: 'Il y a autant de place entre 1 et 10 qu\'entre 10 et 100.',
-    etape: 'proprietes',
+    etape: 'echelle-logarithmique',
   },
   {
     mot: 'semi-logarithmique',
     formes: ['repère semi-logarithmique', 'représentation semi-logarithmique'],
     definition: 'Un repère où un seul axe (souvent l\'axe vertical) suit une échelle logarithmique.',
     exemple: 'Une croissance exponentielle y devient une droite.',
-    etape: 'proprietes',
+    etape: 'echelle-logarithmique',
   },
-  // Point 2 : équations
+  // Point 7 : équations
   {
     mot: 'condition d\'existence',
     formes: ['conditions d\'existence'],
@@ -204,7 +204,7 @@ export const lexiqueFonctionsLogarithmes: MotDuCours[] = [
     exemple: '8 est l\'antécédent de 3 par $\\log_2$.',
     etape: 'equations',
   },
-  // Point 3 : inéquations
+  // Point 8 : inéquations
   {
     mot: 'inéquation',
     formes: ['inéquations'],
@@ -212,70 +212,70 @@ export const lexiqueFonctionsLogarithmes: MotDuCours[] = [
     exemple: '$\\ln(x) \\le 2$ a pour solutions $]0\\,;\\,e^2]$.',
     etape: 'inequations',
   },
-  // Point 4 : dérivée
+  // Point 9 : dérivée
   {
     mot: 'dérivée',
     formes: ['dérivées', 'fonction dérivée'],
     definition: 'La fonction f\' qui donne, en chaque x, la pente de la tangente à la courbe de f.',
     exemple: 'La dérivée de $\\ln(x)$ est $\\dfrac{1}{x}$.',
-    etape: 'derivee',
+    etape: 'deriver-logarithmes',
   },
   {
     mot: 'dérivable',
     formes: ['dérivables'],
     definition: 'Une fonction dérivable a une dérivée : sa courbe a une tangente (non verticale) en chaque point.',
     exemple: '$\\ln$ est dérivable sur $]0\\,;+\\infty[$.',
-    etape: 'derivee',
+    etape: 'deriver-logarithmes',
   },
   {
     mot: 'tangente',
     formes: ['tangentes'],
     definition: 'La droite qui touche la courbe en un point en suivant sa direction à cet endroit.',
     exemple: 'La tangente à la courbe de $\\ln$ en $(e\\,;1)$ est $y = \\dfrac{x}{e}$.',
-    etape: 'derivee',
+    etape: 'deriver-logarithmes',
   },
   {
     mot: 'pente',
     formes: ['pentes'],
     definition: 'Ce dont une droite monte (ou descend) quand on avance de 1 vers la droite.',
     exemple: 'La tangente à $\\ln$ en $x = 2$ a pour pente $\\dfrac{1}{2}$.',
-    etape: 'derivee',
+    etape: 'deriver-logarithmes',
   },
   {
     mot: 'dénominateur',
     formes: ['dénominateurs'],
     definition: 'Le bas d\'une fraction.',
     exemple: 'Dans $\\dfrac{\\ln(x)}{x}$, le dénominateur est x : il impose $x \\neq 0$.',
-    etape: 'derivee',
+    etape: 'deriver-logarithmes',
   },
   {
     mot: 'concavité',
     formes: ['concave', 'concaves', 'convexe', 'convexes'],
     definition: 'Le sens dans lequel la courbe est bombée. Concave : bombée vers le haut, comme un toit ; convexe : creusée, comme un bol.',
     exemple: '$\\ln$ est concave ; $x\\ln(x)$ est convexe.',
-    etape: 'derivee',
+    etape: 'deriver-logarithmes',
   },
   {
     mot: 'intervalle',
     formes: ['intervalles'],
     definition: 'Un morceau de la droite des nombres réels, sans trou.',
     exemple: '$]0\\,;+\\infty[$ contient tous les nombres plus grands que 0.',
-    etape: 'derivee',
+    etape: 'deriver-logarithmes',
   },
   {
     mot: 'dérivée logarithmique',
     formes: ['dérivées logarithmiques', 'dérivation logarithmique'],
     definition: 'La dérivée de $\\ln(f)$, qui vaut $\\dfrac{f\'}{f}$. Elle aide à dériver des produits ou des exposants qui contiennent x.',
     exemple: 'En économie, $\\dfrac{f\'(t)}{f(t)}$ est le taux de croissance relatif.',
-    etape: 'derivee',
+    etape: 'deriver-logarithmes',
   },
-  // Point 5 : limites
+  // Points 10 et 11 : limites, croissances comparées, passer par la base e
   {
     mot: 'limite',
     formes: ['limites', 'limite de référence', 'limites de référence'],
     definition: 'La valeur dont f(x) se rapproche quand x se rapproche d\'un nombre ou part vers l\'infini.',
     exemple: '$\\displaystyle\\lim_{x \\to 0^+} \\ln(x) = -\\infty$.',
-    etape: 'limites',
+    etape: 'croissances-comparees',
     pasDans: ['capacité limite', 'limitée à 90'],
   },
   {
@@ -283,35 +283,35 @@ export const lexiqueFonctionsLogarithmes: MotDuCours[] = [
     formes: ['tend vers', 'tendent vers', 'tendant vers'],
     definition: 'Se rapprocher autant qu\'on veut d\'une valeur (ou devenir aussi grand qu\'on veut, pour l\'infini).',
     exemple: 'Quand x tend vers +∞, $\\dfrac{\\ln(x)}{x}$ tend vers 0.',
-    etape: 'limites',
+    etape: 'croissances-comparees',
   },
   {
     mot: 'forme indéterminée',
     formes: ['formes indéterminées'],
     definition: 'Une limite dont on ne connaît pas le résultat sans faire un calcul de plus.',
     exemple: '$1^{\\infty}$ est une forme indéterminée : $\\left(1+\\dfrac{1}{x}\\right)^x$ tend vers e, pas vers 1.',
-    etape: 'limites',
+    etape: 'croissances-comparees',
   },
   {
     mot: 'croissance comparée',
     formes: ['croissances comparées'],
     definition: 'Le classement des fonctions selon leur vitesse en +∞ : les exponentielles l\'emportent sur les puissances, qui l\'emportent sur les logarithmes.',
     exemple: '$\\displaystyle\\lim_{x \\to +\\infty} \\dfrac{\\ln(x)}{x} = 0$.',
-    etape: 'limites',
+    etape: 'croissances-comparees',
   },
   {
     mot: 'polynôme',
     formes: ['polynômes'],
     definition: 'Une somme de termes en x, x², x³… multipliés par des nombres.',
     exemple: '$x^3 - 2x + 5$ est un polynôme.',
-    etape: 'limites',
+    etape: 'croissances-comparees',
   },
   {
     mot: 'degré',
     formes: ['degrés'],
     definition: 'Le plus grand exposant de x dans un polynôme ou une puissance.',
     exemple: '$4w^2 + 6w - 4 = 0$ est une équation du second degré.',
-    etape: 'limites',
+    etape: 'croissances-comparees',
     pasDans: ['un seul degré'],
   },
   {
@@ -319,9 +319,9 @@ export const lexiqueFonctionsLogarithmes: MotDuCours[] = [
     formes: ['nombres dérivés'],
     definition: 'La valeur de la dérivée en un point précis : la pente de la tangente à cet endroit.',
     exemple: 'Le nombre dérivé de $\\ln$ en 1 vaut 1.',
-    etape: 'limites',
+    etape: 'exprimer-avec-exp',
   },
-  // Point 6 : paramètres
+  // Point 12 : paramètres
   {
     mot: 'borne',
     formes: ['bornes'],
@@ -329,7 +329,7 @@ export const lexiqueFonctionsLogarithmes: MotDuCours[] = [
     exemple: 'Dans $]c\\,;+\\infty[$, la borne c est exclue.',
     etape: 'parametres',
   },
-  // Point 7 : fonctions hyperboliques
+  // Point 13 : fonctions hyperboliques
   {
     mot: 'fonction hyperbolique',
     formes: ['fonctions hyperboliques', 'hyperbolique', 'hyperboliques'],
@@ -358,7 +358,7 @@ export const lexiqueFonctionsLogarithmes: MotDuCours[] = [
     exemple: 'ch est paire et sh est impaire.',
     etape: 'hyperboliques',
   },
-  // Point 8 : graphiques de f et f'
+  // Point 14 : graphiques de f et f'
   {
     mot: 'extremum',
     formes: ['extremums', 'maximum', 'maximums', 'minimum', 'minimums', 'maximum local'],
@@ -373,7 +373,7 @@ export const lexiqueFonctionsLogarithmes: MotDuCours[] = [
     exemple: '$\\dfrac{\\ln(x)}{x}$ a un point d\'inflexion en $x = e^{3/2}$.',
     etape: 'graphique',
   },
-  // Point 9 : étude de fonction
+  // Point 15 : étude de fonction
   {
     mot: 'asymptote',
     formes: ['asymptotes', 'asymptote horizontale', 'asymptotes horizontales'],
@@ -395,7 +395,7 @@ export const lexiqueFonctionsLogarithmes: MotDuCours[] = [
     exemple: 'Un des modèles à optimiser est un coût moyen de la forme x·ln(x).',
     etape: 'etude',
   },
-  // Point 10 : problèmes
+  // Point 16 : problèmes
   {
     mot: 'demi-vie',
     formes: ['demi-vies'],

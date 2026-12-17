@@ -8,22 +8,38 @@ import { fractionLatex, pgcdEntier } from "./formatMonome";
  * (« Corrigé détaillé — comme au tableau »). SANS `docx` : importé par les adaptateurs papier ET
  * par les générateurs interactifs (corrigé d'une étape échouée).
  *
- * - renvois `COURS_*` aux sections du chapitre « Fonctions logarithmes » (§ 1 à 9) ;
+ * - renvois `COURS_*` aux points du chapitre « Fonctions logarithmes » (16 points depuis le 16/12/2026) ;
  * - nombres exacts (`frac`, `nb`, `parN`, `decimal`) et termes signés (`terme`, `sommeTermes`) ;
  * - `logBase` : « ln » en base e, « log » en base 10 (jamais « log₁₀ »), « log_b » sinon ;
  * - `lignesAffine` : résolution d'une équation du premier degré a·x + b = V ligne à ligne ;
  * - `justif` : justification en fragments (formules en KaTeX, jamais au clavier).
  */
 
+/** Renvois aux points du chapitre « Fonctions logarithmes » redécoupé en 16 points (16/12/2026), attribués PAR SENS. */
+export const COURS_DEFINITION_LOG = "(cours, point 1)";
+export const COURS_GRAPHIQUE_LOG = "(cours, point 2)";
+export const COURS_ECHELLE_LOG = "(cours, point 3)";
+export const COURS_CALCULER_LOG = "(cours, point 4)";
+export const COURS_CHANGEMENT_BASE = "(cours, point 5)";
+export const COURS_NEPERIEN = "(cours, point 6)";
+export const COURS_EQUATIONS_LOG = "(cours, point 7)";
+export const COURS_INEQUATIONS_LOG = "(cours, point 8)";
+export const COURS_DERIVER_LOG = "(cours, point 9)";
+export const COURS_CROISSANCES_COMPAREES = "(cours, point 10)";
+export const COURS_PASSER_PAR_E = "(cours, point 11)";
+export const COURS_PARAMETRES_LOG = "(cours, point 12)";
+export const COURS_HYPERBOLIQUES_LOG = "(cours, point 13)";
+export const COURS_GRAPHIQUE_DERIVEE_LOG = "(cours, point 14)";
+export const COURS_ETUDE_LOG = "(cours, point 15)";
+export const COURS_PROBLEMES_LOG = "(cours, point 16)";
+/**
+ * Anciens renvois (chapitre en 10 points, avant le 16/12/2026) : plus utilisés en 6e (6h) ; gardés tels quels pour les
+ * copies 6e (4h) qui les importent (`6e-4h/generateurs64/*`, à ne pas modifier dans ce redécoupage).
+ */
 export const COURS_PROPRIETES = "(cours, point 1)";
 export const COURS_EQUATIONS = "(cours, point 2)";
 export const COURS_INEQUATIONS = "(cours, point 3)";
 export const COURS_DERIVEE = "(cours, point 4)";
-export const COURS_LIMITES = "(cours, point 5)";
-export const COURS_PARAMETRES = "(cours, point 6)";
-export const COURS_HYPERBOLIQUES = "(cours, point 7)";
-export const COURS_GRAPHIQUE_DERIVEE = "(cours, point 8)";
-export const COURS_ETUDE = "(cours, point 9)";
 
 type Fragments = FragmentConsigne[];
 

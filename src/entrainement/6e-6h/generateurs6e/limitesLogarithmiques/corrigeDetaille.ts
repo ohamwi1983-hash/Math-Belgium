@@ -20,7 +20,7 @@ import {
   xPlus,
 } from "../../ui6e/formatLimitesPuissances";
 import { coefDevantLatex, formatBaseB, formatBaseDecimale, formatCategorieLabel, formatCibleTexte, formatDirectionC, formatKU, formatLimiteEnonceLatex, formatPuissance, formatReformulationBLatex, formatSommeTermes, formatUnPlusKU, formeFactoriseeA, fractionSigneeLatex, logPlusConstanteLatex, multipleLnNonReduitLatex } from "../../ui6e/formatLimitesLogarithmiques";
-import { finaliserCorrige, frac, justif, parN } from "../../ui6e/corrigeLogarithmes1";
+import { COURS_CROISSANCES_COMPAREES, COURS_PASSER_PAR_E, finaliserCorrige, frac, justif, parN } from "../../ui6e/corrigeLogarithmes1";
 
 /**
  * Corrigé détaillé « comme au tableau » de la famille D de `6gen17` (puissances f(x)^{g(x)}) —
@@ -34,7 +34,7 @@ import { finaliserCorrige, frac, justif, parN } from "../../ui6e/corrigeLogarith
  * chaque partie avant toute technique de forme indéterminée.
  */
 
-const COURS = "(cours, point 5)";
+// Renvois par sens (redécoupage du 16/12/2026) : croissances comparées (point 10), écriture e^(g ln f) et ln(1 + u) ⁄ u (point 11).
 
 /** Justification de la limite de l'exposant g(x) (étape a). */
 function justificationExposant(e: ExerciceLimiteLogD): FragmentConsigne[] {
@@ -82,7 +82,7 @@ function etapeForme(e: ExerciceLimiteLogD): EtapeCorrection[] {
   const L = limD(e);
   const etapes: EtapeCorrection[] = [
     utilise("a", [
-      texte(`On calcule séparément la limite de la base et celle de l'exposant ${COURS}. Les formes `),
+      texte(`On calcule séparément la limite de la base et celle de l'exposant ${COURS_PASSER_PAR_E}. Les formes `),
       latex("1^{\\pm\\infty}"),
       texte(", "),
       latex("0^{0}"),
@@ -115,7 +115,7 @@ function calculExposant(e: ExerciceLimiteLogD): { identites: LigneCalcul[]; limi
   const debut = `g(x)\\ln f(x)=${gLatexD(e)}\\cdot ${lnFLatexD(e)}`;
   const finale = `${L} g(x)\\ln f(x)`;
   const issueLatex = cibleLatexD(e.limiteProduit);
-  const referenceOutil: FragmentConsigne[] = [texte("Forme « l'infini fois 0 », levée par la limite de référence "), latex("\\lim_{u\\to0}\\dfrac{\\ln(1+u)}{u}=1"), texte(` ${COURS}.`)];
+  const referenceOutil: FragmentConsigne[] = [texte("Forme « l'infini fois 0 », levée par la limite de référence "), latex("\\lim_{u\\to0}\\dfrac{\\ln(1+u)}{u}=1"), texte(` ${COURS_PASSER_PAR_E}.`)];
   switch (e.sousType) {
     case "d1":
     case "d3": {
@@ -175,15 +175,15 @@ function calculExposant(e: ExerciceLimiteLogD): { identites: LigneCalcul[]; limi
         // a·x^q·ln x : x^q ln x = x^{q−1}·(x ln x).
         const identites = [ligne(debut)];
         if (e.q === 2) identites.push(ligne(`=${monome(e.a, 1)}\\cdot x\\ln x`, [texte("on fait apparaître "), latex("x\\ln x")]));
-        const limites = [ligne("\\lim_{x\\to0^+} x\\ln x=0", `croissance comparée ${COURS}`)];
+        const limites = [ligne("\\lim_{x\\to0^+} x\\ln x=0", `croissance comparée ${COURS_CROISSANCES_COMPAREES}`)];
         limites.push(e.q === 2 ? ligne(`${finale}=0\\cdot 0=0`, "produit des limites") : Math.abs(e.a) === 1 ? ligne(`${finale}=0`, [texte("car "), latex("x\\ln x\\to 0")]) : ligne(`${finale}=${e.a}\\cdot 0=0`, "produit des limites"));
-        return { identites, limites, outil: [texte("Forme « 0 fois l'infini », levée par la croissance comparée "), latex("\\lim_{x\\to0^+}x\\ln x=0"), texte(` ${COURS}.`)] };
+        return { identites, limites, outil: [texte("Forme « 0 fois l'infini », levée par la croissance comparée "), latex("\\lim_{x\\to0^+}x\\ln x=0"), texte(` ${COURS_CROISSANCES_COMPAREES}.`)] };
       }
       const quotient = `\\dfrac{\\ln x}{${puissanceX(e.q)}}`;
       return {
         identites: [ligne(debut), ligne(`=${coefDevantLatex(e.a, quotient)}`, "on réécrit le produit")],
-        limites: [ligne(`\\lim_{x\\to+\\infty} ${quotient}=0`, `croissance comparée ${COURS}`), Math.abs(e.a) === 1 ? ligne(`${finale}=0`, "le quotient tend vers 0") : ligne(`${finale}=${e.a}\\cdot 0=0`, "produit des limites")],
-        outil: [texte("Forme « 0 fois l'infini », levée par la croissance comparée "), latex("\\lim_{x\\to+\\infty}\\dfrac{\\ln x}{x^{k}}=0\\ (k>0)"), texte(` ${COURS}.`)],
+        limites: [ligne(`\\lim_{x\\to+\\infty} ${quotient}=0`, `croissance comparée ${COURS_CROISSANCES_COMPAREES}`), Math.abs(e.a) === 1 ? ligne(`${finale}=0`, "le quotient tend vers 0") : ligne(`${finale}=${e.a}\\cdot 0=0`, "produit des limites")],
+        outil: [texte("Forme « 0 fois l'infini », levée par la croissance comparée "), latex("\\lim_{x\\to+\\infty}\\dfrac{\\ln x}{x^{k}}=0\\ (k>0)"), texte(` ${COURS_CROISSANCES_COMPAREES}.`)],
       };
     }
     case "d5":
@@ -204,7 +204,7 @@ function calculExposant(e: ExerciceLimiteLogD): { identites: LigneCalcul[]; limi
 function etapeExposant(e: ExerciceLimiteLogD): EtapeCorrection[] {
   const { identites, limites, outil } = calculExposant(e);
   return [
-    utilise("b", [texte("Comme la base est strictement positive, "), latex("f(x)^{g(x)}=e^{g(x)\\ln f(x)}"), texte(` ${COURS} : on calcule la limite de l'exposant. `), ...outil]),
+    utilise("b", [texte("Comme la base est strictement positive, "), latex("f(x)^{g(x)}=e^{g(x)\\ln f(x)}"), texte(` ${COURS_PASSER_PAR_E} : on calcule la limite de l'exposant. `), ...outil]),
     calcul("b", identites, [], "Réécriture"),
     calcul("b", limites, [], "Limite"),
     resultat("b", [latex(reponseAttendueDLatex(e, "dExposant"))]),
@@ -422,10 +422,10 @@ function piegeA(e: ExerciceLimiteLogA): FragmentConsigne[] {
 
 function correctionA(e: ExerciceLimiteLogA): EtapeCorrection[] {
   return [
-    utilise("a", [texte("Croissances comparées : "), latex(HIERARCHIE), texte(` ; une exponentielle de base comprise entre 0 et 1 tend vers 0 ${COURS}. Dans chaque partie, un terme négligeable divisé par le terme dominant tend vers 0.`)]),
+    utilise("a", [texte("Croissances comparées : "), latex(HIERARCHIE), texte(` ; une exponentielle de base comprise entre 0 et 1 tend vers 0 ${COURS_CROISSANCES_COMPAREES}. Dans chaque partie, un terme négligeable divisé par le terme dominant tend vers 0.`)]),
     calcul("a", dominanceA(e)),
     resultat("a", [texte(`Numérateur : ${formatCategorieLabel(e.dominanceNumerateur).toLowerCase()} ; dénominateur : ${formatCategorieLabel(e.dominanceDenominateur).toLowerCase()}.`)]),
-    utilise("b", [texte("On met en évidence le terme dominant en haut et en bas, puis on utilise une croissance comparée du cours et la limite d'un produit / quotient "), texte(COURS), texte(".")]),
+    utilise("b", [texte("On met en évidence le terme dominant en haut et en bas, puis on utilise une croissance comparée du cours et la limite d'un produit / quotient "), texte(COURS_CROISSANCES_COMPAREES), texte(".")]),
     calcul("b", sansRepetitionL(conclusionA(e))),
     resultat("b", [latex(`${formatLimiteEnonceLatex(e)}=${cibleAvecApproche(e.limiteGlobale)}`)]),
     piege(e.sousType === "sous5" ? "a" : "b", piegeA(e)),
@@ -482,10 +482,10 @@ function correctionB(e: ExerciceLimiteLogB): EtapeCorrection[] {
   }
   const fin = cibleAvecApproche({ type: "valeur", valeur: e.limiteFinale, latex: e.limiteLatex });
   return [
-    utilise("a", [texte("La base et l'argument du logarithme tendent vers 1 : forme 0/0 déguisée. On pose "), latex("u=\\dfrac{x}{x_0}-1"), texte(" (alors "), latex("u\\to 0"), texte(") et on écrit le logarithme avec ln (changement de base) "), texte(COURS), texte(".")]),
+    utilise("a", [texte("La base et l'argument du logarithme tendent vers 1 : forme 0/0 déguisée. On pose "), latex("u=\\dfrac{x}{x_0}-1"), texte(" (alors "), latex("u\\to 0"), texte(") et on écrit le logarithme avec ln (changement de base) "), texte(COURS_PASSER_PAR_E), texte(".")]),
     calcul("a", a),
     resultat("a", [latex(`f(x)=${reform}`)]),
-    utilise("b", [texte("Limite de référence "), latex("\\lim_{u\\to 0}\\dfrac{\\ln(1+u)}{u}=1"), texte(` ${COURS}.`)]),
+    utilise("b", [texte("Limite de référence "), latex("\\lim_{u\\to 0}\\dfrac{\\ln(1+u)}{u}=1"), texte(` ${COURS_PASSER_PAR_E}.`)]),
     calcul("b", sansRepetitionL(b)),
     resultat("b", [latex(`${formatLimiteEnonceLatex(e)}=${fin}`)]),
     piege("b", e.sousType === "quotient" ? [texte("Le coefficient de u compte : "), latex(`\\dfrac{\\ln(1+cu)}{u}\\to c`), texte(", pas 1.")] : [texte("Remplacer directement x par "), latex(String(x0)), texte(" donne une forme indéterminée : il faut la substitution.")]),
@@ -527,7 +527,7 @@ function correctionC(e: ExerciceLimiteLogC): EtapeCorrection[] {
     b = [ligne(`${1 + e.q}${1 + e.q > 0 ? ">" : "<"}0`, "signe du numérateur"), ligne(`${L}f(x)=${formatCibleTexte(e.limiteFinale)}`, justif("constante non nulle divisée par ", { l: "0^+" }, " : signe du numérateur"))];
   }
   const etapes: EtapeCorrection[] = [
-    utilise("a", [texte(`Avant toute technique de forme indéterminée, on évalue chaque partie séparément (fonctions continues, signe au voisinage) ${COURS}.`)]),
+    utilise("a", [texte(`Avant toute technique de forme indéterminée, on évalue chaque partie séparément (fonctions continues, signe au voisinage) ${COURS_CROISSANCES_COMPAREES}.`)]),
     calcul("a", a),
     resultat("a", [latex(res1)]),
     utilise("b", [texte("Règle des signes : une constante non nulle divisée par une quantité qui tend vers 0 tend vers l'infini (signe du quotient) ; un infini multiplié par une limite strictement positive reste un infini de même signe.")]),

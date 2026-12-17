@@ -2,7 +2,7 @@ import type { ExerciceDeterminerParametresLogarithme } from "../../core6e/determ
 import type { EtapeCorrection, LigneCalcul } from "../../../export/genererFeuilleExercices";
 import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } from "../../../export/corrigeTableau";
 import { formatFonctionLatex, formatReponseAttenduePhaseLatex, ordonneeSecondeMarque } from "../../ui6e/formatDeterminerParametresLogarithme";
-import { COURS_PARAMETRES, finaliserCorrige, justif, parN } from "../../ui6e/corrigeLogarithmes1";
+import { COURS_PARAMETRES_LOG, finaliserCorrige, justif, parN } from "../../ui6e/corrigeLogarithmes1";
 
 /**
  * Corrigé détaillé « comme au tableau » de `6gen18` (paramètres a et b de f(x) = a + b·ln(x) depuis
@@ -16,7 +16,7 @@ export function correctionDetailleeParametresLog(e: ExerciceDeterminerParametres
   const { a, b } = e;
   const rep = (p: "lireA" | "equationB" | "fonction") => formatReponseAttenduePhaseLatex(e, p);
   const etapes: EtapeCorrection[] = [
-    utilise("a", [texte("En "), latex("x=1"), texte(", "), latex("\\ln(1)=0"), texte(" : l'image de 1 est "), latex("a"), texte(". On lit l'ordonnée du point de la courbe d'abscisse 1 "), texte(COURS_PARAMETRES), texte(".")]),
+    utilise("a", [texte("En "), latex("x=1"), texte(", "), latex("\\ln(1)=0"), texte(" : l'image de 1 est "), latex("a"), texte(". On lit l'ordonnée du point de la courbe d'abscisse 1 "), texte(COURS_PARAMETRES_LOG), texte(".")]),
     calcul("a", [
       ligne("f(1)=a+b\\cdot\\ln(1)", "on remplace x par 1"),
       ligne("=a", justif("car ", { l: "\\ln(1)=0" })),
@@ -29,7 +29,7 @@ export function correctionDetailleeParametresLog(e: ExerciceDeterminerParametres
   const lc: LigneCalcul[] = [];
   if (e.variante === "pente") {
     const m = b;
-    etapes.push(utilise("b", [texte("La pente de la tangente en "), latex("x=1"), texte(" est le nombre dérivé "), latex("f'(1)"), texte(", avec "), latex("(\\ln x)'=\\dfrac{1}{x}"), texte(" ; la pente d'une droite passant par deux points est "), latex("\\dfrac{\\Delta y}{\\Delta x}"), texte(` ${COURS_PARAMETRES}.`)]));
+    etapes.push(utilise("b", [texte("La pente de la tangente en "), latex("x=1"), texte(" est le nombre dérivé "), latex("f'(1)"), texte(", avec "), latex("(\\ln x)'=\\dfrac{1}{x}"), texte(" ; la pente d'une droite passant par deux points est "), latex("\\dfrac{\\Delta y}{\\Delta x}"), texte(` ${COURS_PARAMETRES_LOG}.`)]));
     lb.push(
       ligne("f'(x)=\\dfrac{b}{x}", justif("", { l: "(a+b\\ln x)'=\\dfrac{b}{x}" })),
       ligne("f'(1)=b", "on remplace x par 1"),
@@ -41,7 +41,7 @@ export function correctionDetailleeParametresLog(e: ExerciceDeterminerParametres
     const n = e.variante === "pointE" ? 1 : 2;
     const xL = e.variante === "pointE" ? "e" : "e^2";
     const y = ordonneeSecondeMarque(e);
-    etapes.push(utilise("b", [texte(`Le point ${e.lettrePoint2} est sur la courbe : son ordonnée est l'image de son abscisse ; `), latex(`\\ln(${xL})=${n}`), texte(` ${COURS_PARAMETRES}.`)]));
+    etapes.push(utilise("b", [texte(`Le point ${e.lettrePoint2} est sur la courbe : son ordonnée est l'image de son abscisse ; `), latex(`\\ln(${xL})=${n}`), texte(` ${COURS_PARAMETRES_LOG}.`)]));
     lb.push(
       ligne(`f(${xL})=${y}`, justif(`lecture : le point ${e.lettrePoint2} `, { l: `(${xL}\\,;\\,${y})` }, " est sur la courbe")),
       ligne(`${a === 0 ? "" : `${a}+`}b\\cdot\\ln(${xL})=${y}`, justif("on remplace x par ", { l: xL }, " et a par sa valeur")),

@@ -5,7 +5,7 @@ import { phasesExercice } from "../../moteur6e/typesTangentesLogarithmiques";
 import type { PhaseTangentesLog } from "../../moteur6e/typesTangentesLogarithmiques";
 import { formatReponseAttendueLatex, penteD, pointP } from "../../ui6e/formatTangentesLogarithmiques";
 import { figureTangentesSvg } from "../../ui6e/figureTangentesLogarithmiques";
-import { COURS_DERIVEE, par, sansRepetition } from "../../ui6e/corrigeLogarithmes2";
+import { COURS_DERIVER_LOG, par, sansRepetition } from "../../ui6e/corrigeLogarithmes2";
 import { latexComb, latexEquation, latexEquationNonDeveloppee, valeur } from "./exact";
 
 /**
@@ -56,7 +56,7 @@ function lignesEquation(c: ContactTangente, premiere = true): LigneCalcul[] {
   ]);
 }
 
-const UTILISE_TANGENTE: FragmentConsigne[] = [t("Tangente au point d'abscisse x₀ : "), f("y=f'(x_0)(x-x_0)+f(x_0)"), t(` ${COURS_DERIVEE}.`)];
+const UTILISE_TANGENTE: FragmentConsigne[] = [t("Tangente au point d'abscisse x₀ : "), f("y=f'(x_0)(x-x_0)+f(x_0)"), t(` ${COURS_DERIVER_LOG}.`)];
 
 function etapesPhase(e: E, phase: PhaseTangentesLog, sq: string): EtapeCorrection[] {
   const fn = e.fonction;
@@ -64,13 +64,13 @@ function etapesPhase(e: E, phase: PhaseTangentesLog, sq: string): EtapeCorrectio
   switch (phase) {
     case "derivee":
       return [
-        utilise(sq, [t(`f est définie sur `), f(fn.domaineLatex), t(`. ${fn.regle.texte.replace(/\s*:\s*$/, "")} : `), f(fn.regle.latex ?? ""), t(` ${COURS_DERIVEE}.`)]),
+        utilise(sq, [t(`f est définie sur `), f(fn.domaineLatex), t(`. ${fn.regle.texte.replace(/\s*:\s*$/, "")} : `), f(fn.regle.latex ?? ""), t(` ${COURS_DERIVER_LOG}.`)]),
         calcul(sq, lignesDerivee(e)),
         resultat(sq, [t("Dérivée : "), ...reponse(e, phase)]),
       ];
     case "valeurs":
       return [
-        utilise(sq, [t("On remplace x par x₀ dans f(x) et dans f′(x) (étape 1), puis on simplifie avec "), f("\\ln(1)=0"), t(", "), f("\\ln\\left(e^{n}\\right)=n"), t(` ${COURS_DERIVEE}.`)]),
+        utilise(sq, [t("On remplace x par x₀ dans f(x) et dans f′(x) (étape 1), puis on simplifie avec "), f("\\ln(1)=0"), t(", "), f("\\ln\\left(e^{n}\\right)=n"), t(` ${COURS_DERIVER_LOG}.`)]),
         calcul(sq, lignesValeurs(e, c)),
         resultat(sq, [t("Valeurs : "), ...reponse(e, phase)]),
       ];
@@ -78,7 +78,7 @@ function etapesPhase(e: E, phase: PhaseTangentesLog, sq: string): EtapeCorrectio
       if (e.variante === "origine") {
         const a = latexComb(c.x0);
         return [
-          utilise(sq, [t("La pente est f′(a) pour la valeur de a trouvée ; la tangente passe par "), f(pointP(e)), t(` : son ordonnée à l'origine est l'ordonnée de P ${COURS_DERIVEE}.`)]),
+          utilise(sq, [t("La pente est f′(a) pour la valeur de a trouvée ; la tangente passe par "), f(pointP(e)), t(` : son ordonnée à l'origine est l'ordonnée de P ${COURS_DERIVER_LOG}.`)]),
           calcul(
             sq,
             sansRepetition([
@@ -121,7 +121,7 @@ function etapesPhase(e: E, phase: PhaseTangentesLog, sq: string): EtapeCorrectio
       }
       for (const r of e.rejetees) lignes.push(ligne(`${r}\\notin ${fn.domaineLatex}`, "hors du domaine : rejetée"));
       return [
-        utilise(sq, [t("Deux droites parallèles ont la même pente : on résout "), f(`f'(x)=${penteD(e)}`), t(" dans le domaine "), f(fn.domaineLatex), t(", ce qui donne une équation du second degré " + COURS_DERIVEE + ".")]),
+        utilise(sq, [t("Deux droites parallèles ont la même pente : on résout "), f(`f'(x)=${penteD(e)}`), t(" dans le domaine "), f(fn.domaineLatex), t(", ce qui donne une équation du second degré " + COURS_DERIVER_LOG + ".")]),
         calcul(sq, lignes),
         resultat(sq, [t(e.contacts.length === 1 ? "Abscisse du point de contact : " : "Abscisses des points de contact : "), ...reponse(e, phase)]),
         verification(sq, [t("On remplace dans "), f("f'(x)"), t(" : "), ...e.contacts.flatMap((k, i) => [...(i ? [t(" et ")] : []), f(`f'\\left(${latexComb(k.x0)}\\right)=${fn.dfDe(latexComb(k.x0))}=${penteD(e)}`)]), t(".")]),
@@ -137,7 +137,7 @@ function etapesPhase(e: E, phase: PhaseTangentesLog, sq: string): EtapeCorrectio
     }
     case "equations":
       return [
-        utilise(sq, [...UTILISE_TANGENTE.slice(0, -1), t(` ; la pente vaut toujours ${penteD(e).replace("-", "−")}, celle de d ${COURS_DERIVEE}.`)]),
+        utilise(sq, [...UTILISE_TANGENTE.slice(0, -1), t(` ; la pente vaut toujours ${penteD(e).replace("-", "−")}, celle de d ${COURS_DERIVER_LOG}.`)]),
         ...e.contacts.map((k) => {
           const x0 = latexComb(k.x0);
           const lignes = sansRepetition([
@@ -152,7 +152,7 @@ function etapesPhase(e: E, phase: PhaseTangentesLog, sq: string): EtapeCorrectio
     case "tangenteA":
       if (e.variante !== "origine") return [];
       return [
-        utilise(sq, [t("f est définie sur "), f(fn.domaineLatex), t(". Tangente au point d'abscisse a : "), f("y=f'(a)(x-a)+f(a)"), t(` ; on calcule d'abord f′(x) ${COURS_DERIVEE}.`)]),
+        utilise(sq, [t("f est définie sur "), f(fn.domaineLatex), t(". Tangente au point d'abscisse a : "), f("y=f'(a)(x-a)+f(a)"), t(` ; on calcule d'abord f′(x) ${COURS_DERIVER_LOG}.`)]),
         calcul(
           sq,
           sansRepetition([
@@ -170,7 +170,7 @@ function etapesPhase(e: E, phase: PhaseTangentesLog, sq: string): EtapeCorrectio
       const eqs = equivalences(e.resolution);
       const p = latexComb(e.pP).replace("-", "−");
       return [
-        utilise(sq, [f("P"), t(" appartient à la tangente : on remplace "), f("x"), t(" par 0 et "), f("y"), t(` par ${p} dans son équation, puis on résout l'équation d'inconnue a ${COURS_DERIVEE}.`)]),
+        utilise(sq, [f("P"), t(" appartient à la tangente : on remplace "), f("x"), t(" par 0 et "), f("y"), t(` par ${p} dans son équation, puis on résout l'équation d'inconnue a ${COURS_DERIVER_LOG}.`)]),
         calcul(
           sq,
           sansRepetition([

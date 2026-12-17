@@ -4,7 +4,7 @@ import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } f
 import { phaseApres, phaseInitiale, type PhaseHyperboliques } from "../../moteur6e/typesHyperboliques";
 import { pariteAttendueA, signeLimiteMoinsInfiniD, signeLimitePlusInfiniD } from "../../moteur6e/verificationHyperboliques";
 import { formatArgument, formatCoef, formatDeriveeC, formatDeriveeSecondeC, formatFMoinsXA, formatFonctionA, formatFormeExponentielleD, formatKLatex, formatRacineB, reponseAttendueLatex } from "../../ui6e/formatHyperboliques";
-import { COURS_HYPERBOLIQUES, finaliserCorrige, justif, parN } from "../../ui6e/corrigeLogarithmes1";
+import { COURS_HYPERBOLIQUES_LOG, finaliserCorrige, justif, parN } from "../../ui6e/corrigeLogarithmes1";
 
 /**
  * Corrigé détaillé « comme au tableau » de `6gen19` (sinus et cosinus hyperboliques) — règle
@@ -71,7 +71,7 @@ function correctionA(e: ExerciceHyperboliquesA): EtapeCorrection[] {
     }
   }
   const etapes: EtapeCorrection[] = [
-    utilise("a", [texte("On calcule "), latex("f(-x)"), texte(" avec "), latex(`${SH}(-x)=-${SH}(x)`), texte(" (sh impaire) et "), latex(`${CH}(-x)=${CH}(x)`), texte(" (ch paire), puis on compare à "), latex("f(x)"), texte(" et à "), latex("-f(x)"), texte(" "), texte(COURS_HYPERBOLIQUES), texte(".")]),
+    utilise("a", [texte("On calcule "), latex("f(-x)"), texte(" avec "), latex(`${SH}(-x)=-${SH}(x)`), texte(" (sh impaire) et "), latex(`${CH}(-x)=${CH}(x)`), texte(" (ch paire), puis on compare à "), latex("f(x)"), texte(" et à "), latex("-f(x)"), texte(" "), texte(COURS_HYPERBOLIQUES_LOG), texte(".")]),
     calcul("a", l),
     resultat("a", [texte(PHRASE[parite])]),
   ];
@@ -107,7 +107,7 @@ function correctionB(e: ExerciceHyperboliquesB): EtapeCorrection[] {
     }
   }
   const etapes: EtapeCorrection[] = [
-    utilise("a", [texte("Identité "), latex(`${CH}^2(x)-${SH}^2(x)=1`), texte(" en "), latex("x_0"), texte(" ; "), latex(`${CH}(x)\\geq 1`), texte(" et "), latex(`${SH}(x)`), texte(" a le signe de "), latex("x"), texte(" "), texte(COURS_HYPERBOLIQUES), texte(".")]),
+    utilise("a", [texte("Identité "), latex(`${CH}^2(x)-${SH}^2(x)=1`), texte(" en "), latex("x_0"), texte(" ; "), latex(`${CH}(x)\\geq 1`), texte(" et "), latex(`${SH}(x)`), texte(" a le signe de "), latex("x"), texte(" "), texte(COURS_HYPERBOLIQUES_LOG), texte(".")]),
     calcul("a", l),
     resultat("a", [latex(reponseAttendueLatex(e, "bValeurs"))]),
   ];
@@ -129,7 +129,7 @@ function correctionC(e: ExerciceHyperboliquesC): EtapeCorrection[] {
   if (k === 1) lb.push(ligne(`f''(x)=${d2}`, justif("", { l: `${SH}'=${CH}` }, ", ", { l: `${CH}'=${SH}` })));
   else lb.push(ligne(`f''(x)=${terme(a * k, SH, true)}${terme(b * k, CH, false)}`, regle), ligne(`=${d2}`, "on multiplie les coefficients"));
   return [
-    utilise("a", [latex(`${SH}'=${CH}`), texte(" et "), latex(`${CH}'=${SH}`), texte(" (sans changement de signe) ; la dérivée de l'argument "), latex(arg), texte(` fait apparaître le facteur ${k} ${COURS_HYPERBOLIQUES}.`)]),
+    utilise("a", [latex(`${SH}'=${CH}`), texte(" et "), latex(`${CH}'=${SH}`), texte(" (sans changement de signe) ; la dérivée de l'argument "), latex(arg), texte(` fait apparaître le facteur ${k} ${COURS_HYPERBOLIQUES_LOG}.`)]),
     calcul("a", la),
     resultat("a", [latex(reponseAttendueLatex(e, "cDerivee"))]),
     piege("a", [texte("Contrairement à "), latex("\\cos' = -\\sin"), texte(", aucun signe ne change : "), latex(`${CH}'=${SH}`), texte(".")]),
@@ -149,7 +149,7 @@ function correctionD(e: ExerciceHyperboliquesD): EtapeCorrection[] {
   const lm = signeLimiteMoinsInfiniD(e) === "plus_infini" ? "+\\infty" : "-\\infty";
   const coefTerme = (c: number, partie: string, premier: boolean) => `${premier ? "" : c < 0 ? "" : "+"}${c === 1 ? "" : c === -1 ? "-" : c}${partie}`;
   return [
-    utilise("a", [texte("Définitions "), latex(`${SH}(x)=\\dfrac{e^x-e^{-x}}{2}`), texte(" et "), latex(`${CH}(x)=\\dfrac{e^x+e^{-x}}{2}`), texte(` ; on met au même dénominateur et on regroupe ${COURS_HYPERBOLIQUES}.`)]),
+    utilise("a", [texte("Définitions "), latex(`${SH}(x)=\\dfrac{e^x-e^{-x}}{2}`), texte(" et "), latex(`${CH}(x)=\\dfrac{e^x+e^{-x}}{2}`), texte(` ; on met au même dénominateur et on regroupe ${COURS_HYPERBOLIQUES_LOG}.`)]),
     calcul("a", [
       ligne(`f(x)=${parN(a)}\\cdot\\dfrac{e^x-e^{-x}}{2}+${parN(b)}\\cdot\\dfrac{e^x+e^{-x}}{2}`, "on remplace sh et ch"),
       ligne(`=\\dfrac{${coefTerme(a, "e^x", true)}${coefTerme(-a, "e^{-x}", false)}${coefTerme(b, "e^x", false)}${coefTerme(b, "e^{-x}", false)}}{2}`, "même dénominateur, on distribue"),

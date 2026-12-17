@@ -257,11 +257,11 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'fonctions-exponentielles', sectionId: 'etude', quizTheme: 'etudeFonctionExponentielle', label: '', quizChapitre: 2 },
   { chapitreSlug: 'fonctions-exponentielles', sectionId: 'problemes', quizTheme: 'exponentiellesProblemes', label: 'Exponentielles : problèmes', quizChapitre: 2 },
   { chapitreSlug: 'fonctions-exponentielles', sectionId: 'problemes', quizTheme: 'modeleExponentiel', label: 'Reconnaître et construire un modèle exponentiel', quizChapitre: 2 },
-  { chapitreSlug: 'fonctions-logarithmes', sectionId: 'proprietes', quizTheme: 'proprietesLogarithme', label: '', quizChapitre: 3 },
+  { chapitreSlug: 'fonctions-logarithmes', sectionId: 'calculer-logarithmes', quizTheme: 'proprietesLogarithme', label: 'Propriétés du logarithme', quizChapitre: 3 },
   { chapitreSlug: 'fonctions-logarithmes', sectionId: 'equations', quizTheme: 'equationsExpLog', label: '', quizChapitre: 3 },
   { chapitreSlug: 'fonctions-logarithmes', sectionId: 'inequations', quizTheme: 'inequationsLogarithme', label: '', quizChapitre: 3 },
-  { chapitreSlug: 'fonctions-logarithmes', sectionId: 'derivee', quizTheme: 'domaineDeriveeLogarithme', label: '', quizChapitre: 3 },
-  { chapitreSlug: 'fonctions-logarithmes', sectionId: 'limites', quizTheme: 'limitesLogarithme', label: '', quizChapitre: 3 },
+  { chapitreSlug: 'fonctions-logarithmes', sectionId: 'deriver-logarithmes', quizTheme: 'domaineDeriveeLogarithme', label: '', quizChapitre: 3 },
+  { chapitreSlug: 'fonctions-logarithmes', sectionId: 'exprimer-avec-exp', quizTheme: 'limitesLogarithme', label: 'Calculer des limites', quizChapitre: 3 },
   { chapitreSlug: 'fonctions-logarithmes', sectionId: 'parametres', quizTheme: 'parametresGraphiques', label: '', quizChapitre: 3 },
   { chapitreSlug: 'fonctions-logarithmes', sectionId: 'hyperboliques', quizTheme: 'sinusCosinusHyperboliques', label: '', quizChapitre: 3 },
   { chapitreSlug: 'fonctions-logarithmes', sectionId: 'graphique', quizTheme: 'graphiqueDeriveeLogarithme', label: '', quizChapitre: 3 },
@@ -2360,21 +2360,37 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
   ],
   },
   'fonctions-logarithmes': {
-  proprietes: [
+  // Redécoupage du 16/12/2026 : les anciens « proprietes », « derivee » et « limites » répartis entre les points 1 à 6 et 9 à 11.
+  'definir-logarithme': [
+    { cle: 'logarithme décimal sans calculatrice', enonce: "Calcule, sans calculatrice, $\\log(100\\,000)$, $\\log(1)$, $\\log\\left(\\sqrt{10}\\right)$, $\\log\\left(\\sqrt[3]{100}\\right)$ et $\\log\\left(10^{5/3}\\right)$, en écrivant chaque nombre comme une puissance de 10." },
+  ],
+  'caracteristiques-graphiques': [
+    { cle: 'trouver la base sur un graphique', enonce: "Le graphique d'une fonction $\\log_a$ passe par le point $(9\\,;2)$. Détermine la base $a$. Même question si le graphique passe par le point $\\left(\\dfrac{1}{4}\\,;2\\right)$, et précise chaque fois si la fonction est croissante ou décroissante." },
+  ],
+  'echelle-logarithmique': [
+    { cle: 'deux entreprises, même taux de croissance', enonce: "Deux entreprises ont un chiffre d'affaires de $200\\,000$ € et de $3\\,000\\,000$ €, qui augmente chaque fois de 12 % par an pendant 5 ans. Montre que, dans un repère semi-logarithmique, ces deux évolutions sont représentées par deux segments parallèles, et calcule leur pente." },
+    { cle: 'lire et placer sur une échelle logarithmique', enonce: "Sur une échelle logarithmique d'unité 1 cm et d'origine 1, détermine le nombre placé à 2,5 cm de l'origine, puis la distance à laquelle il faut placer $150\\,000$." },
+  ],
+  'calculer-logarithmes': [
+    { cle: 'calculer un logarithme', enonce: "Calcule, sans calculatrice, $\\log_2(32)$, $\\log_3\\left(\\dfrac{1}{81}\\right)$, $\\log_4(8)$, $\\log_{1/2}(8)$ et $\\log(0{,}001)$, en écrivant chaque argument comme une puissance de la base." },
     { cle: 'logarithme d\'un produit', enonce: "Démontre que, pour $a>0$, $a \\neq 1$ et $x,y>0$, $\\log_a(xy) = \\log_a(x) + \\log_a(y)$." },
     { cle: 'logarithme d\'une puissance', enonce: "Démontre que, pour $a>0$, $a \\neq 1$, $x>0$ et $r \\in \\mathbb{R}$, $\\log_a(x^r) = r \\cdot \\log_a(x)$." },
     { cle: 'logarithme d\'un quotient', enonce: "Démontre que, pour $a>0$, $a \\neq 1$ et $x,y>0$, $\\log_a(x/y) = \\log_a(x) - \\log_a(y)$." },
     { cle: '\\log_2(8) - \\log_2(2)', enonce: "Calcule $\\log_2(8) - \\log_2(2)$ en te ramenant à un seul logarithme grâce aux propriétés algébriques du logarithme." },
+    { cle: 'trouver des logarithmes à partir de deux autres', enonce: "On sait que $\\log_a(2) \\approx 0{,}431$ et $\\log_a(3) \\approx 0{,}683$. Sans connaître $a$, calcule une valeur approchée de $\\log_a(6)$, $\\log_a(18)$, $\\log_a\\left(\\dfrac{2}{3}\\right)$ et $\\log_a\\left(\\sqrt{3}\\right)$, en justifiant." },
+    { cle: 'nombre de chiffres de 2¹⁰⁰⁰', enonce: "Détermine le nombre de chiffres de $2^{1000}$ et son premier chiffre, à l'aide du logarithme décimal." },
+  ],
+  'changement-de-base': [
     { cle: 'changement de base pour les exponentielles', enonce: "Démontre que, pour $a,b>0$ avec $a \\neq 1$ et $b \\neq 1$, et tout $x \\in \\mathbb{R}$, $a^x = b^{\\,x \\cdot \\log_b(a)}$ (changement de base pour les exponentielles)." },
     { cle: 'changement de base pour les logarithmes', enonce: "Démontre que, pour $a,b>0$ avec $a \\neq 1$ et $b \\neq 1$, et tout $x>0$, $\\log_a(x) = \\dfrac{\\log_b(x)}{\\log_b(a)}$ (changement de base pour les logarithmes)." },
-    { cle: 'pourquoi ln est exactement logₑ', enonce: "Démontre que $\\ln(a) = \\log_e(a)$ pour tout $a>0$." },
-    { cle: 'réécrire une exponentielle avec une base choisie', enonce: "Montre que toute fonction $f(x) = r \\cdot a^{sx+t}$ ($a>0$, $a \\neq 1$, $r,s,t$ réels) peut s'écrire $f(x) = C \\cdot b^{kx}$ dans n'importe quelle autre base $b>0$, $b \\neq 1$, en explicitant $C$ et $k$ en fonction de $r,s,t,a,b$. Applique ensuite ce résultat à $f(x) = 4 \\cdot 3^{5x+2}$, réécrite en base $e$." },
-    { cle: 'calculer un logarithme', enonce: "Calcule, sans calculatrice, $\\log_2(32)$, $\\log_3\\left(\\dfrac{1}{81}\\right)$, $\\log_4(8)$, $\\log_{1/2}(8)$ et $\\log(0{,}001)$, en écrivant chaque argument comme une puissance de la base." },
-    { cle: 'développer un logarithme', enonce: "Développe $\\ln\\left(\\dfrac{x^3\\sqrt{y}}{z^2}\\right)$ pour $x,y,z>0$, à l'aide des propriétés algébriques du logarithme." },
-    { cle: 'réduire en un seul logarithme', enonce: "Écris $2\\ln(3) - \\ln(6) + \\ln(4)$ sous la forme d'un seul logarithme." },
+    { cle: 'un logarithme comme multiple d’un autre', enonce: "Écris $\\log_8(x)$ comme un multiple de $\\log_2(x)$, puis détermine la base $a$ telle que $5\\log_3(x) = \\log_a(x)$ pour tout $x>0$." },
     { cle: 'encadrer et comparer des logarithmes', enonce: "Sans calculatrice, compare $\\log_2(10)$ et $\\log_3(10)$, puis $\\log_4(10)$ et $\\log_2(3)$, en justifiant." },
     { cle: 'valeur approchée par le changement de base', enonce: "Sachant que $\\log(2) \\approx 0{,}301$ et $\\log(3) \\approx 0{,}477$, calcule sans calculatrice une valeur approchée de $\\log_6(12)$, arrondie au centième, en justifiant." },
-    { cle: 'nombre de chiffres de 2¹⁰⁰⁰', enonce: "Détermine le nombre de chiffres de $2^{1000}$ et son premier chiffre, à l'aide du logarithme décimal." },
+  ],
+  'logarithme-neperien': [
+    { cle: 'pourquoi ln est exactement logₑ', enonce: "Démontre que $\\ln(a) = \\log_e(a)$ pour tout $a>0$." },
+    { cle: 'développer un logarithme', enonce: "Développe $\\ln\\left(\\dfrac{x^3\\sqrt{y}}{z^2}\\right)$ pour $x,y,z>0$, à l'aide des propriétés algébriques du logarithme." },
+    { cle: 'réduire en un seul logarithme', enonce: "Écris $2\\ln(3) - \\ln(6) + \\ln(4)$ sous la forme d'un seul logarithme." },
   ],
   equations: [
     { cle: '3^x = 20', enonce: "Résous l'équation $3^x = 20$ en appliquant $\\log_3$ aux deux membres, et donne la solution exacte ainsi qu'une valeur approchée au millième." },
@@ -2385,6 +2401,9 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
     { cle: 'substitution t = logₐ(x)', enonce: "Résous l'équation $(\\ln(x))^2 - \\ln(x) - 2 = 0$ à l'aide de la substitution $t = \\ln(x)$." },
     { cle: 'deux bases différentes', enonce: "Résous l'équation $2^{x+1} = 3^x$ en appliquant $\\ln$ aux deux membres ; donne la solution exacte et une valeur approchée." },
     { cle: 'regrouper deux logarithmes, puis vérifier la CE', enonce: "Résous l'équation $\\log_2(x) + \\log_2(x-2) = 3$ en déterminant d'abord la condition d'existence." },
+    { cle: 'isoler la puissance avant le logarithme', enonce: "Résous l'équation $4 \\cdot 3^{2x-1} + 7 = 15$ ; donne la solution exacte et une valeur approchée." },
+    { cle: 'la base est l’inconnue', enonce: "Résous l'équation $\\log_x(27) = \\dfrac{3}{2}$, en précisant la condition d'existence." },
+    { cle: 'base inconnue : changer de base, puis poser t', enonce: "Résous l'équation $\\log_x(16) - \\log_2(x) = 3$ : détermine la condition d'existence, écris tout en base 2, puis résous à l'aide de la substitution $t = \\log_2(x)$." },
   ],
   inequations: [
     { cle: 'cas 0 < a < 1', enonce: "Démontre que, pour $0<a<1$ et $u,v>0$, $\\log_a(u) < \\log_a(v) \\iff u > v$." },
@@ -2394,26 +2413,34 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
     { cle: 'domaine plus restrictif que la solution', enonce: "Résous l'inéquation $\\ln(x-1) > 0$ : détermine le domaine, résous l'inéquation, et vérifie que l'ensemble-solution obtenu est bien inclus dans le domaine." },
     { cle: 'même inéquation, deux bases différentes', enonce: "Résous l'inéquation $\\log_{0,5}(6w-1) \\ge \\log_{0,5}(-4w^2+3)$, puis résous la même comparaison en base $e$, $\\ln(6w-1) \\ge \\ln(-4w^2+3)$ : détermine chaque fois le domaine et compare les deux ensembles-solutions obtenus." },
     { cle: 'diviser par un logarithme négatif', enonce: "Détermine le plus petit entier $n$ tel que $0{,}8^n < 0{,}05$, en appliquant $\\ln$ aux deux membres." },
+    { cle: 'comparer à une constante, dans deux bases', enonce: "Résous l'inéquation $\\log_{0{,}5}(4x-2) \\ge 3$, puis l'inéquation $\\ln(4x-2) > 1$ : détermine chaque fois le domaine, puis l'ensemble-solution." },
+    { cle: 'signe d’un produit avec des exponentielles', enonce: "Résous l'inéquation $\\left(e^x - 2\\right)\\left(4 - e^x\\right) \\le 0$ à l'aide d'un tableau de signes." },
   ],
-  derivee: [
+  'deriver-logarithmes': [
     { cle: 'Démonstration de ln\'(x) = 1⁄x', enonce: "Démontre que $\\ln'(x) = \\dfrac{1}{x}$ pour tout $x>0$." },
     { cle: '\\ln(x^2+1)', enonce: "Détermine le domaine puis calcule la dérivée de chacune des fonctions suivantes : $f(x) = \\ln(x^2+1)$ et $g(x) = \\ln(x-3)$." },
-    { cle: 'Exemple résolu — dérivation logarithmique', enonce: "Calcule la dérivée de $f(x) = x^2 \\cdot \\sqrt{x+1}$ (pour $x>0$) en utilisant la dérivation logarithmique." },
-    { cle: 'dérivée d\'une puissance à exposant variable', enonce: "Démontre que, pour $g$ dérivable et strictement positive et $h$ dérivable, $\\left((g(x))^{h(x)}\\right)' = \\left(h'(x) \\cdot \\ln(g(x)) + \\dfrac{h(x) \\cdot g'(x)}{g(x)}\\right) \\cdot (g(x))^{h(x)}$." },
-    { cle: 'exposant variable, dérivée logarithmique complète', enonce: "Calcule la dérivée de $f(x) = (1+\\sqrt{x})^{2x}$ pour $x>0$, en passant par l'écriture $f(x) = e^{2x \\cdot \\ln(1+\\sqrt{x})}$." },
     { cle: 'Démonstration de logₐ\'(x)', enonce: "Démontre que $(\\log_a(x))' = \\dfrac{1}{x \\cdot \\ln(a)}$ pour $a>0$, $a \\neq 1$ et $x>0$." },
     { cle: 'ln|x² − 4|', enonce: "Détermine le domaine et la dérivée de $f(x) = \\ln\\left|x^2-4\\right|$, puis décris son comportement près de $x = -2$ et de $x = 2$." },
+    { cle: 'Exemple résolu — dérivation logarithmique', enonce: "Calcule la dérivée de $f(x) = x^2 \\cdot \\sqrt{x+1}$ (pour $x>0$) en utilisant la dérivation logarithmique." },
     { cle: 'étudier un signe avec ln', enonce: "Étudie les variations de $f(x) = x\\ln(x) - x$ sur $]0;+\\infty[$." },
     { cle: 'tangente à ln passant par l\'origine', enonce: "Détermine l'équation de la tangente au graphique de $f(x) = \\ln(x)$ qui passe par l'origine du repère." },
   ],
-  limites: [
+  'croissances-comparees': [
     { cle: 'forme indéterminée 0 × (−∞)', enonce: "Calcule $\\displaystyle\\lim_{x \\to 0^+} x \\cdot \\ln(x)$, en identifiant la forme indéterminée et en citant le résultat de croissance comparée qui permet de la lever." },
-    { cle: '\\lim_{x \\to 1} \\dfrac{\\ln(x)}{x-1}', enonce: "Calcule $\\displaystyle\\lim_{x \\to 1} \\dfrac{\\ln(x)}{x-1}$, en posant $u=x-1$ et en te ramenant à la limite fondamentale $\\displaystyle\\lim_{u \\to 0} \\dfrac{\\ln(1+u)}{u} = 1$." },
     { cle: 'forme ∞ − ∞ : regrouper', enonce: "Calcule $\\displaystyle\\lim_{x \\to +\\infty} \\left[\\ln\\left(x^2+1\\right) - 2\\ln(x)\\right]$." },
     { cle: 'forme ∞ − ∞ : factoriser', enonce: "Calcule $\\displaystyle\\lim_{x \\to +\\infty} \\left(x - \\ln(x)\\right)$." },
     { cle: 'une puissance du logarithme', enonce: "Calcule $\\displaystyle\\lim_{x \\to +\\infty} \\dfrac{(\\ln x)^2}{x}$." },
+    { cle: 'une exponentielle au dénominateur', enonce: "Calcule $\\displaystyle\\lim_{x \\to +\\infty} \\dfrac{4x^3 + 5x^2}{3x^2 + 1{,}5^x}$, en justifiant par une croissance comparée." },
+  ],
+  'exprimer-avec-exp': [
+    { cle: 'réécrire une exponentielle avec une base choisie', enonce: "Montre que toute fonction $f(x) = r \\cdot a^{sx+t}$ ($a>0$, $a \\neq 1$, $r,s,t$ réels) peut s'écrire $f(x) = C \\cdot b^{kx}$ dans n'importe quelle autre base $b>0$, $b \\neq 1$, en explicitant $C$ et $k$ en fonction de $r,s,t,a,b$. Applique ensuite ce résultat à $f(x) = 4 \\cdot 3^{5x+2}$, réécrite en base $e$." },
+    { cle: 'dérivée d\'une puissance à exposant variable', enonce: "Démontre que, pour $g$ dérivable et strictement positive et $h$ dérivable, $\\left((g(x))^{h(x)}\\right)' = \\left(h'(x) \\cdot \\ln(g(x)) + \\dfrac{h(x) \\cdot g'(x)}{g(x)}\\right) \\cdot (g(x))^{h(x)}$." },
+    { cle: 'exposant variable, dérivée logarithmique complète', enonce: "Calcule la dérivée de $f(x) = (1+\\sqrt{x})^{2x}$ pour $x>0$, en passant par l'écriture $f(x) = e^{2x \\cdot \\ln(1+\\sqrt{x})}$." },
+    { cle: '\\lim_{x \\to 1} \\dfrac{\\ln(x)}{x-1}', enonce: "Calcule $\\displaystyle\\lim_{x \\to 1} \\dfrac{\\ln(x)}{x-1}$, en posant $u=x-1$ et en te ramenant à la limite fondamentale $\\displaystyle\\lim_{u \\to 0} \\dfrac{\\ln(1+u)}{u} = 1$." },
     { cle: 'la limite qui définit e', enonce: "Calcule $\\displaystyle\\lim_{x \\to +\\infty} \\left(1+\\dfrac{1}{x}\\right)^{x}$." },
     { cle: 'forme 0⁰ : x exposant x', enonce: "Calcule $\\displaystyle\\lim_{x \\to 0^+} x^{x}$." },
+    { cle: 'forme ∞⁰ : x exposant 1⁄x', enonce: "Calcule $\\displaystyle\\lim_{x \\to +\\infty} x^{1/x}$." },
+    { cle: 'forme 1 exposant l’infini avec un cosinus', enonce: "Calcule $\\displaystyle\\lim_{x \\to 0} \\left(\\cos^2(x)\\right)^{\\frac{1}{x^2}}$." },
   ],
   parametres: [
     { cle: 'passe par $(1;4)$', enonce: "Détermine $a$ et $b$ sachant que le graphique de $f(x) = a + b \\cdot \\ln(x)$ passe par le point $(1;4)$ et que sa tangente en $x=1$ a pour pente $3$." },
@@ -6879,7 +6906,8 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
     ],
   },
   'fonctions-logarithmes': {
-    proprietes: [
+    // Redécoupage du 16/12/2026 : questions des anciens « proprietes », « derivee » et « limites » dans le point qui les traite.
+    'caracteristiques-graphiques': [
       {
         enonce: "Pourquoi logₐ(x) n'existe-t-il que pour x>0, quelle que soit la base a ?",
         corrige:
@@ -6890,6 +6918,8 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
         corrige:
           "Être réciproques signifie que chacune défait exactement ce que l'autre fait : logₐ répond à la question inverse de celle que pose expₐ. Concrètement, si (r;s) est un point du graphique de expₐ, alors (s;r) — les deux coordonnées échangées — est un point du graphique de logₐ. Cela se traduit géométriquement par une symétrie des deux courbes par rapport à la droite y=x, quelle que soit la base.",
       },
+    ],
+    'changement-de-base': [
       {
         enonce: "Pourquoi toutes les fonctions logarithmes, quelle que soit leur base, sont-elles des multiples les unes des autres ?",
         corrige:
@@ -6920,7 +6950,7 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
           "Le sens dans lequel on peut « supprimer » les logarithmes dépend du sens de variation de la base : une base inférieure à 1 inverse le sens de l'inégalité, une base supérieure à 1 le conserve. On obtient donc, à partir de la même situation de départ, deux inégalités du second degré de sens opposés — ce qui ne donne évidemment pas la même partie du plan comme solution, même si c'est « la même » équation qui engendre les deux.",
       },
     ],
-    derivee: [
+    'deriver-logarithmes': [
       {
         enonce: "Pourquoi la formule (ln(x))'=1/x ne fait-elle apparaître aucune constante multiplicative, alors que (logₐ(x))' en fait apparaître une pour toute autre base ?",
         corrige:
@@ -6937,7 +6967,7 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
           "Le logarithme transforme un produit en somme et une puissance en produit simple — donc une expression faite de produits, quotients et puissances devient, une fois passée par ln, une simple somme de termes, chacun bien plus facile à dériver séparément. Revenir ensuite à f'=f·(ln f)' ne coûte qu'une multiplication finale : le gain vient de cette transformation d'une structure-produit en structure-somme, pas d'un tour de calcul magique.",
       },
     ],
-    limites: [
+    'croissances-comparees': [
       {
         enonce: "Pourquoi dit-on que logₐ(x) diverge vers +∞ « extrêmement lentement », plutôt que simplement « vers l'infini » comme n'importe quelle autre fonction qui diverge ?",
         corrige:
@@ -6953,6 +6983,8 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
         corrige:
           "Ce classement montre que la vitesse de croissance d'une fonction ne dépend pas de sa valeur à un instant donné (qui peut favoriser n'importe laquelle au départ), mais de la nature même de sa construction : une exponentielle s'amplifie par un facteur multiplicatif qui agit sur toute la valeur déjà atteinte, une puissance s'amplifie par un exposant fixe appliqué à x, et un logarithme compresse x en quelque chose de bien plus petit. C'est cette différence structurelle, et non les valeurs de départ, qui détermine qui domine qui en fin de course, peu importe à quel point la base ou le degré semblaient, a priori, favoriser l'un des deux camps.",
       },
+    ],
+    'exprimer-avec-exp': [
       {
         enonce: "Pourquoi une puissance dont la base tend vers 1 et l'exposant vers l'infini est-elle une forme indéterminée, alors que 1 élevé à n'importe quelle puissance vaut 1 ?",
         corrige:
