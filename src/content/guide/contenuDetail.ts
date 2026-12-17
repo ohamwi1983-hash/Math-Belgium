@@ -1514,8 +1514,48 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
   "points": [
    {
     "n": 1,
-    "id": "reperer",
-    "titre": "Point et vecteur directeur",
+    "id": "vectorielle-parametriques",
+    "titre": "Vectorielle et paramétriques",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 2,
+    "id": "equation-cartesienne",
+    "titre": "Équation cartésienne",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "Une droite, quatre écritures",
+      "tag": "droite-formes-widget"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "id": "caracteristiques",
+    "titre": "Pente et angle",
+    "exercices": [
+     {
+      "titre": "Caractéristiques d'une droite",
+      "code": "gen46",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/4e/gen46"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Pente et angle",
+      "tag": "pente-angle-widget"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "id": "ecrire-equation",
+    "titre": "Écrire l'équation",
     "exercices": [
      {
       "titre": "Équation d'une droite",
@@ -1526,15 +1566,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
       "href": "/entrainement/4e/gen42"
      }
     ],
-    "ateliers": [
-     {
-      "nom": "Une droite, quatre écritures",
-      "tag": "droite-formes-widget"
-     }
-    ]
+    "ateliers": []
    },
    {
-    "n": 2,
+    "n": 5,
     "id": "lire-tracer",
     "titre": "Lire et tracer",
     "exercices": [
@@ -1566,30 +1601,16 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     "ateliers": []
    },
    {
-    "n": 3,
-    "id": "caracteristiques",
-    "titre": "Pente et angle",
-    "exercices": [
-     {
-      "titre": "Caractéristiques d'une droite",
-      "code": "gen46",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/4e/gen46"
-     }
-    ],
-    "ateliers": [
-     {
-      "nom": "Pente et angle",
-      "tag": "pente-angle-widget"
-     }
-    ]
+    "n": 6,
+    "id": "paralleles",
+    "titre": "Droites parallèles",
+    "exercices": [],
+    "ateliers": []
    },
    {
-    "n": 4,
-    "id": "relations",
-    "titre": "Parallèles, perpendiculaires",
+    "n": 7,
+    "id": "perpendiculaires",
+    "titre": "Droites perpendiculaires",
     "exercices": [
      {
       "titre": "Relations entre droites",
@@ -1616,7 +1637,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 5,
+    "n": 8,
     "id": "intersection",
     "titre": "Intersection de deux droites",
     "exercices": [
@@ -1645,7 +1666,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 6,
+    "n": 9,
     "id": "distance",
     "titre": "Distance point-droite",
     "exercices": [
@@ -1690,7 +1711,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 7,
+    "n": 10,
     "id": "notion-lieu",
     "titre": "Lieu géométrique",
     "exercices": [
@@ -1711,7 +1732,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 8,
+    "n": 11,
     "id": "cercle",
     "titre": "Le cercle",
     "exercices": [
@@ -1756,26 +1777,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 9,
-    "id": "parabole",
-    "titre": "La parabole",
+    "n": 12,
+    "id": "foyer-directrice",
+    "titre": "Parabole : définition",
     "exercices": [
-     {
-      "titre": "Équation depuis un graphe",
-      "code": "gen51",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/4e/gen51"
-     },
-     {
-      "titre": "Sommet, foyer, p, directrice",
-      "code": "gen52",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/4e/gen52"
-     },
      {
       "titre": "Construction graphique de la parabole",
       "code": "gen53",
@@ -1793,7 +1798,31 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 10,
+    "n": 13,
+    "id": "equation-parabole",
+    "titre": "Équation de la parabole",
+    "exercices": [
+     {
+      "titre": "Équation depuis un graphe",
+      "code": "gen51",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/4e/gen51"
+     },
+     {
+      "titre": "Sommet, foyer, p, directrice",
+      "code": "gen52",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/4e/gen52"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 14,
     "id": "lieux",
     "titre": "Intersection de deux lieux",
     "exercices": [
@@ -1826,7 +1855,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 11,
+    "n": 15,
     "id": "revision",
     "titre": "Révision : vrai ou faux",
     "exercices": [

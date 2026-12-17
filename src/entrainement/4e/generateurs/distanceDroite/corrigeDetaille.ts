@@ -5,8 +5,9 @@ import type { DroiteImplicite } from "../../core/droite.types";
 import type { Point } from "../../core/vecteur.types";
 import { moinsH, q, qp, somme } from "../../ui/corrigeChapitre3";
 import {
-  COURS_DISTANCE,
-  COURS_RELATIONS,
+  COURS_DISTANCE_DROITE,
+  COURS_INTERSECTION_DROITES,
+  COURS_PERPENDICULAIRES,
   dedoublonner,
   eqLatex,
   equation,
@@ -17,7 +18,7 @@ import {
   lignesPointSurCartesienne,
   pt,
 } from "../../ui/corrigeAnalytique1";
-import { COURS_INTERSECTION } from "../../ui/corrigeLotG";
+
 import { finaliserVecteurs } from "../../ui/corrigeVecteurs2";
 import { figureLotG } from "../../ui/figureLotG";
 import { formatDistanceAttendueLatex, formatDroiteLatex, nomDroiteCible, normaliserSigneAffichage } from "../../ui/formatDistanceDroite";
@@ -124,7 +125,7 @@ export function correctionDetailleeDistanceDroite(e: E, pointChoisi?: Point | nu
   if (source) {
     const sN = normaliserSigneAffichage(source);
     etapes.push(
-      utilise("a", [texte("La distance entre deux droites parallèles est la distance d'un point quelconque de l'une à l'autre ; pour un point à coordonnées entières de "), latex(nomSource), texte(", on choisit une abscisse (multiple du coefficient de y) et on résout l'équation "), texte(`${COURS_DISTANCE}.`)]),
+      utilise("a", [texte("La distance entre deux droites parallèles est la distance d'un point quelconque de l'une à l'autre ; pour un point à coordonnées entières de "), latex(nomSource), texte(", on choisit une abscisse (multiple du coefficient de y) et on résout l'équation "), texte(`${COURS_DISTANCE_DROITE}.`)]),
       calcul("a", lignesPointCartesienne(sN, "P", P)),
       resultat("a", [latex(`${pt("P", P)}\\in ${nomSource}`)]),
       verification("a", [texte("P vérifie l'équation de "), latex(nomSource), texte(" : ")], lignesPointSurCartesienne(sN, P, "P")),
@@ -132,12 +133,12 @@ export function correctionDetailleeDistanceDroite(e: E, pointChoisi?: Point | nu
     );
   }
   etapes.push(
-    utilise(lB, [texte("La distance de P à "), latex(nomCible), texte(" se mesure sur la perpendiculaire b menée par P ; deux droites (non verticales) sont perpendiculaires quand le produit de leurs pentes vaut −1 "), texte(`${COURS_RELATIONS}.`)]),
+    utilise(lB, [texte("La distance de P à "), latex(nomCible), texte(" se mesure sur la perpendiculaire b menée par P ; deux droites (non verticales) sont perpendiculaires quand le produit de leurs pentes vaut −1 "), texte(`${COURS_PERPENDICULAIRES}.`)]),
     calcul(lB, lignesPerpendiculaire(dN, nomCible, P, bN)),
     resultat(lB, [latex(formatDroiteLatex("b", b))]),
     verification(lB, [texte("P est bien sur b : ")], lignesPointSurCartesienne(bN, P, "P")),
     piege(lB, [texte("La droite b doit être PERPENDICULAIRE à "), latex(nomCible), texte(" : avec la parallèle menée par P, on ne retrouve jamais le pied de la perpendiculaire.")]),
-    utilise(lQ, [texte("Le pied Q de la perpendiculaire est le point d'intersection de b et de "), latex(nomCible), texte(" : on résout le système (substitution ou combinaison) "), texte(`${COURS_INTERSECTION}.`)]),
+    utilise(lQ, [texte("Le pied Q de la perpendiculaire est le point d'intersection de b et de "), latex(nomCible), texte(" : on résout le système (substitution ou combinaison) "), texte(`${COURS_INTERSECTION_DROITES}.`)]),
     calcul(lQ, [ligne(`\\text{(1)}\\;\\;${eqLatex(eq1, "x", "y")}`, "équation de b, constante passée à droite"), ligne(`\\text{(2)}\\;\\;${eqLatex(eq2, "x", "y")}`, `équation de ${lisible(nomCible)}`)], [], "Système"),
     calcul(lQ, lignesSysteme2(eq1, eq2, "x", "y", { u: Q.x, v: Q.y }), [], "Résolution"),
     resultat(lQ, [latex(pt("Q", Q))]),
@@ -147,7 +148,7 @@ export function correctionDetailleeDistanceDroite(e: E, pointChoisi?: Point | nu
   const nomDist = e.variante === "point" ? "\\operatorname{dist}(P,d)" : "\\operatorname{dist}(d_1,d_2)";
   const axe = dN.a === 0 || dN.b === 0;
   etapes.push(
-    utilise(lD, [texte("La distance cherchée est la longueur PQ, distance de deux points : "), latex("PQ=\\sqrt{(x_Q-x_P)^2+(y_Q-y_P)^2}"), texte(` ${COURS_DISTANCE}.`)]),
+    utilise(lD, [texte("La distance cherchée est la longueur PQ, distance de deux points : "), latex("PQ=\\sqrt{(x_Q-x_P)^2+(y_Q-y_P)^2}"), texte(` ${COURS_DISTANCE_DROITE}.`)]),
     calcul(lD, lignesDistanceDeuxPoints(P, Q)),
     {
       ...resultat(lD, [latex(`${nomDist}=PQ=${formatDistanceAttendueLatex(e.distanceCarree)}`)]),

@@ -82,6 +82,9 @@ const NOUVEAUX = [
   `${P10}:7`, `${P10}:31`, `${P10}:32`,
 ]
 
+// Lien vers le 4e « Géométrie analytique plane », redécoupé le 17/12/2026 : `#parabole` est devenu `#foyer-directrice`.
+const versAvantGeo = (t) => t.replace(/geometrie-analytique-plane#foyer-directrice(?![a-z0-9-])/g, 'geometrie-analytique-plane#parabole')
+
 const copies = []
 const copier = (chemin, contenu) => {
   writeFileSync(chemin, contenu)
@@ -149,7 +152,7 @@ try {
       const nouveau = sectionBrute(place.section).blocks[place.rang]
       blocsCompares++
       const cle = `${s.id}:${i}`
-      if (JSON.stringify(nouveau) === JSON.stringify(b)) {
+      if (versAvantGeo(JSON.stringify(nouveau)) === JSON.stringify(b)) {
         identiques++
         verifier(!RETOUCHES.has(cle), `${cle} : retouche annoncée mais bloc identique`)
       } else {

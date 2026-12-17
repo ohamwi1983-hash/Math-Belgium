@@ -194,7 +194,7 @@ export const sectionsPositions: ChapterSection[] = [
     blocks: [
       {
         kind: 'para',
-        text: R`En 4e, deux droites du plan étaient parallèles ou perpendiculaires selon leurs vecteurs directeurs ([[4e/geometrie-analytique-plane#relations]]). Dans l'espace, on ajoute les plans, et donc les vecteurs normaux. Le repère est orthonormé.`,
+        text: R`En 4e, deux droites du plan étaient parallèles ou perpendiculaires selon leurs vecteurs directeurs ([[4e/geometrie-analytique-plane#paralleles]]). Dans l'espace, on ajoute les plans, et donc les vecteurs normaux. Le repère est orthonormé.`,
       },
       {
         kind: 'featureTable',

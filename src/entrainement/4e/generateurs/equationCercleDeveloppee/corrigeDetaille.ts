@@ -2,7 +2,7 @@ import type { EtapeCorrection, LigneCalcul } from "../../../export/genererFeuill
 import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } from "../../../export/corrigeTableau";
 import type { ExerciceEquationCercleDeveloppee } from "../../core/equationCercleDeveloppee.types";
 import { q, qp, sansDoublons, somme } from "../../ui/corrigeChapitre3";
-import { COURS_CERCLE, baseCarre, carreBinome, estFraction, lignesCompleterCarre, lignesRacine, finaliserAnalytique2 } from "../../ui/corrigeAnalytique2";
+import { COURS_CERCLE_ANALYTIQUE, baseCarre, carreBinome, estFraction, lignesCompleterCarre, lignesRacine, finaliserAnalytique2 } from "../../ui/corrigeAnalytique2";
 import { formatCentreAttenduLatex, formatCompletionLatex, formatEquationDeveloppeeLatex, formatRayonAttenduLatex, formatRegroupementLatex } from "../../ui/formatEquationCercleDeveloppee";
 
 /**
@@ -71,13 +71,13 @@ function etapesEquationCercleDeveloppee(e: E): EtapeCorrection[] {
   const etapesAB: EtapeCorrection[] = [
     utilise("a", [
       texte(k === 1 ? "Les termes en x et les termes en y sont regroupés dans deux parenthèses, la constante reste dans le second membre " : `x² et y² ont le même coefficient ${k} : on divise les deux membres par ${k}, puis on regroupe les termes en x et les termes en y `),
-      texte(COURS_CERCLE + "."),
+      texte(COURS_CERCLE_ANALYTIQUE + "."),
     ]),
     calcul("a", sansDoublons(lignesA)),
     resultat("a", [texte("Équation regroupée : "), latex(formatRegroupementLatex(e)), texte(".")]),
     piege("a", [texte(k === 1 ? "La constante reste dans le second membre avec son signe : elle ne change pas de membre ici." : `On divise tous les termes par ${k}, le second membre compris : sinon le centre et le rayon sont faux.`)]),
 
-    utilise("b", [texte("Compléter le carré dans chaque parenthèse : "), latex("x^2+px=\\left(x+\\dfrac{p}{2}\\right)^2-\\left(\\dfrac{p}{2}\\right)^2"), texte(`, puis faire passer les constantes dans le second membre ${COURS_CERCLE}.`)]),
+    utilise("b", [texte("Compléter le carré dans chaque parenthèse : "), latex("x^2+px=\\left(x+\\dfrac{p}{2}\\right)^2-\\left(\\dfrac{p}{2}\\right)^2"), texte(`, puis faire passer les constantes dans le second membre ${COURS_CERCLE_ANALYTIQUE}.`)]),
     calcul("b", sansDoublons(lignesB)),
     resultat("b", [texte("Forme complétée : "), latex(formatCompletionLatex(e)), texte(".")]),
     piege("b", [texte("Le carré ajouté dans la parenthèse doit être retranché aussitôt (ou ajouté au second membre) : sinon l'équation change.")]),
@@ -85,7 +85,7 @@ function etapesEquationCercleDeveloppee(e: E): EtapeCorrection[] {
   if (e.variante === "est_ce_un_cercle") return [...etapesAB, ...etapesNature(e)];
   return [
     ...etapesAB,
-    utilise("c", [texte("Par comparaison avec "), latex("(x-x_0)^2+(y-y_0)^2=r^2"), texte(` : le centre est (x₀ ; y₀) et le second membre est r², positif ${COURS_CERCLE}.`)]),
+    utilise("c", [texte("Par comparaison avec "), latex("(x-x_0)^2+(y-y_0)^2=r^2"), texte(` : le centre est (x₀ ; y₀) et le second membre est r², positif ${COURS_CERCLE_ANALYTIQUE}.`)]),
     calcul("c", sansDoublons(lignesC)),
     resultat("c", [texte("Cercle de centre "), latex(`C${formatCentreAttenduLatex(e)}`), texte(" et de rayon "), latex(`r=${formatRayonAttenduLatex(e)}`), texte(".")]),
     verification("c", [texte("Centre et rayon redonnent l'équation divisée "), latex(equationDivisee), texte(" : ")], verifCoefficients(centre, rayonCarre, px, py, Q)),
@@ -103,7 +103,7 @@ function etapesNature(e: E): EtapeCorrection[] {
   const { centre, rayonCarre } = e;
   const binomes = `${carreBinome(centre.x, "x")}+${carreBinome(centre.y, "y")}`;
   const utiliseC = utilise("c", [
-    texte("Une somme de deux carrés est toujours positive ou nulle, et elle n'est nulle que si les deux carrés le sont. Second membre strictement positif : cercle de rayon sa racine ; nul : un seul point ; négatif : aucun point " + COURS_CERCLE + "."),
+    texte("Une somme de deux carrés est toujours positive ou nulle, et elle n'est nulle que si les deux carrés le sont. Second membre strictement positif : cercle de rayon sa racine ; nul : un seul point ; négatif : aucun point " + COURS_CERCLE_ANALYTIQUE + "."),
   ]);
   if (rayonCarre > 1e-9) {
     return [

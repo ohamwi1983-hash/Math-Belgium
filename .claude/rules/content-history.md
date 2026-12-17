@@ -5719,6 +5719,81 @@ S1–S9 du manuel 6e (6h) (chapitre « Fonctions exponentielles », p. 22–37, 
   de comparer, `versAvantExp`), `verif-guide` (1 417), `verif-contenu` (539), `verif-galeries` (225), `npm run build` complet
   (144 pages).
 
+## 4e, Chapitre 7 — Géométrie analytique plane : redécoupage en 15 points sur les synthèses du manuel (17/12/2026)
+
+Douzième chapitre redécoupé (même mécanisme, `content-authoring.md`, « Redécouper un chapitre »). 11 points → 15, sur les synthèses
+S1–S11 du manuel 4e (chapitre « Géométrie analytique plane », p. 171–198 : introduction, explorations 1–7, synthèses, exercices
+1–34). Trois anciens points éclatés ; les 8 autres gardent leur id (numéro et, pour certains, partie changés).
+- **Plan** : « Écrire, lire et tracer une droite » : 1 `vectorielle-parametriques` (`anciensIds: ['reperer']`, S1 : vidéo, point +
+  direction, définition AM = t·u, démonstration de la paramétrique, exemple, Fermat, imprimante 3D), 2 `equation-cartesienne` (S2 :
+  « 4 façons d'écrire », les 4 formes, (−b ; a), verticale ⁄ horizontale, atelier des quatre écritures, élimination de t, rôle de a,
+  b, c), 3 `caracteristiques` (GARDÉ, S3), 4 `ecrire-equation` (S6 : 5 types de données, trois figures, méthode « écrire
+  directement », exemple 30° avec Oy, carte gen42), 5 `lire-tracer` (GARDÉ) ; « Deux droites : position et distance » : 6 `paralleles`
+  (`anciensIds: ['relations']`, S4 : vidéo, méthode des deux critères, parallèle par un point, « ne diffèrent que par c », Euclide),
+  7 `perpendiculaires` (S5 : quart de tour, perpendiculaire par un point, m·m′ = −1, atelier, carte gen45, droites à paramètre et
+  gen95), 8 `intersection`, 9 `distance` (GARDÉS, S7) ; « Lieux géométriques : cercle et parabole » : 10 `notion-lieu`, 11 `cercle`
+  (GARDÉS, S8–S9), 12 `foyer-directrice` (`anciensIds: ['parabole']`, S10 : définition, figure, image physique, Ménechme,
+  construction au compas et par la médiatrice, atelier, carte gen53), 13 `equation-parabole` (S11 : p signé, tableau, x² = 2py,
+  translation, foyer de y = ax², exemples, cartes gen51 ⁄ gen52), 14 `lieux`, 15 `revision` (GARDÉS). 205 anciens blocs répartis sans
+  perte (ordre relatif gardé dans chaque héritier), 198 identiques, 7 retouchés, 17 nouveaux.
+- **Choix** : l'héritier PRINCIPAL de `reperer` est le point 1 (vidéo, ouverture « un point + une direction », intuition, figure) ;
+  la carte gen42 (« Pars de l'un des 5 types de données ») suit le tableau des 5 types au point 4. « Écrire directement » vient APRÈS
+  la pente (point 3) : le tableau des données et l'exemple « 30° avec Oy » s'appuient sur la pente et l'angle avec Oy, et la
+  démonstration m = m′ du point 6 sur le vecteur (1 ; m) du point 4. La méthode « Parallèles ⟺ … ; Perpendiculaires ⟺ … » (un seul
+  bloc) reste au point 6, qui renvoie au point 7 ; le point 7 s'ouvre sur son critère. Les droites à paramètre (parallèle,
+  perpendiculaire, horizontale…) vont au point 7, après les deux critères. `distance` GARDÉ avec son « Pour aller plus loin »
+  (droites remarquables, projeté, symétrique, réflexion) : le couper aurait changé l'id du point de S7 sans rien éclaircir. L'encart
+  « Le sais-tu ? » Descartes ⁄ Fermat existait déjà (Fermat, vers 1636 ; *La Géométrie*, 1637) : pas de doublon. Aucun sous-titre
+  renommé.
+- **Ajouts depuis le manuel** (17 blocs, français facile, aucune phrase ni figure du manuel, 34 contrôles sympy dans `verifs.py` du
+  dossier de travail) : point 1 — définition « équation vectorielle et équations paramétriques », exemple « des paramétriques aux
+  points de la droite » (A(−1 ; 4), B(1 ; 3) : coupe Ox en (7 ; 0), C(5 ; 1) sur d, E(3 ; 1) non), « À quoi ça sert ? » la buse d'une
+  imprimante 3D (AM = t·AB, t de 0 à 1, figure) ; point 2 — introduction (équation cartésienne = forme implicite), exemple « des
+  paramétriques à l'équation cartésienne » (−x − 2y + 7 = 0, coefficients ↔ composantes du vecteur directeur), rôle de a, b, c
+  (tableau : horizontale, verticale, par l'origine) ; point 3 — exemple « pente par deux points » (A(−2 ; 5), B(4 ; 1) : m = −2⁄3,
+  θ ≈ 146,3°), démonstration « pourquoi la pente vaut tan θ » (triangle ACB, cas qui descend par tan(180° − θ) = −tan θ, figure) ;
+  point 4 — introduction, méthode « écrire directement » (point + pente, deux points, même abscisse x = x_A, même ordonnée y = y_A,
+  point + angle), exemple « par deux points, puis deux points de même abscisse » (y = 3x − 5 ; x = 3) ; point 6 — renvoi au point 7,
+  démonstration « deux droites parallèles ont la même pente » (critère sur (1 ; m) et (1 ; m′)) ; point 7 — introduction (produit
+  scalaire nul, m·m′ = −1) ; point 13 — introduction, exemple « directrice verticale, points sur les axes » (F(3 ; −1), d : x = −1 :
+  (y + 1)² = 8(x − 1), coupe Ox en (9⁄8 ; 0), jamais Oy). Cartes nouvelles (9), formulaire (AM = t·u ; groupe « Écrire l'équation
+  directement » ; PF = dist(P, d)), synthèse (item « Écrire directement »).
+- **Retouches** (7, formules identiques) : réglage de départ de l'atelier des relations « des points [[#perpendiculaires,#intersection]] » ;
+  foyer de y = ax² « (la figure du point [[#foyer-directrice]]) » ; exemple « substitution » de l'intersection « l'exemple
+  « perpendiculaire par un point » (point [[#perpendiculaires]]) » (au lieu de « l'exemple précédent ») ; méthode point-droite
+  « (point [[#perpendiculaires]]) » ; droites remarquables « points [[#paralleles..#distance]] » ; lieux « (points
+  [[#foyer-directrice,#equation-parabole]]) » ; intersection de deux lieux « aux points [[#cercle,#equation-parabole]] » (au lieu de « les
+  deux points précédents »).
+- **Suivi** : lexique (18 `etape` reportées, mot nouveau « équation cartésienne », forme « coefficient angulaire » de « pente ») ;
+  `generateursPilote.ts` (gen42 → 4 ; gen45, gen95 → 7 ; gen51, gen52 → 13 ; gen53 → 12) ; thèmes vrai ⁄ faux au point de leur
+  générateur (`equationDroite` → 4, label « Équation d'une droite » ; `relationsDroites`, `parametresMobiles` → 7 ;
+  `equationParaboleGraphe`, `sommetFoyerParabole` → 13 ; `constructionParabole` → 12) ; `ENONCES_DEMONSTRATION` par point (+ 7
+  énoncés), `QUESTIONS_COMPREHENSION` (+ 1 : deux points de même abscisse), « Formule » (`niveau4e.ts`, ids gardés + 3 : AM = t·u,
+  y − y_A = m(x − x_A), PF = dist(P, d)) ; liens des autres chapitres PAR SENS (calcul vectoriel, 5e (6h) ⁄ 6e (4h) analytique de
+  l'espace « point et vecteur directeur » → 1 ; statistiques à deux variables 5e (4h) ⁄ 5e (6h) « y − y₁ = a(x − x₁) » → 4 ; 5e (6h)
+  positions relatives « parallèles ou perpendiculaires » → 6 ; 6e (6h) coniques « foyer et directrice » → 12) ; renvois des
+  générateurs PAR SENS : un jeu `COURS_*` par point dans `corrigeAnalytique1.ts` (réexporté par `corrigeAnalytique2.ts` et
+  `corrigeLotG.ts`, anciennes constantes retirées), 22 corrigés réécrits (paramétriques → 1, cartésienne ⁄ vecteur normal → 2, pente →
+  3, extraction des données et (1 ; m) → 4, lire ⁄ tracer → 5, parallèles → 6, perpendiculaires et paramètre → 7, intersection → 8,
+  distance → 9, médiatrice ⁄ lieu → 10, cercle → 11, construction de la parabole → 12, son équation → 13, deux lieux → 14 ;
+  `coursForme(d)` selon la forme de la droite donnée, « (cours, points 6 et 7) » pour les deux critères), constantes locales de
+  gen96 ⁄ gen97 ⁄ gen98 ⁄ gen131 ⁄ gen132, formats (`formatTraduireLieu`, `formatCercleConditions`, `formatDroitesRemarquables`,
+  `formatDroiteCercle`) et modèle du détective (`modeleDetectiveAnalytique.ts`).
+- **Erreurs ⁄ imprécisions du manuel relevées** (non reprises) : p. 183 (S6, cas y_A = y_B), « d ≡ x = y_A » au lieu de y = y_A ;
+  p. 184, « On obtient P(14⁄5 ; 23⁄5) » : c'est le pied Q (distance 2 vérifiée) ; « cordonnées » (p. 184), « Calcule de la
+  distance » (p. 185) ; p. 172 e, vecteur nommé u puis v ; p. 173, « d₈ ≡ 2x + 3y − 5 » sans « = 0 » ; p. 176, renvoi « Dans le
+  chapitre 1 » (numéro de chapitre) ; p. 193 ex. 13 g, « (−−1 , 2) » ; p. 171, lien vers une vidéo d'un site externe ; renvois
+  « fiche support », « fig. », « exercice n ». Vérifiés exacts : S1 (k = 2 → (7 ; 0)), S2 (−2x − 3y + 14 = 0), S7 (Q(14⁄5 ; 23⁄5),
+  d = 2), S11 (x² = 2py).
+- **Preuves** : `scripts/verif-revision-points/purs-geometrie-analytique.mjs` (959 contrôles : 205 anciens blocs (198 identiques, 7
+  retouchés), 17 nouveaux ; cartes, « Formule », démonstrations, compréhension, tables, stockages, carnet, ordre, plans,
+  corrections), `navigateur-geometrie-analytique.mjs` (Playwright, faux Supabase, classe 4e C, anciennes adresses : 38 contrôles) et
+  `chapitre.mjs` avec `CHAPITRE_VERIF=geometrie-analytique` (296 contrôles : 390 ⁄ 1 280 px, clair ⁄ sombre, 0 « $ », 0 erreur KaTeX,
+  0 débordement, 0 erreur console). `purs-coniques.mjs` ramène le lien suivi à `#parabole` avant de comparer (`versAvantGeo`). Espace professeur : les fixtures de `verif-espace` ne citaient pas ce chapitre (rien à réécrire) ;
+  `verif.mjs` (382), `verif-pas-compris` (867), `tester-page-classe-eleve` (82) repassent. Non-régression : tous les `purs*.mjs`
+  (l'un après l'autre), `verif-guide` (1 417), `verif-contenu` (539), `verif-galeries` (225), inventaire du guide à jour,
+  `npm run build` complet (144 pages).
+
 ## 5e (4h), Chapitre 2 — lots B, C et D de l'audit (générateurs 5gen6–5gen13)
 
 Lot B (retours de saisie) : illisible sans tentative et message par nature de champ, messages ciblés,

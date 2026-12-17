@@ -3,10 +3,11 @@ import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } f
 import type { ExerciceDroitesRemarquables } from "../../core/droitesRemarquables.types";
 import { q, qp } from "../../ui/corrigeChapitre3";
 import {
-  COURS_DISTANCE,
-  COURS_INTERSECTION,
-  COURS_LIEU,
-  COURS_RELATIONS,
+  COURS_DISTANCE_DROITE,
+  COURS_ECRIRE_EQUATION,
+  COURS_INTERSECTION_DROITES,
+  COURS_NOTION_LIEU,
+  COURS_PERPENDICULAIRES,
   lignesDistance,
   lignesDroiteNormale,
   lignesIntersection,
@@ -35,7 +36,7 @@ const carre = (t: number) => (t < 0 ? `(${q(t)})^2` : `${q(t)}^2`);
 function etapesMediatrice(l: string, id: string, p: Pt, q0: Pt, np: string, nq: string, d: Droite): EtapeCorrection[] {
   const m = milieu(p, q0);
   return [
-    utilise(l, [texte(`La médiatrice de [${np}${nq}] passe par le milieu M du côté et a pour vecteur normal `), latex(`\\vec{${np}${nq}}`), texte(` ${COURS_LIEU}.`)]),
+    utilise(l, [texte(`La médiatrice de [${np}${nq}] passe par le milieu M du côté et a pour vecteur normal `), latex(`\\vec{${np}${nq}}`), texte(` ${COURS_NOTION_LIEU}.`)]),
     calcul(l, [...lignesMilieu("M", p, q0), ...lignesVecteur(`${np}${nq}`, p, q0), ...lignesDroiteNormale(vecteur(p, q0), m, [texte("vecteur normal "), latex(`\\vec{${np}${nq}}`), texte(", point M")])]),
     resultat(l, [latex(`${LIB[id]}\\equiv ${droiteLatex(d)}`)]),
     verification(l, [texte("Le milieu M est sur la médiatrice : ")], lignesPointSurDroite(d, m, "M")),
@@ -45,7 +46,7 @@ function etapesMediatrice(l: string, id: string, p: Pt, q0: Pt, np: string, nq: 
 
 function etapesHauteur(l: string, id: string, s: Pt, p: Pt, q0: Pt, ns: string, np: string, nq: string, d: Droite): EtapeCorrection[] {
   return [
-    utilise(l, [texte(`La hauteur issue de ${ns} passe par ${ns} et est perpendiculaire au côté (${np}${nq}) : `), latex(`\\vec{${np}${nq}}`), texte(` en est un vecteur normal ${COURS_RELATIONS}.`)]),
+    utilise(l, [texte(`La hauteur issue de ${ns} passe par ${ns} et est perpendiculaire au côté (${np}${nq}) : `), latex(`\\vec{${np}${nq}}`), texte(` en est un vecteur normal ${COURS_PERPENDICULAIRES}.`)]),
     calcul(l, [...lignesVecteur(`${np}${nq}`, p, q0), ...lignesDroiteNormale(vecteur(p, q0), s, [texte("vecteur normal "), latex(`\\vec{${np}${nq}}`), texte(`, point ${ns}`)])]),
     resultat(l, [latex(`${LIB[id]}\\equiv ${droiteLatex(d)}`)]),
     verification(l, [texte(`Le sommet ${ns} est sur la hauteur : `)], lignesPointSurDroite(d, s, ns)),
@@ -64,7 +65,7 @@ function etapesMediane(l: string, id: string, s: Pt, p: Pt, q0: Pt, ns: string, 
   lignes.push(ligne(`\\vec{n}=${colonne(n)}`, [texte("on tourne "), latex(entier ? `\\vec{${ns}M}` : "\\vec{u}"), texte(" d'un quart de tour : vecteur normal")]));
   lignes.push(...lignesDroiteNormale(n, s, [texte("vecteur normal "), latex("\\vec{n}"), texte(`, point ${ns}`)]));
   return [
-    utilise(l, [texte(`La médiane issue de ${ns} passe par ${ns} et par le milieu M de [${np}${nq}] : `), latex(`\\vec{${ns}M}`), texte(` en est un vecteur directeur ${COURS_RELATIONS}.`)]),
+    utilise(l, [texte(`La médiane issue de ${ns} passe par ${ns} et par le milieu M de [${np}${nq}] : `), latex(`\\vec{${ns}M}`), texte(` en est un vecteur directeur ${COURS_ECRIRE_EQUATION}.`)]),
     calcul(l, lignes),
     resultat(l, [latex(`${LIB[id]}\\equiv ${droiteLatex(d)}`)]),
     verification(l, [texte(`Le milieu M de [${np}${nq}] est sur la médiane : `)], lignesPointSurDroite(d, m, "M")),
@@ -108,7 +109,7 @@ function etapesPoint(l: string, e: E, nom: string, d1: string, d2: string, j1: s
     );
   }
   return [
-    utilise(l, [texte(`${propriete} Il est sur les deux droites : on résout le système ${COURS_INTERSECTION}.`)]),
+    utilise(l, [texte(`${propriete} Il est sur les deux droites : on résout le système ${COURS_INTERSECTION_DROITES}.`)]),
     calcul(l, [...lignesSysteme(D1, D2, j1, j2), ...lignesIntersection(D1, D2, p, nom)]),
     { ...resultat(l, [latex(pointLatex(nom, p))]), figureHtml: figure(e) },
     ...verif,
@@ -129,17 +130,17 @@ function etapesAire(e: E): EtapeCorrection[] {
     calcul("a", [...lignesVecteur("BC", e.b, e.c), ...lignesNorme("BC", u)]),
     resultat("a", [latex(`BC=${racine(bc2)}`)]),
     piege("a", [texte("La longueur est la racine carrée de "), latex(`BC^2=${q(bc2)}`), texte(".")]),
-    utilise("b", [texte("La droite (BC) passe par B et a pour vecteur directeur "), latex("\\vec{BC}"), texte(` ; tourné d'un quart de tour, il donne un vecteur normal ${COURS_RELATIONS}.`)]),
+    utilise("b", [texte("La droite (BC) passe par B et a pour vecteur directeur "), latex("\\vec{BC}"), texte(` ; tourné d'un quart de tour, il donne un vecteur normal ${COURS_PERPENDICULAIRES}.`)]),
     calcul("b", [ligne(`\\vec{n}=${colonne(n)}`, [texte("on tourne "), latex("\\vec{BC}"), texte(" d'un quart de tour")]), ...lignesDroiteNormale(n, e.b, [texte("vecteur normal "), latex("\\vec{n}"), texte(", point B")])]),
     resultat("b", [latex(`(BC)\\equiv ${droiteLatex(d)}`)]),
     verification("b", [texte("C est aussi sur la droite : ")], lignesPointSurDroite(d, e.c, "C")),
     piege("b", [latex("\\vec{BC}"), texte(" est un vecteur directeur de (BC), pas un vecteur normal.")]),
-    utilise("c", [texte(`Le pied H de la hauteur issue de A est l'intersection de (BC) et de la perpendiculaire à (BC) passant par A ${COURS_DISTANCE}.`)]),
+    utilise("c", [texte(`Le pied H de la hauteur issue de A est l'intersection de (BC) et de la perpendiculaire à (BC) passant par A ${COURS_DISTANCE_DROITE}.`)]),
     calcul("c", lignesPied(d, e.a, h, "A")),
     resultat("c", [latex(pointLatex("H", h))]),
     verification("c", [texte("H est sur (BC) : ")], lignesPointSurDroite(d, h, "H")),
     piege("c", [texte("La perpendiculaire a pour vecteur directeur le vecteur normal de (BC).")]),
-    utilise("d", [texte(`La hauteur est la distance de A à (BC), c'est-à-dire la longueur AH ${COURS_DISTANCE}.`)]),
+    utilise("d", [texte(`La hauteur est la distance de A à (BC), c'est-à-dire la longueur AH ${COURS_DISTANCE_DROITE}.`)]),
     calcul("d", lignesDistance(d, e.a, h, "A")),
     resultat("d", [latex(`AH=${racine(ah2)}`)]),
     piege("d", [texte("La hauteur n'est pas AB ni AC : seulement la distance perpendiculaire AH.")]),

@@ -1,6 +1,8 @@
 import type { ChapterContent } from '../../types'
 import { lexiqueGeometrieAnalytiquePlane } from '../../lexiques/4e/geometrie-analytique-plane'
 
+const R = String.raw
+
 export const geometrieAnalytiquePlane: ChapterContent = {
   level: '4e',
   levelSlug: '4e',
@@ -12,33 +14,35 @@ export const geometrieAnalytiquePlane: ChapterContent = {
 
   sections: [
     {
-      id: 'reperer',
+      id: 'vectorielle-parametriques',
       number: 1,
-      title: 'Décrire une droite : point et vecteur directeur',
-      kicker: "5 façons de donner une droite → un point + un vecteur directeur → 4 façons de l'écrire",
-      titreCourt: 'Point et vecteur directeur',
-      partie: 'Écrire, lire et tracer une droite',
+      title: R`Équation vectorielle et équations paramétriques`,
+      kicker: R`un point A + un vecteur directeur u → AM = t·u → une équation pour x, une pour y`,
+      titreCourt: R`Vectorielle et paramétriques`,
+      partie: R`Écrire, lire et tracer une droite`,
+      // Redécoupage du 17/12/2026 (synthèses du manuel) : héritier principal de l'ancien point « reperer ».
+      anciensIds: ['reperer'],
       essentiel: [
-        "Une droite est fixée par **un point** et **un vecteur directeur** $\\vec{u}$ non nul. Deux points A et B donnent $\\vec{AB}$ ; une pente m donne $\\begin{pmatrix} 1 \\\\ m \\end{pmatrix}$.",
-        'Quatre écritures : implicite $ax + by + c = 0$ (vecteur directeur $\\begin{pmatrix} -b \\\\ a \\end{pmatrix}$), explicite $y = mx + p$, explicite $x = ny + q$, paramétrique (une équation par variable, le même paramètre t).',
-        'Une verticale n\'a pas de forme $y = mx + p$, une horizontale pas de forme $x = ny + q$ ; l\'implicite et la paramétrique existent toujours.',
+        R`Une droite est fixée par **un point** A et **un vecteur directeur** $\vec{u}$ non nul. Deux points A et B donnent $\vec{u} = \vec{AB}$.`,
+        R`Équation vectorielle : M est sur la droite quand $\vec{AM} = t \cdot \vec{u}$, pour un réel t.`,
+        R`Avec $\vec{u} = \begin{pmatrix} \alpha \\ \beta \end{pmatrix}$, les équations paramétriques sont $\begin{cases} x = x_A+t \cdot \alpha \\ y = y_A+t \cdot \beta \end{cases}$. Chaque valeur de t donne un point de la droite.`,
       ],
       enTroisPhrases: [
-        'Une droite est fixée par un point et un **vecteur directeur** non nul.',
-        'Elle s\'écrit de plusieurs façons : $ax + by + c = 0$, $y = mx + p$, ou en paramétrique.',
-        'Une verticale n\'a pas de forme $y = mx + p$ ; la forme $ax + by + c = 0$ existe toujours.',
+        R`Une droite est fixée par un point et un **vecteur directeur** non nul.`,
+        R`M est sur la droite quand $\vec{AM} = t \cdot \vec{u}$ : c'est l'équation vectorielle.`,
+        R`Les équations paramétriques donnent x et y avec le même paramètre t.`,
       ],
       cartes: [
-        { question: 'Donne un vecteur directeur de la droite $ax + by + c = 0$.', reponse: '$\\begin{pmatrix} -b \\\\ a \\end{pmatrix}$, ou n\'importe quel multiple non nul.' },
-        { question: 'Quel vecteur directeur pour une droite de pente m ?', reponse: '$\\begin{pmatrix} 1 \\\\ m \\end{pmatrix}$.' },
-        { question: 'Quelles écritures existent toujours, même pour une droite verticale ?', reponse: 'L\'implicite et la paramétrique.' },
         { question: 'Écris la paramétrique de la droite par A(1 ; 1), de vecteur directeur $\\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}$.', reponse: '$\\begin{cases} x = 1+2t \\\\ y = 1+t \\end{cases}$' },
+        { question: R`Écris l'équation vectorielle de la droite qui passe par A et a pour vecteur directeur $\vec{u}$.`, reponse: R`$\vec{AM} = t \cdot \vec{u}$, avec t réel.` },
+        { question: R`La droite $\begin{cases} x = -1+2t \\ y = 4-t \end{cases}$ coupe l'axe Ox en quel point ?`, reponse: R`$y = 0$ pour $t = 4$, donc en $(7\,;0)$.` },
       ],
+      origineCartes: ['reperer:3', null, null],
       utilise: [
         { cible: '4e/calcul-vectoriel#directeur', poids: 'indispensable', rappel: 'Un **vecteur directeur** de d est un vecteur défini par deux points distincts de d : une droite en a une infinité, tous colinéaires entre eux. La droite $y = mx + p$ a pour vecteur directeur $\\begin{pmatrix} 1 \\\\ m \\end{pmatrix}$ ; une droite horizontale $\\begin{pmatrix} k \\\\ 0 \\end{pmatrix}$, une droite verticale $\\begin{pmatrix} 0 \\\\ k \\end{pmatrix}$, avec $k \\neq 0$.' },
         { cible: '4e/calcul-vectoriel#colinearite', poids: 'indispensable', rappel: 'Critère de colinéarité : $\\vec{u}$ et $\\vec{v}$ sont colinéaires ⟺ $x_u \\cdot y_v - y_u \\cdot x_v = 0$ : les produits en croix sont égaux.' },
-        { cible: '4e/cercle-trigonometrique-triangles#cercle', poids: 'utile', rappel: 'Sur le cercle trigonométrique, le point associé à θ a pour coordonnées $(\\cos\\theta\\,;\\sin\\theta)$ ; dans le quadrant II, seul le sinus est positif.' },
       ],
+      origineBlocs: ['reperer:0', 'reperer:1', 'reperer:2', 'reperer:3', null, 'reperer:10', null, 'reperer:18', null],
       blocks: [
         { kind: 'video', title: 'Décrire une droite : point, vecteur directeur et 4 formes d\'équation', youtubeId: 'OkLInSNqf-Q' },
         {
@@ -75,89 +79,13 @@ export const geometrieAnalytiquePlane: ChapterContent = {
           },
         },
         {
-          kind: 'illustrationGroup',
+          kind: 'definition',
+          label: 'Équation vectorielle et équations paramétriques',
           items: [
-            {
-              kind: 'vectorPlane',
-              xMin: -0.5,
-              xMax: 6.5,
-              yMin: -0.5,
-              yMax: 4,
-              showAxes: false,
-              vectors: [
-                { from: { x: 0, y: 0.5 }, to: { x: 6, y: 3.5 }, tone: 'faint', dashed: true, arrow: false },
-                { from: { x: 1, y: 1 }, to: { x: 5, y: 3 }, tone: 'accent' },
-              ],
-              points: [
-                { x: 1, y: 1, label: 'A', tone: 'ink', labelPos: 'below' },
-                { x: 5, y: 3, label: 'B', tone: 'ink', labelPos: 'above' },
-              ],
-              caption: 'deux points → $\\vec{AB}$',
-            },
-            {
-              kind: 'vectorPlane',
-              xMin: -0.5,
-              xMax: 6,
-              yMin: -0.5,
-              yMax: 3.2,
-              showAxes: false,
-              vectors: [
-                { from: { x: -0.3, y: 0 }, to: { x: 5.5, y: 0 }, tone: 'faint', arrow: false },
-                { from: { x: 0.3, y: 0 }, to: { x: 3.58, y: 2.29 }, tone: 'accent' },
-              ],
-              points: [{ x: 0.3, y: 0, label: 'A', tone: 'ink', labelPos: 'below' }],
-              angleArcs: [{ cx: 0.3, cy: 0, fromDeg: 0, toDeg: 35, radiusPx: 20, label: 'θ', tone: 'attn' }],
-              caption: 'point + angle θ → $\\begin{pmatrix} \\cos\\theta \\\\ \\sin\\theta \\end{pmatrix}$',
-            },
-            {
-              kind: 'vectorPlane',
-              xMin: -0.3,
-              xMax: 6,
-              yMin: -0.3,
-              yMax: 4,
-              showAxes: false,
-              vectors: [
-                { from: { x: 0.3, y: 0.5 }, to: { x: 5.3, y: 3.5 }, tone: 'accent' },
-                { from: { x: 2.8, y: 2 }, to: { x: 3.8, y: 2 }, tone: 'faint', dashed: true, arrow: false },
-                { from: { x: 3.8, y: 2 }, to: { x: 3.8, y: 2.6 }, tone: 'faint', dashed: true, arrow: false },
-              ],
-              points: [
-                { x: 0.3, y: 0.5, label: 'A', tone: 'ink', labelPos: 'below' },
-                { x: 3.3, y: 1.8, label: '1', tone: 'ink', node: false, labelPos: 'below' },
-                { x: 4.05, y: 2.3, label: 'm', tone: 'ink', node: false, labelPos: 'right' },
-              ],
-              caption: 'point + pente m → $\\begin{pmatrix} 1 \\\\ m \\end{pmatrix}$',
-            },
+            R`La droite d passe par le point A et a pour vecteur directeur $\vec{u}$. Un point M est sur d exactement quand $\vec{AM}$ est un multiple de $\vec{u}$ : $\vec{AM} = t \cdot \vec{u}$, pour un réel t. C'est l'**équation vectorielle** de d.`,
+            R`On écrit cette égalité composante par composante. On obtient une équation pour x et une pour y : ce sont les équations paramétriques de d. Le nombre t est le paramètre.`,
+            R`Si d passe par deux points A et B, on prend $\vec{u} = \vec{AB}$ : $\vec{AM} = t \cdot \vec{AB}$.`,
           ],
-        },
-        { kind: 'subheading', text: '5 types de données de départ' },
-        {
-          kind: 'featureTable',
-          headers: ['Donnée fournie', 'Vecteur directeur obtenu'],
-          rows: [
-            ['Deux points A, B', '$\\vec{AB} = \\begin{pmatrix} x_B-x_A \\\\ y_B-y_A \\end{pmatrix}$'],
-            ['Un point et un vecteur', 'le vecteur donné, tel quel'],
-            ['Un point et un angle avec Ox', '$(\\cos\\theta ; \\sin\\theta)$, ramené à des coordonnées exactes pour un angle remarquable'],
-            ['Un point et un angle α avec Oy', "$(\\sin\\alpha ; \\cos\\alpha)$ — même principe, l'angle avec Ox valant alors 90° − α (α se mesure depuis le demi-axe positif de Oy, voir point [[#caracteristiques]])"],
-            ['Un point et une pente m', '$\\begin{pmatrix} 1 \\\\ m \\end{pmatrix}$'],
-          ],
-        },
-        {
-          kind: 'exemple',
-          badge: 'point et angle de 30° avec Oy',
-          formula: 'La droite d passe par A(2 ; −1) et forme un angle de 30° avec Oy. Trouve un vecteur directeur à coordonnées exactes, puis une équation de d.',
-          steps: [
-            { tag: 'vecteur (sin α ; cos α)', text: '$\\alpha = 30^{\\circ}$ : $\\begin{pmatrix} \\sin 30^{\\circ} \\\\ \\cos 30^{\\circ} \\end{pmatrix} = \\begin{pmatrix} \\frac{1}{2} \\\\ \\frac{\\sqrt{3}}{2} \\end{pmatrix}$' },
-            { tag: 'sans fraction', text: 'on multiplie par 2 : $\\vec{u} = \\begin{pmatrix} 1 \\\\ \\sqrt{3} \\end{pmatrix}$, donc la pente vaut $m = \\sqrt{3}$ — l\'angle avec Ox vaut bien $90^{\\circ} - 30^{\\circ} = 60^{\\circ}$, et $\\tan 60^{\\circ} = \\sqrt{3}$' },
-            { tag: 'équation', text: '$y + 1 = \\sqrt{3}\\,(x - 2)$, soit $y = \\sqrt{3}\\,x - 2\\sqrt{3} - 1$' },
-          ],
-          result: { tag: 'implicite', text: '$\\sqrt{3}\\,x - y - 2\\sqrt{3} - 1 = 0$' },
-        },
-        { kind: 'subheading', text: '4 façons d\'écrire la même droite' },
-        {
-          kind: 'para',
-          text:
-            "Tu connais un point et le vecteur directeur ? Alors tu peux écrire la même droite de 4 façons différentes. Chacune est utile dans une situation différente.",
         },
         {
           kind: 'exempleLibre',
@@ -181,6 +109,96 @@ export const geometrieAnalytiquePlane: ChapterContent = {
                 "On isole x et y (on les laisse seuls à gauche) : $\\begin{cases} x = x_0+t \\cdot a \\\\ y = y_0+t \\cdot b \\end{cases}$, avec le même paramètre t dans les deux équations. Un **paramètre** est un nombre qui peut varier. Chaque valeur de t donne un point de d. Et chaque point de d est obtenu pour une valeur de t.",
             },
           ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'des paramétriques aux points de la droite',
+          formula: R`La droite d passe par $A(-1\,;4)$ et $B(1\,;3)$. Écris ses équations paramétriques. Où coupe-t-elle l'axe Ox ? Pour quel nombre z le point $C(5\,;z)$ est-il sur d ? Le point $E(3\,;1)$ est-il sur d ?`,
+          steps: [
+            { tag: 'vecteur directeur', text: R`$\vec{AB} = \begin{pmatrix} 1-(-1) \\ 3-4 \end{pmatrix} = \begin{pmatrix} 2 \\ -1 \end{pmatrix}$` },
+            { tag: 'paramétriques', text: R`$\begin{cases} x = -1+2t \\ y = 4-t \end{cases}$ ; pour $t = 1$, on retrouve bien $B(1\,;3)$` },
+            { tag: 'axe Ox : y = 0', text: R`$4 - t = 0$, donc $t = 4$ et $x = -1 + 2 \cdot 4 = 7$ : d coupe Ox en $(7\,;0)$` },
+            { tag: 'point C', text: R`$-1 + 2t = 5$ donne $t = 3$, puis $z = 4 - 3 = 1$` },
+            { tag: 'point E', text: R`$-1 + 2t = 3$ donne $t = 2$, mais alors $y = 4 - 2 = 2$, et pas 1 : E n'est pas sur d` },
+          ],
+          result: { tag: 'résultat', text: R`d coupe Ox en $(7\,;0)$ ; $C(5\,;1)$ est sur d ; $E(3\,;1)$ n'y est pas` },
+        },
+        {
+          kind: 'historique',
+          titre: "Et si Descartes n'était pas seul ?",
+          text:
+            "René Descartes publie sa célèbre méthode des coordonnées en 1637. Au même moment, un autre Français a une idée presque identique, de son côté : **Pierre de Fermat**. Il est magistrat (une sorte de juge) à Toulouse, et mathématicien amateur. Vers 1636, avant Descartes, il écrit un texte en latin : Ad Locos Planos et Solidos Isagoge. Le titre veut dire « Introduction aux lieux plans et solides ». Ce texte n'est pas publié de son vivant. Fermat y part d'une équation à deux inconnues et en déduit la courbe qu'elle représente. C'est l'idée de ce chapitre, dans l'autre sens. Toi, tu pars d'un point et d'un vecteur directeur pour écrire une équation. Les deux hommes ont trouvé la même méthode, presque au même moment, sans se parler.",
+          image: {
+            src: '/images/historique/fermat.jpg',
+            alt: 'Portrait de Pierre de Fermat',
+            caption: 'Pierre de Fermat (1601–1665), portrait anonyme du 17e siècle.',
+          },
+        },
+        {
+          kind: 'application',
+          titre: "Guider la buse d'une imprimante 3D",
+          illustrations: [
+            {
+              kind: 'vectorPlane',
+              xMin: -0.5,
+              xMax: 8.5,
+              yMin: -0.5,
+              yMax: 5.5,
+              grid: true,
+              vectors: [{ from: { x: 1, y: 1 }, to: { x: 7, y: 4 }, tone: 'accent' }],
+              points: [
+                { x: 1, y: 1, label: 'A (t = 0)', tone: 'ink', labelPos: 'below' },
+                { x: 3, y: 2, tone: 'good' },
+                { x: 3.15, y: 1.55, label: 'M (t = 1/3)', tone: 'good', node: false, labelPos: 'right' },
+                { x: 7, y: 4, label: 'B (t = 1)', tone: 'ink', labelPos: 'above' },
+              ],
+              caption: R`la buse suit le segment [AB] : $\vec{AM} = t \cdot \vec{AB}$, avec t qui va de 0 à 1`,
+            },
+          ],
+          text: R`Une imprimante 3D dépose du plastique fondu par une buse qui se déplace au-dessus d'un plateau. Pour chaque couche, un logiciel découpe l'objet en petits trajets en ligne droite. Chaque trajet va d'un point A à un point B, repérés par leurs coordonnées. Pendant le trajet, la buse suit $\vec{AM} = t \cdot \vec{AB}$. Elle est en A pour $t = 0$, au milieu de [AB] pour $t = \dfrac{1}{2}$, et en B pour $t = 1$. Les machines qui découpent du bois ou du métal suivent leurs trajets de la même façon. Une troisième coordonnée, z, indique la couche.`,
+          domaines: ['Fabrication', 'Informatique'],
+        },
+      ],
+    },
+
+    {
+      id: 'equation-cartesienne',
+      number: 2,
+      title: R`Équation cartésienne d'une droite`,
+      kicker: R`ax + by + c = 0, vecteur directeur (−b ; a) — et les autres écritures de la même droite`,
+      titreCourt: R`Équation cartésienne`,
+      partie: R`Écrire, lire et tracer une droite`,
+      // Redécoupage du 17/12/2026 (synthèses du manuel) : point nouveau, fait de blocs d'anciens points.
+      essentiel: [
+        R`Toute droite a une **équation cartésienne** $ax + by + c = 0$, avec a et b non tous deux nuls. Le vecteur $\begin{pmatrix} -b \\ a \end{pmatrix}$ est un vecteur directeur.`,
+        R`On l'obtient à partir des paramétriques : on isole t dans chaque équation, puis on égale les deux expressions.`,
+        R`$a = 0$ : droite horizontale ; $b = 0$ : droite verticale ; $c = 0$ : elle passe par l'origine. Une verticale n'a pas de forme $y = mx + p$.`,
+      ],
+      enTroisPhrases: [
+        R`Une **équation cartésienne** relie x et y sans paramètre : $ax + by + c = 0$.`,
+        R`Son vecteur directeur est $\begin{pmatrix} -b \\ a \end{pmatrix}$, ou n'importe quel multiple non nul.`,
+        R`Une verticale n'a pas de forme $y = mx + p$ ; la forme $ax + by + c = 0$ existe toujours.`,
+      ],
+      cartes: [
+        { question: 'Donne un vecteur directeur de la droite $ax + by + c = 0$.', reponse: '$\\begin{pmatrix} -b \\\\ a \\end{pmatrix}$, ou n\'importe quel multiple non nul.' },
+        { question: 'Quelles écritures existent toujours, même pour une droite verticale ?', reponse: 'L\'implicite et la paramétrique.' },
+        { question: R`Que sais-tu de la droite $3x - 5y = 0$ ?`, reponse: R`$c = 0$ : elle passe par l'origine $(0\,;0)$.` },
+      ],
+      origineCartes: ['reperer:0', 'reperer:2', null],
+      utilise: [
+        { cible: '4e/calcul-vectoriel#colinearite', poids: 'indispensable', rappel: 'Critère de colinéarité : $\\vec{u}$ et $\\vec{v}$ sont colinéaires ⟺ $x_u \\cdot y_v - y_u \\cdot x_v = 0$ : les produits en croix sont égaux.' },
+      ],
+      origineBlocs: [null, 'reperer:8', 'reperer:9', 'reperer:11', 'reperer:12', 'reperer:13', 'reperer:14', 'reperer:15', 'reperer:16', 'reperer:17', null, null, null],
+      blocks: [
+        {
+          kind: 'para',
+          text: R`Les équations paramétriques décrivent la droite point par point, grâce au paramètre t. On peut aussi relier directement x et y, sans paramètre. On obtient une équation du type $ax + by + c = 0$ : c'est l'équation cartésienne de la droite. Dans ce cours, on l'appelle aussi la forme implicite.`,
+        },
+        { kind: 'subheading', text: '4 façons d\'écrire la même droite' },
+        {
+          kind: 'para',
+          text:
+            "Tu connais un point et le vecteur directeur ? Alors tu peux écrire la même droite de 4 façons différentes. Chacune est utile dans une situation différente.",
         },
         {
           kind: 'methode',
@@ -273,180 +291,30 @@ export const geometrieAnalytiquePlane: ChapterContent = {
             "Déplace le point A et le bout du vecteur directeur u. Les quatre écritures de la droite changent en direct. L'implicite et la paramétrique existent toujours. L'explicite en y devient impossible pour une droite verticale, l'explicite en x pour une droite horizontale. Fais glisser t : le point M = A + t·u parcourt toute la droite. C'est l'équation vectorielle AM = t·u. Le réglage de départ reproduit l'exemple ci-dessus.",
         },
         {
-          kind: 'historique',
-          titre: "Et si Descartes n'était pas seul ?",
-          text:
-            "René Descartes publie sa célèbre méthode des coordonnées en 1637. Au même moment, un autre Français a une idée presque identique, de son côté : **Pierre de Fermat**. Il est magistrat (une sorte de juge) à Toulouse, et mathématicien amateur. Vers 1636, avant Descartes, il écrit un texte en latin : Ad Locos Planos et Solidos Isagoge. Le titre veut dire « Introduction aux lieux plans et solides ». Ce texte n'est pas publié de son vivant. Fermat y part d'une équation à deux inconnues et en déduit la courbe qu'elle représente. C'est l'idée de ce chapitre, dans l'autre sens. Toi, tu pars d'un point et d'un vecteur directeur pour écrire une équation. Les deux hommes ont trouvé la même méthode, presque au même moment, sans se parler.",
-          image: {
-            src: '/images/historique/fermat.jpg',
-            alt: 'Portrait de Pierre de Fermat',
-            caption: 'Pierre de Fermat (1601–1665), portrait anonyme du 17e siècle.',
-          },
-        },
-        {
-          kind: 'entrainement',
-          title: "Équation d'une droite",
-          generatorId: 'gen42',
-          description: [
-            "Pars de l'un des 5 types de données. Extrais le point et le vecteur directeur. Puis écris la forme demandée.",
+          kind: 'exemple',
+          badge: "des paramétriques à l'équation cartésienne",
+          formula: R`La droite d a pour équations paramétriques $\begin{cases} x = -1+2t \\ y = 4-t \end{cases}$. Écris une équation cartésienne de d.`,
+          steps: [
+            { tag: 'isoler t deux fois', text: R`$t = \dfrac{x+1}{2}$ et $t = \dfrac{y-4}{-1}$` },
+            { tag: 'égaler', text: R`$\dfrac{x+1}{2} = \dfrac{y-4}{-1}$, donc $-(x+1) = 2(y-4)$` },
+            { tag: 'tout du même côté', text: R`$-x - 1 = 2y - 8$, donc $-x - 2y + 7 = 0$` },
+            { tag: 'contrôle', text: R`$a = -1$ est la deuxième composante de $\begin{pmatrix} 2 \\ -1 \end{pmatrix}$, et $b = -2$ est l'opposé de la première : $\begin{pmatrix} -b \\ a \end{pmatrix} = \begin{pmatrix} 2 \\ -1 \end{pmatrix}$` },
           ],
-          chantier: '4e',
-          whereLabel: "4e → « 42. Équation d'une droite »",
-        },
-      ],
-    },
-
-    {
-      id: 'lire-tracer',
-      number: 2,
-      title: 'Lire une droite sur un graphe, la tracer depuis son équation',
-      kicker: 'deux compétences réciproques, sur le même quadrillage',
-      titreCourt: 'Lire et tracer',
-      partie: 'Écrire, lire et tracer une droite',
-      essentiel: [
-        "Lire une droite : deux points à coordonnées entières, puis le vecteur directeur qui les relie. On le réduit à sa forme **primitive** : on divise ses composantes par leur PGCD.",
-        "Sur $y = mx + p$ : p se lit là où la droite coupe Oy. Le nombre m se lit en « escalier » : on avance de 1, on monte de m.",
-        'Tracer : deux points suffisent, souvent les intersections avec les axes ; en paramétrique, t = 0 puis t = 1.',
-      ],
-      enTroisPhrases: [
-        'On lit l\'équation d\'une droite sur un graphique, ou on la trace depuis son équation.',
-        'Sur $y = mx + p$, $p$ se lit sur l\'axe Oy ; on avance de 1, on monte de $m$.',
-        'Pour tracer, deux points suffisent, souvent là où la droite coupe les axes.',
-      ],
-      cartes: [
-        { question: 'Quelle est la forme primitive de $\\begin{pmatrix} 4 \\\\ 2 \\end{pmatrix}$ ?', reponse: '$\\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}$ : on divise par le PGCD, 2.' },
-        { question: 'Comment lire la pente m sur un graphe ?', reponse: "On avance de 1 vers la droite. Puis on compte de combien la droite monte (m > 0) ou descend (m < 0)." },
-        { question: 'Quels deux points pour tracer une droite donnée en paramétrique ?', reponse: "t = 0 donne le point de départ ; t = 1 donne le point de départ déplacé du vecteur directeur." },
-      ],
-      utilise: [
-        { cible: '4e/calcul-vectoriel#composantes', poids: 'indispensable', rappel: 'Dans un repère, deux nombres suffisent à décrire un vecteur : ses **composantes**, « arrivée moins départ » : $\\vec{AB}\\begin{pmatrix} x_B-x_A \\\\ y_B-y_A \\end{pmatrix}$.' },
-      ],
-      blocks: [
-        { kind: 'video', title: 'Lire, tracer une droite ; pente, angle et ordonnée à l\'origine', youtubeId: 'XhlMFkJ5XG4' },
-        {
-          kind: 'para',
-          text:
-            "Il y a deux compétences, l'une à l'envers de l'autre. Tu peux partir d'un dessin pour en écrire l'équation. Ou partir d'une équation pour la dessiner. Dans les deux sens, tout repose sur deux points à coordonnées entières.",
-        },
-        { kind: 'subheading', text: 'Lire une droite sur un graphe' },
-        {
-          kind: 'para',
-          text:
-            "Repère deux points de la droite dont les coordonnées sont entières. Le quadrillage les rend faciles à voir. Calcule ensuite le vecteur directeur qui relie ces deux points. Pour garder de petits nombres, réduis-le toujours à sa forme **primitive**. Divise ses deux composantes par leur PGCD, leur plus grand diviseur commun.",
-        },
-        {
-          kind: 'illustration',
-          illustration: {
-            kind: 'vectorPlane',
-            xMin: -2.5,
-            xMax: 4.5,
-            yMin: -1,
-            yMax: 3,
-            grid: true,
-            vectors: [
-              { from: { x: -2, y: -0.5 }, to: { x: 4, y: 2.5 }, tone: 'faint', arrow: false },
-              { from: { x: -1, y: 0 }, to: { x: 3, y: 2 }, tone: 'accent' },
-            ],
-            points: [
-              { x: -1, y: 0, label: '(−1 ; 0)', tone: 'ink', labelPos: 'below' },
-              { x: 3, y: 2, label: '(3 ; 2)', tone: 'ink', labelPos: 'above' },
-              { x: 1.2, y: 1.4, vectorLabel: [{ text: 'u', vector: true }], tone: 'accent', node: false },
-            ],
-            caption:
-              'vecteur directeur brut $\\begin{pmatrix} 4 \\\\ 2 \\end{pmatrix}$, réduit à sa forme ' +
-              'primitive $\\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}$',
-          },
+          result: { tag: 'résultat', text: R`$-x - 2y + 7 = 0$, ou $x + 2y - 7 = 0$ en multipliant par $-1$` },
         },
         {
           kind: 'para',
-          text:
-            "Si la droite n'est pas verticale, tu peux aussi lire directement son équation explicite $y = mx + p$. Le nombre p est l'ordonnée du point où elle coupe l'axe Oy. L'ordonnée d'un point est sa deuxième coordonnée : sa hauteur. Le nombre m se lit en « escalier ». Avance de 1 vers la droite, et compte de combien la droite monte (m > 0) ou descend (m < 0). Sur la figure : $p = \\frac{1}{2}$ et $m = \\frac{1}{2}$, donc $y = \\frac{1}{2}x + \\frac{1}{2}$.",
+          text: R`Les nombres a, b et c d'une équation cartésienne disent tout de suite si la droite est particulière. Les nombres a et b ne sont jamais nuls tous les deux : sinon, ce n'est plus une droite.`,
         },
-        { kind: 'subheading', text: 'Tracer une droite depuis son équation' },
-        { kind: 'para', text: "Dans l'autre sens, il suffit de trouver deux points, quelle que soit la forme de départ." },
         {
-          kind: 'methode',
-          label: 'Méthode',
-          items: [
-            "**Implicite ou explicite** — choisis une valeur de x (ou de y), calcule l'autre coordonnée. Répète avec une deuxième valeur. Les **intersections avec les axes** (x=0, puis y=0) sont les points où la droite coupe les axes. Ce sont souvent les deux points les plus simples à lire.",
-            "**Paramétrique** — le point de départ s'obtient avec t=0. Pour un second point, prends n'importe quelle autre valeur de t. Avec t=1, tu obtiens directement le point de départ déplacé du vecteur directeur.",
+          kind: 'featureTable',
+          headers: ['Coefficients', 'La droite', 'Exemple'],
+          rows: [
+            [R`$a = 0$ (et $b \neq 0$)`, R`horizontale : $y = -\dfrac{c}{b}$`, R`$2y - 6 = 0$, soit $y = 3$`],
+            [R`$b = 0$ (et $a \neq 0$)`, R`verticale : $x = -\dfrac{c}{a}$`, R`$3x + 6 = 0$, soit $x = -2$`],
+            [R`$c = 0$`, R`passe par l'origine $(0\,;0)$`, R`$2x - y = 0$`],
+            [R`$a$, $b$ et $c$ non nuls`, R`ni horizontale, ni verticale, ne passe pas par l'origine`, R`$x + 2y - 7 = 0$`],
           ],
-        },
-        {
-          kind: 'illustration',
-          illustration: {
-            kind: 'vectorPlane',
-            xMin: -1.5,
-            xMax: 3,
-            yMin: -4.5,
-            yMax: 2.5,
-            grid: true,
-            vectors: [{ from: { x: -1, y: -4 }, to: { x: 2.5, y: 3 }, tone: 'accent', arrow: false }],
-            points: [
-              { x: 1, y: 0, label: '(1 ; 0)', tone: 'ink', labelPos: 'right' },
-              { x: 0, y: -2, label: '(0 ; −2)', tone: 'ink', labelPos: 'left' },
-              { x: 2, y: 2, label: 'd : y = 2x − 2', tone: 'ink', node: false },
-            ],
-            caption: 'les deux intersections avec les axes suffisent pour tracer la droite en entier',
-          },
-        },
-        {
-          kind: 'application',
-          titre: 'Positionner un objet à l\'écran, pixel par pixel',
-          illustrations: [
-            {
-              kind: 'vectorPlane',
-              xMin: -0.5,
-              xMax: 7,
-              yMin: -0.5,
-              yMax: 5,
-              grid: true,
-              vectors: [{ from: { x: 1, y: 1 }, to: { x: 6, y: 4 }, tone: 'accent' }],
-              points: [
-                { x: 1, y: 1, label: 'P₁ (1 ; 1)', tone: 'ink', labelPos: 'below' },
-                { x: 6, y: 4, label: 'P₂ (6 ; 4)', tone: 'ink', labelPos: 'above' },
-                { x: 2, y: 2, tone: 'good' },
-                { x: 3, y: 2, tone: 'good' },
-                { x: 4, y: 3, tone: 'good' },
-                { x: 5, y: 3, tone: 'good' },
-              ],
-              caption:
-                "Pour tracer un trait net de P₁ à P₂ sur un écran, le logiciel calcule l'équation de la droite (ici pente 0,6). Puis, pour chaque colonne x, il arrondit l'ordonnée que donne cette équation : ce sont les pixels allumés (points verts).",
-            },
-          ],
-          text:
-            "Un écran d'ordinateur, de téléphone ou de console est en fait un immense quadrillage de points : les pixels. Ils sont repérés comme dans ce chapitre, par une abscisse (la colonne) et une ordonnée (la ligne). L'origine (0 ; 0) est souvent dans le coin en haut à gauche, plutôt qu'au centre. Déplacer un personnage dans un jeu vidéo, dessiner une fenêtre, afficher un texte : tout cela revient à calculer une position (x ; y). Pour tracer un trait net entre deux points, on résout parfois une équation de droite. C'est la méthode que les logiciels de dessin utilisent pour relier deux pixels par une ligne droite.",
-          domaines: ['Informatique', 'Jeux vidéo'],
-        },
-        {
-          kind: 'entrainement',
-          title: 'Lecture graphique',
-          generatorId: 'gen43',
-          description: [
-            "Lis deux points entiers sur un graphe. Puis retrouve l'équation de la droite (cartésienne ou paramétrique).",
-          ],
-          chantier: '4e',
-          whereLabel: "4e → « 43. Lecture graphique — équation d'une droite »",
-        },
-        {
-          kind: 'entrainement',
-          title: 'Construction graphique',
-          generatorId: 'gen44',
-          description: [
-            "Pars d'une équation, sous l'une des 4 formes. Place les deux points qui permettent de la tracer.",
-          ],
-          chantier: '4e',
-          whereLabel: '4e → « 44. Construction graphique — tracer une droite »',
-        },
-        {
-          kind: 'entrainement',
-          title: 'Lire une droite : associer droites et équations',
-          generatorId: 'gen132',
-          description: [
-            "Quatre droites, quatre équations sous des formes différentes : associe-les. Puis lis une pente et une ordonnée à l'origine en escalier. Repère aussi l'écriture impossible pour une droite verticale ou horizontale.",
-          ],
-          chantier: '4e',
-          whereLabel: '4e → « 132. Lire une droite : associer droites et équations »',
         },
       ],
     },
@@ -614,49 +482,406 @@ export const geometrieAnalytiquePlane: ChapterContent = {
             'C\'est pratique pour calculer les hauteurs : ' +
             'sur 2 km à 10 %, la route descend de $2\\,000 \\times 0{,}1 = 200$ m.',
         },
+        {
+          kind: 'exemple',
+          badge: 'pente par deux points',
+          formula: R`La droite d passe par $A(-2\,;5)$ et $B(4\,;1)$. Calcule sa pente et l'angle qu'elle forme avec Ox.`,
+          steps: [
+            { tag: 'pente', text: R`$m = \dfrac{y_B - y_A}{x_B - x_A} = \dfrac{1-5}{4-(-2)} = \dfrac{-4}{6} = -\dfrac{2}{3}$` },
+            { tag: 'vecteur directeur', text: R`$\begin{pmatrix} 1 \\ m \end{pmatrix} = \begin{pmatrix} 1 \\ -\frac{2}{3} \end{pmatrix}$, ou $\begin{pmatrix} 3 \\ -2 \end{pmatrix}$ sans fraction` },
+            { tag: 'angle avec Ox', text: R`la calculatrice donne $\tan^{-1}\left(-\dfrac{2}{3}\right) \approx -33{,}7^\circ$ ; on ajoute $180^\circ$ : $\theta \approx 146{,}3^\circ$` },
+          ],
+          result: { tag: 'résultat', text: R`$m = -\dfrac{2}{3}$ et $\theta \approx 146{,}3^\circ$ : un angle obtus, la droite descend` },
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Démonstration — pourquoi la pente vaut tan θ',
+          blocks: [
+            {
+              kind: 'para',
+              text: R`Prends une droite d qui n'est pas verticale, et deux de ses points $A(x_A\,;y_A)$ et $B(x_B\,;y_B)$, avec $x_A < x_B$. Sa pente est le rapport des composantes de $\vec{AB}$ : $m = \dfrac{y_B - y_A}{x_B - x_A}$. On dit aussi le **coefficient angulaire** de d.`,
+            },
+            {
+              kind: 'illustration',
+              illustration: {
+                kind: 'vectorPlane',
+                xMin: -0.5,
+                xMax: 6,
+                yMin: -0.5,
+                yMax: 5.6,
+                grid: true,
+                vectors: [
+                  { from: { x: -0.2, y: 0.2 }, to: { x: 5.6, y: 4.0667 }, tone: 'accent', arrow: false },
+                  { from: { x: 1, y: 1 }, to: { x: 4, y: 1 }, tone: 'faint', dashed: true, arrow: false },
+                  { from: { x: 4, y: 1 }, to: { x: 4, y: 3 }, tone: 'faint', dashed: true, arrow: false },
+                ],
+                points: [
+                  { x: 1, y: 1, label: 'A', tone: 'ink', labelPos: 'left' },
+                  { x: 4, y: 3, label: 'B', tone: 'ink', labelPos: 'above' },
+                  { x: 4, y: 1, label: 'C', tone: 'ink', labelPos: 'right' },
+                  { x: 2.5, y: 1, label: 'xB − xA', tone: 'ink', node: false, labelPos: 'below' },
+                  { x: 4, y: 2, label: 'yB − yA', tone: 'ink', node: false, labelPos: 'right' },
+                ],
+                angleArcs: [{ cx: 1, cy: 1, fromDeg: 0, toDeg: 33.69, radiusPx: 26, label: 'θ', tone: 'attn' }],
+                rightAngleMarkers: [{ vertex: { x: 4, y: 1 }, arm1: { x: 1, y: 1 }, arm2: { x: 4, y: 3 } }],
+                caption: R`le triangle ACB est rectangle en C : $\tan\theta = \dfrac{CB}{AC} = \dfrac{y_B - y_A}{x_B - x_A} = m$`,
+              },
+            },
+            {
+              kind: 'para',
+              text: R`Place le point $C(x_B\,;y_A)$. Le triangle ACB est rectangle en C. Si la droite monte, l'angle en A est l'angle θ avec Ox. Alors $\tan\theta = \dfrac{CB}{AC} = \dfrac{y_B - y_A}{x_B - x_A} = m$.`,
+            },
+            {
+              kind: 'para',
+              text: R`Si la droite descend, l'angle en A vaut $180^\circ - \theta$. Cette fois, $CB = y_A - y_B$. Donc $\tan(180^\circ - \theta) = \dfrac{y_A - y_B}{x_B - x_A} = -m$. Or $\tan(180^\circ - \theta) = -\tan\theta$ (angles supplémentaires, [[4e/cercle-trigonometrique-triangles#associes]]). On retrouve $m = \tan\theta$.`,
+            },
+            {
+              kind: 'para',
+              text: R`Pour une horizontale, $m = 0$ et $\theta = 0^\circ$ : là aussi, $\tan 0^\circ = 0$.`,
+            },
+          ],
+        },
       ],
     },
 
     {
-      id: 'relations',
+      id: 'ecrire-equation',
       number: 4,
-      title: 'Droites parallèles et perpendiculaires',
-      kicker: 'critère de colinéarité nul ↔ parallèles — produit scalaire nul ↔ perpendiculaires',
-      titreCourt: 'Parallèles, perpendiculaires',
-      partie: 'Deux droites : position et distance',
+      title: R`Écrire directement l'équation d'une droite`,
+      kicker: R`deux points, un point et une pente, un point et un angle → y − yA = m(x − xA)`,
+      titreCourt: R`Écrire l'équation`,
+      partie: R`Écrire, lire et tracer une droite`,
+      // Redécoupage du 17/12/2026 (synthèses du manuel) : point nouveau, fait de blocs d'anciens points.
       essentiel: [
-        '**Parallèles** ⟺ critère de colinéarité nul : $\\alpha \\cdot \\beta\' - \\beta \\cdot \\alpha\' = 0$ ; en pentes, $m = m\'$.',
-        '**Perpendiculaires** ⟺ produit scalaire nul : $\\alpha \\cdot \\alpha\' + \\beta \\cdot \\beta\' = 0$ ; en pentes, $m \\cdot m\' = -1$ si les deux pentes existent.',
-        '$\\begin{pmatrix} a \\\\ b \\end{pmatrix}$ tourné de 90° donne $\\begin{pmatrix} -b \\\\ a \\end{pmatrix}$ ; deux parallèles $ax + by + c = 0$ ne diffèrent que par c.',
+        R`L'énoncé donne deux points, un point et un vecteur, un point et une pente, ou un point et un angle. On en tire un point et un vecteur directeur.`,
+        R`Par un point A et une pente m : $y - y_A = m\,(x - x_A)$. Avec deux points, $m = \dfrac{y_B - y_A}{x_B - x_A}$.`,
+        R`Deux points de même abscisse : droite verticale $x = x_A$. Deux points de même ordonnée : droite horizontale $y = y_A$.`,
       ],
       enTroisPhrases: [
-        'On reconnaît par un calcul deux droites parallèles ou perpendiculaires.',
-        'Parallèles : même pente, $m = m\'$ ; perpendiculaires : $m \\cdot m\' = -1$.',
-        'Avec des vecteurs directeurs : colinéaires pour des parallèles, produit scalaire nul pour des perpendiculaires.',
+        R`On écrit l'équation d'une droite à partir de ce que donne l'énoncé.`,
+        R`Par un point et une pente : $y - y_A = m\,(x - x_A)$.`,
+        R`Deux points de même abscisse donnent une verticale $x = x_A$, sans pente.`,
+      ],
+      cartes: [
+        { question: 'Quel vecteur directeur pour une droite de pente m ?', reponse: '$\\begin{pmatrix} 1 \\\\ m \\end{pmatrix}$.' },
+        { question: R`Écris l'équation de la droite qui passe par $A(-1\,;2)$ et a pour pente 4.`, reponse: R`$y - 2 = 4\,(x + 1)$, soit $y = 4x + 6$.` },
+        { question: R`Quelle est l'équation de la droite qui passe par $A(2\,;5)$ et $B(2\,;-1)$ ?`, reponse: R`$x = 2$ : les deux points ont la même abscisse, la droite est verticale.` },
+      ],
+      origineCartes: ['reperer:1', null, null],
+      utilise: [
+        { cible: '4e/calcul-vectoriel#directeur', poids: 'indispensable', rappel: 'Un **vecteur directeur** de d est un vecteur défini par deux points distincts de d : une droite en a une infinité, tous colinéaires entre eux. La droite $y = mx + p$ a pour vecteur directeur $\\begin{pmatrix} 1 \\\\ m \\end{pmatrix}$ ; une droite horizontale $\\begin{pmatrix} k \\\\ 0 \\end{pmatrix}$, une droite verticale $\\begin{pmatrix} 0 \\\\ k \\end{pmatrix}$, avec $k \\neq 0$.' },
+        { cible: '4e/cercle-trigonometrique-triangles#cercle', poids: 'utile', rappel: 'Sur le cercle trigonométrique, le point associé à θ a pour coordonnées $(\\cos\\theta\\,;\\sin\\theta)$ ; dans le quadrant II, seul le sinus est positif.' },
+      ],
+      origineBlocs: [null, 'reperer:4', 'reperer:5', 'reperer:6', null, null, 'reperer:7', 'reperer:19'],
+      blocks: [
+        {
+          kind: 'para',
+          text: R`Pour écrire l'équation d'une droite, il faut un point et une direction. L'énoncé ne les donne pas toujours tels quels. Il peut donner deux points, un point et une pente, ou un point et un angle. On en tire d'abord un point et un vecteur directeur. Pour les cas courants, une formule fait ce travail en une ligne.`,
+        },
+        {
+          kind: 'illustrationGroup',
+          items: [
+            {
+              kind: 'vectorPlane',
+              xMin: -0.5,
+              xMax: 6.5,
+              yMin: -0.5,
+              yMax: 4,
+              showAxes: false,
+              vectors: [
+                { from: { x: 0, y: 0.5 }, to: { x: 6, y: 3.5 }, tone: 'faint', dashed: true, arrow: false },
+                { from: { x: 1, y: 1 }, to: { x: 5, y: 3 }, tone: 'accent' },
+              ],
+              points: [
+                { x: 1, y: 1, label: 'A', tone: 'ink', labelPos: 'below' },
+                { x: 5, y: 3, label: 'B', tone: 'ink', labelPos: 'above' },
+              ],
+              caption: 'deux points → $\\vec{AB}$',
+            },
+            {
+              kind: 'vectorPlane',
+              xMin: -0.5,
+              xMax: 6,
+              yMin: -0.5,
+              yMax: 3.2,
+              showAxes: false,
+              vectors: [
+                { from: { x: -0.3, y: 0 }, to: { x: 5.5, y: 0 }, tone: 'faint', arrow: false },
+                { from: { x: 0.3, y: 0 }, to: { x: 3.58, y: 2.29 }, tone: 'accent' },
+              ],
+              points: [{ x: 0.3, y: 0, label: 'A', tone: 'ink', labelPos: 'below' }],
+              angleArcs: [{ cx: 0.3, cy: 0, fromDeg: 0, toDeg: 35, radiusPx: 20, label: 'θ', tone: 'attn' }],
+              caption: 'point + angle θ → $\\begin{pmatrix} \\cos\\theta \\\\ \\sin\\theta \\end{pmatrix}$',
+            },
+            {
+              kind: 'vectorPlane',
+              xMin: -0.3,
+              xMax: 6,
+              yMin: -0.3,
+              yMax: 4,
+              showAxes: false,
+              vectors: [
+                { from: { x: 0.3, y: 0.5 }, to: { x: 5.3, y: 3.5 }, tone: 'accent' },
+                { from: { x: 2.8, y: 2 }, to: { x: 3.8, y: 2 }, tone: 'faint', dashed: true, arrow: false },
+                { from: { x: 3.8, y: 2 }, to: { x: 3.8, y: 2.6 }, tone: 'faint', dashed: true, arrow: false },
+              ],
+              points: [
+                { x: 0.3, y: 0.5, label: 'A', tone: 'ink', labelPos: 'below' },
+                { x: 3.3, y: 1.8, label: '1', tone: 'ink', node: false, labelPos: 'below' },
+                { x: 4.05, y: 2.3, label: 'm', tone: 'ink', node: false, labelPos: 'right' },
+              ],
+              caption: 'point + pente m → $\\begin{pmatrix} 1 \\\\ m \\end{pmatrix}$',
+            },
+          ],
+        },
+        { kind: 'subheading', text: '5 types de données de départ' },
+        {
+          kind: 'featureTable',
+          headers: ['Donnée fournie', 'Vecteur directeur obtenu'],
+          rows: [
+            ['Deux points A, B', '$\\vec{AB} = \\begin{pmatrix} x_B-x_A \\\\ y_B-y_A \\end{pmatrix}$'],
+            ['Un point et un vecteur', 'le vecteur donné, tel quel'],
+            ['Un point et un angle avec Ox', '$(\\cos\\theta ; \\sin\\theta)$, ramené à des coordonnées exactes pour un angle remarquable'],
+            ['Un point et un angle α avec Oy', "$(\\sin\\alpha ; \\cos\\alpha)$ — même principe, l'angle avec Ox valant alors 90° − α (α se mesure depuis le demi-axe positif de Oy, voir point [[#caracteristiques]])"],
+            ['Un point et une pente m', '$\\begin{pmatrix} 1 \\\\ m \\end{pmatrix}$'],
+          ],
+        },
+        {
+          kind: 'methode',
+          label: "Méthode — écrire directement l'équation",
+          items: [
+            R`**Par un point et une pente** m : $y - y_A = m\,(x - x_A)$. Un point $M(x\,;y)$ est sur la droite quand la pente de A vers M vaut m : $\dfrac{y - y_A}{x - x_A} = m$.`,
+            R`**Par deux points** $A(x_A\,;y_A)$ et $B(x_B\,;y_B)$, avec $x_A \neq x_B$ : calcule la pente $m = \dfrac{y_B - y_A}{x_B - x_A}$, puis écris $y - y_A = m\,(x - x_A)$.`,
+            R`**Deux points de même abscisse** ($x_A = x_B$) : la droite est verticale, d'équation $x = x_A$. Elle n'a pas de pente.`,
+            R`**Deux points de même ordonnée** ($y_A = y_B$) : la droite est horizontale, d'équation $y = y_A$.`,
+            R`**Par un point et un angle** θ avec Ox ($\theta \neq 90^\circ$) : la pente vaut $m = \tan\theta$. Puis on fait comme avec une pente.`,
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'par deux points, puis deux points de même abscisse',
+          formula: R`Écris une équation de la droite d qui passe par $A(1\,;-2)$ et $B(3\,;4)$. Fais de même pour la droite e qui passe par $C(3\,;-1)$ et $D(3\,;4)$.`,
+          steps: [
+            { tag: 'pente de d', text: R`$m = \dfrac{4-(-2)}{3-1} = \dfrac{6}{2} = 3$` },
+            { tag: 'équation de d', text: R`$y - (-2) = 3\,(x - 1)$, donc $y + 2 = 3x - 3$ et $y = 3x - 5$` },
+            { tag: 'contrôle avec B', text: R`$3 \cdot 3 - 5 = 4$ : B est bien sur d` },
+            { tag: 'droite e', text: R`C et D ont la même abscisse 3 : e est verticale, elle n'a pas de pente` },
+          ],
+          result: { tag: 'résultat', text: R`$d : y = 3x - 5$, soit $3x - y - 5 = 0$ ; $e : x = 3$` },
+        },
+        {
+          kind: 'exemple',
+          badge: 'point et angle de 30° avec Oy',
+          formula: 'La droite d passe par A(2 ; −1) et forme un angle de 30° avec Oy. Trouve un vecteur directeur à coordonnées exactes, puis une équation de d.',
+          steps: [
+            { tag: 'vecteur (sin α ; cos α)', text: '$\\alpha = 30^{\\circ}$ : $\\begin{pmatrix} \\sin 30^{\\circ} \\\\ \\cos 30^{\\circ} \\end{pmatrix} = \\begin{pmatrix} \\frac{1}{2} \\\\ \\frac{\\sqrt{3}}{2} \\end{pmatrix}$' },
+            { tag: 'sans fraction', text: 'on multiplie par 2 : $\\vec{u} = \\begin{pmatrix} 1 \\\\ \\sqrt{3} \\end{pmatrix}$, donc la pente vaut $m = \\sqrt{3}$ — l\'angle avec Ox vaut bien $90^{\\circ} - 30^{\\circ} = 60^{\\circ}$, et $\\tan 60^{\\circ} = \\sqrt{3}$' },
+            { tag: 'équation', text: '$y + 1 = \\sqrt{3}\\,(x - 2)$, soit $y = \\sqrt{3}\\,x - 2\\sqrt{3} - 1$' },
+          ],
+          result: { tag: 'implicite', text: '$\\sqrt{3}\\,x - y - 2\\sqrt{3} - 1 = 0$' },
+        },
+        {
+          kind: 'entrainement',
+          title: "Équation d'une droite",
+          generatorId: 'gen42',
+          description: [
+            "Pars de l'un des 5 types de données. Extrais le point et le vecteur directeur. Puis écris la forme demandée.",
+          ],
+          chantier: '4e',
+          whereLabel: "4e → « 42. Équation d'une droite »",
+        },
+      ],
+    },
+
+    {
+      id: 'lire-tracer',
+      number: 5,
+      title: 'Lire une droite sur un graphe, la tracer depuis son équation',
+      kicker: 'deux compétences réciproques, sur le même quadrillage',
+      titreCourt: 'Lire et tracer',
+      partie: 'Écrire, lire et tracer une droite',
+      essentiel: [
+        "Lire une droite : deux points à coordonnées entières, puis le vecteur directeur qui les relie. On le réduit à sa forme **primitive** : on divise ses composantes par leur PGCD.",
+        "Sur $y = mx + p$ : p se lit là où la droite coupe Oy. Le nombre m se lit en « escalier » : on avance de 1, on monte de m.",
+        'Tracer : deux points suffisent, souvent les intersections avec les axes ; en paramétrique, t = 0 puis t = 1.',
+      ],
+      enTroisPhrases: [
+        'On lit l\'équation d\'une droite sur un graphique, ou on la trace depuis son équation.',
+        'Sur $y = mx + p$, $p$ se lit sur l\'axe Oy ; on avance de 1, on monte de $m$.',
+        'Pour tracer, deux points suffisent, souvent là où la droite coupe les axes.',
+      ],
+      cartes: [
+        { question: 'Quelle est la forme primitive de $\\begin{pmatrix} 4 \\\\ 2 \\end{pmatrix}$ ?', reponse: '$\\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}$ : on divise par le PGCD, 2.' },
+        { question: 'Comment lire la pente m sur un graphe ?', reponse: "On avance de 1 vers la droite. Puis on compte de combien la droite monte (m > 0) ou descend (m < 0)." },
+        { question: 'Quels deux points pour tracer une droite donnée en paramétrique ?', reponse: "t = 0 donne le point de départ ; t = 1 donne le point de départ déplacé du vecteur directeur." },
+      ],
+      utilise: [
+        { cible: '4e/calcul-vectoriel#composantes', poids: 'indispensable', rappel: 'Dans un repère, deux nombres suffisent à décrire un vecteur : ses **composantes**, « arrivée moins départ » : $\\vec{AB}\\begin{pmatrix} x_B-x_A \\\\ y_B-y_A \\end{pmatrix}$.' },
+      ],
+      blocks: [
+        { kind: 'video', title: 'Lire, tracer une droite ; pente, angle et ordonnée à l\'origine', youtubeId: 'XhlMFkJ5XG4' },
+        {
+          kind: 'para',
+          text:
+            "Il y a deux compétences, l'une à l'envers de l'autre. Tu peux partir d'un dessin pour en écrire l'équation. Ou partir d'une équation pour la dessiner. Dans les deux sens, tout repose sur deux points à coordonnées entières.",
+        },
+        { kind: 'subheading', text: 'Lire une droite sur un graphe' },
+        {
+          kind: 'para',
+          text:
+            "Repère deux points de la droite dont les coordonnées sont entières. Le quadrillage les rend faciles à voir. Calcule ensuite le vecteur directeur qui relie ces deux points. Pour garder de petits nombres, réduis-le toujours à sa forme **primitive**. Divise ses deux composantes par leur PGCD, leur plus grand diviseur commun.",
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'vectorPlane',
+            xMin: -2.5,
+            xMax: 4.5,
+            yMin: -1,
+            yMax: 3,
+            grid: true,
+            vectors: [
+              { from: { x: -2, y: -0.5 }, to: { x: 4, y: 2.5 }, tone: 'faint', arrow: false },
+              { from: { x: -1, y: 0 }, to: { x: 3, y: 2 }, tone: 'accent' },
+            ],
+            points: [
+              { x: -1, y: 0, label: '(−1 ; 0)', tone: 'ink', labelPos: 'below' },
+              { x: 3, y: 2, label: '(3 ; 2)', tone: 'ink', labelPos: 'above' },
+              { x: 1.2, y: 1.4, vectorLabel: [{ text: 'u', vector: true }], tone: 'accent', node: false },
+            ],
+            caption:
+              'vecteur directeur brut $\\begin{pmatrix} 4 \\\\ 2 \\end{pmatrix}$, réduit à sa forme ' +
+              'primitive $\\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}$',
+          },
+        },
+        {
+          kind: 'para',
+          text:
+            "Si la droite n'est pas verticale, tu peux aussi lire directement son équation explicite $y = mx + p$. Le nombre p est l'ordonnée du point où elle coupe l'axe Oy. L'ordonnée d'un point est sa deuxième coordonnée : sa hauteur. Le nombre m se lit en « escalier ». Avance de 1 vers la droite, et compte de combien la droite monte (m > 0) ou descend (m < 0). Sur la figure : $p = \\frac{1}{2}$ et $m = \\frac{1}{2}$, donc $y = \\frac{1}{2}x + \\frac{1}{2}$.",
+        },
+        { kind: 'subheading', text: 'Tracer une droite depuis son équation' },
+        { kind: 'para', text: "Dans l'autre sens, il suffit de trouver deux points, quelle que soit la forme de départ." },
+        {
+          kind: 'methode',
+          label: 'Méthode',
+          items: [
+            "**Implicite ou explicite** — choisis une valeur de x (ou de y), calcule l'autre coordonnée. Répète avec une deuxième valeur. Les **intersections avec les axes** (x=0, puis y=0) sont les points où la droite coupe les axes. Ce sont souvent les deux points les plus simples à lire.",
+            "**Paramétrique** — le point de départ s'obtient avec t=0. Pour un second point, prends n'importe quelle autre valeur de t. Avec t=1, tu obtiens directement le point de départ déplacé du vecteur directeur.",
+          ],
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'vectorPlane',
+            xMin: -1.5,
+            xMax: 3,
+            yMin: -4.5,
+            yMax: 2.5,
+            grid: true,
+            vectors: [{ from: { x: -1, y: -4 }, to: { x: 2.5, y: 3 }, tone: 'accent', arrow: false }],
+            points: [
+              { x: 1, y: 0, label: '(1 ; 0)', tone: 'ink', labelPos: 'right' },
+              { x: 0, y: -2, label: '(0 ; −2)', tone: 'ink', labelPos: 'left' },
+              { x: 2, y: 2, label: 'd : y = 2x − 2', tone: 'ink', node: false },
+            ],
+            caption: 'les deux intersections avec les axes suffisent pour tracer la droite en entier',
+          },
+        },
+        {
+          kind: 'application',
+          titre: 'Positionner un objet à l\'écran, pixel par pixel',
+          illustrations: [
+            {
+              kind: 'vectorPlane',
+              xMin: -0.5,
+              xMax: 7,
+              yMin: -0.5,
+              yMax: 5,
+              grid: true,
+              vectors: [{ from: { x: 1, y: 1 }, to: { x: 6, y: 4 }, tone: 'accent' }],
+              points: [
+                { x: 1, y: 1, label: 'P₁ (1 ; 1)', tone: 'ink', labelPos: 'below' },
+                { x: 6, y: 4, label: 'P₂ (6 ; 4)', tone: 'ink', labelPos: 'above' },
+                { x: 2, y: 2, tone: 'good' },
+                { x: 3, y: 2, tone: 'good' },
+                { x: 4, y: 3, tone: 'good' },
+                { x: 5, y: 3, tone: 'good' },
+              ],
+              caption:
+                "Pour tracer un trait net de P₁ à P₂ sur un écran, le logiciel calcule l'équation de la droite (ici pente 0,6). Puis, pour chaque colonne x, il arrondit l'ordonnée que donne cette équation : ce sont les pixels allumés (points verts).",
+            },
+          ],
+          text:
+            "Un écran d'ordinateur, de téléphone ou de console est en fait un immense quadrillage de points : les pixels. Ils sont repérés comme dans ce chapitre, par une abscisse (la colonne) et une ordonnée (la ligne). L'origine (0 ; 0) est souvent dans le coin en haut à gauche, plutôt qu'au centre. Déplacer un personnage dans un jeu vidéo, dessiner une fenêtre, afficher un texte : tout cela revient à calculer une position (x ; y). Pour tracer un trait net entre deux points, on résout parfois une équation de droite. C'est la méthode que les logiciels de dessin utilisent pour relier deux pixels par une ligne droite.",
+          domaines: ['Informatique', 'Jeux vidéo'],
+        },
+        {
+          kind: 'entrainement',
+          title: 'Lecture graphique',
+          generatorId: 'gen43',
+          description: [
+            "Lis deux points entiers sur un graphe. Puis retrouve l'équation de la droite (cartésienne ou paramétrique).",
+          ],
+          chantier: '4e',
+          whereLabel: "4e → « 43. Lecture graphique — équation d'une droite »",
+        },
+        {
+          kind: 'entrainement',
+          title: 'Construction graphique',
+          generatorId: 'gen44',
+          description: [
+            "Pars d'une équation, sous l'une des 4 formes. Place les deux points qui permettent de la tracer.",
+          ],
+          chantier: '4e',
+          whereLabel: '4e → « 44. Construction graphique — tracer une droite »',
+        },
+        {
+          kind: 'entrainement',
+          title: 'Lire une droite : associer droites et équations',
+          generatorId: 'gen132',
+          description: [
+            "Quatre droites, quatre équations sous des formes différentes : associe-les. Puis lis une pente et une ordonnée à l'origine en escalier. Repère aussi l'écriture impossible pour une droite verticale ou horizontale.",
+          ],
+          chantier: '4e',
+          whereLabel: '4e → « 132. Lire une droite : associer droites et équations »',
+        },
+      ],
+    },
+
+    {
+      id: 'paralleles',
+      number: 6,
+      title: R`Droites parallèles`,
+      kicker: R`vecteurs directeurs colinéaires ⟺ même pente m = m′`,
+      titreCourt: R`Droites parallèles`,
+      partie: R`Deux droites : position et distance`,
+      // Redécoupage du 17/12/2026 (synthèses du manuel) : héritier principal de l'ancien point « relations ».
+      anciensIds: ['relations'],
+      essentiel: [
+        '**Parallèles** ⟺ critère de colinéarité nul : $\\alpha \\cdot \\beta\' - \\beta \\cdot \\alpha\' = 0$ ; en pentes, $m = m\'$.',
+        R`Deux droites parallèles $ax + by + c = 0$ ne diffèrent que par c. Pour la parallèle par un point, on garde a et b, puis on calcule c.`,
+      ],
+      enTroisPhrases: [
+        R`Deux droites parallèles ont la même direction.`,
+        R`Leurs vecteurs directeurs sont colinéaires ; en pentes, $m = m'$.`,
+        R`Deux parallèles $ax + by + c = 0$ ne diffèrent que par le nombre c.`,
       ],
       cartes: [
         { question: 'Quel critère dit que deux droites sont parallèles ?', reponse: 'Le critère de colinéarité de leurs vecteurs directeurs est nul : $\\alpha \\cdot \\beta\' - \\beta \\cdot \\alpha\' = 0$.' },
-        { question: '$m_1 = 2$ et $m_2 = -\\dfrac{1}{2}$ : quelle relation entre les droites ?', reponse: 'Perpendiculaires : $m_1 \\cdot m_2 = -1$.' },
         { question: 'Parallèle à $3x - y + 2 = 0$ passant par A(1 ; 4) ?', reponse: '$3x - y + c = 0$ avec $3 - 4 + c = 0$ : $3x - y + 1 = 0$.' },
-        { question: 'Une horizontale et une verticale : pourquoi $m \\cdot m\' = -1$ ne marche-t-il pas ?', reponse: 'La verticale n\'a pas de pente ; le produit scalaire, lui, marche toujours.' },
+        { question: R`$y = 2x + 1$ et $4x - 2y + 7 = 0$ : quelle relation ?`, reponse: R`La seconde s'écrit $y = 2x + \dfrac{7}{2}$ : même pente 2, ce sont des parallèles distinctes.` },
       ],
+      origineCartes: ['relations:0', 'relations:2', null],
       utilise: [
         { cible: '4e/calcul-vectoriel#colinearite', poids: 'indispensable', rappel: 'Critère de colinéarité : $\\vec{u}$ et $\\vec{v}$ sont colinéaires ⟺ $x_u \\cdot y_v - y_u \\cdot x_v = 0$ : les produits en croix sont égaux.' },
-        { cible: '4e/calcul-vectoriel#orthogonalite', poids: 'indispensable', rappel: 'Les vecteurs $\\vec{u}$ et $\\vec{v}$ sont **orthogonaux** si et seulement si $x_u x_v + y_u y_v = 0$.' },
-        { cible: '4e/equations-inequations-second-degre#resoudre', poids: 'utile', rappel: 'Pour $ax^2+bx+c=0$ : $\\Delta = b^2-4ac$ ; deux solutions $\\dfrac{-b\\pm\\sqrt{\\Delta}}{2a}$ si $\\Delta>0$, une si $\\Delta=0$, aucune si $\\Delta<0$.' },
       ],
+      origineBlocs: ['relations:0', 'relations:1', 'relations:3', 'relations:4', null, 'relations:7', 'relations:8', null, 'relations:19'],
       blocks: [
         { kind: 'video', title: 'Droites parallèles, perpendiculaires et intersection de deux droites', youtubeId: 'E0Uvj1gvBi0' },
         {
           kind: 'para',
           text:
             "Il y a deux critères sur les vecteurs directeurs, à ne jamais confondre. Ce sont les mêmes que pour la colinéarité et l'orthogonalité de vecteurs, appliqués ici à des droites. Deux vecteurs orthogonaux sont perpendiculaires. Leur produit scalaire est nul. Pour calculer le produit scalaire, on multiplie les premières composantes, on multiplie les deuxièmes, puis on additionne.",
-        },
-        {
-          kind: 'intuition',
-          label: 'Pour visualiser la perpendicularité',
-          text:
-            "Tourne un vecteur $\\begin{pmatrix} a \\\\ b \\end{pmatrix}$ d'un quart de tour (90°). Ses deux composantes s'échangent, et l'une d'elles change de signe : tu obtiens $\\begin{pmatrix} -b \\\\ a \\end{pmatrix}$. C'est tout ce qu'il y a derrière le critère du produit scalaire nul. Une droite perpendiculaire à une autre, c'est simplement sa direction tournée d'un quart de tour.",
         },
         {
           kind: 'illustrationGroup',
@@ -718,6 +943,125 @@ export const geometrieAnalytiquePlane: ChapterContent = {
           ],
         },
         {
+          kind: 'para',
+          text: R`Ce point travaille les droites parallèles. Les droites perpendiculaires et le critère du produit scalaire sont au point [[#perpendiculaires]].`,
+        },
+        {
+          kind: 'exemple',
+          badge: 'parallèle par un point',
+          formula: 'd : 3x − y + 2 = 0. Trouve la parallèle d′ à d passant par A(1 ; 4).',
+          steps: [
+            { tag: 'même direction', text: 'd′ a le même vecteur directeur, donc les mêmes a et b : $d\' : 3x - y + c = 0$' },
+            { tag: 'A appartient à d′', text: '$3 \\cdot 1 - 4 + c = 0 \\to c = 1$' },
+          ],
+          result: { tag: 'd′', text: '$3x - y + 1 = 0$ — deux parallèles ne diffèrent que par c' },
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Démonstration — deux droites parallèles ne diffèrent que par c',
+          blocks: [
+            {
+              kind: 'para',
+              text:
+                "Prends $d : ax + by + c = 0$, avec a et b non tous deux nuls, et $d' : a'x + b'y + c' = 0$ une droite parallèle à d. Leurs vecteurs directeurs $\\begin{pmatrix} -b \\\\ a \\end{pmatrix}$ et $\\begin{pmatrix} -b' \\\\ a' \\end{pmatrix}$ sont colinéaires et non nuls. Il existe donc un réel $k \\neq 0$ tel que $a' = k \\cdot a$ et $b' = k \\cdot b$.",
+            },
+            {
+              kind: 'para',
+              text:
+                "L'équation de d′ s'écrit donc $k \\cdot a\\,x + k \\cdot b\\,y + c' = 0$. On la divise par $k \\neq 0$ : $ax + by + \\dfrac{c'}{k} = 0$. Les coefficients de x et de y sont ceux de d : seul le terme constant (le nombre seul) change.",
+            },
+            {
+              kind: 'para',
+              text:
+                "Dans l'autre sens, une droite d'équation $ax + by + c'' = 0$ a le même vecteur directeur $\\begin{pmatrix} -b \\\\ a \\end{pmatrix}$ que d. Elle est donc parallèle à d, et même confondue avec d (c'est la même droite) si $c'' = c$.",
+            },
+          ],
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Démonstration — deux droites parallèles ont la même pente',
+          blocks: [
+            {
+              kind: 'para',
+              text: R`Prends deux droites qui ne sont pas verticales, de pentes m et m′. Elles ont pour vecteurs directeurs $\begin{pmatrix} 1 \\ m \end{pmatrix}$ et $\begin{pmatrix} 1 \\ m' \end{pmatrix}$ (point [[#ecrire-equation]]).`,
+            },
+            {
+              kind: 'para',
+              text: R`Les droites sont parallèles exactement quand ces deux vecteurs sont colinéaires. Le critère de colinéarité donne $1 \cdot m' - m \cdot 1 = 0$, soit $m' = m$.`,
+            },
+            {
+              kind: 'para',
+              text: R`Dans l'autre sens, deux droites de même pente m ont le même vecteur directeur $\begin{pmatrix} 1 \\ m \end{pmatrix}$ : elles sont parallèles. Deux verticales sont aussi parallèles, mais elles n'ont pas de pente.`,
+            },
+          ],
+        },
+        {
+          kind: 'historique',
+          titre: 'Une seule parallèle : la règle qui a résisté 2000 ans',
+          text:
+            'Vers 300 avant J.-C., **Euclide** écrit les « Éléments ». ' +
+            'Il part de cinq règles qu\'il demande d\'admettre sans preuve : les postulats. ' +
+            'Le cinquième est plus long que les autres. On l\'enseigne souvent sous cette forme : ' +
+            'par un point hors d\'une droite passe une seule parallèle à cette droite. ' +
+            'Pendant près de 2000 ans, des savants essaient de le démontrer à partir des quatre autres. ' +
+            'Ils échouent tous. ' +
+            'Vers 1830, le Russe Nikolaï Lobatchevski (1829) et le Hongrois János Bolyai (1832) vont plus loin. ' +
+            'Ils inventent des géométries où plusieurs parallèles passent par un même point. ' +
+            'On montrera plus tard qu\'elles sont aussi solides que celle d\'Euclide. ' +
+            'La géométrie de ce chapitre suit Euclide. Par un point $P$, une seule droite a la pente $m$ : ' +
+            '$y - y_P = m(x - x_P)$.',
+          image: {
+            src: '/images/historique/euclid.jpg',
+            alt: 'Détail de L\'École d\'Athènes représentant Euclide',
+            caption:
+              'Détail de L\'École d\'Athènes (1509–1511) de Raphaël, traditionnellement identifié comme Euclide. ' +
+              'Domaine public.',
+          },
+        },
+      ],
+    },
+
+    {
+      id: 'perpendiculaires',
+      number: 7,
+      title: R`Droites perpendiculaires`,
+      kicker: R`vecteurs directeurs orthogonaux ⟺ m·m′ = −1 si aucune droite n'est verticale`,
+      titreCourt: R`Droites perpendiculaires`,
+      partie: R`Deux droites : position et distance`,
+      // Redécoupage du 17/12/2026 (synthèses du manuel) : point nouveau, fait de blocs d'anciens points.
+      essentiel: [
+        '**Perpendiculaires** ⟺ produit scalaire nul : $\\alpha \\cdot \\alpha\' + \\beta \\cdot \\beta\' = 0$ ; en pentes, $m \\cdot m\' = -1$ si les deux pentes existent.',
+        R`$\begin{pmatrix} a \\ b \end{pmatrix}$ tourné de 90° donne $\begin{pmatrix} -b \\ a \end{pmatrix}$ : c'est la direction d'une perpendiculaire.`,
+        R`Pour une droite qui dépend d'un paramètre m, on traduit la condition par une équation en m. Puis on rejette les valeurs qui annulent à la fois $a(m)$ et $b(m)$.`,
+      ],
+      enTroisPhrases: [
+        R`Deux droites perpendiculaires se coupent à angle droit.`,
+        R`Leurs vecteurs directeurs ont un produit scalaire nul ; en pentes, $m \cdot m' = -1$.`,
+        R`Une horizontale et une verticale sont perpendiculaires, mais la verticale n'a pas de pente.`,
+      ],
+      cartes: [
+        { question: '$m_1 = 2$ et $m_2 = -\\dfrac{1}{2}$ : quelle relation entre les droites ?', reponse: 'Perpendiculaires : $m_1 \\cdot m_2 = -1$.' },
+        { question: 'Une horizontale et une verticale : pourquoi $m \\cdot m\' = -1$ ne marche-t-il pas ?', reponse: 'La verticale n\'a pas de pente ; le produit scalaire, lui, marche toujours.' },
+        { question: R`Quelle est la pente d'une perpendiculaire à $y = -3x + 1$ ?`, reponse: R`$m' = \dfrac{1}{3}$, car $-3 \cdot \dfrac{1}{3} = -1$.` },
+      ],
+      origineCartes: ['relations:1', 'relations:3', null],
+      utilise: [
+        { cible: '4e/calcul-vectoriel#orthogonalite', poids: 'indispensable', rappel: 'Les vecteurs $\\vec{u}$ et $\\vec{v}$ sont **orthogonaux** si et seulement si $x_u x_v + y_u y_v = 0$.' },
+        { cible: '4e/equations-inequations-second-degre#resoudre', poids: 'utile', rappel: 'Pour $ax^2+bx+c=0$ : $\\Delta = b^2-4ac$ ; deux solutions $\\dfrac{-b\\pm\\sqrt{\\Delta}}{2a}$ si $\\Delta>0$, une si $\\Delta=0$, aucune si $\\Delta<0$.' },
+      ],
+      origineBlocs: [null, 'relations:2', 'relations:5', 'relations:6', 'relations:9', 'relations:10', 'relations:11', 'relations:12', 'relations:13', 'relations:14', 'relations:15', 'relations:16', 'relations:17', 'relations:18'],
+      blocks: [
+        {
+          kind: 'para',
+          text: R`Deux droites sont perpendiculaires quand leurs vecteurs directeurs sont orthogonaux. Leur produit scalaire est alors nul : $\alpha \cdot \alpha' + \beta \cdot \beta' = 0$. Si aucune des deux droites n'est verticale, cela revient à $m \cdot m' = -1$ : le produit des pentes vaut $-1$.`,
+        },
+        {
+          kind: 'intuition',
+          label: 'Pour visualiser la perpendicularité',
+          text:
+            "Tourne un vecteur $\\begin{pmatrix} a \\\\ b \\end{pmatrix}$ d'un quart de tour (90°). Ses deux composantes s'échangent, et l'une d'elles change de signe : tu obtiens $\\begin{pmatrix} -b \\\\ a \\end{pmatrix}$. C'est tout ce qu'il y a derrière le critère du produit scalaire nul. Une droite perpendiculaire à une autre, c'est simplement sa direction tournée d'un quart de tour.",
+        },
+        {
           kind: 'exemple',
           badge: 'perpendiculaire par un point',
           formula:
@@ -755,37 +1099,6 @@ export const geometrieAnalytiquePlane: ChapterContent = {
         },
         {
           kind: 'exemple',
-          badge: 'parallèle par un point',
-          formula: 'd : 3x − y + 2 = 0. Trouve la parallèle d′ à d passant par A(1 ; 4).',
-          steps: [
-            { tag: 'même direction', text: 'd′ a le même vecteur directeur, donc les mêmes a et b : $d\' : 3x - y + c = 0$' },
-            { tag: 'A appartient à d′', text: '$3 \\cdot 1 - 4 + c = 0 \\to c = 1$' },
-          ],
-          result: { tag: 'd′', text: '$3x - y + 1 = 0$ — deux parallèles ne diffèrent que par c' },
-        },
-        {
-          kind: 'exempleLibre',
-          label: 'Démonstration — deux droites parallèles ne diffèrent que par c',
-          blocks: [
-            {
-              kind: 'para',
-              text:
-                "Prends $d : ax + by + c = 0$, avec a et b non tous deux nuls, et $d' : a'x + b'y + c' = 0$ une droite parallèle à d. Leurs vecteurs directeurs $\\begin{pmatrix} -b \\\\ a \\end{pmatrix}$ et $\\begin{pmatrix} -b' \\\\ a' \\end{pmatrix}$ sont colinéaires et non nuls. Il existe donc un réel $k \\neq 0$ tel que $a' = k \\cdot a$ et $b' = k \\cdot b$.",
-            },
-            {
-              kind: 'para',
-              text:
-                "L'équation de d′ s'écrit donc $k \\cdot a\\,x + k \\cdot b\\,y + c' = 0$. On la divise par $k \\neq 0$ : $ax + by + \\dfrac{c'}{k} = 0$. Les coefficients de x et de y sont ceux de d : seul le terme constant (le nombre seul) change.",
-            },
-            {
-              kind: 'para',
-              text:
-                "Dans l'autre sens, une droite d'équation $ax + by + c'' = 0$ a le même vecteur directeur $\\begin{pmatrix} -b \\\\ a \\end{pmatrix}$ que d. Elle est donc parallèle à d, et même confondue avec d (c'est la même droite) si $c'' = c$.",
-            },
-          ],
-        },
-        {
-          kind: 'exemple',
           badge: 'reconnaître la relation',
           formula: 'd₁ : y = 2x + 1 et d₂ : x + 2y − 4 = 0 — parallèles, perpendiculaires, ou ni l\'un ni l\'autre ?',
           steps: [
@@ -800,7 +1113,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
           tag: 'relations-droites-widget',
           label: 'Manipule toi-même : parallèles, perpendiculaires ou sécantes ?',
           caption:
-            "Règle les coefficients de d₁ et d₂. L'atelier lit un vecteur directeur (−b ; a) de chaque droite. Puis il teste le critère de colinéarité (parallèles ?) et le produit scalaire (perpendiculaires ?). Quand les droites sont sécantes, il calcule leur point d'intersection pas à pas, par substitution ou par combinaison (point [[#intersection]]). En mode Défi, trouve la position de deux droites en un seul essai. Le réglage de départ reproduit les exemples des points [[#relations,#intersection]].",
+            "Règle les coefficients de d₁ et d₂. L'atelier lit un vecteur directeur (−b ; a) de chaque droite. Puis il teste le critère de colinéarité (parallèles ?) et le produit scalaire (perpendiculaires ?). Quand les droites sont sécantes, il calcule leur point d'intersection pas à pas, par substitution ou par combinaison (point [[#intersection]]). En mode Défi, trouve la position de deux droites en un seul essai. Le réglage de départ reproduit les exemples des points [[#perpendiculaires,#intersection]].",
         },
         {
           kind: 'astuce',
@@ -878,35 +1191,12 @@ export const geometrieAnalytiquePlane: ChapterContent = {
           chantier: '4e',
           whereLabel: "4e → « 95. Droites dépendant d'un paramètre »",
         },
-        {
-          kind: 'historique',
-          titre: 'Une seule parallèle : la règle qui a résisté 2000 ans',
-          text:
-            'Vers 300 avant J.-C., **Euclide** écrit les « Éléments ». ' +
-            'Il part de cinq règles qu\'il demande d\'admettre sans preuve : les postulats. ' +
-            'Le cinquième est plus long que les autres. On l\'enseigne souvent sous cette forme : ' +
-            'par un point hors d\'une droite passe une seule parallèle à cette droite. ' +
-            'Pendant près de 2000 ans, des savants essaient de le démontrer à partir des quatre autres. ' +
-            'Ils échouent tous. ' +
-            'Vers 1830, le Russe Nikolaï Lobatchevski (1829) et le Hongrois János Bolyai (1832) vont plus loin. ' +
-            'Ils inventent des géométries où plusieurs parallèles passent par un même point. ' +
-            'On montrera plus tard qu\'elles sont aussi solides que celle d\'Euclide. ' +
-            'La géométrie de ce chapitre suit Euclide. Par un point $P$, une seule droite a la pente $m$ : ' +
-            '$y - y_P = m(x - x_P)$.',
-          image: {
-            src: '/images/historique/euclid.jpg',
-            alt: 'Détail de L\'École d\'Athènes représentant Euclide',
-            caption:
-              'Détail de L\'École d\'Athènes (1509–1511) de Raphaël, traditionnellement identifié comme Euclide. ' +
-              'Domaine public.',
-          },
-        },
       ],
     },
 
     {
       id: 'intersection',
-      number: 5,
+      number: 8,
       title: 'Intersection de deux droites',
       kicker: 'sécantes (1 point) — parallèles distinctes (0 point) — confondues (une infinité)',
       titreCourt: 'Intersection de deux droites',
@@ -1008,7 +1298,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
         {
           kind: 'exemple',
           badge: 'résolution par substitution',
-          formula: "d₁ : x − 2y + 1 = 0, d₂ : 2x + y − 5 = 0. Ce sont les deux droites de l'exemple précédent.",
+          formula: "d₁ : x − 2y + 1 = 0, d₂ : 2x + y − 5 = 0. Ce sont les deux droites de l'exemple « perpendiculaire par un point » (point [[#perpendiculaires]]).",
           steps: [
             {
               tag: 'directeurs non colinéaires',
@@ -1101,7 +1391,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
 
     {
       id: 'distance',
-      number: 6,
+      number: 9,
       title: 'Distance point-droite et droite-droite',
       kicker: 'construire la perpendiculaire, trouver le pied, mesurer — sans formule toute faite',
       titreCourt: 'Distance point-droite',
@@ -1140,7 +1430,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
           kind: 'methode',
           label: 'Méthode — point à une droite',
           items: [
-            "Construis la droite **perpendiculaire** à d, passant par le point donné (point [[#relations]]).",
+            "Construis la droite **perpendiculaire** à d, passant par le point donné (point [[#perpendiculaires]]).",
             "Calcule son **intersection** avec d : c'est le pied de la perpendiculaire, le point où elle touche d (point [[#intersection]]).",
             "La distance cherchée, c'est la **norme** du vecteur qui relie le point de départ à ce pied. La norme d'un vecteur, c'est sa longueur.",
             "Pour la distance entre **deux droites parallèles**, même méthode. Choisis n'importe quel point sur l'une des deux, puis applique les 3 étapes vers l'autre.",
@@ -1259,7 +1549,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
         {
           kind: 'para',
           text:
-            "Les droites remarquables d'un triangle ABC se construisent avec les outils des points [[#relations..#distance]]. Il faut un point de passage, puis un vecteur directeur ou un vecteur normal. La médiatrice de [BC] est perpendiculaire à [BC] en son milieu. La hauteur issue de A passe par A et est perpendiculaire à (BC). La médiane issue de A relie A au milieu de [BC]. Deux droites de la même sorte suffisent : leur intersection (point [[#intersection]]) donne le point de concours, où les trois se croisent.",
+            "Les droites remarquables d'un triangle ABC se construisent avec les outils des points [[#paralleles..#distance]]. Il faut un point de passage, puis un vecteur directeur ou un vecteur normal. La médiatrice de [BC] est perpendiculaire à [BC] en son milieu. La hauteur issue de A passe par A et est perpendiculaire à (BC). La médiane issue de A relie A au milieu de [BC]. Deux droites de la même sorte suffisent : leur intersection (point [[#intersection]]) donne le point de concours, où les trois se croisent.",
         },
         {
           kind: 'featureTable',
@@ -1452,7 +1742,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
 
     {
       id: 'notion-lieu',
-      number: 7,
+      number: 10,
       title: "Qu'est-ce qu'un lieu géométrique ?",
       kicker: 'propriété caractéristique — tous les points qui la partagent, et eux seuls',
       titreCourt: 'Lieu géométrique',
@@ -1589,7 +1879,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
           items: [
             "**À la distance r d'une droite d** — deux parallèles à d, de même vecteur normal $\\vec{n}$. Pars d'un point A de d. Avance de r le long de $\\vec{n}$, dans un sens puis dans l'autre : $B = A + \\dfrac{r}{\\|\\vec{n}\\|}\\,\\vec{n}$ et $B' = A - \\dfrac{r}{\\|\\vec{n}\\|}\\,\\vec{n}$. Chaque parallèle passe par l'un de ces points. Pour une horizontale $y = k$ : simplement $y = k + r$ et $y = k - r$.",
             "**Équidistant de deux parallèles** — écris d'abord les deux équations avec les **mêmes** coefficients de x et de y : $ax + by + c_1 = 0$ et $ax + by + c_2 = 0$. La parallèle médiane est $ax + by + \\dfrac{c_1 + c_2}{2} = 0$.",
-            "**Équidistant d'un point F et d'une droite d** — c'est la parabole de foyer F et de directrice d (point [[#parabole]]). Sommet à mi-chemin, p signé, puis $(x - x_S)^2 = 2p(y - y_S)$.",
+            "**Équidistant d'un point F et d'une droite d** — c'est la parabole de foyer F et de directrice d (points [[#foyer-directrice,#equation-parabole]]). Sommet à mi-chemin, p signé, puis $(x - x_S)^2 = 2p(y - y_S)$.",
             "**À la distance r d'un point C** — le cercle de centre C et de rayon r (point [[#cercle]]), d'équation $(x - x_C)^2 + (y - y_C)^2 = r^2$",
           ],
         },
@@ -1660,7 +1950,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
 
     {
       id: 'cercle',
-      number: 8,
+      number: 11,
       title: 'Le cercle',
       kicker: "(x−x₀)² + (y−y₀)² = r² — depuis un graphe, ou depuis l'équation développée",
       titreCourt: 'Le cercle',
@@ -2016,31 +2306,30 @@ export const geometrieAnalytiquePlane: ChapterContent = {
     },
 
     {
-      id: 'parabole',
-      number: 9,
-      title: 'La parabole : foyer, directrice et équation',
-      kicker: 'équidistance d\'un point (foyer) et d\'une droite (directrice)',
-      titreCourt: 'La parabole',
-      partie: 'Lieux géométriques : cercle et parabole',
+      id: 'foyer-directrice',
+      number: 12,
+      title: R`La parabole : foyer, directrice et construction`,
+      kicker: R`équidistance d'un point (foyer) et d'une droite (directrice) — construction au compas et à l'équerre`,
+      titreCourt: R`Parabole : définition`,
+      partie: R`Lieux géométriques : cercle et parabole`,
+      // Redécoupage du 17/12/2026 (synthèses du manuel) : héritier principal de l'ancien point « parabole ».
+      anciensIds: ['parabole'],
       essentiel: [
         "Une parabole est l'ensemble des points P à égale distance du **foyer** F et de la **directrice** d. Le sommet S est à mi-chemin entre F et d.",
-        "Axe vertical : $(x-x_S)^2=2p(y-y_S)$, avec $p = 2(y_F-y_S)$ **signé** et la directrice $y = y_S - \\dfrac{p}{2}$. Pour un axe horizontal, x et y échangent leurs rôles.",
         "Construction : on trace le cercle de centre F et de rayon r. Il coupe la parallèle à d située à la distance r en des points de la parabole.",
       ],
       enTroisPhrases: [
         'Une parabole est l\'ensemble des points à égale distance du **foyer** et de la **directrice**.',
         'Son sommet S est à mi-chemin entre le foyer F et la directrice d.',
-        'Axe vertical : $(x-x_S)^2=2p(y-y_S)$, avec $p = 2(y_F-y_S)$ signé.',
+        R`On la construit avec un cercle de centre F et une parallèle à d.`,
       ],
       cartes: [
         { question: 'Quelle propriété vérifie tout point P de la parabole ?', reponse: 'PF = distance(P, d) : P est à égale distance du foyer et de la directrice.' },
-        { question: 'Sommet S(1 ; −1) et foyer F(1 ; 1) : quels p et quelle équation ?', reponse: '$p = 2(1-(-1)) = 4$ : $(x-1)^2 = 8(y+1)$.' },
-        { question: 'Axe vertical et p négatif : que se passe-t-il ?', reponse: 'Le foyer est sous le sommet : la parabole s\'ouvre vers le bas.' },
-        { question: 'Sommet et p de $(y-3)^2 = 4(x+1)$ ?', reponse: 'S(−1 ; 3) et $2p = 4$, donc $p = 2$ (axe horizontal).' },
+        { question: R`Où se trouve le sommet S d'une parabole ?`, reponse: R`Sur l'axe, au milieu du segment qui relie le foyer F à la directrice d.` },
+        { question: R`Comment construire deux points de la parabole au compas ?`, reponse: R`On trace le cercle de centre F et de rayon r, et la parallèle à d à la distance r, du côté de F. Ils se coupent en deux points de la parabole.` },
       ],
-      utilise: [
-        { cible: '4e/fonction-second-degre#etudier', poids: 'utile', rappel: 'Le signe de a donne l\'allure : si $a > 0$, la parabole est ouverte vers le haut et a un **minimum** ; si $a < 0$, elle est ouverte vers le bas et a un **maximum**. Le terme c est l\'ordonnée à l\'origine : $f(0) = c$.' },
-      ],
+      origineCartes: ['parabole:0', null, null],
+      origineBlocs: ['parabole:0', 'parabole:1', 'parabole:2', 'parabole:3', 'parabole:4', 'parabole:5', 'parabole:17', 'parabole:18', 'parabole:19', 'parabole:20', 'parabole:21', 'parabole:22', 'parabole:23', 'parabole:24', 'parabole:25', 'parabole:26', 'parabole:29'],
       blocks: [
         { kind: 'video', title: 'La parabole : foyer, directrice, équation et construction au compas', youtubeId: 'C8pnTijgKro' },
         { kind: 'video', title: 'Construction d\'une parabole au compas et à l\'équerre', youtubeId: 'mmRHcf1ttrY' },
@@ -2084,137 +2373,6 @@ export const geometrieAnalytiquePlane: ChapterContent = {
           titre: 'La parabole, trouvée en cherchant tout autre chose',
           text:
             "La parabole est découverte vers 350 avant J.-C. par le mathématicien grec **Ménechme**. Il est l'élève d'Eudoxe, et on le présente parfois comme le professeur privé d'Alexandre le Grand. Mais il ne cherchait pas du tout une courbe ! Il voulait résoudre un problème célèbre de l'Antiquité, la « duplication du cube ». Il s'agit de construire un cube de volume double d'un cube donné. C'est impossible à la règle et au compas. En coupant un cône par un plan de différentes façons, il obtient plusieurs courbes nouvelles, dont la parabole. Il montre qu'elles permettent de résoudre son problème. La définition par foyer et directrice viendra bien plus tard. On la trouve chez **Pappus d'Alexandrie**, au 4e siècle après J.-C., qui l'attribue à Euclide. Ménechme, lui, ne connaissait la parabole que comme une tranche de cône.",
-        },
-        { kind: 'subheading', text: "L'équation" },
-        {
-          kind: 'para',
-          text:
-            "Attention : le paramètre **p est signé**. Ce n'est jamais une simple distance positive ! Il porte à la fois la taille et le sens de l'ouverture de la parabole. Signé veut dire que son signe, plus ou moins, a un sens.",
-        },
-        {
-          kind: 'featureTable',
-          headers: ['Axe', 'Équation', 'p', 'Directrice'],
-          rows: [
-            ['vertical (directrice horizontale)', '$(x-x_S)^2=2p(y-y_S)$', '$2(y_F-y_S)$', '$y=y_S-p/2$'],
-            ['horizontal (directrice verticale)', '$(y-y_S)^2=2p(x-x_S)$', '$2(x_F-x_S)$', '$x=x_S-p/2$'],
-          ],
-        },
-        {
-          kind: 'exempleLibre',
-          label: 'Démonstration — l\'équation x² = 2py, sommet à l\'origine',
-          blocks: [
-            {
-              kind: 'para',
-              text:
-                "Prends le foyer $F\\left(0\\,;\\,\\dfrac{p}{2}\\right)$ et la directrice $d : y = -\\dfrac{p}{2}$, avec $p \\neq 0$. Le sommet est l'origine, à mi-chemin entre F et d. Un point $P(x\\,;\\,y)$ est sur la parabole exactement quand $\\text{dist}(P,F) = \\text{dist}(P,d)$.",
-            },
-            {
-              kind: 'para',
-              text:
-                "D'un côté, $\\text{dist}(P,F) = \\sqrt{x^2 + \\left(y - \\dfrac{p}{2}\\right)^2}$. De l'autre, la distance de P à l'horizontale $y = -\\dfrac{p}{2}$ est un écart d'ordonnées : $\\text{dist}(P,d) = \\left|y + \\dfrac{p}{2}\\right|$. Il faut une valeur absolue, car p est signé.",
-            },
-            {
-              kind: 'para',
-              text:
-                "Les deux côtés de $\\sqrt{x^2 + \\left(y - \\dfrac{p}{2}\\right)^2} = \\left|y + \\dfrac{p}{2}\\right|$ sont positifs. On peut donc les élever au carré sans perdre ni ajouter de solution. On obtient $x^2 + y^2 - py + \\dfrac{p^2}{4} = y^2 + py + \\dfrac{p^2}{4}$.",
-            },
-            {
-              kind: 'para',
-              text: 'Les termes $y^2$ et $\\dfrac{p^2}{4}$ s\'éliminent : il reste $x^2 - py = py$, soit $x^2 = 2py$.',
-            },
-          ],
-        },
-        {
-          kind: 'para',
-          text:
-            "Décale maintenant le sommet en $S(x_S ; y_S)$ plutôt qu'à l'origine. C'est une simple translation : tu fais glisser la courbe, sans la tourner. Tu obtiens directement la forme générale $(x-x_S)^2=2p(y-y_S)$ du tableau ci-dessus. L'axe horizontal s'obtient en échangeant les rôles de x et y.",
-        },
-        {
-          kind: 'exempleLibre',
-          label: 'Démonstration — le foyer de la parabole y = ax², lien avec la fonction du second degré',
-          blocks: [
-            {
-              kind: 'para',
-              text:
-                'Soit $a \\neq 0$. L\'équation $y = ax^2$ s\'écrit $x^2 = \\dfrac{1}{a}\\,y$ : c\'est la forme ' +
-                '$x^2 = 2py$ d\'une parabole d\'axe vertical et de sommet O, avec $2p = \\dfrac{1}{a}$, soit ' +
-                '$p = \\dfrac{1}{2a}$.',
-            },
-            {
-              kind: 'para',
-              text:
-                'Son foyer est $F\\left(0\\,;\\,\\dfrac{p}{2}\\right)$, et $\\dfrac{p}{2} = \\dfrac{1}{4a}$ : ' +
-                '$F\\left(0\\,;\\,\\dfrac{1}{4a}\\right)$. Sa directrice a pour équation $y = -\\dfrac{1}{4a}$.',
-            },
-            {
-              kind: 'para',
-              text:
-                "Contrôle par la définition : pour $P(x\\,;\\,ax^2)$, $PF^2 = x^2 + \\left(ax^2 - \\dfrac{1}{4a}\\right)^2 = a^2x^4 + \\dfrac{x^2}{2} + \\dfrac{1}{16a^2} = \\left(ax^2 + \\dfrac{1}{4a}\\right)^2$. C'est le carré de la distance de P à la directrice.",
-            },
-            {
-              kind: 'para',
-              text:
-                "Pour $y = \\dfrac{x^2}{4}$ (la figure du début du point), $a = \\dfrac{1}{4}$ donne $p = 2$ et $F(0\\,;\\,1)$ : c'est bien le foyer dessiné. Et si $a < 0$, p est négatif : la parabole s'ouvre vers le bas, comme pour la fonction du second degré ([[4e/fonction-second-degre#etudier]]).",
-            },
-          ],
-        },
-        {
-          kind: 'piege',
-          label: 'Piège — un p négatif inverse foyer et directrice',
-          text:
-            'Un p positif place le foyer **au-dessus** du sommet (axe vertical), ou **à droite** ' +
-            '(axe horizontal). Un p négatif les place de l\'autre côté. Si tu te trompes de ' +
-            "signe, tu échanges purement et simplement les rôles du foyer et de la directrice !",
-        },
-        {
-          kind: 'exemple',
-          badge: 'graphe → équation, axe vertical',
-          formula: 'Sommet S(1 ; −1), foyer F(1 ; 1), lus sur un graphe.',
-          steps: [
-            { tag: 'paramètre p', text: '$p = 2(y_F-y_S) = 2(1-(-1)) = 4$' },
-            { tag: 'équation', text: '$(x-1)^2 = 2 \\cdot 4 \\cdot (y+1) = 8(y+1)$' },
-          ],
-          result: { tag: 'directrice', text: '$y = -1-4/2 = -3$' },
-        },
-        {
-          kind: 'exemple',
-          badge: 'parabole tournée vers le bas (p négatif)',
-          formula: 'Sommet S(2 ; 1), foyer F(2 ; −1).',
-          steps: [
-            { tag: 'paramètre p', text: '$p = 2(y_F - y_S) = 2(-1-1) = -4$ : négatif, le foyer est sous le sommet, la parabole s\'ouvre vers le bas' },
-            { tag: 'équation', text: '$(x-2)^2 = 2 \\cdot (-4) \\cdot (y-1) = -8(y-1)$' },
-          ],
-          result: { tag: 'directrice', text: '$y = y_S - p/2 = 1 + 2 = 3$, au-dessus du sommet' },
-        },
-        {
-          kind: 'illustration',
-          illustration: {
-            kind: 'vectorPlane',
-            xMin: -2,
-            xMax: 3.5,
-            yMin: -3.5,
-            yMax: 3.5,
-            showAxes: false,
-            curvesOfY: [{ fn: (y) => (y * y) / 4, tone: 'accent', yMin: -3.2, yMax: 3.2 }],
-            vectors: [{ from: { x: -1, y: -3.5 }, to: { x: -1, y: 3.5 }, tone: 'faint', dashed: true, arrow: false }],
-            points: [
-              { x: 0, y: 0, label: 'S', tone: 'ink', labelPos: 'below' },
-              { x: 1, y: 0, label: 'F', tone: 'good', labelPos: 'above' },
-              { x: -1.5, y: -3.1, label: 'd', tone: 'ink', node: false },
-            ],
-            caption: 'axe horizontal : $(y-y_S)^2=2p(x-x_S)$ — les mêmes rôles que ci-dessus, avec x et y échangés',
-          },
-        },
-        {
-          kind: 'exemple',
-          badge: 'équation développée → S, F, p, directrice',
-          formula: '$y^2-6y-4x+5=0$ (axe horizontal — c\'est y qui est au carré).',
-          steps: [
-            { tag: 'isoler le carré en y', text: '$y^2-6y = 4x-5$' },
-            { tag: 'compléter le carré', text: '$(y-3)^2-9 = 4x-5 \\to (y-3)^2 = 4x+4 = 4(x+1)$' },
-            { tag: 'identifier', text: 'sommet S(−1 ; 3), et $2p=4 \\to p=2$' },
-          ],
-          result: { tag: 'foyer et directrice', text: '$F(x_S+p/2 ; y_S) = F(0 ; 3)$, directrice $x = x_S-p/2 = -2$' },
         },
         { kind: 'subheading', text: "Construction géométrique, au compas et à l'équerre" },
         {
@@ -2305,6 +2463,193 @@ export const geometrieAnalytiquePlane: ChapterContent = {
         },
         {
           kind: 'entrainement',
+          title: 'Construction graphique de la parabole',
+          generatorId: 'gen53',
+          description: ["Construis l'axe, le sommet, puis des points de la parabole avec une équerre et un compas. Utilise la méthode du cercle et de la parallèle, ou celle de la médiatrice. Aucune grille, aucune coordonnée."],
+          chantier: '4e',
+          whereLabel: '4e → « 53. Construction graphique de la parabole »',
+        },
+      ],
+    },
+
+    {
+      id: 'equation-parabole',
+      number: 13,
+      title: R`L'équation de la parabole`,
+      kicker: R`x² = 2py, puis (x − xS)² = 2p(y − yS) — p est signé`,
+      titreCourt: R`Équation de la parabole`,
+      partie: R`Lieux géométriques : cercle et parabole`,
+      // Redécoupage du 17/12/2026 (synthèses du manuel) : point nouveau, fait de blocs d'anciens points.
+      essentiel: [
+        R`Foyer $F\left(0\,;\dfrac{p}{2}\right)$ et directrice $y = -\dfrac{p}{2}$ : la parabole a pour équation $x^2 = 2py$, avec son sommet à l'origine.`,
+        "Axe vertical : $(x-x_S)^2=2p(y-y_S)$, avec $p = 2(y_F-y_S)$ **signé** et la directrice $y = y_S - \\dfrac{p}{2}$. Pour un axe horizontal, x et y échangent leurs rôles.",
+      ],
+      enTroisPhrases: [
+        R`Dans un repère, la définition de la parabole devient une équation.`,
+        'Axe vertical : $(x-x_S)^2=2p(y-y_S)$, avec $p = 2(y_F-y_S)$ signé.',
+        R`Si la directrice est verticale, x et y échangent leurs rôles : $(y-y_S)^2=2p(x-x_S)$.`,
+      ],
+      cartes: [
+        { question: 'Sommet S(1 ; −1) et foyer F(1 ; 1) : quels p et quelle équation ?', reponse: '$p = 2(1-(-1)) = 4$ : $(x-1)^2 = 8(y+1)$.' },
+        { question: 'Axe vertical et p négatif : que se passe-t-il ?', reponse: 'Le foyer est sous le sommet : la parabole s\'ouvre vers le bas.' },
+        { question: 'Sommet et p de $(y-3)^2 = 4(x+1)$ ?', reponse: 'S(−1 ; 3) et $2p = 4$, donc $p = 2$ (axe horizontal).' },
+      ],
+      origineCartes: ['parabole:1', 'parabole:2', 'parabole:3'],
+      utilise: [
+        { cible: '4e/fonction-second-degre#etudier', poids: 'utile', rappel: 'Le signe de a donne l\'allure : si $a > 0$, la parabole est ouverte vers le haut et a un **minimum** ; si $a < 0$, elle est ouverte vers le bas et a un **maximum**. Le terme c est l\'ordonnée à l\'origine : $f(0) = c$.' },
+      ],
+      origineBlocs: [null, 'parabole:6', 'parabole:7', 'parabole:8', 'parabole:9', 'parabole:10', 'parabole:11', 'parabole:12', 'parabole:13', 'parabole:14', 'parabole:15', 'parabole:16', null, 'parabole:27', 'parabole:28'],
+      blocks: [
+        {
+          kind: 'para',
+          text: R`Dans un repère orthonormé, la définition $PF = \text{dist}(P, d)$ devient une équation en x et y. Comme pour le cercle, on écrit les deux distances, puis on élève au carré. Le sommet est à mi-chemin entre le foyer et la directrice (point [[#foyer-directrice]]).`,
+        },
+        { kind: 'subheading', text: "L'équation" },
+        {
+          kind: 'para',
+          text:
+            "Attention : le paramètre **p est signé**. Ce n'est jamais une simple distance positive ! Il porte à la fois la taille et le sens de l'ouverture de la parabole. Signé veut dire que son signe, plus ou moins, a un sens.",
+        },
+        {
+          kind: 'featureTable',
+          headers: ['Axe', 'Équation', 'p', 'Directrice'],
+          rows: [
+            ['vertical (directrice horizontale)', '$(x-x_S)^2=2p(y-y_S)$', '$2(y_F-y_S)$', '$y=y_S-p/2$'],
+            ['horizontal (directrice verticale)', '$(y-y_S)^2=2p(x-x_S)$', '$2(x_F-x_S)$', '$x=x_S-p/2$'],
+          ],
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Démonstration — l\'équation x² = 2py, sommet à l\'origine',
+          blocks: [
+            {
+              kind: 'para',
+              text:
+                "Prends le foyer $F\\left(0\\,;\\,\\dfrac{p}{2}\\right)$ et la directrice $d : y = -\\dfrac{p}{2}$, avec $p \\neq 0$. Le sommet est l'origine, à mi-chemin entre F et d. Un point $P(x\\,;\\,y)$ est sur la parabole exactement quand $\\text{dist}(P,F) = \\text{dist}(P,d)$.",
+            },
+            {
+              kind: 'para',
+              text:
+                "D'un côté, $\\text{dist}(P,F) = \\sqrt{x^2 + \\left(y - \\dfrac{p}{2}\\right)^2}$. De l'autre, la distance de P à l'horizontale $y = -\\dfrac{p}{2}$ est un écart d'ordonnées : $\\text{dist}(P,d) = \\left|y + \\dfrac{p}{2}\\right|$. Il faut une valeur absolue, car p est signé.",
+            },
+            {
+              kind: 'para',
+              text:
+                "Les deux côtés de $\\sqrt{x^2 + \\left(y - \\dfrac{p}{2}\\right)^2} = \\left|y + \\dfrac{p}{2}\\right|$ sont positifs. On peut donc les élever au carré sans perdre ni ajouter de solution. On obtient $x^2 + y^2 - py + \\dfrac{p^2}{4} = y^2 + py + \\dfrac{p^2}{4}$.",
+            },
+            {
+              kind: 'para',
+              text: 'Les termes $y^2$ et $\\dfrac{p^2}{4}$ s\'éliminent : il reste $x^2 - py = py$, soit $x^2 = 2py$.',
+            },
+          ],
+        },
+        {
+          kind: 'para',
+          text:
+            "Décale maintenant le sommet en $S(x_S ; y_S)$ plutôt qu'à l'origine. C'est une simple translation : tu fais glisser la courbe, sans la tourner. Tu obtiens directement la forme générale $(x-x_S)^2=2p(y-y_S)$ du tableau ci-dessus. L'axe horizontal s'obtient en échangeant les rôles de x et y.",
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Démonstration — le foyer de la parabole y = ax², lien avec la fonction du second degré',
+          blocks: [
+            {
+              kind: 'para',
+              text:
+                'Soit $a \\neq 0$. L\'équation $y = ax^2$ s\'écrit $x^2 = \\dfrac{1}{a}\\,y$ : c\'est la forme ' +
+                '$x^2 = 2py$ d\'une parabole d\'axe vertical et de sommet O, avec $2p = \\dfrac{1}{a}$, soit ' +
+                '$p = \\dfrac{1}{2a}$.',
+            },
+            {
+              kind: 'para',
+              text:
+                'Son foyer est $F\\left(0\\,;\\,\\dfrac{p}{2}\\right)$, et $\\dfrac{p}{2} = \\dfrac{1}{4a}$ : ' +
+                '$F\\left(0\\,;\\,\\dfrac{1}{4a}\\right)$. Sa directrice a pour équation $y = -\\dfrac{1}{4a}$.',
+            },
+            {
+              kind: 'para',
+              text:
+                "Contrôle par la définition : pour $P(x\\,;\\,ax^2)$, $PF^2 = x^2 + \\left(ax^2 - \\dfrac{1}{4a}\\right)^2 = a^2x^4 + \\dfrac{x^2}{2} + \\dfrac{1}{16a^2} = \\left(ax^2 + \\dfrac{1}{4a}\\right)^2$. C'est le carré de la distance de P à la directrice.",
+            },
+            {
+              kind: 'para',
+              text:
+                "Pour $y = \\dfrac{x^2}{4}$ (la figure du point [[#foyer-directrice]]), $a = \\dfrac{1}{4}$ donne $p = 2$ et $F(0\\,;\\,1)$ : c'est bien le foyer dessiné. Et si $a < 0$, p est négatif : la parabole s'ouvre vers le bas, comme pour la fonction du second degré ([[4e/fonction-second-degre#etudier]]).",
+            },
+          ],
+        },
+        {
+          kind: 'piege',
+          label: 'Piège — un p négatif inverse foyer et directrice',
+          text:
+            'Un p positif place le foyer **au-dessus** du sommet (axe vertical), ou **à droite** ' +
+            '(axe horizontal). Un p négatif les place de l\'autre côté. Si tu te trompes de ' +
+            "signe, tu échanges purement et simplement les rôles du foyer et de la directrice !",
+        },
+        {
+          kind: 'exemple',
+          badge: 'graphe → équation, axe vertical',
+          formula: 'Sommet S(1 ; −1), foyer F(1 ; 1), lus sur un graphe.',
+          steps: [
+            { tag: 'paramètre p', text: '$p = 2(y_F-y_S) = 2(1-(-1)) = 4$' },
+            { tag: 'équation', text: '$(x-1)^2 = 2 \\cdot 4 \\cdot (y+1) = 8(y+1)$' },
+          ],
+          result: { tag: 'directrice', text: '$y = -1-4/2 = -3$' },
+        },
+        {
+          kind: 'exemple',
+          badge: 'parabole tournée vers le bas (p négatif)',
+          formula: 'Sommet S(2 ; 1), foyer F(2 ; −1).',
+          steps: [
+            { tag: 'paramètre p', text: '$p = 2(y_F - y_S) = 2(-1-1) = -4$ : négatif, le foyer est sous le sommet, la parabole s\'ouvre vers le bas' },
+            { tag: 'équation', text: '$(x-2)^2 = 2 \\cdot (-4) \\cdot (y-1) = -8(y-1)$' },
+          ],
+          result: { tag: 'directrice', text: '$y = y_S - p/2 = 1 + 2 = 3$, au-dessus du sommet' },
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'vectorPlane',
+            xMin: -2,
+            xMax: 3.5,
+            yMin: -3.5,
+            yMax: 3.5,
+            showAxes: false,
+            curvesOfY: [{ fn: (y) => (y * y) / 4, tone: 'accent', yMin: -3.2, yMax: 3.2 }],
+            vectors: [{ from: { x: -1, y: -3.5 }, to: { x: -1, y: 3.5 }, tone: 'faint', dashed: true, arrow: false }],
+            points: [
+              { x: 0, y: 0, label: 'S', tone: 'ink', labelPos: 'below' },
+              { x: 1, y: 0, label: 'F', tone: 'good', labelPos: 'above' },
+              { x: -1.5, y: -3.1, label: 'd', tone: 'ink', node: false },
+            ],
+            caption: 'axe horizontal : $(y-y_S)^2=2p(x-x_S)$ — les mêmes rôles que ci-dessus, avec x et y échangés',
+          },
+        },
+        {
+          kind: 'exemple',
+          badge: 'équation développée → S, F, p, directrice',
+          formula: '$y^2-6y-4x+5=0$ (axe horizontal — c\'est y qui est au carré).',
+          steps: [
+            { tag: 'isoler le carré en y', text: '$y^2-6y = 4x-5$' },
+            { tag: 'compléter le carré', text: '$(y-3)^2-9 = 4x-5 \\to (y-3)^2 = 4x+4 = 4(x+1)$' },
+            { tag: 'identifier', text: 'sommet S(−1 ; 3), et $2p=4 \\to p=2$' },
+          ],
+          result: { tag: 'foyer et directrice', text: '$F(x_S+p/2 ; y_S) = F(0 ; 3)$, directrice $x = x_S-p/2 = -2$' },
+        },
+        {
+          kind: 'exemple',
+          badge: 'directrice verticale, points sur les axes',
+          formula: R`Une parabole a pour foyer $F(3\,;-1)$ et pour directrice $d : x = -1$. Écris son équation. Où coupe-t-elle les axes ?`,
+          steps: [
+            { tag: 'axe et sommet', text: R`d est verticale, donc l'axe est horizontal : c'est la droite $y = -1$. Le sommet est à mi-chemin entre $x = -1$ et F : $S(1\,;-1)$` },
+            { tag: 'paramètre p', text: R`$p = 2(x_F - x_S) = 2(3-1) = 4$ : positif, la parabole s'ouvre vers la droite` },
+            { tag: 'équation', text: R`$(y+1)^2 = 2 \cdot 4 \cdot (x-1) = 8(x-1)$` },
+            { tag: 'axe Ox : y = 0', text: R`$1 = 8(x-1)$, donc $x = \dfrac{9}{8}$ : le point $\left(\dfrac{9}{8}\,;0\right)$` },
+            { tag: 'axe Oy : x = 0', text: R`$(y+1)^2 = -8$ : impossible, car un carré n'est jamais négatif. La parabole ne coupe pas Oy` },
+          ],
+          result: { tag: 'résultat', text: R`$(y+1)^2 = 8(x-1)$ ; un seul point sur les axes : $\left(\dfrac{9}{8}\,;0\right)$` },
+        },
+        {
+          kind: 'entrainement',
           title: 'Équation depuis un graphe',
           generatorId: 'gen51',
           description: ['Lis le sommet et le foyer sur un graphe. Calcule p et écris l\'équation.'],
@@ -2319,20 +2664,12 @@ export const geometrieAnalytiquePlane: ChapterContent = {
           chantier: '4e',
           whereLabel: '4e → « 52. Sommet, foyer, p et directrice »',
         },
-        {
-          kind: 'entrainement',
-          title: 'Construction graphique de la parabole',
-          generatorId: 'gen53',
-          description: ["Construis l'axe, le sommet, puis des points de la parabole avec une équerre et un compas. Utilise la méthode du cercle et de la parallèle, ou celle de la médiatrice. Aucune grille, aucune coordonnée."],
-          chantier: '4e',
-          whereLabel: '4e → « 53. Construction graphique de la parabole »',
-        },
       ],
     },
 
     {
       id: 'lieux',
-      number: 10,
+      number: 14,
       title: 'Lieux géométriques : intersection de deux courbes',
       kicker: 'traduire, écrire l\'équation, résoudre le système',
       titreCourt: 'Intersection de deux lieux',
@@ -2361,7 +2698,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
         {
           kind: 'para',
           text:
-            "Droite, cercle et parabole sont chacun des lieux géométriques particuliers. Tu as vu l'équation d'une droite plus tôt dans ce chapitre. Celles du cercle et de la parabole sont dans les deux points précédents. Reste à résoudre un problème où **deux** lieux, chacun décrit par une phrase, sont en jeu ensemble.",
+            "Droite, cercle et parabole sont chacun des lieux géométriques particuliers. Tu as vu l'équation d'une droite plus tôt dans ce chapitre. Celles du cercle et de la parabole sont aux points [[#cercle,#equation-parabole]]. Reste à résoudre un problème où **deux** lieux, chacun décrit par une phrase, sont en jeu ensemble.",
         },
         {
           kind: 'featureTable',
@@ -2627,7 +2964,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
 
     {
       id: 'revision',
-      number: 11,
+      number: 15,
       title: 'Révision — quiz vrai/faux',
       kicker: '595 affirmations en 17 thèmes',
       titreCourt: 'Révision : vrai ou faux',
@@ -2667,6 +3004,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
       {
         title: 'Droite : les 4 formes',
         formulas: [
+          { text: '$\\vec{AM} = t \\cdot \\vec{u}$', condition: 'équation vectorielle : $M$ est sur la droite qui passe par $A$, de vecteur directeur $\\vec{u}$' },
           { text: '$a \\cdot x + b \\cdot y + c = 0$', condition: 'implicite — toujours possible ; vecteur directeur $\\begin{pmatrix} -b \\\\ a \\end{pmatrix}$' },
           { text: '$y = m \\cdot x + p$', condition: 'explicite en y — impossible si verticale' },
           { text: '$x = n \\cdot y + q$', condition: 'explicite en x — impossible si horizontale' },
@@ -2674,6 +3012,13 @@ export const geometrieAnalytiquePlane: ChapterContent = {
             text: '$\\begin{cases} x = x_0+t \\cdot \\alpha \\\\ y = y_0+t \\cdot \\beta \\end{cases}$',
             condition: 'paramétrique — toujours possible',
           },
+        ],
+      },
+      {
+        title: "Écrire l'équation directement",
+        formulas: [
+          { text: '$y - y_A = m\\,(x - x_A)$', condition: 'droite qui passe par $A$, de pente $m$' },
+          { text: '$m = \\dfrac{y_B - y_A}{x_B - x_A}$', condition: 'pente de la droite $AB$ si $x_A \\neq x_B$ ; si $x_A = x_B$, verticale $x = x_A$' },
         ],
       },
       {
@@ -2742,6 +3087,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
       {
         title: 'Parabole',
         formulas: [
+          { text: '$PF = \\text{dist}(P, d)$', condition: 'définition : $F$ foyer, $d$ directrice ; le sommet est à mi-chemin' },
           { text: '$(x-x_S)^2=2p(y-y_S)$', condition: 'axe vertical — $p=2(y_F-y_S)$' },
           { text: '$F\\left(x_S\\,;\\,y_S+\\dfrac{p}{2}\\right)$, $y=y_S-\\dfrac{p}{2}$', condition: 'axe vertical : foyer et directrice' },
           { text: '$(y-y_S)^2=2p(x-x_S)$', condition: 'axe horizontal — $p=2(x_F-x_S)$' },
@@ -2764,6 +3110,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
     items: [
       "Droite — un point + un vecteur directeur : c'est ce qui décrit vraiment la droite. 4 formes équivalentes (implicite, explicite en $y$, explicite en $x$, paramétrique). Les deux formes explicites sont parfois impossibles (verticale / horizontale).",
       "Pente et angle — $m=\\tan\\theta$, $\\theta \\in [0^\\circ\\,;180^\\circ[$. $\\text{Angle avec } Oy = 90^\\circ - \\text{angle avec } Ox$, ramené dans $[0^\\circ\\,;180^\\circ[$. La pente peut être négative (droite qui descend). Mais un angle ne l'est jamais : une pente négative donne un angle avec $Ox$ obtus.",
+      "Écrire directement — par un point $A$ et une pente $m$ : $y - y_A = m\\,(x - x_A)$, avec $m = \\dfrac{y_B - y_A}{x_B - x_A}$ si l'on connaît deux points. Deux points de même abscisse donnent une verticale $x = x_A$.",
       'Parallèles / perpendiculaires — critère de colinéarité nul ↔ colinéaires ; produit scalaire nul ↔ ' +
         'orthogonaux. En pentes : $m=m\'$ ou $m \\cdot m\'=-1$.',
       "Intersection — compare d'abord les vecteurs directeurs (sécantes ou colinéaires), avant tout calcul de système.",

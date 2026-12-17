@@ -4,8 +4,8 @@ import type { ExerciceIntersectionDroites, LigneIntersection } from "../../core/
 import type { Point } from "../../core/vecteur.types";
 import { plusQ, q, qp, somme } from "../../ui/corrigeChapitre3";
 import {
-  COURS_INTERSECTION,
-  COURS_RELATIONS,
+  COURS_INTERSECTION_DROITES,
+  COURS_PARALLELES,
   col,
   dedoublonner,
   eqLatex,
@@ -131,10 +131,10 @@ function etapesDiagnostic(e: E): EtapeCorrection[] {
   const blocs: EtapeCorrection[] = [];
   let utiliseA: Fragments;
   if (e.variante === "cart_cart") {
-    utiliseA = [texte("Deux droites non verticales sont parallèles si et seulement si elles ont la même pente ; directions égales : un point de d₁ sur d₂ → confondues, sinon parallèles distinctes "), texte(`${COURS_RELATIONS}.`)];
+    utiliseA = [texte("Deux droites non verticales sont parallèles si et seulement si elles ont la même pente ; directions égales : un point de d₁ sur d₂ → confondues, sinon parallèles distinctes "), texte(`${COURS_PARALLELES}.`)];
     blocs.push(calcul("a", [...lignesPente(d1, 1), ...lignesPente(d2, 2), ligne(e.colineaires ? "m_1=m_2" : "m_1\\neq m_2", e.colineaires ? "pentes égales : directions égales" : "pentes différentes : directions différentes")], [], "Pentes"));
   } else if (e.variante === "param_param") {
-    utiliseA = [texte("Les droites sont parallèles si et seulement si leurs vecteurs directeurs sont colinéaires (critère de colinéarité nul) ; directions égales : un point de d₁ sur d₂ → confondues, sinon parallèles distinctes "), texte(`${COURS_RELATIONS}.`)];
+    utiliseA = [texte("Les droites sont parallèles si et seulement si leurs vecteurs directeurs sont colinéaires (critère de colinéarité nul) ; directions égales : un point de d₁ sur d₂ → confondues, sinon parallèles distinctes "), texte(`${COURS_PARALLELES}.`)];
     blocs.push(
       calcul(
         "a",
@@ -152,7 +152,7 @@ function etapesDiagnostic(e: E): EtapeCorrection[] {
     const iC = (3 - iP) as 1 | 2;
     const lP = iP === 1 ? d1 : d2;
     const lC = iC === 1 ? d1 : d2;
-    utiliseA = [texte("On compare la pente de la droite cartésienne au rapport "), latex("\\dfrac{y_{\\vec{u}}}{x_{\\vec{u}}}"), texte(" du vecteur directeur de la droite paramétrique : égaux → directions égales ; puis un point de d₁ sur d₂ → confondues, sinon parallèles distinctes "), texte(`${COURS_RELATIONS}.`)];
+    utiliseA = [texte("On compare la pente de la droite cartésienne au rapport "), latex("\\dfrac{y_{\\vec{u}}}{x_{\\vec{u}}}"), texte(" du vecteur directeur de la droite paramétrique : égaux → directions égales ; puis un point de d₁ sur d₂ → confondues, sinon parallèles distinctes "), texte(`${COURS_PARALLELES}.`)];
     blocs.push(calcul("a", [...lignesPente(lC, iC), ...lignesPente(lP, iP as 1 | 2), ligne(e.colineaires ? `m_${iC}=\\dfrac{y_{\\vec{u_${iP}}}}{x_{\\vec{u_${iP}}}}` : `m_${iC}\\neq\\dfrac{y_{\\vec{u_${iP}}}}{x_{\\vec{u_${iP}}}}`, e.colineaires ? "directions égales" : "directions différentes")], [], "Directions"));
   }
   if (e.colineaires) {
@@ -196,7 +196,7 @@ function etapesPoint(e: E): EtapeCorrection[] {
     const r2 = simplifiee(d2.implicite, true).d;
     const eq1: Eq2 = { e: r1.a, f: r1.b, k: -r1.c };
     const eq2: Eq2 = { e: r2.a, f: r2.b, k: -r2.c };
-    utiliseB = [texte("Le point d'intersection vérifie les deux équations : on résout le système (substitution ou combinaison) "), texte(`${COURS_INTERSECTION}.`)];
+    utiliseB = [texte("Le point d'intersection vérifie les deux équations : on résout le système (substitution ou combinaison) "), texte(`${COURS_INTERSECTION_DROITES}.`)];
     blocs.push(
       calcul("b", [ligne(`\\text{(1)}\\;\\;${eqLatex(eq1, "x", "y")}`, "équation de d₁ sous la forme ax + by = k"), ligne(`\\text{(2)}\\;\\;${eqLatex(eq2, "x", "y")}`, "équation de d₂ sous la forme ax + by = k")], [], "Système"),
       calcul("b", lignesSysteme2(eq1, eq2, "x", "y", { u: I.x, v: I.y }), [], "Résolution"),
@@ -216,7 +216,7 @@ function etapesPoint(e: E): EtapeCorrection[] {
     const coefT = c.a * pa.a + c.b * pa.b;
     const cst = c.a * pa.x0 + c.b * pa.y0 + c.c;
     const sub = `${fois(c.a, ex, true)}${fois(c.b, ey, c.a === 0)}${plusQ(c.c)}`;
-    utiliseB = [texte("On remplace x et y de l'équation cartésienne par leurs expressions paramétriques, on trouve le paramètre, puis on le remet dans les équations paramétriques "), texte(`${COURS_INTERSECTION}.`)];
+    utiliseB = [texte("On remplace x et y de l'équation cartésienne par leurs expressions paramétriques, on trouve le paramètre, puis on le remet dans les équations paramétriques "), texte(`${COURS_INTERSECTION_DROITES}.`)];
     blocs.push(
       calcul(
         "b",
@@ -247,7 +247,7 @@ function etapesPoint(e: E): EtapeCorrection[] {
     const sv = e.sAttendu!;
     const eq1: Eq2 = { e: p1.a, f: -p2.a, k: p2.x0 - p1.x0 };
     const eq2: Eq2 = { e: p1.b, f: -p2.b, k: p2.y0 - p1.y0 };
-    utiliseB = [texte("Au point d'intersection, les deux paramétrages donnent le même point : on égale les abscisses et les ordonnées (paramètres t et s différents), on résout le système en t et s "), texte(`${COURS_INTERSECTION}.`)];
+    utiliseB = [texte("Au point d'intersection, les deux paramétrages donnent le même point : on égale les abscisses et les ordonnées (paramètres t et s différents), on résout le système en t et s "), texte(`${COURS_INTERSECTION_DROITES}.`)];
     blocs.push(
       calcul(
         "b",

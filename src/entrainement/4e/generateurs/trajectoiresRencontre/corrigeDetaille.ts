@@ -15,8 +15,8 @@ import { critere, ctx, figureCorrige, reponseE, reponseInstants, reponseK, repon
  */
 
 type E = ExerciceTrajectoires;
-const COURS_INT = "(cours, point 5)";
-const COURS_REL = "(cours, point 4)";
+const COURS_INT = "(cours, point 8)";
+const COURS_PARAM = "(cours, point 1)";
 
 /** « a·b − c·d = p₁ − p₂ » puis « = valeur » ; la ligne intermédiaire seulement si elle apporte quelque chose. */
 function lignesProduitsCroix(gauche: string, p1: number, p2: number, just: Fr, fin: string): LigneCalcul[] {
@@ -95,7 +95,7 @@ export function correctionDetailleeTrajectoires(e: E): EtapeCorrection[] {
     resultat("b", reponseInstants(e)),
     verification("b", [t("Dans l'équation (2) :")], [ligne(`${termeProduit(e.v1.y, t1, true)}${termeProduit(-e.v2.y, t2)}=${n(e.P2.y - e.P1.y)}`, "(2) est vérifiée")]),
     piege("b", [t("Un seul paramètre t pour les deux mobiles revient à chercher directement une collision : on ne trouverait pas le croisement des trajectoires quand les mobiles y passent à des instants différents.")]),
-    utilise("c", [l("K"), t(" est la position du mobile 1 à l'instant "), l("t_1"), t(" : on remplace "), l("t"), t(" par "), l("t_1"), t(" dans ses équations "), t(COURS_REL), t(".")]),
+    utilise("c", [l("K"), t(" est la position du mobile 1 à l'instant "), l("t_1"), t(" : on remplace "), l("t"), t(" par "), l("t_1"), t(" dans ses équations "), t(COURS_PARAM), t(".")]),
     calcul("c", [
       ligne(`x_K=${valeurSubst(e.P1.x, e.v1.x, t1)}`, [t("mobile 1, "), l(`t=${n(t1)}`)]),
       ligne(`=${n(K.x)}`),

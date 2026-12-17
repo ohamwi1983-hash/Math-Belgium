@@ -2794,7 +2794,7 @@ export const calculVectoriel: ChapterContent = {
           label: 'Pour la suite — la géométrie analytique',
           items: [
             'Le vecteur directeur sert à écrire les équations d\'une droite (paramétriques ou ' +
-              'cartésiennes). Tu le retrouveras au centre de [[4e/geometrie-analytique-plane#reperer]].',
+              'cartésiennes). Tu le retrouveras au centre de [[4e/geometrie-analytique-plane#vectorielle-parametriques]].',
           ],
         },
       ],

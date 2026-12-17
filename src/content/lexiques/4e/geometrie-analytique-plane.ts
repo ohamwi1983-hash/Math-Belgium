@@ -7,76 +7,83 @@ import type { MotDuCours } from '../../types'
  * mots du cours ». Pas de « déterminant » en 4e : « critère de colinéarité ».
  */
 export const lexiqueGeometrieAnalytiquePlane: MotDuCours[] = [
-  // Point 1 : point et vecteur directeur
+  // Points 1 et 2 : équation vectorielle, paramétriques, équation cartésienne
   {
     mot: 'vecteur directeur',
     formes: ['vecteurs directeurs'],
     definition: 'Une flèche non nulle posée sur la droite : elle donne sa direction.',
     exemple: 'La droite $y = mx + p$ a pour vecteur directeur $\\begin{pmatrix} 1 \\\\ m \\end{pmatrix}$.',
-    etape: 'reperer',
+    etape: 'vectorielle-parametriques',
   },
   {
     mot: 'colinéaires',
     formes: ['colinéaire'],
     definition: 'Deux vecteurs colinéaires ont la même direction : l\'un est un multiple de l\'autre.',
     exemple: '$\\begin{pmatrix} 4 \\\\ 2 \\end{pmatrix}$ et $\\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}$ sont colinéaires.',
-    etape: 'reperer',
+    etape: 'vectorielle-parametriques',
   },
   {
     mot: 'critère de colinéarité',
     definition: 'Le calcul qui dit si deux vecteurs sont colinéaires : les produits en croix sont égaux.',
     exemple: '$x_u \\cdot y_v - y_u \\cdot x_v = 0$.',
-    etape: 'reperer',
+    etape: 'equation-cartesienne',
   },
   {
     mot: 'équation vectorielle',
     definition: 'L\'égalité $\\vec{AM} = t \\cdot \\vec{u}$ : M est sur la droite quand $\\vec{AM}$ est un multiple du vecteur directeur.',
     exemple: 'Chaque valeur de t donne un point M de la droite.',
-    etape: 'reperer',
+    etape: 'vectorielle-parametriques',
   },
   {
     mot: 'paramètre',
     formes: ['paramètres'],
     definition: 'Un nombre qui peut varier, comme t dans une équation paramétrique ou m dans une famille de droites.',
     exemple: 'Avec t = 0, on obtient le point de départ ; avec t = 1, un second point.',
-    etape: 'reperer',
+    etape: 'vectorielle-parametriques',
   },
   {
     mot: 'paramétrique',
     formes: ['paramétriques', 'forme paramétrique'],
     definition: 'Une écriture de la droite où x et y dépendent tous les deux d\'un même paramètre t.',
     exemple: '$\\begin{cases} x = 1+2t \\\\ y = 1+t \\end{cases}$',
-    etape: 'reperer',
+    etape: 'vectorielle-parametriques',
+  },
+  {
+    mot: 'équation cartésienne',
+    formes: ['équations cartésiennes'],
+    definition: 'Une équation qui relie directement x et y, sans paramètre : $ax + by + c = 0$.',
+    exemple: 'La droite par $A(-1\\,;4)$ et $B(1\\,;3)$ a pour équation cartésienne $x + 2y - 7 = 0$.',
+    etape: 'equation-cartesienne',
   },
   {
     mot: 'implicite',
     formes: ['forme implicite'],
     definition: 'L\'écriture $ax + by + c = 0$ : tout est du même côté du signe =. Elle existe pour toutes les droites.',
     exemple: '$x - 2y + 1 = 0$.',
-    etape: 'reperer',
+    etape: 'equation-cartesienne',
   },
   {
     mot: 'explicite',
     formes: ['explicites', 'forme explicite'],
     definition: 'Une écriture où une lettre est seule d\'un côté du signe =.',
     exemple: '$y = \\frac{1}{2}x + \\frac{1}{2}$ (explicite en y), $x = 2y - 1$ (explicite en x).',
-    etape: 'reperer',
+    etape: 'equation-cartesienne',
   },
   {
     mot: 'vecteur normal',
     formes: ['vecteurs normaux'],
     definition: 'Un vecteur perpendiculaire à la droite. Pour $ax + by + c = 0$, c\'est $\\begin{pmatrix} a \\\\ b \\end{pmatrix}$.',
     exemple: 'La droite $4x - 3y - 1 = 0$ a pour vecteur normal $\\begin{pmatrix} 4 \\\\ -3 \\end{pmatrix}$.',
-    etape: 'reperer',
+    etape: 'equation-cartesienne',
   },
   {
     mot: 'orthogonal',
     formes: ['orthogonaux', 'orthogonale', 'orthogonales', 'orthogonalité'],
     definition: 'À angle droit. Deux vecteurs orthogonaux sont perpendiculaires.',
     exemple: '$\\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}$ et $\\begin{pmatrix} 1 \\\\ -2 \\end{pmatrix}$ sont orthogonaux.',
-    etape: 'reperer',
+    etape: 'equation-cartesienne',
   },
-  // Point 2 : lire et tracer
+  // Point 5 : lire et tracer
   {
     mot: 'abscisse',
     formes: ['abscisses'],
@@ -106,7 +113,7 @@ export const lexiqueGeometrieAnalytiquePlane: MotDuCours[] = [
   // Point 3 : pente et angle
   {
     mot: 'pente',
-    formes: ['pentes'],
+    formes: ['pentes', 'coefficient angulaire'],
     definition: 'De combien la droite monte (ou descend) quand on avance de 1 vers la droite.',
     exemple: 'La droite $y = 2x - 3$ a pour pente 2.',
     etape: 'caracteristiques',
@@ -130,14 +137,14 @@ export const lexiqueGeometrieAnalytiquePlane: MotDuCours[] = [
     exemple: 'L\'angle avec Ox se mesure à partir du demi-axe positif de Ox.',
     etape: 'caracteristiques',
   },
-  // Point 4 : parallèles et perpendiculaires
+  // Points 6 et 7 : parallèles et perpendiculaires
   {
     mot: 'produit scalaire',
     definition: 'On multiplie les premières composantes, puis les deuxièmes, et on additionne. Il est nul quand les vecteurs sont orthogonaux.',
     exemple: '$\\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix} \\cdot \\begin{pmatrix} 1 \\\\ -2 \\end{pmatrix} = 2 - 2 = 0$.',
-    etape: 'relations',
+    etape: 'paralleles',
   },
-  // Point 5 : intersection
+  // Point 8 : intersection
   {
     mot: 'sécantes',
     formes: ['sécante'],
@@ -185,7 +192,7 @@ export const lexiqueGeometrieAnalytiquePlane: MotDuCours[] = [
     exemple: 'Deux trajectoires peuvent se croiser sans que les mobiles se rencontrent.',
     etape: 'intersection',
   },
-  // Point 6 : distance
+  // Point 9 : distance
   {
     mot: 'norme',
     definition: 'La longueur d\'un vecteur.',
@@ -254,7 +261,7 @@ export const lexiqueGeometrieAnalytiquePlane: MotDuCours[] = [
     exemple: '$x_G = \\dfrac{x_A+x_B+x_C}{3}$.',
     etape: 'distance',
   },
-  // Point 7 : lieu géométrique
+  // Point 10 : lieu géométrique
   {
     mot: 'lieu géométrique',
     formes: ['lieux géométriques', 'lieu', 'lieux'],
@@ -276,7 +283,7 @@ export const lexiqueGeometrieAnalytiquePlane: MotDuCours[] = [
     exemple: 'Les points à la distance r d\'une droite forment la réunion de deux parallèles.',
     etape: 'notion-lieu',
   },
-  // Point 8 : cercle
+  // Point 11 : cercle
   {
     mot: 'tangente',
     formes: ['tangentes', 'tangent'],
@@ -300,56 +307,56 @@ export const lexiqueGeometrieAnalytiquePlane: MotDuCours[] = [
     exemple: 'Le GPS de ton téléphone utilise la trilatération.',
     etape: 'cercle',
   },
-  // Point 9 : parabole
+  // Points 12 et 13 : parabole
   {
     mot: 'parabole',
     formes: ['paraboles'],
     definition: 'L\'ensemble des points à égale distance d\'un point (le foyer) et d\'une droite (la directrice).',
     exemple: 'La parabole $(x-1)^2 = 8(y+1)$, de sommet S(1 ; −1) et de foyer F(1 ; 1).',
-    etape: 'parabole',
+    etape: 'foyer-directrice',
   },
   {
     mot: 'foyer',
     formes: ['foyers'],
     definition: 'Le point fixe qui sert à définir une parabole. Les rayons parallèles à l\'axe s\'y rassemblent.',
     exemple: 'La parabole $y = \\dfrac{x^2}{4}$ a pour foyer F(0 ; 1).',
-    etape: 'parabole',
+    etape: 'foyer-directrice',
   },
   {
     mot: 'directrice',
     formes: ['directrices'],
     definition: 'La droite fixe qui sert à définir une parabole.',
     exemple: 'La parabole $y = \\dfrac{x^2}{4}$ a pour directrice la droite $y = -1$.',
-    etape: 'parabole',
+    etape: 'foyer-directrice',
   },
   {
     mot: 'sommet',
     formes: ['sommets'],
     definition: 'Pour une parabole : le point le plus bas ou le plus haut, à mi-chemin entre le foyer et la directrice. Pour un triangle : un de ses trois coins.',
     exemple: 'La parabole $(y-3)^2 = 4(x+1)$ a pour sommet S(−1 ; 3).',
-    etape: 'parabole',
+    etape: 'foyer-directrice',
   },
   {
     mot: 'axe de la parabole',
     formes: ['axe d\'une parabole'],
     definition: 'La droite qui passe par le foyer et le sommet : elle coupe la parabole en deux moitiés pareilles.',
     exemple: 'Pour $x^2 = 4y$, l\'axe de la parabole est l\'axe Oy.',
-    etape: 'parabole',
+    etape: 'foyer-directrice',
   },
   {
     mot: 'signé',
     formes: ['signée'],
     definition: 'Un nombre signé peut être positif ou négatif, et son signe a un sens.',
     exemple: 'Si p est négatif, la parabole d\'axe vertical s\'ouvre vers le bas.',
-    etape: 'parabole',
+    etape: 'equation-parabole',
   },
   {
     mot: 'translation',
     definition: 'Un glissement de la figure, sans la tourner ni changer sa taille.',
     exemple: 'Déplacer le sommet de l\'origine vers S(1 ; −1).',
-    etape: 'parabole',
+    etape: 'equation-parabole',
   },
-  // Point 10 : intersection de deux lieux
+  // Point 14 : intersection de deux lieux
   {
     mot: 'racine double',
     formes: ['solution double'],

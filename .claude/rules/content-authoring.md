@@ -334,7 +334,7 @@ Leçons du deuxième redécoupage (6e (6h) « Nombres complexes », 9 → 15 poi
 - renvois des générateurs : réattribuer PAR SENS (une addition vers le point « addition », un quotient vers « inverse et
   quotient »), pas par simple décalage de numéro — y compris les renvois groupés (`cours(n)` de 6gen42) ;
 - tests par chapitre : copier `purs.mjs` / `navigateur.mjs` en `purs-<chapitre>.mjs` / `navigateur-<chapitre>.mjs` (ceux
-  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`, `integrales`, `combinatoire`, `variables-aleatoires`, `lieux`, `coniques`, `logarithmes`, `reciproques`, `exponentielles`) et découpe
+  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`, `integrales`, `combinatoire`, `variables-aleatoires`, `lieux`, `coniques`, `logarithmes`, `reciproques`, `exponentielles`, `geometrie-analytique`) et découpe
   les captures en tranches de 7 500 px.
 
 Leçons du troisième redécoupage (6e (6h) « Les probabilités », 4 → 12 points, 3 anciens points éclatés sur 4) :
@@ -490,6 +490,30 @@ Leçons du redécoupage des « Fonctions exponentielles » (6e (6h), 7 → 12 po
   compréhension NOUVELLES dans des héritiers se listent à part (`COMPREHENSION_NOUVELLES`) pour que la comparaison « toutes
   retrouvées, aucune en plus » reste stricte ;
 - `chapitre.mjs` : `CHAPITRE_VERIF=exponentielles`.
+
+Leçons du redécoupage de la 4e « Géométrie analytique plane » (11 → 15 points, 3 anciens points éclatés, 17/12/2026) :
+- une MÉTHODE qui donne deux critères à la fois (« Parallèles ⟺ … ; Perpendiculaires ⟺ … ») ne se coupe pas : elle reste dans le
+  premier héritier (`paralleles`, avec la vidéo et les exemples du parallélisme) ; le premier héritier reçoit une phrase nouvelle
+  qui renvoie au second (« … sont au point [[#perpendiculaires]] »), et le second commence par un paragraphe nouveau qui redit SON
+  critère (produit scalaire nul, $m \cdot m' = -1$) : chaque point se lit seul ;
+- « les deux points précédents » dans un point GARDÉ (`lieux`) est un renvoi numéroté déguisé, faux dès qu'un point est éclaté
+  avant lui : le remplacer par `[[#cercle,#equation-parabole]]` (retouche annoncée) ; même chose pour « l'exemple précédent »
+  écrit dans l'ÉNONCÉ (`formula`) d'un exemple qui visait un exemple d'un autre point (« l'exemple « perpendiculaire par un
+  point » (point [[#perpendiculaires]]) ») — le `badge` (clé) ne change pas ;
+- renvois des corrigés répartis dans TROIS modules (`corrigeAnalytique1.ts`, `corrigeAnalytique2.ts`, `corrigeLotG.ts`) et des
+  constantes locales (`COURS_INT`, `COURS_REL`, `COURS`…) : un seul jeu `COURS_*` (un par point) dans `corrigeAnalytique1.ts`,
+  réexporté par les deux autres ; toutes les anciennes constantes retirées (tsc signale chaque usage). Un fichier peut importer
+  des `COURS_*` de DEUX de ces modules : le script de réécriture recalcule chaque `import { … }` qui contient `COURS_` ;
+- un renvoi qui dépend de la FORME de la donnée se calcule dans un seul nœud de texte : `coursForme(d)` (paramétrique → point 1,
+  `y = mx + p` → point 4, implicite ou `x = ny + q` → point 2) ; un renvoi qui couvre deux points éclatés devient une constante
+  groupée (`COURS_PARALLELES_PERPENDICULAIRES` = « (cours, points 6 et 7) ») ; les textes « (point 9) » sans « cours » ne sont pas
+  traduits à l'affichage mais se mettent quand même à jour ;
+- contrôle de lisibilité : une phrase qui COMMENCE par une lettre minuscule (« a et b ne sont jamais nuls… ») n'est pas coupée de
+  la précédente (« … particulière. a et b … » = une seule phrase de 34 mots) ; commencer par un mot (« Les nombres a et b… ») ;
+- 4e : la classe de test est la 4e C (`C4C`, code `T4R9GQ` de `navigateur.mjs`) ; les fixtures de `verif-espace` ne citaient pas
+  ce chapitre (rien à réécrire) ; `purs-coniques.mjs` ramène le lien suivi `#foyer-directrice` à `#parabole` avant de comparer
+  (`versAvantGeo`) ;
+- `chapitre.mjs` : `CHAPITRE_VERIF=geometrie-analytique`.
 
 ## Chapitres autonomes : jamais de numéro de chapitre, liens nommés, champ `utilise`
 

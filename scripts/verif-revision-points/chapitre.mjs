@@ -13,6 +13,7 @@
  *   CHAPITRE_VERIF=reciproques … : même contrôle pour le 6e (6h) « Fonctions réciproques & cyclométriques » redécoupé en 11 points (17/12/2026).
  *   CHAPITRE_VERIF=exponentielles … : même contrôle pour le 6e (6h) « Fonctions exponentielles » redécoupé en 12 points (17/12/2026).
  *   CHAPITRE_VERIF=calcul-vectoriel … : même contrôle pour le 4e « Calcul vectoriel » enrichi sans redécoupage (17/12/2026).
+ *   CHAPITRE_VERIF=geometrie-analytique … : même contrôle pour le 4e « Géométrie analytique plane » redécoupé en 15 points (17/12/2026).
  * Carte, les 11 points, Réviser, S'entraîner — 390 × 844 et 1 280 × 800, clair et sombre : aucun « $ » visible, aucune
  * formule KaTeX en erreur, aucun débordement horizontal, 0 erreur console. Captures (panneaux fermés) : carte après (et avant
  * si le build d'avant est donné), points 6 à 9 sur téléphone et ordinateur (complexes : points 1 à 10, et 2, 3, 9 sur téléphone).
@@ -136,6 +137,16 @@ const CONFIGS = {
     // Captures : les 6 points qui gagnent des blocs (ordinateur), trois sur téléphone (figures, exemple de l'hélicoptère).
     captures: [0, 5, 7, 12, 13, 16],
     telephone: [0, 5, 16],
+  },
+  'geometrie-analytique': {
+    annee: '4e',
+    ch: '/4e/geometrie-analytique-plane',
+    points: ['vectorielle-parametriques', 'equation-cartesienne', 'caracteristiques', 'ecrire-equation', 'lire-tracer', 'paralleles', 'perpendiculaires', 'intersection', 'distance', 'notion-lieu', 'cercle', 'foyer-directrice', 'equation-parabole', 'lieux', 'revision'],
+    partie: /deux droites : position et distance/i,
+    // Captures : les 7 points nés du redécoupage et le point gardé qui gagne des blocs (ordinateur), trois sur téléphone
+    // (paramétriques, méthode « écrire directement », exemple de la parabole à directrice verticale).
+    captures: [0, 1, 2, 3, 5, 6, 11, 12],
+    telephone: [0, 3, 12],
   },
 }
 const CONFIG = CONFIGS[process.env.CHAPITRE_VERIF || '4e']

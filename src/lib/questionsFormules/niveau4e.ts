@@ -590,7 +590,19 @@ export const FORMULES_4E: BanqueFormules = {
 
   // ── Ch. 7 — Géométrie analytique plane ─────────────────────────────────────────────────────────
   'geometrie-analytique-plane': {
-    reperer: [
+    'vectorielle-parametriques': [
+      {
+        id: r`$\begin{cases} x = x_0+t \cdot \alpha \\ y = y_0+t \cdot \beta \end{cases}$`,
+        enonce: r`Écris une équation paramétrique de la droite qui passe par le point $(x_0\,;y_0)$ et admet le vecteur directeur $\begin{pmatrix} \alpha \\ \beta \end{pmatrix}$.`,
+        corrige: r`$\begin{cases} x = x_0+t \cdot \alpha \\ y = y_0+t \cdot \beta \end{cases}$ ($t$ réel) — toujours possible.`,
+      },
+      {
+        id: r`$\vec{AM} = t \cdot \vec{u}$`,
+        enonce: r`La droite $d$ passe par le point $A$ et a pour vecteur directeur $\vec{u}$. À quelle condition un point $M$ est-il sur $d$ ? Comment s'appelle cette égalité ?`,
+        corrige: r`$M$ est sur $d$ quand $\vec{AM} = t \cdot \vec{u}$ pour un réel $t$ : c'est l'équation vectorielle de $d$.`,
+      },
+    ],
+    'equation-cartesienne': [
       {
         id: r`$a \cdot x + b \cdot y + c = 0$`,
         enonce: r`Donne un vecteur directeur de la droite d'équation $a \cdot x + b \cdot y + c = 0$. Cette forme d'équation est-elle possible pour toute droite ?`,
@@ -600,16 +612,6 @@ export const FORMULES_4E: BanqueFormules = {
         id: r`$y = m \cdot x + p$`,
         enonce: r`Quand une droite ne peut-elle pas s'écrire sous la forme $y = m \cdot x + p$ ? Et sous la forme $x = n \cdot y + q$ ?`,
         corrige: r`$y = m \cdot x + p$ est impossible pour une droite verticale ; $x = n \cdot y + q$ est impossible pour une droite horizontale.`,
-      },
-      {
-        id: r`$\begin{cases} x = x_0+t \cdot \alpha \\ y = y_0+t \cdot \beta \end{cases}$`,
-        enonce: r`Écris une équation paramétrique de la droite qui passe par le point $(x_0\,;y_0)$ et admet le vecteur directeur $\begin{pmatrix} \alpha \\ \beta \end{pmatrix}$.`,
-        corrige: r`$\begin{cases} x = x_0+t \cdot \alpha \\ y = y_0+t \cdot \beta \end{cases}$ ($t$ réel) — toujours possible.`,
-      },
-      {
-        id: r`$\begin{pmatrix} \cos\theta \\ \sin\theta \end{pmatrix}$, $\begin{pmatrix} \sin\alpha \\ \cos\alpha \end{pmatrix}$`,
-        enonce: r`Une droite forme un angle $\theta$ avec l'axe $Ox$. Donne un vecteur directeur de cette droite. Même question si l'on connaît plutôt l'angle $\alpha$ qu'elle forme avec l'axe $Oy$.`,
-        corrige: r`Angle $\theta$ avec $Ox$ : $\begin{pmatrix} \cos\theta \\ \sin\theta \end{pmatrix}$. Angle $\alpha$ avec $Oy$ : $\begin{pmatrix} \sin\alpha \\ \cos\alpha \end{pmatrix}$ (ou tout multiple non nul).`,
       },
     ],
     caracteristiques: [
@@ -624,12 +626,26 @@ export const FORMULES_4E: BanqueFormules = {
         corrige: r`$m = -\dfrac{a}{b}$ et $p = -\dfrac{c}{b}$.`,
       },
     ],
-    relations: [
+    'ecrire-equation': [
+      {
+        id: r`$\begin{pmatrix} \cos\theta \\ \sin\theta \end{pmatrix}$, $\begin{pmatrix} \sin\alpha \\ \cos\alpha \end{pmatrix}$`,
+        enonce: r`Une droite forme un angle $\theta$ avec l'axe $Ox$. Donne un vecteur directeur de cette droite. Même question si l'on connaît plutôt l'angle $\alpha$ qu'elle forme avec l'axe $Oy$.`,
+        corrige: r`Angle $\theta$ avec $Ox$ : $\begin{pmatrix} \cos\theta \\ \sin\theta \end{pmatrix}$. Angle $\alpha$ avec $Oy$ : $\begin{pmatrix} \sin\alpha \\ \cos\alpha \end{pmatrix}$ (ou tout multiple non nul).`,
+      },
+      {
+        id: r`$y - y_A = m\,(x - x_A)$`,
+        enonce: r`Écris une équation de la droite qui passe par $A(x_A\,;y_A)$ et a pour pente $m$. Comment trouve-t-on $m$ si l'on connaît deux points $A$ et $B$ de la droite ?`,
+        corrige: [r`$y - y_A = m\,(x - x_A)$.`, r`$m = \dfrac{y_B - y_A}{x_B - x_A}$ si $x_A \neq x_B$ ; si $x_A = x_B$, la droite est verticale : $x = x_A$.`],
+      },
+    ],
+    paralleles: [
       {
         id: r`$\alpha \cdot \beta' - \beta \cdot \alpha' = 0$`,
         enonce: r`Deux droites ont pour vecteurs directeurs $\begin{pmatrix} \alpha \\ \beta \end{pmatrix}$ et $\begin{pmatrix} \alpha' \\ \beta' \end{pmatrix}$. Quelle condition traduit qu'elles sont parallèles ? Qu'elles sont perpendiculaires ? Donne aussi ces conditions avec leurs pentes $m$ et $m'$.`,
         corrige: r`Parallèles : $\alpha \cdot \beta' - \beta \cdot \alpha' = 0$ (critère de colinéarité), ou $m = m'$. Perpendiculaires : $\alpha \cdot \alpha' + \beta \cdot \beta' = 0$ (produit scalaire nul), ou $m \cdot m' = -1$ si aucune n'est verticale ni horizontale.`,
       },
+    ],
+    perpendiculaires: [
       {
         id: r`$a(m) = b(m) = 0$`,
         enonce: r`Une famille de droites s'écrit $a(m)\,x + b(m)\,y + c(m) = 0$, où les coefficients dépendent d'un paramètre $m$. Après avoir résolu l'équation en $m$ qui traduit la condition demandée, quelle valeur de $m$ faut-il rejeter, et pourquoi ?`,
@@ -703,7 +719,14 @@ export const FORMULES_4E: BanqueFormules = {
         corrige: r`$CH > r$ : $d$ est extérieure (aucun point commun) ; $CH = r$ : $d$ est tangente (un point commun) ; $CH < r$ : $d$ est sécante (deux points communs). Un cercle de centre $C$ tangent à $d$ a donc pour rayon $r = CH$.`,
       },
     ],
-    parabole: [
+    'foyer-directrice': [
+      {
+        id: r`$PF = \text{dist}(P, d)$`,
+        enonce: r`Une parabole a pour foyer $F$ et pour directrice $d$. Quelle propriété ont tous ses points $P$ ? Où se trouve son sommet ?`,
+        corrige: r`$PF = \text{dist}(P, d)$ : chaque point est à la même distance du foyer et de la directrice. Le sommet est au milieu du segment qui relie $F$ à $d$, sur l'axe.`,
+      },
+    ],
+    'equation-parabole': [
       {
         id: r`$(x-x_S)^2=2p(y-y_S)$`,
         enonce: r`Donne l'équation d'une parabole de sommet $S(x_S\,;y_S)$ d'axe vertical, puis d'axe horizontal. Comment calcule-t-on son paramètre $p$ à partir du foyer $F$ ?`,

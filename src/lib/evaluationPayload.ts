@@ -376,21 +376,21 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'calcul-vectoriel', sectionId: 'applications', quizTheme: 'applicationsPhysiques', label: 'Résultante de deux vecteurs', quizChapitre: 6 },
   { chapitreSlug: 'calcul-vectoriel', sectionId: 'applications', quizTheme: 'vecteursContexte', label: 'Vecteurs en contexte', quizChapitre: 6 },
   { chapitreSlug: 'calcul-vectoriel', sectionId: 'decompositionGeometrique', quizTheme: 'decomposerDemontrer', label: '', quizChapitre: 6 },
-  { chapitreSlug: 'geometrie-analytique-plane', sectionId: 'reperer', quizTheme: 'equationDroite', label: '', quizChapitre: 7 },
+  { chapitreSlug: 'geometrie-analytique-plane', sectionId: 'ecrire-equation', quizTheme: 'equationDroite', label: "Équation d'une droite", quizChapitre: 7 },
   { chapitreSlug: 'geometrie-analytique-plane', sectionId: 'lire-tracer', quizTheme: 'lectureGraphiqueDroite', label: 'Lecture graphique', quizChapitre: 7 },
   { chapitreSlug: 'geometrie-analytique-plane', sectionId: 'lire-tracer', quizTheme: 'constructionDroite', label: 'Construction graphique', quizChapitre: 7 },
   { chapitreSlug: 'geometrie-analytique-plane', sectionId: 'caracteristiques', quizTheme: 'caracteristiquesDroite', label: '', quizChapitre: 7 },
-  { chapitreSlug: 'geometrie-analytique-plane', sectionId: 'relations', quizTheme: 'relationsDroites', label: 'Parallèles et perpendiculaires', quizChapitre: 7 },
-  { chapitreSlug: 'geometrie-analytique-plane', sectionId: 'relations', quizTheme: 'parametresMobiles', label: 'Paramètres et mobiles', quizChapitre: 7 },
+  { chapitreSlug: 'geometrie-analytique-plane', sectionId: 'perpendiculaires', quizTheme: 'relationsDroites', label: 'Parallèles et perpendiculaires', quizChapitre: 7 },
+  { chapitreSlug: 'geometrie-analytique-plane', sectionId: 'perpendiculaires', quizTheme: 'parametresMobiles', label: 'Paramètres et mobiles', quizChapitre: 7 },
   { chapitreSlug: 'geometrie-analytique-plane', sectionId: 'intersection', quizTheme: 'intersectionDroites', label: '', quizChapitre: 7 },
   { chapitreSlug: 'geometrie-analytique-plane', sectionId: 'distance', quizTheme: 'distancePointDroite', label: 'Distance point-droite', quizChapitre: 7 },
   { chapitreSlug: 'geometrie-analytique-plane', sectionId: 'distance', quizTheme: 'triangleProjete', label: 'Triangle, projeté, symétrique', quizChapitre: 7 },
   { chapitreSlug: 'geometrie-analytique-plane', sectionId: 'cercle', quizTheme: 'equationCercleGraphe', label: 'Forme graphique', quizChapitre: 7 },
   { chapitreSlug: 'geometrie-analytique-plane', sectionId: 'cercle', quizTheme: 'centreRayonCercle', label: 'Centre et rayon', quizChapitre: 7 },
   { chapitreSlug: 'geometrie-analytique-plane', sectionId: 'cercle', quizTheme: 'cercleConditions', label: 'Tangente, position, conditions', quizChapitre: 7 },
-  { chapitreSlug: 'geometrie-analytique-plane', sectionId: 'parabole', quizTheme: 'equationParaboleGraphe', label: 'Forme graphique', quizChapitre: 7 },
-  { chapitreSlug: 'geometrie-analytique-plane', sectionId: 'parabole', quizTheme: 'sommetFoyerParabole', label: 'Sommet et foyer', quizChapitre: 7 },
-  { chapitreSlug: 'geometrie-analytique-plane', sectionId: 'parabole', quizTheme: 'constructionParabole', label: 'Construction', quizChapitre: 7 },
+  { chapitreSlug: 'geometrie-analytique-plane', sectionId: 'equation-parabole', quizTheme: 'equationParaboleGraphe', label: 'Forme graphique', quizChapitre: 7 },
+  { chapitreSlug: 'geometrie-analytique-plane', sectionId: 'equation-parabole', quizTheme: 'sommetFoyerParabole', label: 'Sommet et foyer', quizChapitre: 7 },
+  { chapitreSlug: 'geometrie-analytique-plane', sectionId: 'foyer-directrice', quizTheme: 'constructionParabole', label: 'Construction', quizChapitre: 7 },
   { chapitreSlug: 'geometrie-analytique-plane', sectionId: 'notion-lieu', quizTheme: 'lieuxDeuxCercles', label: 'Lieux et deux cercles', quizChapitre: 7 },
   { chapitreSlug: 'geometrie-analytique-plane', sectionId: 'lieux', quizTheme: 'lieuxGeometriques', label: '', quizChapitre: 7 },
   { chapitreSlug: 'geometrie-dans-espace', sectionId: 'cavaliere', quizTheme: 'perspectiveCavaliere', label: '', quizChapitre: 8 },
@@ -1827,24 +1827,36 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
   // label du bloc d'exemple du cours (`src/content/chapters/4e/geometrie-analytique-plane.ts`).
   // Démonstrations D1–D11 (lot F de l'audit) : énoncés sans méthode.
   'geometrie-analytique-plane': {
-    reperer: [
+    'vectorielle-parametriques': [
       { cle: 'la forme paramétrique, depuis', enonce: "La droite $d$ passe par $A(x_0\\,;\\,y_0)$ et admet $\\vec{u}\\begin{pmatrix}a\\\\b\\end{pmatrix}$, non nul, comme vecteur directeur. Démontre que $d$ admet la représentation paramétrique $\\begin{cases} x = x_0+t \\cdot a \\\\ y = y_0+t \\cdot b \\end{cases}$, avec $t \\in \\mathbb{R}$." },
-      { cle: 'point et angle de 30° avec Oy', enonce: "La droite $d$ passe par $A(2\\,;\\,-1)$ et forme un angle de $30^\\circ$ avec l'axe $Oy$. Détermine un vecteur directeur de $d$ à coordonnées exactes, puis une équation de $d$." },
+      { cle: 'des paramétriques aux points de la droite', enonce: "La droite $d$ passe par $A(-1\\,;\\,4)$ et $B(1\\,;\\,3)$. Écris des équations paramétriques de $d$. Détermine le point où $d$ coupe l'axe $Ox$ et le nombre $z$ pour lequel $C(5\\,;\\,z)$ est sur $d$, puis dis si $E(3\\,;\\,1)$ est sur $d$." },
+    ],
+    'equation-cartesienne': [
       { cle: 'pourquoi (−b ; a) dirige', enonce: "Soit $d$ la droite d'équation $ax + by + c = 0$, avec $a$ et $b$ non tous deux nuls. Démontre que le vecteur $\\begin{pmatrix}-b\\\\a\\end{pmatrix}$ est un vecteur directeur de $d$." },
       { cle: '4 formes', enonce: "La droite $d$ passe par $A(1\\,;\\,1)$ et admet $\\vec{u}\\begin{pmatrix}2\\\\1\\end{pmatrix}$ comme vecteur directeur. Écris-en une équation paramétrique, une équation cartésienne, l'équation explicite en $y$ et l'équation explicite en $x$." },
+      { cle: "des paramétriques à l'équation cartésienne", enonce: "La droite $d$ a pour équations paramétriques $\\begin{cases} x = -1+2t \\\\ y = 4-t \\end{cases}$. Détermine une équation cartésienne de $d$." },
     ],
     caracteristiques: [
       { cle: 'pente, angles', enonce: "Pour la droite $d : y = \\sqrt{3}\\,x + 2$, détermine sa pente, l'angle qu'elle forme avec l'axe $Ox$, l'angle qu'elle forme avec l'axe $Oy$ et son ordonnée à l'origine." },
       { cle: 'pente négative', enonce: "Pour la droite $d : 2x+2y-3=0$, détermine sa pente, l'angle qu'elle forme avec l'axe $Ox$, l'angle qu'elle forme avec l'axe $Oy$ et son ordonnée à l'origine." },
       { cle: 'angle non remarquable', enonce: "Pour la droite $d : y = 2x-3$, détermine sa pente, l'angle qu'elle forme avec l'axe $Ox$ et avec l'axe $Oy$ (au dixième de degré), puis son ordonnée à l'origine." },
+      { cle: 'pente par deux points', enonce: "La droite $d$ passe par $A(-2\\,;\\,5)$ et $B(4\\,;\\,1)$. Calcule sa pente, puis l'angle qu'elle forme avec l'axe $Ox$, au dixième de degré près." },
+      { cle: 'pourquoi la pente vaut tan', enonce: "Une droite $d$, non verticale, forme un angle $\\theta$ avec l'axe $Ox$. Démontre que sa pente $m$ vaut $\\tan\\theta$." },
     ],
-    relations: [
-      { cle: 'perpendiculaire par un point', enonce: "Détermine une équation cartésienne et un vecteur directeur de la droite $d'$ perpendiculaire à $d : x-2y+1=0$ et passant par $C(3\\,;\\,-1)$." },
+    'ecrire-equation': [
+      { cle: 'point et angle de 30° avec Oy', enonce: "La droite $d$ passe par $A(2\\,;\\,-1)$ et forme un angle de $30^\\circ$ avec l'axe $Oy$. Détermine un vecteur directeur de $d$ à coordonnées exactes, puis une équation de $d$." },
+      { cle: 'par deux points, puis deux points de même abscisse', enonce: "Détermine une équation de la droite $d$ qui passe par $A(1\\,;\\,-2)$ et $B(3\\,;\\,4)$, puis une équation de la droite $e$ qui passe par $C(3\\,;\\,-1)$ et $D(3\\,;\\,4)$." },
+    ],
+    paralleles: [
       { cle: 'parallèle par un point', enonce: "Détermine une équation cartésienne de la droite $d'$ parallèle à $d : 3x-y+2=0$ et passant par $A(1\\,;\\,4)$." },
       { cle: 'ne diffèrent que par c', enonce: "Soit $d$ la droite d'équation $ax + by + c = 0$. Démontre que toute droite parallèle à $d$ admet une équation de la forme $ax + by + c' = 0$, puis que toute droite d'équation $ax + by + c' = 0$ est parallèle à $d$." },
+      { cle: 'deux droites parallèles ont la même pente', enonce: "Deux droites non verticales ont pour pentes $m$ et $m'$. Démontre qu'elles sont parallèles si et seulement si $m = m'$." },
+    ],
+    perpendiculaires: [
+      { cle: 'perpendiculaire par un point', enonce: "Détermine une équation cartésienne et un vecteur directeur de la droite $d'$ perpendiculaire à $d : x-2y+1=0$ et passant par $C(3\\,;\\,-1)$." },
+      { cle: 'reconnaître la relation', enonce: "Les droites $d_1 : y = 2x+1$ et $d_2 : x+2y-4=0$ sont-elles parallèles, perpendiculaires, ou ni l'un ni l'autre ? Justifie." },
       { cle: "d'où vient m·m′", enonce: "Deux droites perpendiculaires, dont aucune n'est verticale, ont pour pentes $m$ et $m'$. Démontre que $m \\cdot m' = -1$." },
       { cle: "droite dépendant d'un paramètre", enonce: "Détermine la ou les valeurs du réel $m$ pour lesquelles la droite $d_m : (m^2-4)x+(m-2)y+3=0$ est horizontale." },
-      { cle: 'reconnaître la relation', enonce: "Les droites $d_1 : y = 2x+1$ et $d_2 : x+2y-4=0$ sont-elles parallèles, perpendiculaires, ou ni l'un ni l'autre ? Justifie." },
     ],
     intersection: [
       { cle: 'substitution', enonce: "Détermine la position relative des droites $d_1 : x-2y+1=0$ et $d_2 : 2x+y-5=0$ puis, si elles sont sécantes, les coordonnées de leur point d'intersection." },
@@ -1857,6 +1869,11 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
       { cle: 'hauteurs et orthocentre', enonce: "Dans le triangle de sommets $A(0\\,;\\,0)$, $B(6\\,;\\,0)$ et $C(2\\,;\\,4)$, détermine une équation des hauteurs issues de $A$ et de $B$, puis les coordonnées de l'orthocentre $H$." },
       { cle: 'distance entre deux droites parallèles', enonce: "Calcule la distance entre les droites parallèles $d_1 : y = 2x+1$ et $d_2 : y = 2x-4$, sans formule toute faite." },
     ],
+    'notion-lieu': [
+      { cle: 'la médiatrice comme lieu', enonce: "Détermine une équation du lieu des points $M(x\\,;\\,y)$ équidistants de $A(1\\,;\\,2)$ et $B(5\\,;\\,4)$, puis reconnais ce lieu." },
+      { cle: "à une distance donnée d'une droite", enonce: "Détermine les équations du lieu des points situés à la distance $10$ de la droite $d \\equiv 3x+4y-12=0$." },
+      { cle: 'la médiatrice, en coordonnées', enonce: "Soient $A$ et $B$ deux points distincts. Démontre que l'ensemble des points $M$ tels que $MA = MB$ est une droite, perpendiculaire à $(AB)$ et passant par le milieu de $[AB]$." },
+    ],
     cercle: [
       { cle: "l'équation du cercle, par Pythagore", enonce: "Démontre que le cercle de centre $C(x_0\\,;\\,y_0)$ et de rayon $r$ a pour équation $(x-x_0)^2+(y-y_0)^2=r^2$." },
       { cle: 'la tangente est perpendiculaire au rayon', enonce: "Soit un cercle de centre $C$ et $P$ un point de ce cercle. Démontre que la droite qui passe par $P$, perpendiculaire à $(CP)$, n'a aucun autre point commun avec le cercle." },
@@ -1867,12 +1884,13 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
       { cle: 'cercle passant par trois points', enonce: "Détermine une équation du cercle qui passe par les points $A(4\\,;\\,5)$, $B(-2\\,;\\,5)$ et $C(6\\,;\\,1)$." },
       { cle: 'droite et cercle : distance et rayon', enonce: "Détermine la position relative de la droite $d : x+2y+5=0$ et du cercle $\\Gamma : x^2+y^2-6x-2y-8=0$ en comparant la distance du centre de $\\Gamma$ à $d$ avec le rayon." },
     ],
-    parabole: [
+    'equation-parabole': [
       { cle: "l'équation x² = 2py", enonce: "Démontre que la parabole de foyer $F\\left(0\\,;\\,\\dfrac{p}{2}\\right)$ et de directrice $y=-\\dfrac{p}{2}$, avec $p \\neq 0$, a pour équation $x^2=2py$." },
       { cle: 'le foyer de la parabole y = ax²', enonce: "Soit $a \\neq 0$. Démontre que la parabole d'équation $y = ax^2$ a pour foyer $F\\left(0\\,;\\,\\dfrac{1}{4a}\\right)$ et pour directrice la droite $y = -\\dfrac{1}{4a}$." },
       { cle: 'axe vertical', enonce: "Une parabole d'axe vertical a pour sommet $S(1\\,;\\,-1)$ et pour foyer $F(1\\,;\\,1)$. Détermine son paramètre $p$, son équation et l'équation de sa directrice." },
       { cle: 'équation développée', enonce: "Pour la parabole d'équation $y^2-6y-4x+5=0$, détermine son sommet, son paramètre $p$, son foyer et l'équation de sa directrice." },
       { cle: 'p négatif', enonce: "Une parabole d'axe vertical a pour sommet $S(2\\,;\\,1)$ et pour foyer $F(2\\,;\\,-1)$. Détermine son paramètre $p$, son équation et l'équation de sa directrice." },
+      { cle: 'directrice verticale, points sur les axes', enonce: "Une parabole a pour foyer $F(3\\,;\\,-1)$ et pour directrice $d : x = -1$. Détermine son équation, puis ses points d'intersection avec les axes du repère." },
     ],
     lieux: [
       { cle: 'droite ∩ cercle', enonce: "Détermine les coordonnées des points d'intersection de la droite $d : y = x$ et du cercle $c : (x-1)^2+y^2=5$." },
@@ -1882,12 +1900,8 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
       { cle: "droite parallèle à l'axe d'une parabole", enonce: "Détermine les points communs à la parabole $x^2 = 4y$ et à la droite $x = 2$. La droite est-elle tangente à la parabole ?" },
       { cle: 'la soustraction de deux équations', enonce: "Deux cercles $\\Gamma_1$ et $\\Gamma_2$ ont des centres distincts $C_1$ et $C_2$. Démontre que la différence de leurs équations développées est l'équation d'une droite perpendiculaire à $(C_1C_2)$, et que leurs points communs sont les points de cette droite qui appartiennent à $\\Gamma_1$." },
     ],
-    'notion-lieu': [
-      { cle: 'la médiatrice comme lieu', enonce: "Détermine une équation du lieu des points $M(x\\,;\\,y)$ équidistants de $A(1\\,;\\,2)$ et $B(5\\,;\\,4)$, puis reconnais ce lieu." },
-      { cle: "à une distance donnée d'une droite", enonce: "Détermine les équations du lieu des points situés à la distance $10$ de la droite $d \\equiv 3x+4y-12=0$." },
-      { cle: 'la médiatrice, en coordonnées', enonce: "Soient $A$ et $B$ deux points distincts. Démontre que l'ensemble des points $M$ tels que $MA = MB$ est une droite, perpendiculaire à $(AB)$ et passant par le milieu de $[AB]$." },
-    ],
   },
+
   // Appariement PAR CLÉ (build strict : `CHAPITRES_ENONCES_VERIFIES`) — la clé est le badge (ou le label) du bloc
   // d'exemple du chapitre 5e (6h) « Limites et asymptotes » (`src/content/chapters/5e-6h/limites-et-asymptotes/
   // partie-*.ts`). Blocs copiés de la 5e (4h) : mêmes énoncés que 'limites-asymptotes' et 'fonctions-composees'
@@ -4836,28 +4850,18 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
     ],
   },
   'geometrie-analytique-plane': {
-    reperer: [
-      {
-        enonce: "Pourquoi une droite verticale n'a-t-elle pas de forme explicite en y ?",
-        corrige:
-          "La forme explicite en y associe à chaque x une seule valeur de y — c'est exactement ce qu'une fonction fait. Sur une verticale, un seul x correspond à une infinité de y différents : aucune formule y=mx+p ne peut capturer ça. C'est aussi visible dans le vecteur directeur : il est de la forme (0 ; β), donc Δx=0, et la pente m=Δy/Δx n'existe pas.",
-      },
+    'vectorielle-parametriques': [
       {
         enonce: "Deux couples (point, vecteur directeur) très différents peuvent-ils décrire exactement la même droite ? Justifie.",
         corrige:
           "Oui, et c'est même la règle plutôt que l'exception. N'importe quel point de la droite peut servir de point de départ, et n'importe quel multiple non nul du vecteur directeur porte encore la même direction. Une droite n'a donc jamais UN seul couple (point, vecteur) qui la décrit, mais une infinité, tous équivalents.",
       },
     ],
-    'lire-tracer': [
+    'equation-cartesienne': [
       {
-        enonce: "Pourquoi réduit-on le vecteur directeur lu sur un graphe à sa forme primitive (divisée par le PGCD), alors que le vecteur brut décrit déjà correctement la droite ?",
+        enonce: "Pourquoi une droite verticale n'a-t-elle pas de forme explicite en y ?",
         corrige:
-          "Les deux vecteurs sont colinéaires, donc ils portent rigoureusement la même direction et décrivent la même droite — la réduction n'est pas une nécessité mathématique, seulement une simplification pour éviter de manipuler des nombres inutilement grands.",
-      },
-      {
-        enonce: "En quoi lire une droite sur un graphe et la tracer depuis son équation sont-elles deux compétences réciproques l'une de l'autre ?",
-        corrige:
-          "Les deux s'appuient sur la même idée : deux points à coordonnées entières suffisent à fixer complètement une droite. Dans un sens, on part du dessin pour les repérer et en déduire l'équation ; dans l'autre, on part de l'équation pour en calculer deux, et les placer. C'est le même pont entre dessin et équation, parcouru dans les deux directions.",
+          "La forme explicite en y associe à chaque x une seule valeur de y — c'est exactement ce qu'une fonction fait. Sur une verticale, un seul x correspond à une infinité de y différents : aucune formule y=mx+p ne peut capturer ça. C'est aussi visible dans le vecteur directeur : il est de la forme (0 ; β), donc Δx=0, et la pente m=Δy/Δx n'existe pas.",
       },
     ],
     caracteristiques: [
@@ -4872,12 +4876,33 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
           "Parce que Ox et Oy sont perpendiculaires. Une même droite inclinée fait, avec deux axes perpendiculaires entre eux, deux angles qui se complètent nécessairement à 90° — ce n'est pas une coïncidence propre à telle ou telle droite, mais une conséquence directe de la perpendicularité des deux axes du repère.",
       },
     ],
-    relations: [
+    'ecrire-equation': [
+      {
+        enonce: "Pourquoi deux points de même abscisse ne permettent-ils pas d'écrire l'équation de leur droite sous la forme y − y₁ = m(x − x₁) ?",
+        corrige:
+          "La pente se calcule par m = (y₂ − y₁)/(x₂ − x₁). Si x₁ = x₂, le dénominateur est nul : la pente n'existe pas. La droite est verticale, et son équation est x = x₁. La forme y − y₁ = m(x − x₁) ne sert que pour une droite qui n'est pas verticale.",
+      },
+    ],
+    'lire-tracer': [
+      {
+        enonce: "Pourquoi réduit-on le vecteur directeur lu sur un graphe à sa forme primitive (divisée par le PGCD), alors que le vecteur brut décrit déjà correctement la droite ?",
+        corrige:
+          "Les deux vecteurs sont colinéaires, donc ils portent rigoureusement la même direction et décrivent la même droite — la réduction n'est pas une nécessité mathématique, seulement une simplification pour éviter de manipuler des nombres inutilement grands.",
+      },
+      {
+        enonce: "En quoi lire une droite sur un graphe et la tracer depuis son équation sont-elles deux compétences réciproques l'une de l'autre ?",
+        corrige:
+          "Les deux s'appuient sur la même idée : deux points à coordonnées entières suffisent à fixer complètement une droite. Dans un sens, on part du dessin pour les repérer et en déduire l'équation ; dans l'autre, on part de l'équation pour en calculer deux, et les placer. C'est le même pont entre dessin et équation, parcouru dans les deux directions.",
+      },
+    ],
+    paralleles: [
       {
         enonce: "Pourquoi deux droites de même pente sont-elles nécessairement parallèles, sans jamais se croiser (sauf si elles sont confondues) ?",
         corrige:
           "Une même pente signifie des vecteurs directeurs colinéaires, donc une même direction. Deux droites qui pointent exactement dans la même direction ne peuvent jamais converger l'une vers l'autre : soit elles ne partagent aucun point (parallèles distinctes), soit elles en partagent un, et alors elles en partagent tous (confondues) — il n'y a pas de cas intermédiaire où elles se croiseraient une seule fois.",
       },
+    ],
+    perpendiculaires: [
       {
         enonce: "Deux vecteurs directeurs non nuls peuvent-ils être à la fois colinéaires et orthogonaux ? Justifie à partir des deux critères.",
         corrige:
@@ -4932,12 +4957,14 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
           "Compléter le carré est exactement l'opération inverse du développement de (x-x₀)². Elle reconstruit, à l'intérieur de l'expression développée, le carré parfait qui y était caché depuis le début — les valeurs soustraites redonnent directement x₀ et y₀, et ce qui reste au second membre donne r².",
       },
     ],
-    parabole: [
+    'foyer-directrice': [
       {
         enonce: "En quoi la définition du cercle et celle de la parabole suivent-elles le même principe de « lieu de points équidistants », tout en donnant deux figures très différentes ?",
         corrige:
           "Les deux sont définies comme l'ensemble des points équidistants de références fixes. Le cercle : équidistant d'un seul point, le centre. La parabole : équidistant simultanément d'un point (le foyer) ET d'une droite (la directrice). Ce passage d'« un point » à « un point et une droite » transforme une figure fermée et bornée (le cercle) en une figure ouverte qui s'étend indéfiniment (la parabole).",
       },
+    ],
+    'equation-parabole': [
       {
         enonce: "Pourquoi le paramètre p d'une parabole est-il signé, alors que le rayon r d'un cercle est toujours positif ?",
         corrige:
