@@ -9,8 +9,9 @@ import { formatFractionSimplifiee, formatPolynome, formatPolynomeMisEnEvidence }
 import { formatMembreGauche } from "../../ui/formatEquation";
 import { q } from "../../ui/corrigeChapitre3";
 import {
-  COURS_SIMPLIFIER,
+  COURS_SIMPLIFIER_FRACTION,
   deltaDe,
+  finaliserCorrige,
   formeFactoriseeCote,
   fractionPapier,
   lignesDelta,
@@ -26,12 +27,11 @@ import {
   pgcdListe,
   rac,
   trinomeDe,
+  type Trinome,
   utiliseDelta,
   utiliseFactorisation,
   utiliseFormule,
   utiliseReconnaissance,
-  type Trinome,
-  finaliserCorrige,
 } from "../../ui/corrigeSecondDegre1";
 
 /**
@@ -87,7 +87,7 @@ function trinomeReduit(p: Exercice): Trinome {
 
 export function etapeReduction(p: Poly, nom: "D" | "N", l: string): EtapeCorrection[] {
   return [
-    utilise(l, [texte(`On factorise tout avant de simplifier ${COURS_SIMPLIFIER} : on commence par mettre en évidence le plus grand facteur numérique commun aux coefficients du ${COTE[nom]}.`)]),
+    utilise(l, [texte(`On factorise tout avant de simplifier ${COURS_SIMPLIFIER_FRACTION} : on commence par mettre en évidence le plus grand facteur numérique commun aux coefficients du ${COTE[nom]}.`)]),
     calcul(l, lignesMiseEnEvidenceNumerique(p, nom)),
     resultat(l, [latex(`${nom}(x)=${formatPolynomeMisEnEvidence(p)}`)]),
   ];
@@ -123,7 +123,7 @@ function lignesRacinesCasGeneral(p: Exercice): LigneCalcul[] {
 function etapeCE(instance: E, l: string): EtapeCorrection[] {
   const d = instance.denominateur as Exercice;
   const res = resultat(l, [texte("CE : "), latex(ceLatex(instance))]);
-  const regle: FragmentConsigne[] = [texte(`Une fraction n'existe que si son dénominateur est non nul : chaque racine du dénominateur est une valeur interdite, la condition d'existence se lit avant toute simplification ${COURS_SIMPLIFIER}.`)];
+  const regle: FragmentConsigne[] = [texte(`Une fraction n'existe que si son dénominateur est non nul : chaque racine du dénominateur est une valeur interdite, la condition d'existence se lit avant toute simplification ${COURS_SIMPLIFIER_FRACTION}.`)];
   if (d.categorie === "cas_general") {
     const delta = deltaDe(trinomeDe(d));
     const lignesCE = racinesCote(d).map((r) => ligne(`x\\neq ${q(r)}`, "racine du dénominateur : valeur interdite"));
@@ -142,7 +142,7 @@ function etapeCEDirecte(instance: E, l: string): EtapeCorrection[] {
   const d = instance.denominateur as PolynomeLineaire;
   const facteur = { alpha: d.k, beta: rac(-d.k * d.p), latex: formatPolynome(d).replace(/\s+/g, ""), carre: false };
   return [
-    utilise(l, [texte(`Une fraction n'existe que si son dénominateur est non nul ${COURS_SIMPLIFIER}.`)]),
+    utilise(l, [texte(`Une fraction n'existe que si son dénominateur est non nul ${COURS_SIMPLIFIER_FRACTION}.`)]),
     calcul(l, lignesFacteurNul(facteur, "le dénominateur doit être non nul", "\\neq")),
     resultat(l, [texte("CE : "), latex(ceLatex(instance))]),
   ];
@@ -194,7 +194,7 @@ function etapeSimplification(instance: E, l: string): EtapeCorrection[] {
     ligne(`${substituer(finale, t)}=${q(nv / dv)}`, "la fraction simplifiée donne la même valeur ✓"),
   ];
   return [
-    utilise(l, [texte(`On simplifie des facteurs, jamais des termes : numérateur et dénominateur factorisés, on enlève le facteur commun, puis on divise les coefficients par leur PGCD ${COURS_SIMPLIFIER}.`)]),
+    utilise(l, [texte(`On simplifie des facteurs, jamais des termes : numérateur et dénominateur factorisés, on enlève le facteur commun, puis on divise les coefficients par leur PGCD ${COURS_SIMPLIFIER_FRACTION}.`)]),
     calcul(l, lignesSimplificationFraction(instance, "F(x)")),
     resultat(l, [latex(`F(x)=${finale}`), texte(", pour "), latex(ceLatex(instance))]),
     verification(l, [texte("Valeur test "), latex(`x=${t}`), texte(" (permise) :")], lignesVerif),

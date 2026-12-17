@@ -5,7 +5,7 @@ import { solutionsX, tGardees, trinomeT } from "./index";
 import { equationLatex, equationTLatex, poseLatex, solutionLatex, uLatex } from "../../ui/formatBicarree";
 import { nombreLatex } from "../../moteur/algebreTransfertSecondDegre";
 import { polynome, somme } from "../../ui/corrigeChapitre3";
-import { COURS_RESOUDRE, lignesDelta, lignesRacines } from "../../ui/corrigeTransfertSecondDegre";
+import { COURS_DISCRIMINANT, COURS_PARAMETRE_BICARREE, lignesDelta, lignesRacines } from "../../ui/corrigeTransfertSecondDegre";
 
 /**
  * Corrigé détaillé « comme au tableau » de gen116 — règle `.claude/rules/feuilles-evaluations.md`.
@@ -32,14 +32,14 @@ export function correctionDetailleeBicarree(e: E): EtapeCorrection[] {
   if (k === 0) lignesA.push(ligne("x^4=(x^2)^2", "on reconnaît un carré"), ligne("=t^2"));
   lignesA.push(ligne(equationTLatex(e), k === 0 ? "on remplace x⁴ par t² et x² par t" : `on remplace chaque (${uLatex(e).replace("^2", "²").replace("-", " − ").replace("+", " + ")}) par t`));
   sortie.push(
-    utilise("a", [texte("Changement d'inconnue : une expression qui revient au carré et au premier degré devient une inconnue t, et l'équation devient du second degré "), texte(`${COURS_RESOUDRE}.`)]),
+    utilise("a", [texte("Changement d'inconnue : une expression qui revient au carré et au premier degré devient une inconnue t, et l'équation devient du second degré "), texte(`${COURS_PARAMETRE_BICARREE}.`)]),
     calcul("a", lignesA),
     resultat("a", [latex(equationTLatex(e))]),
   );
 
   // b) résoudre en t
   sortie.push(
-    utilise("b", [texte("Équation du second degré en t : discriminant "), latex("\\Delta=b^2-4ac"), texte(` ${COURS_RESOUDRE}.`)]),
+    utilise("b", [texte("Équation du second degré en t : discriminant "), latex("\\Delta=b^2-4ac"), texte(` ${COURS_DISCRIMINANT}.`)]),
     calcul("b", [...lignesDelta(p), ...lignesRacines(p, "t")]),
     resultat("b", [latex(`t_1=${n(e.t1)}`), texte(" et "), latex(`t_2=${n(e.t2)}`)]),
   );

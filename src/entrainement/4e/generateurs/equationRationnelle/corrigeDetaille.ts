@@ -15,30 +15,31 @@ import { formatFractionSimplifiee } from "../../ui/formatSimplification";
 import { libelleCategorie } from "../../ui/categorieLabels";
 import { mono, nombreTexte, polynome, q } from "../../ui/corrigeChapitre3";
 import {
-  COURS_DENOMINATEUR,
-  COURS_RESOUDRE,
+  COURS_INCONNUE_DENOMINATEUR,
+  COURS_SANS_DISCRIMINANT,
+  COURS_SOMME_PRODUIT,
   deltaDe,
   ensembleSolutionsLatex,
   facteurX,
+  finaliserCorrige,
   fractionPapier,
   lignesDelta,
   lignesFacteurNul,
-  lireFormeFactorisee,
-  racineFacteur,
   lignesFactorisation,
   lignesProduitNul,
   lignesRacinesFormule,
   lignesReconnaissance,
   lignesSimplificationFraction,
   lignesVerificationViete,
+  lireFormeFactorisee,
   rac,
+  racineFacteur,
   trinomeDe,
   utiliseDelta,
   utiliseFactorisation,
   utiliseFormule,
   utiliseProduitNul,
   utiliseReconnaissance,
-  finaliserCorrige,
 } from "../../ui/corrigeSecondDegre1";
 import { etapeChamp1, etapeFactorisation, etapeReconnaissance, etapeReduction } from "../simplification/corrigeDetaille";
 
@@ -225,7 +226,7 @@ function lignesFactorisationSommeProduit(p2: Exercice | { enonce: { a: number; b
       latex(q(r1!)),
       texte(" et "),
       latex(q(r2!)),
-      texte(` ${COURS_RESOUDRE}`),
+      texte(` ${COURS_SOMME_PRODUIT}`),
     ]),
   );
   return { lignes, forme };
@@ -261,7 +262,7 @@ function etapeCE(e: E, l: string): EtapeCorrection[] {
     }
   }
   return [
-    utilise(l, [texte(`Un dénominateur ne peut pas être nul : chaque valeur qui annule un dénominateur est exclue (condition d'existence) ${COURS_DENOMINATEUR}.`)]),
+    utilise(l, [texte(`Un dénominateur ne peut pas être nul : chaque valeur qui annule un dénominateur est exclue (condition d'existence) ${COURS_INCONNUE_DENOMINATEUR}.`)]),
     calcul(l, lignes),
     resultat(l, [texte("CE : "), latex(ceLatex(e))]),
   ];
@@ -287,7 +288,7 @@ function lignesFraction(f: FractionAReduire): LigneCalcul[] {
 function etapeSimplifier(e: E, l: string): EtapeCorrection[] {
   const blocs = e.fractionsSimplifiables.map((f) => calcul(l, lignesFraction(f), [], f.cote === "gauche" ? "Fraction de gauche" : "Fraction de droite"));
   return [
-    utilise(l, [texte(`On simplifie une fraction par un facteur commun à son numérateur et à son dénominateur (un facteur numérique, ou un facteur en x non nul sous les CE) ${COURS_DENOMINATEUR}.`)]),
+    utilise(l, [texte(`On simplifie une fraction par un facteur commun à son numérateur et à son dénominateur (un facteur numérique, ou un facteur en x non nul sous les CE) ${COURS_INCONNUE_DENOMINATEUR}.`)]),
     ...blocs,
     resultat(l, [texte("Équation simplifiée : "), latex(papier(formatEquationRationnelleLatexApresSimplification(e)))]),
   ];
@@ -313,7 +314,7 @@ function etapeSimplifierFraction(e: E, l: string): EtapeCorrection[] {
   const fg = e.fractionGauche!;
   const [g] = membresDepart(e);
   return [
-    utilise(l, [texte(`On simplifie des facteurs, jamais des termes : numérateur et dénominateur factorisés, on enlève le facteur commun (non nul sous les CE), puis on divise les coefficients par leur PGCD ${COURS_DENOMINATEUR}.`)]),
+    utilise(l, [texte(`On simplifie des facteurs, jamais des termes : numérateur et dénominateur factorisés, on enlève le facteur commun (non nul sous les CE), puis on divise les coefficients par leur PGCD ${COURS_INCONNUE_DENOMINATEUR}.`)]),
     calcul(l, lignesSimplificationFraction(fg, `\\dfrac{${g.numL}}{${g.denL}}`)),
     resultat(l, [texte("Fraction de gauche simplifiée : "), latex(fractionPapier(formatFractionSimplifiee(fg)))]),
   ];
@@ -371,7 +372,7 @@ function etapeIsolementDenominateurCommun(e: E, l: string, g: Membre, d: Membre)
   lignes.push(ligne(`${polyLatex(diff)}=0`, [texte("on soustrait "), latex(devN), texte(" aux deux membres et on réduit")]));
   if (Math.abs(k - 1) > 1e-9) lignes.push(ligne(`${polyLatex(cible)}=0`, `on divise les deux membres par ${nombreTexte(k)}`));
   return [
-    utilise(l, [texte(`Les deux dénominateurs ont le facteur commun ${"x"} ${c >= 0 ? "−" : "+"} ${nombreTexte(Math.abs(c))} : on multiplie par le plus petit dénominateur commun ${COURS_DENOMINATEUR}. L'équation obtenue est du premier degré.`)]),
+    utilise(l, [texte(`Les deux dénominateurs ont le facteur commun ${"x"} ${c >= 0 ? "−" : "+"} ${nombreTexte(Math.abs(c))} : on multiplie par le plus petit dénominateur commun ${COURS_INCONNUE_DENOMINATEUR}. L'équation obtenue est du premier degré.`)]),
     calcul(l, lignes),
     resultat(l, [texte("Équation obtenue : "), latex(formatEnonceLatex(e.equationIsolee.enonce))]),
     piege(l, [texte("Le produit en croix donnerait une équation du second degré dont "), latex(`x=${q(c)}`), texte(" est racine : une valeur interdite, à rejeter. Le dénominateur commun évite cette racine étrangère.")]),
@@ -414,7 +415,7 @@ function etapeIsolement(e: E, l: string): EtapeCorrection[] {
   );
   if (Math.abs(facteur - 1) > 1e-9) lignes.push(ligne(`${polyLatex(cible)}=0`, `on divise les deux membres par ${nombreTexte(facteur)}`));
   return [
-    utilise(l, [texte(`On multiplie en croix (ou par le dénominateur commun) : l'équation obtenue n'a plus de fraction, mais elle peut accepter des valeurs interdites par la CE ${COURS_DENOMINATEUR}. Puis on ramène tout dans un membre.`)]),
+    utilise(l, [texte(`On multiplie en croix (ou par le dénominateur commun) : l'équation obtenue n'a plus de fraction, mais elle peut accepter des valeurs interdites par la CE ${COURS_INCONNUE_DENOMINATEUR}. Puis on ramène tout dans un membre.`)]),
     calcul(l, lignes),
     resultat(l, [texte("Équation obtenue : "), latex(formatEnonceLatex(e.equationIsolee.enonce))]),
   ];
@@ -464,7 +465,7 @@ function etapeChamp1Eq(e: E, l: string): EtapeCorrection[] {
   if (ex.categorie === "mise_en_evidence_generalisee") {
     const { lignes, p3 } = lignesMiseEnEvidenceGeneralisee(e);
     return [
-      utilise(l, [texte("Cas caché : avant de développer, le facteur "), latex(facteurX(p3)), texte(` est commun aux deux produits du produit en croix ; on le met en évidence ${COURS_RESOUDRE}.`)]),
+      utilise(l, [texte("Cas caché : avant de développer, le facteur "), latex(facteurX(p3)), texte(` est commun aux deux produits du produit en croix ; on le met en évidence ${COURS_SANS_DISCRIMINANT}.`)]),
       calcul(l, lignes),
       resultat(l, [latex(`${forme}=0`)]),
     ];
@@ -491,7 +492,7 @@ function etapeChamp2(e: E, l: string): EtapeCorrection[] {
       utilise(l, utiliseFormule()),
       calcul(l, lignes, [latex(`\\Delta=${q(deltaDe(t))}>0`), texte(" : deux solutions distinctes.")]),
       res,
-      verification(l, [texte(`Somme et produit des racines ${COURS_RESOUDRE} :`)], lignesVerificationViete(t, racines[0], racines[1])),
+      verification(l, [texte(`Somme et produit des racines ${COURS_SOMME_PRODUIT} :`)], lignesVerificationViete(t, racines[0], racines[1])),
     ];
   }
   const forme = (ex.solution.formeFactorisee ?? formatFormeFactoriseeDepuisRacines(ex.enonce, ex.solution.racines)).replace(/\s+/g, "");
@@ -523,7 +524,7 @@ function etapeRacinesEtrangeres(e: E, l: string): EtapeCorrection[] {
     return [...lg, ...ld];
   });
   return [
-    utilise(l, [texte(`Une solution de l'équation obtenue n'est solution de l'équation de départ que si elle respecte la CE ; sinon c'est une racine étrangère, à rejeter ${COURS_DENOMINATEUR}.`)]),
+    utilise(l, [texte(`Une solution de l'équation obtenue n'est solution de l'équation de départ que si elle respecte la CE ; sinon c'est une racine étrangère, à rejeter ${COURS_INCONNUE_DENOMINATEUR}.`)]),
     calcul(l, lignes, [texte("Chaque valeur trouvée, confrontée à la CE :")]),
     resultat(l, [latex(ensembleSolutionsLatex(valides.map((v) => rac(v))))]),
     ...(valides.length ? [verification(l, [texte("On remplace dans l'équation de départ :")], verif)] : []),

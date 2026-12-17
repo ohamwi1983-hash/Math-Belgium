@@ -21,11 +21,22 @@ import { formatFractionSimplifiee, formatPolynome } from "./formatSimplification
 
 export type Fragments = FragmentConsigne[];
 
-/** Renvois au cours (sections numérotées de `equations-inequations-second-degre.ts`). */
-export const COURS_RESOUDRE = "(cours, point 1)";
-export const COURS_SIGNE = "(cours, point 2)";
-export const COURS_SIMPLIFIER = "(cours, point 4)";
-export const COURS_DENOMINATEUR = "(cours, point 5)";
+/** Renvois au cours (points numérotés de `equations-inequations-second-degre.ts`, redécoupé le 17/12/2026 : une
+ * constante par point, choisie PAR SENS à chaque usage ; les anciennes `COURS_RESOUDRE`, `COURS_SIGNE`… sont retirées). */
+export const COURS_SANS_DISCRIMINANT = "(cours, point 1)";
+export const COURS_DISCRIMINANT = "(cours, point 2)";
+export const COURS_SOMME_PRODUIT = "(cours, point 3)";
+export const COURS_FACTORISER = "(cours, point 4)";
+export const COURS_PARAMETRE_BICARREE = "(cours, point 5)";
+export const COURS_ETUDIER_SIGNE = "(cours, point 6)";
+export const COURS_INEQUATION = "(cours, point 7)";
+/** Signe du trinôme ET lecture de l'ensemble-solution d'une inéquation. */
+export const COURS_SIGNE_ET_INEQUATION = "(cours, points 6 et 7)";
+export const COURS_PRODUIT_FACTEURS = "(cours, point 8)";
+export const COURS_SIMPLIFIER_FRACTION = "(cours, point 9)";
+export const COURS_INCONNUE_DENOMINATEUR = "(cours, point 10)";
+export const COURS_INEQUATION_RATIONNELLE = "(cours, point 11)";
+export const COURS_EN_CONTEXTE = "(cours, point 12)";
 export const COURS_VOCABULAIRE = "(cours, « Avant de commencer »)";
 
 function net(v: number): number {
@@ -341,7 +352,7 @@ export function lignesReconnaissance(t: Trinome, categorie: Categorie): LigneCal
 export function utiliseReconnaissance(): Fragments {
   return [
     texte(
-      `Avant le discriminant, on essaie les raccourcis du tableau du cours : c = 0 → mise en évidence de x ; b = 0 et a, c de signes opposés → différence de deux carrés ; b² = 4ac (Δ = 0) → carré parfait ; sinon, formule du discriminant ${COURS_RESOUDRE}.`,
+      `Avant le discriminant, on essaie les raccourcis du tableau du cours : c = 0 → mise en évidence de x ; b = 0 et a, c de signes opposés → différence de deux carrés ; b² = 4ac (Δ = 0) → carré parfait ; sinon, formule du discriminant ${COURS_SANS_DISCRIMINANT}.`,
     ),
   ];
 }
@@ -366,7 +377,7 @@ export function lignesDelta(t: Trinome): LigneCalcul[] {
 }
 
 export function utiliseDelta(): Fragments {
-  return [texte("Discriminant du trinôme "), latex("ax^2+bx+c"), texte(" : "), latex("\\Delta=b^2-4ac"), texte(` ; le carré de b est toujours positif ${COURS_RESOUDRE}.`)];
+  return [texte("Discriminant du trinôme "), latex("ax^2+bx+c"), texte(" : "), latex("\\Delta=b^2-4ac"), texte(` ; le carré de b est toujours positif ${COURS_DISCRIMINANT}.`)];
 }
 
 export function utiliseFormule(): Fragments {
@@ -375,7 +386,7 @@ export function utiliseFormule(): Fragments {
     latex("x_1=\\dfrac{-b-\\sqrt{\\Delta}}{2a}"),
     texte(" et "),
     latex("x_2=\\dfrac{-b+\\sqrt{\\Delta}}{2a}"),
-    texte(` ; si Δ = 0, une solution double ; si Δ < 0, aucune solution réelle ${COURS_RESOUDRE}.`),
+    texte(` ; si Δ = 0, une solution double ; si Δ < 0, aucune solution réelle ${COURS_DISCRIMINANT}.`),
   ];
 }
 
@@ -503,18 +514,18 @@ export function lignesFactorisation(ex: Exercice, cadre: Cadre, forme: string, d
 export function utiliseFactorisation(categorie: Categorie): Fragments {
   switch (categorie) {
     case "mise_en_evidence":
-      return [texte(`Pas de terme constant : on met en évidence x (et le facteur numérique commun) ${COURS_RESOUDRE}.`)];
+      return [texte(`Pas de terme constant : on met en évidence x (et le facteur numérique commun) ${COURS_SANS_DISCRIMINANT}.`)];
     case "binome_conjugue":
-      return [texte("Différence de deux carrés : "), latex("A^2-B^2=(A-B)(A+B)"), texte(`, après avoir mis le coefficient de x² en évidence ${COURS_RESOUDRE}.`)];
+      return [texte("Différence de deux carrés : "), latex("A^2-B^2=(A-B)(A+B)"), texte(`, après avoir mis le coefficient de x² en évidence ${COURS_SANS_DISCRIMINANT}.`)];
     case "produit_remarquable":
-      return [texte("Carré parfait : "), latex("A^2\\pm 2AB+B^2=(A\\pm B)^2"), texte(`, après avoir mis le coefficient de x² en évidence ${COURS_RESOUDRE}.`)];
+      return [texte("Carré parfait : "), latex("A^2\\pm 2AB+B^2=(A\\pm B)^2"), texte(`, après avoir mis le coefficient de x² en évidence ${COURS_SANS_DISCRIMINANT}.`)];
     default:
-      return [texte("Si le trinôme a deux racines "), latex("x_1"), texte(" et "), latex("x_2"), texte(", il se factorise en "), latex("a(x-x_1)(x-x_2)"), texte(` ${COURS_RESOUDRE}.`)];
+      return [texte("Si le trinôme a deux racines "), latex("x_1"), texte(" et "), latex("x_2"), texte(", il se factorise en "), latex("a(x-x_1)(x-x_2)"), texte(` ${COURS_FACTORISER}.`)];
   }
 }
 
 export function utiliseProduitNul(): Fragments {
-  return [texte(`Un produit de facteurs est nul si et seulement si l'un au moins de ses facteurs est nul : on égale chaque facteur à 0 ${COURS_RESOUDRE}.`)];
+  return [texte(`Un produit de facteurs est nul si et seulement si l'un au moins de ses facteurs est nul : on égale chaque facteur à 0 ${COURS_SANS_DISCRIMINANT}.`)];
 }
 
 /** Facteur x − r écrit « x - 3 », « x + 2 », « x » (r = 0). */

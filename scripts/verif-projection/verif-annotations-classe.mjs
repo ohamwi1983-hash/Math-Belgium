@@ -32,7 +32,7 @@ function donnees() {
   // Une année de séances pour la 4e C (≈ 40), sur trois chapitres, jusqu'à aujourd'hui (le dernier jour : ce chapitre).
   const plan = [
     ['caracteristiques-fonctions-reference', ['lire', 'algebrique', 'transformer']],
-    ['equations-inequations-second-degre', ['resoudre', 'signe-trinome', 'signe-produit', 'simplifier']],
+    ['equations-inequations-second-degre', ['sans-discriminant', 'formule-discriminant', 'somme-produit', 'factoriser-ecrire', 'parametre-bicarree', 'etudier-signe', 'inequation-second-degre', 'signe-produit', 'simplifier']],
     ['fonction-second-degre', ['etudier', 'transformer', 'utiliser']],
   ]
   const jours = []

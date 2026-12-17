@@ -26,9 +26,9 @@ import { formatFractionSimplifiee, formatPolynome } from "../../ui/formatSimplif
 import { formatSolutionEnsembleProduitLatex } from "../../ui/formatSolutionEnsembleProduit";
 import { nombreTexte, polynome, q } from "../../ui/corrigeChapitre3";
 import {
-  COURS_DENOMINATEUR,
-  COURS_RATIONNELLE,
-  COURS_SIMPLIFIER,
+  COURS_INCONNUE_DENOMINATEUR,
+  COURS_INEQUATION_RATIONNELLE,
+  COURS_SIMPLIFIER_FRACTION,
   etapeChamp1,
   etapeFactorisationCasGeneral,
   etapeRacines,
@@ -36,13 +36,13 @@ import {
   etapeReductionDivision,
   etapeReductionMiseEnEvidence,
   formeMonique,
+  ligneConstante,
   lignesDiscriminant,
   lignesFormuleRacine,
+  ligneSigneLineaire,
   lignesLectureSolution,
   lignesProduitNul,
   lignesRacineLineaire,
-  ligneConstante,
-  ligneSigneLineaire,
   racinesDistinctes,
   valeurTest,
 } from "../../ui/corrigeSecondDegre2";
@@ -302,7 +302,7 @@ function etapeIsoler(sq: string, e: E): EtapeCorrection[] {
   else if (e.niveau === "niveau3") justif = [texte("on soustrait "), latex(linTex(e.p1_3)), texte(" aux deux membres")];
   else if (e.niveau === "niveau4") justif = [texte("on soustrait "), latex(`\\dfrac{${linTex(e.numerateurDroitAvantCombinaison)}}{${linTex(e.denominateurDroit)}}`), texte(" aux deux membres")];
   return [
-    utilise(sq, [texte(`On ne multiplie jamais par le dénominateur (son signe dépend de x) : on passe tout dans le membre de gauche pour comparer une seule expression à 0 ${COURS_RATIONNELLE}.`)]),
+    utilise(sq, [texte(`On ne multiplie jamais par le dénominateur (son signe dépend de x) : on passe tout dans le membre de gauche pour comparer une seule expression à 0 ${COURS_INEQUATION_RATIONNELLE}.`)]),
     calcul(sq, [ligne(formatEnonceOriginalComplet(e).replace(/\\frac/g, "\\dfrac")), ligne(`\\iff ${gaucheDe(isoleeLatex(e), e)} ${sym} 0`, justif)]),
     resultat(sq, [latex(isoleeLatex(e).replace(/\\frac/g, "\\dfrac"))]),
   ];
@@ -382,7 +382,7 @@ function etapeCombiner(sq: string, e: E): EtapeCorrection[] {
       break;
   }
   return [
-    utilise(sq, [texte(`Somme de fractions : on réduit au même dénominateur, puis on développe et on réduit le numérateur ${COURS_RATIONNELLE}.`)]),
+    utilise(sq, [texte(`Somme de fractions : on réduit au même dénominateur, puis on développe et on réduit le numérateur ${COURS_INEQUATION_RATIONNELLE}.`)]),
     calcul(sq, lignes),
     resultat(sq, [texte("Une seule fraction : "), latex(combineeLatex(e).replace(/\\frac/g, "\\dfrac"))]),
   ];
@@ -434,7 +434,7 @@ function etapeCE(sq: string, e: E): EtapeCorrection[] {
       break;
   }
   return [
-    utilise(sq, [texte(`Condition d'existence : un dénominateur ne peut pas être nul ; on cherche les valeurs de x qui l'annulent ${COURS_DENOMINATEUR}.`)]),
+    utilise(sq, [texte(`Condition d'existence : un dénominateur ne peut pas être nul ; on cherche les valeurs de x qui l'annulent ${COURS_INCONNUE_DENOMINATEUR}.`)]),
     calcul(sq, lignes),
     resultat(sq, [latex(texteCE(e.ce))]),
   ];
@@ -442,7 +442,7 @@ function etapeCE(sq: string, e: E): EtapeCorrection[] {
 
 function etapeRacineNumerateur(sq: string, n: PolynomeLineaire): EtapeCorrection[] {
   return [
-    utilise(sq, [texte(`Racine du numérateur (premier degré) : la valeur de x qui l'annule ${COURS_RATIONNELLE}.`)]),
+    utilise(sq, [texte(`Racine du numérateur (premier degré) : la valeur de x qui l'annule ${COURS_INEQUATION_RATIONNELLE}.`)]),
     calcul(sq, lignesRacineLineaire(n.k, -n.k * n.p)),
     resultat(sq, [texte("Racine du numérateur : "), latex(`x = ${q(n.p)}`)]),
   ];
@@ -451,7 +451,7 @@ function etapeRacineNumerateur(sq: string, n: PolynomeLineaire): EtapeCorrection
 function etapeMiseEnEvidenceCubique(sq: string, quad: Enonce): EtapeCorrection[] {
   const forme = `x(${formatMembreGauche(quad)})`;
   return [
-    utilise(sq, [texte(`Mise en évidence : x est un facteur des trois termes du numérateur ${COURS_RATIONNELLE}.`)]),
+    utilise(sq, [texte(`Mise en évidence : x est un facteur des trois termes du numérateur ${COURS_INEQUATION_RATIONNELLE}.`)]),
     calcul(sq, [ligne(`${formatMembreGaucheCubique(quad)}=${forme}`, "mise en évidence de x")]),
     resultat(sq, [latex(forme)]),
   ];
@@ -465,7 +465,7 @@ function etapeSimplifierFraction(sq: string, e: Extract<E, { niveau: "facteurCom
   const simplifiee = formatFractionSimplifiee(e.fraction).replace(/\\frac/g, "\\dfrac");
   const r = e.fraction.racineCommune;
   return [
-    utilise(sq, [texte(`Simplifier une fraction rationnelle : on divise numérateur et dénominateur par leur facteur commun ; sa racine reste une valeur interdite ${COURS_SIMPLIFIER}.`)]),
+    utilise(sq, [texte(`Simplifier une fraction rationnelle : on divise numérateur et dénominateur par leur facteur commun ; sa racine reste une valeur interdite ${COURS_SIMPLIFIER_FRACTION}.`)]),
     calcul(sq, [
       ligne(`\\dfrac{${formatMembreGauche(N.enonce)}}{${formatMembreGauche(D.enonce)}}=\\dfrac{${formeMonique(N.enonce.a, n1, n2)}}{${formeMonique(D.enonce.a, d1, d2)}}`, "formes factorisées"),
       ligne(`=${simplifiee}`, [texte("on simplifie par "), latex(`(${formatFacteurRacine(r)})`), texte(" et les coefficients par leur PGCD")]),
@@ -586,7 +586,7 @@ function etapeGrille(sq: string, e: E): EtapeCorrection[] {
   const v = vn / vd;
   const lignes = lignesGrille(e);
   return [
-    utilise(sq, [texte(`Tableau de signes d'un quotient : une ligne par facteur du numérateur et du dénominateur ; signe du quotient par la règle des signes ; double barre aux valeurs interdites ${COURS_RATIONNELLE}.`)]),
+    utilise(sq, [texte(`Tableau de signes d'un quotient : une ligne par facteur du numérateur et du dénominateur ; signe du quotient par la règle des signes ; double barre aux valeurs interdites ${COURS_INEQUATION_RATIONNELLE}.`)]),
     calcul(sq, [ligne(`x\\in\\{${racinesDistinctes(e.racines).map(q).join("\\,;\\,")}\\}`, "racines du numérateur et valeurs interdites, rangées : les colonnes"), ...lignes.map((l) => l.signe)], [], "Signe de chaque facteur"),
     resultat(sq, [latex(tableauSignesQuotientLatex(e))]),
     verification(sq, [texte(`Valeur test dans la dernière zone, en x = ${nombreTexte(t)} : `), latex(`\\dfrac{${q(vn)}}{${q(vd)}}${Number.isInteger(v) ? "" : `=${q(v)}`}${v > 0 ? ">" : "<"}0`), texte(`, d'où le signe ${v > 0 ? "+" : "−"} de la dernière colonne.`)]),
@@ -604,7 +604,7 @@ const RETENIR: Record<E["symbole"], string> = {
 function etapeIntervalle(sq: string, e: E): EtapeCorrection[] {
   const piegeIci = e.niveau === "niveau1" || e.niveau === "cubique" || e.niveau === "facteurCommun";
   return [
-    utilise(sq, [texte(`Lecture du tableau, ligne du quotient : ${RETENIR[e.symbole]} ${COURS_RATIONNELLE}.`)]),
+    utilise(sq, [texte(`Lecture du tableau, ligne du quotient : ${RETENIR[e.symbole]} ${COURS_INEQUATION_RATIONNELLE}.`)]),
     calcul(sq, lignesLectureSolution(e.racines, e.grille.ligneQuotient, e.symbole, "quotient")),
     resultat(sq, [latex(`S = ${formatSolutionEnsembleProduitLatex(e.solution)}`)]),
     ...(piegeIci ? [lignePiege(sq, piegeInequationRationnelle(e))] : []),

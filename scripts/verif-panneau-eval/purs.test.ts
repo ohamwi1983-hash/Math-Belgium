@@ -123,7 +123,7 @@ const chapitres: ChapitreAvecSections[] = [{ chapitreSlug: chapitre.slug, chapte
 const entete = (nombreSeries: number): EnTeteEvaluation => ({ date: '2026-12-14', titre: 'Test', niveauLabel: '4e', niveauNumero: 4, heuresSemaine: '4', calculatrice: 'interdite', nombreSeries, afficherTitresSection: false, mode: 'evaluation' })
 const variantes67 = ((EVALUATION_ADAPTER_REGISTRY.gen67 as Adaptateur).catalogueVariantes ?? []).filter((v) => !v.retiree).map((v) => v.id).slice(0, 3)
 const ligneEx: LigneSelection = {
-  chapitreSlug: chapitre.slug, sectionId: 'resoudre', processus: 2, type: 'exercice', cle: 'gen67', nombre: 3, points: 4,
+  chapitreSlug: chapitre.slug, sectionId: 'factoriser-ecrire', processus: 2, type: 'exercice', cle: 'gen67', nombre: 3, points: 4,
   parVariante: Object.fromEntries(variantes67.map((v) => [v, 1])), pointsParVariante: Object.fromEntries(variantes67.map((v) => [v, 4])), differentParSerie: true,
 }
 const vueA = ligneDeLaSerie(ligneEx, 3, 0)

@@ -1047,7 +1047,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
       origineCartes: ['relations:1', 'relations:3', null],
       utilise: [
         { cible: '4e/calcul-vectoriel#orthogonalite', poids: 'indispensable', rappel: 'Les vecteurs $\\vec{u}$ et $\\vec{v}$ sont **orthogonaux** si et seulement si $x_u x_v + y_u y_v = 0$.' },
-        { cible: '4e/equations-inequations-second-degre#resoudre', poids: 'utile', rappel: 'Pour $ax^2+bx+c=0$ : $\\Delta = b^2-4ac$ ; deux solutions $\\dfrac{-b\\pm\\sqrt{\\Delta}}{2a}$ si $\\Delta>0$, une si $\\Delta=0$, aucune si $\\Delta<0$.' },
+        { cible: '4e/equations-inequations-second-degre#formule-discriminant', poids: 'utile', rappel: 'Pour $ax^2+bx+c=0$ : $\\Delta = b^2-4ac$ ; deux solutions $\\dfrac{-b\\pm\\sqrt{\\Delta}}{2a}$ si $\\Delta>0$, une si $\\Delta=0$, aucune si $\\Delta<0$.' },
       ],
       origineBlocs: [null, 'relations:2', 'relations:5', 'relations:6', 'relations:9', 'relations:10', 'relations:11', 'relations:12', 'relations:13', 'relations:14', 'relations:15', 'relations:16', 'relations:17', 'relations:18'],
       blocks: [
@@ -2691,7 +2691,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
         { question: 'Comment trouver les points communs de deux cercles ?', reponse: 'On soustrait leurs équations : les carrés disparaissent, il reste une droite ; puis on substitue.' },
       ],
       utilise: [
-        { cible: '4e/equations-inequations-second-degre#resoudre', poids: 'indispensable', rappel: 'Pour $ax^2+bx+c=0$ : $\\Delta = b^2-4ac$. Si $\\Delta>0$, deux solutions $\\dfrac{-b\\pm\\sqrt{\\Delta}}{2a}$ ; si $\\Delta=0$, une racine double ; si $\\Delta<0$, aucune solution réelle.' },
+        { cible: '4e/equations-inequations-second-degre#formule-discriminant', poids: 'indispensable', rappel: 'Pour $ax^2+bx+c=0$ : $\\Delta = b^2-4ac$. Si $\\Delta>0$, deux solutions $\\dfrac{-b\\pm\\sqrt{\\Delta}}{2a}$ ; si $\\Delta=0$, une racine double ; si $\\Delta<0$, aucune solution réelle.' },
       ],
       blocks: [
         { kind: 'video', title: 'Lieux géométriques, intersection de deux courbes, révision du chapitre', youtubeId: 'WZbxEM82VOo' },

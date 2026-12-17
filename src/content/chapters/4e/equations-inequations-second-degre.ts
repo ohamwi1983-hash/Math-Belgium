@@ -1,6 +1,8 @@
 import type { ChapterContent } from '../../types'
 import { lexiqueEquationsInequationsSecondDegre } from '../../lexiques/4e/equations-inequations-second-degre'
 
+const R = String.raw
+
 export const equationsInequationsSecondDegre: ChapterContent = {
   level: '4e',
   levelSlug: '4e',
@@ -53,38 +55,54 @@ export const equationsInequationsSecondDegre: ChapterContent = {
 
   sections: [
     {
-      id: 'resoudre',
+      id: 'sans-discriminant',
       number: 1,
-      title: 'Résoudre une équation du second degré',
-      kicker: '3 raccourcis, 1 cas sans solution visible, 1 cas caché, et le discriminant en dernier recours',
-      titreCourt: 'Résoudre une équation',
-      partie: 'Résoudre, puis étudier un signe',
+      title: R`Reconnaître une équation du second degré et la résoudre sans discriminant`,
+      kicker: R`tout à gauche, réduire, puis les raccourcis : produit nul, mise en évidence, différence de deux carrés, carré parfait`,
+      titreCourt: R`Sans discriminant`,
+      partie: R`Résoudre une équation du second degré`,
+      // Redécoupage du 17/12/2026 (synthèses du manuel) : héritier principal de l'ancien point « resoudre ».
+      anciensIds: ['resoudre'],
       essentiel: [
+        R`Une équation est du second degré si, une fois tout passé à gauche et réduit, elle s'écrit $ax^2+bx+c=0$ avec $a \neq 0$.`,
         'Essaie d\'abord les raccourcis. Si $c = 0$, mets x en évidence. Si $b = 0$, utilise ' +
         'la différence de deux carrés (aucune solution si a et c ont le même signe). Un ' +
         'carré parfait donne une racine double. La même expression des deux côtés ? Mets-la ' +
         'en évidence (le cas caché).',
-        'Cas général : $\\Delta = b^2 - 4ac$. Si $\\Delta > 0$, deux solutions $x = \\dfrac{-b \\pm \\sqrt{\\Delta}}{2a}$ ; si $\\Delta = 0$, une racine double ; si $\\Delta < 0$, aucune solution réelle.',
-        'Viète : $x_1 + x_2 = -\\dfrac{b}{a}$ et $x_1 \\cdot x_2 = \\dfrac{c}{a}$. Si $\\Delta \\geq 0$, $ax^2+bx+c = a(x-x_1)(x-x_2)$ ; si $a + b + c = 0$, 1 est une racine évidente.',
       ],
       enTroisPhrases: [
-        'Résoudre $ax^2+bx+c = 0$, c\'est trouver les valeurs de $x$ qui rendent le trinôme nul.',
-        'Cas général : on calcule $\\Delta = b^2-4ac$ ; si $\\Delta > 0$, $x = \\dfrac{-b \\pm \\sqrt{\\Delta}}{2a}$.',
-        'Si $\\Delta = 0$, il y a une racine double ; si $\\Delta < 0$, aucune solution réelle.',
+        R`Une équation du second degré s'écrit $ax^2+bx+c=0$, avec $a \neq 0$, une fois réduite.`,
+        R`Avant le discriminant, essaie les raccourcis : mise en évidence, différence de deux carrés, carré parfait.`,
+        R`Un produit est nul si l'un de ses facteurs est nul : c'est la clé des raccourcis.`,
       ],
       cartes: [
         { question: 'Quel raccourci pour résoudre $2x^2 - 6x = 0$ ?', reponse: '$c = 0$ : on met x en évidence, $2x(x-3) = 0$, donc $x = 0$ ou $x = 3$.' },
-        { question: 'Quelles sont les solutions de $ax^2 + bx + c = 0$ quand $\\Delta > 0$ ?', reponse: '$x = \\dfrac{-b \\pm \\sqrt{\\Delta}}{2a}$, avec $\\Delta = b^2 - 4ac$.' },
-        { question: 'Résous $3x^2 - 5x + 2 = 0$ sans calculer le discriminant.', reponse: '$3 - 5 + 2 = 0$, donc $x_1 = 1$ ; le produit donne $x_2 = \\dfrac{c}{a} = \\dfrac{2}{3}$.' },
-        { question: 'Écris une équation de solutions 2 et 5 sous la forme $x^2 - Sx + P = 0$.', reponse: '$S = 7$ et $P = 10$ : $x^2 - 7x + 10 = 0$.' },
+        { question: R`Pourquoi $(x+2)^2 = x^2+5$ n'est-elle pas une équation du second degré ?`, reponse: R`Une fois réduite, les termes en $x^2$ s'annulent : il reste $4x-1 = 0$, du premier degré.` },
+        { question: R`Pourquoi ne divise-t-on pas $3x^2 = 5x$ par x ?`, reponse: R`On perdrait la solution $x = 0$. On écrit plutôt $x(3x-5) = 0$ : $x = 0$ ou $x = \dfrac{5}{3}$.` },
       ],
-      utilise: [
-        { cible: '4e/fonction-second-degre#etudier', poids: 'utile', rappel: 'Les **zéros** de $f(x) = ax^2+bx+c$ sont les abscisses des points où la parabole coupe l\'axe des x : il y en a 0, 1 (au sommet) ou 2.' },
-      ],
+      origineCartes: ['resoudre:0', null, null],
+      origineBlocs: ['resoudre:0', null, null, 'resoudre:3', 'resoudre:4', 'resoudre:5', null, null, 'resoudre:6', 'resoudre:7', null, 'resoudre:8', 'resoudre:9', 'resoudre:10', 'resoudre:11', 'resoudre:26', 'resoudre:27', 'resoudre:28', 'resoudre:29'],
       blocks: [
         { kind: 'video', title: 'Résoudre une équation du second degré (1/3) : les raccourcis avant le discriminant', youtubeId: '6WDdAWpUZW8' },
-        { kind: 'video', title: 'Résoudre une équation du second degré (2/3) : le discriminant', youtubeId: 'Vv3ZyYvgF5A' },
-        { kind: 'video', title: 'Résoudre une équation du second degré (3/3) : cas caché, Viète, factorisation', youtubeId: 'PvUzvCBSqks' },
+        {
+          kind: 'methode',
+          label: 'Méthode — reconnaître une équation du second degré',
+          items: [
+            R`Passe tout du même côté : le côté droit de l'égalité doit valoir 0.`,
+            R`Développe, puis réduis : regroupe les termes en $x^2$, les termes en x et les nombres.`,
+            R`Regarde ce que tu obtiens. C'est une équation du second degré si elle s'écrit $ax^2+bx+c=0$, avec $a \neq 0$.`,
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: R`reconnaître — réduire d'abord`,
+          formula: R`Ces équations sont-elles du second degré ? $(x+1)^2 = 3x+7$, puis $(x+2)^2 = x^2+5$.`,
+          steps: [
+            { tag: 'tout à gauche, puis réduire', text: R`$x^2+2x+1-3x-7 = 0 \iff x^2-x-6 = 0$ : oui, avec $a = 1$, $b = -1$ et $c = -6$` },
+            { tag: 'seconde équation', text: R`$x^2+4x+4-x^2-5 = 0 \iff 4x-1 = 0$ : les termes en $x^2$ s'annulent, donc $a = 0$` },
+          ],
+          result: { tag: 'conclusion', text: R`La première est du second degré. La seconde en a seulement l'air : elle est du premier degré, et $x = \dfrac{1}{4}$.` },
+        },
         {
           kind: 'para',
           text:
@@ -94,7 +112,8 @@ export const equationsInequationsSecondDegre: ChapterContent = {
             'l\'utiliser, regarde toujours le tableau ci-dessous. Il donne **3 raccourcis**. ' +
             'Il donne aussi **1 cas** où l\'on voit tout de suite qu\'il n\'y a aucune ' +
             'solution. Le **cas général** se traite au discriminant. Reste **1 cas caché**, ' +
-            'dans la forme de l\'énoncé : il vient juste après le discriminant.',
+            'dans la forme de l\'énoncé : il est à la fin de ce point. Le discriminant, lui, est au ' +
+            'point [[#formule-discriminant]].',
         },
         {
           kind: 'intuition',
@@ -118,6 +137,24 @@ export const equationsInequationsSecondDegre: ChapterContent = {
           ],
         },
         {
+          kind: 'rappel',
+          label: 'Règle du produit nul',
+          items: [
+            R`Un produit est nul si l'un de ses facteurs est nul. Une équation écrite comme un produit égal à 0 se résout donc facteur par facteur.`,
+            R`C'est pour cela qu'on cherche d'abord à **factoriser** : les trois raccourcis du tableau donnent tous un produit.`,
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'produit déjà factorisé',
+          formula: R`Résous $5(2x-3)(4-x) = 0$.`,
+          steps: [
+            { tag: R`le facteur 5 n'est jamais nul`, text: R`$2x-3 = 0$ ou $4-x = 0$` },
+            { tag: 'chaque facteur', text: R`$x = \dfrac{3}{2}$ ou $x = 4$` },
+          ],
+          result: { tag: 'solutions', text: R`$S = \left\{\dfrac{3}{2}\,;4\right\}$` },
+        },
+        {
           kind: 'exemple',
           badge: 'mise en évidence — c = 0',
           formula: '$2x^2 - 6x = 0$',
@@ -131,6 +168,11 @@ export const equationsInequationsSecondDegre: ChapterContent = {
             'facteur x doit être bien visible. $-2x^2+6x=0$ devient $2x(3-x)=0$, ou ' +
             '$-2x(x-3)=0$. Mais jamais $-x(2x-6)=0$ ! Le signe moins doit toujours être dans ' +
             'un des facteurs, et pas oublié devant le x.',
+        },
+        {
+          kind: 'piege',
+          label: 'Ne divise jamais par x',
+          text: R`Pour $3x^2 = 5x$, tu pourrais diviser les deux côtés par x. Tu trouverais $3x = 5$, donc seulement $x = \dfrac{5}{3}$. Tu as perdu une solution : $x = 0$ ! Passe plutôt tout à gauche, puis mets x en évidence : $x(3x-5) = 0$. Donc $x = 0$ ou $x = \dfrac{5}{3}$.`,
         },
         {
           kind: 'exemple',
@@ -178,6 +220,69 @@ export const equationsInequationsSecondDegre: ChapterContent = {
             alt: 'Portrait de René Descartes',
             caption: 'René Descartes (1596–1650), portrait d\'après Frans Hals, 1649.',
           },
+        },
+        { kind: 'subheading', text: 'Le cas caché — mettre une expression entière en évidence' },
+        {
+          kind: 'para',
+          text:
+            'Reste le cas caché. Tu ne le vois pas en regardant a, b et c une fois ' +
+            'l\'équation développée. Tu le vois dans la **forme de l\'énoncé**, avant de développer.',
+        },
+        {
+          kind: 'exemple',
+          badge: 'mise en évidence généralisée',
+          formula: '$(x+2)^2 = 3(x+2)$',
+          steps: [
+            {
+              tag: 'ne développe jamais — (x+2) est un facteur commun',
+              text: '$(x+2)^2-3(x+2)=0 \\iff (x+2)[(x+2)-3]=0=(x+2)(x-1)=0$',
+            },
+          ],
+          result: { tag: 'solutions', text: '$x = -2$ ou $x = 1$' },
+        },
+        {
+          kind: 'astuce',
+          text:
+            'Tu vois la même expression entre parenthèses des deux côtés du signe = ? Ici, ' +
+            'c\'est $(x+2)$. Alors ne développe pas le carré ! Passe tout d\'un côté, et mets ' +
+            'cette expression en facteur commun. C\'est exactement ce que tu as fait avec x, ' +
+            'dans l\'exemple « mise en évidence — c = 0 », plus haut.',
+        },
+      ],
+    },
+
+    {
+      id: 'formule-discriminant',
+      number: 2,
+      title: R`La formule du discriminant`,
+      kicker: R`Δ = b² − 4ac : deux solutions, une racine double ou aucune — et la lecture sur un graphique`,
+      titreCourt: R`Le discriminant`,
+      partie: R`Résoudre une équation du second degré`,
+      // Redécoupage du 17/12/2026 (synthèses du manuel) : point nouveau, fait de blocs d'anciens points.
+      essentiel: [
+        'Cas général : $\\Delta = b^2 - 4ac$. Si $\\Delta > 0$, deux solutions $x = \\dfrac{-b \\pm \\sqrt{\\Delta}}{2a}$ ; si $\\Delta = 0$, une racine double ; si $\\Delta < 0$, aucune solution réelle.',
+        R`Sur un graphique, les solutions de $f(x) = 0$ sont les abscisses des points où la parabole coupe l'axe des x.`,
+      ],
+      enTroisPhrases: [
+        R`Le discriminant $\Delta = b^2-4ac$ marche pour toutes les équations du second degré.`,
+        'Cas général : on calcule $\\Delta = b^2-4ac$ ; si $\\Delta > 0$, $x = \\dfrac{-b \\pm \\sqrt{\\Delta}}{2a}$.',
+        'Si $\\Delta = 0$, il y a une racine double ; si $\\Delta < 0$, aucune solution réelle.',
+      ],
+      cartes: [
+        { question: 'Quelles sont les solutions de $ax^2 + bx + c = 0$ quand $\\Delta > 0$ ?', reponse: '$x = \\dfrac{-b \\pm \\sqrt{\\Delta}}{2a}$, avec $\\Delta = b^2 - 4ac$.' },
+        { question: R`Que vaut $\Delta$ pour $x^2+3x-1 = 0$ ? Combien de solutions ?`, reponse: R`$\Delta = 9+4 = 13 > 0$ : deux solutions.` },
+        { question: R`Comment lit-on les solutions de $f(x) = 0$ sur un graphique ?`, reponse: R`Ce sont les abscisses des points où la courbe coupe l'axe des x.` },
+      ],
+      origineCartes: ['resoudre:1', null, null],
+      utilise: [
+        { cible: '4e/fonction-second-degre#etudier', poids: 'utile', rappel: 'Les **zéros** de $f(x) = ax^2+bx+c$ sont les abscisses des points où la parabole coupe l\'axe des x : il y en a 0, 1 (au sommet) ou 2.' },
+      ],
+      origineBlocs: ['resoudre:1', null, 'resoudre:12', 'resoudre:13', 'resoudre:14', 'resoudre:15', 'resoudre:16', null, 'resoudre:17', 'resoudre:18', 'resoudre:19', 'resoudre:20', 'resoudre:21', 'resoudre:22', 'resoudre:23', 'resoudre:24', 'resoudre:25', null, 'resoudre:58', 'resoudre:59'],
+      blocks: [
+        { kind: 'video', title: 'Résoudre une équation du second degré (2/3) : le discriminant', youtubeId: 'Vv3ZyYvgF5A' },
+        {
+          kind: 'para',
+          text: R`Les raccourcis du point [[#sans-discriminant]] ne marchent pas pour toutes les équations. Par exemple, $x^2+3x-1 = 0$ n'a aucun raccourci. Pour ces équations, une formule marche toujours : celle du discriminant.`,
         },
         { kind: 'subheading', text: 'Le cas général — la formule du discriminant' },
         {
@@ -327,6 +432,32 @@ export const equationsInequationsSecondDegre: ChapterContent = {
           ],
         },
         {
+          kind: 'exempleLibre',
+          label: 'Démonstration — une autre façon : multiplier par 4a',
+          blocks: [
+            {
+              kind: 'para',
+              text: R`Voici un chemin plus court, sans fractions. On part de $ax^2+bx+c=0$, avec $a \neq 0$.`,
+            },
+            {
+              kind: 'para',
+              text: R`**Étape 1 — multiplier par 4a.** On multiplie les deux côtés par $4a$, qui n'est pas nul : $4a^2x^2+4abx+4ac = 0$.`,
+            },
+            {
+              kind: 'para',
+              text: R`**Étape 2 — faire apparaître un carré parfait.** On ajoute $b^2$ des deux côtés : $4a^2x^2+4abx+b^2+4ac = b^2$. Or $4a^2x^2+4abx+b^2 = (2ax+b)^2$. Donc $(2ax+b)^2+4ac = b^2$.`,
+            },
+            {
+              kind: 'para',
+              text: R`**Étape 3 — isoler le carré.** On enlève $4ac$ des deux côtés : $(2ax+b)^2 = b^2-4ac = \Delta$.`,
+            },
+            {
+              kind: 'para',
+              text: R`**Étape 4 — conclure.** Un carré n'est jamais négatif. Si $\Delta < 0$, il n'y a donc aucune solution. Si $\Delta \geq 0$, on a $2ax+b = \pm\sqrt{\Delta}$. On isole x : $x = \dfrac{-b \pm \sqrt{\Delta}}{2a}$. $\qquad \blacksquare$`,
+            },
+          ],
+        },
+        {
           kind: 'exemple',
           badge: 'cas général',
           formula: '$\\htmlClass{m1}{2}x^2 - \\htmlClass{m2}{10}x + \\htmlClass{m3}{8} = 0$',
@@ -427,33 +558,124 @@ export const equationsInequationsSecondDegre: ChapterContent = {
             'lit la longueur. C\'est exactement l\'étape « compléter le carré » de la ' +
             'démonstration du discriminant.',
         },
-        { kind: 'subheading', text: 'Le cas caché — mettre une expression entière en évidence' },
         {
-          kind: 'para',
-          text:
-            'Reste le cas caché. Tu ne le vois pas en regardant a, b et c une fois ' +
-            'l\'équation développée. Tu le vois dans la **forme de l\'énoncé**, avant de développer.',
-        },
-        {
-          kind: 'exemple',
-          badge: 'mise en évidence généralisée',
-          formula: '$(x+2)^2 = 3(x+2)$',
-          steps: [
+          kind: 'exempleLibre',
+          label: 'Exemple résolu — lire les solutions sur un graphique',
+          blocks: [
             {
-              tag: 'ne développe jamais — (x+2) est un facteur commun',
-              text: '$(x+2)^2-3(x+2)=0 \\iff (x+2)[(x+2)-3]=0=(x+2)(x-1)=0$',
+              kind: 'para',
+              text: R`Les solutions de $f(x) = 0$ se lisent aussi sur le graphique de f. Les points où la courbe coupe l'axe des x ont une ordonnée (une valeur de y) égale à 0. Leurs abscisses (leurs valeurs de x) sont donc les solutions.`,
+            },
+            {
+              kind: 'illustration',
+              illustration: {
+                kind: 'curvePlot',
+                curves: [{ fn: (x) => 0.5 * x * x + x - 1.5, tone: 'accent', xMin: -4.5, xMax: 2.5 }],
+                xMin: -4.5,
+                xMax: 2.5,
+                xTicks: [],
+                roots: [
+                  { x: -3, label: '−3' },
+                  { x: 1, label: '1' },
+                ],
+                xAxisLabel: 'x',
+                yAxisLabel: 'y',
+                caption: R`La parabole de $f(x) = 0{,}5x^2+x-1{,}5$ coupe l'axe des x en $-3$ et en $1$.`,
+              },
+            },
+            {
+              kind: 'para',
+              text: R`**Lecture.** La courbe coupe l'axe des x en deux points, d'abscisses $-3$ et $1$. On lit donc $S = \{-3\,;1\}$.`,
+            },
+            {
+              kind: 'para',
+              text: R`**Vérification par le calcul.** $\Delta = 1^2 - 4 \cdot 0{,}5 \cdot (-1{,}5) = 1+3 = 4$. Donc $x = \dfrac{-1 \pm 2}{2 \cdot 0{,}5}$ : $x = 1$ ou $x = -3$. On retrouve les deux lectures.`,
+            },
+            {
+              kind: 'para',
+              text: R`Une lecture peut être fausse si la courbe ne coupe pas l'axe sur un trait du quadrillage. Vérifie toujours une solution lue : remplace x par cette valeur dans $f(x)$, tu dois trouver 0.`,
             },
           ],
-          result: { tag: 'solutions', text: '$x = -2$ ou $x = 1$' },
         },
         {
-          kind: 'astuce',
+          kind: 'application',
+          titre: 'Trouver le seuil de rentabilité d\'une entreprise',
+          illustrations: [
+            {
+              kind: 'curvePlot',
+              curves: [{ fn: (x) => -x * x + 60 * x - 500, tone: 'accent' }],
+              shadedRegions: [{ from: 10, to: 50, upper: (x) => -x * x + 60 * x - 500, lower: () => 0, tone: 'good' }],
+              xMin: 0,
+              xMax: 60,
+              xTicks: [10, 30, 50],
+              yTicks: [200, 400],
+              points: [
+                { x: 10, y: 0, label: 'seuil bas', tone: 'bad', labelPos: 'below' },
+                { x: 50, y: 0, label: 'seuil haut', tone: 'bad', labelPos: 'below' },
+                { x: 30, y: 400, label: 'bénéfice max', tone: 'good', labelPos: 'above' },
+              ],
+              xAxisLabel: 'quantité vendue x',
+              yAxisLabel: 'bénéfice B(x) (€)',
+              caption:
+                'Exemple avec $B(x)=-x^2+60x-500$ : les deux racines x=10 et x=50 sont les ' +
+                'seuils de rentabilité. L\'entreprise gagne de l\'argent entre les deux (zone ' +
+                'verte), et elle en perd en dehors.',
+            },
+          ],
           text:
-            'Tu vois la même expression entre parenthèses des deux côtés du signe = ? Ici, ' +
-            'c\'est $(x+2)$. Alors ne développe pas le carré ! Passe tout d\'un côté, et mets ' +
-            'cette expression en facteur commun. C\'est exactement ce que tu as fait avec x, ' +
-            'dans le tout premier exemple.',
+            'En gestion d\'entreprise, le bénéfice pour $x$ unités vendues s\'écrit souvent ' +
+            'avec une fonction du second degré $B(x) = ax^2+bx+c$. Le prix de vente baisse ' +
+            'quand on produit plus : c\'est ce qui donne cette forme. Le **seuil de ' +
+            'rentabilité** est la quantité à partir de laquelle l\'entreprise commence à ' +
+            'gagner de l\'argent. Il correspond aux racines de cette équation : $B(x)=0$. ' +
+            'Résoudre $ax^2+bx+c=0$, comme dans ce point, donne directement les deux ' +
+            'quantités où le bénéfice vaut 0. Entre ces deux valeurs (ou en dehors, selon le ' +
+            'signe de a), l\'entreprise gagne de l\'argent. Sans la formule du discriminant, ' +
+            'un gestionnaire devrait tester les quantités une par une pour trouver ce seuil. ' +
+            'Avec elle, un seul calcul suffit.',
+          domaines: ['Économie', 'Gestion'],
         },
+        {
+          kind: 'entrainement',
+          title: 'Méthode la plus rapide',
+          generatorId: 'gen1',
+          description: [
+            'Reconnais la technique la plus rapide pour résoudre une équation du second ' +
+            'degré, puis résous-la. Les techniques : mise en évidence, différence de deux ' +
+            'carrés, carré parfait, cas général, mise en évidence généralisée.',
+          ],
+          chantier: '4e',
+          whereLabel: '4e → « 1. Méthode la plus rapide »',
+        },
+      ],
+    },
+
+    {
+      id: 'somme-produit',
+      number: 3,
+      title: R`Somme et produit des racines`,
+      kicker: R`x₁ + x₂ = −b⁄a et x₁·x₂ = c⁄a : vérifier, trouver une racine évidente, prévoir les signes`,
+      titreCourt: R`Somme et produit`,
+      partie: R`Résoudre une équation du second degré`,
+      // Redécoupage du 17/12/2026 (synthèses du manuel) : point nouveau, fait de blocs d'anciens points.
+      essentiel: [
+        R`Relations de Viète : $x_1 + x_2 = -\dfrac{b}{a}$ et $x_1 \cdot x_2 = \dfrac{c}{a}$, sans calculer les racines.`,
+        R`Si $a+b+c = 0$, 1 est une racine évidente et l'autre vaut $\dfrac{c}{a}$. Si $P < 0$, les racines sont de signes opposés.`,
+      ],
+      enTroisPhrases: [
+        R`La somme et le produit des racines se calculent sans connaître les racines.`,
+        R`$x_1 + x_2 = -\dfrac{b}{a}$ et $x_1 \cdot x_2 = \dfrac{c}{a}$ : ce sont les relations de Viète.`,
+        R`Si $a+b+c = 0$, alors 1 est une racine évidente.`,
+      ],
+      cartes: [
+        { question: 'Résous $3x^2 - 5x + 2 = 0$ sans calculer le discriminant.', reponse: '$3 - 5 + 2 = 0$, donc $x_1 = 1$ ; le produit donne $x_2 = \\dfrac{c}{a} = \\dfrac{2}{3}$.' },
+        { question: R`Que valent la somme et le produit des racines de $2x^2-6x+1 = 0$ ?`, reponse: R`$S = -\dfrac{b}{a} = 3$ et $P = \dfrac{c}{a} = \dfrac{1}{2}$.` },
+        { question: R`Le produit des racines $P = \dfrac{c}{a}$ est négatif : que sais-tu des racines ?`, reponse: R`Elles existent, et elles sont de signes opposés.` },
+      ],
+      origineCartes: ['resoudre:2', null, null],
+      origineBlocs: ['resoudre:2', 'resoudre:30', 'resoudre:31', 'resoudre:32', 'resoudre:33', 'resoudre:34', 'resoudre:35', 'resoudre:36', 'resoudre:37', 'resoudre:38', 'resoudre:39', 'resoudre:40', 'resoudre:41', 'resoudre:42', 'resoudre:43', 'resoudre:63', 'resoudre:64'],
+      blocks: [
+        { kind: 'video', title: 'Résoudre une équation du second degré (3/3) : cas caché, Viète, factorisation', youtubeId: 'PvUzvCBSqks' },
         { kind: 'subheading', text: 'Somme et produit des racines (relations de Viète)' },
         {
           kind: 'para',
@@ -594,8 +816,8 @@ export const equationsInequationsSecondDegre: ChapterContent = {
             'Quand $a+b+c=0$ (ou $a-b+c=0$), tu as le choix. La racine évidente est plus ' +
             'rapide, mais le discriminant marche aussi. Par exemple, l\'équation du cas ' +
             'général $2x^2-10x+8=0$ vérifie $2-10+8=0$. Donc $x_1 = 1$ et $x_2 = ' +
-            '\\dfrac{8}{2} = 4$, sans calculer Δ. Ce sont les mêmes solutions que plus haut, ' +
-            'avec le discriminant.',
+            '\\dfrac{8}{2} = 4$, sans calculer Δ. Ce sont les mêmes solutions qu\'avec le ' +
+            'discriminant, au point [[#formule-discriminant]].',
         },
         {
           kind: 'atelier',
@@ -639,6 +861,59 @@ export const equationsInequationsSecondDegre: ChapterContent = {
             'Quand $a + b + c = 0$, $x = 1$ est une racine évidente, et l\'autre vaut ' +
             '$\\dfrac{c}{a}$.',
         },
+        {
+          kind: 'entrainement',
+          title: 'Méthode et nombre de solutions',
+          generatorId: 'gen113',
+          description: [
+            'Série rapide. Pour chaque équation, reconnais le raccourci ou le cas général. ' +
+            'Les raccourcis : mise en évidence, différence de deux carrés, aucune solution, ' +
+            'carré parfait, racine évidente. Donne le nombre de solutions en une ligne, puis ' +
+            'les solutions quand elles sont évidentes.',
+          ],
+          chantier: '4e',
+          whereLabel: '4e → « 113. Méthode et nombre de solutions »',
+        },
+        {
+          kind: 'entrainement',
+          title: 'Signe des racines sans les calculer',
+          generatorId: 'gen114',
+          description: [
+            'Sans résoudre l\'équation, décide du signe de ses racines. Regarde le produit P ' +
+            '= c⁄a, puis Δ si P > 0, puis la somme S = −b⁄a. Variante : une racine évidente, ' +
+            'puis l\'autre par le produit.',
+          ],
+          chantier: '4e',
+          whereLabel: '4e → « 114. Signe des racines sans les calculer »',
+        },
+      ],
+    },
+
+    {
+      id: 'factoriser-ecrire',
+      number: 4,
+      title: R`Factoriser un trinôme et écrire une équation à partir de ses solutions`,
+      kicker: R`a(x − x₁)(x − x₂), puis x² − Sx + P = 0`,
+      titreCourt: R`Factoriser, écrire l'équation`,
+      partie: R`Résoudre une équation du second degré`,
+      // Redécoupage du 17/12/2026 (synthèses du manuel) : point nouveau, fait de blocs d'anciens points.
+      essentiel: [
+        R`Si $\Delta \geq 0$, $ax^2+bx+c = a(x-x_1)(x-x_2)$ : c'est la forme factorisée.`,
+        R`Une équation de solutions $x_1$ et $x_2$ s'écrit $a(x-x_1)(x-x_2)=0$, ou $x^2 - Sx + P = 0$ à un facteur près.`,
+      ],
+      enTroisPhrases: [
+        R`Les racines servent à écrire le trinôme comme un produit de facteurs.`,
+        R`Si $\Delta \geq 0$ : $ax^2+bx+c = a(x-x_1)(x-x_2)$.`,
+        R`Dans l'autre sens, deux solutions données donnent l'équation $x^2 - Sx + P = 0$.`,
+      ],
+      cartes: [
+        { question: 'Écris une équation de solutions 2 et 5 sous la forme $x^2 - Sx + P = 0$.', reponse: '$S = 7$ et $P = 10$ : $x^2 - 7x + 10 = 0$.' },
+        { question: R`Factorise $x^2-5x+6$ à l'aide de ses racines.`, reponse: R`Ses racines sont 2 et 3 : $x^2-5x+6 = (x-2)(x-3)$.` },
+        { question: R`Quelle équation a pour solutions 3 et −7 ?`, reponse: R`$a(x-3)(x+7) = 0$, avec $a \neq 0$.` },
+      ],
+      origineCartes: ['resoudre:3', null, null],
+      origineBlocs: ['resoudre:44', 'resoudre:45', 'resoudre:46', 'resoudre:47', null, 'resoudre:48', 'resoudre:49', 'resoudre:50', 'resoudre:51', 'resoudre:52', 'resoudre:60'],
+      blocks: [
         { kind: 'subheading', text: 'Factoriser un trinôme grâce à ses racines' },
         {
           kind: 'para',
@@ -646,8 +921,8 @@ export const equationsInequationsSecondDegre: ChapterContent = {
             'Il y a encore une chose à savoir sur $x_1$ et $x_2$. Ils permettent aussi ' +
             'd\'**écrire le trinôme sous forme factorisée**, sans jamais développer. La forme ' +
             'factorisée écrit le trinôme comme un produit de **facteurs** : des expressions ' +
-            'multipliées entre elles. Elle rendra le point suivant (étudier le signe d\'un ' +
-            'trinôme) beaucoup plus simple. Le signe d\'un produit de deux facteurs du ' +
+            'multipliées entre elles. Elle rendra l\'étude du signe d\'un trinôme ' +
+            '(point [[#etudier-signe]]) beaucoup plus simple. Le signe d\'un produit de deux facteurs du ' +
             'premier degré se lit bien plus facilement que celui de $ax^2+bx+c$.',
         },
         {
@@ -668,7 +943,7 @@ export const equationsInequationsSecondDegre: ChapterContent = {
               text:
                 'Cette fois, on part de la forme factorisée elle-même. On va retrouver ' +
                 '$ax^2+bx+c$ en la distribuant. Puis on utilisera les relations de Viète, ' +
-                'démontrées juste au-dessus.',
+                'démontrées au point [[#somme-produit]].',
             },
             {
               kind: 'para',
@@ -688,7 +963,7 @@ export const equationsInequationsSecondDegre: ChapterContent = {
               kind: 'para',
               text:
                 '**Étape 3 — remplacer par les relations de Viète.** On a démontré ' +
-                'juste avant que $x_1+x_2 = -\\dfrac{b}{a}$ et $x_1 \\cdot x_2 = \\dfrac{c}{a}$ : ' +
+                'au point [[#somme-produit]] que $x_1+x_2 = -\\dfrac{b}{a}$ et $x_1 \\cdot x_2 = \\dfrac{c}{a}$ : ' +
                 '$a\\left[x^2 - \\left(-\\dfrac{b}{a}\\right)x + \\dfrac{c}{a}\\right] = ' +
                 'a\\left[x^2 + \\dfrac{b}{a}x + \\dfrac{c}{a}\\right]$.',
             },
@@ -705,6 +980,17 @@ export const equationsInequationsSecondDegre: ChapterContent = {
                 'Donc, pour $\\Delta \\geq 0$ : $a(x-x_1)(x-x_2) = ax^2+bx+c$. $\\qquad \\blacksquare$',
             },
           ],
+        },
+        {
+          kind: 'exemple',
+          badge: R`factoriser à l'aide des racines`,
+          formula: R`Factorise $2x^2+x-6$, puis $x^2+x+1$.`,
+          steps: [
+            { tag: 'racines du premier trinôme', text: R`$\Delta = 1+48 = 49$, donc $x = \dfrac{-1 \pm 7}{4}$ : $x_1 = \dfrac{3}{2}$ et $x_2 = -2$` },
+            { tag: 'a(x − x₁)(x − x₂), avec a = 2', text: R`$2x^2+x-6 = 2\left(x-\dfrac{3}{2}\right)(x+2) = (2x-3)(x+2)$` },
+            { tag: 'second trinôme', text: R`$\Delta = 1-4 = -3 < 0$ : aucune racine, donc pas de factorisation de cette forme` },
+          ],
+          result: { tag: 'à retenir', text: R`Pour factoriser avec les racines, il faut $\Delta \geq 0$.` },
         },
         { kind: 'subheading', text: 'Écrire une équation à partir de ses solutions' },
         {
@@ -738,6 +1024,45 @@ export const equationsInequationsSecondDegre: ChapterContent = {
           ],
           result: { tag: 'équation', text: '$x^2 - 7x + 10 = 0$' },
         },
+        {
+          kind: 'entrainement',
+          title: 'Relations entre racines et coefficients',
+          generatorId: 'gen67',
+          description: [
+            'Calcule la somme et le produit des racines (relations de Viète). Factorise le ' +
+            'côté gauche à partir de ses racines. Puis construis une équation à partir de ' +
+            'ses solutions.',
+          ],
+          chantier: '4e',
+          whereLabel: '4e → « 67. Relations entre racines et coefficients »',
+        },
+      ],
+    },
+
+    {
+      id: 'parametre-bicarree',
+      number: 5,
+      title: R`Une équation avec un paramètre, une équation bicarrée`,
+      kicker: R`Δ dépend de m ; poser t = x²`,
+      titreCourt: R`Paramètre et bicarrée`,
+      partie: R`Résoudre une équation du second degré`,
+      // Redécoupage du 17/12/2026 (synthèses du manuel) : point nouveau, fait de blocs d'anciens points.
+      essentiel: [
+        R`Avec un paramètre m, Δ dépend de m. Pour une racine double, on résout $\Delta = 0$. Puis on discute selon le signe de Δ.`,
+        R`Équation bicarrée : on pose $t = x^2$ (avec $t \geq 0$), on résout en t, puis on revient à x.`,
+      ],
+      enTroisPhrases: [
+        R`Un paramètre est un nombre fixé, mais inconnu, dans l'équation.`,
+        R`Le nombre de solutions dépend alors du signe de $\Delta$, qui dépend du paramètre.`,
+        R`Pour une équation bicarrée, on pose $t = x^2$ et on rejette les valeurs de t négatives.`,
+      ],
+      cartes: [
+        { question: R`Pour quelles valeurs de m l'équation $x^2+mx+4 = 0$ a-t-elle une racine double ?`, reponse: R`$\Delta = m^2-16 = 0$ : $m = 4$ ou $m = -4$.` },
+        { question: R`Comment résoudre $x^4-5x^2+4 = 0$ ?`, reponse: R`On pose $t = x^2$ : $t^2-5t+4 = 0$ donne $t = 1$ ou $t = 4$. Puis $x = \pm 1$ ou $x = \pm 2$.` },
+      ],
+      origineCartes: [null, null],
+      origineBlocs: ['resoudre:53', 'resoudre:54', 'resoudre:55', 'resoudre:56', 'resoudre:57', 'resoudre:61', 'resoudre:62'],
+      blocks: [
         { kind: 'subheading', text: 'Une équation avec un paramètre' },
         {
           kind: 'exemple',
@@ -784,68 +1109,6 @@ export const equationsInequationsSecondDegre: ChapterContent = {
             'cours.',
         },
         {
-          kind: 'application',
-          titre: 'Trouver le seuil de rentabilité d\'une entreprise',
-          illustrations: [
-            {
-              kind: 'curvePlot',
-              curves: [{ fn: (x) => -x * x + 60 * x - 500, tone: 'accent' }],
-              shadedRegions: [{ from: 10, to: 50, upper: (x) => -x * x + 60 * x - 500, lower: () => 0, tone: 'good' }],
-              xMin: 0,
-              xMax: 60,
-              xTicks: [10, 30, 50],
-              yTicks: [200, 400],
-              points: [
-                { x: 10, y: 0, label: 'seuil bas', tone: 'bad', labelPos: 'below' },
-                { x: 50, y: 0, label: 'seuil haut', tone: 'bad', labelPos: 'below' },
-                { x: 30, y: 400, label: 'bénéfice max', tone: 'good', labelPos: 'above' },
-              ],
-              xAxisLabel: 'quantité vendue x',
-              yAxisLabel: 'bénéfice B(x) (€)',
-              caption:
-                'Exemple avec $B(x)=-x^2+60x-500$ : les deux racines x=10 et x=50 sont les ' +
-                'seuils de rentabilité. L\'entreprise gagne de l\'argent entre les deux (zone ' +
-                'verte), et elle en perd en dehors.',
-            },
-          ],
-          text:
-            'En gestion d\'entreprise, le bénéfice pour $x$ unités vendues s\'écrit souvent ' +
-            'avec une fonction du second degré $B(x) = ax^2+bx+c$. Le prix de vente baisse ' +
-            'quand on produit plus : c\'est ce qui donne cette forme. Le **seuil de ' +
-            'rentabilité** est la quantité à partir de laquelle l\'entreprise commence à ' +
-            'gagner de l\'argent. Il correspond aux racines de cette équation : $B(x)=0$. ' +
-            'Résoudre $ax^2+bx+c=0$, comme dans ce point, donne directement les deux ' +
-            'quantités où le bénéfice vaut 0. Entre ces deux valeurs (ou en dehors, selon le ' +
-            'signe de a), l\'entreprise gagne de l\'argent. Sans la formule du discriminant, ' +
-            'un gestionnaire devrait tester les quantités une par une pour trouver ce seuil. ' +
-            'Avec elle, un seul calcul suffit.',
-          domaines: ['Économie', 'Gestion'],
-        },
-        {
-          kind: 'entrainement',
-          title: 'Méthode la plus rapide',
-          generatorId: 'gen1',
-          description: [
-            'Reconnais la technique la plus rapide pour résoudre une équation du second ' +
-            'degré, puis résous-la. Les techniques : mise en évidence, différence de deux ' +
-            'carrés, carré parfait, cas général, mise en évidence généralisée.',
-          ],
-          chantier: '4e',
-          whereLabel: '4e → « 1. Méthode la plus rapide »',
-        },
-        {
-          kind: 'entrainement',
-          title: 'Relations entre racines et coefficients',
-          generatorId: 'gen67',
-          description: [
-            'Calcule la somme et le produit des racines (relations de Viète). Factorise le ' +
-            'côté gauche à partir de ses racines. Puis construis une équation à partir de ' +
-            'ses solutions.',
-          ],
-          chantier: '4e',
-          whereLabel: '4e → « 67. Relations entre racines et coefficients »',
-        },
-        {
           kind: 'entrainement',
           title: 'Équation à paramètre m',
           generatorId: 'gen115',
@@ -869,40 +1132,18 @@ export const equationsInequationsSecondDegre: ChapterContent = {
           chantier: '4e',
           whereLabel: '4e → « 116. Bicarrées et changement de variable »',
         },
-        {
-          kind: 'entrainement',
-          title: 'Méthode et nombre de solutions',
-          generatorId: 'gen113',
-          description: [
-            'Série rapide. Pour chaque équation, reconnais le raccourci ou le cas général. ' +
-            'Les raccourcis : mise en évidence, différence de deux carrés, aucune solution, ' +
-            'carré parfait, racine évidente. Donne le nombre de solutions en une ligne, puis ' +
-            'les solutions quand elles sont évidentes.',
-          ],
-          chantier: '4e',
-          whereLabel: '4e → « 113. Méthode et nombre de solutions »',
-        },
-        {
-          kind: 'entrainement',
-          title: 'Signe des racines sans les calculer',
-          generatorId: 'gen114',
-          description: [
-            'Sans résoudre l\'équation, décide du signe de ses racines. Regarde le produit P ' +
-            '= c⁄a, puis Δ si P > 0, puis la somme S = −b⁄a. Variante : une racine évidente, ' +
-            'puis l\'autre par le produit.',
-          ],
-          chantier: '4e',
-          whereLabel: '4e → « 114. Signe des racines sans les calculer »',
-        },
       ],
     },
+
     {
-      id: 'signe-trinome',
-      number: 2,
+      id: 'etudier-signe',
+      number: 6,
       title: "Étudier le signe d'un trinôme",
       kicker: 'un tableau de signes en 3 étapes, toujours dans le même ordre',
       titreCourt: 'Signe d\'un trinôme',
-      partie: 'Résoudre, puis étudier un signe',
+      partie: R`Étudier un signe`,
+      // Redécoupage du 17/12/2026 (synthèses du manuel) : héritier principal de l'ancien point « signe-trinome ».
+      anciensIds: ['signe-trinome'],
       essentiel: [
         'Trois étapes, toujours dans le même ordre. Calcule les racines. Regarde le signe de ' +
         'a : c\'est le signe du trinôme **à l\'extérieur** des racines. Trouve ' +
@@ -910,7 +1151,6 @@ export const equationsInequationsSecondDegre: ChapterContent = {
         'Si $\\Delta < 0$, le trinôme a toujours le signe de a. Si $\\Delta = 0$, il a le ' +
         'signe de a partout, et il est nul en la racine double. Si $\\Delta > 0$, il a le ' +
         'signe opposé à a entre les racines.',
-        'Crochet ouvert vers l\'intérieur : borne exclue ; vers l\'extérieur : borne incluse. $-\\infty$ et $+\\infty$ ne sont jamais inclus.',
       ],
       enTroisPhrases: [
         'On cherche où le trinôme $ax^2+bx+c$ est positif, négatif ou nul.',
@@ -919,13 +1159,14 @@ export const equationsInequationsSecondDegre: ChapterContent = {
       ],
       cartes: [
         { question: 'Quel est le signe de $ax^2 + bx + c$ entre ses deux racines ?', reponse: 'Le signe opposé à celui de a.' },
-        { question: 'Résous $x^2 - x - 6 \\geq 0$.', reponse: 'Racines −2 et 3, $a > 0$ : $S = ]-\\infty;-2] \\cup [3;+\\infty[$.' },
-        { question: 'Résous $x^2 + x + 1 < 0$.', reponse: '$\\Delta = -3 < 0$ et $a > 0$ : le trinôme est toujours positif, donc $S = \\varnothing$.' },
-        { question: 'Dans $]-2;3]$, quelles bornes sont incluses ?', reponse: 'Seulement 3 : −2 est exclu (crochet ouvert vers l\'intérieur).' },
+        { question: R`Quel est le signe de $-x^2+2x+3$ entre ses racines −1 et 3 ?`, reponse: R`Positif : entre les racines, c'est le signe opposé à celui de $a = -1$.` },
+        { question: R`Quel est le signe de $ax^2+bx+c$ si $\Delta < 0$ ?`, reponse: R`Toujours le signe de a, et il n'est jamais nul.` },
       ],
+      origineCartes: ['signe-trinome:0', null, null],
       utilise: [
         { cible: '4e/fonction-second-degre#etudier', poids: 'utile', rappel: 'Le signe de a donne l\'allure : si $a > 0$, la parabole est ouverte vers le haut et a un **minimum** ; si $a < 0$, elle est ouverte vers le bas et a un **maximum**. Le terme c est l\'ordonnée à l\'origine : $f(0) = c$. Tableau de signes : à l\'extérieur des zéros, f(x) a le signe de a ; entre les zéros, le signe opposé.' },
       ],
+      origineBlocs: ['signe-trinome:0', 'signe-trinome:1', 'signe-trinome:2', 'signe-trinome:3', 'signe-trinome:4', 'signe-trinome:5', null],
       blocks: [
         { kind: 'video', title: 'Étudier le signe d\'un trinôme', youtubeId: 'gZ82w5l4vWQ' },
         {
@@ -1014,7 +1255,7 @@ export const equationsInequationsSecondDegre: ChapterContent = {
               kind: 'para',
               text:
                 'On suppose d\'abord $\\Delta > 0$, avec deux racines $x_1 < x_2$. On a ' +
-                'démontré au point [[#resoudre]] que $ax^2+bx+c = a(x-x_1)(x-x_2)$. Le signe du trinôme ' +
+                'démontré au point [[#factoriser-ecrire]] que $ax^2+bx+c = a(x-x_1)(x-x_2)$. Le signe du trinôme ' +
                 'est donc celui d\'un produit de trois facteurs : $a$, $x-x_1$ et $x-x_2$.',
             },
             {
@@ -1100,6 +1341,50 @@ export const equationsInequationsSecondDegre: ChapterContent = {
             },
           ],
         },
+        {
+          kind: 'exemple',
+          badge: R`a < 0 : les signes s'inversent`,
+          formula: R`Étudie le signe de $-x^2+2x+3$, puis celui de $-(x-3)^2$.`,
+          steps: [
+            { tag: '1 — racines', text: R`$\Delta = 4+12 = 16$, donc $x = \dfrac{-2 \pm 4}{-2}$ : $x_1 = -1$ et $x_2 = 3$` },
+            { tag: '2 — signe de a', text: R`$a = -1 < 0$ : le trinôme est négatif à l'extérieur des racines, positif entre elles` },
+            { tag: 'second trinôme', text: R`$-(x-3)^2$ a une racine double, 3, et $a = -1 < 0$ : il est négatif partout, et nul seulement en 3` },
+          ],
+          result: { tag: 'à retenir', text: R`Le signe de a décide de tout : si $a < 0$, tous les signes s'inversent.` },
+        },
+      ],
+    },
+
+    {
+      id: 'inequation-second-degre',
+      number: 7,
+      title: R`Résoudre une inéquation du second degré`,
+      kicker: R`tout à gauche, tableau de signes, intervalles — la notation à crochets inversés`,
+      titreCourt: R`Inéquation du second degré`,
+      partie: R`Étudier un signe`,
+      // Redécoupage du 17/12/2026 (synthèses du manuel) : point nouveau, fait de blocs d'anciens points.
+      essentiel: [
+        R`Pour résoudre une inéquation : tout à gauche, tableau de signes, intervalles qui conviennent au symbole, puis S.`,
+        'Crochet ouvert vers l\'intérieur : borne exclue ; vers l\'extérieur : borne incluse. $-\\infty$ et $+\\infty$ ne sont jamais inclus.',
+      ],
+      enTroisPhrases: [
+        R`Une inéquation du second degré se résout avec le tableau de signes du trinôme.`,
+        R`On passe tout à gauche, puis on garde les intervalles qui conviennent au symbole.`,
+        R`Crochet ouvert vers l'intérieur : borne exclue ; $-\infty$ et $+\infty$ ne sont jamais inclus.`,
+      ],
+      cartes: [
+        { question: 'Résous $x^2 - x - 6 \\geq 0$.', reponse: 'Racines −2 et 3, $a > 0$ : $S = ]-\\infty;-2] \\cup [3;+\\infty[$.' },
+        { question: 'Résous $x^2 + x + 1 < 0$.', reponse: '$\\Delta = -3 < 0$ et $a > 0$ : le trinôme est toujours positif, donc $S = \\varnothing$.' },
+        { question: 'Dans $]-2;3]$, quelles bornes sont incluses ?', reponse: 'Seulement 3 : −2 est exclu (crochet ouvert vers l\'intérieur).' },
+        { question: R`Quelle est la première chose à faire pour résoudre $x^2 < 4x$ ?`, reponse: R`Tout passer à gauche : $x^2-4x < 0$, puis $x(x-4) < 0$.` },
+      ],
+      origineCartes: ['signe-trinome:1', 'signe-trinome:2', 'signe-trinome:3', null],
+      origineBlocs: [null, 'signe-trinome:6', 'signe-trinome:7', 'signe-trinome:8', null, null, 'signe-trinome:9', 'signe-trinome:10', 'signe-trinome:11', 'signe-trinome:12', 'signe-trinome:13', 'signe-trinome:14', 'signe-trinome:15', 'signe-trinome:16', 'signe-trinome:17', 'signe-trinome:18', 'signe-trinome:19', 'signe-trinome:20', 'signe-trinome:21', 'signe-trinome:22', 'signe-trinome:23'],
+      blocks: [
+        {
+          kind: 'para',
+          text: R`Une inéquation du second degré se résout avec le signe d'un trinôme (point [[#etudier-signe]]). Il reste à bien écrire la réponse : avec des intervalles.`,
+        },
         { kind: 'subheading', text: 'La notation à crochets inversés' },
         {
           kind: 'para',
@@ -1121,6 +1406,27 @@ export const equationsInequationsSecondDegre: ChapterContent = {
             '[−2 ; 3] — intervalle fermé, les deux bornes incluses.',
             ']−∞ ; −2] ∪ [3 ; +∞[ — un « extérieur » fermé, en deux morceaux réunis par ∪ (on lit « union »).',
           ],
+        },
+        {
+          kind: 'methode',
+          label: 'Méthode — résoudre une inéquation du second degré',
+          items: [
+            R`Passe tout du même côté : le côté droit doit valoir 0.`,
+            R`Calcule les racines du trinôme, puis fais son tableau de signes.`,
+            R`Repère dans le tableau les intervalles qui conviennent au symbole.`,
+            R`Écris l'ensemble-solution S, avec les bons crochets.`,
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'les 4 temps, avec a < 0',
+          formula: R`Résous $-x^2+5 \le -4x$.`,
+          steps: [
+            { tag: '1 — tout à gauche', text: R`$-x^2+4x+5 \le 0$` },
+            { tag: '2 — racines et signes', text: R`$\Delta = 16+20 = 36$, donc $x = \dfrac{-4 \pm 6}{-2}$ : $-1$ et $5$. Comme $a < 0$, le trinôme est négatif à l'extérieur des racines.` },
+            { tag: '3 — intervalles qui conviennent', text: R`$x \le -1$ ou $x \ge 5$` },
+          ],
+          result: { tag: '4 — solution', text: R`$S = ]-\infty;-1] \cup [5;+\infty[$` },
         },
         {
           kind: 'exemple',
@@ -1394,13 +1700,14 @@ export const equationsInequationsSecondDegre: ChapterContent = {
         },
       ],
     },
+
     {
       id: 'signe-produit',
-      number: 3,
+      number: 8,
       title: 'Signe d\'un produit de plusieurs facteurs',
       kicker: 'le même principe, appliqué à 2 ou 3 facteurs à la fois',
       titreCourt: 'Signe d\'un produit',
-      partie: 'Résoudre, puis étudier un signe',
+      partie: 'Étudier un signe',
       essentiel: [
         'Chaque facteur a sa ligne dans le tableau. Le produit se lit colonne par colonne. ' +
         'Un nombre **impair** de facteurs négatifs donne un produit négatif ; sinon, il est ' +
@@ -1648,11 +1955,23 @@ export const equationsInequationsSecondDegre: ChapterContent = {
           chantier: '4e',
           whereLabel: '4e → « 5. Tableau de signes à plusieurs facteurs »',
         },
+        {
+          kind: 'exemple',
+          badge: R`degré 3 : factoriser d'abord`,
+          formula: R`Résous $x^3 \le x^2+6x$.`,
+          steps: [
+            { tag: 'tout à gauche, puis x en évidence', text: R`$x^3-x^2-6x \le 0 \iff x(x^2-x-6) \le 0 \iff x(x+2)(x-3) \le 0$` },
+            { tag: 'racines triées', text: R`$-2$, $0$ et $3$ : une ligne par facteur dans le tableau de signes` },
+            { tag: 'signe du produit', text: R`négatif pour $x < -2$, positif entre $-2$ et $0$, négatif entre $0$ et $3$, positif après $3$` },
+          ],
+          result: { tag: 'solution', text: R`$S = ]-\infty;-2] \cup [0;3]$` },
+        },
       ],
     },
+
     {
       id: 'simplifier',
-      number: 4,
+      number: 9,
       title: 'Simplifier une fraction rationnelle',
       kicker: 'tout factoriser d\'abord, éliminer ensuite ce qui est identique',
       titreCourt: 'Simplifier une fraction',
@@ -1792,9 +2111,10 @@ export const equationsInequationsSecondDegre: ChapterContent = {
         },
       ],
     },
+
     {
       id: 'inconnue-denominateur',
-      number: 5,
+      number: 10,
       title: 'L\'inconnue au dénominateur',
       kicker: 'résoudre, puis toujours écarter les racines étrangères',
       titreCourt: 'L\'inconnue au dénominateur',
@@ -1926,11 +2246,61 @@ export const equationsInequationsSecondDegre: ChapterContent = {
           chantier: '4e',
           whereLabel: '4e → « 4. L\'inconnue au dénominateur »',
         },
+        {
+          kind: 'exempleLibre',
+          label: 'Exemple résolu — où une courbe et une droite se coupent-elles ?',
+          blocks: [
+            {
+              kind: 'para',
+              text: R`La courbe de $f(x) = \dfrac{2}{x+2}$ et la droite $y = x-1$ se coupent-elles ? Si oui, en quels points ?`,
+            },
+            {
+              kind: 'illustration',
+              illustration: {
+                kind: 'curvePlot',
+                curves: [
+                  { fn: (x) => 2 / (x + 2), tone: 'accent', xMin: -6, xMax: -2.4 },
+                  { fn: (x) => 2 / (x + 2), tone: 'accent', xMin: -1.6, xMax: 4 },
+                  { fn: (x) => x - 1, tone: 'good', xMin: -5, xMax: 4 },
+                ],
+                fixedYRange: { min: -6, max: 6 },
+                verticalAsymptotes: [{ x: -2, label: 'x = −2' }],
+                xMin: -6,
+                xMax: 4,
+                xTicks: [],
+                points: [
+                  { x: (-1 + Math.sqrt(17)) / 2, y: (-3 + Math.sqrt(17)) / 2, label: 'A', tone: 'bad', labelPos: 'above' },
+                  { x: (-1 - Math.sqrt(17)) / 2, y: (-3 - Math.sqrt(17)) / 2, label: 'B', tone: 'bad', labelPos: 'left' },
+                ],
+                xAxisLabel: 'x',
+                yAxisLabel: 'y',
+                caption: R`La courbe de $\dfrac{2}{x+2}$ (deux morceaux, de part et d'autre de $x = -2$) et la droite $y = x-1$ (en vert) se coupent en A et en B.`,
+              },
+            },
+            {
+              kind: 'para',
+              text: R`**CE.** Le dénominateur ne peut pas être nul : $x \neq -2$.`,
+            },
+            {
+              kind: 'para',
+              text: R`**Résoudre** $\dfrac{2}{x+2} = x-1$. On multiplie les deux côtés par $x+2$ : $2 = (x-1)(x+2) = x^2+x-2$. Donc $x^2+x-4 = 0$.`,
+            },
+            {
+              kind: 'para',
+              text: R`$\Delta = 1+16 = 17$, donc $x = \dfrac{-1+\sqrt{17}}{2} \approx 1{,}56$ ou $x = \dfrac{-1-\sqrt{17}}{2} \approx -2{,}56$. Aucune de ces valeurs ne vaut $-2$ : on garde les deux.`,
+            },
+            {
+              kind: 'para',
+              text: R`La courbe et la droite se coupent donc en deux points, un sur chaque morceau de la courbe. Pour leurs ordonnées, on remplace x dans $y = x-1$.`,
+            },
+          ],
+        },
       ],
     },
+
     {
       id: 'inequations-rationnelles',
-      number: 6,
+      number: 11,
       title: 'Inéquations rationnelles',
       kicker: 'une grille de quotient, avec une valeur « non définie » à part entière',
       titreCourt: 'Inéquations rationnelles',
@@ -2132,11 +2502,23 @@ export const equationsInequationsSecondDegre: ChapterContent = {
           chantier: '4e',
           whereLabel: '4e → « 6. Inéquations rationnelles »',
         },
+        {
+          kind: 'exemple',
+          badge: 'un nombre et son inverse',
+          formula: R`Quels réels sont supérieurs ou égaux à leur inverse ? Résous $x \ge \dfrac{1}{x}$.`,
+          steps: [
+            { tag: 'CE, puis tout à gauche', text: R`$x \neq 0$ ; $x - \dfrac{1}{x} \ge 0 \iff \dfrac{x^2-1}{x} \ge 0 \iff \dfrac{(x-1)(x+1)}{x} \ge 0$` },
+            { tag: 'tableau de signes', text: R`quotient négatif pour $x < -1$, positif entre $-1$ et $0$, ∄ en $0$, négatif entre $0$ et $1$, positif après $1$` },
+            { tag: 'le piège', text: R`multiplier par x pour trouver $x^2 \ge 1$ ferait perdre les solutions entre $-1$ et $0$, car x y est négatif` },
+          ],
+          result: { tag: 'solution', text: R`$S = [-1;0[ \cup [1;+\infty[$ — la valeur 0 reste exclue` },
+        },
       ],
     },
+
     {
       id: 'contexte',
-      number: 7,
+      number: 12,
       title: 'Équations et inéquations en contexte',
       kicker: 'poser, résoudre, confronter chaque solution au domaine de validité',
       titreCourt: 'Équations en contexte',
@@ -2308,11 +2690,34 @@ export const equationsInequationsSecondDegre: ChapterContent = {
           chantier: '4e',
           whereLabel: '4e → « 119. Problèmes avec une fraction »',
         },
+        {
+          kind: 'exemple',
+          badge: R`une allée autour d'un massif`,
+          formula: R`Un jardin carré mesure 10 m de côté. Tout autour, on garde une allée de largeur x. Au centre reste un massif de fleurs carré. On veut que le massif et l'allée aient la même aire. Que vaut x ?`,
+          steps: [
+            { tag: R`poser l'équation`, text: R`le massif a pour côté $10-2x$ ; il occupe la moitié des $100$ m² : $(10-2x)^2 = 50$` },
+            { tag: 'domaine de validité', text: R`$0 < x < 5$, donc $10-2x > 0$` },
+            { tag: 'résoudre', text: R`$10-2x = \sqrt{50} = 5\sqrt{2}$ ; la valeur $-5\sqrt{2}$ est rejetée, car un côté est positif` },
+          ],
+          result: { tag: 'réponse', text: R`$x = 5-\dfrac{5\sqrt{2}}{2} \approx 1{,}46$ m` },
+        },
+        {
+          kind: 'exemple',
+          badge: 'un prix et une quantité',
+          formula: R`Avec 60 €, Léa achète n livres, tous au même prix. Si chaque livre coûtait 1 € de moins, elle en aurait 3 de plus pour la même somme. Combien en achète-t-elle ?`,
+          steps: [
+            { tag: R`poser l'équation`, text: R`un livre coûte $\dfrac{60}{n}$ € ; avec 1 € de moins : $\dfrac{60}{n} - \dfrac{60}{n+3} = 1$, avec $n > 0$` },
+            { tag: 'multiplier par n(n + 3)', text: R`$60(n+3) - 60n = n(n+3) \iff n^2+3n-180 = 0$` },
+            { tag: 'racines', text: R`$\Delta = 9+720 = 729 = 27^2$ : $n = 12$ ou $n = -15$ ; on rejette $-15$, un nombre de livres est positif` },
+          ],
+          result: { tag: 'réponse', text: R`12 livres à 5 € (avec 15 livres à 4 €, on paie aussi 60 €).` },
+        },
       ],
     },
+
     {
       id: 'revision',
-      number: 8,
+      number: 13,
       title: 'Révision — vrai ou faux',
       kicker: '360 affirmations, 11 thèmes, de Viète aux inéquations rationnelles',
       titreCourt: 'Révision : vrai ou faux',

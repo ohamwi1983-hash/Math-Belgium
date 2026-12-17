@@ -691,7 +691,7 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
         { question: '$\\sqrt{x+2} = x$ : quelle condition de validité, et quelle solution ?', reponse: '$x \\geq 0$ : des candidates 2 et −1, seule $x = 2$ est gardée.' },
       ],
       utilise: [
-        { cible: '4e/equations-inequations-second-degre#resoudre', poids: 'indispensable', rappel: 'Pour $ax^2+bx+c=0$ : $\\Delta = b^2-4ac$. Si $\\Delta>0$, deux solutions $x = \\dfrac{-b\\pm\\sqrt{\\Delta}}{2a}$ ; si $\\Delta=0$, une racine double ; si $\\Delta<0$, aucune solution réelle.' },
+        { cible: '4e/equations-inequations-second-degre#formule-discriminant', poids: 'indispensable', rappel: 'Pour $ax^2+bx+c=0$ : $\\Delta = b^2-4ac$. Si $\\Delta>0$, deux solutions $x = \\dfrac{-b\\pm\\sqrt{\\Delta}}{2a}$ ; si $\\Delta=0$, une racine double ; si $\\Delta<0$, aucune solution réelle.' },
       ],
       blocks: [
         { kind: 'video', title: 'Étudier algébriquement une fonction de référence', youtubeId: '0CERKsS8qiA' },
