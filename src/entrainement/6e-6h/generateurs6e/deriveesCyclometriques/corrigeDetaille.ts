@@ -16,7 +16,7 @@ import {
   formatVLatexB,
 } from "../../ui6e/formatDeriveesCyclometriques";
 import { type Q, q } from "../../ui6e/corrigeIntegrales1";
-import { COURS_DERIVEES, DERIVEE_ARC_U, NOM_ARC, finaliser, justif, ligne, lignesPropres } from "../../ui6e/corrigeReciproques";
+import { COURS_COMPOSER_ARC, COURS_DERIVEES_ARC, COURS_EQUATIONS_ARC, DERIVEE_ARC_U, NOM_ARC, finaliser, justif, ligne, lignesPropres } from "../../ui6e/corrigeReciproques";
 
 /**
  * Corrigé détaillé « comme au tableau » de `6gen4` (dérivées des fonctions cyclométriques) — règle
@@ -136,22 +136,22 @@ function ecransA(e: Extract<E, { famille: "A" }>): Ecran[] {
   switch (e.uType) {
     case "affine":
       up = String(e.a);
-      utU = [texte(`u est une fonction affine : sa dérivée est son coefficient de x ${COURS_DERIVEES}.`)];
+      utU = [texte(`u est une fonction affine : sa dérivée est son coefficient de x ${COURS_DERIVEES_ARC}.`)];
       lignesU = [ligne(`u(x)=${U}`), ligne(`u'(x)=${up}`, "dérivée d'une fonction affine")];
       break;
     case "puissance":
       up = e.n - 1 === 1 ? `${e.n}x` : `${e.n}x^{${e.n - 1}}`;
-      utU = [latex("(x^{n})'=n\\,x^{n-1}"), texte(` ${COURS_DERIVEES}.`)];
+      utU = [latex("(x^{n})'=n\\,x^{n-1}"), texte(` ${COURS_DERIVEES_ARC}.`)];
       lignesU = [ligne(`u(x)=${U}`), ligne(`u'(x)=${up}`, justif({ l: "(x^{n})'=n\\,x^{n-1}" }))];
       break;
     case "racine":
       up = `\\dfrac{${e.a}}{2\\sqrt{${ax(e.a)}}}`;
-      utU = [latex("(\\sqrt{v})'=\\dfrac{v'}{2\\sqrt{v}}"), texte(` ${COURS_DERIVEES}.`)];
+      utU = [latex("(\\sqrt{v})'=\\dfrac{v'}{2\\sqrt{v}}"), texte(` ${COURS_DERIVEES_ARC}.`)];
       lignesU = [ligne(`u(x)=${U}`), ligne(`u'(x)=\\dfrac{(${ax(e.a)})'}{2\\sqrt{${ax(e.a)}}}`, justif({ l: "(\\sqrt{v})'=\\dfrac{v'}{2\\sqrt{v}}" })), ligne(`=${up}`, justif({ l: `(${ax(e.a)})'=${e.a}` }))];
       break;
     case "reciproque":
       up = `-\\dfrac{${e.kPrime}}{x^{2}}`;
-      utU = [latex("\\left(\\dfrac{1}{x}\\right)'=-\\dfrac{1}{x^{2}}"), texte(` ${COURS_DERIVEES}.`)];
+      utU = [latex("\\left(\\dfrac{1}{x}\\right)'=-\\dfrac{1}{x^{2}}"), texte(` ${COURS_DERIVEES_ARC}.`)];
       lignesU = [
         ligne(`u(x)=${U}`),
         ...(e.kPrime === 1 ? [] : [ligne(`=${e.kPrime}\\cdot\\dfrac{1}{x}`)]),
@@ -202,7 +202,7 @@ function ecransA(e: Extract<E, { famille: "A" }>): Ecran[] {
   return [
     { ut: utU, lignes: lignesU, res: `u'(x)=${up}` },
     {
-      ut: [texte("Règle de la chaîne : "), latex(DERIVEE_ARC_U[arc]), texte(", avec u et u′ de l'étape a ; la constante a une dérivée nulle "), texte(`${COURS_DERIVEES}.`)],
+      ut: [texte("Règle de la chaîne : "), latex(DERIVEE_ARC_U[arc]), texte(", avec u et u′ de l'étape a ; la constante a une dérivée nulle "), texte(`${COURS_DERIVEES_ARC}.`)],
       lignes: lignesPropres(fin),
       res: `f'(x)=${res}`,
       pg: arc === "arccos" ? [texte("La dérivée de arccos porte un signe − : il ne faut pas l'oublier.")] : [texte("On n'oublie pas de multiplier par u′ (règle de la chaîne).")],
@@ -237,10 +237,10 @@ function ecransB(e: Extract<E, { famille: "B" }>): Ecran[] {
     ligne(`f'(x)=${res}`, "on additionne les deux termes"),
   ];
   return [
-    { ut: [texte(`u(x) est une fonction linéaire : sa dérivée est son coefficient ${COURS_DERIVEES}.`)], lignes: [ligne(`u(x)=${ux}`), ligne(`u'(x)=${e.m}`, "dérivée d'une fonction linéaire")], res: `u'(x)=${e.m}` },
-    { ut: [texte("Règle de la chaîne : "), latex(DERIVEE_ARC_U[arc]), texte(` ${COURS_DERIVEES}.`)], lignes: lignesPropres(lignesArc), res: `\\left(${NOM_ARC[arc]}\\left(${V}\\right)\\right)'=${derV}`, pg: simple ? undefined : [texte("La règle de la chaîne fait apparaître le facteur "), latex(`v'(x)=${vp}`), texte(" au numérateur.")] },
+    { ut: [texte(`u(x) est une fonction linéaire : sa dérivée est son coefficient ${COURS_DERIVEES_ARC}.`)], lignes: [ligne(`u(x)=${ux}`), ligne(`u'(x)=${e.m}`, "dérivée d'une fonction linéaire")], res: `u'(x)=${e.m}` },
+    { ut: [texte("Règle de la chaîne : "), latex(DERIVEE_ARC_U[arc]), texte(` ${COURS_DERIVEES_ARC}.`)], lignes: lignesPropres(lignesArc), res: `\\left(${NOM_ARC[arc]}\\left(${V}\\right)\\right)'=${derV}`, pg: simple ? undefined : [texte("La règle de la chaîne fait apparaître le facteur "), latex(`v'(x)=${vp}`), texte(" au numérateur.")] },
     {
-      ut: [texte("Règle du produit "), latex("(uv)'=u'v+uv'"), texte(`, avec les dérivées des étapes a et b ${COURS_DERIVEES}.`)],
+      ut: [texte("Règle du produit "), latex("(uv)'=u'v+uv'"), texte(`, avec les dérivées des étapes a et b ${COURS_DERIVEES_ARC}.`)],
       lignes: lignesPropres(fin),
       res: `f'(x)=${res}`,
       pg: [texte("La règle du produit donne deux termes : on n'oublie pas "), latex(`${e.m}${NOM_ARC[arc]}\\left(${V}\\right)`), texte(".")],
@@ -289,10 +289,10 @@ function ecransC(e: Extract<E, { famille: "C" }>): Ecran[] {
   const res = `\\dfrac{${num}}{\\left(1-${A2}\\right)${R}}`;
   fin.push(ligne(`=${res}`, justif("on multiplie numérateur et dénominateur par ", { l: R })));
   return [
-    { ut: [texte("Règle de la chaîne : "), latex(DERIVEE_ARC_U[arc]), texte(` ${COURS_DERIVEES}.`)], lignes: lignesN, res: `N'(x)=${nPrime}` },
-    { ut: [latex("(\\sqrt{v})'=\\dfrac{v'}{2\\sqrt{v}}"), texte(` ${COURS_DERIVEES}.`)], lignes: lignesD, res: `D'(x)=${dPrime}` },
+    { ut: [texte("Règle de la chaîne : "), latex(DERIVEE_ARC_U[arc]), texte(` ${COURS_DERIVEES_ARC}.`)], lignes: lignesN, res: `N'(x)=${nPrime}` },
+    { ut: [latex("(\\sqrt{v})'=\\dfrac{v'}{2\\sqrt{v}}"), texte(` ${COURS_DERIVEES_ARC}.`)], lignes: lignesD, res: `D'(x)=${dPrime}` },
     {
-      ut: [texte("Règle du quotient "), latex("\\left(\\dfrac{N}{D}\\right)'=\\dfrac{N'D-ND'}{D^{2}}"), texte(`, avec N′ et D′ des étapes a et b ${COURS_DERIVEES}.`)],
+      ut: [texte("Règle du quotient "), latex("\\left(\\dfrac{N}{D}\\right)'=\\dfrac{N'D-ND'}{D^{2}}"), texte(`, avec N′ et D′ des étapes a et b ${COURS_DERIVEES_ARC}.`)],
       lignes: lignesPropres(fin),
       res: `f'(x)=${res}`,
       pg: [texte("Le signe − de la règle du quotient et celui de D′ se compensent : le second terme du numérateur est ajouté.")],
@@ -343,16 +343,16 @@ function ecransD(e: Extract<E, { famille: "D" }>): Ecran[] {
     ligne(`f'(x)=${fracK(q(sinHaut ? e.a : -e.a, 2), "\\pi", "R(x)\\,D(x)^{2}")}`, "on remplace S(x) dans la forme brute de l'étape c et on simplifie"),
   ];
   return [
-    { ut: [texte("Règle de la chaîne : "), latex(DERIVEE_ARC_U[haut]), texte(` ${COURS_DERIVEES}.`)], lignes: lignesPropres(lignesUn("N", haut, nP)), res: `N'(x)=${nP}` },
-    { ut: [texte("Règle de la chaîne : "), latex(DERIVEE_ARC_U[bas]), texte(` ${COURS_DERIVEES}.`)], lignes: lignesPropres(lignesUn("D", bas, dP)), res: `D'(x)=${dP}` },
+    { ut: [texte("Règle de la chaîne : "), latex(DERIVEE_ARC_U[haut]), texte(` ${COURS_DERIVEES_ARC}.`)], lignes: lignesPropres(lignesUn("N", haut, nP)), res: `N'(x)=${nP}` },
+    { ut: [texte("Règle de la chaîne : "), latex(DERIVEE_ARC_U[bas]), texte(` ${COURS_DERIVEES_ARC}.`)], lignes: lignesPropres(lignesUn("D", bas, dP)), res: `D'(x)=${dP}` },
     {
-      ut: [texte("Règle du quotient "), latex("\\left(\\dfrac{N}{D}\\right)'=\\dfrac{N'D-ND'}{D^{2}}"), texte(`, avec N′ et D′ des étapes a et b ${COURS_DERIVEES}.`)],
+      ut: [texte("Règle du quotient "), latex("\\left(\\dfrac{N}{D}\\right)'=\\dfrac{N'D-ND'}{D^{2}}"), texte(`, avec N′ et D′ des étapes a et b ${COURS_DERIVEES_ARC}.`)],
       lignes: lignesBrut,
       res: `f'(x)=${brut}`,
       pg: [texte("Les dérivées de arcsin et de arccos sont opposées : la différence N′D − ND′ devient une somme.")],
     },
     {
-      ut: [texte("Pour tout u de [−1 ; 1], "), latex("\\arcsin u+\\arccos u=\\dfrac{\\pi}{2}"), texte(` ${COURS_DERIVEES}.`)],
+      ut: [texte("Pour tout u de [−1 ; 1], "), latex("\\arcsin u+\\arccos u=\\dfrac{\\pi}{2}"), texte(` ${COURS_EQUATIONS_ARC}.`)],
       lignes: lignesSimpl,
       res: `f'(x)=${simpl}`,
     },
@@ -382,9 +382,9 @@ function ecransE(e: Extract<E, { famille: "E" }>): Ecran[] {
     fin = [ligne(`f'(x)=\\dfrac{w'(x)}{2\\sqrt{w(x)}}`, justif("règle de la chaîne, ", { l: "(\\sqrt{w})'=\\dfrac{w'}{2\\sqrt{w}}" })), ligne(`=\\dfrac{${wP}}{2\\sqrt{${W}}}`, "on remplace"), ligne(`=${res}`, "on simplifie la fraction de fraction")];
   }
   return [
-    { ut: [texte("Règle de la chaîne : "), latex(DERIVEE_ARC_U[arc]), texte(` ${COURS_DERIVEES}.`)], lignes: lignesPropres(lignesW), res: `w'(x)=${wP}` },
+    { ut: [texte("Règle de la chaîne : "), latex(DERIVEE_ARC_U[arc]), texte(` ${COURS_DERIVEES_ARC}.`)], lignes: lignesPropres(lignesW), res: `w'(x)=${wP}` },
     {
-      ut: [texte(e.gType === "carre" ? "La dernière opération est le carré : " : "La dernière opération est la racine carrée : "), latex(e.gType === "carre" ? "(w^{2})'=2w\\,w'" : "(\\sqrt{w})'=\\dfrac{w'}{2\\sqrt{w}}"), texte(`, avec w′ de l'étape a ${COURS_DERIVEES}.`)],
+      ut: [texte(e.gType === "carre" ? "La dernière opération est le carré : " : "La dernière opération est la racine carrée : "), latex(e.gType === "carre" ? "(w^{2})'=2w\\,w'" : "(\\sqrt{w})'=\\dfrac{w'}{2\\sqrt{w}}"), texte(`, avec w′ de l'étape a ${COURS_DERIVEES_ARC}.`)],
       lignes: lignesPropres(fin),
       res: `f'(x)=${res}`,
       pg: [texte("On dérive d'abord l'opération qui encadre tout (le carré ou la racine), puis on multiplie par w′.")],
@@ -427,12 +427,12 @@ function ecransF(e: Extract<E, { famille: "F" }>): Ecran[] {
   const fSimple = memeFonction ? A : R;
   return [
     {
-      ut: [texte("Règle de la chaîne à deux niveaux : la fonction trigonométrique, puis l'arcfonction "), latex(DERIVEE_ARC_U[arc]), texte(` ${COURS_DERIVEES}.`)],
+      ut: [texte("Règle de la chaîne à deux niveaux : la fonction trigonométrique, puis l'arcfonction "), latex(DERIVEE_ARC_U[arc]), texte(` ${COURS_DERIVEES_ARC}.`)],
       lignes: lignesPropres(lignesBrute),
       res: `f'(x)=${brute}`,
     },
     {
-      ut: [texte("Identités : "), latex(`\\cos(\\arccos u)=u`), texte(", "), latex("\\sin(\\arcsin u)=u"), texte(", "), latex("\\sin(\\arccos u)=\\cos(\\arcsin u)=\\sqrt{1-u^{2}}"), texte(` ${COURS_DERIVEES}.`)],
+      ut: [texte("Identités : "), latex(`\\cos(\\arccos u)=u`), texte(", "), latex("\\sin(\\arcsin u)=u"), texte(", "), latex("\\sin(\\arccos u)=\\cos(\\arcsin u)=\\sqrt{1-u^{2}}"), texte(` ${COURS_COMPOSER_ARC}.`)],
       lignes: lignesPropres(lignesSimpl),
       res: `f'(x)=${res}`,
       verif: { fr: [texte("En simplifiant d'abord f : "), latex(`f(x)=${fSimple}`), texte(", dont la dérivée est la même.")] },
@@ -454,9 +454,9 @@ function ecransG(e: Extract<E, { famille: "G" }>): Ecran[] {
     const derW = fracK(q(2 * s), "x", denArc(arc, carre));
     const res = fracK(q(-2 * s * e.k), "x", `${arc === "arctan" ? `\\left(1+${carre}\\right)` : `\\sqrt{1-${carre}}\\,`}\\left(${W}\\right)^{2}`);
     return [
-      { ut: [texte(`v(x) = x² + c : on dérive terme à terme ${COURS_DERIVEES}.`)], lignes: [ligne(`v(x)=${V}`), ligne("v'(x)=2x", justif("la constante a une dérivée nulle, ", { l: "(x^{2})'=2x" }))], res: "v'(x)=2x" },
+      { ut: [texte(`v(x) = x² + c : on dérive terme à terme ${COURS_DERIVEES_ARC}.`)], lignes: [ligne(`v(x)=${V}`), ligne("v'(x)=2x", justif("la constante a une dérivée nulle, ", { l: "(x^{2})'=2x" }))], res: "v'(x)=2x" },
       {
-        ut: [latex("\\left(\\dfrac{k}{w}\\right)'=-\\dfrac{k\\,w'}{w^{2}}"), texte(" avec "), latex(`w=${W}`), texte(", puis la règle de la chaîne "), latex(DERIVEE_ARC_U[arc]), texte(` ${COURS_DERIVEES}.`)],
+        ut: [latex("\\left(\\dfrac{k}{w}\\right)'=-\\dfrac{k\\,w'}{w^{2}}"), texte(" avec "), latex(`w=${W}`), texte(", puis la règle de la chaîne "), latex(DERIVEE_ARC_U[arc]), texte(` ${COURS_DERIVEES_ARC}.`)],
         lignes: lignesPropres([
           ligne(`w(x)=${W}`),
           ligne(`w'(x)=${derArcSubst(arc, "2x", V)}`, formuleArc(arc)),
@@ -487,12 +487,12 @@ function ecransG(e: Extract<E, { famille: "G" }>): Ecran[] {
   }
   return [
     {
-      ut: [latex("\\left(\\dfrac{k}{w}\\right)'=-\\dfrac{k\\,w'}{w^{2}}"), texte(` ${COURS_DERIVEES}.`)],
+      ut: [latex("\\left(\\dfrac{k}{w}\\right)'=-\\dfrac{k\\,w'}{w^{2}}"), texte(` ${COURS_DERIVEES_ARC}.`)],
       lignes: [ligne(`u(x)=${U}`), ligne(`u'(x)=${uP}`, justif({ l: "\\left(\\dfrac{k}{w}\\right)'=-\\dfrac{k\\,w'}{w^{2}}" }, " avec ", { l: `w=${D}` }, " et ", { l: "w'=1" }))],
       res: `u'(x)=${uP}`,
     },
     {
-      ut: [texte("Règle de la chaîne : "), latex(DERIVEE_ARC_U[arc]), texte(`, avec u et u′ de l'étape a ${COURS_DERIVEES}.`)],
+      ut: [texte("Règle de la chaîne : "), latex(DERIVEE_ARC_U[arc]), texte(`, avec u et u′ de l'étape a ${COURS_DERIVEES_ARC}.`)],
       lignes: lignesPropres(lignesFin),
       res: `f'(x)=${res}`,
       pg: [texte("Ici l'arcfonction encadre la fraction : on applique la règle de la chaîne, pas la règle de dérivation d'un quotient à toute la fonction.")],

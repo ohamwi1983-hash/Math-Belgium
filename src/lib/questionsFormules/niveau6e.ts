@@ -6,7 +6,8 @@ const r = String.raw
 export const FORMULES_6E: BanqueFormules = {
   // ── Ch. 1 — Fonctions réciproques & cyclométriques ─────────────────────────────────────────────
   'fonctions-reciproques-cyclometriques': {
-    reciproques: [
+    // Redécoupage du 17/12/2026 : questions rangées au point où leur formule est enseignée (ids gardés).
+    'definir-reciproque': [
       {
         id: r`$f^{-1}(f(x)) = x$ et $f(f^{-1}(y)) = y$`,
         enonce: r`Si $f$ est injective, que valent $f^{-1}(f(x))$ et $f(f^{-1}(y))$ ?`,
@@ -17,6 +18,8 @@ export const FORMULES_6E: BanqueFormules = {
         enonce: r`Exprime le domaine et l'image de $f^{-1}$ à l'aide du domaine et de l'image de $f$.`,
         corrige: r`$\text{dom}(f^{-1}) = \text{Im}(f)$ et $\text{Im}(f^{-1}) = \text{dom}(f)$.`,
       },
+    ],
+    'trouver-reciproque': [
       {
         id: r`$(a ; b) \in$ graphe de $f \iff (b ; a) \in$ graphe de $f^{-1}$`,
         enonce: r`Quelle propriété relie le graphe de $f$ et celui de $f^{-1}$ ? Que devient un point $(a\,;b)$ du graphe de $f$ ?`,
@@ -27,6 +30,15 @@ export const FORMULES_6E: BanqueFormules = {
         enonce: r`Si $f(x)=\dfrac{ax+b}{cx+d}$ avec $ad-bc\neq0$, donne l'expression de $f^{-1}(x)$.`,
         corrige: r`$f^{-1}(x) = \dfrac{-dx+b}{cx-a}$.`,
       },
+    ],
+    'restreindre-domaine': [
+      {
+        id: r`restriction de x² à ℝ⁺`,
+        enonce: r`Donne la réciproque de la restriction de $x \mapsto x^2$ à $\mathbb{R}^+$, avec ses ensembles de départ et d'arrivée.`,
+        corrige: r`$(f|_{\mathbb{R}^+})^{-1} : \mathbb{R}^+ \to \mathbb{R}^+ : x \mapsto \sqrt{x}$.`,
+      },
+    ],
+    'deriver-reciproque': [
       {
         id: r`$(f^{-1})'(x) = \dfrac{1}{f'(f^{-1}(x))}$`,
         enonce: r`Si $f$ est continue et strictement monotone sur un intervalle, donne l'expression de $(f^{-1})'(x)$ et la condition à vérifier.`,
@@ -38,7 +50,7 @@ export const FORMULES_6E: BanqueFormules = {
         corrige: r`$(f^{-1})'(f(a)) = \dfrac{1}{f'(a)}$, à condition que $f'(a) \neq 0$.`,
       },
     ],
-    cyclometriques: [
+    'definir-arcfonctions': [
       {
         id: r`sin sur $[-\pi/2;\pi/2]$ $\to$ arcsin`,
         enonce: r`Sur quel intervalle restreint-on la fonction $\sin$ pour définir $\arcsin$ ? Donne le domaine et l'image de $\arcsin$.`,
@@ -69,6 +81,8 @@ export const FORMULES_6E: BanqueFormules = {
         enonce: r`Donne les limites de $\arctan(x)$ en $-\infty$ et en $+\infty$, et les asymptotes du graphe qui s'en déduisent.`,
         corrige: r`$\displaystyle\lim_{x \to -\infty} \arctan(x) = -\dfrac{\pi}{2}$ et $\displaystyle\lim_{x \to +\infty} \arctan(x) = \dfrac{\pi}{2}$ : asymptotes horizontales $y = -\dfrac{\pi}{2}$ et $y = \dfrac{\pi}{2}$.`,
       },
+    ],
+    'proprietes-arcfonctions': [
       {
         id: r`$\arcsin(-x) = -\arcsin(x) \quad \arctan(-x) = -\arctan(x)$`,
         enonce: r`Exprime $\arcsin(-x)$, $\arctan(-x)$ et $\arccos(-x)$ en fonction de $\arcsin(x)$, $\arctan(x)$ et $\arccos(x)$.`,
@@ -89,6 +103,8 @@ export const FORMULES_6E: BanqueFormules = {
         enonce: r`Donne les valeurs exactes de $\arctan 1$, $\arctan\sqrt{3}$ et $\arctan\dfrac{\sqrt{3}}{3}$.`,
         corrige: r`$\arctan 1 = \dfrac{\pi}{4}$, $\arctan\sqrt{3} = \dfrac{\pi}{3}$, $\arctan\dfrac{\sqrt{3}}{3} = \dfrac{\pi}{6}$.`,
       },
+    ],
+    'composer-arcfonctions': [
       {
         id: r`$\sin(\arcsin x) = x \quad \cos(\arccos x) = x$`,
         enonce: r`Simplifie $\sin(\arcsin x)$, $\cos(\arccos x)$ et $\tan(\arctan x)$, en précisant pour quels $x$ chaque égalité est valable.`,

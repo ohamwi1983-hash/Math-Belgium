@@ -5,7 +5,7 @@ import { calcul, latex, piege, resultat, texte, utilise } from "../../../export/
 import { construireGrilleSvgCandidatsCyclo } from "../../export6e/svgGraphCyclo";
 import { calculerViewBoxGraphique, formatExpressionLatex } from "../../ui6e/formatGraphiquesCyclometriques";
 import { type Q, piL, q, qAdd, qL, qMul, qNul, qVal } from "../../ui6e/corrigeIntegrales1";
-import { COURS_GRAPHES, NOM_ARC, dec, finaliser, justif, ligne, lignesPropres } from "../../ui6e/corrigeReciproques";
+import { COURS_GRAPHES_ARC, NOM_ARC, dec, finaliser, justif, ligne, lignesPropres } from "../../ui6e/corrigeReciproques";
 
 /**
  * Corrigé détaillé « comme au tableau » de `6gen5` (associer une expression cyclométrique et son
@@ -397,7 +397,7 @@ export function correctionDetailleeGraphiquesCyclometriques(e: E): EtapeCorrecti
       texte("On calcule les caractéristiques de "),
       latex(fx(e)),
       texte(" (domaine, image, extremums, ordonnée à l'origine, parité), puis on cherche le graphique qui les a toutes "),
-      texte(`${COURS_GRAPHES}.`),
+      texte(`${COURS_GRAPHES_ARC}.`),
     ]),
     calcul(SQ, a.lignes),
     { ...resultat(SQ, reponseGraphiquesCyclo(e)), figureHtml: figure },
