@@ -5497,7 +5497,8 @@ en même temps que « Les coniques » (autre worktree) : ajouts localisés dans 
   `verif.mjs` (382), `verif-classe-eleve.mjs` (250), `verif-ordre-points.mjs` (104 ; point 5 « Changement de base » en tête,
   point 2 masqué, 16 points) adaptés ; `verif-page-classe` (306), `verif-compteur` (181), `verif-questions-figees` (71),
   `verif-panneau-eval` (111), `verif-ordre-site` (75) repassent. Non-régression : `purs*.mjs` des redécoupages précédents
-  (`purs-integrales.mjs` suit les liens vers les nouveaux ids, `suiviLog`), `npm run build` complet.
+  (`purs-integrales.mjs` suit les liens vers les nouveaux ids, `suiviLog`), `verif-guide` (1 417), `verif-contenu` (539),
+  `verif-galeries` (225), `npm run build` complet (144 pages).
 
 ## 5e (4h), Chapitre 2 — lots B, C et D de l'audit (générateurs 5gen6–5gen13)
 
