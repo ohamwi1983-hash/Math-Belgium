@@ -80,8 +80,8 @@ export function separerPrecision(texte: string): { texte: string; precision: str
       profondeur--;
       if (profondeur === 0) {
         const avant = t.slice(0, i).trim();
-        // « f(x) », « (a + b) » seul… : ce n'est pas une précision.
-        if (!avant || /[\w\]²³]$/.test(t.slice(0, i))) return { texte: t, precision: null };
+        // « f(x) », « x·(aˣ − 1) », « (a + b) » seul… : ce n'est pas une précision (il faut une espace avant « ( »).
+        if (!avant || !/\s$/.test(t.slice(0, i))) return { texte: t, precision: null };
         return { texte: avant, precision: t.slice(i + 1, -1).trim() };
       }
     }

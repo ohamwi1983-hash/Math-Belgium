@@ -32,6 +32,8 @@ if (CAPTURES) mkdirSync(CAPTURES, { recursive: true })
 
 let ok = 0
 const echecs = []
+/** Générateurs où le type gardé a été vérifié sur le VRAI bouton « Nouvel exercice » du générateur. */
+const reels = []
 const verifier = (c, quoi) => {
   if (c) ok++
   else {
@@ -48,6 +50,9 @@ prendre(avec.find((r) => r.id === 'gen57'), 'maquette (4e)')
 for (const annee of ['5e-4h', '5e-6h', '6e-4h', '6e-6h']) prendre(avec.find((r) => r.chantier === annee && !r.f.repli && r.f.axes.length === 2), `deux rangées (${annee})`)
 prendre(avec.find((r) => !r.f.repli && r.f.axes.length === 1 && r.f.variantes.length >= 3), 'une rangée')
 prendre(avec.find((r) => r.f.repli), 'repli')
+// Applis qui remontent le sélecteur à chaque variante forcée (le type gardé ne doit pas boucler).
+prendre(avec.find((r) => r.id === '56gen12'), 'AppMixte56')
+prendre(avec.find((r) => r.id === '64gen6'), 'AppDeuxCopies64')
 console.log('Générateurs :', choisis.map((c) => `${c.id} (${c.pourquoi})`).join(', '))
 
 const serveur = await demarrerServeur(DIST, PORT)
@@ -141,7 +146,9 @@ async function finirExercice(p, delai = 90000) {
       const choix = p.locator('.entrainement main .options-grid button:visible:enabled, .entrainement main [role="radio"]:visible')
       if (await choix.count()) await choix.first().click().catch(() => {})
     }
-    const valider = p.locator('[data-barre="principal"]:visible:enabled')
+    const valider = p.locator(
+      '[data-barre="principal"]:visible:enabled, .entrainement main button.btn-primary:visible:enabled, .entrainement main button:visible:enabled:text-is("Valider"), .entrainement main button:visible:enabled:text-is("Vérifier")',
+    )
     if (await valider.count()) await valider.first().click().catch(() => {})
     await pause(p, 400)
   }
@@ -257,6 +264,7 @@ async function parcours(gen, { mobile, sombre }) {
       await pause(p, 600)
       e = await etat(p)
       verifier(e.n === n00 + 1 && compatibles.includes(e.id), `${nom} : « ${direct.trim()} » du générateur → même type (${e.id})`)
+      reels.push(gen.id)
     }
     const fini = direct ? false : await finirExercice(p)
     const n0 = (await etat(p)).n
@@ -266,7 +274,8 @@ async function parcours(gen, { mobile, sombre }) {
       await p.locator('.ge-fin-ex .ge-bouton-plein', { hasText: 'Un autre exercice' }).click()
       await pause(p, 700)
       e = await etat(p)
-      verifier(e.n === n0 + 1 && compatibles.includes(e.id), `${nom} : « Un autre exercice » → même type (${e.id})`)
+      verifier(e.n === n0 + 1 && compatibles.includes(e.id), `${nom} : fin d'exercice, « Un autre exercice » (bouton réel du générateur) → même type (${e.id})`)
+      reels.push(gen.id)
       verifier((await p.locator('.ge-fin-ex').count()) === 0, `${nom} : carte de fin refermée`)
     } else {
       const ok2 = await p.evaluate(() => {
@@ -280,7 +289,10 @@ async function parcours(gen, { mobile, sombre }) {
         await pause(p, 600)
         e = await etat(p)
         verifier(e.n === n0 + 1 && compatibles.includes(e.id), `${nom} : « Nouvel exercice » du générateur → même type (${e.id})`)
-      } else console.log(`  (${nom} : fin d'exercice non atteinte et aucun bouton « Nouvel exercice » : vérifié par rechargement seulement)`)
+      } else {
+        const boutons = await p.$$eval('.entrainement main button', (bs) => bs.filter((x) => x.getClientRects().length).map((x) => (x.textContent ?? '').trim().slice(0, 25)).join(' | '))
+        console.log(`  (${nom} : fin d'exercice non atteinte et aucun bouton « Nouvel exercice » : vérifié par rechargement seulement ; boutons : ${boutons})`)
+      }
     }
   }
 
@@ -384,5 +396,7 @@ if (AVANT && CAPTURES) {
 await b.close()
 serveur.close()
 serveurAvant?.close()
+console.log(`Type gardé vérifié sur le vrai bouton du générateur : ${reels.join(', ') || 'aucun'}`)
+verifier(reels.length >= 3, `au moins trois générateurs vérifiés sur leur vrai bouton « Nouvel exercice » (${reels.length})`)
 console.log(`\n${ok} vérifications réussies, ${echecs.length} échec(s).`)
 if (echecs.length) process.exit(1)

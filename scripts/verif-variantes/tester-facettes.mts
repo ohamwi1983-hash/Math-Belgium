@@ -47,6 +47,7 @@ verifier(sansLettre('A avancé — point anguleux') === 'A avancé — point ang
 verifier(sansLettre('Aire du triangle') === 'Aire du triangle', 'mot commençant par une majuscule gardé')
 verifier(egal(separerPrecision('Équation (seuil ponctuel)'), { texte: 'Équation', precision: 'seuil ponctuel' }), 'précision finale mise à part')
 verifier(egal(separerPrecision('Image f(x)'), { texte: 'Image f(x)', precision: null }), '« f(x) » n’est pas une précision')
+verifier(egal(separerPrecision('Produit x·(aˣ − 1)'), { texte: 'Produit x·(aˣ − 1)', precision: null }), '« x·(aˣ − 1) » n’est pas une précision')
 verifier(egal(separerPrecision('Somme (a (b))'), { texte: 'Somme', precision: 'a (b)' }), 'parenthèses imbriquées')
 verifier(egal(separerPrecision('(seul)'), { texte: '(seul)', precision: null }), 'parenthèse seule gardée')
 
