@@ -2695,11 +2695,11 @@ export const equationsInequationsSecondDegre: ChapterContent = {
           badge: R`une allée autour d'un massif`,
           formula: R`Un jardin carré mesure 10 m de côté. Tout autour, on garde une allée de largeur x. Au centre reste un massif de fleurs carré. On veut que le massif et l'allée aient la même aire. Que vaut x ?`,
           steps: [
-            { tag: R`poser l'équation`, text: R`le massif a pour côté $10-2x$ ; il occupe la moitié des $100$ m² : $(10-2x)^2 = 50$` },
+            { tag: R`poser l'équation`, text: R`le massif a pour côté $10-2x$ ; il occupe la moitié des $100\text{ m}^2$ : $(10-2x)^2 = 50$` },
             { tag: 'domaine de validité', text: R`$0 < x < 5$, donc $10-2x > 0$` },
             { tag: 'résoudre', text: R`$10-2x = \sqrt{50} = 5\sqrt{2}$ ; la valeur $-5\sqrt{2}$ est rejetée, car un côté est positif` },
           ],
-          result: { tag: 'réponse', text: R`$x = 5-\dfrac{5\sqrt{2}}{2} \approx 1{,}46$ m` },
+          result: { tag: 'réponse', text: R`$x = 5-\dfrac{5\sqrt{2}}{2} \approx 1{,}46\text{ m}$` },
         },
         {
           kind: 'exemple',
