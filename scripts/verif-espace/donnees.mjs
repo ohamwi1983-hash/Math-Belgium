@@ -109,7 +109,7 @@ export function donnees() {
         seance('b0000000-0000-4000-8000-0000000005a1', C5A, '2026-11-20', 1, '5e-4h', 'suites', ['suites-arithmetiques']),
         seance(S_ANNONCE_5A, C5A, '2026-11-24', 2, '5e-4h', 'suites', ['suites-geometriques'], { evaluation_type: 'annonce', evaluation_parties: ['suites-arithmetiques', 'suites-geometriques'], evaluation_evenement: EV_5A }),
         // 4e C — le devoir donné (séance d'annonce SANS matière vue : elle partira avec le devoir).
-        seance('b0000000-0000-4000-8000-0000000004c1', C4C, '2026-11-23', 3, '4e', 'fonction-second-degre', ['etudier']),
+        seance('b0000000-0000-4000-8000-0000000004c1', C4C, '2026-11-23', 3, '4e', 'fonction-second-degre', ['allure-parabole']),
         seance(S_DEVOIR, C4C, '2026-11-26', 2, '4e', 'fonction-second-degre', [], { devoir: 'Exercices 4 et 5 page 32', devoir_pour: '2026-12-02', devoir_generateurs: ['gen7'] }),
       ],
       pages_classe: [

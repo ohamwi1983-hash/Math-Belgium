@@ -249,7 +249,7 @@ export const fonctionSecondDegre: ChapterContent = {
           items: [
             R`Si $a > 0$, on dit aussi que la **concavité** de la parabole est tournée vers le haut. Si $a < 0$, sa concavité est tournée vers le bas.`,
             R`Compare toujours avec la parabole de $y = x^2$, où $a = 1$. Si $|a| > 1$, la parabole est plus étroite que celle de $y = x^2$. Si $0 < |a| < 1$, elle est plus large.`,
-            R`Deux paraboles qui ont le même coefficient a ont la même forme. Par exemple, $y = 2x^2$ et $y = 2x^2 - 4x + 1$ ont la même ouverture : seule leur place change.`,
+            R`Deux paraboles qui ont le même coefficient $a$ ont la même forme. Par exemple, $y = 2x^2$ et $y = 2x^2 - 4x + 1$ ont la même ouverture : seule leur place change.`,
           ],
         },
         {
@@ -270,7 +270,7 @@ export const fonctionSecondDegre: ChapterContent = {
                 { x: 100, y: 39.37, label: '', tone: 'bad' },
               ],
               textLabels: [
-                { x: 52, y: 16, text: '50 km/h : 10 m', tone: 'good', anchor: 'start' },
+                { x: 47, y: 16, text: '50 km/h : 10 m', tone: 'good', anchor: 'end' },
                 { x: 98, y: 46, text: '100 km/h : 39 m', tone: 'bad', anchor: 'end' },
               ],
               xAxisLabel: 'vitesse v (km/h)',
@@ -278,7 +278,7 @@ export const fonctionSecondDegre: ChapterContent = {
               caption: R`La hauteur de chute qui donne le même choc : $h(v) \approx \dfrac{v^2}{254}$. C'est un morceau de parabole tournée vers le haut. Vitesse doublée, hauteur multipliée par 4.`,
             },
           ],
-          text: R`Une voiture qui heurte un mur s'arrête presque d'un coup. Le choc est aussi violent qu'une chute verticale d'une certaine hauteur h. La physique donne cette hauteur : $h \approx \dfrac{v^2}{254}$, avec la vitesse v en km/h et h en mètres. C'est une fonction du second degré de v, avec $a = \dfrac{1}{254}$, $b = 0$ et $c = 0$. À $50$ km/h, $h \approx 10$ m. À $100$ km/h, la vitesse a doublé, mais $h \approx 39$ m : c'est 4 fois plus haut ! À $120$ km/h, $h \approx 57$ m. C'est l'effet du carré : il explique pourquoi il faut adapter sa vitesse.`,
+          text: R`Une voiture qui heurte un mur s'arrête presque d'un coup. Le choc est aussi violent qu'une chute verticale d'une certaine hauteur $h$. La physique donne cette hauteur : $h \approx \dfrac{v^2}{254}$, avec la vitesse $v$ en km/h et $h$ en mètres. C'est une fonction du second degré de $v$, avec $a = \dfrac{1}{254}$, $b = 0$ et $c = 0$. À $50$ km/h, $h \approx 10$ m. À $100$ km/h, la vitesse a doublé, mais $h \approx 39$ m : c'est 4 fois plus haut ! À $120$ km/h, $h \approx 57$ m. C'est l'effet du carré : il explique pourquoi il faut adapter sa vitesse.`,
         },
       ],
     },
@@ -439,7 +439,7 @@ export const fonctionSecondDegre: ChapterContent = {
         {
           kind: 'exemple',
           badge: 'une bille qui tombe',
-          formula: R`On lâche une bille du haut d'une tour. On mesure la distance d (en m) qu'elle a parcourue après t secondes. Pour $t = 0$, $1$, $2$, $3$ et $4$, on trouve $d = 0$, $5$, $20$, $45$ et $80$. Quelle fonction relie d à t ?`,
+          formula: R`On lâche une bille du haut d'une tour. On mesure la distance $d$ (en m) qu'elle a parcourue après $t$ secondes. Pour $t = 0$, $1$, $2$, $3$ et $4$, on trouve $d = 0$, $5$, $20$, $45$ et $80$. Quelle fonction relie $d$ à $t$ ?`,
           steps: [
             { tag: 'différences premières', text: R`$5$, $15$, $25$ et $35$ : elles ne sont pas constantes, ce n'est pas le premier degré` },
             { tag: 'différences secondes', text: R`$10$, $10$ et $10$ : elles sont constantes, c'est le second degré` },
@@ -644,14 +644,14 @@ export const fonctionSecondDegre: ChapterContent = {
         {
           kind: 'exemple',
           badge: 'le sommet par le milieu des zéros',
-          formula: R`Un ballon est frappé depuis le sol. Après t secondes, sa hauteur (en m) vaut $h(t) = 20t - 5t^2$. Quelle hauteur maximale atteint-il, et quand ?`,
+          formula: R`Un ballon est frappé depuis le sol. Après $t$ secondes, sa hauteur (en m) vaut $h(t) = 20t - 5t^2$. Quelle hauteur maximale atteint-il, et quand ?`,
           steps: [
             { tag: 'mettre t en évidence', text: R`$h(t) = 5t(4 - t)$` },
             { tag: 'les zéros : le départ et le retour au sol', text: R`$h(t) = 0 \iff t = 0$ ou $t = 4$` },
             { tag: 'le milieu des zéros donne l\'axe', text: R`$t_S = \dfrac{0 + 4}{2} = 2$. La formule donne la même chose : $-\dfrac{20}{2 \cdot (-5)} = 2$.` },
             { tag: 'ordonnée du sommet', text: R`$h(2) = 40 - 20 = 20$. Comme $a = -5 < 0$, c'est un maximum.` },
           ],
-          result: { tag: 'résultat', text: R`20 m, au bout de 2 s. Le maximum de h est $y_S = 20$ : c'est une hauteur, pas l'instant $t_S = 2$.` },
+          result: { tag: 'résultat', text: R`20 m, au bout de 2 s. Le maximum de $h$ est $y_S = 20$ : c'est une hauteur, pas l'instant $t_S = 2$.` },
         },
         {
           kind: 'atelier',
@@ -1328,7 +1328,7 @@ export const fonctionSecondDegre: ChapterContent = {
         },
         {
           kind: 'featureTable',
-          caption: R`Récapitulatif — quatre changements dans l'équation de $y = x^2$`,
+          caption: 'Récapitulatif — quatre changements dans l\'équation de y = x²',
           headers: ['L\'équation devient', 'La courbe de y = x²'],
           rows: [
             [R`$y = kx^2$, avec $k > 1$`, R`se resserre : étirement vertical (EV)`],
