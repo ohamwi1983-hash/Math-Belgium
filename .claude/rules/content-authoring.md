@@ -334,7 +334,7 @@ Leçons du deuxième redécoupage (6e (6h) « Nombres complexes », 9 → 15 poi
 - renvois des générateurs : réattribuer PAR SENS (une addition vers le point « addition », un quotient vers « inverse et
   quotient »), pas par simple décalage de numéro — y compris les renvois groupés (`cours(n)` de 6gen42) ;
 - tests par chapitre : copier `purs.mjs` / `navigateur.mjs` en `purs-<chapitre>.mjs` / `navigateur-<chapitre>.mjs` (ceux
-  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`, `integrales`, `combinatoire`, `variables-aleatoires`, `lieux`, `coniques`, `logarithmes`, `reciproques`, `exponentielles`, `geometrie-analytique`, `geometrie-espace`) et découpe
+  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`, `integrales`, `combinatoire`, `variables-aleatoires`, `lieux`, `coniques`, `logarithmes`, `reciproques`, `exponentielles`, `geometrie-analytique`, `geometrie-espace`, `fonctions-reference`) et découpe
   les captures en tranches de 7 500 px.
 
 Leçons du troisième redécoupage (6e (6h) « Les probabilités », 4 → 12 points, 3 anciens points éclatés sur 4) :
@@ -528,6 +528,32 @@ Leçons du redécoupage de la « Géométrie dans l'espace » (4e, 13 → 14 poi
 - un exemple ou une démonstration NOUVEAU dans un chapitre de `CHAPITRES_ENONCES_VERIFIES` exige son énoncé dans
   `ENONCES_DEMONSTRATION`, sous l'id ACTUEL du point (le build échoue sinon) ;
 - `chapitre.mjs` : `CHAPITRE_VERIF=geometrie-espace` (option `ouvrir` : blocs repliés ouverts avant chaque capture).
+
+Leçons du redécoupage des « Fonctions de référence » (4e « Caractéristiques d'une fonction et fonctions de référence », intro
++ 4 → 16 points, 17/12/2026) — premier chapitre dont l'INTRODUCTION devient des points :
+- une `intro` n'est pas un point (ni rang, ni progression, ni carte, ni projection, ni carnet) : seules les corrections du cours
+  (cible `intro/blocks/n`, 0018) et l'impression (« Introduction ») la citent. Pour la faire entrer dans des points, ses blocs
+  portent l'origine `intro:n` (pseudo-id d'ancien point `intro`, `ANCIENNE_INTRODUCTION` de `correspondancePoints.ts`) et
+  l'héritier principal porte `anciensIds: ['intro']` ; le chapitre n'a PLUS d'introduction du tout (sinon `intro/blocks/n`
+  serait ambigu entre ancien et nouveau bloc — contrôle de `verifier-correspondance-points.mjs`) ;
+- `traduireCibleCorrection` relit `intro/…` comme `s:intro/…` quand le chapitre n'a plus d'`intro` (texte, ajout, masquage) ;
+  `correctionsCoursListe.ts::decrireCible` traduit la cible avant de la décrire (aussi pour une mise de côté) ;
+- « Mon ordre des points » : un ordre enregistré avant ne contenait pas l'introduction. `placerHeritiersIntroduction` range
+  chaque point né de l'introduction juste APRÈS le point le plus proche qui le précède dans le site et figure dans l'ordre (en
+  tête sinon) : l'ordre du site d'avant redonne l'ordre du site d'après ; un ordre réglé garde les points nés de
+  l'introduction près de leurs voisins (vérifié dans `purs-` et `navigateur-fonctions-reference.mjs`) ;
+- un point nouveau fait SEULEMENT de blocs de l'introduction n'hérite d'aucune progression ni d'aucune séance du carnet (rien
+  n'était enregistré pour l'introduction) : voulu, à dire au professeur ;
+- un point qui garde son id peut CHANGER DE PLACE (numéro, partie) sans rien perdre (`algebrique` passe du point 2 au point 12) :
+  les liens d'autres chapitres vers lui ne changent pas ; mais ne DÉPLACER aucune ligne de table (thème vrai ⁄ faux, question
+  « Formule ») d'un point gardé vers un point nouveau : un plan d'évaluation enregistré avec ce point retrouve sa ligne par
+  (point, clé) — `traduireLignesAnciennes` ne traduit que les ANCIENS ids ; la ligne serait perdue. Les thèmes « 6 fonctions »,
+  « carré et cube »… restent donc sur `algebrique` ;
+- de même, une question « Formule » choisie dans un plan d'avant ne se retrouve que dans un HÉRITIER de son ancien point : la
+  question « paire / impaire » de `lire` va sur `image-zeros` (héritier, qui garde la liste des définitions), pas sur `parite`
+  (né de l'introduction) ;
+- un titre de vidéo qui dit « Avant de commencer » se retouche quand l'introduction disparaît (retouche annoncée) ;
+- `chapitre.mjs` : `CHAPITRE_VERIF=fonctions-reference` (option `ouvrir`).
 
 ## Chapitres autonomes : jamais de numéro de chapitre, liens nommés, champ `utilise`
 
