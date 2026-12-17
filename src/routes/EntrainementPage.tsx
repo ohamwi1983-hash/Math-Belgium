@@ -199,7 +199,9 @@ export function EntrainementPage() {
     <CadreGenerateurContext.Provider value={store}>
       <SuiviEssaiContext.Provider value={noterSansPuces}>
       <SuiviVerdictContext.Provider value={signalerVerdict}>
-      <div className="entrainement" ref={racineRef}>
+      {/* `data-tour` : appli remontée par la fin d'exercice (« Un autre exercice » sans bouton du générateur) — le choix du
+          type d'exercice (`ChoixTypeExercice`) n'est réappliqué qu'à un nouveau tour, jamais au remontage qu'il provoque. */}
+      <div className="entrainement" ref={racineRef} data-tour={tour}>
         <BarreGenerateur
           lienChapitre={lienChapitre}
           libelleRetour={libelleRetour}

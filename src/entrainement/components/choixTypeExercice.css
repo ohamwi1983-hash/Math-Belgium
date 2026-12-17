@@ -1,0 +1,288 @@
+/*
+ * « Type d'exercice » des générateurs (`ChoixTypeExercice.tsx`, 17/12/2026, maquette « Pastilles en 2 lignes »).
+ * Jetons du site seulement (clair, sombre, crème, contraste élevé du panneau « Aa ») ; tailles d'interface
+ * `calc(Npx * var(--g-ui, 1))` comme le reste du cadre (lot G). Le dialogue de la feuille du bas est dans le top layer :
+ * ses règles ne dépendent pas de `.entrainement`.
+ */
+.choix-type,
+.ct-feuille {
+  /* Orange un peu plus foncé que --accent : texte --on-accent ≥ 4,5:1 (5,1:1 en clair ; en sombre, --accent est clair). */
+  --ct-plein: color-mix(in srgb, var(--accent) 75%, var(--accent-ink));
+}
+.choix-type {
+  margin-top: 8px;
+  max-width: 100%;
+}
+
+.choix-type .ct-declencheur {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 calc(15px * var(--g-ui, 1)) / 1.25 var(--sans);
+  text-align: left;
+  cursor: pointer;
+}
+.choix-type .ct-declencheur:hover {
+  border-color: var(--ink-soft);
+}
+.choix-type .ct-declencheur-mot {
+  flex: none;
+  color: var(--ink-soft);
+}
+.choix-type .ct-declencheur-valeur {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--ink);
+}
+.choix-type .ct-actif .ct-declencheur-valeur {
+  color: var(--accent-ink);
+}
+.choix-type .ct-chevron {
+  flex: none;
+  width: 0;
+  height: 0;
+  margin-left: 2px;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid currentColor;
+  transition: transform 0.15s ease;
+}
+.choix-type .ct-declencheur[aria-expanded="true"] .ct-chevron {
+  transform: rotate(180deg);
+}
+
+/* Annonce pour les lecteurs d'écran seulement (la pastille dit déjà le type à l'écran). */
+.choix-type .ct-annonce {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Panneau (ordinateur) : sous la pastille. */
+.choix-type .ct-panneau {
+  margin-top: 10px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  animation: ct-apparaitre 0.16s ease-out;
+}
+@keyframes ct-apparaitre {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.ct-axe + .ct-axe {
+  margin-top: 14px;
+}
+.ct-titre-axe {
+  margin: 0 0 8px;
+  font: 700 calc(12.5px * var(--g-ui, 1)) / 1.3 var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.ct-pastilles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.choix-type .ct-pastille {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 calc(15px * var(--g-ui, 1)) / 1.3 var(--sans);
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.choix-type .ct-pastille:hover:not(:disabled) {
+  border-color: var(--ink-soft);
+}
+.choix-type .ct-pastille[aria-pressed="true"] {
+  background: var(--ct-plein);
+  border-color: var(--ct-plein);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+.choix-type .ct-pastille:disabled {
+  border-style: dashed;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: not-allowed;
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+.ct-precision {
+  font-size: 0.86em;
+  font-weight: 400;
+  opacity: 0.9;
+}
+
+.ct-pied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.choix-type .ct-lien {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--accent-ink);
+  font: 500 calc(15px * var(--g-ui, 1)) / 1.3 var(--sans);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.choix-type .ct-appliquer {
+  min-height: 48px;
+  margin-left: auto;
+  padding: 10px 22px;
+  border: 1px solid var(--ct-plein);
+  border-radius: 999px;
+  background: var(--ct-plein);
+  color: var(--on-accent);
+  font: 700 calc(16px * var(--g-ui, 1)) / 1.25 var(--sans);
+  cursor: pointer;
+}
+.choix-type .ct-appliquer:hover {
+  background: var(--accent-ink);
+  border-color: var(--accent-ink);
+  color: var(--surface);
+}
+
+.choix-type :is(.ct-declencheur, .ct-pastille, .ct-lien, .ct-appliquer, .ct-fermer):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Feuille du bas (téléphone). */
+.ct-feuille {
+  width: 100%;
+  max-width: 100%;
+  max-height: 88dvh;
+  margin: auto 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 18px 18px 0 0;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.25);
+}
+.ct-feuille[open] {
+  animation: ct-monter 0.2s ease-out;
+}
+.ct-feuille::backdrop {
+  background: rgba(16, 22, 29, 0.45);
+}
+@keyframes ct-monter {
+  from {
+    transform: translateY(24px);
+    opacity: 0.6;
+  }
+}
+.ct-feuille-contenu {
+  padding: 10px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+}
+.ct-poignee {
+  display: block;
+  width: 44px;
+  height: 5px;
+  margin: 0 auto 10px;
+  border-radius: 3px;
+  background: var(--line);
+}
+.ct-feuille-tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.ct-feuille-tete h2 {
+  margin: 0;
+  font: 700 calc(19px * var(--g-ui, 1)) / 1.25 var(--sans);
+  color: var(--ink);
+}
+.choix-type .ct-fermer {
+  flex: none;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 calc(14px * var(--g-ui, 1)) / 1 var(--sans);
+  cursor: pointer;
+}
+.choix-type .ct-feuille .ct-pastille {
+  min-height: 48px;
+  font-size: calc(16px * var(--g-ui, 1));
+}
+.ct-feuille .ct-pied {
+  flex-direction: column-reverse;
+  align-items: stretch;
+}
+.choix-type .ct-feuille .ct-appliquer {
+  width: 100%;
+  margin-left: 0;
+}
+.choix-type .ct-feuille .ct-lien {
+  align-self: center;
+}
+
+@media (max-width: 479px) {
+  .choix-type .ct-mot-long {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .choix-type .ct-panneau,
+  .ct-feuille[open] {
+    animation: none;
+  }
+  .choix-type .ct-chevron {
+    transition: none;
+  }
+}
+:root[data-animations="reduites"] .choix-type .ct-panneau,
+:root[data-animations="reduites"] .ct-feuille[open],
+:root[data-animations="reduites"] .choix-type .ct-chevron {
+  animation: none;
+  transition: none;
+}
+
+@media print {
+  .choix-type {
+    display: none;
+  }
+}

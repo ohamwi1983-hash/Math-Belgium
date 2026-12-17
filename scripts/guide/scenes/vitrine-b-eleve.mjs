@@ -267,6 +267,17 @@ export function scenes(o) {
       await aller(p, base, '/entrainer?niveau=4e&chapitre=statistique-descriptive', 'main h1')
       await cadrer(p, sc, '[role="radiogroup"]', { haut: 120, marge: 80 })
     }),
+    // « Type d'exercice » (17/12/2026) : feuille du bas ouverte, une situation et « ce qu'on cherche » choisis.
+    scene('ee-type', async (p, base, sc) => {
+      await aller(p, base, '/entrainement/4e/gen79?depuis=point', '.choix-type .ct-declencheur')
+      await p.locator('.choix-type .ct-declencheur').click()
+      await pause(p, 600)
+      const axes = p.locator('.ct-feuille[open] .ct-axe')
+      await axes.nth(0).locator('.ct-pastille').nth(1).click()
+      await axes.nth(1).locator('.ct-pastille:enabled').nth(1).click()
+      await pause(p, 400)
+      await cadrer(p, sc, null, { bas: true })
+    }),
 
     /* ------------------------------------------------------------------ Préparer mon interro */
     scene('ee-progression', async (p, base, sc) => {

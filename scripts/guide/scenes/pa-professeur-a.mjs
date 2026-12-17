@@ -410,8 +410,15 @@ export function scenes(o) {
       url: null,
       preparer: async (p, base) => {
         await projeter(p, base, CH2)
-        await diapo(p, 19)
-        await p.getByRole('button', { name: /Projeter un exercice/ }).first().click()
+        // Première diapo « S'entraîner » qui a « Projeter un exercice » (son rang change avec le contenu du chapitre).
+        await p.keyboard.press('Home')
+        await pause(p, 300)
+        const bouton = p.getByRole('button', { name: /Projeter un exercice/ }).first()
+        for (let i = 0; i < 80 && !(await bouton.isVisible().catch(() => false)); i++) {
+          await p.keyboard.press('ArrowRight')
+          await pause(p, 150)
+        }
+        await bouton.click()
         await pause(p, 4000)
         await sansBarre(p)
       },

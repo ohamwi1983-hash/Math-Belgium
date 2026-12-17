@@ -17,7 +17,7 @@ const DOUBLON = 'data-doublon-fin'
 
 function boutonNouvelExercice(racine: HTMLElement): HTMLButtonElement | null {
   const candidats = [...racine.querySelectorAll<HTMLButtonElement>('button')].filter(
-    (b) => !b.closest('.ge-fin-ex') && !b.disabled && (b.hasAttribute(DOUBLON) || b.getClientRects().length > 0) && NOUVEL_EXERCICE.test(b.textContent ?? ''),
+    (b) => !b.closest('.ge-fin-ex, .selecteur-variante-bloc') && !b.disabled && (b.hasAttribute(DOUBLON) || b.getClientRects().length > 0) && NOUVEL_EXERCICE.test(b.textContent ?? ''),
   )
   return candidats.find((b) => b.getAttribute('data-barre') === 'principal') ?? candidats[candidats.length - 1] ?? null
 }
@@ -57,8 +57,9 @@ export function conseilApresExercice(ton: 'bien' | 'aide' | 'rate', etape: numbe
  * nouvel exercice commence (puces publiées remises à zéro, ou bouton « Nouvel exercice » du générateur).
  * « n questions faites · cours : étape k », bilan en une phrase (`bilanExercice`), trois choix (Un autre exercice —
  * le bouton du générateur, sinon l'appli remontée —, Revoir le cours de l'étape, Voir ma progression),
- * pastilles de compétence qui s'expliquent en une ligne au toucher. `SelecteurVarianteDev` et l'appli ne
- * sont jamais touchés.
+ * pastilles de compétence qui s'expliquent en une ligne au toucher. L'appli n'est jamais touchée ; le
+ * « Nouvel exercice de ce type » du choix du type (`.selecteur-variante-bloc`) n'est ni masqué ni cliqué ici (un type
+ * choisi est gardé : `ChoixTypeExercice` intercepte le bouton du générateur que « Un autre exercice » clique).
  */
 export function FinExercice({
   ecrans,
@@ -100,7 +101,7 @@ export function FinExercice({
     if (!racine) return
     const marquer = () => {
       racine.querySelectorAll<HTMLButtonElement>('button').forEach((b) => {
-        if (!b.closest('.ge-fin-ex') && !b.hasAttribute(DOUBLON) && NOUVEL_EXERCICE.test(b.textContent ?? '')) b.setAttribute(DOUBLON, '')
+        if (!b.closest('.ge-fin-ex, .selecteur-variante-bloc') && !b.hasAttribute(DOUBLON) && NOUVEL_EXERCICE.test(b.textContent ?? '')) b.setAttribute(DOUBLON, '')
       })
     }
     marquer()

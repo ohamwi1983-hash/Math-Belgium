@@ -531,8 +531,8 @@ Cibles ≥ 44 px (cases du plan dans une zone de 44 px, liens, onglets), onglets
 ## Générateurs (lot G, planche 10)
 
 Tout passe par le cadre commun de la page d'un générateur (`EntrainementPage`) et les composants de rendu
-partagés : **aucun `App*.tsx` réécrit**, `SelecteurVarianteDev` intact (ni masqué ni retouché, il garde même
-sa taille), aucune saisie filtrée, aucun chronomètre, aucun point.
+partagés : **aucun `App*.tsx` réécrit**, `SelecteurVarianteDev` jamais masqué (rendu en pastilles « Type d'exercice » depuis le
+17/12/2026 : section « Choix du type d'exercice » ci-dessous), aucune saisie filtrée, aucun chronomètre, aucun point.
 
 **Générateur projeté en classe** (`?projection=1`, 01/12/2026 — `chapter-components.md`, « Projeter un exercice ») : même cadre,
 sans « ‹ » ni « Aa » (`BarreGenerateur` prop `projection`), sans « Revoir le cours » / « Voir ma progression » (`FinExercice`
@@ -559,12 +559,58 @@ sans « ‹ » ni « Aa » (`BarreGenerateur` prop `projection`), sans « Revoir
   garde sa taille (vérifié).
 - **Champs** : dès qu'une taille est choisie, `.text-input` ≥ 52 px de haut, chiffres `max(20px, 18px × e)`
   (tableaux de saisie : 20 px). Interligne choisi appliqué aux textes de lecture (jamais sous 1,5).
-- **Restent à leur taille** : `SelecteurVarianteDev`, le panneau de la calculatrice (touches en grille fixe),
+- **Restent à leur taille** : le panneau de la calculatrice (touches en grille fixe),
   le bandeau replié d'une ligne (15 px), la table de Φ, le texte des figures.
 - `EntrainementPage` : un réglage changé (`data-taille`, `data-police`, `data-interligne`, `data-espacement`
   sur `<html>`), une police chargée ou le panneau « Aa » ouvert sur ordinateur (`lecture-panneau-ouvert`,
   page décalée de 420 px) → un `resize` est envoyé (une fois, seulement si l'état change) : l'énoncé épinglé,
   l'aperçu replié et la barre du bas se recalculent.
+
+### Choix du type d'exercice (17/12/2026, maquette « Pastilles en 2 lignes »)
+
+Décision du professeur : le lien « Choisir une variante spécifique » + liste déroulante en jargon (ancien design) est remplacé
+par une pastille **« Type d'exercice : Au hasard ▾ »** sous le titre du générateur. Les trois copies `SelecteurVarianteDev`
+(4e, 5e (4h), 6e (6h) — 5e (6h) et 6e (4h) les importent) réexportent UN composant partagé,
+`entrainement/components/ChoixTypeExercice.tsx` (+ `choixTypeExercice.css`) : mêmes props `options` / `onGenerer`, aucun
+des 324 appels touché, classe racine `.selecteur-variante-bloc` gardée (exclue par `CadreActions`, `phrasesPage`, `FinExercice`).
+- **Facettes** (`components/facettesVariantes.ts`, PUR) : « A · Situation (précision) — Ce qu'on cherche (précision) » → lettre de
+  famille ignorée (« A · », « B2 · », « A — », « Famille A — »), avant « — » = « La situation », après = « Ce qu'on cherche » ; un
+  côté constant → une rangée ; sans « — » → une rangée sans titre ; REPLI (une pastille par libellé, lettre retirée) quand le
+  découpage n'est pas net : libellés mélangés, plus de deux parties, deux variantes sur la même combinaison, aucune valeur
+  partagée (chaque situation a son propre « ce qu'on cherche »). Précision finale entre parenthèses en plus petit. Pastille « Au
+  hasard » en tête de rangée (« Les deux » pour deux valeurs) ; combinaison sans variante = pastille désactivée (tirets, barrée).
+  Tests : `node --experimental-strip-types scripts/verif-variantes/tester-facettes.mts [relevé.json]` (cas écrits + TOUS les
+  libellés réels relevés par `scripts/verif-variantes/extraire-libelles.mjs` sur un build, attribut `data-variantes`).
+- **Ouvert** : ordinateur, panneau sous la pastille (Échap referme, focus rendu) ; téléphone (< 760 px), feuille du bas
+  `<dialog>` modal (pastilles 48 px, « Fermer »). Boutons `aria-pressed`, groupes nommés (`role="group"`), focus visible 3 px,
+  `prefers-reduced-motion` et « Réduire les animations », jetons du site (tous les thèmes « Aa »), tailles `--g-ui`.
+  « Nouvel exercice de ce type » (jamais `.btn-primary`) et « Revenir au hasard ».
+- **Choix GARDÉ** : tant qu'un type est choisi, le composant écoute les clics sur `.entrainement` en phase de BULLE (avant la
+  racine React) ; un bouton du générateur qui relance (`RELANCE` : « Nouvel exercice », « Exercice suivant », « Un autre
+  exercice », « Nouveau tirage », « Nouvelle série », « Nouvelle question » — pas « Recommencer » ni « Nouvel essai ») est
+  intercepté (`stopImmediatePropagation`) et remplacé par `onGenerer(id tiré parmi les variantes compatibles)`. Vaut aussi pour
+  « Un autre exercice » de la fin d'exercice (il clique ce bouton). Appli remontée ou page rechargée : le type est réappliqué au
+  PREMIER montage du tour (`WeakMap` page → « générateur | `data-tour` », `useLayoutEffect` : l'exercice au hasard ne
+  s'affiche pas), jamais avec `?code=`. Mémoire : `localStorage` `generateur:type:<id>:<nombre de variantes>` (try/catch) +
+  mémoire de la page ; choix devenu impossible (libellés changés) = oublié. Rien n'est envoyé.
+- **Repères de vérification** : sur la racine du composant `data-variantes` (JSON `[id, libellé]`), `data-facettes` (`deux` /
+  `une` / `repli`) ; sur `.entrainement` `data-dernier-id`, `data-generations` (la page survit aux applis qui remontent le
+  sélecteur à chaque variante forcée — `AppDeuxCopies64`, `AppMixte56` : d'où aussi le type réappliqué une fois par TOUR,
+  `data-tour` d'`EntrainementPage`, et non à chaque montage, qui bouclait). Playwright : `scripts/verif-variantes/verif-variantes.mjs --dist <build>
+  --libelles <relevé> [--avant <ancien build>] [--captures <dossier>]` — 17/12/2026 : 8 générateurs (gen57, 5gen3, 56gen85,
+  64gen6, 6gen90, gen7 une rangée, gen6 repli, 56gen12 `AppMixte56`) × ordinateur 1 280 / iPhone 13 × clair / sombre,
+  projection, 170 % : 898 vérifications, 0 échec, 0 erreur console, aucun débordement ; type gardé vérifié sur le VRAI bouton
+  « Nouvel exercice » du générateur (fin d'exercice puis « Un autre exercice ») pour 56gen85, 64gen6, 6gen90, 56gen12, et
+  après rechargement pour tous. Playwright : `scripts/verif-variantes/verif-variantes.mjs` (6–7 générateurs, ordinateur /
+  téléphone, clair / sombre, projection, 170 %).
+- **Chiffres** (relevé du 17/12/2026, build complet) : 644 générateurs sur 650 ont un choix du type, 3 491 libellés ; deux
+  rangées : 34, une rangée : 553, repli : 57 (51 libellés mélangés, 6 sans valeur partagée). Le découpage net en deux axes ne
+  vient que des générateurs dont les options combinent deux catalogues (gen57 « famille — variante », gen79, 5gen3, 5gen22…).
+- **Noms** : aucun libellé réécrit dans ce lot ; liste des noms à réécrire (par lots validés par le professeur, ≈ 1 330 libellés
+  marqués « technique ») produite à part.
+- **Guide** : possibilité « Choisir le type d'exercice » (catalogue élève, M'entraîner, `nouveau`), carte `ee-type` du domaine
+  en images (scène de `scripts/guide/scenes/vitrine-b-eleve.mjs`, gen79 sur téléphone), 6e étape de la fiche `faire-exercice` ;
+  capture `pa-exercice` refaite (elle montrait l'ancien lien « Choisir une variante spécifique »).
 
 ### Bouton « Aa »
 
