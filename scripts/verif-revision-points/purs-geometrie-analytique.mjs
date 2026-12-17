@@ -58,6 +58,9 @@ const GARDES = {
   [RV]: { partie: D3, ajout: 0, cartes: 0 },
 }
 const ORDRE_CHANGE = new Set()
+// Lien suivi vers les « Équations et inéquations du second degré », redécoupées le 17/12/2026 (`#resoudre` → `#formule-discriminant`,
+// par sens) : ramené à sa cible d'avant pour comparer les `utilise` des points gardés.
+const versAvantEq = (t) => t.replace(/equations-inequations-second-degre#formule-discriminant(?![a-z0-9-])/g, 'equations-inequations-second-degre#resoudre')
 
 // Textes retouchés à dessein (renvois `[[#…]]` vers le bon point ; formules identiques). Les sous-titres déplacés ne sont
 // JAMAIS renommés : leur texte est la clé des sous-parties cochées dans le carnet (`ancien/slug-du-titre`).
@@ -177,7 +180,7 @@ try {
     if (!ANCIENS[s.id]) {
       const { ajout, partie, cartes: nCartes } = GARDES[s.id]
       egal(sectionApres(s.id).blocks.length, s.blocks.length + ajout, `${s.id} : même nombre de blocs (+${ajout} à la fin)`)
-      for (const champ of ['essentiel', 'enTroisPhrases', 'utilise', 'title', 'kicker', 'titreCourt']) egal(champ === 'utilise' && sectionBrute(s.id)[champ] ? JSON.parse(versAvantSecondDegre(JSON.stringify(sectionBrute(s.id)[champ]))) : sectionBrute(s.id)[champ], s[champ], `${s.id} : « ${champ} » inchangé`)
+      for (const champ of ['essentiel', 'enTroisPhrases', 'utilise', 'title', 'kicker', 'titreCourt']) egal(champ === 'utilise' && sectionBrute(s.id)[champ] ? JSON.parse(versAvantSecondDegre(versAvantEq(JSON.stringify(sectionBrute(s.id)[champ])))) : sectionBrute(s.id)[champ], s[champ], `${s.id} : « ${champ} » inchangé`)
       egal(sectionBrute(s.id).cartes.slice(0, s.cartes.length), s.cartes, `${s.id} : cartes d'avant inchangées, à leur rang`)
       egal(sectionBrute(s.id).cartes.length, s.cartes.length + nCartes, `${s.id} : +${nCartes} carte(s) à la fin`)
       egal(sectionBrute(s.id).partie, partie, `${s.id} : partie « ${partie} »`)

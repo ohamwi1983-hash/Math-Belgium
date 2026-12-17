@@ -23,13 +23,14 @@ const verifier = (cond, message) => {
     console.error(`✗ ${message}`)
   }
 }
-// JSON sans les fonctions (courbes) : les blocs sont des données.
-// Lien suivi vers la géométrie analytique plane, redécoupée après coup : « reperer » → « vectorielle-parametriques ».
-const j = (x) =>
-  JSON.stringify(x, (k, v) => (typeof v === 'function' ? `fn:${v.toString()}` : v)).replace(
-    /geometrie-analytique-plane#vectorielle-parametriques(?![a-z0-9-])/g,
-    'geometrie-analytique-plane#reperer',
-  )
+// JSON sans les fonctions (courbes) : les blocs sont des données. Les liens vers des chapitres redécoupés le 17/12/2026 sont
+// ramenés à leur cible d'avant : « Géométrie analytique plane » (`#reperer` → `#vectorielle-parametriques`, point `directeur`)
+// et « Équations et inéquations du second degré » (`#resoudre` → `#formule-discriminant`, par sens).
+const versAvantEq = (v) =>
+  v
+    .replaceAll('4e/equations-inequations-second-degre#formule-discriminant', '4e/equations-inequations-second-degre#resoudre')
+    .replaceAll('4e/geometrie-analytique-plane#vectorielle-parametriques', '4e/geometrie-analytique-plane#reperer')
+const j = (x) => JSON.stringify(x, (k, v) => (typeof v === 'function' ? `fn:${v.toString()}` : typeof v === 'string' ? versAvantEq(v) : v))
 
 writeFileSync(COPIE, execFileSync('git', ['show', `${REF}:${CHEMIN}`], { encoding: 'utf8', maxBuffer: 64 << 20 }))
 const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error', optimizeDeps: { noDiscovery: true, entries: [] } })

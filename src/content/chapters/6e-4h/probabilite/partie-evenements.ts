@@ -218,7 +218,7 @@ export const sectionsEvenements: ChapterSection[] = [
         kind: 'rappel',
         label: 'Ce que tu sais déjà',
         items: [
-          R`Tu as déjà rencontré le symbole $\cup$ pour réunir deux intervalles, en 4e ([[4e/equations-inequations-second-degre#signe-trinome]]). Ici, il réunit deux ensembles de résultats.`,
+          R`Tu as déjà rencontré le symbole $\cup$ pour réunir deux intervalles, en 4e ([[4e/equations-inequations-second-degre#inequation-second-degre]]). Ici, il réunit deux ensembles de résultats.`,
         ],
       },
       {

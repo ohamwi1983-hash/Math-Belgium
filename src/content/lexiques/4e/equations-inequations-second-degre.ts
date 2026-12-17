@@ -52,173 +52,180 @@ export const lexiqueEquationsInequationsSecondDegre: MotDuCours[] = [
     definition: 'Comme une équation, mais avec <, >, ≤ ou ≥ à la place du signe =. Ses solutions forment souvent un intervalle.',
     exemple: '$x^2 - x - 6 \\geq 0$.',
   },
-  // Point 1 : résoudre
+  // Résoudre une équation du second degré
   {
     mot: 'coefficient',
     formes: ['coefficients'],
     definition: 'Un nombre qui multiplie une puissance de x. Dans $ax^2+bx+c$, les coefficients sont a, b et c.',
     exemple: 'Dans $2x^2 - 10x + 8$ : $a = 2$, $b = -10$, $c = 8$.',
-    etape: 'resoudre',
+    etape: 'sans-discriminant',
   },
   {
     mot: 'discriminant',
     formes: ['discriminants'],
     definition: 'Le nombre $\\Delta = b^2 - 4ac$. Son signe dit combien l\'équation $ax^2+bx+c=0$ a de solutions : 2, 1 ou 0.',
     exemple: 'Pour $2x^2 - 10x + 8 = 0$ : $\\Delta = 100 - 64 = 36$.',
-    etape: 'resoudre',
+    etape: 'formule-discriminant',
   },
   {
     mot: 'mettre en évidence',
     formes: ['mise en évidence', 'mettre x en évidence', 'mets x en évidence', 'mets-la en évidence', 'mettre a en évidence', 'mettre 2 en évidence'],
     definition: 'Sortir un facteur commun devant des parenthèses.',
     exemple: '$2x^2 - 6x = 2x(x-3)$.',
-    etape: 'resoudre',
+    etape: 'sans-discriminant',
   },
   {
     mot: 'différence de deux carrés',
     definition: 'Un carré moins un autre carré. Elle se factorise : $A^2 - B^2 = (A-B)(A+B)$.',
     exemple: '$x^2 - 9 = (x-3)(x+3)$.',
-    etape: 'resoudre',
+    etape: 'sans-discriminant',
   },
   {
     mot: 'carré parfait',
     formes: ['carrés parfaits'],
     definition: 'Une expression qui s\'écrit comme un carré.',
     exemple: '$x^2 - 6x + 9 = (x-3)^2$.',
-    etape: 'resoudre',
+    etape: 'sans-discriminant',
   },
   {
     mot: 'racine double',
     definition: 'La seule racine d\'un trinôme quand $\\Delta = 0$. On la compte deux fois.',
     exemple: '$x^2 - 6x + 9 = (x-3)^2$ a la racine double 3.',
-    etape: 'resoudre',
+    etape: 'formule-discriminant',
   },
   {
     mot: 'solution réelle',
     formes: ['solutions réelles'],
     definition: 'Une solution qui est un nombre réel. « Aucune solution réelle » : aucun nombre ne convient.',
     exemple: '$x^2 - 2x + 5 = 0$ n\'a aucune solution réelle : $\\Delta = -16$.',
-    etape: 'resoudre',
+    etape: 'formule-discriminant',
   },
   {
     mot: 'racine carrée',
     formes: ['racines carrées'],
     definition: 'Le nombre positif dont le carré vaut le nombre de départ. Elle n\'existe que pour un nombre positif ou nul.',
     exemple: '$\\sqrt{36} = 6$.',
-    etape: 'resoudre',
+    etape: 'formule-discriminant',
   },
   {
     mot: 'compléter le carré',
     definition: 'Ajouter ce qui manque pour faire apparaître un carré parfait. C\'est l\'idée de la démonstration du discriminant.',
     exemple: '$x^2 + 10x = 39$ : on ajoute 25 des deux côtés, et $(x+5)^2 = 64$.',
-    etape: 'resoudre',
+    etape: 'formule-discriminant',
   },
   {
     mot: 'sommet',
     formes: ['sommets'],
     definition: 'Le point le plus bas (ou le plus haut) d\'une parabole.',
     exemple: 'La parabole de $2x^2 - 12x + 18$ touche l\'axe en 3, à son sommet.',
-    etape: 'resoudre',
+    etape: 'formule-discriminant',
   },
   {
     mot: 'relations de Viète',
     definition: 'Les formules de la somme et du produit des racines : $x_1 + x_2 = -\\dfrac{b}{a}$ et $x_1 \\cdot x_2 = \\dfrac{c}{a}$.',
     exemple: 'Pour $x^2 - 7x + 10 = 0$ : $S = 7$ et $P = 10$ (racines 2 et 5).',
-    etape: 'resoudre',
+    etape: 'somme-produit',
   },
   {
     mot: 'racine évidente',
     formes: ['racines évidentes'],
     definition: 'Une racine qu\'on trouve sans calcul. Si $a + b + c = 0$, 1 est une racine évidente.',
     exemple: '$3x^2 - 5x + 2 = 0$ : $3 - 5 + 2 = 0$, donc 1 est racine.',
-    etape: 'resoudre',
+    etape: 'somme-produit',
   },
   {
     mot: 'forme factorisée',
     formes: ['formes factorisées'],
     definition: 'Le trinôme écrit comme un produit de facteurs : $a(x-x_1)(x-x_2)$.',
     exemple: '$x^2 - x - 6 = (x+2)(x-3)$.',
-    etape: 'resoudre',
+    etape: 'factoriser-ecrire',
   },
   {
     mot: 'facteur',
     formes: ['facteurs'],
     definition: 'Une expression qui en multiplie une autre, dans un produit.',
     exemple: 'Dans $(x-1) \\cdot x \\cdot (x-3)$, il y a trois facteurs.',
-    etape: 'resoudre',
+    etape: 'factoriser-ecrire',
   },
   {
     mot: 'paramètre',
     formes: ['paramètres'],
     definition: 'Un nombre fixé, mais qu\'on ne connaît pas, écrit avec une lettre (souvent m).',
     exemple: 'Dans $x^2 + mx + 4 = 0$, m est un paramètre.',
-    etape: 'resoudre',
+    etape: 'parametre-bicarree',
   },
   {
     mot: 'équation bicarrée',
     formes: ['bicarrée', 'bicarrées', 'équations bicarrées'],
     definition: 'Une équation qui ne contient que x⁴, x² et un nombre. On pose $t = x^2$ pour la résoudre.',
     exemple: '$x^4 - 5x^2 + 4 = 0$ devient $t^2 - 5t + 4 = 0$.',
-    etape: 'resoudre',
+    etape: 'parametre-bicarree',
   },
   {
     mot: 'irrationnel',
     formes: ['irrationnels', 'irrationnelle', 'irrationnelles'],
     definition: 'Un nombre qui ne s\'écrit pas comme une fraction, comme une racine carrée qui ne tombe pas juste.',
     exemple: '$\\sqrt{2}$ est irrationnel.',
-    etape: 'resoudre',
+    etape: 'formule-discriminant',
   },
-  // Point 2 : signe d'un trinôme
+  // Signe d'un trinôme, inéquation du second degré
   {
     mot: 'tableau de signes',
     formes: ['tableaux de signes'],
     definition: 'Un tableau qui montre, pour chaque intervalle de x, si une expression est positive, négative ou nulle.',
     exemple: 'Le tableau de signes de $x^2 - x - 6$ : + , 0 , − , 0 , +.',
-    etape: 'signe-trinome',
+    etape: 'etudier-signe',
   },
   {
     mot: 'intervalle',
     formes: ['intervalles', 'intervalle-solution'],
     definition: 'Tous les nombres compris entre deux bornes. On l\'écrit avec des crochets.',
     exemple: '$[1;3]$ contient tous les nombres de 1 à 3.',
-    etape: 'signe-trinome',
+    etape: 'inequation-second-degre',
   },
   {
     mot: 'borne',
     formes: ['bornes'],
     definition: 'Le début ou la fin d\'un intervalle.',
     exemple: 'Les bornes de $]-2;3]$ sont −2 et 3.',
-    etape: 'signe-trinome',
+    etape: 'inequation-second-degre',
   },
   {
     mot: 'crochet',
     formes: ['crochets'],
     definition: 'Le signe [ ou ] d\'un intervalle. Ouvert vers l\'intérieur, il exclut la borne ; ouvert vers l\'extérieur, il l\'inclut.',
     exemple: 'Dans $]-2;3]$, −2 est exclu et 3 est inclus.',
-    etape: 'signe-trinome',
+    etape: 'inequation-second-degre',
   },
   {
     mot: 'symbole large',
     formes: ['inégalité large', 'symboles larges'],
     definition: 'Les symboles ≤ et ≥ (« ou égal »). Les symboles < et > sont stricts : sans « ou égal ».',
     exemple: '$x^2 - x - 6 \\geq 0$ utilise un symbole large.',
-    etape: 'signe-trinome',
+    etape: 'inequation-second-degre',
   },
   {
     mot: 'abscisse',
     formes: ['abscisses'],
     definition: 'La valeur de x d\'un point, lue sur l\'axe horizontal.',
     exemple: 'Le point $(3\\,;\\,4)$ a pour abscisse 3.',
-    etape: 'signe-trinome',
+    etape: 'formule-discriminant',
+  },
+  {
+    mot: 'ordonnée',
+    formes: ['ordonnées'],
+    definition: 'La valeur de y d\'un point, lue sur l\'axe vertical.',
+    exemple: 'Un point de l\'axe des x a pour ordonnée 0.',
+    etape: 'formule-discriminant',
   },
   {
     mot: 'ensemble-solution',
     formes: ['ensemble des solutions'],
     definition: 'Tous les nombres qui sont solutions, notés S.',
     exemple: 'Pour $x^2 - x - 6 \\geq 0$ : $S = ]-\\infty;-2] \\cup [3;+\\infty[$.',
-    etape: 'signe-trinome',
+    etape: 'inequation-second-degre',
   },
-  // Point 3 : signe d'un produit
+  // Signe d'un produit
   {
     mot: 'linéaire',
     formes: ['linéaires'],
@@ -240,7 +247,7 @@ export const lexiqueEquationsInequationsSecondDegre: MotDuCours[] = [
     exemple: '$x^2 + 2x + 5$ : $\\Delta = -16$, il est toujours positif.',
     etape: 'signe-produit',
   },
-  // Point 4 : simplifier une fraction rationnelle
+  // Simplifier une fraction rationnelle
   {
     mot: 'fraction rationnelle',
     formes: ['fractions rationnelles'],
@@ -276,7 +283,7 @@ export const lexiqueEquationsInequationsSecondDegre: MotDuCours[] = [
     exemple: 'Pour $\\dfrac{x-2}{x+1}$, −1 est une valeur interdite.',
     etape: 'simplifier',
   },
-  // Point 5 : l'inconnue au dénominateur
+  // L'inconnue au dénominateur
   {
     mot: 'racine étrangère',
     formes: ['racines étrangères', 'solutions étrangères'],
@@ -312,7 +319,7 @@ export const lexiqueEquationsInequationsSecondDegre: MotDuCours[] = [
     exemple: '$x^2 + 2x - 8$ est du second degré ; $2x + 8$ est du premier degré.',
     etape: 'inconnue-denominateur',
   },
-  // Point 6 : inéquations rationnelles
+  // Inéquations rationnelles
   {
     mot: 'inéquation rationnelle',
     formes: ['inéquations rationnelles'],
@@ -334,7 +341,7 @@ export const lexiqueEquationsInequationsSecondDegre: MotDuCours[] = [
     exemple: '$\\dfrac{x-2}{x+1}$ est non défini en $x = -1$.',
     etape: 'inequations-rationnelles',
   },
-  // Point 7 : en contexte
+  // En contexte
   {
     mot: 'modéliser',
     formes: ['modélise', 'modélisent', 'modélisation'],

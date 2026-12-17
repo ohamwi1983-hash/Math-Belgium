@@ -5,7 +5,7 @@ import { symbolePour, trinome } from "./index";
 import { ensembleTexteLatex, facteur, formeFactorisee, libelleRelation, relationExemple } from "../../ui/formatConstruireInequation";
 import { nombreLatex, symboleLatex } from "../../moteur/algebreTransfertSecondDegre";
 import { polynome, q, qp } from "../../ui/corrigeChapitre3";
-import { COURS_RESOUDRE, COURS_SIGNE_TRINOME } from "../../ui/corrigeTransfertSecondDegre";
+import { COURS_ETUDIER_SIGNE, COURS_FACTORISER, COURS_INEQUATION } from "../../ui/corrigeTransfertSecondDegre";
 
 /**
  * Corrigé détaillé « comme au tableau » de gen120 — règle `.claude/rules/feuilles-evaluations.md`.
@@ -49,7 +49,7 @@ function etapeA(e: E): EtapeCorrection[] {
   const milieu = (e.r1 + e.r2) / 2;
   const valeur = trinome(e, k)[0] * milieu * milieu + trinome(e, k)[1] * milieu + trinome(e, k)[2];
   return [
-    utilise("a", [texte(`Les solutions (ou les bornes de S) sont les racines du trinôme, qui s'écrit `), latex("{a(x-x_1)(x-x_2)}"), texte(` ${COURS_RESOUDRE} ; son signe : celui de a à l'extérieur des racines ${COURS_SIGNE_TRINOME}.`)]),
+    utilise("a", [texte(`Les solutions (ou les bornes de S) sont les racines du trinôme, qui s'écrit `), latex("{a(x-x_1)(x-x_2)}"), texte(` ${COURS_FACTORISER} ; son signe : celui de a à l'extérieur des racines ${COURS_ETUDIER_SIGNE}.`)]),
     calcul("a", lignes),
     resultat("a", [texte("Par exemple "), latex(relationExemple(e, k)), texte(` : toute ${nom} de même solution convient.`)]),
     ...(e.variante === "inequation"
@@ -76,7 +76,7 @@ function etapeB(e: E): EtapeCorrection[] {
   if (e.variante === "inequation") lignes.push(ligne(relationExemple(e, k), phraseSigne(e, k)));
   else lignes.push(ligne(relationExemple(e, k), "même produit nul : mêmes solutions"));
   return [
-    utilise("b", [texte(`Multiplier le trinôme par une constante non nulle garde ses racines ; dans une inéquation, multiplier par un nombre négatif change le sens du symbole ${COURS_SIGNE_TRINOME}.`)]),
+    utilise("b", [texte(`Multiplier le trinôme par une constante non nulle garde ses racines ; dans une inéquation, multiplier par un nombre négatif change le sens du symbole ${COURS_INEQUATION}.`)]),
     calcul("b", lignes),
     resultat("b", [latex(relationExemple(e, k))]),
     ...(e.variante === "inequation" && k < 0
@@ -105,7 +105,7 @@ function etapeC(e: E): EtapeCorrection[] {
     ...lignesDeveloppement(e, e.a3, ""),
   ];
   return [
-    utilise("c", [texte("Une parabole qui coupe l'axe des x en "), latex("x_1"), texte(" et "), latex("x_2"), texte(" a pour équation "), latex("{y=a(x-x_1)(x-x_2)}"), texte(` ${COURS_RESOUDRE} ; un point de la parabole vérifie son équation.`)]),
+    utilise("c", [texte("Une parabole qui coupe l'axe des x en "), latex("x_1"), texte(" et "), latex("x_2"), texte(" a pour équation "), latex("{y=a(x-x_1)(x-x_2)}"), texte(` ${COURS_FACTORISER} ; un point de la parabole vérifie son équation.`)]),
     calcul("c", lignes),
     resultat("c", [latex(`a=${nombreLatex(e.a3)}`), texte(", "), latex(`b=${nombreLatex(b)}`), texte(", "), latex(`c=${nombreLatex(c)}`)]),
     verification("c", [texte("On remplace x par l'abscisse de P dans le trinôme développé : ")], [

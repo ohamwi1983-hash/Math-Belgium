@@ -326,13 +326,13 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'fonction-second-degre', sectionId: 'forme-canonique', quizTheme: 'completerCarre', label: 'Compléter le carré' },
   { chapitreSlug: 'fonction-second-degre', sectionId: 'trois-ecritures', quizTheme: 'troisEcritures', label: "Trois écritures et retrouver l'équation" },
   { chapitreSlug: 'fonction-second-degre', sectionId: 'optimum', quizTheme: 'optimisation', label: 'Optimisation' },
-  { chapitreSlug: 'equations-inequations-second-degre', sectionId: 'resoudre', quizTheme: 'vocabulaire', label: 'Vocabulaire', quizChapitre: 2 },
-  { chapitreSlug: 'equations-inequations-second-degre', sectionId: 'resoudre', quizTheme: 'sansDiscriminant', label: 'Sans discriminant', quizChapitre: 2 },
-  { chapitreSlug: 'equations-inequations-second-degre', sectionId: 'resoudre', quizTheme: 'discriminant', label: 'Discriminant', quizChapitre: 2 },
-  { chapitreSlug: 'equations-inequations-second-degre', sectionId: 'resoudre', quizTheme: 'demonstration', label: 'Démonstration', quizChapitre: 2 },
-  { chapitreSlug: 'equations-inequations-second-degre', sectionId: 'resoudre', quizTheme: 'sommeProduitRacines', label: 'Somme et produit des racines', quizChapitre: 2 },
-  { chapitreSlug: 'equations-inequations-second-degre', sectionId: 'resoudre', quizTheme: 'factorisationGenerale', label: 'Factorisation générale', quizChapitre: 2 },
-  { chapitreSlug: 'equations-inequations-second-degre', sectionId: 'signe-trinome', quizTheme: 'inequations', label: '', quizChapitre: 2 },
+  { chapitreSlug: 'equations-inequations-second-degre', sectionId: 'sans-discriminant', quizTheme: 'vocabulaire', label: 'Vocabulaire', quizChapitre: 2 },
+  { chapitreSlug: 'equations-inequations-second-degre', sectionId: 'sans-discriminant', quizTheme: 'sansDiscriminant', label: 'Sans discriminant', quizChapitre: 2 },
+  { chapitreSlug: 'equations-inequations-second-degre', sectionId: 'formule-discriminant', quizTheme: 'discriminant', label: 'Discriminant', quizChapitre: 2 },
+  { chapitreSlug: 'equations-inequations-second-degre', sectionId: 'formule-discriminant', quizTheme: 'demonstration', label: 'Démonstration', quizChapitre: 2 },
+  { chapitreSlug: 'equations-inequations-second-degre', sectionId: 'somme-produit', quizTheme: 'sommeProduitRacines', label: 'Somme et produit des racines', quizChapitre: 2 },
+  { chapitreSlug: 'equations-inequations-second-degre', sectionId: 'factoriser-ecrire', quizTheme: 'factorisationGenerale', label: 'Factorisation générale', quizChapitre: 2 },
+  { chapitreSlug: 'equations-inequations-second-degre', sectionId: 'inequation-second-degre', quizTheme: 'inequations', label: '', quizChapitre: 2 },
   { chapitreSlug: 'equations-inequations-second-degre', sectionId: 'simplifier', quizTheme: 'fractionsRationnelles', label: '', quizChapitre: 2 },
   { chapitreSlug: 'equations-inequations-second-degre', sectionId: 'inconnue-denominateur', quizTheme: 'inconnueDenominateur', label: '', quizChapitre: 2 },
   { chapitreSlug: 'equations-inequations-second-degre', sectionId: 'inequations-rationnelles', quizTheme: 'inequationsRationnelles', label: '', quizChapitre: 2 },
@@ -1558,35 +1558,53 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
   // Les deux démonstrations de § resoudre ont des labels distincts dans le cours (« … relations de
   // Viète », « … forme factorisée ») : elles aussi sont appariées par clé.
   'equations-inequations-second-degre': {
-  resoudre: [
+  'sans-discriminant': [
     { cle: 'mise en évidence — c = 0', enonce: "Résous l'équation $2x^2-6x=0$ par une méthode rapide, sans calculer le discriminant." },
     { cle: 'différence de deux carrés', enonce: "Résous l'équation $2x^2-18=0$ par une méthode rapide, sans calculer le discriminant." },
     { cle: 'carré parfait', enonce: "Résous l'équation $2x^2-12x+18=0$ en reconnaissant un carré parfait, sans calculer le discriminant." },
+    { cle: 'mise en évidence généralisée', enonce: "Résous l'équation $(x+2)^2=3(x+2)$ sans développer, en mettant en évidence un facteur commun." },
+    { cle: "reconnaître — réduire d'abord", enonce: "Les équations $(x+1)^2 = 3x+7$ et $(x+2)^2 = x^2+5$ sont-elles du second degré ? Justifie en passant tout dans un membre et en réduisant." },
+    { cle: 'produit déjà factorisé', enonce: "Résous l'équation $5(2x-3)(4-x) = 0$." },
+  ],
+  'formule-discriminant': [
     { cle: 'formule du discriminant', enonce: "Démontre que les solutions de $ax^2+bx+c=0$ (avec $a \\neq 0$) sont $x = \\dfrac{-b \\pm \\sqrt{\\Delta}}{2a}$ lorsque $\\Delta = b^2-4ac \\geq 0$, et qu'il n'y a aucune solution réelle si $\\Delta < 0$." },
     { cle: 'cas général', enonce: "Résous l'équation $2x^2-10x+8=0$ à l'aide du discriminant." },
     { cle: 'coefficients irrationnels', enonce: "Résous l'équation $x^2+2\\sqrt{2}\\,x-6=0$, puis l'équation $x^2+6\\sqrt{2}\\,x+18=0$, en simplifiant les racines." },
     { cle: 'équation sans solution', enonce: "Montre que les équations $3x^2+12=0$ et $x^2-2x+5=0$ n'ont aucune solution réelle." },
-    { cle: 'mise en évidence généralisée', enonce: "Résous l'équation $(x+2)^2=3(x+2)$ sans développer, en mettant en évidence un facteur commun." },
+    { cle: 'multiplier par 4a', enonce: "En multipliant les deux membres de $ax^2+bx+c=0$ (avec $a \\neq 0$) par $4a$, démontre que $(2ax+b)^2 = b^2-4ac$, puis retrouve les solutions $x = \\dfrac{-b \\pm \\sqrt{\\Delta}}{2a}$ lorsque $\\Delta \\geq 0$." },
+    { cle: 'lire les solutions sur un graphique', enonce: "La parabole d'équation $y = 0{,}5x^2+x-1{,}5$ est tracée. Lis sur le graphique les solutions de l'équation $0{,}5x^2+x-1{,}5 = 0$, puis vérifie-les par le calcul." },
+  ],
+  'somme-produit': [
     { cle: 'relations de Viète', enonce: "On suppose $\\Delta \\geq 0$ ; les racines de $ax^2+bx+c=0$ sont alors $x_1 = \\dfrac{-b+\\sqrt{\\Delta}}{2a}$ et $x_2 = \\dfrac{-b-\\sqrt{\\Delta}}{2a}$. Démontre que $x_1+x_2 = -\\dfrac{b}{a}$ et que $x_1 \\cdot x_2 = \\dfrac{c}{a}$." },
-    { cle: 'forme factorisée', enonce: "Démontre que, si $\\Delta \\geq 0$ et $x_1,x_2$ sont les racines de $ax^2+bx+c=0$, alors $a(x-x_1)(x-x_2) = ax^2+bx+c$." },
-    { cle: 'application directe', enonce: "Écris une équation du second degré de la forme $x^2-Sx+P=0$ dont les solutions sont $x_1=2$ et $x_2=5$, à l'aide de la somme $S$ et du produit $P$ des racines." },
     { cle: 'Démonstration — racine évidente', enonce: "Démontre que, si $a+b+c=0$ (avec $a \\neq 0$), alors $1$ est une solution de l'équation $ax^2+bx+c=0$ et l'autre solution vaut $\\dfrac{c}{a}$." },
     { cle: 'racine évidente — a + b + c = 0', enonce: "Résous l'équation $3x^2 - 5x + 2 = 0$ sans calculer le discriminant, en repérant une racine évidente." },
     { cle: 'signe des racines', enonce: "Sans calculer les racines, détermine leur signe pour l'équation $x^2 - 3x - 10 = 0$, puis pour l'équation $2x^2 + 7x + 3 = 0$." },
+  ],
+  'factoriser-ecrire': [
+    { cle: 'forme factorisée', enonce: "Démontre que, si $\\Delta \\geq 0$ et $x_1,x_2$ sont les racines de $ax^2+bx+c=0$, alors $a(x-x_1)(x-x_2) = ax^2+bx+c$." },
+    { cle: 'application directe', enonce: "Écris une équation du second degré de la forme $x^2-Sx+P=0$ dont les solutions sont $x_1=2$ et $x_2=5$, à l'aide de la somme $S$ et du produit $P$ des racines." },
+    { cle: "factoriser à l'aide des racines", enonce: "Factorise le trinôme $2x^2+x-6$ à l'aide de ses racines. Le trinôme $x^2+x+1$ peut-il se factoriser de la même façon ? Justifie." },
+  ],
+  'parametre-bicarree': [
     { cle: 'paramètre m — racine double', enonce: "Détermine les valeurs du réel m pour lesquelles l'équation $x^2 + mx + 4 = 0$ admet une racine double, puis discute le nombre de solutions selon m." },
     { cle: 'équation bicarrée', enonce: "Résous l'équation $x^4 - 5x^2 + 4 = 0$ à l'aide de la substitution $t = x^2$." },
   ],
-  'signe-trinome': [
+  'etudier-signe': [
+    { cle: 'Démonstration — signe du trinôme', enonce: "Lorsque $\\Delta > 0$, on note $x_1 < x_2$ les racines du trinôme $ax^2+bx+c$. Démontre que le trinôme a le signe de $a$ à l'extérieur de $[x_1;x_2]$ et le signe opposé entre $x_1$ et $x_2$. Démontre ensuite que, si $\\Delta \\le 0$, il a le signe de $a$ partout où il ne s'annule pas." },
+    { cle: "a < 0 : les signes s'inversent", enonce: "Étudie le signe du trinôme $-x^2+2x+3$, puis celui de $-(x-3)^2$." },
+  ],
+  'inequation-second-degre': [
     { cle: 'symbole large', enonce: "Résous l'inéquation $x^2-x-6 \\geq 0$ en étudiant le signe du trinôme." },
     { cle: 'Δ < 0 : toujours du signe de a', enonce: "Résous les inéquations $x^2 + x + 1 > 0$ et $x^2 + x + 1 < 0$." },
     { cle: 'Δ = 0 : nul en un seul point', enonce: "Résous les inéquations $x^2 - 6x + 9 > 0$ et $x^2 - 6x + 9 \\le 0$." },
     { cle: "ramener à 0 d'abord", enonce: "Résous l'inéquation $x^2 < 4x$." },
-    { cle: 'Démonstration — signe du trinôme', enonce: "Lorsque $\\Delta > 0$, on note $x_1 < x_2$ les racines du trinôme $ax^2+bx+c$. Démontre que le trinôme a le signe de $a$ à l'extérieur de $[x_1;x_2]$ et le signe opposé entre $x_1$ et $x_2$. Démontre ensuite que, si $\\Delta \\le 0$, il a le signe de $a$ partout où il ne s'annule pas." },
     { cle: 'lire f(x) ≥ k sur la parabole', enonce: "On donne la parabole d'équation $y=-x^2+4x+1$ et la droite $y=4$. Lis sur le graphique l'ensemble des solutions de l'inéquation $-x^2+4x+1 \\geq 4$, puis vérifie-le par le calcul." },
+    { cle: 'les 4 temps, avec a < 0', enonce: "Résous l'inéquation $-x^2+5 \\le -4x$." },
   ],
   'signe-produit': [
     { cle: '3 facteurs', enonce: "Étudie le signe du produit $(x-1) \\cdot x \\cdot (x-3)$ à l'aide d'un tableau de signes à 3 facteurs, puis résous l'inéquation $(x-1) \\cdot x \\cdot (x-3) > 0$." },
     { cle: 'facteur irréductible et facteur de pente négative', enonce: "Résous l'inéquation $(2 - x)\\left(x^2 + 2x + 5\\right) \\ge 0$ à l'aide d'un tableau de signes." },
+    { cle: "degré 3 : factoriser d'abord", enonce: "Résous l'inéquation $x^3 \\le x^2+6x$ en factorisant, puis à l'aide d'un tableau de signes." },
   ],
   simplifier: [
     { cle: 'racine commune', enonce: "Simplifie la fraction rationnelle $\\dfrac{2x^2-6x}{x^2-x-6}$ : pose ses conditions d'existence, puis factorise le numérateur et le dénominateur." },
@@ -1596,16 +1614,20 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
   'inconnue-denominateur': [
     { cle: 'racine étrangère', enonce: "Résous l'équation $\\dfrac{5}{x-2} = \\dfrac{3x-3}{x^2-x-2}$, en posant d'abord ses conditions d'existence." },
     { cle: 'toutes les solutions sont rejetées', enonce: "Résous l'équation $\\dfrac{1}{x-2} + \\dfrac{1}{x+2} = \\dfrac{4}{x^2-4}$, en posant d'abord ses conditions d'existence." },
+    { cle: 'où une courbe et une droite se coupent', enonce: "La courbe d'équation $y = \\dfrac{2}{x+2}$ et la droite d'équation $y = x-1$ se coupent-elles ? Si oui, détermine les abscisses de leurs points communs, en posant d'abord la condition d'existence." },
   ],
   'inequations-rationnelles': [
     { cle: 'quotient simple', enonce: "Résous l'inéquation $\\dfrac{x-2}{x+1} \\geq 0$, en posant la condition d'existence et en construisant un tableau de signes faisant apparaître la valeur non définie." },
     { cle: 'second membre non nul', enonce: "Résous l'inéquation $\\dfrac{x}{x-1} \\le 2$, en posant la condition d'existence et en construisant un tableau de signes." },
     { cle: 'dénominateur au carré', enonce: "Résous l'inéquation $\\dfrac{x+3}{(x-1)^2} > 0$." },
+    { cle: 'un nombre et son inverse', enonce: "Détermine les réels supérieurs ou égaux à leur inverse : résous l'inéquation $x \\ge \\dfrac{1}{x}$." },
   ],
   contexte: [
     { cle: 'touche-t-il le sol', enonce: "Un ballon est lancé vers le haut depuis une hauteur de 25 m ; sa hauteur (en mètres) après $t$ secondes vaut $h(t)=-5t^2+20t+25$. À quel instant touche-t-il le sol ?" },
     { cle: 'au-dessus du point de départ', enonce: "Un ballon est lancé vers le haut depuis une hauteur de 25 m ; sa hauteur (en mètres) après $t$ secondes vaut $h(t)=-5t^2+20t+25$. Pendant quel intervalle de temps se trouve-t-il au-dessus de son point de départ ?" },
     { cle: 'un enclos de 40 m de clôture', enonce: "Avec 40 m de clôture, on construit un enclos rectangulaire de côté x (en m), d'aire $A(x) = x(20-x)$, avec $0 < x < 20$. Détermine les valeurs de x pour lesquelles l'aire vaut au moins 96 m²." },
+    { cle: "une allée autour d'un massif", enonce: "Un jardin carré mesure 10 m de côté. On garde tout autour une allée de largeur x ; au centre reste un massif de fleurs carré. Détermine x pour que le massif et l'allée aient la même aire." },
+    { cle: 'un prix et une quantité', enonce: "Avec 60 €, Léa achète n livres, tous au même prix. Si chaque livre coûtait 1 € de moins, elle en aurait 3 de plus pour la même somme. Combien de livres achète-t-elle ?" },
   ],
   },
   // Appariement PAR CLÉ (build strict : `CHAPITRES_ENONCES_VERIFIES`) — la clé est le badge du bloc
@@ -4250,19 +4272,23 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
   },
 
   'equations-inequations-second-degre': {
-    resoudre: [
+    'sans-discriminant': [
       {
         enonce:
           "Pourquoi essaie-t-on toujours une des 4 méthodes rapides avant de se lancer dans le calcul du discriminant ?",
         corrige:
           "Le discriminant fonctionne toujours, dans tous les cas — mais c'est aussi la méthode qui demande le plus de calculs. Face à une équation, c'est comme face à une porte fermée : on essaie d'abord la poignée (les 4 cas rapides : mise en évidence, différence de carrés, carré parfait, mise en évidence généralisée) avant d'attaquer le mur au marteau. Le discriminant reste le dernier recours, pas le premier réflexe.",
       },
+    ],
+    'formule-discriminant': [
       {
         enonce:
           "Deux équations du second degré ont le même discriminant Δ. Qu'est-ce que cela garantit, et qu'est-ce que cela ne garantit pas ?",
         corrige:
           "Un même Δ garantit le même **type** de situation : deux solutions distinctes si $\\Delta>0$, une racine double si $\\Delta=0$, aucune solution réelle si $\\Delta<0$ — c'est uniquement le signe de Δ qui détermine ce nombre. Mais cela ne garantit absolument pas que les solutions elles-mêmes soient identiques : la formule $x=\\dfrac{-b\\pm\\sqrt{\\Delta}}{2a}$ dépend aussi de a et de b séparément, pas seulement de Δ.",
       },
+    ],
+    'somme-produit': [
       {
         enonce:
           "À quoi servent les relations de Viète si on connaît déjà la formule du discriminant pour trouver les racines ?",
@@ -4270,7 +4296,15 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
           "Elles évitent de refaire tout le calcul du discriminant. Connaissant les deux racines, on peut vérifier rapidement qu'elles sont correctes en comparant leur somme à $-b/a$ et leur produit à $c/a$ — sans recalculer Δ ni la racine carrée. De même, si on connaît déjà une racine, Viète permet de retrouver l'autre directement par une simple soustraction ou division, bien plus vite qu'un calcul complet.",
       },
     ],
-    'signe-trinome': [
+    'etudier-signe': [
+      {
+        enonce:
+          "Pourquoi le trinôme a-t-il le signe opposé à a entre ses deux racines, et le signe de a à l'extérieur ?",
+        corrige:
+          "Entre les deux racines, la courbe est du côté opposé à son sommet par rapport à l'axe des x : si $a>0$ (parabole ouverte vers le haut, minimum), elle plonge sous l'axe entre les racines, donc négative — signe opposé à a. À l'extérieur des racines, elle remonte du même côté que son ouverture, donc du signe de a. C'est la forme même de la parabole, et la position de ses racines par rapport à son sommet, qui impose cette alternance.",
+      },
+    ],
+    'inequation-second-degre': [
       {
         enonce:
           "Pourquoi la solution d'une inéquation du second degré s'écrit-elle toujours avec des crochets inversés, jamais avec des parenthèses comme en français courant ?",
@@ -4281,12 +4315,6 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
         enonce: "Une inégalité large (≤ ou ≥) inclut-elle automatiquement les racines dans la solution ? Justifie.",
         corrige:
           "Non, pas automatiquement. Une inégalité large n'inclut une borne que si cette borne est **réellement une racine** du trinôme — c'est-à-dire un endroit où le trinôme vaut exactement 0, valeur acceptée par ≤ ou ≥. Si la borne provient d'une autre contrainte (une valeur interdite, par exemple), elle reste exclue même avec un symbole large. Il faut donc toujours se poser la question, jamais répondre par automatisme.",
-      },
-      {
-        enonce:
-          "Pourquoi le trinôme a-t-il le signe opposé à a entre ses deux racines, et le signe de a à l'extérieur ?",
-        corrige:
-          "Entre les deux racines, la courbe est du côté opposé à son sommet par rapport à l'axe des x : si $a>0$ (parabole ouverte vers le haut, minimum), elle plonge sous l'axe entre les racines, donc négative — signe opposé à a. À l'extérieur des racines, elle remonte du même côté que son ouverture, donc du signe de a. C'est la forme même de la parabole, et la position de ses racines par rapport à son sommet, qui impose cette alternance.",
       },
     ],
     'signe-produit': [

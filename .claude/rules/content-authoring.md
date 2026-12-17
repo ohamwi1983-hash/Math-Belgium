@@ -334,7 +334,7 @@ Leçons du deuxième redécoupage (6e (6h) « Nombres complexes », 9 → 15 poi
 - renvois des générateurs : réattribuer PAR SENS (une addition vers le point « addition », un quotient vers « inverse et
   quotient »), pas par simple décalage de numéro — y compris les renvois groupés (`cours(n)` de 6gen42) ;
 - tests par chapitre : copier `purs.mjs` / `navigateur.mjs` en `purs-<chapitre>.mjs` / `navigateur-<chapitre>.mjs` (ceux
-  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`, `integrales`, `combinatoire`, `variables-aleatoires`, `lieux`, `coniques`, `logarithmes`, `reciproques`, `exponentielles`, `geometrie-analytique`, `geometrie-espace`, `second-degre`) et découpe
+  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`, `integrales`, `combinatoire`, `variables-aleatoires`, `lieux`, `coniques`, `logarithmes`, `reciproques`, `exponentielles`, `geometrie-analytique`, `geometrie-espace`, `second-degre`, `equations-second-degre`) et découpe
   les captures en tranches de 7 500 px.
 
 Leçons du troisième redécoupage (6e (6h) « Les probabilités », 4 → 12 points, 3 anciens points éclatés sur 4) :
@@ -551,6 +551,32 @@ Leçons du redécoupage de « La fonction du second degré » (4e, 4 → 14 poin
   `curvePlot` posée à droite d'un point traversait la courbe montante (« 50 km/h : 10 m ») — l'ancrer du côté où la courbe est basse ;
 - `chapitre.mjs` : `CHAPITRE_VERIF=second-degre`.
 
+Leçons du redécoupage de la 4e « Équations et inéquations du second degré » (8 → 13 points, 2 anciens points éclatés, 17/12/2026) :
+- une carte de générateur qui demande PLUSIEURS notions (gen1 « méthode la plus rapide » : raccourcis ET cas général ; gen113 :
+  raccourcis, racine évidente ET discriminant) va au point où la DERNIÈRE de ces notions est vue (points 2 et 3) ; l'héritier
+  principal (le début de l'ancien point, point 1) peut alors n'avoir aucune carte ;
+- un exemple NOUVEAU placé en tête d'un point né du découpage change le sens de « le tout premier exemple », « dans le premier
+  exemple » d'un bloc d'avant du même point : chercher aussi ces tournures (retouche : « l'exemple « mise en évidence — c = 0 », plus
+  haut ») ;
+- un ancien point très long (65 blocs) se coupe à ses SOUS-TITRES (chacun reste en tête de son morceau, clé du carnet) ; un morceau
+  trop court (le cas caché, 4 blocs) rejoint le point voisin qui lui va par le sens, à la fin (ordre relatif gardé) ;
+- d'autres scripts que `verif-revision-points/` citent les ids du chapitre (`verif-series/repartition.test.ts`,
+  `verif-panneau-eval/purs.test.ts`, `verif-projection/verif-annotations-classe.mjs`, `verif-renumerotation/verif-projection-generateur.mjs`
+  qui attend le renvoi « (cours, point 5) » de gen4) : chercher le SLUG dans `scripts/` et y reporter les nouveaux ids et numéros ;
+  un test qui demandait un point RICHE (3 démonstrations, 6 questions « Formule » dans l'ancien `resoudre`) peut ne plus trouver de
+  point assez fourni : `repartition.test.ts` prend ses démonstrations au « Calcul vectoriel » (`orthogonalite`) et tire une formule
+  par série au lieu de deux ;
+- un comparateur d'un AUTRE chapitre peut avoir été oublié par un redécoupage précédent (`ajouts-calcul-vectoriel.mjs` échouait
+  depuis celui de la géométrie analytique) : relancer TOUS les `purs*.mjs` et `ajouts-*.mjs`, et normaliser chaque lien suivi ;
+- un mot du cours écrit pour la première fois dans un bloc nouveau (« ordonnée ») fait échouer le contrôle de lisibilité tant qu'il
+  n'est pas au lexique : l'expliquer sur place (« une ordonnée (une valeur de y) ») et l'ajouter avec son `etape` ;
+- deux chapitres qui se citent, redécoupés EN PARALLÈLE (fonction du second degré ⁄ équations du second degré) : après la fusion, la
+  seconde branche met à jour les liens de l'autre chapitre vers elle (commit séparé) et chaque `purs-*.mjs` ramène les ids NOUVEAUX
+  de l'autre chapitre à ses anciens points avant de comparer (`versAvantEq`, `versAvantFsd`, many-to-one : table « ancien → nouveaux ») ;
+- dans `navigateur-<chapitre>.mjs`, le lanceur de projection affiche les titres COURTS (`titreCourt` : « Le discriminant »), pas le
+  `title` : y chercher une case par son titre court (`label.lanceur-etape`) ;
+- `chapitre.mjs` : `CHAPITRE_VERIF=equations-second-degre`.
+
 ## Chapitres autonomes : jamais de numéro de chapitre, liens nommés, champ `utilise`
 
 Décision du professeur (25/11/2026, carte des prérequis validée) : les professeurs ne suivent pas tous
@@ -569,7 +595,7 @@ l'ordre des chapitres du site — chaque chapitre doit se lire seul, quel que so
   Un chapitre réécrit en français simple GARDE ces mentions (et leurs liens nommés) : ne jamais les retirer.
 - **Lien nommé** (champs RichText seulement : `text`, `items`, `formula`, `caption`, `forward`, `essentiel`,
   `cartes`, `rappel`…) :
-  - `[[4e/equations-inequations-second-degre#resoudre]]` → « « Équations et inéquations du second degré »,
+  - `[[4e/equations-inequations-second-degre#sans-discriminant]]` → « « Équations et inéquations du second degré »,
     point 1 » (lien interne, info-bulle = titre court de l'étape) ;
   - `[[4e/geometrie-analytique-plane]]` → « « Géométrie analytique plane » » (carte du chapitre) ;
   - `[[4e/calcul-vectoriel#norme|la norme]]` → « la norme » (texte choisi, en clair : utile en début de

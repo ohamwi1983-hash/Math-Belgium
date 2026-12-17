@@ -858,7 +858,7 @@ export const fonctionSecondDegre: ChapterContent = {
         },
         {
           kind: 'para',
-          text: R`Un seul zéro ? Alors le sommet est posé sur l'axe des x. Ce zéro double est donc l'abscisse du sommet, $x_S$. Et si $f(x)$ ne se factorise pas facilement ? Une formule générale donne alors les zéros. Tu la verras dans [[4e/equations-inequations-second-degre#resoudre]].`,
+          text: R`Un seul zéro ? Alors le sommet est posé sur l'axe des x. Ce zéro double est donc l'abscisse du sommet, $x_S$. Et si $f(x)$ ne se factorise pas facilement ? Une formule générale donne alors les zéros. Tu la verras dans [[4e/equations-inequations-second-degre#formule-discriminant]].`,
         },
         {
           kind: 'historique',
@@ -1963,7 +1963,7 @@ export const fonctionSecondDegre: ChapterContent = {
             { tag: 'abscisse du sommet', text: '$t_S = -\\dfrac{20}{2\\cdot(-5)} = 2$, qui appartient au domaine' },
             { tag: 'ordonnée du sommet', text: '$h(2) = -20 + 40 + 25 = 45$' },
           ],
-          result: { tag: 'résultat', text: '45 m, au bout de 2 s. Quand touche-t-il le sol ? Il faut résoudre $h(t) = 0$ : c\'est le sujet de [[4e/equations-inequations-second-degre#resoudre]].' },
+          result: { tag: 'résultat', text: '45 m, au bout de 2 s. Quand touche-t-il le sol ? Il faut résoudre $h(t) = 0$ : c\'est le sujet de [[4e/equations-inequations-second-degre#formule-discriminant]].' },
           illustration: {
             // h(t) = −5t² + 20t + 25 sur [0 ; 5] : départ (0 ; 25), sommet (2 ; 45), sol en t = 5.
             kind: 'curvePlot',

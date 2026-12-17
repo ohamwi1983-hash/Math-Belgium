@@ -5,7 +5,7 @@ import { CONTEXTES_PRIX, CONTEXTES_ROBINETS, facteurCommun, reponseFinale, trino
 import { dec, duree, equationLatex, multiplicateurLatex, raisonRejet, recit, secondMembreLatex, solutionsTriees, xPlus } from "../../ui/formatProblemesFraction";
 import { nombreLatex } from "../../moteur/algebreTransfertSecondDegre";
 import { polynome, q, somme } from "../../ui/corrigeChapitre3";
-import { COURS_CONTEXTE, COURS_DENOMINATEUR, COURS_RESOUDRE, lignesDelta, lignesRacines } from "../../ui/corrigeTransfertSecondDegre";
+import { COURS_DISCRIMINANT, COURS_EN_CONTEXTE, COURS_INCONNUE_DENOMINATEUR, lignesDelta, lignesRacines } from "../../ui/corrigeTransfertSecondDegre";
 
 /**
  * Corrigé détaillé « comme au tableau » de gen119 (problèmes avec une fraction) — règle
@@ -71,7 +71,7 @@ function piegeModele(e: E) {
 
 function etapeModele(e: E): EtapeCorrection[] {
   return [
-    utilise("a", [texte(`x désigne ${recit(e).inconnue} : on traduit chaque phrase de l'énoncé avec x ${COURS_CONTEXTE}.`)]),
+    utilise("a", [texte(`x désigne ${recit(e).inconnue} : on traduit chaque phrase de l'énoncé avec x ${COURS_EN_CONTEXTE}.`)]),
     calcul("a", lignesModele(e)),
     resultat("a", [latex(equationLatex(e))]),
     piegeModele(e),
@@ -87,7 +87,7 @@ function etapeCE(e: E): EtapeCorrection[] {
         ? ligne(`x>${e.ecart}`, [texte("la vitesse au retour, "), latex(`x-${e.ecart}`), texte(", doit être positive")])
         : ligne("x>0", "x est une durée");
   return [
-    utilise("b", [texte(`Un dénominateur ne peut pas être nul ${COURS_DENOMINATEUR} ; le contexte limite aussi les valeurs possibles de x.`)]),
+    utilise("b", [texte(`Un dénominateur ne peut pas être nul ${COURS_INCONNUE_DENOMINATEUR} ; le contexte limite aussi les valeurs possibles de x.`)]),
     calcul("b", [ligne(`x\\neq ${nombreLatex(i0!)}`, "premier dénominateur"), ligne(`${xPlus(e.s)}\\neq 0\\iff x\\neq ${nombreLatex(i1!)}`, "second dénominateur"), domaine]),
     resultat("b", [texte("CE : "), latex(`x\\neq ${nombreLatex(i0!)}`), texte(" et "), latex(`x\\neq ${nombreLatex(i1!)}`)]),
   ];
@@ -121,7 +121,7 @@ function lignesResolution(e: E): LigneCalcul[] {
 function etapeResolution(e: E): EtapeCorrection[] {
   const [x1, x2] = solutionsTriees(e);
   return [
-    utilise("c", [texte(`On multiplie par le dénominateur commun, non nul grâce à la CE ${COURS_DENOMINATEUR}, puis on résout l'équation du second degré avec le discriminant ${COURS_RESOUDRE}.`)]),
+    utilise("c", [texte(`On multiplie par le dénominateur commun, non nul grâce à la CE ${COURS_INCONNUE_DENOMINATEUR}, puis on résout l'équation du second degré avec le discriminant ${COURS_DISCRIMINANT}.`)]),
     calcul("c", lignesResolution(e)),
     resultat("c", [latex(`x_1=${nombreLatex(x1)}`), texte(" et "), latex(`x_2=${nombreLatex(x2)}`)]),
     piege("c", [texte("Chaque terme est multiplié par le dénominateur commun, le second membre aussi ; et dans la formule, c'est "), latex("-b"), texte(", pas "), latex("b"), texte(".")]),
@@ -150,7 +150,7 @@ function etapeRejet(e: E): EtapeCorrection[] {
       ? [ligne(`${depart}=${q(t1 + e.sigma * t2)}`, "on remplace x dans l'équation : c'est bien le second membre")]
       : [ligne(`${depart}=${milieu}`, "on remplace x dans l'équation"), ligne(`=${q(t1 + e.sigma * t2)}`, "c'est bien le second membre")];
   return [
-    utilise("d", [texte(`Une solution du problème doit respecter la CE et avoir un sens dans le contexte ${COURS_CONTEXTE}.`)]),
+    utilise("d", [texte(`Une solution du problème doit respecter la CE et avoir un sens dans le contexte ${COURS_EN_CONTEXTE}.`)]),
     calcul("d", lignes),
     resultat("d", [latex(`x=${nombreLatex(e.solution)}`)]),
     verification("d", [], verif),

@@ -109,17 +109,7 @@ export const FORMULES_4E: BanqueFormules = {
 
   // ── Ch. 2 — Équations et inéquations du second degré ───────────────────────────────────────────
   'equations-inequations-second-degre': {
-    resoudre: [
-      {
-        id: r`$\Delta = b^2-4ac$`,
-        enonce: r`Donne la formule du discriminant $\Delta$ de l'équation $ax^2+bx+c=0$, puis ses solutions quand $\Delta > 0$.`,
-        corrige: r`$\Delta = b^2-4ac$ ; si $\Delta > 0$ : $x_1 = \dfrac{-b - \sqrt{\Delta}}{2a}$ et $x_2 = \dfrac{-b + \sqrt{\Delta}}{2a}$.`,
-      },
-      {
-        id: r`racine double : $x = -\dfrac{b}{2a}$`,
-        enonce: r`Que deviennent les solutions de $ax^2+bx+c=0$ si $\Delta = 0$ ? Et si $\Delta < 0$ ?`,
-        corrige: r`$\Delta = 0$ : une racine double $x = -\dfrac{b}{2a}$ ; $\Delta < 0$ : aucune racine réelle.`,
-      },
+    'sans-discriminant': [
       {
         id: r`$ax^2+bx=0 \Rightarrow x(ax+b)=0$`,
         enonce: r`Comment résout-on rapidement l'équation $ax^2+bx=0$ (sans terme constant) ? Donne ses solutions.`,
@@ -135,15 +125,24 @@ export const FORMULES_4E: BanqueFormules = {
         enonce: r`À quelle condition sur $a$, $b$ et $c$ le trinôme $ax^2+bx+c$ est-il un carré parfait (à un facteur $a$ près) ? Écris-le alors sous forme de carré.`,
         corrige: r`Si $b^2 = 4ac$ (c'est-à-dire $\Delta = 0$) : $ax^2+bx+c = a\left(x+\dfrac{b}{2a}\right)^2$.`,
       },
+    ],
+    'formule-discriminant': [
+      {
+        id: r`$\Delta = b^2-4ac$`,
+        enonce: r`Donne la formule du discriminant $\Delta$ de l'équation $ax^2+bx+c=0$, puis ses solutions quand $\Delta > 0$.`,
+        corrige: r`$\Delta = b^2-4ac$ ; si $\Delta > 0$ : $x_1 = \dfrac{-b - \sqrt{\Delta}}{2a}$ et $x_2 = \dfrac{-b + \sqrt{\Delta}}{2a}$.`,
+      },
+      {
+        id: r`racine double : $x = -\dfrac{b}{2a}$`,
+        enonce: r`Que deviennent les solutions de $ax^2+bx+c=0$ si $\Delta = 0$ ? Et si $\Delta < 0$ ?`,
+        corrige: r`$\Delta = 0$ : une racine double $x = -\dfrac{b}{2a}$ ; $\Delta < 0$ : aucune racine réelle.`,
+      },
+    ],
+    'somme-produit': [
       {
         id: r`$a+b+c=0 \Rightarrow x_1 = 1,\ x_2 = \dfrac{c}{a} \qquad a-b+c=0 \Rightarrow x_1 = -1,\ x_2 = -\dfrac{c}{a}$`,
         enonce: r`Si $a+b+c=0$, quelles sont les solutions de $ax^2+bx+c=0$ ? Et si $a-b+c=0$ ?`,
         corrige: r`$a+b+c=0$ : $x_1 = 1$ et $x_2 = \dfrac{c}{a}$ ; $a-b+c=0$ : $x_1 = -1$ et $x_2 = -\dfrac{c}{a}$.`,
-      },
-      {
-        id: r`$ax^2+bx+c = a(x-x_1)(x-x_2)$`,
-        enonce: r`L'équation $ax^2+bx+c=0$ a pour racines $x_1$ et $x_2$. Écris la forme factorisée du trinôme $ax^2+bx+c$.`,
-        corrige: r`$ax^2+bx+c = a(x-x_1)(x-x_2)$.`,
       },
       {
         id: r`$x_1+x_2=-b/a \quad x_1 \cdot x_2 = c/a$`,
@@ -156,7 +155,14 @@ export const FORMULES_4E: BanqueFormules = {
         corrige: r`$P < 0$ : deux racines de signes opposés ; $\Delta > 0$ et $P > 0$ : deux racines de même signe, celui de $S$.`,
       },
     ],
-    'signe-trinome': [
+    'factoriser-ecrire': [
+      {
+        id: r`$ax^2+bx+c = a(x-x_1)(x-x_2)$`,
+        enonce: r`L'équation $ax^2+bx+c=0$ a pour racines $x_1$ et $x_2$. Écris la forme factorisée du trinôme $ax^2+bx+c$.`,
+        corrige: r`$ax^2+bx+c = a(x-x_1)(x-x_2)$.`,
+      },
+    ],
+    'etudier-signe': [
       {
         id: r`$\Delta<0$ → signe de $a$, partout`,
         enonce: r`Donne le signe du trinôme $ax^2+bx+c$ selon le signe de son discriminant $\Delta$.`,

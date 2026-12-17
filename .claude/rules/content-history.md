@@ -5929,6 +5929,91 @@ inchangée : ses blocs n'ont pas de rang de point.
   guide (`verif-guide` 1 417, `verif-contenu` 539, `verif-galeries` 225), `controle:lisibilite`, `controle:lecture`,
   `test:lecture` (231), `verifier-enonces-evaluation`, `npm run build` (144 pages). Toutes les valeurs refaites avec sympy.
 
+## 4e, Chapitre 2 — Équations et inéquations du second degré : redécoupage en 13 points sur les synthèses du manuel (17/12/2026)
+
+Treizième chapitre redécoupé (même mécanisme, `content-authoring.md`, « Redécouper un chapitre »). 8 points → 13, sur les synthèses
+S1–S10 du manuel 4e (chapitre « Équations et inéquations du deuxième degré », p. 23–52 : introduction, explorations 1–11, synthèses,
+exercices 1–36). Deux anciens points éclatés (`resoudre`, 65 blocs, en 5 ; `signe-trinome`, 24 blocs, en 2) ; les 6 autres gardent
+leur id (numéro et partie changés).
+- **Plan** : « Résoudre une équation du second degré » : 1 `sans-discriminant` (`anciensIds: ['resoudre']`, S1 + S2 cas 1–2 :
+  vidéo 1/3, méthode « reconnaître », introduction et tableau des raccourcis, produit nul, mise en évidence, différence de deux
+  carrés, carré parfait, Descartes, PUIS le cas caché — c'est un produit nul, S2 cas 1 —), 2 `formule-discriminant` (S2 cas 3 +
+  S5 : vidéo 2/3, lien avec la parabole, démonstration, exemples, ateliers, Bhāskara, al-Khwārizmī, lecture graphique, seuil de
+  rentabilité, carte gen1), 3 `somme-produit` (S3 : vidéo 3/3, Viète et sa démonstration, Viète historique, racine évidente,
+  signe des racines, ateliers, cartes gen113 et gen114), 4 `factoriser-ecrire` (S4 : forme factorisée et sa démonstration,
+  équation à partir des solutions, carte gen67), 5 `parametre-bicarree` (paramètre m et équation bicarrée, ateliers, cartes gen115
+  et gen116) ; « Étudier un signe » : 6 `etudier-signe` (`anciensIds: ['signe-trinome']`, S6 : vidéo, méthode en 3 étapes, trois
+  cas selon Δ, démonstration), 7 `inequation-second-degre` (S7 : notation à crochets inversés, exemples, ateliers, enclos,
+  cartes gen2, gen120, gen118, gen117), 8 `signe-produit` (GARDÉ, S9) ; « Quand x est au dénominateur » : 9 `simplifier`, 10
+  `inconnue-denominateur` (S8), 11 `inequations-rationnelles` (S10) (GARDÉS) ; « En contexte, puis réviser » : 12 `contexte`, 13
+  `revision` (GARDÉS). 152 anciens blocs répartis sans perte (ordre relatif gardé dans chaque héritier), 146 identiques, 6 retouchés,
+  18 nouveaux.
+- **Choix** : l'héritier PRINCIPAL de `resoudre` est le point 1 (début de l'ancien point : vidéo 1/3, « Le bon réflexe », tableau) ;
+  celui de `signe-trinome` le point 6 (titre, vidéo, « L'essentiel »). Les cartes gen1 (« Méthode la plus rapide », cas général
+  compris) et gen113 (raccourcis, racine évidente ET cas général) viennent APRÈS les notions qu'elles demandent (points 2 et 3) ;
+  le point 1 n'a donc pas de carte. Le cas caché (« Reste le cas caché… ») rejoint le point 1 : trop court pour un point, et c'est le
+  « produit nul » du manuel. Ordre du site gardé pour la fin (signe d'un produit avant les fractions, que les inéquations
+  rationnelles utilisent) alors que le manuel met S8 (équation fractionnaire) avant S9. Aucun sous-titre renommé.
+- **Ajouts depuis le manuel** (18 blocs, français facile, aucune phrase ni figure du manuel, 45 contrôles sympy dans `verifs.py` du
+  dossier de travail) : point 1 — méthode « reconnaître » (S1 : tout à gauche, réduire, a ≠ 0), exemple « reconnaître — réduire
+  d'abord » ((x + 1)² = 3x + 7 → x² − x − 6 = 0 ; (x + 2)² = x² + 5 : les x² s'annulent), règle du produit nul + exemple
+  5(2x − 3)(4 − x) = 0, piège « Ne divise jamais par x » (3x² = 5x) ; point 2 — introduction, démonstration repliable « multiplier par
+  4a » ((2ax + b)² = b² − 4ac, celle du manuel ; le site avait déjà la complétion du carré), exemple « lire les solutions sur un
+  graphique » (S5, 0,5x² + x − 1,5 : −3 et 1, vérifiés par Δ = 4) ; point 4 — exemple « factoriser à l'aide des racines » (2x² + x − 6
+  = (2x − 3)(x + 2), x² + x + 1 sans racine) ; point 6 — exemple « a < 0 : les signes s'inversent » (−x² + 2x + 3, −(x − 3)²) ;
+  point 7 — introduction, méthode en 4 temps (S7), exemple −x² + 5 ≤ −4x → ]−∞ ; −1] ∪ [5 ; +∞[ ; points gardés, à la FIN — 8 :
+  « degré 3 : factoriser d'abord » (S9, x³ ≤ x² + 6x → ]−∞ ; −2] ∪ [0 ; 3]) ; 10 : « où une courbe et une droite se coupent-elles ? »
+  (ex. 7, 2⁄(x + 2) = x − 1, (−1 ± √17)⁄2, figure) ; 11 : « un nombre et son inverse » (ex. 6, x ≥ 1⁄x → [−1 ; 0[ ∪ [1 ; +∞[) ; 12 :
+  « une allée autour d'un massif » (exploration 4 reformulée, (10 − 2x)² = 50, x ≈ 1,46 m, l'autre racine hors domaine) et « un prix
+  et une quantité » (ex. 20 reformulé, 60⁄n − 60⁄(n + 3) = 1, n = 12). Cartes nouvelles (14), mot « ordonnée » au lexique.
+  Déjà au site, donc pas repris : al-Khwārizmī et x² + 10x = 39 (historique du point 2), démonstrations de Viète (Δ ≥ 0) et de la
+  forme factorisée, tableau « a, b, c, Δ » des exemples ; non repris : nombre d'or, statuettes (ex. 36, erroné).
+- **Retouches** (6, formules identiques) : introduction des raccourcis « il est à la fin de ce point … au point
+  [[#formule-discriminant]] » (au lieu de « juste après le discriminant ») ; astuce du cas caché « dans l'exemple « mise en évidence —
+  c = 0 », plus haut » (au lieu de « le tout premier exemple », devenu l'exemple « reconnaître ») ; racine évidente « qu'avec le
+  discriminant, au point [[#formule-discriminant]] » (au lieu de « plus haut ») ; forme factorisée « l'étude du signe d'un trinôme
+  (point [[#etudier-signe]]) » (au lieu de « le point suivant ») ; démonstration de la forme factorisée « démontrées au point
+  [[#somme-produit]] » (×2, au lieu de « juste au-dessus », « juste avant ») ; démonstration du signe du trinôme « au point
+  [[#factoriser-ecrire]] » (au lieu de [[#resoudre]]).
+- **Suivi** : lexique (24 `etape` reportées, « abscisse » au point 2 où elle est maintenant expliquée, « ordonnée » nouveau) ;
+  `generateursPilote.ts` (gen1 → 2 ; gen113, gen114 → 3 ; gen67 → 4 ; gen115, gen116 → 5 ; gen2, gen117, gen118, gen120 → 7) ;
+  thèmes vrai ⁄ faux (`vocabulaire`, `sansDiscriminant` → 1 ; `discriminant`, `demonstration` → 2 ; `sommeProduitRacines` → 3 ;
+  `factorisationGenerale` → 4 ; `inequations` → 7) ; `ENONCES_DEMONSTRATION` par point (+ 12 énoncés), `QUESTIONS_COMPREHENSION`
+  (méthodes rapides → 1, même Δ → 2, Viète → 3, signe entre les racines → 6, crochets et inégalité large → 7), « Formule »
+  (`niveau4e.ts`, ids gardés) ; liens des autres chapitres PAR SENS (calcul vectoriel ×3, caractéristiques, géométrie analytique ×2 :
+  rappel du discriminant → 2 ; 6e (4h) probabilité ×2, symbole ∪ → 7 ; fonction du second degré, redécoupée en parallèle et fusionnée
+  avant la fin : « Il faut résoudre h(t) = 0 » (point `optimum`) et « Une formule générale donne alors les zéros » (point `zeros`) →
+  `#formule-discriminant`, commit séparé ; `#contexte` et `#revision` visent des points gardés. `purs-second-degre.mjs` ramène ce
+  lien à `#resoudre` avant de comparer (`versAvantEq`) ; `purs-equations-second-degre.mjs` ramène les nouveaux ids de la fonction du
+  second degré (`#zeros`, `#forme-canonique`, `#optimum`…) à `#etudier` ⁄ `#transformer` ⁄ `#utiliser` (`versAvantFsd`)) ; renvois des générateurs PAR SENS : un jeu `COURS_*` par point dans `corrigeSecondDegre1.ts` (réexporté par
+  `corrigeSecondDegre2.ts`), jeu à espace insécable dans `corrigeTransfertSecondDegre.ts`, anciennes constantes retirées (tsc signale
+  chaque usage), `COURS_SIGNE_ET_INEQUATION` = « (cours, points 6 et 7) » ; 15 corrigés réécrits (raccourcis, produit nul, cas caché →
+  1 ; Δ et formule → 2 ; racine évidente et vérification de Viète → 3 ; factorisation et x² − Sx + P → 4 ; changement de variable,
+  discussion selon m → 5 ; signe de a → 6 ; ensemble-solution → 7…), gen113 (`coursMethode(e)` selon la méthode), gen114 (→ 3),
+  gen117 (→ 7, « points 7 et 12 »), détective gen121 (signe → 6, CE → 10, inéquation rationnelle → 11). `src/lib/lienChapitre.ts` et
+  l'exemple de `content-authoring.md` : `#sans-discriminant`.
+- **Erreurs ⁄ imprécisions du manuel relevées** (non reprises) : p. 33 (S5), f(x) = 0,2x² + 0,45x − 0,45 a pour racines −3 et 0,75,
+  pas −2 (f(−2) = −0,55) : graphique et bulle faux ; p. 34, « déterminant (Δ) » pour discriminant (mot interdit en 4e) et renvoi
+  « exploration 7 » ; p. 32, « sans les avoir calculés », « Le produit … est donnée », somme et produit énoncés pour Δ > 0 seulement
+  (vrais aussi pour Δ = 0 : le site dit Δ ≥ 0) ; p. 29, ligne « (x − 1)(x² − x − 6) » au lieu de (−x + 1)(x² − x − 6) ; p. 44 ex. 15 a,
+  graphique approximatif de x² + 5x + 4 ; p. 46 ex. 20, d = t(t − 5) négative pour 0 < t < 5 ; p. 52 ex. 36, coût 36 milliers pour
+  x = 2 (et non 68) ; p. 50 ex. 33, « AB en fonction DB » ; renvois « fiche », « fig. », « exercice n », « exploration n ».
+  Vérifiés exacts : S2 (S = {1,5 ; 1}, {0 ; 1,2}), S7 (]←, −2] ∪ [3,5 ; →[), S8 (13⁄2 et 8, x = 8 rejeté), S9, S10 (deux exemples).
+- **Preuves** : `scripts/verif-revision-points/purs-equations-second-degre.mjs` (762 contrôles : 152 anciens blocs (146 identiques,
+  6 retouchés), 18 nouveaux ; cartes, « Formule », démonstrations, compréhension, tables, stockages, carnet, ordre, plans,
+  corrections), `navigateur-equations-second-degre.mjs` (Playwright, faux Supabase, classe 4e C, anciennes adresses : 34 contrôles)
+  et `chapitre.mjs` avec `CHAPITRE_VERIF=equations-second-degre` (264 contrôles : 390 ⁄ 1 280 px, clair ⁄ sombre, 0 « $ », 0 erreur
+  KaTeX, 0 débordement, 0 erreur console). `purs-geometrie-analytique.mjs` (`versAvantEq`) et `ajouts-calcul-vectoriel.mjs` ramènent
+  les liens suivis à `#resoudre` avant de comparer (ce dernier ramène aussi `#vectorielle-parametriques` à `#reperer` : il échouait
+  depuis le redécoupage de la géométrie analytique). Tests mis à jour : `verif-series/repartition.test.ts` (plus aucun point n'a 3 démonstrations ni 6 questions « Formule » : démonstrations prises au point « orthogonalité » du « Calcul vectoriel », une formule par série), `verif-panneau-eval/purs.test.ts`,
+  `verif-projection/verif-annotations-classe.mjs`, `verif-renumerotation/verif-projection-generateur.mjs` (ordre inversé : le point 10
+  « L'inconnue au dénominateur » devient le 4). Vérifié après la fusion de la fonction du second degré redécoupée :
+  `verif-espace/verif.mjs` (382) et `verif-pas-compris.mjs` (867) sur le build de test, `verif-projection-generateur.mjs` (8),
+  `verif-annotations-classe.mjs` (103), `tester-page-classe-eleve.mjs` (82), `verif-series` (993), `verif-panneau-eval` (73), guide
+  (`verif-guide` 1 417, `verif-contenu` 539, `verif-galeries` 225), les quinze `purs*.mjs` et `ajouts-calcul-vectoriel.mjs` (471)
+  l'un après l'autre, `controle:lisibilite`, `controle:lecture`, `test:lecture` (231), `verifier-enonces-evaluation`, `npm run build`
+  (144 pages). Toutes les valeurs nouvelles refaites avec sympy (45 contrôles).
+
 ## 5e (4h), Chapitre 2 — lots B, C et D de l'audit (générateurs 5gen6–5gen13)
 
 Lot B (retours de saisie) : illisible sans tentative et message par nature de champ, messages ciblés,

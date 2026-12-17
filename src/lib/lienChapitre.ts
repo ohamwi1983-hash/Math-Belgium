@@ -8,7 +8,7 @@ import { numeroAffichePoint, ordrePointsDuSite, reglagePointsDe, type OrdrePoint
  * jamais « au chapitre 2 » / « au chapitre précédent », mais nomme ce qu'il cite.
  *
  * Syntaxe de contenu (champs RichText seulement — voir `.claude/rules/content-authoring.md`) :
- * - `[[4e/equations-inequations-second-degre#resoudre]]` → « Équations et inéquations du second degré », étape 1
+ * - `[[4e/equations-inequations-second-degre#sans-discriminant]]` → « Équations et inéquations du second degré », point 1
  * - `[[4e/geometrie-analytique-plane]]` → « Géométrie analytique plane »
  * - `[[4e/calcul-vectoriel#norme|la norme]]` → « la norme » (texte choisi)
  *

@@ -10,18 +10,18 @@ import { formatSolutionEnsembleProduitLatex } from "../../ui/formatSolutionEnsem
 import { formatPolynome } from "../../ui/formatSimplification";
 import { nombreTexte, q, qp } from "../../ui/corrigeChapitre3";
 import {
-  COURS_PRODUIT,
-  COURS_SIGNE_TRINOME,
+  COURS_ETUDIER_SIGNE,
+  COURS_PRODUIT_FACTEURS,
   etapeChamp1,
   etapeFactorisationCasGeneral,
   etapeRacines,
   etapeReconnaissance,
   etapeReductionDivision,
-  lignesRacineLineaire,
-  lignesLectureSolution,
   ligneSigneIrreductible,
   ligneSigneLineaire,
   ligneSigneTrinome,
+  lignesLectureSolution,
+  lignesRacineLineaire,
   racinesDistinctes,
   valeurTest,
 } from "../../ui/corrigeSecondDegre2";
@@ -162,7 +162,7 @@ const RETENIR: Record<E["symbole"], string> = {
 function etapeRacineLineaire(sq: string, k: number, p: number, nom: string): EtapeCorrection[] {
   const lignes = lignesRacineLineaire(k, -k * p);
   return [
-    utilise(sq, [texte(`Racine d'un facteur du premier degré : la valeur de x qui l'annule ${COURS_PRODUIT}.`)]),
+    utilise(sq, [texte(`Racine d'un facteur du premier degré : la valeur de x qui l'annule ${COURS_PRODUIT_FACTEURS}.`)]),
     calcul(sq, lignes),
     resultat(sq, [texte(`Racine du ${nom.replace(/^le /, "")} : `), latex(`x = ${q(p)}`)]),
   ];
@@ -171,7 +171,7 @@ function etapeRacineLineaire(sq: string, k: number, p: number, nom: string): Eta
 function etapeSigneIrreductible(sq: string, f: Extract<FacteurSignesProduit, { type: "quadratique_irreductible" }>, nom: string): EtapeCorrection[] {
   const { a } = f.enonce;
   return [
-    utilise(sq, [texte(`Signe d'un trinôme sans racine (Δ < 0) : il a partout le signe de a ${COURS_SIGNE_TRINOME}.`)]),
+    utilise(sq, [texte(`Signe d'un trinôme sans racine (Δ < 0) : il a partout le signe de a ${COURS_ETUDIER_SIGNE}.`)]),
     calcul(sq, [ligneSigneIrreductible(f.enonce), ligne(`a=${q(a)}${a > 0 ? ">" : "<"}0`, "coefficient de x²")]),
     resultat(sq, [texte(`${nom[0].toUpperCase()}${nom.slice(1)} est toujours ${f.signe === "+" ? "positif" : "négatif"}.`)]),
   ];
@@ -182,7 +182,7 @@ function etapeGrille(sq: string, e: E): EtapeCorrection[] {
   const valeurs = e.facteurs.map((f) => valeurFacteur(f, t));
   const produit = valeurs.reduce((u, v) => u * v, 1);
   return [
-    utilise(sq, [texte(`Tableau de signes : une ligne par facteur, avec son signe ; dans chaque colonne, le signe du produit est le produit des signes (règle des signes) ${COURS_PRODUIT}.`)]),
+    utilise(sq, [texte(`Tableau de signes : une ligne par facteur, avec son signe ; dans chaque colonne, le signe du produit est le produit des signes (règle des signes) ${COURS_PRODUIT_FACTEURS}.`)]),
     calcul(sq, [ligne(`x\\in\\{${racinesDistinctes(e.racines).map(q).join("\\,;\\,")}\\}`, "racines de tous les facteurs, rangées : les colonnes du tableau"), ...e.facteurs.map(ligneSigneFacteur)], [], "Signe de chaque facteur"),
     resultat(sq, [latex(tableauSignesProduitLatex(e))]),
     verification(sq, [texte(`Valeur test dans la dernière zone, en x = ${nombreTexte(t)} : `), latex(`${valeurs.map((v) => qp(v)).join("\\cdot ")}=${q(produit)}${produit > 0 ? ">" : "<"}0`), texte(`, d'où le signe ${produit > 0 ? "+" : "−"} de la dernière colonne.`)]),
@@ -192,7 +192,7 @@ function etapeGrille(sq: string, e: E): EtapeCorrection[] {
 
 function etapeIntervalle(sq: string, e: E): EtapeCorrection[] {
   return [
-    utilise(sq, [texte(`Lecture du tableau, ligne du produit : ${RETENIR[e.symbole]} ${COURS_PRODUIT}.`)]),
+    utilise(sq, [texte(`Lecture du tableau, ligne du produit : ${RETENIR[e.symbole]} ${COURS_PRODUIT_FACTEURS}.`)]),
     calcul(sq, lignesLectureSolution(e.racines, e.grille.produit, e.symbole, "produit")),
     resultat(sq, [latex(`S = ${formatSolutionEnsembleProduitLatex(e.solution)}`)]),
   ];

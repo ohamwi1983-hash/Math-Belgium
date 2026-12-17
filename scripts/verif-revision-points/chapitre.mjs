@@ -14,6 +14,8 @@
  *   CHAPITRE_VERIF=exponentielles … : même contrôle pour le 6e (6h) « Fonctions exponentielles » redécoupé en 12 points (17/12/2026).
  *   CHAPITRE_VERIF=calcul-vectoriel … : même contrôle pour le 4e « Calcul vectoriel » enrichi sans redécoupage (17/12/2026).
  *   CHAPITRE_VERIF=geometrie-analytique … : même contrôle pour le 4e « Géométrie analytique plane » redécoupé en 15 points (17/12/2026).
+ *   CHAPITRE_VERIF=equations-second-degre … : même contrôle pour le 4e « Équations et inéquations du second degré » redécoupé en
+ *     13 points (17/12/2026).
  *   CHAPITRE_VERIF=geometrie-espace … : même contrôle pour le 4e « Géométrie dans l'espace » redécoupé en 14 points (17/12/2026) ;
  *     blocs repliés OUVERTS avant chaque capture (`ouvrir`), pour montrer les blocs nouveaux.
  *   CHAPITRE_VERIF=second-degre … : même contrôle pour le 4e « La fonction du second degré » redécoupé en 14 points (17/12/2026).
@@ -150,6 +152,16 @@ const CONFIGS = {
     // (paramétriques, méthode « écrire directement », exemple de la parabole à directrice verticale).
     captures: [0, 1, 2, 3, 5, 6, 11, 12],
     telephone: [0, 3, 12],
+  },
+  'equations-second-degre': {
+    annee: '4e',
+    ch: '/4e/equations-inequations-second-degre',
+    points: ['sans-discriminant', 'formule-discriminant', 'somme-produit', 'factoriser-ecrire', 'parametre-bicarree', 'etudier-signe', 'inequation-second-degre', 'signe-produit', 'simplifier', 'inconnue-denominateur', 'inequations-rationnelles', 'contexte', 'revision'],
+    partie: /étudier un signe/i,
+    // Captures : les 7 points nés du redécoupage et les 4 points gardés qui gagnent des exemples (ordinateur), trois sur
+    // téléphone (raccourcis, discriminant et lecture graphique, inéquation en 4 temps).
+    captures: [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11],
+    telephone: [0, 1, 6],
   },
   'geometrie-espace': {
     annee: '4e',

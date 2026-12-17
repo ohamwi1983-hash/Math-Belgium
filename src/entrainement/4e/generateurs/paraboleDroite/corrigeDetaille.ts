@@ -5,7 +5,7 @@ import { evaluerG } from "./index";
 import { fLatex, figure, gLatex, hLatex, inequationLatex, pointsLatex, solutionInequation } from "../../ui/formatParaboleDroite";
 import { ensembleLatex, evaluerPoly, nombreLatex, symboleLatex } from "../../moteur/algebreTransfertSecondDegre";
 import { polynome, qp } from "../../ui/corrigeChapitre3";
-import { COURS_RESOUDRE, COURS_SIGNE_TRINOME, lignesDelta, lignesRacines } from "../../ui/corrigeTransfertSecondDegre";
+import { COURS_DISCRIMINANT, COURS_INEQUATION, COURS_SANS_DISCRIMINANT, lignesDelta, lignesRacines } from "../../ui/corrigeTransfertSecondDegre";
 
 /**
  * Corrigé détaillé « comme au tableau » de gen118 — règle `.claude/rules/feuilles-evaluations.md`.
@@ -32,7 +32,7 @@ export function correctionDetailleeParaboleDroite(e: E): EtapeCorrection[] {
     ligne(`${hLatex(e)}=0`, "on réduit"),
   ];
   sortie.push(
-    utilise(L.eq, [texte("Un point commun est sur la parabole ET sur la droite : son abscisse vérifie ".replace("ET", "et")), latex("f(x)=g(x)"), texte(`, qu'on ramène à 0 ${COURS_RESOUDRE}.`)]),
+    utilise(L.eq, [texte("Un point commun est sur la parabole ET sur la droite : son abscisse vérifie ".replace("ET", "et")), latex("f(x)=g(x)"), texte(`, qu'on ramène à 0 ${COURS_SANS_DISCRIMINANT}.`)]),
     calcul(L.eq, lignesA),
     resultat(L.eq, [latex(`${hLatex(e)}=0`)]),
     piege(L.eq, [texte("On soustrait g(x) en entier : la parenthèse "), latex(`-(${gLatex(e)})`), texte(" change le signe de chacun de ses termes.")]),
@@ -41,7 +41,7 @@ export function correctionDetailleeParaboleDroite(e: E): EtapeCorrection[] {
   // b) résoudre
   const res = e.communs.length === 2 ? [latex(`x_1=${n(e.communs[0]!)}`), texte(" et "), latex(`x_2=${n(e.communs[1]!)}`)] : e.communs.length === 1 ? [latex(`x=${n(e.communs[0]!)}`), texte(" (racine double : la droite est tangente)")] : [texte("Aucune solution : aucun point commun.")];
   sortie.push(
-    utilise(L.res, [texte("Discriminant "), latex("\\Delta=b^2-4ac"), texte(` : deux, une ou aucune solution selon son signe ${COURS_RESOUDRE}.`)]),
+    utilise(L.res, [texte("Discriminant "), latex("\\Delta=b^2-4ac"), texte(` : deux, une ou aucune solution selon son signe ${COURS_DISCRIMINANT}.`)]),
     calcul(L.res, e.h[2] === 0 && e.h[1] !== 0 ? [ligne(`x(${polynome([e.h[0], e.h[1]])})=0`, "c = 0 : on met x en évidence"), ligne(`x=0\\text{ ou }${polynome([e.h[0], e.h[1]])}=0`, "un produit est nul si un de ses facteurs est nul"), ligne(`x=${n(-e.h[1] / e.h[0])}`, "second facteur")] : [...lignesDelta(e.h), ...lignesRacines(e.h)]),
     resultat(L.res, res),
   );
@@ -67,7 +67,7 @@ export function correctionDetailleeParaboleDroite(e: E): EtapeCorrection[] {
   const A = e.h[0];
   const zone = e.communs.length === 2 ? (A > 0 ? "positif à l'extérieur des racines, négatif entre elles" : "négatif à l'extérieur des racines, positif entre elles") : e.communs.length === 1 ? (A > 0 ? "positif partout, nul seulement en la racine double" : "négatif partout, nul seulement en la racine double") : A > 0 ? "toujours positif" : "toujours négatif";
   sortie.push(
-    utilise(L.pos, [texte(`On ramène à 0 et on étudie le signe du trinôme : signe de a à l'extérieur des racines ${COURS_SIGNE_TRINOME}.`)]),
+    utilise(L.pos, [texte(`On ramène à 0 et on étudie le signe du trinôme : signe de a à l'extérieur des racines ${COURS_INEQUATION}.`)]),
     {
       ...calcul(L.pos, [
         ligne(`${inequationLatex(e)}\\iff ${hLatex(e)}${symboleLatex(e.symbole)}0`, "on soustrait g(x)"),

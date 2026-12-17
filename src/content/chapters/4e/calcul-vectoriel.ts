@@ -1531,7 +1531,7 @@ export const calculVectoriel: ChapterContent = {
         { question: '3 km vers l\'est puis 4 km vers le nord : à quelle distance du départ, à vol d\'oiseau ?', reponse: '5 km (alors qu\'on a parcouru 7 km).' },
       ],
       utilise: [
-        { cible: '4e/equations-inequations-second-degre#resoudre', poids: 'utile', jeBloque: ['gen26'], rappel: 'Pour $ax^2+bx+c=0$ : $\\Delta = b^2-4ac$ ; deux solutions $\\dfrac{-b\\pm\\sqrt{\\Delta}}{2a}$ si $\\Delta>0$, une si $\\Delta=0$, aucune si $\\Delta<0$.' },
+        { cible: '4e/equations-inequations-second-degre#formule-discriminant', poids: 'utile', jeBloque: ['gen26'], rappel: 'Pour $ax^2+bx+c=0$ : $\\Delta = b^2-4ac$ ; deux solutions $\\dfrac{-b\\pm\\sqrt{\\Delta}}{2a}$ si $\\Delta>0$, une si $\\Delta=0$, aucune si $\\Delta<0$.' },
       ],
       blocks: [
         {
@@ -2018,7 +2018,7 @@ export const calculVectoriel: ChapterContent = {
         { question: 'Deux vecteurs colinéaires n\'ont aucun point commun : que peut-on conclure ?', reponse: 'Leurs droites sont parallèles ; on ne peut pas conclure à un alignement.' },
       ],
       utilise: [
-        { cible: '4e/equations-inequations-second-degre#resoudre', poids: 'utile', jeBloque: ['gen24'], rappel: 'Pour $ax^2+bx+c=0$ : $\\Delta = b^2-4ac$ ; deux solutions $\\dfrac{-b\\pm\\sqrt{\\Delta}}{2a}$ si $\\Delta>0$, une si $\\Delta=0$, aucune si $\\Delta<0$.' },
+        { cible: '4e/equations-inequations-second-degre#formule-discriminant', poids: 'utile', jeBloque: ['gen24'], rappel: 'Pour $ax^2+bx+c=0$ : $\\Delta = b^2-4ac$ ; deux solutions $\\dfrac{-b\\pm\\sqrt{\\Delta}}{2a}$ si $\\Delta>0$, une si $\\Delta=0$, aucune si $\\Delta<0$.' },
       ],
       blocks: [
         {
@@ -2266,7 +2266,7 @@ export const calculVectoriel: ChapterContent = {
       ],
       utilise: [
         { cible: '4e/cercle-trigonometrique-triangles#loi-cosinus', poids: 'utile', rappel: 'Loi des cosinus (Al-Kashi) : $a^2 = b^2+c^2-2bc\\cos\\hat{A}$.' },
-        { cible: '4e/equations-inequations-second-degre#resoudre', poids: 'utile', jeBloque: ['gen25'], rappel: 'Pour $ax^2+bx+c=0$ : $\\Delta = b^2-4ac$ ; deux solutions si $\\Delta>0$, une si $\\Delta=0$, aucune si $\\Delta<0$.' },
+        { cible: '4e/equations-inequations-second-degre#formule-discriminant', poids: 'utile', jeBloque: ['gen25'], rappel: 'Pour $ax^2+bx+c=0$ : $\\Delta = b^2-4ac$ ; deux solutions si $\\Delta>0$, une si $\\Delta=0$, aucune si $\\Delta<0$.' },
       ],
       blocks: [
         { kind: 'video', title: 'Orthogonalité, Pythagore généralisé et vecteur directeur d\'une droite', youtubeId: 'ihkFhTzx3zI' },

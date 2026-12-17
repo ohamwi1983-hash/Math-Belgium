@@ -5,9 +5,9 @@
  *     npx vite build --mode test --outDir <build>
  *   PORT_VERIF=5720 node scripts/verif-renumerotation/verif-projection-generateur.mjs <build> [captures]
  * Professeur connecté (faux client de `scripts/verif-espace/`), 4e « Équations et inéquations du second degré », ordre inversé
- * (« L'inconnue au dénominateur », point 5 du site, devient le point 4). Projection de ce point → diapo « S'entraîner » →
- * « Projeter un exercice » (gen4) → aides, réponse fausse, corrigé : le renvoi « (cours, point 5) » du corrigé doit se lire
- * « (cours, point 4) » ; sans réglage, « (cours, point 5) » inchangé. Texte posé à la main dans l'écran du générateur : même
+ * (« L'inconnue au dénominateur », point 10 du site depuis le redécoupage du 17/12/2026, devient le point 4). Projection de ce point → diapo « S'entraîner » →
+ * « Projeter un exercice » (gen4) → aides, réponse fausse, corrigé : le renvoi « (cours, point 10) » du corrigé doit se lire
+ * « (cours, point 4) » ; sans réglage, « (cours, point 10) » inchangé. Texte posé à la main dans l'écran du générateur : même
  * attente (l'observateur traduit aussi ce qui s'ajoute après coup).
  */
 import { mkdir } from 'node:fs/promises'
@@ -29,7 +29,7 @@ if (!BUILD) {
 await mkdir(CAPTURES, { recursive: true })
 
 const CLE = '4e/equations-inequations-second-degre'
-const ORDRE = ['revision', 'contexte', 'inequations-rationnelles', 'inconnue-denominateur', 'simplifier', 'signe-produit', 'signe-trinome', 'resoudre']
+const ORDRE = ['revision', 'contexte', 'inequations-rationnelles', 'inconnue-denominateur', 'simplifier', 'signe-produit', 'inequation-second-degre', 'etudier-signe', 'parametre-bicarree', 'factoriser-ecrire', 'somme-produit', 'formule-discriminant', 'sans-discriminant']
 const RE = /[Cc]ours, point \d+/g
 
 let ok = 0
@@ -113,7 +113,7 @@ async function projeter(browser, avecOrdre) {
   }
   const injecte = await fr.evaluate(async () => {
     const p = document.createElement('p')
-    p.textContent = 'Revois le cours, point 5.'
+    p.textContent = 'Revois le cours, point 10.'
     document.querySelector('.entrainement').appendChild(p)
     await new Promise((r) => setTimeout(r, 200))
     return p.textContent
@@ -125,8 +125,8 @@ const serveur = await demarrerServeur(BUILD, PORT)
 const browser = await navigateur()
 try {
   const sans = await projeter(browser, false)
-  verifier(sans.renvois.length > 0 && sans.renvois.every((r) => r === 'cours, point 5'), `sans ordre : renvoi du site inchangé (${JSON.stringify(sans.renvois)})`)
-  verifier(sans.injecte === 'Revois le cours, point 5.', `sans ordre : texte ajouté inchangé (${sans.injecte})`)
+  verifier(sans.renvois.length > 0 && sans.renvois.every((r) => r === 'cours, point 10'), `sans ordre : renvoi du site inchangé (${JSON.stringify(sans.renvois)})`)
+  verifier(sans.injecte === 'Revois le cours, point 10.', `sans ordre : texte ajouté inchangé (${sans.injecte})`)
   verifier(sans.erreurs.length === 0, `sans ordre : aucune erreur (${sans.erreurs.join(' | ')})`)
   await sans.ctx.close()
   const avec = await projeter(browser, true)

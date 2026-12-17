@@ -4,7 +4,7 @@ import type { EtapeCorrection, FragmentConsigne, LigneCalcul } from "../../../ex
 import { calcul, latex, ligne, piege as lignePiege, resultat, texte, utilise, verification } from "../../../export/corrigeTableau";
 import { consignePoserSysteme, consigneValidation, ensembleSurRLatex, ensembleValideLatex, formatEquationInequationLatex, intervalleValideSeulLatex, relationEquationInequation, symboleEquationInequation, texteAidePoserSystemeNiveau2 } from "../../ui/formatEquationInequationSecondDegre";
 import { formatFonctionDeveloppeeLatex } from "../../ui/formatOptimisation";
-import { COURS_CONTEXTE, COURS_RESOUDRE, COURS_SIGNE_TRINOME } from "../../ui/corrigeSecondDegre2";
+import { COURS_DISCRIMINANT, COURS_EN_CONTEXTE, COURS_INEQUATION } from "../../ui/corrigeSecondDegre2";
 
 /**
  * Corrigé détaillé « comme au tableau » de gen57 (équations et inéquations du second degré en
@@ -101,7 +101,7 @@ function etapeSysteme(sq: string, e: E): EtapeCorrection[] {
       ? [ligne(`2x+2y=${2 * S}`, "le périmètre : deux longueurs et deux largeurs"), ligne(`x+y=${S}`, "on divise par 2"), ligne(`x\\cdot y=${sys.x0 * sys.y0}`, "l'aire : longueur × largeur")]
       : [ligne(`x+y=${S}`, sys.label1), ligne(`x\\cdot y=${sys.x0 * sys.y0}`, sys.label2)];
   return [
-    utilise(sq, [texte(`Mise en équation : chaque relation de l'énoncé devient une équation en x et y ${COURS_CONTEXTE}.`)]),
+    utilise(sq, [texte(`Mise en équation : chaque relation de l'énoncé devient une équation en x et y ${COURS_EN_CONTEXTE}.`)]),
     calcul(sq, lignes),
     resultat(sq, [latex(texteAidePoserSystemeNiveau2(e))]),
   ];
@@ -165,7 +165,7 @@ function etapePoser(sq: string, e: E): EtapeCorrection[] {
   if (e.voieSysteme && e.systeme) {
     const S = e.systeme.x0 + e.systeme.y0;
     return [
-      utilise(sq, [texte(`Substitution : on isole y dans la première équation, puis on le remplace dans la seconde ${COURS_CONTEXTE}.`)]),
+      utilise(sq, [texte(`Substitution : on isole y dans la première équation, puis on le remplace dans la seconde ${COURS_EN_CONTEXTE}.`)]),
       calcul(sq, [ligne(`y=${S}-x`, "on isole y"), ligne(`x(${S}-x)${symbole(e)}${d(e.k)}`, [texte("on remplace y dans "), latex(`x\\cdot y ${symbole(e)} ${d(e.k)}`)]), ligne(eq, "on distribue")]),
       resultat(sq, [latex(eq)]),
     ];
@@ -173,14 +173,14 @@ function etapePoser(sq: string, e: E): EtapeCorrection[] {
   const construction = lignesConstruction(e);
   if (construction) {
     return [
-      utilise(sq, [texte(`Mise en équation : on exprime ${e.base.contexte.nomGrandeur} en fonction de ${v} (${construction.regle}), puis on la compare au seuil ${COURS_CONTEXTE}.`)]),
+      utilise(sq, [texte(`Mise en équation : on exprime ${e.base.contexte.nomGrandeur} en fonction de ${v} (${construction.regle}), puis on la compare au seuil ${COURS_EN_CONTEXTE}.`)]),
       calcul(sq, construction.lignes, [], "Grandeur en fonction de x"),
       calcul(sq, [ligne(eq, justifSeuil)], [], `${e.variante === "equation" ? "Équation" : "Inéquation"}`),
       resultat(sq, [latex(eq)]),
     ];
   }
   return [
-    utilise(sq, [texte(`Mise en équation : la grandeur est donnée par la fonction de l'énoncé ; on écrit qu'elle ${relation} le seuil ${COURS_CONTEXTE}.`)]),
+    utilise(sq, [texte(`Mise en équation : la grandeur est donnée par la fonction de l'énoncé ; on écrit qu'elle ${relation} le seuil ${COURS_EN_CONTEXTE}.`)]),
     calcul(sq, [ligne(eq, justifSeuil)]),
     resultat(sq, [latex(eq)]),
   ];
@@ -231,7 +231,7 @@ function etapeResoudre(sq: string, e: E): EtapeCorrection[] {
   }
   const res: FragmentConsigne[] = e.variante === "equation" ? [latex(`${v} = ${d(r1)}`), texte(" ou "), latex(`${v} = ${d(r2)}`)] : [latex(ensembleSurRLatex(e))];
   return [
-    utilise(sq, [texte(`On ramène à 0, puis discriminant et formule des racines ${COURS_RESOUDRE}${e.variante === "inequation" ? ` ; le signe du trinôme donne l'intervalle ${COURS_SIGNE_TRINOME}` : ""}.`)]),
+    utilise(sq, [texte(`On ramène à 0, puis discriminant et formule des racines ${COURS_DISCRIMINANT}${e.variante === "inequation" ? ` ; le signe du trinôme donne l'intervalle ${COURS_INEQUATION}` : ""}.`)]),
     ...blocs,
     resultat(sq, res),
     verification(sq, [texte("Somme et produit des racines (trinôme ramené à 0) : "), latex(`${d(r1)}+${d(r2)}=${d(r1 + r2)}=-\\dfrac{b}{a}`), texte(" et "), latex(`${d(r1)}\\cdot ${d(r2)}=${d(r1 * r2)}=\\dfrac{c}{a}`), texte(".")]),
@@ -286,7 +286,7 @@ function etapeValidation(sq: string, e: E): EtapeCorrection[] {
         ? "La variable est un entier : la réponse est l'ensemble des entiers de l'intervalle, pas l'intervalle lui-même ; une borne exclue n'est pas un entier qui convient."
         : "L'ensemble des solutions de l'inéquation n'est pas la réponse : on ne garde que sa partie commune avec le domaine de validité.";
   return [
-    utilise(sq, [texte(`Domaine de validité `), latex(`${v} \\in ${dom}`), texte(` : seules les valeurs du domaine ont un sens dans la situation ${COURS_CONTEXTE}.`)]),
+    utilise(sq, [texte(`Domaine de validité `), latex(`${v} \\in ${dom}`), texte(` : seules les valeurs du domaine ont un sens dans la situation ${COURS_EN_CONTEXTE}.`)]),
     calcul(sq, lignes),
     resultat(sq, res),
     lignePiege(sq, [texte(piege)]),
@@ -301,7 +301,7 @@ function etapeConclusion(sq: string, e: E): EtapeCorrection[] {
       ? e.racinesValides.map((r) => ligne(`${v}=${d(r)}`, `${e.base.contexte.nomVariable}${unite ? ` (en ${unite})` : ""} : valeur retenue`))
       : [ligne(intervalleValideLatex(e), `${e.base.contexte.nomVariable}${unite ? ` (en ${unite})` : ""} : valeurs retenues`)];
   return [
-    utilise(sq, [texte(`Conclusion : on répond à la question avec la valeur de ${v} (sa signification et son unité), pas avec celle de la grandeur ${COURS_CONTEXTE}.`)]),
+    utilise(sq, [texte(`Conclusion : on répond à la question avec la valeur de ${v} (sa signification et son unité), pas avec celle de la grandeur ${COURS_EN_CONTEXTE}.`)]),
     calcul(sq, lignes),
     resultat(sq, [texte(phraseConclusion(e))]),
   ];

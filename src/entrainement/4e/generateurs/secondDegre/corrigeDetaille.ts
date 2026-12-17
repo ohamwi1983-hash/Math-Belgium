@@ -8,9 +8,11 @@ import { formatEnonceAffichage, formatEnonceLatex, formatEquationIsoleeNonDevelo
 import { formeRacineEvidente, libelleMethode, methodeParDefaut, methodesAcceptees, racineEvidente, type ChoixMethode } from "../../moteur/methodeSecondDegre";
 import { mono, q, qp } from "../../ui/corrigeChapitre3";
 import {
-  COURS_RESOUDRE,
+  COURS_SANS_DISCRIMINANT,
+  COURS_SOMME_PRODUIT,
   deltaDe,
   ensembleSolutionsLatex,
+  finaliserCorrige,
   lignesDelta,
   lignesFactorisation,
   lignesProduitNul,
@@ -30,7 +32,6 @@ import {
   utiliseFormule,
   utiliseProduitNul,
   utiliseReconnaissance,
-  finaliserCorrige,
 } from "../../ui/corrigeSecondDegre1";
 
 /**
@@ -226,7 +227,7 @@ function etapeRacineEvidente(travail: E, l: string): EtapeCorrection[] {
       latex("x_1\\cdot x_2=\\dfrac{c}{a}"),
       texte(`, et ${"ax² + bx + c"} = `),
       latex("a(x-x_1)(x-x_2)"),
-      texte(` ${COURS_RESOUDRE}.`),
+      texte(` ${COURS_SOMME_PRODUIT}.`),
     ]),
     calcul(l, [
       ligneRacineEvidente(travail),
@@ -266,7 +267,7 @@ function etapeChamp1(travail: E, l: string): EtapeCorrection[] {
   let usage: FragmentConsigne[] = utiliseFactorisation(travail.categorie);
   if (travail.categorie === "mise_en_evidence_generalisee") {
     const { p } = travail.parametresAffichage!;
-    usage = [texte("Cas caché : "), latex(`(${xPlus(p)})`), texte(` apparaît dans les deux termes ; on le met en évidence, sans développer ${COURS_RESOUDRE}.`)];
+    usage = [texte("Cas caché : "), latex(`(${xPlus(p)})`), texte(` apparaît dans les deux termes ; on le met en évidence, sans développer ${COURS_SANS_DISCRIMINANT}.`)];
     lignes = lignesGeneralisee(travail);
   } else if (travail.categorie === "mise_en_evidence" && travail.formeAffichage === "produit_egale_constante") {
     lignes = [ligne(sansEspaces(affichage(travail)), "l'équation est déjà un produit de facteurs égal à 0")];
@@ -305,7 +306,7 @@ function etapeSolutions(travail: E, l: string, methode: ChoixMethode | null): Et
   if (travail.categorie === "irreductible") {
     const { a, c } = travail.enonce;
     return [
-      utilise(l, [texte(`Un carré n'est jamais négatif ${COURS_RESOUDRE}.`)]),
+      utilise(l, [texte(`Un carré n'est jamais négatif ${COURS_SANS_DISCRIMINANT}.`)]),
       calcul(l, [ligne(`${trinomeLatex(travail)}=0`), ligne(`${mono(a, "x^2")}=${q(-c)}`, c > 0 ? [texte("on soustrait "), latex(q(c)), texte(" aux deux membres")] : [texte("on ajoute "), latex(q(-c)), texte(" aux deux membres")]), ligne(`x^2=${q(-c / a)}`, a === 1 ? "x² est déjà isolé" : [texte("on divise par "), latex(q(a))]), ligne(`${q(-c / a)}<0`, "aucun réel n'a un carré négatif")]),
       resultat(l, [latex("S=\\varnothing")]),
       piege(l, [texte("Ce n'est pas une différence de deux carrés : a et c sont de même signe, "), latex("x^2"), texte(" serait négatif.")]),
@@ -334,7 +335,7 @@ function etapeSolutions(travail: E, l: string, methode: ChoixMethode | null): Et
       utilise(l, utiliseFormule()),
       calcul(l, lignes, [latex(`\\Delta=${q(delta)}>0`), texte(" : deux solutions distinctes.")]),
       res,
-      verification(l, [texte("Somme et produit des racines "), texte(COURS_RESOUDRE), texte(" :")], lignesVerificationViete(t, x1, x2)),
+      verification(l, [texte("Somme et produit des racines "), texte(COURS_SOMME_PRODUIT), texte(" :")], lignesVerificationViete(t, x1, x2)),
       piege(l, piegeSolutions(travail)),
     ];
   }

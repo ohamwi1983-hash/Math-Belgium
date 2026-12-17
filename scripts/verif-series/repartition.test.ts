@@ -79,30 +79,35 @@ function graineAleatoire(graine: number) {
   }
 }
 const chapitre = findChapter('4e', 'equations-inequations-second-degre')!
-const chapitres: ChapitreAvecSections[] = [{ chapitreSlug: chapitre.slug, chapterNumber: chapitre.chapterNumber, title: chapitre.title, sections: chapitre.sections, formulaire: chapitre.formulaire }]
-const sectionResoudre = chapitre.sections.find((s) => s.id === 'resoudre')!
-const demos = deriveQuestionsOuvertes(chapitre.slug, sectionResoudre)
+// Démonstrations : il en faut 3 dans UN point (une par série). Depuis le redécoupage des « Équations et inéquations du
+// second degré » en 13 points (17/12/2026), aucun de leurs points n'en a plus que 2 (l'ancien point « résoudre » en avait
+// 4) : la ligne de démonstrations vient du point « orthogonalité » du « Calcul vectoriel » (3 démonstrations).
+const chapitreDemos = findChapter('4e', 'calcul-vectoriel')!
+const chapitres: ChapitreAvecSections[] = [chapitre, chapitreDemos].map((c) => ({ chapitreSlug: c.slug, chapterNumber: c.chapterNumber, title: c.title, sections: c.sections, formulaire: c.formulaire }))
+const sectionDemos = chapitreDemos.sections.find((s) => s.id === 'orthogonalite')!
+const demos = deriveQuestionsOuvertes(chapitreDemos.slug, sectionDemos)
 const entete = (nombreSeries: number): EnTeteEvaluation => ({ date: '2026-12-02', titre: 'Test', niveauLabel: '4e', niveauNumero: 4, heuresSemaine: '4', calculatrice: 'interdite', nombreSeries, afficherTitresSection: false, mode: 'evaluation' })
 const adaptateur67 = EVALUATION_ADAPTER_REGISTRY.gen67 as Adaptateur
 const variantes67 = (adaptateur67.catalogueVariantes ?? []).filter((v) => !v.retiree).map((v) => v.id).slice(0, 3)
 const ligneEx = (different: boolean): LigneSelection => ({
-  chapitreSlug: chapitre.slug, sectionId: 'resoudre', processus: 2, type: 'exercice', cle: 'gen67', nombre: 3, points: 4,
+  chapitreSlug: chapitre.slug, sectionId: 'factoriser-ecrire', processus: 2, type: 'exercice', cle: 'gen67', nombre: 3, points: 4,
   parVariante: Object.fromEntries(variantes67.map((v) => [v, 1])), pointsParVariante: Object.fromEntries(variantes67.map((v) => [v, 4])),
   ...(different ? { differentParSerie: true } : {}),
 })
 const ligneDemo = (different: boolean): LigneSelection => ({
-  chapitreSlug: chapitre.slug, sectionId: 'resoudre', processus: 1, type: 'demonstration', nombre: different ? 1 : 3, points: 3,
+  chapitreSlug: chapitreDemos.slug, sectionId: sectionDemos.id, processus: 1, type: 'demonstration', nombre: different ? 1 : 3, points: 3,
   choix: demos.slice(0, 3).map((q) => q.id!), pointsParChoix: Object.fromEntries(demos.slice(0, 3).map((q) => [q.id!, 3])),
   ...(different ? { differentParSerie: true } : {}),
 })
-// Tirage au hasard (sans choix) : une ligne « Formule » d'une section qui en a au moins 6 (3 séries × 2).
-const sectionFormules = chapitre.sections.find((s) => deriveQuestionsFormules(chapitre, s.id).length >= 6)!
-const ligneDemoHasard = (different: boolean): LigneSelection => ({ chapitreSlug: chapitre.slug, sectionId: sectionFormules.id, processus: 1, type: 'formule', nombre: 2, points: 1, ...(different ? { differentParSerie: true } : {}) })
+// Tirage au hasard (sans choix) : une ligne « Formule » d'une section qui en a au moins 3 (3 séries × 1). Depuis le
+// redécoupage en 13 points (17/12/2026), aucun point de ce chapitre n'a plus 6 questions « Formule » : une par série.
+const sectionFormules = chapitre.sections.find((s) => deriveQuestionsFormules(chapitre, s.id).length >= 3)!
+const ligneDemoHasard = (different: boolean): LigneSelection => ({ chapitreSlug: chapitre.slug, sectionId: sectionFormules.id, processus: 1, type: 'formule', nombre: 1, points: 1, ...(different ? { differentParSerie: true } : {}) })
 
 async function plan(lignes: LigneSelection[], series: number, graine: number): Promise<PlanDocument> {
   graineAleatoire(graine)
   const items = construireItemsPayload(entete(series), lignes, chapitres)
-  return construirePlan('4e', entete(series), items, lignes, [chapitre.slug])
+  return construirePlan('4e', entete(series), items, lignes, [chapitre.slug, chapitreDemos.slug])
 }
 
 const sansDate = (p: PlanDocument) => JSON.stringify({ ...p, creeLe: '' })
@@ -110,10 +115,10 @@ for (let graine = 1; graine <= 12; graine++) {
   const p = await plan([ligneDemo(true), ligneEx(true), ligneDemoHasard(true)], 3, graine)
   const exercicesParSerie = p.series.map((s) => s.elements.filter((e) => e.type === 'exercice').map((e) => (e.type === 'exercice' ? e.instances[0].varianteId : '')))
   verifier(egal(exercicesParSerie, variantes67.map((v) => [v])), `graine ${graine} : chaque série a SA variante (${JSON.stringify(exercicesParSerie)})`)
-  const enonces = p.series.map((s) => s.elements.filter((e) => e.type === 'ouverte' && e.section?.numero === sectionResoudre.number && e.processus === 1 && e.points === 3).map((e) => (e.type === 'ouverte' ? JSON.stringify(e.question.enonce) : '')))
+  const enonces = p.series.map((s) => s.elements.filter((e) => e.type === 'ouverte' && e.section?.numero === sectionDemos.number && e.processus === 1 && e.points === 3).map((e) => (e.type === 'ouverte' ? JSON.stringify(e.question.enonce) : '')))
   verifier(enonces.every((e) => e.length === 1) && new Set(enonces.flat()).size === 3, `graine ${graine} : une démonstration par série, aucune commune`)
   const hasard = p.series.map((s) => s.elements.filter((e) => e.type === 'ouverte' && e.section?.numero === sectionFormules.number && e.points === 1).map((e) => (e.type === 'ouverte' ? JSON.stringify(e.question.enonce) : '')))
-  verifier(hasard.every((e) => e.length === 2) && new Set(hasard.flat()).size === 6, `graine ${graine} : tirage au hasard, aucune formule commune`)
+  verifier(hasard.every((e) => e.length === 1) && new Set(hasard.flat()).size === 3, `graine ${graine} : tirage au hasard, aucune formule commune`)
   const points = p.series.map((s) => s.elements.reduce((t, e) => t + (e.type === 'exercice' ? e.instances[0].points : e.type === 'ouverte' ? e.points : 0), 0))
   verifier(new Set(points).size === 1, `graine ${graine} : mêmes points par série ${points}`)
   // `?code=` : chaque code rouvre exactement l'instance du plan (variante et graine).
@@ -143,7 +148,7 @@ for (let graine = 1; graine <= 12; graine++) {
   const ad = EVALUATION_ADAPTER_REGISTRY.gen1 as Adaptateur
   const groupe = ad.groupesVerdict![0]
   const autre = (ad.catalogueVariantes ?? []).find((v) => !groupe.variantes.includes(v.id) && !v.retiree)!.id
-  const l: LigneSelection = { chapitreSlug: chapitre.slug, sectionId: 'resoudre', processus: 2, type: 'exercice', cle: 'gen1', nombre: 2, points: 4, parVariante: { [groupe.id]: 1, [autre]: 1 }, differentParSerie: true }
+  const l: LigneSelection = { chapitreSlug: chapitre.slug, sectionId: 'formule-discriminant', processus: 2, type: 'exercice', cle: 'gen1', nombre: 2, points: 4, parVariante: { [groupe.id]: 1, [autre]: 1 }, differentParSerie: true }
   const p = await plan([l], 2, 3)
   const v = p.series.map((s) => s.elements.map((e) => (e.type === 'exercice' ? e.instances[0].varianteId : '')))
   verifier(groupe.variantes.includes(v[0][0]) && v[1][0] === autre && v[0].length === 1, `groupe à verdict réparti : ${JSON.stringify(v)}`)

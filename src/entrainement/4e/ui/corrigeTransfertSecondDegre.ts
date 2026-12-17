@@ -10,10 +10,16 @@ import { nombreTexte, q, qp } from "./corrigeChapitre3";
  * puis racines par la formule. Sans `docx`.
  */
 
-export const COURS_RESOUDRE = "(cours, point\u00a01)";
-export const COURS_SIGNE_TRINOME = "(cours, point\u00a02)";
-export const COURS_DENOMINATEUR = "(cours, point\u00a05)";
-export const COURS_CONTEXTE = "(cours, point\u00a07)";
+/** Renvois au cours (espace insécable, comme avant le redécoupage du 17/12/2026) : une constante par point utile,
+ * choisie PAR SENS à chaque usage (mêmes numéros que `corrigeSecondDegre1.ts`). */
+export const COURS_SANS_DISCRIMINANT = "(cours, point\u00a01)";
+export const COURS_DISCRIMINANT = "(cours, point\u00a02)";
+export const COURS_FACTORISER = "(cours, point\u00a04)";
+export const COURS_PARAMETRE_BICARREE = "(cours, point\u00a05)";
+export const COURS_ETUDIER_SIGNE = "(cours, point\u00a06)";
+export const COURS_INEQUATION = "(cours, point\u00a07)";
+export const COURS_INCONNUE_DENOMINATEUR = "(cours, point\u00a010)";
+export const COURS_EN_CONTEXTE = "(cours, point\u00a012)";
 
 /** Δ = b² − 4ac, substitution, calcul. */
 export function lignesDelta([a, b, c]: Poly2, nom = "\\Delta"): LigneCalcul[] {

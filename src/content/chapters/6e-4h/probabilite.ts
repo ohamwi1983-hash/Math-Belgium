@@ -50,7 +50,7 @@ export const probabilite: ChapterContent = {
         label: 'Ce que tu sais déjà',
         items: [
           R`L'effectif, la fréquence et les fréquences cumulées d'une série statistique : [[4e/statistique-descriptive#frequences]].`,
-          R`Le symbole $\cup$, qui réunit deux intervalles : [[4e/equations-inequations-second-degre#signe-trinome]].`,
+          R`Le symbole $\cup$, qui réunit deux intervalles : [[4e/equations-inequations-second-degre#inequation-second-degre]].`,
         ],
       },
     ],

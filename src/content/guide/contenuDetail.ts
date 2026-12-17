@@ -245,8 +245,15 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
   "points": [
    {
     "n": 1,
-    "id": "resoudre",
-    "titre": "Résoudre une équation",
+    "id": "sans-discriminant",
+    "titre": "Sans discriminant",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 2,
+    "id": "formule-discriminant",
+    "titre": "Le discriminant",
     "exercices": [
      {
       "titre": "Méthode la plus rapide",
@@ -255,31 +262,24 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
        "Appliquer"
       ],
       "href": "/entrainement/4e/gen1"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "A, b, c et le discriminant",
+      "tag": "discriminant-racines-widget"
      },
      {
-      "titre": "Relations entre racines et coefficients",
-      "code": "gen67",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/4e/gen67"
-     },
-     {
-      "titre": "Équation à paramètre m",
-      "code": "gen115",
-      "competences": [
-       "Transférer"
-      ],
-      "href": "/entrainement/4e/gen115"
-     },
-     {
-      "titre": "Bicarrées et changement de variable",
-      "code": "gen116",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/4e/gen116"
-     },
+      "nom": "Compléter un vrai carré",
+      "tag": "completer-le-carre-widget"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "id": "somme-produit",
+    "titre": "Somme et produit",
+    "exercices": [
      {
       "titre": "Méthode et nombre de solutions",
       "code": "gen113",
@@ -299,21 +299,54 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ],
     "ateliers": [
      {
-      "nom": "A, b, c et le discriminant",
-      "tag": "discriminant-racines-widget"
-     },
-     {
-      "nom": "Compléter un vrai carré",
-      "tag": "completer-le-carre-widget"
-     },
-     {
       "nom": "Les 6 situations en un coup d'œil",
       "tag": "methodes-resolution-widget"
      },
      {
       "nom": "Racines, somme et produit",
       "tag": "viete-racines-widget"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "id": "factoriser-ecrire",
+    "titre": "Factoriser, écrire l'équation",
+    "exercices": [
+     {
+      "titre": "Relations entre racines et coefficients",
+      "code": "gen67",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/4e/gen67"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 5,
+    "id": "parametre-bicarree",
+    "titre": "Paramètre et bicarrée",
+    "exercices": [
+     {
+      "titre": "Équation à paramètre m",
+      "code": "gen115",
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/4e/gen115"
      },
+     {
+      "titre": "Bicarrées et changement de variable",
+      "code": "gen116",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/4e/gen116"
+     }
+    ],
+    "ateliers": [
      {
       "nom": "Faire varier le paramètre",
       "tag": "parametre-m-widget"
@@ -325,9 +358,16 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 2,
-    "id": "signe-trinome",
+    "n": 6,
+    "id": "etudier-signe",
     "titre": "Signe d'un trinôme",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 7,
+    "id": "inequation-second-degre",
+    "titre": "Inéquation du second degré",
     "exercices": [
      {
       "titre": "Tableau de signes",
@@ -374,7 +414,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 3,
+    "n": 8,
     "id": "signe-produit",
     "titre": "Signe d'un produit",
     "exercices": [
@@ -395,7 +435,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 4,
+    "n": 9,
     "id": "simplifier",
     "titre": "Simplifier une fraction",
     "exercices": [
@@ -416,7 +456,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 5,
+    "n": 10,
     "id": "inconnue-denominateur",
     "titre": "L'inconnue au dénominateur",
     "exercices": [
@@ -437,7 +477,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 6,
+    "n": 11,
     "id": "inequations-rationnelles",
     "titre": "Inéquations rationnelles",
     "exercices": [
@@ -458,7 +498,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 7,
+    "n": 12,
     "id": "contexte",
     "titre": "Équations en contexte",
     "exercices": [
@@ -487,7 +527,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 8,
+    "n": 13,
     "id": "revision",
     "titre": "Révision : vrai ou faux",
     "exercices": [

@@ -8,8 +8,11 @@ import { formatFormeFactoriseeDepuisRacines, formatMembreGauche } from "../../ui
 import { q } from "../../ui/corrigeChapitre3";
 import {
   categorieTrinome,
-  COURS_RESOUDRE,
-  COURS_SIGNE,
+  COURS_DISCRIMINANT,
+  COURS_ETUDIER_SIGNE,
+  COURS_SANS_DISCRIMINANT,
+  COURS_SIGNE_ET_INEQUATION,
+  finaliserCorrige,
   lignesDelta,
   lignesFactorisation,
   lignesProduitNul,
@@ -22,7 +25,6 @@ import {
   trinomeDe,
   utiliseDelta,
   utiliseFactorisation,
-  finaliserCorrige,
 } from "../../ui/corrigeSecondDegre1";
 
 /**
@@ -236,7 +238,7 @@ function etapeRacines(t: Travail, l: string): EtapeCorrection[] {
   const usage: FragmentConsigne[] = [
     texte("Les racines de l'équation associée "),
     latex(eq),
-    texte(` sont les seules valeurs où le trinôme peut changer de signe ${COURS_SIGNE} ; on la résout par la méthode la plus rapide ${COURS_RESOUDRE} : ${NOM_METHODE[ex.categorie]}.`),
+    texte(` sont les seules valeurs où le trinôme peut changer de signe ${COURS_ETUDIER_SIGNE} ; on la résout par la méthode la plus rapide ${ex.categorie === "cas_general" ? COURS_DISCRIMINANT : COURS_SANS_DISCRIMINANT} : ${NOM_METHODE[ex.categorie]}.`),
   ];
   const r = t.racines.map((v) => latex(`x=${q(v)}`));
   const res =
@@ -273,7 +275,7 @@ function etapeRacines(t: Travail, l: string): EtapeCorrection[] {
 function etapeSigneA(t: Travail, l: string): EtapeCorrection[] {
   const a = t.enonce.a;
   return [
-    utilise(l, [texte(`Le signe de a, coefficient de x², est le signe du trinôme à l'extérieur des racines (partout s'il n'y a pas de racine) ${COURS_SIGNE}.`)]),
+    utilise(l, [texte(`Le signe de a, coefficient de x², est le signe du trinôme à l'extérieur des racines (partout s'il n'y a pas de racine) ${COURS_ETUDIER_SIGNE}.`)]),
     calcul(l, [ligne(`a=${q(a)}${a > 0 ? ">" : "<"}0`, [texte("coefficient de "), latex("x^2"), texte(" dans "), latex(formatMembreGauche(t.enonce))])]),
     resultat(l, [texte("Signe de a : "), latex(a > 0 ? "a>0" : "a<0"), texte(t.racines.length === 2 ? ` ; le trinôme est ${a > 0 ? "positif" : "négatif"} à l'extérieur des racines.` : t.racines.length === 1 ? ` ; le trinôme est ${a > 0 ? "positif" : "négatif"} sauf en sa racine.` : ` ; le trinôme est ${a > 0 ? "positif" : "négatif"} pour tout x.`)]),
   ];
@@ -323,7 +325,7 @@ function etapeIntervalle(t: Travail, l: string): EtapeCorrection[] {
   const v = tri.a * test * test + tri.b.c * test + tri.c;
   const zone = t.racines.length === 2 && test < r2! ? "entre les racines" : t.racines.length === 0 ? "sans racine" : "à l'extérieur des racines";
   return [
-    utilise(l, [texte(`Signe du trinôme ${COURS_SIGNE} : avec deux racines, signe de a à l'extérieur des racines et signe opposé entre elles ; avec une racine double, signe de a sauf en la racine (nul) ; sans racine, toujours le signe de a. On garde les x pour lesquels le trinôme est ${descriptionSymbole(t.symbole)}.`)]),
+    utilise(l, [texte(`Signe du trinôme ${COURS_SIGNE_ET_INEQUATION} : avec deux racines, signe de a à l'extérieur des racines et signe opposé entre elles ; avec une racine double, signe de a sauf en la racine (nul) ; sans racine, toujours le signe de a. On garde les x pour lesquels le trinôme est ${descriptionSymbole(t.symbole)}.`)]),
     { ...calcul(l, lignes, [texte("Lecture du tableau de signes :")]), figureHtml: figureSigneTrinome(t) },
     resultat(l, [latex(`S=${ensembleLatex(t.solution)}`)]),
     verification(l, [texte("Valeur test "), latex(`x=${q(test)}`), texte(` (${zone}) :`)], lignesValeurTrinome(tri, rac(test), `${v > 0 ? "positif" : "négatif"}, comme le dit le tableau de signes ✓`)),

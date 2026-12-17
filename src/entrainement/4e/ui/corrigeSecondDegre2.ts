@@ -6,6 +6,21 @@ import { formatFacteurRacine, formatMembreGauche } from "./formatEquation";
 import { mono, nombreTexte, q, qp } from "./corrigeChapitre3";
 import { libelleCategorie } from "./categorieLabels";
 import { facteurCommun } from "../moteur/simplificationEquation";
+import {
+  COURS_SANS_DISCRIMINANT,
+  COURS_DISCRIMINANT,
+  COURS_SOMME_PRODUIT,
+  COURS_FACTORISER,
+  COURS_PARAMETRE_BICARREE,
+  COURS_ETUDIER_SIGNE,
+  COURS_INEQUATION,
+  COURS_SIGNE_ET_INEQUATION,
+  COURS_PRODUIT_FACTEURS,
+  COURS_SIMPLIFIER_FRACTION,
+  COURS_INCONNUE_DENOMINATEUR,
+  COURS_INEQUATION_RATIONNELLE,
+  COURS_EN_CONTEXTE,
+} from "./corrigeSecondDegre1";
 
 /**
  * Briques des corrigés détaillés « comme au tableau » du chapitre 2 de 4e (« Équations et inéquations
@@ -23,14 +38,22 @@ import { facteurCommun } from "../moteur/simplificationEquation";
 
 export type Fragments = FragmentConsigne[];
 
-/** Renvois au cours (sections numérotées de `equations-inequations-second-degre.ts`). */
-export const COURS_RESOUDRE = "(cours, point 1)";
-export const COURS_SIGNE_TRINOME = "(cours, point 2)";
-export const COURS_PRODUIT = "(cours, point 3)";
-export const COURS_SIMPLIFIER = "(cours, point 4)";
-export const COURS_DENOMINATEUR = "(cours, point 5)";
-export const COURS_RATIONNELLE = "(cours, point 6)";
-export const COURS_CONTEXTE = "(cours, point 7)";
+/** Renvois au cours : un seul jeu de constantes, celui de `corrigeSecondDegre1.ts` (une par point), réexporté ici. */
+export {
+  COURS_SANS_DISCRIMINANT,
+  COURS_DISCRIMINANT,
+  COURS_SOMME_PRODUIT,
+  COURS_FACTORISER,
+  COURS_PARAMETRE_BICARREE,
+  COURS_ETUDIER_SIGNE,
+  COURS_INEQUATION,
+  COURS_SIGNE_ET_INEQUATION,
+  COURS_PRODUIT_FACTEURS,
+  COURS_SIMPLIFIER_FRACTION,
+  COURS_INCONNUE_DENOMINATEUR,
+  COURS_INEQUATION_RATIONNELLE,
+  COURS_EN_CONTEXTE,
+};
 
 /** `kx + c` en LaTeX (« 2x-6 », « -x+3 », « x »). */
 export function lineaireLatex(k: number, c: number): string {
@@ -132,7 +155,7 @@ export function etapeReductionMiseEnEvidence(sq: string, e: Enonce, nom: string,
   const g = facteurCommun(e);
   const reduit: Enonce = { a: e.a / g, b: e.b / g, c: e.c / g };
   return [
-    utilise(sq, [texte(`Mettre en évidence le facteur commun des coefficients ${deNom(nom)} : on le garde devant la parenthèse (le diviser changerait la fraction) ${COURS_SIMPLIFIER}.`)]),
+    utilise(sq, [texte(`Mettre en évidence le facteur commun des coefficients ${deNom(nom)} : on le garde devant la parenthèse (le diviser changerait la fraction) ${COURS_SIMPLIFIER_FRACTION}.`)]),
     calcul(sq, [ligne(`${trinomeLatex(e)}=${g}\\,(${trinomeLatex(reduit)})`, `${g} divise les trois coefficients`)]),
     resultat(sq, [latex(resultatLatex)]),
   ];
@@ -177,7 +200,7 @@ export function lignesReconnaissance(e: Enonce, categorie: Categorie): LigneCalc
 /** Écran « méthode » : la méthode la plus rapide (ou « Non factorisable »). */
 export function etapeReconnaissance(sq: string, e: Enonce, categorie: Categorie, nom: string): EtapeCorrection[] {
   return [
-    utilise(sq, [texte(`Méthode la plus rapide pour ${nom} : on teste les cas rapides dans l'ordre du tableau (c = 0, puis b = 0, puis b² = 4ac) avant le discriminant ${COURS_RESOUDRE}.`)]),
+    utilise(sq, [texte(`Méthode la plus rapide pour ${nom} : on teste les cas rapides dans l'ordre du tableau (c = 0, puis b = 0, puis b² = 4ac) avant le discriminant ${COURS_SANS_DISCRIMINANT}.`)]),
     calcul(sq, lignesReconnaissance(e, categorie)),
     resultat(sq, [texte(`Méthode : ${libelleCategorie(categorie)}.`)]),
   ];
@@ -224,7 +247,7 @@ export function etapeChamp1(sq: string, p2: Exercice, nom: string, formeEcran: s
     case "mise_en_evidence": {
       const f = facteurDevant(formeEcran);
       return [
-        utilise(sq, [texte(`Mise en évidence (c = 0) : x est un facteur des deux termes ${deNom(nom)} ${COURS_RESOUDRE}.`)]),
+        utilise(sq, [texte(`Mise en évidence (c = 0) : x est un facteur des deux termes ${deNom(nom)} ${COURS_SANS_DISCRIMINANT}.`)]),
         calcul(sq, [ligne(`${M}=${formeEcran}`, [texte("mise en évidence de "), latex(f)])]),
         resultat(sq, [latex(`${formeEcran} = 0`)]),
       ];
@@ -236,7 +259,7 @@ export function etapeChamp1(sq: string, p2: Exercice, nom: string, formeEcran: s
       if (a !== 1) lignes.push(ligne(`${M}=${prefixe(a)}(${diff})`, a === -1 ? "mise en évidence de −1" : `mise en évidence de ${nombreTexte(a)}`));
       lignes.push(ligne(`${a !== 1 ? "" : M}=${formeEcran}`, [texte("différence de deux carrés : "), latex(`{${diff}=(x-${q(r)})(x+${q(r)})}`)]));
       return [
-        utilise(sq, [texte(`Différence de deux carrés (b = 0) : `), latex("u^2-v^2=(u-v)(u+v)"), texte(` ${COURS_RESOUDRE}.`)]),
+        utilise(sq, [texte(`Différence de deux carrés (b = 0) : `), latex("u^2-v^2=(u-v)(u+v)"), texte(` ${COURS_SANS_DISCRIMINANT}.`)]),
         calcul(sq, lignes),
         resultat(sq, [latex(`${formeEcran} = 0`)]),
       ];
@@ -249,7 +272,7 @@ export function etapeChamp1(sq: string, p2: Exercice, nom: string, formeEcran: s
       if (a !== 1) lignes.push(ligne(`${M}=${prefixe(a)}(${interieur})`, a === -1 ? "mise en évidence de −1" : `mise en évidence de ${nombreTexte(a)}`));
       lignes.push(ligne(`${a !== 1 ? "" : M}=${formeEcran}`, [texte("carré parfait : "), latex(`{${interieur}=${carre}}`)]));
       return [
-        utilise(sq, [texte(`Carré parfait (b² = 4ac) : `), latex("u^2-2uv+v^2=(u-v)^2"), texte(` ${COURS_RESOUDRE}.`)]),
+        utilise(sq, [texte(`Carré parfait (b² = 4ac) : `), latex("u^2-2uv+v^2=(u-v)^2"), texte(` ${COURS_SANS_DISCRIMINANT}.`)]),
         calcul(sq, lignes),
         resultat(sq, [latex(`${formeEcran} = 0`)]),
       ];
@@ -257,7 +280,7 @@ export function etapeChamp1(sq: string, p2: Exercice, nom: string, formeEcran: s
     default: {
       const delta = e.b * e.b - 4 * e.a * e.c;
       return [
-        utilise(sq, [texte(`Cas général : le discriminant ${deNom(nom)}, `), latex("\\Delta=b^2-4ac"), texte(` ${COURS_RESOUDRE}.`)]),
+        utilise(sq, [texte(`Cas général : le discriminant ${deNom(nom)}, `), latex("\\Delta=b^2-4ac"), texte(` ${COURS_DISCRIMINANT}.`)]),
         calcul(sq, lignesDiscriminant(e)),
         resultat(sq, [latex(`\\Delta = ${q(delta)}`), texte(` : ${nombreSolutionsDelta(delta)}.`)]),
       ];
@@ -292,7 +315,7 @@ export function etapeRacines(sq: string, p2: Exercice, nom: string): EtapeCorrec
   const res: Fragments = r1 === r2 ? [latex(`x = ${q(r1)}`), texte(" (racine double)")] : [latex(`x = ${q(r1)}`), texte(" ou "), latex(`x = ${q(r2)}`)];
   if (p2.categorie === "cas_general") {
     return [
-      utilise(sq, [texte(`Δ > 0 : deux racines `), latex("x=\\dfrac{-b\\pm\\sqrt{\\Delta}}{2a}"), texte(` ${COURS_RESOUDRE}.`)]),
+      utilise(sq, [texte(`Δ > 0 : deux racines `), latex("x=\\dfrac{-b\\pm\\sqrt{\\Delta}}{2a}"), texte(` ${COURS_DISCRIMINANT}.`)]),
       calcul(sq, [...lignesFormuleRacine(e, 1, "-"), ...lignesFormuleRacine(e, 2, "+")]),
       resultat(sq, [texte(`Racines ${deNom(nom)} : `), ...res]),
       verification(sq, [texte("Somme et produit des racines : "), latex(`${qp(r1)}+${qp(r2)}=${q(r1 + r2)}=-\\dfrac{b}{a}`), texte(" et "), latex(`${qp(r1)}\\cdot ${qp(r2)}=${q(r1 * r2)}=\\dfrac{c}{a}`), texte(".")]),
@@ -300,7 +323,7 @@ export function etapeRacines(sq: string, p2: Exercice, nom: string): EtapeCorrec
   }
   const lignes = lignesProduitNul(e.a, r1, r2);
   return [
-    utilise(sq, [texte(`Produit nul : un produit est nul si et seulement si l'un de ses facteurs est nul ${COURS_RESOUDRE}.`)]),
+    utilise(sq, [texte(`Produit nul : un produit est nul si et seulement si l'un de ses facteurs est nul ${COURS_SANS_DISCRIMINANT}.`)]),
     calcul(sq, lignes),
     resultat(sq, [texte(`Racines ${deNom(nom)} : `), ...res]),
   ];
@@ -314,7 +337,7 @@ export function etapeFactorisationCasGeneral(sq: string, p2: Exercice, nom: stri
   const lignes: LigneCalcul[] = [ligne(`${trinomeLatex(e)}=a(x-x_1)(x-x_2)`, "forme factorisée"), ligne(`=${substitue}`, "on remplace a et les racines")];
   if (substitue.replace(/\s/g, "") !== formeEcran.replace(/\s/g, "")) lignes.push(ligne(`=${formeEcran}`));
   return [
-    utilise(sq, [texte(`Factoriser ${nom} à partir de ses racines : `), latex("ax^2+bx+c=a(x-x_1)(x-x_2)"), texte(` ${COURS_RESOUDRE}.`)]),
+    utilise(sq, [texte(`Factoriser ${nom} à partir de ses racines : `), latex("ax^2+bx+c=a(x-x_1)(x-x_2)"), texte(` ${COURS_FACTORISER}.`)]),
     calcul(sq, lignes),
     resultat(sq, [latex(`${formeEcran} = 0`)]),
   ];

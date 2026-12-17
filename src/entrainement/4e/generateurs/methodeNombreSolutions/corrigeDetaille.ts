@@ -4,6 +4,7 @@ import type { ExerciceMethodeNombreSolutions } from "../../core/methodeNombreSol
 import { affirmationAttendue, aEcranSolutions, delta, enonceLatex, racineEvidente, trinomeLatex } from "../../moteur/modeleMethodeNombreSolutions";
 import { affirmationFragments, libelleMethode, reponseSolutionsFragments } from "../../ui/formatMethodeNombreSolutions";
 import { lineaire, moinsH, nombreTexte, q, qp, racineCarreeLatex, sansDoublons } from "../../ui/corrigeChapitre3";
+import { COURS_DISCRIMINANT, COURS_SANS_DISCRIMINANT, COURS_SOMME_PRODUIT } from "../../ui/corrigeSecondDegre1";
 
 /**
  * Corrigé détaillé « comme au tableau » de gen113 — règle `.claude/rules/feuilles-evaluations.md`.
@@ -14,7 +15,9 @@ import { lineaire, moinsH, nombreTexte, q, qp, racineCarreeLatex, sansDoublons }
 
 type E = ExerciceMethodeNombreSolutions;
 const lat = (valeur: string): FragmentConsigne => ({ type: "latex", valeur });
-const COURS = "(cours, point 1)";
+/** Renvoi au point du cours de la méthode (redécoupage du 17/12/2026) : racine évidente → somme et produit, cas général →
+ * discriminant, sinon les raccourcis. */
+const coursMethode = (e: E): string => (e.methode === "racineEvidente" ? COURS_SOMME_PRODUIT : e.methode === "discriminant" ? COURS_DISCRIMINANT : COURS_SANS_DISCRIMINANT);
 
 function ligneReduction(e: E): LigneCalcul[] {
   if (e.presentation === "reduite") return [];
@@ -111,16 +114,16 @@ function piegeMethode(e: E): FragmentConsigne[] {
 
 export function correctionDetailleeMethodeNombreSolutions(e: E): EtapeCorrection[] {
   const etapes: EtapeCorrection[] = [
-    utilise("a", [texte(`Le tableau « Reconnaître la technique avant de calculer quoi que ce soit » ${COURS}, puis la racine évidente (a + b + c = 0 ou a − b + c = 0) avant le cas général.`)]),
+    utilise("a", [texte(`Le tableau « Reconnaître la technique avant de calculer quoi que ce soit » ${COURS_SANS_DISCRIMINANT}, puis la racine évidente (a + b + c = 0 ou a − b + c = 0) ${COURS_SOMME_PRODUIT} avant le cas général.`)]),
     calcul("a", lignesMethode(e)),
     resultat("a", [texte(e.methode === "racineEvidente" ? `${libelleMethode(e.methode)} (le discriminant marche aussi, mais il est plus long).` : `${libelleMethode(e.methode)}.`)]),
     piege("a", piegeMethode(e)),
-    utilise("b", e.b !== 0 && e.c !== 0 && e.methode !== "racineEvidente" ? [texte("Le signe de "), lat("\\Delta=b^2-4ac"), texte(" donne le nombre de solutions " + COURS + ".")] : e.methode === "racineEvidente" ? [texte("Relations de Viète " + COURS + " : "), lat("x_1\\cdot x_2=\\dfrac{c}{a}"), texte(".")] : [texte("Le raccourci reconnu à l'étape 1 donne directement le nombre de solutions " + COURS + ".")]),
+    utilise("b", e.b !== 0 && e.c !== 0 && e.methode !== "racineEvidente" ? [texte("Le signe de "), lat("\\Delta=b^2-4ac"), texte(" donne le nombre de solutions " + COURS_DISCRIMINANT + ".")] : e.methode === "racineEvidente" ? [texte("Relations de Viète " + COURS_SOMME_PRODUIT + " : "), lat("x_1\\cdot x_2=\\dfrac{c}{a}"), texte(".")] : [texte("Le raccourci reconnu à l'étape 1 donne directement le nombre de solutions " + COURS_SANS_DISCRIMINANT + ".")]),
     calcul("b", lignesNombre(e)),
     resultat("b", affirmationFragments(affirmationAttendue(e))),
   ];
   if (aEcranSolutions(e)) {
-    etapes.push(utilise("c", [texte(`On termine avec la méthode de l'étape 1 ${COURS}.`)]), calcul("c", lignesSolutions(e)), resultat("c", reponseSolutionsFragments(e)));
+    etapes.push(utilise("c", [texte(`On termine avec la méthode de l'étape 1 ${coursMethode(e)}.`)]), calcul("c", lignesSolutions(e)), resultat("c", reponseSolutionsFragments(e)));
   }
   return etapes;
 }

@@ -5,7 +5,7 @@ import { racineDouble, valeur } from "./index";
 import { affineLatex, deltaLatex, discussionJuste, ensembleLatexM, figureDelta, solutionPremierDegre, zones } from "../../ui/formatEquationParametre";
 import { nombreLatex, pgcd } from "../../moteur/algebreTransfertSecondDegre";
 import { polynome, q, qp } from "../../ui/corrigeChapitre3";
-import { COURS_RESOUDRE, COURS_SIGNE_TRINOME, lignesDelta, lignesRacines } from "../../ui/corrigeTransfertSecondDegre";
+import { COURS_DISCRIMINANT, COURS_ETUDIER_SIGNE, COURS_PARAMETRE_BICARREE, lignesDelta, lignesRacines } from "../../ui/corrigeTransfertSecondDegre";
 
 /**
  * Corrigé détaillé « comme au tableau » de gen115 — règle `.claude/rules/feuilles-evaluations.md`.
@@ -41,7 +41,7 @@ function etapeA(e: E): EtapeCorrection[] {
   if (developpe !== `=${deltaLatex(e)}` && developpe !== "=") lignes.push(ligne(developpe, b1 !== 0 && b0 !== 0 ? [texte("on développe : "), latex("(u+v)^2=u^2+2uv+v^2")] : "on calcule chaque produit"));
   lignes.push(ligne(`=${deltaLatex(e)}`, "on réduit"));
   return [
-    utilise("a", [texte("Le discriminant "), latex("\\Delta=b^2-4ac"), texte(` ${COURS_RESOUDRE}, avec des coefficients qui dépendent de m : on garde les parenthèses.`)]),
+    utilise("a", [texte("Le discriminant "), latex("\\Delta=b^2-4ac"), texte(` ${COURS_DISCRIMINANT}, avec des coefficients qui dépendent de m : on garde les parenthèses.`)]),
     calcul("a", lignes),
     resultat("a", [latex(`\\Delta(m)=${deltaLatex(e)}`)]),
     piege("a", [texte("Le carré porte sur toute l'expression de b, et le produit 4ac est soustrait en entier.")]),
@@ -67,7 +67,7 @@ function etapeB(e: E): EtapeCorrection[] {
     lignes.push(ligne(`x=-\\dfrac{${n(bm)}}{2\\cdot ${qp(am)}}`, [texte(`pour m = ${String(m).replace("-", "−")} (m${i === 0 ? "₁" : "₂"}), racine double `), latex("-\\dfrac{b}{2a}")]), ligne(`=${n(racineDouble(e, m))}`));
   }
   return [
-    utilise("b", [texte("(E) a une racine double quand "), latex("\\Delta(m)=0"), texte(" ; cette racine vaut "), latex("-\\dfrac{b}{2a}"), texte(` ${COURS_RESOUDRE}.`)]),
+    utilise("b", [texte("(E) a une racine double quand "), latex("\\Delta(m)=0"), texte(" ; cette racine vaut "), latex("-\\dfrac{b}{2a}"), texte(` ${COURS_PARAMETRE_BICARREE}.`)]),
     calcul("b", lignes),
     resultat("b", [latex(`m_1=${n(e.m1)}`), texte(" : "), latex(`x=${n(racineDouble(e, e.m1))}`), texte(" ; "), latex(`m_2=${n(e.m2)}`), texte(" : "), latex(`x=${n(racineDouble(e, e.m2))}`)]),
     verification("b", [texte("On remplace m par "), latex(`m_1=${n(e.m1)}`), texte(" dans Δ(m) : ")], [ligne(`\\Delta(${n(e.m1)})=${polynome(e.delta, `(${n(e.m1)})`).replace(/\(\((-?\d+)\)\)/g, "($1)")}=0`, "c'est bien une racine")]),
@@ -78,7 +78,7 @@ function etapeC(e: E): EtapeCorrection[] {
   const L = e.delta[0];
   const pos = L > 0;
   return [
-    utilise("c", [texte(`Δ(m) est un trinôme en m : il a le signe de son coefficient de m² à l'extérieur de ses racines, le signe contraire entre elles ${COURS_SIGNE_TRINOME}.`)]),
+    utilise("c", [texte(`Δ(m) est un trinôme en m : il a le signe de son coefficient de m² à l'extérieur de ses racines, le signe contraire entre elles ${COURS_ETUDIER_SIGNE}.`)]),
     {
       ...calcul("c", [
         ligne(`${n(L)}${pos ? ">" : "<"}0`, `coefficient de m² : Δ(m) est ${pos ? "positif" : "négatif"} à l'extérieur de [m₁ ; m₂]`),
@@ -105,7 +105,7 @@ function etapeD(e: E): EtapeCorrection[] {
     lignes.push(ligne("m=0", [texte("a = 0 : (E) devient "), latex(`${polynome([0, b0, c0])}=0`), texte(", du premier degré")]), ligne(`x=${n(solutionPremierDegre(e))}`, "une seule solution"));
   }
   return [
-    utilise("d", [texte(`Selon le signe de Δ : deux solutions si Δ > 0, une racine double si Δ = 0, aucune si Δ < 0 ${COURS_RESOUDRE}.`)]),
+    utilise("d", [texte(`Selon le signe de Δ : deux solutions si Δ > 0, une racine double si Δ = 0, aucune si Δ < 0 ${COURS_PARAMETRE_BICARREE}.`)]),
     calcul("d", lignes),
     resultat("d", discussionJuste(e)),
     ...(e.variante === "a-egal-m" ? [piege("d", [texte("Pour "), latex("m=0"), texte(", le coefficient de "), latex("x^2"), texte(" est nul : la formule du discriminant ne s'applique plus, (E) est du premier degré.")])] : []),
