@@ -4,7 +4,7 @@ import type { ExerciceEffectif, ExerciceGroupes, ExerciceMediane, ExerciceNote, 
 import { conclusions, ecrans, equations, inconnue, nombreLatex, piegeCorrige } from "../../ui/formatValeurManquante";
 import { contexteTableau } from "../../moteur/contextesValeurManquante";
 import { arrondi9, cumules, sommesConnues } from "./index";
-import { COURS_MOYENNE, COURS_POSITION, egalOuEnviron, lignesSomme, produits, formulesInsecables } from "../../ui/corrigeStatistique2";
+import { COURS_MEDIANE, COURS_MOYENNE, egalOuEnviron, lignesSomme, produits, formulesInsecables } from "../../ui/corrigeStatistique2";
 
 /**
  * Corrigé détaillé « comme au tableau » de gen109 (retrouver une valeur manquante) — règle
@@ -78,7 +78,7 @@ function lignesEquationGroupes(e: ExerciceGroupes): LigneCalcul[] {
 
 function utiliseEquation(e: E) {
   if (e.variante === "valeur-pour-mediane") {
-    return utilise("a", [texte("Règle du seuil : la médiane est la première valeur dont l'effectif cumulé dépasse strictement la moitié de l'effectif total, "), latex("\\dfrac{n}{2}"), texte(` ${COURS_POSITION}. La médiane change de valeur quand le seuil et l'effectif cumulé concerné deviennent égaux.`)]);
+    return utilise("a", [texte("Règle du seuil : la médiane est la première valeur dont l'effectif cumulé dépasse strictement la moitié de l'effectif total, "), latex("\\dfrac{n}{2}"), texte(` ${COURS_MEDIANE}. La médiane change de valeur quand le seuil et l'effectif cumulé concerné deviennent égaux.`)]);
   }
   if (e.variante === "moyenne-groupes") return utilise("a", [texte("La somme des valeurs d'un groupe vaut son effectif fois sa moyenne : "), latex("\\Sigma x_i = n \\times \\bar{x}"), texte(` ; la moyenne de l'ensemble est la somme totale divisée par l'effectif total ${COURS_MOYENNE}.`)]);
   return utilise("a", [texte("Moyenne pondérée : "), latex("\\bar{x} = \\dfrac{\\Sigma(x_i \\cdot n_i)}{\\Sigma n_i}"), texte(` — la donnée qui manque compte au numérateur ET au dénominateur ${COURS_MOYENNE}.`)]);
@@ -270,7 +270,7 @@ function etapeConclusion(e: E): EtapeCorrection[] {
           ? "On teste la solution de l'équation avec la règle du seuil : « égal » ne suffit pas, il faut dépasser strictement."
           : "La moyenne de deux groupes réunis est comprise entre les deux moyennes, plus près de celle du groupe le plus nombreux.";
   return [
-    utilise("c", [texte(`${utiliseC} ${e.variante === "valeur-pour-mediane" ? COURS_POSITION : COURS_MOYENNE}`)]),
+    utilise("c", [texte(`${utiliseC} ${e.variante === "valeur-pour-mediane" ? COURS_MEDIANE : COURS_MOYENNE}`)]),
     calcul("c", lignes),
     resultat("c", conclusions(e)[0]!),
     ...(e.variante === "valeur-pour-mediane" ? [piege("c", piegeCorrige(e))] : []),

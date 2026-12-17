@@ -5,7 +5,7 @@ import { arrondi9, indicateursComplets, indicateursSansExtreme, valeurRetiree, t
 import { figureNuageSvg } from "../../ui/figureValeurAberrante";
 import { bonneJustification, conclusionVerdict, ecrans, laValeurRetiree, listeTexte, piegeVerdict, texteJustification, valeurTexte } from "../../ui/formatValeurAberrante";
 import { nombreLatex } from "../../ui/formatTransformationDonnees";
-import { COURS_MOYENNE, COURS_POSITION, lignesSomme, formulesInsecables } from "../../ui/corrigeStatistique2";
+import { COURS_MEDIANE, COURS_VALEUR_CENTRALE, COURS_MOYENNE, lignesSomme, formulesInsecables } from "../../ui/corrigeStatistique2";
 
 /**
  * Corrigé détaillé « comme au tableau » de gen110 (moyenne ou médiane ? la valeur aberrante) — règle
@@ -49,7 +49,7 @@ function etapeA(e: E): EtapeCorrection[] {
     utilise("a", [
       texte(`Moyenne : somme des valeurs divisée par leur nombre ${COURS_MOYENNE}. Médiane : on RANGE d'abord les valeurs dans l'ordre croissant, puis on prend la première dont le rang dépasse strictement `),
       latex("\\dfrac{n}{2}"),
-      texte(` (règle du seuil) ${COURS_POSITION}.`),
+      texte(` (règle du seuil) ${COURS_MEDIANE}.`),
     ]),
     ...blocsIndicateurs("a", a, e.valeurs, null),
     resultat("a", reponse(e, 0)),
@@ -85,7 +85,7 @@ function etapeC(e: E): EtapeCorrection[] {
     ligne(`=${n(ecart)}`),
   ];
   return [
-    utilise("c", [texte(`Une valeur très éloignée des autres attire la moyenne, jamais la médiane, qui ne dépend que du rang ${COURS_POSITION}. Si le retrait d'une seule valeur fait beaucoup bouger la moyenne, la médiane est plus représentative ; sinon, les deux se valent.`)]),
+    utilise("c", [texte(`Une valeur très éloignée des autres attire la moyenne, jamais la médiane, qui ne dépend que du rang ${COURS_VALEUR_CENTRALE}. Si le retrait d'une seule valeur fait beaucoup bouger la moyenne, la médiane est plus représentative ; sinon, les deux se valent.`)]),
     { ...calcul("c", lignes), figureHtml: figureNuageSvg(e, 380) },
     resultat("c", [texte(`${conclusionVerdict(e)} ${texteJustification(e, bonneJustification(e))}`)]),
     piege("c", piegeVerdict(e)),

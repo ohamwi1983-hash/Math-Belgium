@@ -517,7 +517,7 @@ export const sectionsNormale: ChapterSection[] = [
         kind: 'methode',
         label: 'Les deux vérifications',
         items: [
-          R`La moyenne, le mode et la médiane de la série sont à peu près égaux ([[4e/statistique-descriptive#position]]). Le mode est la valeur (ou la classe) la plus fréquente ; la médiane coupe la série rangée en deux moitiés.`,
+          R`La moyenne, le mode et la médiane de la série sont à peu près égaux ([[4e/statistique-descriptive#valeur-centrale]]). Le mode est la valeur (ou la classe) la plus fréquente ; la médiane coupe la série rangée en deux moitiés.`,
           R`Environ $68{,}3\,\%$ des données sont dans $[\mu - \sigma\,;\mu + \sigma]$, environ $95{,}4\,\%$ dans $[\mu - 2\sigma\,;\mu + 2\sigma]$ et environ $99{,}7\,\%$ dans $[\mu - 3\sigma\,;\mu + 3\sigma]$. Ici, $\mu$ est la moyenne de la série et $\sigma$ son écart-type.`,
         ],
       },

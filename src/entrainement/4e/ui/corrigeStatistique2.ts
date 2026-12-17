@@ -13,13 +13,22 @@ import { ligne } from "../../export/corrigeTableau";
 
 export type Fragments = FragmentConsigne[];
 
-/** Renvois au cours (sections numérotées de `content/chapters/4e/statistique-descriptive.ts`). */
-export const COURS_FREQUENCES = "(cours, point 1)";
-export const COURS_MOYENNE = "(cours, point 3)";
-export const COURS_POSITION = "(cours, point 4)";
-export const COURS_DISPERSION = "(cours, point 6)";
-export const COURS_BT = "(cours, point 7)";
-export const COURS_COMPARER = "(cours, point 8)";
+/** Renvois au cours (points numérotés de `content/chapters/4e/statistique-descriptive.ts`, numéros du SITE ; redécoupage du
+ * 17/12/2026 en 15 points : traduits à l'affichage si le professeur a réglé son ordre, `lib/traductionRenvoisCours.ts`). */
+export const COURS_VOCABULAIRE = "(cours, point 1)";
+export const COURS_FREQUENCES = "(cours, point 2)";
+export const COURS_HISTOGRAMME = "(cours, point 3)";
+export const COURS_MOYENNE = "(cours, point 4)";
+export const COURS_MEDIANE = "(cours, point 5)";
+export const COURS_POLYGONE = "(cours, point 6)";
+export const COURS_MODE = "(cours, point 7)";
+export const COURS_VALEUR_CENTRALE = "(cours, point 8)";
+export const COURS_ETENDUE = "(cours, point 9)";
+export const COURS_BOITE = "(cours, point 10)";
+export const COURS_VARIANCE = "(cours, point 11)";
+export const COURS_TRANSFORMATION = "(cours, point 12)";
+export const COURS_BT = "(cours, point 13)";
+export const COURS_COMPARER = "(cours, point 14)";
 
 function net(v: number): number {
   const r = Math.round(v * 1e9) / 1e9;

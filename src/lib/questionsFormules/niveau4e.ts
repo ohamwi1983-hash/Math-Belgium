@@ -282,17 +282,21 @@ export const FORMULES_4E: BanqueFormules = {
         corrige: r`$\bar{x} = \Sigma(x_i \cdot f_i)$ — sans division : la somme des fréquences vaut déjà $1$.`,
       },
     ],
-    position: [
+    'mediane-quartiles': [
       {
         id: r`seuils : $n/2$ (médiane), $n/4$ ($Q_1$), $3n/4$ ($Q_3$)`,
         enonce: r`Pour une série rangée de $n$ données, quels seuils utilise-t-on pour la médiane, $Q_1$ et $Q_3$ ? Quelle valeur retient-on pour chaque seuil ?`,
         corrige: r`Seuils $\dfrac{n}{2}$ (médiane), $\dfrac{n}{4}$ ($Q_1$), $\dfrac{3n}{4}$ ($Q_3$) ; on retient la première valeur dont l'effectif cumulé dépasse strictement le seuil.`,
       },
+    ],
+    'polygone-cumule': [
       {
         id: r`$\text{valeur} = L + \dfrac{\text{seuil}-CF_{avant}}{n_{classe}} \cdot \text{amplitude}$`,
         enonce: r`Données groupées en classes : par quelle formule d'interpolation linéaire calcule-t-on la valeur qui correspond à un seuil ? Précise ce que représente chaque lettre.`,
         corrige: r`$\text{valeur} = L + \dfrac{\text{seuil}-CF_{avant}}{n_{classe}} \cdot \text{amplitude}$ : $L$ borne inférieure de la classe du seuil, $CF_{avant}$ effectif cumulé juste avant cette classe, $n_{classe}$ son effectif.`,
       },
+    ],
+    mode: [
       {
         id: r`mode = valeur (ou classe) de plus grand effectif`,
         enonce: r`Qu'appelle-t-on le mode d'une série statistique ?`,
@@ -306,7 +310,7 @@ export const FORMULES_4E: BanqueFormules = {
         corrige: r`Min, $Q_1$, médiane, $Q_3$, max ; écart interquartile $= Q_3 - Q_1$, la largeur de la boîte.`,
       },
     ],
-    dispersion: [
+    'variance-ecart-type': [
       {
         id: r`$V = \dfrac{\Sigma(x_i-\bar{x})^2 \cdot n_i}{n}$`,
         enonce: r`Donne la formule de l'étendue, celle de la variance $V$ d'une série de valeurs $x_i$ d'effectifs $n_i$ (effectif total $n$, moyenne $\bar{x}$), et celle de l'écart-type.`,
