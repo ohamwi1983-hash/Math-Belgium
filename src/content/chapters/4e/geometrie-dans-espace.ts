@@ -41,6 +41,7 @@ export const geometrieDansEspace: ChapterContent = {
         { question: 'Quelles faces d\'un pavé gardent leur vraie forme sur le dessin ?', reponse: 'Seules les faces avant et arrière.' },
         { question: 'Comment trace-t-on une arête cachée ?', reponse: 'En pointillés.' },
         { question: 'Une longueur en profondeur se lit-elle directement sur le dessin ?', reponse: 'Non : elle paraît deux fois plus courte qu\'en réalité.' },
+        { question: 'Trois points sont alignés sur un dessin en cavalière. Le sont-ils dans la réalité ?', reponse: 'Pas forcément : ce que garde la perspective parallèle se lit de la réalité vers le dessin, pas l\'inverse.' },
       ],
       blocks: [
         { kind: 'video', title: 'Perspective cavalière — dessiner un solide en 3D', youtubeId: 'hMaTBZeqAiA' },
@@ -224,6 +225,54 @@ export const geometrieDansEspace: ChapterContent = {
           chantier: '4e',
           whereLabel: '4e → « 133. Lire un solide en perspective : vocabulaire et positions »',
         },
+        {
+          kind: 'para',
+          text:
+            'La perspective cavalière est une **perspective parallèle**. Chaque point du solide est envoyé ' +
+            'sur la feuille en suivant une même direction, la même pour tous les points. C\'est une projection ' +
+            'parallèle, comme l\'ombre d\'un objet au soleil (point [[#ombre]]). Le dessin garde certaines ' +
+            'propriétés de l\'objet réel, mais pas toutes. Le tableau dit ce qui passe de la réalité au dessin.',
+        },
+        {
+          kind: 'featureTable',
+          caption: 'ce que la perspective parallèle garde, de la réalité vers le dessin',
+          headers: ['Dans la réalité…', '… sur le dessin en perspective parallèle'],
+          rows: [
+            ['Le point $A$ est sur la droite $d$.', 'Le dessin de $A$ est sur le dessin de $d$.'],
+            ['$A$, $B$ et $C$ sont alignés.', 'Leurs dessins sont alignés.'],
+            ['$d_1$ et $d_2$ sont parallèles.', 'Leurs dessins sont parallèles, ou se superposent.'],
+            ['$d_1$ et $d_2$ se coupent en $P$.', 'Leurs dessins se coupent au dessin de $P$, sauf s\'ils se superposent.'],
+            ['$A$, $B$ et $C$ sont sur une même droite, et $AB = k \\cdot BC$.', 'Sur le dessin aussi, $AB = k \\cdot BC$ : le milieu d\'un segment reste son milieu.'],
+          ],
+        },
+        {
+          kind: 'attention',
+          label: 'Le tableau se lit dans un seul sens',
+          text:
+            'Il va de la réalité vers le dessin, jamais dans l\'autre sens. Ce que tu vois sur le dessin n\'est ' +
+            'donc pas forcément vrai dans la réalité.',
+          items: [
+            'Trois points alignés sur le dessin ne le sont pas forcément dans la réalité.',
+            'Deux droites qui se coupent sur le dessin ne sont pas forcément sécantes : elles peuvent être gauches.',
+            'Deux droites parallèles sur le dessin ne le sont pas forcément dans la réalité.',
+            'Par contre, trois points non alignés sur le dessin ne sont jamais alignés dans la réalité.',
+            'Les longueurs et les angles ne sont pas gardés. Seules les figures d\'un plan parallèle à la feuille, ' +
+              'comme la face avant, sont dessinées en vraie grandeur.',
+          ],
+        },
+        {
+          kind: 'historique',
+          titre: 'Pourquoi dit-on « cavalière » ?',
+          text:
+            'Le mot vient des forteresses. Un **cavalier** était une haute butte de terre, construite derrière ' +
+            'les remparts et plus haute qu\'eux. Depuis le cavalier, on voyait le terrain d\'en haut et de biais, ' +
+            'comme sur un dessin en perspective cavalière. Les ingénieurs militaires dessinaient ainsi leurs plans ' +
+            'de forteresses : les longueurs de face y gardent leur vraie mesure. Les peintres de Chine et du Japon ' +
+            'utilisaient déjà une perspective parallèle sur leurs longs rouleaux peints. Les personnages du fond ' +
+            'n\'y rapetissent pas. À la Renaissance, les peintres italiens choisissent au contraire la perspective ' +
+            'centrale. Entre 1452 et 1465 environ, Fra Filippo Lippi peint les murs de la cathédrale de Prato, en ' +
+            'Italie. Dans sa fresque « Le Banquet d\'Hérode », le carrelage du sol file vers un point de fuite.',
+        },
       ],
     },
 
@@ -390,6 +439,27 @@ export const geometrieDansEspace: ChapterContent = {
             'Les géologues en déduisent de quel côté la couche descend, et de combien. ' +
             'Ils prévoient ensuite à quelle profondeur un quatrième forage la touchera. ' +
             'On appelle cela le **problème des trois points**.',
+        },
+        {
+          kind: 'intuition',
+          label: 'Et si les trois pieds n\'ont pas la même longueur ?',
+          text:
+            'Le tabouret ne boite pas pour autant : il penche. Les bouts des trois pieds sont trois points non ' +
+            'alignés. Ils se posent toujours tous les trois sur un sol plat, et seule l\'assise est inclinée. Pour ' +
+            'poser une planche sur des piquets, c\'est pareil. Sur deux piquets, la planche peut encore tourner. ' +
+            'Trois piquets non alignés la tiennent. Avec quatre piquets mal réglés, l\'un d\'eux ne touche pas la ' +
+            'planche.',
+        },
+        {
+          kind: 'rappel',
+          label: 'Dessiner un plan, une droite',
+          items: [
+            'Sur un dessin, on montre un plan par un **parallélogramme**. C\'est seulement un morceau du plan, vu ' +
+              'en perspective : le vrai plan est infini.',
+            'Une droite se dessine par un trait, mais elle continue elle aussi au-delà du trait.',
+            'Deux points fixent une droite. Ils ne fixent ni un plan, ni un cercle : une infinité de cercles ' +
+              'passent par deux points de l\'espace.',
+          ],
         },
       ],
     },
@@ -560,6 +630,85 @@ export const geometrieDansEspace: ChapterContent = {
           ],
           chantier: '4e',
           whereLabel: '4e → « 100. Positions de deux droites et plan déterminé »',
+        },
+        {
+          kind: 'illustrationGroup',
+          items: [
+            {
+              kind: 'solidCavaliere',
+              size: 'small',
+              highlightedLines: [
+                { from: 'A', to: 'G', tone: 'accent' },
+                { from: 'C', to: 'E', tone: 'good' },
+              ],
+              caption: '(AG) et (CE) — diagonales du rectangle ACGE',
+            },
+            {
+              kind: 'solidCavaliere',
+              size: 'small',
+              highlightedLines: [
+                { from: 'B', to: 'D', tone: 'accent' },
+                { from: 'F', to: 'H', tone: 'good' },
+              ],
+              caption: '(BD) et (FH) — côtés du rectangle BDHF',
+            },
+            {
+              kind: 'solidCavaliere',
+              size: 'small',
+              highlightedLines: [
+                { from: 'E', to: 'B', tone: 'accent' },
+                { from: 'D', to: 'G', tone: 'good' },
+              ],
+              caption: '(EB) et (DG) — dans deux faces parallèles',
+            },
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'trois paires de droites dans le cube',
+          formula: 'Dans le cube $ABCDEFGH$, quelle est la position de $(AG)$ et $(CE)$ ? De $(BD)$ et $(FH)$ ? De $(EB)$ et $(DG)$ ?',
+          steps: [
+            {
+              tag: '(AG) et (CE)',
+              text:
+                'les points $A$, $C$, $G$ et $E$ sont dans le rectangle $ACGE$. $(AG)$ et $(CE)$ en sont les ' +
+                'diagonales : elles se coupent au centre du rectangle, qui est aussi le centre du cube.',
+            },
+            { tag: '(BD) et (FH)', text: '$BDHF$ est un rectangle : $(BD)$ et $(FH)$ sont deux côtés opposés.' },
+            {
+              tag: '(EB) et (DG) : pas sécantes',
+              text:
+                '$(EB)$ est dans la face avant $ABFE$, $(DG)$ dans la face arrière $DCGH$. Ces deux faces sont dans ' +
+                'des plans parallèles : les droites n\'ont aucun point commun.',
+            },
+            {
+              tag: '(EB) et (DG) : pas parallèles',
+              text:
+                '$EBCH$ est un rectangle, donc $(HC)$ est parallèle à $(EB)$. $(HC)$ et $(DG)$ sont les diagonales ' +
+                'de la face arrière : elles se coupent en son centre. Par ce centre, il ne passe qu\'une parallèle ' +
+                'à $(EB)$ : c\'est $(HC)$, pas $(DG)$.',
+            },
+          ],
+          result: {
+            tag: 'conclusion',
+            text: '$(AG)$ et $(CE)$ sont sécantes, $(BD)$ et $(FH)$ parallèles, $(EB)$ et $(DG)$ gauches.',
+          },
+        },
+        {
+          kind: 'astuce',
+          label: 'Deux bâtons se touchent-ils ? Passe par le sol',
+          text:
+            'Deux bâtons sont appuyés contre un mur. Sur le dessin, ils semblent se croiser. Pour savoir s\'ils se ' +
+            'touchent vraiment, passe par le sol.',
+          items: [
+            'Pour chaque bout de bâton, marque le point du sol juste en dessous : son **pied**. Relie les deux ' +
+              'pieds de chaque bâton : tu obtiens deux segments au sol.',
+            'Si les bâtons se touchent en un point $M$, le pied de $M$ est sur ces deux segments : il est à leur ' +
+              'croisement.',
+            'Monte à la verticale depuis ce croisement. Si la verticale coupe les deux bâtons au même point, ils se ' +
+              'touchent.',
+            'Sinon, un bâton passe au-dessus de l\'autre : leurs droites sont gauches.',
+          ],
         },
       ],
     },
@@ -866,7 +1015,7 @@ export const geometrieDansEspace: ChapterContent = {
             'Sinon, cherche **un point commun**. C\'est un point nommé qui est dans les deux plans. Ou ' +
               'c\'est le point de rencontre de deux droites, une de chaque plan, **tracées dans une même ' +
               'face**. S\'il en existe un, les plans sont **sécants**. Un second point commun donne leur ' +
-              'droite d\'intersection (point [[#percee]]).',
+              'droite d\'intersection (point [[#intersection-plans]]).',
             'S\'il n\'y en a aucun, vérifie le critère du point [[#parallelisme]]. Deux droites **sécantes** du premier ' +
               'plan doivent être parallèles à deux droites du second. Les plans sont alors **parallèles**.',
           ],
@@ -939,6 +1088,35 @@ export const geometrieDansEspace: ChapterContent = {
             'Les trois points obtenus sont toujours alignés. Pourquoi ? Chacun est dans les deux plans à la fois. ' +
             'Il est donc sur leur droite d\'intersection, comme dans ce point. ' +
             'Desargues a aussi démontré le même résultat pour deux triangles dessinés dans un seul plan.',
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Démonstration — la droite commune passe par le point commun',
+          blocks: [
+            {
+              kind: 'para',
+              text:
+                'Deux plans distincts $\\alpha$ et $\\beta$ ont un point commun $A$. On admet qu\'ils ont alors une ' +
+                'droite commune $d$. On montre que $d$ passe par $A$.',
+            },
+            {
+              kind: 'para',
+              text:
+                'On raisonne **par l\'absurde**. Supposons que $A$ n\'est pas sur $d$. La droite $d$ et le point $A$ ' +
+                'déterminent alors un seul plan (point [[#determiner-plan]]).',
+            },
+            {
+              kind: 'para',
+              text:
+                'Or $\\alpha$ contient $d$ et $A$ : c\'est ce plan-là. $\\beta$ contient aussi $d$ et $A$ : c\'est ' +
+                'encore ce plan-là. Les plans $\\alpha$ et $\\beta$ seraient donc confondus. C\'est impossible : ils ' +
+                'sont distincts.',
+            },
+            {
+              kind: 'para',
+              text: 'La supposition est fausse : $A$ est sur $d$. La droite commune passe bien par le point commun.',
+            },
+          ],
         },
       ],
     },
@@ -1261,19 +1439,51 @@ export const geometrieDansEspace: ChapterContent = {
             'la dalle pourrait pencher entre elles. Certains niveaux ont une bulle ronde, dans une petite fiole. ' +
             'Ils contrôlent les deux directions d\'un seul coup.',
         },
+        {
+          kind: 'methode',
+          label: 'Les critères marchent aussi dans l\'autre sens',
+          items: [
+            'Si une droite $d$ est parallèle à un plan $\\alpha$, alors $\\alpha$ contient une droite parallèle à ' +
+              '$d$. Prends un point $A$ de $\\alpha$. Le plan déterminé par $d$ et $A$ coupe $\\alpha$ suivant une ' +
+              'droite qui passe par $A$. Elle est dans le même plan que $d$, sans point commun avec elle : elle est ' +
+              'parallèle à $d$.',
+            'Si deux plans sont parallèles, chaque droite de l\'un est parallèle à l\'autre plan : elle ne peut ' +
+              'pas le rencontrer.',
+          ],
+        },
+        {
+          kind: 'attention',
+          label: 'Vrai ou faux ? Des phrases qui piègent',
+          text: 'Teste toujours une phrase sur un solide que tu connais bien, comme le cube $ABCDEFGH$.',
+          items: [
+            '« Par un point, il ne passe qu\'une seule droite parallèle à un plan. » Faux. Par $E$, les droites ' +
+              '$(EF)$, $(EH)$ et $(EG)$ sont toutes parallèles au plan $(ABC)$.',
+            '« Deux plans parallèles à une même droite sont parallèles. » Faux : $(ABC)$ et $(DCG)$ sont tous les ' +
+              'deux parallèles à $(EF)$. Pourtant, ils se coupent suivant $(DC)$.',
+            '« Un plan qui contient une droite parallèle à un autre plan est parallèle à cet autre plan. » Faux : ' +
+              '$(ABG)$ contient $(AB)$, parallèle au plan $(EFG)$. Pourtant, $(ABG)$ coupe $(EFG)$ suivant $(HG)$.',
+            '« Deux droites parallèles à une même troisième droite sont parallèles entre elles. » Vrai, comme ' +
+              'dans le plan. Elles peuvent aussi être confondues.',
+            '« Deux plans parallèles à un même troisième plan sont parallèles entre eux. » Vrai aussi, ou ' +
+              'confondus.',
+          ],
+        },
       ],
     },
 
     {
-      id: 'percee',
+      id: 'point-de-percee',
       number: 8,
-      title: 'Point de percée et intersection de deux plans',
+      title: 'Point de percée d\'une droite dans un plan',
       kicker: 'un plan auxiliaire pour ramener un problème 3D à une intersection 2D',
       titreCourt: 'Point de percée',
       partie: 'Constructions sur un solide',
+      // Redécoupage du 17/12/2026 (synthèses 8 et 9 du manuel) : l'ancien point `percee` « Point de percée et
+      // intersection de deux plans » est coupé en deux. Ce point en est l'héritier principal (titre, « L'essentiel »,
+      // première carte « S'entraîner ») ; la sous-partie « Intersection de deux plans » forme le point suivant.
+      anciensIds: ['percee'],
       essentiel: [
         'Point de percée de d dans α : prends un plan auxiliaire π, qui contient d et coupe α. Trouve la droite b commune à π et α. Le point cherché est l\'intersection de d et b, coplanaires dans π.',
-        'Intersection de deux plans sécants : trouve deux points distincts communs aux deux plans. Ou trouve un point commun et la direction de la droite. Le théorème du toit donne cette direction : parallèle aux deux droites parallèles que contiennent les plans.',
       ],
       enTroisPhrases: [
         'On cherche où une droite traverse un plan : son point de percée.',
@@ -1283,9 +1493,10 @@ export const geometrieDansEspace: ChapterContent = {
       cartes: [
         { question: 'Quelles conditions doit remplir le plan auxiliaire π ?', reponse: 'Il contient la droite d et il est sécant au plan α.' },
         { question: 'À quoi le plan auxiliaire ramène-t-il le problème ?', reponse: 'À l\'intersection de deux droites coplanaires : d et la droite b commune à π et α.' },
-        { question: 'Que faut-il pour trouver la droite d\'intersection de deux plans ?', reponse: 'Deux points distincts communs aux deux plans.' },
-        { question: 'Quelle est l\'intersection des plans (ACGE) et (BDHF) du cube ?', reponse: 'La droite (OO′), qui joint le centre O de ABCD et le centre O′ de EFGH.' },
+        { question: 'On connaît les pieds $M_1$ et $N_1$ de deux points $M$ et $N$. Où la droite $(MN)$ perce-t-elle le sol ?', reponse: 'Au point où $(MN)$ coupe $(M_1N_1)$ : les deux droites sont dans le même plan vertical.' },
       ],
+      origineCartes: ['percee:0', 'percee:1', null],
+      origineBlocs: ['percee:0', 'percee:1', 'percee:2', 'percee:3', 'percee:4', 'percee:5', null, null, 'percee:13'],
       blocks: [
         {
           kind: 'para',
@@ -1373,6 +1584,101 @@ export const geometrieDansEspace: ChapterContent = {
             'percée, intersection de d et b, qui peut tomber hors du cube. Le réglage de départ reproduit ' +
             'l\'exemple de (AJ).',
         },
+        {
+          kind: 'exemple',
+          badge: 'une perche au-dessus du sol',
+          formula:
+            'Une perche droite est tenue en l\'air, au-dessus d\'un sol plat. Ses deux bouts sont $M$ et $N$. On ' +
+            'connaît leurs pieds $M_1$ et $N_1$ : les points du sol juste en dessous. Où la droite $(MN)$ perce-t-elle ' +
+            'le sol ?',
+          steps: [
+            {
+              tag: 'plan auxiliaire',
+              text: 'le plan vertical qui contient $(MN)$. Il contient aussi les verticales $(MM_1)$ et $(NN_1)$.',
+            },
+            { tag: 'droite commune', text: 'ce plan vertical coupe le sol suivant la droite $(M_1N_1)$.' },
+            {
+              tag: 'intersection 2D',
+              text: 'dans le plan vertical, $(MN)$ et $(M_1N_1)$ se coupent en un point $P$. Il faut souvent les prolonger.',
+            },
+          ],
+          result: {
+            tag: 'résultat',
+            text:
+              '$P$ est le point de percée de $(MN)$ dans le sol. Si $M$ et $N$ sont à la même hauteur, $(MN)$ est ' +
+              'parallèle à $(M_1N_1)$ : elle ne perce pas le sol.',
+          },
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'planeSketch',
+            width: 320,
+            height: 200,
+            planes: [{ points: [{ x: 20, y: 180 }, { x: 230, y: 180 }, { x: 290, y: 100 }, { x: 80, y: 100 }], style: 'ground' }],
+            lines: [
+              { points: [{ x: 60, y: 60 }, { x: 60, y: 160 }], tone: 'faint', dashed: true },
+              { points: [{ x: 160, y: 95 }, { x: 160, y: 130 }], tone: 'faint', dashed: true },
+              { points: [{ x: 60, y: 160 }, { x: 160, y: 130 }], tone: 'good' },
+              { points: [{ x: 160, y: 130 }, { x: 213.8, y: 113.8 }], tone: 'good', dashed: true },
+              { points: [{ x: 60, y: 60 }, { x: 160, y: 95 }], tone: 'accent' },
+              { points: [{ x: 160, y: 95 }, { x: 213.8, y: 113.8 }], tone: 'accent', dashed: true },
+            ],
+            points: [
+              { x: 60, y: 60, label: 'M', tone: 'accent', labelDx: -16, labelDy: -4 },
+              { x: 160, y: 95, label: 'N', tone: 'accent', labelDx: -4, labelDy: -10 },
+              { x: 60, y: 160, label: 'M₁', tone: 'good', labelDx: -22, labelDy: 14 },
+              { x: 160, y: 130, label: 'N₁', tone: 'good', labelDx: -6, labelDy: 18 },
+              { x: 213.8, y: 113.8, label: 'P', tone: 'ink', labelDx: 8, labelDy: -6 },
+            ],
+            freeLabels: [{ x: 236, y: 172, text: 'sol', tone: 'ink' }],
+            caption:
+              'le plan vertical de la perche coupe le sol suivant $(M_1N_1)$. Prolongée, la perche perce le sol en ' +
+              '$P$, sur $(M_1N_1)$ prolongée',
+          },
+        },
+        {
+          kind: 'entrainement',
+          title: 'Point de percée par plan auxiliaire',
+          generatorId: 'gen102',
+          description: [
+            'Sur un solide en perspective cavalière, construis pas à pas le point où une droite perce un ' +
+              'plan. Choisis un plan auxiliaire qui contient la droite. Trouve sa droite commune avec le ' +
+              'plan, parfois grâce à un point construit. Désigne enfin le point de percée, qui peut tomber ' +
+              'hors du solide.',
+          ],
+          chantier: '4e',
+          whereLabel: '4e → « 102. Point de percée par plan auxiliaire »',
+        },
+      ],
+    },
+
+    {
+      id: 'intersection-plans',
+      number: 9,
+      title: 'Intersection de deux plans',
+      kicker: 'deux points communs, ou un point commun et une direction : le théorème du toit',
+      titreCourt: 'Intersection de deux plans',
+      partie: 'Constructions sur un solide',
+      // Né du redécoupage du 17/12/2026 : la sous-partie « Intersection de deux plans » de l'ancien point `percee`
+      // (blocs 6 à 12 et la carte gen134). Le sous-titre garde son texte : c'est la clé des sous-parties du carnet.
+      essentiel: [
+        'Intersection de deux plans sécants : trouve deux points distincts communs aux deux plans. Ou trouve un point commun et la direction de la droite. Le théorème du toit donne cette direction : parallèle aux deux droites parallèles que contiennent les plans.',
+      ],
+      enTroisPhrases: [
+        'On cherche la droite commune à deux plans sécants.',
+        'Il suffit de deux points communs, ou d\'un point commun et d\'une direction.',
+        'Le théorème du toit donne cette direction quand les plans contiennent deux droites parallèles.',
+      ],
+      cartes: [
+        { question: 'Que faut-il pour trouver la droite d\'intersection de deux plans ?', reponse: 'Deux points distincts communs aux deux plans.' },
+        { question: 'Quelle est l\'intersection des plans (ACGE) et (BDHF) du cube ?', reponse: 'La droite (OO′), qui joint le centre O de ABCD et le centre O′ de EFGH.' },
+        { question: 'Que dit le théorème du toit ?', reponse: 'Deux plans sécants contiennent deux droites parallèles : leur droite d\'intersection est parallèle à ces deux droites.' },
+        { question: 'Trois points sont chacun dans deux plans sécants. Pourquoi sont-ils alignés ?', reponse: 'Ils sont tous sur la droite d\'intersection des deux plans.' },
+      ],
+      origineCartes: ['percee:2', 'percee:3', null, null],
+      origineBlocs: ['percee:6', 'percee:7', 'percee:8', 'percee:9', 'percee:10', 'percee:11', 'percee:12', null, null, 'percee:14'],
+      blocks: [
         { kind: 'subheading', text: 'Intersection de deux plans' },
         {
           kind: 'para',
@@ -1442,17 +1748,83 @@ export const geometrieDansEspace: ChapterContent = {
           result: { tag: 'résultat', text: 'les plans se coupent suivant la parallèle à (AB) qui passe par P. Elle passe aussi par Q, le centre de la face BCGF' },
         },
         {
-          kind: 'entrainement',
-          title: 'Point de percée par plan auxiliaire',
-          generatorId: 'gen102',
-          description: [
-            'Sur un solide en perspective cavalière, construis pas à pas le point où une droite perce un ' +
-              'plan. Choisis un plan auxiliaire qui contient la droite. Trouve sa droite commune avec le ' +
-              'plan, parfois grâce à un point construit. Désigne enfin le point de percée, qui peut tomber ' +
-              'hors du solide.',
+          kind: 'exempleLibre',
+          label: 'Démonstration — trois points alignés sur une pyramide',
+          blocks: [
+            {
+              kind: 'para',
+              text:
+                'Dans la pyramide $SABC$, on place $M$ sur $[SA]$, $N$ sur $[SB]$ et $P$ sur $[SC]$, sans toucher ' +
+                'les sommets. Les droites $(MN)$ et $(AB)$ se coupent en $I$. De même, $(NP)$ et $(BC)$ se coupent ' +
+                'en $J$, et $(MP)$ et $(AC)$ en $K$. On montre que $I$, $J$ et $K$ sont alignés.',
+            },
+            {
+              kind: 'para',
+              text:
+                '$I$ est sur $(MN)$, donc dans le plan $(MNP)$. Il est aussi sur $(AB)$, donc dans le plan $(ABC)$. ' +
+                'De la même façon, $J$ et $K$ sont dans ces deux plans.',
+            },
+            {
+              kind: 'para',
+              text:
+                'Ces deux plans sont distincts, car $M$ n\'est pas dans $(ABC)$. Ils ont le point commun $I$ : ils ' +
+                'sont sécants. Leurs points communs sont tous sur leur droite d\'intersection (point [[#deux-plans]]). ' +
+                'Donc $I$, $J$ et $K$ sont **alignés**.',
+            },
+            {
+              kind: 'para',
+              text:
+                'Si seul $K$ n\'existe pas, c\'est que $(MP)$ est parallèle à $(AC)$. Le plan $(MNP)$ contient ' +
+                '$(MP)$ et le plan $(ABC)$ contient $(AC)$. Par le théorème du toit, leur droite d\'intersection ' +
+                '$(IJ)$ est parallèle à $(AC)$.',
+            },
+            {
+              kind: 'para',
+              text:
+                'Si aucun des trois points n\'existe, $(MN)$ est parallèle à $(AB)$ et $(NP)$ à $(BC)$. Deux droites ' +
+                'sécantes de $(MNP)$ sont parallèles à deux droites de $(ABC)$ : les deux plans sont parallèles ' +
+                '(point [[#parallelisme]]).',
+            },
           ],
-          chantier: '4e',
-          whereLabel: '4e → « 102. Point de percée par plan auxiliaire »',
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'planeSketch',
+            width: 340,
+            height: 210,
+            lines: [
+              { points: [{ x: 228.6, y: 20 }, { x: 146, y: 150.6 }], tone: 'ink' },
+              { points: [{ x: 228.6, y: 20 }, { x: 254, y: 150.6 }], tone: 'ink' },
+              { points: [{ x: 228.6, y: 20 }, { x: 313.7, y: 120.9 }], tone: 'ink' },
+              { points: [{ x: 146, y: 150.6 }, { x: 254, y: 150.6 }, { x: 313.7, y: 120.9 }], tone: 'ink' },
+              { points: [{ x: 146, y: 150.6 }, { x: 313.7, y: 120.9 }], tone: 'faint', dashed: true },
+              { points: [{ x: 174.9, y: 104.9 }, { x: 241.3, y: 85.3 }, { x: 258.4, y: 55.3 }], tone: 'accent' },
+              { points: [{ x: 174.9, y: 104.9 }, { x: 258.4, y: 55.3 }], tone: 'accent', dashed: true },
+              { points: [{ x: 174.9, y: 104.9 }, { x: 20, y: 150.6 }], tone: 'accent', dashed: true },
+              { points: [{ x: 146, y: 150.6 }, { x: 20, y: 150.6 }], tone: 'faint', dashed: true },
+              { points: [{ x: 241.3, y: 85.3 }, { x: 184.4, y: 185.2 }], tone: 'accent', dashed: true },
+              { points: [{ x: 254, y: 150.6 }, { x: 184.4, y: 185.2 }], tone: 'faint', dashed: true },
+              { points: [{ x: 174.9, y: 104.9 }, { x: 77.5, y: 162.7 }], tone: 'accent', dashed: true },
+              { points: [{ x: 146, y: 150.6 }, { x: 77.5, y: 162.7 }], tone: 'faint', dashed: true },
+              { points: [{ x: 10, y: 148.5 }, { x: 214, y: 191.4 }], tone: 'good' },
+            ],
+            points: [
+              { x: 228.6, y: 20, label: 'S', tone: 'ink', labelDx: 6, labelDy: -2 },
+              { x: 146, y: 150.6, label: 'A', tone: 'ink', labelDx: -4, labelDy: -8 },
+              { x: 254, y: 150.6, label: 'B', tone: 'ink', labelDx: 6, labelDy: 12 },
+              { x: 313.7, y: 120.9, label: 'C', tone: 'ink', labelDx: 6, labelDy: 4 },
+              { x: 174.9, y: 104.9, label: 'M', tone: 'accent', labelDx: -16, labelDy: -4 },
+              { x: 241.3, y: 85.3, label: 'N', tone: 'accent', labelDx: 6, labelDy: 6 },
+              { x: 258.4, y: 55.3, label: 'P', tone: 'accent', labelDx: 6, labelDy: -2 },
+              { x: 20, y: 150.6, label: 'I', tone: 'good', labelDx: -2, labelDy: -8 },
+              { x: 77.5, y: 162.7, label: 'K', tone: 'good', labelDx: -4, labelDy: 16 },
+              { x: 184.4, y: 185.2, label: 'J', tone: 'good', labelDx: -4, labelDy: 16 },
+            ],
+            caption:
+              '$I$, $J$ et $K$ sont à la fois dans le plan $(MNP)$ et dans le plan $(ABC)$ : ils sont sur leur ' +
+              'droite d\'intersection, en vert',
+          },
         },
         {
           kind: 'entrainement',
@@ -1471,7 +1843,7 @@ export const geometrieDansEspace: ChapterContent = {
 
     {
       id: 'section',
-      number: 9,
+      number: 10,
       title: "Section plane d'un solide",
       kicker: 'chaque face traversée fournit exactement 2 sommets de la section',
       titreCourt: 'Section plane',
@@ -1789,12 +2161,53 @@ export const geometrieDansEspace: ChapterContent = {
           chantier: '4e',
           whereLabel: "4e → « 40. Section plane d'un solide »",
         },
+        {
+          kind: 'para',
+          text:
+            'Sur un solide compliqué, on perd vite le fil. Tiens alors un **tableau des faces**, avec une colonne ' +
+            'par face. Dans chaque colonne, écris les points de section qui sont dans le plan de cette face. Voici le ' +
+            'tableau de l\'exemple « section d\'un tétraèdre par point auxiliaire ».',
+        },
+        {
+          kind: 'featureTable',
+          caption:
+            'chaque point est écrit dans toutes les colonnes dont il est dans le plan. $I$ est hors du solide, mais ' +
+            'dans les plans $(ABC)$ et $(BCD)$',
+          headers: ['Plan (ABC)', 'Plan (ABD)', 'Plan (ACD)', 'Plan (BCD)'],
+          rows: [
+            ['$P$', '$P$', '$Q$', '$R$'],
+            ['$Q$', '$R$', '$S$', '$I$'],
+            ['$I$', '', '', '$S$'],
+          ],
+        },
+        {
+          kind: 'methode',
+          label: 'Lire le tableau des faces',
+          items: [
+            'Une colonne a deux points de section qui sont sur la face : trace le segment qui les joint. C\'est un ' +
+              'côté de la section.',
+            'Une colonne n\'a qu\'un point sur la face : il faut un point de plus dans le plan de cette face. C\'est ' +
+              'le rôle du point auxiliaire, comme $I$ pour le plan $(BCD)$.',
+            'Un point auxiliaire s\'écrit dans deux colonnes : celle de la face où on le construit, et celle de la ' +
+              'face visée.',
+            'Quand chaque face traversée a ses deux sommets de section, la section est finie. Ici, ses côtés sont ' +
+              '$[PQ]$, $[PR]$, $[RS]$ et $[QS]$.',
+          ],
+        },
+        {
+          kind: 'attention',
+          label: 'Un solide avec un creux',
+          text:
+            'La règle « un seul polygone fermé » vaut pour un solide convexe, sans creux. Coupe une poutre en ' +
+            'forme de L ou une marche d\'escalier : la section peut avoir un creux, elle aussi. Elle peut même être ' +
+            'en plusieurs morceaux. Les deux coups de la méthode restent les mêmes, face par face.',
+        },
       ],
     },
 
     {
       id: 'fenetre-durer',
-      number: 10,
+      number: 11,
       title: 'La fenêtre de Dürer : le dispositif de la perspective centrale',
       kicker: 'vision monoculaire à travers une vitre quadrillée — un cadre popularisé par Dürer',
       titreCourt: 'La fenêtre de Dürer',
@@ -1921,12 +2334,32 @@ export const geometrieDansEspace: ChapterContent = {
               'publiée en 1682 (Académie des Sciences et des Arts d\'Isaac Bullart).',
           },
         },
+        {
+          kind: 'historique',
+          titre: 'Dürer dessine les machines à dessiner',
+          text:
+            'En 1525, le peintre allemand **Albrecht Dürer** publie un livre de géométrie pour les artistes : ' +
+            '« Instruction sur la manière de mesurer ». Il y dessine plusieurs appareils pour dessiner en ' +
+            'perspective. Il ne les a pas tous inventés. En 1435, Alberti décrivait déjà son « voile » dans son ' +
+            'livre De pictura : un tissu fin, quadrillé, tendu entre l\'œil et la scène. Sur la gravure ci-dessous, ' +
+            'un long fil tendu remplace le regard. Il part d\'un point fixe sur le mur, à droite : c\'est l\'œil. ' +
+            'Un homme pose le bout du fil sur un point du luth. L\'autre repère où le fil traverse le cadre. Il ' +
+            'reporte ce point sur un panneau fixé au cadre. Point après point, le luth apparaît en perspective ' +
+            'centrale. Le mot « perspective » vient d\'ailleurs du verbe latin perspicere, « voir à travers ».',
+          image: {
+            src: '/images/historique/durer-luth.jpg',
+            alt: 'Gravure de Dürer : deux hommes dessinent un luth à travers un cadre, avec un fil tendu',
+            caption:
+              'Albrecht Dürer, gravure sur bois de l\'« Instruction sur la manière de mesurer », 1525. Domaine ' +
+              'public, via Wikimedia Commons.',
+          },
+        },
       ],
     },
 
     {
       id: 'point-de-fuite',
-      number: 11,
+      number: 12,
       title: 'Point de fuite et construction en perspective centrale',
       kicker: 'les fuyantes parallèles convergent vers un même point de fuite, sur la ligne d\'horizon',
       titreCourt: 'Point de fuite',
@@ -1945,6 +2378,7 @@ export const geometrieDansEspace: ChapterContent = {
         { question: 'Où se trouve la ligne d\'horizon d\'une image ?', reponse: 'À la hauteur de l\'œil du peintre (ou de l\'objectif de l\'appareil photo).' },
         { question: 'Quelles droites gardent leur parallélisme en perspective centrale ?', reponse: 'Celles qui sont parallèles à la vitre : les verticales et les horizontales de face.' },
         { question: 'Comment trouver le vrai milieu d\'un segment fuyant ?', reponse: 'Par l\'intersection des diagonales de la face qui le contient.' },
+        { question: 'Une boîte est vue par un coin. Combien de points de fuite ont ses arêtes horizontales ?', reponse: 'Deux, tous les deux sur la ligne d\'horizon. Ses arêtes verticales restent verticales.' },
       ],
       blocks: [
         {
@@ -2123,7 +2557,7 @@ export const geometrieDansEspace: ChapterContent = {
           text:
             "L'expérience de Brunelleschi restait une démonstration, pas une méthode qu'on peut " +
             'transmettre. C\'est l\'architecte et savant **Leon Battista Alberti** qui écrit enfin les ' +
-            'règles précises de la perspective centrale. Il le fait dans son livre Della Pittura (1435), ' +
+            'règles précises de la perspective centrale. Il le fait dans son livre De pictura (1435), en latin, ' +
             'avec le principe du point de fuite que tu viens d\'étudier. Grâce à ce texte, toute une ' +
             'génération de peintres de la Renaissance applique ces règles. Ils n\'ont pas à les ' +
             'redécouvrir par essais et erreurs, comme Brunelleschi. En quelques dizaines d\'années, ' +
@@ -2205,12 +2639,102 @@ export const geometrieDansEspace: ChapterContent = {
           chantier: '4e',
           whereLabel: '4e → « 105. Perspective centrale : point de fuite »',
         },
+        {
+          kind: 'methode',
+          label: 'Deux points de fuite : un objet vu par un coin',
+          items: [
+            'Regarde une boîte par un de ses coins : aucune de ses faces n\'est parallèle à la vitre. Ses arêtes ' +
+              'horizontales vont alors dans deux directions.',
+            'Chaque direction a son point de fuite, $F_1$ ou $F_2$. Les deux sont sur la ligne d\'horizon, car ces ' +
+              'arêtes sont horizontales.',
+            'Les arêtes verticales restent verticales : elles sont parallèles à la vitre.',
+            'Pour dessiner, trace d\'abord l\'arête verticale de devant. Relie ses deux bouts à $F_1$ et à $F_2$. ' +
+              'Place les autres arêtes verticales sur ces fuyantes, puis relie leurs bouts aux points de fuite.',
+          ],
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'planeSketch',
+            width: 350,
+            height: 175,
+            lines: [
+              { points: [{ x: 0, y: 40 }, { x: 350, y: 40 }], tone: 'faint', dashed: true },
+              { points: [{ x: 192.4, y: 121.1 }, { x: 325, y: 40 }], tone: 'faint', dashed: true },
+              { points: [{ x: 192.4, y: 70.4 }, { x: 325, y: 40 }], tone: 'faint', dashed: true },
+              { points: [{ x: 149, y: 62.4 }, { x: 325, y: 40 }], tone: 'faint', dashed: true },
+              { points: [{ x: 96.4, y: 117.7 }, { x: 27, y: 40 }], tone: 'faint', dashed: true },
+              { points: [{ x: 96.4, y: 69.1 }, { x: 27, y: 40 }], tone: 'faint', dashed: true },
+              { points: [{ x: 149, y: 62.4 }, { x: 27, y: 40 }], tone: 'faint', dashed: true },
+              { points: [{ x: 96.4, y: 117.7 }, { x: 132.4, y: 157.9 }, { x: 192.4, y: 121.1 }], tone: 'ink' },
+              { points: [{ x: 96.4, y: 69.1 }, { x: 132.4, y: 84.2 }, { x: 192.4, y: 70.4 }, { x: 149, y: 62.4 }], tone: 'ink', closed: true },
+              { points: [{ x: 96.4, y: 117.7 }, { x: 96.4, y: 69.1 }], tone: 'ink' },
+              { points: [{ x: 132.4, y: 157.9 }, { x: 132.4, y: 84.2 }], tone: 'accent' },
+              { points: [{ x: 192.4, y: 121.1 }, { x: 192.4, y: 70.4 }], tone: 'ink' },
+            ],
+            points: [
+              { x: 27, y: 40, label: 'F₂', tone: 'accent', labelDx: -6, labelDy: -10 },
+              { x: 325, y: 40, label: 'F₁', tone: 'accent', labelDx: -6, labelDy: -10 },
+            ],
+            freeLabels: [{ x: 210, y: 32, text: "ligne d'horizon", tone: 'ink' }],
+            caption:
+              'une boîte vue par un coin. Les arêtes horizontales filent vers $F_1$ ou vers $F_2$, deux points de la ' +
+              'ligne d\'horizon. L\'arête de devant, en orange, et les autres arêtes verticales restent verticales',
+          },
+        },
+        {
+          kind: 'methode',
+          label: 'Un plan incliné : une rampe, un toit',
+          items: [
+            'Les bords d\'une rampe qui monte en s\'éloignant sont parallèles, mais pas horizontaux. Ils se rejoignent ' +
+              'en un point de fuite $F′$ situé **au-dessus** de la ligne d\'horizon.',
+            '$F′$ est à la verticale de $F$, le point de fuite des droites du sol qui vont dans la même direction. ' +
+              'Ce sont par exemple les bords du sol sous la rampe.',
+            'Une rampe qui descend en s\'éloignant a son point de fuite **en dessous** de la ligne d\'horizon. Sur ' +
+              'un toit vu de côté, les deux pans ont ainsi deux points de fuite, l\'un au-dessus et l\'autre en ' +
+              'dessous.',
+            'Pourquoi ? Trace par l\'œil la parallèle à cette direction. Elle perce la vitre au point de fuite, ' +
+              'comme dans la démonstration de ce point. Si la direction monte, cette parallèle monte aussi : elle ' +
+              'perce la vitre plus haut que l\'œil.',
+          ],
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'planeSketch',
+            width: 340,
+            height: 210,
+            lines: [
+              { points: [{ x: 0, y: 85 }, { x: 340, y: 85 }], tone: 'faint', dashed: true },
+              { points: [{ x: 170, y: 85 }, { x: 170, y: 25 }], tone: 'attn', dashed: true },
+              { points: [{ x: 115.5, y: 194.1 }, { x: 144.5, y: 136.1 }, { x: 195.5, y: 136.1 }, { x: 224.5, y: 194.1 }], tone: 'faint' },
+              { points: [{ x: 144.5, y: 136.1 }, { x: 144.5, y: 104.1 }], tone: 'faint', dashed: true },
+              { points: [{ x: 195.5, y: 136.1 }, { x: 195.5, y: 104.1 }], tone: 'faint', dashed: true },
+              { points: [{ x: 144.5, y: 136.1 }, { x: 170, y: 85 }], tone: 'faint', dashed: true },
+              { points: [{ x: 195.5, y: 136.1 }, { x: 170, y: 85 }], tone: 'faint', dashed: true },
+              { points: [{ x: 115.5, y: 194.1 }, { x: 224.5, y: 194.1 }, { x: 195.5, y: 104.1 }, { x: 144.5, y: 104.1 }], tone: 'accent', closed: true },
+              { points: [{ x: 144.5, y: 104.1 }, { x: 170, y: 25 }], tone: 'accent', dashed: true },
+              { points: [{ x: 195.5, y: 104.1 }, { x: 170, y: 25 }], tone: 'accent', dashed: true },
+            ],
+            points: [
+              { x: 170, y: 85, label: 'F', tone: 'ink', labelDx: 8, labelDy: 14 },
+              { x: 170, y: 25, label: 'F′', tone: 'accent', labelDx: 8, labelDy: -4 },
+            ],
+            freeLabels: [
+              { x: 8, y: 79, text: "ligne d'horizon", tone: 'ink' },
+              { x: 232, y: 170, text: 'rampe', tone: 'accent' },
+            ],
+            caption:
+              'les bords de la rampe montent en s\'éloignant : ils filent vers $F′$, au-dessus de la ligne ' +
+              'd\'horizon. Les bords du sol, juste en dessous, filent vers $F$, à la verticale de $F′$',
+          },
+        },
       ],
     },
 
     {
       id: 'ombre',
-      number: 12,
+      number: 13,
       title: 'Ombre au soleil — projection parallèle',
       kicker: 'la direction n\'est jamais donnée en nombres — seulement par un exemple déjà résolu',
       titreCourt: 'Ombre au soleil',
@@ -2543,7 +3067,7 @@ export const geometrieDansEspace: ChapterContent = {
 
     {
       id: 'revision',
-      number: 13,
+      number: 14,
       title: 'Révision — quiz vrai/faux',
       kicker: '245 affirmations en 7 thèmes',
       titreCourt: 'Révision : vrai ou faux',

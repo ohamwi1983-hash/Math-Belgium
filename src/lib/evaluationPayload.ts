@@ -1728,12 +1728,14 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
     ],
     'deux-droites': [
       { cle: 'Démonstration — (AB) et (CG) sont gauches', enonce: "Dans le cube $ABCDEFGH$ (base $ABCD$, $E$ au-dessus de $A$, $G$ au-dessus de $C$), démontre que les droites $(AB)$ et $(CG)$ sont gauches." },
+      { cle: 'trois paires de droites dans le cube', enonce: "Dans le cube $ABCDEFGH$ (base $ABCD$, $E$ au-dessus de $A$), détermine la position relative des droites $(AG)$ et $(CE)$, puis de $(BD)$ et $(FH)$, puis de $(EB)$ et $(DG)$. Justifie chaque réponse." },
     ],
     'deux-plans': [
       { cle: "Démonstration par l", enonce: "Démontre que si un plan $\\pi$ coupe deux plans parallèles $\\alpha$ et $\\alpha'$ suivant des droites $d$ et $d'$, alors $d$ et $d'$ sont parallèles." },
       { cle: 'deux plans parallèles coupés par un troisième', enonce: "Dans le cube $ABCDEFGH$, le plan $(ACGE)$ coupe la base $(ABCD)$ et la face $(EFGH)$. Que peut-on dire des droites $(AC)$ et $(EG)$ ? Justifie." },
       { cle: 'deux noms pour un même plan', enonce: "Dans le cube $ABCDEFGH$ (base $ABCD$, $E$ au-dessus de $A$, $F$ au-dessus de $B$), $I$ est le milieu de $[AE]$ et $J$ celui de $[BF]$. Détermine la position relative des plans $(ABJ)$ et $(EFI)$, en justifiant." },
       { cle: 'Démonstration — la propriété 2', enonce: "Soit $\\alpha$ et $\\alpha'$ deux plans parallèles, et $d$ une droite qui coupe $\\alpha$ en un seul point. Démontre que $d$ coupe aussi $\\alpha'$ en un seul point." },
+      { cle: 'la droite commune passe par le point commun', enonce: "Deux plans distincts $\\alpha$ et $\\beta$ ont un point commun $A$ ; on admet qu'ils ont une droite commune $d$. Démontre, par l'absurde, que $d$ passe par $A$." },
     ],
     'trois-plans': [
       { cle: 'trois plans du cube sans point commun', enonce: "Dans le cube $ABCDEFGH$ (base $ABCD$, $E$ au-dessus de $A$), les plans $(ABC)$, $(ABF)$ et $(DCF)$ ont-ils un seul point commun, une droite commune ou aucun point commun ? Justifie." },
@@ -1744,11 +1746,15 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
       { cle: 'une droite parallèle à un plan', enonce: "Dans le tétraèdre $ABCD$, $I$ est le milieu de $[DA]$ et $J$ celui de $[DB]$. Démontre que la droite $(IJ)$ est parallèle au plan $(ABC)$." },
       { cle: "le critère de parallélisme d'une droite et d'un plan", enonce: "Une droite $d$ est parallèle à une droite $d'$ d'un plan $\\alpha$, et elle n'est pas incluse dans $\\alpha$. Démontre que $d$ n'a aucun point commun avec $\\alpha$." },
     ],
-    'percee': [
+    'point-de-percee': [
       { cle: 'point de percée hors du solide', enonce: "Dans le cube $ABCDEFGH$ (base $ABCD$, $E$ au-dessus de $A$, $F$ au-dessus de $B$), $J$ est le milieu de $[BF]$. Construis le point de percée $K$ de la droite $(AJ)$ dans le plan $(EFGH)$ et précise sa position." },
+      { cle: 'une perche au-dessus du sol', enonce: "Une perche droite est tenue au-dessus d'un sol plat ; ses bouts sont $M$ et $N$, et l'on connaît leurs pieds $M_1$ et $N_1$ (les points du sol situés à leur verticale). Explique comment construire le point où la droite $(MN)$ perce le sol, en justifiant le choix du plan auxiliaire." },
+    ],
+    'intersection-plans': [
       { cle: 'intersection de deux plans', enonce: "Dans le cube $ABCDEFGH$, détermine la droite d'intersection des plans $(ACGE)$ et $(BDHF)$." },
       { cle: 'le théorème du toit', enonce: "Deux plans sécants $\\alpha$ et $\\beta$ se coupent suivant une droite $\\Delta$. Le plan $\\alpha$ contient une droite $d$, le plan $\\beta$ une droite $d'$, et $d \\parallel d'$. Démontre que $\\Delta$ est parallèle à $d$ (ou confondue avec $d$)." },
       { cle: 'un point commun et une direction', enonce: "Dans le cube $ABCDEFGH$ (base $ABCD$, $E$ au-dessus de $A$, $F$ au-dessus de $B$), détermine la droite d'intersection des plans $(ABG)$ et $(DCF)$." },
+      { cle: 'trois points alignés sur une pyramide', enonce: "Dans la pyramide $SABC$, $M$, $N$ et $P$ sont des points des arêtes $[SA]$, $[SB]$ et $[SC]$, distincts des sommets. Les droites $(MN)$ et $(AB)$ se coupent en $I$, $(NP)$ et $(BC)$ en $J$, $(MP)$ et $(AC)$ en $K$. Démontre que $I$, $J$ et $K$ sont alignés." },
     ],
     'point-de-fuite': [
       { cle: 'des fuyantes parallèles ont un même point de fuite', enonce: "En perspective centrale, l'œil $O$ regarde à travers une vitre plane. Deux droites $d_1$ et $d_2$ sont parallèles, et non parallèles à la vitre. Démontre que leurs images sur la vitre passent par un même point." },
@@ -5038,12 +5044,14 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
           "Une seule direction partagée ne force les deux plans qu'à partager CETTE direction précise ; chacun garde encore toute une famille d'autres directions qui pourraient différer. Un vrai parallélisme entre deux plans exige deux directions sécantes (non parallèles entre elles) appariées dans chaque plan — exactement ce qu'il faut pour fixer complètement l'orientation d'un plan, comme deux droites sécantes suffisent à le déterminer.",
       },
     ],
-    percee: [
+    'point-de-percee': [
       {
         enonce: "Pourquoi construit-on un plan auxiliaire π plutôt que de chercher directement le point de percée de d dans α ?",
         corrige:
           "Trouver où une droite traverse un plan n'est en général pas lisible directement sur un dessin en 3D. Mais une fois qu'un plan auxiliaire π contient d et coupe α suivant une droite b, d et b se retrouvent dans le MÊME plan π : leur intersection devient une simple intersection 2D entre deux droites coplanaires — le plan auxiliaire transforme un problème 3D illisible en un problème 2D lisible.",
       },
+    ],
+    'intersection-plans': [
       {
         enonce: "En quoi trouver le point de percée d'une droite dans un plan, et trouver la droite d'intersection de deux plans, sont-ils des problèmes symétriques ?",
         corrige:

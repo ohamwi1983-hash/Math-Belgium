@@ -2,7 +2,7 @@ import type { EtapeCorrection, LigneCalcul } from "../../../export/genererFeuill
 import { calcul, ligne, piege, resultat, texte, utilise, verification } from "../../../export/corrigeTableau";
 import type { ExerciceSectionPlaneSolide } from "../../core/sectionPlaneSolide.types";
 import { facesContenantLigne } from "../../moteur/verificationSectionPlaneSolide";
-import { COURS_DEUX_PLANS, COURS_PERCEE, COURS_SECTION, droiteTex, listeEt, memeDirection, nomTex, phrase, planTex, segmentTex, type FigureEspace } from "../../ui/corrigeEspace1";
+import { COURS_DEUX_PLANS, COURS_INTERSECTION_PLANS, COURS_SECTION, droiteTex, listeEt, memeDirection, nomTex, phrase, planTex, segmentTex, type FigureEspace } from "../../ui/corrigeEspace1";
 import { leNomPolygone, libellePoint, segmentSurFaceCachee } from "../../ui/formatSectionPlaneSolide";
 import { type LigneTableauAppartenance, tableauAppartenanceSvg } from "../../ui/tableauAppartenanceSection";
 import { construireSvgSectionPlaneSolide, nomPointAuxiliaire, ordreCycliqueDepuisP, ordreLabelsDepuisExercice } from "./figure";
@@ -142,7 +142,7 @@ export function etapesFaceSection(
   const [u, v] = areteDe(e, pointCible);
   lignes.push(ligne(`${nomTex(S)}=${droiteTex(nomI, Z)}\\cap${droiteTex(u, v)}`, phrase(`la droite coupe l'arête $${segmentTex(u, v)}$ de la face`)));
   return [
-    utilise(lettre, phrase(`Le point auxiliaire est à la fois dans le plan de coupe et dans le plan de la face visée ; avec le point de section déjà connu de cette face, il donne la droite d'intersection des deux plans ${COURS_PERCEE}.`)),
+    utilise(lettre, phrase(`Le point auxiliaire est à la fois dans le plan de coupe et dans le plan de la face visée ; avec le point de section déjà connu de cette face, il donne la droite d'intersection des deux plans ${COURS_INTERSECTION_PLANS}.`)),
     calcul(lettre, lignes),
     resultat(lettre, phrase(`$${nomTex(S)}=${droiteTex(nomI, Z)}\\cap${droiteTex(u, v)}$ : nouveau point de section, sur l'arête $${segmentTex(u, v)}$ de la face ${nomFaceIndex(e, face)}.`)),
     piege(lettre, [texte("La droite qui donne le nouveau point doit être dans le plan de la face : elle passe par le point auxiliaire ET par le point de section déjà connu de cette face.")]),

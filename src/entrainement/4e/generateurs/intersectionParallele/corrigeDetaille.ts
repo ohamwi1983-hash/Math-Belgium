@@ -88,7 +88,7 @@ function etapesDirection(e: E): EtapeCorrection[] {
     resultat("a", [T(`K, rencontre de ${droite(t1)} et ${droite(t2)} dans la face ${F0}, est un point commun aux deux plans.`)]),
     piege("a", [T("Deux droites qui se croisent sur le dessin sans être dans une même face sont souvent gauches : leur croisement n'est pas un point commun.")]),
 
-    utilise("b", [T("Théorème du toit (cours, point 8) : si deux plans sécants contiennent deux droites parallèles, leur droite d'intersection est parallèle à ces droites.")]),
+    utilise("b", [T("Théorème du toit (cours, point 9) : si deux plans sécants contiennent deux droites parallèles, leur droite d'intersection est parallèle à ces droites.")]),
     calcul("b", [
       ligne(`${dL(c1)}\\subset${pL(p1)}`, memeDirection(c1, p1)),
       ligne(`${dL(c2)}\\subset${pL(p2)}`, memeDirection(c2, p2)),

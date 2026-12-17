@@ -117,7 +117,7 @@ export const sectionsSystemes: ChapterSection[] = [
       { kind: 'subheading', text: 'Le point de percée d’une droite dans un plan' },
       {
         kind: 'para',
-        text: R`En 4e, tu as construit le point de percée d'une droite dans un plan ([[4e/geometrie-dans-espace#percee]]). Avec les équations, un calcul suffit. On remplace les coordonnées d'un point de la droite, écrites avec le paramètre, dans l'équation du plan.`,
+        text: R`En 4e, tu as construit le point de percée d'une droite dans un plan ([[4e/geometrie-dans-espace#point-de-percee]]). Avec les équations, un calcul suffit. On remplace les coordonnées d'un point de la droite, écrites avec le paramètre, dans l'équation du plan.`,
       },
       { kind: 'illustration', illustration: figPercee },
       {

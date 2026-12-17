@@ -334,7 +334,7 @@ Leçons du deuxième redécoupage (6e (6h) « Nombres complexes », 9 → 15 poi
 - renvois des générateurs : réattribuer PAR SENS (une addition vers le point « addition », un quotient vers « inverse et
   quotient »), pas par simple décalage de numéro — y compris les renvois groupés (`cours(n)` de 6gen42) ;
 - tests par chapitre : copier `purs.mjs` / `navigateur.mjs` en `purs-<chapitre>.mjs` / `navigateur-<chapitre>.mjs` (ceux
-  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`, `integrales`, `combinatoire`, `variables-aleatoires`, `lieux`, `coniques`, `logarithmes`, `reciproques`, `exponentielles`) et découpe
+  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`, `integrales`, `combinatoire`, `variables-aleatoires`, `lieux`, `coniques`, `logarithmes`, `reciproques`, `exponentielles`, `geometrie-espace`) et découpe
   les captures en tranches de 7 500 px.
 
 Leçons du troisième redécoupage (6e (6h) « Les probabilités », 4 → 12 points, 3 anciens points éclatés sur 4) :
@@ -490,6 +490,20 @@ Leçons du redécoupage des « Fonctions exponentielles » (6e (6h), 7 → 12 po
   compréhension NOUVELLES dans des héritiers se listent à part (`COMPREHENSION_NOUVELLES`) pour que la comparaison « toutes
   retrouvées, aucune en plus » reste stricte ;
 - `chapitre.mjs` : `CHAPITRE_VERIF=exponentielles`.
+
+Leçons du redécoupage de la « Géométrie dans l'espace » (4e, 13 → 14 points, 1 ancien point coupé en 2, 17/12/2026) :
+- un point qui ne perd que des blocs de FIN garderait ses rangs, mais sa carte « S'entraîner » (dernier bloc) part ou se
+  déplace : dès qu'un bloc gardé change de rang, les DEUX moitiés prennent un nouvel id et l'ancien va sur l'héritier qui garde
+  le titre, « L'essentiel » et la première carte (`percee` → `point-de-percee`) ;
+- dans un point NÉ du découpage, les blocs nouveaux peuvent se placer AVANT la carte « S'entraîner » (aucun rang à garder) ;
+  dans un point gardé, ils restent après elle ;
+- un sous-titre gardé qui devient le titre d'un point (« Intersection de deux plans ») reste tel quel en premier bloc : le
+  titre du point le répète, c'est voulu (clé du carnet) ;
+- chercher aussi les `sectionId` écrits en dur dans les adaptateurs papier (`titrePapier` de gen103 et gen134 : « Je fais le
+  point » retrouve la section par son id) et les renvois « (cours, point n) » écrits en clair hors des constantes ;
+- un exemple ou une démonstration NOUVEAU dans un chapitre de `CHAPITRES_ENONCES_VERIFIES` exige son énoncé dans
+  `ENONCES_DEMONSTRATION`, sous l'id ACTUEL du point (le build échoue sinon) ;
+- `chapitre.mjs` : `CHAPITRE_VERIF=geometrie-espace` (option `ouvrir` : blocs repliés ouverts avant chaque capture).
 
 ## Chapitres autonomes : jamais de numéro de chapitre, liens nommés, champ `utilise`
 

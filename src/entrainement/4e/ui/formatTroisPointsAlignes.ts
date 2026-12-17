@@ -75,7 +75,7 @@ export function ecransAlignes(e: E): EcranChoixParallelisme[] {
             `Chacun des points ${noms} est sur un côté prolongé du triangle MNP et sur un côté prolongé du triangle ABC : à quels plans appartient-il ?`,
           ]
         : [
-            "Relis le théorème du toit (cours, point 8) : que dit-il de la droite d'intersection de deux plans qui contiennent deux droites parallèles ?",
+            "Relis le théorème du toit (cours, point 9) : que dit-il de la droite d'intersection de deux plans qui contiennent deux droites parallèles ?",
             `${dA(haut!)} est une droite du plan (MNP) et ${dA(base!)} une droite du plan (ABC) : quelle est la droite commune à ces deux plans ?`,
           ],
     },
