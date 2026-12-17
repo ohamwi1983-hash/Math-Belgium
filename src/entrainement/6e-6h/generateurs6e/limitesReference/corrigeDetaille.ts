@@ -3,7 +3,7 @@ import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } f
 import type { ExerciceLimitesRef } from "../../core6e/limitesReference.types";
 import {
   baseA,
-  COURS_LIMITES,
+  COURS_LIMITES_REFERENCE,
   coefLnL,
   evaluer,
   expKx,
@@ -53,7 +53,7 @@ function etapeForme(e: E): EtapeCorrection[] {
   }
   const fa = formeAttendue(e);
   return [
-    utilise("a", [t("On calcule séparément la limite de chaque morceau ; les formes indéterminées sont "), f("\\dfrac{0}{0}"), t(", "), f("\\dfrac{\\infty}{\\infty}"), t(", "), f("0\\cdot\\infty"), t(" et "), f("\\infty-\\infty"), t(` ${COURS_LIMITES}.`)]),
+    utilise("a", [t("On calcule séparément la limite de chaque morceau ; les formes indéterminées sont "), f("\\dfrac{0}{0}"), t(", "), f("\\dfrac{\\infty}{\\infty}"), t(", "), f("0\\cdot\\infty"), t(" et "), f("\\infty-\\infty"), t(` ${COURS_LIMITES_REFERENCE}.`)]),
     calcul("a", lignes),
     resultat("a", reponse(e, "forme")),
     piege("a", fa === "aucune" ? [t("Croire à une forme indéterminée dès qu'un infini apparaît : ici les règles de calcul concluent.")] : [t("Conclure trop vite (« 0 », « 1 » ou « ∞ ») sans transformer l'expression.")]),
@@ -184,7 +184,7 @@ function etapeValeur(e: E): EtapeCorrection[] {
     pasFI: [t("Chercher une limite de référence alors que les règles de calcul suffisent ; attention au signe de "), f("x^{n}"), t(" en "), f("-\\infty"), t(".")],
   };
   return [
-    utilise("c", e.variante === "pasFI" ? [t("Règles de calcul des limites "), t(`${COURS_LIMITES}.`)] : [t("On passe à la limite dans l'expression réécrite, en remplaçant la limite de référence par sa valeur "), t(`${COURS_LIMITES}.`)]),
+    utilise("c", e.variante === "pasFI" ? [t("Règles de calcul des limites "), t(`${COURS_LIMITES_REFERENCE}.`)] : [t("On passe à la limite dans l'expression réécrite, en remplaçant la limite de référence par sa valeur "), t(`${COURS_LIMITES_REFERENCE}.`)]),
     calcul("c", lignesValeur(e)),
     resultat("c", reponse(e, "valeur")),
     ...verif,

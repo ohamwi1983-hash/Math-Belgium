@@ -22,13 +22,21 @@ export { arrondi, dec, decFixe, estExact, nt, vaut, sansRepetition } from "./cor
 export type { Q } from "./corrigeIntegrales1";
 export { q, qAdd, qDiv, qL, qMul, qNeg, qSub, qVal, qPow } from "./corrigeIntegrales1";
 
-/** Renvois aux sections du chapitre « Fonctions exponentielles » (numéros `number` du contenu). */
-export const COURS_LIMITES = "(cours, point 1)";
-export const COURS_DERIVEE = "(cours, point 2)";
-export const COURS_EQUATIONS = "(cours, point 4)";
+/** Renvois aux points du chapitre « Fonctions exponentielles » : une constante par point (`corrigeExponentielles1.ts`). */
+export {
+  COURS_COURBE_EXP,
+  COURS_PUISSANCES_EXP,
+  COURS_RECONNAITRE_EXP,
+  COURS_DERIVER_EXP,
+  COURS_GRAPHIQUE_EXP,
+  COURS_LIMITES_EXP,
+  COURS_EQUATIONS_EXP,
+  COURS_INEQUATIONS_EXP,
+  COURS_ETUDE_EXP,
+  COURS_PROBLEMES_EXP,
+} from "./corrigeExponentielles1";
+/** Ancien renvoi, gardé SEULEMENT pour la copie 6e (4h) qui l'importe (`6e-4h/generateurs64/inequationsExponentielles`). */
 export const COURS_INEQUATIONS = "(cours, point 5)";
-export const COURS_ETUDE = "(cours, point 6)";
-export const COURS_PROBLEMES = "(cours, point 7)";
 
 /** Finition des corrigés du chapitre : celle du chapitre jumeau (fractions lisibles dans les calculs
  * et résultats, justifications insécables), plus des fractions lisibles dans TOUTES les formules

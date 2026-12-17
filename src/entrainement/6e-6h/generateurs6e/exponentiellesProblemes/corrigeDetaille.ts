@@ -3,7 +3,7 @@ import type { EtapeCorrection, LigneCalcul } from "../../../export/genererFeuill
 import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } from "../../../export/corrigeTableau";
 import type { PhaseExponentiellesProblemes } from "../../moteur6e/typesExponentiellesProblemes";
 import { aTLatexE, formatDecimal, formatExposantG, formatModeleG, formatPuissance, formatReponseAttenduePhaseLatex, PHASES_PAR_FAMILLE, uniteTempsProblemes } from "../../ui6e/formatExponentiellesProblemes";
-import { COURS_PROBLEMES, dec, finaliserCorrige, formulesSeparees, justif, lim } from "../../ui6e/corrigeExponentielles2";
+import { COURS_PROBLEMES_EXP, COURS_RECONNAITRE_EXP, dec, finaliserCorrige, formulesSeparees, justif, lim } from "../../ui6e/corrigeExponentielles2";
 
 /**
  * Corrigé détaillé « comme au tableau » de `6gen12` (exponentielles : problèmes contextualisés) —
@@ -55,7 +55,7 @@ function etapesA(e: ExerciceExpoProbA): Etapes {
     const exact = Math.abs(Math.round(e.valeurFinale) - e.valeurFinale) < 1e-9;
     return {
       aEcran1: [
-        utilise("a", [texte("Une hausse de p % par période multiplie la quantité par "), latex("r=1+\\dfrac{p}{100}"), texte(" (une baisse : "), latex("r=1-\\dfrac{p}{100}"), texte(") ; après t périodes : "), latex("Q(t)=Q_0\\cdot r^{t}"), texte(` ${COURS_PROBLEMES}.`)]),
+        utilise("a", [texte("Une hausse de p % par période multiplie la quantité par "), latex("r=1+\\dfrac{p}{100}"), texte(" (une baisse : "), latex("r=1-\\dfrac{p}{100}"), texte(") ; après t périodes : "), latex("Q(t)=Q_0\\cdot r^{t}"), texte(` ${COURS_RECONNAITRE_EXP}.`)]),
         calcul("a", [
           ligne(`r=1${signe}\\dfrac{${e.p}}{100}`, `${e.croissance ? "hausse" : "baisse"} de ${e.p} % par période`),
           ligne(`=${rL}`),
@@ -67,7 +67,7 @@ function etapesA(e: ExerciceExpoProbA): Etapes {
         ...(e.croissance ? [] : [piege("a", [texte("Une baisse de "), latex(`${e.p}\\,\\%`), texte(" donne "), latex(`r=${rL}`), texte(", pas "), latex(`-${formatDecimal(e.p / 100, 2)}`), texte(" ni "), latex(formatDecimal(1 + e.p / 100, 2)), texte(".")])]),
       ],
       aEcran2: [
-        utilise("b", [texte("On remplace t par "), latex(String(e.n)), texte(` dans le modèle, puis on arrondit à l'unité ${COURS_PROBLEMES}.`)]),
+        utilise("b", [texte("On remplace t par "), latex(String(e.n)), texte(` dans le modèle, puis on arrondit à l'unité ${COURS_RECONNAITRE_EXP}.`)]),
         calcul("b", [ligne(`Q(${e.n})=${e.Q0}\\cdot ${rL}^{${e.n}}`, `on remplace t par ${e.n}`), ...lignesArrondi(e.valeurFinale, 3, 0, "arrondi à l'unité")]),
         resultat("b", [latex(`Q(${e.n})${exact ? "=" : "\\approx "}${final}`), texte(` après ${e.n} ${u}`)]),
         piege("b", [texte("Les pourcentages se composent : on multiplie "), latex(String(e.n)), texte(" fois par "), latex(rL), texte(" ; ce n'est pas "), latex(`Q_0\\cdot\\left(1${signe}${e.n}\\cdot\\dfrac{${e.p}}{100}\\right)`), texte(".")]),
@@ -77,12 +77,12 @@ function etapesA(e: ExerciceExpoProbA): Etapes {
   const { T, k, t } = e;
   return {
     aEcran1: [
-      utilise("a", [texte(`La quantité double à chaque période : en reculant d'une période, elle est divisée par 2. Entre l'instant t et l'instant T, il y a T − t périodes ${COURS_PROBLEMES}.`)]),
+      utilise("a", [texte(`La quantité double à chaque période : en reculant d'une période, elle est divisée par 2. Entre l'instant t et l'instant T, il y a T − t périodes ${COURS_RECONNAITRE_EXP}.`)]),
       calcul("a", [ligne("n=T-t", "nombre de périodes entre t et T"), ligne(`=${T}-t`, justif("", { l: `T=${T}` }))]),
       resultat("a", [texte("Nombre de reculs : "), latex(rep(e, "aEcran1")[0]!)]),
     ],
     aEcran2: [
-      utilise("b", [texte("Chaque recul divise la quantité par 2 : après "), latex("T-t"), texte(" reculs, elle vaut "), latex("\\dfrac{Q(T)}{2^{T-t}}"), texte(` ${COURS_PROBLEMES}.`)]),
+      utilise("b", [texte("Chaque recul divise la quantité par 2 : après "), latex("T-t"), texte(" reculs, elle vaut "), latex("\\dfrac{Q(T)}{2^{T-t}}"), texte(` ${COURS_RECONNAITRE_EXP}.`)]),
       calcul("b", [
         ligne(`Q(t)=\\dfrac{Q(T)}{2^{${T}-t}}`, "étape 1"),
         ligne(`\\dfrac{Q(T)}{2^{${T}-t}}=\\dfrac{Q(T)}{2^{${k}}}`, justif("la quantité vaut ", { l: `\\dfrac{1}{2^{${k}}}` }, " de sa valeur en T")),
@@ -105,7 +105,7 @@ function etapesB(e: ExerciceExpoProbB): Etapes {
   const quot = `\\dfrac{${tolL}}{${e.Q0}}`;
   return {
     bEcran1: [
-      utilise("a", [texte("Ce qui diminue de p % par période, c'est ce qui reste : il est multiplié par "), latex("q=1-\\dfrac{p}{100}"), texte(" à chaque période, donc "), latex("\\text{reste}(t)=Q_0\\cdot q^{t}"), texte(` ${COURS_PROBLEMES}.`)]),
+      utilise("a", [texte("Ce qui diminue de p % par période, c'est ce qui reste : il est multiplié par "), latex("q=1-\\dfrac{p}{100}"), texte(" à chaque période, donc "), latex("\\text{reste}(t)=Q_0\\cdot q^{t}"), texte(` ${COURS_PROBLEMES_EXP}.`)]),
       calcul("a", [
         ligne(`q=1-\\dfrac{${e.p}}{100}`, `il reste ${100 - e.p} % à chaque période`),
         ligne(`=${qL}`),
@@ -117,7 +117,7 @@ function etapesB(e: ExerciceExpoProbB): Etapes {
       piege("a", [texte("Le pourcentage porte sur ce qui reste, pas sur la quantité de départ : l'évolution n'est pas linéaire.")]),
     ],
     bEcran2: [
-      utilise("b", [texte("Ce qui a déjà été fait est ce qui manque au reste : "), latex("\\text{complément}(t)=Q_0-\\text{reste}(t)"), texte(` ${COURS_PROBLEMES}.`)]),
+      utilise("b", [texte("Ce qui a déjà été fait est ce qui manque au reste : "), latex("\\text{complément}(t)=Q_0-\\text{reste}(t)"), texte(` ${COURS_PROBLEMES_EXP}.`)]),
       calcul("b", [
         ligne("\\text{complément}(t)=Q_0-\\text{reste}(t)", "définition"),
         ligne(`=${e.Q0}-${e.Q0}\\cdot ${qL}^{\\,t}`, "étape 1"),
@@ -126,12 +126,12 @@ function etapesB(e: ExerciceExpoProbB): Etapes {
       resultat("b", [latex(`\\text{complément}(t)=${rep(e, "bEcran2")[0]!}`)]),
     ],
     bEcran3: [
-      utilise("c", [texte("On remplace t par "), latex(String(e.n)), texte(` dans le complément, puis on arrondit au dixième ${COURS_PROBLEMES}.`)]),
+      utilise("c", [texte("On remplace t par "), latex(String(e.n)), texte(` dans le complément, puis on arrondit au dixième ${COURS_PROBLEMES_EXP}.`)]),
       calcul("c", [ligne(`\\text{complément}(${e.n})=${e.Q0}\\cdot(1-${qL}^{${e.n}})`, `on remplace t par ${e.n}`), ...lignesArrondi(e.complementN, 3, 1, "arrondi au dixième")]),
       resultat("c", [latex(`\\text{complément}(${e.n})\\approx ${rep(e, "bEcran3")[0]!}`)]),
     ],
     bEcran4: [
-      utilise("d", [texte("On pose l'équation, on isole la puissance, puis on prend le logarithme népérien des deux membres : "), latex("\\ln\\left(a^{t}\\right)=t\\ln(a)"), texte(` ${COURS_PROBLEMES}.`)]),
+      utilise("d", [texte("On pose l'équation, on isole la puissance, puis on prend le logarithme népérien des deux membres : "), latex("\\ln\\left(a^{t}\\right)=t\\ln(a)"), texte(` ${COURS_PROBLEMES_EXP}.`)]),
       calcul("d", [
         ligne(`${e.Q0}\\cdot(1-${qL}^{\\,t})=${e.Q0}-${tolL}`, justif("le complément atteint ", { l: `Q_0-${tolL}` })),
         ligne(`${e.Q0}-${e.Q0}\\cdot ${qL}^{\\,t}=${e.Q0}-${tolL}`, "on distribue"),
@@ -162,7 +162,7 @@ function etapesC(e: ExerciceExpoProbC): Etapes {
   const { r, Q0 } = tauxDepuisDonneesC(e);
   return {
     cEcran1: [
-      utilise("a", [texte("Entre les deux mesures, il s'écoule "), latex(`t_2-t_1=${dt}`), texte(" périodes : la valeur est multipliée par "), latex(`r^{${dt}}`), texte(` ${COURS_PROBLEMES}.`)]),
+      utilise("a", [texte("Entre les deux mesures, il s'écoule "), latex(`t_2-t_1=${dt}`), texte(" périodes : la valeur est multipliée par "), latex(`r^{${dt}}`), texte(` ${COURS_RECONNAITRE_EXP}.`)]),
       calcul("a", [
         ligne("v_2=v_1\\cdot r^{t_2-t_1}", "évolution exponentielle"),
         ligne(`${v2L}=${e.v1}\\cdot r^{${dt}}`, "on remplace"),
@@ -174,7 +174,7 @@ function etapesC(e: ExerciceExpoProbC): Etapes {
       ...(e.r < 1 ? [piege("a", [texte("Les valeurs diminuent : "), latex("r<1"), texte(" ; le taux de baisse par période est "), latex("1-r"), texte(", pas r.")])] : []),
     ],
     cEcran2: [
-      utilise("b", [texte("Le modèle "), latex("Q(t)=Q_0\\cdot r^{t}"), texte(" passe par le point connu "), latex(`(${e.t1}\\,;\\,${e.v1})`), texte(` : on isole Q₀, avec r non arrondi ${COURS_PROBLEMES}.`)]),
+      utilise("b", [texte("Le modèle "), latex("Q(t)=Q_0\\cdot r^{t}"), texte(" passe par le point connu "), latex(`(${e.t1}\\,;\\,${e.v1})`), texte(` : on isole Q₀, avec r non arrondi ${COURS_RECONNAITRE_EXP}.`)]),
       calcul("b", [
         ligne(`${e.v1}=Q_0\\cdot r^{${e.t1}}`, justif("", { l: `Q(${e.t1})=${e.v1}` })),
         ligne(`Q_0=\\dfrac{${e.v1}}{r^{${e.t1}}}`, justif("on divise par ", { l: `r^{${e.t1}}` })),
@@ -183,7 +183,7 @@ function etapesC(e: ExerciceExpoProbC): Etapes {
       resultat("b", [latex(`Q_0\\approx ${rep(e, "cEcran2")[0]!}`)]),
     ],
     cEcran3: [
-      utilise("c", [texte("On remplace t dans "), latex("Q(t)=Q_0\\cdot r^{t}"), texte(` (valeurs non arrondies de Q₀ et r) ${COURS_PROBLEMES}.`)]),
+      utilise("c", [texte("On remplace t dans "), latex("Q(t)=Q_0\\cdot r^{t}"), texte(` (valeurs non arrondies de Q₀ et r) ${COURS_RECONNAITRE_EXP}.`)]),
       calcul(
         "c",
         e.tempsDemandes.flatMap((t) => [ligne(`Q(${t})=Q_0\\cdot r^{${t}}`, `on remplace t par ${t}`), ligne(`\\approx ${dec(Q0 * Math.pow(r, t), 3)}`, "calculatrice")]),
@@ -227,7 +227,7 @@ function etapesD(e: ExerciceExpoProbD): Etapes {
         latex("C\\,r^{d}\\left(1-r^{d}\\right)"),
         texte(" : leur rapport vaut "),
         latex(rd),
-        texte(`, même sans connaître L ${COURS_PROBLEMES}.`),
+        texte(`, même sans connaître L ${COURS_PROBLEMES_EXP}.`),
       ]),
       calcul("a", [
         ligne(`a-b=${a}-${par(b)}`, justif("mesures à ", { l: "t=0" }, " et ", { l: `t=${d}` })),
@@ -240,7 +240,7 @@ function etapesD(e: ExerciceExpoProbD): Etapes {
       resultat("a", [latex(`${rd}=${rep(e, "dEcran1")[0]!}`)]),
     ],
     dEcran2: [
-      utilise("b", [texte("La valeur de départ s'écarte de la limite de "), latex("C=a-L"), texte(", et "), latex("a-b=C\\left(1-r^{d}\\right)"), texte(` ${COURS_PROBLEMES}.`)]),
+      utilise("b", [texte("La valeur de départ s'écarte de la limite de "), latex("C=a-L"), texte(", et "), latex("a-b=C\\left(1-r^{d}\\right)"), texte(` ${COURS_PROBLEMES_EXP}.`)]),
       calcul("b", [
         ligne("a-L=\\dfrac{a-b}{1-r^{d}}", justif("car ", { l: "a-L=C" }, " et ", { l: "a-b=C\\left(1-r^{d}\\right)" })),
         ligne(`=\\dfrac{${p.d1}}{1-${rapportL}}`, "étape 1"),
@@ -253,7 +253,7 @@ function etapesD(e: ExerciceExpoProbD): Etapes {
       verification("b", [texte("Avec ces valeurs, la troisième mesure est retrouvée :")], [ligne(`L+C\\cdot\\left(${rd}\\right)^{2}=${formatDecimal(p.L, 3)}${signeC}${Math.abs(p.aMoinsL)}\\cdot ${rapportL}^{2}`, justif("", { l: `C=a-L=${formatDecimal(p.aMoinsL, 3)}` })), ligne(`=${c}`, justif("c'est bien ", { l: "c" }))]),
     ],
     dEcran3: [
-      utilise("c", [latex("C=T(0)-L=a-L"), texte(" et r est la racine d-ième du rapport "), texte(`${COURS_PROBLEMES}.`)]),
+      utilise("c", [latex("C=T(0)-L=a-L"), texte(" et r est la racine d-ième du rapport "), texte(`${COURS_PROBLEMES_EXP}.`)]),
       calcul("c", [
         ligne("C=a-L", "valeur en t = 0 moins la limite"),
         ligne(`=${formatDecimal(p.aMoinsL, 3)}`, "étape 2"),
@@ -264,7 +264,7 @@ function etapesD(e: ExerciceExpoProbD): Etapes {
       ...(e.C < 0 ? [piege("c", [texte("Les valeurs montent vers la limite : "), latex("C<0"), texte(" ; le modèle s'écrit avec un signe « − » devant le terme exponentiel.")])] : []),
     ],
     dEcran4: [
-      utilise("d", [texte("On remplace t dans le modèle ; comme "), latex(`t=${e.tSuppl}=3\\times ${d}`), texte(", "), latex(`r^{${e.tSuppl}}=\\left(${rd}\\right)^{3}`), texte(` est exact ${COURS_PROBLEMES}.`)]),
+      utilise("d", [texte("On remplace t dans le modèle ; comme "), latex(`t=${e.tSuppl}=3\\times ${d}`), texte(", "), latex(`r^{${e.tSuppl}}=\\left(${rd}\\right)^{3}`), texte(` est exact ${COURS_PROBLEMES_EXP}.`)]),
       calcul("d", [
         ligne(`T(${e.tSuppl})=L+C\\cdot r^{${e.tSuppl}}`, `on remplace t par ${e.tSuppl}`),
         ligne(`=${formatDecimal(p.L, 3)}${signeC}${Math.abs(p.aMoinsL)}\\cdot ${rapportL}^{3}`, justif("", { l: `r^{${e.tSuppl}}=\\left(${rd}\\right)^{3}` })),
@@ -288,7 +288,7 @@ function etapesE(e: ExerciceExpoProbE): Etapes {
   const u = uniteTempsProblemes(e);
   return {
     eEcran1: [
-      utilise("a", [texte("Règle du produit "), latex("(uv)'=u'v+uv'"), texte(" avec "), latex(`u=${k}t^{${n}}`), texte(" et "), latex(`v=${eat}`), texte(", "), latex("\\left(e^{-at}\\right)'=-a\\,e^{-at}"), texte(` ${COURS_PROBLEMES}.`)]),
+      utilise("a", [texte("Règle du produit "), latex("(uv)'=u'v+uv'"), texte(" avec "), latex(`u=${k}t^{${n}}`), texte(" et "), latex(`v=${eat}`), texte(", "), latex("\\left(e^{-at}\\right)'=-a\\,e^{-at}"), texte(` ${COURS_PROBLEMES_EXP}.`)]),
       calcul("a", [
         ligne(`f(t)=${k}\\,t^{${n}}\\,${eat}`, "modèle donné"),
         ligne(`f'(t)=${k}\\left(${n}${tn1}\\,${eat}-${a === 1 ? "" : aL}t^{${n}}\\,${eat}\\right)`, "règle du produit"),
@@ -297,7 +297,7 @@ function etapesE(e: ExerciceExpoProbE): Etapes {
       resultat("a", [latex(`f'(t)=${rep(e, "eEcran1")[0]!}`)]),
     ],
     eEcran2: [
-      utilise("b", [texte(`Pour t > 0, les facteurs ${k}, `), latex(tn1), texte(" et "), latex(eat), texte(" sont strictement positifs : le signe de f′ est celui de "), latex(`${n}-${aT}`), texte(` ${COURS_PROBLEMES}.`)]),
+      utilise("b", [texte(`Pour t > 0, les facteurs ${k}, `), latex(tn1), texte(" et "), latex(eat), texte(" sont strictement positifs : le signe de f′ est celui de "), latex(`${n}-${aT}`), texte(` ${COURS_PROBLEMES_EXP}.`)]),
       calcul("b", [
         ligne(`${n}-${aT}=0`, "seul facteur qui peut s'annuler pour t > 0"),
         ligne(`${aT}=${n}`, `on ajoute ${aT === "t" ? "t" : `${aL}t`}`.replace(/\{,\}/g, ",")),
@@ -309,7 +309,7 @@ function etapesE(e: ExerciceExpoProbE): Etapes {
       piege("b", [latex("t=0"), texte(" annule aussi f′, mais "), latex("f(0)=0"), texte(" : c'est le minimum, pas le maximum.")]),
     ],
     eEcran3: [
-      utilise("c", [texte("On remplace t par l'instant du maximum dans "), latex("f(t)"), texte(` ${COURS_PROBLEMES}.`)]),
+      utilise("c", [texte("On remplace t par l'instant du maximum dans "), latex("f(t)"), texte(` ${COURS_PROBLEMES_EXP}.`)]),
       calcul("c", [
         ligne(`f(${tMaxL})=${k}\\cdot ${tMaxL}^{${n}}\\cdot e^{-${aL}\\cdot ${tMaxL}}`, `on remplace t par ${tMaxL}`.replace("{,}", ",")),
         ligne(`=${k}\\cdot ${formatDecimal(Math.pow(e.tMax, n), 4)}\\cdot e^{-${n}}`, justif("car ", { l: `${aL}\\cdot ${tMaxL}=${n}` })),
@@ -331,17 +331,17 @@ function etapesF(e: ExerciceExpoProbF): Etapes {
   const revenu = e.g * e.personnesN2;
   return {
     fEcran1: [
-      utilise("a", [texte("Avec "), latex("k>0"), texte(", "), latex("e^{-kt}\\to 0"), texte(` quand t devient très grand ${COURS_PROBLEMES}.`)]),
+      utilise("a", [texte("Avec "), latex("k>0"), texte(", "), latex("e^{-kt}\\to 0"), texte(` quand t devient très grand ${COURS_PROBLEMES_EXP}.`)]),
       calcul("a", [lim("t\\to+\\infty", `\\left(-${kL}\\,t\\right)`, "-\\infty", justif("", { l: `k=${kL}>0` })), lim("t\\to+\\infty", `e^{-${kL}t}`, "0", justif("", { l: "e^{u}\\to 0" }, " quand ", { l: "u\\to-\\infty" })), lim("t\\to+\\infty", "p(t)", "1-0", "on remplace"), ligne("=1")]),
       resultat("a", [latex(`\\lim\\limits_{t\\to+\\infty}p(t)=${rep(e, "fEcran1")[0]!}`), texte(" : à terme, toute la population visée est touchée")]),
     ],
     fEcran2: [
-      utilise("b", [texte("On remplace t par "), latex(String(e.n1)), texte(" dans "), latex("p(t)=1-e^{-kt}"), texte(` ${COURS_PROBLEMES}.`)]),
+      utilise("b", [texte("On remplace t par "), latex(String(e.n1)), texte(" dans "), latex("p(t)=1-e^{-kt}"), texte(` ${COURS_PROBLEMES_EXP}.`)]),
       calcul("b", [ligne(`p(${e.n1})=1-e^{-${kL}\\cdot ${e.n1}}`, `on remplace t par ${e.n1}`), ligne(`=1-e^{-${kn(e.n1)}}`), ...lignesArrondi(e.pN1, 4, 3, "arrondi au millième")]),
       resultat("b", [latex(`p(${e.n1})\\approx ${rep(e, "fEcran2")[0]!}`)]),
     ],
     fEcran3: [
-      utilise("c", [texte("Nombre de personnes touchées = population visée × proportion au temps "), latex(String(e.n2)), texte(` ${COURS_PROBLEMES}.`)]),
+      utilise("c", [texte("Nombre de personnes touchées = population visée × proportion au temps "), latex(String(e.n2)), texte(` ${COURS_PROBLEMES_EXP}.`)]),
       calcul("c", [
         ligne(`p(${e.n2})=1-e^{-${kL}\\cdot ${e.n2}}`, `on remplace t par ${e.n2}`),
         ligne(`=1-e^{-${kn(e.n2)}}`),
@@ -352,7 +352,7 @@ function etapesF(e: ExerciceExpoProbF): Etapes {
       piege("c", [texte("On recalcule p au temps "), latex(String(e.n2)), texte(" : réutiliser "), latex(`p(${e.n1})`), texte(" donnerait un nombre faux.")]),
     ],
     fEcran4: [
-      utilise("d", [latex("\\text{bénéfice}=\\text{revenu}-(\\text{coûts fixes}+\\text{coûts variables})"), texte(", avec le nombre de personnes NON arrondi "), texte(`${COURS_PROBLEMES}.`)]),
+      utilise("d", [latex("\\text{bénéfice}=\\text{revenu}-(\\text{coûts fixes}+\\text{coûts variables})"), texte(", avec le nombre de personnes NON arrondi "), texte(`${COURS_PROBLEMES_EXP}.`)]),
       calcul("d", [
         ligne(`\\text{revenu}=${gL}\\cdot N\\cdot p(${e.n2})`, justif("", { l: `${gL}` }, " € par personne touchée")),
         ligne(vautAbs(revenu, 1), "étape 3, non arrondi"),
@@ -393,12 +393,12 @@ function etapesG(e: ExerciceExpoProbG): Etapes {
   resolution.push(...lignesArrondi(e.tSeuil, 4, 2, "arrondi au centième"));
   return {
     gEcran1: [
-      utilise("a", [texte("On remplace chaque temps dans le modèle "), latex(`f(t)=${modele}`), texte(` ${COURS_PROBLEMES}.`)]),
+      utilise("a", [texte("On remplace chaque temps dans le modèle "), latex(`f(t)=${modele}`), texte(` ${COURS_PROBLEMES_EXP}.`)]),
       calcul("a", [...evalT(e.tEval1, e.fEval1), ...evalT(e.tEval2, e.fEval2)]),
       resultat("a", formulesSeparees(rep(e, "gEcran1"))),
     ],
     gEcran2: [
-      utilise("b", [texte("On isole l'exponentielle, puis on prend le logarithme népérien : "), latex("e^{u}=v\\iff u=\\ln(v)"), texte(" pour "), latex("v>0"), texte(` ${COURS_PROBLEMES}.`)]),
+      utilise("b", [texte("On isole l'exponentielle, puis on prend le logarithme népérien : "), latex("e^{u}=v\\iff u=\\ln(v)"), texte(" pour "), latex("v>0"), texte(` ${COURS_PROBLEMES_EXP}.`)]),
       calcul("b", resolution),
       resultat("b", [latex(`t\\approx ${rep(e, "gEcran2")[0]!}`), mot(u)]),
       piege("b", [texte("On isole d'abord l'exponentielle : le logarithme ne se « distribue » pas sur une somme.")]),

@@ -7,74 +7,75 @@ import type { MotDuCours } from '../../types'
  * mots du cours ».
  */
 export const lexiqueFonctionsExponentielles: MotDuCours[] = [
-  // Point 1 : puissances, limites et dominance
+  // Redécoupage du 17/12/2026 : `etape` = le point où le mot est expliqué aujourd'hui.
+  // Points 1 à 5 : définir et représenter ; point 8 : limites
   {
     mot: 'fonction exponentielle',
     formes: ['fonctions exponentielles', 'exponentielle', 'exponentielles'],
     definition: 'Une fonction de la forme $a^x$, avec une base $a > 0$ et $a \\neq 1$. La variable $x$ est dans l\'exposant.',
     exemple: '$2^x$, $0{,}5^x$ et $e^x$ sont des fonctions exponentielles.',
-    etape: 'limites',
+    etape: 'definir-exponentielle',
   },
   {
     mot: 'croissance exponentielle',
     formes: ['modèle exponentiel', 'exponentiel', 'de façon exponentielle', 'décroissance exponentielle'],
     definition: 'Une grandeur qui est multipliée par le même nombre à chaque pas de temps.',
     exemple: 'Une surface d\'algues qui double chaque semaine : $S_0 \\cdot 2^t$.',
-    etape: 'limites',
+    etape: 'lineaire-ou-exponentielle',
   },
   {
     mot: 'linéaire',
     formes: ['croissance linéaire', 'modèle linéaire', 'de façon linéaire'],
     definition: 'Une croissance linéaire ajoute la même quantité à chaque pas de temps. Son graphique est une droite.',
     exemple: 'Un robinet qui verse toujours la même quantité d\'eau : $f(t) = d \\cdot t + q_0$.',
-    etape: 'limites',
+    etape: 'lineaire-ou-exponentielle',
   },
   {
     mot: 'facteur',
     formes: ['facteurs'],
     definition: 'Un nombre (ou une expression) par lequel on multiplie.',
     exemple: 'Une quantité qui double est multipliée par le facteur 2 à chaque pas.',
-    etape: 'limites',
+    etape: 'lineaire-ou-exponentielle',
   },
   {
     mot: 'base',
     formes: ['bases'],
     definition: 'Dans une puissance $a^x$, la base est le nombre $a$, celui qu\'on multiplie.',
     exemple: 'Dans $2^t$, la base est 2.',
-    etape: 'limites',
+    etape: 'lineaire-ou-exponentielle',
   },
   {
     mot: 'exposant',
     formes: ['exposants'],
     definition: 'Dans une puissance $a^x$, l\'exposant est le petit nombre $x$ écrit en haut.',
     exemple: 'Dans $2^{1/7}$, l\'exposant est $\\dfrac{1}{7}$.',
-    etape: 'limites',
+    etape: 'lineaire-ou-exponentielle',
   },
   {
     mot: 'irrationnel',
     formes: ['irrationnels', 'nombre irrationnel'],
     definition: 'Un nombre qui ne s\'écrit pas comme une fraction de deux entiers. Un nombre rationnel, lui, s\'écrit comme une fraction.',
     exemple: '$\\sqrt{2}$ et $\\pi$ sont irrationnels ; $\\dfrac{3}{7}$ est rationnel.',
-    etape: 'limites',
+    etape: 'lineaire-ou-exponentielle',
   },
   {
     mot: 'intérêts composés',
     definition: 'Des intérêts qui s\'ajoutent au capital et rapportent à leur tour des intérêts.',
     exemple: 'À 5 % par an, 1 000 € deviennent $1000 \\cdot 1{,}05^{10} \\approx 1629$ € après 10 ans.',
-    etape: 'limites',
+    etape: 'lineaire-ou-exponentielle',
   },
   {
     mot: 'strictement',
     definition: '« Strictement positif » veut dire plus grand que 0, jamais égal à 0. « Strictement croissante » : elle monte toujours, sans jamais rester plate.',
     exemple: '$a^x > 0$ : une exponentielle est strictement positive.',
-    etape: 'limites',
+    etape: 'puissances-reelles',
   },
   {
     mot: 'limite',
     formes: ['limites'],
     definition: 'La valeur dont $f(x)$ se rapproche quand $x$ se rapproche d\'un nombre ou de l\'infini.',
     exemple: '$\\lim\\limits_{x \\to -\\infty} 2^x = 0$.',
-    etape: 'limites',
+    etape: 'courbe-exponentielle',
     pasDans: ['limites physiques'],
   },
   {
@@ -82,151 +83,151 @@ export const lexiqueFonctionsExponentielles: MotDuCours[] = [
     formes: ['tend vers', 'tendent vers'],
     definition: 'Se rapprocher d\'une valeur autant qu\'on veut, sans forcément l\'atteindre.',
     exemple: 'Quand $x$ grandit, $0{,}5^x$ tend vers 0.',
-    etape: 'limites',
+    etape: 'courbe-exponentielle',
   },
   {
     mot: 'asymptote',
     formes: ['asymptotes'],
     definition: 'Une droite dont la courbe se rapproche sans fin, de plus en plus près.',
     exemple: 'La droite $y = 0$ est asymptote à la courbe de $2^x$ en $-\\infty$.',
-    etape: 'limites',
+    etape: 'courbe-exponentielle',
   },
   {
     mot: 'asymptote horizontale',
     formes: ['asymptotes horizontales'],
     definition: 'Une asymptote horizontale $y = L$ : $f(x)$ tend vers $L$ quand $x$ tend vers $+\\infty$ ou $-\\infty$.',
     exemple: '$y = 0$ pour $a^x$ ; $y = 20$ pour le café qui refroidit.',
-    etape: 'limites',
+    etape: 'courbe-exponentielle',
   },
   {
     mot: 'demi-vie',
     formes: ['demi-vies'],
     definition: 'Le temps au bout duquel il reste la moitié d\'une substance radioactive.',
     exemple: 'Après trois demi-vies, il reste $\\dfrac{1}{8}$ de la quantité de départ.',
-    etape: 'limites',
+    etape: 'courbe-exponentielle',
   },
   {
     mot: 'abscisse',
     formes: ['abscisses', 'axe des abscisses'],
     definition: 'La position horizontale d\'un point. L\'axe des abscisses est l\'axe horizontal.',
     exemple: 'Le point $(3\\,;8)$ a pour abscisse 3.',
-    etape: 'limites',
+    etape: 'puissances-reelles',
   },
   {
     mot: 'polynôme',
     formes: ['polynômes', 'polynomial'],
     definition: 'Une somme de termes en $x$, $x^2$, $x^3$… multipliés par des nombres.',
     exemple: '$x^{1000}$ et $x^3 - 2x$ sont des polynômes.',
-    etape: 'limites',
+    etape: 'calcul-limites',
   },
   {
     mot: 'dominance',
     formes: ['croissances comparées', 'domine'],
     definition: 'Pour $a > 1$, l\'exponentielle $a^x$ finit toujours par dépasser n\'importe quel polynôme : $\\dfrac{x^n}{a^x} \\to 0$ en $+\\infty$.',
     exemple: '$\\lim\\limits_{x \\to +\\infty} x^2 \\cdot e^{-x} = 0$.',
-    etape: 'limites',
+    etape: 'calcul-limites',
   },
   {
     mot: 'forme indéterminée',
     formes: ['formes indéterminées'],
     definition: 'Un calcul de limite où le remplacement direct ne permet pas de conclure, comme $\\dfrac{0}{0}$ ou $\\dfrac{\\infty}{\\infty}$.',
     exemple: '$\\dfrac{x^2}{e^x}$ en $+\\infty$ : forme $\\dfrac{\\infty}{\\infty}$.',
-    etape: 'limites',
+    etape: 'calcul-limites',
   },
   {
     mot: 'limite fondamentale',
     definition: 'La limite $\\lim\\limits_{x \\to 0} \\dfrac{e^x - 1}{x} = 1$. C\'est le nombre dérivé de $e^x$ en 0.',
     exemple: '$\\lim\\limits_{x \\to 0} \\dfrac{e^{3x} - 1}{2x} = \\dfrac{3}{2}$.',
-    etape: 'limites',
+    etape: 'calcul-limites',
   },
   {
     mot: 'croissante',
     formes: ['croissantes'],
     definition: 'Une fonction croissante monte : si $x$ augmente, $f(x)$ augmente aussi.',
     exemple: '$2^x$ est croissante, car sa base est plus grande que 1.',
-    etape: 'limites',
+    etape: 'courbe-exponentielle',
   },
   {
     mot: 'décroissante',
     formes: ['décroissantes'],
     definition: 'Une fonction décroissante descend : si $x$ augmente, $f(x)$ diminue.',
     exemple: '$0{,}5^x$ est décroissante, car sa base est entre 0 et 1.',
-    etape: 'limites',
+    etape: 'courbe-exponentielle',
   },
   {
     mot: 'nombre dérivé',
     formes: ['nombres dérivés'],
     definition: 'La pente de la tangente à la courbe en un point. On le note $f\'(a)$.',
     exemple: 'Le nombre dérivé de $2^x$ en 0 vaut $\\ln(2) \\approx 0{,}69$.',
-    etape: 'limites',
+    etape: 'deriver-exponentielle',
   },
-  // Point 2 : domaine et dérivée
+  // Point 6 : dérivée (et point 8 pour L'Hôpital)
   {
     mot: 'domaine',
     definition: 'L\'ensemble des valeurs de $x$ pour lesquelles on peut calculer $f(x)$.',
     exemple: 'Le domaine de $e^{\\sqrt{x-2}}$ est $[2\\,;+\\infty[$.',
-    etape: 'derivee',
+    etape: 'deriver-exponentielle',
   },
   {
     mot: 'dérivée',
     formes: ['dérivées', 'fonction dérivée'],
     definition: 'La fonction $f\'$ qui donne la pente de la courbe de $f$ en chaque point.',
     exemple: '$(2^x)\' = \\ln(2) \\cdot 2^x$ et $(e^x)\' = e^x$.',
-    etape: 'derivee',
+    etape: 'deriver-exponentielle',
   },
   {
     mot: 'tangente',
     formes: ['tangentes'],
     definition: 'La droite qui touche la courbe en un point en suivant sa direction. Sa pente est le nombre dérivé.',
     exemple: 'La tangente à $e^x$ en $(0\\,;1)$ a pour pente 1.',
-    etape: 'derivee',
+    etape: 'deriver-exponentielle',
   },
   {
     mot: 'dérivable',
     formes: ['dérivables'],
     definition: 'Une fonction est dérivable en un point si elle y a un nombre dérivé.',
     exemple: '$a^x$ est dérivable en 0 (théorème admis).',
-    etape: 'derivee',
+    etape: 'deriver-exponentielle',
   },
   {
     mot: 'taux d\'accroissement',
     definition: 'La pente de la droite qui relie deux points de la courbe : $\\dfrac{f(x+h) - f(x)}{h}$.',
     exemple: 'Pour $a^x$, il vaut $\\dfrac{a^{x+h} - a^x}{h}$.',
-    etape: 'derivee',
+    etape: 'deriver-exponentielle',
   },
   {
     mot: 'règle de la chaîne',
     definition: 'La règle pour dériver une fonction dans une fonction : $\\left(e^{u}\\right)\' = u\' \\cdot e^{u}$.',
     exemple: '$\\left(e^{3x-1}\\right)\' = 3e^{3x-1}$.',
-    etape: 'derivee',
+    etape: 'deriver-exponentielle',
   },
   {
     mot: 'logarithme népérien',
     formes: ['logarithme'],
     definition: '$\\ln(a)$ est le nombre dérivé en 0 de $a^x$ : la pente de sa tangente en $(0\\,;1)$.',
     exemple: '$\\ln(e) = 1$, $\\ln(1) = 0$, $\\ln(2) \\approx 0{,}69$.',
-    etape: 'derivee',
+    etape: 'deriver-exponentielle',
   },
   {
     mot: 'nombre d\'Euler',
     definition: 'Le nombre $e \\approx 2{,}718$, défini par $e = \\lim\\limits_{x \\to +\\infty} \\left(1+\\dfrac{1}{x}\\right)^x$.',
     exemple: '$e^x$ est la seule exponentielle égale à sa dérivée.',
-    etape: 'derivee',
+    etape: 'deriver-exponentielle',
   },
   {
     mot: 'par l\'absurde',
     definition: 'Raisonner par l\'absurde, c\'est supposer le contraire de ce qu\'on veut montrer, puis arriver à une contradiction.',
     exemple: 'Si $\\ln(a) = 0$, $a^x$ serait constante, ce qui est faux.',
-    etape: 'derivee',
+    etape: 'deriver-exponentielle',
   },
   {
     mot: 'règle de L\'Hôpital',
     formes: ['L\'Hôpital'],
     definition: 'Pour une forme $\\dfrac{0}{0}$ ou $\\dfrac{\\infty}{\\infty}$ : si $\\dfrac{f\'}{g\'}$ tend vers $L$, alors $\\dfrac{f}{g}$ aussi.',
     exemple: '$\\lim\\limits_{x \\to 0} \\dfrac{\\sin(4x)}{e^{2x} - 1} = 2$.',
-    etape: 'derivee',
+    etape: 'calcul-limites',
   },
-  // Point 3 : graphique de la dérivée
+  // Point 7 : graphique de la dérivée
   {
     mot: 'zéro',
     formes: ['zéros'],
@@ -310,7 +311,7 @@ export const lexiqueFonctionsExponentielles: MotDuCours[] = [
     exemple: 'La dérivée d\'une fonction paire est impaire.',
     etape: 'graphique',
   },
-  // Point 4 : équations
+  // Point 9 : équations
   {
     mot: 'image',
     formes: ['images'],
@@ -352,7 +353,7 @@ export const lexiqueFonctionsExponentielles: MotDuCours[] = [
     exemple: 'Dans $4^x - 3 \\cdot 2^x + 2 = 0$, on pose $t = 2^x$.',
     etape: 'equations',
   },
-  // Point 5 : inéquations
+  // Point 10 : inéquations
   {
     mot: 'inéquation',
     formes: ['inéquations'],
@@ -360,7 +361,7 @@ export const lexiqueFonctionsExponentielles: MotDuCours[] = [
     exemple: '$2^{x-1} \\ge 8$ est une inéquation : $S = [4\\,;+\\infty[$.',
     etape: 'inequations',
   },
-  // Point 6 : étude d'une fonction
+  // Point 11 : étude d'une fonction
   {
     mot: 'concavité',
     definition: 'La forme de la courbe : convexe (bol) ou concave (dôme). On la lit sur le signe de $f\'\'$.',
@@ -380,18 +381,18 @@ export const lexiqueFonctionsExponentielles: MotDuCours[] = [
     exemple: '$y = 2x - 1$ pour $f(x) = 2x - 1 + e^{-x}$ en $+\\infty$.',
     etape: 'etude',
   },
-  // Point 7 : problèmes
+  // Point 12 : problèmes
   {
     mot: 'saturation',
     formes: ['modèle de saturation'],
     definition: 'Une grandeur en saturation monte vite, puis ralentit et plafonne près d\'une valeur sans l\'atteindre.',
     exemple: '$p(t) = 1 - e^{-0{,}1t}$ tend vers 1.',
-    etape: 'problemes',
+    etape: 'modeles-exponentiels',
   },
   {
     mot: 'valeur limite',
     definition: 'La valeur $L$ dont une grandeur $T(t) = L + C \\cdot q^t$ se rapproche avec le temps.',
     exemple: 'Le café qui refroidit tend vers 20 °C, la température de la pièce.',
-    etape: 'problemes',
+    etape: 'modeles-exponentiels',
   },
 ]

@@ -1036,7 +1036,7 @@ export const nombresComplexes: ChapterContent = {
       ],
       origineCartes: ['formetrigonometrique:0', null, null],
       utilise: [
-        { cible: '6e-6h/fonctions-exponentielles#limites', poids: 'utile', rappel: 'Pour $a>0$ : $a^p \\cdot a^q = a^{p+q}$ et $(a^p)^r = a^{pr}$ — la forme $re^{i\\theta}$ suit les mêmes règles.' },
+        { cible: '6e-6h/fonctions-exponentielles#puissances-reelles', poids: 'utile', rappel: 'Pour $a>0$ : $a^p \\cdot a^q = a^{p+q}$ et $(a^p)^r = a^{pr}$ — la forme $re^{i\\theta}$ suit les mêmes règles.' },
       ],
       origineBlocs: ['formetrigonometrique:4', 'formetrigonometrique:5', 'formetrigonometrique:6', null, 'formetrigonometrique:12'],
       blocks: [

@@ -18,10 +18,21 @@ import { sansRepetition } from "./corrigeLogarithmes2";
 export { affine, finaliserCorrige, frac, justif, listeEt, nb, parE, parN, rationnel, sommeTermes, terme } from "./corrigeLogarithmes1";
 export { dec, fragmentsAide, sansRepetition, vaut } from "./corrigeLogarithmes2";
 
-export const COURS_LIMITES = "(cours, point 1)";
+/** Renvois aux points du chapitre « Fonctions exponentielles » (numéros `number` du site), un par point depuis le
+ * redécoupage du 17/12/2026 (12 points). Choisis PAR SENS à chaque usage (une règle des puissances → point 4, une
+ * limite de aˣ → point 3, la règle de L'Hôpital → point 8…). */
+export const COURS_COURBE_EXP = "(cours, point 3)";
+export const COURS_PUISSANCES_EXP = "(cours, point 4)";
+export const COURS_RECONNAITRE_EXP = "(cours, point 5)";
+export const COURS_DERIVER_EXP = "(cours, point 6)";
+export const COURS_GRAPHIQUE_EXP = "(cours, point 7)";
+export const COURS_LIMITES_EXP = "(cours, point 8)";
+export const COURS_EQUATIONS_EXP = "(cours, point 9)";
+export const COURS_INEQUATIONS_EXP = "(cours, point 10)";
+export const COURS_ETUDE_EXP = "(cours, point 11)";
+export const COURS_PROBLEMES_EXP = "(cours, point 12)";
+/** Ancien renvoi, gardé SEULEMENT pour la copie 6e (4h) qui l'importe (`6e-4h/generateurs64/domaineDeriveeExponentielles`). */
 export const COURS_DERIVEE = "(cours, point 2)";
-export const COURS_GRAPHIQUE = "(cours, point 3)";
-export const COURS_EQUATIONS = "(cours, point 4)";
 
 type Fragments = FragmentConsigne[];
 

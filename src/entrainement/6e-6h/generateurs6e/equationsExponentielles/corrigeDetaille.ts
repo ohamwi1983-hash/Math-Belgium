@@ -4,7 +4,7 @@ import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } f
 import type { PhaseEquationExponentielle } from "../../moteur6e/typesEquationsExponentielles";
 import { baseEquExpoLatex, baseEquExpoPourExposant, estExactExpo, exposantLineaireEquExpoLatex, formatEnonceLatex, nombreExactEquExpoLatex, sommeTermesEquExpo, valeurExacteEquExpoLatex } from "../../ui6e/formatEquationsExponentielles";
 import { baseValeur } from "./rationnel";
-import { COURS_EQUATIONS, finaliser, frac, justif, parN, sansRepetition } from "../../ui6e/corrigeExponentielles1";
+import { COURS_EQUATIONS_EXP, COURS_PUISSANCES_EXP, finaliser, frac, justif, parN, sansRepetition } from "../../ui6e/corrigeExponentielles1";
 
 /**
  * Corrigé détaillé « comme au tableau » de `6gen9` (résoudre une équation exponentielle) — règle
@@ -37,7 +37,7 @@ export function sequenceEquationsExponentielles(e: ExerciceEquationExponentielle
 
 /** Corrigé de l'écran « existence » (familles A, B, C), lettre « a » : positivité des termes. */
 export function etapesExistenceEquExpo(e: ExerciceEquationExponentielle): EtapeCorrection[] {
-  const regle = utilise("a", [texte("Une exponentielle de base positive est toujours strictement positive "), texte(`${COURS_EQUATIONS}.`)]);
+  const regle = utilise("a", [texte("Une exponentielle de base positive est toujours strictement positive "), texte(`${COURS_PUISSANCES_EXP}.`)]);
   if (e.famille === "C" && e.solutionsT.every((t) => t < 0)) {
     const bp = baseEquExpoPourExposant(e.base);
     return [
@@ -58,7 +58,7 @@ export function etapesExistenceEquExpo(e: ExerciceEquationExponentielle): EtapeC
   return [regle, resultat("a", [texte(raison)])];
 }
 
-const INJECTIVITE: Fragments = [texte("Deux puissances d'une même base (positive, différente de 1) sont égales si et seulement si leurs exposants sont égaux "), texte(`${COURS_EQUATIONS}.`)];
+const INJECTIVITE: Fragments = [texte("Deux puissances d'une même base (positive, différente de 1) sont égales si et seulement si leurs exposants sont égaux "), texte(`${COURS_EQUATIONS_EXP}.`)];
 
 /** Valeur numérique → puissance de la base, ligne à ligne (`val = … = b^p`). */
 function lignesPuissance(base: BaseExpo, v: ValeurExacteExpo, p: number): LigneCalcul[] {
@@ -118,7 +118,7 @@ function etapesA(e: ExerciceEqExpoA): EtapeCorrection[] {
   if (e.sousType === "A2") {
     const expo = exposantLineaireEquExpoLatex(e.m, e.n);
     return [
-      utilise("a", [texte("Une racine carrée est nulle si et seulement si son radicande est nul "), texte(`${COURS_EQUATIONS}.`)]),
+      utilise("a", [texte("Une racine carrée est nulle si et seulement si son radicande est nul "), texte(`${COURS_EQUATIONS_EXP}.`)]),
       calcul("a", [ligne(`${bp}^{${expo}}-${val}=0`, "radicande égal à 0")]),
       resultat("a", [latex(`${bp}^{${expo}}-${val}=0`)]),
       utilise("b", [texte("On isole la puissance, on écrit le nombre comme une puissance de la même base, puis : "), ...INJECTIVITE]),
@@ -131,7 +131,7 @@ function etapesA(e: ExerciceEqExpoA): EtapeCorrection[] {
   const p = e.sousType === "A1" ? e.p : e.d;
   const expo = e.sousType === "A1" ? exposantLineaireEquExpoLatex(e.m, e.n) : sommeTermesEquExpo([{ valeur: e.a, suffixe: "x^2" }, { valeur: e.b, suffixe: "x" }, { valeur: e.c, suffixe: "" }]);
   const etapes: EtapeCorrection[] = [
-    utilise("a", [texte("On écrit le second membre comme une puissance de la même base que le premier membre "), texte(`${COURS_EQUATIONS}.`)]),
+    utilise("a", [texte("On écrit le second membre comme une puissance de la même base que le premier membre "), texte(`${COURS_EQUATIONS_EXP}.`)]),
     calcul("a", lignesPuissance(e.base, e.valeurNumerique, p)),
     resultat("a", [latex(`${val}=${bp}^{${p}}`)]),
     utilise("b", INJECTIVITE),
@@ -174,7 +174,7 @@ function etapesB(e: ExerciceEqExpoB): EtapeCorrection[] {
   const e1 = exposantLineaireEquExpoLatex(e.m1, e.n1);
   const e2 = exposantLineaireEquExpoLatex(e.m2, e.n2);
   const etapes: EtapeCorrection[] = [
-    utilise("a", [texte("Racine carrée d'une puissance : "), latex("\\sqrt{a^{u}}=a^{\\frac{u}{2}}"), texte(" (la puissance est positive, la racine existe toujours) "), texte(`${COURS_EQUATIONS}.`)]),
+    utilise("a", [texte("Racine carrée d'une puissance : "), latex("\\sqrt{a^{u}}=a^{\\frac{u}{2}}"), texte(" (la puissance est positive, la racine existe toujours) "), texte(`${COURS_PUISSANCES_EXP}.`)]),
     calcul("a", [ligne(`\\sqrt{${bp}^{${e1}}}=${bp}^{\\frac{${e1}}{2}}`, justif("car ", { l: "\\sqrt{a^{u}}=a^{\\frac{u}{2}}" }))]),
     resultat("a", [latex(`\\sqrt{${bp}^{${e1}}}=${bp}^{\\frac{${e1}}{2}}`)]),
     utilise("b", INJECTIVITE),
@@ -252,14 +252,14 @@ function etapesC(e: ExerciceEqExpoC): EtapeCorrection[] {
   const exacts = e.solutionsX.every((x) => estExactExpo(x));
   const resC = e.solutionsX.length === 0 ? "S=\\varnothing" : exacts ? `S=\\left\\{${solutions.join("\\,;\\,")}\\right\\}` : e.solutionsX.map((x) => `x${estExactExpo(x) ? "=" : "\\approx"} ${nombreExactEquExpoLatex(x)}`).join("\\quad\\text{ou}\\quad ");
   const etapes: EtapeCorrection[] = [
-    utilise("a", [texte("Changement de variable "), latex(`t=${bp}^{x}`), texte(" : l'équation devient une équation du second degré en t "), texte(`${COURS_EQUATIONS}.`)]),
+    utilise("a", [texte("Changement de variable "), latex(`t=${bp}^{x}`), texte(" : l'équation devient une équation du second degré en t "), texte(`${COURS_EQUATIONS_EXP}.`)]),
     calcul("a", la),
     resultat("a", [latex(enT)]),
     utilise("b", [texte("Équation du second degré en t : discriminant et formule des racines, sans condition de signe à ce stade.")]),
     calcul("b", lt),
     resultat("b", [latex(`t=${t1}`), texte(" ou "), latex(`t=${t2}`)]),
     verification("b", [texte("Produit des racines : ")], [ligne(`t_1\\cdot t_2=${parN(t1)}\\cdot ${parN(t2)}=${t1 * t2}`, [texte("égal à "), latex(`\\dfrac{c}{a}=${frac(e.C, e.A)}`)])]),
-    utilise("c", [texte("Une exponentielle est toujours strictement positive : on rejette toute valeur "), latex("t\\leq 0"), texte(", puis on revient à x avec "), latex(`${bp}^{x}=t`), texte(` ${COURS_EQUATIONS}.`)]),
+    utilise("c", [texte("Une exponentielle est toujours strictement positive : on rejette toute valeur "), latex("t\\leq 0"), texte(", puis on revient à x avec "), latex(`${bp}^{x}=t`), texte(` ${COURS_EQUATIONS_EXP}.`)]),
     calcul("c", lx),
     resultat("c", [latex(resC)]),
   ];
@@ -282,7 +282,7 @@ function etapesD(e: ExerciceEqExpoD): EtapeCorrection[] {
     lignes.push(ligne(`${p1}>0`, "exponentielle strictement positive"), ligne(`${p2}>0`, "exponentielle strictement positive"), ligne(`${formatEnonceLatex(e).replace(/\s*=\s*0$/, "")}>0`, `somme de deux nombres positifs et de ${e.k} ≥ 0`));
   }
   return [
-    utilise("a", [texte("Une exponentielle de base positive est toujours strictement positive, quel que soit l'exposant "), texte(`${COURS_EQUATIONS}.`)]),
+    utilise("a", [texte("Une exponentielle de base positive est toujours strictement positive, quel que soit l'exposant "), texte(`${COURS_PUISSANCES_EXP}.`)]),
     calcul("a", lignes),
     resultat("a", [texte("Aucune solution : "), latex("S=\\varnothing")]),
   ];

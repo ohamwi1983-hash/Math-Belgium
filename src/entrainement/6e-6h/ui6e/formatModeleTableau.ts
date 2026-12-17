@@ -14,7 +14,7 @@ import type { Q } from "./nombresExp";
 type E = ExerciceModeleTableau;
 export type PhaseModeleTableau = "rapports" | "verdict" | "parametres" | "prevision";
 export const PHASES: PhaseModeleTableau[] = ["rapports", "verdict", "parametres", "prevision"];
-export const COURS_MODELE = "(cours, point 7)";
+export const COURS_MODELE_TABLEAU = "(cours, point 5)";
 
 export const ctx = (e: E) => CONTEXTES[e.contexte];
 
@@ -169,7 +169,7 @@ export function aide1(e: E, phase: PhaseModeleTableau): AideEcran {
     case "rapports":
       return { texte: [tx("Divise chaque mesure par la précédente (les mesures sont prises à intervalles égaux) :")], latex: `\\dfrac{${L}_1}{${L}_0},\\quad\\dfrac{${L}_2}{${L}_1},\\quad\\dfrac{${L}_3}{${L}_2}` };
     case "verdict":
-      return { texte: [tx("Rapports constants : modèle exponentiel ; différences constantes : modèle linéaire "), tx(`${COURS_MODELE}.`)] };
+      return { texte: [tx("Rapports constants : modèle exponentiel ; différences constantes : modèle linéaire "), tx(`${COURS_MODELE_TABLEAU}.`)] };
     case "parametres":
       return e.genre === "exponentiel"
         ? { texte: [lx("b"), tx(" est la valeur en "), lx("t=0"), tx(". Sur un écart de "), lx("d"), tx(" unités, le rapport vaut "), lx("a^{d}"), tx(" :")], latex: "\\dfrac{f(t+d)}{f(t)}=a^{d}" }

@@ -192,11 +192,19 @@ export const FORMULES_6E: BanqueFormules = {
 
   // ── Ch. 2 — Fonctions exponentielles ───────────────────────────────────────────────────────────
   'fonctions-exponentielles': {
-    limites: [
+    // Redécoupage du 17/12/2026 : ids gardés, chaque question dans le point qui la traite (+ 2 questions nouvelles).
+    'definir-exponentielle': [
       {
-        id: r`$a^r \cdot a^s = a^{r+s} \qquad \dfrac{a^r}{a^s} = a^{r-s}$`,
-        enonce: r`Pour $a > 0$ et $r$, $s$ réels, complète : $a^r \cdot a^s = \ldots$, $\dfrac{a^r}{a^s} = \ldots$ et $(a^r)^s = \ldots$`,
-        corrige: r`$a^r \cdot a^s = a^{r+s}$, $\dfrac{a^r}{a^s} = a^{r-s}$, $(a^r)^s = a^{r \cdot s}$.`,
+        id: r`$1^x = 1 \qquad 0^x = 0$`,
+        enonce: r`Que valent $1^x$ pour tout réel $x$, et $0^x$ pour tout réel $x > 0$ ? Pourquoi exige-t-on $a \neq 1$ pour une fonction exponentielle ?`,
+        corrige: r`$1^x = 1$ et $0^x = 0$ ($x > 0$). Avec $a = 1$, la fonction serait constante : ce n'est pas une exponentielle.`,
+      },
+    ],
+    'courbe-exponentielle': [
+      {
+        id: r`$\text{dom}\,\exp_a = \mathbb{R} \qquad \text{im}\,\exp_a = \mathbb{R}_0^+$`,
+        enonce: r`Pour $a > 0$ et $a \neq 1$, donne le domaine et l'image de $\exp_a$, le point commun à toutes ces courbes et leur asymptote.`,
+        corrige: r`$\text{dom}\,\exp_a = \mathbb{R}$, $\text{im}\,\exp_a = \mathbb{R}_0^+$ ; toutes les courbes passent par $(0\,;1)$ ; asymptote horizontale $y = 0$.`,
       },
       {
         id: r`$\displaystyle\lim_{x \to -\infty} a^x = 0 \qquad \displaystyle\lim_{x \to +\infty} a^x = +\infty$`,
@@ -206,18 +214,27 @@ export const FORMULES_6E: BanqueFormules = {
           r`Si $0 < a < 1$ : $\displaystyle\lim_{x \to -\infty} a^x = +\infty$ et $\displaystyle\lim_{x \to +\infty} a^x = 0$.`,
         ],
       },
+    ],
+    'puissances-reelles': [
       {
-        id: r`$\displaystyle\lim_{x \to +\infty} \dfrac{x^n}{a^x} = 0$`,
-        enonce: r`Pour $a > 1$ et $n$ entier, donne $\displaystyle\lim_{x \to +\infty} \dfrac{x^n}{a^x}$ et $\displaystyle\lim_{x \to -\infty} x^n \cdot a^x$.`,
-        corrige: r`Les deux limites valent $0$ : l'exponentielle domine toute puissance de $x$.`,
-      },
-      {
-        id: r`$\displaystyle\lim_{x \to 0} \dfrac{e^x - 1}{x} = 1$`,
-        enonce: r`Que vaut $\displaystyle\lim_{x \to 0} \dfrac{e^x - 1}{x}$ ? Et, pour $a > 0$, $\displaystyle\lim_{x \to 0} \dfrac{a^x - 1}{x}$ ?`,
-        corrige: r`$\displaystyle\lim_{x \to 0} \dfrac{e^x - 1}{x} = 1$ et $\displaystyle\lim_{x \to 0} \dfrac{a^x - 1}{x} = \ln(a)$ (nombre dérivé de $a^x$ en $0$).`,
+        id: r`$a^r \cdot a^s = a^{r+s} \qquad \dfrac{a^r}{a^s} = a^{r-s}$`,
+        enonce: r`Pour $a > 0$ et $r$, $s$ réels, complète : $a^r \cdot a^s = \ldots$, $\dfrac{a^r}{a^s} = \ldots$ et $(a^r)^s = \ldots$`,
+        corrige: r`$a^r \cdot a^s = a^{r+s}$, $\dfrac{a^r}{a^s} = a^{r-s}$, $(a^r)^s = a^{r \cdot s}$.`,
       },
     ],
-    derivee: [
+    'reconnaitre-exponentielle': [
+      {
+        id: r`$Q(t) = Q_0 \cdot r^t$`,
+        enonce: r`Une quantité vaut $Q_0$ au départ et augmente de $p$ % par période. Donne son modèle $Q(t)$. Que change une diminution de $p$ % par période ?`,
+        corrige: r`$Q(t) = Q_0 \cdot r^t$ avec $r = 1 + \dfrac{p}{100}$ (croissance, $r > 1$) ; pour une diminution, $r = 1 - \dfrac{p}{100}$ ($0 < r < 1$).`,
+      },
+      {
+        id: r`$\dfrac{f(s)}{f(r)} = a^{s-r}$`,
+        enonce: r`Pour $f(x) = k \cdot a^x$, exprime le rapport $\dfrac{f(s)}{f(r)}$ en fonction de $a$, $r$ et $s$.`,
+        corrige: r`$\dfrac{f(s)}{f(r)} = a^{s-r}$ : à écart constant, le rapport est constant.`,
+      },
+    ],
+    'deriver-exponentielle': [
       {
         id: r`$e = \displaystyle\lim_{x \to +\infty} \left(1+\dfrac{1}{x}\right)^x \approx 2{,}718$`,
         enonce: r`Donne la définition du nombre $e$ par une limite, et sa valeur approchée au millième.`,
@@ -243,11 +260,6 @@ export const FORMULES_6E: BanqueFormules = {
         enonce: r`Selon la valeur de $a > 0$, quel est le signe de $\ln(a)$ ? Qu'en déduis-tu pour les variations de la fonction $x \mapsto a^x$ ?`,
         corrige: r`$\ln(a) > 0$ si $a > 1$, $\ln(1) = 0$, $\ln(a) < 0$ si $0 < a < 1$ : $a^x$ est croissante si $a > 1$, décroissante si $0 < a < 1$.`,
       },
-      {
-        id: r`$\displaystyle\lim_{x \to a} \dfrac{f(x)}{g(x)} = \displaystyle\lim_{x \to a} \dfrac{f'(x)}{g'(x)}$`,
-        enonce: r`Énonce la règle de L'Hôpital : par quoi peut-on remplacer $\displaystyle\lim_{x \to a} \dfrac{f(x)}{g(x)}$, et à quelles conditions ?`,
-        corrige: r`$\displaystyle\lim_{x \to a} \dfrac{f(x)}{g(x)} = \displaystyle\lim_{x \to a} \dfrac{f'(x)}{g'(x)}$ si la forme est $\dfrac{0}{0}$ ou $\dfrac{\infty}{\infty}$, si $f$ et $g$ sont dérivables au voisinage de $a$ avec $g' \neq 0$, et si la limite de droite existe (aussi en $\pm\infty$).`,
-      },
     ],
     graphique: [
       {
@@ -259,6 +271,23 @@ export const FORMULES_6E: BanqueFormules = {
         id: r`$f$ paire $\Rightarrow f'$ impaire ; $f$ impaire $\Rightarrow f'$ paire`,
         enonce: r`Si $f$ est paire, quelle est la parité de $f'$ ? Et si $f$ est impaire ?`,
         corrige: r`$f$ paire $\Rightarrow$ $f'$ impaire ; $f$ impaire $\Rightarrow$ $f'$ paire.`,
+      },
+    ],
+    'calcul-limites': [
+      {
+        id: r`$\displaystyle\lim_{x \to +\infty} \dfrac{x^n}{a^x} = 0$`,
+        enonce: r`Pour $a > 1$ et $n$ entier, donne $\displaystyle\lim_{x \to +\infty} \dfrac{x^n}{a^x}$ et $\displaystyle\lim_{x \to -\infty} x^n \cdot a^x$.`,
+        corrige: r`Les deux limites valent $0$ : l'exponentielle domine toute puissance de $x$.`,
+      },
+      {
+        id: r`$\displaystyle\lim_{x \to 0} \dfrac{e^x - 1}{x} = 1$`,
+        enonce: r`Que vaut $\displaystyle\lim_{x \to 0} \dfrac{e^x - 1}{x}$ ? Et, pour $a > 0$, $\displaystyle\lim_{x \to 0} \dfrac{a^x - 1}{x}$ ?`,
+        corrige: r`$\displaystyle\lim_{x \to 0} \dfrac{e^x - 1}{x} = 1$ et $\displaystyle\lim_{x \to 0} \dfrac{a^x - 1}{x} = \ln(a)$ (nombre dérivé de $a^x$ en $0$).`,
+      },
+      {
+        id: r`$\displaystyle\lim_{x \to a} \dfrac{f(x)}{g(x)} = \displaystyle\lim_{x \to a} \dfrac{f'(x)}{g'(x)}$`,
+        enonce: r`Énonce la règle de L'Hôpital : par quoi peut-on remplacer $\displaystyle\lim_{x \to a} \dfrac{f(x)}{g(x)}$, et à quelles conditions ?`,
+        corrige: r`$\displaystyle\lim_{x \to a} \dfrac{f(x)}{g(x)} = \displaystyle\lim_{x \to a} \dfrac{f'(x)}{g'(x)}$ si la forme est $\dfrac{0}{0}$ ou $\dfrac{\infty}{\infty}$, si $f$ et $g$ sont dérivables au voisinage de $a$ avec $g' \neq 0$, et si la limite de droite existe (aussi en $\pm\infty$).`,
       },
     ],
     equations: [
@@ -292,17 +321,7 @@ export const FORMULES_6E: BanqueFormules = {
         corrige: r`Si $\displaystyle\lim_{x \to +\infty} \left[f(x) - (mx + p)\right] = 0$ (même définition en $-\infty$).`,
       },
     ],
-    problemes: [
-      {
-        id: r`$Q(t) = Q_0 \cdot r^t$`,
-        enonce: r`Une quantité vaut $Q_0$ au départ et augmente de $p$ % par période. Donne son modèle $Q(t)$. Que change une diminution de $p$ % par période ?`,
-        corrige: r`$Q(t) = Q_0 \cdot r^t$ avec $r = 1 + \dfrac{p}{100}$ (croissance, $r > 1$) ; pour une diminution, $r = 1 - \dfrac{p}{100}$ ($0 < r < 1$).`,
-      },
-      {
-        id: r`$\dfrac{f(s)}{f(r)} = a^{s-r}$`,
-        enonce: r`Pour $f(x) = k \cdot a^x$, exprime le rapport $\dfrac{f(s)}{f(r)}$ en fonction de $a$, $r$ et $s$.`,
-        corrige: r`$\dfrac{f(s)}{f(r)} = a^{s-r}$ : à écart constant, le rapport est constant.`,
-      },
+    'modeles-exponentiels': [
       {
         id: r`$T(t) = L + C \cdot q^t$`,
         enonce: r`Vers quelle valeur tend $T(t) = L + C \cdot q^t$ quand $t \to +\infty$, si $0 < q < 1$ ? Et $Q_0\left(1 - q^t\right)$ ?`,

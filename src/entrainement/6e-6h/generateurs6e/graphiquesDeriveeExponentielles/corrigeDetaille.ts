@@ -4,7 +4,7 @@ import { calcul, latex, ligne, piege, resultat, texte, utilise } from "../../../
 import { construireGrilleSvgCandidatsDeriveeExpo } from "../../export6e/svgGraphDeriveeExpo";
 import { phaseInitiale, phaseApres, type PhaseGraphiqueDeriveeExponentielle } from "../../moteur6e/typesGraphiquesDeriveeExponentielles";
 import { basePuissanceLatex, calculerViewBoxGraphique, formatDeriveeCorrecteLatex, lnBaseLatex } from "../../ui6e/formatGraphiquesDeriveeExponentielles";
-import { COURS_DERIVEE, COURS_GRAPHIQUE, coefDevant, finaliser, justif, lim } from "../../ui6e/corrigeExponentielles1";
+import { COURS_DERIVER_EXP, COURS_GRAPHIQUE_EXP, coefDevant, finaliser, justif, lim } from "../../ui6e/corrigeExponentielles1";
 
 /**
  * Corrigé détaillé « comme au tableau » de `6gen8` (graphique de la fonction dérivée) — règle
@@ -104,8 +104,8 @@ function etapeSelection(e: ExerciceGraphiqueDeriveeExponentielle, sq: string, av
   }
   return [
     utilise(sq, [
-      ...(avecDerivee ? [texte("On part de la dérivée f′ calculée au point a), puis ")] : [texte(`On calcule f′ ${COURS_DERIVEE}, puis `)]),
-      texte(`on relève ses caractéristiques (zéros, signe, extremum, limites, parité) et on cherche le graphique qui les a toutes ${COURS_GRAPHIQUE}.`),
+      ...(avecDerivee ? [texte("On part de la dérivée f′ calculée au point a), puis ")] : [texte(`On calcule f′ ${COURS_DERIVER_EXP}, puis `)]),
+      texte(`on relève ses caractéristiques (zéros, signe, extremum, limites, parité) et on cherche le graphique qui les a toutes ${COURS_GRAPHIQUE_EXP}.`),
     ]),
     calcul(sq, lignes),
     { ...resultat(sq, [texte(`Graphique ${L} : ${resume}`)]), figureHtml: figure(e) },
@@ -120,7 +120,7 @@ function etapeDerivee(e: ExerciceGraphiqueDeriveeExponentielle): EtapeCorrection
     const bp = basePuissanceLatex(e.base);
     const ux = `${bp}^{x}`;
     return [
-      utilise("a", [texte("Règle du quotient "), latex("\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}"), texte(" avec "), latex(`u=${ux}`), texte(", "), latex(`v=${ux}+1`), texte(" et "), latex("(a^{x})'=\\ln(a)\\,a^{x}"), texte(` ${COURS_DERIVEE}.`)]),
+      utilise("a", [texte("Règle du quotient "), latex("\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^2}"), texte(" avec "), latex(`u=${ux}`), texte(", "), latex(`v=${ux}+1`), texte(" et "), latex("(a^{x})'=\\ln(a)\\,a^{x}"), texte(` ${COURS_DERIVER_EXP}.`)]),
       calcul("a", [
         ligne(`u(x)=${ux}`),
         ligne(`v(x)=${ux}+1`),
@@ -139,7 +139,7 @@ function etapeDerivee(e: ExerciceGraphiqueDeriveeExponentielle): EtapeCorrection
   const kx = kxL(k);
   const up = `${coefDevant(k)}e^{${kx}}`;
   return [
-    utilise("a", [latex("\\left(\\dfrac{1}{u}\\right)'=-\\dfrac{u'}{u^2}"), texte(" avec "), latex(`u=e^{${kx}}-1`), texte(" et "), latex("(e^{kx})'=k\\,e^{kx}"), texte(` ${COURS_DERIVEE}.`)]),
+    utilise("a", [latex("\\left(\\dfrac{1}{u}\\right)'=-\\dfrac{u'}{u^2}"), texte(" avec "), latex(`u=e^{${kx}}-1`), texte(" et "), latex("(e^{kx})'=k\\,e^{kx}"), texte(` ${COURS_DERIVER_EXP}.`)]),
     calcul("a", [
       ligne(`u(x)=e^{${kx}}-1`),
       ligne(`u'(x)=${up}`, "la constante −1 a une dérivée nulle"),
