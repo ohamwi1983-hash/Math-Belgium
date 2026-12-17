@@ -95,9 +95,11 @@ async function deborde(p) {
   })
 }
 function lum(c) {
-  const m = c.match(/[\d.]+/g).map(Number)
+  // « rgb(…) » en 0–255, « color(srgb …) » (color-mix) en 0–1.
+  const unite = /^color\(srgb/.test(c) ? 1 : 255
+  const m = c.replace(/^color\(srgb/, '').match(/[\d.]+/g).map(Number)
   const [r, g, bl] = m.slice(0, 3).map((v) => {
-    v /= 255
+    v /= unite
     return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
   })
   return 0.2126 * r + 0.7152 * g + 0.0722 * bl
@@ -119,33 +121,38 @@ async function fondDe(p, sel) {
   }, sel)
 }
 
-/** Termine l'exercice (réponses quelconques, « Écran suivant ») jusqu'à la carte de fin ; vrai si atteinte. */
+/** Termine l'exercice (réponses fausses — trois écritures essayées —, « Écran suivant ») jusqu'à la carte de fin ; vrai si
+ * atteinte. Borné dans le temps. */
 async function finirExercice(p, delai = 90000) {
   const fin = Date.now() + delai
-  for (let k = 0; k < 45 && Date.now() < fin; k++) {
+  const essais = ['999', 'x=999', '999x+1']
+  for (let k = 0; k < 60 && Date.now() < fin; k++) {
     if (await p.locator('.ge-fin-ex-carte').count()) return true
-    const suivant = p.locator('.entrainement button:visible', { hasText: /^(Écran suivant|Continuer|Voir la suite)/ })
+    const suivant = p.locator('.validation-suivant:visible')
     if (await suivant.count()) {
       await suivant.first().click().catch(() => {})
-      await pause(p, 500)
+      await pause(p, 600)
       continue
     }
-    const champs = p.locator('.entrainement main input[type="text"]:visible, .entrainement main input:not([type]):visible, .entrainement main textarea:visible')
+    const champs = p.locator('.entrainement main input[type="text"]:visible:enabled, .entrainement main input:not([type]):visible:enabled')
     const n = await champs.count()
-    for (let i = 0; i < n; i++) await champs.nth(i).fill(k % 2 ? 'x=1' : '1').catch(() => {})
-    const choix = p.locator('.entrainement main .options-grid button:visible:not([disabled]), .entrainement main [role="radio"]:visible')
-    if (n === 0 && (await choix.count())) await choix.first().click().catch(() => {})
-    const valider = p.locator('[data-barre="principal"]:visible, .entrainement button:visible:text-is("Valider"), .entrainement button:visible:text-is("Vérifier")')
+    for (let i = 0; i < n; i++) await champs.nth(i).fill(essais[k % essais.length]).catch(() => {})
+    if (n === 0) {
+      const choix = p.locator('.entrainement main .options-grid button:visible:enabled, .entrainement main [role="radio"]:visible')
+      if (await choix.count()) await choix.first().click().catch(() => {})
+    }
+    const valider = p.locator('[data-barre="principal"]:visible:enabled')
     if (await valider.count()) await valider.first().click().catch(() => {})
-    await pause(p, 450)
+    await pause(p, 400)
   }
   return (await p.locator('.ge-fin-ex-carte').count()) > 0
 }
 
 const etat = (p) =>
   p.evaluate(() => {
+    const z = document.querySelector('.entrainement')
     const r = document.querySelector('.choix-type')
-    return { id: r?.getAttribute('data-dernier-id') ?? null, n: Number(r?.getAttribute('data-generations') ?? 0), pastille: r?.querySelector('.ct-declencheur-valeur')?.textContent ?? '' }
+    return { id: z?.getAttribute('data-dernier-id') ?? null, n: Number(z?.getAttribute('data-generations') ?? 0), pastille: r?.querySelector('.ct-declencheur-valeur')?.textContent ?? '' }
   })
 
 async function choisir(p, gen, mobile) {
@@ -227,6 +234,7 @@ async function parcours(gen, { mobile, sombre }) {
   await pause(p, 600)
   let e = await etat(p)
   verifier(e.n === avantN + 1 && compatibles.includes(e.id), `${nom} : « Nouvel exercice de ce type » tire une variante compatible (${e.id})`)
+  verifier((await p.locator('.choix-type .ct-declencheur').count()) === 1 && (await p.locator('.entrainement main').count()) > 0, `${nom} : l'appli est toujours là après le tirage`)
   verifier((await p.locator(zone).count()) === 0, `${nom} : refermé après le choix`)
   const cle = await p.evaluate(() => Object.keys(localStorage).find((k) => k.startsWith('generateur:type:')) ?? null)
   verifier(!!cle, `${nom} : choix gardé sur l'appareil (${cle})`)

@@ -590,11 +590,13 @@ des 324 appels touché, classe racine `.selecteur-variante-bloc` gardée (exclue
   exercice », « Nouveau tirage », « Nouvelle série », « Nouvelle question » — pas « Recommencer » ni « Nouvel essai ») est
   intercepté (`stopImmediatePropagation`) et remplacé par `onGenerer(id tiré parmi les variantes compatibles)`. Vaut aussi pour
   « Un autre exercice » de la fin d'exercice (il clique ce bouton). Appli remontée ou page rechargée : le type est réappliqué au
-  PREMIER montage du composant dans cette appli (`WeakSet` des racines d'appli, `useLayoutEffect` : l'exercice au hasard ne
+  PREMIER montage du tour (`WeakMap` page → « générateur | `data-tour` », `useLayoutEffect` : l'exercice au hasard ne
   s'affiche pas), jamais avec `?code=`. Mémoire : `localStorage` `generateur:type:<id>:<nombre de variantes>` (try/catch) +
   mémoire de la page ; choix devenu impossible (libellés changés) = oublié. Rien n'est envoyé.
-- **Repères de vérification** sur la racine : `data-variantes` (JSON `[id, libellé]`), `data-facettes` (`deux` / `une` / `repli`),
-  `data-dernier-id`, `data-generations`. Playwright : `scripts/verif-variantes/verif-variantes.mjs` (6–7 générateurs, ordinateur /
+- **Repères de vérification** : sur la racine du composant `data-variantes` (JSON `[id, libellé]`), `data-facettes` (`deux` /
+  `une` / `repli`) ; sur `.entrainement` `data-dernier-id`, `data-generations` (la page survit aux applis qui remontent le
+  sélecteur à chaque variante forcée — `AppDeuxCopies64`, `AppMixte56` : d'où aussi le type réappliqué une fois par TOUR,
+  `data-tour` d'`EntrainementPage`, et non à chaque montage, qui bouclait). Playwright : `scripts/verif-variantes/verif-variantes.mjs` (6–7 générateurs, ordinateur /
   téléphone, clair / sombre, projection, 170 %).
 - **Chiffres** (relevé du 17/12/2026, build complet) : 644 générateurs sur 650 ont un choix du type, 3 491 libellés ; deux
   rangées : 34, une rangée : 553, repli : 57 (51 libellés mélangés, 6 sans valeur partagée). Le découpage net en deux axes ne

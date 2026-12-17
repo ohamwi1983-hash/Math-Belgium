@@ -29,7 +29,7 @@ import "./choixTypeExercice.css";
  *   (« Nouvel exercice », « Exercice suivant »… — y compris celui que « Un autre exercice » de la fin d'exercice clique)
  *   est intercepté (écouteur en phase de bulle sur `.entrainement`, AVANT celui de React posé sur la racine de l'appli) et
  *   remplacé par `onGenerer(id tiré parmi les variantes du type)`. Appli remontée (fin d'exercice sans bouton) ou page
- *   rechargée : le type est réappliqué au premier montage dans CETTE appli (une seule fois par montage de l'appli).
+ *   rechargée : le type est réappliqué au premier montage du tour (`data-tour` de la page), une seule fois.
  * - Mémoire : par générateur, sur l'appareil (`localStorage` `generateur:type:<id>`, try/catch), jamais envoyée.
  */
 
@@ -38,8 +38,12 @@ import "./choixTypeExercice.css";
 const RELANCE = /^\s*(nouvel exercice|exercice suivant|un autre exercice|nouveau tirage|nouvelle série|nouvelle question)/i;
 
 const MEMOIRE_SESSION = new Map<string, ChoixFacettes>();
-/** Applis (leur élément racine) où le type gardé a déjà été appliqué au montage. */
-const APPLIQUE = new WeakSet<Element>();
+/**
+ * Page de générateur (`.entrainement`) → tour (`data-tour` d'`EntrainementPage`) où le type gardé a déjà été appliqué au
+ * montage. Par TOUR et non par racine d'appli : certaines applis remontent le sous-arbre du sélecteur à chaque variante
+ * forcée (`AppDeuxCopies64`, `AppMixte56`…) ; réappliquer à chaque remontage bouclerait.
+ */
+const APPLIQUE = new WeakMap<Element, string>();
 
 function idGenerateur(): string | null {
   if (typeof location === "undefined") return null;
@@ -148,8 +152,9 @@ export function ChoixTypeExercice({ options, onGenerer }: Props) {
     (c: ChoixFacettes) => {
       const id = tirerId(f, c);
       if (id === null) return;
-      // Repères de vérification (Playwright) : dernière variante tirée par le choix du type, nombre de tirages.
-      const el = racine.current;
+      // Repères de vérification (Playwright) : dernière variante tirée par le choix du type, nombre de tirages — sur la page
+      // (`.entrainement`), qui survit aux applis qui remontent le sélecteur à chaque variante.
+      const el = racine.current?.closest(".entrainement") ?? racine.current;
       if (el) {
         el.setAttribute("data-dernier-id", id);
         el.setAttribute("data-generations", String(Number(el.getAttribute("data-generations") ?? "0") + 1));
@@ -162,9 +167,12 @@ export function ChoixTypeExercice({ options, onGenerer }: Props) {
   // Type gardé réappliqué au premier montage dans cette appli (rechargement, appli remontée), jamais sur un exercice
   // imprimé (`?code=`). Avant l'affichage : l'exercice tiré au hasard n'apparaît pas.
   useLayoutEffect(() => {
-    const hote = racine.current?.closest(".entrainement > *") ?? null;
-    if (!hote || APPLIQUE.has(hote)) return;
-    APPLIQUE.add(hote);
+    const zone = racine.current?.closest(".entrainement") ?? null;
+    if (!zone) return;
+    // Un autre générateur ouvert dans la même page (navigation interne) : autre clé.
+    const tour = `${idGenerateur() ?? ""}|${zone.getAttribute("data-tour") ?? "0"}`;
+    if (APPLIQUE.get(zone) === tour) return;
+    APPLIQUE.set(zone, tour);
     if (!estAuHasard(choixRef.current) && !codeDansUrl()) generer(choixRef.current);
   }, [generer]);
 
