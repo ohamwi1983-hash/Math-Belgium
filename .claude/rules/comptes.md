@@ -89,6 +89,9 @@ des points (0023) » juste après « Votre ordre + vos numéros sur le site (002
 « Passer à la nouvelle année scolaire » (classes archivées, consultables en lecture seule dans « Années précédentes » ; nouvelles
 classes qui reprennent les annotations de projection d'une ancienne classe du même niveau ; horaire de la semaine remis à zéro) :
 `0024_nouvelle_annee.sql` (section « Nouvelle année scolaire (0024) » en fin de fichier).
+Nom des documents enregistrés (« numéro – classe – titre », distinct du titre imprimé), tri et filtre par classe de Mes
+documents : sans migration ; format du nom réglable dans « Mon profil » : `0025_nom_documents.sql` FACULTATIVE (section « Nom
+des documents, tri et filtre par classe » en fin de fichier).
 
 ## Décisions de l'utilisateur
 
@@ -3422,3 +3425,70 @@ annotations des classes archivées restent lus.
 recharger `/carnet/reglages` → « Passer à la nouvelle année scolaire… ». À vérifier contre le vrai projet : archivage (code
 coupé par le déclencheur DEFINER, cases retirées), recréer une classe du même nom, reprise des annotations (lignes insérées,
 relues par la projection sur un autre navigateur), « Remettre dans mes classes ».
+
+## Nom des documents, tri et filtre par classe — 17/12/2026 (0025 FACULTATIVE : `supabase/migrations/0025_nom_documents.sql`)
+
+Demande du professeur : le titre ne doit pas être le nom du fichier sauvegardé ; nom « numéro – classe – titre » (numéro
+AUTOMATIQUE, modifiable) ; mêmes noms pour les fichiers téléchargés ; dans Mes documents, trier par nom et par date, filtrer par
+classe (plusieurs classes d'un même niveau) ; format du nom réglable dans les réglages. Vouvoiement ; aucune donnée d'élève.
+
+- **Logique PURE** `lib/nomDocument.ts` : `FormatNom` (`elements` parmi numero / classe / titre / date / type / chapitre, le
+  titre toujours présent ; `separateur` « – » / « - » / « _ »), `FORMAT_NOM_DEFAUT` = numéro – classe – titre,
+  `formatNomValide` (= contrainte SQL), `composerNom` (éléments vides sautés : « 12 – Interro » sans classe ; la classe est
+  RETIRÉE du titre qui la contient, `titreSansClasse` : « 12 – 4e B – Évaluation — Suites », jamais « … Évaluation 4e B — … »),
+  numéros (`lireNumero`, `numeroDansNom` — « 2026-2027 » n'en est pas un —, `remplacerNumero`, `numeroDuDocument` : SEULEMENT
+  pour un document créé avec un numéro, le nom l'emporte s'il a été renommé « 15 – … », `prochainNumero` = plus grand + 1,
+  `nomAvecNumero` : copie à numéro neuf, un ancien nom le reçoit en tête si le format commence par le numéro), fichiers
+  (`nomFichierLisible` : accents GARDÉS, `\ / : * ? " < > |` et contrôles remplacés, ni point ni espace final, noms réservés de
+  Windows, 150 car. ; `titreFichierDocument` / `nomFichierDocument` « 12 – 4e B – Interro – série A – corrigé.html » ;
+  `quoiDuDocument` ; `avecTitreHtml`), `comparerNoms` (tri NATUREL, `Intl.Collator('fr', { numeric, sensitivity: 'base' })`).
+- **Numéro** : `PlanDocument.numeroDocument` (clé facultative de `plans.contenu`, aucune migration ; jamais lue par le
+  pipeline ; retirée des partages par `partages.ts::planSansCartouche` — le collègue numérote les siens). Ancien document :
+  aucun numéro, son nom reste. Ré-enregistré : GARDE son numéro. « Enregistrer comme nouveau document », « Dupliquer »
+  (`compteDonnees.ts::dupliquerPlan(c, plan, tous, format)` → « 13 – 4e B – Interro (copie) ») et la version de rattrapage
+  (« 13 – 4e B – Interro — rattrapage », titre imprimé « … — rattrapage » comme avant) : numéro NEUF. Une feuille de remédiation
+  créée depuis une évaluation ouverte est un NOUVEAU document (avant, « Enregistrer » remplaçait l'évaluation ouverte).
+- **Panneau** (`EvaluationGeneratorPanel`) : « Titre (imprimé) » (`#eval-titre`, imprimé, suit classe et chapitres tant qu'il
+  n'est pas changé — inchangé), puis « N° du document » (`#eval-numero-document`, texte libre) et « Nom du fichier »
+  (`#eval-nom-fichier`) : proposé d'office tant qu'il n'est pas modifié ; modifié → plus réécrit, aide « Proposé : « … »
+  Reprendre ce nom » ; le N° et le numéro DANS le nom se suivent l'un l'autre ; nom vidé = nom proposé ; figé (comme le titre)
+  pour un document rouvert ou enregistré. Rouvrir : titre = `entete.titre` du plan (le titre imprimé, plus le nom du coffre).
+  Numéro tiré au moment d'enregistrer (liste du coffre relue, ou ce navigateur sans compte : même format). Lien « Régler le
+  format » → `/profil#nom-documents`.
+- **Fichiers** : HTML (« Télécharger », « Tout télécharger »), Word (« … – série A – corrigé.docx »), configuration JSON, copies
+  figées de Mes documents (`questionsFigees.ts::nomFichierFige(titre, doc, séparateur)`, avant ASCII) ; « Ouvrir » / « Imprimer
+  / PDF » / téléchargement : le `<title>` du document devient le nom du fichier (`blobNomme`, texte lu à la génération : le
+  clic reste synchrone) — le navigateur le propose pour le PDF ; le CORPS (titre imprimé compris) ne change pas, la copie
+  figée et l'aperçu gardent les documents tels quels. **Piège de test** : Chromium sans locale UTF-8 (`LANG` vide du
+  conteneur) remplace tout nom non ASCII d'un `download` par « download » (cause de l'ancien « un accent fait perdre le nom ») :
+  lancer Playwright avec `LANG=C.UTF-8`.
+- **Mes documents** (`CoffrePage`) : « Trier par » (`select[data-action="trier"]`, `coffreResume.ts::TRIS_COFFRE` /
+  `trierCoffre`) : date (récents d'abord = DÉFAUT, l'ordre d'avant ; anciens d'abord), nom (1, 2… 10 ; Z → A), chapitre (le
+  rangement d'avant, remédiations sous leur évaluation) ; mémorisé (`math-belgium-coffre-ranger`, ancienne clé, « chapitre »
+  gardé). Filtre « Classe » (`.coffre-classes`, `classesDesDocuments` / `cleClasseDocument` : id de la classe, sinon nom gardé ;
+  classes du carnet relues avec les archivées, `documentConceptionDonnees.ts::listerClassesCoffre`) : « Toutes », vos classes
+  (nom ACTUEL), puis celles de l'an passé après un séparateur (pastille pointillée + « 2025-2026 » / « an passé » : deux « 4e A »
+  restent distinctes), « Sans classe » ; se combine avec type, niveau, recherche ; chaque rangée compte ce que laissent les
+  autres filtres ; compteur visible « n documents affichés sur N » + « Effacer les filtres » ; téléphone : pastilles de classe
+  qui passent à la ligne. Ligne de la liste : classe ajoutée à la méta.
+- **Réglage du format** (« Mon profil », carte `components/compte/NomDocumentsCarte.tsx` + `nom-documents.css`, ancre
+  `#nom-documents`, lien du menu Réglages « Nom des documents ») : éléments (Monter / Descendre / Retirer, 44 px ; « + Date du
+  document », « + Type de document », « + Chapitre »), séparateur (radios), aperçu en direct (« 12 – 4e B – Interro
+  trigonométrie », fichier, sans classe), Enregistrer / Annuler / « Revenir au format proposé » ; ne renomme JAMAIS un document
+  enregistré. Classes propres `nom-docs-*` (les sélecteurs `.ordre-*` des scripts visent la carte « Mon ordre »). Format lu une
+  fois par session : `lib/formatNomCompte.ts` (`useFormatNomDocuments`, `definirFormatNomCourant` après l'enregistrement).
+  Stockage : il n'existait AUCUNE colonne libre de préférences (les jsonb de `carnet_reglages` / `profils` ont des contraintes
+  strictes) → **0025** : `carnet_reglages.nom_documents jsonb` (NULL = défaut), contrainte `carnet_reglages_nom_documents_valide`
+  (`nom_documents_valide`, `immutable`, `search_path = ''`, `anon` sans droit), RLS de 0002 (chaque professeur sa ligne).
+  **Sans 0025** : format par défaut ; un format choisi est gardé sur l'appareil (`localStorage`
+  `math-belgium-format-nom-documents`) et la carte dit « appliquez la migration 0025… » (`compteDonnees.ts::nomDocumentsAbsent`).
+- Faux client : colonne `nom_documents` (contrainte imitée), option `sans0025`. Guide : catalogue (« Document en cours »,
+  « Retrouver vos documents », « Nom des documents enregistrés » — `nouveau`), cartes en images, fiche « Créer une évaluation »
+  (étape 1), captures `evaluation`, `pa-ev-document`, `pb-docs-liste`, `pb-nom-documents`.
+
+**Vérifications** : SQL (Postgres 16 local, faux schéma `auth`, 0001 + 0002 + données, 0025 ×3, 0001 / 0002 relancés puis 0025
+encore ; dossier de travail `noms-documents/sql/test.sh`) : 40 vérifications ; tests purs `node scripts/verif-noms-documents/lancer.mjs`
+(105) ; Playwright `LANG=C.UTF-8 node scripts/verif-noms-documents/verif-noms.mjs <build de test>` (voir son en-tête).
+
+**Mise en service** (facultative) : SQL Editor → New query → coller TOUT `0025_nom_documents.sql` → Run → « Success. No rows
+returned » ; recharger `/profil#nom-documents`. Sans elle, tout marche (format par défaut, réglage gardé par appareil).

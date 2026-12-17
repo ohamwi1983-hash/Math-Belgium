@@ -261,3 +261,18 @@
 .coffre-versions-motif { color: var(--ink-soft); }
 .coffre-versions-actuelle { font-size: 0.78rem; font-weight: 700; color: var(--good); text-transform: uppercase; letter-spacing: 0.05em; }
 .coffre-versions-liste .carnet-bouton { min-height: 44px; }
+
+/* ---------- tri et filtre par classe (17/12/2026) ---------- */
+.coffre-filtres { display: flex; flex-direction: column; gap: 8px; }
+.coffre-filtre-titre { font: 700 0.72rem var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); margin-right: 2px; }
+.coffre-pastille.classe.archivee { border-style: dashed; color: var(--ink-soft); }
+.coffre-pastille.classe.archivee[aria-pressed="true"] { color: var(--paper); }
+.coffre-pastille-annee { font-size: 0.72rem; font-weight: 600; padding: 1px 6px; border-radius: 999px; background: var(--paper); color: var(--ink-soft); }
+.coffre-pastille[aria-pressed="true"] .coffre-pastille-annee { background: transparent; color: inherit; }
+.coffre-compte { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0; padding: 8px 16px; border-bottom: 1px solid var(--line-soft); font-size: 0.84rem; color: var(--ink-soft); }
+@media (max-width: 759px) {
+  /* Plusieurs classes d'un même niveau : les pastilles de classe passent à la ligne (jamais un défilement caché). */
+  .coffre-pastilles.coffre-classes { flex-wrap: wrap; overflow-x: visible; margin: 0; padding: 0; }
+  .coffre-compte { padding: 8px 12px; }
+  .coffre-compte .profil-lien-bouton { min-height: 44px; }
+}

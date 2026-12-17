@@ -105,8 +105,11 @@ export function planSansCartouche(plan: PlanDocument): PlanDocument {
   const { cartouche: _retire, ...entete } = plan.entete
   void _retire
   // Classe du carnet et évaluation annoncée (`rattachement`, 09/12/2026) : jamais partagées (0021 le garantit aussi).
-  const { rattachement: _classe, ...reste } = plan
+  // Numéro du document (`numeroDocument`, 17/12/2026) : propre au professeur qui partage, il ne suit pas la copie (le
+  // collègue numérote ses documents lui-même).
+  const { rattachement: _classe, numeroDocument: _numero, ...reste } = plan
   void _classe
+  void _numero
   return { ...reste, entete }
 }
 

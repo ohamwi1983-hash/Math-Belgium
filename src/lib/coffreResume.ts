@@ -21,6 +21,7 @@ import type { ElementPlan, PlanDocument } from './evaluationLocal'
 import type { TypePlan } from './compteValidation'
 import { numeroRepere } from './ordreChapitres'
 import { pointActuel } from './correspondancePoints'
+import { comparerNoms } from './nomDocument'
 
 /** Champs d'un enregistrement du coffre utiles ici (`compteDonnees.ts::PlanCoffre`). */
 export interface PlanResumable {
@@ -379,6 +380,78 @@ export function liensRemediation(plans: PlanResumable[]): LiensRemediation {
 
 export function parDateDecroissante<T extends PlanResumable>(plans: T[]): T[] {
   return [...plans].sort((a, b) => b.modifie_le.localeCompare(a.modifie_le))
+}
+
+/* ------------------------------------------------------------------- tri et filtre par classe (17/12/2026) */
+
+/** Tri de la liste de Mes documents : date de dernière modification (récents d'abord, ou anciens d'abord), nom
+ * (tri NATUREL : « 2 – … » avant « 10 – … », sans accents ni casse ; A → Z ou Z → A) ; « chapitre » = rangement par
+ * chapitre (`rangerParChapitre`). Défaut : récents d'abord (l'ordre d'avant). */
+export type TriCoffre = 'recents' | 'anciens' | 'nom' | 'nom-inverse' | 'chapitre'
+
+export const TRIS_COFFRE: { id: TriCoffre; libelle: string }[] = [
+  { id: 'recents', libelle: 'date (récents d’abord)' },
+  { id: 'anciens', libelle: 'date (anciens d’abord)' },
+  { id: 'nom', libelle: 'nom (1, 2… A → Z)' },
+  { id: 'nom-inverse', libelle: 'nom (Z → A)' },
+  { id: 'chapitre', libelle: 'chapitre' },
+]
+
+export function lireTriCoffre(brut: unknown): TriCoffre {
+  return TRIS_COFFRE.some((t) => t.id === brut) ? (brut as TriCoffre) : 'recents'
+}
+
+export function trierCoffre<T extends PlanResumable>(plans: T[], tri: TriCoffre): T[] {
+  const liste = [...plans]
+  if (tri === 'anciens') return liste.sort((a, b) => a.modifie_le.localeCompare(b.modifie_le))
+  if (tri === 'nom') return liste.sort((a, b) => comparerNoms(a.titre, b.titre) || b.modifie_le.localeCompare(a.modifie_le))
+  if (tri === 'nom-inverse') return liste.sort((a, b) => comparerNoms(b.titre, a.titre) || b.modifie_le.localeCompare(a.modifie_le))
+  return parDateDecroissante(liste)
+}
+
+/** Clé de la classe d'un document : id de la classe du carnet (deux classes du même nom, l'une de l'an passé, restent
+ * distinctes), sinon le nom gardé, sinon « sans classe ». */
+export const SANS_CLASSE = 'sans-classe'
+
+export function cleClasseDocument(plan: { contenu: PlanDocument }): string {
+  const r = plan.contenu.rattachement
+  if (r && typeof r.classeId === 'string' && r.classeId) return `id:${r.classeId}`
+  if (r && typeof r.classeNom === 'string' && r.classeNom.trim()) return `nom:${normaliserRecherche(r.classeNom)}`
+  return SANS_CLASSE
+}
+
+export interface ClasseDesDocuments {
+  cle: string
+  /** Nom actuel de la classe dans le carnet, sinon celui gardé dans le document le plus récent. */
+  nom: string
+  /** Classe de l'an passé (0024). */
+  archivee: boolean
+  annee: string | null
+  nombre: number
+}
+
+/** Classes présentes dans les documents (filtre « Classe ») : classes de cette année d'abord (tri naturel du nom), puis
+ * celles de l'an passé (année la plus récente d'abord) ; `sansClasse` = nombre de documents sans classe. */
+export function classesDesDocuments<T extends PlanResumable>(plans: T[], carnet: { id: string; nom: string; archivee: boolean; annee: string | null }[]): { classes: ClasseDesDocuments[]; sansClasse: number } {
+  const parCle = new Map<string, ClasseDesDocuments>()
+  let sansClasse = 0
+  for (const plan of parDateDecroissante(plans)) {
+    const cle = cleClasseDocument(plan)
+    if (cle === SANS_CLASSE) {
+      sansClasse++
+      continue
+    }
+    const existante = parCle.get(cle)
+    if (existante) {
+      existante.nombre++
+      continue
+    }
+    const id = cle.startsWith('id:') ? cle.slice(3) : null
+    const k = id ? carnet.find((x) => x.id === id) : undefined
+    parCle.set(cle, { cle, nom: k?.nom ?? ((plan.contenu.rattachement?.classeNom ?? '').trim() || 'Classe'), archivee: !!k?.archivee, annee: k?.archivee ? k.annee : null, nombre: 1 })
+  }
+  const classes = [...parCle.values()].sort((a, b) => Number(a.archivee) - Number(b.archivee) || (b.annee ?? '').localeCompare(a.annee ?? '') || comparerNoms(a.nom, b.nom))
+  return { classes, sansClasse }
 }
 
 export interface EntreeRangee<T> {

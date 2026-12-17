@@ -124,7 +124,9 @@ async function phasePanneau(browser) {
 
   // Nom proposé d'office avec la classe du carnet.
   const nom = await page.locator('#eval-titre').inputValue()
-  verifier(/^Évaluation 6e B — /.test(nom), `nom proposé : « ${nom} »`)
+  verifier(/^Évaluation 6e B — /.test(nom), `titre proposé : « ${nom} »`)
+  // Nom du fichier (17/12/2026) : « numéro – classe – titre », distinct du titre imprimé.
+  verifier(/^1 – 6e B – Évaluation — /.test(await page.locator('#eval-nom-fichier').inputValue()), `nom du fichier proposé : « ${await page.locator('#eval-nom-fichier').inputValue()} »`)
   verifier((await page.locator('#eval-classe').inputValue()) === C6B, 'classe : 6e B (lien du carnet)')
   verifier((await page.locator('#eval-classe option').allInnerTexts()).includes('6e B') && !(await page.locator('#eval-classe option').allInnerTexts()).includes('5e A'), 'classes de l’année (6e) seulement')
   verifier((await page.locator('#eval-date').inputValue()) === '2026-11-27', 'date du jour')
@@ -200,11 +202,11 @@ async function phasePanneau(browser) {
   await generer(page)
   const pointsPanneau = await totalAffiche(page)
   const msg1 = await enregistrer(page)
-  verifier(/« Évaluation 6e B — logarithmes » enregistré dans vos documents \(version 1\)/.test(msg1), `enregistré (version 1) : ${msg1.slice(0, 90)}`)
+  verifier(/« 1 – 6e B – Évaluation — logarithmes » enregistré dans vos documents \(version 1\)/.test(msg1), `enregistré (version 1) : ${msg1.slice(0, 90)}`)
   let base = await db(page)
-  let plan = base.plans.find((p) => p.titre === 'Évaluation 6e B — logarithmes')
+  let plan = base.plans.find((p) => p.titre === '1 – 6e B – Évaluation — logarithmes')
   verifier(plan && plan.contenu.rattachement?.classeId === C6B && plan.contenu.rattachement?.classeNom === '6e B', 'plan : rattaché à la 6e B')
-  verifier(plan?.contenu.entete.titre === 'Évaluation 6e B — logarithmes', 'titre imprimé = nom du document')
+  verifier(plan?.contenu.entete.titre === 'Évaluation 6e B — logarithmes' && plan?.contenu.numeroDocument === 1, 'titre imprimé gardé (le nom du fichier est à part), numéro 1')
   verifier(base.plans_versions?.filter((v) => v.plan_id === plan?.id).length === 1 && base.plans_versions[0].motif === 'creation', 'version 1 (premier enregistrement)')
   verifier(/Document ouvert/i.test(await page.locator('.conc-document-barre').innerText()), 'barre : « Document ouvert »')
   verifier(/Enregistrer les modifications/.test(await page.locator('button[data-action="enregistrer"]').innerText()), 'bouton : « Enregistrer les modifications »')
@@ -220,7 +222,7 @@ async function phasePanneau(browser) {
   // ---- Reprendre / récents
   await aller(page, '/evaluation', '.conc-document', 1500)
   const barre = norm(await page.locator('.conc-document-barre').innerText())
-  verifier(/Reprendre Évaluation 6e B — logarithmes \(modifiée aujourd’hui\)/i.test(barre), `« Reprendre : … (modifiée aujourd’hui) » (${barre.slice(0, 80)})`)
+  verifier(/Reprendre 1 – 6e B – Évaluation — logarithmes \(modifiée aujourd’hui\)/i.test(barre), `« Reprendre : … (modifiée aujourd’hui) » (${barre.slice(0, 80)})`)
   await page.locator('.conc-document-actions button', { hasText: 'Récents' }).click()
   verifier((await page.locator('#conc-recents li').count()) === 2, 'récents : 2 documents du même type')
   await capture(page, '06-reprendre-recents-ordinateur', '.conc-document')
@@ -276,14 +278,15 @@ async function phaseCarnet(browser, { mobile = false, sombre = false } = {}) {
   }
   await enregistrer(page)
   let base = await db(page)
-  const plan = base.plans.find((p) => p.titre === 'Interro 5e A — Suites')
+  const plan = base.plans.find((p) => p.titre === '1 – 5e A – Interro — Suites')
+  verifier(plan?.contenu.entete.titre === 'Interro 5e A — Suites', 'titre imprimé « Interro 5e A — Suites », nom « 1 – 5e A – Interro — Suites »')
   verifier(plan?.contenu.rattachement?.evenementId === EV_5A && plan?.contenu.rattachement?.classeId === C5A, 'document rattaché à l’évaluation annoncée (et à la 5e A)')
 
   // Fiche : « Document : … — Ouvrir / Imprimer »
   await aller(page, `/carnet/classe/${C5A}?fiche=${EV_5A}`, '.carnet-panneau[role="dialog"]', 1500)
   await page.waitForSelector('.fi-documents li', { timeout: 15000 })
   const fiche = norm(await page.locator('.fi-documents').innerText())
-  verifier(/Interro 5e A — Suites/.test(fiche) && /Ouvrir/.test(fiche) && /Imprimer/.test(fiche), `fiche : document rattaché (${fiche.slice(0, 60)})`)
+  verifier(/1 – 5e A – Interro — Suites/.test(fiche) && /Ouvrir/.test(fiche) && /Imprimer/.test(fiche), `fiche : document rattaché (${fiche.slice(0, 60)})`)
   verifier((await page.locator('.fi-documents a', { hasText: 'Ouvrir' }).getAttribute('href')) === `/evaluation?plan=${plan.id}`, 'Ouvrir → panneau (?plan=)')
   verifier((await page.locator('.fi-documents a', { hasText: 'Imprimer' }).getAttribute('href')) === `/coffre?id=${plan.id}&voir=questions`, 'Imprimer → Mes documents, section Questions')
   verifier(/Préparer un autre document/.test(await page.locator('.carnet-panneau a[data-action="preparer-document"]').innerText()), 'bouton : « Préparer un autre document »')
@@ -296,10 +299,10 @@ async function phaseCarnet(browser, { mobile = false, sombre = false } = {}) {
     await page.locator('.conc-barre-ouvrir').click()
     await page.waitForTimeout(300)
   }
-  await page.locator('#eval-titre').fill('Interro 5e A — Suites (v2)')
+  await page.locator('#eval-nom-fichier').fill('1 – 5e A – Interro — Suites (v2)')
   await enregistrer(page)
   base = await db(page)
-  verifier(base.plans_versions.filter((v) => v.plan_id === plan.id).length === 2 && base.plans.find((p) => p.id === plan.id).titre === 'Interro 5e A — Suites (v2)', 'version 2 (nom changé)')
+  verifier(base.plans_versions.filter((v) => v.plan_id === plan.id).length === 2 && base.plans.find((p) => p.id === plan.id).titre === '1 – 5e A – Interro — Suites (v2)', 'version 2 (nom changé)')
 
   // Coffre : « Versions » → revenir à la version 1.
   await aller(page, `/coffre?id=${plan.id}`, mobile ? '.coffre-tiroir' : '.coffre-fiche', 1500)
@@ -318,14 +321,15 @@ async function phaseCarnet(browser, { mobile = false, sombre = false } = {}) {
   base = await db(page)
   const apres = base.plans.find((p) => p.id === plan.id)
   const v1 = base.plans_versions.find((v) => v.plan_id === plan.id && v.numero === 1)
-  verifier(apres.titre === 'Interro 5e A — Suites' && JSON.stringify(apres.contenu.series) === JSON.stringify(v1.contenu.series), 'revenu à la version 1 (titre et exercices)')
+  verifier(apres.titre === '1 – 5e A – Interro — Suites' && JSON.stringify(apres.contenu.series) === JSON.stringify(v1.contenu.series), 'revenu à la version 1 (titre et exercices)')
   verifier(base.plans_versions.filter((v) => v.plan_id === plan.id).length === 3 && base.plans_versions.some((v) => v.plan_id === plan.id && v.motif === 'retour'), 'version « retour » gardée (3 versions)')
 
   // Rattrapage.
   await page.locator('.coffre-fiche button[data-action="rattrapage"]').first().click()
   await page.waitForFunction(() => /Version de rattrapage créée/.test(document.body.innerText), null, { timeout: 60000 })
   base = await db(page)
-  const ratt = base.plans.find((p) => p.titre === 'Interro 5e A — Suites — rattrapage')
+  // Numéro neuf (17/12/2026) : « 2 – 5e A – Interro — Suites — rattrapage ».
+  const ratt = base.plans.find((p) => p.titre === '2 – 5e A – Interro — Suites — rattrapage' && p.contenu.numeroDocument === 2)
   const structure = (c) => c.series.map((s) => s.elements.map((e) => (e.type === 'exercice' ? `${e.generatorId}:${e.instances.map((i) => i.points).join(',')}` : `${e.type}:${e.points ?? e.pointsParAffirmation ?? ''}`)))
   const graines = (c) => JSON.stringify(c.series.map((s) => s.elements.map((e) => (e.type === 'exercice' ? e.instances.map((i) => i.graine) : []))))
   verifier(!!ratt, 'rattrapage : « … — rattrapage » dans Mes documents')
@@ -360,13 +364,15 @@ async function phaseAncien(browser, planRef) {
   base.tables.plans = [{ id: 'dddddddd-0000-4000-8000-000000000001', proprietaire: base.utilisateur.id, type: 'evaluation', titre: 'Ancien document', contenu: ancien, cree_le: '2026-11-02T10:00:00+01:00', modifie_le: '2026-11-02T10:00:00+01:00' }]
   const { page, ctx, erreurs } = await contexte(browser, { base, options: { sans0021: true } })
   await aller(page, '/evaluation?plan=dddddddd-0000-4000-8000-000000000001', '.admin-eval-documents li', 1500)
-  verifier((await page.locator('#eval-titre').inputValue()) === 'Ancien document' && (await page.locator('#eval-classe').inputValue()) === '', 'ancien : nom = titre du coffre, aucune classe')
+  verifier((await page.locator('#eval-nom-fichier').inputValue()) === 'Ancien document' && (await page.locator('#eval-classe').inputValue()) === '', 'ancien : nom = nom du coffre, aucune classe')
+  verifier((await page.locator('#eval-titre').inputValue()) === planRef.contenu.entete.titre && (await page.locator('#eval-numero-document').inputValue()) === '', 'ancien : titre imprimé du plan, aucun numéro')
   verifier(/Document ouvert Ancien document/i.test(norm(await page.locator('.conc-document-barre').innerText())), 'ancien : document ouvert')
   const codes = norm(await page.locator('.admin-eval-codes').innerText())
   await enregistrer(page)
   const apres = (await db(page)).plans.find((p) => p.id === 'dddddddd-0000-4000-8000-000000000001')
   verifier(JSON.stringify(apres.contenu.series) === JSON.stringify(ancien.series) && JSON.stringify(apres.contenu.lignes) === JSON.stringify(ancien.lignes), 'ancien : mêmes exercices et mêmes lignes après « Enregistrer »')
   verifier(!('rattachement' in apres.contenu), 'ancien sans classe : aucune clé « rattachement » ajoutée')
+  verifier(!('numeroDocument' in apres.contenu) && apres.titre === 'Ancien document', 'ancien : ni numéro ajouté, ni nom changé')
   verifier(/appliquez la migration 0021/.test(norm(await page.locator('.conc-actions').innerText())), 'sans 0021 : enregistré, message de migration')
   verifier(norm(await page.locator('.admin-eval-codes').innerText()) === codes, 'ancien : codes identiques')
   await aller(page, '/coffre?id=dddddddd-0000-4000-8000-000000000001', '.coffre-versions', 1500)

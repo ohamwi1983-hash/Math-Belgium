@@ -54,6 +54,8 @@
  *   cases de l'horaire de la classe retirées (déclencheur), année posée si absente ; séance, case d'horaire ou nouveau code
  *   sur une classe archivée → 23514 « Cette classe est archivée… » ; option `sans0024` : colonnes inconnues (42703 en
  *   lecture, PGRST204 en écriture) et nom unique sur TOUTES les classes (index de 0002).
+ * - Nom des documents enregistrés (0025, 17/12/2026) : colonne `carnet_reglages.nom_documents` (contrainte imitée → 23514) ;
+ *   option `sans0025` : colonne inconnue (42703 en lecture comme en écriture).
  * - Journal des écritures : `window.__MB_JOURNAL__` (tableau { op, table, valeurs }) pour les vérifications.
  */
 ;(function () {
@@ -127,7 +129,16 @@
     if (options.sans0007 && /devoir_pour|devoir_generateurs|evaluation_type|evaluation_parties|evaluation_evenement/.test(cols || '')) return { code: '42703', message: 'column seances.devoir_pour does not exist' }
     if (options.sans0023 && /ordre_points/.test(cols || '')) return { code: '42703', message: 'column carnet_reglages.ordre_points does not exist' }
     if (options.sans0024 && /archivee_le|annee_scolaire/.test(cols || '')) return { code: '42703', message: 'column classes.archivee_le does not exist' }
+    if (options.sans0025 && /nom_documents/.test(cols || '')) return { code: '42703', message: 'column carnet_reglages.nom_documents does not exist' }
     return null
+  }
+
+  // Contrainte `nom_documents_valide` (0025) : { elements: 1–6 éléments connus distincts dont « titre », separateur: « – » | « - » | « _ » }.
+  function nomDocumentsValide(o) {
+    if (o === null || o === undefined) return true
+    if (typeof o !== 'object' || Array.isArray(o) || Object.keys(o).length !== 2 || !Array.isArray(o.elements) || typeof o.separateur !== 'string') return false
+    const ids = ['numero', 'classe', 'titre', 'date', 'type', 'chapitre']
+    return o.elements.length >= 1 && o.elements.length <= 6 && o.elements.every((x) => ids.includes(x)) && new Set(o.elements).size === o.elements.length && o.elements.includes('titre') && ['–', '-', '_'].includes(o.separateur)
   }
 
   // Contrainte `ordre_points_valide` (0023) : { "niveau/slug": { ordre: [1–40 ids distincts], masques?: [ids de l'ordre, moins nombreux] } }.
@@ -283,6 +294,10 @@
           if (v && 'ordre_points' in v && !options.sans0023 && !pointsValide(v.ordre_points)) {
             window.__MB_JOURNAL__.push({ op: 'refus', table: this.nom, valeurs: JSON.parse(JSON.stringify(v)) })
             return { data: null, error: { code: '23514', message: 'new row for relation "carnet_reglages" violates check constraint "carnet_reglages_ordre_points_valide"' } }
+          }
+          if (v && 'nom_documents' in v && !options.sans0025 && !nomDocumentsValide(v.nom_documents)) {
+            window.__MB_JOURNAL__.push({ op: 'refus', table: this.nom, valeurs: JSON.parse(JSON.stringify(v)) })
+            return { data: null, error: { code: '23514', message: 'new row for relation "carnet_reglages" violates check constraint "carnet_reglages_nom_documents_valide"' } }
           }
         }
       }

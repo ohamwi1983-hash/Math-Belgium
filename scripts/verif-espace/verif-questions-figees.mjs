@@ -233,7 +233,8 @@ async function phaseFonctionnelle(browser) {
   // Télécharger (HTML)
   const [tele] = await Promise.all([page.waitForEvent('download'), page.locator('.coffre-figees-bloc a[data-action="telecharger-fige"]').click()])
   const nom = tele.suggestedFilename()
-  verifier(/^[a-z0-9-]+\.html$/.test(nom) && nom.includes('serie-b-amenagee'), `Télécharger : nom ASCII (${nom})`)
+  // Nom lisible depuis le 17/12/2026 (« <nom> – série B – version aménagée.html ») ; lancer avec LANG=C.UTF-8.
+  verifier(/ – série B – version aménagée\.html$/.test(nom), `Télécharger : nom du document + « série B – version aménagée » (${nom})`)
   const fichier = await readFile(await tele.path(), 'utf8')
   verifier(!/__MB_/.test(fichier) && fichier.includes('KaTeX_Main') && fichier.startsWith('<!doctype html>'), 'fichier téléchargé : document autonome, marques remplacées')
   verifier((await texteHtml(ctx, fichier)) === textesPanneau['Série B — version aménagée'], 'fichier téléchargé = aménagée B du panneau')
