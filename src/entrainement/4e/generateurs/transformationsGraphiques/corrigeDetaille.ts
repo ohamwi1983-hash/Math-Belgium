@@ -2,7 +2,7 @@ import type { ExerciceTransformationGraphique } from "../../core/transformations
 import type { EtapeCorrection, LigneCalcul } from "../../../export/genererFeuilleExercices";
 import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } from "../../../export/corrigeTableau";
 import { finaliserCorrige } from "../../ui/corrigeSecondDegre1";
-import { COURS_TRANSFORMER, carreTranslate, coefDevant, coordLatex, facteurTexte, formeCanoniqueLatex, nb, q, translationTexte } from "../../ui/corrigeParabole";
+import { COURS_ETIREMENT, carreTranslate, coefDevant, coordLatex, facteurTexte, formeCanoniqueLatex, nb, q, translationTexte } from "../../ui/corrigeParabole";
 import { svgParabole } from "../../ui/figureParabole";
 
 /**
@@ -75,7 +75,7 @@ export function correctionDetailleeTransformationsGraphiques(e: E): EtapeCorrect
       latex("a<0"),
       texte(" s'il est sous le sommet (SOX). Forme canonique : "),
       latex("f(x)=a(x-x_S)^2+y_S"),
-      texte(`, a écrit devant la parenthèse ${COURS_TRANSFORMER}.`),
+      texte(`, a écrit devant la parenthèse ${COURS_ETIREMENT}.`),
     ]),
     { ...calcul(l, lecture, [], "Lecture"), figureHtml: svgParabole(a, e.p, e.q, { annote: true }) },
     calcul(l, equation, [], "Équation"),

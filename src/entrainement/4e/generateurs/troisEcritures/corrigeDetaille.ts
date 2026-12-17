@@ -4,6 +4,7 @@ import type { ExerciceTroisEcritures } from "../../core/troisEcritures.types";
 import { developpe, zeros } from "./index";
 import { canoniqueDe, coefDevant, developpeeLatex, evidenceLatex, facteurZero, factoriseeLatex, reponseSommet } from "../../ui/formatTroisEcritures";
 import { mono, moinsH, nombreTexte, plusQ, polynome, q, qp, sansDoublons, somme } from "../../ui/corrigeChapitre3";
+import { COURS_FORME_CANONIQUE, COURS_SOMMET, COURS_TROIS_ECRITURES } from "../../ui/corrigeParabole";
 
 /**
  * Corrigé détaillé « comme au tableau » de gen126 « Trois écritures d'une parabole » — règle
@@ -17,8 +18,6 @@ import { mono, moinsH, nombreTexte, plusQ, polynome, q, qp, sansDoublons, somme 
 
 type E = ExerciceTroisEcritures;
 
-const COURS_ETUDIER = "(cours, point 1)";
-const COURS_TRANSFORMER = "(cours, point 2)";
 
 /** « (x−3)² = x² − 2·3·x + 3² » : le carré développé, avec le double produit visible. */
 function carreDeveloppe(h: number): string {
@@ -58,7 +57,7 @@ function etapesDepuisCanonique(e: E): EtapeCorrection[] {
   const c = developpe(e)[2];
   const z = zeros(e);
   const out: EtapeCorrection[] = [
-    utilise("a", [texte("Le carré d'une différence (ou d'une somme) : "), latex("(x-p)^2=x^2-2px+p^2"), texte(", puis a distribué sur chaque terme "), texte(COURS_TRANSFORMER), texte(".")]),
+    utilise("a", [texte("Le carré d'une différence (ou d'une somme) : "), latex("(x-p)^2=x^2-2px+p^2"), texte(", puis a distribué sur chaque terme "), texte(COURS_TROIS_ECRITURES), texte(".")]),
     calcul("a", [ligne(`f(x)=${canon}`), ...lignesDevCanonique(e, "")]),
     resultat("a", [latex(`f(x)=${dev}`)]),
     verification("a", [texte("Même ordonnée à l'origine dans les deux écritures : ")], [ligne(`f(0)=${substitutionCanonique(e, 0)}`, "dans la forme canonique"), ligne(`=${q(c)}`, "c'est bien le terme constant de la forme développée")]),
@@ -78,7 +77,7 @@ function etapesDepuisCanonique(e: E): EtapeCorrection[] {
     lignesB.push(ligne(`${q(-k / a)}<0`, "un carré n'est jamais négatif : l'équation n'a aucune solution"));
   }
   out.push(
-    utilise("b", [texte("Sur la forme canonique, on isole le carré : un carré n'est jamais négatif, et un nombre positif m a deux racines carrées opposées, "), latex("\\sqrt{m}"), texte(" et "), latex("-\\sqrt{m}"), texte(` ${COURS_TRANSFORMER}.`)]),
+    utilise("b", [texte("Sur la forme canonique, on isole le carré : un carré n'est jamais négatif, et un nombre positif m a deux racines carrées opposées, "), latex("\\sqrt{m}"), texte(" et "), latex("-\\sqrt{m}"), texte(` ${COURS_TROIS_ECRITURES}.`)]),
     calcul("b", lignesB),
   );
   if (z.length === 2) {
@@ -92,7 +91,7 @@ function etapesDepuisCanonique(e: E): EtapeCorrection[] {
     const prod = polynome([1, -(r1 + r2), r1 * r2]);
     const lignesVerif: LigneCalcul[] = a === 1 ? [ligne(`${fact}=${prod}`, "on développe le produit : c'est bien la forme développée")] : [ligne(`${fact}=${coefDevant(a)}(${prod})`, "on développe le produit"), ligne(`=${dev}`, `on distribue ${nombreTexte(a)} : c'est bien la forme développée`)];
     out.push(
-      utilise("c", [texte("Une fonction du second degré de zéros "), latex("x_1"), texte(" et "), latex("x_2"), texte(" s'écrit "), latex("a(x-x_1)(x-x_2)"), texte(`, avec le même a que dans les autres écritures ${COURS_TRANSFORMER}.`)]),
+      utilise("c", [texte("Une fonction du second degré de zéros "), latex("x_1"), texte(" et "), latex("x_2"), texte(" s'écrit "), latex("a(x-x_1)(x-x_2)"), texte(`, avec le même a que dans les autres écritures ${COURS_TROIS_ECRITURES}.`)]),
       calcul("c", [ligne("f(x)=a(x-x_1)(x-x_2)", "forme factorisée"), ligne(`=${fact}`, `a = ${nombreTexte(a)}, x₁ = ${nombreTexte(r1)}, x₂ = ${nombreTexte(r2)}`)]),
       resultat("c", [latex(`f(x)=${fact}`)]),
       verification("c", [texte("En développant, on retrouve la forme développée : ")], lignesVerif),
@@ -115,12 +114,12 @@ function etapesDepuisDeveloppee(e: E): EtapeCorrection[] {
   const canon = canoniqueDe(e);
   const p = b / a;
   return [
-    utilise("a", [texte("Pour compléter le carré quand "), latex("a\\neq 1"), texte(", on met d'abord a en évidence sur les termes en "), latex("x^2"), texte(` et en x ; c reste dehors ${COURS_TRANSFORMER}.`)]),
+    utilise("a", [texte("Pour compléter le carré quand "), latex("a\\neq 1"), texte(", on met d'abord a en évidence sur les termes en "), latex("x^2"), texte(` et en x ; c reste dehors ${COURS_FORME_CANONIQUE}.`)]),
     calcul("a", [ligne(`f(x)=${dev}`), ligne(`=${evid}`, [texte("on met "), latex(q(a)), texte(" en évidence : "), latex(`${mono(b, "x")}=${qp(a)}\\cdot ${mono(p, "x").startsWith("-") ? `(${mono(p, "x")})` : mono(p, "x")}`)])]),
     resultat("a", [latex(`f(x)=${evid}`)]),
     verification("a", [texte("En redistribuant a, on retrouve les deux premiers termes : ")], [ligne(`${coefDevant(a)}(${polynome([1, p, 0])})=${polynome([a, b, 0])}`)]),
     piege("a", [texte("Le coefficient de x est divisé par a, signe compris ; c ne rentre pas dans la parenthèse.")]),
-    utilise("b", [texte("On complète le carré : "), latex("x^2+px=\\left(x+\\dfrac{p}{2}\\right)^2-\\left(\\dfrac{p}{2}\\right)^2"), texte(`, puis on redistribue a sur les deux termes du crochet ${COURS_TRANSFORMER}.`)]),
+    utilise("b", [texte("On complète le carré : "), latex("x^2+px=\\left(x+\\dfrac{p}{2}\\right)^2-\\left(\\dfrac{p}{2}\\right)^2"), texte(`, puis on redistribue a sur les deux termes du crochet ${COURS_FORME_CANONIQUE}.`)]),
     calcul("b", [
       ligne(`f(x)=${evid}`),
       ligne(`=${coefDevant(a)}[(${moinsH(h)})^2-${q(h * h)}]${plusQ(c)}`, [texte("on complète le carré : "), latex(`${polynome([1, p, 0])}=(${moinsH(h)})^2-${q(Math.abs(h))}^2`)]),
@@ -130,7 +129,7 @@ function etapesDepuisDeveloppee(e: E): EtapeCorrection[] {
     resultat("b", [latex(`f(x)=${canon}`)]),
     verification("b", [texte("En développant la forme canonique, on retrouve f(x) : ")], lignesDevCanonique(e, canon)),
     piege("b", [texte("Le nombre "), latex(`-${q(h * h)}`), texte(" sorti du crochet est multiplié par a : "), latex(`${qp(a)}\\cdot(-${q(h * h)})=${q(-a * h * h)}`), texte(", et non "), latex(`-${q(h * h)}`), texte(".")]),
-    utilise("c", [texte("La forme canonique "), latex("a(x-x_S)^2+y_S"), texte(" donne directement le sommet "), latex("S(x_S\\,;y_S)"), texte(` ${COURS_TRANSFORMER}.`)]),
+    utilise("c", [texte("La forme canonique "), latex("a(x-x_S)^2+y_S"), texte(" donne directement le sommet "), latex("S(x_S\\,;y_S)"), texte(` ${COURS_FORME_CANONIQUE}.`)]),
     calcul("c", [
       ...(h < 0 ? [ligne(`${moinsH(h)}=x-(${q(h)})`, [texte("on écrit la parenthèse sous la forme "), latex("x-x_S")])] : []),
       ligne(`x_S=${q(h)}`, "le nombre soustrait à x dans la parenthèse"),
@@ -164,12 +163,12 @@ function etapesDepuisFactorisee(e: E): EtapeCorrection[] {
   }
   const rv = r1 !== 0 ? r1 : r2;
   return [
-    utilise("a", [texte("Double distributivité (chaque terme du premier facteur par chaque terme du second), puis a distribué sur chaque terme "), texte(COURS_TRANSFORMER), texte(".")]),
+    utilise("a", [texte("Double distributivité (chaque terme du premier facteur par chaque terme du second), puis a distribué sur chaque terme "), texte(COURS_TROIS_ECRITURES), texte(".")]),
     calcul("a", sansDoublons(lignesA)),
     resultat("a", [latex(`f(x)=${dev}`)]),
     verification("a", [texte("Même ordonnée à l'origine dans les deux écritures : ")], [ligne(`f(0)=${q(a)}\\cdot ${qp(-r1)}\\cdot ${qp(-r2)}`, "dans la forme factorisée"), ligne(`=${q(c)}`, "c'est bien le terme constant")]),
     piege("a", [texte("Le terme en x vaut "), latex("-(x_1+x_2)x"), texte(" : attention aux signes, et a multiplie chaque terme, pas seulement "), latex("x^2"), texte(".")]),
-    utilise("b", [texte("L'axe de symétrie passe au milieu des deux zéros : "), latex("x_S=\\dfrac{x_1+x_2}{2}"), texte(` ${COURS_ETUDIER} ; puis `), latex("y_S=f(x_S)"), texte(".")]),
+    utilise("b", [texte("L'axe de symétrie passe au milieu des deux zéros : "), latex("x_S=\\dfrac{x_1+x_2}{2}"), texte(` ${COURS_SOMMET} ; puis `), latex("y_S=f(x_S)"), texte(".")]),
     calcul("b", [
       ligne(`x_1=${q(r1)}`, `le facteur ${r1 === 0 ? "x" : moinsH(r1).replace("-", " − ").replace("+", " + ")} s'annule`),
       ligne(`x_2=${q(r2)}`, `le facteur ${r2 === 0 ? "x" : moinsH(r2).replace("-", " − ").replace("+", " + ")} s'annule`),
@@ -182,7 +181,7 @@ function etapesDepuisFactorisee(e: E): EtapeCorrection[] {
     ]),
     resultat("b", reponseSommet(e)),
     piege("b", [texte("Les zéros sont les nombres qui annulent les facteurs : "), latex(facteurZero(rv)), texte(" s'annule pour "), latex(`x=${q(rv)}`), texte(", pas pour "), latex(`x=${q(-rv)}\\text{.}`)]),
-    utilise("c", [texte("Forme canonique "), latex("a(x-x_S)^2+y_S"), texte(`, avec le même a et le sommet trouvé ${COURS_TRANSFORMER}.`)]),
+    utilise("c", [texte("Forme canonique "), latex("a(x-x_S)^2+y_S"), texte(`, avec le même a et le sommet trouvé ${COURS_FORME_CANONIQUE}.`)]),
     calcul("c", [ligne("f(x)=a(x-x_S)^2+y_S", "forme canonique"), ligne(`=${canon}`, `a = ${nombreTexte(a)}, S(${nombreTexte(h)} ; ${nombreTexte(k)})`)]),
     resultat("c", [latex(`f(x)=${canon}`)]),
     verification("c", [texte("En développant, on retrouve la forme développée de l'étape 1 : ")], lignesDevCanonique(e, canon)),

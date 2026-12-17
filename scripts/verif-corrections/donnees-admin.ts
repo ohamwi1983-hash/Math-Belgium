@@ -52,9 +52,9 @@ const hist = txt(st, C_HIST)
 export const C_BOITE = 's:boite/blocks/2/text'
 const boite = txt(st, C_BOITE)
 const BOITE_ANCIEN = remplacer(boite, 'résume une série', 'décrit une série')
-const C_SD_PARA = 's:etudier/blocks/6/text'
+const C_SD_PARA = 's:allure-parabole/blocks/5/text'
 const sdPara = txt(sd, C_SD_PARA)
-const C_CARTE = 's:etudier/cartes/0/question'
+const C_CARTE = 's:allure-parabole/cartes/0/question'
 const carte = txt(sd, C_CARTE)
 
 export const IDS = {

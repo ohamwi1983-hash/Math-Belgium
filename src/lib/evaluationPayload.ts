@@ -316,16 +316,16 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'coniques', sectionId: 'tangentes-pente-et-point', quizTheme: 'tangentesConique', label: 'Tangentes à une conique' },
   { chapitreSlug: 'coniques', sectionId: 'proprietes-optiques', quizTheme: 'proprietesOptiquesConiques', label: 'Propriétés optiques des coniques' },
   { chapitreSlug: 'coniques', sectionId: 'caracteristiques-communes', quizTheme: 'excentriciteReduction', label: 'Excentricité, directrices et réduction' },
-  { chapitreSlug: 'fonction-second-degre', sectionId: 'etudier', quizTheme: 'coefficientsAllure', label: 'Coefficients et allure' },
-  { chapitreSlug: 'fonction-second-degre', sectionId: 'etudier', quizTheme: 'lectureGraphique', label: 'Lire a, b et c sur un graphique' },
-  { chapitreSlug: 'fonction-second-degre', sectionId: 'etudier', quizTheme: 'differencesSecondes', label: 'Tableau de valeurs et différences secondes' },
-  { chapitreSlug: 'fonction-second-degre', sectionId: 'etudier', quizTheme: 'racinesFactorisation', label: 'Zéros par factorisation' },
-  { chapitreSlug: 'fonction-second-degre', sectionId: 'etudier', quizTheme: 'domaineImageTableaux', label: 'Domaine, image et tableaux' },
-  { chapitreSlug: 'fonction-second-degre', sectionId: 'transformer', quizTheme: 'transformationsGraphiques', label: 'Transformations graphiques' },
-  { chapitreSlug: 'fonction-second-degre', sectionId: 'transformer', quizTheme: 'formeCanoniqueSommet', label: 'Forme canonique, sommet et axe' },
-  { chapitreSlug: 'fonction-second-degre', sectionId: 'transformer', quizTheme: 'completerCarre', label: 'Compléter le carré' },
-  { chapitreSlug: 'fonction-second-degre', sectionId: 'transformer', quizTheme: 'troisEcritures', label: "Trois écritures et retrouver l'équation" },
-  { chapitreSlug: 'fonction-second-degre', sectionId: 'utiliser', quizTheme: 'optimisation', label: '' },
+  { chapitreSlug: 'fonction-second-degre', sectionId: 'allure-parabole', quizTheme: 'coefficientsAllure', label: 'Coefficients et allure' },
+  { chapitreSlug: 'fonction-second-degre', sectionId: 'lire-coefficients', quizTheme: 'lectureGraphique', label: 'Lire a, b et c sur un graphique' },
+  { chapitreSlug: 'fonction-second-degre', sectionId: 'tableau-valeurs', quizTheme: 'differencesSecondes', label: 'Tableau de valeurs et différences secondes' },
+  { chapitreSlug: 'fonction-second-degre', sectionId: 'zeros', quizTheme: 'racinesFactorisation', label: 'Zéros par factorisation' },
+  { chapitreSlug: 'fonction-second-degre', sectionId: 'domaine-image', quizTheme: 'domaineImageTableaux', label: 'Domaine, image et tableaux' },
+  { chapitreSlug: 'fonction-second-degre', sectionId: 'translations', quizTheme: 'transformationsGraphiques', label: 'Transformations graphiques' },
+  { chapitreSlug: 'fonction-second-degre', sectionId: 'forme-canonique', quizTheme: 'formeCanoniqueSommet', label: 'Forme canonique, sommet et axe' },
+  { chapitreSlug: 'fonction-second-degre', sectionId: 'forme-canonique', quizTheme: 'completerCarre', label: 'Compléter le carré' },
+  { chapitreSlug: 'fonction-second-degre', sectionId: 'trois-ecritures', quizTheme: 'troisEcritures', label: "Trois écritures et retrouver l'équation" },
+  { chapitreSlug: 'fonction-second-degre', sectionId: 'optimum', quizTheme: 'optimisation', label: 'Optimisation' },
   { chapitreSlug: 'equations-inequations-second-degre', sectionId: 'resoudre', quizTheme: 'vocabulaire', label: 'Vocabulaire', quizChapitre: 2 },
   { chapitreSlug: 'equations-inequations-second-degre', sectionId: 'resoudre', quizTheme: 'sansDiscriminant', label: 'Sans discriminant', quizChapitre: 2 },
   { chapitreSlug: 'equations-inequations-second-degre', sectionId: 'resoudre', quizTheme: 'discriminant', label: 'Discriminant', quizChapitre: 2 },
@@ -1508,31 +1508,50 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
   // Appariement PAR CLÉ (build strict : `CHAPITRES_ENONCES_VERIFIES`) — la clé est le badge (ou le
   // label) du bloc d'exemple du cours (`src/content/chapters/4e/fonction-second-degre.ts`).
   'fonction-second-degre': {
-  etudier: [
-    { cle: 'reconnaître via un tableau', enonce: "Détermine si la fonction donnée par le tableau de valeurs $x=0,1,2,3,4$ et $f(x)=1,2,5,10,17$ est du premier ou du second degré, en justifiant." },
-    { cle: 'application directe', enonce: "Détermine les coordonnées du sommet de la parabole d'équation $f(x)=2x^2-8x+3$." },
-    { cle: "l'abscisse du sommet", enonce: "Démontre que le sommet de la parabole d'équation $f(x)=ax^2+bx+c$ (avec $a \\neq 0$) a pour abscisse $x_S=-\\dfrac{b}{2a}$." },
-    { cle: 'cas a > 0', enonce: "Détermine l'ensemble image de la fonction $f(x)=3(x+1)^2-3$, en justifiant." },
-    { cle: 'zéros par factorisation', enonce: "Détermine les zéros de la fonction $f(x)=(x-1)(x-4)$ sans développer." },
+  'lire-coefficients': [
     { cle: 'lire a, b, c sur un graphique', enonce: "Une parabole est ouverte vers le bas, coupe l'axe des y au point d'ordonnée 3, et son sommet a pour abscisse −1. Détermine le signe des coefficients a, b et c de son équation $f(x) = ax^2 + bx + c$." },
   ],
-  transformer: [
+  'tableau-valeurs': [
+    { cle: 'reconnaître via un tableau', enonce: "Détermine si la fonction donnée par le tableau de valeurs $x=0,1,2,3,4$ et $f(x)=1,2,5,10,17$ est du premier ou du second degré, en justifiant." },
+    { cle: 'une bille qui tombe', enonce: "On lâche une bille du haut d'une tour. Après $t = 0$, $1$, $2$, $3$ et $4$ secondes, elle a parcouru $d = 0$, $5$, $20$, $45$ et $80$ mètres. Montre, à l'aide des différences, que d est une fonction du second degré de t, puis retrouve son expression." },
+  ],
+  'sommet-axe': [
+    { cle: 'application directe', enonce: "Détermine les coordonnées du sommet de la parabole d'équation $f(x)=2x^2-8x+3$." },
+    { cle: "l'abscisse du sommet", enonce: "Démontre que le sommet de la parabole d'équation $f(x)=ax^2+bx+c$ (avec $a \\neq 0$) a pour abscisse $x_S=-\\dfrac{b}{2a}$." },
+    { cle: 'le sommet par le milieu des zéros', enonce: "Un ballon frappé depuis le sol a pour hauteur $h(t) = 20t - 5t^2$ (en m, $t$ en secondes). Détermine les zéros de h, puis, à l'aide de leur milieu, la hauteur maximale du ballon et l'instant où il l'atteint." },
+  ],
+  'domaine-image': [
+    { cle: 'cas a > 0', enonce: "Détermine l'ensemble image de la fonction $f(x)=3(x+1)^2-3$, en justifiant." },
+  ],
+  'zeros': [
+    { cle: 'zéros par factorisation', enonce: "Détermine les zéros de la fonction $f(x)=(x-1)(x-4)$ sans développer." },
+    { cle: 'combien de zéros ? la place du sommet', enonce: "Sans dessiner, détermine le nombre de zéros de $f(x) = x^2 - 4x + 7$, de $g(x) = -x^2 + 2x + 3$ et de $k(x) = x^2 - 6x + 9$, à l'aide de leur sommet et du signe de a." },
+  ],
+  'translations': [
     { cle: 'translations combinées', enonce: "Décris les translations qui transforment le graphe de $y=x^2$ en celui de $y=(x-3)^2+2$, puis calcule l'ordonnée du point d'abscisse 5 de ce graphe." },
+  ],
+  'forme-canonique': [
     { cle: 'a = 1', enonce: "Écris la fonction $f(x)=x^2-6x+5$ sous forme canonique, puis donne les coordonnées du sommet de sa parabole." },
     { cle: 'a ≠ 1', enonce: "Écris la fonction $f(x)=2x^2-8x+3$ sous forme canonique, puis donne les coordonnées du sommet de sa parabole." },
     { cle: 'la forme canonique générale', enonce: "Démontre que toute fonction $f(x)=ax^2+bx+c$ (avec $a \\neq 0$) peut s'écrire $f(x)=a(x-x_S)^2+y_S$, et exprime $x_S$ et $y_S$ en fonction de a, b et c." },
     { cle: "l'image, grâce à un carré positif", enonce: "Soit $f(x)=a(x-x_S)^2+y_S$ avec $a>0$. Démontre que $\\operatorname{im} f=[y_S\\,;\\,{+\\infty}[$, puis donne l'image de f lorsque $a<0$." },
+  ],
+  'trois-ecritures': [
     { cle: 'de la forme canonique aux deux autres', enonce: "Écris la fonction $f(x) = 2(x-3)^2 - 8$ sous forme développée, puis sous forme factorisée." },
     { cle: 'sommet et un point', enonce: "Une parabole a pour sommet $S(2\\,;\\,-1)$ et passe par le point $(0\\,;\\,3)$. Détermine son équation, sous forme canonique puis développée." },
     { cle: 'deux zéros et un point', enonce: "Une parabole coupe l'axe des x en −1 et en 3, et passe par le point $(1\\,;\\,-8)$. Détermine son équation." },
   ],
-  utiliser: [
+  'modeliser': [
     { cle: 'enclos', enonce: "Un fermier dispose de 40 m de clôture pour fermer un enclos rectangulaire adossé à un mur (le mur forme un des côtés et n'a pas besoin de clôture). Exprime l'aire $A(x)$ de l'enclos en fonction de la largeur $x$ (en mètres) des deux côtés perpendiculaires au mur, puis détermine le domaine de $x$ imposé par le contexte." },
+  ],
+  'optimum': [
     { cle: 'le sommet tombe dans le domaine', enonce: "L'aire d'un enclos vaut $A(x)=-2x^2+40x$ (en m²), avec $x \\in\\ ]0\\,;\\,20[$. Détermine la largeur $x$ qui rend l'aire maximale, puis calcule cette aire maximale." },
     { cle: 'cas 2 — le sommet tombe hors du domaine', enonce: "L'aire d'un enclos vaut $A(x) = -2x^2 + 40x$ (en m²), mais une contrainte impose $x \\in [12\\,;\\,20[$. Détermine l'aire maximale réellement atteignable, en justifiant." },
     { cle: 'trajectoire — hauteur maximale', enonce: "Un ballon est lancé depuis 25 m de haut ; sa hauteur (en m) après t secondes vaut $h(t) = -5t^2 + 20t + 25$, pour $t \\in [0\\,;\\,5]$. Détermine la hauteur maximale atteinte et l'instant où elle est atteinte." },
+    { cle: "deux rangées de fil le long d'une rivière", enonce: "Un éleveur dispose de 600 m de fil pour clôturer un pré rectangulaire le long d'une rivière (le côté de la rivière n'est pas clôturé). Il tend deux rangées de fil. Détermine les dimensions du pré dont l'aire est maximale, et cette aire." },
   ],
   },
+
 
   // Appariement PAR CLÉ (build strict : `CHAPITRES_ENONCES_VERIFIES`) — la clé est le badge (ou le
   // label) du bloc d'exemple du cours (`src/content/chapters/4e/equations-inequations-second-degre.ts`).
@@ -4140,19 +4159,7 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
   ],
   },
   'fonction-second-degre': {
-    etudier: [
-      {
-        enonce:
-          "Pourquoi le domaine d'une fonction du second degré est-il toujours ℝ, alors que son image dépend du signe de a ?",
-        corrige:
-          "Le domaine est toujours ℝ parce que $ax^2+bx+c$ ne contient ni dénominateur ni racine carrée : rien n'empêche jamais le calcul, quelle que soit la valeur de x. L'image, elle, dépend du sommet : comme la parabole a un minimum (si $a>0$) ou un maximum (si $a<0$), elle n'atteint jamais les valeurs situées de l'autre côté de $y_S$ — un seul côté de l'axe des y est donc occupé, contrairement au domaine qui occupe tout l'axe des x.",
-      },
-      {
-        enonce:
-          "Une parabole a deux racines distinctes x₁ et x₂. Pourquoi peut-on affirmer, sans aucun autre calcul, que l'axe de symétrie passe par leur milieu ?",
-        corrige:
-          "Parce que $f(x_1)=f(x_2)=0$ : ce sont deux points de la courbe à la même hauteur (0). Une parabole étant toujours symétrique par rapport à une droite verticale passant par son sommet, deux points de même hauteur sont nécessairement à la même distance de cet axe, de part et d'autre. Leur milieu tombe donc forcément sur l'axe de symétrie — c'est une conséquence directe de la symétrie, pas un nouveau calcul.",
-      },
+    'allure-parabole': [
       {
         enonce:
           "Pourquoi le signe de a seul suffit-il à savoir si une parabole a un maximum ou un minimum, sans connaître b ni c ?",
@@ -4160,32 +4167,46 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
           "Parce que b et c ne font que décaler la courbe (horizontalement, verticalement) : ils changent la position du sommet, jamais le sens dans lequel la parabole s'ouvre. Seul a détermine cette ouverture — comme une balle lancée en l'air (toujours un point culminant, jamais un creux) contre une bille dans un bol (toujours un creux, jamais un sommet) : c'est une propriété de forme, entièrement fixée par a, indépendante de où la courbe se trouve.",
       },
     ],
-    transformer: [
+    'domaine-image': [
+      {
+        enonce:
+          "Pourquoi le domaine d'une fonction du second degré est-il toujours ℝ, alors que son image dépend du signe de a ?",
+        corrige:
+          "Le domaine est toujours ℝ parce que $ax^2+bx+c$ ne contient ni dénominateur ni racine carrée : rien n'empêche jamais le calcul, quelle que soit la valeur de x. L'image, elle, dépend du sommet : comme la parabole a un minimum (si $a>0$) ou un maximum (si $a<0$), elle n'atteint jamais les valeurs situées de l'autre côté de $y_S$ — un seul côté de l'axe des y est donc occupé, contrairement au domaine qui occupe tout l'axe des x.",
+      },
+    ],
+    'zeros': [
+      {
+        enonce:
+          "Une parabole a deux racines distinctes x₁ et x₂. Pourquoi peut-on affirmer, sans aucun autre calcul, que l'axe de symétrie passe par leur milieu ?",
+        corrige:
+          "Parce que $f(x_1)=f(x_2)=0$ : ce sont deux points de la courbe à la même hauteur (0). Une parabole étant toujours symétrique par rapport à une droite verticale passant par son sommet, deux points de même hauteur sont nécessairement à la même distance de cet axe, de part et d'autre. Leur milieu tombe donc forcément sur l'axe de symétrie — c'est une conséquence directe de la symétrie, pas un nouveau calcul.",
+      },
+    ],
+    'translations': [
       {
         enonce:
           "Pourquoi $y=(x-3)^2$ déplace-t-elle la courbe vers la droite, alors que le signe dans la parenthèse est un moins ?",
         corrige:
           "Le sommet de $y=x^2$ est en $x=0$, là où l'intérieur de la parenthèse s'annule. Pour $y=(x-3)^2$, l'intérieur s'annule en $x=3$ : c'est donc là que se trouve désormais le sommet. Le signe écrit dans la parenthèse n'indique pas le sens du déplacement — il indique la valeur de x qui annule la parenthèse, qui est l'opposée de ce signe.",
       },
+    ],
+    'etirement-symetrie': [
       {
         enonce:
           "Qu'est-ce qui distingue, dans leurs effets sur le graphique, le coefficient a (devant le carré) des paramètres de translation (p et q) ?",
         corrige:
           "a change la **forme** de la courbe : il la resserre, l'aplatit, ou la retourne (symétrie d'axe Ox) si son signe change — la courbe change d'allure. Les translations p et q, elles, ne changent jamais la forme : elles déplacent la courbe tout entière, horizontalement ou verticalement, sans la déformer. Une translation copie-colle la courbe ailleurs ; a la remodèle sur place.",
       },
+    ],
+    'forme-canonique': [
       {
         enonce: "Pourquoi doit-on mettre a en évidence avant de compléter le carré, quand a ≠ 1 ?",
         corrige:
           "Compléter le carré repose sur l'identité $(x+k)^2=x^2+2kx+k^2$, qui ne fonctionne que si le coefficient devant $x^2$ vaut exactement 1. Si $a\\neq1$, le coefficient de $x^2$ dans l'expression de départ n'est pas 1 : il faut donc d'abord le sortir en facteur commun sur les deux premiers termes pour se ramener à une parenthèse où ce coefficient vaut 1, et pouvoir y appliquer l'identité correctement.",
       },
     ],
-    utiliser: [
-      {
-        enonce:
-          "Pourquoi faut-il toujours vérifier si l'abscisse du sommet appartient au domaine de validité avant de conclure à un optimum ?",
-        corrige:
-          "Le sommet est l'optimum **mathématique** de la fonction entière, mais le problème réel restreint souvent x à un domaine de validité plus petit. Si ce sommet théorique tombe hors de ce domaine, la fonction n'y est jamais atteinte : elle reste monotone sur tout le domaine restreint, un peu comme un sentier qui s'arrête avant d'atteindre le vrai sommet d'une montagne — son point culminant réel est alors à l'endroit où il s'arrête, c'est-à-dire à une borne.",
-      },
+    'modeliser': [
       {
         enonce:
           "Quelle différence y a-t-il entre le domaine (mathématique) d'une fonction du second degré et le domaine de validité d'un problème concret qu'elle modélise ?",
@@ -4193,7 +4214,16 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
           "Le domaine mathématique d'une fonction du second degré est toujours ℝ tout entier, sans exception. Le domaine de validité, lui, ne retient que les valeurs de x qui ont un sens dans la situation réelle modélisée — jamais une longueur négative, par exemple. Les deux ne coïncident donc presque jamais : le domaine de validité est une restriction du domaine mathématique, imposée par le contexte, pas par le calcul.",
       },
     ],
+    'optimum': [
+      {
+        enonce:
+          "Pourquoi faut-il toujours vérifier si l'abscisse du sommet appartient au domaine de validité avant de conclure à un optimum ?",
+        corrige:
+          "Le sommet est l'optimum **mathématique** de la fonction entière, mais le problème réel restreint souvent x à un domaine de validité plus petit. Si ce sommet théorique tombe hors de ce domaine, la fonction n'y est jamais atteinte : elle reste monotone sur tout le domaine restreint, un peu comme un sentier qui s'arrête avant d'atteindre le vrai sommet d'une montagne — son point culminant réel est alors à l'endroit où il s'arrête, c'est-à-dire à une borne.",
+      },
+    ],
   },
+
   'equations-inequations-second-degre': {
     resoudre: [
       {
