@@ -6086,6 +6086,80 @@ leur id (numéro et partie changés).
   l'un après l'autre, `controle:lisibilite`, `controle:lecture`, `test:lecture` (231), `verifier-enonces-evaluation`, `npm run build`
   (144 pages). Toutes les valeurs nouvelles refaites avec sympy (45 contrôles).
 
+## 4e, Chapitre 4 — Statistique descriptive à une variable : redécoupage en 15 points sur les synthèses du manuel (17/12/2026)
+
+Quatorzième chapitre redécoupé (même mécanisme, `content-authoring.md`, « Redécouper un chapitre ») et deuxième dont l'introduction
+devient un point. Introduction « Avant de commencer » (6 blocs) + 9 points → 15 points, sur les synthèses S1–S11 du manuel (chapitre
+« Statistique descriptive à une variable », p. 123–147 : introduction, explorations 1–4, synthèses p. 130–136, exercices 1–21).
+- **Introduction : option A** (vrai point). Comme pour les fonctions de référence : l'introduction n'était ni projetée, ni dans le
+  carnet, ni dans la progression ; ses 6 blocs portent l'origine « intro:n » et forment le point 1 `vocabulaire`
+  (`anciensIds: ['intro']`), le chapitre n'a plus d'introduction. Aucun point ne le précède dans le site : un ordre des points
+  enregistré avant le range en tête (`placerHeritiersIntroduction`). Non traduisible (voulu) : aucune progression ni séance
+  n'existait pour l'introduction, le point 1 démarre « non vu ».
+- **Plan** : « Organiser et représenter les données » : 1 `vocabulaire` (S1), 2 `frequences` (gardé), 3 `histogramme` (gardé, S2) ;
+  « Le centre d'une série : moyenne, médiane, mode » : 4 `moyenne` (gardé, S5), 5 `mediane-quartiles` (`anciensIds: ['position']`,
+  S6, vidéo 1/2, règle du seuil), 6 `polygone-cumule` (S3 + médiane en classes, vidéo 2/2, sous-titre gardé en tête), 7 `mode`
+  (S4, sous-titre gardé en tête, carte gen33), 8 `valeur-centrale` (S7, carte gen110) ; « Mesurer la dispersion » : 9 `boite`
+  (gardé, S9), 10 `etendue` (S8, vidéo de la dispersion), 11 `variance-ecart-type` (`anciensIds: ['dispersion']`, S10, carte gen34),
+  12 `transformer-donnees` (sous-titre gardé en tête, carte gen108), 13 `tchebychev` (gardé, S11) ; « Comparer, puis réviser » :
+  14 `comparaison`, 15 `revision` (gardés). 142 anciens blocs (6 + 136) répartis sans perte, 134 identiques, 8 retouchés, 30 nouveaux.
+- **Choix** : la boîte à moustaches (9) vient AVANT l'étendue (10), au contraire du manuel (S8 étendue, S9 quartiles) : un « Mon
+  ordre des points » enregistré avant (ordre du site d'alors : … position, boite, dispersion …) se traduit alors exactement en
+  l'ordre du site d'après, et l'exemple nouveau de l'étendue peut citer l'écart interquartile déjà vu. Médiane et quartiles restent
+  ensemble (la règle du seuil et son exemple les traitent en un seul bloc : un bloc ne se coupe jamais) ; le polygone des effectifs
+  cumulés (S3) reste dans la partie des valeurs centrales, car ses blocs gardés servent à lire la médiane. `moyenne` et `boite`
+  gardent leur id et leurs blocs (ils changent seulement de partie) : liens entrants `#moyenne` et `#frequences` inchangés. Les
+  thèmes vrai ⁄ faux et questions « Formule » des points gardés ne bougent pas (thème « vocabulaire » sur `revision`). Le principal
+  `mediane-quartiles` reprend mot pour mot la première phrase de « L'essentiel » de `position`, et `variance-ecart-type` les deux
+  premières de `dispersion` : une correction du cours (0018) posée sur `s:position/essentiel/0` s'applique toujours.
+- **Ajouts depuis le manuel** (30 blocs, 16 cartes, français facile, aucune phrase ni figure du manuel, nombres refaits et vérifiés
+  en Python, `verifs.py` du dossier de travail) : point 1 — définition « qualitatif ou quantitatif », exemple « l'enquête d'une
+  commune sur ses familles » (850 familles, 120 interrogées, trois caractères) ; point 3 — classes de largeurs différentes
+  (200 appartements, unité 20 m² : hauteurs 30, 50, 46, 28, 6), histogramme, piège « la hauteur n'est pas toujours l'effectif » ;
+  point 4 — astuce « une décimale de plus que les données », intuition « point d'équilibre » (Σnᵢ(xᵢ − x̄) = 0 sur la série 2, 6,
+  9, 12), piège « la moyenne des vitesses n'est pas la vitesse moyenne » (60 km à 30 puis 20 km/h : 24 km/h), « Le sais-tu ? »
+  average ← avarie (« vient probablement ») ; point 5 — exemple « liste rangée, n impair puis n pair » (9 puis 10 élèves, médiane 2
+  les deux fois), mise en garde « une autre règle pour un effectif pair » (moyenne des deux valeurs du milieu, celle du manuel et des
+  calculatrices : même résultat quand elles sont égales ; le cours et les générateurs appliquent la règle du seuil, gen110 tire
+  toujours deux valeurs du milieu égales) ; point 6 — exemple « combien sous 100 m² » (154, soit 77 %), « entre 60 et 150 m² »
+  (111, soit 55,5 %), médiane ≈ 68,7 m² ; point 7 — le centre de la classe modale comme mode, piège « le mode est une valeur, pas un
+  effectif » ; point 8 — fil rouge « une même série, trois valeurs centrales » (500 jeunes, jeux vidéo : mode 75 min, moyenne
+  100,2 min, médiane ≈ 88,8 min, titre de journal commenté), « À quoi ça sert ? » seuil de pauvreté = 60 % du revenu médian
+  (commune imaginaire : 21 500 € → 12 900 €, pourquoi pas la moyenne) ; point 9 — quartiles lus à 25, 50, 75 % sur trois polygones
+  des fréquences cumulées de même médiane et leurs trois boîtes (la plus petite boîte : la médiane la plus représentative) ;
+  point 10 — exemple « deux séries, même étendue » (même moyenne 10, même étendue 16), piège « une seule valeur accidentelle » ;
+  point 11 — intuition « pourquoi des carrés ? », exemple « une machine à emballer bien réglée ? » (50 paquets de riz, x̄ = 500 g,
+  V = 16,64, σ ≈ 4,08 g) ; point 13 — exemple « des pots de yaourt contrôlés » (k = √2,5 pour 60 % : [121,8 ; 128,2] g ; k = 1,5 :
+  au moins 5⁄9, soit 55,5 % et 112 pots sur 200), astuce « et si k vaut 1 ? » ; point 14 — exemple « deux machines de même
+  moyenne » (1,5 pièce ratée par heure, σ = 0,5 contre ≈ 1,80). Cartes nouvelles : vocabulaire, histogramme, moyenne (×2),
+  médiane, polygone, mode (×2), valeur centrale, étendue (×2), boîte, variance, Tchebychev, comparaison, révision (×2, vrai ⁄ faux
+  du manuel reformulés). Lexique : + « qualitatif », « quantitatif » (46 mots, tous avec leur point).
+- **Retouches** (8, formules identiques) : titre de la vidéo sans « Avant de commencer » ; renvois `[[#position]]` → `[[#mediane-quartiles]]`
+  (carte gen109, boîte ×2, révision) ; atelier du seuil « le cas-piège du point [[#mediane-quartiles]] » (le piège est dans un autre
+  point) ; intuition de la dispersion « le sujet de ce point et des suivants » ; « L'étendue, la variance et l'écart-type mesurent… »
+  au lieu de « Ces trois paramètres » (titre du point changé).
+- **Suivi** : `generateursPilote.ts` (gen33 → mode, gen110 → valeur-centrale, gen34 → variance-ecart-type, gen108 →
+  transformer-donnees) ; vrai ⁄ faux « médiane et quartiles » → 5, « mode » → 7, « dispersion » → 11 (libellé explicite « Étendue,
+  variance et écart-type ») ; `ENONCES_DEMONSTRATION` sous les ids actuels (+ 9 énoncés) ; compréhension (seuil → 5, château → 8,
+  dispersion → 11) ; « Formule » (seuils → 5, interpolation → 6, mode → 7, variance → 11) ; renvois des générateurs PAR SENS
+  (`corrigeStatistique1.ts` ⁄ `corrigeStatistique2.ts` : `COURS_POSITION` et `COURS_DISPERSION` retirés, un jeu complet de 14
+  constantes — règle du seuil 5, polygone 6, mode 7, valeur centrale 8, boîte 9, variance 11, transformation 12… — dans 7
+  corrigés) ; liens des autres chapitres : `#dispersion` → `#variance-ecart-type` (5e (4h), 5e (6h), 6e (4h) ×2),
+  `#position` → `#valeur-centrale` (loi normale, 6e (4h) : « moyenne, mode et médiane à peu près égaux ») ; aide de l'éditeur de
+  corrections (`Editeur.tsx`) ; fixtures : `verif-corrections/donnees-admin.ts` (`C_POS` → `s:mediane-quartiles/blocks/2/text`),
+  `liste.test.ts` ⁄ `verif-admin.mjs` (« Point 4 · paragraphe 1 » pour la moyenne), `tests-pas-compris.ts` (l'ancien point 4
+  reconstitué par `ancienPoint` pour les tests de logique pure ; signalements de test sur `moyenne`), `verif-espace/verif-pas-compris.mjs`
+  (scénario réécrit sur le point 5 `mediane-quartiles` : 9 passages, « 3:methode », « 5:exempleLibre » ; lots 0017 sur le point 11).
+- **Erreurs ⁄ imprécisions du manuel relevées** (non reprises) : p. 133, S4 exemple 2 « l'enquête sur le temps passé devant la
+  télévision » (c'est l'enquête sur l'ordinateur ; pour la télévision, la classe modale est [120 ; 150[) ; p. 136, « c'est dans
+  l'intervalle [m − √20σ ; m + √20σ] qu'il y a 95 % » (au moins 95 %) ; p. 129, « Il a établi » pour deux mathématiciens ; p. 130 ⁄
+  132, dernière classe [140 ; 200] puis [140 , 200[ et « effectifs cumulées » ; axe du polygone p. 132 arrêté à 140 ; p. 134,
+  « intervalle de confiance » parmi les indices de dispersion ; « poids » (le site dit masse) ; p. 136, numérotation « 6.1 » ;
+  exercices : ex. 11 sans effectif total (on ne peut dire qu'« au moins 75 % »), ex. 9 et 10 « plus de » au lieu de « au moins ».
+  La demi-somme des deux valeurs du milieu (S6) n'est pas la règle du site : elle est seulement signalée (mise en garde du point 5).
+- **Preuves** : `scripts/verif-revision-points/purs-statistique.mjs` (748 contrôles), `navigateur-statistique.mjs` et `chapitre.mjs`
+  avec `CHAPITRE_VERIF=statistique` (voir le rapport de fin du lot pour les nombres de contrôles).
+
 ## 5e (4h), Chapitre 2 — lots B, C et D de l'audit (générateurs 5gen6–5gen13)
 
 Lot B (retours de saisie) : illisible sans tentative et message par nature de champ, messages ciblés,
@@ -7782,6 +7856,10 @@ trois premières lignes ; 15 000 € 5 % 48 mois : 344,69, 1 545,12 / 1 544,90).
 `scratchpad/56-G/` (`final/`, `cap/`, `tout.sh`, `ouvrir.cjs`, `act-*.cjs`).
 
 ## 4e, Chapitre 4 — Statistique descriptive : pilote du français simple et des « mots du cours » (28/11/2026)
+
+> Redécoupé en 15 points le 17/12/2026 (l'introduction est devenue le point `vocabulaire` ; `position` et `dispersion` n'existent
+> plus, héritiers principaux `mediane-quartiles` et `variance-ecart-type`) — voir la section « 4e, Chapitre 4 — Statistique descriptive
+> à une variable : redécoupage en 15 points » ; les points et rangs cités ci-dessous sont ceux d'avant.
 
 Demande du professeur (des élèves de 4e « ne comprennent pas le cours en le lisant ») ; démarche validée sur ce seul
 chapitre, à étendre ensuite. Règles, lexique et contrôle : `content-authoring.md`, « Français simple et mots du
