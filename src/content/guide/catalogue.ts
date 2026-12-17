@@ -291,6 +291,14 @@ export const DOMAINES_ELEVE: Domaine[] = [
       { titre: 'Je bloque, corrigé ligne par ligne', texte: 'Revois l’exemple du cours. Puis lis le corrigé, ligne par ligne.', ou: 'Dans un exercice', fiche: 'je-bloque' },
       { titre: 'Fin d’exercice', texte: 'Ton bilan, un conseil, « Un autre exercice ».', ou: 'Après un exercice' },
       { titre: 'Feuille à imprimer, interro blanche', texte: 'Une feuille avec QR codes et corrigé, ou une interro blanche de 20 min.', ou: 'M’entraîner' },
+      {
+        titre: 'Choisir le type d’exercice',
+        texte: 'Choisis la situation et ce qu’on cherche. Les exercices suivants restent de ce type.',
+        ou: 'Dans un exercice › Type d’exercice',
+        fiche: 'faire-exercice',
+        nouveau: true,
+        motsCles: 'type variante situation cherche choisir hasard',
+      },
     ],
   },
   {

@@ -508,6 +508,12 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
   "hauteur": 1092,
   "reperes": {}
  },
+ "ee-type": {
+  "fichier": "ee-type.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
  "ee-un-bloc": {
   "fichier": "ee-un-bloc.webp",
   "largeur": 780,

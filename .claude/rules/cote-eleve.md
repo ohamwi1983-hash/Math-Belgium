@@ -596,7 +596,14 @@ des 324 appels touché, classe racine `.selecteur-variante-bloc` gardée (exclue
 - **Repères de vérification** sur la racine : `data-variantes` (JSON `[id, libellé]`), `data-facettes` (`deux` / `une` / `repli`),
   `data-dernier-id`, `data-generations`. Playwright : `scripts/verif-variantes/verif-variantes.mjs` (6–7 générateurs, ordinateur /
   téléphone, clair / sombre, projection, 170 %).
-- **Noms** : aucun libellé réécrit dans ce lot ; liste des noms à réécrire (par lots validés par le professeur) produite à part.
+- **Chiffres** (relevé du 17/12/2026, build complet) : 644 générateurs sur 650 ont un choix du type, 3 491 libellés ; deux
+  rangées : 34, une rangée : 553, repli : 57 (51 libellés mélangés, 6 sans valeur partagée). Le découpage net en deux axes ne
+  vient que des générateurs dont les options combinent deux catalogues (gen57 « famille — variante », gen79, 5gen3, 5gen22…).
+- **Noms** : aucun libellé réécrit dans ce lot ; liste des noms à réécrire (par lots validés par le professeur, ≈ 1 330 libellés
+  marqués « technique ») produite à part.
+- **Guide** : possibilité « Choisir le type d'exercice » (catalogue élève, M'entraîner, `nouveau`), carte `ee-type` du domaine
+  en images (scène de `scripts/guide/scenes/vitrine-b-eleve.mjs`, gen79 sur téléphone), 6e étape de la fiche `faire-exercice` ;
+  capture `pa-exercice` refaite (elle montrait l'ancien lien « Choisir une variante spécifique »).
 
 ### Bouton « Aa »
 
