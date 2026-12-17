@@ -3332,13 +3332,13 @@ export const calculVectoriel: ChapterContent = {
             'Deux cordes tirent sur un même chariot, à angle droit. L\'une tire avec 160 N, l\'autre avec ' +
             '120 N. Quelle est l\'intensité de la résultante ? Quel angle fait-elle avec la force de 160 N ?',
           steps: [
-            { tag: 'intensité (Pythagore)', text: '$R^2 = 160^2 + 120^2$ $= 25\\,600 + 14\\,400$ $= 40\\,000$, donc $R = \\sqrt{40\\,000}$ $= 200$ N' },
+            { tag: 'intensité (Pythagore)', text: '$R^2 = 160^2 + 120^2$ $= 25\\,600 + 14\\,400$ $= 40\\,000$, donc $R = \\sqrt{40\\,000}$ $= 200\\text{ N}$' },
             { tag: 'angle (tangente)', text: '$\\tan\\alpha = \\dfrac{120}{160} = 0{,}75$, donc $\\alpha \\approx 36{,}9°$' },
             {
               tag: 'contrôle par un dessin',
               text:
                 'à l\'échelle 1 cm pour 40 N, les forces mesurent 4 cm et 3 cm. La diagonale du rectangle ' +
-                'mesure 5 cm, soit $5 \\times 40 = 200$ N.',
+                'mesure 5 cm, soit $5 \\times 40 = 200\\text{ N}$.',
             },
           ],
           result: { tag: 'résultat', text: 'R = 200 N, à environ 36,9° de la force de 160 N' },
