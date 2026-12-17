@@ -5430,6 +5430,75 @@ touchés.
 - **Preuves** : `scripts/verif-revision-points/purs-variables-aleatoires.mjs` (1 020 contrôles), `navigateur-variables-aleatoires.mjs`
   (Playwright, faux Supabase, ancienne adresse) et `chapitre.mjs` avec `CHAPITRE_VERIF=variables-aleatoires`.
 
+## 6e (6h), Chapitre 3 — Fonctions logarithmes : redécoupage en 16 points sur les synthèses du manuel (16/12/2026)
+
+Huitième chapitre redécoupé (même mécanisme, `content-authoring.md`, « Redécouper un chapitre »). 10 points → 16, sur les
+synthèses S1–S12 du manuel 6e (6h) (chapitre « Fonctions logarithmes », p. 53–74, exercices p. 76–101 ; p. 75 absente). Fait
+en même temps que « Les coniques » (autre worktree) : ajouts localisés dans les fichiers partagés. Le 6e (4h)
+`fonctions-exponentielles-logarithmes` et ses générateurs 64gen ne sont pas touchés ; rien n'a bougé entre ce chapitre et
+`fonctions-exponentielles.ts`.
+- **Plan** : « Définir et représenter » : 1 `definir-logarithme` (S1–S2 : définition, principe d'équivalence, logarithme
+  décimal, Napier), 2 `caracteristiques-graphiques` (S4–S5 : domaine, image, asymptote, symétrie avec expₐ), 3
+  `echelle-logarithmique` (S3 : échelle et repère semi-logarithmique, règle à calcul) ; « Calculer avec les logarithmes » : 4
+  `calculer-logarithmes` (`anciensIds: ['proprietes']`, titre court « Propriétés du logarithme » : propriétés algébriques,
+  grands nombres, cartes 6gen13 et 6gen92), 5 `changement-de-base` (S7 : formule, multiples, comparer et encadrer, carte
+  6gen86), 6 `logarithme-neperien` (S8–S9 : ln, graphe, propriétés, bits) ; « Résoudre » : 7 `equations`, 8 `inequations`
+  (GARDÉS : blocs ajoutés à la fin) ; « Dériver et comparer » : 9 `deriver-logarithmes` (`anciensIds: ['derivee']`, S10), 10
+  `croissances-comparees` (`anciensIds: ['limites']`, S11), 11 `exprimer-avec-exp` (S12 : $a^x = e^{x\ln a}$, $g^h = e^{h\ln g}$,
+  dérivation logarithmique de l'exposant variable, formes $1^{\infty}$, $0^0$, $\infty^0$, limite fondamentale en 1, carte 6gen17) ;
+  « Pour aller plus loin » : 12–16 GARDÉS (`parametres`, `hyperboliques`, `graphique`, `etude`, `problemes`). 225 anciens
+  blocs répartis sans perte, ordre relatif gardé dans chaque héritier.
+- **Choix** : le logarithme népérien (S8–S9) passe AVANT les équations (le manuel le met après) : les blocs gardés des points 7
+  et 8 écrivent déjà $\ln$ ; S8 et S9 forment un seul point. Il n'y a pas de synthèse « nouvelles limites » à part : les formes
+  $1^{\infty}$ ⁄ $0^0$ ⁄ $\infty^0$ vont au point 11 (S12), à côté de $e^{g\ln f}$ qui les résout ; la croissance comparée (S11)
+  reste au point 10. Les sous-titres déplacés gardent leur texte (clés du carnet).
+- **Ajouts depuis le manuel** (31 blocs, français facile, aucune photo ni phrase du manuel, chaque calcul refait dans
+  `verifs.py` du dossier de travail, 45 contrôles sympy) : point 1 — le logarithme décimal, exemple « sans calculatrice » ;
+  point 2 — les deux points (1 ; 0) et (a ; 1), exemple « trouver la base sur un graphique » ; point 3 — introduction,
+  méthode « construire une échelle logarithmique », « À quoi sert un repère semi-logarithmique ? », « Pourquoi une exponentielle
+  devient une droite », exemple « deux entreprises, même taux de croissance » et sa figure (`curvePlot` en puissances de 10),
+  exemple « lire et placer sur une échelle logarithmique », « Le sais-tu ? » Kepler (tables de 1624, troisième loi de 1619,
+  portrait `kepler.jpg`) ; point 4 — exemple « trouver des logarithmes à partir de deux autres » ; point 5 — introduction,
+  exemple « un logarithme comme multiple d'un autre » ; point 6 — graphique de ln, propriétés de ln ; point 7 — exemples « isoler
+  la puissance avant le logarithme », « la base est l'inconnue », « base inconnue : changer de base, puis poser t » ; point 8 —
+  « comparer à une constante, dans deux bases », « signe d'un produit avec des exponentielles » ; point 9 — méthode « Dériver
+  logₐ(u(x)) » ; point 10 — « Le même classement pour les dérivées », figure semi-logarithmique de x, x², x³, eˣ, exemple « une
+  exponentielle au dénominateur », astuce « Dans une même famille » ; point 11 — « Toute exponentielle s'écrit avec e »,
+  exemples « forme ∞⁰ : x exposant 1⁄x » et « forme 1 exposant l'infini avec un cosinus » ; point 16 — « Le sais-tu ? » Verhulst
+  (courbe logistique, 1838 ; portrait de Quetelet). Cartes nouvelles, formulaire (changement de base, $a^x = e^{x\ln a}$,
+  $(\log_a u)'$) et synthèse complétés.
+- **Retouches** (17, formules identiques) : renvois `[[#…]]` vers le bon héritier (principe d'équivalence → point 1, sens de
+  variation ⁄ tableau → point 2, échelle semi-log → point 3, changement de base → point 5, ln → point 6, signe de ln → point 8
+  au lieu de « section 3 », règle de la chaîne ⁄ dérivée → point 9, croissances comparées → point 10), « vue plus haut » ⁄
+  « résolue plus haut » remplacés par un renvoi. Aucun sous-titre renommé.
+- **Suivi** : lexique (40 `etape` reportées) ; `generateursPilote.ts` (6gen13, 6gen92 → `calculer-logarithmes` ; 6gen86 →
+  `changement-de-base` ; 6gen16, 6gen87 → `deriver-logarithmes` ; 6gen17 → `exprimer-avec-exp`) ; thèmes vrai ⁄ faux au point de
+  leur générateur (`label` = ancien nom) ; `ENONCES_DEMONSTRATION` par point (+ 14 énoncés), `QUESTIONS_COMPREHENSION`,
+  « Formule » (`niveau6e.ts`, ids gardés + 5) ; `primitives-integrales.ts` (liens et `utilise` → `deriver-logarithmes`,
+  `calculer-logarithmes`) ; renvois des générateurs par sens : `corrigeLogarithmes1.ts` (une constante par point,
+  `COURS_DEFINITION_LOG` … `COURS_PROBLEMES_LOG`, réexportées par `corrigeLogarithmes2.ts`), dans les 18 corrigés du chapitre et
+  `formatLimitesLogarithmiques.ts` ; les anciennes constantes `COURS_PROPRIETES` ⁄ `COURS_EQUATIONS` ⁄ `COURS_INEQUATIONS` ⁄
+  `COURS_DERIVEE` restent dans `corrigeLogarithmes1.ts` SEULEMENT parce que les copies 6e (4h) les importent (non touchées).
+- **Erreurs ⁄ imprécisions du manuel relevées** (non reprises) : p. 54, visites de Briggs « en 1616 » (1615 et 1616) ; p. 55,
+  « fig. 5 » pour la fig. 2 et axe de la fig. 1 en milliers d'euros ; fig. 7, log 3 ≈ 0,47 ⁄ log 30 ≈ 1,47 tronqués (0,48 ⁄
+  1,48) ; p. 63, 3.7, restriction x > 0 inutile ; p. 66, « f) découle de e et de 3.2 » (de 3.9) ; p. 71, renvoi à la fig. 8
+  (qui montre 2ˣ et 3ˣ) ; p. 73, limites « établies dans l'exploration 7 » alors qu'elles y sont seulement conjecturées, et
+  L'Hospital utilisé sans justification ; p. 74, « g fonction de ℝ₀⁺ dans ℝ » (il faut g > 0 : de ℝ dans ℝ₀⁺) ; ex. 12, ex. 1,
+  x ≈ −0,1898 (c'est +0,1898) ; ex. 13, ex. 3, première valeur sans son signe (−4,915303) ; ex. 28, demi-vie du carbone 14
+  « 5 734 ans » (5 730 ± 40 ; 5 568 de Libby) ; ex. 35, « × 32 » pour $10^{1,5} \approx 31,6$ ; ex. 36, « 1 tep = 42 GJ »
+  (41,868 GJ) ; ex. 36 ⁄ 37, variable « x » pour le temps t ; pH « de 0 à 14 » = convention à 25 °C. Vérifiés exacts : S6 ⁄ S7,
+  $(\log_3(2x^2+4))'$, dérivée de $(1+\sqrt x)^{2x}$, $4\cdot3^{5x+2} = 36\,e^{5,493061x}$, ex. 12 ex. 2 (−1,1646), ex. 13 ex. 2,
+  ex. 16 série 3 (1⁄e), frettes de guitare, polonium (Curie 1898, 138 jours).
+- **Preuves** : `scripts/verif-revision-points/purs-logarithmes.mjs` (1 058 contrôles : 225 anciens blocs (208 identiques, 17 retouchés), 31
+  nouveaux ; cartes, « Formule », démonstrations, compréhension, tables, stockages, carnet, ordre, plans, corrections),
+  `navigateur-logarithmes.mjs` (Playwright, faux Supabase : 39 contrôles) et `chapitre.mjs` avec `CHAPITRE_VERIF=logarithmes`
+  (312 contrôles : 390 ⁄ 1 280 px, clair ⁄ sombre, 0 « $ », 0 erreur KaTeX, 0 débordement, 0 erreur console). Ce chapitre est
+  celui des tests de l'espace professeur : `verif-espace/donnees.mjs` (séance du 25/11 écrite avec les points d'aujourd'hui),
+  `verif.mjs` (382), `verif-classe-eleve.mjs` (250), `verif-ordre-points.mjs` (104 ; point 5 « Changement de base » en tête,
+  point 2 masqué, 16 points) adaptés ; `verif-page-classe` (306), `verif-compteur` (181), `verif-questions-figees` (71),
+  `verif-panneau-eval` (111), `verif-ordre-site` (75) repassent. Non-régression : `purs*.mjs` des redécoupages précédents
+  (`purs-integrales.mjs` suit les liens vers les nouveaux ids, `suiviLog`), `npm run build` complet.
+
 ## 5e (4h), Chapitre 2 — lots B, C et D de l'audit (générateurs 5gen6–5gen13)
 
 Lot B (retours de saisie) : illisible sans tentative et message par nature de champ, messages ciblés,
