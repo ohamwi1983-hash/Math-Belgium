@@ -3488,7 +3488,12 @@ classe (plusieurs classes d'un même niveau) ; format du nom réglable dans les 
 
 **Vérifications** : SQL (Postgres 16 local, faux schéma `auth`, 0001 + 0002 + données, 0025 ×3, 0001 / 0002 relancés puis 0025
 encore ; dossier de travail `noms-documents/sql/test.sh`) : 40 vérifications ; tests purs `node scripts/verif-noms-documents/lancer.mjs`
-(105) ; Playwright `LANG=C.UTF-8 node scripts/verif-noms-documents/verif-noms.mjs <build de test>` (voir son en-tête).
+(105) ; Playwright `LANG=C.UTF-8 node scripts/verif-noms-documents/verif-noms.mjs <build de test>` (voir son en-tête) : 132
+vérifications (3 documents 4e A / 4e B / sans classe, nom modifié gardé, numéro gardé, « comme nouveau », fichiers HTML / Word /
+onglet / copie figée, tri, filtre, dupliquer, réglage avec et sans 0025, 1 280 px et iPhone 13, clair et sombre). Suites
+relancées : `verif.mjs` (382), `verif-pas-compris.mjs` (867), `verif-classe-eleve.mjs` (250), `verif-ordre-points.mjs` (104),
+`verif-questions-figees.mjs` (71), `verif-panneau.mjs` (116), `tester-page-classe-eleve.mjs` (82), guide (`verif-guide` 1 417,
+`verif-contenu` 539, `verif-galeries` 225), `npm run build` (144 pages).
 
 **Mise en service** (facultative) : SQL Editor → New query → coller TOUT `0025_nom_documents.sql` → Run → « Success. No rows
 returned » ; recharger `/profil#nom-documents`. Sans elle, tout marche (format par défaut, réglage gardé par appareil).
