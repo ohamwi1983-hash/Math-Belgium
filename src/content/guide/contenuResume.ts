@@ -6,15 +6,15 @@ export const CONTENU: ResumeContenu = {
  "chiffres": {
   "annees": 5,
   "chapitres": 41,
-  "points": 444,
+  "points": 448,
   "exercices": 650,
   "quiz": 35,
   "ateliers": 293,
-  "exemples": 1495,
-  "demonstrations": 398,
-  "cartes": 1591,
-  "mots": 2140,
-  "figures": 757
+  "exemples": 1500,
+  "demonstrations": 400,
+  "cartes": 1600,
+  "mots": 2141,
+  "figures": 758
  },
  "annees": [
   {
@@ -84,12 +84,12 @@ export const CONTENU: ResumeContenu = {
     {
      "slug": "geometrie-analytique-plane",
      "titre": "Géométrie analytique plane",
-     "points": 11,
+     "points": 15,
      "exercices": 24,
      "ateliers": 12,
-     "exemples": 31,
-     "cartes": 40,
-     "mots": 50
+     "exemples": 36,
+     "cartes": 49,
+     "mots": 51
     },
     {
      "slug": "geometrie-dans-espace",

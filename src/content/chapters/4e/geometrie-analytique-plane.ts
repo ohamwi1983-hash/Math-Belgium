@@ -25,7 +25,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
       essentiel: [
         R`Une droite est fixée par **un point** A et **un vecteur directeur** $\vec{u}$ non nul. Deux points A et B donnent $\vec{u} = \vec{AB}$.`,
         R`Équation vectorielle : M est sur la droite quand $\vec{AM} = t \cdot \vec{u}$, pour un réel t.`,
-        R`Équations paramétriques : $\begin{cases} x = x_A+t \cdot \alpha \\ y = y_A+t \cdot \beta \end{cases}$, avec le même paramètre t. Chaque valeur de t donne un point de la droite.`,
+        R`Avec $\vec{u} = \begin{pmatrix} \alpha \\ \beta \end{pmatrix}$, les équations paramétriques sont $\begin{cases} x = x_A+t \cdot \alpha \\ y = y_A+t \cdot \beta \end{cases}$. Chaque valeur de t donne un point de la droite.`,
       ],
       enTroisPhrases: [
         R`Une droite est fixée par un point et un **vecteur directeur** non nul.`,
@@ -148,13 +148,14 @@ export const geometrieAnalytiquePlane: ChapterContent = {
               vectors: [{ from: { x: 1, y: 1 }, to: { x: 7, y: 4 }, tone: 'accent' }],
               points: [
                 { x: 1, y: 1, label: 'A (t = 0)', tone: 'ink', labelPos: 'below' },
-                { x: 3, y: 2, label: 'M (t = 1/3)', tone: 'good', labelPos: 'above' },
+                { x: 3, y: 2, tone: 'good' },
+                { x: 3.15, y: 1.55, label: 'M (t = 1/3)', tone: 'good', node: false, labelPos: 'right' },
                 { x: 7, y: 4, label: 'B (t = 1)', tone: 'ink', labelPos: 'above' },
               ],
               caption: R`la buse suit le segment [AB] : $\vec{AM} = t \cdot \vec{AB}$, avec t qui va de 0 à 1`,
             },
           ],
-          text: R`Une imprimante 3D dépose du plastique fondu par une buse qui se déplace au-dessus d'un plateau. Pour chaque couche, un logiciel découpe l'objet en petits trajets en ligne droite. Chaque trajet va d'un point A à un point B, repérés par leurs coordonnées. Pendant le trajet, la buse suit $\vec{AM} = t \cdot \vec{AB}$. Elle est en A pour $t = 0$, au milieu de [AB] pour $t = \dfrac{1}{2}$, et en B pour $t = 1$. Les machines qui découpent du bois ou du métal suivent leurs trajets de la même façon. Une troisième coordonnée, la hauteur, indique la couche.`,
+          text: R`Une imprimante 3D dépose du plastique fondu par une buse qui se déplace au-dessus d'un plateau. Pour chaque couche, un logiciel découpe l'objet en petits trajets en ligne droite. Chaque trajet va d'un point A à un point B, repérés par leurs coordonnées. Pendant le trajet, la buse suit $\vec{AM} = t \cdot \vec{AB}$. Elle est en A pour $t = 0$, au milieu de [AB] pour $t = \dfrac{1}{2}$, et en B pour $t = 1$. Les machines qui découpent du bois ou du métal suivent leurs trajets de la même façon. Une troisième coordonnée, z, indique la couche.`,
           domaines: ['Fabrication', 'Informatique'],
         },
       ],
