@@ -6,7 +6,7 @@ import { justificationType, LIBELLE_TYPE } from "../../ui/formatGraphiqueContext
 import { construireSvgGraphiqueContexte } from "../../ui/svgGraphiqueContexte";
 import { evaluerCourbe } from "../../moteur/courbeGraphiqueContexte";
 import { formatNombreTexte, TEXTES_CONTEXTES } from "./contextes";
-import { COURS_LECTURE } from "../../ui/corrigeChapitre3";
+import { COURS_IMAGE_ZEROS, coursLectureContexte } from "../../ui/corrigeChapitre3";
 
 /**
  * Corrigé détaillé « comme au tableau » de gen70 (lire un graphique en contexte) — règle
@@ -166,10 +166,10 @@ export function correctionDetailleeGraphiqueContexte(e: E): EtapeCorrection[] {
     const lType = LETTRES[2 * i]!;
     const lLecture = LETTRES[2 * i + 1]!;
     return [
-      utilise(lType, [texte(`On repère quelle grandeur est connue (axe horizontal ou vertical) et laquelle est cherchée ; f désigne la fonction représentée ${COURS_LECTURE}. ${justificationType(e, q)}`)]),
+      utilise(lType, [texte(`On repère quelle grandeur est connue (axe horizontal ou vertical) et laquelle est cherchée ; f désigne la fonction représentée ${COURS_IMAGE_ZEROS}. ${justificationType(e, q)}`)]),
       calcul(lType, lignesType(e, q)),
       resultat(lType, [texte(`${LIBELLE_TYPE[q.type]}.`)]),
-      utilise(lLecture, [texte(`${METHODE[q.type]} ${COURS_LECTURE}.`)]),
+      utilise(lLecture, [texte(`${METHODE[q.type]} ${coursLectureContexte(q.type)}.`)]),
       { ...calcul(lLecture, lignesLecture(e, q)), figureHtml: svgPapier(e, q) },
       resultat(lLecture, [...reponseFragments(e, q), texte(".")]),
       piege(lLecture, piegeFragments(e, q)),

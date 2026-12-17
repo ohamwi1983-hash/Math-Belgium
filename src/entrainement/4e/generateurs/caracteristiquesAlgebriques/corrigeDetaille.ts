@@ -40,7 +40,7 @@ import {
   racinesExactesQuadratiqueLatex,
   termesZerosExactsLatex,
 } from "../../ui/formatCaracteristiquesAlgebriques";
-import { COURS_ALGEBRE, lignesPremierDegre, nombreTexte, plusQ, polynome, q, qp, racineCarreeLatex, racineCubiqueLatex, rationnel, sansDoublons, somme } from "../../ui/corrigeChapitre3";
+import { COURS_ETUDE_ALGEBRIQUE, COURS_PARITE, lignesPremierDegre, nombreTexte, plusQ, polynome, q, qp, racineCarreeLatex, racineCubiqueLatex, rationnel, sansDoublons, somme } from "../../ui/corrigeChapitre3";
 
 /**
  * Corrigé détaillé « comme au tableau » de gen13 (étudier algébriquement une fonction de
@@ -220,7 +220,7 @@ function etapeCE(e: Instance): EtapeCorrection[] {
     lignes = [ligne("x\\in\\mathbb{R}", `${NOM_BASE[famille]} existe pour tout réel : aucune condition`)];
   }
   return [
-    utilise(L, [texte(`Seuls un dénominateur (non nul) et une racine carrée (radicande positif ou nul) imposent une condition d'existence ; le carré, le cube, la racine cubique et la valeur absolue n'en imposent aucune ${COURS_ALGEBRE}.`)]),
+    utilise(L, [texte(`Seuls un dénominateur (non nul) et une racine carrée (radicande positif ou nul) imposent une condition d'existence ; le carré, le cube, la racine cubique et la valeur absolue n'en imposent aucune ${COURS_ETUDE_ALGEBRIQUE}.`)]),
     calcul(L, lignes),
     resultat(L, conditions.length === 0 ? [texte("Aucune condition d'existence.")] : [latex(formatCEAttenduesLatex(conditions) as string)]),
     ...(famille === "racine_carree" && a < 0 ? [piege(L, [texte("a est négatif : en divisant l'inégalité par a, son sens s'inverse — le domaine est une demi-droite tournée vers la gauche.")])] : []),
@@ -335,7 +335,7 @@ function etapeParite(e: N1): EtapeCorrection[] {
     }
   }
   return [
-    utilise(L, [texte("f est paire si son domaine est symétrique par rapport à 0 et "), latex("f(-x)=f(x)"), texte(" ; impaire si "), latex("f(-x)=-f(x)"), texte(`. Un seul contre-exemple suffit pour conclure « ni l'une ni l'autre » ${COURS_ALGEBRE}.`)]),
+    utilise(L, [texte("f est paire si son domaine est symétrique par rapport à 0 et "), latex("f(-x)=f(x)"), texte(" ; impaire si "), latex("f(-x)=-f(x)"), texte(`. Un seul contre-exemple suffit pour conclure « ni l'une ni l'autre » ${COURS_PARITE}.`)]),
     calcul(L, lignes),
     resultat(L, [texte(parite === "ni" ? "f n'est ni paire ni impaire." : `f est ${formatPariteLabel(parite)}.`)]),
     ...(b === 0 && famille !== "carre" && famille !== "valeur_absolue" && famille !== "racine_carree" && k !== 0 ? [piege(L, [texte("La fonction de référence est impaire, mais la constante ajoutée détruit cette imparité.")])] : []),
@@ -389,7 +389,7 @@ function etapeIntermediaireN1(e: N1): EtapeCorrection[] {
       break;
   }
   return [
-    utilise(L, [latex(propriete), texte(` ${COURS_ALGEBRE}.`)]),
+    utilise(L, [latex(propriete), texte(` ${COURS_ETUDE_ALGEBRIQUE}.`)]),
     calcul(L, sansDoublons(lignes)),
     resultat(L, [latex(necessiteSeparation(e) ? formatEquationsSepareesLatex(e) : formatEquationDebarrasseeLatex(e))]),
     ...((famille === "carre" || famille === "valeur_absolue") && zerosNiveau1(e).length === 2
@@ -405,7 +405,7 @@ function etapeZerosN1(e: N1): EtapeCorrection[] {
   const zeros = zerosNiveau1(e);
   if (zeros.length === 0) {
     return [
-      utilise(L, [texte(`Un carré, une valeur absolue ou une racine carrée n'est jamais négatif ${COURS_ALGEBRE}.`)]),
+      utilise(L, [texte(`Un carré, une valeur absolue ou une racine carrée n'est jamais négatif ${COURS_ETUDE_ALGEBRIQUE}.`)]),
       calcul(L, [ligne(`${formatEquationIsoleeLatex(e)}`, "équation isolée"), ligne(`${q(K)}<0`, `${NOM_BASE[famille]} ne peut pas valoir un nombre négatif : aucune solution`)]),
       resultat(L, [texte("Aucun zéro.")]),
       piege(L, [texte("Ne pas « résoudre » quand même l'équation isolée : elle n'a aucune solution, il n'y a rien à calculer.")]),
@@ -522,14 +522,14 @@ function etapeValidite(e: N2): EtapeCorrection[] {
   const L = lettre(e, "validite");
   if (e.famille === "racine_carree") {
     return [
-      utilise(L, [texte("Une racine carrée est positive ou nulle : le membre de droite doit l'être aussi (condition de validité, différente du domaine) "), texte(`${COURS_ALGEBRE}.`)]),
+      utilise(L, [texte("Une racine carrée est positive ou nulle : le membre de droite doit l'être aussi (condition de validité, différente du domaine) "), texte(`${COURS_ETUDE_ALGEBRIQUE}.`)]),
       calcul(L, lignesInegalite(-e.c, -e.d, moinsCxD(e))),
       resultat(L, [latex(formatConditionLatex(e.conditionValidite))]),
     ];
   }
   if (e.famille === "valeur_absolue") {
     return [
-      utilise(L, [texte("On distingue deux cas selon le signe de l'intérieur de la valeur absolue : "), latex("|A| = A"), texte(" si "), latex("A \\geq 0"), texte(", "), latex("|A| = -A"), texte(` sinon ${COURS_ALGEBRE}.`)]),
+      utilise(L, [texte("On distingue deux cas selon le signe de l'intérieur de la valeur absolue : "), latex("|A| = A"), texte(" si "), latex("A \\geq 0"), texte(", "), latex("|A| = -A"), texte(` sinon ${COURS_ETUDE_ALGEBRIQUE}.`)]),
       calcul(L, lignesInegalite(e.a, e.b, formatP1Latex(e.a, e.b))),
       resultat(L, [latex(formatConditionLatex(e.conditionValidite))]),
     ];
@@ -566,7 +566,7 @@ function etapeRegroupe(e: N2): EtapeCorrection[] {
     ];
   }
   return [
-    utilise(L, [texte(`${methode.replace(/\.$/, "")} ${COURS_ALGEBRE}.`)]),
+    utilise(L, [texte(`${methode.replace(/\.$/, "")} ${COURS_ETUDE_ALGEBRIQUE}.`)]),
     calcul(L, lignes),
     resultat(L, [latex(formatEquationDeveloppeeLatex(e))]),
     piege(

@@ -22,7 +22,7 @@ import {
   verdictLatex,
 } from "../../ui/formatPortraitRobot";
 import { sensSymetrique, valeurOpposee } from ".";
-import { COURS_ALGEBRE, COURS_FAMILLES, COURS_TRANSFORMATIONS, nombreTexte, q, sansDoublons } from "../../ui/corrigeChapitre3";
+import { COURS_PARITE, COURS_PARITE_VARIATIONS, COURS_SIX_FONCTIONS, COURS_TRANSFORMATIONS_GRAPHIQUES, nombreTexte, q, sansDoublons } from "../../ui/corrigeChapitre3";
 import { figureExpression, grilleCourbes } from "./figures";
 
 /**
@@ -145,16 +145,16 @@ function correctionExpression(e: ExerciceExpression): EtapeCorrection[] {
         ? [texte("Le point de départ donne TH et TV, mais pas a : il faut le second point pour trouver le facteur.")]
         : [texte("Le facteur a se calcule avec un point autre que le point caractéristique, en tenant compte de TV.")];
   return [
-    utilise("a", [texte(`Chaque fonction de référence a un domaine, un ensemble image et des symétries propres ; à distance double du point caractéristique, l'écart vertical est multiplié par 4 pour x², par 2 pour |x|, par 8 pour x³ ${COURS_FAMILLES}.`)]),
+    utilise("a", [texte(`Chaque fonction de référence a un domaine, un ensemble image et des symétries propres ; à distance double du point caractéristique, l'écart vertical est multiplié par 4 pour x², par 2 pour |x|, par 8 pour x³ ${COURS_SIX_FONCTIONS}.`)]),
     calcul("a", lignesFamille(e)),
     resultat("a", [texte(`f est obtenue à partir de la fonction ${NOMS_FAMILLES[c.famille]} `), latex(`x \\mapsto ${referenceLatex(c.famille)}`), texte(".")]),
     ...(e.groupe === "extremum" || e.groupe === "symetrie"
       ? [piege("a", [texte(e.groupe === "extremum" ? "Un extremum et le domaine ℝ ne suffisent pas à distinguer x² de |x| : c'est la comparaison des deux points qui tranche." : "Un centre de symétrie ne suffit pas à distinguer x³ de ∛x : c'est la comparaison des deux points qui tranche.")])]
       : []),
-    utilise("b", [texte(`Le point caractéristique de la fonction de référence (ou son centre, intersection des asymptotes) est amené en (TH ; TV) par les translations ; l'étirement et la symétrie ne le déplacent pas ${COURS_TRANSFORMATIONS}.`)]),
+    utilise("b", [texte(`Le point caractéristique de la fonction de référence (ou son centre, intersection des asymptotes) est amené en (TH ; TV) par les translations ; l'étirement et la symétrie ne le déplacent pas ${COURS_TRANSFORMATIONS_GRAPHIQUES}.`)]),
     calcul("b", lignesTranslations(e)),
     resultat("b", [latex(`\\text{TH} = ${n(c.h)}`), texte(" ; "), latex(`\\text{TV} = ${n(c.k)}`)]),
-    utilise("c", [texte("On écrit "), latex(`f(x) = ${formeAvecALatex(c)}`), texte(` et on trouve a en remplaçant x et f(x) par les coordonnées d'un point connu ${COURS_TRANSFORMATIONS}.`)]),
+    utilise("c", [texte("On écrit "), latex(`f(x) = ${formeAvecALatex(c)}`), texte(` et on trouve a en remplaçant x et f(x) par les coordonnées d'un point connu ${COURS_TRANSFORMATIONS_GRAPHIQUES}.`)]),
     { ...calcul("c", lignesCoefficient(e)), figureHtml: figureExpression(e) },
     resultat("c", [latex(`f(x) = ${expressionLatex(c)}`)]),
     piege("c", piegeC),
@@ -224,14 +224,14 @@ function correctionDeduction(e: ExerciceDeduction): EtapeCorrection[] {
         ? [texte("Une fonction paire inverse le sens de variation : sur "), latex(`[-${n(m)} \\,;\\, 0]`), texte(`, f est ${libelleSens(sensSymetrique(e))}.`)]
         : [texte("Une fonction impaire garde le sens de variation : ne pas l'inverser comme pour une fonction paire.")];
   return [
-    utilise("a", [texte(`f paire : f(−x) = f(x) ; f impaire : f(−x) = −f(x) ${COURS_ALGEBRE}.`)]),
+    utilise("a", [texte(`f paire : f(−x) = f(x) ; f impaire : f(−x) = −f(x) ${COURS_PARITE}.`)]),
     calcul("a", e.parite === "paire" ? [ligne(`f(-${n(p)})=f(${n(p)})`, "f paire"), ligne(`=${n(e.v)}`, "donnée de l'énoncé")] : [ligne(`f(-${n(p)})=-f(${n(p)})`, "f impaire"), ligne(`=-${np(e.v)}`, "donnée de l'énoncé"), ligne(`=${n(valeurOpposee(e))}`)]),
     resultat("a", [latex(`${imageLatex(-p)} = ${n(valeurOpposee(e))}`)]),
     utilise("b", [texte(`Le graphique d'une fonction ${e.parite} est symétrique par rapport à ${e.parite === "paire" ? "l'axe des ordonnées : cette symétrie inverse le sens de variation" : "l'origine : cette symétrie garde le sens de variation"}. On le démontre avec deux nombres de [−m ; 0].`)]),
     calcul("b", lignesSens),
     resultat("b", [texte(`f est ${libelleSens(sensSymetrique(e))} sur `), latex(`[-${n(m)} \\,;\\, 0]`), texte(".")]),
     ...(ci.verdict !== "indetermine" && cv.verdict !== "indetermine" ? [piege("b", piegeTexte)] : []),
-    utilise("c", [texte(`On ramène les deux nombres dans un intervalle où le sens de variation est connu (avec la parité), puis on compare ${COURS_ALGEBRE}.`)]),
+    utilise("c", [texte(`On ramène les deux nombres dans un intervalle où le sens de variation est connu (avec la parité), puis on compare ${COURS_PARITE_VARIATIONS}.`)]),
     calcul("c", lignesComparaison(e, ci.x1, ci.x2, ci.verdict)),
     resultat("c", verdictLatex(ci.verdict, g1, d1)),
     ...(ci.verdict === "indetermine" ? [piege("c", piegeTexte)] : []),

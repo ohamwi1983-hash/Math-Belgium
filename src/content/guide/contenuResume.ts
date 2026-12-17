@@ -6,15 +6,15 @@ export const CONTENU: ResumeContenu = {
  "chiffres": {
   "annees": 5,
   "chapitres": 41,
-  "points": 449,
+  "points": 461,
   "exercices": 650,
   "quiz": 35,
   "ateliers": 293,
-  "exemples": 1507,
+  "exemples": 1516,
   "demonstrations": 402,
-  "cartes": 1606,
+  "cartes": 1630,
   "mots": 2142,
-  "figures": 769
+  "figures": 790
  },
  "annees": [
   {
@@ -44,11 +44,11 @@ export const CONTENU: ResumeContenu = {
     {
      "slug": "caracteristiques-fonctions-reference",
      "titre": "Caractéristiques d'une fonction et fonctions de référence",
-     "points": 4,
+     "points": 16,
      "exercices": 10,
      "ateliers": 7,
-     "exemples": 14,
-     "cartes": 14,
+     "exemples": 23,
+     "cartes": 38,
      "mots": 54
     },
     {

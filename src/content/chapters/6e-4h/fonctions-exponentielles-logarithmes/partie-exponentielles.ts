@@ -380,7 +380,7 @@ export const sectionsExponentielles: ChapterSection[] = [
         kind: 'rappel',
         label: 'Ce que tu sais déjà',
         items: [
-          R`Les transformations de la 4e ([[4e/caracteristiques-fonctions-reference#transformer]]) marchent aussi ici. $f(x - c)$ : **translation** de $c$ vers la droite. $f(x) + d$ : translation de $d$ vers le haut.`,
+          R`Les transformations de la 4e ([[4e/caracteristiques-fonctions-reference#transformations]]) marchent aussi ici. $f(x - c)$ : **translation** de $c$ vers la droite. $f(x) + d$ : translation de $d$ vers le haut.`,
           R`$k \cdot f(x)$ : **étirement** vertical de facteur $k$. $-f(x)$ : **symétrie** par rapport à l'axe horizontal.`,
         ],
       },

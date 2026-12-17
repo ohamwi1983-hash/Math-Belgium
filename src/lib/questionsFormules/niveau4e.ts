@@ -168,7 +168,7 @@ export const FORMULES_4E: BanqueFormules = {
 
   // ── Ch. 3 — Caractéristiques d'une fonction et fonctions de référence ──────────────────────────
   'caracteristiques-fonctions-reference': {
-    lire: [
+    'image-zeros': [
       {
         id: r`paire : $f(-a)=f(a)$ — symétrie d'axe Oy`,
         enonce: r`Donne la définition d'une fonction paire et celle d'une fonction impaire. Quelle symétrie présente le graphique dans chaque cas ?`,
@@ -179,6 +179,8 @@ export const FORMULES_4E: BanqueFormules = {
         enonce: r`Comment lit-on sur un graphique l'image d'un réel $a$ ? Et les antécédents d'un réel $k$ ?`,
         corrige: r`Image de $a$ : $f(a)$, l'ordonnée du point de la courbe d'abscisse $a$. Antécédents de $k$ : les abscisses des points de la courbe situés à la hauteur $k$.`,
       },
+    ],
+    'resoudre-graphiquement': [
       {
         id: r`$f(x) > k$ : les $x$ où la courbe est au-dessus de la droite $y = k$`,
         enonce: r`Comment résout-on graphiquement l'inéquation $f(x) > k$ ?`,
@@ -210,7 +212,7 @@ export const FORMULES_4E: BanqueFormules = {
         ],
       },
     ],
-    transformer: [
+    transformations: [
       {
         id: r`$f(x) = SOX \cdot \dfrac{EV}{CV} \cdot g\left(SOY \cdot \dfrac{CH}{EH}\cdot(x-TH)\right)+TV$`,
         enonce: r`Écris la formule unifiée qui exprime une fonction transformée $f$ à partir de la fonction de référence $g$ et des huit paramètres TH, TV, CH, EH, EV, CV, SOX et SOY.`,

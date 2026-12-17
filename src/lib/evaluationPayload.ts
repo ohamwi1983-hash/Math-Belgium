@@ -337,13 +337,13 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'equations-inequations-second-degre', sectionId: 'inconnue-denominateur', quizTheme: 'inconnueDenominateur', label: '', quizChapitre: 2 },
   { chapitreSlug: 'equations-inequations-second-degre', sectionId: 'inequations-rationnelles', quizTheme: 'inequationsRationnelles', label: '', quizChapitre: 2 },
   { chapitreSlug: 'equations-inequations-second-degre', sectionId: 'contexte', quizTheme: 'enContexte', label: '', quizChapitre: 2 },
-  { chapitreSlug: 'caracteristiques-fonctions-reference', sectionId: 'lire', quizTheme: 'vocabulaire', label: 'Vocabulaire', quizChapitre: 3 },
+  { chapitreSlug: 'caracteristiques-fonctions-reference', sectionId: 'image-zeros', quizTheme: 'vocabulaire', label: 'Vocabulaire', quizChapitre: 3 },
   { chapitreSlug: 'caracteristiques-fonctions-reference', sectionId: 'algebrique', quizTheme: 'sixFonctions', label: 'Les 6 fonctions de référence', quizChapitre: 3 },
   { chapitreSlug: 'caracteristiques-fonctions-reference', sectionId: 'algebrique', quizTheme: 'carreCube', label: 'Carré et cube', quizChapitre: 3 },
   { chapitreSlug: 'caracteristiques-fonctions-reference', sectionId: 'algebrique', quizTheme: 'racines', label: 'Racines carrée et cubique', quizChapitre: 3 },
   { chapitreSlug: 'caracteristiques-fonctions-reference', sectionId: 'algebrique', quizTheme: 'inverse', label: 'Inverse', quizChapitre: 3 },
   { chapitreSlug: 'caracteristiques-fonctions-reference', sectionId: 'algebrique', quizTheme: 'valeurAbsolue', label: 'Valeur absolue', quizChapitre: 3 },
-  { chapitreSlug: 'caracteristiques-fonctions-reference', sectionId: 'transformer', quizTheme: 'transformations', label: '', quizChapitre: 3 },
+  { chapitreSlug: 'caracteristiques-fonctions-reference', sectionId: 'transformations', quizTheme: 'transformations', label: '', quizChapitre: 3 },
   { chapitreSlug: 'statistique-descriptive', sectionId: 'frequences', quizTheme: 'effectifsFrequences', label: '', quizChapitre: 4 },
   { chapitreSlug: 'statistique-descriptive', sectionId: 'histogramme', quizTheme: 'graphiques', label: '', quizChapitre: 4 },
   { chapitreSlug: 'statistique-descriptive', sectionId: 'moyenne', quizTheme: 'moyenne', label: '', quizChapitre: 4 },
@@ -1592,9 +1592,35 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
   // Appariement PAR CLÉ (build strict : `CHAPITRES_ENONCES_VERIFIES`) — la clé est le badge du bloc
   // d'exemple du cours (`src/content/chapters/4e/caracteristiques-fonctions-reference.ts`).
   'caracteristiques-fonctions-reference': {
-    lire: [
+    // Redécoupage du 17/12/2026 (16 points) : énoncés rangés sous l'id ACTUEL du point de leur exemple.
+    'definition-fonction': [
+      { cle: 'a comme carré', enonce: "Explique pourquoi la relation « a comme carré » est une fonction, alors que la relation « est le carré de » n'en est pas une. Montre-le aussi sur les courbes de $y = x^2$ et de $y^2 = x$, à l'aide d'une droite verticale." },
+    ],
+    domaine: [
+      { cle: 'lire un domaine en trois morceaux', enonce: "La courbe d'une fonction f a trois morceaux : une asymptote verticale en $x = -1$, un rond plein en $(3\\,;1{,}25)$ qui termine le deuxième morceau, puis un troisième morceau qui commence par un rond vide en $(4\\,;-1)$. Détermine le domaine de f : écris chaque morceau par une inégalité et par un intervalle, puis donne $\\text{dom}\\,f$." },
+    ],
+    'image-zeros': [
+      { cle: 'tout lire sur une même courbe', enonce: "Sur le graphique de $f(x) = \\dfrac{(x+3)(x-1)(x-4)}{4}$, lis les zéros de f, son ordonnée à l'origine, l'image de 2 et les antécédents de $-2{,}5$. Donne aussi le signe de $f(x)$." },
+    ],
+    parite: [
+      { cle: 'vérifier la parité par le calcul', enonce: "Étudie la parité de $f(x) = x^3 - 4x$, de $g(x) = x^2 + 1$ et de $h(x) = x^2 + x$ : chacune est-elle paire, impaire, ou ni l'une ni l'autre ? Justifie par un calcul ou par un contre-exemple." },
+    ],
+    variations: [
+      { cle: 'un maximum qui change', enonce: "La fonction $f(x) = 0{,}1x^3 - 1{,}2x$ est représentée sur $[-5\\,;5]$. Donne ses variations, puis son maximum et son minimum sur $[-3\\,;3]$ et sur $[-5\\,;5]$." },
+    ],
+    'resoudre-graphiquement': [
       { cle: 'résoudre graphiquement', enonce: "À l'aide du graphique de la fonction $f(x) = (x-1)^2 - 2$, définie sur ℝ, résous graphiquement $f(x) = 2$ et $f(x) > 2$, puis donne son ensemble image." },
       { cle: 'comparer deux fonctions', enonce: "On trace sur un même graphique les fonctions $f(x) = (x-1)^2 - 2$ et $g(x) = x - 1$. Résous graphiquement $f(x) = g(x)$ et $f(x) > g(x)$." },
+      { cle: 'quand on ne sait pas calculer', enonce: "À l'aide de la courbe de $f(x) = x^3 - 3x$, donne des valeurs approchées des solutions de $x^3 - 3x = 1$, puis les solutions exactes de $x^3 - 3x = x$." },
+    ],
+    racines: [
+      { cle: 'le domaine et le zéro', enonce: "Donne le domaine et le zéro de $f(x) = \\sqrt{x+3}$, de $g(x) = \\sqrt{2-x}$ et de $h(x) = -\\sqrt{x+3}$." },
+    ],
+    inverse: [
+      { cle: 'un rectangle d', enonce: "Un rectangle a une aire de 12 cm². Sa base mesure b cm et sa hauteur h cm. Exprime h en fonction de b et donne le domaine imposé par la situation, puis trouve la base quand $h = 2{,}5$." },
+    ],
+    'valeur-absolue': [
+      { cle: 'la courbe de |x', enonce: "Trace la courbe de $|x^2 - 2x - 3|$ à partir de celle de $x^2 - 2x - 3$. Explique ce que devient la partie de la courbe située sous l'axe Ox." },
     ],
     algebrique: [
       { cle: 'valeur absolue — deux équations', enonce: "Étudie algébriquement la fonction $f(x) = |2x-3| - 5$ : détermine sa condition d'existence, son domaine de définition et ses zéros." },
@@ -1603,16 +1629,21 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
       { cle: 'inverse', enonce: "Étudie algébriquement la fonction $f(x) = \\dfrac{1}{2x+4} - \\dfrac{1}{3}$ : détermine sa condition d'existence, son domaine de définition et ses zéros." },
       { cle: 'racine carrée', enonce: "Étudie algébriquement la fonction $f(x) = \\sqrt{2x-4} - \\dfrac{1}{2}$ : détermine sa condition d'existence, son domaine de définition et ses zéros." },
     ],
-    transformer: [
+    transformations: [
       { cle: 'lire les 8 paramètres', enonce: "Pour $f(x) = -2\\sqrt{-2(x-1)} + 3$, identifie les paramètres de la formule unifiée (avec $g(x) = \\sqrt{x}$), détermine le domaine et le point caractéristique, puis construis la courbe étape par étape à partir de $\\sqrt{x}$." },
+      { cle: 'inverse, translations', enonce: "Pour $f(x) = \\dfrac{1}{x-3} + 2$, identifie les transformations (TH et TV) appliquées à la fonction de référence $x \\mapsto \\dfrac{1}{x}$, puis donne les équations des asymptotes de son graphique." },
+    ],
+    'forme-canonique': [
       { cle: 'racine carrée — coefficient sous la racine', enonce: "Écris $f(x) = \\sqrt{4x-8}$ sous forme canonique en mettant le coefficient de $x$ en évidence sous la racine, puis donne CH et TH." },
       { cle: 'cube — coefficient de x', enonce: "Écris $f(x) = (2x-6)^3$ sous forme canonique en mettant le coefficient de $x$ en évidence dans le cube, puis donne CH et TH." },
-      { cle: 'inverse, translations', enonce: "Pour $f(x) = \\dfrac{1}{x-3} + 2$, identifie les transformations (TH et TV) appliquées à la fonction de référence $x \\mapsto \\dfrac{1}{x}$, puis donne les équations des asymptotes de son graphique." },
       { cle: 'inverse — division', enonce: "Écris $f(x) = \\dfrac{2x+7}{x+3}$ sous la forme $\\dfrac{1}{x-TH} + TV$ en faisant apparaître $x+3$ au numérateur, puis donne TH et TV." },
       { cle: 'valeur absolue — facteur commun', enonce: "Écris $f(x) = |2x+6|$ sous la forme $EV \\cdot |x-TH| + TV$, puis donne TH, EV et TV." },
+    ],
+    'domaine-image-transformee': [
       { cle: 'suivre le domaine', enonce: "Une fonction $f$ a pour domaine $\\text{dom}\\,f = \\mathopen{]}-5\\,;\\,3]$ et pour ensemble image $\\text{im}\\,f = [-2\\,;\\,+\\infty\\mathclose{[}$. Son graphique subit une symétrie d'axe Ox (SOX), puis une translation horizontale TH de $-5$ ; on note $g$ la fonction obtenue. Détermine le domaine et l'ensemble image de $g$." },
     ],
   },
+
   // Appariement PAR CLÉ (build strict) — clé = badge ou label du bloc d'exemple du cours
   // (`src/content/chapters/4e/statistique-descriptive.ts`).
   'statistique-descriptive': {
@@ -4336,24 +4367,28 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
     ],
   },
   'caracteristiques-fonctions-reference': {
-    lire: [
-      {
-        enonce:
-          "Pourquoi un maximum (ou un minimum) d'une fonction n'est-il jamais une propriété absolue, mais toujours relative à un intervalle ?",
-        corrige:
-          "Un maximum sur $[c\\,;\\,d]$ est défini comme la plus grande valeur atteinte par f **sur cet intervalle précis**, pas sur tout son domaine. Si on restreint la fenêtre d'observation, le point qui réalisait ce maximum peut se retrouver hors du nouvel intervalle : une même courbe peut donc avoir un maximum de 3 sur $[-9\\,;\\,2]$, puis un maximum tout différent sur $[-8\\,;\\,0]$, simplement parce que le point le plus haut de la première fenêtre n'appartient pas à la seconde.",
-      },
+    domaine: [
       {
         enonce:
           "Un même symbole en cercle sur un graphique peut signifier trois choses différentes. Explique la différence entre un « trou » et un « point redéfini ».",
         corrige:
           "Un trou (deux cercles vides, des deux côtés) signifie que cette valeur est réellement **exclue du domaine** : la fonction n'y est pas définie du tout. Un point redéfini a l'air pareil à première vue (deux cercles vides, apparence de coupure), mais un point plein isolé apparaît ailleurs sur la même verticale : la valeur appartient bien au domaine, elle a juste une image qui ne suit pas la continuité apparente de la courbe autour d'elle.",
       },
+    ],
+    parite: [
       {
         enonce:
           "Pourquoi dit-on qu'une fonction paire a Oy comme axe de symétrie, alors qu'une fonction impaire a l'origine comme centre de symétrie ? Quelle est la différence géométrique entre ces deux symétries ?",
         corrige:
           "Pour une fonction paire, $f(-a)=f(a)$ : les points d'abscisses opposées ont la même hauteur, exactement comme un reflet dans un miroir posé sur l'axe Oy — une symétrie axiale. Pour une fonction impaire, $f(-a)=-f(a)$ : les points d'abscisses opposées ont des hauteurs opposées, ce qui correspond à une rotation d'un demi-tour (180°) autour de l'origine — une symétrie centrale, pas un reflet dans un miroir.",
+      },
+    ],
+    variations: [
+      {
+        enonce:
+          "Pourquoi un maximum (ou un minimum) d'une fonction n'est-il jamais une propriété absolue, mais toujours relative à un intervalle ?",
+        corrige:
+          "Un maximum sur $[c\\,;\\,d]$ est défini comme la plus grande valeur atteinte par f **sur cet intervalle précis**, pas sur tout son domaine. Si on restreint la fenêtre d'observation, le point qui réalisait ce maximum peut se retrouver hors du nouvel intervalle : une même courbe peut donc avoir un maximum de 3 sur $[-9\\,;\\,2]$, puis un maximum tout différent sur $[-8\\,;\\,0]$, simplement parce que le point le plus haut de la première fenêtre n'appartient pas à la seconde.",
       },
     ],
     algebrique: [
@@ -4376,7 +4411,7 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
           "L'image de la famille carrée est $[0\\,;\\,{+\\infty}[$ : elle ne prend jamais de valeur négative, donc $P(x)^2=K$ n'a aucune solution si $K<0$. L'image de la famille inverse est $\\mathbb{R}\\setminus\\{0\\}$ : elle prend aussi bien des valeurs positives que négatives (en s'approchant de 0 sans jamais l'atteindre), donc $1/P(x)=K$ reste toujours résoluble, quel que soit le signe de K — d'où exactement 1 zéro dans tous les cas.",
       },
     ],
-    transformer: [
+    transformations: [
       {
         enonce:
           "Pourquoi le point caractéristique d'une courbe transformée reste-t-il toujours exactement en x = TH, quels que soient les réglages de CH, EH, EV, CV, SOX ou SOY ?",

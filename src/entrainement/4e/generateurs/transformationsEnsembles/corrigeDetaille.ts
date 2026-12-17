@@ -3,7 +3,7 @@ import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } f
 import type { Axe, ExerciceTransformationsEnsembles, Intervalle, Transformation, TypeTransformation } from "../../core/transformationsEnsembles.types";
 import { appliquer, axeDe, ensembleDeDepart, ensembleFinal, natureDe, transformationsDeLAxe } from "../../moteur/modeleTransformationsEnsembles";
 import { DOM_F, DOM_G, IM_F, IM_G, ensembleGLatex, intervalleLatex, nombreLatex, sigleTransformation } from "../../ui/formatTransformationsEnsembles";
-import { COURS_TRANSFORMATIONS, nombreTexte } from "../../ui/corrigeChapitre3";
+import { COURS_DOMAINE_IMAGE, nombreTexte } from "../../ui/corrigeChapitre3";
 
 /**
  * Corrigé détaillé « comme au tableau » de gen72 (domaine et ensemble image après transformations)
@@ -51,7 +51,7 @@ function etapeClassement(e: E): EtapeCorrection[] {
       latex("x"),
       texte(" de chaque point : elle agit sur le domaine. Une transformation verticale (TV, SOX, EV, CV) change l'ordonnée "),
       latex("y"),
-      texte(` : elle agit sur l'ensemble image ${COURS_TRANSFORMATIONS}.`),
+      texte(` : elle agit sur l'ensemble image ${COURS_DOMAINE_IMAGE}.`),
     ]),
     calcul("a", lignes, [texte("Effet de chaque transformation sur un point "), latex("(x\\,;\\,y)"), texte(" du graphique de f :")]),
     resultat("a", [texte(`Domaine : ${liste(h)} ; ensemble image : ${liste(v)}.`)]),
@@ -102,7 +102,7 @@ function etapeAxe(e: E, axe: Axe, lettre: string): EtapeCorrection[] {
   const final = ensembleFinal(e, axe);
   if (liste.length === 0) {
     return [
-      utilise(lettre, [texte(`Seules les transformations ${axe === "H" ? "horizontales (TH, SOY, EH, CH)" : "verticales (TV, SOX, EV, CV)"} modifient ${nom} ${COURS_TRANSFORMATIONS}.`)]),
+      utilise(lettre, [texte(`Seules les transformations ${axe === "H" ? "horizontales (TH, SOY, EH, CH)" : "verticales (TV, SOX, EV, CV)"} modifient ${nom} ${COURS_DOMAINE_IMAGE}.`)]),
       calcul(lettre, [ligne(`${ensembleGLatex(axe)}=${nomF}=${intervalleLatex(depart)}`, `aucune transformation ${axe === "H" ? "horizontale" : "verticale"} dans la liste`)]),
       resultat(lettre, [latex(`${ensembleGLatex(axe)}=${intervalleLatex(final)}`)]),
     ];
@@ -127,7 +127,7 @@ function etapeAxe(e: E, axe: Axe, lettre: string): EtapeCorrection[] {
   });
   const infini = [depart.gauche, depart.droite].some((b) => !Number.isFinite(b));
   return [
-    utilise(lettre, [texte(`On applique, dans l'ordre de la liste, les seules transformations qui modifient ${nom}, chacune à l'intervalle obtenu juste avant. Règles sur les bornes : ${regles}${infini ? " ; une borne infinie reste infinie, avec un crochet ouvert" : ""} ${COURS_TRANSFORMATIONS}.`)]),
+    utilise(lettre, [texte(`On applique, dans l'ordre de la liste, les seules transformations qui modifient ${nom}, chacune à l'intervalle obtenu juste avant. Règles sur les bornes : ${regles}${infini ? " ; une borne infinie reste infinie, avec un crochet ouvert" : ""} ${COURS_DOMAINE_IMAGE}.`)]),
     calcul(lettre, lignes),
     resultat(lettre, [latex(`${ensembleGLatex(axe)}=${intervalleLatex(final)}`)]),
     ...verificationAxe(e, axe, lettre),
