@@ -693,7 +693,7 @@ async function parcoursEleve(browser, { mobile, sombre }) {
     await page.keyboard.press('Escape')
 
     // 11. Démonstration (6e, analyse combinatoire) : refaite pas à pas.
-    await aller(page, '/6e-6h/analyse-combinatoire?aides=1#denombrementfondamental', 'dialog.pc-panneau[open]')
+    await aller(page, '/6e-6h/analyse-combinatoire?aides=1#arrangements-simples', 'dialog.pc-panneau[open]')
     await choisir(page, 'Montre-moi ce que tu n’as pas compris')
     const demo = dialogue(page).locator('.pc-passage-bouton', { hasText: 'Démonstration' }).first()
     verifier((await demo.count()) === 1, 'liste : une démonstration du point')
