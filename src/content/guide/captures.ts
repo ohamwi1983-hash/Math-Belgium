@@ -934,37 +934,37 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
  "evaluation": {
   "fichier": "evaluation.webp",
   "largeur": 1280,
-  "hauteur": 900,
+  "hauteur": 1000,
   "reperes": {
    "nom": {
     "x": 9.5,
-    "y": 29.2,
+    "y": 26.3,
     "l": 62.5,
-    "h": 2.1
+    "h": 1.8
    },
    "chapitres": {
     "x": 8,
-    "y": 53.3,
+    "y": 57.9,
     "l": 90.2,
-    "h": 29.1
+    "h": 26.2
    },
    "evaluationExamen": {
     "x": 9.5,
-    "y": 76.4,
+    "y": 78.7,
     "l": 7.4,
-    "h": 4.3
+    "h": 3.8
    },
    "series": {
-    "x": 41.7,
-    "y": 76.6,
+    "x": 41.6,
+    "y": 78.8,
     "l": 2.8,
-    "h": 4
+    "h": 3.6
    },
    "catalogue": {
     "x": 8,
-    "y": 90.6,
+    "y": 91.5,
     "l": 58.6,
-    "h": 126.6
+    "h": 152.4
    }
   }
  },
@@ -2742,6 +2742,12 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
  },
  "pb-horaire": {
   "fichier": "pb-horaire.webp",
+  "largeur": 990,
+  "hauteur": 557,
+  "reperes": {}
+ },
+ "pb-nom-documents": {
+  "fichier": "pb-nom-documents.webp",
   "largeur": 990,
   "hauteur": 557,
   "reperes": {}

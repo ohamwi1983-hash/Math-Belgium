@@ -428,7 +428,7 @@ export const FICHES_PROFESSEUR: Fiche[] = [
     minutes: 3,
     intro: 'Le panneau « Créer une évaluation ou un examen » compose le document, répartit les points et sort tous les fichiers d’un coup.',
     etapes: [
-      'En haut : **Nom du document**, classe et date ; puis le niveau et les chapitres (plusieurs possibles).',
+      'En haut : **Titre (imprimé)**, classe, date et **Nom du fichier** (« 12 – 6e B – Interro… », numéro automatique) ; puis le niveau et les chapitres (plusieurs possibles).',
       'Composez : **Façons de composer** (« Évaluation équilibrée », « Sur quelques notions », « Préparer l’évaluation » selon les compétences, « Sur mesure ») ou le catalogue, point par point, filtré par Connaître / Appliquer / Transférer.',
       '**Séries** : − / + pour une série B, C… ; « Différent pour chaque série » se règle sur chaque ligne.',
       '**Options** : cochez **Version aménagée en plus** (même énoncé, mêmes points, mise en page adaptée) ; aussi le formulaire en annexe, deux colonnes.',

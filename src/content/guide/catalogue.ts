@@ -139,7 +139,7 @@ export const DOMAINES_PROFESSEUR: Domaine[] = [
       { titre: 'Examen', texte: 'Parties, total fixé, heure, durée, consignes ; votre répartition gardée.', ou: 'Document : Examen', fiche: 'examen' },
       { titre: 'Options du document', texte: 'Formulaire en annexe, table de la loi normale, deux colonnes.', ou: 'Panneau › Options', galerie: 'options-document' },
       { titre: 'Théorie et vrai / faux', texte: 'Formule, ou formule + démonstration ; affirmations vrai / faux.', ou: 'Onglet Connaître' },
-      { titre: 'Document en cours', texte: 'Nom, classe, date ; « Reprendre » ; « Tout effacer ».', ou: 'Panneau › Document' },
+      { titre: 'Document en cours', texte: 'Titre imprimé, nom du fichier (« 12 – 4e B – … », numéro automatique), classe, date ; « Reprendre » ; « Tout effacer ».', ou: 'Panneau › Document', nouveau: true },
       { titre: 'Enregistrer, versions', texte: 'Avec les questions ; rattaché à une classe ; ses versions.', ou: 'Panneau › Enregistrer' },
       { titre: 'Avertissement de période', texte: '« Comptera pour la période 3 », « Peu de temps pour corriger ».', ou: 'Depuis Mes classes' },
     ],
@@ -218,7 +218,7 @@ export const DOMAINES_PROFESSEUR: Domaine[] = [
     fiches: ['partager'],
     vignette: { capture: 'coffre', legende: 'Enregistrés, partages, projections annotées.' },
     possibilites: [
-      { titre: 'Retrouver vos documents', texte: 'Recherche, filtres, rangés par date ou par chapitre.', ou: 'Mes documents' },
+      { titre: 'Retrouver vos documents', texte: 'Recherche ; filtres par type, niveau et classe ; triés par nom ou par date, ou rangés par chapitre.', ou: 'Mes documents', nouveau: true },
       { titre: 'Réimprimer sans recomposer', texte: 'Les questions sont gardées telles quelles.', ou: 'Fiche d’un document' },
       { titre: 'Ouvrir, renommer, dupliquer', texte: 'Rouvrir dans le panneau, renommer, supprimer.', ou: 'Fiche d’un document' },
       { titre: 'Versions et classe', texte: 'Les versions d’un document ; sa classe du carnet.', ou: 'Fiche d’un document' },
@@ -232,7 +232,7 @@ export const DOMAINES_PROFESSEUR: Domaine[] = [
     icone: 'reglage',
     ton: 'plan',
     phrase: 'À régler une fois, en début d’année.',
-    ou: 'Réglages (profil, en-tête des copies, ordre des chapitres, agenda, compte)',
+    ou: 'Réglages (profil, en-tête des copies, ordre des chapitres, nom des documents, agenda, compte)',
     fiches: ['ordre-chapitres', 'en-tete-copies'],
     vignette: { capture: 'profil-ordre', legende: 'Mon ordre des chapitres et l’en-tête des copies.' },
     possibilites: [
@@ -242,6 +242,7 @@ export const DOMAINES_PROFESSEUR: Domaine[] = [
       { titre: 'Réglages de l’agenda', texte: 'Rubriques du texte pour l’agenda scolaire.', ou: 'Réglages' },
       { titre: 'Mon compte', texte: 'Adresse e-mail, mot de passe, suppression du compte.', ou: 'Réglages' },
       { titre: 'Mon ordre des points', texte: 'Dans un chapitre, vos points dans votre ordre et ceux que vous ne voyez pas masqués pour vos élèves ; les points sont renumérotés dans votre ordre (un point masqué n’a pas de numéro).', ou: 'Réglages › Mon ordre des chapitres › Ordre des points', fiche: 'ordre-chapitres', nouveau: true },
+      { titre: 'Nom des documents enregistrés', texte: 'Ce que contient le nom proposé à vos documents (numéro, classe, titre ; date, type, chapitre), dans quel ordre, avec quel séparateur.', ou: 'Réglages › Nom des documents enregistrés', nouveau: true },
     ],
   },
 ]

@@ -147,7 +147,7 @@ export function NomDocumentsCarte({ client, proprietaire }: { client: SupabaseCl
         <p className="profil-intro">
           Quand vous enregistrez une évaluation, un examen, une feuille d'exercices ou une remédiation, le site propose un <strong>nom de fichier</strong> (dans Mes documents et pour les fichiers
           téléchargés), distinct du titre imprimé sur le document. Choisissez ce qu'il contient et dans quel ordre. Le numéro est automatique (1, 2, 3… dans l'ordre de création de vos
-          documents) ; vous pouvez toujours changer le nom avant d'enregistrer. Ce réglage ne renomme jamais un document déjà enregistré.
+          documents), et vous pouvez toujours changer le nom avant d'enregistrer. Ce réglage ne renomme jamais un document déjà enregistré.
         </p>
 
         {lecture.etat === 'chargement' && <p className="compte-vide">Chargement…</p>}
@@ -236,8 +236,8 @@ export function NomDocumentsCarte({ client, proprietaire }: { client: SupabaseCl
               <span className="nom-docs-apercu-texte" data-apercu="nom">
                 {apercu}
               </span>
-              <span className="nom-docs-fichier">Fichier téléchargé : {nomFichierDocument(apercu, 'corrigé', 'pdf', format.separateur)}</span>
-              {format.elements.includes('classe') && <span className="nom-docs-fichier">Sans classe : {composerNom(format, { ...EXEMPLE, classe: null })}</span>}
+              <span className="nom-docs-fichier">Fichier téléchargé : {nomFichierDocument(apercu, 'corrigé', 'pdf', format.separateur)}</span>
+              {format.elements.includes('classe') && <span className="nom-docs-fichier">Sans classe : {composerNom(format, { ...EXEMPLE, classe: null })}</span>}
             </p>
 
             <div className="profil-actions">

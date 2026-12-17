@@ -298,11 +298,25 @@ export function scenes(o) {
     scene('pb-docs-liste', async (p, base, sc) => {
       await aller(p, base, '/guide', null)
       await enregistrerEvaluation(p, base)
+      // Deux autres documents rattachés à une classe (17/12/2026) : noms « numéro – classe – titre », filtre « Classe ».
+      for (const [classe, cid, titre] of [
+        ['6e B', C6B, 'Interro — équations logarithmiques'],
+        ['6e B', C6B, 'Bilan — logarithmes'],
+      ]) {
+        await p.goto(base + `/evaluation?matiere=6e-6h~fonctions-logarithmes:proprietes,equations&classe=${encodeURIComponent(classe)}&cid=${cid}`)
+        await p.waitForSelector('.conc-generer', { timeout: 60000 })
+        await pause(p, 1500)
+        await p.locator('#eval-titre').fill(titre)
+        await p.locator('.conc-generer').first().click()
+        await p.waitForFunction(() => document.querySelectorAll('.admin-eval-documents li').length >= 2, null, { timeout: 120000 })
+        await p.locator('.conc-actions-secondaires button', { hasText: 'Enregistrer dans mes documents' }).click()
+        await p.waitForFunction(() => /enregistré dans vos documents/.test(document.querySelector('.conc-actions')?.textContent ?? ''), null, { timeout: 30000 })
+      }
       await p.goto(base + '/coffre', { waitUntil: 'networkidle' }).catch(() => {})
       await p.waitForSelector('.coffre-fiche', { timeout: 30000 })
       await pause(p, 800)
-      await p.locator('.coffre-fiche button', { hasText: 'Dupliquer' }).first().click()
-      await pause(p, 1500)
+      await p.locator('select[data-action="trier"]').selectOption('nom')
+      await pause(p, 600)
       await cadrer(p, sc, 'h1', { x: 280, largeur: 990, marge: 30 })
     }),
     scene(
@@ -388,6 +402,12 @@ export function scenes(o) {
       await p.locator('.ordre-fleche', { hasText: 'Descendre' }).nth(1).click()
       await pause(p, 400)
       await cadrer(p, sc, '.ordre-carte ol', { x: 280, largeur: 990, marge: 150 })
+    }),
+    scene('pb-nom-documents', async (p, base, sc) => {
+      await aller(p, base, '/profil#nom-documents', '#nom-documents .nom-docs-liste')
+      await pause(p, 600)
+      // Les éléments du nom, « Ajouter », le séparateur et l'aperçu (le texte d'introduction reste au-dessus).
+      await cadrer(p, sc, '#nom-documents .nom-docs-liste', { x: 280, largeur: 990, marge: 56 })
     }),
     scene('pb-ordre-points', async (p, base, sc) => {
       await aller(p, base, '/profil#ordre-chapitres', '.ordre-carte')

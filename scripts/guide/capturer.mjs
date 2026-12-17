@@ -797,7 +797,8 @@ const SCENES = [
   {
     id: 'evaluation',
     qui: 'prof',
-    vue: [1280, 900],
+    // 1 000 px de haut depuis le 17/12/2026 : la ligne « N° du document · Nom du fichier » pousse le catalogue (repère 2).
+    vue: [1280, 1000],
     url: '/evaluation?matiere=6e-6h~fonctions-logarithmes:proprietes,equations&classe=6e%20B',
     attendre: '.conc-generer',
     preparer: async (p) => {
@@ -810,7 +811,7 @@ const SCENES = [
       await p.evaluate(() => window.scrollTo(0, 0))
     },
     reperes: {
-      nom: 'label:has-text("Nom du document")',
+      nom: 'label:has-text("Titre (imprimé)")',
       chapitres: '.conc-entete',
       evaluationExamen: '.admin-eval-segment >> nth=0',
       series: 'button[aria-label="Augmenter — séries"]',

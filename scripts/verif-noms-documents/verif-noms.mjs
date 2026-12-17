@@ -134,8 +134,8 @@ async function enregistrer(page, nouveau = false) {
 const titre = (page) => page.locator('#eval-titre').inputValue()
 const nom = (page) => page.locator('#eval-nom-fichier').inputValue()
 const numero = (page) => page.locator('#eval-numero-document').inputValue()
-async function telecharger(page, locator) {
-  const [d] = await Promise.all([page.waitForEvent('download'), locator.click()])
+async function telecharger(page, locator, timeout = 30000) {
+  const [d] = await Promise.all([page.waitForEvent('download', { timeout }), locator.click()])
   const chemin = await d.path()
   return { nom: d.suggestedFilename(), contenu: chemin ? await readFile(chemin) : null }
 }
@@ -171,7 +171,7 @@ async function phasePanneau(browser) {
   verifier(html.includes('Interro second degré') && !/<body[\s\S]*1 – 4e A – Interro/.test(html), 'titre IMPRIMÉ inchangé (aucun nom dans le corps)')
   const corrige = await telecharger(page, page.locator('.admin-eval-documents li', { hasText: 'Série A — corrigé' }).locator('button', { hasText: 'Télécharger' }).first())
   verifier(corrige.nom === '1 – 4e A – Interro second degré – série A – corrigé.html', `corrigé : « ${corrige.nom} »`)
-  const word = await telecharger(page, page.locator('.admin-eval-documents li', { hasText: 'Série A — corrigé' }).locator('button', { hasText: /Word/ }).first())
+  const word = await telecharger(page, page.locator('.admin-eval-documents li', { hasText: 'Série A — corrigé' }).locator('button', { hasText: /Word/ }).first(), 180000)
   verifier(word.nom === '1 – 4e A – Interro second degré – série A – corrigé.docx', `Word : « ${word.nom} »`)
   const [popup] = await Promise.all([page.waitForEvent('popup'), page.locator('.admin-eval-documents li', { hasText: 'Série A — copie' }).locator('button', { hasText: 'Imprimer / PDF' }).first().click()])
   await popup.waitForLoadState('domcontentloaded').catch(() => undefined)

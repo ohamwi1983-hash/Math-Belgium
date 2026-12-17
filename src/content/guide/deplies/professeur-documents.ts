@@ -15,7 +15,7 @@ const depliage: Depliage = {
     'Menu de gauche : **Mes documents**, puis choisissez une ligne : sa fiche s’ouvre.',
   ],
   cartes: [
-    { rang: 0, capture: 'pb-docs-liste', texte: 'La liste de vos documents : recherche, filtre par type, « Ranger par » récents ou chapitre. Une ligne choisie ouvre sa fiche à côté ; ici, après **Dupliquer**.' },
+    { rang: 0, capture: 'pb-docs-liste', texte: 'La liste de vos documents, chacun sous son nom « numéro – classe – titre » : recherche, filtres par type et par **Classe** (vos classes, celles de l’an passé à part, « Sans classe »), **Trier par** nom (1, 2… 10), date ou chapitre. Une ligne choisie ouvre sa fiche à côté.' },
     { rang: 1, capture: 'pb-docs-reimprimer', texte: 'Les questions sont figées à l’enregistrement : la copie, le corrigé et la grille se relisent et s’impriment depuis la fiche. Une mise à jour du site ne les change pas.' },
     { rang: 2, capture: 'pb-docs-actions', texte: '**Renommer** : le nouveau titre se tape dans la fiche, puis **Enregistrer le titre**. Sous le titre : type, niveau, chapitre, questions et points.' },
     { rang: 3, capture: 'pb-docs-versions', texte: 'Chaque enregistrement garde une version (dix au plus) ; **Revenir à cette version** reprend une version d’avant. Dessous : Ouvrir dans le panneau, Renommer, Partager, Dupliquer, version de rattrapage, Supprimer.' },

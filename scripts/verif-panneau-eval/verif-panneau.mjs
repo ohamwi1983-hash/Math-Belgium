@@ -361,6 +361,7 @@ async function phaseAncien(browser, planRef) {
   const base = donnees()
   const ancien = JSON.parse(JSON.stringify(planRef.contenu))
   delete ancien.rattachement
+  delete ancien.numeroDocument // un document d'avant le 17/12/2026 n'a pas de numéro
   base.tables.plans = [{ id: 'dddddddd-0000-4000-8000-000000000001', proprietaire: base.utilisateur.id, type: 'evaluation', titre: 'Ancien document', contenu: ancien, cree_le: '2026-11-02T10:00:00+01:00', modifie_le: '2026-11-02T10:00:00+01:00' }]
   const { page, ctx, erreurs } = await contexte(browser, { base, options: { sans0021: true } })
   await aller(page, '/evaluation?plan=dddddddd-0000-4000-8000-000000000001', '.admin-eval-documents li', 1500)
