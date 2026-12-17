@@ -596,7 +596,12 @@ des 324 appels touché, classe racine `.selecteur-variante-bloc` gardée (exclue
 - **Repères de vérification** : sur la racine du composant `data-variantes` (JSON `[id, libellé]`), `data-facettes` (`deux` /
   `une` / `repli`) ; sur `.entrainement` `data-dernier-id`, `data-generations` (la page survit aux applis qui remontent le
   sélecteur à chaque variante forcée — `AppDeuxCopies64`, `AppMixte56` : d'où aussi le type réappliqué une fois par TOUR,
-  `data-tour` d'`EntrainementPage`, et non à chaque montage, qui bouclait). Playwright : `scripts/verif-variantes/verif-variantes.mjs` (6–7 générateurs, ordinateur /
+  `data-tour` d'`EntrainementPage`, et non à chaque montage, qui bouclait). Playwright : `scripts/verif-variantes/verif-variantes.mjs --dist <build>
+  --libelles <relevé> [--avant <ancien build>] [--captures <dossier>]` — 17/12/2026 : 8 générateurs (gen57, 5gen3, 56gen85,
+  64gen6, 6gen90, gen7 une rangée, gen6 repli, 56gen12 `AppMixte56`) × ordinateur 1 280 / iPhone 13 × clair / sombre,
+  projection, 170 % : 898 vérifications, 0 échec, 0 erreur console, aucun débordement ; type gardé vérifié sur le VRAI bouton
+  « Nouvel exercice » du générateur (fin d'exercice puis « Un autre exercice ») pour 56gen85, 64gen6, 6gen90, 56gen12, et
+  après rechargement pour tous. Playwright : `scripts/verif-variantes/verif-variantes.mjs` (6–7 générateurs, ordinateur /
   téléphone, clair / sombre, projection, 170 %).
 - **Chiffres** (relevé du 17/12/2026, build complet) : 644 générateurs sur 650 ont un choix du type, 3 491 libellés ; deux
   rangées : 34, une rangée : 553, repli : 57 (51 libellés mélangés, 6 sans valeur partagée). Le découpage net en deux axes ne
