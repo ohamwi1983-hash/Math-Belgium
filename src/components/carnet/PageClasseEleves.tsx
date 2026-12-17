@@ -36,6 +36,7 @@ export function PageClasseEleves({
   onReglages,
   onMettreAJour,
   onPasCompris,
+  onModeExercices,
   client,
 }: {
   /** Client du carnet (« Cours projetés publiés », 0020). */
@@ -57,6 +58,9 @@ export function PageClasseEleves({
   onMettreAJour: () => void
   /** « Recevoir les « pas encore compris » de cette classe » (0014 ; absent ou `page.recevoir_pas_compris === null` : caché). */
   onPasCompris?: (recevoir: boolean) => void
+  /** « Exercices en ligne : Pas à pas ⁄ Énoncé complet » montré d'office aux élèves (0026 ; `page.mode_exercices === undefined` :
+   * migration pas collée, réglage désactivé avec son message). */
+  onModeExercices?: (mode: 'pas-a-pas' | 'enonce-complet') => void
 }) {
   const id = useId()
   const [projection, setProjection] = useState(false)
@@ -252,6 +256,7 @@ export function PageClasseEleves({
                 onChange={onPasCompris}
               />
             )}
+            {page && onModeExercices && <ModeExercicesClasse page={page} desactive={occupe} onChange={onModeExercices} />}
             <p className="pce-jamais">
               <strong>Jamais publié :</strong> les remarques de séance, les objectifs et compétences, les autres classes, le nom de l’école, votre nom (sauf si vous le cochez), les autres
               événements de l’agenda. Une copie de ce qui est coché part sur le serveur à chaque changement dans Mes classes ; le reste ne quitte pas votre compte. Les élèves n’envoient rien.
@@ -284,6 +289,46 @@ export function PageClasseEleves({
       {client && actif && <CoursProjetesProf client={client} classe={classe} />}
       {projection && code && <Projection code={code} url={url} lienCourt={lienCourt} classe={classe.nom} onFermer={() => setProjection(false)} />}
     </section>
+  )
+}
+
+/**
+ * « Exercices en ligne » (décision du professeur du 17/12/2026) : la façon de faire les exercices montrée D'OFFICE aux élèves
+ * qui ont le code de la classe — « Pas à pas » (un écran par étape, réglage du site) ou « Énoncé complet » (tout l'énoncé,
+ * puis la résolution détaillée). Chaque élève peut toujours changer sur son appareil ; son choix passe alors avant celui-ci.
+ * Deux boutons radio natifs (flèches du clavier). Sans 0026 : désactivé, avec la marche à suivre.
+ */
+function ModeExercicesClasse({ page, desactive, onChange }: { page: PageClasseProf; desactive: boolean; onChange: (m: 'pas-a-pas' | 'enonce-complet') => void }) {
+  const id = useId()
+  const absente = page.mode_exercices === undefined
+  const mode = page.mode_exercices ?? 'pas-a-pas'
+  return (
+    <fieldset className="pce-mode" aria-describedby={`${id}-d`} disabled={desactive || absente}>
+      <legend className="pce-it-nom">Exercices en ligne : façon montrée d’office</legend>
+      <p className="pce-it-desc" id={`${id}-d`}>
+        Vos élèves qui ont le code voient d’abord ce mode dans les générateurs ; chacun peut toujours changer sur son appareil. «{'\u00a0'}Pas à pas{'\u00a0'}» : un écran par étape,
+        avec les aides. «{'\u00a0'}Énoncé complet{'\u00a0'}» : tout l’énoncé d’un coup, puis la résolution détaillée.
+      </p>
+      <div className="pce-mode-choix">
+        {(
+          [
+            ['pas-a-pas', 'Pas à pas'],
+            ['enonce-complet', 'Énoncé complet'],
+          ] as const
+        ).map(([valeur, libelle]) => (
+          <label key={valeur} className={`pce-mode-option${mode === valeur ? ' est-choisi' : ''}`}>
+            <input type="radio" name={`${id}-mode`} value={valeur} checked={mode === valeur} onChange={() => onChange(valeur)} />
+            <span>{libelle}</span>
+          </label>
+        ))}
+      </div>
+      {absente && (
+        <p className="pce-aide">
+          Pour activer ce réglage, collez le fichier supabase/migrations/0026_mode_exercices_page_classe.sql dans l’éditeur SQL de Supabase (SQL Editor → New query → coller →
+          Run). En attendant, vos élèves voient «{'\u00a0'}Pas à pas{'\u00a0'}».
+        </p>
+      )}
+    </fieldset>
   )
 }
 

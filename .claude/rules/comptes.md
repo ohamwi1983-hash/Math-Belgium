@@ -89,6 +89,9 @@ des points (0023) » juste après « Votre ordre + vos numéros sur le site (002
 « Passer à la nouvelle année scolaire » (classes archivées, consultables en lecture seule dans « Années précédentes » ; nouvelles
 classes qui reprennent les annotations de projection d'une ancienne classe du même niveau ; horaire de la semaine remis à zéro) :
 `0024_nouvelle_annee.sql` (section « Nouvelle année scolaire (0024) » en fin de fichier).
+« Exercices en ligne » : mode des générateurs (« Pas à pas » ⁄ « Énoncé complet ») montré d'office aux élèves qui ont le code
+de la classe, FACULTATIF : `0026_mode_exercices_page_classe.sql` (section « Exercices en ligne : mode des générateurs de la
+classe (0026) » en fin de fichier).
 
 ## Décisions de l'utilisateur
 
@@ -3422,3 +3425,37 @@ annotations des classes archivées restent lus.
 recharger `/carnet/reglages` → « Passer à la nouvelle année scolaire… ». À vérifier contre le vrai projet : archivage (code
 coupé par le déclencheur DEFINER, cases retirées), recréer une classe du même nom, reprise des annotations (lignes insérées,
 relues par la projection sur un autre navigateur), « Remettre dans mes classes ».
+
+## Exercices en ligne : mode des générateurs de la classe (0026, 17/12/2026)
+
+Décision du professeur (maquette 3, volet « Mode par défaut de la classe ») : dans les générateurs, un interrupteur « Pas à
+pas ⁄ Énoncé complet » (côté élève : `cote-eleve.md`, « Pas à pas ⁄ Énoncé complet ») ; le professeur choisit, pour la page de
+sa classe, le mode montré D'OFFICE à ses élèves ; l'élève qui a le code le reçoit tant qu'il n'a pas choisi lui-même sur son
+appareil. AUCUNE donnée d'élève : son choix et ses exercices ne remontent pas.
+
+- **Migration FACULTATIVE `0026_mode_exercices_page_classe.sql`** (à coller APRÈS 0023 ; elle s'arrête avec un message clair
+  sans 0014 ⁄ 0023 ; idempotente) : colonne `pages_classe.mode_exercices text` (NULL = « Pas à pas », sinon `pas-a-pas` ⁄
+  `enonce-complet`, contrainte `pages_classe_mode_exercices_valide`), droits de colonne `insert` ⁄ `update` pour
+  `authenticated` (comme `recevoir_pas_compris` de 0014), RLS de 0010 inchangé ; `lire_page_classe` reprise de 0023 À
+  L'IDENTIQUE + `mode_exercices` quand il est réglé (pas une rubrique : aucun interrupteur ne le coupe). Une COLONNE plutôt
+  qu'une clé de `contenu` : c'est un réglage (comme `publier_*`), pas une donnée recalculée depuis le carnet ; la
+  contrainte du contenu et la publication automatique ne changent pas. À savoir : recoller 0010, 0014, 0020, 0022 ou 0023
+  APRÈS 0026 remet LEUR `lire_page_classe` (élèves revenus en « Pas à pas » d'office) et recoller 0010 retire aussi les droits
+  de colonne : recoller alors 0026. Une migration future qui redéfinit `lire_page_classe` reprend le bloc « 0026 ».
+- **Professeur** (`PageClasseEleves.tsx::ModeExercicesClasse`, page des élèves, sous les interrupteurs) : `fieldset`
+  « Exercices en ligne : façon montrée d'office », deux radios natives en pastilles ≥ 44 px (« Pas à pas » d'office), phrase
+  d'explication ; `pageClasseDonnees.ts::enregistrerModeExercices` (`pas-a-pas` écrit NULL), message « Exercices en ligne :
+  vos élèves voient d'abord « Énoncé complet ». ». Lecture : `chargerPagesClasse` lit les colonnes facultatives 0014 et 0026
+  et relit sans celle qui manque (`modeExercicesAbsent` : 42703 ⁄ PGRST204 mentionnant `mode_exercices`) ;
+  `PageClasseProf.mode_exercices` `undefined` = 0026 absente → réglage désactivé avec « Pour activer ce réglage, collez
+  … 0026_mode_exercices_page_classe.sql … En attendant, vos élèves voient « Pas à pas ». ». Rien d'autre ne change.
+- **Élève** : `pageClasse.ts::lireReponsePageClasse` lit `mode_exercices` (`PageEleve.modeExercices`), `garderPage` le garde
+  dans `classe:derniere` ; `modeExercices.ts::modeDeLaClasse` le lit (seulement pour le code gardé) ; « Quitter cette classe »
+  l'oublie avec la page. Sans 0026 : aucune clé, « Pas à pas ».
+- **Vérifications** : Postgres 16 local + faux schéma `auth` ⁄ `storage` (0001 → 0024 puis 0026 ×3, dossier de travail
+  `generateurs-enonce-complet/sql/test_0026.sh`) : 24 vérifications (sans 0026 : pas de clé, colonne inconnue ; sortie vide ;
+  défaut NULL sans clé ; `enonce-complet` ⁄ `pas-a-pas` ⁄ NULL acceptés et transmis, valeur inconnue refusée — 23514 —, code
+  toujours refusé — 42501 —, page d'un autre professeur intouchée, `anon` refusé en lecture et écriture, relance sans perte,
+  0023 recollé après retire la clé puis 0026 la remet, `pas_compris` + `ordre` + `mode_exercices` ensemble, message sans
+  0023, cascade). Faux client `scripts/verif-espace/faux-supabase.js` : colonne par défaut, option `sans0026`. Playwright :
+  `scripts/verif-enonce-complet/verif-navigateur.mjs` (partie « page de classe »).

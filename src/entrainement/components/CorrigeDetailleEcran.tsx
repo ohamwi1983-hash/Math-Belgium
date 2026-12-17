@@ -31,7 +31,9 @@ function espacesInsecables(texte: string): string {
   return texte.replace(/ ([?!:;»])/g, " $1").replace(/« /g, "« ");
 }
 
-function Fragments({ fragments }: { fragments: FragmentConsigne[] }) {
+/** Fragments texte + KaTeX du corrigé (minuscules d'insistance en gras, insécables) — aussi rendus par la résolution
+ * complète du mode « Énoncé complet » (`EnonceComplet.tsx`). */
+export function Fragments({ fragments }: { fragments: FragmentConsigne[] }) {
   return (
     <>
       {fragments.map((f, i) => (f.type === "texte" ? <span key={i}><TexteInsistance texte={espacesInsecables(f.valeur)} debutDePhrase={i === 0} /></span> : <Formule key={i} latex={f.valeur} />))}
@@ -80,7 +82,8 @@ function useAjusterLargeur() {
 type EtatLigne = (k: number) => string;
 const TOUT_MONTRE: EtatLigne = () => "";
 
-function Calcul({ lignes, debut, etat }: { lignes: LigneCalcul[]; debut: number; etat: EtatLigne }) {
+/** Chaîne de calcul alignée sur « = » (aussi rendue par `EnonceComplet.tsx`, `etat` = `() => ""`). */
+export function Calcul({ lignes, debut, etat }: { lignes: LigneCalcul[]; debut: number; etat: EtatLigne }) {
   const ref = useAjusterLargeur();
   return (
     <div className="corrige-ecran-calcul-defile" ref={ref}>

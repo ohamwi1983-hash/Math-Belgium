@@ -1,0 +1,77 @@
+/* Interrupteur « Pas à pas ⁄ Énoncé complet » des générateurs (`BasculeMode.tsx`, 17/12/2026, maquette 3). */
+
+.entrainement .gen-bascule {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.entrainement .gen-bascule button {
+  min-height: 38px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink-soft);
+  font: 600 calc(15px * var(--g-ui, 1))/1.2 var(--sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.entrainement .gen-bascule button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.entrainement .gen-bascule button:hover:not([aria-pressed="true"]) {
+  color: var(--ink);
+  background: var(--accent-soft);
+}
+
+.entrainement .gen-bascule button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Dans la barre du haut (≥ 900 px) ; en dessous, une rangée sous la barre (deux moitiés de 44 px). */
+.entrainement .gen-barre:has(.gen-bascule-barre) {
+  grid-template-columns: 44px minmax(0, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: auto;
+}
+
+.entrainement .gen-barre.gen-barre-projection:has(.gen-bascule-barre) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.entrainement .gen-bascule-ligne {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .entrainement .gen-bascule-barre {
+    display: none;
+  }
+  .entrainement .gen-bascule-ligne {
+    display: flex;
+    padding: 10px var(--gouttiere) 0;
+  }
+  .entrainement .gen-bascule-ligne .gen-bascule {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  .entrainement .gen-bascule-ligne .gen-bascule button {
+    min-height: 44px;
+    white-space: normal;
+  }
+}
+
+@media print {
+  .entrainement .gen-bascule-ligne {
+    display: none;
+  }
+}

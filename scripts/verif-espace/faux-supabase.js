@@ -8,7 +8,8 @@
  * - Données : `window.__MB_DONNEES__` (tables → lignes) au premier chargement de l'onglet, puis gardées dans
  *   `sessionStorage['faux-supabase:db']` (elles survivent aux navigations et rechargements du même onglet).
  * - Session : `window.__MB_DONNEES__.utilisateur` ({ id, email }) ; `window.__MB_OPTIONS__.anonyme` = pas de session.
- * - Options (`window.__MB_OPTIONS__`) : `sans0013` (colonne `seances.evaluation_competences` inconnue : 42703), `sans0014`
+ * - Options (`window.__MB_OPTIONS__`) : `sans0026` (colonne `pages_classe.mode_exercices` inconnue : 42703 ; `lire_page_classe`
+ *   sans `mode_exercices`), `sans0013` (colonne `seances.evaluation_competences` inconnue : 42703), `sans0014`
  *   (« pas encore compris » : colonne `pages_classe.recevoir_pas_compris` 42703, table `pas_compris_signalements` PGRST205,
  *   fonction `signaler_pas_compris` 42883) ; `sans0015` (passage désigné : colonnes `bloc` / `bloc_type` inconnues 42703,
  *   `signaler_pas_compris` à six arguments PGRST202 — l'ancienne à quatre arguments marche) ; `sans0016` (question de
@@ -119,11 +120,13 @@
     },
     evenements: { intitule: '', journee_entiere: true, heure_debut: null, heure_fin: null, toutes_classes: false, accompagne: false, classe_id: null, chapitre: null },
     corrections_cours: { etat: 'active', empreinte: '', origine: null },
-    pages_classe: { code: null, publier_interros: true, publier_devoirs: true, publier_matiere: true, publier_heure: false, publier_nom: false, contenu: {}, publie_le: null, ...(options.sans0014 ? {} : { recevoir_pas_compris: false }) },
+    pages_classe: { code: null, publier_interros: true, publier_devoirs: true, publier_matiere: true, publier_heure: false, publier_nom: false, contenu: {}, publie_le: null, ...(options.sans0014 ? {} : { recevoir_pas_compris: false }), ...(options.sans0026 ? {} : { mode_exercices: null }) },
   }
   function erreurColonne(cols) {
     if (options.sans0013 && /evaluation_competences/.test(cols || '')) return { code: '42703', message: 'column seances.evaluation_competences does not exist' }
     if (options.sans0014 && /recevoir_pas_compris/.test(cols || '')) return { code: '42703', message: 'column pages_classe.recevoir_pas_compris does not exist' }
+    // 0026 (mode des exercices en ligne de la classe, 17/12/2026) pas collée.
+    if (options.sans0026 && /mode_exercices/.test(cols || '')) return { code: '42703', message: 'column pages_classe.mode_exercices does not exist' }
     if (options.sans0007 && /devoir_pour|devoir_generateurs|evaluation_type|evaluation_parties|evaluation_evenement/.test(cols || '')) return { code: '42703', message: 'column seances.devoir_pour does not exist' }
     if (options.sans0023 && /ordre_points/.test(cols || '')) return { code: '42703', message: 'column carnet_reglages.ordre_points does not exist' }
     if (options.sans0024 && /archivee_le|annee_scolaire/.test(cols || '')) return { code: '42703', message: 'column classes.archivee_le does not exist' }
@@ -522,6 +525,7 @@
         if (page.publier_devoirs) res.devoirs = (c.devoirs || []).filter((d) => !d.pour || d.pour >= auj)
         if (page.publier_matiere) res.seances = (c.seances || []).map(sansHeure)
         if (page.recevoir_pas_compris) res.pas_compris = true
+        if (!options.sans0026 && (page.mode_exercices === 'pas-a-pas' || page.mode_exercices === 'enonce-complet')) res.mode_exercices = page.mode_exercices
         if (!options.sans0022 && c.ordre && ordreValide(c.ordre)) res.ordre = c.ordre
         if (!options.sans0022 && !options.sans0023 && c.points && typeof c.points === 'object' && pointsValide(c.points)) res.points = c.points
         return { data: res, error: null }

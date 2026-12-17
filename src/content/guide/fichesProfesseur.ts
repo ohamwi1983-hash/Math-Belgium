@@ -704,7 +704,7 @@ export const FICHES_PROFESSEUR: Fiche[] = [
     etapes: [
       '**Mes classes** › une classe › **Page des élèves** › **Créer le code**.',
       'Donnez le code de six caractères ou le QR code ; **Projeter le code en classe** l’affiche en grand.',
-      '**Ce que les élèves voient** : interros, devoirs, matière vue, l’heure, votre nom — à cocher. « Jamais publié » rappelle ce qui ne sort jamais (remarques, autres classes…).',
+      '**Ce que les élèves voient** : interros, devoirs, matière vue, l’heure, votre nom — à cocher. « Jamais publié » rappelle ce qui ne sort jamais (remarques, autres classes…). « Exercices en ligne » : **Pas à pas** ou **Énoncé complet**, montré d’office à vos élèves.',
       'La page se met à jour toute seule quand votre carnet change ; **Voir comme un élève** montre exactement leur page.',
       '**Nouveau code** remplace l’ancien ; **Couper le code** ferme la page.',
     ],
@@ -725,7 +725,7 @@ export const FICHES_PROFESSEUR: Fiche[] = [
       { lien: '/guide/eleve/rejoindre-classe', libelle: 'Ce que voit l’élève : rejoindre sa classe', icone: 'eleve', ton: 'good' },
       { lien: P + 'ordre-chapitres', libelle: 'Mon ordre des chapitres', icone: 'liste', ton: 'plan' },
     ],
-    motsCles: 'page de classe code qr élèves publier sans compte',
+    motsCles: 'page de classe code qr élèves publier sans compte énoncé complet pas à pas',
   },
   {
     slug: 'partager',

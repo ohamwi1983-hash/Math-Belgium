@@ -1156,3 +1156,65 @@ qui crée les pages `/guide…`) : `lib/liensGuide.ts` (`ficheEleve`, `ficheProf
 - **Contrôle au build** : `scripts/verifier-aides-pages.mjs` (dans `npm run build`) — chaque route d'`App.tsx` et du carnet
   a son aide (deux phrases, tutoiement / vouvoiement, lien du contrat), exclusions nommées (administration, projection).
   Une route nouvelle sans aide fait échouer le build. Playwright : `scripts/verif-guide/verif-aides.mjs`.
+
+## Pas à pas ⁄ Énoncé complet (17/12/2026, maquette 3 — les trois volets retenus)
+
+Demande du professeur : des collègues n'aiment pas la suite d'écrans ; ils veulent aussi l'énoncé entier puis toute la
+résolution détaillée. Rien ne change pour qui reste en « Pas à pas » (défaut du site) : aucun `App*.tsx` touché,
+`SelecteurVarianteDev` intact (réutilisé tel quel, voir plus bas).
+
+- **Interrupteur** (`entrainement/components/BasculeMode.tsx` + `basculeMode.css`) : deux boutons `aria-pressed` « Pas à
+  pas » / « Énoncé complet » dans un groupe nommé « Façon de faire l'exercice ». ≥ 900 px : dans `BarreGenerateur` (prop
+  `bascule`, après « niveau · chapitre » ; la barre passe en `grid-auto-flow: column` dès qu'elle le contient) ; en dessous :
+  rangée pleine largeur sous la barre (`.gen-bascule-ligne`, deux moitiés de 44 px), jamais dans la barre fixe. Présent
+  aussi en projection. ABSENT pour un générateur sans adaptateur papier (`modeExercices.ts::aEnonceComplet`) : liste
+  `__GENERATEURS_ENONCE_COMPLET__` posée AU BUILD par `vite.config.ts` (`define`, clés lues dans le SOURCE de
+  `lib/evaluationAdapterRegistry.ts` : la page d'un générateur ne charge jamais le registre pour savoir). 610 générateurs ;
+  sans interrupteur (40, des quiz vrai/faux surtout) : gen59–66, 5gen39–43, 5gen82, 6gen64–73, 56gen13, 56gen42, 56gen65,
+  56gen81, 56gen101, 56gen118, 56gen130, 56gen152, 56gen176, 64gen15, 64gen27, 64gen42, 64gen56, 64gen67, 64gen80, 64gen97.
+- **Mode montré** (`lib/modeExercices.ts`, léger) : choix de l'appareil (clé `generateur:mode`, try/catch, gardé d'un
+  exercice et d'un générateur à l'autre), sinon le mode publié par le professeur pour la classe dont le code est gardé
+  (`mode_exercices` de `classe:derniere`, 0026 — `comptes.md`, « Exercices en ligne (0026) »), sinon « Pas à pas ».
+  `useModeExercices()` (`useSyncExternalStore`, `storage` des autres onglets). Changer de mode = appli remontée (`tour` + 1 :
+  en projection, nouvelle page d'annotations), carte de fin retirée.
+- **Énoncé complet** (`entrainement/components/EnonceComplet.tsx` + `enonceComplet.css`, `lazy` : rien de plus pour le
+  « Pas à pas ») : registre des adaptateurs chargé à la PREMIÈRE ouverture de ce mode (`import()`, ≈ le morceau du panneau des
+  évaluations, gardé ensuite par le navigateur). Logique PURE `lib/enonceComplet.ts` : instance tirée par l'ADAPTATEUR
+  (`tirerInstance` : jamais un cas particulier facultatif, même filtre que le générateur en ligne ; `?code=` d'une feuille :
+  `genererAvecCode`, LE MÊME exercice) ; énoncé = `enoncePapier(instance).section` (déjà `versionPapier`) ; résolution =
+  `correctionDetaillee` rangée PAR ÉTAPE comme le corrigé imprimé (`rangerParEtape` : « Étape n — consigne de l'écran n »,
+  renvois « sur a) » réécrits, pièges en fin d'étape) ; rendu avec les composants du corrigé d'écran (`Fragments`, `Calcul`
+  exportés de `CorrigeDetailleEcran.tsx`, mêmes classes `corrige-ecran-*`) ; ≥ 760 px : étiquette dans une colonne à gauche
+  (maquette). Figures du papier sur fond blanc (`.ec-figure`) : lisibles en sombre. Titre = carte « S'entraîner » du
+  chapitre. Variantes : le `SelecteurVarianteDev` du chantier (4e / 5e / 6e), avec le catalogue de l'adaptateur ; la variante
+  choisie vaut pour les « Nouvel exercice » suivants (comme les écrans). Aucun `.btn-primary` (`CadreActions` ne l'emmène
+  pas dans la barre fixe) : `.ec-btn-plein`.
+- **« Ta réponse finale (facultatif) » + « Vérifier »** — SEULEMENT si la réponse brève de l'adaptateur est une valeur
+  numérique EXACTE lisible sans ambiguïté (`reponseVerifiable`) : un nombre, une fraction, une racine, π, avec ou sans nom
+  (« x = »), une unité simple facultative (« 36 cm », « 35° »), une étiquette en tête (« Hauteur : ») ; ou les solutions d'UNE
+  inconnue (« x₁ = … et x₂ = … », « S = {… ; …} », ordre libre). Jamais « ≈ », un intervalle, une expression, du texte, deux
+  grandeurs différentes : pas de case (choix : ne jamais inventer une vérification approximative). Mesuré (1 830 instances,
+  3 par générateur) : 149 vérifiables, 80 générateurs. Saisie : `type="text"`, `normaliserSigneMoins`, jamais filtrée ; lue
+  par `lireNombreSaisi` (virgule, a/b, √ / sqrt / rac, π / pi, milliers, « x = ») ; égalité à 1e-9 près ; « et », « ou »,
+  « ; » séparent plusieurs valeurs ; étiquette VISIBLE « Ta réponse finale (facultatif) » au-dessus du champ, placeholder
+  « ex : … » seul (règle de `saisie-reponses.md` : jamais la consigne dans le placeholder ; exemple hors des valeurs attendues). Messages : « Juste ! Compare ta démarche avec la résolution détaillée. » ; faux : « Ce n'est pas la réponse
+  attendue… » (`.alert-error` : « Je bloque » apparaît après deux essais, comme ailleurs) ; illisible et valeur approchée
+  d'une valeur exacte au gabarit (« … non reconnue : écris …, par exemple … »). Aucune tentative comptée.
+- **Projection** (`?projection=1`) : « Voir la résolution détaillée » montre UNE ligne ; chaque clic = une ligne de plus
+  (« Ligne suivante », clic sur la résolution, → / Espace / Page suivante / Entrée hors d'un champ), « Ligne n sur N », la
+  ligne nouvelle entourée (`.ec-courante`) et ramenée à l'écran, « Tout montrer ». « Nouvel exercice » est vu par
+  `projectionGenerateur.ts` (même texte que les écrans) : nouvelle page d'annotations ; pas de segments (une page par
+  exercice, jamais une par ligne).
+- **Ma progression** (choix fait seul, le plus honnête) : un exercice fait en « Énoncé complet » n'est PAS noté (aucun
+  écran jugé, aucune puce : rien de juste à enregistrer), la phrase « En « Énoncé complet », l'exercice n'est pas noté dans
+  « Ma progression ». » le dit sous « Nouvel exercice » (pas en projection). Plan de révision : les cases d'exercices se
+  cochent à la main. Pas de carte de fin d'exercice dans ce mode.
+- Confort : « Écouter » sur l'énoncé et la résolution (`BoutonEcouter`, formules lues en mots), tailles du lot G
+  (`calc(Npx * var(--g-t|--g-ui, 1))`), thèmes par les jetons ; « Aa », « ? », « Je bloque » inchangés.
+- **Vérifications** : `node scripts/verif-enonce-complet/lancer.mjs purs` (lecture des réponses ; pour CHAQUE adaptateur,
+  3 instances : énoncé et résolution construits sans erreur, KaTeX valide, exemple jamais juste, valeur attendue tapée en
+  décimal juste ; liste du build = registre) ; Playwright `scripts/verif-enonce-complet/verif-navigateur.mjs --prod <dist>
+  --test <build de test> [--captures <dossier>]` (6 générateurs × 1 280 / iPhone 13 × clair / sombre, projection, page de
+  classe avec le faux Supabase, sans 0026, quiz sans interrupteur). Guide : carte « Pas à pas ou énoncé complet » (élève,
+  M'entraîner), « Exercices en ligne » (professeur, page de classe), fiches « Faire un exercice » et « Publier la page de
+  classe » ; scènes `scripts/guide/scenes/ec-enonce-complet.mjs` (`ec-eleve`, `ec-classe`).

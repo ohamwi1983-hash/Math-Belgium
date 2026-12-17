@@ -7,8 +7,21 @@ import { join, resolve } from 'node:path'
 // Dossier de sortie réel (`--outDir` des builds de test compris), lu par le tri du précache ci-dessous.
 let dossierSortie = resolve('dist')
 
+// Mode « Énoncé complet » des générateurs (17/12/2026, `src/lib/modeExercices.ts`) : liste des générateurs qui ont un
+// adaptateur papier, lue dans le SOURCE du registre (clés `gen1:`, `'6gen1':`, `REGISTRE_56['56gen14'] =`) pour que la page
+// d'un générateur sache, sans charger le registre (≈ 2 Mo), si l'interrupteur s'affiche. Toujours à jour : recalculée à
+// chaque build. Contrôle : `scripts/verif-enonce-complet/purs.test.ts` (même liste que le registre chargé).
+function generateursEnonceComplet(): string[] {
+  const source = readFileSync(resolve('src/lib/evaluationAdapterRegistry.ts'), 'utf8')
+  const ids = new Set<string>()
+  for (const m of source.matchAll(/^\s+'?([0-9a-z]*gen\d+)'?\s*:/gm)) ids.add(m[1])
+  for (const m of source.matchAll(/REGISTRY_[0-9A-Z]+\['([0-9a-z]*gen\d+)'\]\s*=/g)) ids.add(m[1])
+  return [...ids].sort()
+}
+
 // https://vite.dev/config/
 export default defineConfig({
+  define: { __GENERATEURS_ENONCE_COMPLET__: JSON.stringify(generateursEnonceComplet()) },
   plugins: [
     react(),
     { name: 'retenir-dossier-sortie', configResolved: (c) => { dossierSortie = resolve(c.root, c.build.outDir) } },
