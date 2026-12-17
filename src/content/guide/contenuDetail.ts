@@ -7,8 +7,20 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
   "points": [
    {
     "n": 1,
-    "id": "etudier",
-    "titre": "Étudier une parabole",
+    "id": "allure-parabole",
+    "titre": "Allure et rôle de a",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "L'expérience de Galilée",
+      "tag": "galilee-trajectoire-widget"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "id": "lire-coefficients",
+    "titre": "Lire a, b et c",
     "exercices": [
      {
       "titre": "Lire une parabole sur un graphique",
@@ -17,7 +29,15 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
        "Connaître"
       ],
       "href": "/entrainement/4e/gen123"
-     },
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 3,
+    "id": "tableau-valeurs",
+    "titre": "Tableau de valeurs",
+    "exercices": [
      {
       "titre": "Premier ou second degré ? Différences secondes",
       "code": "gen124",
@@ -25,7 +45,46 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
        "Appliquer"
       ],
       "href": "/entrainement/4e/gen124"
-     },
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Premier ou second degré ?",
+      "tag": "differences-secondes-widget"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "id": "sommet-axe",
+    "titre": "Sommet et axe",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "Fais varier a, b et c",
+      "tag": "parabole-widget"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "id": "domaine-image",
+    "titre": "Domaine et image",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 6,
+    "id": "zeros",
+    "titre": "Les zéros",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 7,
+    "id": "signes-variations",
+    "titre": "Signes et variations",
+    "exercices": [
      {
       "titre": "Analyse d'une fonction du second degré",
       "code": "gen7",
@@ -35,25 +94,19 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
       "href": "/entrainement/4e/gen7"
      }
     ],
-    "ateliers": [
-     {
-      "nom": "L'expérience de Galilée",
-      "tag": "galilee-trajectoire-widget"
-     },
-     {
-      "nom": "Premier ou second degré ?",
-      "tag": "differences-secondes-widget"
-     },
-     {
-      "nom": "Fais varier a, b et c",
-      "tag": "parabole-widget"
-     }
-    ]
+    "ateliers": []
    },
    {
-    "n": 2,
-    "id": "transformer",
-    "titre": "Transformer une parabole",
+    "n": 8,
+    "id": "translations",
+    "titre": "Les translations",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 9,
+    "id": "etirement-symetrie",
+    "titre": "Étirer, comprimer, retourner",
     "exercices": [
      {
       "titre": "Transformations graphiques",
@@ -62,15 +115,20 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
        "Appliquer"
       ],
       "href": "/entrainement/4e/gen8"
-     },
+     }
+    ],
+    "ateliers": [
      {
-      "titre": "Retrouver l’équation d’une parabole",
-      "code": "gen125",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/4e/gen125"
-     },
+      "nom": "Fais varier TH, EV/CV et TV",
+      "tag": "transformations-widget"
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "id": "forme-canonique",
+    "titre": "La forme canonique",
+    "exercices": [
      {
       "titre": "Forme canonique et transformations",
       "code": "gen9",
@@ -78,6 +136,27 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
        "Appliquer"
       ],
       "href": "/entrainement/4e/gen9"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Pourquoi « compléter le carré » ?",
+      "tag": "completer-le-carre-widget"
+     }
+    ]
+   },
+   {
+    "n": 11,
+    "id": "trois-ecritures",
+    "titre": "Trois écritures",
+    "exercices": [
+     {
+      "titre": "Retrouver l’équation d’une parabole",
+      "code": "gen125",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/4e/gen125"
      },
      {
       "titre": "Trois écritures d'une parabole",
@@ -98,14 +177,6 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ],
     "ateliers": [
      {
-      "nom": "Fais varier TH, EV/CV et TV",
-      "tag": "transformations-widget"
-     },
-     {
-      "nom": "Pourquoi « compléter le carré » ?",
-      "tag": "completer-le-carre-widget"
-     },
-     {
       "nom": "Une parabole, trois écritures",
       "tag": "trois-formes-widget"
      },
@@ -116,9 +187,16 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 3,
-    "id": "utiliser",
-    "titre": "Modéliser et optimiser",
+    "n": 12,
+    "id": "modeliser",
+    "titre": "Modéliser",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 13,
+    "id": "optimum",
+    "titre": "Trouver l'optimum",
     "exercices": [
      {
       "titre": "Problèmes d'optimisation",
@@ -137,7 +215,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 4,
+    "n": 14,
     "id": "revision",
     "titre": "Révision : vrai ou faux",
     "exercices": [
