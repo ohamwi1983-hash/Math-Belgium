@@ -181,7 +181,7 @@ export const fonctionsExponentielles: ChapterContent = {
           illustrations: [
             {
               kind: 'curvePlot',
-              curves: [{ fn: (t) => 100 * Math.pow(0.5, t / 5730), tone: 'accent', xMin: 0, xMax: 23500 }],
+              curves: [{ fn: (t) => 100 * Math.pow(0.5, t / 5730), tone: 'accent', xMin: 0, xMax: 19000 }],
               xMin: -700,
               xMax: 23500,
               xTicks: [5730, 11460, 17190],
