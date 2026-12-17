@@ -3,7 +3,7 @@ import type { EtapeCorrection, FragmentConsigne, LigneCalcul } from "../../../ex
 import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } from "../../../export/corrigeTableau";
 import { finaliserCorrige } from "../../ui/corrigeSecondDegre1";
 import { lineaire, mono, somme } from "../../ui/corrigeChapitre3";
-import { COURS_UTILISER, lignesAbscisseSommet, lignesOrdonneeSommet, lignesValeur, nb, q, trinomeLatex, valeurTrinome } from "../../ui/corrigeParabole";
+import { COURS_MODELISER, COURS_OPTIMUM, lignesAbscisseSommet, lignesOrdonneeSommet, lignesValeur, nb, q, trinomeLatex, valeurTrinome } from "../../ui/corrigeParabole";
 import { consigneContrainteEtGrandeur, consigneDecision, consigneDomaine, consigneSommet, consigneSysteme, formatDomaineLatex, formatGrandeurXYLatex, formatIsolementLatex } from "../../ui/formatOptimisation";
 
 /**
@@ -100,7 +100,7 @@ function etapeIdentification(e: M, l: string): EtapeCorrection[] {
   const y = id.candidatsY[id.indexCorrectY]!;
   const leurreX = id.candidatsX.find((_, i) => i !== id.indexCorrectX);
   return [
-    utilise(l, [texte(`Les inconnues sont les grandeurs que l'on peut choisir et qui sont liées par l'énoncé ; la grandeur à optimiser n'est pas une inconnue, on l'exprime ensuite avec elles ${COURS_UTILISER}.`)]),
+    utilise(l, [texte(`Les inconnues sont les grandeurs que l'on peut choisir et qui sont liées par l'énoncé ; la grandeur à optimiser n'est pas une inconnue, on l'exprime ensuite avec elles ${COURS_MODELISER}.`)]),
     calcul(l, [ligne(`${e.contexte.labelVariable}=\\ldots`, `${x}${unite(e.contexte.uniteVariable, x)}`), ligne(`${e.contrainte.lettreCherchee}=\\ldots`, y)], [texte("On lit dans l'énoncé :")]),
     resultat(l, [latex(e.contexte.labelVariable), texte(` : ${x} ; `), latex(e.contrainte.lettreCherchee), texte(` : ${y}.`)]),
     piege(l, [texte(leurreX ? `Ne pas prendre « ${leurreX} » pour une inconnue : c'est une donnée ou la grandeur que l'on cherche à optimiser.` : "La grandeur à optimiser n'est pas une inconnue.")]),
@@ -118,7 +118,7 @@ function etapeRelation(e: M, l: string): EtapeCorrection[] {
           ? [texte("La relation entre les deux dimensions vient des triangles semblables (proportion), pas d'une somme constante.")]
           : [texte("Écrire d'abord la relation entre les deux inconnues, sans encore remplacer : on substitue à l'étape suivante.")];
   return [
-    utilise(l, [texte(`On traduit l'énoncé en deux équations : la contrainte qui relie ${v} et ${e.contrainte.lettreCherchee}, puis la grandeur à optimiser exprimée avec les deux inconnues, sans substituer ${COURS_UTILISER}.`)]),
+    utilise(l, [texte(`On traduit l'énoncé en deux équations : la contrainte qui relie ${v} et ${e.contrainte.lettreCherchee}, puis la grandeur à optimiser exprimée avec les deux inconnues, sans substituer ${COURS_MODELISER}.`)]),
     calcul(l, [ligne(e.contrainte.enonceLatex.replace(/\s+/g, ""), "contrainte de l'énoncé"), ligne(`G=${formatGrandeurXYLatex(e)}`, `G : ${e.contexte.nomGrandeur}${unite(e.contexte.uniteGrandeur, e.contexte.nomGrandeur)}, à optimiser`)]),
     resultat(l, [latex(e.contrainte.enonceLatex), texte(" et "), latex(`G=${formatGrandeurXYLatex(e)}`), texte(`, où G est ${e.contexte.nomGrandeur}.`)]),
     piege(l, piegeTexte),
@@ -191,7 +191,7 @@ function etapeSysteme(e: M, l: string): EtapeCorrection[] {
   const v = e.contexte.labelVariable;
   const isole = formatIsolementLatex(e.contrainte, v).replace(/\s+/g, "");
   return [
-    utilise(l, [texte(`On isole une inconnue dans la contrainte, on la remplace dans l'expression de la grandeur, puis on développe : on obtient une fonction du second degré de ${v} ${COURS_UTILISER}.`)]),
+    utilise(l, [texte(`On isole une inconnue dans la contrainte, on la remplace dans l'expression de la grandeur, puis on développe : on obtient une fonction du second degré de ${v} ${COURS_MODELISER}.`)]),
     calcul(l, [ligne(e.contrainte.enonceLatex.replace(/\s+/g, ""), "contrainte"), ligne(isole, `on isole ${e.contrainte.lettreCherchee} : on fait passer le terme en ${v} dans l'autre membre et on divise par le coefficient de ${e.contrainte.lettreCherchee}`)], [], "Isoler"),
     calcul(l, lignesSubstitution(e), [], "Substituer et développer"),
     resultat(l, [latex(`f(${v})=${fonctionLatexOptimisation(e)}`)]),
@@ -233,7 +233,7 @@ function etapeDomaine(e: M, l: string): EtapeCorrection[] {
     if (e.domaine.sup < supCalcule - 1e-9) lignes.push(ligne(`${v}\\leq ${q(e.domaine.sup)}`, "contrainte supplémentaire de l'énoncé"));
   }
   return [
-    utilise(l, [texte(`Le domaine de validité contient les valeurs de ${v} pour lesquelles toutes les grandeurs du contexte ont un sens : chaque grandeur donne une inéquation, on les combine ${COURS_UTILISER}.`)]),
+    utilise(l, [texte(`Le domaine de validité contient les valeurs de ${v} pour lesquelles toutes les grandeurs du contexte ont un sens : chaque grandeur donne une inéquation, on les combine ${COURS_MODELISER}.`)]),
     calcul(l, lignes),
     resultat(l, [latex(formatDomaineLatex(e.domaine, v))]),
     piege(l, prix ? [texte("Deux conditions, une par grandeur du contexte : en oublier une donne un domaine faux.")] : [texte("Le domaine se lit sur les contraintes du contexte, pas sur le sommet de la parabole.")]),
@@ -259,7 +259,7 @@ function etapeSommet(e: E, l: string): EtapeCorrection[] {
       latex(`${v}_S`),
       texte(" ; "),
       latex(a < 0 ? "a<0" : "a>0"),
-      texte(` : la parabole est tournée vers le ${a < 0 ? "bas, le sommet est un maximum" : "haut, le sommet est un minimum"} ${COURS_UTILISER}.`),
+      texte(` : la parabole est tournée vers le ${a < 0 ? "bas, le sommet est un maximum" : "haut, le sommet est un minimum"} ${COURS_OPTIMUM}.`),
     ]),
     calcul(l, [...lignesAbscisseSommet(a, b, `${v}_S`), ...lignesOrdonneeSommet(a, b, c, xS, "y_S", F)], [texte("Sur "), latex(`${F}(${v})=${fonctionLatexOptimisation(e)}`), texte(" :")]),
     resultat(l, [latex(`${v}_S=${q(xS)}`), texte(" et "), latex(`y_S=${q(e.sommet.y)}`)]),
@@ -293,7 +293,7 @@ function etapeDecision(e: E, l: string): EtapeCorrection[] {
   return [
     utilise(l, [
       texte(
-        `Le sommet ne donne l'optimum que s'il appartient au domaine de validité. Sinon, sur le domaine la fonction est toujours croissante ou toujours décroissante : l'optimum est atteint à une borne, celle qui est la plus proche du sommet ${COURS_UTILISER}.`,
+        `Le sommet ne donne l'optimum que s'il appartient au domaine de validité. Sinon, sur le domaine la fonction est toujours croissante ou toujours décroissante : l'optimum est atteint à une borne, celle qui est la plus proche du sommet ${COURS_OPTIMUM}.`,
       ),
     ]),
     calcul(l, lignes),

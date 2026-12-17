@@ -6,14 +6,14 @@ export const CONTENU: ResumeContenu = {
  "chiffres": {
   "annees": 5,
   "chapitres": 41,
-  "points": 449,
+  "points": 459,
   "exercices": 650,
   "quiz": 35,
   "ateliers": 293,
-  "exemples": 1507,
+  "exemples": 1511,
   "demonstrations": 402,
-  "cartes": 1606,
-  "mots": 2142,
+  "cartes": 1624,
+  "mots": 2143,
   "figures": 769
  },
  "annees": [
@@ -24,12 +24,12 @@ export const CONTENU: ResumeContenu = {
     {
      "slug": "fonction-second-degre",
      "titre": "La fonction du second degré",
-     "points": 4,
+     "points": 14,
      "exercices": 11,
      "ateliers": 8,
-     "exemples": 15,
-     "cartes": 13,
-     "mots": 51
+     "exemples": 19,
+     "cartes": 31,
+     "mots": 52
     },
     {
      "slug": "equations-inequations-second-degre",

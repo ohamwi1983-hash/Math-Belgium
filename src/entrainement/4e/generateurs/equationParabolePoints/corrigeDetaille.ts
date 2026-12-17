@@ -3,6 +3,7 @@ import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } f
 import type { ExerciceEquationParabolePoints } from "../../core/equationParabolePoints.types";
 import { nombreLatex } from "../../moteur/algebreTransfertSecondDegre";
 import { mono, moinsH, plusQ, polynome, q, qp, somme } from "../../ui/corrigeChapitre3";
+import { COURS_TROIS_ECRITURES } from "../../ui/corrigeParabole";
 import { devant, figureAnnotee, formeJusteLatex, pointLatex, reponseCoefficients, reponseEquation, reponseForme, substitutionLatex } from "../../ui/formatEquationParabolePoints";
 
 /**
@@ -15,7 +16,7 @@ import { devant, figureAnnotee, formeJusteLatex, pointLatex, reponseCoefficients
 
 type E = ExerciceEquationParabolePoints;
 const n = nombreLatex;
-const COURS = "(cours, point 2)";
+const COURS = COURS_TROIS_ECRITURES;
 
 function lignesDonnees(e: E): LigneCalcul[] {
   const graphique = e.variante === "graphique";
