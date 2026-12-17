@@ -15,11 +15,26 @@ import { moinsH, nombreTexte, q, qp, sansDoublons, somme } from "./corrigeChapit
 
 export type Fragments = FragmentConsigne[];
 
-/** Renvois au cours (sections numérotées de `fonction-second-degre.ts`). */
+/** Renvois au cours (points numérotés de `fonction-second-degre.ts`, redécoupé en 14 points le 17/12/2026 : une
+ * constante par point, attribuée PAR SENS à chaque renvoi ; les anciennes `COURS_ETUDIER` / `COURS_TRANSFORMER` /
+ * `COURS_UTILISER` sont retirées pour que `tsc` signale tout usage oublié). Numéros du SITE : traduits à l'affichage
+ * quand un professeur a son propre ordre des points (`lib/traductionRenvoisCours.ts`). */
 export const COURS_DEBUT = "(cours, « Avant de commencer »)";
-export const COURS_ETUDIER = "(cours, point 1)";
-export const COURS_TRANSFORMER = "(cours, point 2)";
-export const COURS_UTILISER = "(cours, point 3)";
+export const COURS_ALLURE = "(cours, point 1)";
+export const COURS_LIRE_COEFFICIENTS = "(cours, point 2)";
+export const COURS_ALLURE_ET_AXE = "(cours, points 1 et 2)";
+export const COURS_TABLEAU_VALEURS = "(cours, point 3)";
+export const COURS_SOMMET = "(cours, point 4)";
+export const COURS_DOMAINE_IMAGE = "(cours, point 5)";
+export const COURS_ZEROS = "(cours, point 6)";
+export const COURS_LIRE_ET_ZEROS = "(cours, points 2 et 6)";
+export const COURS_SIGNES_VARIATIONS = "(cours, point 7)";
+export const COURS_TRANSLATIONS = "(cours, point 8)";
+export const COURS_ETIREMENT = "(cours, point 9)";
+export const COURS_FORME_CANONIQUE = "(cours, point 10)";
+export const COURS_TROIS_ECRITURES = "(cours, point 11)";
+export const COURS_MODELISER = "(cours, point 12)";
+export const COURS_OPTIMUM = "(cours, point 13)";
 
 function net(v: number): number {
   return Object.is(v, -0) || Math.abs(v) < 1e-12 ? 0 : v;

@@ -334,7 +334,7 @@ Leçons du deuxième redécoupage (6e (6h) « Nombres complexes », 9 → 15 poi
 - renvois des générateurs : réattribuer PAR SENS (une addition vers le point « addition », un quotient vers « inverse et
   quotient »), pas par simple décalage de numéro — y compris les renvois groupés (`cours(n)` de 6gen42) ;
 - tests par chapitre : copier `purs.mjs` / `navigateur.mjs` en `purs-<chapitre>.mjs` / `navigateur-<chapitre>.mjs` (ceux
-  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`, `integrales`, `combinatoire`, `variables-aleatoires`, `lieux`, `coniques`, `logarithmes`, `reciproques`, `exponentielles`, `geometrie-analytique`, `geometrie-espace`, `fonctions-reference`) et découpe
+  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`, `integrales`, `combinatoire`, `variables-aleatoires`, `lieux`, `coniques`, `logarithmes`, `reciproques`, `exponentielles`, `geometrie-analytique`, `geometrie-espace`, `second-degre`, `fonctions-reference`) et découpe
   les captures en tranches de 7 500 px.
 
 Leçons du troisième redécoupage (6e (6h) « Les probabilités », 4 → 12 points, 3 anciens points éclatés sur 4) :
@@ -529,6 +529,27 @@ Leçons du redécoupage de la « Géométrie dans l'espace » (4e, 13 → 14 poi
   `ENONCES_DEMONSTRATION`, sous l'id ACTUEL du point (le build échoue sinon) ;
 - `chapitre.mjs` : `CHAPITRE_VERIF=geometrie-espace` (option `ouvrir` : blocs repliés ouverts avant chaque capture).
 
+Leçons du redécoupage de « La fonction du second degré » (4e, 4 → 14 points, 3 anciens points éclatés, 17/12/2026) :
+- un chapitre de 4e est aussi cité par des chapitres d'AUTRES années (5e (4h) ⁄ 5e (6h) « Statistique à deux variables » :
+  « sommet d'une parabole … (4e, [[4e/fonction-second-degre#etudier]]) ») : chercher `niveau/slug#ancien` dans TOUT `src/content`,
+  pas seulement dans la même année (`verifier-correspondance-points.mjs` les signale) ;
+- les renvois écrits des générateurs ne sont pas tous tapés pareil : « (cours, point 1) » avec une espace INSÉCABLE (U+00A0) dans
+  `formatDetectiveFonction.ts`, `associerParaboles`, les constantes locales de `troisEcritures`, une espace ordinaire ailleurs ;
+  un script de remplacement doit accepter les deux (et garder celle d'origine) ;
+- une étape de corrigé qui sert deux notions désormais séparées reçoit une constante « points n et m » (`COURS_ALLURE_ET_AXE`
+  « points 1 et 2 », `COURS_LIRE_ET_ZEROS` « points 2 et 6 ») : la traduction à l'affichage lit les listes ;
+- un thème vrai ⁄ faux à `label: ''` prend le titre de son point : redécoupé, il afficherait le titre du NOUVEAU point ; lui
+  donner un libellé explicite (« Optimisation ») ;
+- une carte « S'entraîner » placée à la fin de l'ancien point peut rejoindre un héritier PLUS TÔT par le sens (gen9 « forme
+  canonique », ancien rang 42, à la fin du point « forme canonique » qui garde les rangs 17 à 32) : seul l'ordre relatif des blocs
+  d'un même ancien point compte dans chaque héritier ;
+- ce chapitre sert de décor à beaucoup de vérifications (guide, projection, nouvelle année : `#etudier`, `?etapes=etudier`,
+  annotations `d:etudier:titre`) : les anciennes adresses sont traduites, ces scripts n'ont pas à changer ; seules les fixtures
+  qui écrivent des CIBLES exactes (`verif-corrections/donnees-admin.ts`) ou un scénario de points (`verif-espace/donnees.mjs`) suivent ;
+- la légende (`caption`) d'un `featureTable` nouveau est rendue en texte BRUT : un `$y = x^2$` y montrait ses « $ » (seul
+  `chapitre.mjs` l'a vu, pas `tsc`) ; écrire « y = x² » en Unicode. Relire aussi les captures des blocs nouveaux : une étiquette de
+  `curvePlot` posée à droite d'un point traversait la courbe montante (« 50 km/h : 10 m ») — l'ancrer du côté où la courbe est basse ;
+- `chapitre.mjs` : `CHAPITRE_VERIF=second-degre`.
 Leçons du redécoupage des « Fonctions de référence » (4e « Caractéristiques d'une fonction et fonctions de référence », intro
 + 4 → 16 points, 17/12/2026) — premier chapitre dont l'INTRODUCTION devient des points :
 - une `intro` n'est pas un point (ni rang, ni progression, ni carte, ni projection, ni carnet) : seules les corrections du cours

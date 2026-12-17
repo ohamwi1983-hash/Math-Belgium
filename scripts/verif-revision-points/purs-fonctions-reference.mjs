@@ -79,6 +79,9 @@ const verifier = (cond, message) => {
   }
 }
 const egal = (a, b, message) => verifier(JSON.stringify(a) === JSON.stringify(b), `${message}\n    attendu ${JSON.stringify(b)}\n    obtenu  ${JSON.stringify(a)}`)
+// « La fonction du second degré » a été redécoupée en parallèle (fusion de 75dfdaf6) : son ancien point « transformer »
+// est devenu « translations », et ses liens dans ce chapitre ont suivi. On les ramène à l'ancienne cible avant de comparer.
+const versAvantSD = (texte) => texte.replaceAll('4e/fonction-second-degre#translations', '4e/fonction-second-degre#transformer')
 const formules = (x) => [...JSON.stringify(x).matchAll(/\$([^$]+)\$/g)].map((m) => m[1]).sort()
 const somme = (l) => l.reduce((n, x) => n + x, 0)
 
@@ -134,7 +137,7 @@ try {
       const nouveau = sectionBrute(place.section).blocks[place.rang]
       blocsCompares++
       const cle = `${s.id}:${i}`
-      if (JSON.stringify(nouveau) === JSON.stringify(b)) {
+      if (versAvantSD(JSON.stringify(nouveau)) === JSON.stringify(b)) {
         identiques++
         verifier(!RETOUCHES.has(cle), `${cle} : retouche annoncée mais bloc identique`)
       } else {

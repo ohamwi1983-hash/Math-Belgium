@@ -885,7 +885,7 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
           label: 'La parabole, point de départ',
           text:
             'La fonction $x^2$ (son domaine, son sommet, ses transformations) est étudiée à fond dans ' +
-            '[[4e/fonction-second-degre#transformer]]. Ici, tu vas faire exactement la même chose avec cinq ' +
+            '[[4e/fonction-second-degre#translations]]. Ici, tu vas faire exactement la même chose avec cinq ' +
             'nouvelles courbes en plus de la parabole. Quand tu sais « lire » une famille de référence, tu ' +
             'sais les lire toutes. C\'est la même grille de lecture à chaque fois.',
         },
@@ -1740,7 +1740,7 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
       ],
       origineCartes: ['transformer:0', 'transformer:1', 'transformer:2', null],
       utilise: [
-        { cible: '4e/fonction-second-degre#transformer', poids: 'indispensable', rappel: 'Toute parabole vient de $y = x^2$ : $y = (x-p)^2$ la translate de p à l\'horizontale (attention au signe : $(x-3)^2$ va vers la **droite**), $y = x^2 + q$ de q à la verticale ; a l\'étire si $|a| > 1$, la comprime si $0 < |a| < 1$, la retourne si $a < 0$. La **forme canonique** $f(x) = a(x-x_S)^2+y_S$ affiche le sommet $S(x_S\\,;\\,y_S)$ ; on l\'obtient en complétant le carré, après avoir mis a en évidence si $a \\neq 1$.' },
+        { cible: '4e/fonction-second-degre#translations', poids: 'indispensable', rappel: 'Toute parabole vient de $y = x^2$ : $y = (x-p)^2$ la translate de p à l\'horizontale (attention au signe : $(x-3)^2$ va vers la **droite**), $y = x^2 + q$ de q à la verticale ; a l\'étire si $|a| > 1$, la comprime si $0 < |a| < 1$, la retourne si $a < 0$. La **forme canonique** $f(x) = a(x-x_S)^2+y_S$ affiche le sommet $S(x_S\\,;\\,y_S)$ ; on l\'obtient en complétant le carré, après avoir mis a en évidence si $a \\neq 1$.' },
       ],
       origineBlocs: ['transformer:0', 'transformer:1', 'transformer:2', 'transformer:3', 'transformer:4', 'transformer:5', null, null, null, 'transformer:6', 'transformer:7', 'transformer:8', 'transformer:9', 'transformer:10', 'transformer:11', 'transformer:12', 'transformer:13', 'transformer:14', 'transformer:15'],
       blocks: [
@@ -1749,7 +1749,7 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Comme pour la parabole ([[4e/fonction-second-degre#transformer]]), tu peux transformer ' +
+            'Comme pour la parabole ([[4e/fonction-second-degre#translations]]), tu peux transformer ' +
             'n\'importe laquelle des 6 fonctions de référence. Une **translation** fait glisser la courbe ' +
             'sans la déformer. Un **étirement** l\'allonge, une **compression** la tasse. Une **symétrie** la ' +
             'retourne, comme dans un miroir. Cette fois, il y a deux transformations en plus : les ' +

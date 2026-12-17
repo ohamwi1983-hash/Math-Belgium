@@ -16,6 +16,7 @@
  *   CHAPITRE_VERIF=geometrie-analytique … : même contrôle pour le 4e « Géométrie analytique plane » redécoupé en 15 points (17/12/2026).
  *   CHAPITRE_VERIF=geometrie-espace … : même contrôle pour le 4e « Géométrie dans l'espace » redécoupé en 14 points (17/12/2026) ;
  *     blocs repliés OUVERTS avant chaque capture (`ouvrir`), pour montrer les blocs nouveaux.
+ *   CHAPITRE_VERIF=second-degre … : même contrôle pour le 4e « La fonction du second degré » redécoupé en 14 points (17/12/2026).
  *   CHAPITRE_VERIF=fonctions-reference … : même contrôle pour le 4e « Caractéristiques d'une fonction et fonctions de
  *     référence » redécoupé en 16 points, introduction comprise (17/12/2026) ; blocs repliés ouverts (`ouvrir`).
  * Carte, les 11 points, Réviser, S'entraîner — 390 × 844 et 1 280 × 800, clair et sombre : aucun « $ » visible, aucune
@@ -162,6 +163,16 @@ const CONFIGS = {
     captures: [0, 1, 2, 4, 6, 7, 8, 9, 10, 11],
     telephone: [7, 8, 11],
     ouvrir: true,
+  },
+  'second-degre': {
+    annee: '4e',
+    ch: '/4e/fonction-second-degre',
+    points: ['allure-parabole', 'lire-coefficients', 'tableau-valeurs', 'sommet-axe', 'domaine-image', 'zeros', 'signes-variations', 'translations', 'etirement-symetrie', 'forme-canonique', 'trois-ecritures', 'modeliser', 'optimum', 'revision'],
+    partie: /reconnaître et lire une parabole/i,
+    // Captures : les 13 points nés du redécoupage (ordinateur), trois sur téléphone (choc frontal, exemple des zéros,
+    // tableau récapitulatif des transformations).
+    captures: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    telephone: [0, 5, 8],
   },
   'fonctions-reference': {
     annee: '4e',
