@@ -2171,8 +2171,8 @@ export const geometrieDansEspace: ChapterContent = {
         {
           kind: 'featureTable',
           caption:
-            'chaque point est écrit dans toutes les colonnes dont il est dans le plan. $I$ est hors du solide, mais ' +
-            'dans les plans $(ABC)$ et $(BCD)$',
+            'chaque point est écrit dans toutes les colonnes dont il est dans le plan. I est hors du solide, mais ' +
+            'dans les plans (ABC) et (BCD)',
           headers: ['Plan (ABC)', 'Plan (ABD)', 'Plan (ACD)', 'Plan (BCD)'],
           rows: [
             ['$P$', '$P$', '$Q$', '$R$'],
@@ -2687,8 +2687,8 @@ export const geometrieDansEspace: ChapterContent = {
           label: 'Un plan incliné : une rampe, un toit',
           items: [
             'Les bords d\'une rampe qui monte en s\'éloignant sont parallèles, mais pas horizontaux. Ils se rejoignent ' +
-              'en un point de fuite $F′$ situé **au-dessus** de la ligne d\'horizon.',
-            '$F′$ est à la verticale de $F$, le point de fuite des droites du sol qui vont dans la même direction. ' +
+              'en un point de fuite $F\'$ situé **au-dessus** de la ligne d\'horizon.',
+            '$F\'$ est à la verticale de $F$, le point de fuite des droites du sol qui vont dans la même direction. ' +
               'Ce sont par exemple les bords du sol sous la rampe.',
             'Une rampe qui descend en s\'éloignant a son point de fuite **en dessous** de la ligne d\'horizon. Sur ' +
               'un toit vu de côté, les deux pans ont ainsi deux points de fuite, l\'un au-dessus et l\'autre en ' +
@@ -2725,8 +2725,8 @@ export const geometrieDansEspace: ChapterContent = {
               { x: 232, y: 170, text: 'rampe', tone: 'accent' },
             ],
             caption:
-              'les bords de la rampe montent en s\'éloignant : ils filent vers $F′$, au-dessus de la ligne ' +
-              'd\'horizon. Les bords du sol, juste en dessous, filent vers $F$, à la verticale de $F′$',
+              'les bords de la rampe montent en s\'éloignant : ils filent vers $F\'$, au-dessus de la ligne ' +
+              'd\'horizon. Les bords du sol, juste en dessous, filent vers $F$, à la verticale de $F\'$',
           },
         },
       ],

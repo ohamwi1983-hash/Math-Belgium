@@ -215,8 +215,13 @@ try {
           await page.evaluate((id) => {
             const zone = document.getElementById(id)?.closest('.chapter-layout') ?? document
             for (const d of zone.querySelectorAll('details:not([open])')) d.open = true
-            for (const b of zone.querySelectorAll('main button[aria-expanded="false"]')) if (!b.closest('header, nav, .barre-eleve')) b.click()
+            for (const b of zone.querySelectorAll('.tiroir-bouton[aria-expanded="false"]')) b.click()
           }, p)
+          await page.waitForTimeout(400)
+          // Pas à pas des exemples : « Tout montrer » dans chaque tiroir ouvert.
+          await page.evaluate(() => {
+            for (const b of document.querySelectorAll('button')) if (/^\s*Tout montrer\s*$/.test(b.textContent ?? '')) b.click()
+          })
           await page.waitForTimeout(500)
           await controles(page, `${nom} point ${i + 1} ouvert`)
         }
