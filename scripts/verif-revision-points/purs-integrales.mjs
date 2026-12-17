@@ -83,6 +83,7 @@ const verifier = (cond, message) => {
   }
 }
 const egal = (a, b, message) => verifier(JSON.stringify(a) === JSON.stringify(b), `${message}\n    attendu ${JSON.stringify(b)}\n    obtenu  ${JSON.stringify(a)}`)
+const suiviLog = (t) => t.replace(/fonctions-logarithmes#derivee(?![a-z0-9-])/g, 'fonctions-logarithmes#deriver-logarithmes').replace(/fonctions-logarithmes#proprietes(?![a-z0-9-])/g, 'fonctions-logarithmes#calculer-logarithmes')
 const formules = (x) => [...JSON.stringify(x).matchAll(/\$([^$]+)\$/g)].map((m) => m[1]).sort()
 const somme = (l) => l.reduce((n, x) => n + x, 0)
 
@@ -133,7 +134,8 @@ try {
       const nouveau = sectionBrute(place.section).blocks[place.rang]
       blocsCompares++
       const cle = `${s.id}:${i}`
-      if (JSON.stringify(nouveau) === JSON.stringify(b)) {
+      // Liens vers « Fonctions logarithmes », redécoupé depuis (16/12/2026) : cible suivie vers son héritier.
+      if (JSON.stringify(nouveau) === suiviLog(JSON.stringify(b))) {
         identiques++
         verifier(!RETOUCHES.has(cle), `${cle} : retouche annoncée mais bloc identique`)
       } else {
@@ -153,7 +155,7 @@ try {
     if (!ANCIENS[s.id]) {
       const { ajout, partie } = GARDES[s.id]
       egal(sectionApres(s.id).blocks.length, s.blocks.length + ajout, `${s.id} : même nombre de blocs (+${ajout} à la fin)`)
-      for (const champ of ['essentiel', 'enTroisPhrases', 'cartes', 'utilise', 'title', 'kicker', 'titreCourt']) egal(sectionBrute(s.id)[champ], s[champ], `${s.id} : « ${champ} » inchangé`)
+      for (const champ of ['essentiel', 'enTroisPhrases', 'cartes', 'utilise', 'title', 'kicker', 'titreCourt']) egal(sectionBrute(s.id)[champ], champ === 'utilise' && s[champ] ? JSON.parse(suiviLog(JSON.stringify(s[champ]))) : s[champ], `${s.id} : « ${champ} » inchangé`)
       egal(sectionBrute(s.id).partie, partie, `${s.id} : nouvelle partie « ${partie} »`)
       for (const b of sectionBrute(s.id).blocks.slice(s.blocks.length)) verifier(b.kind === 'historique' || (b.kind === 'exempleLibre' && /^Démonstration/.test(b.label ?? '')), `${s.id} : ajout de fin = encart ou démonstration (${b.kind})`)
     }

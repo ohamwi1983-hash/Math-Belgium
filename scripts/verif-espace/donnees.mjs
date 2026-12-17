@@ -101,7 +101,9 @@ export function donnees() {
         seance('b0000000-0000-4000-8000-0000000006b1', C6B, '2026-11-12', 3, '6e-6h', 'fonctions-exponentielles', ['equations', 'inequations']),
         seance('b0000000-0000-4000-8000-0000000006b2', C6B, '2026-11-16', 4, '6e-6h', 'fonctions-exponentielles', ['etude']),
         seance('b0000000-0000-4000-8000-0000000006b3', C6B, '2026-11-23', 4, '6e-6h', 'fonctions-exponentielles', ['problemes']),
-        seance('b0000000-0000-4000-8000-0000000006b4', C6B, '2026-11-25', 2, '6e-6h', 'fonctions-logarithmes', ['proprietes/definition-l-exposant-qu-il-faut-donner-a-a']),
+        // Redécoupage des « Fonctions logarithmes » (16/12/2026) : séance écrite avec les points d'aujourd'hui (un point vu
+        // en entier, un point commencé). Les anciens ids (`proprietes/…`) sont vérifiés par verif-revision-points/navigateur-logarithmes.mjs.
+        seance('b0000000-0000-4000-8000-0000000006b4', C6B, '2026-11-25', 2, '6e-6h', 'fonctions-logarithmes', ['calculer-logarithmes', 'changement-de-base/changement-de-base']),
         seance(S_6B_MARDI, C6B, '2026-11-26', 3, '6e-6h', 'fonctions-logarithmes', ['equations'], { remarque: 'Bonne participation' }),
         // 5e A — suites, et la séance qui a annoncé l'interro (format d'avant : étapes du chapitre, générateurs « tous »).
         seance('b0000000-0000-4000-8000-0000000005a1', C5A, '2026-11-20', 1, '5e-4h', 'suites', ['suites-arithmetiques']),

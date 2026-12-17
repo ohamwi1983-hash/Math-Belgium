@@ -104,7 +104,7 @@ async function parcoursComplet(browser, { mobile, sombre }) {
   verifier(/pas encore vue/.test(blocs[1] ?? ''), '« pas encore vue »')
   const coches = await page.evaluate(() => [...document.querySelectorAll('.annonce-bloc-chap')].map((b) => [...b.querySelectorAll('.annonce-point > .annonce-case')].map((l) => `${l.textContent.trim().slice(0, 3)}:${l.querySelector('input').checked}`)))
   verifier(coches[0]?.some((x) => x.startsWith('7.') && x.endsWith('true')) && coches[0]?.some((x) => x.startsWith('6.') && x.endsWith('false')), 'chapitre précédent : point 7 coché (≤ 7 jours), point 6 non')
-  verifier(coches[1]?.some((x) => x.startsWith('1.') && x.endsWith('true')) && coches[1]?.some((x) => x.startsWith('2.') && x.endsWith('true')), 'chapitre en cours : points vus / commencés cochés')
+  verifier(['4.', '5.', '7.'].every((n) => coches[1]?.some((x) => x.startsWith(n) && x.endsWith('true'))) && coches[1]?.some((x) => x.startsWith('1.') && x.endsWith('false')), 'chapitre en cours : points vus / commencés cochés (4, 5, 7), point 1 non')
   verifier((await page.locator('.annonce-exos .annonce-code', { hasText: '6gen147' }).count()) === 1, '6gen147 rangé sous son point')
   verifier((await page.locator('.annonce-comp.pris').count()) === 3, 'trois compétences cochées d’office')
   if (!mobile && !sombre) await capture(page, '01-annonce-ordinateur')
@@ -144,7 +144,7 @@ async function parcoursComplet(browser, { mobile, sombre }) {
   verifier(ev?.chapitre === '6e-6h/fonctions-exponentielles', 'événement : premier chapitre dans « chapitre »')
   const sup = base.seances.find((s) => s.evaluation_evenement === ev?.id)
   verifier(!!sup && sup.parties.length === 0, 'séance d’annonce sans matière vue')
-  verifier(JSON.stringify(sup?.evaluation_parties) === JSON.stringify(['problemes', 'fonctions-logarithmes#proprietes', 'fonctions-logarithmes#equations']), `parties : ${JSON.stringify(sup?.evaluation_parties)}`)
+  verifier(JSON.stringify(sup?.evaluation_parties) === JSON.stringify(['problemes', 'fonctions-logarithmes#calculer-logarithmes', 'fonctions-logarithmes#changement-de-base', 'fonctions-logarithmes#equations']), `parties : ${JSON.stringify(sup?.evaluation_parties)}`)
   verifier(sup?.evaluation_generateurs.includes('6gen65') && !sup?.evaluation_generateurs.includes('6gen86') && !sup?.evaluation_generateurs.includes('6gen12'), 'générateurs retenus (quiz Connaître compris, retirés et Transférer absents)')
   verifier(JSON.stringify(sup?.evaluation_competences) === '[1,2]', `compétences enregistrées (0013) : ${JSON.stringify(sup?.evaluation_competences)}`)
   const page6B = base.pages_classe.find((p) => p.classe_id === C6B)
@@ -189,7 +189,7 @@ async function parcoursComplet(browser, { mobile, sombre }) {
   await page.waitForTimeout(500)
   verifier((await presse(page)) === copie1, 'fiche : « Copier le texte » = texte de l’annonce')
   const prep = await page.locator('.carnet-panneau a', { hasText: 'Préparer le document' }).getAttribute('href')
-  verifier(/fonctions-exponentielles:problemes/.test(decodeURIComponent(prep ?? '')) && /fonctions-logarithmes:proprietes,equations/.test(decodeURIComponent(prep ?? '')), 'Préparer l’évaluation : les deux chapitres dans ?matiere=')
+  verifier(/fonctions-exponentielles:problemes/.test(decodeURIComponent(prep ?? '')) && /fonctions-logarithmes:calculer-logarithmes,changement-de-base,equations/.test(decodeURIComponent(prep ?? '')), 'Préparer l’évaluation : les deux chapitres dans ?matiere=')
   await page.keyboard.press('Escape')
   await largeurOk(page, 'Ma semaine')
 
@@ -244,7 +244,7 @@ async function parcoursComplet(browser, { mobile, sombre }) {
   const liens = await page.locator('.cl-interro a.cl-gen').count()
   verifier(liens >= 5, `codes = liens vers les générateurs (${liens})`)
   const plan = await page.locator('.cl-interro a.cl-preparer').first().getAttribute('href')
-  verifier(/etapes=fonctions-exponentielles%23problemes,fonctions-logarithmes%23proprietes,fonctions-logarithmes%23equations/.test(plan ?? '') && /id=/.test(plan ?? ''), `lien du plan multi-chapitres (${plan})`)
+  verifier(/etapes=fonctions-exponentielles%23problemes,fonctions-logarithmes%23calculer-logarithmes,fonctions-logarithmes%23changement-de-base,fonctions-logarithmes%23equations/.test(plan ?? '') && /id=/.test(plan ?? ''), `lien du plan multi-chapitres (${plan})`)
   await largeurOk(page, 'page des élèves')
   if (mobile && !sombre) {
     await page.addStyleTag({ content: '.ge-barre { visibility: hidden !important; }' })
@@ -272,7 +272,7 @@ async function parcoursComplet(browser, { mobile, sombre }) {
   await page.locator('button', { hasText: 'Faire mon plan' }).click()
   await page.waitForTimeout(400)
   const planGarde = await page.evaluate(() => JSON.parse(localStorage.getItem('suivi:plan:v1') || 'null'))
-  verifier(planGarde?.annonceId === ev.id && planGarde?.etapes?.length === 3 && planGarde?.gens?.includes('6gen147'), 'plan gardé : annonce, 3 points, exercices')
+  verifier(planGarde?.annonceId === ev.id && planGarde?.etapes?.length === 4 && planGarde?.gens?.includes('6gen147'), 'plan gardé : annonce, 4 points, exercices')
 
   // 6. Modifier : date + un point ajouté.
   await aller(page, `/carnet/classe/${C6B}?fiche=${ev.id}`, '.carnet-panneau.feuille')
@@ -286,12 +286,12 @@ async function parcoursComplet(browser, { mobile, sombre }) {
   if (await choixHeure.count()) await choixHeure.selectOption({ index: 1 })
   verifier((await page.locator('.annonce-puce.ancienne s').count()) === 1, 'ancienne date barrée')
   verifier(/date changée/.test(await page.locator('.annonce-carte').innerText()), '« date changée — avant : … »')
-  await page.locator('.annonce-bloc-chap', { hasText: 'Fonctions logarithmes' }).locator('.annonce-point > .annonce-case', { hasText: /^3\./ }).click()
+  await page.locator('.annonce-bloc-chap', { hasText: 'Fonctions logarithmes' }).locator('.annonce-point > .annonce-case', { hasText: /^8\./ }).click()
   verifier((await page.locator('.annonce-marque.ajoute').count()) >= 1, 'marque « ajouté(e) »')
   verifier(/Fonctions logarithmes[\s\S]*chapitre en cours/.test(await page.locator('.annonce-bloc-chap').nth(1).innerText()), 'modification : rôles des chapitres gardés (la séance d’annonce ne change pas le chapitre en cours)')
   const recap = await page.locator('.annonce-changements').innerText()
   verifier(/Date[\s\S]*ven\. 4\/12 · 3e h → mar\. 8\/12 · 1re h/.test(recap), `récapitulatif : date (${recap.replace(/\n/g, ' | ')})`)
-  verifier(/Points[\s\S]*\+ 3\./.test(recap), 'récapitulatif : point ajouté')
+  verifier(/Points[\s\S]*\+ 8\./.test(recap), 'récapitulatif : point ajouté')
   const msg = await page.locator('.annonce-message').innerText()
   verifier(/Changement pour l’interro de mathématiques \(6e B\) : elle est déplacée au mardi 8\/12, 1re heure\./.test(msg), `message : ${msg}`)
   if (!mobile && !sombre) await capture(page, '07-modification')
@@ -325,7 +325,7 @@ async function parcoursComplet(browser, { mobile, sombre }) {
   verifier(/Ton interro a changé/.test(await page.locator('main').innerText()), 'plan : « Ton interro a changé »')
   await page.locator('.plan-avis button', { hasText: 'Mettre mon plan à jour' }).click()
   const planMaj = await page.evaluate(() => JSON.parse(localStorage.getItem('suivi:plan:v1') || 'null'))
-  verifier(planMaj?.interro === '2026-12-08' && planMaj?.etapes?.length === 4, 'plan mis à jour (8/12, 4 points)')
+  verifier(planMaj?.interro === '2026-12-08' && planMaj?.etapes?.length === 5, 'plan mis à jour (8/12, 5 points)')
 
   // 8. Supprimer.
   await aller(page, `/carnet/classe/${C6B}?fiche=${ev.id}`, '.carnet-panneau.feuille')

@@ -7,11 +7,12 @@
  * Faux client : `faux-supabase.js` (colonne `ordre_points`, clé `points` de la page, option `sans0023`), données `donnees.mjs`.
  * Renumérotation du 12/12/2026 : le point 5 du site devient « Point 1 », le point masqué n'a pas de numéro, les renvois du
  * cours suivent (« du point 1 » → « du point 2 »), le papier du professeur suit son ordre sans le point masqué.
+ * Redécoupage du 16/12/2026 (16 points) : même scénario, point 5 « Changement de base » en tête, point 2 « Le graphique » masqué.
  * Parcours (6e (6h), « Fonctions logarithmes », classe 6e B) : le professeur range les points dans « Mon profil » (point 5 en
  * tête — souris ET clavier —, point 2 masqué, glisser-déposer annulé), enregistre, relit après rechargement ; projection
  * (lanceur : ordre, masqué absent, « Montrer les points masqués », diapos dans l'ordre avec « Point 5 » en premier) ; page du
  * chapitre du professeur (ordre, masqué signalé, point suivant) ; carnet qui publie la page de la 6e B avec les points ;
- * élève avec le code (ordre, masqué absent, `#equations` → carte, progression sur 9 points) ; visiteur inchangé ; sans 0023
+ * élève avec le code (ordre, masqué absent, `#caracteristiques-graphiques` → carte, progression sur 15 points) ; visiteur inchangé ; sans 0023
  * (rien ne casse) ; iPhone 13 et 1 280 × 800, clair et sombre ; cibles ≥ 44 px ; `scrollWidth` = largeur ; 0 erreur console.
  */
 import { mkdir } from 'node:fs/promises'
@@ -44,11 +45,15 @@ function verifier(cond, quoi) {
 
 const CH = '/6e-6h/fonctions-logarithmes'
 const CLE = '6e-6h/fonctions-logarithmes'
-const SITE = ['proprietes', 'equations', 'inequations', 'derivee', 'limites', 'parametres', 'hyperboliques', 'graphique', 'etude', 'problemes']
-const ORDRE = ['limites', 'proprietes', 'equations', 'inequations', 'derivee', 'parametres', 'hyperboliques', 'graphique', 'etude', 'problemes']
+// Redécoupage du 16/12/2026 : 16 points. Même scénario qu'avant : le point 5 du site en tête, le point 2 masqué.
+const SITE = ['definir-logarithme', 'caracteristiques-graphiques', 'echelle-logarithmique', 'calculer-logarithmes', 'changement-de-base', 'logarithme-neperien', 'equations', 'inequations', 'deriver-logarithmes', 'croissances-comparees', 'exprimer-avec-exp', 'parametres', 'hyperboliques', 'graphique', 'etude', 'problemes']
+const PREMIER = 'changement-de-base'
+const MASQUE = 'caracteristiques-graphiques'
+const ORDRE = [PREMIER, ...SITE.filter((x) => x !== PREMIER)]
 // Renumérotation (12/12/2026) : numéros du professeur ; 0 = point masqué, sans numéro (pastille « – »).
-const NUM_PROF = [1, 2, 0, 3, 4, 5, 6, 7, 8, 9]
-const NUM_ELEVE = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+const NUM_PROF = [1, 2, 0, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+const NUM_ELEVE = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+const NUM_SITE = JSON.stringify(SITE.map((_, i) => i + 1))
 
 async function contexte(browser, { tables, anonyme = false, options = {}, mobile = false, sombre = false, code = null, annee = '6e-6h' } = {}) {
   const ctx = await browser.newContext({
@@ -105,7 +110,7 @@ async function cibles(page, selecteur, quoi) {
 /** Données du faux client avec le réglage enregistré à l'étape 1 (les contextes ne partagent pas la base). */
 function tablesAvecPoints() {
   const t = donnees().tables
-  t.carnet_reglages.find((x) => x.proprietaire === UID).ordre_points = { [CLE]: { ordre: ORDRE, masques: ['equations'] } }
+  t.carnet_reglages.find((x) => x.proprietaire === UID).ordre_points = { [CLE]: { ordre: ORDRE, masques: [MASQUE] } }
   return t
 }
 
@@ -161,49 +166,50 @@ try {
     verifier(libelles[4] === 'Point 5', `libellé « Point 5 — … » (${libelles[4]})`)
     // Point 5 en tête : deux fois à la souris, deux fois au clavier (le focus suit le point).
     for (let i = 0; i < 2; i++) {
-      await page.click('.ordre-point[data-point="limites"] [data-quoi="monter"]')
+      await page.click(`.ordre-point[data-point="${PREMIER}"] [data-quoi="monter"]`)
       await page.waitForTimeout(80)
     }
     const focusSouris = await page.evaluate(() => document.activeElement?.closest('.ordre-point')?.getAttribute('data-point') + '|' + document.activeElement?.getAttribute('data-quoi'))
-    verifier(focusSouris === 'limites|monter', `souris : le focus suit le point (${focusSouris})`)
+    verifier(focusSouris === `${PREMIER}|monter`, `souris : le focus suit le point (${focusSouris})`)
     for (let i = 0; i < 2; i++) {
       await page.keyboard.press('Enter')
       await page.waitForTimeout(80)
     }
     const focusClavier = await page.evaluate(() => document.activeElement?.closest('.ordre-point')?.getAttribute('data-point') + '|' + document.activeElement?.getAttribute('data-quoi'))
-    verifier(focusClavier === 'limites|descendre', `clavier : arrivé en tête, focus passé à « Descendre » (${focusClavier})`)
+    verifier(focusClavier === `${PREMIER}|descendre`, `clavier : arrivé en tête, focus passé à « Descendre » (${focusClavier})`)
     verifier(JSON.stringify(await pointsDuProfil(page)) === JSON.stringify(ORDRE), `point 5 en tête (${(await pointsDuProfil(page)).slice(0, 3)})`)
     const annonce = await page.textContent('.ordre-points [aria-live]')
-    verifier(/: point 1, 1e sur 10/.test(annonce), `annonce aria-live : « … : point 1, 1e sur 10. » (${annonce})`)
+    verifier(/: point 1, 1e sur 16/.test(annonce), `annonce aria-live : « … : point 1, 1e sur 16. » (${annonce})`)
     const libApres = await page.$$eval('.ordre-points-liste .ordre-point-num', (e) => e.map((x) => x.textContent.trim()))
     verifier(libApres[0] === 'Point 1' && libApres[1] === 'Point 2' && libApres[4] === 'Point 5', `renumérotation en direct : « Point 1 », « Point 2 »… (${libApres.slice(0, 5)})`)
-    verifier(/n° 5 sur le site/.test(await page.textContent('.ordre-point[data-point="limites"]')), 'ancien numéro en petit : « n° 5 sur le site »')
+    verifier(/n° 5 sur le site/.test(await page.textContent(`.ordre-point[data-point="${PREMIER}"]`)), 'ancien numéro en petit : « n° 5 sur le site »')
     // Masquer le point 2 (clavier : Tab jusqu'au bouton n'est pas nécessaire, on vise le bouton puis Espace).
-    await page.focus('.ordre-point[data-point="equations"] [data-quoi="masquer"]')
+    await page.focus(`.ordre-point[data-point="${MASQUE}"] [data-quoi="masquer"]`)
     await page.keyboard.press('Space')
     await page.waitForTimeout(100)
-    verifier((await page.getAttribute('.ordre-point[data-point="equations"] [data-quoi="masquer"]', 'aria-pressed')) === 'true', 'point 2 masqué (aria-pressed)')
-    verifier(/masqué pour vos élèves/.test(await page.textContent('.ordre-point[data-point="equations"]')), 'point 2 : « masqué pour vos élèves »')
+    verifier((await page.getAttribute(`.ordre-point[data-point="${MASQUE}"] [data-quoi="masquer"]`, 'aria-pressed')) === 'true', 'point 2 masqué (aria-pressed)')
+    verifier(/masqué pour vos élèves/.test(await page.textContent(`.ordre-point[data-point="${MASQUE}"]`)), 'point 2 : « masqué pour vos élèves »')
     verifier(/masqué pour vos élèves/.test(await page.textContent('.ordre-points [aria-live]')), 'annonce du masquage')
-    verifier((await page.textContent('.ordre-point[data-point="equations"] .ordre-point-num')).trim() === 'Masqué, sans numéro', 'point masqué : « Masqué, sans numéro »')
-    verifier((await page.textContent('.ordre-point[data-point="inequations"] .ordre-point-num')).trim() === 'Point 3', 'point suivant le masqué : « Point 3 » (le masqué ne compte pas)')
+    verifier((await page.textContent(`.ordre-point[data-point="${MASQUE}"] .ordre-point-num`)).trim() === 'Masqué, sans numéro', 'point masqué : « Masqué, sans numéro »')
+    verifier((await page.textContent('.ordre-point[data-point="echelle-logarithmique"] .ordre-point-num')).trim() === 'Point 3', 'point suivant le masqué : « Point 3 » (le masqué ne compte pas)')
     verifier(!/garde son numéro/.test(await page.textContent('.ordre-points .ordre-etat')), 'phrase d’explication : plus « chaque point garde son numéro »')
     verifier((await page.textContent('.ordre-ligne[data-slug="fonctions-logarithmes"] .ordre-points-resume')).trim() === 'points : votre ordre, 1 masqué', 'résumé à côté du chapitre')
     verifier(!!(await page.$('.profil-carte-tete .profil-pastille.attention')), 'pastille « non enregistré »')
     // Glisser-déposer à la souris (puis on revient : Ctrl+Z n'existe pas, on redéplace). Depuis la renumérotation, chaque
     // ligne porte aussi « n° 5 sur le site » : la liste est plus haute que 800 px — fenêtre agrandie le temps du glisser
     // (sinon la cible est hors de l'écran quand le glisser commence).
-    await page.setViewportSize({ width: 1280, height: 1200 })
+    // 16 points depuis le redécoupage du 16/12/2026 : 2 000 px de haut.
+    await page.setViewportSize({ width: 1280, height: 2000 })
     await page.evaluate(() => document.querySelector('.ordre-points-liste')?.scrollIntoView({ block: 'start' }))
-    await page.dragAndDrop('.ordre-point[data-point="problemes"]', '.ordre-point[data-point="limites"]')
+    await page.dragAndDrop('.ordre-point[data-point="problemes"]', `.ordre-point[data-point="${PREMIER}"]`)
     await page.waitForTimeout(150)
     const glisse = await pointsDuProfil(page)
     verifier(glisse[0] === 'problemes', `glisser-déposer : « problèmes » en tête (${glisse.slice(0, 2)})`)
     await page.dragAndDrop('.ordre-point[data-point="problemes"]', '.ordre-point[data-point="etude"]')
     await page.waitForTimeout(150)
-    if ((await pointsDuProfil(page))[9] !== 'problemes') {
+    if ((await pointsDuProfil(page))[15] !== 'problemes') {
       // Remettre « problèmes » en dernier avec « Descendre » si le dépôt l'a posé avant « étude ».
-      while ((await pointsDuProfil(page))[9] !== 'problemes') {
+      while ((await pointsDuProfil(page))[15] !== 'problemes') {
         await page.click('.ordre-point[data-point="problemes"] [data-quoi="descendre"]')
         await page.waitForTimeout(60)
       }
@@ -217,20 +223,20 @@ try {
     await page.click('.profil-actions .carnet-bouton.principal')
     await page.waitForSelector('.compte-message', { timeout: 10000 })
     const r = (await db(page)).carnet_reglages.find((x) => x.proprietaire === UID)
-    verifier(JSON.stringify(r.ordre_points) === JSON.stringify({ [CLE]: { ordre: ORDRE, masques: ['equations'] } }), `base : ordre_points écrit (${JSON.stringify(r.ordre_points)})`)
+    verifier(JSON.stringify(r.ordre_points) === JSON.stringify({ [CLE]: { ordre: ORDRE, masques: [MASQUE] } }), `base : ordre_points écrit (${JSON.stringify(r.ordre_points)})`)
     verifier(r.ordre_chapitres === null, 'base : ordre des chapitres inchangé (NULL)')
     verifier(/projection/.test(await page.textContent('.compte-message')), 'message après « Enregistrer »')
     // Relu après rechargement.
     await ouvrirPoints(page, { recharger: true })
     verifier(JSON.stringify(await pointsDuProfil(page)) === JSON.stringify(ORDRE), 'rechargement : ordre relu depuis la base')
-    verifier((await page.getAttribute('.ordre-point[data-point="equations"] [data-quoi="masquer"]', 'aria-pressed')) === 'true', 'rechargement : masque relu')
+    verifier((await page.getAttribute(`.ordre-point[data-point="${MASQUE}"] [data-quoi="masquer"]`, 'aria-pressed')) === 'true', 'rechargement : masque relu')
     // Jamais tous masqués : avec un seul point visible, son bouton « Masquer » est désactivé.
-    const restants = SITE.filter((x) => x !== 'equations' && x !== 'proprietes')
+    const restants = SITE.filter((x) => x !== MASQUE && x !== 'definir-logarithme')
     for (const p of restants) await page.click(`.ordre-point[data-point="${p}"] [data-quoi="masquer"]`)
-    verifier(await page.isDisabled('.ordre-point[data-point="proprietes"] [data-quoi="masquer"]'), 'un seul point visible : impossible de le masquer')
+    verifier(await page.isDisabled('.ordre-point[data-point="definir-logarithme"] [data-quoi="masquer"]'), 'un seul point visible : impossible de le masquer')
     await page.click('.profil-actions .carnet-bouton:has-text("Annuler")')
     await page.waitForTimeout(150)
-    verifier(JSON.stringify(await page.$$eval('.ordre-point.masque', (l) => l.map((x) => x.getAttribute('data-point')))) === '["equations"]', 'Annuler : retour à l’enregistré')
+    verifier(JSON.stringify(await page.$$eval('.ordre-point.masque', (l) => l.map((x) => x.getAttribute('data-point')))) === JSON.stringify([MASQUE]), 'Annuler : retour à l’enregistré')
     tousErreurs.push(...erreurs.map((e) => `profil : ${e}`))
     await ctx.close()
   }
@@ -241,7 +247,7 @@ try {
     const { ctx, page, erreurs } = await contexte(browser, { tables: tablesAvecPoints() })
     // Le réglage enregistré à l'étape 1 n'est pas partagé entre contextes : posé dans la base du faux client.
     await aller(page, `${CH}#projeter`, '.lanceur-etapes')
-    await page.waitForFunction(() => document.querySelector('.lanceur-etapes .lanceur-num')?.textContent.trim() === '1' && document.querySelector('.lanceur-etape')?.textContent.includes('Calculer des limites'), null, { timeout: 15000 })
+    await page.waitForFunction(() => document.querySelector('.lanceur-etapes .lanceur-num')?.textContent.trim() === '1' && document.querySelector('.lanceur-etape')?.textContent.includes('Changement de base'), null, { timeout: 15000 })
     const nums = await page.$$eval('.lanceur-etapes .lanceur-num', (e) => e.map((x) => Number(x.textContent.trim())))
     verifier(JSON.stringify(nums) === JSON.stringify(NUM_ELEVE), `lanceur : points dans l'ordre, point 2 absent (${nums})`)
     verifier(/Montrer les points masqués \(1\)/.test(await page.textContent('.lanceur-montrer-masques')), 'lanceur : « Montrer les points masqués (1) »')
@@ -257,12 +263,12 @@ try {
     await page.click('.lanceur-montrer-masques')
     await page.waitForTimeout(100)
     const total = await page.textContent('.lanceur-total')
-    verifier(/9 points/.test(total), `lanceur : 9 points cochés (${total})`)
+    verifier(/15 points/.test(total), `lanceur : 15 points cochés (${total})`)
     await largeurOk(page, 'lanceur')
     await page.click('.lanceur-lancer')
     await page.waitForURL(/\/projeter\?/, { timeout: 15000 })
     const url = new URL(page.url())
-    verifier(url.searchParams.get('etapes') === ORDRE.filter((x) => x !== 'equations').join(','), `adresse de la projection : étapes dans l'ordre, sans le masqué (${url.searchParams.get('etapes')})`)
+    verifier(url.searchParams.get('etapes') === ORDRE.filter((x) => x !== MASQUE).join(','), `adresse de la projection : étapes dans l'ordre, sans le masqué (${url.searchParams.get('etapes')})`)
     await page.waitForSelector('.diapo-etape', { timeout: 30000 })
     await page.waitForTimeout(800)
     const premiere = (await page.textContent('.diapo-etape')).trim()
@@ -271,38 +277,39 @@ try {
     await page.waitForTimeout(300)
     await page.screenshot({ path: join(CAPTURES, 'diapo-point-1.png') })
     const memo = await page.evaluate((k) => JSON.parse(localStorage.getItem(`projection:${k}`) || 'null'), CLE)
-    verifier(memo && memo.etapes.length === 9 && !memo.etapes.includes('equations'), 'choix mémorisé du lanceur : des ids (9 points)')
+    verifier(memo && memo.etapes.length === 15 && !memo.etapes.includes(MASQUE), 'choix mémorisé du lanceur : des ids (15 points)')
     try {
       await page.evaluate(() => document.fullscreenElement && document.exitFullscreen())
     } catch {}
 
     // Page du chapitre du professeur.
     await aller(page, CH, '#panneau-apprendre .etape-lien')
-    await page.waitForFunction(() => document.querySelector('#panneau-apprendre .etape-lien')?.getAttribute('href')?.endsWith('#limites'), null, { timeout: 15000 })
+    await page.waitForFunction(() => document.querySelector('#panneau-apprendre .etape-lien')?.getAttribute('href')?.endsWith("#changement-de-base"), null, { timeout: 15000 })
     const c = await carte(page)
     verifier(JSON.stringify(c.map((x) => x.num)) === JSON.stringify(NUM_PROF), `carte du professeur : ordre (${c.map((x) => x.num)})`)
-    verifier(JSON.stringify(c.filter((x) => x.masque).map((x) => x.id)) === '["equations"]', 'carte du professeur : point 2 signalé « masqué pour vos élèves »')
+    verifier(JSON.stringify(c.filter((x) => x.masque).map((x) => x.id)) === JSON.stringify([MASQUE]), 'carte du professeur : point 2 signalé « masqué pour vos élèves »')
     const parties = await page.$$eval('#panneau-apprendre .liste-partie', (e) => e.map((x) => x.textContent.trim()))
-    verifier(parties.length === 4 && /Dérivée/.test(parties[0]) && /Propriétés/.test(parties[1]) && /Dérivée/.test(parties[2]), `parties regroupées par suites consécutives (${parties.length} : ${parties.map((p) => p.slice(0, 10))})`)
+    verifier(parties.length === 6 && /Calculer/.test(parties[0]) && /Définir/.test(parties[1]) && /Calculer/.test(parties[2]), `parties regroupées par suites consécutives (${parties.length} : ${parties.map((p) => p.slice(0, 10))})`)
     await capture(page, 'chapitre-professeur-carte', '#panneau-apprendre')
-    await aller(page, `${CH}#limites`, '#limites.etape-active')
-    const suivant = await page.getAttribute('#limites .nav-suiv', 'aria-label')
+    await aller(page, `${CH}#${PREMIER}`, `#${PREMIER}.etape-active`)
+    const suivant = await page.getAttribute(`#${PREMIER} .nav-suiv`, 'aria-label')
     verifier(/Point suivant : 2\./.test(suivant ?? ''), `point 1 (ex-5) : « Point suivant : 2. … » (${suivant})`)
-    verifier(/Point 1 ·/.test(await page.textContent('#limites .etape-meta-num')), 'méta : « Point 1 · »')
-    // Renvoi du cours traduit : « le tableau du point [[#proprietes]] » → point 2 (proprietes est 2e dans l'ordre).
-    await aller(page, `${CH}#derivee`, '#derivee.etape-active')
-    const txtDerivee = await page.textContent('#derivee')
-    verifier(/tableau du point 2\b/.test(txtDerivee) && !/tableau du point 1\b/.test(txtDerivee), 'renvoi du cours : « le tableau du point 1 » devient « point 2 »')
-    await page.evaluate(() => [...document.querySelectorAll('#derivee p')].find((p) => /tableau du point/.test(p.textContent))?.scrollIntoView({ block: 'center' }))
+    verifier(/Point 1 ·/.test(await page.textContent(`#${PREMIER} .etape-meta-num`)), 'méta : « Point 1 · »')
+    // Renvoi du cours traduit : « principe d'équivalence fondamental (point [[#definir-logarithme]]) » → point 2
+    // (definir-logarithme est 2e dans l'ordre).
+    await aller(page, `${CH}#calculer-logarithmes`, '#calculer-logarithmes.etape-active')
+    const txtRenvoi = await page.textContent('#calculer-logarithmes')
+    verifier(/fondamental \(point 2\)/.test(txtRenvoi) && !/fondamental \(point 1\)/.test(txtRenvoi), 'renvoi du cours : « fondamental (point 1) » devient « point 2 »')
+    await page.evaluate(() => [...document.querySelectorAll('#calculer-logarithmes p')].find((p) => /fondamental \(point/.test(p.textContent))?.scrollIntoView({ block: 'center' }))
     await capture(page, 'renvoi-apres-professeur')
     // Papier du professeur : DOM dans son ordre, point masqué non imprimé.
     const dom = await page.$$eval('.page.chapter-main > .chapter-section[id]', (e) => e.map((x) => x.id))
     verifier(JSON.stringify(dom) === JSON.stringify(ORDRE), `papier : sections dans l'ordre du professeur (${dom.slice(0, 3)})`)
-    verifier(await page.$eval('#equations', (e) => e.classList.contains('no-export')), 'papier : point masqué marqué no-export')
+    verifier(await page.$eval(`#${MASQUE}`, (e) => e.classList.contains('no-export')), 'papier : point masqué marqué no-export')
     await page.emulateMedia({ media: 'print' })
-    verifier(!(await page.isVisible('#equations')), 'impression : point masqué non imprimé')
+    verifier(!(await page.isVisible(`#${MASQUE}`)), 'impression : point masqué non imprimé')
     const numsPapier = await page.$$eval('.page.chapter-main > .chapter-section .section-num', (e) => e.filter((x) => x.offsetParent).map((x) => x.textContent.trim()))
-    verifier(JSON.stringify(numsPapier) === JSON.stringify(NUM_ELEVE.map(String)), `impression : numéros 1 à 9 (${numsPapier})`)
+    verifier(JSON.stringify(numsPapier) === JSON.stringify(NUM_ELEVE.map(String)), `impression : numéros 1 à 15 (${numsPapier})`)
     await page.evaluate(() => document.querySelector('.page.chapter-main > .chapter-section[id]')?.scrollIntoView({ block: 'start' }))
     await capture(page, 'papier-professeur-impression')
     await page.emulateMedia({ media: 'screen' })
@@ -313,12 +320,12 @@ try {
     await page.waitForSelector('.imp-points', { timeout: 15000 })
     await page.waitForTimeout(500)
     const impNums = await page.$$eval('.imp-points .imp-point-num', (e) => e.map((x) => x.textContent.trim()).filter((x) => /^\d+$/.test(x)))
-    verifier(JSON.stringify(impNums) === JSON.stringify(NUM_ELEVE.map(String)), `panneau « Imprimer » : points 1 à 9 dans l'ordre, sans le masqué (${impNums})`)
+    verifier(JSON.stringify(impNums) === JSON.stringify(NUM_ELEVE.map(String)), `panneau « Imprimer » : points 1 à 15 dans l'ordre, sans le masqué (${impNums})`)
     await capture(page, 'papier-professeur')
-    await aller(page, `${CH}#limites`, '#limites.etape-active')
-    verifier(/Carte/.test(await page.textContent('#limites .nav-prec')), 'point 5 (premier) : « ‹ Carte »')
-    await aller(page, `${CH}#equations`, '#equations.etape-active')
-    verifier(/Masqué pour vos élèves/.test(await page.textContent('#equations .etape-masquee')), 'point 2 ouvert : « Masqué pour vos élèves »')
+    await aller(page, `${CH}#${PREMIER}`, `#${PREMIER}.etape-active`)
+    verifier(/Carte/.test(await page.textContent(`#${PREMIER} .nav-prec`)), 'point 5 (premier) : « ‹ Carte »')
+    await aller(page, `${CH}#${MASQUE}`, `#${MASQUE}.etape-active`)
+    verifier(/Masqué pour vos élèves/.test(await page.textContent(`#${MASQUE} .etape-masquee`)), 'point 2 ouvert : « Masqué pour vos élèves »')
     await capture(page, 'chapitre-professeur-point-masque')
     await largeurOk(page, 'chapitre du professeur')
 
@@ -330,7 +337,7 @@ try {
     }, C6B, { timeout: 30000 })
     const base = await db(page)
     const p6 = base.pages_classe.find((x) => x.classe_id === C6B)
-    verifier(JSON.stringify(p6.contenu.points) === JSON.stringify({ [CLE]: { ordre: ORDRE, masques: ['equations'] } }), 'carnet : page de la 6e B publiée avec les points')
+    verifier(JSON.stringify(p6.contenu.points) === JSON.stringify({ [CLE]: { ordre: ORDRE, masques: [MASQUE] } }), 'carnet : page de la 6e B publiée avec les points')
     const autres = base.pages_classe.filter((x) => x.classe_id !== C6B)
     verifier(autres.every((p) => !p.contenu || !('points' in p.contenu)), 'carnet : classes d’une autre année sans points')
     verifier(!(await page.$('text=Page des élèves pas mise à jour')), 'carnet : aucune erreur de publication')
@@ -345,7 +352,7 @@ try {
     const { ctx, page, erreurs } = await contexte(browser, { tables: tablesApresCarnet, anonyme: true, mobile: true, sombre })
     await aller(page, `/classe?code=${CODE_6B}`, '.cl-classe-nom')
     const garde = await page.evaluate(() => JSON.parse(localStorage.getItem('classe:ordre-points') || 'null'))
-    verifier(garde?.code === CODE_6B && garde.points?.[CLE]?.masques?.[0] === 'equations', 'élève : points gardés sur l’appareil avec le code')
+    verifier(garde?.code === CODE_6B && garde.points?.[CLE]?.masques?.[0] === MASQUE, 'élève : points gardés sur l’appareil avec le code')
     const ecritures = await page.evaluate(() => (window.__MB_JOURNAL__ || []).filter((j) => j.op !== 'select' && !(j.op === 'rpc' && /^lire_/.test(j.table))))
     verifier(ecritures.length === 0, 'élève : rien n’est envoyé')
     await aller(page, CH, '#panneau-apprendre .etape-lien')
@@ -353,33 +360,33 @@ try {
     verifier(JSON.stringify(c.map((x) => x.num)) === JSON.stringify(NUM_ELEVE), `élève : ordre du professeur, point 2 absent (${c.map((x) => x.num)})`)
     verifier(c.every((x) => !x.masque), 'élève : aucun signal « masqué »')
     const tete = (await page.textContent('.ge-reprendre-titre')).trim()
-    verifier(tete === '9 points à lire, un par écran', `élève : 9 points (${tete})`)
+    verifier(tete === '15 points à lire, un par écran', `élève : 15 points (${tete})`)
     await page.evaluate(() => document.querySelector('#panneau-apprendre')?.scrollIntoView({ block: 'start' }))
     if (!sombre) await capture(page, 'chapitre-eleve-carte')
     else await capture(page, 'chapitre-eleve-carte-sombre')
     await largeurOk(page, `élève, carte (${sombre ? 'sombre' : 'clair'})`)
     // Adresse d'un point masqué : retombe sur la carte, sans erreur.
-    await aller(page, `${CH}#equations`, '.chapter-layout')
-    verifier((await page.getAttribute('.chapter-layout', 'data-vue')) === 'carte', '#equations (masqué) : la carte')
+    await aller(page, `${CH}#${MASQUE}`, '.chapter-layout')
+    verifier((await page.getAttribute('.chapter-layout', 'data-vue')) === 'carte', `#${MASQUE} (masqué) : la carte`)
     // Point 5 : premier ; « Point suivant : 1. … » ; marquer compris → « 1 / 9 points ».
-    await aller(page, `${CH}#limites`, '#limites.etape-active')
+    await aller(page, `${CH}#${PREMIER}`, `#${PREMIER}.etape-active`)
     const ent = (await page.textContent('.etape-entete-texte p')).trim()
-    verifier(/point 1 \/ 9/.test(ent) && !/1er sur/.test(ent), `en-tête d'étape : « point 1 / 9 » (${ent})`)
-    await page.click('#limites .btn-compris')
+    verifier(/point 1 \/ 15/.test(ent) && !/1er sur/.test(ent), `en-tête d'étape : « point 1 / 15 » (${ent})`)
+    await page.click(`#${PREMIER} .btn-compris`)
     await page.waitForTimeout(200)
-    await aller(page, `${CH}#inequations`, '#inequations.etape-active')
-    const prec = await page.getAttribute('#inequations .nav-prec', 'aria-label')
+    await aller(page, `${CH}#echelle-logarithmique`, '#echelle-logarithmique.etape-active')
+    const prec = await page.getAttribute('#echelle-logarithmique .nav-prec', 'aria-label')
     verifier(/Point précédent : 2\./.test(prec ?? ''), `point 3 : précédent = point 2 (le masqué est sauté) (${prec})`)
-    await aller(page, `${CH}#proprietes`, '#proprietes.etape-active')
-    const txtProp = await page.textContent('#proprietes')
-    verifier(/fausses solutions du point «[\s\u00a0]/.test(txtProp), 'élève : renvoi vers le point masqué = son titre (« du point « … » »)')
+    await aller(page, `${CH}#croissances-comparees`, '#croissances-comparees.etape-active')
+    const txtProp = await page.textContent('#croissances-comparees')
+    verifier(/vu au point «[\s\u00a0]/.test(txtProp), 'élève : renvoi vers le point masqué = son titre (« vu au point « … » »)')
     if (!sombre) {
-      await page.evaluate(() => [...document.querySelectorAll('#proprietes p')].find((p) => /fausses solutions du point/.test(p.textContent))?.scrollIntoView({ block: 'center' }))
+      await page.evaluate(() => [...document.querySelectorAll('#croissances-comparees p')].find((p) => /vu au point/.test(p.textContent))?.scrollIntoView({ block: 'center' }))
       await capture(page, 'renvoi-masque-eleve')
     }
     await aller(page, CH, '#panneau-apprendre .etape-lien')
     const comptes = (await page.textContent('.ge-reprendre-lues'))?.trim()
-    verifier(comptes === '1 / 9 points compris', `progression sur 9 points (${comptes})`)
+    verifier(comptes === '1 / 15 points compris', `progression sur 15 points (${comptes})`)
     await cibles(page, '#panneau-apprendre .etape-lien', 'élève, liste des points')
     tousErreurs.push(...erreurs.map((e) => `élève : ${e}`))
     await ctx.close()
@@ -391,13 +398,13 @@ try {
     const { ctx, page, erreurs } = await contexte(browser, { anonyme: true })
     await aller(page, CH, '#panneau-apprendre .etape-lien')
     const c = await carte(page)
-    verifier(JSON.stringify(c.map((x) => x.num)) === '[1,2,3,4,5,6,7,8,9,10]', `visiteur : ordre du site (${c.map((x) => x.num)})`)
+    verifier(JSON.stringify(c.map((x) => x.num)) === NUM_SITE, `visiteur : ordre du site (${c.map((x) => x.num)})`)
     verifier(c.every((x) => !x.masque), 'visiteur : rien de masqué')
-    await aller(page, `${CH}#equations`, '#equations.etape-active')
+    await aller(page, `${CH}#${MASQUE}`, `#${MASQUE}.etape-active`)
     verifier(!(await page.$('.etape-masquee')), 'visiteur : point 2 ouvert normalement')
-    await aller(page, `${CH}#derivee`, '#derivee.etape-active')
-    verifier(/tableau du point 1\b/.test(await page.textContent('#derivee')), 'visiteur : renvoi du cours inchangé (« le tableau du point 1 »)')
-    await page.evaluate(() => [...document.querySelectorAll('#derivee p')].find((p) => /tableau du point/.test(p.textContent))?.scrollIntoView({ block: 'center' }))
+    await aller(page, `${CH}#calculer-logarithmes`, '#calculer-logarithmes.etape-active')
+    verifier(/fondamental \(point 1\)/.test(await page.textContent('#calculer-logarithmes')), 'visiteur : renvoi du cours inchangé (« fondamental (point 1) »)')
+    await page.evaluate(() => [...document.querySelectorAll('#calculer-logarithmes p')].find((p) => /fondamental \(point/.test(p.textContent))?.scrollIntoView({ block: 'center' }))
     await capture(page, 'renvoi-avant-visiteur')
     tousErreurs.push(...erreurs.map((e) => `visiteur : ${e}`))
     await ctx.close()
@@ -413,7 +420,7 @@ try {
     verifier(!(await page.isDisabled('.ordre-fleche[data-sens="descendre"] >> nth=0')), 'sans 0023 : l’ordre des chapitres reste réglable')
     await aller(page, CH, '#panneau-apprendre .etape-lien')
     const c = await carte(page)
-    verifier(JSON.stringify(c.map((x) => x.num)) === '[1,2,3,4,5,6,7,8,9,10]', 'sans 0023 : page du chapitre dans l’ordre du site')
+    verifier(JSON.stringify(c.map((x) => x.num)) === NUM_SITE, 'sans 0023 : page du chapitre dans l’ordre du site')
     await aller(page, '/carnet', null)
     await page.waitForFunction((id) => {
       const p = window.__MB_FAUX_DB__().pages_classe.find((x) => x.classe_id === id)
@@ -429,7 +436,7 @@ try {
     const { ctx, page, erreurs } = await contexte(browser, { options: { sans0023: true }, tables: tablesAvecPoints() })
     await aller(page, CH, '#panneau-apprendre .etape-lien')
     const c = await carte(page)
-    verifier(JSON.stringify(c.map((x) => x.num)) === '[1,2,3,4,5,6,7,8,9,10]', 'sans 0023 (colonne illisible) : ordre du site')
+    verifier(JSON.stringify(c.map((x) => x.num)) === NUM_SITE, 'sans 0023 (colonne illisible) : ordre du site')
     tousErreurs.push(...erreurs.map((e) => `sans 0023 (2) : ${e}`))
     await ctx.close()
   }
@@ -447,11 +454,11 @@ try {
     await page.evaluate(() => document.querySelector('.ordre-points-zone')?.scrollIntoView({ block: 'start' }))
     await capture(page, `profil-carte-telephone${sombre ? '-sombre' : ''}`)
     await aller(page, `${CH}#projeter`, '.lanceur-etapes')
-    await page.waitForFunction(() => document.querySelector('.lanceur-etapes .lanceur-num')?.textContent.trim() === '1' && document.querySelector('.lanceur-etape')?.textContent.includes('Calculer des limites'), null, { timeout: 15000 })
+    await page.waitForFunction(() => document.querySelector('.lanceur-etapes .lanceur-num')?.textContent.trim() === '1' && document.querySelector('.lanceur-etape')?.textContent.includes('Changement de base'), null, { timeout: 15000 })
     await largeurOk(page, `lanceur, téléphone ${sombre ? 'sombre' : 'clair'}`)
     await cibles(page, '.lanceur-montrer-masques', 'lien « Montrer les points masqués »')
     await aller(page, CH, '#panneau-apprendre .etape-lien')
-    await page.waitForFunction(() => document.querySelector('#panneau-apprendre .etape-lien')?.getAttribute('href')?.endsWith('#limites'), null, { timeout: 15000 })
+    await page.waitForFunction(() => document.querySelector('#panneau-apprendre .etape-lien')?.getAttribute('href')?.endsWith("#changement-de-base"), null, { timeout: 15000 })
     await largeurOk(page, `chapitre du professeur, téléphone ${sombre ? 'sombre' : 'clair'}`)
     tousErreurs.push(...erreurs.map((e) => `téléphone : ${e}`))
     await ctx.close()
