@@ -25,7 +25,7 @@ export const DOMAINES_PROFESSEUR: Domaine[] = [
       { titre: 'Minuteur, vue d’ensemble, plein écran', texte: 'Un minuteur visible de la classe ; toutes les diapos en vignettes.', ou: 'Barre du bas · G, F' },
       { titre: 'Planche « ? » des raccourcis', texte: 'La touche « ? » affiche toutes les touches et le nom de chaque outil ; en deux écrans, la classe ne la voit pas.', ou: 'Clavier · ?', fiche: 'instruments', nouveau: true, motsCles: 'aide raccourcis clavier touches' },
       { titre: 'Ateliers et vidéos en direct', texte: 'Les figures du cours se manipulent sur la diapo ; les vidéos se lisent en grand.', ou: 'Diapos' },
-      { titre: 'Projeter un exercice', texte: 'Le vrai générateur au tableau : la classe cherche, vous montrez le corrigé.', ou: 'Diapo S’entraîner' },
+      { titre: 'Projeter un exercice', texte: 'Le vrai générateur au tableau : la classe cherche, vous montrez le corrigé. En « Énoncé complet », la résolution apparaît une ligne par clic.', ou: 'Diapo S’entraîner', motsCles: 'énoncé complet pas à pas résolution détaillée' },
       { titre: 'Points de participation', texte: 'Par élève ou par équipe, podium et bonus ; la liste reste sur votre appareil.', ou: 'Barre du bas' },
       { titre: 'Enregistrer en vidéo', texte: 'Filmer la diapo et vos traits, avec votre voix ; tester le micro avant.', ou: 'Barre du bas · ●' },
       { titre: 'Annotations gardées par classe', texte: 'La 4Gb et la 4Ge ont chacune les leurs, retrouvées le lendemain.', ou: 'Lanceur › classe' },
@@ -206,6 +206,7 @@ export const DOMAINES_PROFESSEUR: Domaine[] = [
       { titre: 'Voir comme un élève', texte: 'L’aperçu exact de ce que voient vos élèves.', ou: 'Page des élèves' },
       { titre: 'Cours projetés publiés', texte: 'La liste, « Retirer », la place des PDF.', ou: 'Page des élèves' },
       { titre: 'Recevoir les « pas encore compris »', texte: 'Option par classe : l’élève prévient sans son nom.', ou: 'Page des élèves' },
+      { titre: 'Exercices en ligne : pas à pas ou énoncé complet', texte: 'Le mode montré d’office à vos élèves qui ont le code ; chacun peut changer sur son appareil.', ou: 'Page des élèves', fiche: 'page-classe', nouveau: true, motsCles: 'énoncé complet pas à pas mode générateur résolution détaillée' },
     ],
   },
   {
@@ -291,6 +292,7 @@ export const DOMAINES_ELEVE: Domaine[] = [
       { titre: 'Je bloque, corrigé ligne par ligne', texte: 'Revois l’exemple du cours. Puis lis le corrigé, ligne par ligne.', ou: 'Dans un exercice', fiche: 'je-bloque' },
       { titre: 'Fin d’exercice', texte: 'Ton bilan, un conseil, « Un autre exercice ».', ou: 'Après un exercice' },
       { titre: 'Feuille à imprimer, interro blanche', texte: 'Une feuille avec QR codes et corrigé, ou une interro blanche de 20 min.', ou: 'M’entraîner' },
+      { titre: 'Pas à pas ou énoncé complet', texte: 'Tout l’énoncé d’un coup, sur papier. Puis la résolution détaillée, comme au tableau.', ou: 'Dans un exercice', fiche: 'faire-exercice', nouveau: true, motsCles: 'énoncé complet pas à pas résolution détaillée papier' },
     ],
   },
   {

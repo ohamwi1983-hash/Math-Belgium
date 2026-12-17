@@ -23,6 +23,7 @@ const depliage: Depliage = {
     { rang: 3, capture: 'pb-apercu', texte: '**Voir comme un élève** ouvre exactement la page que vos élèves voient avec le code : la classe, les prochains jours, le chapitre en cours. Rien n’est gardé sur votre appareil.' },
     { rang: 4, capture: 'pb-cours-projetes', texte: 'Les projections annotées publiées pour la classe, avec leur date et la place de leur PDF. **Retirer** enlève un cours de la page des élèves.' },
     { rang: 5, capture: 'pb-recevoir', texte: '« Recevoir les « pas encore compris » de cette classe » : désactivé d’office, ici activé. Un élève qui a le code prévient alors, sans son nom, à la fin d’un point.' },
+    { rang: 6, capture: 'ec-classe', texte: '« Exercices en ligne » : **Pas à pas** (un écran par étape) ou **Énoncé complet** (tout l’énoncé, puis la résolution détaillée), montré d’office à vos élèves qui ont le code. Chacun peut changer sur son appareil.' },
   ],
   voirAussi: [
     { lien: '/guide/professeur/page-classe', libelle: 'Fiche « Publier la page de classe »', icone: 'fiche', ton: 'plan' },

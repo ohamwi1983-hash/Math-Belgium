@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { estClos, estConsultable, useEtatCadre, useStoreCadre } from "./cadreGenerateur";
@@ -18,6 +18,9 @@ interface Props {
   /** Générateur projeté en classe (`?projection=1`) : ni « ‹ » (on ferme depuis la projection) ni « Aa » (la taille se
    * règle par A− / A+ de la projection). */
   projection?: boolean;
+  /** Interrupteur « Pas à pas ⁄ Énoncé complet » (`BasculeMode`, 17/12/2026) : placé après « niveau · chapitre » ; absent
+   * pour un générateur sans adaptateur papier. */
+  bascule?: ReactNode;
 }
 
 export interface ChoixRetour {
@@ -176,7 +179,7 @@ const LIBELLES: Record<string, string> = {
  * Bouton « ? » (aide de la page, `AidePage`, 12/12/2026) puis bouton « Aa » (confort de lecture, côté élève, lot G) en bout de barre : il ouvre le panneau commun
  * (taille, police, couleurs…), qui s'applique aussi au générateur (`confortLecture.css`).
  */
-export function BarreGenerateur({ lienChapitre, libelleRetour, contexte, choix, projection = false }: Props) {
+export function BarreGenerateur({ lienChapitre, libelleRetour, contexte, choix, projection = false, bascule }: Props) {
   const { segments, consultable } = useEtatCadre();
   const store = useStoreCadre();
   const total = segments?.length ?? 0;
@@ -215,6 +218,7 @@ export function BarreGenerateur({ lienChapitre, libelleRetour, contexte, choix, 
           </div>
         )}
       </div>
+      {bascule}
       {total > 0 && (
         <p className="gen-barre-etape">
           Étape {etape}&nbsp;/&nbsp;{total}

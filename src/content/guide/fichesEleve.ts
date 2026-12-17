@@ -87,6 +87,7 @@ export const FICHES_ELEVE: Fiche[] = [
       'Écris ta réponse, puis touche **Valider**.',
       'Tu hésites ? Touche **Aide** : elle rappelle la règle, sans donner la réponse.',
       'À la fin, tu vois ton bilan. Touche **Un autre exercice** pour continuer.',
+      'Tu préfères tout l’énoncé d’un coup ? En haut, touche **Énoncé complet**. Résous sur papier, puis touche **Voir la résolution détaillée**.',
     ],
     captures: [
       {
@@ -105,7 +106,7 @@ export const FICHES_ELEVE: Fiche[] = [
       { lien: E + 'preparer-interro', libelle: 'Préparer mon interro', icone: 'calendrier', ton: 'rose' },
       { lien: E + 'suivre-chapitre', libelle: 'Suivre un chapitre', icone: 'livre', ton: 'accent' },
     ],
-    motsCles: 'exercice générateur valider aide corrigé m’entraîner',
+    motsCles: 'exercice générateur valider aide corrigé m’entraîner énoncé complet pas à pas résolution détaillée',
   },
   {
     slug: 'je-bloque',

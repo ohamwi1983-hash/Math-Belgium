@@ -18,6 +18,20 @@ import '../entrainement/theme.css'
 import '../entrainement/cadre.css'
 import '../entrainement/confortLecture.css'
 import { libelleChapitre, useOrdreChapitres } from '../lib/ordreChapitres'
+import { aEnonceComplet, choisirMode, useModeExercices, type ModeExercices } from '../lib/modeExercices'
+import { BasculeMode } from '../entrainement/components/BasculeMode'
+import type { Block } from '../content/types'
+
+// Mode « Énoncé complet » (17/12/2026) : chargé seulement quand on le choisit (rien de plus pour le « Pas à pas »).
+const EnonceComplet = lazy(() => import('../entrainement/components/EnonceComplet'))
+
+/** Titre de la carte « S'entraîner » du générateur dans son chapitre (titre de l'« Énoncé complet »). */
+function titreCarte(chapitre: ReturnType<typeof findChapter>, generatorId: string): string | null {
+  if (!chapitre) return null
+  const blocs: Block[] = [...(chapitre.intro?.blocks ?? []), ...chapitre.sections.flatMap((s) => s.blocks), ...(chapitre.recap.entrainement ? [chapitre.recap.entrainement] : [])]
+  const b = blocs.find((x) => x.kind === 'entrainement' && x.generatorId === generatorId)
+  return b && b.kind === 'entrainement' ? b.title : null
+}
 
 /** Page générique `/entrainement/:chantier/:generatorId` pour TOUT générateur rapatrié depuis
  * plateforme-maths (voir `ENTRAINEMENT_REGISTRY`) — remplace une page dédiée par générateur :
@@ -50,6 +64,12 @@ export function EntrainementPage() {
 
   const Component = useMemo(() => (entry ? lazy(entry.importComponent) : null), [entry])
 
+  // Interrupteur « Pas à pas ⁄ Énoncé complet » (décision du 17/12/2026) : seulement pour un générateur qui a un adaptateur
+  // papier ; mode = choix de l'appareil, sinon celui de la classe (page de classe, 0026), sinon « Pas à pas ».
+  const avecEnonceComplet = !!generatorId && !!entry && aEnonceComplet(generatorId)
+  const { mode } = useModeExercices()
+  const enonceComplet = avecEnonceComplet && mode === 'enonce-complet'
+
   // « Mon suivi » (`lib/suiviEssais.ts`) : chaque exercice terminé (tous les écrans clos dans les puces
   // publiées) est noté dans CE navigateur seulement. Les générateurs sans puces notent eux-mêmes via
   // `SuiviEssaiContext`. Aucun effet visible sur le générateur.
@@ -57,6 +77,12 @@ export function EntrainementPage() {
   const [fin, setFin] = useState<string | null>(null)
   const [tour, setTour] = useState(0)
   const fermerFin = useCallback(() => setFin(null), [])
+  // Changer de mode : nouvel exercice (appli remontée : en projection, nouvelle page d'annotations), carte de fin retirée.
+  const changerMode = useCallback((m: ModeExercices) => {
+    choisirMode(m)
+    setFin(null)
+    setTour((t) => t + 1)
+  }, [])
   const observateur = useMemo(
     () =>
       generatorId && entry
@@ -206,7 +232,13 @@ export function EntrainementPage() {
           choix={choixRetour}
           projection={enProjection}
           contexte={`${LEVEL_LABELS[entry.chantier] ?? entry.chantier} · ${entry.chapitreTitle}`}
+          bascule={avecEnonceComplet ? <BasculeMode mode={mode} onMode={changerMode} place="barre" /> : undefined}
         />
+        {avecEnonceComplet && (
+          <div className="gen-bascule-ligne">
+            <BasculeMode mode={mode} onMode={changerMode} place="ligne" />
+          </div>
+        )}
         {/* Ligne du chapitre IMPRIMÉE : les générateurs écrivent « Chapitre n — Titre » (numéro du site) dans
             `.app-subtitle`, masquée à l'écran et désormais aussi à l'impression (`index.css`) ; à la place,
             le titre seul, ou le numéro du professeur connecté qui a rangé ses chapitres (`lib/ordreChapitres.ts`). */}
@@ -216,8 +248,21 @@ export function EntrainementPage() {
           </div>
         )}
         {generatorId && <LienVideoGenerateur generatorId={generatorId} />}
-        <Suspense fallback={null}>{Component && <Component key={tour} />}</Suspense>
-        {fin && generatorId && (
+        {enonceComplet && generatorId ? (
+          <Suspense fallback={null}>
+            <EnonceComplet
+              key={`${generatorId}-${tour}`}
+              generatorId={generatorId}
+              chantier={entry.chantier}
+              titre={titreCarte(chapitreGen, generatorId) ?? entry.chapitreTitle}
+              surtitre={`${LEVEL_LABELS[entry.chantier] ?? entry.chantier} — Entraînement`}
+              projection={enProjection}
+            />
+          </Suspense>
+        ) : (
+          <Suspense fallback={null}>{Component && <Component key={tour} />}</Suspense>
+        )}
+        {fin && generatorId && !enonceComplet && (
           <FinExercice
             ecrans={fin}
             fermer={fermerFin}

@@ -171,6 +171,10 @@ export interface PageEleve {
   ordre: OrdrePublie | null
   /** Ordre et masquage des points des chapitres de l'année (0023) ; absent / `null` : ordre du site, tous les points. */
   points?: OrdrePoints | null
+  /** Mode des exercices en ligne choisi par le professeur pour la classe (0026, 17/12/2026) : « Pas à pas » ou « Énoncé
+   * complet », montré d'office à l'élève tant qu'il n'a pas choisi lui-même (`lib/modeExercices.ts`). Absent / `null` :
+   * « Pas à pas » (réglage du site, ou 0026 pas collée). */
+  modeExercices?: 'pas-a-pas' | 'enonce-complet' | null
 }
 
 export type ReponsePageClasse =
@@ -384,6 +388,7 @@ export function lireReponsePageClasse(brut: unknown): ReponsePageClasse | null {
       pasCompris: o.pas_compris === true,
       ordre: lireOrdrePublie(o.ordre),
       points: lirePointsPublies(o.points),
+      modeExercices: o.mode_exercices === 'pas-a-pas' || o.mode_exercices === 'enonce-complet' ? o.mode_exercices : null,
     },
   }
 }
@@ -638,6 +643,8 @@ export function garderPage(code: string, recue: PageEleve, recueLe: Date): PageE
     ...(page.pasCompris ? { pas_compris: true } : {}),
     ...(page.ordre ? { ordre: page.ordre } : {}),
     ...(page.points ? { points: page.points } : {}),
+    // 0026 : mode des exercices de la classe (lu par la page d'un générateur, `lib/modeExercices.ts::modeDeLaClasse`).
+    ...(page.modeExercices ? { mode_exercices: page.modeExercices } : {}),
   }
   try {
     localStorage.setItem(CLE_DERNIERE_PAGE, JSON.stringify({ code, recueLe: recueLe.toISOString(), page: brute }))

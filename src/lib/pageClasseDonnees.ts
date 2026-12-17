@@ -21,10 +21,21 @@ export interface PageClasseProf extends ReglagesPageClasse {
   publie_le: string | null
   /** « Recevoir les « pas encore compris » de cette classe » (0014) ; `null` : 0014 pas collée. */
   recevoir_pas_compris: boolean | null
+  /** Mode des exercices en ligne montré d'office aux élèves de la classe (0026) : `null` = « Pas à pas » (défaut du site) ;
+   * `undefined` : 0026 pas collée (réglage désactivé, avec son message). */
+  mode_exercices?: 'pas-a-pas' | 'enonce-complet' | null
 }
 
 const COLONNES = 'classe_id, code, code_cree_le, publier_interros, publier_devoirs, publier_matiere, publier_heure, publier_nom, contenu, publie_le'
 const COLONNE_0014 = 'recevoir_pas_compris'
+const COLONNE_0026 = 'mode_exercices'
+
+/** 0026 pas collée : colonne `mode_exercices` inconnue. */
+export function modeExercicesAbsent(erreur: unknown): boolean {
+  const e = (erreur ?? {}) as { code?: string; message?: string }
+  const m = String(e.message ?? '')
+  return /mode_exercices/i.test(m) && (['42703', 'PGRST204'].includes(String(e.code ?? '')) || /schema cache|could not find|does not exist/i.test(m))
+}
 
 /** 0014 pas collée : colonne, table ou fonction de « pas encore compris » inconnue. */
 export function pasComprisAbsent(erreur: unknown): boolean {
@@ -59,7 +70,7 @@ export class ErreurPageClasse extends Error {
   }
 }
 
-function lireLigne(l: Record<string, unknown>): PageClasseProf {
+function lireLigne(l: Record<string, unknown>, avec0026: boolean): PageClasseProf {
   const bool = (k: keyof ReglagesPageClasse) => (typeof l[k] === 'boolean' ? (l[k] as boolean) : REGLAGES_PAGE_DEFAUT[k])
   return {
     classe_id: String(l.classe_id),
@@ -73,20 +84,31 @@ function lireLigne(l: Record<string, unknown>): PageClasseProf {
     contenu: l.contenu && typeof l.contenu === 'object' ? (l.contenu as Partial<ContenuPageClasse>) : {},
     publie_le: typeof l.publie_le === 'string' ? l.publie_le : null,
     recevoir_pas_compris: typeof l.recevoir_pas_compris === 'boolean' ? l.recevoir_pas_compris : null,
+    // Colonne lue (0026 collée) : `null` = « Pas à pas » ; sinon la clé reste absente (réglage désactivé).
+    ...(avec0026 ? { mode_exercices: l.mode_exercices === 'pas-a-pas' || l.mode_exercices === 'enonce-complet' ? l.mode_exercices : null } : {}),
   }
 }
 
 export type PagesClasse = { actif: true; pages: PageClasseProf[] } | { actif: false; pages: [] }
 
 export async function chargerPagesClasse(c: SupabaseClient): Promise<PagesClasse> {
-  let { data, error } = await c.from('pages_classe').select(`${COLONNES}, ${COLONNE_0014}`)
-  // 0014 pas collée : on relit sans la colonne (l'option reste cachée).
-  if (error && pasComprisAbsent(error)) ({ data, error } = await c.from('pages_classe').select(COLONNES))
+  // Colonnes facultatives : 0014 (« pas encore compris ») et 0026 (mode des exercices). Une migration pas collée : on relit
+  // sans SA colonne (l'option reste cachée ou désactivée), jamais un échec.
+  let avec0014 = true
+  let avec0026 = true
+  const lire = () => c.from('pages_classe').select([COLONNES, ...(avec0014 ? [COLONNE_0014] : []), ...(avec0026 ? [COLONNE_0026] : [])].join(', '))
+  let { data, error } = await lire()
+  for (let essai = 0; essai < 2 && error; essai++) {
+    if (avec0026 && modeExercicesAbsent(error)) avec0026 = false
+    else if (avec0014 && pasComprisAbsent(error)) avec0014 = false
+    else break
+    ;({ data, error } = await lire())
+  }
   if (error) {
     if (pageClasseAbsente(error)) return { actif: false, pages: [] }
     throw new ErreurPageClasse(error)
   }
-  return { actif: true, pages: ((data ?? []) as Record<string, unknown>[]).map(lireLigne) }
+  return { actif: true, pages: ((data ?? []) as unknown as Record<string, unknown>[]).map((l) => lireLigne(l, avec0026)) }
 }
 
 /** Nouveau code pour la classe (crée la page si besoin). Renvoie le code tiré par la base. */
@@ -171,6 +193,12 @@ export async function publierContenu(c: SupabaseClient, classeId: string, conten
   if (error) throw new ErreurPageClasse(error)
   const d = data as { publie_le?: unknown } | null
   return { publieLe: d && typeof d.publie_le === 'string' ? d.publie_le : new Date().toISOString(), contenu: envoye }
+}
+
+/** « Mode des exercices en ligne » de la classe (0026) : `null` = « Pas à pas » (défaut du site). */
+export async function enregistrerModeExercices(c: SupabaseClient, classeId: string, mode: 'pas-a-pas' | 'enonce-complet' | null): Promise<void> {
+  const { error } = await c.from('pages_classe').update({ mode_exercices: mode === 'pas-a-pas' ? null : mode }).eq('classe_id', classeId)
+  if (error) throw new ErreurPageClasse(error)
 }
 
 /* ------------------------------------------------------- « pas encore compris » (0014, professeur) */

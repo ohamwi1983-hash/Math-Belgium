@@ -59,6 +59,18 @@
 .pce-it-bouton:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 999px; }
 .pce-it-etat { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+/* « Exercices en ligne : Pas à pas ⁄ Énoncé complet » (0026, 17/12/2026) : deux radios en pastilles (≥ 44 px). */
+.pce-mode { margin: 0; padding: 10px 0; border: 0; border-bottom: 1px solid var(--line-soft); min-width: 0; }
+.pce-mode legend { padding: 0; margin-bottom: 2px; }
+.pce-mode-choix { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.pce-mode-option {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; box-sizing: border-box;
+  border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface); font: 600 14.5px/1.3 var(--sans); cursor: pointer;
+}
+.pce-mode-option.est-choisi { border-color: var(--ink); background: var(--ink); color: var(--surface); }
+.pce-mode-option input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+.pce-mode-option:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pce-mode:disabled .pce-mode-option { opacity: 0.55; cursor: not-allowed; }
 .pce-jamais { margin: 12px 0 0; padding: 10px 12px; border-radius: var(--radius); background: var(--surface-2); border: 1px solid var(--line-soft); font: 400 14px/1.5 var(--sans); color: var(--ink-soft); }
 .pce-jamais strong { color: var(--ink); }
 .pce-etat-publication { margin-top: 12px; }

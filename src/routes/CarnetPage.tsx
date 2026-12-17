@@ -72,7 +72,7 @@ import { useEtatOrdrePoints } from '../lib/ordrePoints'
 import { messageErreur } from '../lib/compteValidation'
 import { construireContenuPage, memeContenu } from '../lib/pageClasseContenu'
 import type { ReglagesPageClasse } from '../lib/pageClasse'
-import { chargerPagesClasse, chargerSignalements, supprimerQuestionPasCompris, couperCode, enregistrerPasCompris, enregistrerReglagesPage, nouveauCode, publierContenu, contenuAPublier, type PagesClasse, type SignalementsPasCompris } from '../lib/pageClasseDonnees'
+import { chargerPagesClasse, chargerSignalements, supprimerQuestionPasCompris, couperCode, enregistrerModeExercices, enregistrerPasCompris, enregistrerReglagesPage, nouveauCode, publierContenu, contenuAPublier, type PagesClasse, type SignalementsPasCompris } from '../lib/pageClasseDonnees'
 import { JOURS_CE_QUI_COINCE } from '../components/carnet/CeQuiCoince'
 import { nouvelleSeanceSupport, saisieDepuisSeance, seanceAvecAnnonce, seanceSupport, type QuoiAnnonce, type SaisieAnnonce } from '../lib/annonceClasse'
 import { urlEvaluationMatiere } from '../lib/carnetMatiere'
@@ -1149,6 +1149,9 @@ function Carnet() {
                         onCouper={() => void action(() => couperCode(client, classe.id), 'Code coupé : la page des élèves ne s’ouvre plus.')}
                         onReglages={(r: ReglagesPageClasse) => void action(() => enregistrerReglagesPage(client, classe.id, r), 'Ce que voient les élèves : enregistré.')}
                         onPasCompris={(v: boolean) => void action(() => enregistrerPasCompris(client, classe.id, v), v ? 'Vous recevrez les « pas encore compris » de cette classe, sans nom.' : 'Vous ne recevez plus les « pas encore compris » de cette classe.')}
+                        onModeExercices={(m: 'pas-a-pas' | 'enonce-complet') =>
+                          void action(() => enregistrerModeExercices(client, classe.id, m), m === 'enonce-complet' ? 'Exercices en ligne : vos élèves voient d’abord « Énoncé complet ».' : 'Exercices en ligne : vos élèves voient d’abord « Pas à pas ».')
+                        }
                         onMettreAJour={() => {
                           setEtatPublication({ message: null, erreur: null })
                           void charger().then(() => setForcerVerification((n) => n + 1))

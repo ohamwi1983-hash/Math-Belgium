@@ -17,6 +17,7 @@ const depliage: Depliage = {
     { rang: 2, capture: 'ee-corrige', rapport: 1.4, texte: 'La réponse se lit ligne par ligne. **Ligne suivante** montre la ligne d’après ; **Écouter** la lit.' },
     { rang: 3, capture: 'ee-fin-exercice', rapport: 1.4, texte: 'L’exercice est fini : ton bilan et un conseil. Puis **Un autre exercice**, le cours ou ta progression.' },
     { rang: 4, capture: 'ee-feuille', rapport: 1.4, texte: 'Une feuille à imprimer : rapide, tout le chapitre ou sur mesure. Ou une **interro blanche** de 20 minutes.' },
+    { rang: 5, capture: 'ec-eleve', rapport: 1.4, texte: '**Énoncé complet** : tout l’énoncé d’un coup. Tu résous sur papier, puis **Voir la résolution détaillée**.' },
   ],
   voirAussi: [
     { lien: '/guide/eleve/faire-exercice', libelle: 'Comment faire un exercice', icone: 'fiche', ton: 'plan' },

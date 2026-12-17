@@ -310,6 +310,18 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
    }
   }
  },
+ "ec-classe": {
+  "fichier": "ec-classe.webp",
+  "largeur": 990,
+  "hauteur": 557,
+  "reperes": {}
+ },
+ "ec-eleve": {
+  "fichier": "ec-eleve.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
  "ee-aide": {
   "fichier": "ee-aide.webp",
   "largeur": 780,
