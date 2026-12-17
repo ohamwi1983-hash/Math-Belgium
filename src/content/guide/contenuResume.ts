@@ -6,13 +6,13 @@ export const CONTENU: ResumeContenu = {
  "chiffres": {
   "annees": 5,
   "chapitres": 41,
-  "points": 439,
+  "points": 444,
   "exercices": 650,
   "quiz": 35,
   "ateliers": 293,
-  "exemples": 1484,
+  "exemples": 1495,
   "demonstrations": 398,
-  "cartes": 1578,
+  "cartes": 1591,
   "mots": 2140,
   "figures": 757
  },
@@ -368,11 +368,11 @@ export const CONTENU: ResumeContenu = {
     {
      "slug": "fonctions-exponentielles",
      "titre": "Fonctions exponentielles",
-     "points": 7,
+     "points": 12,
      "exercices": 16,
      "ateliers": 9,
-     "exemples": 23,
-     "cartes": 28,
+     "exemples": 34,
+     "cartes": 41,
      "mots": 56
     },
     {

@@ -89,6 +89,14 @@ const NOUVEAUX = [
   `${PB}:25`,
 ]
 
+// Redécoupage des « Fonctions exponentielles » (17/12/2026) : les liens nommés et `utilise` de CE chapitre vers elles suivent
+// leurs nouveaux points (par sens) ; on les ramène à l'ancien id avant de comparer.
+const versAvantExp = (t) =>
+  t
+    .replace(/fonctions-exponentielles#deriver-exponentielle(?![a-z0-9-])/g, 'fonctions-exponentielles#derivee')
+    .replace(/fonctions-exponentielles#(puissances-reelles|calcul-limites)(?![a-z0-9-])/g, 'fonctions-exponentielles#limites')
+    .replace(/fonctions-exponentielles#(modeles-exponentiels|courbe-exponentielle)(?![a-z0-9-])/g, 'fonctions-exponentielles#problemes')
+
 const copies = []
 const copier = (chemin, contenu) => {
   writeFileSync(chemin, contenu)
@@ -156,7 +164,7 @@ try {
       const nouveau = sectionBrute(place.section).blocks[place.rang]
       blocsCompares++
       const cle = `${s.id}:${i}`
-      if (JSON.stringify(nouveau) === JSON.stringify(b)) {
+      if (versAvantExp(JSON.stringify(nouveau)) === JSON.stringify(b)) {
         identiques++
         verifier(!RETOUCHES.has(cle), `${cle} : retouche annoncée mais bloc identique`)
       } else {
@@ -178,7 +186,7 @@ try {
       egal(sectionApres(s.id).blocks.length, s.blocks.length + ajout, `${s.id} : même nombre de blocs (+${ajout} à la fin)`)
       // Prérequis vers « Fonctions réciproques & cyclométriques », redécoupé depuis (17/12/2026) : cible suivie vers son héritier.
       const suiviRecip = (u) => u?.map((x) => ({ ...x, cible: x.cible.replace(/^6e-6h\/fonctions-reciproques-cyclometriques#reciproques$/, '6e-6h/fonctions-reciproques-cyclometriques#trouver-reciproque') }))
-      for (const champ of ['essentiel', 'enTroisPhrases', 'utilise', 'title', 'kicker', 'titreCourt']) egal(sectionBrute(s.id)[champ], champ === 'utilise' ? suiviRecip(s[champ]) : s[champ], `${s.id} : « ${champ} » inchangé`)
+      for (const champ of ['essentiel', 'enTroisPhrases', 'utilise', 'title', 'kicker', 'titreCourt']) egal(champ === 'utilise' && sectionBrute(s.id)[champ] ? JSON.parse(versAvantExp(JSON.stringify(sectionBrute(s.id)[champ]))) : sectionBrute(s.id)[champ], champ === 'utilise' ? suiviRecip(s[champ]) : s[champ], `${s.id} : « ${champ} » inchangé`)
       egal(sectionBrute(s.id).cartes.slice(0, s.cartes.length), s.cartes, `${s.id} : cartes d'avant inchangées, à leur rang`)
       egal(sectionBrute(s.id).cartes.length, s.cartes.length + nCartes, `${s.id} : +${nCartes} carte(s) à la fin`)
       egal(sectionBrute(s.id).partie, partie, `${s.id} : partie « ${partie} »`)

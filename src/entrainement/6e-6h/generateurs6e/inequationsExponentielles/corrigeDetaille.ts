@@ -19,7 +19,7 @@ import {
 } from "../../ui6e/formatInequationsExponentielles";
 import { formatEnsembleReelLatex } from "../../ui6e/formatEnsembleReel";
 import { tableauSignesLatex, type CelluleSigne } from "../../../4e/generateurs/signesProduit/tableauSignesLatex";
-import { COURS_INEQUATIONS, finaliserCorrige, inverser, justif, lignesInequationAffine, q, qL, sym, symTexte } from "../../ui6e/corrigeExponentielles2";
+import { COURS_INEQUATIONS_EXP, COURS_PUISSANCES_EXP, finaliserCorrige, inverser, justif, lignesInequationAffine, q, qL, sym, symTexte } from "../../ui6e/corrigeExponentielles2";
 import type { Q } from "../../ui6e/corrigeExponentielles2";
 
 /**
@@ -56,7 +56,7 @@ export function etapesExistenceIneqExpo(exercice: ExerciceInequationExponentiell
           ? "Le premier membre est un produit dont un facteur peut changer de signe : il faut étudier son signe."
           : "Les deux membres sont des exponentielles strictement positives : il faut les comparer après regroupement.";
   return [
-    utilise("a", [texte("Une exponentielle de base positive est toujours strictement positive "), texte(`${COURS_INEQUATIONS}.`)]),
+    utilise("a", [texte("Une exponentielle de base positive est toujours strictement positive "), texte(`${COURS_PUISSANCES_EXP}.`)]),
     resultat("a", [texte(raison)]),
   ];
 }
@@ -97,7 +97,7 @@ function utiliseSens(baseL: string, superieure: boolean, avant: string): Fragmen
     texte("Base "),
     latex(superieure ? `${baseL}>1` : `0<${baseL}<1`),
     texte(superieure ? " : l'exponentielle est croissante, le sens de l'inégalité est conservé" : " : l'exponentielle est décroissante, le sens de l'inégalité est inversé"),
-    texte(` ${COURS_INEQUATIONS}.`),
+    texte(` ${COURS_INEQUATIONS_EXP}.`),
   ];
 }
 
@@ -178,7 +178,7 @@ function correctionA(e: ExerciceIneqA): EtapeCorrection[] {
   const cmp2 = e.baseSuperieureA1 ? e.comparateur : inverser(e.comparateur);
   const res = lignesInequationAffine(e.m, e.n, cmp2, q(e.p), false);
   const etapes: EtapeCorrection[] = [
-    utilise("a", [texte("On écrit le second membre comme une puissance de la même base "), latex(bNu), texte(` que le premier membre ${COURS_INEQUATIONS}.`)]),
+    utilise("a", [texte("On écrit le second membre comme une puissance de la même base "), latex(bNu), texte(` que le premier membre ${COURS_INEQUATIONS_EXP}.`)]),
     calcul("a", lignesPuissance(e.base, e.p, V)),
     resultat("a", [texte("Exposant cible : "), latex(contenuRecapPhase(e, "aReconnaitre").latex as string), texte(", car "), latex(`${VL}=${bL}^{${e.p}}`)]),
     utilise("b", utiliseSens(bNu, e.baseSuperieureA1, "Deux puissances de même base : on compare les exposants. ")),
@@ -227,7 +227,7 @@ function correctionB(e: ExerciceIneqB): EtapeCorrection[] {
   lignes.push(ligne(`>${-e.k}`, "un nombre négatif"));
   lignes.push(ligne("S=\\varnothing", justif("le premier membre est toujours supérieur à ", { l: String(-e.k) }, ` : l'inégalité « ${symTexte(e.comparateur)} » n'est jamais vraie`)));
   return [
-    utilise("a", [texte(`Une puissance de base strictement positive est strictement positive, quel que soit l'exposant ${COURS_INEQUATIONS}.`)]),
+    utilise("a", [texte(`Une puissance de base strictement positive est strictement positive, quel que soit l'exposant ${COURS_PUISSANCES_EXP}.`)]),
     calcul("a", lignes),
     resultat("a", [latex("S=\\varnothing"), texte(" : aucune solution")]),
     piege("a", [texte("Inutile de « passer au logarithme » : le second membre est négatif, et le logarithme d'un nombre négatif n'existe pas.")]),
@@ -241,7 +241,7 @@ function correctionCf(e: ExerciceIneqCf): EtapeCorrection[] {
   const bL = baseLatexPourExposant(e.base);
   const produit = `x\\cdot\\left(${bL}^{x}-1\\right)`;
   return [
-    utilise("a", [texte("Signe d'un produit : on étudie séparément le signe de "), latex("x"), texte(" et celui de "), latex(`${bL}^{x}-1`), texte(` (base supérieure à 1) ${COURS_INEQUATIONS}.`)]),
+    utilise("a", [texte("Signe d'un produit : on étudie séparément le signe de "), latex("x"), texte(" et celui de "), latex(`${bL}^{x}-1`), texte(` (base supérieure à 1) ${COURS_INEQUATIONS_EXP}.`)]),
     calcul("a", [
       ligne(`${bL}^{x}>1\\iff x>0`, justif("base ", { l: `${b}>1` }, " : sens conservé, ", { l: `1=${bL}^{0}` })),
       ligne(`${produit}>0`, justif("pour ", { l: "x<0" }, " : deux facteurs négatifs")),
@@ -270,7 +270,7 @@ function correctionCk(e: ExerciceIneqCk): EtapeCorrection[] {
       latex(`${b2}^{2g(x)}=\\left(${b2}^{2}\\right)^{g(x)}`),
       texte(", puis on divise par cette puissance, strictement positive (le sens ne change pas), et "),
       latex("\\dfrac{a^{u}}{b^{u}}=\\left(\\dfrac{a}{b}\\right)^{u}"),
-      texte(` ${COURS_INEQUATIONS}.`),
+      texte(` ${COURS_INEQUATIONS_EXP}.`),
     ]),
     calcul("a", [
       ligne(`${b1}^{${g}}${sym(cmp)}${b2}^{${g2}}`, justif("inéquation de départ, ", { l: `g(x)=${g}` })),
@@ -312,7 +312,7 @@ function correctionDConstant(e: ExerciceIneqDConstant): EtapeCorrection[] {
   if (pf.positif) lignesA.push(ligne(`${P1}>0`, `on multiplie par ${pf.c} > 0`));
   else lignesA.push(ligne(`-${cPuiss}<0`, `on multiplie par −${pf.c} < 0 : le sens change`), ligne(`${P1}<-${pf.d}`, `on soustrait ${pf.d}`), ligne("<0"));
   const etapes: EtapeCorrection[] = [
-    utilise("a", [texte(`Une puissance de base strictement positive est strictement positive ; on suit son signe à travers les opérations qui l'entourent ${COURS_INEQUATIONS}.`)]),
+    utilise("a", [texte(`Une puissance de base strictement positive est strictement positive ; on suit son signe à travers les opérations qui l'entourent ${COURS_PUISSANCES_EXP}.`)]),
     calcul("a", lignesA),
     resultat("a", [latex(`${P1}${pf.positif ? ">" : "<"}0`), texte(` pour tout x : toujours ${pf.positif ? "positif" : "négatif"}`)]),
   ];
@@ -334,7 +334,7 @@ function correctionDConstant(e: ExerciceIneqDConstant): EtapeCorrection[] {
   }
   lignesB.push(ligne(`S=${ens(e.solutionEcran2)}`, sf.type === "quadratique" ? justif("", { l: `|x|${sym(cmp2)}${sf.r}` }, cmp2 === ">" || cmp2 === ">=" ? " : à l'extérieur de −r et r" : " : entre −r et r").map((f) => (f.type === "texte" ? { ...f, valeur: f.valeur.replace(/r\b/g, String(sf.r)) } : f)) : "ensemble des solutions"));
   etapes.push(
-    utilise("b", [texte("Diviser les deux membres par un facteur de signe connu : sens conservé s'il est positif, inversé s'il est négatif ; puis on résout l'inéquation sur le second facteur seul "), texte(`${COURS_INEQUATIONS}.`)]),
+    utilise("b", [texte("Diviser les deux membres par un facteur de signe connu : sens conservé s'il est positif, inversé s'il est négatif ; puis on résout l'inéquation sur le second facteur seul "), texte(`${COURS_INEQUATIONS_EXP}.`)]),
     calcul("b", lignesB),
     resultat("b", [latex(`S=${ens(e.solutionEcran2)}`)]),
   );
@@ -379,7 +379,7 @@ function etapeFacteur(sq: string, f: FacteurUnZero, zero: number, sens: Directio
       if (zero !== 0) signeL.push(ligne(`\\iff ${formatXMoinsZero(zero)}<0`, "on multiplie par −1 : le sens change"), ligne(`\\iff x<${zero}`, isoleX(zero)));
       else signeL.push(ligne("\\iff x<0", "on multiplie par −1 : le sens change"));
     }
-    utiliseF = [texte("Une puissance de base supérieure à 1 est supérieure à "), latex("1"), texte(" exactement quand son exposant est positif : "), latex(`${b}^{u}>1\\iff u>0`), texte(` ${COURS_INEQUATIONS}.`)];
+    utiliseF = [texte("Une puissance de base supérieure à 1 est supérieure à "), latex("1"), texte(" exactement quand son exposant est positif : "), latex(`${b}^{u}>1\\iff u>0`), texte(` ${COURS_INEQUATIONS_EXP}.`)];
   } else {
     if (f.pente === 1) {
       if (zero === 0) zeroL.push(ligne("x=0", "le facteur s'annule"));
@@ -392,7 +392,7 @@ function etapeFacteur(sq: string, f: FacteurUnZero, zero: number, sens: Directio
       if (zero !== 0) signeL.push(ligne(`${F}>0\\iff -x>${-zero}`, `on soustrait ${zero}`.replace("soustrait -", "ajoute ")), ligne(`\\iff x<${zero}`, "on multiplie par −1 : le sens change"));
       else signeL.push(ligne("-x>0\\iff x<0", "on multiplie par −1 : le sens change"));
     }
-    utiliseF = [texte(`Signe d'une expression du premier degré : on cherche son zéro, puis on résout « facteur > 0 » ${COURS_INEQUATIONS}.`)];
+    utiliseF = [texte(`Signe d'une expression du premier degré : on cherche son zéro, puis on résout « facteur > 0 » ${COURS_INEQUATIONS_EXP}.`)];
   }
   const etapes: EtapeCorrection[] = [
     utilise(sq, utiliseF),
@@ -427,7 +427,7 @@ function correctionDVariable(e: ExerciceIneqDVariable): EtapeCorrection[] {
   return [
     ...etapeFacteur("a", e.facteur1, e.zero1, e.sens1, "f_1"),
     ...etapeFacteur("b", e.facteur2, e.zero2, e.sens2, "f_2"),
-    utilise("c", [texte("Règle des signes d'un produit : deux facteurs de même signe donnent un produit positif, de signes contraires un produit négatif ; le produit est nul en chaque zéro "), texte(`${COURS_INEQUATIONS}.`)]),
+    utilise("c", [texte("Règle des signes d'un produit : deux facteurs de même signe donnent un produit positif, de signes contraires un produit négatif ; le produit est nul en chaque zéro "), texte(`${COURS_INEQUATIONS_EXP}.`)]),
     calcul("c", [
       zone(0, `x<${zA}`),
       ligne(`f_1(${zA})\\cdot f_2(${zA})=0`, "un facteur est nul"),
@@ -452,7 +452,7 @@ function correctionE(e: ExerciceIneqE): EtapeCorrection[] {
   const cmp2 = e.ratioSuperieurA1 ? e.comparateur : inverser(e.comparateur);
   const res = lignesInequationAffine(e.m, e.n, cmp2, q(0), false);
   const etapes: EtapeCorrection[] = [
-    utilise("a", [texte("On divise les deux membres par "), latex(`${b2}^{${u}}`), texte(", strictement positif (le sens ne change pas), puis "), latex("\\dfrac{a^{u}}{b^{u}}=\\left(\\dfrac{a}{b}\\right)^{u}"), texte(` ${COURS_INEQUATIONS}.`)]),
+    utilise("a", [texte("On divise les deux membres par "), latex(`${b2}^{${u}}`), texte(", strictement positif (le sens ne change pas), puis "), latex("\\dfrac{a^{u}}{b^{u}}=\\left(\\dfrac{a}{b}\\right)^{u}"), texte(` ${COURS_INEQUATIONS_EXP}.`)]),
     calcul("a", [
       ligne(`${b1}^{${u}}${sym(e.comparateur)}${b2}^{${u}}`, "inéquation de départ"),
       ligne(`\\dfrac{${b1}^{${u}}}{${b2}^{${u}}}${sym(e.comparateur)}1`, justif("on divise par ", { l: `${b2}^{${u}}>0` }, " : sens conservé")),

@@ -17,7 +17,9 @@ export function phases(e: E): PhasePuissances[] {
   return e.variante === "comparer" ? ["exposants", "sens", "conclusion"] : ["exposant", "valeur"];
 }
 
-export const COURS_PUISSANCES = "(cours, point 1)";
+export const COURS_PUISSANCES_REELLES = "(cours, point 4)";
+/** Sens de variation de aˣ (point « Le graphique d'une fonction exponentielle »). */
+export const COURS_COURBE = "(cours, point 3)";
 
 // ============================================================================
 // Écritures.

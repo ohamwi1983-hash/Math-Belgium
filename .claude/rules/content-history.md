@@ -5623,6 +5623,81 @@ exponentielles » (autre worktree) : dans les fichiers partagés, seuls les lien
   sur un build de test, `verif-guide` (1 417), `verif-contenu` (539), `verif-galeries` (225), `npm run build` complet (144 pages).
   Carte « avant » : le `dist-avant` du redécoupage des exponentielles (même commit de base `0924571e`), recopié.
 
+## 6e (6h), Chapitre 2 — Fonctions exponentielles : redécoupage en 12 points sur les synthèses du manuel (17/12/2026)
+
+Dixième chapitre redécoupé (même mécanisme, `content-authoring.md`, « Redécouper un chapitre »). 7 points → 12, sur les synthèses
+S1–S9 du manuel 6e (6h) (chapitre « Fonctions exponentielles », p. 22–37, exercices p. 41–52 ; p. 38–40 absentes). L'ancien point 1
+`limites` mélangeait la définition, le graphique, les puissances réelles ET les limites : il est éclaté en cinq points. Le 6e (4h)
+`fonctions-exponentielles-logarithmes` et ses générateurs 64gen ne sont pas touchés (ids distincts : `graphique-exponentielle`,
+`croissance-exponentielle`, `nombre-e`… y sont déjà pris).
+- **Plan** : « Définir et représenter » : 1 `lineaire-ou-exponentielle` (S1 : ajouter ⁄ multiplier, algues, facteur 2^(1⁄7),
+  décroissance), 2 `definir-exponentielle` (S2 : théorème d'existence admis, expₐ, 1ˣ et 0ˣ, base positive), 3 `courbe-exponentielle`
+  (S3 : domaine, image, (0 ; 1) et (1 ; a), asymptote y = 0, limites, tableaux de variations), 4 `puissances-reelles` (S4 : les quatre
+  règles, positivité, carte 6gen146), 5 `reconnaitre-exponentielle` (S5 : modèle Q₀·rᵗ, rapport a^(s−r), tableau de mesures, Moore,
+  carte 6gen147) ; « Dériver et calculer des limites » : 6 `deriver-exponentielle` (`anciensIds: ['derivee']`, S6 : dérivée, ln a,
+  e, exp′ = exp, signe de ln a), 7 `graphique` (GARDÉ), 8 `calcul-limites` (`anciensIds: ['limites']` : dominance, limite fondamentale,
+  « Retour aux limites » et L'Hôpital venus de l'ancien `derivee`, cartes 6gen6 et 6gen145) ; « Résoudre des équations et des
+  inéquations » : 9 `equations`, 10 `inequations` (GARDÉS, S7–S8) ; « Étudier et modéliser » : 11 `etude` (GARDÉ, S9 : e^(−x²) y était
+  déjà), 12 `modeles-exponentiels` (`anciensIds: ['problemes']` : saturation, plafond ⁄ plancher, pic, cartes 6gen12, 6gen150,
+  6gen144). 165 anciens blocs répartis sans perte, ordre relatif gardé dans chaque héritier (le point 8 entrelace les blocs de
+  `limites` et de `derivee`, chacun dans son ordre).
+- **Choix** : l'héritier PRINCIPAL de `limites` est le point 8 « Calcul de limites » (titre, vidéo, cartes 6gen6 ⁄ 6gen145, deux
+  cartes « Teste-toi »), même s'il vient après la dérivée : L'Hôpital et « Retour aux limites » s'appuient sur la dérivée, d'où sa
+  place après les points 6 et 7. Le modèle Q₀·rᵗ, la loi de Moore et « remonter le temps » suivent la reconnaissance d'un
+  accroissement exponentiel (S5) ; les démonstrations demandées par le brief (dérivée de aˣ, principe d'équivalence, inégalités)
+  existaient déjà, repliables. Aucun sous-titre renommé.
+- **Ajouts depuis le manuel** (25 blocs, français facile, aucune photo ni phrase du manuel, 31 contrôles numériques dans
+  `verifs.py` du dossier de travail) : point 1 — décroissance exponentielle (facteur entre 0 et 1), exemple « avancer et reculer de
+  quelques jours » (3 m², ×2 par semaine : 8,08 m² et 2,46 m²), « À quoi ça sert ? » datation au carbone 14 (demi-vie 5 730 ± 40 ans,
+  Libby 1949 et sa valeur 5 568 ans, Nobel 1960, figure) ; point 2 — puissances irrationnelles de 1 et de 0, « Pourquoi une base
+  positive ? » ((−8)^(1⁄3) = −2 contre ⁶√64 = 2), exemple « reconnaître une fonction exponentielle » ; point 3 — introduction,
+  définition des caractéristiques graphiques, deux tableaux de variations, exemples « lire la base sur la courbe » (a² = 9⁄4) et
+  « déplacer la courbe de 2ˣ » ; point 4 — exemple « une seule puissance, sans calculatrice » (règles (1) à (4)) ; point 5 — exemple
+  « des mesures tous les 5 ans » (rapports ≈ 1,25, facteur annuel 1,046, prévision ≈ 29 300) ; point 6 — tableau de signe de ln a,
+  méthode « une vitesse qui suit la valeur » (f′ = ln a · f), exemple « une vitesse proportionnelle à la quantité » (40 → 32 mg :
+  20,48 mg, dose 50 mg), « Le sais-tu ? » Euler et la lettre e (manuscrit vers 1727-1728, lettre de 1731, Mechanica 1736 ; portrait
+  `euler.jpg`) ; point 8 — introduction ; point 9 — exemples « le côté droit à réécrire » (4^(x−1) = √2⁄8 → x = −1⁄4) et « une
+  puissance en évidence » (2^(x+3) − 2ˣ = 56 → x = 3) ; point 10 — exemple « signe d'un produit avec une exponentielle »
+  ((x − 2)(eˣ − 1) < 0 → ]0 ; 2[) ; point 11 — « À quoi ça sert ? » la courbe en cloche de la loi normale (lien
+  `[[6e-6h/variables-aleatoires#courbe-de-gauss]]`, inflexions en ±1, figure) ; point 12 — introduction, exemple « un pneu qui se
+  dégonfle » (2 + 4e^(−0,25t) = 3 → t = 4 ln 4 ≈ 5,55 h). Cartes nouvelles (13), formulaire (1ˣ, 0ˣ ; domaine, image, (0 ; 1),
+  (1 ; a)) complétés.
+- **Retouches** (20, formules identiques) : renvois `[[#…]]` vers le bon héritier (positivité → point 4, observation du sens de
+  variation → point 3, e → point 6, L'Hôpital ⁄ dominance « dans ce point », théorème admis → point 6, radioactivité → point 3,
+  exemple 100·1,5ᵗ → point 5), « l'encadré plus haut » (a⁰ = 1, parti au point 4) remplacé par un renvoi, date d'Euler précisée dans
+  l'encart Bernoulli (« vers 1728 » au lieu de « en 1731 », date de la lettre à Goldbach).
+- **Suivi** : lexique (34 `etape` reportées) ; `generateursPilote.ts` (6gen6, 6gen145 → 8 ; 6gen146 → 4 ; 6gen148 → 3 ; 6gen147 → 5 ;
+  6gen7, 6gen149, 6gen151 → 6 ; 6gen12, 6gen150, 6gen144 → 12) ; thèmes vrai ⁄ faux au point de leur générateur (`label` = ancien nom :
+  « Domaine et dérivée ») ; `ENONCES_DEMONSTRATION` par point (+ 11 énoncés), `QUESTIONS_COMPREHENSION` (+ 2 : base négative, point
+  (0 ; 1)), « Formule » (`niveau6e.ts`, ids gardés + 2) ; 36 liens nommés et `utilise` des autres chapitres réattribués PAR SENS
+  (logarithmes : 14 `#derivee` → `deriver-exponentielle`, règles des puissances → `puissances-reelles`, dominance ⁄ limite
+  fondamentale → `calcul-limites`, Q₀·rᵗ et instant précis → `modeles-exponentiels`, « paramètres lus sur un graphique » →
+  `courbe-exponentielle` ; complexes → `puissances-reelles` ; intégrales → `deriver-exponentielle` ; probabilités (le nombre e) →
+  `deriver-exponentielle`) ; renvois des générateurs PAR SENS : `corrigeExponentielles1.ts` (une constante par point, `COURS_*_EXP`,
+  réexportées par `corrigeExponentielles2.ts` ; `COURS_DERIVEE` et `COURS_INEQUATIONS` gardées SEULEMENT pour les copies 6e (4h) qui les
+  importent), les 7 corrigés du chapitre (positivité → point 4, règle des puissances → point 4, limite de aˣ → point 3, L'Hôpital →
+  point 8, (1 + k⁄x)ˣ → point 6, Q₀·rᵗ et deux mesures → point 5…), `formatLimitesReference.ts` (`COURS_LIMITES_REFERENCE`, point 8),
+  `formatPuissancesSansCalculatrice.ts` (`COURS_PUISSANCES_REELLES` point 4, `COURS_COURBE` point 3), `formatModeleTableau.ts`
+  (`COURS_MODELE_TABLEAU`, point 5), corrigés et formats de 6gen148–151, modèle du détective (`modeleDetectiveExponentielles.ts`).
+- **Erreurs ⁄ imprécisions du manuel relevées** (non reprises) : p. 24 et p. 25, demi-vie du carbone 14 « 5 734 ans » (5 730 ± 40 ;
+  5 568 de Libby) ; p. 25, Jacques Bernoulli « (1654-1705) » (1655 au calendrier grégorien, comme le site) et « En 1685 » (le site garde
+  1683 pour l'étude ; 1685 est la question posée dans le Journal des sçavans, la solution paraît en 1690) ; p. 26, note 2, renvoi à un
+  autre manuel ; p. 43, ex. 5 g, S = ]−1 ; 0[ au lieu de ]0 ; 1[ (son propre tableau donne ]0 ; 1[) ; ex. 5 f, « [3,5 ; → [ » ; p. 36,
+  « Equivalent » sans accent ; renvois « synthèse n », « exploration n », « chapitre 10 », « 2.1 » non repris. Vérifiés exacts : algues
+  2^(3⁄7) ≈ 1,346, ex. 2.14 (t = 1 ou −1⁄4), 2.15 (]−∞ ; −1[ ∪ ]3 ; +∞[ ; t > 3⁄2), S9 (f′, f″, inflexions ±√2⁄2), e − 2,71828 ≈
+  1,83·10⁻⁶ < 2·10⁻⁶, tab. 1 (1,1¹⁰ ≈ 2,5937), ex. 23 (f(1,5) ≈ 1,607 ; t = 1 + ln 2 ≈ 1,693 h).
+- **Preuves** : `scripts/verif-revision-points/purs-exponentielles.mjs` (842 contrôles : 165 anciens blocs (145 identiques, 20
+  retouchés), 25 nouveaux ; cartes, « Formule », démonstrations, compréhension, tables, stockages, carnet, ordre, plans, corrections),
+  `navigateur-exponentielles.mjs` (Playwright, faux Supabase, anciennes adresses : 39 contrôles) et `chapitre.mjs` avec
+  `CHAPITRE_VERIF=exponentielles` (248 contrôles : 390 ⁄ 1 280 px, clair ⁄ sombre, 0 « $ », 0 erreur KaTeX, 0 débordement, 0 erreur
+  console). Espace professeur : la séance du 23/11 de `verif-espace/donnees.mjs` est écrite avec le point d'aujourd'hui
+  (`reconnaitre-exponentielle` au lieu de `problemes` : même scénario, « point 5 coché, point 11 non »), `verif.mjs` (382) et
+  `verif-classe-eleve.mjs` (250) suivent ; `verif-ordre-points` (104), `verif-page-classe` (306), `verif-compteur` (181),
+  `verif-questions-figees` (71), `verif-pas-compris` (867), `verif-panneau` (111), `verif-ordre-site` (75) repassent. Non-régression :
+  `purs*.mjs` des redécoupages précédents (`purs-logarithmes.mjs` ramène les liens vers les exponentielles à leurs anciens ids avant
+  de comparer, `versAvantExp`), `verif-guide` (1 417), `verif-contenu` (539), `verif-galeries` (225), `npm run build` complet
+  (144 pages).
+
 ## 5e (4h), Chapitre 2 — lots B, C et D de l'audit (générateurs 5gen6–5gen13)
 
 Lot B (retours de saisie) : illisible sans tentative et message par nature de champ, messages ciblés,

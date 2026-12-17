@@ -1,6 +1,8 @@
 import type { ChapterContent } from '../../types'
 import { lexiqueFonctionsExponentielles } from '../../lexiques/6e-6h/fonctions-exponentielles'
 
+const R = String.raw
+
 export const fonctionsExponentielles: ChapterContent = {
   level: '6e (6h)',
   levelSlug: '6e-6h',
@@ -15,32 +17,31 @@ export const fonctionsExponentielles: ChapterContent = {
 
   sections: [
     {
-      id: 'limites',
+      id: 'lineaire-ou-exponentielle',
       number: 1,
-      title: 'Calcul de limites',
-      kicker: "la position de la base par rapport à 1, puis la dominance sur tout polynôme",
-      titreCourt: 'Limites et dominance',
-      partie: 'Limites et dérivée',
+      title: R`Croissance linéaire ou exponentielle ?`,
+      kicker: R`ajouter la même quantité, ou multiplier par le même facteur, à pas de temps égaux`,
+      titreCourt: R`Linéaire ou exponentielle`,
+      partie: R`Définir et représenter`,
+      // Redécoupage du 17/12/2026 (synthèses du manuel) : point nouveau, fait de blocs d'anciens points.
       essentiel: [
-        'Pour $a > 0$ et $a \\neq 1$, $a^x$ est définie sur $\\mathbb{R}$ et toujours strictement ' +
-        'positive. Les règles des puissances valent pour tout exposant réel.',
-        'En l\'infini, tout dépend de la base. Si $a > 1$, $a^x$ tend vers 0 en −∞ et vers +∞ en +∞ ; si ' +
-        '$0 < a < 1$, c\'est l\'inverse. La droite $y = 0$ est asymptote horizontale.',
-        'Dominance ($a > 1$) : $\\lim\\limits_{x \\to +\\infty} \\dfrac{x^n}{a^x} = 0$. Limite fondamentale : $\\lim\\limits_{x \\to 0} \\dfrac{e^x - 1}{x} = 1$.',
+        R`Croissance **linéaire** : à pas de temps égaux, on **ajoute** toujours la même quantité. Son graphique est une droite.`,
+        R`Croissance **exponentielle** : à pas de temps égaux, on **multiplie** toujours par le même facteur. Avec un facteur entre 0 et 1, c'est une décroissance exponentielle.`,
+        R`Une surface qui double chaque semaine vaut $S_0 \cdot 2^t$ pour tout $t$ rationnel. En un jour, elle est multipliée par $2^{1/7}$.`,
       ],
       enTroisPhrases: [
-        'On cherche ce que devient $a^x$ quand $x$ devient très grand ou très petit.',
-        'Si $a > 1$, $a^x$ tend vers 0 en $-\\infty$ et vers $+\\infty$ en $+\\infty$.',
-        'Si $0 < a < 1$, c\'est l\'inverse ; la droite $y = 0$ est asymptote horizontale.',
+        R`Une quantité peut grandir en ajoutant ou en multipliant.`,
+        R`Ajouter la même quantité donne une croissance linéaire ; multiplier par le même facteur, une croissance exponentielle.`,
+        R`Un facteur entre 0 et 1 donne une décroissance exponentielle, comme pour le carbone 14.`,
       ],
       cartes: [
-        { question: '$\\lim\\limits_{x \\to +\\infty} (2^x - x^{1000})$ ?', reponse: '$+\\infty$ : l\'exponentielle finit toujours par l\'emporter.' },
-        { question: '$\\lim\\limits_{x \\to +\\infty} x^2 \\cdot e^{-x}$ ?', reponse: '$x^2 \\cdot e^{-x} = \\dfrac{x^2}{e^x} \\to 0$, par dominance.' },
-        { question: '$\\lim\\limits_{x \\to -\\infty} 0{,}5^x$ ?', reponse: '$+\\infty$ : la base est comprise entre 0 et 1.' },
-        { question: 'Pourquoi $a^x = -3$ n\'a-t-elle aucune solution ?', reponse: 'Une exponentielle est toujours strictement positive.' },
+        { question: R`Une quantité augmente de 3 unités par heure : croissance linéaire ou exponentielle ?`, reponse: R`Linéaire : on ajoute la même quantité à chaque pas de temps.` },
+        { question: R`Une surface double chaque semaine. Par quel facteur est-elle multipliée en un jour ?`, reponse: R`$2^{1/7} = \sqrt[7]{2} \approx 1{,}104$.` },
+        { question: R`Un médicament perd 20 % par heure : par quel facteur est-il multiplié chaque heure ?`, reponse: R`Par $0{,}8$ : c'est une décroissance exponentielle.` },
       ],
+      origineCartes: [null, null, null],
+      origineBlocs: ['limites:1', 'limites:2', 'limites:3', 'limites:4', 'limites:5', null, null, null],
       blocks: [
-        { kind: 'video', title: 'Calcul de limites', youtubeId: '6s2MCrsEoTw' },
         {
           kind: 'intuition',
           label: 'Une bactérie qui se divise',
@@ -159,6 +160,75 @@ export const fonctionsExponentielles: ChapterContent = {
           },
         },
         {
+          kind: 'para',
+          text: R`La même idée vaut quand une quantité **diminue**. Si elle est multipliée chaque fois par un même facteur compris entre 0 et 1, on parle de **décroissance exponentielle**. Une quantité de médicament qui baisse de 20 % par heure est multipliée par $0{,}8$ chaque heure. Avec un modèle linéaire, elle perdrait au contraire la même quantité chaque heure.`,
+        },
+        {
+          kind: 'exemple',
+          badge: 'avancer et reculer de quelques jours',
+          formula: R`Une tache de lentilles d'eau couvre $3$ m² d'un étang et double chaque semaine. Quelle surface couvre-t-elle 10 jours plus tard ? Et 2 jours plus tôt ?`,
+          steps: [
+            { tag: 'le modèle, avec t en semaines', text: R`$S(t) = 3 \cdot 2^t$, et 10 jours font $\dfrac{10}{7}$ semaine` },
+            { tag: 'le facteur pour un jour', text: R`$2^{1/7} \approx 1{,}104$ : chaque jour, la surface grandit d'environ $10{,}4\,\%$` },
+            { tag: '10 jours plus tard', text: R`$S\left(\dfrac{10}{7}\right) = 3 \cdot 2^{10/7} \approx 8{,}08$` },
+            { tag: '2 jours plus tôt : un exposant négatif', text: R`$S\left(-\dfrac{2}{7}\right) = 3 \cdot 2^{-2/7} \approx 2{,}46$` },
+          ],
+          result: { tag: 'résultat', text: R`environ $8{,}08$ m² 10 jours plus tard, et environ $2{,}46$ m² 2 jours plus tôt` },
+        },
+        {
+          kind: 'application',
+          titre: 'Dater un os grâce au carbone 14',
+          illustrations: [
+            {
+              kind: 'curvePlot',
+              curves: [{ fn: (t) => 100 * Math.pow(0.5, t / 5730), tone: 'accent', xMin: 0, xMax: 19000 }],
+              xMin: -700,
+              xMax: 23500,
+              xTicks: [5730, 11460, 17190],
+              xTickLabels: { 5730: '5 730', 11460: '11 460', 17190: '17 190' },
+              yTicks: [25, 50, 100],
+              fixedYRange: { min: -6, max: 112 },
+              points: [
+                { x: 5730, y: 50, label: '50 %', tone: 'accent', labelPos: 'left' },
+                { x: 11460, y: 25, label: '25 %', tone: 'accent', labelPos: 'above' },
+                { x: 17190, y: 12.5, label: '12,5 %', tone: 'accent', labelPos: 'above' },
+              ],
+              xAxisLabel: 't (années)',
+              yAxisLabel: '% restant',
+              caption: R`Le pourcentage de carbone 14 qui reste dans un os. Il en reste la moitié après 5 730 ans, le quart après 11 460 ans, le huitième après 17 190 ans. La courbe se rapproche de 0 sans jamais l'atteindre.`,
+            },
+          ],
+          text: R`Tout être vivant contient un peu de **carbone 14**, un carbone radioactif. Après sa mort, ce carbone 14 n'est plus renouvelé : il se transforme peu à peu en azote. Sa quantité est divisée par 2 tous les 5 730 ans environ, à 40 ans près : c'est sa **demi-vie**. C'est une décroissance exponentielle : $N(t) = N_0 \cdot \left(\dfrac{1}{2}\right)^{t/5730}$, avec $t$ en années. Un os qui a gardé 25 % de son carbone 14 a donc traversé deux demi-vies : il a environ 11 460 ans. Le chimiste américain **Willard Libby** a mis cette méthode au point en 1949. Il avait mesuré une demi-vie de 5 568 ans, une valeur encore utilisée par convention pour donner les âges au carbone 14. Il a reçu le prix Nobel de chimie en 1960.`,
+          domaines: ['Archéologie', 'Physique'],
+        },
+      ],
+    },
+    {
+      id: 'definir-exponentielle',
+      number: 2,
+      title: R`Définir une fonction exponentielle`,
+      kicker: R`a > 0 et a ≠ 1 : donner un sens à aˣ quand x est irrationnel`,
+      titreCourt: R`Définir aˣ`,
+      partie: R`Définir et représenter`,
+      // Redécoupage du 17/12/2026 (synthèses du manuel) : point nouveau, fait de blocs d'anciens points.
+      essentiel: [
+        R`Pour $a > 0$ et $a \neq 1$, $\exp_a$ est la seule fonction continue sur $\mathbb{R}$ qui vaut $a^x$ pour tout $x$ rationnel. On pose $a^x = \exp_a(x)$ pour tout réel $x$.`,
+        R`On pose aussi $1^x = 1$ pour tout réel $x$, et $0^x = 0$ pour tout réel $x > 0$.`,
+      ],
+      enTroisPhrases: [
+        R`On donne un sens à $a^x$ quand l'exposant $x$ est un nombre irrationnel.`,
+        R`La fonction exponentielle de base $a$ prolonge les puissances à exposant rationnel, sans lever le crayon.`,
+        R`La base doit être positive et différente de 1 : $1^x$ vaut toujours 1.`,
+      ],
+      cartes: [
+        { question: R`Pourquoi demande-t-on $a \neq 1$ pour une fonction exponentielle ?`, reponse: R`$1^x = 1$ pour tout $x$ : la fonction serait constante.` },
+        { question: R`Que vaut $0^{\sqrt{2}}$ ?`, reponse: R`$0$ : $0^x = 0$ pour tout réel $x > 0$.` },
+        { question: R`$\left(\dfrac{1}{3}\right)^x$ est-elle une fonction exponentielle ?`, reponse: R`Oui, de base $\dfrac{1}{3}$, comprise entre 0 et 1.` },
+      ],
+      origineCartes: [null, null, null],
+      origineBlocs: ['limites:6', null, null, null, 'limites:7'],
+      blocks: [
+        {
           kind: 'definition',
           label: 'Définition — fonction exponentielle de base a',
           items: [
@@ -170,6 +240,33 @@ export const fonctionsExponentielles: ChapterContent = {
             'Pour $a = 1$, la fonction est constante : elle vaut toujours 1. Ce n\'est donc pas vraiment une ' +
             'exponentielle. C\'est pour cela qu\'on demande $a \\neq 1$.',
           ],
+        },
+        {
+          kind: 'definition',
+          label: 'Puissances irrationnelles de 1 et de 0',
+          items: [
+            R`Pour tout irrationnel $x$, on pose $1^x = 1$. Ainsi, $1^x = 1$ pour **tout** réel $x$ : la fonction constante 1 n'est pas une fonction exponentielle.`,
+            R`Pour tout irrationnel $x > 0$, on pose $0^x = 0$. Ainsi, $0^x = 0$ pour tout réel $x > 0$. Avec un exposant négatif, $0^x$ n'existe pas : on diviserait par 0.`,
+          ],
+        },
+        {
+          kind: 'intuition',
+          label: 'Pourquoi une base positive ?',
+          text: R`Avec une base négative, une même puissance pourrait avoir deux valeurs. Par exemple, $\dfrac{1}{3} = \dfrac{2}{6}$. Or $\sqrt[3]{-8} = -2$, alors que $\sqrt[6]{(-8)^2} = \sqrt[6]{64} = 2$. Laquelle choisir pour $(-8)^{1/3}$ ? Aucune règle ne permet de choisir. C'est pour cela qu'une fonction exponentielle a toujours une base $a > 0$.`,
+        },
+        {
+          kind: 'exemple',
+          badge: 'reconnaître une fonction exponentielle',
+          formula: R`$5^x$ ; $x^5$ ; $2^{x-3}$ ; $\dfrac{1}{3^x}$ ; $(\cos 1)^x$ ; $\left(\sin\dfrac{\pi}{2}\right)^x$ : lesquelles sont des fonctions exponentielles ? Lesquelles sont un multiple d'une fonction exponentielle ?`,
+          steps: [
+            { tag: '5ˣ', text: R`La variable est dans l'exposant, et la base 5 est positive et différente de 1 : fonction exponentielle de base 5.` },
+            { tag: 'x⁵', text: R`La variable est dans la base : c'est une fonction puissance, pas une fonction exponentielle.` },
+            { tag: '2ˣ⁻³', text: R`$2^{x-3} = 2^x \cdot 2^{-3} = \dfrac{1}{8} \cdot 2^x$ : un multiple de la fonction exponentielle $2^x$.` },
+            { tag: '1 ⁄ 3ˣ', text: R`$\dfrac{1}{3^x} = \left(\dfrac{1}{3}\right)^x$ : fonction exponentielle de base $\dfrac{1}{3}$.` },
+            { tag: '(cos 1)ˣ', text: R`$\cos 1 \approx 0{,}540$ est compris entre 0 et 1 : fonction exponentielle de base $\cos 1$.` },
+            { tag: '(sin π⁄2)ˣ', text: R`$\sin\dfrac{\pi}{2} = 1$, donc la fonction vaut toujours $1^x = 1$ : elle est constante, ce n'est pas une fonction exponentielle.` },
+          ],
+          result: { tag: 'bilan', text: R`fonctions exponentielles : $5^x$, $\dfrac{1}{3^x}$ et $(\cos 1)^x$ ; multiple d'une fonction exponentielle : $2^{x-3}$` },
         },
         {
           kind: 'application',
@@ -234,6 +331,252 @@ export const fonctionsExponentielles: ChapterContent = {
             'exponentielle : son exposant $n$ parcourt les touches du clavier.',
           domaines: ['Musique', 'Acoustique'],
         },
+      ],
+    },
+    {
+      id: 'courbe-exponentielle',
+      number: 3,
+      title: R`Le graphique d'une fonction exponentielle`,
+      kicker: R`domaine ℝ, image ]0 ; +∞[, point (0 ; 1), asymptote y = 0 — croissante si a > 1`,
+      titreCourt: R`Graphique de aˣ`,
+      partie: R`Définir et représenter`,
+      // Redécoupage du 17/12/2026 (synthèses du manuel) : point nouveau, fait de blocs d'anciens points.
+      essentiel: [
+        R`$\text{dom}\,\exp_a = \mathbb{R}$ et $\text{im}\,\exp_a = \mathbb{R}_0^+$. Toutes les courbes passent par $(0\,;1)$ et par $(1\,;a)$.`,
+        'En l\'infini, tout dépend de la base. Si $a > 1$, $a^x$ tend vers 0 en −∞ et vers +∞ en +∞ ; si ' +
+        '$0 < a < 1$, c\'est l\'inverse. La droite $y = 0$ est asymptote horizontale.',
+        R`$\exp_a$ est croissante si $a > 1$, et décroissante si $0 < a < 1$.`,
+      ],
+      enTroisPhrases: [
+        'On cherche ce que devient $a^x$ quand $x$ devient très grand ou très petit.',
+        'Si $a > 1$, $a^x$ tend vers 0 en $-\\infty$ et vers $+\\infty$ en $+\\infty$.',
+        'Si $0 < a < 1$, c\'est l\'inverse ; la droite $y = 0$ est asymptote horizontale.',
+      ],
+      cartes: [
+        { question: '$\\lim\\limits_{x \\to -\\infty} 0{,}5^x$ ?', reponse: '$+\\infty$ : la base est comprise entre 0 et 1.' },
+        { question: R`Quel point est commun à toutes les courbes $y = a^x$ ?`, reponse: R`Le point $(0\,;1)$, car $a^0 = 1$.` },
+        { question: R`Quelle est l'image de la fonction $\exp_a$ ?`, reponse: R`$\mathbb{R}_0^+ = \left]0\,;+\infty\right[$ : $a^x$ est toujours strictement positif.` },
+      ],
+      origineCartes: ['limites:2', null, null],
+      origineBlocs: [null, 'limites:12', 'limites:13', 'limites:14', 'limites:15', 'limites:16', null, null, null, 'limites:17', null, null, 'limites:18', 'limites:19'],
+      blocks: [
+        {
+          kind: 'para',
+          text: R`Toutes les fonctions exponentielles ont un graphique de la même forme. Ce point décrit ce graphique : son domaine, son image, ses limites et son sens de variation.`,
+        },
+        {
+          kind: 'para',
+          text:
+            'Que devient $a^x$ ($a>0$, $a \\neq 1$) quand l\'exposant devient très grand ou très petit ? C\'est ' +
+            'ce qu\'on appelle sa **limite** en l\'infini. Elle ne dépend que d\'une seule chose : où se trouve ' +
+            '$a$ par rapport à 1.',
+        },
+        {
+          kind: 'intuition',
+          label: 'Pourquoi la courbe ne touche jamais l’axe des x',
+          text:
+            'Pense à une substance radioactive : la moitié disparaît à chaque durée fixe, appelée ' +
+            '**demi-vie**. Après une demi-vie, il en reste la moitié ; après deux, un quart ; après trois, ' +
+            'un huitième… La quantité restante est toujours divisée par deux : elle ne peut jamais tomber à ' +
+            'zéro. Elle s\'en approche sans fin, sans jamais l\'atteindre. Une exponentielle $a^x$ avec ' +
+            '$0<a<1$ fait pareil quand $x$ grandit. Elle **tend vers** 0 : elle se rapproche de 0 sans ' +
+            'jamais le toucher. La droite $y=0$ est une **asymptote horizontale** : une droite horizontale ' +
+            'dont la courbe se rapproche sans fin.',
+        },
+        {
+          kind: 'featureTable',
+          headers: ['Base', 'limite en −∞', 'limite en +∞'],
+          rows: [
+            ['a > 1', '0', '+∞'],
+            ['0 < a < 1', '+∞', '0'],
+          ],
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'curvePlot',
+            curves: [{ fn: (x) => Math.pow(2, x), tone: 'accent' }],
+            xMin: -3,
+            xMax: 3,
+            xTicks: [-2, -1, 1, 2],
+            fixedYRange: { min: -0.5, max: 9 },
+            horizontalAsymptotes: [{ y: 0, label: 'asymptote y=0' }],
+            points: [
+              { x: 0, y: 1, label: '(0;1)', tone: 'accent' },
+              { x: 1, y: 2, label: '(1;2)', tone: 'accent' },
+            ],
+            xAxisLabel: 'x',
+            yAxisLabel: 'y',
+            caption: 'a > 1 (ici a=2) : croissante, tend vers 0 en −∞ et vers +∞ en +∞',
+          },
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'curvePlot',
+            curves: [{ fn: (x) => Math.pow(0.5, x), tone: 'accent' }],
+            xMin: -3,
+            xMax: 3,
+            xTicks: [-2, -1, 1, 2],
+            fixedYRange: { min: -0.5, max: 9 },
+            horizontalAsymptotes: [{ y: 0, label: 'asymptote y=0' }],
+            points: [
+              { x: 0, y: 1, label: '(0;1)', tone: 'accent' },
+              { x: 1, y: 0.5, label: '(1;0,5)', tone: 'accent' },
+            ],
+            xAxisLabel: 'x',
+            yAxisLabel: 'y',
+            caption: '0 < a < 1 (ici a=0,5) : décroissante, comportement inversé',
+          },
+        },
+        {
+          kind: 'definition',
+          label: 'Caractéristiques graphiques de expₐ (a > 0, a ≠ 1)',
+          items: [
+            R`$\text{dom}\,\exp_a = \mathbb{R}$ : on peut calculer $a^x$ pour tout réel $x$.`,
+            R`$\text{im}\,\exp_a = \mathbb{R}_0^+ = \left]0\,;+\infty\right[$ : $a^x$ prend toutes les valeurs strictement positives, et seulement elles (démonstration au point [[#puissances-reelles]]).`,
+            R`Toutes les courbes passent par le point $(0\,;1)$, car $a^0 = 1$. Elles passent aussi par $(1\,;a)$, car $a^1 = a$ : ce point permet de lire la base.`,
+            R`La droite $y = 0$, l'axe des abscisses, est une asymptote horizontale. C'est la seule asymptote de la courbe.`,
+            R`Si $a > 1$, $\exp_a$ est strictement croissante. Si $0 < a < 1$, elle est strictement décroissante. Ici, on le lit sur les graphiques ; le point [[#deriver-exponentielle]] le démontre.`,
+          ],
+        },
+        {
+          kind: 'signTable',
+          caption: 'Tableau de variations de aˣ quand a > 1 : la fonction est croissante',
+          rows: [
+            {
+              label: 'x',
+              cells: [
+                { text: '−∞', tone: 'zero' },
+                { text: '', tone: 'plain' },
+                { text: '0', tone: 'zero' },
+                { text: '', tone: 'plain' },
+                { text: '1', tone: 'zero' },
+                { text: '', tone: 'plain' },
+                { text: '+∞', tone: 'zero' },
+              ],
+            },
+            {
+              label: 'aˣ',
+              cells: [
+                { text: '0', tone: 'plain' },
+                { text: '↗', tone: 'plain' },
+                { text: '1', tone: 'zero' },
+                { text: '↗', tone: 'plain' },
+                { text: 'a', tone: 'zero' },
+                { text: '↗', tone: 'plain' },
+                { text: '+∞', tone: 'plain' },
+              ],
+            },
+          ],
+        },
+        {
+          kind: 'signTable',
+          caption: 'Tableau de variations de aˣ quand 0 < a < 1 : la fonction est décroissante',
+          rows: [
+            {
+              label: 'x',
+              cells: [
+                { text: '−∞', tone: 'zero' },
+                { text: '', tone: 'plain' },
+                { text: '0', tone: 'zero' },
+                { text: '', tone: 'plain' },
+                { text: '1', tone: 'zero' },
+                { text: '', tone: 'plain' },
+                { text: '+∞', tone: 'zero' },
+              ],
+            },
+            {
+              label: 'aˣ',
+              cells: [
+                { text: '+∞', tone: 'plain' },
+                { text: '↘', tone: 'plain' },
+                { text: '1', tone: 'zero' },
+                { text: '↘', tone: 'plain' },
+                { text: 'a', tone: 'zero' },
+                { text: '↘', tone: 'plain' },
+                { text: '0', tone: 'plain' },
+              ],
+            },
+          ],
+        },
+        {
+          kind: 'atelier',
+          tag: 'exponentielle-widget',
+          label: 'Manipule toi-même — fais varier la base a',
+          caption:
+            'Le graphe se met à jour en direct. Repère le point (0;1), toujours présent. Repère aussi le ' +
+            'point (1;a), qui bouge avec le curseur : ses pointillés donnent sa valeur sur les deux axes. ' +
+            'Observe le passage de croissante à décroissante autour de a=1.',
+        },
+        {
+          kind: 'exemple',
+          badge: 'lire la base sur la courbe',
+          formula: R`La courbe d'une fonction $f(x) = a^x$ passe par le point $\left(2\,;\dfrac{9}{4}\right)$. Trouve la base $a$. La fonction est-elle croissante ?`,
+          steps: [
+            { tag: 'le point donne une équation', text: R`$f(2) = a^2 = \dfrac{9}{4}$` },
+            { tag: 'la base est positive', text: R`$a > 0$, donc $a = \sqrt{\dfrac{9}{4}} = \dfrac{3}{2}$` },
+            { tag: 'contrôle avec le point (1 ; a)', text: R`$f(1) = \dfrac{3}{2} = 1{,}5$ : la courbe passe aussi par $(1\,;1{,}5)$` },
+          ],
+          result: { tag: 'résultat', text: R`$f(x) = \left(\dfrac{3}{2}\right)^x$ ; $a = 1{,}5 > 1$, donc $f$ est croissante` },
+        },
+        {
+          kind: 'exemple',
+          badge: 'déplacer la courbe de 2ˣ',
+          formula: R`Pars de la courbe de $y = 2^x$. Décris la courbe de $f(x) = 2^x + 3$, puis celle de $g(x) = 2^{x-1}$.`,
+          steps: [
+            { tag: '+ 3 à la fin : la courbe monte de 3', text: R`Chaque point de la courbe de $2^x$ monte de 3. L'asymptote $y = 0$ devient $y = 3$, et le point $(0\,;1)$ devient $(0\,;4)$.` },
+            { tag: '− 1 dans l\'exposant : la courbe glisse vers la droite', text: R`$g(1) = 2^0 = 1$ : la courbe de $2^x$ glisse de 1 vers la droite. Le point $(0\,;1)$ devient $(1\,;1)$, et l'asymptote reste $y = 0$.` },
+            { tag: 'une autre écriture de g', text: R`$g(x) = 2^x \cdot 2^{-1} = \dfrac{1}{2} \cdot 2^x$ : $g(0) = \dfrac{1}{2}$` },
+          ],
+          result: { tag: 'résultat', text: R`$f$ : asymptote $y = 3$, passe par $(0\,;4)$ ; $g$ : asymptote $y = 0$, passe par $(1\,;1)$ et $\left(0\,;\dfrac{1}{2}\right)$` },
+        },
+        {
+          kind: 'entrainement',
+          title: 'Lire une courbe exponentielle',
+          generatorId: '6gen148',
+          description: [
+            'Sur le graphique de f(x) = k·aˣ + c, retrouve l\'asymptote, puis k (grâce à f(0)). Trouve la ' +
+            'base a grâce au rapport des écarts à l\'asymptote, puis l\'expression de f.',
+          ],
+          chantier: '6e-6h',
+          whereLabel: '6e (6h) → « 148. Lire une courbe exponentielle »',
+        },
+        {
+          kind: 'astuce',
+          label: '💡 Le cas de e',
+          text:
+            '$e \\approx 2{,}718 > 1$ (ce nombre est défini au point [[#deriver-exponentielle]]). La fonction $e^x$ suit donc toujours le premier cas du tableau ' +
+            'ci-dessus. Elle est croissante, tend vers 0 en −∞ et vers +∞ en +∞.',
+        },
+      ],
+    },
+    {
+      id: 'puissances-reelles',
+      number: 4,
+      title: R`Calculer avec des exposants réels`,
+      kicker: R`les quatre règles des puissances valent pour tout exposant réel`,
+      titreCourt: R`Puissances réelles`,
+      partie: R`Définir et représenter`,
+      // Redécoupage du 17/12/2026 (synthèses du manuel) : point nouveau, fait de blocs d'anciens points.
+      essentiel: [
+        'Pour $a > 0$ et $a \\neq 1$, $a^x$ est définie sur $\\mathbb{R}$ et toujours strictement ' +
+        'positive. Les règles des puissances valent pour tout exposant réel.',
+        R`$a^r \cdot a^s = a^{r+s}$, $\dfrac{a^r}{a^s} = a^{r-s}$, $(a \cdot b)^r = a^r \cdot b^r$ et $(a^r)^s = a^{r \cdot s}$, pour $a, b > 0$.`,
+      ],
+      enTroisPhrases: [
+        R`On calcule avec des puissances dont l'exposant est un réel, même irrationnel.`,
+        R`Les quatre règles des puissances restent vraies, avec des bases strictement positives.`,
+        R`Une exponentielle est toujours strictement positive : $a^x = -3$ n'a aucune solution.`,
+      ],
+      cartes: [
+        { question: 'Pourquoi $a^x = -3$ n\'a-t-elle aucune solution ?', reponse: 'Une exponentielle est toujours strictement positive.' },
+        { question: R`Calcule $2^{\sqrt{3}} \cdot 2^{1-\sqrt{3}}$.`, reponse: R`$2^{\sqrt{3}+1-\sqrt{3}} = 2^1 = 2$, par la règle (1).` },
+        { question: R`Écris $\dfrac{1}{a^x}$ comme une seule puissance.`, reponse: R`$a^{-x}$, car $a^x \cdot a^{-x} = a^0 = 1$.` },
+      ],
+      origineCartes: ['limites:3', null, null],
+      origineBlocs: ['limites:8', 'limites:9', 'limites:10', null, 'limites:11'],
+      blocks: [
         {
           kind: 'methode',
           label: 'Propriétés des puissances à exposants réels',
@@ -311,6 +654,18 @@ export const fonctionsExponentielles: ChapterContent = {
           ],
         },
         {
+          kind: 'exemple',
+          badge: 'une seule puissance, sans calculatrice',
+          formula: R`Écris chaque nombre comme une seule puissance, puis calcule-le : $A = 3^{\sqrt{2}+1} \cdot 3^{1-\sqrt{2}}$ ; $B = \dfrac{5^{2+\pi}}{5^{\pi}}$ ; $C = \left(7^{\sqrt{3}}\right)^{\sqrt{3}}$ ; $D = 2^{\sqrt{5}} \cdot 0{,}5^{\sqrt{5}}$.`,
+          steps: [
+            { tag: 'règle (1) : on additionne les exposants', text: R`$A = 3^{\sqrt{2}+1+1-\sqrt{2}} = 3^2 = 9$` },
+            { tag: 'règle (2) : on soustrait les exposants', text: R`$B = 5^{2+\pi-\pi} = 5^2 = 25$` },
+            { tag: 'règle (4) : on multiplie les exposants', text: R`$C = 7^{\sqrt{3} \cdot \sqrt{3}} = 7^3 = 343$` },
+            { tag: 'règle (3) : même exposant, on multiplie les bases', text: R`$D = (2 \cdot 0{,}5)^{\sqrt{5}} = 1^{\sqrt{5}} = 1$` },
+          ],
+          result: { tag: 'résultat', text: R`$A = 9$ ; $B = 25$ ; $C = 343$ ; $D = 1$` },
+        },
+        {
           kind: 'entrainement',
           title: 'Puissances à exposant réel sans calculatrice',
           generatorId: '6gen146',
@@ -324,260 +679,279 @@ export const fonctionsExponentielles: ChapterContent = {
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 146. Puissances à exposant réel sans calculatrice »',
         },
+      ],
+    },
+    {
+      id: 'reconnaitre-exponentielle',
+      number: 5,
+      title: R`Reconnaître un accroissement de type exponentiel`,
+      kicker: R`à pas constant, des rapports constants : f(t) = b·aᵗ`,
+      titreCourt: R`Reconnaître le modèle`,
+      partie: R`Définir et représenter`,
+      // Redécoupage du 17/12/2026 (synthèses du manuel) : point nouveau, fait de blocs d'anciens points.
+      essentiel: [
+        'Modèle $Q(t) = Q_0 \\cdot r^t$ : $r > 1$ pour une croissance, $0 < r < 1$ pour une décroissance.',
+        'Dans un tableau à pas constant, des **rapports** constants entre valeurs qui se suivent ' +
+        'signalent un modèle exponentiel. Des différences constantes signalent un modèle linéaire.',
+        R`Pour $f(x) = k \cdot a^x$, $\dfrac{f(s)}{f(r)} = a^{s-r}$ : le rapport ne dépend que de l'écart $s - r$.`,
+      ],
+      enTroisPhrases: [
+        'Une exponentielle décrit une grandeur multipliée par le même nombre à chaque unité de temps.',
+        'Dans $Q(t) = Q_0 \\cdot r^t$, $r > 1$ donne une croissance et $0 < r < 1$ une décroissance.',
+        'Dans un tableau à pas constant, des rapports constants signalent un modèle exponentiel.',
+      ],
+      cartes: [
+        { question: 'Mesures 100 ; 150 ; 225 ; 337,5 à pas constant : quel modèle ?', reponse: 'Rapports constants égaux à 1,5 : $Q(t) = 100 \\cdot 1{,}5^t$.' },
+        { question: '1000 individus, +5 % par an : combien après 10 ans ?', reponse: '$1000 \\cdot 1{,}05^{10} \\approx 1629$ individus.' },
+        { question: R`Des mesures prises tous les 2 ans ont un rapport constant de $1{,}21$. Quel est le facteur pour un an ?`, reponse: R`$\sqrt{1{,}21} = 1{,}1$ : environ $+10\,\%$ par an.` },
+      ],
+      origineCartes: ['problemes:0', 'problemes:1', null],
+      origineBlocs: ['problemes:1', 'problemes:2', 'problemes:3', 'problemes:4', 'problemes:5', 'problemes:6', 'problemes:7', 'problemes:8', null, 'problemes:9', 'problemes:10', 'problemes:11'],
+      blocks: [
         {
           kind: 'para',
           text:
-            'Que devient $a^x$ ($a>0$, $a \\neq 1$) quand l\'exposant devient très grand ou très petit ? C\'est ' +
-            'ce qu\'on appelle sa **limite** en l\'infini. Elle ne dépend que d\'une seule chose : où se trouve ' +
-            '$a$ par rapport à 1.',
+            'Croissance d\'une population, désintégration radioactive, propagation d\'une épidémie, intérêts ' +
+            'composés : tous ces phénomènes ont le **même** modèle mathématique. Seul le contexte change.',
         },
         {
-          kind: 'intuition',
-          label: 'Pourquoi la courbe ne touche jamais l’axe des x',
+          kind: 'definition',
+          label: 'Modèle de croissance/décroissance',
+          items: [
+            '$Q(t) = Q_0 \\cdot r^t$',
+            '$Q_0$ est la quantité au départ (en $t=0$) ; $r>1$ pour une croissance, $0<r<1$ pour une ' +
+            'décroissance.',
+          ],
+        },
+        {
+          kind: 'application',
+          titre: 'Pourquoi les ordinateurs doublent de puissance tous les deux ans',
+          image: {
+            src: '/images/application/microprocessor.jpg',
+            alt: "Gros plan sur la puce d'un microprocesseur",
+            caption:
+              "Le nombre de transistors gravés sur une puce a suivi la loi de Moore pendant " +
+              'des décennies. Photo : Krzysztof Gojowy, CC BY 4.0, via Wikimedia Commons.',
+          },
+          illustrations: [
+            {
+              kind: 'curvePlot',
+              curves: [{ fn: (t) => Math.pow(2, t / 2), tone: 'accent' }],
+              xMin: 0,
+              xMax: 20,
+              xTicks: [0, 10, 20],
+              fixedYRange: { min: 0, max: 1100 },
+              points: [
+                { x: 0, y: 1, label: 'N₀', tone: 'accent', labelPos: 'right' },
+                { x: 20, y: 1024, label: '×1024 en 20 ans', tone: 'accent', labelPos: 'left' },
+              ],
+              xAxisLabel: 't (années)',
+              yAxisLabel: 'N(t) / N₀',
+              caption:
+                '$N(t) = N_0 \\cdot 2^{t/2}$ sur une échelle normale : presque plat pendant 10 ans, puis une ' +
+                'explosion. C\'est l\'allure typique d\'une exponentielle : si on regarde seulement le début, on ne ' +
+                'la voit **jamais** venir à temps.',
+            },
+            {
+              kind: 'curvePlot',
+              curves: [{ fn: (t) => t / 2, tone: 'good' }],
+              xMin: 0,
+              xMax: 20,
+              xTicks: [0, 10, 20],
+              fixedYRange: { min: 0, max: 10 },
+              xAxisLabel: 't (années)',
+              yAxisLabel: 'nombre de doublements',
+              caption:
+                'La **même** croissance, mais en comptant les doublements plutôt que $N(t)$ lui-même : on ' +
+                'obtient une droite. C\'est pour cela que les graphiques de la loi de Moore sont presque toujours ' +
+                'tracés en échelle logarithmique. Une exponentielle y devient une droite, beaucoup plus facile à ' +
+                'lire.',
+            },
+          ],
           text:
-            'Pense à une substance radioactive : la moitié disparaît à chaque durée fixe, appelée ' +
-            '**demi-vie**. Après une demi-vie, il en reste la moitié ; après deux, un quart ; après trois, ' +
-            'un huitième… La quantité restante est toujours divisée par deux : elle ne peut jamais tomber à ' +
-            'zéro. Elle s\'en approche sans fin, sans jamais l\'atteindre. Une exponentielle $a^x$ avec ' +
-            '$0<a<1$ fait pareil quand $x$ grandit. Elle **tend vers** 0 : elle se rapproche de 0 sans ' +
-            'jamais le toucher. La droite $y=0$ est une **asymptote horizontale** : une droite horizontale ' +
-            'dont la courbe se rapproche sans fin.',
+            'En 1965, l\'ingénieur américain **Gordon Moore** (cofondateur d\'Intel) fait une observation. Le ' +
+            'nombre de transistors qu\'on peut placer sur une puce électronique **double** environ tous les ' +
+            'deux ans. Et le coût reste à peu près le même. Cette prédiction est connue sous le nom de **loi ' +
+            'de Moore**. C\'est un modèle exponentiel pur, $N(t) = N_0 \\cdot 2^{t/2}$ ($t$ en années). Il ' +
+            's\'est vérifié avec une précision étonnante pendant plus de 50 ans. Un processeur de smartphone ' +
+            'actuel contient des milliards de transistors. Les premiers microprocesseurs des années 1970 en ' +
+            'comptaient à peine quelques milliers. Cette croissance exponentielle explique pourquoi ' +
+            'l\'informatique a progressé aussi vite. Mais une exponentielle, elle, ne ralentit jamais : c\'est ' +
+            'le phénomène réel qui finit par s\'écarter du modèle. La loi de Moore touche aujourd\'hui ses ' +
+            'limites physiques : des transistors de quelques atomes.',
+          domaines: ['Informatique', 'Technologie'],
         },
+        { kind: 'subheading', text: 'Reconnaître un accroissement de type exponentiel' },
         {
-          kind: 'featureTable',
-          headers: ['Base', 'limite en −∞', 'limite en +∞'],
-          rows: [
-            ['a > 1', '0', '+∞'],
-            ['0 < a < 1', '+∞', '0'],
+          kind: 'exempleLibre',
+          label: "Démonstration — le rapport ne dépend que de l'écart",
+          blocks: [
+            {
+              kind: 'para',
+              text:
+                'Prends $a \\in \\mathbb{R}_0^+ \\setminus \\{1\\}$ et $r, s \\in \\mathbb{R}$ deux instants. Calcule ' +
+                'le rapport des images de $r$ et $s$ par $\\exp_a$, en une seule ligne :',
+            },
+            {
+              kind: 'para',
+              text:
+                "$\\dfrac{\\exp_a(s)}{\\exp_a(r)} = \\dfrac{a^{s}}{a^{r}} = a^{s-r}$",
+            },
+            {
+              kind: 'para',
+              text:
+                'La première égalité n\'est que la définition de $\\exp_a$. La seconde est la règle des puissances ' +
+                '**(2)**, $\\dfrac{a^{r}}{a^{s}} = a^{r-s}$, vue au point [[#puissances-reelles]]. Le résultat ne dépend plus de $r$ et ' +
+                '$s$ que par leur **différence** $s-r$. Le rapport est donc constant dès que l\'écart entre les ' +
+                'deux instants l\'est.',
+            },
+            {
+              kind: 'para',
+              text:
+                '**Le résultat reste vrai avec un facteur constant.** Prends maintenant $f : \\mathbb{R} \\to ' +
+                '\\mathbb{R} : x \\mapsto k \\cdot a^{x}$, avec $k \\ne 0$ réel. Le même calcul donne, pour tous $r, s$ :',
+            },
+            {
+              kind: 'para',
+              text:
+                "$\\dfrac{f(s)}{f(r)} = \\dfrac{k \\cdot a^{s}}{k \\cdot a^{r}} = " +
+                "\\dfrac{a^{s}}{a^{r}} = a^{s-r}$",
+            },
+            {
+              kind: 'para',
+              text:
+                'Le facteur $k$ apparaît en haut **et** en bas de la fraction : il se **simplifie** ! Le rapport ' +
+                'obtenu est exactement le même que pour $\\exp_a$ toute seule. Autrement dit, la valeur de départ ' +
+                'd\'une grandeur ne change rien à son taux de croissance. Deux populations de tailles très ' +
+                'différentes peuvent très bien croître au même rythme. $\\qquad \\blacksquare$',
+            },
+            {
+              kind: 'para',
+              text:
+                '**Dans l\'autre sens, c\'est vrai aussi**, et on l\'admet ici. Prends une fonction **continue** et ' +
+                '**jamais nulle** sur $\\mathbb{R}$, dont le rapport $f(s)/f(r)$ ne dépend que de la différence ' +
+                '$s-r$. C\'est forcément une fonction exponentielle ou un multiple d\'une fonction exponentielle. ' +
+                'Ou bien une fonction constante, si ce rapport vaut toujours 1. C\'est ce résultat qui te permet ' +
+                'de **conclure** à un modèle exponentiel à partir d\'un simple tableau de mesures.',
+            },
           ],
-        },
-        {
-          kind: 'illustration',
-          illustration: {
-            kind: 'curvePlot',
-            curves: [{ fn: (x) => Math.pow(2, x), tone: 'accent' }],
-            xMin: -3,
-            xMax: 3,
-            xTicks: [-2, -1, 1, 2],
-            fixedYRange: { min: -0.5, max: 9 },
-            horizontalAsymptotes: [{ y: 0, label: 'asymptote y=0' }],
-            points: [
-              { x: 0, y: 1, label: '(0;1)', tone: 'accent' },
-              { x: 1, y: 2, label: '(1;2)', tone: 'accent' },
-            ],
-            xAxisLabel: 'x',
-            yAxisLabel: 'y',
-            caption: 'a > 1 (ici a=2) : croissante, tend vers 0 en −∞ et vers +∞ en +∞',
-          },
-        },
-        {
-          kind: 'illustration',
-          illustration: {
-            kind: 'curvePlot',
-            curves: [{ fn: (x) => Math.pow(0.5, x), tone: 'accent' }],
-            xMin: -3,
-            xMax: 3,
-            xTicks: [-2, -1, 1, 2],
-            fixedYRange: { min: -0.5, max: 9 },
-            horizontalAsymptotes: [{ y: 0, label: 'asymptote y=0' }],
-            points: [
-              { x: 0, y: 1, label: '(0;1)', tone: 'accent' },
-              { x: 1, y: 0.5, label: '(1;0,5)', tone: 'accent' },
-            ],
-            xAxisLabel: 'x',
-            yAxisLabel: 'y',
-            caption: '0 < a < 1 (ici a=0,5) : décroissante, comportement inversé',
-          },
-        },
-        {
-          kind: 'atelier',
-          tag: 'exponentielle-widget',
-          label: 'Manipule toi-même — fais varier la base a',
-          caption:
-            'Le graphe se met à jour en direct. Repère le point (0;1), toujours présent. Repère aussi le ' +
-            'point (1;a), qui bouge avec le curseur : ses pointillés donnent sa valeur sur les deux axes. ' +
-            'Observe le passage de croissante à décroissante autour de a=1.',
-        },
-        {
-          kind: 'entrainement',
-          title: 'Lire une courbe exponentielle',
-          generatorId: '6gen148',
-          description: [
-            'Sur le graphique de f(x) = k·aˣ + c, retrouve l\'asymptote, puis k (grâce à f(0)). Trouve la ' +
-            'base a grâce au rapport des écarts à l\'asymptote, puis l\'expression de f.',
-          ],
-          chantier: '6e-6h',
-          whereLabel: '6e (6h) → « 148. Lire une courbe exponentielle »',
         },
         {
           kind: 'astuce',
-          label: '💡 Le cas de e',
+          label: '💡 En pratique, dans un tableau de données',
           text:
-            '$e \\approx 2{,}718 > 1$. La fonction $e^x$ suit donc toujours le premier cas du tableau ' +
-            'ci-dessus. Elle est croissante, tend vers 0 en −∞ et vers +∞ en +∞.',
-        },
-        { kind: 'subheading', text: 'La règle de dominance' },
-        {
-          kind: 'intuition',
-          label: 'Ce que tu sais déjà, et ce qui change',
-          text:
-            'Une fonction du premier degré grandit toujours **du même pas** : chaque unité de x ajoute la ' +
-            'même valeur. Une fonction exponentielle, elle, grandit d\'un pas qui **grossit lui-même** à ' +
-            'chaque fois. En effet, ce pas est multiplié par un facteur constant, au lieu d\'être additionné. ' +
-            'Au début, un polynôme comme $x^{1000}$ peut sembler beaucoup plus grand. Mais l\'écart entre ' +
-            'deux valeurs d\'une exponentielle grandit sans fin, plus vite que celui d\'un polynôme. Tôt ou ' +
-            'tard, l\'exponentielle rattrape et dépasse n\'importe quel polynôme, même très grand au départ. ' +
-            'On dit que l\'exponentielle **domine** le polynôme : c\'est la **dominance**.',
-        },
-        {
-          kind: 'historique',
-          titre: "La légende qui a fait comprendre la puissance de l'exponentielle",
-          text:
-            'Une vieille légende, sans doute inventée, raconte l\'histoire d\'un roi indien. Il voulut ' +
-            'récompenser l\'inventeur du jeu d\'échecs et lui demanda ce qu\'il souhaitait. Le sage demanda une ' +
-            'récompense qui semblait modeste. Un grain de riz sur la première case de l\'échiquier, deux sur ' +
-            'la deuxième, quatre sur la troisième… Et ainsi de suite, en doublant à chaque case, pour les 64 ' +
-            'cases. Le roi, amusé par une demande qui lui semblait minuscule, accepta aussitôt. Puis il ' +
-            'découvrit que la dernière case à elle seule demandait $2^{63}$ grains de riz. C\'est bien plus ' +
-            'de riz que l\'humanité n\'en a jamais produit. Cette histoire montre ce que tu es en train ' +
-            'd\'apprendre. Une croissance exponentielle part lentement, presque sans se voir, puis explose ' +
-            'bien au-delà de ce qu\'on imagine.',
-        },
-        {
-          kind: 'methode',
-          label: 'À retenir',
-          items: [
-            'Pour toute base $a > 1$, l\'exponentielle $a^x$ finit **toujours** par l\'emporter sur n\'importe ' +
-            'quelle puissance de $x$. C\'est vrai même avec un très grand degré (l\'exposant) ou un très grand ' +
-            'coefficient (le nombre devant) :',
-            "$\\displaystyle\\lim_{x \\to +\\infty} \\dfrac{x^n}{a^x} = 0 \\quad$ pour tout entier $n$",
-            'Du côté de $-\\infty$, la même dominance donne, en posant $x = -u$ (donc $u \\to +\\infty$) : $x^n ' +
-            '\\cdot a^x = \\dfrac{(-u)^n}{a^u}$, d\'où $\\displaystyle\\lim_{x \\to -\\infty} x^n \\cdot a^x = 0$.',
-            'Cette règle est **démontrée** à la fin du point [[#derivee]], une fois la dérivée de $a^x$ connue.',
-          ],
+            'Dans un tableau de mesures, choisis des valeurs prises à **intervalles de temps égaux**. La ' +
+            'variable augmente alors à pas constant. Puis calcule le rapport de deux valeurs **qui se ' +
+            'suivent**. Si ce rapport reste à peu près constant, la situation se modélise par $f(t) = b ' +
+            '\\cdot a^{t}$. Ici, $a$ est une valeur approchée de ce rapport et $b$ la valeur de départ (celle ' +
+            'lue en $t=0$). Attention : c\'est bien le **rapport** qu\'il faut calculer, jamais la différence ' +
+            '! Une différence constante signale plutôt un modèle linéaire.',
         },
         {
           kind: 'illustration',
           illustration: {
-            // eˣ = x³ : croisements calculés par dichotomie, x ≈ 1,857 (y ≈ 6,41) et x ≈ 4,536 (y ≈ 93,3).
             kind: 'curvePlot',
-            curves: [
-              { fn: (x) => x * x * x, tone: 'faint' },
-              { fn: Math.exp, tone: 'accent' },
-            ],
+            curves: [{ fn: (t) => 100 * Math.pow(1.5, t), tone: 'accent', xMin: 0, xMax: 3.5 }],
             xMin: -0.4,
-            xMax: 5.3,
-            xTicks: [1.857, 3, 4.536],
-            xTickLabels: { 1.857: '1,86', 4.536: '4,54' },
-            yTicks: [50, 100, 150],
-            fixedYRange: { min: -10, max: 175 },
+            xMax: 3.6,
+            xTicks: [1, 2, 3],
+            fixedYRange: { min: -40, max: 420 },
             textLabels: [
-              { x: 3.05, y: 45, text: 'x³', tone: 'faint', anchor: 'start' },
-              { x: 2.75, y: 10, text: 'eˣ', tone: 'accent', anchor: 'start' },
-              { x: 4.85, y: 150, text: 'eˣ repasse devant', tone: 'accent', anchor: 'end' },
+              { x: 0.15, y: 330, text: 'Q(t)=100·1,5ᵗ', tone: 'accent', anchor: 'start' },
+              { x: 0.5, y: 190, text: '×1,5', tone: 'good', anchor: 'middle' },
+              { x: 1.5, y: 260, text: '×1,5', tone: 'good', anchor: 'middle' },
+              { x: 2.5, y: 370, text: '×1,5', tone: 'good', anchor: 'middle' },
+              { x: 0.05, y: 55, text: '100', tone: 'accent', anchor: 'start' },
+              { x: 1.05, y: 105, text: '150', tone: 'accent', anchor: 'start' },
+              { x: 2.05, y: 168, text: '225', tone: 'accent', anchor: 'start' },
+              { x: 3.05, y: 258, text: '337,5', tone: 'accent', anchor: 'start' },
             ],
             points: [
-              { x: 1.857, y: Math.exp(1.857), label: '', tone: 'good' },
-              { x: 4.536, y: Math.exp(4.536), label: '', tone: 'good' },
+              { x: 0, y: 100, label: '', tone: 'accent' },
+              { x: 1, y: 150, label: '', tone: 'accent' },
+              { x: 2, y: 225, label: '', tone: 'accent' },
+              { x: 3, y: 337.5, label: '', tone: 'accent' },
             ],
-            xAxisLabel: 'x',
-            yAxisLabel: 'y',
+            xAxisLabel: 't',
+            yAxisLabel: 'Q',
             caption:
-              'En accent, $e^x$ ; en fané, $x^3$. Entre $x \\approx 1{,}86$ et $x \\approx 4{,}54$, le polynôme ' +
-              'est devant (par exemple $3^3 = 27 > e^3 \\approx 20$). Mais à partir de $x \\approx 4{,}54$, ' +
-              'l\'exponentielle le dépasse pour de bon : $e^5 \\approx 148 > 5^3 = 125$.',
+              'Quatre mesures prises à intervalles de temps égaux : 100, 150, 225 et 337,5. Les ' +
+              '**différences** (+50, +75, +112,5) ne sont pas constantes. Mais les **rapports** le sont : ' +
+              '$\\dfrac{150}{100} = \\dfrac{225}{150} = \\dfrac{337{,}5}{225} = 1{,}5$. Le modèle est donc ' +
+              'exponentiel, de facteur $a = 1{,}5$ et de valeur de départ $b = 100$. D\'où $Q(t) = 100 \\cdot ' +
+              '1{,}5^t$, la courbe qui passe exactement par les quatre points.',
           },
         },
         {
           kind: 'atelier',
-          tag: 'rattrapage-exponentielle-widget',
-          label: 'Manipule toi-même — le rattrapage : aˣ contre xⁿ',
+          tag: 'rapports-differences-widget',
+          label: 'Manipule toi-même — rapports ou différences ?',
           caption:
-            'Choisis la base a et l\'exposant n. Les points verts marquent les croisements. Le plus à droite ' +
-            'est le dernier dépassement : à partir de lui, aˣ reste au-dessus de xⁿ. En échelle ' +
-            'logarithmique, aˣ devient une droite et le rattrapage reste visible même quand il arrive très ' +
-            'loin. La fenêtre ne change que par les sélecteurs, jamais par a ou n.',
-        },
-        {
-          kind: 'piege',
-          text:
-            '$\\displaystyle\\lim_{x \\to +\\infty} (2^x - x^{1000}) = +\\infty$, **pas** $-\\infty$ ! Même avec ' +
-            'un exposant énorme dans le polynôme, l\'exponentielle finit toujours par gagner. Le signe devant ' +
-            'le terme polynomial ne change jamais la conclusion.',
+            'Pour chaque tableau de mesures prises à pas constant, compare la ligne des différences et celle ' +
+            'des rapports. Laquelle est constante ? Le verdict et le modèle, f(t) = m·t + p ou Q(t) = Q₀·rᵗ, ' +
+            's\'affichent quand l\'un des deux existe. Attention aux pas de 2 ou 3 unités et aux tableaux qui ' +
+            'commencent en t = 1.',
         },
         {
           kind: 'exemple',
-          badge: 'forme ∞ · 0',
-          formula: '$\\displaystyle\\lim_{x \\to +\\infty} x^2 \\cdot e^{-x}$',
+          badge: 'des mesures tous les 5 ans',
+          formula: R`Le nombre d'abonnés à un service de vélos partagés est relevé tous les 5 ans : $12\,000$ ; $15\,000$ ; $18\,800$ ; $23\,400$. Ces mesures suivent-elles un modèle exponentiel ? Si oui, prévois le nombre d'abonnés 5 ans après le dernier relevé.`,
           steps: [
-            {
-              tag: 'réécrire en quotient pour faire apparaître la dominance',
-              text: '$x^2 \\cdot e^{-x} = \\dfrac{x^2}{e^x}$',
-            },
-            {
-              tag: 'les deux limites, forme indéterminée ∞⁄∞',
-              text: '$\\displaystyle\\lim_{x \\to +\\infty} x^2 = +\\infty \\quad$ et $\\quad \\displaystyle\\lim_{x \\to +\\infty} e^x = +\\infty$',
-            },
+            { tag: 'les rapports de deux valeurs qui se suivent', text: R`$\dfrac{15\,000}{12\,000} = 1{,}25$ ; $\dfrac{18\,800}{15\,000} \approx 1{,}253$ ; $\dfrac{23\,400}{18\,800} \approx 1{,}245$` },
+            { tag: 'presque constants : facteur 1,25 tous les 5 ans', text: R`$f(t) = 12\,000 \cdot 1{,}25^{t/5}$, avec $t$ en années ($t = 0$ au premier relevé)` },
+            { tag: 'le facteur pour une seule année', text: R`$1{,}25^{1/5} \approx 1{,}046$ : environ $+4{,}6\,\%$ par an` },
+            { tag: 'prévision, 5 ans après le dernier relevé', text: R`$f(20) = 12\,000 \cdot 1{,}25^{4} \approx 29\,300$` },
           ],
-          result: { tag: 'eˣ domine : résultat', text: '$\\displaystyle\\lim_{x \\to +\\infty} \\dfrac{x^2}{e^x} = 0$' },
-        },
-        { kind: 'subheading', text: 'La limite fondamentale en 0' },
-        {
-          kind: 'definition',
-          label: 'À retenir',
-          items: [
-            '$\\displaystyle\\lim_{x \\to 0} \\dfrac{e^x - 1}{x} = 1$',
-            'Cette limite, c\'est en fait le nombre dérivé de $e^x$ en 0 : la pente de sa tangente en 0. Elle ' +
-            'est démontrée au point [[#derivee]], avec sa version pour n\'importe quelle base $a$ : ' +
-            '$\\displaystyle\\lim_{x \\to 0} \\dfrac{a^x - 1}{x} = \\ln(a)$.',
-          ],
+          result: { tag: 'résultat', text: R`modèle exponentiel $f(t) = 12\,000 \cdot 1{,}25^{t/5}$ ; environ $29\,300$ abonnés` },
         },
         {
-          kind: 'para',
+          kind: 'entrainement',
+          title: 'Modèle exponentiel lu dans un tableau',
+          generatorId: '6gen147',
+          description: [
+            'Quatre mesures prises à intervalles égaux (bactéries, médicament, capital, machine…) : calcule ' +
+            'les rapports successifs. Décide entre modèle exponentiel et modèle linéaire, puis trouve b et a ' +
+            'de f(t) = b·aᵗ. Attention : si les mesures sont prises toutes les deux unités, le rapport vaut ' +
+            'a². Puis prévois une valeur.',
+          ],
+          chantier: '6e-6h',
+          whereLabel: '6e (6h) → « 147. Modèle exponentiel lu dans un tableau »',
+        },
+        {
+          kind: 'exempleLibre',
+          blocks: [
+            {
+              kind: 'para',
+              text: 'Une population de 1000 individus croît de 5 % par an : $Q(t) = 1000 \\cdot 1{,}05^t$.',
+            },
+            { kind: 'para', text: 'Après 10 ans : $Q(10) = 1000 \\cdot 1{,}05^{10} \\approx 1629$ individus.' },
+          ],
+        },
+        {
+          kind: 'astuce',
+          label: '💡 Doublements : remonter le temps',
           text:
-            'On parle de **forme indéterminée** quand le calcul direct ne permet pas de conclure, comme ' +
-            '$\\dfrac{0}{0}$ ou $\\dfrac{\\infty}{\\infty}$. Certaines de ces formes ne se ramènent ni à la ' +
-            'dominance ni à cette limite de référence. Le point [[#derivee]] donne pour elles un outil général, qui ' +
-            'utilise les dérivées : la **règle de L\'Hôpital**.',
-        },
-        {
-          kind: 'entrainement',
-          title: 'Calcul de limites',
-          generatorId: '6gen6',
-          description: [
-            'Calcule des limites de fonctions exponentielles. Joue d\'abord avec la position de la base par ' +
-            'rapport à 1. Puis utilise la règle de dominance sur tout polynôme. Certaines limites demandent ' +
-            'la règle de L\'Hôpital, vue au point [[#derivee]].',
-          ],
-          chantier: '6e-6h',
-          whereLabel: '6e (6h) → « 6. Calcul de limites »',
-        },
-        {
-          kind: 'entrainement',
-          title: 'Limites de référence et croissances comparées',
-          generatorId: '6gen145',
-          description: [
-            'Reconnais la forme : 0⁄0, ∞⁄∞, 0·∞, ∞ − ∞… ou pas indéterminée du tout. Choisis la limite de ' +
-            'référence qui conclut. Par exemple : (eᵘ − 1) / u → 1, (aˣ − 1) / x → ln a, xⁿ⁄aˣ → 0 en +∞, ' +
-            'xⁿ·aˣ → 0 en −∞. Puis donne la valeur exacte de la limite.',
-          ],
-          chantier: '6e-6h',
-          whereLabel: '6e (6h) → « 145. Limites de référence et croissances comparées »',
+            'Quand une quantité double à chaque période, reculer de $k$ périodes revient à la **diviser** ' +
+            'par $2^k$. Un nénuphar double chaque jour et couvre tout l\'étang le jour 30. Il en couvrait la ' +
+            'moitié le jour 29 et le quart le jour 28. Il en couvrait seulement $\\dfrac{1}{2^{k}}$ de ' +
+            'l\'étang le jour $30 - k$. De même pour une demi-vie : $k$ demi-vies divisent la quantité par $2^k$.',
         },
       ],
     },
     {
-      id: 'derivee',
-      number: 2,
-      title: 'Domaine et dérivée',
-      kicker: "(aˣ)' = ln(a)·aˣ — et le cas particulier de e",
-      titreCourt: 'Domaine et dérivée',
-      partie: 'Limites et dérivée',
+      id: 'deriver-exponentielle',
+      number: 6,
+      title: R`Dériver une fonction exponentielle`,
+      kicker: R`(aˣ)' = ln(a)·aˣ — et le cas particulier de e`,
+      titreCourt: R`Dérivée et nombre e`,
+      partie: R`Dériver et calculer des limites`,
+      // Redécoupage du 17/12/2026 (synthèses du manuel) : héritier principal de l'ancien point « derivee ».
+      anciensIds: ['derivee'],
       essentiel: [
         '$(a^x)\' = \\ln(a) \\cdot a^x$ ; comme $\\ln(e) = 1$, $(e^x)\' = e^x$. Exposant composé : $\\left(a^{f(x)}\\right)\' = f\'(x) \\cdot a^{f(x)} \\cdot \\ln(a)$.',
         '$\\ln(a)$ est, par définition, la pente de la tangente à la courbe de $a^x$ en $(0\\,;1)$ . Il ' +
         'est positif si $a > 1$ (croissante), négatif si $0 < a < 1$ (décroissante).',
-        'Règle de L\'Hôpital : pour une forme $\\dfrac{0}{0}$ ou $\\dfrac{\\infty}{\\infty}$, si $\\dfrac{f\'(x)}{g\'(x)}$ tend vers L, alors $\\dfrac{f(x)}{g(x)}$ aussi. Vérifie toujours la forme d\'abord.',
+        R`$e = \lim\limits_{x \to +\infty} \left(1+\dfrac{1}{x}\right)^x \approx 2{,}718$ et $\ln(e) = 1$ : la fonction $\exp$ est sa propre dérivée.`,
       ],
       enTroisPhrases: [
         'On dérive une fonction exponentielle.',
@@ -587,9 +961,11 @@ export const fonctionsExponentielles: ChapterContent = {
       cartes: [
         { question: 'Dérive $2^x$.', reponse: '$\\ln(2) \\cdot 2^x$, et non $2^x$ : seule la base e se dérive sans facteur.' },
         { question: 'Dérive $e^{3x-1}$.', reponse: '$3e^{3x-1}$, par la règle de la chaîne.' },
-        { question: '$\\lim\\limits_{x \\to 0} \\dfrac{\\sin(4x)}{e^{2x} - 1}$ ?', reponse: 'Forme $\\dfrac{0}{0}$ ; L\'Hôpital : $\\dfrac{4\\cos(4x)}{2e^{2x}} \\to 2$.' },
         { question: 'Comment le nombre e est-il défini ?', reponse: '$e = \\lim\\limits_{x \\to +\\infty} \\left(1+\\dfrac{1}{x}\\right)^x \\approx 2{,}718$.' },
+        { question: R`Quel est le signe de $\ln(0{,}5)$ ?`, reponse: R`Négatif, car $0 < 0{,}5 < 1$ : la fonction $0{,}5^x$ est décroissante.` },
       ],
+      origineCartes: ['derivee:0', 'derivee:1', 'derivee:3', null],
+      origineBlocs: ['derivee:0', 'derivee:1', 'derivee:2', 'derivee:3', 'derivee:4', 'derivee:5', 'derivee:6', 'derivee:7', 'derivee:8', 'derivee:9', 'derivee:10', 'derivee:11', 'derivee:12', 'derivee:13', 'derivee:14', 'derivee:15', 'derivee:16', 'derivee:17', 'derivee:18', 'derivee:19', 'derivee:20', 'derivee:21', 'derivee:22', 'derivee:23', 'derivee:24', null, 'derivee:25', 'derivee:26', 'derivee:27', null, null, 'derivee:39', 'derivee:40', null],
       blocks: [
         { kind: 'video', title: 'Domaine et dérivée', youtubeId: 'M2Bk_FhjiQ4' },
         {
@@ -718,7 +1094,7 @@ export const fonctionsExponentielles: ChapterContent = {
             {
               kind: 'para',
               text:
-                '**Étape 3.** On réécrit le $1$ comme $a^0$ : même valeur (voir l\'encadré plus haut). Mais cette ' +
+                '**Étape 3.** On réécrit le $1$ comme $a^0$ : même valeur (voir le point [[#puissances-reelles]]). Mais cette ' +
                 'écriture fait apparaître un taux d\'accroissement de $f$ **entre 0 et** $0+h$ :',
             },
             {
@@ -908,7 +1284,7 @@ export const fonctionsExponentielles: ChapterContent = {
             'capital final ne grandit pas sans fin. Il se rapproche d\'une limite précise : ' +
             '$\\left(1+\\dfrac{1}{x}\\right)^x$ quand $x$ tend vers l\'infini, la limite que tu viens de voir. ' +
             'Bernoulli avait donc repéré ce nombre près d\'un demi-siècle avant **Leonhard Euler**. Euler lui ' +
-            'donne son nom, la lettre $e$, en 1731, et en démontre les propriétés de base.',
+            'donne son nom, la lettre $e$, vers 1728, et en démontre les propriétés de base.',
           image: {
             src: '/images/historique/bernoulli-jacob.jpg',
             alt: 'Portrait de Jacob Bernoulli',
@@ -980,8 +1356,8 @@ export const fonctionsExponentielles: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Comme $a^x > 0$ pour tout $x$ (point [[#limites]]), le signe de $(a^x)\' = \\ln(a) \\cdot a^x$ est celui de ' +
-            '$\\ln(a)$. Le point [[#limites]] a seulement **observé** sur des graphes que $a^x$ est croissante si $a > ' +
+            'Comme $a^x > 0$ pour tout $x$ (point [[#puissances-reelles]]), le signe de $(a^x)\' = \\ln(a) \\cdot a^x$ est celui de ' +
+            '$\\ln(a)$. Le point [[#courbe-exponentielle]] a seulement **observé** sur des graphes que $a^x$ est croissante si $a > ' +
             '1$ et décroissante si $0 < a < 1$. Il reste à le démontrer, en trouvant le signe de $\\ln(a)$.',
         },
         {
@@ -1032,12 +1408,38 @@ export const fonctionsExponentielles: ChapterContent = {
           ],
         },
         {
+          kind: 'signTable',
+          caption: 'Signe de ln(a) selon la base a : négatif entre 0 et 1, nul en 1, positif après 1',
+          rows: [
+            {
+              label: 'a',
+              cells: [
+                { text: '0', tone: 'zero' },
+                { text: '', tone: 'plain' },
+                { text: '1', tone: 'zero' },
+                { text: '', tone: 'plain' },
+                { text: '+∞', tone: 'zero' },
+              ],
+            },
+            {
+              label: 'ln(a)',
+              cells: [
+                { text: '', tone: 'indef' },
+                { text: '−', tone: 'neg' },
+                { text: '0', tone: 'zero' },
+                { text: '+', tone: 'pos' },
+                { text: '', tone: 'plain' },
+              ],
+            },
+          ],
+        },
+        {
           kind: 'para',
           text:
             'Conséquence : la dérivée de $a^x$ garde le même signe sur l\'intervalle $\\mathbb{R}$. Elle est ' +
             'strictement positive si $a > 1$, et strictement négative si $0 < a < 1$. La fonction $\\exp_a$ ' +
             'est donc **strictement croissante** si $a > 1$ : elle monte toujours, sans jamais rester plate. ' +
-            'Elle est **strictement décroissante** si $0 < a < 1$. Ce sens de variation, observé au point [[#limites]], ' +
+            'Elle est **strictement décroissante** si $0 < a < 1$. Ce sens de variation, observé au point [[#courbe-exponentielle]], ' +
             'est maintenant démontré. Il sert aux points [[#equations,#inequations]].',
         },
         {
@@ -1086,211 +1488,26 @@ export const fonctionsExponentielles: ChapterContent = {
               'l\'axe : la fonction décroît partout.',
           },
         },
-        { kind: 'subheading', text: 'Retour aux limites : ce que la dérivée permet de démontrer' },
-        {
-          kind: 'exempleLibre',
-          label: 'Démonstration — la limite fondamentale en 0',
-          blocks: [
-            {
-              kind: 'para',
-              text:
-                'Prends $a \\in \\mathbb{R}_0^+$. On montre que $\\displaystyle\\lim_{x \\to 0} \\dfrac{a^x - 1}{x} = ' +
-                '\\ln(a)$. Puis on en déduit $\\displaystyle\\lim_{x \\to 0} \\dfrac{e^x - 1}{x} = 1$.',
-            },
-            {
-              kind: 'para',
-              text:
-                "**Étape 1.** Avec $f(x) = a^x$ et $a^0 = 1$, le quotient est un taux " +
-                "d'accroissement de $f$ entre 0 et $x$ :",
-            },
-            { kind: 'para', text: '$\\dfrac{a^x - 1}{x} = \\dfrac{a^x - a^0}{x - 0} = \\dfrac{f(x) - f(0)}{x - 0}$' },
-            {
-              kind: 'para',
-              text:
-                '**Étape 2.** $f$ est dérivable en 0 (théorème admis plus haut). Ce taux tend donc vers le ' +
-                'nombre dérivé $f\'(0)$, qui est par définition $\\ln(a)$.',
-            },
-            {
-              kind: 'para',
-              text:
-                "**Étape 3.** Pour $a = e$, $\\ln(e) = 1$ : " +
-                "$\\displaystyle\\lim_{x \\to 0} \\dfrac{e^x - 1}{x} = 1. \\qquad \\blacksquare$",
-            },
-            {
-              kind: 'para',
-              text:
-                'Avec $u = kx$ ($k \\neq 0$), on obtient aussi $\\dfrac{e^{kx} - 1}{x} = k \\cdot \\dfrac{e^{u} - ' +
-                '1}{u}$, qui tend vers $k$. Par exemple, $\\displaystyle\\lim_{x \\to 0} \\dfrac{e^{3x} - 1}{2x} = ' +
-                '\\dfrac{3}{2}$.',
-            },
-          ],
-        },
-        {
-          kind: 'exempleLibre',
-          label: "Démonstration — l'exponentielle domine toute puissance de x",
-          blocks: [
-            {
-              kind: 'para',
-              text:
-                'Prends $a > 1$ et $n$ un entier naturel. On montre que $\\displaystyle\\lim_{x \\to +\\infty} ' +
-                '\\dfrac{x^n}{a^x} = 0$ : c\'est la règle de dominance du point [[#limites]]. On note $c = \\ln(a)$. Ce nombre ' +
-                'est strictement positif, par la démonstration du signe de $\\ln(a)$.',
-            },
-            {
-              kind: 'para',
-              text:
-                '**Étape 1 — un nombre plus petit que** $a^x$. Sur $[0\\,;+\\infty[$, on étudie $g(x) = a^x - ' +
-                '\\dfrac{c^2 x^2}{2}$. On dérive deux fois :',
-            },
-            { kind: 'para', text: "$g'(x) = c \\cdot a^x - c^2 x \\qquad g''(x) = c^2 \\cdot a^x - c^2 = c^2\\left(a^x - 1\\right)$" },
-            {
-              kind: 'para',
-              text:
-                'Pour $x > 0$, $a^x > 1$, donc $g\'\'(x) > 0$ : $g\'$ est strictement croissante sur ' +
-                '$[0\\,;+\\infty[$. Comme $g\'(0) = c > 0$, $g\'$ reste strictement positive : $g$ est strictement ' +
-                'croissante. Comme $g(0) = 1 > 0$, $g$ reste strictement positive. Donc, pour tout $x > 0$ :',
-            },
-            { kind: 'para', text: '$a^x > \\dfrac{c^2 x^2}{2}$' },
-            {
-              kind: 'para',
-              text: '**Étape 2 — le cas** $n = 1$. Pour $x > 0$, l\'inégalité de l\'étape 1 donne :',
-            },
-            { kind: 'para', text: '$0 < \\dfrac{x}{a^x} < \\dfrac{x}{\\frac{c^2 x^2}{2}} = \\dfrac{2}{c^2 x}$' },
-            {
-              kind: 'para',
-              text:
-                'Le côté droit tend vers 0 quand $x \\to +\\infty$. Par le théorème des gendarmes, $\\dfrac{x}{a^x} ' +
-                '\\to 0$.',
-            },
-            {
-              kind: 'para',
-              text:
-                '**Étape 3 — un entier** $n \\ge 1$ **, n\'importe lequel.** Par la règle **(4)**, $a^x = ' +
-                '\\left(a^{x/n}\\right)^n$. Donc, en posant $u = \\dfrac{x}{n}$ :',
-            },
-            {
-              kind: 'para',
-              text:
-                "$\\dfrac{x^n}{a^x} = \\left(\\dfrac{x}{a^{x/n}}\\right)^n = " +
-                '\\left(n \\cdot \\dfrac{u}{a^{u}}\\right)^n$',
-            },
-            {
-              kind: 'para',
-              text:
-                'Quand $x \\to +\\infty$, $u \\to +\\infty$ et $\\dfrac{u}{a^u} \\to 0$ par l\'étape 2. La parenthèse ' +
-                'tend vers 0, sa puissance $n$-ième aussi. (Pour $n = 0$, $\\dfrac{1}{a^x} \\to 0$ directement.) ' +
-                '$\\qquad \\blacksquare$',
-            },
-          ],
-        },
-        { kind: 'subheading', text: "Lever une forme indéterminée avec les dérivées : la règle de L'Hôpital" },
-        {
-          kind: 'intuition',
-          label: 'Pourquoi le quotient des dérivées ?',
-          text:
-            'Si $f(a) = g(a) = 0$, près de $a$ chaque courbe se confond presque avec sa tangente : $f(x) ' +
-            '\\approx f\'(a)(x-a)$ et $g(x) \\approx g\'(a)(x-a)$. Le facteur $(x-a)$, qui tend vers 0 en haut ' +
-            'comme en bas, se simplifie. Il reste $\\dfrac{f(x)}{g(x)} \\approx \\dfrac{f\'(a)}{g\'(a)}$. La ' +
-            'règle de L\'Hôpital rend cette idée rigoureuse, avec des conditions précises.',
-        },
-        {
-          kind: 'definition',
-          label: "Théorème admis — règle de L'Hôpital",
-          items: [
-            'Prends $f$ et $g$ deux fonctions **dérivables au voisinage de** $a$ . Cela veut dire : sur un ' +
-            'intervalle ouvert contenant $a$, sauf peut-être en $a$ lui-même. On demande aussi $g\'(x) \\neq ' +
-            '0$ pour tout $x \\neq a$ de ce voisinage. Si les deux conditions suivantes sont remplies :',
-            '**(1)** $\\dfrac{f(x)}{g(x)}$ est une **forme indéterminée** en $a$. Soit $f(x) \\to 0$ et $g(x) ' +
-            '\\to 0$ (forme $\\dfrac{0}{0}$), soit $f(x)$ et $g(x)$ tendent vers l\'infini (forme ' +
-            '$\\dfrac{\\infty}{\\infty}$) ;',
-            "**(2)** la limite du quotient des dérivées **existe** : " +
-              "$\\displaystyle\\lim_{x \\to a} \\dfrac{f'(x)}{g'(x)} = L$, avec $L$ réel, " +
-              '$+\\infty$ ou $-\\infty$ ;',
-            "alors $\\displaystyle\\lim_{x \\to a} \\dfrac{f(x)}{g(x)} = L$.",
-            'Le théorème reste vrai pour une limite à gauche ou à droite, et pour $a = +\\infty$ ou $a = ' +
-            '-\\infty$. Il est admis : sa démonstration va plus loin que ce cours.',
-          ],
-        },
-        {
-          kind: 'exemple',
-          badge: 'forme 0⁄0 — règle de L’Hôpital',
-          formula: '$\\displaystyle\\lim_{x \\to 0} \\dfrac{\\sin(4x)}{e^{2x} - 1}$',
-          steps: [
-            {
-              tag: 'reconnaître la forme',
-              text: '$\\sin(4 \\cdot 0) = 0$ et $e^{0} - 1 = 0$ : forme indéterminée $\\dfrac{0}{0}$',
-            },
-            {
-              tag: 'vérifier les conditions',
-              text:
-                "$f(x) = \\sin(4x)$ et $g(x) = e^{2x} - 1$ sont dérivables sur $\\mathbb{R}$, et " +
-                "$g'(x) = 2e^{2x} \\neq 0$",
-            },
-            {
-              tag: 'limite du quotient des dérivées',
-              text:
-                "$\\dfrac{f'(x)}{g'(x)} = \\dfrac{4\\cos(4x)}{2e^{2x}} \\to \\dfrac{4 \\cdot 1}{2 \\cdot 1} = 2$",
-            },
-          ],
-          result: { tag: "la règle de L'Hôpital conclut", text: '$\\displaystyle\\lim_{x \\to 0} \\dfrac{\\sin(4x)}{e^{2x} - 1} = 2$' },
-        },
-        {
-          kind: 'exemple',
-          badge: 'deux applications successives',
-          formula: '$\\displaystyle\\lim_{x \\to 0} \\dfrac{e^{x} - 1 - x}{x^2}$',
-          steps: [
-            {
-              tag: 'reconnaître la forme',
-              text: '$e^0 - 1 - 0 = 0$ et $0^2 = 0$ : forme $\\dfrac{0}{0}$',
-            },
-            {
-              tag: 'premier quotient des dérivées',
-              text: "$\\dfrac{e^x - 1}{2x}$ : encore une forme $\\dfrac{0}{0}$, la règle ne conclut pas encore",
-            },
-            {
-              tag: 'on applique la règle à ce quotient',
-              text: "$\\dfrac{(e^x - 1)'}{(2x)'} = \\dfrac{e^x}{2} \\to \\dfrac{1}{2}$, et $(2x)' = 2 \\neq 0$",
-            },
-            {
-              tag: 'on remonte',
-              text:
-                '$\\dfrac{e^x - 1}{2x} \\to \\dfrac{1}{2}$ (la limite fondamentale le donne aussi), donc la ' +
-                'condition (2) est remplie pour le quotient de départ',
-            },
-          ],
-          result: { tag: 'résultat', text: '$\\displaystyle\\lim_{x \\to 0} \\dfrac{e^{x} - 1 - x}{x^2} = \\dfrac{1}{2}$' },
-        },
-        {
-          kind: 'piege',
-          label: "Piège — la règle hors d'une forme indéterminée",
-          text:
-            'Avant de dériver, **vérifie toujours la forme**. Pour $\\displaystyle\\lim_{x \\to 0} \\dfrac{e^x + ' +
-            '1}{x + 1}$, le remplacement direct donne $\\dfrac{2}{1} = 2$ : ce n\'est pas une forme ' +
-            'indéterminée. Dériver quand même donnerait $\\dfrac{e^x}{1} \\to 1$, un résultat **faux**.',
-        },
-        {
-          kind: 'attention',
-          text:
-            'La condition (2) compte aussi : si le quotient des dérivées n\'a pas de limite, la règle ne dit ' +
-            'rien. Par exemple, $\\dfrac{x + \\sin x}{x} = 1 + \\dfrac{\\sin x}{x}$ tend vers 1 en $+\\infty$. ' +
-            'Pourtant, $\\dfrac{1 + \\cos x}{1}$ n\'a pas de limite.',
-        },
         {
           kind: 'methode',
-          label: "Quelle méthode pour une limite ? L'Hôpital ou croissances comparées",
+          label: 'En pratique — une vitesse qui suit la valeur',
           items: [
-            '**Remplace d\'abord** : si le résultat n\'est pas une forme indéterminée, c\'est fini. Aucune ' +
-            'règle à appliquer.',
-            '**Exponentielle contre polynôme** (formes $\\dfrac{\\infty}{\\infty}$ ou $0 \\cdot \\infty$, en ' +
-            '$\\pm\\infty$) . Les **croissances comparées** du point [[#limites]] donnent la limite tout de suite. On ' +
-            'appelle ainsi la règle de dominance. L\'Hôpital y arrive aussi, mais en dérivant $n$ fois ' +
-            '$\\dfrac{x^n}{e^x}$ : c\'est plus long, et inutile.',
-            "**Forme** $\\dfrac{e^{u} - 1}{u}$ **avec** $u \\to 0$ : la **limite fondamentale** " +
-              'suffit.',
-            '**Sinon**, pour une forme $\\dfrac{0}{0}$ ou $\\dfrac{\\infty}{\\infty}$ : utilise la **règle de ' +
-            'L\'Hôpital**. Vérifie ses conditions : dérivabilité, $g\' \\neq 0$, limite du quotient des ' +
-            'dérivées. Une forme $0 \\cdot \\infty$ se réécrit d\'abord en quotient.',
+            R`Pour $f(x) = k \cdot a^x$ ($k$ réel, $a > 0$, $a \neq 1$), on trouve $f'(x) = k \cdot \ln(a) \cdot a^x = \ln(a) \cdot f(x)$.`,
+            R`La vitesse de variation de $f$ est donc **proportionnelle** à $f$ : plus la quantité est grande, plus elle change vite.`,
+            R`Dans l'autre sens, on l'admet : une grandeur dont la vitesse de variation est proportionnelle à sa valeur suit un modèle $k \cdot a^t$. C'est une autre façon de reconnaître un modèle exponentiel.`,
           ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'une vitesse proportionnelle à la quantité',
+          formula: R`Le corps élimine un médicament à une vitesse proportionnelle à la quantité encore présente. Deux heures après la prise, il en reste $40$ mg ; quatre heures après, $32$ mg. Combien en reste-t-il après 8 heures ? Quelle dose a été prise ?`,
+          steps: [
+            { tag: 'vitesse proportionnelle à la quantité : modèle exponentiel', text: R`$Q(t) = Q_0 \cdot a^t$, avec $t$ en heures` },
+            { tag: 'le rapport sur 2 heures', text: R`$\dfrac{Q(4)}{Q(2)} = a^{2} = \dfrac{32}{40} = 0{,}8$` },
+            { tag: 'de 4 h à 8 h : deux fois 2 heures', text: R`$Q(8) = Q(4) \cdot a^4 = 32 \cdot 0{,}8^2 = 20{,}48$` },
+            { tag: 'de 2 h à 0 h : on recule de 2 heures', text: R`$Q_0 = \dfrac{Q(2)}{a^2} = \dfrac{40}{0{,}8} = 50$` },
+          ],
+          result: { tag: 'résultat', text: R`environ $20{,}5$ mg après 8 heures ; la dose prise était de $50$ mg` },
         },
         {
           kind: 'entrainement',
@@ -1314,15 +1531,25 @@ export const fonctionsExponentielles: ChapterContent = {
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 151. Intérêts composés et nombre e »',
         },
+        {
+          kind: 'historique',
+          titre: 'La lettre e, choisie par Euler',
+          text: R`Le mathématicien suisse **Leonhard Euler** (1707–1783) est le premier à noter ce nombre par la lettre $e$. On la trouve dans un manuscrit sur des tirs de canon, écrit vers 1727 ou 1728. Euler l'emploie ensuite dans une lettre de 1731. Le premier livre imprimé qui l'utilise est sa **Mechanica**, un traité de mécanique paru en 1736. Pourquoi la lettre e ? On a proposé l'initiale de son nom, ou celle du mot « exponentielle ». Aucune source ne permet de le savoir.`,
+          image: {
+            src: '/images/historique/euler.jpg',
+            alt: 'Portrait de Leonhard Euler',
+            caption: 'Leonhard Euler (1707–1783), portrait attribué à Jakob Emanuel Handmann, vers 1753.',
+          },
+        },
       ],
     },
     {
       id: 'graphique',
-      number: 3,
+      number: 7,
       title: 'Graphique de la dérivée',
       kicker: 'lire f′ pour connaître f ; fonction paire, dérivée impaire',
       titreCourt: 'Graphique de la dérivée',
-      partie: 'Limites et dérivée',
+      partie: 'Dériver et calculer des limites',
       essentiel: [
         'Courbe de f′ au-dessus de l\'axe : f croissante ; en dessous : f décroissante. Un zéro de f′ ' +
         'avec changement de signe donne un extremum de f.',
@@ -1576,12 +1803,399 @@ export const fonctionsExponentielles: ChapterContent = {
       ],
     },
     {
+      id: 'calcul-limites',
+      number: 8,
+      title: R`Calcul de limites`,
+      kicker: R`l'exponentielle domine toute puissance de x ; limite fondamentale en 0 ; règle de L'Hôpital`,
+      titreCourt: R`Limites et dominance`,
+      partie: R`Dériver et calculer des limites`,
+      // Redécoupage du 17/12/2026 (synthèses du manuel) : héritier principal de l'ancien point « limites ».
+      anciensIds: ['limites'],
+      essentiel: [
+        'Dominance ($a > 1$) : $\\lim\\limits_{x \\to +\\infty} \\dfrac{x^n}{a^x} = 0$. Limite fondamentale : $\\lim\\limits_{x \\to 0} \\dfrac{e^x - 1}{x} = 1$.',
+        'Règle de L\'Hôpital : pour une forme $\\dfrac{0}{0}$ ou $\\dfrac{\\infty}{\\infty}$, si $\\dfrac{f\'(x)}{g\'(x)}$ tend vers L, alors $\\dfrac{f(x)}{g(x)}$ aussi. Vérifie toujours la forme d\'abord.',
+      ],
+      enTroisPhrases: [
+        R`On calcule des limites où une exponentielle affronte une puissance de $x$.`,
+        R`Si $a > 1$, $a^x$ l'emporte toujours : $\dfrac{x^n}{a^x}$ tend vers 0 en $+\infty$.`,
+        R`Pour une forme $\dfrac{0}{0}$ ou $\dfrac{\infty}{\infty}$, la règle de L'Hôpital utilise le quotient des dérivées.`,
+      ],
+      cartes: [
+        { question: '$\\lim\\limits_{x \\to +\\infty} (2^x - x^{1000})$ ?', reponse: '$+\\infty$ : l\'exponentielle finit toujours par l\'emporter.' },
+        { question: '$\\lim\\limits_{x \\to +\\infty} x^2 \\cdot e^{-x}$ ?', reponse: '$x^2 \\cdot e^{-x} = \\dfrac{x^2}{e^x} \\to 0$, par dominance.' },
+        { question: '$\\lim\\limits_{x \\to 0} \\dfrac{\\sin(4x)}{e^{2x} - 1}$ ?', reponse: 'Forme $\\dfrac{0}{0}$ ; L\'Hôpital : $\\dfrac{4\\cos(4x)}{2e^{2x}} \\to 2$.' },
+      ],
+      origineCartes: ['limites:0', 'limites:1', 'derivee:2'],
+      origineBlocs: ['limites:0', null, 'limites:20', 'limites:21', 'limites:22', 'limites:23', 'limites:24', 'limites:25', 'limites:26', 'limites:27', 'limites:28', 'limites:29', 'limites:30', 'derivee:28', 'derivee:29', 'derivee:30', 'derivee:31', 'derivee:32', 'derivee:33', 'derivee:34', 'derivee:35', 'derivee:36', 'derivee:37', 'derivee:38', 'limites:31', 'limites:32'],
+      blocks: [
+        { kind: 'video', title: 'Calcul de limites', youtubeId: '6s2MCrsEoTw' },
+        {
+          kind: 'para',
+          text: R`Le point [[#courbe-exponentielle]] donne les limites de $a^x$ en $-\infty$ et en $+\infty$. Ce point traite des cas plus difficiles : une exponentielle face à une puissance de $x$, et les quotients où le calcul direct ne conclut pas. La dérivée (point [[#deriver-exponentielle]]) sert à démontrer ces règles.`,
+        },
+        { kind: 'subheading', text: 'La règle de dominance' },
+        {
+          kind: 'intuition',
+          label: 'Ce que tu sais déjà, et ce qui change',
+          text:
+            'Une fonction du premier degré grandit toujours **du même pas** : chaque unité de x ajoute la ' +
+            'même valeur. Une fonction exponentielle, elle, grandit d\'un pas qui **grossit lui-même** à ' +
+            'chaque fois. En effet, ce pas est multiplié par un facteur constant, au lieu d\'être additionné. ' +
+            'Au début, un polynôme comme $x^{1000}$ peut sembler beaucoup plus grand. Mais l\'écart entre ' +
+            'deux valeurs d\'une exponentielle grandit sans fin, plus vite que celui d\'un polynôme. Tôt ou ' +
+            'tard, l\'exponentielle rattrape et dépasse n\'importe quel polynôme, même très grand au départ. ' +
+            'On dit que l\'exponentielle **domine** le polynôme : c\'est la **dominance**.',
+        },
+        {
+          kind: 'historique',
+          titre: "La légende qui a fait comprendre la puissance de l'exponentielle",
+          text:
+            'Une vieille légende, sans doute inventée, raconte l\'histoire d\'un roi indien. Il voulut ' +
+            'récompenser l\'inventeur du jeu d\'échecs et lui demanda ce qu\'il souhaitait. Le sage demanda une ' +
+            'récompense qui semblait modeste. Un grain de riz sur la première case de l\'échiquier, deux sur ' +
+            'la deuxième, quatre sur la troisième… Et ainsi de suite, en doublant à chaque case, pour les 64 ' +
+            'cases. Le roi, amusé par une demande qui lui semblait minuscule, accepta aussitôt. Puis il ' +
+            'découvrit que la dernière case à elle seule demandait $2^{63}$ grains de riz. C\'est bien plus ' +
+            'de riz que l\'humanité n\'en a jamais produit. Cette histoire montre ce que tu es en train ' +
+            'd\'apprendre. Une croissance exponentielle part lentement, presque sans se voir, puis explose ' +
+            'bien au-delà de ce qu\'on imagine.',
+        },
+        {
+          kind: 'methode',
+          label: 'À retenir',
+          items: [
+            'Pour toute base $a > 1$, l\'exponentielle $a^x$ finit **toujours** par l\'emporter sur n\'importe ' +
+            'quelle puissance de $x$. C\'est vrai même avec un très grand degré (l\'exposant) ou un très grand ' +
+            'coefficient (le nombre devant) :',
+            "$\\displaystyle\\lim_{x \\to +\\infty} \\dfrac{x^n}{a^x} = 0 \\quad$ pour tout entier $n$",
+            'Du côté de $-\\infty$, la même dominance donne, en posant $x = -u$ (donc $u \\to +\\infty$) : $x^n ' +
+            '\\cdot a^x = \\dfrac{(-u)^n}{a^u}$, d\'où $\\displaystyle\\lim_{x \\to -\\infty} x^n \\cdot a^x = 0$.',
+            'Cette règle est **démontrée** plus bas dans ce point (« Retour aux limites »), grâce à la dérivée de $a^x$ (point [[#deriver-exponentielle]]).',
+          ],
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            // eˣ = x³ : croisements calculés par dichotomie, x ≈ 1,857 (y ≈ 6,41) et x ≈ 4,536 (y ≈ 93,3).
+            kind: 'curvePlot',
+            curves: [
+              { fn: (x) => x * x * x, tone: 'faint' },
+              { fn: Math.exp, tone: 'accent' },
+            ],
+            xMin: -0.4,
+            xMax: 5.3,
+            xTicks: [1.857, 3, 4.536],
+            xTickLabels: { 1.857: '1,86', 4.536: '4,54' },
+            yTicks: [50, 100, 150],
+            fixedYRange: { min: -10, max: 175 },
+            textLabels: [
+              { x: 3.05, y: 45, text: 'x³', tone: 'faint', anchor: 'start' },
+              { x: 2.75, y: 10, text: 'eˣ', tone: 'accent', anchor: 'start' },
+              { x: 4.85, y: 150, text: 'eˣ repasse devant', tone: 'accent', anchor: 'end' },
+            ],
+            points: [
+              { x: 1.857, y: Math.exp(1.857), label: '', tone: 'good' },
+              { x: 4.536, y: Math.exp(4.536), label: '', tone: 'good' },
+            ],
+            xAxisLabel: 'x',
+            yAxisLabel: 'y',
+            caption:
+              'En accent, $e^x$ ; en fané, $x^3$. Entre $x \\approx 1{,}86$ et $x \\approx 4{,}54$, le polynôme ' +
+              'est devant (par exemple $3^3 = 27 > e^3 \\approx 20$). Mais à partir de $x \\approx 4{,}54$, ' +
+              'l\'exponentielle le dépasse pour de bon : $e^5 \\approx 148 > 5^3 = 125$.',
+          },
+        },
+        {
+          kind: 'atelier',
+          tag: 'rattrapage-exponentielle-widget',
+          label: 'Manipule toi-même — le rattrapage : aˣ contre xⁿ',
+          caption:
+            'Choisis la base a et l\'exposant n. Les points verts marquent les croisements. Le plus à droite ' +
+            'est le dernier dépassement : à partir de lui, aˣ reste au-dessus de xⁿ. En échelle ' +
+            'logarithmique, aˣ devient une droite et le rattrapage reste visible même quand il arrive très ' +
+            'loin. La fenêtre ne change que par les sélecteurs, jamais par a ou n.',
+        },
+        {
+          kind: 'piege',
+          text:
+            '$\\displaystyle\\lim_{x \\to +\\infty} (2^x - x^{1000}) = +\\infty$, **pas** $-\\infty$ ! Même avec ' +
+            'un exposant énorme dans le polynôme, l\'exponentielle finit toujours par gagner. Le signe devant ' +
+            'le terme polynomial ne change jamais la conclusion.',
+        },
+        {
+          kind: 'exemple',
+          badge: 'forme ∞ · 0',
+          formula: '$\\displaystyle\\lim_{x \\to +\\infty} x^2 \\cdot e^{-x}$',
+          steps: [
+            {
+              tag: 'réécrire en quotient pour faire apparaître la dominance',
+              text: '$x^2 \\cdot e^{-x} = \\dfrac{x^2}{e^x}$',
+            },
+            {
+              tag: 'les deux limites, forme indéterminée ∞⁄∞',
+              text: '$\\displaystyle\\lim_{x \\to +\\infty} x^2 = +\\infty \\quad$ et $\\quad \\displaystyle\\lim_{x \\to +\\infty} e^x = +\\infty$',
+            },
+          ],
+          result: { tag: 'eˣ domine : résultat', text: '$\\displaystyle\\lim_{x \\to +\\infty} \\dfrac{x^2}{e^x} = 0$' },
+        },
+        { kind: 'subheading', text: 'La limite fondamentale en 0' },
+        {
+          kind: 'definition',
+          label: 'À retenir',
+          items: [
+            '$\\displaystyle\\lim_{x \\to 0} \\dfrac{e^x - 1}{x} = 1$',
+            'Cette limite, c\'est en fait le nombre dérivé de $e^x$ en 0 : la pente de sa tangente en 0. Elle ' +
+            'est démontrée plus bas dans ce point, avec sa version pour n\'importe quelle base $a$ : ' +
+            '$\\displaystyle\\lim_{x \\to 0} \\dfrac{a^x - 1}{x} = \\ln(a)$.',
+          ],
+        },
+        {
+          kind: 'para',
+          text:
+            'On parle de **forme indéterminée** quand le calcul direct ne permet pas de conclure, comme ' +
+            '$\\dfrac{0}{0}$ ou $\\dfrac{\\infty}{\\infty}$. Certaines de ces formes ne se ramènent ni à la ' +
+            'dominance ni à cette limite de référence. La fin de ce point donne pour elles un outil général, qui ' +
+            'utilise les dérivées : la **règle de L\'Hôpital**.',
+        },
+        { kind: 'subheading', text: 'Retour aux limites : ce que la dérivée permet de démontrer' },
+        {
+          kind: 'exempleLibre',
+          label: 'Démonstration — la limite fondamentale en 0',
+          blocks: [
+            {
+              kind: 'para',
+              text:
+                'Prends $a \\in \\mathbb{R}_0^+$. On montre que $\\displaystyle\\lim_{x \\to 0} \\dfrac{a^x - 1}{x} = ' +
+                '\\ln(a)$. Puis on en déduit $\\displaystyle\\lim_{x \\to 0} \\dfrac{e^x - 1}{x} = 1$.',
+            },
+            {
+              kind: 'para',
+              text:
+                "**Étape 1.** Avec $f(x) = a^x$ et $a^0 = 1$, le quotient est un taux " +
+                "d'accroissement de $f$ entre 0 et $x$ :",
+            },
+            { kind: 'para', text: '$\\dfrac{a^x - 1}{x} = \\dfrac{a^x - a^0}{x - 0} = \\dfrac{f(x) - f(0)}{x - 0}$' },
+            {
+              kind: 'para',
+              text:
+                '**Étape 2.** $f$ est dérivable en 0 (théorème admis au point [[#deriver-exponentielle]]). Ce taux tend donc vers le ' +
+                'nombre dérivé $f\'(0)$, qui est par définition $\\ln(a)$.',
+            },
+            {
+              kind: 'para',
+              text:
+                "**Étape 3.** Pour $a = e$, $\\ln(e) = 1$ : " +
+                "$\\displaystyle\\lim_{x \\to 0} \\dfrac{e^x - 1}{x} = 1. \\qquad \\blacksquare$",
+            },
+            {
+              kind: 'para',
+              text:
+                'Avec $u = kx$ ($k \\neq 0$), on obtient aussi $\\dfrac{e^{kx} - 1}{x} = k \\cdot \\dfrac{e^{u} - ' +
+                '1}{u}$, qui tend vers $k$. Par exemple, $\\displaystyle\\lim_{x \\to 0} \\dfrac{e^{3x} - 1}{2x} = ' +
+                '\\dfrac{3}{2}$.',
+            },
+          ],
+        },
+        {
+          kind: 'exempleLibre',
+          label: "Démonstration — l'exponentielle domine toute puissance de x",
+          blocks: [
+            {
+              kind: 'para',
+              text:
+                'Prends $a > 1$ et $n$ un entier naturel. On montre que $\\displaystyle\\lim_{x \\to +\\infty} ' +
+                '\\dfrac{x^n}{a^x} = 0$ : c\'est la règle de dominance, au début de ce point. On note $c = \\ln(a)$. Ce nombre ' +
+                'est strictement positif, par la démonstration du signe de $\\ln(a)$ (point [[#deriver-exponentielle]]).',
+            },
+            {
+              kind: 'para',
+              text:
+                '**Étape 1 — un nombre plus petit que** $a^x$. Sur $[0\\,;+\\infty[$, on étudie $g(x) = a^x - ' +
+                '\\dfrac{c^2 x^2}{2}$. On dérive deux fois :',
+            },
+            { kind: 'para', text: "$g'(x) = c \\cdot a^x - c^2 x \\qquad g''(x) = c^2 \\cdot a^x - c^2 = c^2\\left(a^x - 1\\right)$" },
+            {
+              kind: 'para',
+              text:
+                'Pour $x > 0$, $a^x > 1$, donc $g\'\'(x) > 0$ : $g\'$ est strictement croissante sur ' +
+                '$[0\\,;+\\infty[$. Comme $g\'(0) = c > 0$, $g\'$ reste strictement positive : $g$ est strictement ' +
+                'croissante. Comme $g(0) = 1 > 0$, $g$ reste strictement positive. Donc, pour tout $x > 0$ :',
+            },
+            { kind: 'para', text: '$a^x > \\dfrac{c^2 x^2}{2}$' },
+            {
+              kind: 'para',
+              text: '**Étape 2 — le cas** $n = 1$. Pour $x > 0$, l\'inégalité de l\'étape 1 donne :',
+            },
+            { kind: 'para', text: '$0 < \\dfrac{x}{a^x} < \\dfrac{x}{\\frac{c^2 x^2}{2}} = \\dfrac{2}{c^2 x}$' },
+            {
+              kind: 'para',
+              text:
+                'Le côté droit tend vers 0 quand $x \\to +\\infty$. Par le théorème des gendarmes, $\\dfrac{x}{a^x} ' +
+                '\\to 0$.',
+            },
+            {
+              kind: 'para',
+              text:
+                '**Étape 3 — un entier** $n \\ge 1$ **, n\'importe lequel.** Par la règle **(4)**, $a^x = ' +
+                '\\left(a^{x/n}\\right)^n$. Donc, en posant $u = \\dfrac{x}{n}$ :',
+            },
+            {
+              kind: 'para',
+              text:
+                "$\\dfrac{x^n}{a^x} = \\left(\\dfrac{x}{a^{x/n}}\\right)^n = " +
+                '\\left(n \\cdot \\dfrac{u}{a^{u}}\\right)^n$',
+            },
+            {
+              kind: 'para',
+              text:
+                'Quand $x \\to +\\infty$, $u \\to +\\infty$ et $\\dfrac{u}{a^u} \\to 0$ par l\'étape 2. La parenthèse ' +
+                'tend vers 0, sa puissance $n$-ième aussi. (Pour $n = 0$, $\\dfrac{1}{a^x} \\to 0$ directement.) ' +
+                '$\\qquad \\blacksquare$',
+            },
+          ],
+        },
+        { kind: 'subheading', text: "Lever une forme indéterminée avec les dérivées : la règle de L'Hôpital" },
+        {
+          kind: 'intuition',
+          label: 'Pourquoi le quotient des dérivées ?',
+          text:
+            'Si $f(a) = g(a) = 0$, près de $a$ chaque courbe se confond presque avec sa tangente : $f(x) ' +
+            '\\approx f\'(a)(x-a)$ et $g(x) \\approx g\'(a)(x-a)$. Le facteur $(x-a)$, qui tend vers 0 en haut ' +
+            'comme en bas, se simplifie. Il reste $\\dfrac{f(x)}{g(x)} \\approx \\dfrac{f\'(a)}{g\'(a)}$. La ' +
+            'règle de L\'Hôpital rend cette idée rigoureuse, avec des conditions précises.',
+        },
+        {
+          kind: 'definition',
+          label: "Théorème admis — règle de L'Hôpital",
+          items: [
+            'Prends $f$ et $g$ deux fonctions **dérivables au voisinage de** $a$ . Cela veut dire : sur un ' +
+            'intervalle ouvert contenant $a$, sauf peut-être en $a$ lui-même. On demande aussi $g\'(x) \\neq ' +
+            '0$ pour tout $x \\neq a$ de ce voisinage. Si les deux conditions suivantes sont remplies :',
+            '**(1)** $\\dfrac{f(x)}{g(x)}$ est une **forme indéterminée** en $a$. Soit $f(x) \\to 0$ et $g(x) ' +
+            '\\to 0$ (forme $\\dfrac{0}{0}$), soit $f(x)$ et $g(x)$ tendent vers l\'infini (forme ' +
+            '$\\dfrac{\\infty}{\\infty}$) ;',
+            "**(2)** la limite du quotient des dérivées **existe** : " +
+              "$\\displaystyle\\lim_{x \\to a} \\dfrac{f'(x)}{g'(x)} = L$, avec $L$ réel, " +
+              '$+\\infty$ ou $-\\infty$ ;',
+            "alors $\\displaystyle\\lim_{x \\to a} \\dfrac{f(x)}{g(x)} = L$.",
+            'Le théorème reste vrai pour une limite à gauche ou à droite, et pour $a = +\\infty$ ou $a = ' +
+            '-\\infty$. Il est admis : sa démonstration va plus loin que ce cours.',
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'forme 0⁄0 — règle de L’Hôpital',
+          formula: '$\\displaystyle\\lim_{x \\to 0} \\dfrac{\\sin(4x)}{e^{2x} - 1}$',
+          steps: [
+            {
+              tag: 'reconnaître la forme',
+              text: '$\\sin(4 \\cdot 0) = 0$ et $e^{0} - 1 = 0$ : forme indéterminée $\\dfrac{0}{0}$',
+            },
+            {
+              tag: 'vérifier les conditions',
+              text:
+                "$f(x) = \\sin(4x)$ et $g(x) = e^{2x} - 1$ sont dérivables sur $\\mathbb{R}$, et " +
+                "$g'(x) = 2e^{2x} \\neq 0$",
+            },
+            {
+              tag: 'limite du quotient des dérivées',
+              text:
+                "$\\dfrac{f'(x)}{g'(x)} = \\dfrac{4\\cos(4x)}{2e^{2x}} \\to \\dfrac{4 \\cdot 1}{2 \\cdot 1} = 2$",
+            },
+          ],
+          result: { tag: "la règle de L'Hôpital conclut", text: '$\\displaystyle\\lim_{x \\to 0} \\dfrac{\\sin(4x)}{e^{2x} - 1} = 2$' },
+        },
+        {
+          kind: 'exemple',
+          badge: 'deux applications successives',
+          formula: '$\\displaystyle\\lim_{x \\to 0} \\dfrac{e^{x} - 1 - x}{x^2}$',
+          steps: [
+            {
+              tag: 'reconnaître la forme',
+              text: '$e^0 - 1 - 0 = 0$ et $0^2 = 0$ : forme $\\dfrac{0}{0}$',
+            },
+            {
+              tag: 'premier quotient des dérivées',
+              text: "$\\dfrac{e^x - 1}{2x}$ : encore une forme $\\dfrac{0}{0}$, la règle ne conclut pas encore",
+            },
+            {
+              tag: 'on applique la règle à ce quotient',
+              text: "$\\dfrac{(e^x - 1)'}{(2x)'} = \\dfrac{e^x}{2} \\to \\dfrac{1}{2}$, et $(2x)' = 2 \\neq 0$",
+            },
+            {
+              tag: 'on remonte',
+              text:
+                '$\\dfrac{e^x - 1}{2x} \\to \\dfrac{1}{2}$ (la limite fondamentale le donne aussi), donc la ' +
+                'condition (2) est remplie pour le quotient de départ',
+            },
+          ],
+          result: { tag: 'résultat', text: '$\\displaystyle\\lim_{x \\to 0} \\dfrac{e^{x} - 1 - x}{x^2} = \\dfrac{1}{2}$' },
+        },
+        {
+          kind: 'piege',
+          label: "Piège — la règle hors d'une forme indéterminée",
+          text:
+            'Avant de dériver, **vérifie toujours la forme**. Pour $\\displaystyle\\lim_{x \\to 0} \\dfrac{e^x + ' +
+            '1}{x + 1}$, le remplacement direct donne $\\dfrac{2}{1} = 2$ : ce n\'est pas une forme ' +
+            'indéterminée. Dériver quand même donnerait $\\dfrac{e^x}{1} \\to 1$, un résultat **faux**.',
+        },
+        {
+          kind: 'attention',
+          text:
+            'La condition (2) compte aussi : si le quotient des dérivées n\'a pas de limite, la règle ne dit ' +
+            'rien. Par exemple, $\\dfrac{x + \\sin x}{x} = 1 + \\dfrac{\\sin x}{x}$ tend vers 1 en $+\\infty$. ' +
+            'Pourtant, $\\dfrac{1 + \\cos x}{1}$ n\'a pas de limite.',
+        },
+        {
+          kind: 'methode',
+          label: "Quelle méthode pour une limite ? L'Hôpital ou croissances comparées",
+          items: [
+            '**Remplace d\'abord** : si le résultat n\'est pas une forme indéterminée, c\'est fini. Aucune ' +
+            'règle à appliquer.',
+            '**Exponentielle contre polynôme** (formes $\\dfrac{\\infty}{\\infty}$ ou $0 \\cdot \\infty$, en ' +
+            '$\\pm\\infty$) . Les **croissances comparées** du début de ce point donnent la limite tout de suite. On ' +
+            'appelle ainsi la règle de dominance. L\'Hôpital y arrive aussi, mais en dérivant $n$ fois ' +
+            '$\\dfrac{x^n}{e^x}$ : c\'est plus long, et inutile.',
+            "**Forme** $\\dfrac{e^{u} - 1}{u}$ **avec** $u \\to 0$ : la **limite fondamentale** " +
+              'suffit.',
+            '**Sinon**, pour une forme $\\dfrac{0}{0}$ ou $\\dfrac{\\infty}{\\infty}$ : utilise la **règle de ' +
+            'L\'Hôpital**. Vérifie ses conditions : dérivabilité, $g\' \\neq 0$, limite du quotient des ' +
+            'dérivées. Une forme $0 \\cdot \\infty$ se réécrit d\'abord en quotient.',
+          ],
+        },
+        {
+          kind: 'entrainement',
+          title: 'Calcul de limites',
+          generatorId: '6gen6',
+          description: [
+            'Calcule des limites de fonctions exponentielles. Joue d\'abord avec la position de la base par ' +
+            'rapport à 1. Puis utilise la règle de dominance sur tout polynôme. Certaines limites demandent ' +
+            'la règle de L\'Hôpital, vue à la fin de ce point.',
+          ],
+          chantier: '6e-6h',
+          whereLabel: '6e (6h) → « 6. Calcul de limites »',
+        },
+        {
+          kind: 'entrainement',
+          title: 'Limites de référence et croissances comparées',
+          generatorId: '6gen145',
+          description: [
+            'Reconnais la forme : 0⁄0, ∞⁄∞, 0·∞, ∞ − ∞… ou pas indéterminée du tout. Choisis la limite de ' +
+            'référence qui conclut. Par exemple : (eᵘ − 1) / u → 1, (aˣ − 1) / x → ln a, xⁿ⁄aˣ → 0 en +∞, ' +
+            'xⁿ·aˣ → 0 en −∞. Puis donne la valeur exacte de la limite.',
+          ],
+          chantier: '6e-6h',
+          whereLabel: '6e (6h) → « 145. Limites de référence et croissances comparées »',
+        },
+      ],
+    },
+    {
       id: 'equations',
-      number: 4,
+      number: 9,
       title: 'Résoudre une équation exponentielle',
       kicker: 'même base d\'abord, substitution ensuite',
       titreCourt: 'Équations exponentielles',
-      partie: 'Équations et inéquations',
+      partie: 'Résoudre des équations et des inéquations',
       essentiel: [
         'Même base : $a^x = a^y \\iff x = y$ (pour $a > 0$, $a \\neq 1$). En effet, une exponentielle est ' +
         'injective : deux nombres différents ont deux images différentes.',
@@ -1638,7 +2252,7 @@ export const fonctionsExponentielles: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Le point [[#derivee]] a démontré que $\\exp_a$ est **strictement monotone** : elle va toujours dans le même ' +
+                'Le point [[#deriver-exponentielle]] a démontré que $\\exp_a$ est **strictement monotone** : elle va toujours dans le même ' +
                 'sens. Elle est strictement croissante si $a > 1$, et strictement décroissante si $0 < a < 1$. ' +
                 'Comme $a = 1$ est exclu, ce sont bien les deux seuls cas possibles.',
             },
@@ -1766,15 +2380,37 @@ export const fonctionsExponentielles: ChapterContent = {
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 9. Équations exponentielles »',
         },
+        {
+          kind: 'exemple',
+          badge: 'le côté droit à réécrire',
+          formula: R`$4^{x-1} = \dfrac{\sqrt{2}}{8}$`,
+          steps: [
+            { tag: 'tout écrire avec la base 2', text: R`$4^{x-1} = \left(2^2\right)^{x-1} = 2^{2x-2}$ et $\dfrac{\sqrt{2}}{8} = \dfrac{2^{1/2}}{2^3} = 2^{-5/2}$` },
+            { tag: 'même base : on égale les exposants', text: R`$2x - 2 = -\dfrac{5}{2}$` },
+            { tag: 'résoudre', text: R`$2x = -\dfrac{1}{2}$` },
+          ],
+          result: { tag: 'résultat', text: R`$x = -\dfrac{1}{4}$, soit $S = \left\{-\dfrac{1}{4}\right\}$` },
+        },
+        {
+          kind: 'exemple',
+          badge: 'une puissance en évidence',
+          formula: R`$2^{x+3} - 2^{x} = 56$`,
+          steps: [
+            { tag: 'règle (1) : faire apparaître 2ˣ', text: R`$2^{x+3} = 2^x \cdot 2^3 = 8 \cdot 2^x$` },
+            { tag: 'mettre 2ˣ en évidence', text: R`$8 \cdot 2^x - 2^x = 7 \cdot 2^x = 56$` },
+            { tag: 'isoler la puissance', text: R`$2^x = 8 = 2^3$` },
+          ],
+          result: { tag: 'même base : on égale les exposants', text: R`$x = 3$, soit $S = \{3\}$` },
+        },
       ],
     },
     {
       id: 'inequations',
-      number: 5,
+      number: 10,
       title: 'Résoudre une inéquation exponentielle',
       kicker: 'le sens du comparateur dépend de la base',
       titreCourt: 'Inéquations exponentielles',
-      partie: 'Équations et inéquations',
+      partie: 'Résoudre des équations et des inéquations',
       essentiel: [
         'Si $a > 1$, l\'inégalité sur les exposants garde le même sens. Si $0 < a < 1$, il faut ' +
         '**inverser** le comparateur.',
@@ -1864,7 +2500,7 @@ export const fonctionsExponentielles: ChapterContent = {
               kind: 'para',
               text:
                 '**(a), sens** $\\impliedby$ : de $x > y$ vers $a^x < a^y$. C\'est immédiat : comme $0 < a < 1$, ' +
-                'la fonction $\\exp_a$ est strictement **décroissante** (point [[#derivee]]). Appliquée aux deux côtés de $x ' +
+                'la fonction $\\exp_a$ est strictement **décroissante** (point [[#deriver-exponentielle]]). Appliquée aux deux côtés de $x ' +
                 '> y$, elle en **inverse** le sens. Cela donne directement $a^x < a^y$.',
             },
             {
@@ -1930,7 +2566,7 @@ export const fonctionsExponentielles: ChapterContent = {
               kind: 'para',
               text:
                 '**(e), sens** $\\impliedby$ : de $x < y$ vers $a^x < a^y$. C\'est immédiat : comme $a > 1$, la ' +
-                'fonction $\\exp_a$ est strictement **croissante** (point [[#derivee]]). Appliquée aux deux côtés de $x < ' +
+                'fonction $\\exp_a$ est strictement **croissante** (point [[#deriver-exponentielle]]). Appliquée aux deux côtés de $x < ' +
                 'y$, elle en **conserve** le sens.',
             },
             {
@@ -2063,11 +2699,22 @@ export const fonctionsExponentielles: ChapterContent = {
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 10. Inéquations exponentielles »',
         },
+        {
+          kind: 'exemple',
+          badge: 'signe d\'un produit avec une exponentielle',
+          formula: R`$(x-2)\left(e^{x}-1\right) < 0$`,
+          steps: [
+            { tag: 'signe du premier facteur', text: R`$x - 2 < 0$ si $x < 2$, et $x - 2 > 0$ si $x > 2$` },
+            { tag: 'signe du second facteur, base e > 1', text: R`$e^x - 1 > 0 \iff e^x > e^0 \iff x > 0$ ; il s'annule en $x = 0$` },
+            { tag: 'signe du produit', text: R`$x < 0$ : $(-) \cdot (-) = +$ ; $0 < x < 2$ : $(-) \cdot (+) = -$ ; $x > 2$ : $(+) \cdot (+) = +$` },
+          ],
+          result: { tag: 'résultat', text: R`$S = \left]0\,;2\right[$` },
+        },
       ],
     },
     {
       id: 'etude',
-      number: 6,
+      number: 11,
       title: 'Étudier une fonction exponentielle',
       kicker: 'domaine, limites, asymptotes, variation, concavité',
       titreCourt: 'Étude complète',
@@ -2118,7 +2765,7 @@ export const fonctionsExponentielles: ChapterContent = {
               kind: 'para',
               text:
                 '**2) Limites et asymptotes :** en $-\\infty$, on a la forme $(-\\infty) \\cdot 0$. La dominance en ' +
-                '$-\\infty$ (point [[#limites]], $x^n \\cdot a^x \\to 0$) la règle : $f(x) \\to 0$, asymptote horizontale $y = ' +
+                '$-\\infty$ (point [[#calcul-limites]], $x^n \\cdot a^x \\to 0$) la règle : $f(x) \\to 0$, asymptote horizontale $y = ' +
                 '0$ en $-\\infty$. En $+\\infty$, $f(x) \\to +\\infty$. Comme $\\dfrac{f(x)}{x} = e^x \\to +\\infty$, ' +
                 'il n\'y a pas d\'asymptote de ce côté.',
             },
@@ -2178,7 +2825,7 @@ export const fonctionsExponentielles: ChapterContent = {
             {
               kind: 'para',
               text:
-                '**2) Signe.** Une exponentielle ne s\'annule jamais et reste strictement positive (point [[#limites]]) : ' +
+                '**2) Signe.** Une exponentielle ne s\'annule jamais et reste strictement positive (point [[#puissances-reelles]]) : ' +
                 '$f$ est strictement positive sur $\\mathbb{R}$. La courbe est donc entièrement au-dessus de ' +
                 'l\'axe des abscisses.',
             },
@@ -2389,249 +3036,68 @@ export const fonctionsExponentielles: ChapterContent = {
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 11. Étudier une fonction exponentielle »',
         },
+        {
+          kind: 'application',
+          titre: 'La courbe en cloche des probabilités',
+          illustrations: [
+            {
+              kind: 'curvePlot',
+              curves: [
+                { fn: (x) => Math.exp(-x * x), tone: 'faint' },
+                { fn: (x) => Math.exp((-x * x) / 2) / Math.sqrt(2 * Math.PI), tone: 'accent' },
+              ],
+              xMin: -3.2,
+              xMax: 3.2,
+              xTicks: [-2, -1, 1, 2],
+              fixedYRange: { min: -0.08, max: 1.15 },
+              textLabels: [
+                { x: 0.45, y: 1.02, text: 'y = e⁻ˣ²', tone: 'faint', anchor: 'start' },
+                { x: 1.25, y: 0.42, text: 'loi normale', tone: 'accent', anchor: 'start' },
+              ],
+              points: [
+                { x: -1, y: Math.exp(-0.5) / Math.sqrt(2 * Math.PI), label: '', tone: 'accent' },
+                { x: 1, y: Math.exp(-0.5) / Math.sqrt(2 * Math.PI), label: '', tone: 'accent' },
+              ],
+              xAxisLabel: 'x',
+              yAxisLabel: 'y',
+              caption: R`En fané, $e^{-x^2}$ ; en accent, la courbe de la loi normale de moyenne 0 et d'écart-type 1. Même forme de cloche ; les deux points marqués sont ses points d'inflexion, en $x = -1$ et en $x = 1$.`,
+            },
+          ],
+          text: R`La courbe de $e^{-x^2}$ a la forme d'une **cloche**. On la retrouve en probabilités, dans la loi normale ([[6e-6h/variables-aleatoires#courbe-de-gauss]]). Cette loi décrit par exemple la taille des élèves d'une école ou des erreurs de mesure. Sa courbe de référence est $y = \dfrac{1}{\sqrt{2\pi}} \cdot e^{-x^2/2}$. La même étude qu'au-dessus donne un maximum en $x = 0$ et deux points d'inflexion, ici en $x = -1$ et en $x = 1$. Ils sont à un écart-type de la moyenne. Le facteur $\dfrac{1}{\sqrt{2\pi}}$ rend l'aire sous la courbe égale à 1.`,
+          domaines: ['Probabilités', 'Statistique'],
+        },
       ],
     },
     {
-      id: 'problemes',
-      number: 7,
-      title: 'Exponentielles : problèmes',
-      kicker: 'croissance, décroissance, saturation — un seul modèle, plusieurs contextes',
-      titreCourt: 'Problèmes et modèles',
-      partie: 'Étudier et modéliser',
+      id: 'modeles-exponentiels',
+      number: 12,
+      title: R`Exponentielles : problèmes`,
+      kicker: R`saturation, plafond ou plancher, pic — des modèles construits avec l'exponentielle`,
+      titreCourt: R`Problèmes et modèles`,
+      partie: R`Étudier et modéliser`,
+      // Redécoupage du 17/12/2026 (synthèses du manuel) : héritier principal de l'ancien point « problemes ».
+      anciensIds: ['problemes'],
       essentiel: [
-        'Modèle $Q(t) = Q_0 \\cdot r^t$ : $r > 1$ pour une croissance, $0 < r < 1$ pour une décroissance.',
-        'Dans un tableau à pas constant, des **rapports** constants entre valeurs qui se suivent ' +
-        'signalent un modèle exponentiel. Des différences constantes signalent un modèle linéaire.',
+        R`Saturation : $p(t) = 1 - e^{-kt}$ ($k > 0$) tend vers 1 sans jamais l'atteindre. Pour trouver un instant précis, isole le terme exponentiel, puis utilise la touche ln.`,
         '$T(t) = L + C \\cdot q^t$, avec $0 < q < 1$, tend vers L : asymptote $y = L$. Le maximum de $t^n \\cdot e^{-at}$ est atteint en $t = \\dfrac{n}{a}$.',
       ],
       enTroisPhrases: [
-        'Une exponentielle décrit une grandeur multipliée par le même nombre à chaque unité de temps.',
-        'Dans $Q(t) = Q_0 \\cdot r^t$, $r > 1$ donne une croissance et $0 < r < 1$ une décroissance.',
-        'Dans un tableau à pas constant, des rapports constants signalent un modèle exponentiel.',
+        R`Certaines grandeurs se rapprochent d'une valeur limite sans jamais l'atteindre.`,
+        R`$T(t) = L + C \cdot q^t$, avec $0 < q < 1$, tend vers $L$.`,
+        R`Le maximum de $t^n \cdot e^{-at}$ est atteint en $t = \dfrac{n}{a}$.`,
       ],
       cartes: [
-        { question: 'Mesures 100 ; 150 ; 225 ; 337,5 à pas constant : quel modèle ?', reponse: 'Rapports constants égaux à 1,5 : $Q(t) = 100 \\cdot 1{,}5^t$.' },
-        { question: '1000 individus, +5 % par an : combien après 10 ans ?', reponse: '$1000 \\cdot 1{,}05^{10} \\approx 1629$ individus.' },
         { question: '$p(t) = 1 - e^{-0{,}1t}$ : vers quelle valeur tend-elle ?', reponse: 'Vers 1, soit 100 %, sans jamais l\'atteindre.' },
         { question: '$C(t) = 5t \\cdot e^{-0{,}5t}$ : quand la concentration est-elle maximale ?', reponse: 'En $t = \\dfrac{1}{0{,}5} = 2$ h.' },
+        { question: R`Un café à 80 °C refroidit dans une pièce à 20 °C : quel modèle ?`, reponse: R`$T(t) = 20 + 60 \cdot q^t$, avec $0 < q < 1$ : la température tend vers 20 °C.` },
       ],
+      origineCartes: ['problemes:2', 'problemes:3', null],
+      origineBlocs: ['problemes:0', null, 'problemes:12', 'problemes:13', 'problemes:14', 'problemes:15', 'problemes:16', 'problemes:17', null, 'problemes:18', 'problemes:19', 'problemes:20', 'problemes:21', 'problemes:22', 'problemes:23', 'problemes:24', 'problemes:25', 'problemes:26', 'problemes:27'],
       blocks: [
         { kind: 'video', title: 'Exponentielles : problèmes', youtubeId: 'b5wBE_3U9nA' },
         {
           kind: 'para',
-          text:
-            'Croissance d\'une population, désintégration radioactive, propagation d\'une épidémie, intérêts ' +
-            'composés : tous ces phénomènes ont le **même** modèle mathématique. Seul le contexte change.',
-        },
-        {
-          kind: 'definition',
-          label: 'Modèle de croissance/décroissance',
-          items: [
-            '$Q(t) = Q_0 \\cdot r^t$',
-            '$Q_0$ est la quantité au départ (en $t=0$) ; $r>1$ pour une croissance, $0<r<1$ pour une ' +
-            'décroissance.',
-          ],
-        },
-        {
-          kind: 'application',
-          titre: 'Pourquoi les ordinateurs doublent de puissance tous les deux ans',
-          image: {
-            src: '/images/application/microprocessor.jpg',
-            alt: "Gros plan sur la puce d'un microprocesseur",
-            caption:
-              "Le nombre de transistors gravés sur une puce a suivi la loi de Moore pendant " +
-              'des décennies. Photo : Krzysztof Gojowy, CC BY 4.0, via Wikimedia Commons.',
-          },
-          illustrations: [
-            {
-              kind: 'curvePlot',
-              curves: [{ fn: (t) => Math.pow(2, t / 2), tone: 'accent' }],
-              xMin: 0,
-              xMax: 20,
-              xTicks: [0, 10, 20],
-              fixedYRange: { min: 0, max: 1100 },
-              points: [
-                { x: 0, y: 1, label: 'N₀', tone: 'accent', labelPos: 'right' },
-                { x: 20, y: 1024, label: '×1024 en 20 ans', tone: 'accent', labelPos: 'left' },
-              ],
-              xAxisLabel: 't (années)',
-              yAxisLabel: 'N(t) / N₀',
-              caption:
-                '$N(t) = N_0 \\cdot 2^{t/2}$ sur une échelle normale : presque plat pendant 10 ans, puis une ' +
-                'explosion. C\'est l\'allure typique d\'une exponentielle : si on regarde seulement le début, on ne ' +
-                'la voit **jamais** venir à temps.',
-            },
-            {
-              kind: 'curvePlot',
-              curves: [{ fn: (t) => t / 2, tone: 'good' }],
-              xMin: 0,
-              xMax: 20,
-              xTicks: [0, 10, 20],
-              fixedYRange: { min: 0, max: 10 },
-              xAxisLabel: 't (années)',
-              yAxisLabel: 'nombre de doublements',
-              caption:
-                'La **même** croissance, mais en comptant les doublements plutôt que $N(t)$ lui-même : on ' +
-                'obtient une droite. C\'est pour cela que les graphiques de la loi de Moore sont presque toujours ' +
-                'tracés en échelle logarithmique. Une exponentielle y devient une droite, beaucoup plus facile à ' +
-                'lire.',
-            },
-          ],
-          text:
-            'En 1965, l\'ingénieur américain **Gordon Moore** (cofondateur d\'Intel) fait une observation. Le ' +
-            'nombre de transistors qu\'on peut placer sur une puce électronique **double** environ tous les ' +
-            'deux ans. Et le coût reste à peu près le même. Cette prédiction est connue sous le nom de **loi ' +
-            'de Moore**. C\'est un modèle exponentiel pur, $N(t) = N_0 \\cdot 2^{t/2}$ ($t$ en années). Il ' +
-            's\'est vérifié avec une précision étonnante pendant plus de 50 ans. Un processeur de smartphone ' +
-            'actuel contient des milliards de transistors. Les premiers microprocesseurs des années 1970 en ' +
-            'comptaient à peine quelques milliers. Cette croissance exponentielle explique pourquoi ' +
-            'l\'informatique a progressé aussi vite. Mais une exponentielle, elle, ne ralentit jamais : c\'est ' +
-            'le phénomène réel qui finit par s\'écarter du modèle. La loi de Moore touche aujourd\'hui ses ' +
-            'limites physiques : des transistors de quelques atomes.',
-          domaines: ['Informatique', 'Technologie'],
-        },
-        { kind: 'subheading', text: 'Reconnaître un accroissement de type exponentiel' },
-        {
-          kind: 'exempleLibre',
-          label: "Démonstration — le rapport ne dépend que de l'écart",
-          blocks: [
-            {
-              kind: 'para',
-              text:
-                'Prends $a \\in \\mathbb{R}_0^+ \\setminus \\{1\\}$ et $r, s \\in \\mathbb{R}$ deux instants. Calcule ' +
-                'le rapport des images de $r$ et $s$ par $\\exp_a$, en une seule ligne :',
-            },
-            {
-              kind: 'para',
-              text:
-                "$\\dfrac{\\exp_a(s)}{\\exp_a(r)} = \\dfrac{a^{s}}{a^{r}} = a^{s-r}$",
-            },
-            {
-              kind: 'para',
-              text:
-                'La première égalité n\'est que la définition de $\\exp_a$. La seconde est la règle des puissances ' +
-                '**(2)**, $\\dfrac{a^{r}}{a^{s}} = a^{r-s}$, vue au point [[#limites]]. Le résultat ne dépend plus de $r$ et ' +
-                '$s$ que par leur **différence** $s-r$. Le rapport est donc constant dès que l\'écart entre les ' +
-                'deux instants l\'est.',
-            },
-            {
-              kind: 'para',
-              text:
-                '**Le résultat reste vrai avec un facteur constant.** Prends maintenant $f : \\mathbb{R} \\to ' +
-                '\\mathbb{R} : x \\mapsto k \\cdot a^{x}$, avec $k \\ne 0$ réel. Le même calcul donne, pour tous $r, s$ :',
-            },
-            {
-              kind: 'para',
-              text:
-                "$\\dfrac{f(s)}{f(r)} = \\dfrac{k \\cdot a^{s}}{k \\cdot a^{r}} = " +
-                "\\dfrac{a^{s}}{a^{r}} = a^{s-r}$",
-            },
-            {
-              kind: 'para',
-              text:
-                'Le facteur $k$ apparaît en haut **et** en bas de la fraction : il se **simplifie** ! Le rapport ' +
-                'obtenu est exactement le même que pour $\\exp_a$ toute seule. Autrement dit, la valeur de départ ' +
-                'd\'une grandeur ne change rien à son taux de croissance. Deux populations de tailles très ' +
-                'différentes peuvent très bien croître au même rythme. $\\qquad \\blacksquare$',
-            },
-            {
-              kind: 'para',
-              text:
-                '**Dans l\'autre sens, c\'est vrai aussi**, et on l\'admet ici. Prends une fonction **continue** et ' +
-                '**jamais nulle** sur $\\mathbb{R}$, dont le rapport $f(s)/f(r)$ ne dépend que de la différence ' +
-                '$s-r$. C\'est forcément une fonction exponentielle ou un multiple d\'une fonction exponentielle. ' +
-                'Ou bien une fonction constante, si ce rapport vaut toujours 1. C\'est ce résultat qui te permet ' +
-                'de **conclure** à un modèle exponentiel à partir d\'un simple tableau de mesures.',
-            },
-          ],
-        },
-        {
-          kind: 'astuce',
-          label: '💡 En pratique, dans un tableau de données',
-          text:
-            'Dans un tableau de mesures, choisis des valeurs prises à **intervalles de temps égaux**. La ' +
-            'variable augmente alors à pas constant. Puis calcule le rapport de deux valeurs **qui se ' +
-            'suivent**. Si ce rapport reste à peu près constant, la situation se modélise par $f(t) = b ' +
-            '\\cdot a^{t}$. Ici, $a$ est une valeur approchée de ce rapport et $b$ la valeur de départ (celle ' +
-            'lue en $t=0$). Attention : c\'est bien le **rapport** qu\'il faut calculer, jamais la différence ' +
-            '! Une différence constante signale plutôt un modèle linéaire.',
-        },
-        {
-          kind: 'illustration',
-          illustration: {
-            kind: 'curvePlot',
-            curves: [{ fn: (t) => 100 * Math.pow(1.5, t), tone: 'accent', xMin: 0, xMax: 3.5 }],
-            xMin: -0.4,
-            xMax: 3.6,
-            xTicks: [1, 2, 3],
-            fixedYRange: { min: -40, max: 420 },
-            textLabels: [
-              { x: 0.15, y: 330, text: 'Q(t)=100·1,5ᵗ', tone: 'accent', anchor: 'start' },
-              { x: 0.5, y: 190, text: '×1,5', tone: 'good', anchor: 'middle' },
-              { x: 1.5, y: 260, text: '×1,5', tone: 'good', anchor: 'middle' },
-              { x: 2.5, y: 370, text: '×1,5', tone: 'good', anchor: 'middle' },
-              { x: 0.05, y: 55, text: '100', tone: 'accent', anchor: 'start' },
-              { x: 1.05, y: 105, text: '150', tone: 'accent', anchor: 'start' },
-              { x: 2.05, y: 168, text: '225', tone: 'accent', anchor: 'start' },
-              { x: 3.05, y: 258, text: '337,5', tone: 'accent', anchor: 'start' },
-            ],
-            points: [
-              { x: 0, y: 100, label: '', tone: 'accent' },
-              { x: 1, y: 150, label: '', tone: 'accent' },
-              { x: 2, y: 225, label: '', tone: 'accent' },
-              { x: 3, y: 337.5, label: '', tone: 'accent' },
-            ],
-            xAxisLabel: 't',
-            yAxisLabel: 'Q',
-            caption:
-              'Quatre mesures prises à intervalles de temps égaux : 100, 150, 225 et 337,5. Les ' +
-              '**différences** (+50, +75, +112,5) ne sont pas constantes. Mais les **rapports** le sont : ' +
-              '$\\dfrac{150}{100} = \\dfrac{225}{150} = \\dfrac{337{,}5}{225} = 1{,}5$. Le modèle est donc ' +
-              'exponentiel, de facteur $a = 1{,}5$ et de valeur de départ $b = 100$. D\'où $Q(t) = 100 \\cdot ' +
-              '1{,}5^t$, la courbe qui passe exactement par les quatre points.',
-          },
-        },
-        {
-          kind: 'atelier',
-          tag: 'rapports-differences-widget',
-          label: 'Manipule toi-même — rapports ou différences ?',
-          caption:
-            'Pour chaque tableau de mesures prises à pas constant, compare la ligne des différences et celle ' +
-            'des rapports. Laquelle est constante ? Le verdict et le modèle, f(t) = m·t + p ou Q(t) = Q₀·rᵗ, ' +
-            's\'affichent quand l\'un des deux existe. Attention aux pas de 2 ou 3 unités et aux tableaux qui ' +
-            'commencent en t = 1.',
-        },
-        {
-          kind: 'entrainement',
-          title: 'Modèle exponentiel lu dans un tableau',
-          generatorId: '6gen147',
-          description: [
-            'Quatre mesures prises à intervalles égaux (bactéries, médicament, capital, machine…) : calcule ' +
-            'les rapports successifs. Décide entre modèle exponentiel et modèle linéaire, puis trouve b et a ' +
-            'de f(t) = b·aᵗ. Attention : si les mesures sont prises toutes les deux unités, le rapport vaut ' +
-            'a². Puis prévois une valeur.',
-          ],
-          chantier: '6e-6h',
-          whereLabel: '6e (6h) → « 147. Modèle exponentiel lu dans un tableau »',
-        },
-        {
-          kind: 'exempleLibre',
-          blocks: [
-            {
-              kind: 'para',
-              text: 'Une population de 1000 individus croît de 5 % par an : $Q(t) = 1000 \\cdot 1{,}05^t$.',
-            },
-            { kind: 'para', text: 'Après 10 ans : $Q(10) = 1000 \\cdot 1{,}05^{10} \\approx 1629$ individus.' },
-          ],
-        },
-        {
-          kind: 'astuce',
-          label: '💡 Doublements : remonter le temps',
-          text:
-            'Quand une quantité double à chaque période, reculer de $k$ périodes revient à la **diviser** ' +
-            'par $2^k$. Un nénuphar double chaque jour et couvre tout l\'étang le jour 30. Il en couvrait la ' +
-            'moitié le jour 29 et le quart le jour 28. Il en couvrait seulement $\\dfrac{1}{2^{k}}$ de ' +
-            'l\'étang le jour $30 - k$. De même pour une demi-vie : $k$ demi-vies divisent la quantité par $2^k$.',
+          text: R`Un modèle exponentiel pur, $Q_0 \cdot r^t$, grandit ou diminue sans fin (point [[#reconnaitre-exponentielle]]). Beaucoup de grandeurs réelles se rapprochent pourtant d'une valeur limite. Ce point montre comment l'exponentielle décrit aussi ces situations.`,
         },
         { kind: 'subheading', text: 'Modèle de saturation' },
         {
@@ -2642,7 +3108,7 @@ export const fonctionsExponentielles: ChapterContent = {
             'courant. Elle s\'approche de 100 % de la population sans jamais l\'atteindre parfaitement. Une ' +
             'épidémie qui sature, un objet qui refroidit vers la température de la pièce : même logique. ' +
             'C\'est ce que décrit $p(t) = 1 - e^{-0{,}1t}$. Le terme $e^{-0{,}1t}$ décroît vers 0, comme dans ' +
-            'l\'exemple de la radioactivité vu plus haut. Donc $p(t)$ grimpe vers 1 sans jamais y arriver ' +
+            'l\'exemple de la radioactivité (point [[#courbe-exponentielle]]). Donc $p(t)$ grimpe vers 1 sans jamais y arriver ' +
             'tout à fait.',
         },
         {
@@ -2686,8 +3152,8 @@ export const fonctionsExponentielles: ChapterContent = {
           label: 'Manipule toi-même — un seul modèle, deux visages',
           caption:
             'Passe de la croissance libre à la saturation et règle les paramètres. Déplace le curseur t pour ' +
-            'lire la valeur à un instant précis. Les réglages de départ reprennent les deux exemples déjà ' +
-            'résolus ci-dessus.',
+            'lire la valeur à un instant précis. Les réglages de départ reprennent l\'exemple 100·1,5ᵗ du point [[#reconnaitre-exponentielle]] ' +
+            'et la saturation résolue ci-dessus.',
         },
         {
           kind: 'astuce',
@@ -2696,6 +3162,18 @@ export const fonctionsExponentielles: ChapterContent = {
             'Pour répondre à « à partir de quel instant $t$ la quantité dépasse-t-elle un seuil donné ? », ' +
             'isole le terme exponentiel. Puis utilise le logarithme népérien à la calculatrice. C\'est la ' +
             'seule situation du chapitre où ln sert vraiment en pratique.',
+        },
+        {
+          kind: 'exemple',
+          badge: 'un pneu qui se dégonfle',
+          formula: R`Un pneu de vélo a une petite fuite. Sa pression vaut $p(t) = 2 + 4e^{-0{,}25t}$, en bar, avec $t$ en heures. Vers quelle pression tend-elle ? Après combien de temps descend-elle à 3 bar ?`,
+          steps: [
+            { tag: 'au départ', text: R`$p(0) = 2 + 4 \cdot e^0 = 6$` },
+            { tag: 'le terme exponentiel tend vers 0', text: R`$e^{-0{,}25t} \to 0$, donc $p(t) \to 2$ : la droite $y = 2$ est asymptote horizontale` },
+            { tag: 'isoler le terme exponentiel', text: R`$2 + 4e^{-0{,}25t} = 3 \iff e^{-0{,}25t} = \dfrac{1}{4}$` },
+            { tag: 'touche ln de la calculatrice', text: R`Le nombre $y$ tel que $e^y = \dfrac{1}{4}$ vaut $\ln\left(\dfrac{1}{4}\right) \approx -1{,}386$ ([[6e-6h/fonctions-logarithmes#logarithme-neperien]]). Donc $-0{,}25t \approx -1{,}386$, et $t \approx 5{,}55$.` },
+          ],
+          result: { tag: 'résultat', text: R`la pression tend vers 2 bar ; elle atteint 3 bar après environ $5{,}55$ h, soit à peu près 5 h 33 min` },
         },
         { kind: 'subheading', text: 'Plafond ou plancher : le modèle T(t) = L + C·qᵗ' },
         {
@@ -2907,6 +3385,8 @@ export const fonctionsExponentielles: ChapterContent = {
           { text: '$a^r \\cdot a^s = a^{r+s} \\qquad \\dfrac{a^r}{a^s} = a^{r-s}$', condition: '$a > 0$, $r, s$ réels' },
           { text: '$(a \\cdot b)^r = a^r \\cdot b^r \\qquad (a^r)^s = a^{r \\cdot s}$', condition: '$a, b > 0$' },
           { text: '$a^x > 0 \\qquad a^{-x} = \\dfrac{1}{a^x}$', condition: 'pour tout réel $x$' },
+          { text: '$1^x = 1 \\qquad 0^x = 0$', condition: 'pour tout réel $x$ ; pour $0^x$, seulement si $x > 0$' },
+          { text: '$\\text{dom}\\,\\exp_a = \\mathbb{R} \\qquad \\text{im}\\,\\exp_a = \\mathbb{R}_0^+$', condition: 'courbe par $(0\\,;1)$ et $(1\\,;a)$, asymptote $y = 0$' },
         ],
       },
       {
@@ -3021,7 +3501,7 @@ export const fonctionsExponentielles: ChapterContent = {
       'À retenir : l\'exponentielle domine toujours tout polynôme en $+\\infty$. Pour les équations et ' +
       'les inéquations, tu raisonnes en rendant les bases égales ou par substitution. Jamais par ' +
       'logarithme, pas encore à ce stade. Dans ce chapitre, $\\ln$ ne sert qu\'avec la touche de la ' +
-      'calculatrice. Elle sert à trouver un instant précis dans un problème (point [[#problemes]]).',
+      'calculatrice. Elle sert à trouver un instant précis dans un problème (point [[#modeles-exponentiels]]).',
     entrainement: {
       kind: 'entrainement',
       title: 'Quiz vrai/faux : réviser tout le chapitre',

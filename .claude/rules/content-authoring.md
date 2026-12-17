@@ -334,7 +334,7 @@ Leçons du deuxième redécoupage (6e (6h) « Nombres complexes », 9 → 15 poi
 - renvois des générateurs : réattribuer PAR SENS (une addition vers le point « addition », un quotient vers « inverse et
   quotient »), pas par simple décalage de numéro — y compris les renvois groupés (`cours(n)` de 6gen42) ;
 - tests par chapitre : copier `purs.mjs` / `navigateur.mjs` en `purs-<chapitre>.mjs` / `navigateur-<chapitre>.mjs` (ceux
-  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`, `integrales`, `combinatoire`, `variables-aleatoires`, `lieux`, `coniques`, `logarithmes`, `reciproques`) et découpe
+  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`, `integrales`, `combinatoire`, `variables-aleatoires`, `lieux`, `coniques`, `logarithmes`, `reciproques`, `exponentielles`) et découpe
   les captures en tranches de 7 500 px.
 
 Leçons du troisième redécoupage (6e (6h) « Les probabilités », 4 → 12 points, 3 anciens points éclatés sur 4) :
@@ -471,6 +471,25 @@ Leçons du redécoupage des « Fonctions réciproques & cyclométriques » (6e (
 - `purs-*.mjs` écrit ET efface ses copies `__ancien__…` dans `src/` : deux `purs-*.mjs` lancés en même temps se cassent l'un
   l'autre (fichier effacé pendant le chargement) — toujours les lancer l'un après l'autre ;
 - `chapitre.mjs` : `CHAPITRE_VERIF=reciproques`.
+
+Leçons du redécoupage des « Fonctions exponentielles » (6e (6h), 7 → 12 points, 3 anciens points éclatés, 17/12/2026) :
+- un ancien point 1 « fourre-tout » (définition, graphique, puissances ET limites) s'éclate en plusieurs points ; son héritier
+  PRINCIPAL est celui qui garde son titre, sa vidéo et ses cartes de générateurs (`limites` → `calcul-limites`, point 8), même s'il
+  vient loin dans le nouvel ordre : un lien partagé `#limites` mène ainsi aux limites ;
+- un point peut ENTRELACER les blocs de deux anciens points (`calcul-limites` : dominance de `limites`, puis « Retour aux limites » et
+  L'Hôpital de `derivee`, puis les cartes de `limites`) : seul l'ordre relatif de chaque ancien point compte ; les renvois « au point
+  [[#derivee]] » devenus internes s'écrivent « plus bas dans ce point » ⁄ « au début de ce point » (retouches annoncées) ;
+- liens d'AUTRES chapitres vers un point éclaté : réattribués PAR SENS vers plusieurs héritiers (règles des puissances, dominance,
+  modèle…) ; le `purs-*.mjs` du chapitre qui porte ces liens les ramène à l'ancien id avant de comparer (`versAvantExp` dans
+  `purs-logarithmes.mjs`) ;
+- renvois des corrigés : quand les copies 6e (4h) importent les anciennes constantes (`COURS_DERIVEE`, `COURS_INEQUATIONS`), créer un
+  JEU COMPLET de constantes suffixées par point (`COURS_*_EXP`, une par point), retirer toutes les autres anciennes et remplacer chaque
+  usage de l'année redécoupée ligne par ligne (script avec une table « ligne → constante » et assertions) ; le même renvoi « (cours,
+  point 4) » peut garder son numéro tout en changeant de sens (positivité : ancien point « équations », nouveau point « puissances ») ;
+- un point gardé peut recevoir un encart « À quoi ça sert ? » à la fin (`application`) : `purs-*.mjs` l'accepte ; des questions de
+  compréhension NOUVELLES dans des héritiers se listent à part (`COMPREHENSION_NOUVELLES`) pour que la comparaison « toutes
+  retrouvées, aucune en plus » reste stricte ;
+- `chapitre.mjs` : `CHAPITRE_VERIF=exponentielles`.
 
 ## Chapitres autonomes : jamais de numéro de chapitre, liens nommés, champ `utilise`
 

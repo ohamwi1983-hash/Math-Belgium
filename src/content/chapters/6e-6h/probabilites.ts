@@ -1206,7 +1206,7 @@ export const probabilites: ChapterContent = {
       ],
       origineCartes: ['tiragesarbres:3', null, null],
       utilise: [
-        { cible: '6e-6h/fonctions-exponentielles#limites', poids: 'utile', rappel: 'Le nombre $e \\approx 2{,}718$ est la base de l\'exponentielle $e^x$.' },
+        { cible: '6e-6h/fonctions-exponentielles#deriver-exponentielle', poids: 'utile', rappel: 'Le nombre $e \\approx 2{,}718$ est la base de l\'exponentielle $e^x$.' },
       ],
       origineBlocs: ['tiragesarbres:19', 'tiragesarbres:20', 'tiragesarbres:21', 'tiragesarbres:22', 'tiragesarbres:23', 'tiragesarbres:24', 'tiragesarbres:25', 'tiragesarbres:26', 'tiragesarbres:27', 'tiragesarbres:28'],
       blocks: [

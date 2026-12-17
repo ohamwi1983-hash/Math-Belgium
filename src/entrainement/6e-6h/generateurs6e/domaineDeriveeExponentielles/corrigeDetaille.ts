@@ -3,7 +3,7 @@ import type { EtapeCorrection, FragmentConsigne, LigneCalcul } from "../../../ex
 import { calcul, latex, ligne, piege, resultat, texte, utilise } from "../../../export/corrigeTableau";
 import { phaseApres, phaseInitiale, type PhaseDomaineDeriveeExponentielle } from "../../moteur6e/typesDomaineDeriveeExponentielles";
 import { formatEnsembleReelLatex } from "../../ui6e/formatEnsembleReel";
-import { COURS_DERIVEE, coefDevant, finaliser, frac, justif, sansRepetition, sommeTermes } from "../../ui6e/corrigeExponentielles1";
+import { COURS_DERIVER_EXP, COURS_PUISSANCES_EXP, coefDevant, finaliser, frac, justif, sansRepetition, sommeTermes } from "../../ui6e/corrigeExponentielles1";
 
 /**
  * Corrigé détaillé « comme au tableau » de `6gen7` (domaine et dérivée de fonctions exponentielles)
@@ -101,7 +101,7 @@ function lignesChaine(b: string, u: string, uPrime: string, uPrimeSimple: string
 }
 
 const utiliseChaine = (sq: string, b: string): EtapeCorrection =>
-  utilise(sq, [texte("Dérivée d'une exponentielle composée : "), latex(b === "e" ? "\\big(e^{u(x)}\\big)'=u'(x)\\cdot e^{u(x)}" : "\\big(a^{u(x)}\\big)'=u'(x)\\cdot a^{u(x)}\\cdot\\ln(a)"), texte(` ${COURS_DERIVEE}.`)]);
+  utilise(sq, [texte("Dérivée d'une exponentielle composée : "), latex(b === "e" ? "\\big(e^{u(x)}\\big)'=u'(x)\\cdot e^{u(x)}" : "\\big(a^{u(x)}\\big)'=u'(x)\\cdot a^{u(x)}\\cdot\\ln(a)"), texte(` ${COURS_DERIVER_EXP}.`)]);
 
 // ---------------------------------------------------------------------------- domaine
 
@@ -111,7 +111,7 @@ function etapesDomaine(e: Ex, sq: string): EtapeCorrection[] {
   if (e.famille === "B" && e.sousType === "racine") {
     const k = e.k;
     return [
-      utilise(sq, [texte("Une exponentielle est définie pour tout exposant ; la racine carrée exige un radicande positif ou nul "), texte(`${COURS_DERIVEE}.`)]),
+      utilise(sq, [texte("Une exponentielle est définie pour tout exposant ; la racine carrée exige un radicande positif ou nul "), texte(`${COURS_DERIVER_EXP}.`)]),
       calcul(sq, [ligne(`x^2-${k * k}\\geq 0`, "radicande positif ou nul"), ligne(`x^2\\geq ${k * k}`, `on ajoute ${k * k}`), ligne(`|x|\\geq ${k}`, "on prend la racine carrée"), ligne(`x\\leq -${k}\\ \\text{ou}\\ x\\geq ${k}`, "distance à 0 au moins " + k)]),
       res,
       piege(sq, [texte("La racine de "), latex(`x^2\\geq ${k * k}`), texte(" donne deux demi-droites, pas seulement "), latex(`x\\geq ${k}`), texte(".")]),
@@ -120,21 +120,21 @@ function etapesDomaine(e: Ex, sq: string): EtapeCorrection[] {
   if (e.famille === "B") {
     const den = sommeTermes([[e.p, "x"], [e.q, ""]]);
     return [
-      utilise(sq, [texte("Une exponentielle est définie pour tout exposant ; une fraction exige un dénominateur non nul "), texte(`${COURS_DERIVEE}.`)]),
+      utilise(sq, [texte("Une exponentielle est définie pour tout exposant ; une fraction exige un dénominateur non nul "), texte(`${COURS_DERIVER_EXP}.`)]),
       calcul(sq, sansRepetition([ligne(`${den}\\neq 0`, "dénominateur de l'exposant"), ...(e.q !== 0 ? [ligne(`${kx(e.p)}\\neq ${-e.q}`, e.q > 0 ? `on soustrait ${e.q}` : `on ajoute ${-e.q}`)] : []), ...(e.p !== 1 ? [ligne(`x\\neq ${frac(-e.q, e.p)}`, `on divise par ${e.p}`)] : [])])),
       res,
     ];
   }
   if (e.famille === "D" && e.sousType === "f") {
     return [
-      utilise(sq, [texte("Un quotient exige un dénominateur non nul ; le numérateur, une somme d'exponentielle et de constante, est défini partout "), texte(`${COURS_DERIVEE}.`)]),
+      utilise(sq, [texte("Un quotient exige un dénominateur non nul ; le numérateur, une somme d'exponentielle et de constante, est défini partout "), texte(`${COURS_DERIVER_EXP}.`)]),
       calcul(sq, sansRepetition([ligne(`${kx(e.k)}\\neq 0`, "dénominateur non nul"), ...(e.k !== 1 ? [ligne("x\\neq 0", `on divise par ${e.k}`)] : [])])),
       res,
     ];
   }
   if (e.famille === "C" && e.sousType === "e") {
     return [
-      utilise(sq, [texte("La racine carrée de l'exposant exige "), latex("x\\geq 0"), texte(" ; le reste est défini partout "), texte(`${COURS_DERIVEE}.`)]),
+      utilise(sq, [texte("La racine carrée de l'exposant exige "), latex("x\\geq 0"), texte(" ; le reste est défini partout "), texte(`${COURS_DERIVER_EXP}.`)]),
       calcul(sq, [ligne("x\\geq 0", [texte("pour que "), latex("\\sqrt{x}"), texte(" existe")])]),
       res,
       piege(sq, [texte("La racine est cachée dans l'exposant : "), latex("e^{\\sqrt{x}}"), texte(" n'existe pas pour "), latex("x<0"), texte(".")]),
@@ -143,7 +143,7 @@ function etapesDomaine(e: Ex, sq: string): EtapeCorrection[] {
   if (e.famille === "F" && e.trig === "arccos") {
     const r = Math.round(Math.sqrt(e.k));
     return [
-      utilise(sq, [latex("\\arccos(w)"), texte(" exige "), latex("-1\\leq w\\leq 1"), texte(" ; une exponentielle est strictement positive et croissante "), texte(`${COURS_DERIVEE}.`)]),
+      utilise(sq, [latex("\\arccos(w)"), texte(" exige "), latex("-1\\leq w\\leq 1"), texte(" ; une exponentielle est strictement positive et croissante "), texte(`${COURS_DERIVER_EXP}.`)]),
       calcul(sq, [
         ligne(`e^{x^2-${e.k}}>0>-1`, "la condition de gauche est toujours vraie"),
         ligne(`e^{x^2-${e.k}}\\leq 1=e^{0}`, "condition de droite"),
@@ -168,7 +168,7 @@ function etapesDomaine(e: Ex, sq: string): EtapeCorrection[] {
   }
   lignes.push(ligne(`\\mathrm{dom}\\,f=\\mathbb{R}`, lignes.length > 0 ? "aucune restriction" : e.famille === "F" ? "cosinus et exponentielle sont définis pour tout réel" : "exponentielles, polynômes, sinus et cosinus sont définis pour tout réel"));
   return [
-    utilise(sq, [texte("Une exponentielle est définie pour tout exposant et n'est jamais nulle ; seul un dénominateur nul ou une racine pourraient restreindre le domaine "), texte(`${COURS_DERIVEE}.`)]),
+    utilise(sq, [texte("Une exponentielle est définie pour tout exposant et n'est jamais nulle ; seul un dénominateur nul ou une racine pourraient restreindre le domaine "), texte(`${COURS_DERIVER_EXP}.`)]),
     calcul(sq, lignes),
     res,
   ];
@@ -258,7 +258,7 @@ function etapesA(e: ExerciceDomaineDeriveeA): EtapeCorrection[] {
   const w = `${b}^{${p}}-${e.c}`;
   const wp = produit(e.m, lnDe(b), `${b}^{${p}}`);
   return [
-    utilise("b", [texte("Dérivée d'un carré, "), latex("\\big(w^2\\big)'=2w\\cdot w'"), texte(", puis dérivée de l'exponentielle composée "), latex(b === "e" ? "(e^{u})'=u'\\,e^{u}" : "(a^{u})'=u'\\,a^{u}\\ln(a)"), texte(` ${COURS_DERIVEE}.`)]),
+    utilise("b", [texte("Dérivée d'un carré, "), latex("\\big(w^2\\big)'=2w\\cdot w'"), texte(", puis dérivée de l'exponentielle composée "), latex(b === "e" ? "(e^{u})'=u'\\,e^{u}" : "(a^{u})'=u'\\,a^{u}\\ln(a)"), texte(` ${COURS_DERIVER_EXP}.`)]),
     calcul(
       "b",
       sansRepetition([
@@ -281,7 +281,7 @@ function etapesB(e: ExerciceDomaineDeriveeB): EtapeCorrection[] {
     const v = `x^2-${e.k * e.k}`;
     const r = `\\sqrt{${v}}`;
     return [
-      utilise("b", [texte("Deux dérivations imbriquées : "), latex("\\big(a^{u}\\big)'=u'\\cdot a^{u}\\cdot\\ln(a)"), texte(" avec "), latex(`u=${r}`), texte(", et "), latex("\\big(\\sqrt{v}\\big)'=\\dfrac{v'}{2\\sqrt{v}}"), texte(` ${COURS_DERIVEE}.`)]),
+      utilise("b", [texte("Deux dérivations imbriquées : "), latex("\\big(a^{u}\\big)'=u'\\cdot a^{u}\\cdot\\ln(a)"), texte(" avec "), latex(`u=${r}`), texte(", et "), latex("\\big(\\sqrt{v}\\big)'=\\dfrac{v'}{2\\sqrt{v}}"), texte(` ${COURS_DERIVER_EXP}.`)]),
       calcul("b", lignesChaine(b, r, `\\dfrac{2x}{2${r}}`, `\\dfrac{x}{${r}}`, fin)),
       resultat("b", [latex(`f'(x)=${fin}`)]),
       piege("b", [texte("Ne pas oublier la dérivée de l'exposant "), latex(r), texte(" : elle fait apparaître "), latex(`\\dfrac{x}{${r}}`), texte(".")]),
@@ -294,7 +294,7 @@ function etapesB(e: ExerciceDomaineDeriveeB): EtapeCorrection[] {
   const enveloppe = (t: string) => (t === "x" ? "x" : `(${t})`);
   const brut = `\\dfrac{${coefDevant(e.m)}${enveloppe(D)}-${coefDevant(e.p)}${enveloppe(N)}}{${D2}}`;
   return [
-    utilise("b", [latex("\\big(a^{u}\\big)'=u'\\cdot a^{u}\\cdot\\ln(a)"), texte(" avec "), latex(`u=\\dfrac{${N}}{${D}}`), texte(", dérivée par la règle du quotient "), latex("\\left(\\dfrac{N}{D}\\right)'=\\dfrac{N'D-ND'}{D^2}"), texte(` ${COURS_DERIVEE}.`)]),
+    utilise("b", [latex("\\big(a^{u}\\big)'=u'\\cdot a^{u}\\cdot\\ln(a)"), texte(" avec "), latex(`u=\\dfrac{${N}}{${D}}`), texte(", dérivée par la règle du quotient "), latex("\\left(\\dfrac{N}{D}\\right)'=\\dfrac{N'D-ND'}{D^2}"), texte(` ${COURS_DERIVER_EXP}.`)]),
     calcul("b", lignesChaine(b, `\\dfrac{${N}}{${D}}`, brut, `\\dfrac{${c}}{${D2}}`, fin)),
     resultat("b", [latex(`f'(x)=${fin}`)]),
     piege("b", [texte("La dérivée de l'exposant se calcule avec la règle du quotient, pas en dérivant séparément numérateur et dénominateur.")]),
@@ -340,10 +340,10 @@ function etapesC(e: ExerciceDomaineDeriveeC): EtapeCorrection[] {
     lignesFin.push(ligne(`=${fin}`, e.trig === "sin" ? "on ordonne les facteurs" : "règle des signes"));
   }
   const etapes: EtapeCorrection[] = [
-    utilise("b", [latex("f(x)=u(x)\\cdot v(x)"), texte(" avec "), latex(`u(x)=${u}`), texte(" et "), latex(`v(x)=${v}`), texte(" : on dérive chaque facteur séparément "), texte(`${COURS_DERIVEE}.`)]),
+    utilise("b", [latex("f(x)=u(x)\\cdot v(x)"), texte(" avec "), latex(`u(x)=${u}`), texte(" et "), latex(`v(x)=${v}`), texte(" : on dérive chaque facteur séparément "), texte(`${COURS_DERIVER_EXP}.`)]),
     calcul("b", [...ligneUp, ...ligneVp]),
     resultat("b", [latex(`u'(x)=${up}`), texte(" et "), latex(`v'(x)=${vp}`)]),
-    utilise("c", [texte("Règle du produit "), latex("(uv)'=u'v+uv'"), texte(` ${COURS_DERIVEE}.`)]),
+    utilise("c", [texte("Règle du produit "), latex("(uv)'=u'v+uv'"), texte(` ${COURS_DERIVER_EXP}.`)]),
     calcul("c", sansRepetition([ligne("f'(x)=u'(x)\\,v(x)+u(x)\\,v'(x)", "règle du produit"), ...(subst ? [ligne(`=${subst}`, "on remplace")] : []), ...lignesFin])),
     resultat("c", [latex(`f'(x)=${fin}`)]),
   ];
@@ -402,10 +402,10 @@ function etapesD(e: ExerciceDomaineDeriveeD): EtapeCorrection[] {
     suite.push(ligne(`=${fin}`, "on distribue le signe −"));
   }
   return [
-    utilise("b", [latex("f(x)=\\dfrac{N(x)}{D(x)}"), texte(" avec "), latex(`N(x)=${N}`), texte(" et "), latex(`D(x)=${D}`), texte(" : on dérive chacun séparément "), texte(`${COURS_DERIVEE}.`)]),
+    utilise("b", [latex("f(x)=\\dfrac{N(x)}{D(x)}"), texte(" avec "), latex(`N(x)=${N}`), texte(" et "), latex(`D(x)=${D}`), texte(" : on dérive chacun séparément "), texte(`${COURS_DERIVER_EXP}.`)]),
     calcul("b", sansRepetition([...lN, ...lD])),
     resultat("b", [latex(`N'(x)=${Np}`), texte(" et "), latex(`D'(x)=${Dp}`)]),
-    utilise("c", [texte("Règle du quotient "), latex("\\left(\\dfrac{N}{D}\\right)'=\\dfrac{N'D-ND'}{D^2}"), texte(` ${COURS_DERIVEE}.`)]),
+    utilise("c", [texte("Règle du quotient "), latex("\\left(\\dfrac{N}{D}\\right)'=\\dfrac{N'D-ND'}{D^2}"), texte(` ${COURS_DERIVER_EXP}.`)]),
     calcul("c", sansRepetition([ligne("f'(x)=\\dfrac{N'(x)\\,D(x)-N(x)\\,D'(x)}{D(x)^2}", "règle du quotient"), ...suite])),
     resultat("c", [latex(`f'(x)=${fin}`)]),
     piege("c", [texte("L'ordre compte au numérateur : "), latex("N'D-ND'"), texte(", jamais "), latex("ND'-N'D"), texte(".")]),
@@ -425,28 +425,28 @@ function etapesE(e: ExerciceDomaineDeriveeE): EtapeCorrection[] {
     const h = formeGA(e.h);
     const diff = coeffsGA(e.g).map((c, i) => c - coeffsGA(e.h)[i]) as [number, number, number, number];
     simple = `${b}^{${polyLatex(diff)}}`;
-    outilS = [latex("\\dfrac{a^{m}}{a^{n}}=a^{m-n}"), texte(` ${COURS_DERIVEE}.`)];
+    outilS = [latex("\\dfrac{a^{m}}{a^{n}}=a^{m-n}"), texte(` ${COURS_PUISSANCES_EXP}.`)];
     lS.push(ligne(`f(x)=${b}^{${g}-${par(h)}}`, justif("car ", { l: "\\dfrac{a^{m}}{a^{n}}=a^{m-n}" })), ligne(`=${simple}`, "on réduit l'exposant"));
     const dp = deriveePoly(diff);
-    outilD = [texte("Dérivée d'une exponentielle composée : "), latex(b === "e" ? "\\big(e^{u}\\big)'=u'\\,e^{u}" : "\\big(a^{u}\\big)'=u'\\,a^{u}\\ln(a)"), texte(` ${COURS_DERIVEE}.`)];
+    outilD = [texte("Dérivée d'une exponentielle composée : "), latex(b === "e" ? "\\big(e^{u}\\big)'=u'\\,e^{u}" : "\\big(a^{u}\\big)'=u'\\,a^{u}\\ln(a)"), texte(` ${COURS_DERIVER_EXP}.`)];
     if (dp.every((c) => c === 0)) {
       lD.push(ligne(`f(x)=${simple}`, "l'exposant est une constante"), ligne("f'(x)=0", "dérivée d'une constante"));
     } else lD.push(...lignesChaine(b, polyLatex(diff), polyLatex(dp), null, fin));
   } else if (e.sousType === "m") {
     const b = baseDe(e.base, e.baseEstE);
     simple = `1-${b}^{-x}`;
-    outilS = [texte("On sépare la fraction, "), latex("\\dfrac{A-B}{C}=\\dfrac{A}{C}-\\dfrac{B}{C}"), texte(", puis "), latex("\\dfrac{1}{a^{x}}=a^{-x}"), texte(` ${COURS_DERIVEE}.`)];
+    outilS = [texte("On sépare la fraction, "), latex("\\dfrac{A-B}{C}=\\dfrac{A}{C}-\\dfrac{B}{C}"), texte(", puis "), latex("\\dfrac{1}{a^{x}}=a^{-x}"), texte(` ${COURS_PUISSANCES_EXP}.`)];
     lS.push(ligne(`f(x)=\\dfrac{${b}^{x}}{${b}^{x}}-\\dfrac{1}{${b}^{x}}`, "on sépare la fraction"), ligne(`=${simple}`, justif("car ", { l: "\\dfrac{1}{a^{x}}=a^{-x}" })));
-    outilD = [latex(b === "e" ? "(e^{-x})'=-e^{-x}" : "(a^{-x})'=-\\ln(a)\\cdot a^{-x}"), texte(` ${COURS_DERIVEE}.`)];
+    outilD = [latex(b === "e" ? "(e^{-x})'=-e^{-x}" : "(a^{-x})'=-\\ln(a)\\cdot a^{-x}"), texte(` ${COURS_DERIVER_EXP}.`)];
     lD.push(ligne(`f'(x)=0-\\left(-${produit(1, lnDe(b), `${b}^{-x}`)}\\right)`, "la constante 1 a une dérivée nulle"), ligne(`=${fin}`, "on distribue le signe −"));
   } else {
     const q = `\\dfrac{${e.base1}}{${e.base2}}`;
     const inv = `\\dfrac{1}{${e.base2}}`;
     const cT = e.c === 1 ? "" : `${e.c}\\cdot `;
     simple = `\\left(${q}\\right)^{x}-${cT}\\left(${inv}\\right)^{x}`;
-    outilS = [texte("On sépare la fraction, puis "), latex("\\dfrac{a^{x}}{b^{x}}=\\left(\\dfrac{a}{b}\\right)^{x}"), texte(` ${COURS_DERIVEE}.`)];
+    outilS = [texte("On sépare la fraction, puis "), latex("\\dfrac{a^{x}}{b^{x}}=\\left(\\dfrac{a}{b}\\right)^{x}"), texte(` ${COURS_PUISSANCES_EXP}.`)];
     lS.push(ligne(`f(x)=\\dfrac{${e.base1}^{x}}{${e.base2}^{x}}-\\dfrac{${e.c}}{${e.base2}^{x}}`, "on sépare la fraction"), ligne(`=${simple}`, justif("car ", { l: "\\dfrac{a^{x}}{b^{x}}=\\left(\\dfrac{a}{b}\\right)^{x}" })));
-    outilD = [latex("(a^{x})'=\\ln(a)\\cdot a^{x}"), texte(" pour chaque terme "), texte(`${COURS_DERIVEE}.`)];
+    outilD = [latex("(a^{x})'=\\ln(a)\\cdot a^{x}"), texte(" pour chaque terme "), texte(`${COURS_DERIVER_EXP}.`)];
     lD.push(ligne(`f'(x)=${fin}`, justif("on dérive terme à terme, ", { l: "(a^{x})'=\\ln(a)\\cdot a^{x}" })));
   }
   return [
@@ -465,7 +465,7 @@ function etapesF(e: ExerciceDomaineDeriveeF): EtapeCorrection[] {
   const fin = deriveeFinaleLatex(e);
   const ext = e.trig === "cos" ? "-\\sin(w)" : "-\\dfrac{1}{\\sqrt{1-w^2}}";
   return [
-    utilise("b", [texte("Règle de la chaîne à trois niveaux : "), latex(e.trig === "cos" ? "(\\cos w)'=-w'\\sin w" : "(\\arccos w)'=-\\dfrac{w'}{\\sqrt{1-w^2}}"), texte(", avec "), latex(`w=${w}`), texte(" et "), latex("(e^{v})'=v'\\,e^{v}"), texte(` ${COURS_DERIVEE}.`)]),
+    utilise("b", [texte("Règle de la chaîne à trois niveaux : "), latex(e.trig === "cos" ? "(\\cos w)'=-w'\\sin w" : "(\\arccos w)'=-\\dfrac{w'}{\\sqrt{1-w^2}}"), texte(", avec "), latex(`w=${w}`), texte(" et "), latex("(e^{v})'=v'\\,e^{v}"), texte(` ${COURS_DERIVER_EXP}.`)]),
     calcul(
       "b",
       sansRepetition([

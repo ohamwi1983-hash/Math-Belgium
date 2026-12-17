@@ -43,7 +43,7 @@ export const fonctionsLogarithmes: ChapterContent = {
       ],
       origineCartes: [null, null, null],
       utilise: [
-        { cible: '6e-6h/fonctions-exponentielles#derivee', poids: 'indispensable', rappel: '$(a^x)\' = \\ln(a) \\cdot a^x$ ; comme $\\ln(e) = 1$, $(e^x)\' = e^x$. Exposant composé : $\\left(a^{f(x)}\\right)\' = f\'(x) \\cdot a^{f(x)} \\cdot \\ln(a)$. $\\ln(a)$ est, par définition, la pente de la tangente à la courbe de $a^x$ en $(0\\,;1)$ : positif si $a > 1$ (croissante), négatif si $0 < a < 1$ (décroissante).' },
+        { cible: '6e-6h/fonctions-exponentielles#deriver-exponentielle', poids: 'indispensable', rappel: '$(a^x)\' = \\ln(a) \\cdot a^x$ ; comme $\\ln(e) = 1$, $(e^x)\' = e^x$. Exposant composé : $\\left(a^{f(x)}\\right)\' = f\'(x) \\cdot a^{f(x)} \\cdot \\ln(a)$. $\\ln(a)$ est, par définition, la pente de la tangente à la courbe de $a^x$ en $(0\\,;1)$ : positif si $a > 1$ (croissante), négatif si $0 < a < 1$ (décroissante).' },
         { cible: '6e-6h/fonctions-reciproques-cyclometriques#definir-reciproque', poids: 'utile', rappel: 'f est **injective** si deux entrées différentes ne donnent jamais la même image : toute droite horizontale coupe son graphe en au plus un point. Seule une fonction bijective a une réciproque $f^{-1}$, qui « défait » f : $f^{-1}(f(x)) = x$. dom($f^{-1}$) = Image($f$) et Image($f^{-1}$) = dom($f$) ; les deux graphes sont symétriques par rapport à $y = x$. Pour trouver $f^{-1}$ : permute x et y dans $y = f(x)$, puis isole y.' },
       ],
       origineBlocs: ['proprietes:0', 'proprietes:4', 'proprietes:5', 'proprietes:6', 'proprietes:7', null, null, 'proprietes:8'],
@@ -62,7 +62,7 @@ export const fonctionsLogarithmes: ChapterContent = {
         {
           kind: 'para',
           text:
-            'On sait ([[6e-6h/fonctions-exponentielles#derivee]]) que $\\exp_a$ ($a>0$, $a \\neq 1$) ' +
+            'On sait ([[6e-6h/fonctions-exponentielles#deriver-exponentielle]]) que $\\exp_a$ ($a>0$, $a \\neq 1$) ' +
             'est strictement croissante si $a>1$. Elle est strictement décroissante si $0<a<1$. « ' +
             'Strictement » veut dire : elle monte (ou descend) toujours, sans jamais rester à plat. ' +
             'Dans les deux cas, elle est strictement monotone : elle va toujours dans le même sens. ' +
@@ -514,7 +514,7 @@ export const fonctionsLogarithmes: ChapterContent = {
       ],
       origineCartes: ['proprietes:0', null, null, 'proprietes:3'],
       utilise: [
-        { cible: '6e-6h/fonctions-exponentielles#limites', poids: 'indispensable', rappel: 'Pour $a>0$ : $a^p \\cdot a^q = a^{p+q}$, $\\dfrac{a^p}{a^q} = a^{p-q}$, $(a^p)^r = a^{pr}$, pour tous exposants réels ; $a^x$ est toujours strictement positif.' },
+        { cible: '6e-6h/fonctions-exponentielles#puissances-reelles', poids: 'indispensable', rappel: 'Pour $a>0$ : $a^p \\cdot a^q = a^{p+q}$, $\\dfrac{a^p}{a^q} = a^{p-q}$, $(a^p)^r = a^{pr}$, pour tous exposants réels ; $a^x$ est toujours strictement positif.' },
       ],
       origineBlocs: ['proprietes:1', 'proprietes:9', 'proprietes:10', 'proprietes:21', 'proprietes:22', 'proprietes:23', 'proprietes:24', 'proprietes:25', 'proprietes:26', 'proprietes:27', 'proprietes:28', null, 'proprietes:57', 'proprietes:58', 'proprietes:59', 'proprietes:60', 'proprietes:61', 'proprietes:63'],
       blocks: [
@@ -588,7 +588,7 @@ export const fonctionsLogarithmes: ChapterContent = {
               text:
                 'Prends $a>0$, $a \\neq 1$, et $x,y>0$. Toute la démonstration tient en une seule idée. ' +
                 'Réécris $x$ et $y$ comme des **puissances de la base** $a$. Puis utilise les règles de ' +
-                'calcul sur les exposants ([[6e-6h/fonctions-exponentielles#limites]]).',
+                'calcul sur les exposants ([[6e-6h/fonctions-exponentielles#puissances-reelles]]).',
             },
             {
               kind: 'para',
@@ -836,7 +836,7 @@ export const fonctionsLogarithmes: ChapterContent = {
       ],
       origineCartes: [null, null, null],
       utilise: [
-        { cible: '6e-6h/fonctions-exponentielles#limites', poids: 'indispensable', rappel: 'Pour $a>0$ : $a^p \\cdot a^q = a^{p+q}$, $\\dfrac{a^p}{a^q} = a^{p-q}$, $(a^p)^r = a^{pr}$, pour tous exposants réels ; $a^x$ est toujours strictement positif.' },
+        { cible: '6e-6h/fonctions-exponentielles#puissances-reelles', poids: 'indispensable', rappel: 'Pour $a>0$ : $a^p \\cdot a^q = a^{p+q}$, $\\dfrac{a^p}{a^q} = a^{p-q}$, $(a^p)^r = a^{pr}$, pour tous exposants réels ; $a^x$ est toujours strictement positif.' },
       ],
       origineBlocs: ['proprietes:2', 'proprietes:32', null, 'proprietes:33', 'proprietes:34', 'proprietes:35', 'proprietes:36', 'proprietes:37', 'proprietes:38', null, 'proprietes:39', 'proprietes:40', 'proprietes:41', 'proprietes:42', 'proprietes:43', 'proprietes:44', 'proprietes:62'],
       blocks: [
@@ -1144,7 +1144,7 @@ export const fonctionsLogarithmes: ChapterContent = {
       ],
       origineCartes: [null, 'proprietes:1', 'proprietes:2', null],
       utilise: [
-        { cible: '6e-6h/fonctions-exponentielles#derivee', poids: 'indispensable', rappel: '$(a^x)\' = \\ln(a) \\cdot a^x$ ; comme $\\ln(e) = 1$, $(e^x)\' = e^x$. Exposant composé : $\\left(a^{f(x)}\\right)\' = f\'(x) \\cdot a^{f(x)} \\cdot \\ln(a)$. $\\ln(a)$ est, par définition, la pente de la tangente à la courbe de $a^x$ en $(0\\,;1)$ : positif si $a > 1$ (croissante), négatif si $0 < a < 1$ (décroissante).' },
+        { cible: '6e-6h/fonctions-exponentielles#deriver-exponentielle', poids: 'indispensable', rappel: '$(a^x)\' = \\ln(a) \\cdot a^x$ ; comme $\\ln(e) = 1$, $(e^x)\' = e^x$. Exposant composé : $\\left(a^{f(x)}\\right)\' = f\'(x) \\cdot a^{f(x)} \\cdot \\ln(a)$. $\\ln(a)$ est, par définition, la pente de la tangente à la courbe de $a^x$ en $(0\\,;1)$ : positif si $a > 1$ (croissante), négatif si $0 < a < 1$ (décroissante).' },
       ],
       origineBlocs: ['proprietes:3', 'proprietes:45', 'proprietes:46', 'proprietes:47', 'proprietes:48', 'proprietes:49', null, null, 'proprietes:29', 'proprietes:30', 'proprietes:31', 'proprietes:51'],
       blocks: [
@@ -1155,9 +1155,9 @@ export const fonctionsLogarithmes: ChapterContent = {
           label: 'Le logarithme népérien : le cas particulier a = e',
           text:
             "Le nombre $e$ est la seule base pour laquelle $\\exp_a' = \\exp_a$ (voir " +
-            '[[6e-6h/fonctions-exponentielles#derivee]]). Il donne un logarithme très important : ' +
+            '[[6e-6h/fonctions-exponentielles#deriver-exponentielle]]). Il donne un logarithme très important : ' +
             '$\\log_e$, la fonction réciproque de $\\exp$. Le **logarithme népérien** $\\ln$, lui, est ' +
-            "arrivé par un tout autre chemin ([[6e-6h/fonctions-exponentielles#derivee]]). C'est le " +
+            "arrivé par un tout autre chemin ([[6e-6h/fonctions-exponentielles#deriver-exponentielle]]). C'est le " +
             "nombre qui apparaît dans la dérivée $(a^x)' = a^x \\cdot \\ln(a)$. Ces deux fonctions, " +
             "définies chacune de leur côté, sont en fait **la même**. C'est ce que dit le théorème " +
             'démontré juste après. Tu notes donc $\\ln$ plutôt que $\\log_e$. Le changement de base ' +
@@ -1196,7 +1196,7 @@ export const fonctionsLogarithmes: ChapterContent = {
               text:
                 "$= e^{\\,x \\cdot \\log_e(a)} \\cdot \\left(x \\cdot \\log_e(a)\\right)'$ — règle de la chaîne " +
                 "(dérivée d'une fonction dans une fonction), et $\\exp' = \\exp$ " +
-                '([[6e-6h/fonctions-exponentielles#derivee]])',
+                '([[6e-6h/fonctions-exponentielles#deriver-exponentielle]])',
             },
             {
               kind: 'para',
@@ -1215,7 +1215,7 @@ export const fonctionsLogarithmes: ChapterContent = {
               kind: 'para',
               text:
                 '**Deuxième calcul** : la formule déjà connue. Le cours sur les exponentielles ' +
-                '([[6e-6h/fonctions-exponentielles#derivee]]) donne directement, pour toute base $a>0$ : ' +
+                '([[6e-6h/fonctions-exponentielles#deriver-exponentielle]]) donne directement, pour toute base $a>0$ : ' +
                 "$(a^x)' = a^x \\cdot \\ln(a)$.",
             },
             {
@@ -2145,7 +2145,7 @@ export const fonctionsLogarithmes: ChapterContent = {
       origineCartes: ['derivee:0', 'derivee:1', 'derivee:2', 'derivee:3'],
       utilise: [
         { cible: '6e-6h/fonctions-reciproques-cyclometriques#deriver-reciproque', poids: 'indispensable', rappel: 'Dérivée d\'une réciproque : $(f^{-1})\'(x) = \\dfrac{1}{f\'(f^{-1}(x))}$, si $f\'(f^{-1}(x)) \\neq 0$ — la pente s\'inverse.' },
-        { cible: '6e-6h/fonctions-exponentielles#derivee', poids: 'indispensable', rappel: '$(a^x)\' = \\ln(a) \\cdot a^x$ ; comme $\\ln(e) = 1$, $(e^x)\' = e^x$. Exposant composé : $\\left(a^{f(x)}\\right)\' = f\'(x) \\cdot a^{f(x)} \\cdot \\ln(a)$.' },
+        { cible: '6e-6h/fonctions-exponentielles#deriver-exponentielle', poids: 'indispensable', rappel: '$(a^x)\' = \\ln(a) \\cdot a^x$ ; comme $\\ln(e) = 1$, $(e^x)\' = e^x$. Exposant composé : $\\left(a^{f(x)}\\right)\' = f\'(x) \\cdot a^{f(x)} \\cdot \\ln(a)$.' },
       ],
       origineBlocs: ['derivee:0', 'derivee:1', 'derivee:2', 'derivee:3', 'derivee:4', 'derivee:5', 'derivee:6', 'derivee:7', 'derivee:8', null, 'derivee:9', 'derivee:10', 'derivee:11', 'derivee:12', 'derivee:13', 'derivee:14', 'derivee:15', 'derivee:16', 'derivee:20', 'derivee:21', 'derivee:22'],
       blocks: [
@@ -2188,7 +2188,7 @@ export const fonctionsLogarithmes: ChapterContent = {
             {
               kind: 'para',
               text:
-                '**Étape 2.** On sait ([[6e-6h/fonctions-exponentielles#derivee]]) que $\\exp$ est **sa ' +
+                '**Étape 2.** On sait ([[6e-6h/fonctions-exponentielles#deriver-exponentielle]]) que $\\exp$ est **sa ' +
                 "propre dérivée** : $\\exp' = \\exp$. Tu peux donc remplacer $\\exp'$ par $\\exp$ au " +
                 "dénominateur (le bas de la fraction), sans rien changer d'autre :",
             },
@@ -2546,7 +2546,7 @@ export const fonctionsLogarithmes: ChapterContent = {
       ],
       origineCartes: ['limites:2', 'limites:3', null, null],
       utilise: [
-        { cible: '6e-6h/fonctions-exponentielles#limites', poids: 'indispensable', rappel: 'Dominance ($a > 1$) : $\\lim\\limits_{x \\to +\\infty} \\dfrac{x^n}{a^x} = 0$. Limite fondamentale : $\\lim\\limits_{x \\to 0} \\dfrac{e^x - 1}{x} = 1$.' },
+        { cible: '6e-6h/fonctions-exponentielles#calcul-limites', poids: 'indispensable', rappel: 'Dominance ($a > 1$) : $\\lim\\limits_{x \\to +\\infty} \\dfrac{x^n}{a^x} = 0$. Limite fondamentale : $\\lim\\limits_{x \\to 0} \\dfrac{e^x - 1}{x} = 1$.' },
       ],
       origineBlocs: ['limites:0', 'limites:1', 'limites:2', 'limites:3', 'limites:4', 'limites:5', 'limites:6', 'limites:7', 'limites:8', null, null, 'limites:9', 'limites:10', 'limites:11', 'limites:12', null, 'limites:13', 'limites:17', null],
       blocks: [
@@ -2681,7 +2681,7 @@ export const fonctionsLogarithmes: ChapterContent = {
           kind: 'methode',
           label: 'Classement complet des croissances',
           items: [
-            'On sait ([[6e-6h/fonctions-exponentielles#limites]]) que $e^x$ finit toujours par ' +
+            'On sait ([[6e-6h/fonctions-exponentielles#calcul-limites]]) que $e^x$ finit toujours par ' +
               'dominer tout polynôme. Ce point ajoute le troisième étage du classement. Les fonctions ' +
               'logarithmes sont, à leur tour, dominées par **toute** fonction puissance de degré plus ' +
               'grand que 0. Plus précisément, pour a>1, n>0, b>1, et x assez grand : $a^x > x^n > ' +
@@ -2893,8 +2893,8 @@ export const fonctionsLogarithmes: ChapterContent = {
       ],
       origineCartes: [null, null, 'limites:0', 'limites:1'],
       utilise: [
-        { cible: '6e-6h/fonctions-exponentielles#derivee', poids: 'indispensable', rappel: '$(a^x)\' = \\ln(a) \\cdot a^x$ ; comme $\\ln(e) = 1$, $(e^x)\' = e^x$. Exposant composé : $\\left(a^{f(x)}\\right)\' = f\'(x) \\cdot a^{f(x)} \\cdot \\ln(a)$.' },
-        { cible: '6e-6h/fonctions-exponentielles#limites', poids: 'indispensable', rappel: 'Dominance ($a > 1$) : $\\lim\\limits_{x \\to +\\infty} \\dfrac{x^n}{a^x} = 0$. Limite fondamentale : $\\lim\\limits_{x \\to 0} \\dfrac{e^x - 1}{x} = 1$.' },
+        { cible: '6e-6h/fonctions-exponentielles#deriver-exponentielle', poids: 'indispensable', rappel: '$(a^x)\' = \\ln(a) \\cdot a^x$ ; comme $\\ln(e) = 1$, $(e^x)\' = e^x$. Exposant composé : $\\left(a^{f(x)}\\right)\' = f\'(x) \\cdot a^{f(x)} \\cdot \\ln(a)$.' },
+        { cible: '6e-6h/fonctions-exponentielles#calcul-limites', poids: 'indispensable', rappel: 'Dominance ($a > 1$) : $\\lim\\limits_{x \\to +\\infty} \\dfrac{x^n}{a^x} = 0$. Limite fondamentale : $\\lim\\limits_{x \\to 0} \\dfrac{e^x - 1}{x} = 1$.' },
       ],
       origineBlocs: [null, 'proprietes:50', 'derivee:17', 'derivee:18', 'derivee:19', 'limites:14', 'limites:15', 'limites:16', 'limites:18', 'limites:19', 'limites:20', 'limites:21', 'limites:22', 'limites:23', null, null, 'limites:24', 'limites:25'],
       blocks: [
@@ -3054,7 +3054,7 @@ export const fonctionsLogarithmes: ChapterContent = {
                 "reste $\\dfrac{n \\cdot g'}{g} \\cdot g^{n} = n \\cdot g^{n-1} \\cdot g'$ : la dérivée d'une " +
                 "puissance habituelle. Si $g$ est **constante** égale à $a>0$, alors $g'=0$. Il reste " +
                 "$h' \\cdot \\ln(a) \\cdot a^{h}$ : la dérivée d'une exponentielle composée " +
-                '([[6e-6h/fonctions-exponentielles#derivee]]). La formule générale contient bien les ' +
+                '([[6e-6h/fonctions-exponentielles#deriver-exponentielle]]). La formule générale contient bien les ' +
                 'deux règles connues comme cas particuliers.',
             },
           ],
@@ -3095,7 +3095,7 @@ export const fonctionsLogarithmes: ChapterContent = {
               "autrement dit pour a=e. C'est justement ce qui rend la base e si pratique :",
             '$\\displaystyle\\lim_{u \\to 0} \\dfrac{\\ln(1+u)}{u} = 1$',
             "C'est le nombre dérivé de $\\ln$ en 1. Cette limite ressemble exactement à la limite " +
-              'fondamentale $(e^x-1)/x \\to 1$ ([[6e-6h/fonctions-exponentielles#limites]], elle aussi ' +
+              'fondamentale $(e^x-1)/x \\to 1$ ([[6e-6h/fonctions-exponentielles#calcul-limites]], elle aussi ' +
               'propre à la base e).',
           ],
         },
@@ -3244,14 +3244,14 @@ export const fonctionsLogarithmes: ChapterContent = {
         { question: '$f(x) = a + b\\ln(x - c)$ a pour asymptote $x = 2$ : que vaut c ?', reponse: '$c = 2$ : l\'argument $x - c$ s\'annule en $x = c$.' },
       ],
       utilise: [
-        { cible: '6e-6h/fonctions-exponentielles#problemes', poids: 'utile', rappel: 'Modèle $Q(t) = Q_0 \\cdot r^t$ : $r > 1$ pour une croissance, $0 < r < 1$ pour une décroissance. $T(t) = L + C \\cdot q^t$, avec $0 < q < 1$, tend vers L : asymptote $y = L$. Le maximum de $t^n \\cdot e^{-at}$ est atteint en $t = \\dfrac{n}{a}$.' },
+        { cible: '6e-6h/fonctions-exponentielles#modeles-exponentiels', poids: 'utile', rappel: 'Modèle $Q(t) = Q_0 \\cdot r^t$ : $r > 1$ pour une croissance, $0 < r < 1$ pour une décroissance. $T(t) = L + C \\cdot q^t$, avec $0 < q < 1$, tend vers L : asymptote $y = L$. Le maximum de $t^n \\cdot e^{-at}$ est atteint en $t = \\dfrac{n}{a}$.' },
       ],
       blocks: [
         { kind: 'video', title: 'Retrouver des paramètres depuis des conditions graphiques', youtubeId: 'U54C7GsoHs4' },
         {
           kind: 'para',
           text:
-            'Comme pour les exponentielles ([[6e-6h/fonctions-exponentielles#problemes]]), tu peux ' +
+            'Comme pour les exponentielles ([[6e-6h/fonctions-exponentielles#courbe-exponentielle]]), tu peux ' +
             "retrouver des paramètres inconnus d'une fonction. Un paramètre est une lettre qui " +
             "remplace un nombre fixe, comme a ou b. On les retrouve avec ce qu'on lit sur le " +
             'graphique : un point, une tangente, une asymptote. Pour une fonction du type $f(x) = a ' +
@@ -3433,7 +3433,7 @@ export const fonctionsLogarithmes: ChapterContent = {
         { question: 'Quelle courbe parcourt le point $(\\text{ch}\\,t;\\text{sh}\\,t)$ ?', reponse: 'La branche droite de l\'hyperbole $x^2 - y^2 = 1$.' },
       ],
       utilise: [
-        { cible: '6e-6h/fonctions-exponentielles#derivee', poids: 'indispensable', rappel: '$(a^x)\' = \\ln(a) \\cdot a^x$ ; comme $\\ln(e) = 1$, $(e^x)\' = e^x$. Exposant composé : $\\left(a^{f(x)}\\right)\' = f\'(x) \\cdot a^{f(x)} \\cdot \\ln(a)$.' },
+        { cible: '6e-6h/fonctions-exponentielles#deriver-exponentielle', poids: 'indispensable', rappel: '$(a^x)\' = \\ln(a) \\cdot a^x$ ; comme $\\ln(e) = 1$, $(e^x)\' = e^x$. Exposant composé : $\\left(a^{f(x)}\\right)\' = f\'(x) \\cdot a^{f(x)} \\cdot \\ln(a)$.' },
         { cible: '6e-6h/fonctions-reciproques-cyclometriques#trouver-reciproque', poids: 'utile', rappel: 'dom($f^{-1}$) = Image($f$) et Image($f^{-1}$) = dom($f$) ; les deux graphes sont symétriques par rapport à $y = x$. Pour trouver $f^{-1}$ : permute x et y dans $y = f(x)$, puis isole y.' },
       ],
       blocks: [
@@ -3989,7 +3989,7 @@ export const fonctionsLogarithmes: ChapterContent = {
         { question: 'Capital $C_0\\,e^{0{,}035t}$ : en combien de temps double-t-il ?', reponse: '$t = \\dfrac{\\ln(2)}{0{,}035} \\approx 19{,}8$ ans.' },
       ],
       utilise: [
-        { cible: '6e-6h/fonctions-exponentielles#problemes', poids: 'utile', rappel: 'Modèle $Q(t) = Q_0 \\cdot r^t$ : $r > 1$ pour une croissance, $0 < r < 1$ pour une décroissance. $T(t) = L + C \\cdot q^t$, avec $0 < q < 1$, tend vers L : asymptote $y = L$. Le maximum de $t^n \\cdot e^{-at}$ est atteint en $t = \\dfrac{n}{a}$.' },
+        { cible: '6e-6h/fonctions-exponentielles#modeles-exponentiels', poids: 'utile', rappel: 'Modèle $Q(t) = Q_0 \\cdot r^t$ : $r > 1$ pour une croissance, $0 < r < 1$ pour une décroissance. $T(t) = L + C \\cdot q^t$, avec $0 < q < 1$, tend vers L : asymptote $y = L$. Le maximum de $t^n \\cdot e^{-at}$ est atteint en $t = \\dfrac{n}{a}$.' },
       ],
       blocks: [
         { kind: 'video', title: 'Problèmes : pH, demi-vie et croissance logistique', youtubeId: 'HLIc56bYNr0' },
@@ -4184,7 +4184,7 @@ export const fonctionsLogarithmes: ChapterContent = {
           text:
             'Question : « à partir de quel instant une quantité dépasse-t-elle un seuil donné ? ». ' +
             "Isole le terme exponentiel, puis applique ln. C'est la même démarche que pour les " +
-            'exponentielles ([[6e-6h/fonctions-exponentielles#problemes]]), mais menée cette fois ' +
+            'exponentielles ([[6e-6h/fonctions-exponentielles#modeles-exponentiels]]), mais menée cette fois ' +
             "jusqu'au bout.",
         },
         {

@@ -17,7 +17,7 @@ import {
   kxLatex,
   partiesLHopital,
 } from "../../ui6e/formatLimitesExponentielles";
-import { COURS_DERIVEE, COURS_LIMITES, coefDevant, finaliser, justif, lim, sansRepetition } from "../../ui6e/corrigeExponentielles1";
+import { COURS_COURBE_EXP, COURS_DERIVER_EXP, COURS_LIMITES_EXP, COURS_PUISSANCES_EXP, coefDevant, finaliser, justif, lim, sansRepetition } from "../../ui6e/corrigeExponentielles1";
 
 /**
  * Corrigé détaillé « comme au tableau » de `6gen6` (calcul de limites, fonctions exponentielles) —
@@ -90,7 +90,7 @@ function utiliseRegleBase(sq: string): EtapeCorrection {
     texte(". Si "),
     latex("0<a<1"),
     texte(", c'est l'inverse "),
-    texte(`${COURS_LIMITES}.`),
+    texte(`${COURS_COURBE_EXP}.`),
   ]);
 }
 
@@ -118,7 +118,7 @@ function etapesA(e: ExerciceLimiteA): EtapeCorrection[] {
     }
     const exp = `${b}^{${g}}`;
     const etapes: EtapeCorrection[] = [
-      utilise("a", [texte("Limite d'un polynôme à l'infini : son terme de plus haut degré décide "), texte(`${COURS_LIMITES}.`)]),
+      utilise("a", [texte("Limite d'un polynôme à l'infini : son terme de plus haut degré décide "), texte(`${COURS_LIMITES_EXP}.`)]),
       calcul("a", la),
       resultat("a", [latex(`${L}${e.gAffine !== null && e.gAffine.n !== 0 ? `(${g})` : e.gCarreSigne === -1 ? `(${g})` : `\\,${g}`}=${cible(e.limiteExposant)}`)]),
       utiliseRegleBase("b"),
@@ -137,7 +137,7 @@ function etapesA(e: ExerciceLimiteA): EtapeCorrection[] {
   const signeDen = e.s % 2 === 0 ? "+" : e.directionZero === "zero_plus" ? "+" : "-";
   const fraction = `\\frac{${N}}{${xs}}`;
   const etapes: EtapeCorrection[] = [
-    utilise("a", [texte("Limite d'un quotient dont le numérateur tend vers un nombre non nul et le dénominateur vers 0 : le quotient tend vers l'infini, avec la règle des signes "), texte(`${COURS_LIMITES}.`)]),
+    utilise("a", [texte("Limite d'un quotient dont le numérateur tend vers un nombre non nul et le dénominateur vers 0 : le quotient tend vers l'infini, avec la règle des signes "), texte(`${COURS_LIMITES_EXP}.`)]),
     calcul("a", [
       ligne(`${L}${e.a === 0 ? `\\,${N}` : `(${N})`}=${e.b}`, "on remplace x par 0"),
       ligne(`${L}\\,${xs}=0^{${signeDen}}`, e.s % 2 === 0 ? "puissance paire : toujours positive" : e.directionZero === "zero_plus" ? "x positif" : "x négatif, puissance impaire"),
@@ -173,7 +173,7 @@ function etapesB(e: ExerciceLimiteB): EtapeCorrection[] {
       ligne(`=${cible(e.limiteExponentielle)}`, regleBase(b, e.baseSuperieureA1)),
     ]),
     resultat("a", [latex(`${L}\\,${terme}=${cible(e.limiteExponentielle)}`)]),
-    utilise("b", [texte("Limite d'un polynôme à l'infini : son terme de plus haut degré décide "), texte(`${COURS_LIMITES}.`)]),
+    utilise("b", [texte("Limite d'un polynôme à l'infini : son terme de plus haut degré décide "), texte(`${COURS_LIMITES_EXP}.`)]),
     calcul(
       "b",
       sansRepetition([
@@ -186,19 +186,19 @@ function etapesB(e: ExerciceLimiteB): EtapeCorrection[] {
   const f = `${terme}${poly.startsWith("-") ? "" : "+"}${poly}`;
   if (!e.baseSuperieureA1) {
     etapes.push(
-      utilise("c", [texte("Somme de limites : le terme exponentiel tend vers 0, la somme suit le terme polynomial "), texte(`${COURS_LIMITES}.`)]),
+      utilise("c", [texte("Somme de limites : le terme exponentiel tend vers 0, la somme suit le terme polynomial "), texte(`${COURS_LIMITES_EXP}.`)]),
       calcul("c", [ligne(`${L}\\left(${f}\\right)=${cible(e.limiteGlobale)}`, justif("car ", { l: `${terme}\\to0` }, " et ", { l: `${poly}\\to${cible(e.limitePolynomiale)}` }))]),
       resultat("c", [latex(`${L}\\left(${f}\\right)=${cible(e.limiteGlobale)}`)]),
     );
   } else if (e.limitePolynomiale.type === "plus_infini") {
     etapes.push(
-      utilise("c", [texte("Somme de deux termes qui tendent vers "), latex("+\\infty"), texte(` ${COURS_LIMITES}.`)]),
+      utilise("c", [texte("Somme de deux termes qui tendent vers "), latex("+\\infty"), texte(` ${COURS_LIMITES_EXP}.`)]),
       calcul("c", [ligne(`${L}\\left(${f}\\right)=+\\infty`, justif("car ", { l: "(+\\infty)+(+\\infty)=+\\infty" }))]),
       resultat("c", [latex(`${L}\\left(${f}\\right)=+\\infty`)]),
     );
   } else {
     etapes.push(
-      utilise("c", [texte("Forme indéterminée "), latex("+\\infty-\\infty"), texte(" : on met le terme exponentiel en évidence, puis les croissances comparées (l'exponentielle l'emporte sur toute puissance de x) "), texte(`${COURS_LIMITES}.`)]),
+      utilise("c", [texte("Forme indéterminée "), latex("+\\infty-\\infty"), texte(" : on met le terme exponentiel en évidence, puis les croissances comparées (l'exponentielle l'emporte sur toute puissance de x) "), texte(`${COURS_LIMITES_EXP}.`)]),
       calcul("c", [
         ligne(`${f}=${terme}\\left(1+\\dfrac{${poly}}{${terme}}\\right)`, "on met le terme exponentiel en évidence"),
         ligne(`${L}\\dfrac{${poly}}{${terme}}=0`, "croissances comparées"),
@@ -221,7 +221,7 @@ function etapesC(e: ExerciceLimiteC): EtapeCorrection[] {
   const xs = `x^{${e.s}}`;
   if (e.quotient)
     return [
-      utilise("a", [texte("On calcule la limite du numérateur et celle du dénominateur ; "), latex("e^{t}\\to+\\infty"), texte(" quand "), latex("t\\to+\\infty"), texte(` ${COURS_LIMITES}.`)]),
+      utilise("a", [texte("On calcule la limite du numérateur et celle du dénominateur ; "), latex("e^{t}\\to+\\infty"), texte(" quand "), latex("t\\to+\\infty"), texte(` ${COURS_COURBE_EXP}.`)]),
       calcul("a", [
         ligne(`${L}\\,${xr}=+\\infty`, "puissance positive de x"),
         ligne(`${L}\\,${xs}=+\\infty`),
@@ -229,13 +229,13 @@ function etapesC(e: ExerciceLimiteC): EtapeCorrection[] {
         ligne("=+\\infty", justif("base ", { l: "e>1" })),
       ]),
       resultat("a", [latex(`${L}\\,${xr}=+\\infty`), texte(" et "), latex(`${L}\\,e^{${xs}}=+\\infty`)]),
-      utilise("b", [texte("Forme indéterminée "), latex("\\dfrac{\\infty}{\\infty}"), texte(" : croissances comparées, l'exponentielle l'emporte sur toute puissance de x "), texte(`${COURS_LIMITES}.`)]),
+      utilise("b", [texte("Forme indéterminée "), latex("\\dfrac{\\infty}{\\infty}"), texte(" : croissances comparées, l'exponentielle l'emporte sur toute puissance de x "), texte(`${COURS_LIMITES_EXP}.`)]),
       calcul("b", [ligne(`${L}\\dfrac{${xr}}{e^{${xs}}}=0`, "croissances comparées")]),
       resultat("b", [latex(`${L}\\dfrac{${xr}}{e^{${xs}}}=0`)]),
       piege("b", [latex("\\dfrac{\\infty}{\\infty}"), texte(" ne vaut pas 1 d'office : le dénominateur exponentiel grandit beaucoup plus vite que le numérateur.")]),
     ];
   return [
-    utilise("a", [texte("On calcule la limite de chaque facteur séparément ; "), latex("e^{t}\\to0"), texte(" quand "), latex("t\\to-\\infty"), texte(` ${COURS_LIMITES}.`)]),
+    utilise("a", [texte("On calcule la limite de chaque facteur séparément ; "), latex("e^{t}\\to0"), texte(" quand "), latex("t\\to-\\infty"), texte(` ${COURS_COURBE_EXP}.`)]),
     calcul("a", [
       ligne(`${L}\\,${xr}=+\\infty`, "puissance positive de x"),
       ligne(`${L}(-${xs})=-\\infty`),
@@ -243,7 +243,7 @@ function etapesC(e: ExerciceLimiteC): EtapeCorrection[] {
       ligne("=0", justif("base ", { l: "e>1" })),
     ]),
     resultat("a", [latex(`${L}\\,${xr}=+\\infty`), texte(" et "), latex(`${L}\\,e^{-${xs}}=0`)]),
-    utilise("b", [texte("Forme indéterminée "), latex("\\infty\\cdot0"), texte(" : on écrit le produit en quotient, puis les croissances comparées (l'exponentielle l'emporte sur toute puissance de x) "), texte(`${COURS_LIMITES}.`)]),
+    utilise("b", [texte("Forme indéterminée "), latex("\\infty\\cdot0"), texte(" : on écrit le produit en quotient, puis les croissances comparées (l'exponentielle l'emporte sur toute puissance de x) "), texte(`${COURS_LIMITES_EXP}.`)]),
     calcul("b", [ligne(`${xr}\\cdot e^{-${xs}}=\\dfrac{${xr}}{e^{${xs}}}`, justif("car ", { l: "e^{-t}=\\dfrac{1}{e^{t}}" })), ligne(`${L}\\dfrac{${xr}}{e^{${xs}}}=0`, "croissances comparées")]),
     resultat("b", [latex(`${L}\\,${xr}\\cdot e^{-${xs}}=0`)]),
     piege("b", [latex("\\infty\\cdot0"), texte(" n'est pas 0 d'office : c'est la croissance comparée qui le donne (l'exponentielle du dénominateur grandit plus vite).")]),
@@ -305,27 +305,27 @@ function lignesDerivee(p: Partie, e: ExerciceLH, nom: string, expression: string
   switch (p.nature) {
     case "exp":
       return {
-        outil: [latex("(a^{u})'=u'\\cdot\\ln(a)\\cdot a^{u}"), texte(" ; la constante "), latex("-1"), texte(` a une dérivée nulle ${COURS_DERIVEE}.`)],
+        outil: [latex("(a^{u})'=u'\\cdot\\ln(a)\\cdot a^{u}"), texte(" ; la constante "), latex("-1"), texte(` a une dérivée nulle ${COURS_DERIVER_EXP}.`)],
         lignes: sansRepetition([ligne(`${w}(x)=${u}`), ligne(`${w}'(x)=${p.coef}`), ligne(`${fp}=${w}'(x)\\cdot\\ln(${base})\\cdot ${base}^{${w}(x)}`, "règle de la chaîne"), ligne(`=${derivee}`, `on remplace ${w} et ${w}′`)]),
       };
     case "poly":
-      return { outil: [texte("Dérivée d'une fonction du premier degré : "), latex("\\big(m(x-x_0)\\big)'=m"), texte(` ${COURS_DERIVEE}.`)], lignes: [ligne(`${nom}(x)=${expression}`), ligne(`${fp}=${derivee}`, "dérivée d'une fonction du premier degré")] };
+      return { outil: [texte("Dérivée d'une fonction du premier degré : "), latex("\\big(m(x-x_0)\\big)'=m"), texte(` ${COURS_DERIVER_EXP}.`)], lignes: [ligne(`${nom}(x)=${expression}`), ligne(`${fp}=${derivee}`, "dérivée d'une fonction du premier degré")] };
     case "sin":
       return {
-        outil: [latex("\\big(\\sin(u)\\big)'=u'\\cdot\\cos(u)"), texte(` ${COURS_DERIVEE}.`)],
+        outil: [latex("\\big(\\sin(u)\\big)'=u'\\cdot\\cos(u)"), texte(` ${COURS_DERIVER_EXP}.`)],
         lignes: sansRepetition([ligne(`${w}(x)=${u}`), ligne(`${w}'(x)=${p.coef}`), ligne(`${fp}=${w}'(x)\\cdot\\cos\\big(${w}(x)\\big)`, "règle de la chaîne"), ligne(`=${derivee}`, `on remplace ${w} et ${w}′`)]),
       };
     case "arctan":
     case "arcsin": {
       const formule = p.nature === "arctan" ? `\\dfrac{${w}'(x)}{1+${w}(x)^2}` : `\\dfrac{${w}'(x)}{\\sqrt{1-${w}(x)^2}}`;
       return {
-        outil: [latex(p.nature === "arctan" ? "\\big(\\arctan(u)\\big)'=\\dfrac{u'}{1+u^2}" : "\\big(\\arcsin(u)\\big)'=\\dfrac{u'}{\\sqrt{1-u^2}}"), texte(` ${COURS_DERIVEE}.`)],
+        outil: [latex(p.nature === "arctan" ? "\\big(\\arctan(u)\\big)'=\\dfrac{u'}{1+u^2}" : "\\big(\\arcsin(u)\\big)'=\\dfrac{u'}{\\sqrt{1-u^2}}"), texte(` ${COURS_DERIVER_EXP}.`)],
         lignes: sansRepetition([ligne(`${w}(x)=${u}`), ligne(`${w}'(x)=${p.coef}`), ligne(`${fp}=${formule}`, "règle de la chaîne"), ligne(`=${derivee}`, `on remplace ${w} et ${w}′`)]),
       };
     }
     case "expK": {
       return {
-        outil: [latex("(a^{u})'=u'\\cdot\\ln(a)\\cdot a^{u}"), texte(" ; "), latex("\\big(k(x-x_0)\\ln(a)\\big)'=k\\ln(a)"), texte(` ${COURS_DERIVEE}.`)],
+        outil: [latex("(a^{u})'=u'\\cdot\\ln(a)\\cdot a^{u}"), texte(" ; "), latex("\\big(k(x-x_0)\\ln(a)\\big)'=k\\ln(a)"), texte(` ${COURS_DERIVER_EXP}.`)],
         lignes: sansRepetition([
           ligne(`${w}(x)=${u}`),
           ligne(`${w}'(x)=${p.coef}`),
@@ -338,7 +338,7 @@ function lignesDerivee(p: Partie, e: ExerciceLH, nom: string, expression: string
     case "carre": {
       const dec = x0 === 0 ? "x" : decalageXLatex(x0);
       return {
-        outil: [latex("\\big(m(x-x_0)^2\\big)'=2m(x-x_0)"), texte(` ${COURS_DERIVEE}.`)],
+        outil: [latex("\\big(m(x-x_0)^2\\big)'=2m(x-x_0)"), texte(` ${COURS_DERIVER_EXP}.`)],
         lignes: [ligne(`${nom}(x)=${expression}`), ligne(`${fp}=${p.coef === 1 ? "" : p.coef === -1 ? "-" : `${p.coef}\\cdot `}2${dec}`, x0 === 0 ? justif("car ", { l: "(x^2)'=2x" }) : justif("car ", { l: `\\left(${dec}^2\\right)'=2${dec}` })), ligne(`=${derivee}`)],
       };
     }
@@ -382,7 +382,7 @@ function etapesLHopital(e: ExerciceLH): EtapeCorrection[] {
   const exacte = formatLimiteExacteLatex(e) as string;
   const approx = approcheLimiteLatex(e.limiteFinale);
   const etapes: EtapeCorrection[] = [
-    utilise("a", [texte("On remplace x par "), latex(`${x0}`), texte(" dans le numérateur "), latex("f(x)"), texte(" et dans le dénominateur "), latex("g(x)"), texte(` ${COURS_LIMITES}.`)]),
+    utilise("a", [texte("On remplace x par "), latex(`${x0}`), texte(" dans le numérateur "), latex("f(x)"), texte(" et dans le dénominateur "), latex("g(x)"), texte(` ${COURS_LIMITES_EXP}.`)]),
     calcul("a", lignesForme(e, num, den)),
     resultat("a", [texte("Forme indéterminée "), latex("\\dfrac{0}{0}"), texte(" : la règle de L'Hôpital s'applique.")]),
     piege("a", [texte("On vérifie toujours la forme "), latex("\\dfrac{0}{0}"), texte(" (ou "), latex("\\dfrac{\\infty}{\\infty}"), texte(") avant d'appliquer la règle de L'Hôpital : sinon elle donne une valeur fausse.")]),
@@ -408,12 +408,12 @@ function etapesLHopital(e: ExerciceLH): EtapeCorrection[] {
       return [ligne(`${nom}''(x)=${d2}`, justif("dérivée de ", { l: `${2 * e.m}${x0 === 0 ? "x" : decalageXLatex(x0)}` }))];
     };
     etapes.push(
-      utilise("d", [texte("Si "), latex("f'(x_0)"), texte(" et "), latex("g'(x_0)"), texte(" sont encore nuls, la forme "), latex("\\dfrac{0}{0}"), texte(" persiste : on applique une seconde fois la règle, en redérivant "), texte(`${COURS_DERIVEE}.`)]),
+      utilise("d", [texte("Si "), latex("f'(x_0)"), texte(" et "), latex("g'(x_0)"), texte(" sont encore nuls, la forme "), latex("\\dfrac{0}{0}"), texte(" persiste : on applique une seconde fois la règle, en redérivant "), texte(`${COURS_LIMITES_EXP}.`)]),
       calcul("d", [...enX0("f", deriveeEnX0(num, base)), ...enX0("g", deriveeEnX0(den, base))], [texte("La forme persiste :")], "Calcul"),
       calcul("d", derSeconde(num, "f", P.f2 as string), [texte("Dérivée seconde du numérateur :")], "Calcul"),
       resultat("d", [latex(`f''(x)=${P.f2}`)]),
       piege("d", [texte("Après une première application, la forme "), latex("\\dfrac{0}{0}"), texte(" peut persister : on le vérifie, puis on redérive au lieu de conclure.")]),
-      utilise("e", [texte("Même règle de dérivation pour le dénominateur "), texte(`${COURS_DERIVEE}.`)]),
+      utilise("e", [texte("Même règle de dérivation pour le dénominateur "), texte(`${COURS_DERIVER_EXP}.`)]),
       calcul("e", derSeconde(den, "g", P.g2 as string)),
       resultat("e", [latex(`g''(x)=${P.g2}`)]),
     );
@@ -422,7 +422,7 @@ function etapesLHopital(e: ExerciceLH): EtapeCorrection[] {
     const sub = `\\dfrac{${n2[0]}}{${d2[0]}}`;
     const simple = `\\dfrac{${n2[n2.length - 1]}}{${d2[d2.length - 1]}}`;
     etapes.push(
-      utilise("f", [texte("Règle de L'Hôpital appliquée deux fois : "), latex("\\lim\\dfrac{f(x)}{g(x)}=\\lim\\dfrac{f''(x)}{g''(x)}"), texte(` ${COURS_DERIVEE}, puis on remplace x par `), latex(`${x0}`), texte(".")]),
+      utilise("f", [texte("Règle de L'Hôpital appliquée deux fois : "), latex("\\lim\\dfrac{f(x)}{g(x)}=\\lim\\dfrac{f''(x)}{g''(x)}"), texte(` ${COURS_LIMITES_EXP}, puis on remplace x par `), latex(`${x0}`), texte(".")]),
       calcul(
         "f",
         sansRepetition([
@@ -443,7 +443,7 @@ function etapesLHopital(e: ExerciceLH): EtapeCorrection[] {
   const simple = `\\dfrac{${n[n.length - 1]}}{${d[d.length - 1]}}`;
   const sq = lettres[3];
   etapes.push(
-    utilise(sq, [texte("Règle de L'Hôpital : pour une forme "), latex("\\dfrac{0}{0}"), texte(", "), latex("\\lim\\dfrac{f(x)}{g(x)}=\\lim\\dfrac{f'(x)}{g'(x)}"), texte(` ${COURS_DERIVEE} ; on remplace ensuite x par `), latex(`${x0}`), texte(".")]),
+    utilise(sq, [texte("Règle de L'Hôpital : pour une forme "), latex("\\dfrac{0}{0}"), texte(", "), latex("\\lim\\dfrac{f(x)}{g(x)}=\\lim\\dfrac{f'(x)}{g'(x)}"), texte(` ${COURS_LIMITES_EXP} ; on remplace ensuite x par `), latex(`${x0}`), texte(".")]),
     calcul(
       sq,
       sansRepetition([
@@ -474,7 +474,7 @@ function etapesL(e: ExerciceLimiteL): EtapeCorrection[] {
     const uDef = `${k < 0 ? "-" : ""}\\dfrac{x}{${Math.abs(k)}}`;
     const versU = k > 0 ? "+\\infty" : "-\\infty";
     return [
-      utilise("a", [texte("Changement de variable "), latex(`u=${uDef}`), texte(", donc "), latex(`x=${kxLatex(k).replace(/x$/, "")}u`), texte(" ; puis "), latex("(a^{p})^{q}=a^{pq}"), texte(` ${COURS_LIMITES}.`)]),
+      utilise("a", [texte("Changement de variable "), latex(`u=${uDef}`), texte(", donc "), latex(`x=${kxLatex(k).replace(/x$/, "")}u`), texte(" ; puis "), latex("(a^{p})^{q}=a^{pq}"), texte(` ${COURS_DERIVER_EXP}.`)]),
       calcul("a", [
         ligne(`${fonction}=\\left(1+\\dfrac{1}{u}\\right)^{${km === 1 ? "" : km === -1 ? "-" : km}u}`, justif("on remplace x par ", { l: `${kxLatex(k).replace(/x$/, "")}u` }, " : ", { l: `\\dfrac{${k}}{x}=\\dfrac{1}{u}` })),
         ligne(`=${forme}`, justif("car ", { l: "a^{pq}=(a^{p})^{q}" })),
@@ -491,7 +491,7 @@ function etapesL(e: ExerciceLimiteL): EtapeCorrection[] {
     ];
   }
   return [
-    utilise("a", [texte("Changement de variable "), latex(`t=${kxLatex(k)}`), texte(", donc "), latex(`\\dfrac{1}{x}=\\dfrac{${k}}{t}`.replace("\\dfrac{-", "-\\dfrac{")), texte(" ; puis "), latex("(a^{p})^{q}=a^{pq}"), texte(` ${COURS_LIMITES}.`)]),
+    utilise("a", [texte("Changement de variable "), latex(`t=${kxLatex(k)}`), texte(", donc "), latex(`\\dfrac{1}{x}=\\dfrac{${k}}{t}`.replace("\\dfrac{-", "-\\dfrac{")), texte(" ; puis "), latex("(a^{p})^{q}=a^{pq}"), texte(` ${COURS_DERIVER_EXP}.`)]),
     calcul("a", [
       ligne(`${fonction}=(1+t)^{${km < 0 ? "-" : ""}\\frac{${Math.abs(km)}}{t}}`, justif("on remplace : ", { l: `${fractionSurXLatex(m)}=${km < 0 ? "-" : ""}\\frac{${Math.abs(km)}}{t}` })),
       ligne(`=${forme}`, justif("car ", { l: "a^{pq}=(a^{p})^{q}" })),
@@ -522,7 +522,7 @@ function etapesN(e: ExerciceLimiteN): EtapeCorrection[] {
   const finale = formatLimiteExacteLatex(e) as string;
   const termeKx = `${k > 0 ? "+" : "-"}${Math.abs(k) === 1 ? "" : Math.abs(k)}x`;
   return [
-    utilise("a", [texte("Loi des puissances "), latex("(a^{p})^{q}=a^{pq}"), texte(` ${COURS_LIMITES}.`)]),
+    utilise("a", [texte("Loi des puissances "), latex("(a^{p})^{q}=a^{pq}"), texte(` ${COURS_PUISSANCES_EXP}.`)]),
     calcul("a", [
       ligne(`\\left(${base}^{${fractionSurXLatex(k)}}\\right)^{${exposantExterne}}=${base}^{${fractionSurXLatex(k)}\\cdot\\left(${exposantExterne}\\right)}`, justif("car ", { l: "(a^{p})^{q}=a^{pq}" })),
       ligne(`=${forme}`, justif("on distribue : ", { l: `${fractionSurXLatex(k)}\\cdot ${kxLatex(m)}=${km}` }, " et ", { l: `${fractionSurXLatex(k)}\\cdot x^2=${kxLatex(k)}` })),

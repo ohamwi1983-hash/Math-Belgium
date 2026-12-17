@@ -8352,8 +8352,43 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
   "points": [
    {
     "n": 1,
-    "id": "limites",
-    "titre": "Limites et dominance",
+    "id": "lineaire-ou-exponentielle",
+    "titre": "Linéaire ou exponentielle",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 2,
+    "id": "definir-exponentielle",
+    "titre": "Définir aˣ",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 3,
+    "id": "courbe-exponentielle",
+    "titre": "Graphique de aˣ",
+    "exercices": [
+     {
+      "titre": "Lire une courbe exponentielle",
+      "code": "6gen148",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-6h/6gen148"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Fais varier la base a",
+      "tag": "exponentielle-widget"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "id": "puissances-reelles",
+    "titre": "Puissances réelles",
     "exercices": [
      {
       "titre": "Puissances à exposant réel sans calculatrice",
@@ -8362,47 +8397,35 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
        "Connaître"
       ],
       "href": "/entrainement/6e-6h/6gen146"
-     },
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 5,
+    "id": "reconnaitre-exponentielle",
+    "titre": "Reconnaître le modèle",
+    "exercices": [
      {
-      "titre": "Lire une courbe exponentielle",
-      "code": "6gen148",
+      "titre": "Modèle exponentiel lu dans un tableau",
+      "code": "6gen147",
       "competences": [
        "Appliquer"
       ],
-      "href": "/entrainement/6e-6h/6gen148"
-     },
-     {
-      "titre": "Calcul de limites",
-      "code": "6gen6",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-6h/6gen6"
-     },
-     {
-      "titre": "Limites de référence et croissances comparées",
-      "code": "6gen145",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-6h/6gen145"
+      "href": "/entrainement/6e-6h/6gen147"
      }
     ],
     "ateliers": [
      {
-      "nom": "Fais varier la base a",
-      "tag": "exponentielle-widget"
-     },
-     {
-      "nom": "Le rattrapage : aˣ contre xⁿ",
-      "tag": "rattrapage-exponentielle-widget"
+      "nom": "Rapports ou différences ?",
+      "tag": "rapports-differences-widget"
      }
     ]
    },
    {
-    "n": 2,
-    "id": "derivee",
-    "titre": "Domaine et dérivée",
+    "n": 6,
+    "id": "deriver-exponentielle",
+    "titre": "Dérivée et nombre e",
     "exercices": [
      {
       "titre": "Tangente à une exponentielle et nombre ln a",
@@ -8441,7 +8464,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 3,
+    "n": 7,
     "id": "graphique",
     "titre": "Graphique de la dérivée",
     "exercices": [
@@ -8466,7 +8489,36 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 4,
+    "n": 8,
+    "id": "calcul-limites",
+    "titre": "Limites et dominance",
+    "exercices": [
+     {
+      "titre": "Calcul de limites",
+      "code": "6gen6",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-6h/6gen6"
+     },
+     {
+      "titre": "Limites de référence et croissances comparées",
+      "code": "6gen145",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-6h/6gen145"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Le rattrapage : aˣ contre xⁿ",
+      "tag": "rattrapage-exponentielle-widget"
+     }
+    ]
+   },
+   {
+    "n": 9,
     "id": "equations",
     "titre": "Équations exponentielles",
     "exercices": [
@@ -8482,7 +8534,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     "ateliers": []
    },
    {
-    "n": 5,
+    "n": 10,
     "id": "inequations",
     "titre": "Inéquations exponentielles",
     "exercices": [
@@ -8503,7 +8555,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 6,
+    "n": 11,
     "id": "etude",
     "titre": "Étude complète",
     "exercices": [
@@ -8519,18 +8571,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     "ateliers": []
    },
    {
-    "n": 7,
-    "id": "problemes",
+    "n": 12,
+    "id": "modeles-exponentiels",
     "titre": "Problèmes et modèles",
     "exercices": [
-     {
-      "titre": "Modèle exponentiel lu dans un tableau",
-      "code": "6gen147",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-6h/6gen147"
-     },
      {
       "titre": "Problèmes d'exponentielles",
       "code": "6gen12",
@@ -8557,10 +8601,6 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      }
     ],
     "ateliers": [
-     {
-      "nom": "Rapports ou différences ?",
-      "tag": "rapports-differences-widget"
-     },
      {
       "nom": "Un seul modèle, deux visages",
       "tag": "croissance-saturation-widget"

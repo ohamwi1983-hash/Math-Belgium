@@ -5,7 +5,7 @@ import { calcul, latex, ligne, piege, resultat, texte, utilise } from "../../../
 import type { PhaseEtudeFonctionExponentielle } from "../../moteur6e/typesEtudeFonctionExponentielle";
 import { construireGrilleSvgCandidatsEtudeExpo } from "../../export6e/svgGraphEtudeExpo";
 import { calculerViewBox, coefExpLatex, contenuRecapPhase, exposantAffineLatex, formatCoefficientCLatex, formatXMoinsP, mLnBaseLatex, positionLatex } from "../../ui6e/formatEtudeFonctionExponentielle";
-import { COURS_DERIVEE, COURS_ETUDE, COURS_LIMITES, coefDevant, finaliserCorrige, justif, lim, tableauVariationLatex } from "../../ui6e/corrigeExponentielles2";
+import { COURS_DERIVER_EXP, COURS_ETUDE_EXP, COURS_LIMITES_EXP, coefDevant, finaliserCorrige, justif, lim, tableauVariationLatex } from "../../ui6e/corrigeExponentielles2";
 
 /**
  * Corrigé détaillé « comme au tableau » de `6gen11` (étude complète d'une fonction exponentielle) —
@@ -39,14 +39,14 @@ interface Etude {
 }
 
 const UTILISE_COMMUN: Record<PhaseEtudeFonctionExponentielle, FragmentConsigne[]> = {
-  domaine: [texte("Une exponentielle "), latex("a^{u}"), texte(" (base "), latex("a>0"), texte(") existe pour tout réel u : seules comptent les conditions d'existence de l'exposant lui-même "), texte(`${COURS_ETUDE}.`)],
+  domaine: [texte("Une exponentielle "), latex("a^{u}"), texte(" (base "), latex("a>0"), texte(") existe pour tout réel u : seules comptent les conditions d'existence de l'exposant lui-même "), texte(`${COURS_ETUDE_EXP}.`)],
   limites: [
     texte("Limites de référence "),
     latex("\\lim\\limits_{u\\to+\\infty}e^{u}=+\\infty"),
     texte(" et "),
     latex("\\lim\\limits_{u\\to-\\infty}e^{u}=0"),
     texte(" ; croissance comparée : l'exponentielle l'emporte sur toute puissance de x "),
-    texte(`${COURS_LIMITES}.`),
+    texte(`${COURS_LIMITES_EXP}.`),
   ],
   asymptotes: [
     texte("Limite infinie quand x tend vers une valeur finie a : asymptote verticale "),
@@ -54,10 +54,10 @@ const UTILISE_COMMUN: Record<PhaseEtudeFonctionExponentielle, FragmentConsigne[]
     texte(". Limite finie L en l'infini : asymptote horizontale "),
     latex("y=L"),
     texte(". Une limite infinie en l'infini ne donne pas d'asymptote horizontale "),
-    texte(`${COURS_ETUDE}.`),
+    texte(`${COURS_ETUDE_EXP}.`),
   ],
-  croissance: [texte("Dérivée d'une exponentielle "), latex("\\left(e^{u}\\right)'=u'e^{u}"), texte(" ; "), latex("f'>0"), texte(" ⇒ f croissante, "), latex("f'<0"), texte(" ⇒ f décroissante, un changement de signe de f′ donne un extremum "), texte(`${COURS_DERIVEE}.`)],
-  concavite: [texte("Signe de la dérivée seconde : "), latex("f''>0"), texte(" ⇒ f convexe, "), latex("f''<0"), texte(" ⇒ f concave, un changement de signe de f″ donne un point d'inflexion "), texte(`${COURS_ETUDE}.`)],
+  croissance: [texte("Dérivée d'une exponentielle "), latex("\\left(e^{u}\\right)'=u'e^{u}"), texte(" ; "), latex("f'>0"), texte(" ⇒ f croissante, "), latex("f'<0"), texte(" ⇒ f décroissante, un changement de signe de f′ donne un extremum "), texte(`${COURS_DERIVER_EXP}.`)],
+  concavite: [texte("Signe de la dérivée seconde : "), latex("f''>0"), texte(" ⇒ f convexe, "), latex("f''<0"), texte(" ⇒ f concave, un changement de signe de f″ donne un point d'inflexion "), texte(`${COURS_ETUDE_EXP}.`)],
   graphique: [texte("On confronte chaque graphique aux conclusions de l'étude : asymptotes, variations et extremum, concavité.")],
 };
 
@@ -177,7 +177,7 @@ function etudeB(e: ExerciceEtudeB): Etude {
         ligne(`x=${xiL}`, "abscisse du point d'inflexion"),
       ],
     },
-    utilise: { concavite: [texte("On dérive "), latex("f'"), texte(" avec la règle du quotient "), latex("\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^{2}}"), texte(", puis on étudie le signe de f″ "), texte(`${COURS_ETUDE}.`)] },
+    utilise: { concavite: [texte("On dérive "), latex("f'"), texte(" avec la règle du quotient "), latex("\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^{2}}"), texte(", puis on étudie le signe de f″ "), texte(`${COURS_ETUDE_EXP}.`)] },
     tableau: tableauVariationLatex(["-\\infty", String(p), "+\\infty"], decr ? ["-", "-"] : ["+", "+"], ["1", `${limMoins}\\,\\|\\,${limPlus}`, "1"], { interdite: [false, true, false] }),
     piege: { phase: "asymptotes", texte: [texte("L'asymptote verticale "), latex(`x=${p}`), texte(` n'existe que d'un côté : de l'autre, f tend vers 0.`)] },
   };
@@ -235,8 +235,8 @@ function etudeC(e: ExerciceEtudeC): Etude {
       ],
     },
     utilise: {
-      asymptotes: [texte("Asymptote oblique : la droite "), latex("y=ax+b"), texte(" est asymptote en −∞ si "), latex("\\lim\\limits_{x\\to-\\infty}\\left[f(x)-(ax+b)\\right]=0"), texte(" ; on cherche la partie de f(x) qui tend vers 0 "), texte(`${COURS_ETUDE}.`)],
-      croissance: [texte("Dérivée d'une puissance de base a : "), latex("\\left(a^{u}\\right)'=u'\\ln(a)\\,a^{u}"), texte(" ; puis signe de f′ "), texte(`${COURS_DERIVEE}.`)],
+      asymptotes: [texte("Asymptote oblique : la droite "), latex("y=ax+b"), texte(" est asymptote en −∞ si "), latex("\\lim\\limits_{x\\to-\\infty}\\left[f(x)-(ax+b)\\right]=0"), texte(" ; on cherche la partie de f(x) qui tend vers 0 "), texte(`${COURS_ETUDE_EXP}.`)],
+      croissance: [texte("Dérivée d'une puissance de base a : "), latex("\\left(a^{u}\\right)'=u'\\ln(a)\\,a^{u}"), texte(" ; puis signe de f′ "), texte(`${COURS_DERIVER_EXP}.`)],
     },
     tableau: tableauVariationLatex(["-\\infty", x0L, "+\\infty"], ["-", "+"], ["+\\infty", `f\\!\\left(${x0L}\\right)`, "+\\infty"], { zero: [false, true, false] }),
     piege: { phase: "limites", texte: [texte("En +∞, la forme ∞ − ∞ n'est pas une réponse : on met x en évidence, et l'exponentielle l'emporte (croissance comparée).")] },
@@ -292,7 +292,7 @@ function etudeD(e: ExerciceEtudeD): Etude {
       ],
     },
     utilise: {
-      croissance: [texte("Règle du produit "), latex("(uv)'=u'v+uv'"), texte(" avec "), latex("u=" + ax), texte(" et "), latex("v=e^{x}"), texte(", puis signe de f′ "), texte(`${COURS_DERIVEE}.`)],
+      croissance: [texte("Règle du produit "), latex("(uv)'=u'v+uv'"), texte(" avec "), latex("u=" + ax), texte(" et "), latex("v=e^{x}"), texte(", puis signe de f′ "), texte(`${COURS_DERIVER_EXP}.`)],
     },
     tableau: tableauVariationLatex(["-\\infty", "-1", "+\\infty"], pos ? ["-", "+"] : ["+", "-"], ["0", fm1, infini(pos)], { zero: [false, true, false] }),
     piege: { phase: "limites", texte: [texte("En −∞, "), latex("x\\,e^{x}\\to 0"), texte(" (croissance comparée) : pas "), latex("-\\infty"), texte(".")] },

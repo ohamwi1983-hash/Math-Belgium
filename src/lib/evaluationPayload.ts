@@ -248,15 +248,15 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'fonctions-reciproques-cyclometriques', sectionId: 'derivees', quizTheme: 'deriveesCyclometriques', label: '', quizChapitre: 1 },
   { chapitreSlug: 'fonctions-reciproques-cyclometriques', sectionId: 'graphiques', quizTheme: 'graphiquesCyclometriques', label: '', quizChapitre: 1 },
   { chapitreSlug: 'fonctions-reciproques-cyclometriques', sectionId: 'etude', quizTheme: 'etudeFonctionCyclometrique', label: '', quizChapitre: 1 },
-  { chapitreSlug: 'fonctions-exponentielles', sectionId: 'limites', quizTheme: 'puissancesNombreE', label: 'Puissances à exposant réel et nombre e', quizChapitre: 2 },
-  { chapitreSlug: 'fonctions-exponentielles', sectionId: 'limites', quizTheme: 'limitesExponentielles', label: 'Calcul de limites', quizChapitre: 2 },
-  { chapitreSlug: 'fonctions-exponentielles', sectionId: 'derivee', quizTheme: 'domaineDeriveeExponentielles', label: '', quizChapitre: 2 },
+  { chapitreSlug: 'fonctions-exponentielles', sectionId: 'puissances-reelles', quizTheme: 'puissancesNombreE', label: 'Puissances à exposant réel et nombre e', quizChapitre: 2 },
+  { chapitreSlug: 'fonctions-exponentielles', sectionId: 'calcul-limites', quizTheme: 'limitesExponentielles', label: 'Calcul de limites', quizChapitre: 2 },
+  { chapitreSlug: 'fonctions-exponentielles', sectionId: 'deriver-exponentielle', quizTheme: 'domaineDeriveeExponentielles', label: 'Domaine et dérivée', quizChapitre: 2 },
   { chapitreSlug: 'fonctions-exponentielles', sectionId: 'graphique', quizTheme: 'graphiquesDeriveeExponentielles', label: '', quizChapitre: 2 },
   { chapitreSlug: 'fonctions-exponentielles', sectionId: 'equations', quizTheme: 'equationsExponentielles', label: '', quizChapitre: 2 },
   { chapitreSlug: 'fonctions-exponentielles', sectionId: 'inequations', quizTheme: 'inequationsExponentielles', label: '', quizChapitre: 2 },
   { chapitreSlug: 'fonctions-exponentielles', sectionId: 'etude', quizTheme: 'etudeFonctionExponentielle', label: '', quizChapitre: 2 },
-  { chapitreSlug: 'fonctions-exponentielles', sectionId: 'problemes', quizTheme: 'exponentiellesProblemes', label: 'Exponentielles : problèmes', quizChapitre: 2 },
-  { chapitreSlug: 'fonctions-exponentielles', sectionId: 'problemes', quizTheme: 'modeleExponentiel', label: 'Reconnaître et construire un modèle exponentiel', quizChapitre: 2 },
+  { chapitreSlug: 'fonctions-exponentielles', sectionId: 'modeles-exponentiels', quizTheme: 'exponentiellesProblemes', label: 'Exponentielles : problèmes', quizChapitre: 2 },
+  { chapitreSlug: 'fonctions-exponentielles', sectionId: 'reconnaitre-exponentielle', quizTheme: 'modeleExponentiel', label: 'Reconnaître et construire un modèle exponentiel', quizChapitre: 2 },
   { chapitreSlug: 'fonctions-logarithmes', sectionId: 'calculer-logarithmes', quizTheme: 'proprietesLogarithme', label: 'Propriétés du logarithme', quizChapitre: 3 },
   { chapitreSlug: 'fonctions-logarithmes', sectionId: 'equations', quizTheme: 'equationsExpLog', label: '', quizChapitre: 3 },
   { chapitreSlug: 'fonctions-logarithmes', sectionId: 'inequations', quizTheme: 'inequationsLogarithme', label: '', quizChapitre: 3 },
@@ -1434,33 +1434,55 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
   // Appariement PAR CLÉ (build strict : `CHAPITRES_ENONCES_VERIFIES`) — la clé est le badge (ou le
   // label, ou le début du contenu) du bloc d'exemple du cours (`src/content/chapters/6e-6h/fonctions-exponentielles.ts`).
   'fonctions-exponentielles': {
-  limites: [
+  // Redécoupage du 17/12/2026 : les anciens « limites », « derivee » et « problemes » répartis entre les points 1 à 6, 8 et 12.
+  'lineaire-ou-exponentielle': [
     { cle: 'comparer les deux modèles', enonce: "Une surface d'aire $S_0$ double chaque semaine. Démontre que, après $t$ semaines, elle vaut $S_0 \\cdot 2^t$ pour tout $t$ **rationnel**, positif ou négatif, et pas seulement pour un nombre entier de semaines." },
-    { cle: 'une exponentielle est toujours strictement positive', enonce: "Démontre que, pour $a \\in \\mathbb{R}_0^+$ et tout réel $x$, $a^x > 0$." },
-    { cle: 'forme ∞ · 0', enonce: "Calcule $\\displaystyle\\lim_{x \\to +\\infty} x^2 \\cdot e^{-x}$." },
+    { cle: 'avancer et reculer de quelques jours', enonce: "Une tache de lentilles d'eau couvre $3$ m² d'un étang et double chaque semaine. Calcule la surface couverte 10 jours plus tard, puis 2 jours plus tôt, au centième près." },
   ],
-  derivee: [
+  'definir-exponentielle': [
+    { cle: 'reconnaître une fonction exponentielle', enonce: "Parmi les fonctions $5^x$, $x^5$, $2^{x-3}$, $\\dfrac{1}{3^x}$, $(\\cos 1)^x$ et $\\left(\\sin\\dfrac{\\pi}{2}\\right)^x$, définies sur $\\mathbb{R}$, lesquelles sont des fonctions exponentielles ? Lesquelles sont un multiple d'une fonction exponentielle ? Justifie." },
+  ],
+  'courbe-exponentielle': [
+    { cle: 'lire la base sur la courbe', enonce: "La courbe d'une fonction $f(x) = a^x$ passe par le point $\\left(2\\,;\\dfrac{9}{4}\\right)$. Détermine la base $a$, puis dis si $f$ est croissante ou décroissante." },
+    { cle: 'déplacer la courbe de 2ˣ', enonce: "À partir de la courbe de $y = 2^x$, décris la courbe de $f(x) = 2^x + 3$ et celle de $g(x) = 2^{x-1}$ : asymptote et image du point $(0\\,;1)$." },
+  ],
+  'puissances-reelles': [
+    { cle: 'une exponentielle est toujours strictement positive', enonce: "Démontre que, pour $a \\in \\mathbb{R}_0^+$ et tout réel $x$, $a^x > 0$." },
+    { cle: 'une seule puissance, sans calculatrice', enonce: "Écris chaque nombre comme une seule puissance, puis calcule-le sans calculatrice : $A = 3^{\\sqrt{2}+1} \\cdot 3^{1-\\sqrt{2}}$, $B = \\dfrac{5^{2+\\pi}}{5^{\\pi}}$, $C = \\left(7^{\\sqrt{3}}\\right)^{\\sqrt{3}}$, $D = 2^{\\sqrt{5}} \\cdot 0{,}5^{\\sqrt{5}}$." },
+  ],
+  'reconnaitre-exponentielle': [
+    { cle: "le rapport ne dépend que de l'écart", enonce: "Démontre que, pour $a \\in \\mathbb{R}_0^+ \\setminus \\{1\\}$ et $f(x) = k \\cdot a^x$ ($k \\neq 0$), le rapport $\\dfrac{f(s)}{f(r)}$ ne dépend que de l'écart $s-r$, et non des valeurs de $r$ et $s$ elles-mêmes." },
+    { cle: 'des mesures tous les 5 ans', enonce: "Le nombre d'abonnés à un service de vélos partagés, relevé tous les 5 ans, vaut $12\\,000$, $15\\,000$, $18\\,800$ puis $23\\,400$. Montre qu'un modèle exponentiel convient, écris-le avec $t$ en années, puis prévois le nombre d'abonnés 5 ans après le dernier relevé." },
+    { cle: 'Une population de 1000 individus', enonce: 'Une population de 1000 individus croît de 5 % par an. Détermine une expression de $Q(t)$, puis calcule la population après 10 ans.' },
+  ],
+  'deriver-exponentielle': [
     { cle: "$f(x) = 5^x \\implies", enonce: "Calcule la dérivée de chacune des fonctions suivantes, en justifiant à chaque fois la présence ou l'absence d'un facteur $\\ln$ : $f(x)=5^x$, $g(x)=e^{3x-1}$, $k(x)=3^{x^4-x}$, $m(x)=e^{\\sin(x)}$." },
     { cle: '$h(x) = e^{\\sqrt{x-2}}$', enonce: "Détermine le domaine de définition de $h(x) = e^{\\sqrt{x-2}}$, en justifiant la contrainte imposée par chacune des deux fonctions composées." },
     { cle: 'la dérivée de aˣ est un multiple de aˣ', enonce: "Démontre, à partir de la définition du nombre dérivé, que pour $a \\in \\mathbb{R}_0^+$ et $f(x)=a^x$, on a $f'(x) = f'(0) \\cdot a^x$." },
     { cle: 'pourquoi exp est sa propre dérivée', enonce: "En admettant que $\\ln(e) = 1$, démontre que $(e^x)' = e^x$." },
     { cle: 'la limite de (1 + k⁄x)ˣ', enonce: "Démontre, à partir de la définition de $e$, que pour $k > 0$ : $\\displaystyle\\lim_{x \\to +\\infty} \\left(1+\\dfrac{k}{x}\\right)^x = e^k$." },
     { cle: 'le signe de ln(a)', enonce: "Démontre que $\\ln(a) > 0$ si $a > 1$ et que $\\ln(a) < 0$ si $0 < a < 1$, puis déduis-en le sens de variation de $x \\mapsto a^x$." },
-    { cle: 'la limite fondamentale en 0', enonce: "Démontre que, pour $a \\in \\mathbb{R}_0^+$, $\\displaystyle\\lim_{x \\to 0} \\dfrac{a^x - 1}{x} = \\ln(a)$, puis déduis-en $\\displaystyle\\lim_{x \\to 0} \\dfrac{e^x - 1}{x}$." },
-    { cle: "l'exponentielle domine toute puissance de x", enonce: "Démontre que, pour $a > 1$ et tout entier naturel $n$, $\\displaystyle\\lim_{x \\to +\\infty} \\dfrac{x^n}{a^x} = 0$." },
-    { cle: 'forme 0⁄0 — règle de L’Hôpital', enonce: "Calcule $\\displaystyle\\lim_{x \\to 0} \\dfrac{\\sin(4x)}{e^{2x} - 1}$ en vérifiant les conditions de la règle utilisée." },
-    { cle: 'deux applications successives', enonce: "Calcule $\\displaystyle\\lim_{x \\to 0} \\dfrac{e^{x} - 1 - x}{x^2}$." },
+    { cle: 'une vitesse proportionnelle à la quantité', enonce: "Le corps élimine un médicament à une vitesse proportionnelle à la quantité encore présente. Il en reste $40$ mg deux heures après la prise et $32$ mg quatre heures après. Calcule la quantité restante après 8 heures, puis la dose prise." },
   ],
   graphique: [
     { cle: 'les variations de f lues sur le graphique de f′', enonce: "On donne le graphique de $f'(x) = x \\cdot e^x$, sans l'expression de $f$. Détermine, à partir de ce graphique, les variations de $f$, ses extremums, sa concavité et ses points d'inflexion." },
     { cle: 'parité et dérivée', enonce: "Soit $f$ dérivable sur $\\mathbb{R}$. Démontre que si $f$ est paire, $f'$ est impaire, et que si $f$ est impaire, $f'$ est paire." },
     { cle: '$f(x) = \\dfrac{e^x+e^{-x}}{2}$ (paire)', enonce: "Pour $f(x) = \\dfrac{e^x+e^{-x}}{2}$, démontre que $f$ est paire et que sa dérivée $f'(x) = \\dfrac{e^x-e^{-x}}{2}$ est impaire." },
   ],
+  'calcul-limites': [
+    { cle: 'forme ∞ · 0', enonce: "Calcule $\\displaystyle\\lim_{x \\to +\\infty} x^2 \\cdot e^{-x}$." },
+    { cle: 'la limite fondamentale en 0', enonce: "Démontre que, pour $a \\in \\mathbb{R}_0^+$, $\\displaystyle\\lim_{x \\to 0} \\dfrac{a^x - 1}{x} = \\ln(a)$, puis déduis-en $\\displaystyle\\lim_{x \\to 0} \\dfrac{e^x - 1}{x}$." },
+    { cle: "l'exponentielle domine toute puissance de x", enonce: "Démontre que, pour $a > 1$ et tout entier naturel $n$, $\\displaystyle\\lim_{x \\to +\\infty} \\dfrac{x^n}{a^x} = 0$." },
+    { cle: 'forme 0⁄0 — règle de L’Hôpital', enonce: "Calcule $\\displaystyle\\lim_{x \\to 0} \\dfrac{\\sin(4x)}{e^{2x} - 1}$ en vérifiant les conditions de la règle utilisée." },
+    { cle: 'deux applications successives', enonce: "Calcule $\\displaystyle\\lim_{x \\to 0} \\dfrac{e^{x} - 1 - x}{x^2}$." },
+  ],
   equations: [
     { cle: "principe d'équivalence", enonce: "Démontre que, pour $a \\in \\mathbb{R}_0^+ \\setminus \\{1\\}$, $a^x = a^y \\iff x = y$, puis explique pourquoi la condition $a \\neq 1$ est indispensable." },
     { cle: '$3^{2x-1} = 3^5$', enonce: "Résous l'équation $3^{2x-1} = 3^5$." },
     { cle: 'exposant du second degré', enonce: "Résous l'équation $5^{4t^2} = 5^{3t+1}$." },
     { cle: '$4^x - 3 \\cdot 2^x + 2 = 0$', enonce: "Résous l'équation $4^x - 3 \\cdot 2^x + 2 = 0$." },
+    { cle: 'le côté droit à réécrire', enonce: "Résous l'équation $4^{x-1} = \\dfrac{\\sqrt{2}}{8}$." },
+    { cle: 'une puissance en évidence', enonce: "Résous l'équation $2^{x+3} - 2^{x} = 56$." },
   ],
   inequations: [
     { cle: 'base 2 > 1', enonce: "Résous l'inéquation $2^{x-1} \\ge 8$." },
@@ -1469,16 +1491,16 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
     { cle: 'cas a > 1', enonce: "Démontre que, pour $a > 1$, $a^x < a^y \\iff x < y$, puis déduis-en les trois autres cas ($\\le$, $>$, $\\ge$)." },
     { cle: 'base entre 0 et 1, exposant du second degré', enonce: "Résous l'inéquation $0{,}315^{x^2} < 0{,}315^{2x+3}$." },
     { cle: 'base e > 1', enonce: "Résous l'inéquation $e^{4t-2} < e^{6t-5}$." },
+    { cle: "signe d'un produit avec une exponentielle", enonce: "Résous l'inéquation $(x-2)\\left(e^{x}-1\\right) < 0$." },
   ],
   etude: [
     { cle: '$f(x) = x \\cdot e^x$', enonce: "Étudie complètement la fonction $f(x) = x \\cdot e^x$ : domaine, limites et asymptotes, sens de variation et extremum, concavité et point d'inflexion." },
     { cle: '$f(x) = e^{-x^2}$', enonce: "Étudie complètement la fonction $f(x) = e^{-x^2}$ : domaine, signe, limites et asymptote, sens de variation et extremum, concavité et points d'inflexion." },
     { cle: 'une asymptote oblique', enonce: "Montre que la droite $y = 2x - 1$ est asymptote oblique à la courbe de $f(x) = 2x - 1 + e^{-x}$ en $+\\infty$, précise la position de la courbe par rapport à cette droite, et étudie la limite de $f$ en $-\\infty$." },
   ],
-  problemes: [
-    { cle: "le rapport ne dépend que de l'écart", enonce: "Démontre que, pour $a \\in \\mathbb{R}_0^+ \\setminus \\{1\\}$ et $f(x) = k \\cdot a^x$ ($k \\neq 0$), le rapport $\\dfrac{f(s)}{f(r)}$ ne dépend que de l'écart $s-r$, et non des valeurs de $r$ et $s$ elles-mêmes." },
-    { cle: 'Une population de 1000 individus', enonce: 'Une population de 1000 individus croît de 5 % par an. Détermine une expression de $Q(t)$, puis calcule la population après 10 ans.' },
+  'modeles-exponentiels': [
     { cle: '$p(t) = 1 - e^{-0{,}1t}$', enonce: "Pour le modèle de saturation $p(t) = 1 - e^{-0{,}1t}$, explique pourquoi $p(t)$ se rapproche de 100 % sans jamais l'atteindre, puis calcule $p(10)$." },
+    { cle: 'un pneu qui se dégonfle', enonce: "La pression d'un pneu de vélo qui fuit vaut $p(t) = 2 + 4e^{-0{,}25t}$ (en bar, $t$ en heures). Vers quelle pression tend-elle ? Après combien de temps descend-elle à 3 bar ?" },
     { cle: 'un café qui refroidit', enonce: "Un café est servi à 84 °C ; il mesure 36 °C après une demi-heure et 24 °C après une heure. Avec $t$ en quarts d'heure et le modèle $T(t) = L + C \\cdot q^t$, détermine $q$, $C$ et $L$, puis prévois la température après une heure et demie." },
     { cle: 'le pic de concentration', enonce: "La concentration d'un médicament vaut $C(t) = 5t \\cdot e^{-0{,}5t}$ (en mg/L, $t$ en heures, $t \\ge 0$). Détermine l'instant où elle est maximale et la valeur de ce maximum." },
   ],
@@ -6856,19 +6878,36 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
     ],
   },
   'fonctions-exponentielles': {
-    limites: [
-      {
-        enonce: "Pourquoi une croissance exponentielle finit-elle toujours par dépasser n'importe quelle croissance polynomiale, même si le polynôme semble beaucoup plus grand au départ ?",
-        corrige:
-          "Un polynôme progresse par un pas qui ralentit relativement : chaque unité ajoutée pèse de moins en moins par rapport à la valeur déjà atteinte. Une exponentielle progresse au contraire par un facteur multiplicatif constant, qui démultiplie sans cesse l'écart avec ce qu'elle valait avant. Même avec un retard initial énorme (un exposant 1000, par exemple), ce facteur continue de s'amplifier indéfiniment alors que le polynôme stagne relativement — tôt ou tard, l'exponentielle rattrape et dépasse n'importe quel polynôme.",
-      },
+    // Redécoupage du 17/12/2026 : questions des anciens « limites », « derivee » et « problemes » dans le point qui les traite (+ 2 questions).
+    'lineaire-ou-exponentielle': [
       {
         enonce: "Qu'est-ce qui distingue vraiment une croissance linéaire d'une croissance exponentielle, au-delà de la simple forme de la courbe ?",
         corrige:
           "Dans un modèle linéaire, à chaque pas de temps égal, c'est une quantité fixe qui s'ajoute (toujours le même nombre). Dans un modèle exponentiel, c'est un facteur constant qui multiplie la quantité déjà atteinte — donc plus la quantité est grande, plus l'ajout réel l'est aussi. C'est cette différence entre additionner et multiplier qui explique pourquoi la croissance exponentielle finit toujours par l'emporter, même si elle démarre plus bas.",
       },
     ],
-    derivee: [
+    'definir-exponentielle': [
+      {
+        enonce: "Pourquoi ne peut-on pas définir une fonction exponentielle avec une base négative, comme $(-8)^x$ ?",
+        corrige:
+          "Une même puissance aurait deux valeurs. Par exemple, 1/3 = 2/6, mais la racine cubique de −8 vaut −2, alors que la racine sixième de (−8)² = 64 vaut 2. On ne saurait pas quelle valeur donner à (−8)^(1/3). Avec une base strictement positive, ce problème disparaît : toutes les écritures d'un même exposant donnent la même valeur.",
+      },
+    ],
+    'courbe-exponentielle': [
+      {
+        enonce: "Pourquoi toutes les courbes y = aˣ passent-elles par le même point (0 ; 1), et pourquoi ne coupent-elles jamais l'axe des abscisses ?",
+        corrige:
+          "Pour toute base a > 0, a⁰ = 1 : en x = 0, toutes les courbes passent donc par (0 ; 1). Une exponentielle est toujours strictement positive (aˣ · a⁻ˣ = 1, donc aˣ ne peut pas valoir 0) : la courbe reste au-dessus de l'axe des abscisses, qu'elle approche sans jamais le toucher (asymptote y = 0).",
+      },
+    ],
+    'reconnaitre-exponentielle': [
+      {
+        enonce: "Pourquoi faut-il calculer un rapport entre deux valeurs consécutives (et non une différence) pour vérifier qu'un tableau de données correspond à un modèle exponentiel ?",
+        corrige:
+          "Un modèle exponentiel Q(t)=Q₀·aᵗ est caractérisé par le fait que chaque pas de temps égal multiplie la quantité par un même facteur — donc c'est le rapport entre deux valeurs consécutives qui reste constant, pas leur différence. Une différence constante caractérise au contraire un modèle linéaire, où une quantité fixe s'ajoute à chaque pas. Confondre les deux conduit à choisir le mauvais modèle dès le diagnostic.",
+      },
+    ],
+    'deriver-exponentielle': [
       {
         enonce: "Pourquoi e est-elle la seule base pour laquelle (aˣ)' vaut exactement aˣ, sans aucun facteur devant ?",
         corrige:
@@ -6890,6 +6929,13 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
         enonce: "En observant seulement le graphique de f' (sans connaître f), comment repérer un extremum de f, et pourquoi cette méthode fonctionne-t-elle ?",
         corrige:
           "Un extremum de f correspond à une tangente horizontale, donc à un endroit où f' s'annule et change de signe (passe de positif à négatif, ou l'inverse). C'est ce changement de signe, et non la seule annulation, qui garantit un vrai maximum ou minimum : si f' touche 0 sans changer de signe, ce n'est pas un extremum.",
+      },
+    ],
+    'calcul-limites': [
+      {
+        enonce: "Pourquoi une croissance exponentielle finit-elle toujours par dépasser n'importe quelle croissance polynomiale, même si le polynôme semble beaucoup plus grand au départ ?",
+        corrige:
+          "Un polynôme progresse par un pas qui ralentit relativement : chaque unité ajoutée pèse de moins en moins par rapport à la valeur déjà atteinte. Une exponentielle progresse au contraire par un facteur multiplicatif constant, qui démultiplie sans cesse l'écart avec ce qu'elle valait avant. Même avec un retard initial énorme (un exposant 1000, par exemple), ce facteur continue de s'amplifier indéfiniment alors que le polynôme stagne relativement — tôt ou tard, l'exponentielle rattrape et dépasse n'importe quel polynôme.",
       },
     ],
     equations: [
@@ -6928,12 +6974,7 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
           "Oui, rien ne l'empêche : chaque limite se calcule de façon totalement indépendante, en étudiant le comportement de la fonction tout à gauche puis tout à droite, souvent pour des raisons complètement différentes de chaque côté. Supposer qu'un résultat « se devine » par symétrie, sans refaire le raisonnement complet des deux côtés, est une erreur classique.",
       },
     ],
-    problemes: [
-      {
-        enonce: "Pourquoi faut-il calculer un rapport entre deux valeurs consécutives (et non une différence) pour vérifier qu'un tableau de données correspond à un modèle exponentiel ?",
-        corrige:
-          "Un modèle exponentiel Q(t)=Q₀·aᵗ est caractérisé par le fait que chaque pas de temps égal multiplie la quantité par un même facteur — donc c'est le rapport entre deux valeurs consécutives qui reste constant, pas leur différence. Une différence constante caractérise au contraire un modèle linéaire, où une quantité fixe s'ajoute à chaque pas. Confondre les deux conduit à choisir le mauvais modèle dès le diagnostic.",
-      },
+    'modeles-exponentiels': [
       {
         enonce: "Dans un modèle de saturation comme p(t)=1−e⁻ᵏᵗ, pourquoi la quantité s'approche-t-elle de son plafond sans jamais l'atteindre exactement ?",
         corrige:

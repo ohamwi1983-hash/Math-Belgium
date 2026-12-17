@@ -4,7 +4,8 @@ import type { ExerciceComparer, ExerciceInverse, ExercicePuissances, ExerciceSim
 import {
   baseDecimaleL,
   baseL,
-  COURS_PUISSANCES,
+  COURS_COURBE,
+  COURS_PUISSANCES_REELLES,
   expressionInverseL,
   expressionSimplifierL,
   exposantInverseL,
@@ -64,24 +65,24 @@ function etapesSimplifier(e: ExerciceSimplifier): EtapeCorrection[] {
   let piegeA: FragmentConsigne[];
   switch (e.sousType) {
     case "produit":
-      regle = [t("Règle (1) : "), f("a^{r}\\cdot a^{s}=a^{r+s}"), t(`, pour tous exposants réels ${COURS_PUISSANCES}.`)];
+      regle = [t("Règle (1) : "), f("a^{r}\\cdot a^{s}=a^{r+s}"), t(`, pour tous exposants réels ${COURS_PUISSANCES_REELLES}.`)];
       lignes = [ligne(`${expr}=${a}^{(${u})+(${v})}`, "règle (1) : on additionne les exposants"), ligne(`=${a}^{${sommeEntiers(e.p, e.s)}}`, [t("les termes en "), f(rac), t(" se compensent")]), ligne(`=${a}^{${e.n}}`)];
       piegeA = [t("Multiplier les exposants : "), f("a^{r}\\cdot a^{s}"), t(" n'est pas "), f("a^{r\\cdot s}"), t(".")];
       break;
     case "quotient":
-      regle = [t("Règle (2) : "), f("\\dfrac{a^{r}}{a^{s}}=a^{r-s}"), t(`, pour tous exposants réels ${COURS_PUISSANCES}.`)];
+      regle = [t("Règle (2) : "), f("\\dfrac{a^{r}}{a^{s}}=a^{r-s}"), t(`, pour tous exposants réels ${COURS_PUISSANCES_REELLES}.`)];
       lignes = [ligne(`${expr}=${a}^{(${u})-(${v})}`, "règle (2) : on soustrait l'exposant du dénominateur"), ligne(`=${a}^{${sommeEntiers(e.p, -e.s)}}`, [t("les termes en "), f(rac), t(" se compensent")]), ligne(`=${a}^{${e.n}}`)];
       piegeA = [t("Oublier les parenthèses : c'est tout l'exposant "), f(v), t(" qu'on retranche.")];
       break;
     case "puissance":
-      regle = [t("Règle (4) : "), f("\\left(a^{r}\\right)^{s}=a^{r\\cdot s}"), t(`, pour tous exposants réels ${COURS_PUISSANCES}.`)];
+      regle = [t("Règle (4) : "), f("\\left(a^{r}\\right)^{s}=a^{r\\cdot s}"), t(`, pour tous exposants réels ${COURS_PUISSANCES_REELLES}.`)];
       lignes = [ligne(`${expr}=${a}^{${rac}\\cdot ${coefL(e.r) === "-" ? "(-" + rac + ")" : coefL(e.r) + rac}}`, "règle (4) : on multiplie les exposants"), ligne(`=${a}^{${parN(e.r)}\\cdot ${e.k}}`, [f(`${rac}\\cdot ${rac}=${e.k}`)]), ligne(`=${a}^{${e.n}}`)];
       piegeA = [t("Additionner les exposants : "), f("\\left(a^{r}\\right)^{s}"), t(" n'est pas "), f("a^{r+s}"), t(".")];
       break;
     case "base": {
       const c = a * a;
       const u2 = sommeRacL(0, 2 * e.r, e.k);
-      regle = [t("On écrit "), f(`${c}=${a}^{2}`), t(", puis règles (4) et (1) : "), f("\\left(a^{r}\\right)^{s}=a^{r\\cdot s}"), t(", "), f("a^{r}\\cdot a^{s}=a^{r+s}"), t(` ${COURS_PUISSANCES}.`)];
+      regle = [t("On écrit "), f(`${c}=${a}^{2}`), t(", puis règles (4) et (1) : "), f("\\left(a^{r}\\right)^{s}=a^{r\\cdot s}"), t(", "), f("a^{r}\\cdot a^{s}=a^{r+s}"), t(` ${COURS_PUISSANCES_REELLES}.`)];
       lignes = [
         ligne(`${c}^{${u}}=\\left(${a}^{2}\\right)^{${u}}`, [f(`${c}=${a}^{2}`)]),
         ligne(`=${a}^{${u2}}`, "règle (4) : on multiplie les exposants"),
@@ -142,7 +143,7 @@ function etapesComparer(e: ExerciceComparer): EtapeCorrection[] {
     utilise("a", e.genre === "pi" ? [t("Une valeur approchée de "), f("\\pi"), t(" suffit pour le comparer à un décimal à un ou deux chiffres après la virgule.")] : [t("Deux nombres positifs sont rangés dans le même ordre que leurs carrés : on compare les carrés, sans calculatrice.")]),
     calcul("a", lignesExposants(e)),
     resultat("a", reponse(e, "exposants")),
-    utilise("b", [t("La fonction "), f("x\\mapsto a^{x}"), t(" est croissante si "), f("a>1"), t(", décroissante si "), f("0<a<1"), t(` ${COURS_PUISSANCES}.`)]),
+    utilise("b", [t("La fonction "), f("x\\mapsto a^{x}"), t(" est croissante si "), f("a>1"), t(", décroissante si "), f("0<a<1"), t(` ${COURS_COURBE}.`)]),
     calcul("b", [ligne(`${base}${e.croissante ? ">" : "<"}1`, e.croissante ? "la base est plus grande que 1" : "la base est comprise entre 0 et 1")]),
     resultat("b", reponse(e, "sens")),
     utilise("c", [t("Une fonction croissante conserve l'ordre ; une fonction décroissante l'inverse.")]),
@@ -211,7 +212,7 @@ function etapesInverse(e: ExerciceInverse): EtapeCorrection[] {
   const e0 = e.m * e.x0 + e.c;
   const val = valeurInverse(e);
   return [
-    utilise("a", [t("On écrit chaque base comme une puissance de "), f(`${a}`), t(" ("), f("\\dfrac{1}{a}=a^{-1}"), t("), puis on applique les règles (4) et (1) ou (2) "), t(`${COURS_PUISSANCES}.`)]),
+    utilise("a", [t("On écrit chaque base comme une puissance de "), f(`${a}`), t(" ("), f("\\dfrac{1}{a}=a^{-1}"), t("), puis on applique les règles (4) et (1) ou (2) "), t(`${COURS_PUISSANCES_REELLES}.`)]),
     calcul("a", lignes),
     resultat("a", reponse(e, "exposant")),
     piege(

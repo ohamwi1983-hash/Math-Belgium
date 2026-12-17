@@ -15,7 +15,7 @@ import { capitalSubstL, limiteExacteL, nomFrequence, reponse, rL } from "../../u
 type E = ExerciceInteretsComposes;
 const t = texte;
 const f = latex;
-const COURS = "(cours, point 2)";
+const COURS = "(cours, point 6)";
 
 function etapeCapitaux(e: E): EtapeCorrection[] {
   const sq = "a";

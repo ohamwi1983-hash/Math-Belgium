@@ -2,7 +2,7 @@ import type { EtapeCorrection, LigneCalcul } from "../../../export/genererFeuill
 import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } from "../../../export/corrigeTableau";
 import type { ExerciceModeleTableau } from "../../core6e/modeleTableau.types";
 import { instants, qPuissance, valeurModele } from "./index";
-import { COURS_MODELE, ctx, differences, mesures, nombreL, previsionL, rapports, reponse } from "../../ui6e/formatModeleTableau";
+import { COURS_MODELE_TABLEAU, ctx, differences, mesures, nombreL, previsionL, rapports, reponse } from "../../ui6e/formatModeleTableau";
 import { decL, estDecimal, qL, qVal } from "../../ui6e/nombresExp";
 import type { Q } from "../../ui6e/nombresExp";
 
@@ -85,11 +85,11 @@ export function correctionDetailleeModeleTableau(e: E): EtapeCorrection[] {
     calcul("a", lignesA),
     resultat("a", reponse(e, "rapports")),
     piege("a", [t("Calculer des différences au lieu de rapports, ou diviser une mesure par la suivante.")]),
-    utilise("b", [t("Des rapports constants (à intervalles égaux) caractérisent un modèle exponentiel ; des différences constantes, un modèle linéaire "), t(`${COURS_MODELE}.`)]),
+    utilise("b", [t("Des rapports constants (à intervalles égaux) caractérisent un modèle exponentiel ; des différences constantes, un modèle linéaire "), t(`${COURS_MODELE_TABLEAU}.`)]),
     calcul("b", lignesB),
     resultat("b", reponse(e, "verdict")),
     piege("b", [t(expo ? "Conclure « pas exponentiel » parce que les différences ne sont pas égales : c'est le rapport qu'il faut regarder." : "Conclure « exponentiel » parce que les mesures augmentent (ou diminuent) : ce sont les différences qui sont constantes.")]),
-    utilise("c", expo ? [t("Dans "), f("f(t)=b\\cdot a^{t}"), t(", "), f("b=f(0)"), t(" et le rapport sur un écart de "), f("d"), t(" unités vaut "), f("a^{d}"), t(` ${COURS_MODELE}.`)] : [t("Dans "), f("f(t)=m\\,t+p"), t(", "), f("p=f(0)"), t(" et la différence sur un écart de "), f("d"), t(" unités vaut "), f("m\\cdot d"), t(".")]),
+    utilise("c", expo ? [t("Dans "), f("f(t)=b\\cdot a^{t}"), t(", "), f("b=f(0)"), t(" et le rapport sur un écart de "), f("d"), t(" unités vaut "), f("a^{d}"), t(` ${COURS_MODELE_TABLEAU}.`)] : [t("Dans "), f("f(t)=m\\,t+p"), t(", "), f("p=f(0)"), t(" et la différence sur un écart de "), f("d"), t(" unités vaut "), f("m\\cdot d"), t(".")]),
     calcul("c", lignesC),
     resultat("c", reponse(e, "parametres")),
     verification("c", [t("Le modèle redonne la mesure en "), f(`t=${t2}`), t(" :")], [ligne(verifC)]),
