@@ -3,7 +3,7 @@ import type { EtapeCorrection, FragmentConsigne, LigneCalcul } from "../../../ex
 import { calcul, latex, ligne, piege, resultat, texte as texteBrut, utilise, verification } from "../../../export/corrigeTableau";
 import { decrireProbleme, dureeHeures, ensembleLatex, morceauLatex, nombreLatex, symboleLatex } from "../../moteur/problemesFonctionsReference";
 import { aidesFonction, dureeTexte, fonctionAttendueLatex, insecables, optionsInterpretation } from "../../ui/formatProblemesFonctionsReference";
-import { COURS_ALGEBRE } from "../../ui/corrigeChapitre3";
+import { COURS_ETUDE_ALGEBRIQUE } from "../../ui/corrigeChapitre3";
 
 /**
  * Corrigé détaillé « comme au tableau » de gen68 (problèmes modélisés par une fonction de
@@ -216,8 +216,8 @@ const METHODE_QUESTION: Record<E["famille"], string> = {
 /** Ajoute le renvoi au cours avant le point final du dernier fragment de texte. */
 function avecRenvoi(fragments: FragmentConsigne[]): FragmentConsigne[] {
   const dernier = fragments[fragments.length - 1];
-  if (dernier?.type === "texte" && dernier.valeur.endsWith(".")) return [...fragments.slice(0, -1), texte(`${dernier.valeur.slice(0, -1)} ${COURS_ALGEBRE}.`)];
-  return [...fragments, texte(` ${COURS_ALGEBRE}.`)];
+  if (dernier?.type === "texte" && dernier.valeur.endsWith(".")) return [...fragments.slice(0, -1), texte(`${dernier.valeur.slice(0, -1)} ${COURS_ETUDE_ALGEBRIQUE}.`)];
+  return [...fragments, texte(` ${COURS_ETUDE_ALGEBRIQUE}.`)];
 }
 
 export function correctionDetailleeProblemesFonctionsReference(e: E): EtapeCorrection[] {

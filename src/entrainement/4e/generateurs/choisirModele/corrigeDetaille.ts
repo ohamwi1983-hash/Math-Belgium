@@ -4,7 +4,7 @@ import type { ExerciceChoisirModele, FamilleModele } from "./types";
 import { argumentLatex, evaluerModele, expressionModeleLatex, fractionInverseLatex, INFOS_CONTEXTE, modeleLatex, nombreLatex, nombreTexte, numerateurInverseLatex } from "./modele";
 import { ecartsLecture, REFERENCE_LATEX, reponseUtilisationLatex, transformationsLatex } from "./textes";
 import { construireFigureModele, PALETTE_PAPIER } from "./figure";
-import { COURS_FAMILLES, COURS_TRANSFORMATIONS } from "../../ui/corrigeChapitre3";
+import { COURS_SIX_FONCTIONS, COURS_TRANSFORMATIONS_GRAPHIQUES } from "../../ui/corrigeChapitre3";
 
 /**
  * Corrigé détaillé « comme au tableau » de gen69 (choisir le bon modèle) — règle
@@ -68,7 +68,7 @@ function etapeFamille(e: E): EtapeCorrection[] {
     lignes = [ligne(`${v}=${n(e.th)}`, e.famille === "carre" ? "axe de symétrie vertical ; creux arrondi : une parabole" : "axe de symétrie vertical ; une pointe : un V")];
   }
   return [
-    utilise("a", [texte(`Chaque fonction de référence a une allure propre (axe ou centre de symétrie, pointe ou creux, demi-branche, asymptotes) ; pour une demi-branche, les écarts horizontaux depuis le point de départ trahissent la racine carrée (1, 4, 9…) ou cubique (1, 8, 27…) ${COURS_FAMILLES}.`)]),
+    utilise("a", [texte(`Chaque fonction de référence a une allure propre (axe ou centre de symétrie, pointe ou creux, demi-branche, asymptotes) ; pour une demi-branche, les écarts horizontaux depuis le point de départ trahissent la racine carrée (1, 4, 9…) ou cubique (1, 8, 27…) ${COURS_SIX_FONCTIONS}.`)]),
     calcul("a", lignes, [texte("Ce qu'on lit sur la courbe :")]),
     resultat("a", [texte(`La courbe est issue de ${NOM_REFERENCE[e.famille]} `), latex(REFERENCE_LATEX[e.famille]), texte(".")]),
   ];
@@ -84,7 +84,7 @@ function etapeTransformations(e: E): EtapeCorrection[] {
     utilise("b", [
       texte("Le point caractéristique donne TH (abscisse) et TV (ordonnée) : seules les translations le déplacent. Pour un même écart horizontal, "),
       latex("\\text{facteur}=\\dfrac{\\text{écart vertical sur la courbe}}{\\text{écart vertical de la référence}}"),
-      texte(` ; si la courbe descend là où la référence monte, il y a une symétrie d'axe horizontal ${COURS_TRANSFORMATIONS}.`),
+      texte(` ; si la courbe descend là où la référence monte, il y a une symétrie d'axe horizontal ${COURS_TRANSFORMATIONS_GRAPHIQUES}.`),
     ]),
     {
       ...calcul(
@@ -117,7 +117,7 @@ function etapeModele(e: E): EtapeCorrection[] {
       ? [texte("Le point caractéristique est en "), latex(`${v} = ${n(e.th)}`), texte(" : la translation s'écrit "), latex(`(${v}-${n(e.th)})`), texte(", avec un signe « − », et non "), latex(`(${v}+${n(e.th)})`), texte(".")]
       : [texte("Le point caractéristique ne bouge qu'avec les translations : un étirement ne le déplace pas.")];
   return [
-    utilise("c", [texte("Le modèle s'écrit "), latex(`${info.fonction}(${v})=a\\cdot g(${v}-\\text{TH})+\\text{TV}`), texte(`, où a est le facteur (négatif s'il y a une symétrie), dans la variable ${v} de la situation ${COURS_TRANSFORMATIONS}.`)]),
+    utilise("c", [texte("Le modèle s'écrit "), latex(`${info.fonction}(${v})=a\\cdot g(${v}-\\text{TH})+\\text{TV}`), texte(`, où a est le facteur (négatif s'il y a une symétrie), dans la variable ${v} de la situation ${COURS_TRANSFORMATIONS_GRAPHIQUES}.`)]),
     calcul("c", [
       ligne(`${info.fonction}(${v})=a\\cdot g(${v}-\\text{TH})+\\text{TV}`, "forme du modèle"),
       ligne(modeleLatex(e), [texte("avec "), latex(`a=${n(e.a)}`), texte(", "), latex(`\\text{TH}=${n(e.th)}`), texte(", "), latex(`\\text{TV}=${n(e.tv)}`)]),

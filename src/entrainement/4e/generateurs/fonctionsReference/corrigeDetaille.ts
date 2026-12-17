@@ -3,7 +3,7 @@ import type { EtapeCorrection, FragmentConsigne, LigneCalcul } from "../../../ex
 import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } from "../../../export/corrigeTableau";
 import { pointUnitaire } from "../../moteur/verificationFonctionsReference";
 import { formatEquationFonctionReferenceLatex } from "../../ui/formatFonctionsReference";
-import { COURS_FAMILLES, COURS_TRANSFORMATIONS, nombreTexte, plusQ, q, qp, sansDoublons } from "../../ui/corrigeChapitre3";
+import { COURS_SIX_FONCTIONS, COURS_TRANSFORMATIONS_GRAPHIQUES, nombreTexte, plusQ, q, qp, sansDoublons } from "../../ui/corrigeChapitre3";
 import { construireGrapheFonctionReference } from "./figures";
 
 /**
@@ -86,7 +86,7 @@ function etapeFamille(e: E): EtapeCorrection[] {
     inverse: [texte("Le point caractéristique de "), latex("\\dfrac{1}{x}"), texte(" n'est pas sur la courbe : c'est le centre, intersection des asymptotes.")],
   };
   return [
-    utilise("a", [texte(`Chaque fonction de référence a une allure propre : axe ou centre de symétrie, pointe ou creux arrondi, demi-branche, asymptotes ${COURS_FAMILLES}.`)]),
+    utilise("a", [texte(`Chaque fonction de référence a une allure propre : axe ou centre de symétrie, pointe ou creux arrondi, demi-branche, asymptotes ${COURS_SIX_FONCTIONS}.`)]),
     calcul("a", lignes, [texte("Ce qu'on lit sur la courbe :")]),
     resultat("a", [texte(`La courbe est issue de ${NOM[e.famille]} `), latex(BASE_LATEX[e.famille]), texte(".")]),
     piege("a", pieges[e.famille]),
@@ -101,7 +101,7 @@ function etapeTranslations(e: E): EtapeCorrection[] {
       ...(inverse
         ? [texte("Le centre "), latex("(0\\,;\\,0)"), texte(" de "), latex("y = \\dfrac{1}{x}"), texte(", intersection des asymptotes, est amené par les translations au point caractéristique")]
         : [texte("Le point "), latex("(0\\,;\\,0)"), texte(" de "), latex(BASE_LATEX[e.famille]), texte(" est amené par les translations au point caractéristique")]),
-      texte(` ; un étirement, une compression ou une symétrie ne le déplace pas ${COURS_TRANSFORMATIONS}.`),
+      texte(` ; un étirement, une compression ou une symétrie ne le déplace pas ${COURS_TRANSFORMATIONS_GRAPHIQUES}.`),
     ]),
     {
       ...calcul("b", [
@@ -162,7 +162,7 @@ function etapeFacteurs(e: E): EtapeCorrection[] {
       latex("|\\Delta y|"),
       texte(" vaut EV ou "),
       latex("\\dfrac{1}{\\text{CV}}"),
-      texte(`, un écart négatif signale une symétrie ${COURS_TRANSFORMATIONS}.`),
+      texte(`, un écart négatif signale une symétrie ${COURS_TRANSFORMATIONS_GRAPHIQUES}.`),
     ]),
     calcul("c", lignes, [texte("Point croix lu : "), latex(coord(croix.x, croix.y)), texte(" ; point caractéristique : "), latex(coord(e.th, e.tv)), texte(".")]),
     resultat("c", items.length === 0 ? [texte("Aucun étirement, aucune compression, aucune symétrie.")] : [latex(items.join(",\\ "))]),
@@ -220,7 +220,7 @@ function etapeEquation(e: E): EtapeCorrection[] {
     utilise("d", [
       texte("Formule unifiée : "),
       latex("f(x)=\\text{SOX}\\cdot\\dfrac{\\text{EV}}{\\text{CV}}\\cdot g\\!\\left(\\text{SOY}\\cdot\\dfrac{\\text{CH}}{\\text{EH}}\\cdot(x-\\text{TH})\\right)+\\text{TV}"),
-      texte(` ; on applique les transformations à g une à une, de l'intérieur vers l'extérieur ${COURS_TRANSFORMATIONS}.`),
+      texte(` ; on applique les transformations à g une à une, de l'intérieur vers l'extérieur ${COURS_TRANSFORMATIONS_GRAPHIQUES}.`),
     ]),
     calcul("d", sansDoublons(lignes)),
     resultat("d", [latex(simple)]),

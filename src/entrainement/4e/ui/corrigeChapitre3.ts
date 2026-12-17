@@ -12,11 +12,29 @@ import { formatFractionIrreductible } from "./formatFraction";
 
 export type Fragments = FragmentConsigne[];
 
-/** Renvois au cours (sections numérotées du chapitre `caracteristiques-fonctions-reference.ts`). */
-export const COURS_FAMILLES = "(cours, « Avant de commencer »)";
-export const COURS_LECTURE = "(cours, point 1)";
-export const COURS_ALGEBRE = "(cours, point 2)";
-export const COURS_TRANSFORMATIONS = "(cours, point 3)";
+/** Renvois au cours (points numérotés du chapitre `caracteristiques-fonctions-reference.ts`, redécoupé en 16 points le
+ * 17/12/2026 : une constante par point cité, choisie PAR SENS dans chaque corrigé ; numéros du site, traduits à
+ * l'affichage par « Mon ordre des points »). */
+export const COURS_DOMAINE_GRAPHIQUE = "(cours, point 2)";
+export const COURS_IMAGE_ZEROS = "(cours, point 3)";
+export const COURS_PARITE = "(cours, point 4)";
+export const COURS_VARIATIONS = "(cours, point 5)";
+export const COURS_PARITE_VARIATIONS = "(cours, points 4 et 5)";
+export const COURS_RESOUDRE_GRAPHIQUEMENT = "(cours, point 6)";
+export const COURS_SIX_FONCTIONS = "(cours, point 7)";
+export const COURS_ETUDE_ALGEBRIQUE = "(cours, point 12)";
+export const COURS_TRANSFORMATIONS_GRAPHIQUES = "(cours, point 13)";
+export const COURS_FORME_CANONIQUE = "(cours, point 14)";
+export const COURS_DOMAINE_IMAGE = "(cours, point 15)";
+
+/** Renvoi d'une question de lecture en contexte (gen70) selon son type : image ou antécédent → point 3, inéquation →
+ * point 6, extremum ou variation → point 5, tendance (asymptote) → point 2. */
+export function coursLectureContexte(type: "image" | "antecedent" | "inequation" | "extremum" | "variation" | "tendance"): string {
+  if (type === "inequation") return COURS_RESOUDRE_GRAPHIQUEMENT;
+  if (type === "extremum" || type === "variation") return COURS_VARIATIONS;
+  if (type === "tendance") return COURS_DOMAINE_GRAPHIQUE;
+  return COURS_IMAGE_ZEROS;
+}
 
 function net(v: number): number {
   return Object.is(v, -0) || Math.abs(v) < 1e-12 ? 0 : v;

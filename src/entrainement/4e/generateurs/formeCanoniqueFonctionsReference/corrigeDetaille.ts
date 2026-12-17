@@ -11,7 +11,7 @@ import {
   formatGabaritEtape4Latex,
   formatGabaritLatex,
 } from "../../ui/formatFormeCanoniqueFonctionsReference";
-import { COURS_FAMILLES, COURS_TRANSFORMATIONS, lineaire, moinsH, nombreTexte, plusQ, q, qp, sansDoublons, somme } from "../../ui/corrigeChapitre3";
+import { COURS_FORME_CANONIQUE, COURS_SIX_FONCTIONS, COURS_TRANSFORMATIONS_GRAPHIQUES, lineaire, moinsH, nombreTexte, plusQ, q, qp, sansDoublons, somme } from "../../ui/corrigeChapitre3";
 import { construireGrapheFonctionReference } from "../fonctionsReference/figures";
 
 /**
@@ -178,11 +178,11 @@ export function correctionDetailleeFormeCanoniqueFonctionsReference(e: E): Etape
   const signeV = e.sox ? "-" : "";
   return [
     // a) Famille
-    utilise("a", [texte(`On repère dans quelle fonction de référence l'expression en x est « enveloppée » ${COURS_FAMILLES}.`)]),
+    utilise("a", [texte(`On repère dans quelle fonction de référence l'expression en x est « enveloppée » ${COURS_SIX_FONCTIONS}.`)]),
     calcul("a", [ligne(formatFormeDepartLatex(e), ENVELOPPE[e.famille])]),
     resultat("a", [texte(`La ${NOM_FAMILLE[e.famille]} : `), latex(fonctionReferenceLatex(e.famille)), texte(".")]),
     // b) Forme canonique
-    utilise("b", [texte(`${methode(e)} ${COURS_TRANSFORMATIONS}.`)]),
+    utilise("b", [texte(`${methode(e)} ${COURS_FORME_CANONIQUE}.`)]),
     calcul("b", lignesCanonique(e)),
     resultat("b", [latex(cible)]),
     piege("b", [texte(e.th !== 0 && e.formeDepart.type !== "carre" && e.formeDepart.type !== "inverse" ? `${piegeCanonique(e)} Et x + 3 = x − (−3) : le point caractéristique est en x = −3, pas en x = 3.` : piegeCanonique(e))]),
@@ -190,7 +190,7 @@ export function correctionDetailleeFormeCanoniqueFonctionsReference(e: E): Etape
     utilise("c", [
       texte("Formule unifiée : "),
       latex("f(x)=\\text{SOX}\\cdot\\dfrac{\\text{EV}}{\\text{CV}}\\cdot g\\!\\left(\\text{SOY}\\cdot\\dfrac{\\text{CH}}{\\text{EH}}\\cdot(x-\\text{TH})\\right)+\\text{TV}"),
-      texte(` ; le coefficient de l'argument donne SOY (son signe) et le rapport CH/EH — seul ce rapport compte ${COURS_TRANSFORMATIONS}.`),
+      texte(` ; le coefficient de l'argument donne SOY (son signe) et le rapport CH/EH — seul ce rapport compte ${COURS_TRANSFORMATIONS_GRAPHIQUES}.`),
     ]),
     calcul(
       "c",
@@ -204,7 +204,7 @@ export function correctionDetailleeFormeCanoniqueFonctionsReference(e: E): Etape
     ),
     resultat("c", [latex(`\\text{EH}=${e.eh},\\ \\text{CH}=${e.ch}`), texte(`, SOY : ${e.soy ? "oui" : "non"} ; `), latex(enDfrac(formatGabaritEtape2Latex(e)))]),
     // d) TH
-    utilise("d", [texte(`TH est le nombre soustrait à x dans l'argument : le point caractéristique est en x = TH ${COURS_TRANSFORMATIONS}.`)]),
+    utilise("d", [texte(`TH est le nombre soustrait à x dans l'argument : le point caractéristique est en x = TH ${COURS_TRANSFORMATIONS_GRAPHIQUES}.`)]),
     calcul(
       "d",
       [
@@ -219,7 +219,7 @@ export function correctionDetailleeFormeCanoniqueFonctionsReference(e: E): Etape
     // e) EV, CV, SOX
     // Jamais « |a| » : a n'est pas défini à cet endroit, et le coefficient de la forme canonique
     // combine aussi CH et EH. Même formulation que l'écran EV/CV/SOX (`EtapeEvCvSoxFR.tsx`).
-    utilise("e", [texte(`Le facteur écrit devant g dans le gabarit donne SOX (un signe « − ») et le rapport EV/CV (sa valeur sans le signe, 1 s'il n'y a pas de facteur) — seul ce rapport compte ${COURS_TRANSFORMATIONS}.`)]),
+    utilise("e", [texte(`Le facteur écrit devant g dans le gabarit donne SOX (un signe « − ») et le rapport EV/CV (sa valeur sans le signe, 1 s'il n'y a pas de facteur) — seul ce rapport compte ${COURS_TRANSFORMATIONS_GRAPHIQUES}.`)]),
     calcul(
       "e",
       [
@@ -232,7 +232,7 @@ export function correctionDetailleeFormeCanoniqueFonctionsReference(e: E): Etape
     ),
     resultat("e", [latex(`\\text{EV}=${e.ev},\\ \\text{CV}=${e.cv}`), texte(`, SOX : ${e.sox ? "oui" : "non"} ; `), latex(enDfrac(formatGabaritEtape4Latex(e)))]),
     // f) TV
-    utilise("f", [texte(`TV est le nombre ajouté à la fin : le point caractéristique est à la hauteur y = TV ${COURS_TRANSFORMATIONS}.`)]),
+    utilise("f", [texte(`TV est le nombre ajouté à la fin : le point caractéristique est à la hauteur y = TV ${COURS_TRANSFORMATIONS_GRAPHIQUES}.`)]),
     {
       ...calcul(
         "f",

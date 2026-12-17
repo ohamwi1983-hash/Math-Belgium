@@ -5928,6 +5928,78 @@ inchangée : ses blocs n'ont pas de rang de point.
   `verif-espace/verif.mjs` (382) et `verif-pas-compris.mjs` (867) sur le build de test, `tester-page-classe-eleve.mjs` (82),
   guide (`verif-guide` 1 417, `verif-contenu` 539, `verif-galeries` 225), `controle:lisibilite`, `controle:lecture`,
   `test:lecture` (231), `verifier-enonces-evaluation`, `npm run build` (144 pages). Toutes les valeurs refaites avec sympy.
+## 4e, Chapitre 3 — Caractéristiques d'une fonction et fonctions de référence : redécoupage en 16 points sur les synthèses du manuel (17/12/2026)
+
+Treizième chapitre redécoupé (même mécanisme, `content-authoring.md`, « Redécouper un chapitre ») et PREMIER dont l'introduction
+devient des points. Introduction « Avant de commencer » (21 blocs : vidéos, tableau des 6 familles, 6 courbes, ateliers,
+réciproques, point d'inflexion, piège de l'inverse) + 4 points → 16 points, sur les synthèses S1–S10 du manuel (chapitre
+« Caractéristiques d'une fonction et fonctions de référence », p. 71–94 : introduction, explorations 1–5, synthèses p. 77–86,
+exercices 1–13).
+- **Introduction : option A** (vrais points). Vérifié avant : l'introduction n'est ni projetée, ni dans le carnet, ni dans la
+  progression, ni dans « pas encore compris » ; seules les corrections du cours (`intro/blocks/n`) et l'option d'impression
+  « Introduction » la citent. Le mécanisme a reçu le pseudo-id d'ancien point `intro` (origines « intro:n », principal
+  `six-fonctions`), le chapitre n'a plus d'introduction ; corrections `intro/…` traduites (`traduireCibleCorrection`,
+  `decrireCible`) ; « Mon ordre des points » d'avant : chaque point né de l'introduction juste après son voisin du site
+  (`placerHeritiersIntroduction`). Non traduisible (voulu) : aucune progression ni séance n'existait pour l'introduction, ses
+  points nouveaux démarrent « non vus » ; l'option d'impression « Introduction » d'un réglage gardé n'a plus d'objet.
+- **Plan** : « Lire et décrire une fonction » : 1 `definition-fonction` (S1), 2 `domaine` (`anciensIds: ['lire']`, S2 : vidéo,
+  méthode « ordre de lecture », courbe composite, trois symboles), 3 `image-zeros` (S3 4.3–4.4 : liste des définitions), 4 `parite`
+  (S3 4.5), 5 `variations` (S3 4.6–4.9 et remarque, carte gen12), 6 `resoudre-graphiquement` (sous-titre gardé en tête, carte
+  gen70) ; « Les six fonctions de référence » : 7 `six-fonctions` (`anciensIds: ['intro']`), 8 `carre-cube` (S4), 9 `racines`
+  (S5, S7, S8), 10 `inverse` (S6), 11 `valeur-absolue` (S9) ; « Calculer, transformer, réviser » : 12 `algebrique` (GARDÉ, du
+  point 2 au point 12), 13 `transformations` (`anciensIds: ['transformer']`, S10), 14 `forme-canonique`, 15
+  `domaine-image-transformee` (sous-titres gardés en tête), 16 `revision` (GARDÉ). 98 anciens blocs (21 + 77) répartis sans perte,
+  93 identiques, 5 retouchés, 29 nouveaux.
+- **Choix** : l'ordre suit le manuel (S1–S3 puis S4–S9) : les points des six fonctions s'appuient sur domaine, zéro, parité et
+  asymptote. `algebrique` garde son id (aucun bloc ne bouge) : le lien entrant des équations du second degré (`#algebrique`) ne
+  change pas. Les thèmes vrai ⁄ faux « 6 fonctions », « carré et cube »… et leurs questions restent sur `algebrique` (un plan
+  d'avant retrouve sa ligne par point et par clé ; un point gardé n'est pas traduit). S8 (√(x + a)) va au point des racines.
+  Le « point d'inflexion », déjà employé et défini simplement par le site (concavité, route qui change de virage), est gardé.
+- **Ajouts depuis le manuel** (29 blocs, français facile, aucune phrase ni figure du manuel, nombres refaits et vérifiés avec
+  sympy dans `verifs.py` du dossier de travail) : point 1 — intuition « machine à nombres », exemple « « a comme carré » ou « est
+  le carré de » ? » avec y = x² et y² = x coupées par une droite verticale ; point 2 — définition du domaine (graphique ⁄ conditions
+  d'existence), exemple « lire un domaine en trois morceaux » (]−∞ ; −1[ ∪ ]−1 ; 3] ∪ ]4 ; +∞[, tableau « on voit que ⁄ inégalité ⁄
+  intervalle ») ; point 3 — exemple « tout lire sur une même courbe » (f(x) = (x+3)(x−1)(x−4)⁄4 : zéros −3, 1, 4, f(0) = 3,
+  f(2) = −2,5, antécédents de −2,5 : 2 et ±√11 ≈ ±3,3, signe), attention « zéro ou ordonnée à l'origine ? » ; point 4 — deux
+  courbes miroir ⁄ demi-tour, définitions, exemple « vérifier la parité par le calcul » (x³ − 4x impaire, x² + 1 paire, x² + x ni
+  l'une ni l'autre), astuce « une impaire passe par l'origine si 0 est dans son domaine » (1⁄x, √x) ; point 5 — définitions,
+  exemple « un maximum qui change avec l'intervalle » (0,1x³ − 1,2x : 1,6 sur [−3 ; 3], 6,5 sur [−5 ; 5]) ; point 6 — exemple
+  « quand on ne sait pas calculer » (x³ − 3x = 1 : ≈ −1,5, −0,3, 1,9 ; x³ − 3x = x : −2, 0, 2) ; point 8 — tableau x² ⁄ x³,
+  astuce x² ou x³ (x²(x − 1)), « À quoi ça sert ? » la force de l'air R = 0,3·v² ; point 9 — définitions des deux racines
+  (∛(−8) = −2, ∛0,125 = 0,5), figures symétriques par rapport à y = x (repères isotropes), exemple √(x+3), √(2−x), −√(x+3) ;
+  point 10 — tableau de 1⁄x, exemple « un rectangle d'aire 12 cm² » (h = 12⁄b, b > 0, b = 4,8 pour h = 2,5), « À quoi ça sert ? »
+  prix d'un t-shirt c(x) = 4 + 60⁄x ; point 11 — définition par cas, |x + 2|, |x| − 1, |2x|, exemple |x² − 2x − 3|, attention
+  √(x²) = |x| ; point 13 — quatre lignes du tableau S10 sur √x, attention « un k négatif ajoute une symétrie » (√(−2x) par
+  (−2 ; 2), −2√x par (4 ; −4)). Cartes nouvelles (24), synthèse (items « Fonction et domaine », « Parité », ordre des points).
+- **Retouches** (5, formules identiques) : titres des deux vidéos sans « Avant de commencer » ; intuition « miroir ou
+  demi-tour » : « les deux courbes ci-dessous » (au lieu des 6 courbes, restées dans d'autres points) ; courbe composite « de
+  formes différentes » (les familles viennent après) ; révision : piège « vu au point [[#inverse]] » (au lieu de « au début
+  du chapitre »).
+- **Suivi** : lexique (54 mots, tous avec leur point) ; `generateursPilote.ts` (gen12 → 5, gen70 → 6, gen10 → 13, gen11 → 14,
+  gen69 ⁄ gen71 ⁄ gen72 → 15) ; vrai ⁄ faux `vocabulaire` → 3, `transformations` → 13 ; `ENONCES_DEMONSTRATION` sous les ids
+  actuels (+ 9 énoncés) ; compréhension (domaine, parité, variations, transformations) ; « Formule » (ids gardés : paire et
+  image → 3, f(x) > k → 6, transformations → 13) ; renvois des générateurs PAR SENS (`corrigeChapitre3.ts` : anciennes constantes
+  `COURS_FAMILLES` ⁄ `COURS_LECTURE` ⁄ `COURS_ALGEBRE` ⁄ `COURS_TRANSFORMATIONS` retirées, une par point — domaine 2, image et
+  zéros 3, parité 4, variations 5, « points 4 et 5 », résolution 6, six fonctions 7, étude algébrique 12, transformations 13,
+  forme canonique 14, domaine et image 15 — et `coursLectureContexte(type)` pour gen70) dans 9 corrigés ; lien du 6e (4h)
+  exponentielles → `#transformations`.
+- **Erreurs ⁄ imprécisions du manuel relevées** (non reprises) : p. 92 ex. 9, « Il n'existe pas de formule pour calculer les
+  zéros d'une fonction du troisième degré » (faux : formule publiée par Cardan en 1545, seulement très longue — le site le dit) ;
+  p. 93 ex. 10, deux fonctions notées f₃ ; p. 78, « strictement supérieurs à 5⁄2 et inférieurs à 5 » pour ]5⁄2 ; 5] (« inférieurs
+  ou égaux » : le site écrit « 3 (compris) ») ; p. 79, « on résout l'équation y = 0 » (le site : f(x) = 0) ; p. 82, « un
+  changement du graphique » (il manque « de concavité ») ; p. 86, tableau des transformations muet sur un k négatif (le site
+  l'ajoute) ; numérotation « 4.1 … 4.10 », « fiche support », « fig. » non repris.
+- **Fusion avec « La fonction du second degré » redécoupée** (75dfdaf6) : ses liens dans ce chapitre (intuition de
+  l'ancienne introduction, `utilise` et paragraphe de `transformations`) visent `#translations` au lieu de `#transformer` ;
+  `purs-fonctions-reference.mjs` les ramène à l'ancienne cible avant de comparer (`versAvantSD`). Les liens vers
+  « Équations et inéquations du second degré » ne changent pas (`#algebrique` gardé : rien à suivre).
+- **Preuves** : `scripts/verif-revision-points/purs-fonctions-reference.mjs` (511 contrôles), `navigateur-fonctions-reference.mjs`
+  (35 contrôles : ancienne progression, anciennes adresses, page de classe et plan d'avant, carnet, ordre des points 0023, annotations
+  de projection) et `chapitre.mjs` avec `CHAPITRE_VERIF=fonctions-reference` (363 contrôles : 390 ⁄ 1 280, clair ⁄ sombre,
+  0 « $ », 0 erreur KaTeX, 0 débordement, 0 erreur console). Aussi : build complet, `verifier-correspondance-points` (15
+  chapitres, 40 anciens points), `verifier-liens-chapitres`, `controle:lisibilite`, `controle:lecture` (66 904 formules),
+  `test:lecture` (231 ⁄ 231), `verifier-enonces-evaluation`, guide (`verif-guide` 1 417, `verif-contenu` 539, `verif-galeries`
+  225), `tester-page-classe-eleve` (82), `verif-espace/verif.mjs` (382) et `verif-pas-compris.mjs` (867) sur un build de test, tous les `purs-*.mjs` et `ajouts-calcul-vectoriel.mjs` l'un après l'autre (0 échec).
 
 ## 4e, Chapitre 2 — Équations et inéquations du second degré : redécoupage en 13 points sur les synthèses du manuel (17/12/2026)
 

@@ -11,7 +11,7 @@ import {
   existeOrdonneeCaracteristiques,
   existeValeurEnVCaracteristiques,
 } from "../../moteur/verificationCaracteristiquesFonction";
-import { COURS_LECTURE } from "../../ui/corrigeChapitre3";
+import { COURS_DOMAINE_GRAPHIQUE, COURS_IMAGE_ZEROS, COURS_VARIATIONS } from "../../ui/corrigeChapitre3";
 import { construireGrapheCaracteristiques, formatMorceauLatex, formatMorceauxLatex, formatNombre } from "./figure";
 
 /**
@@ -93,7 +93,7 @@ export function correctionDetailleeCaracteristiquesFonction(e: E): EtapeCorrecti
   const constance = constanceAttendueCaracteristiques(e);
   return [
     // a) Domaine
-    utilise("a", [texte(`Le domaine est l'ensemble des abscisses des points de la courbe : on repère celles où il n'y a aucun point — asymptote verticale, cercle vide sans point plein à la même abscisse, intervalle sans tracé ${COURS_LECTURE}.`)]),
+    utilise("a", [texte(`Le domaine est l'ensemble des abscisses des points de la courbe : on repère celles où il n'y a aucun point — asymptote verticale, cercle vide sans point plein à la même abscisse, intervalle sans tracé ${COURS_DOMAINE_GRAPHIQUE}.`)]),
     { ...calcul("a", lignesDomaine(e), [texte("On parcourt l'axe des abscisses de gauche à droite :")]), figureHtml: construireGrapheCaracteristiques(e, true) },
     resultat("a", [latex(`\\mathrm{dom}\\,f = ${ensembleLatex(domaineCaracteristiques(e))}`)]),
     piege(
@@ -103,21 +103,21 @@ export function correctionDetailleeCaracteristiquesFonction(e: E): EtapeCorrecti
         : [texte("En "), latex(`x = ${b5}`), texte(", le cercle vide ne suffit pas à exclure l'abscisse : un point plein existe à la même abscisse, donc elle appartient au domaine.")],
     ),
     // b) Zéros
-    utilise("b", [texte(`Les zéros sont les abscisses des points de la courbe situés sur l'axe des abscisses : `), latex("f(x)=0"), texte(` ${COURS_LECTURE}.`)]),
+    utilise("b", [texte(`Les zéros sont les abscisses des points de la courbe situés sur l'axe des abscisses : `), latex("f(x)=0"), texte(` ${COURS_IMAGE_ZEROS}.`)]),
     calcul("b", zeros ? [...e.zeros].sort((a, b) => a - b).map((z) => ligne(`f(${n(z)})=0`, `la courbe coupe l'axe Ox en x = ${n(z).replace("-", "−")}`)) : [ligne("f(x)\\neq 0", "aucun point de la courbe sur l'axe Ox")]),
     resultat("b", zeros ? [latex(zeros)] : [texte("Aucun zéro : la courbe ne rencontre jamais l'axe des abscisses.")]),
     piege("b", [texte("Un zéro est une abscisse (une valeur de x), pas un point : on n'écrit pas ses deux coordonnées.")]),
     // c) Croissance
-    utilise("c", [texte(`f est strictement croissante sur un intervalle où la courbe monte de gauche à droite ; une borne est exclue (crochet ouvert) en un cercle vide ou une asymptote ; deux morceaux séparés par une asymptote, un trou ou un intervalle sans tracé restent deux intervalles distincts ${COURS_LECTURE}.`)]),
+    utilise("c", [texte(`f est strictement croissante sur un intervalle où la courbe monte de gauche à droite ; une borne est exclue (crochet ouvert) en un cercle vide ou une asymptote ; deux morceaux séparés par une asymptote, un trou ou un intervalle sans tracé restent deux intervalles distincts ${COURS_VARIATIONS}.`)]),
     calcul("c", lignesIntervalles(e, croissanceAttendueCaracteristiques(e), "monte")),
     resultat("c", [texte("Strictement croissante sur "), latex(ensembleLatex(croissanceAttendueCaracteristiques(e))), texte(".")]),
     // d) Décroissance
-    utilise("d", [texte(`f est strictement décroissante sur un intervalle où la courbe descend de gauche à droite ${COURS_LECTURE}.`)]),
+    utilise("d", [texte(`f est strictement décroissante sur un intervalle où la courbe descend de gauche à droite ${COURS_VARIATIONS}.`)]),
     calcul("d", lignesIntervalles(e, decroissanceAttendueCaracteristiques(e), "descend")),
     resultat("d", [texte("Strictement décroissante sur "), latex(ensembleLatex(decroissanceAttendueCaracteristiques(e))), texte(".")]),
     piege("d", [texte("On ne réunit pas en un seul intervalle deux morceaux séparés par une asymptote, un trou ou un intervalle sans tracé.")]),
     // e) Constance
-    utilise("e", [texte(`f est constante sur un intervalle où la courbe est un palier horizontal ; un intervalle sans tracé coupe le palier en plusieurs morceaux ${COURS_LECTURE}.`)]),
+    utilise("e", [texte(`f est constante sur un intervalle où la courbe est un palier horizontal ; un intervalle sans tracé coupe le palier en plusieurs morceaux ${COURS_VARIATIONS}.`)]),
     calcul(
       "e",
       constance.map((m) => {
@@ -128,16 +128,16 @@ export function correctionDetailleeCaracteristiquesFonction(e: E): EtapeCorrecti
     ),
     resultat("e", [texte("Constante sur "), latex(ensembleLatex(constance)), texte(".")]),
     // f) Ordonnée à l'origine
-    utilise("f", [texte(`L'ordonnée à l'origine est l'ordonnée du point de la courbe d'abscisse 0 (sur l'axe Oy), s'il existe ${COURS_LECTURE}.`)]),
+    utilise("f", [texte(`L'ordonnée à l'origine est l'ordonnée du point de la courbe d'abscisse 0 (sur l'axe Oy), s'il existe ${COURS_IMAGE_ZEROS}.`)]),
     calcul("f", ordonnee ? [ligne(`f(0)=${n(evaluerCourbeCaracteristiques(e, 0))}`, "la courbe coupe l'axe Oy à cette hauteur")] : [ligne("0\\notin\\mathrm{dom}\\,f", "aucun point de la courbe sur l'axe Oy")]),
     resultat("f", ordonnee ? [latex(`f(0) = ${n(evaluerCourbeCaracteristiques(e, 0))}`)] : [texte("0 n'appartient pas au domaine : f n'a pas d'ordonnée à l'origine.")]),
     // g) Valeur en v
-    utilise("g", [texte("La valeur en "), latex(`x = ${n(e.v)}`), texte(` est l'ordonnée du point plein de la courbe d'abscisse ${n(e.v).replace("-", "−")} ; un cercle vide n'est pas un point de la courbe ${COURS_LECTURE}.`)]),
+    utilise("g", [texte("La valeur en "), latex(`x = ${n(e.v)}`), texte(` est l'ordonnée du point plein de la courbe d'abscisse ${n(e.v).replace("-", "−")} ; un cercle vide n'est pas un point de la courbe ${COURS_IMAGE_ZEROS}.`)]),
     calcul("g", valeur ? [ligne(`f(${n(e.v)})=${n(evaluerCourbeCaracteristiques(e, e.v))}`, "ordonnée du point plein")] : [ligne(`${n(e.v)}\\notin\\mathrm{dom}\\,f`, "seulement des cercles vides à cette abscisse")], lectureValeur(e)),
     resultat("g", valeur ? [latex(`f(${n(e.v)}) = ${n(evaluerCourbeCaracteristiques(e, e.v))}`)] : [latex(`f(${n(e.v)})`), texte(" n'existe pas.")]),
     piege("g", [texte("Ne pas lire la valeur sur un cercle vide : seul un point plein appartient à la courbe.")]),
     // h) Asymptotes
-    utilise("h", [texte(`Une asymptote verticale a une équation « x = constante », une asymptote horizontale « y = constante » ${COURS_LECTURE}.`)]),
+    utilise("h", [texte(`Une asymptote verticale a une équation « x = constante », une asymptote horizontale « y = constante » ${COURS_DOMAINE_GRAPHIQUE}.`)]),
     calcul("h", [ligne(`x=${n(e.AV)}`, "la courbe longe cette droite verticale sans la toucher"), ligne(`y=${n(e.L)}`, "la courbe se rapproche de cette droite horizontale vers la droite")]),
     resultat("h", [latex(asymptotesLatex(e))]),
     piege("h", [texte("Ne pas inverser : l'asymptote verticale s'écrit "), latex("x = \\ldots"), texte(", l'horizontale "), latex("y = \\ldots"), texte(".")]),

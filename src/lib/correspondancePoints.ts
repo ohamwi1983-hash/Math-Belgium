@@ -15,6 +15,13 @@
  * Règle qui rend la traduction sans ambiguïté (contrôlée au build, `scripts/verifier-correspondance-points.mjs`) : un
  * point dont les blocs changent de rang CHANGE d'id (l'ancien id passe dans `anciensIds`) ; un point qui garde son id ne
  * gagne des blocs qu'à la FIN. Une donnée qui porte un id encore existant est donc toujours au bon format.
+ *
+ * Introduction redécoupée (4e « Fonctions de référence », 17/12/2026) : quand l'`intro` « Avant de commencer » d'un chapitre
+ * devient des points, ses blocs portent l'origine « intro:n » — `intro` se lit comme l'id d'un ancien point (l'héritier
+ * principal porte `anciensIds: ['intro']`). Le chapitre n'a alors plus d'`intro` (sinon « intro/blocks/n » serait ambigu).
+ * L'introduction n'était pas un point : aucune donnée d'élève ne la cite ; seuls les corrections du cours
+ * (`correctionsCours.ts::traduireCibleCorrection`) et « Mon ordre des points » (`placerHeritiersIntroduction`) en tiennent
+ * compte.
  */
 import type { ChapterSection } from '../content/types'
 
@@ -149,6 +156,29 @@ export function carteActuelle(chapitre: Sections, cle: string): string | null {
   const s = chapitre.sections.find((x) => x.id === p.id)
   if (s) return p.n < (s.cartes?.length ?? 0) ? cle : null
   return correspondance(chapitre).cartes.get(cle) ?? null
+}
+
+/** Pseudo-id d'ancien point qui désigne l'introduction « Avant de commencer » redécoupée en points. */
+export const ANCIENNE_INTRODUCTION = 'intro'
+
+/**
+ * Ordre de points enregistré AVANT qu'une introduction ne soit redécoupée en points (« Mon ordre des points », traduit par
+ * `ordrePoints.ts::reglageTraduit`) : l'introduction n'y figurait pas, elle était montrée avant tous les points. Chacun de
+ * ses héritiers absent de `ordre` est rangé juste APRÈS le point le plus proche qui le précède dans l'ordre du site et figure
+ * dans `ordre` (en tête s'il n'y en a aucun). Avec l'ordre du site, on retrouve l'ordre du site. Sans introduction redécoupée : `ordre` tel quel.
+ */
+export function placerHeritiersIntroduction(chapitre: Sections & { intro?: unknown }, ordre: readonly string[]): string[] {
+  if (chapitre.intro) return [...ordre]
+  const heritiers = correspondance(chapitre).heritiers.get(ANCIENNE_INTRODUCTION) ?? []
+  const res = [...ordre]
+  for (const h of heritiers) {
+    if (res.includes(h)) continue
+    // Le point le plus proche AVANT lui dans le site qui figure dans l'ordre ; aucun : en tête.
+    let k = -1
+    for (let j = chapitre.sections.findIndex((s) => s.id === h) - 1; j >= 0 && k < 0; j--) k = res.indexOf(chapitre.sections[j].id)
+    res.splice(k + 1, 0, h)
+  }
+  return res
 }
 
 /** Ancien point reconstitué : place actuelle de chacun de ses blocs (indice = ancien rang). `null` si l'id n'est pas un

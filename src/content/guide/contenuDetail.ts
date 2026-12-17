@@ -554,21 +554,39 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
   "quiz": []
  },
  "4e/caracteristiques-fonctions-reference": {
-  "avant": [
-   {
-    "nom": "Miroir ou demi-tour ?",
-    "tag": "familles-parite-widget"
-   },
-   {
-    "nom": "Teste toi-même la monotonie",
-    "tag": "inverse-monotonie-widget"
-   }
-  ],
   "points": [
    {
     "n": 1,
-    "id": "lire",
-    "titre": "Lire un graphique",
+    "id": "definition-fonction",
+    "titre": "Qu'est-ce qu'une fonction ?",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 2,
+    "id": "domaine",
+    "titre": "Domaine sur un graphique",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 3,
+    "id": "image-zeros",
+    "titre": "Image et zéros",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 4,
+    "id": "parite",
+    "titre": "Parité",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 5,
+    "id": "variations",
+    "titre": "Variations et extremums",
     "exercices": [
      {
       "titre": "Caractéristiques d'une fonction (lecture graphique)",
@@ -577,7 +595,15 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
        "Appliquer"
       ],
       "href": "/entrainement/4e/gen12"
-     },
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 6,
+    "id": "resoudre-graphiquement",
+    "titre": "Résoudre graphiquement",
+    "exercices": [
      {
       "titre": "Lire un graphique en contexte",
       "code": "gen70",
@@ -595,7 +621,52 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 2,
+    "n": 7,
+    "id": "six-fonctions",
+    "titre": "Les six familles",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "Miroir ou demi-tour ?",
+      "tag": "familles-parite-widget"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "id": "carre-cube",
+    "titre": "x² et x³",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 9,
+    "id": "racines",
+    "titre": "√x et ∛x",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 10,
+    "id": "inverse",
+    "titre": "La fonction 1/x",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "Teste toi-même la monotonie",
+      "tag": "inverse-monotonie-widget"
+     }
+    ]
+   },
+   {
+    "n": 11,
+    "id": "valeur-absolue",
+    "titre": "La fonction |x|",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 12,
     "id": "algebrique",
     "titre": "Étude algébrique",
     "exercices": [
@@ -628,8 +699,8 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 3,
-    "id": "transformer",
+    "n": 13,
+    "id": "transformations",
     "titre": "Transformer une fonction",
     "exercices": [
      {
@@ -639,7 +710,24 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
        "Appliquer"
       ],
       "href": "/entrainement/4e/gen10"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Transformer pas à pas",
+      "tag": "pas-a-pas-transformations-widget"
      },
+     {
+      "nom": "Les 8 paramètres en direct",
+      "tag": "transformation-8-parametres-widget"
+     }
+    ]
+   },
+   {
+    "n": 14,
+    "id": "forme-canonique",
+    "titre": "Vers la forme canonique",
+    "exercices": [
      {
       "titre": "Forme canonique et transformations — fonctions de référence",
       "code": "gen11",
@@ -647,7 +735,15 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
        "Appliquer"
       ],
       "href": "/entrainement/4e/gen11"
-     },
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 15,
+    "id": "domaine-image-transformee",
+    "titre": "Domaine et image",
+    "exercices": [
      {
       "titre": "Choisir le bon modèle",
       "code": "gen69",
@@ -673,19 +769,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
       "href": "/entrainement/4e/gen72"
      }
     ],
-    "ateliers": [
-     {
-      "nom": "Transformer pas à pas",
-      "tag": "pas-a-pas-transformations-widget"
-     },
-     {
-      "nom": "Les 8 paramètres en direct",
-      "tag": "transformation-8-parametres-widget"
-     }
-    ]
+    "ateliers": []
    },
    {
-    "n": 4,
+    "n": 16,
     "id": "revision",
     "titre": "Révision : vrai ou faux",
     "exercices": [
