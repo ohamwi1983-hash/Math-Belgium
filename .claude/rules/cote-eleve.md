@@ -1272,7 +1272,11 @@ résolution détaillée. Rien ne change pour qui reste en « Pas à pas » (déf
     Même remède pour tout autre générateur qui retomberait en (b)⁄(c).
   - **Retour vers « Pas à pas » après un exercice montré tel quel** (18/12/2026, demande du professeur) : 5gen3 note le type
     choisi sous son id COMPLET « combo::sens » (et non plus le seul combo) — `varianteEnAttente` le reprend et l'appli rejoue le
-    même sens sous la même graine ; 5gen28, 5gen29, 56gen83, 56gen87 (réglage d'écran « f′ donnée ⁄ à calculer » entré dans
+    même sens sous la même graine ; « Énoncé complet » rapporte un tel id à la variante « combo » de son catalogue
+    (`EnonceComplet::varianteDuCatalogue`, pour l'indice et pour la forme reconnue — sans quoi P→E retombait sur un nouvel
+    exercice une fois sur deux) ; 5gen28, 5gen29, 56gen83, 56gen87 (réglage d'écran « f′ donnée ⁄ à calculer » entré dans
     l'instance par `presenter`) démarrent dans le RÉGLAGE de l'exercice repris (`exerciceAffiche.ts::instanceEnAttente`,
     `modeDeReprise()` de chaque appli) au lieu du réglage par défaut : l'instance rejouée a la même empreinte. Sonde utilisée :
-    type choisi en pastilles après quelques allers-retours (c'est ainsi que le réglage avait changé), 15 essais par générateur.
+    type choisi en pastilles après quelques allers-retours (c'est ainsi que le réglage avait changé), 15 essais par générateur :
+    0 échec pour les cinq (5gen3 : 30 essais) ; `verif-meme-exercice.mjs` sur ces cinq + gen41, gen103, 56gen54, gen1, gen10,
+    5gen20, 6gen9 (deux passages) : tout identique, type choisi 12 / 12.
