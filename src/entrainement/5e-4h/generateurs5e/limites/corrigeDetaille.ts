@@ -4,7 +4,10 @@ import type { ExerciceLimite, ExerciceLimiteFormeIndeterminee, ExerciceLimiteInf
 import { ordreComplet, type PhaseLimite } from "../../moteur5e/typesLimites";
 import { formatBlocDonneesLatex, formatReponseAttenduePhaseLatex } from "../../ui5e/formatLimites";
 import {
-  COURS_LIMITES,
+  COURS_GAUCHE_DROITE,
+  COURS_LIMITES_POLYNOME,
+  COURS_RATIONNELLE_INFINI,
+  COURS_RATIONNELLE_REEL,
   cote,
   decL,
   facteurLatex,
@@ -109,7 +112,7 @@ function etapesReelle(e: ExerciceLimiteReelle): EtapeCorrection[] {
   const vd = lignesValeur(`D(${a})`, d.dM, a);
   const l = "a";
   return [
-    utilise(l, [t("Si le dénominateur ne s'annule pas en "), f(`x=${a}`), t(", la fraction est définie en ce point et sa limite est sa valeur : on remplace x par "), f(`${a}`), t(` ${COURS_LIMITES}.`)]),
+    utilise(l, [t("Si le dénominateur ne s'annule pas en "), f(`x=${a}`), t(", la fraction est définie en ce point et sa limite est sa valeur : on remplace x par "), f(`${a}`), t(` ${COURS_RATIONNELLE_REEL}.`)]),
     calcul(l, definitions(d), introF()),
     calcul(l, vn.lignes, [], "Numérateur"),
     calcul(l, [...vd.lignes.slice(0, -1), ligne(`=${nbL(vd.valeur)}\\neq 0`, "le dénominateur ne s'annule pas")], [], "Dénominateur"),
@@ -138,7 +141,7 @@ function etapeSubstitution(e: ExerciceLimiteFormeIndeterminee | ExerciceLimiteIn
   const vd = lignesValeur(`D(${a})`, d.dM, a);
   const zero = vn.valeur === 0;
   return [
-    utilise("a", [t("On remplace x par "), f(`${a}`), t(" dans le numérateur et dans le dénominateur : un dénominateur nul avec un numérateur non nul donne la forme "), f("\\frac{k}{0}"), t(" (limite infinie) ; tous deux nuls, la forme indéterminée "), f("\\frac{0}{0}"), t(` ${COURS_LIMITES}.`)]),
+    utilise("a", [t("On remplace x par "), f(`${a}`), t(" dans le numérateur et dans le dénominateur : un dénominateur nul avec un numérateur non nul donne la forme "), f("\\frac{k}{0}"), t(" (limite infinie) ; tous deux nuls, la forme indéterminée "), f("\\frac{0}{0}"), t(` ${COURS_RATIONNELLE_REEL}.`)]),
     calcul("a", definitions(d), introF()),
     calcul("a", vn.lignes, [], "Numérateur"),
     calcul("a", vd.lignes, [], "Dénominateur"),
@@ -188,7 +191,7 @@ function etapesFormeIndeterminee(e: ExerciceLimiteFormeIndeterminee): EtapeCorre
   const fv = (e.kN * (xv - e.p)) / (e.kD * (xv - e.q));
   return [
     ...etapeSubstitution(e, d),
-    utilise("b", [t("N et D s'annulent en "), f(`x=${a}`), t(" : "), f(facteurLatex(a)), t(" est un facteur commun (racine connue). L'autre racine d'un trinôme "), f("ax^2+bx+c"), t(" se trouve par le produit des racines "), f("x_1x_2=\\frac{c}{a}"), t(` ${COURS_LIMITES}.`)]),
+    utilise("b", [t("N et D s'annulent en "), f(`x=${a}`), t(" : "), f(facteurLatex(a)), t(" est un facteur commun (racine connue). L'autre racine d'un trinôme "), f("ax^2+bx+c"), t(" se trouve par le produit des racines "), f("x_1x_2=\\frac{c}{a}"), t(` ${COURS_RATIONNELLE_REEL}.`)]),
     calcul("b", fn.lignes, [], "Numérateur"),
     calcul("b", fd.lignes, [], "Dénominateur"),
     resultat("b", [f(rN), t(" et "), f(rD), t(".")]),
@@ -250,14 +253,14 @@ function etapesInfiniePoint(e: ExerciceLimiteInfiniePoint): EtapeCorrection[] {
   const egales = gauche === droite;
   return [
     ...etapeSubstitution(e, d),
-    utilise("b", [t("D s'annule en "), f(`x=${a}`), t(" : "), f(facteurLatex(a)), t(" est un facteur de D. L'autre racine se trouve par le produit des racines "), f("x_1x_2=\\frac{c}{a}"), t(` ; si c'est encore ${nbT(a)}, la racine est double ${COURS_LIMITES}.`)]),
+    utilise("b", [t("D s'annule en "), f(`x=${a}`), t(" : "), f(facteurLatex(a)), t(" est un facteur de D. L'autre racine se trouve par le produit des racines "), f("x_1x_2=\\frac{c}{a}"), t(` ; si c'est encore ${nbT(a)}, la racine est double ${COURS_RATIONNELLE_REEL}.`)]),
     calcul("b", fd.lignes),
     resultat("b", [f(rD), t(simple ? " : deux racines distinctes." : " : racine double.")]),
-    utilise("c", [t("Près de "), f(`${a}`), t(", le numérateur garde son signe ; on étudie le signe de chaque facteur du dénominateur juste avant ("), f(`x<${a}`), t(") et juste après ("), f(`x>${a}`), t(`) : un nombre non nul divisé par 0⁺ ou 0⁻ donne ±∞ selon la règle des signes ${COURS_LIMITES}.`)]),
+    utilise("c", [t("Près de "), f(`${a}`), t(", le numérateur garde son signe ; on étudie le signe de chaque facteur du dénominateur juste avant ("), f(`x<${a}`), t(") et juste après ("), f(`x>${a}`), t(`) : un nombre non nul divisé par 0⁺ ou 0⁻ donne ±∞ selon la règle des signes ${COURS_RATIONNELLE_REEL}.`)]),
     calcul("c", lignesSignes, [t("Avec "), f(`f(x)=${fSimple}`), t(" :")]),
     resultat("c", [f(`${lim(cote(a, "gauche"))} f(x)=${infini(gauche)}`), t(" et "), f(`${lim(cote(a, "droite"))} f(x)=${infini(droite)}`), t(".")]),
     piege("c", simple ? [t("Pour une racine simple, le facteur "), f(facteurLatex(a)), t(" change de signe en "), f(`x=${a}`), t(" : il faut étudier les deux côtés.")] : [t("Pour une racine double, le carré "), f(facteurA), t(" est positif des deux côtés : le signe ne change pas.")]),
-    utilise("d", [t("La limite en "), f(`${a}`), t(` existe si et seulement si les limites à gauche et à droite sont égales ${COURS_LIMITES}.`)]),
+    utilise("d", [t("La limite en "), f(`${a}`), t(` existe si et seulement si les limites à gauche et à droite sont égales ${COURS_GAUCHE_DROITE}.`)]),
     calcul("d", [
       ligne(`${lim(cote(a, "gauche"))} f(x)=${infini(gauche)}`, "étape 3"),
       ligne(`${lim(cote(a, "droite"))} f(x)=${infini(droite)}`, "étape 3"),
@@ -310,17 +313,17 @@ function etapesInfini(e: ExerciceLimiteInfini): EtapeCorrection[] {
       : [ligne(`${lim(c)} ${quotientPar}=${ratioBrut}`, [t("chaque terme en "), f("\\frac{k}{x^n}"), t(" tend vers 0")]), ligne(`=${ratio}`, "on simplifie")]),
   ];
   const etapes: EtapeCorrection[] = [
-    utilise("a", [t("Quand "), f(`x\\to ${c}`), t(", un polynôme non constant tend vers "), f("+\\infty"), t(" ou "), f("-\\infty"), t(" : son signe est celui de son terme de plus haut degré "), f(`(${c})^n`), t(` multiplié par le coefficient ${COURS_LIMITES}.`)]),
+    utilise("a", [t("Quand "), f(`x\\to ${c}`), t(", un polynôme non constant tend vers "), f("+\\infty"), t(" ou "), f("-\\infty"), t(" : son signe est celui de son terme de plus haut degré "), f(`(${c})^n`), t(` multiplié par le coefficient ${COURS_LIMITES_POLYNOME}.`)]),
     calcul("a", [
       ...definitions(d),
       ligne(`${lim(c)} N(x)=${infini(sN)}`, [t("terme de plus haut degré "), f(domN)]),
       ligne(`${lim(c)} D(x)=${infini(sD)}`, [t("terme de plus haut degré "), f(domD)]),
     ], introF()),
     resultat("a", [t("Forme "), f("\\dfrac{\\infty}{\\infty}"), t(" : forme indéterminée, on compare les termes de plus haut degré.")]),
-    utilise("b", [t("En "), f("\\pm\\infty"), t(", on met en évidence le terme de plus haut degré, au numérateur et au dénominateur : tous les autres termes deviennent négligeables "), t(COURS_LIMITES), t(".")]),
+    utilise("b", [t("En "), f("\\pm\\infty"), t(", on met en évidence le terme de plus haut degré, au numérateur et au dénominateur : tous les autres termes deviennent négligeables "), t(COURS_RATIONNELLE_INFINI), t(".")]),
     calcul("b", lignesB),
     resultat("b", [t("Termes de plus haut degré : "), f(domN), t(" au numérateur, "), f(domD), t(" au dénominateur.")]),
-    utilise("c", [t("On simplifie les puissances de x communes ; la fraction des parenthèses tend vers le rapport des coefficients dominants "), t(COURS_LIMITES), t(".")]),
+    utilise("c", [t("On simplifie les puissances de x communes ; la fraction des parenthèses tend vers le rapport des coefficients dominants "), t(COURS_RATIONNELLE_INFINI), t(".")]),
     calcul("c", lignesC),
   ];
   if (egaux) {
@@ -343,7 +346,7 @@ function etapesInfini(e: ExerciceLimiteInfini): EtapeCorrection[] {
     lignesD.push(ligne(`${lim(c)} f(x)=0`, [t("produit : "), f(`0\\cdot ${ratioFacteur}`)]));
   }
   etapes.push(
-    utilise("d", [t("D'après l'étape 3, "), f(`f(x)=${facteurX}${quotientPar}`), t(" : le second facteur tend vers "), f(ratio), t(" ; on conclut avec la limite de référence de la puissance de x "), t(COURS_LIMITES), t(".")]),
+    utilise("d", [t("D'après l'étape 3, "), f(`f(x)=${facteurX}${quotientPar}`), t(" : le second facteur tend vers "), f(ratio), t(" ; on conclut avec la limite de référence de la puissance de x "), t(COURS_RATIONNELLE_INFINI), t(".")]),
   );
   etapes.push(calcul("d", lignesD));
   etapes.push(resultat("d", [f(`${lim(c)} ${fractionEnonce(d)}=${limiteFinale}`)]));

@@ -4,7 +4,7 @@ import type { ExerciceAsymptoteOblique } from "../../core5e/asymptoteOblique.typ
 import { ordreComplet, type PhaseAsymptoteOblique } from "../../moteur5e/typesAsymptoteOblique";
 import { formatReponseAttenduePhaseLatex, formatTermesDonneesLatex } from "../../ui5e/formatAsymptoteOblique";
 import {
-  COURS_OBLIQUE,
+  COURS_ASYMPTOTE_OBLIQUE,
   divisionEuclidienne,
   finaliser,
   fracBrute,
@@ -102,7 +102,7 @@ function etapesDivision(e: ExerciceAsymptoteOblique): EtapeCorrection[] {
   const [rQ, rR] = formatReponseAttenduePhaseLatex(e, "diviserEuclidienne");
   const verifQDR = polyLatex(subP(mulP(quotient, d.D), reste.map((c) => -c)));
   return [
-    utilise("a", [t("Division euclidienne de P(x) par D(x) : à chaque tour, on divise le terme de plus haut degré du reste par celui de D, on multiplie D par ce terme et on soustrait, jusqu'à un reste de degré inférieur à celui de D ; alors "), f("P(x)=Q(x)\\cdot D(x)+R(x)"), t(` ${COURS_OBLIQUE}.`)]),
+    utilise("a", [t("Division euclidienne de P(x) par D(x) : à chaque tour, on divise le terme de plus haut degré du reste par celui de D, on multiplie D par ce terme et on soustrait, jusqu'à un reste de degré inférieur à celui de D ; alors "), f("P(x)=Q(x)\\cdot D(x)+R(x)"), t(` ${COURS_ASYMPTOTE_OBLIQUE}.`)]),
     calcul("a", lignes),
     resultat("a", [f(rQ), t(" et "), f(rR), t(".")]),
     verification("a", [t("On redéveloppe "), f("Q(x)\\cdot D(x)+R(x)"), t(" :")], [ligne(`${produitQD(quotient, d.D)}+${polyLatex(reste)}=${verifQDR}`.replace("+-", "-"), "on retrouve P(x)")]),
@@ -117,7 +117,7 @@ function etapeForme(e: ExerciceAsymptoteOblique, d: Donnees, quotient: Poly, res
   const c = reste[0];
   const signeR = c < 0 ? `-\\dfrac{${-c}}{${polyLatex(d.D)}}` : `+\\dfrac{${c}}{${polyLatex(d.D)}}`;
   return [
-    utilise("b", [t("De "), f("P(x)=Q(x)\\cdot D(x)+R(x)"), t(", on divise chaque membre par "), f("D(x)\\neq 0"), t(" : "), f("f(x)=Q(x)+\\dfrac{R(x)}{D(x)}"), t(` ${COURS_OBLIQUE}.`)]),
+    utilise("b", [t("De "), f("P(x)=Q(x)\\cdot D(x)+R(x)"), t(", on divise chaque membre par "), f("D(x)\\neq 0"), t(" : "), f("f(x)=Q(x)+\\dfrac{R(x)}{D(x)}"), t(` ${COURS_ASYMPTOTE_OBLIQUE}.`)]),
     calcul("b", [
       ligne(`f(x)=\\dfrac{${produitQD(quotient, d.D)}${c < 0 ? "" : "+"}${c}}{${polyLatex(d.D)}}`, [f("P=Q\\cdot D+R"), t(" (étape 1)")]),
       ligne(`=${polyLatex(quotient)}${signeR}`, "on sépare la fraction et on simplifie par D(x)"),
@@ -133,7 +133,7 @@ function etapeConclusionDivision(e: ExerciceAsymptoteOblique, d: Donnees, reste:
   const c = reste[0];
   const fracR = `\\dfrac{${c}}{${polyLatex(d.D)}}`;
   return [
-    utilise("c", [t("La droite "), f("y=ax+b"), t(" est asymptote oblique quand "), f("f(x)-(ax+b)"), t(" tend vers 0 en "), f("\\pm\\infty"), t(` ${COURS_OBLIQUE}.`)]),
+    utilise("c", [t("La droite "), f("y=ax+b"), t(" est asymptote oblique quand "), f("f(x)-(ax+b)"), t(" tend vers 0 en "), f("\\pm\\infty"), t(` ${COURS_ASYMPTOTE_OBLIQUE}.`)]),
     calcul("c", [
       ligne(`f(x)-(${q})=${fracR}`, "écriture de l'étape 2"),
       ligne(`${lim("\\pm\\infty")} ${fracR}=0`, d.D.length - 1 === 1 ? "numérateur constant, dénominateur → ±∞" : "numérateur constant, dénominateur → +∞"),
@@ -184,7 +184,7 @@ function etapesLimites(e: ExerciceAsymptoteOblique): EtapeCorrection[] {
   const c = reste[0];
   const fracR = `\\dfrac{${c}}{${polyLatex(d.D)}}`;
   return [
-    utilise("a", [t("Coefficient directeur de l'asymptote oblique : "), f(`a=${lim("\\pm\\infty")}\\dfrac{f(x)}{x}`), t(" ; en "), f("\\pm\\infty"), t(` un quotient de polynômes a la même limite que le quotient de leurs termes de plus haut degré ${COURS_OBLIQUE}.`)]),
+    utilise("a", [t("Coefficient directeur de l'asymptote oblique : "), f(`a=${lim("\\pm\\infty")}\\dfrac{f(x)}{x}`), t(" ; en "), f("\\pm\\infty"), t(` un quotient de polynômes a la même limite que le quotient de leurs termes de plus haut degré ${COURS_ASYMPTOTE_OBLIQUE}.`)]),
     calcul("a", [
       ...definitions(d),
       ligne(`\\dfrac{f(x)}{x}=\\dfrac{P(x)}{x\\cdot D(x)}`, "on divise f(x) par x"),
@@ -192,7 +192,7 @@ function etapesLimites(e: ExerciceAsymptoteOblique): EtapeCorrection[] {
       ...lignesLimiteQuotient("a", "\\dfrac{f(x)}{x}", "on remplace P(x) et x·D(x)", d.P, xD, `${e.a}`),
     ]),
     resultat("a", [f(rA)]),
-    utilise("b", [t("Ordonnée à l'origine : "), f(`b=${lim("\\pm\\infty")}\\left[f(x)-ax\\right]`), t(" avec "), f(`a=${e.a}`), t(" ; on réduit au même dénominateur, puis on compare les termes de plus haut degré "), t(COURS_OBLIQUE), t(".")]),
+    utilise("b", [t("Ordonnée à l'origine : "), f(`b=${lim("\\pm\\infty")}\\left[f(x)-ax\\right]`), t(" avec "), f(`a=${e.a}`), t(" ; on réduit au même dénominateur, puis on compare les termes de plus haut degré "), t(COURS_ASYMPTOTE_OBLIQUE), t(".")]),
     calcul("b", [
       ligne(`f(x)${moinsAx}=\\dfrac{P(x)${moinsAx}\\cdot D(x)}{D(x)}`, "même dénominateur"),
       ligne(`${axTxt}\\cdot D(x)=${polyLatex(axD)}`, "on développe"),
@@ -201,7 +201,7 @@ function etapesLimites(e: ExerciceAsymptoteOblique): EtapeCorrection[] {
     ]),
     resultat("b", [f(rB)]),
     piege("b", [t("b se calcule avec "), f(`f(x)-ax`), t(", pas avec f(x) seule : la limite de f(x) est infinie.")]),
-    utilise("c", [t("L'asymptote oblique est la droite "), f("y=ax+b"), t(` avec les coefficients trouvés aux étapes 1 et 2 ${COURS_OBLIQUE}.`)]),
+    utilise("c", [t("L'asymptote oblique est la droite "), f("y=ax+b"), t(` avec les coefficients trouvés aux étapes 1 et 2 ${COURS_ASYMPTOTE_OBLIQUE}.`)]),
     calcul("c", [ligne("y=ax+b", "asymptote oblique"), ligne(`=${q}`, [t("on remplace "), f(`a=${e.a}`), t(" et "), f(`b=${e.b}`)])]),
     resultat("c", [f(equation)]),
     verification("c", [t("L'écart entre f et la droite tend vers 0 :")], [

@@ -20,11 +20,22 @@ import { finaliserCorrige, jf, sansDoublons } from "./corrigeTrigonometrie1";
  *   substitution suit l'écriture de l'énoncé, jamais une seconde écriture recalculée à part.
  */
 
-export const COURS_LIMITES = "(cours, point 1)";
-export const COURS_OBLIQUE = "(cours, point 2)";
-export const COURS_LECTURE = "(cours, point 3)";
-export const COURS_CONTEXTE = "(cours, point 4)";
-export const COURS_ETUDE = "(cours, point 5)";
+// Redécoupage du 18/12/2026 (14 points) : une constante par point ; les anciennes (COURS_LIMITES, COURS_OBLIQUE,
+// COURS_LECTURE, COURS_CONTEXTE, COURS_ETUDE) sont retirées pour que tsc signale chaque usage.
+export const COURS_BORNES_DOMAINE = "(cours, point 1)";
+export const COURS_LIMITE_EN_UN_REEL = "(cours, point 2)";
+export const COURS_GAUCHE_DROITE = "(cours, point 3)";
+export const COURS_LIMITE_EN_INFINI = "(cours, point 4)";
+export const COURS_OPERATIONS_LIMITES = "(cours, point 5)";
+export const COURS_LIMITES_POLYNOME = "(cours, point 6)";
+export const COURS_RATIONNELLE_REEL = "(cours, point 7)";
+export const COURS_RATIONNELLE_INFINI = "(cours, point 8)";
+export const COURS_CONJUGUEE = "(cours, point 9)";
+export const COURS_DEFINIR_ASYMPTOTE = "(cours, point 10)";
+export const COURS_ASYMPTOTE_OBLIQUE = "(cours, point 11)";
+export const COURS_LECTURE_LIMITES = "(cours, point 12)";
+export const COURS_CONTEXTE_LIMITES = "(cours, point 13)";
+export const COURS_ETUDE_COMPLETE = "(cours, point 14)";
 
 export type Fragments = FragmentConsigne[];
 export const t = texte;

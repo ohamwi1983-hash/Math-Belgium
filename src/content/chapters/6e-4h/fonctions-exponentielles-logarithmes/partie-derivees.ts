@@ -214,7 +214,7 @@ export const sectionsDerivees: ChapterSection[] = [
     blocks: [
       {
         kind: 'para',
-        text: R`Certaines limites donnent une **forme indéterminée** : $\dfrac{0}{0}$ ou $\dfrac{\infty}{\infty}$. Le calcul direct ne permet pas de conclure. Tu as déjà levé de telles formes en factorisant ([[5e-4h/limites-asymptotes#limites-calcul]]). Avec $e^x$ ou $\ln x$, factoriser ne suffit plus. Les dérivées viennent à l'aide.`,
+        text: R`Certaines limites donnent une **forme indéterminée** : $\dfrac{0}{0}$ ou $\dfrac{\infty}{\infty}$. Le calcul direct ne permet pas de conclure. Tu as déjà levé de telles formes en factorisant ([[5e-4h/limites-asymptotes#operations-limites]]). Avec $e^x$ ou $\ln x$, factoriser ne suffit plus. Les dérivées viennent à l'aide.`,
       },
       {
         kind: 'intuition',

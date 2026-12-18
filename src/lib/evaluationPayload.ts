@@ -425,10 +425,10 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'suites', sectionId: 'comparaison-suites', quizTheme: 'comparaisonNumerique', label: '', quizChapitre: 3 },
   { chapitreSlug: 'suites', sectionId: 'recurrente-affine', quizTheme: 'suiteRecurrenteAffine', label: '', quizChapitre: 3 },
   { chapitreSlug: 'suites', sectionId: 'recurrente-affine', quizTheme: 'transversal', label: 'Transversal (tout le chapitre)', quizChapitre: 3 },
-  { chapitreSlug: 'limites-asymptotes', sectionId: 'limites-calcul', quizTheme: 'reconnaissanceEtCalcul', label: '', quizChapitre: 4 },
-  { chapitreSlug: 'limites-asymptotes', sectionId: 'limites-calcul', quizTheme: 'operationsEtFormes', label: 'Opérations et formes', quizChapitre: 4 },
-  { chapitreSlug: 'limites-asymptotes', sectionId: 'limites-calcul', quizTheme: 'gaucheDroiteExistence', label: 'Gauche, droite et existence', quizChapitre: 4 },
-  { chapitreSlug: 'limites-asymptotes', sectionId: 'asymptote-oblique', quizTheme: 'asymptoteOblique', label: '', quizChapitre: 4 },
+  { chapitreSlug: 'limites-asymptotes', sectionId: 'rationnelle-en-infini', quizTheme: 'reconnaissanceEtCalcul', label: 'Reconnaissance et calcul', quizChapitre: 4 },
+  { chapitreSlug: 'limites-asymptotes', sectionId: 'operations-limites', quizTheme: 'operationsEtFormes', label: 'Opérations et formes', quizChapitre: 4 },
+  { chapitreSlug: 'limites-asymptotes', sectionId: 'gauche-droite', quizTheme: 'gaucheDroiteExistence', label: 'Gauche, droite et existence', quizChapitre: 4 },
+  { chapitreSlug: 'limites-asymptotes', sectionId: 'calcul-asymptote-oblique', quizTheme: 'asymptoteOblique', label: 'Asymptote oblique', quizChapitre: 4 },
   { chapitreSlug: 'limites-asymptotes', sectionId: 'lecture-graphique', quizTheme: 'lectureGraphique', label: '', quizChapitre: 4 },
   { chapitreSlug: 'limites-asymptotes', sectionId: 'limites-contexte', quizTheme: 'limitesEnContexte', label: '', quizChapitre: 4 },
   { chapitreSlug: 'limites-asymptotes', sectionId: 'etude-complete', quizTheme: 'etudeComplete', label: '', quizChapitre: 4 },
@@ -2318,21 +2318,44 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
   // `exemple`. Les exemples de LECTURE GRAPHIQUE n'ont pas leur graphique sur papier (une question
   // ouverte ne porte pas de figure) : leurs énoncés DÉCRIVENT la courbe en mots et font traduire
   // ces observations en limites et en équations d'asymptotes.
-  'limites-calcul': [
-    { cle: 'racine en −∞', enonce: "Calcule $\\displaystyle\\lim_{x \\to -\\infty} \\dfrac{\\sqrt{x^2+1}}{x}$, puis compare avec la limite en $+\\infty$." },
-    { cle: 'forme 0⁄0 — factorisation', enonce: "Calcule $\\displaystyle\\lim_{x \\to 2} \\dfrac{x^2-5x+6}{x-2}$ : vérifie d'abord la forme obtenue en remplaçant $x$ par 2, puis lève l'indétermination." },
-    { cle: 'forme ∞⁄∞ — mise en évidence du terme dominant', enonce: "Calcule $\\displaystyle\\lim_{x \\to +\\infty} \\dfrac{3x^2-5x+1}{x^2+2}$ en mettant en évidence le terme dominant au numérateur et au dénominateur." },
-    { cle: 'forme ∞−∞ — expression conjuguée', enonce: "Calcule $\\displaystyle\\lim_{x \\to +\\infty} \\left(\\sqrt{x^2+1} - x\\right)$ à l'aide de l'expression conjuguée." },
+  'bornes-domaine': [
+    { cle: 'bornes du domaine avec une racine carrée', enonce: "Soit $f(x) = \\dfrac{\\sqrt{x+2}}{x-1}$. Détermine son domaine et ses bornes. Peut-on calculer une limite de $f$ en $-2$ ? En $1$ ? En $-5$ ? Justifie." },
+  ],
+  'limite-en-un-reel': [
+    { cle: 'découvrir une limite avec un tableau de valeurs', enonce: "Soit $f(x) = \\dfrac{x^2+x-2}{x-1}$. Calcule $f(x)$ pour $x = 0{,}9$, $0{,}99$, $0{,}999$, puis pour $x = 1{,}1$, $1{,}01$, $1{,}001$. Quelle limite en 1 peux-tu deviner ? Prouve-la par une factorisation. Fais de même avec $g(x) = \\dfrac{1}{(x-1)^2}$." },
+  ],
+  'gauche-droite': [
     { cle: "quand la limite n'existe pas", enonce: "Soit $f(x) = x+3$ si $x \\leq 2$, et $f(x) = x-3$ si $x > 2$. La limite $\\displaystyle\\lim_{x \\to 2} f(x)$ existe-t-elle ? Justifie à l'aide des limites à gauche et à droite." },
+    { cle: 'un tarif de parking en escalier', enonce: "Un parking est gratuit la première demi-heure, puis coûte 2 € jusqu'à 1 h, 3,50 € jusqu'à 2 h, 5 € jusqu'à 3 h et 6 € jusqu'à 4 h. Le prix $P(t)$ dépend de la durée $t$, en heures. Calcule la limite à gauche et la limite à droite de $P$ en $t = 2$. La limite de $P$ en 2 existe-t-elle ? Et en $t = 1{,}5$ ?" },
+  ],
+  'limites-en-infini': [
+    { cle: "découvrir une limite en l'infini", enonce: "Soit $f(x) = \\dfrac{3x+1}{x-2}$. Calcule $f(x)$ pour $x = 10$, $100$, $1\\,000$, $10\\,000$, puis pour $x = -10$, $-100$, $-1\\,000$, $-10\\,000$. Quelles limites en $+\\infty$ et en $-\\infty$ peux-tu deviner ? Quelle asymptote en découle ?" },
+  ],
+  'limites-polynome': [
+    { cle: "limites d'un polynôme", enonce: "Soit $P(x) = -2x^3+5x^2-1$. Calcule $\\displaystyle\\lim_{x \\to 2} P(x)$, $\\displaystyle\\lim_{x \\to +\\infty} P(x)$ et $\\displaystyle\\lim_{x \\to -\\infty} P(x)$, en justifiant par la mise en évidence du terme de plus haut degré." },
+  ],
+  'rationnelle-en-un-reel': [
+    { cle: 'forme 0⁄0 — factorisation', enonce: "Calcule $\\displaystyle\\lim_{x \\to 2} \\dfrac{x^2-5x+6}{x-2}$ : vérifie d'abord la forme obtenue en remplaçant $x$ par 2, puis lève l'indétermination." },
     { cle: 'vraie asymptote verticale', enonce: "Calcule $\\displaystyle\\lim_{x \\to -3^-} \\dfrac{2x-5}{x+3}$ et $\\displaystyle\\lim_{x \\to -3^+} \\dfrac{2x-5}{x+3}$, puis interprète graphiquement le résultat." },
     { cle: 'point vide — un trou invisible', enonce: "Calcule $\\displaystyle\\lim_{x \\to -3} \\dfrac{x^2-9}{x+3}$, puis décris le graphique de cette fonction au voisinage de $x = -3$." },
     { cle: 'racine double au dénominateur', enonce: "Calcule $\\displaystyle\\lim_{x \\to 1^-} \\dfrac{x+2}{(x-1)^2}$ et $\\displaystyle\\lim_{x \\to 1^+} \\dfrac{x+2}{(x-1)^2}$, puis interprète graphiquement. Compare avec les limites de $\\dfrac{x+2}{x-1}$ à gauche et à droite de 1." },
+    { cle: 'facteur au carré', enonce: "Soit $f(x) = \\dfrac{x^2-4}{x^2-4x+4}$. Le numérateur et le dénominateur s'annulent en 2. Calcule $\\displaystyle\\lim_{x \\to 2^-} f(x)$ et $\\displaystyle\\lim_{x \\to 2^+} f(x)$. La courbe a-t-elle un point vide ou une asymptote verticale en $x = 2$ ?" },
+  ],
+  'rationnelle-en-infini': [
+    { cle: 'forme ∞⁄∞ — mise en évidence du terme dominant', enonce: "Calcule $\\displaystyle\\lim_{x \\to +\\infty} \\dfrac{3x^2-5x+1}{x^2+2}$ en mettant en évidence le terme dominant au numérateur et au dénominateur." },
     { cle: 'terme dominant — trois autres cas', enonce: "Calcule $\\displaystyle\\lim_{x \\to -\\infty} \\dfrac{2x^3-x}{x^2+1}$, puis $\\displaystyle\\lim_{x \\to +\\infty} \\dfrac{5x+1}{x^2-3}$, puis $\\displaystyle\\lim_{x \\to +\\infty} \\left(x^3-5x^2\\right)$." },
     { cle: 'Démonstration — degrés égaux', enonce: "Soit $f(x) = \\dfrac{ax^2+bx+c}{a'x^2+b'x+c'}$, avec $a \\neq 0$ et $a' \\neq 0$. Démontre que $\\displaystyle\\lim_{x \\to +\\infty} f(x) = \\lim_{x \\to -\\infty} f(x) = \\dfrac{a}{a'}$." },
+  ],
+  'expression-conjuguee': [
+    { cle: 'racine en −∞', enonce: "Calcule $\\displaystyle\\lim_{x \\to -\\infty} \\dfrac{\\sqrt{x^2+1}}{x}$, puis compare avec la limite en $+\\infty$." },
+    { cle: 'forme ∞−∞ — expression conjuguée', enonce: "Calcule $\\displaystyle\\lim_{x \\to +\\infty} \\left(\\sqrt{x^2+1} - x\\right)$ à l'aide de l'expression conjuguée." },
     { cle: 'forme 0⁄0 avec une racine', enonce: "Calcule $\\displaystyle\\lim_{x \\to 4} \\dfrac{\\sqrt{x}-2}{x-4}$ : vérifie d'abord la forme obtenue en remplaçant $x$ par 4, puis lève l'indétermination." },
     { cle: 'forme ∞−∞ avec une limite non nulle', enonce: "Calcule $\\displaystyle\\lim_{x \\to +\\infty} \\left(\\sqrt{x^2+4x} - x\\right)$." },
   ],
-  'asymptote-oblique': [
+  'definir-asymptote': [
+    { cle: 'les asymptotes de trois fonctions rationnelles', enonce: "Détermine toutes les asymptotes (verticales et horizontales) de $f(x) = \\dfrac{2x+1}{x-3}$, de $g(x) = \\dfrac{x+4}{x^2-1}$ et de $k(x) = \\dfrac{x^2-1}{x^2+x-2}$. Pour chaque valeur exclue, dis s'il s'agit d'une asymptote verticale ou d'un point vide." },
+  ],
+  'calcul-asymptote-oblique': [
     { cle: 'au-dessus, en dessous, recoupement', enonce: "Soit $f(x) = \\dfrac{x^3+3x^2+9x+1}{x^2+2x+5}$, dont la droite $d : y = x+1$ est l'asymptote oblique. Étudie la position de la courbe de $f$ par rapport à $d$ : signe de $f(x)-(x+1)$, point de recoupement éventuel, et côté par lequel la courbe s'approche de $d$ en $-\\infty$ et en $+\\infty$." },
     { cle: 'asymptote oblique — deux méthodes', enonce: "Soit $f(x) = \\dfrac{x^2-3x+5}{x-1}$. Détermine l'équation de son asymptote oblique par la division euclidienne, puis vérifie-la par le calcul des limites $a = \\displaystyle\\lim_{x \\to +\\infty} \\dfrac{f(x)}{x}$ et $b = \\displaystyle\\lim_{x \\to +\\infty} \\left(f(x) - ax\\right)$." },
     { cle: 'Démonstration — les deux méthodes', enonce: "Soit $f(x) = ax+b+r(x)$, avec $a \\neq 0$ et $\\displaystyle\\lim_{x \\to +\\infty} r(x) = 0$. Démontre que $\\displaystyle\\lim_{x \\to +\\infty} \\dfrac{f(x)}{x} = a$ et que $\\displaystyle\\lim_{x \\to +\\infty} \\left(f(x)-ax\\right) = b$." },
@@ -5337,19 +5360,7 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
   },
 
   'limites-asymptotes': {
-    'limites-calcul': [
-      {
-        enonce:
-          "Pourquoi une forme comme ∞−∞ n'a-t-elle pas de résultat automatique, alors qu'une forme comme ∞+∞ en a un (toujours +∞) ?",
-        corrige:
-          "Dans ∞+∞, les deux termes « poussent dans le même sens » : leur somme ne peut que partir vers +∞, quelle que soit la vitesse de chacun. Dans ∞−∞, les deux termes s'opposent, et le résultat dépend entièrement de LEQUEL des deux grandit le plus vite : selon les fonctions, la différence peut tendre vers un nombre fini, vers l'infini, ou vers 0 — rien n'est automatique, un vrai calcul est nécessaire.",
-      },
-      {
-        enonce:
-          "Quelle est la différence entre un « point vide » et une « vraie asymptote verticale », pour une même fraction dont le dénominateur s'annule au même endroit ?",
-        corrige:
-          "Tout dépend du numérateur à ce point précis. S'il s'annule AUSSI, le facteur commun se simplifie et il ne reste qu'un petit trou invisible dans la courbe (la limite est finie) — un point vide. S'il ne s'annule PAS, rien ne peut compenser le dénominateur qui tend vers 0, et la courbe diverge réellement vers $+\\infty$ ou $-\\infty$ — une vraie asymptote verticale. Le réflexe à avoir est donc de toujours tester le numérateur avant de conclure.",
-      },
+    'gauche-droite': [
       {
         enonce:
           "Une fonction peut être définie en un point a sans pourtant avoir de limite en a : pourquoi ces deux notions sont-elles indépendantes ?",
@@ -5357,7 +5368,23 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
           "f(a) ne regarde que ce qui se passe EXACTEMENT en a, alors que $\\lim_{x \\to a} f(x)$ regarde ce qui se passe TOUT AUTOUR de a, sans jamais regarder a lui-même. Si la limite à gauche et la limite à droite de a diffèrent (un saut dans la courbe), la limite globale n'existe pas, même si f(a) est parfaitement défini — les deux questions portent sur des informations différentes.",
       },
     ],
-    'asymptote-oblique': [
+    'operations-limites': [
+      {
+        enonce:
+          "Pourquoi une forme comme ∞−∞ n'a-t-elle pas de résultat automatique, alors qu'une forme comme ∞+∞ en a un (toujours +∞) ?",
+        corrige:
+          "Dans ∞+∞, les deux termes « poussent dans le même sens » : leur somme ne peut que partir vers +∞, quelle que soit la vitesse de chacun. Dans ∞−∞, les deux termes s'opposent, et le résultat dépend entièrement de LEQUEL des deux grandit le plus vite : selon les fonctions, la différence peut tendre vers un nombre fini, vers l'infini, ou vers 0 — rien n'est automatique, un vrai calcul est nécessaire.",
+      },
+    ],
+    'rationnelle-en-un-reel': [
+      {
+        enonce:
+          "Quelle est la différence entre un « point vide » et une « vraie asymptote verticale », pour une même fraction dont le dénominateur s'annule au même endroit ?",
+        corrige:
+          "Tout dépend de la limite en ce point. Si le numérateur ne s'annule PAS, rien ne peut compenser le dénominateur qui tend vers 0, et la courbe diverge réellement vers $+\\infty$ ou $-\\infty$ — une vraie asymptote verticale. S'il s'annule AUSSI, on simplifie par le facteur commun, puis on recalcule la limite : si elle est finie, il ne reste qu'un petit trou invisible dans la courbe — un point vide ; si un facteur reste au dénominateur (par exemple $\\dfrac{x-1}{(x-1)^2} = \\dfrac{1}{x-1}$), la limite est encore infinie — une vraie asymptote verticale. Le réflexe à avoir est donc de toujours tester le numérateur, puis de simplifier, avant de conclure.",
+      },
+    ],
+    'calcul-asymptote-oblique': [
       {
         enonce:
           "Pourquoi une asymptote oblique n'existe-t-elle que lorsque le degré du numérateur dépasse celui du dénominateur d'exactement 1, ni plus ni moins ?",
@@ -5404,7 +5431,7 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
         enonce:
           "Pourquoi faut-il tester le numérateur en plus du dénominateur avant de conclure qu'une valeur exclue du domaine correspond à une vraie asymptote verticale ?",
         corrige:
-          "Le dénominateur qui s'annule ne garantit, à lui seul, qu'une forme du type « un nombre divisé par 0 ». Si le numérateur s'annule AUSSI au même point, le facteur commun se simplifie et la limite devient finie — un simple point vide, pas une divergence. Sans ce test, on risquerait d'annoncer une asymptote verticale là où la courbe n'a en réalité qu'un trou invisible.",
+          "Le dénominateur qui s'annule ne garantit, à lui seul, qu'une forme du type « un nombre divisé par 0 ». Si le numérateur s'annule AUSSI au même point, le facteur commun se simplifie : si la limite devient finie, c'est un simple point vide, pas une divergence ; si un facteur reste au dénominateur après la simplification, la limite est encore infinie et c'est bien une asymptote verticale. Sans ce test, on risquerait d'annoncer une asymptote verticale là où la courbe n'a en réalité qu'un trou invisible.",
       },
       {
         enonce:

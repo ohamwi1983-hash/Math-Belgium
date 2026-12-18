@@ -311,24 +311,28 @@ export const FORMULES_5E: BanqueFormules = {
 
   // ── Ch. 4 — Limites et asymptotes ──────────────────────────────────────────────────────────────
   'limites-asymptotes': {
-    'limites-calcul': [
-      {
-        id: r`$\lim_{x\to+\infty} x^n = +\infty$`,
-        enonce: r`Donne les limites de $x^n$ ($n \ge 1$ entier) en $+\infty$ et en $-\infty$.`,
-        corrige: r`$\displaystyle\lim_{x\to+\infty} x^n = +\infty$ ; en $-\infty$ : $+\infty$ si $n$ est pair, $-\infty$ si $n$ est impair.`,
-      },
-      {
-        id: r`$\lim_{x\to\pm\infty} 1/x = 0$`,
-        enonce: r`Donne les limites de $\dfrac{1}{x}$ en $\pm\infty$, en $0^+$ et en $0^-$.`,
-        corrige: r`$\displaystyle\lim_{x\to\pm\infty} \dfrac{1}{x} = 0$ ; $\displaystyle\lim_{x\to 0^+} \dfrac{1}{x} = +\infty$ ; $\displaystyle\lim_{x\to 0^-} \dfrac{1}{x} = -\infty$.`,
-      },
+    'operations-limites': [
       {
         id: r`$\dfrac{0}{0}$ — factoriser le facteur commun, puis simplifier`,
         enonce: r`Comment lève-t-on une forme indéterminée $\dfrac{0}{0}$ ? Une forme $\dfrac{\infty}{\infty}$ ? Une forme $\infty - \infty$ ?`,
         corrige: r`$\dfrac{0}{0}$ : on factorise numérateur et dénominateur par leur facteur commun, puis on simplifie. $\dfrac{\infty}{\infty}$ : on met en évidence le terme de plus haut degré, en haut et en bas. $\infty - \infty$ : terme dominant (polynômes) ou expression conjuguée (racines).`,
       },
     ],
-    'asymptote-oblique': [
+    'limites-polynome': [
+      {
+        id: r`$\lim_{x\to+\infty} x^n = +\infty$`,
+        enonce: r`Donne les limites de $x^n$ ($n \ge 1$ entier) en $+\infty$ et en $-\infty$.`,
+        corrige: r`$\displaystyle\lim_{x\to+\infty} x^n = +\infty$ ; en $-\infty$ : $+\infty$ si $n$ est pair, $-\infty$ si $n$ est impair.`,
+      },
+    ],
+    'rationnelle-en-un-reel': [
+      {
+        id: r`$\lim_{x\to\pm\infty} 1/x = 0$`,
+        enonce: r`Donne les limites de $\dfrac{1}{x}$ en $\pm\infty$, en $0^+$ et en $0^-$.`,
+        corrige: r`$\displaystyle\lim_{x\to\pm\infty} \dfrac{1}{x} = 0$ ; $\displaystyle\lim_{x\to 0^+} \dfrac{1}{x} = +\infty$ ; $\displaystyle\lim_{x\to 0^-} \dfrac{1}{x} = -\infty$.`,
+      },
+    ],
+    'definir-asymptote': [
       {
         id: r`AV : $x=a$`,
         enonce: r`À quelle condition la courbe de $f$ admet-elle une asymptote verticale $x = a$ ? Une asymptote horizontale $y = b$ ? Une asymptote oblique $y = ax + b$ ?`,
@@ -337,6 +341,8 @@ export const FORMULES_5E: BanqueFormules = {
           r`AH $y = b$ : $\displaystyle\lim_{x\to\pm\infty} f(x) = b$. AO $y = ax + b$ : $\displaystyle\lim_{x\to\pm\infty} [f(x)-(ax+b)] = 0$.`,
         ],
       },
+    ],
+    'calcul-asymptote-oblique': [
       {
         id: r`$a = \lim_{x\to\pm\infty} \dfrac{f(x)}{x}$`,
         enonce: r`Comment calcule-t-on les coefficients $a$ et $b$ de l'asymptote oblique $y = ax + b$ de la courbe de $f$ ?`,
