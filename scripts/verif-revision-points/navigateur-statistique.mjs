@@ -208,7 +208,7 @@ try {
       await page.goto(`${BASE}${plan}`)
       await page.waitForTimeout(1500)
       const texte = await page.locator('main').innerText().catch(() => '')
-      verifier(/points 8, 9, 10 et 11 · annoncée/.test(texte), `plan de révision : l'interro sur l'ancien point 4 porte sur ses quatre héritiers, points 8, 9, 10 et 11 de la classe (« ${(texte.match(/[^\n]*annoncée[^\n]*/i) ?? [''])[0].slice(0, 100)} »)`)
+      verifier(/points 8 à 11 · annoncée/.test(texte), `plan de révision : l'interro sur l'ancien point 4 porte sur ses quatre héritiers, points 8 à 11 de la classe (« ${(texte.match(/[^\n]*annoncée[^\n]*/i) ?? [''])[0].slice(0, 100)} »)`)
       await page.screenshot({ path: join(CAPTURES, 'plan-revision-avant.png') })
     }
     verifier(erreurs.length === 0, `élève avec code : 0 erreur console (${erreurs.slice(0, 3).join(' | ')})`)

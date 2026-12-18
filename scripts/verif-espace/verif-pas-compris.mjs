@@ -190,7 +190,9 @@ async function passages(page, { mobile, sombre, combo, principal }) {
   verifier(norm(await ex2.innerText()).startsWith('Exemple résolu 1 — données discrètes, n = 20'), `liste : « Exemple résolu 1 — … » (${norm(await ex2.innerText())})`)
   verifier(/^« Ces paramètres décrivent/.test(norm(await dialogue(page).locator('.pc-passage-bouton[data-passage="2:para"]').innerText())), 'liste : début du paragraphe en une ligne')
   verifier(norm(await dialogue(page).locator('.pc-passage-bouton[data-passage="3:methode"]').innerText()).startsWith('Méthode — La règle du seuil'), 'liste : « Méthode — La règle du seuil »')
-  verifier((await dialogue(page).locator('.pc-partie').allInnerTexts()).map(norm).includes('Données en classes : le polygone des effectifs cumulés'), 'liste : rangée par partie du point (sous-titres)')
+  // Le point 5 (redécoupage du 17/12/2026) n'a pas de sous-titre : la liste n'a pas de partie (le rangement par sous-titres est
+  // vu au point 6, « Polygone des cumulés », par `tests-pas-compris.ts` sur l'ancien point reconstitué).
+  verifier((await dialogue(page).locator('.pc-partie').count()) === 0, 'liste : point sans sous-titre, aucune partie')
   verifier((await dialogue(page).locator('.pc-mieux').count()) === 0, 'liste : pas encore de « Ça va mieux ? »')
   await ciblesOk(page, 'dialog.pc-panneau[open] .pc-passage-bouton, dialog.pc-panneau[open] .pc-toucher', 'liste des passages')
   await capture(page, `10-liste-passages-${combo}`)
@@ -219,13 +221,13 @@ async function passages(page, { mobile, sombre, combo, principal }) {
   verifier((await dialogue(page).count()) === 0, 'toucher : le panneau se met de côté')
   verifier(/Touche le passage dans la page/.test(await page.locator('.pc-designation').innerText()), 'barre « Touche le passage dans la page »')
   const nbCibles = await page.locator('[data-pc-cible]').count()
-  verifier(nbCibles >= 15, `blocs du point touchables (${nbCibles})`)
-  const para = page.locator('[data-pc-cible="3"]')
+  verifier(nbCibles >= 8, `blocs du point touchables (${nbCibles})`)
+  const para = page.locator('[data-pc-cible="2"]')
   verifier((await para.count()) === 1 && (await para.getAttribute('role')) === 'button' && (await para.getAttribute('tabindex')) === '0', 'paragraphe touchable : role="button", tabindex="0"')
   verifier(/^Choisir ce passage : « Ces paramètres/.test(norm(await para.getAttribute('aria-label'))), 'nom accessible « Choisir ce passage : … »')
   verifier((await page.locator('[data-pc-cible="-1"]').count()) === 1, '« L’essentiel » touchable')
-  verifier((await page.locator('.tiroir[data-pc-cible="10"]').count()) === 1, 'tiroir de l’exemple 2 touchable')
-  verifier((await page.locator('[data-pc-cible="12"]').count()) === 1, 'carte de l’atelier touchable')
+  verifier((await page.locator('.tiroir[data-pc-cible="5"]').count()) === 1, 'tiroir de l’exemple 1 touchable')
+  verifier((await page.locator('[data-pc-cible="7"]').count()) === 1, 'mise en garde « une autre règle » touchable')
   const parties = await page.evaluate(() => [...document.querySelectorAll('[data-pc-cible]')].every((e) => !e.closest('dialog, .site-header, .nav-etape, .ge-fin-etape')))
   verifier(parties, 'seuls les blocs du point sont touchables')
   if (!mobile) {
@@ -258,7 +260,7 @@ async function passages(page, { mobile, sombre, combo, principal }) {
 
   // Toucher le paragraphe : il s'entoure, le panneau revient, montré SEUL.
   await commencerToucher(page)
-  await page.locator('[data-pc-cible="3"]').click()
+  await page.locator('[data-pc-cible="2"]').click()
   await page.waitForTimeout(150)
   verifier(/Passage choisi/.test(await page.locator('.pc-designation').innerText().catch(() => '')), 'passage touché : « Passage choisi »')
   verifier((await page.locator('[data-pc-choisi]').count()) >= 1, 'le passage touché s’entoure')
@@ -325,11 +327,11 @@ async function plusieursPassages(page, { mobile, combo, principal, question, lot
   verifier(/^2 passages pas encore compris/.test(norm(await d.locator('.pc-resume-marques').innerText())), 'résumé « 2 passages pas encore compris »')
   verifier(norm(await d.locator('.pc-toucher').innerText()).endsWith('Toucher un autre passage dans la page'), `« Toucher un autre passage dans la page » (${norm(await d.locator('.pc-toucher').innerText())})`)
   await commencerToucher(page)
-  const marque = page.locator('[data-pc-cible="4"][data-pc-marque]')
+  const marque = page.locator('[data-pc-cible="3"][data-pc-marque]')
   verifier((await marque.count()) >= 1 && /déjà marqué pas encore compris/.test(await marque.first().getAttribute('aria-label')), 'dans la page : passages déjà marqués entourés en rose et dits')
   verifier(/en rose : déjà marqués/.test(norm(await page.locator('.pc-designation').innerText())), 'barre : « en rose : déjà marqués »')
   if (principal) await capture(page, `23-toucher-un-autre-${combo}`)
-  await page.locator('[data-pc-cible="3"]').first().click()
+  await page.locator('[data-pc-cible="2"]').first().click()
   await page.waitForSelector('dialog.pc-panneau[open] .pc-passage-nom', { timeout: 5000 })
   await page.waitForTimeout(250)
   await d.locator('.pc-non').click()
@@ -352,7 +354,7 @@ async function plusieursPassages(page, { mobile, combo, principal, question, lot
   await page.waitForTimeout(250)
   verifier(JSON.stringify(await passagesGardes(page)) === '["3:methode","5:exempleLibre"]' && (await d.locator('.pc-passage-marque').count()) === 2 && /^2 passages pas encore compris/.test(norm(await d.locator('.pc-resume-marques').innerText())), 'retrait : 2 passages, 2 pastilles, résumé à jour')
   const focusRetrait = await page.evaluate(() => document.activeElement?.getAttribute('data-passage'))
-  verifier(focusRetrait === '3:para', `focus rendu au passage retiré (${focusRetrait})`)
+  verifier(focusRetrait === '2:para', `focus rendu au passage retiré (${focusRetrait})`)
   if (principal) await capture(page, `20b-liste-apres-retrait-${combo}`)
   // Retour sur l'exemple 2 (déjà marqué : pas de doublon) → « Prévenir aussi pour ce passage » → seul le nouveau part, même lot
   await d.locator('.pc-passage-bouton[data-passage="5:exempleLibre"]').click()
@@ -534,14 +536,13 @@ async function parcoursEleve(browser, { mobile, sombre }) {
   await retour(page)
 
   await choisir(page, 'Je ne sais pas dire quoi')
-  verifier(/^1 sur 3 · L’essentiel/.test(await dialogue(page).locator('.pc-etape-sur').innerText()), 'mini-parcours : « 1 sur 3 · L’essentiel… »')
+  // Le point 5 n'a pas de carte « S'entraîner » (gen33 est au point du mode, où sa dernière notion est vue) : 2 étapes.
+  verifier(/^1 sur 2 · L’essentiel/.test(await dialogue(page).locator('.pc-etape-sur').innerText()), 'mini-parcours : « 1 sur 2 · L’essentiel… »')
   verifier((await dialogue(page).locator('.pc-phrases li').count()) >= 1, 'étape 1 : phrases numérotées')
   if (principal) await capture(page, `03d-aide-sais-pas-${combo}`)
   await dialogue(page).locator('.pc-bouton-plein', { hasText: 'L’exemple guidé' }).click()
-  verifier(/^2 sur 3/.test(await dialogue(page).locator('.pc-etape-sur').innerText()) && (await dialogue(page).locator('.pc-exemple').count()) === 1, 'étape 2 : exemple guidé')
-  await dialogue(page).locator('.pc-bouton-plein', { hasText: 'Un exercice facile' }).click()
-  const ex = dialogue(page).locator('a.pc-exercice')
-  verifier(/^3 sur 3/.test(await dialogue(page).locator('.pc-etape-sur').innerText()) && (await ex.count()) === 1 && (await ex.getAttribute('target')) === '_blank', 'étape 3 : un exercice du générateur (nouvel onglet)')
+  verifier(/^2 sur 2/.test(await dialogue(page).locator('.pc-etape-sur').innerText()) && (await dialogue(page).locator('.pc-exemple').count()) === 1, 'étape 2 : exemple guidé')
+  verifier((await dialogue(page).locator('.pc-bouton-plein', { hasText: 'Un exercice facile' }).count()) === 0, 'pas d’étape « exercice » pour un point sans générateur')
   await largeurOk(page, 'mini-parcours')
   await retour(page)
 
@@ -614,7 +615,7 @@ async function parcoursEleve(browser, { mobile, sombre }) {
   const bloc = page.locator('.suivi-pas-compris')
   verifier(/Point 5/.test(await bloc.innerText()) && (await bloc.innerText()).includes('13 et pas 5'), 'Ma progression : point 5 et la question')
   const passagesSuivi = (await bloc.locator('.suivi-pas-compris-passages li').allInnerTexts()).map(norm)
-  verifier(/2 passages pas encore compris/.test(norm(await bloc.innerText())) && passagesSuivi.length === 2 && passagesSuivi[0].startsWith('Méthode — La règle du seuil') && passagesSuivi[1].startsWith('Exemple résolu 2 — lire la médiane sur le polygone'), `Ma progression : les 2 passages du point, dans l’ordre de la page (${passagesSuivi.join(' | ')})`)
+  verifier(/2 passages pas encore compris/.test(norm(await bloc.innerText())) && passagesSuivi.length === 2 && passagesSuivi[0].startsWith('Méthode — La règle du seuil') && passagesSuivi[1].startsWith('Exemple résolu 1 — données discrètes, n = 20'), `Ma progression : les 2 passages du point, dans l’ordre de la page (${passagesSuivi.join(' | ')})`)
   verifier(!(await page.locator('.suivi-retravailler').innerText().catch(() => '')).includes('Point 5'), '« À retravailler » ne le répète pas')
   await ciblesOk(page, '.suivi-pas-compris a, .suivi-pas-compris button', 'Ma progression')
   if (principal) await capture(page, `07-ma-progression-${combo}`)
@@ -655,7 +656,7 @@ async function parcoursEleve(browser, { mobile, sombre }) {
 
   if (!mobile && !sombre) {
     // 8. Plan de révision : un point « pas encore compris » est signalé et compte comme « à retravailler »
-    await page.evaluate(() => localStorage.setItem('pasCompris:v1', JSON.stringify({ v: 1, p: { '4e/statistique-descriptive#histogramme': { t: Date.now(), r: 'mot' }, '4e/statistique-descriptive#mediane-quartiles': { t: Date.now(), r: 'exemple', b: [{ i: 10, k: 'exempleLibre' }, { i: 4, k: 'methode' }] } }, s: [] })))
+    await page.evaluate(() => localStorage.setItem('pasCompris:v1', JSON.stringify({ v: 1, p: { '4e/statistique-descriptive#histogramme': { t: Date.now(), r: 'mot' }, '4e/statistique-descriptive#mediane-quartiles': { t: Date.now(), r: 'exemple', b: [{ i: 5, k: 'exempleLibre' }, { i: 3, k: 'methode' }] } }, s: [] })))
     await aller(page, '/suivi/plan?niveau=4e&chapitre=statistique-descriptive', '.plan-questions, form, main')
     const details = page.locator('details', { hasText: 'Tous les points' })
     if (await details.count()) await details.first().locator('summary').click()

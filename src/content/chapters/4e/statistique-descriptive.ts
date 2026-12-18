@@ -591,7 +591,7 @@ export const statistiqueDescriptive: ChapterContent = {
               { from: 80, width: 40, height: 28 },
               { from: 120, width: 60, height: 6 },
             ],
-            xAxisLabel: 'surface (m²)',
+            xAxisLabel: 'm²',
             yAxisLabel: 'appartements pour 20 m²',
             caption: R`Histogramme à classes de largeurs différentes. La barre de $[80\,;120[$ a une hauteur de 28, mais une largeur double : son aire vaut celle de 56 appartements.`,
           },
@@ -1094,7 +1094,7 @@ export const statistiqueDescriptive: ChapterContent = {
                 xTicks: [20, 60, 80, 100, 120, 150, 180],
                 yTicks: [50, 100, 150, 200],
                 fixedYRange: { min: 0, max: 215 },
-                xAxisLabel: 'surface (m²)',
+                xAxisLabel: 'm²',
                 yAxisLabel: 'effectif cumulé',
                 caption: R`Polygone des effectifs cumulés des 200 appartements. On lit environ 154 appartements sous 100 m², 80 sous 60 m² et 191 sous 150 m².`,
               },
@@ -1255,7 +1255,7 @@ export const statistiqueDescriptive: ChapterContent = {
             { kind: 'para', text: R`**Mode** : la classe modale est $[60\,;90[$, d'effectif 120. Son centre donne le mode : 75 minutes.` },
             {
               kind: 'para',
-              text: R`**Moyenne** : avec les centres, la somme des produits vaut $15 \times 40 + 45 \times 95 + \ldots + 255 \times 10 = 50\,100$. Donc $\bar{x} = \dfrac{50\,100}{500} = 100{,}2\text{ min}$.`,
+              text: R`**Moyenne** : avec les centres, la somme des produits vaut $15 \times 40 + 45 \times 95 + \ldots$ $+\ 255 \times 10 = 50\,100$. Donc $\bar{x} = \dfrac{50\,100}{500} = 100{,}2\text{ min}$.`,
             },
             {
               kind: 'para',
@@ -2550,16 +2550,19 @@ export const statistiqueDescriptive: ChapterContent = {
 
   recap: {
     items: [
-      '**Vocabulaire** — population, individu, caractère (discret ou continu), effectif $n_i$, ' +
+      '**Vocabulaire** — population, individu, échantillon, caractère qualitatif ou quantitatif (discret ou continu), effectif $n_i$, ' +
         'effectif total $n$, fréquence $f_i = \\dfrac{n_i}{n}$.',
       '**Regroupement** — tableau de fréquences pour une liste discrète. Pour un caractère continu, ' +
-        'classes $[\\text{inf}\\,;\\text{sup}[$ (sauf la dernière classe, fermée des deux côtés). Classes ' +
-        'de même amplitude pour construire un histogramme. Ailleurs, les amplitudes peuvent être différentes.',
+        'classes $[\\text{inf}\\,;\\text{sup}[$ (sauf la dernière classe, fermée des deux côtés). Dans un histogramme, ' +
+        'l\'aire d\'une barre représente l\'effectif : avec des classes de largeurs différentes, la hauteur vaut effectif ÷ largeur.',
       '**Moyenne** — $\\bar{x} = \\dfrac{\\sum x_i \\cdot n_i}{\\sum n_i}$, jamais la moyenne des ' +
         'valeurs distinctes seules.',
       '**Position** — médiane / $Q_1$ / $Q_3$ = première valeur dont l\'effectif cumulé dépasse ' +
         '**strictement** le seuil ($\\dfrac{n}{2}$, $\\dfrac{n}{4}$, $\\dfrac{3n}{4}$). Interpolation ' +
         'linéaire pour des classes.',
+      '**Mode** — la valeur (ou la classe) de plus grand effectif : une valeur, jamais un effectif.',
+      '**Quelle valeur centrale ?** — une valeur extrême tire la moyenne, presque pas la médiane. Pour une série étirée ' +
+        'd\'un côté, on donne la moyenne et la médiane ensemble.',
       '**Boîte à moustaches** — 5 nombres : min, $Q_1$, médiane, $Q_3$, max. Écart interquartile ' +
         '$= Q_3 - Q_1$, la largeur de la boîte. Chaque partie contient environ 25 % des valeurs. Une ' +
         'médiane décentrée signale une série asymétrique.',
