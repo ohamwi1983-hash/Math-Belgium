@@ -52,7 +52,7 @@ egal(composerNom({ elements: ['titre'], separateur: '–' }, P), 'Interro trigon
 egal(composerNom(FORMAT_NOM_DEFAUT, { ...P, date: '17/12/2026' }), '12 – 4e B – Interro trigonométrie', 'date mal formée ignorée (pas dans le format)')
 egal(composerNom({ elements: ['date', 'titre'], separateur: '–' }, { ...P, date: '17/12/2026' }), 'Interro trigonométrie', 'date mal formée ignorée')
 verifier(composerNom(FORMAT_NOM_DEFAUT, { ...P, titre: 'x'.repeat(400) }).length === 200, '200 caractères au plus')
-egal(composerNom(FORMAT_NOM_DEFAUT, { numero: 3, classe: null, titre: '' }), '3', 'titre vide')
+egal(composerNom(FORMAT_NOM_DEFAUT, { numero: 3, classe: null, titre: '' }), '03', 'titre vide')
 // La classe a sa place dans le nom : retirée du titre qui la contient.
 egal(composerNom(FORMAT_NOM_DEFAUT, { ...P, titre: 'Évaluation 4e B — Fonction du second degré' }), '12 – 4e B – Évaluation — Fonction du second degré', 'classe retirée du titre proposé')
 egal(composerNom(FORMAT_NOM_DEFAUT, { ...P, classe: null, titre: 'Évaluation 4e B — Fonction du second degré' }), '12 – Évaluation 4e B — Fonction du second degré', 'sans classe : titre intact')
@@ -185,3 +185,10 @@ verifier(!('numeroDocument' in partage) && !('rattachement' in partage), 'copie 
 
 console.log(`${ok} vérifications réussies, ${echecs} échec(s).`)
 if (echecs > 0) process.exit(1)
+
+// Numéro sur deux chiffres au moins (18/12/2026) ; « 7 » d'un nom d'avant et « 07 » : même numéro.
+egal(composerNom(FORMAT_NOM_DEFAUT, { numero: 7, classe: '4e B', titre: 'Interro' }), '07 – 4e B – Interro', 'numéro sur deux chiffres')
+egal(composerNom(FORMAT_NOM_DEFAUT, { numero: 123, classe: '4e B', titre: 'Interro' }), '123 – 4e B – Interro', 'numéro à trois chiffres inchangé')
+egal(numeroDansNom('07 – 4e B – Interro'), 7, '« 07 » lu comme 7')
+egal(remplacerNumero('7 – 4e B – Interro', 7, 8), '08 – 4e B – Interro', 'ancien nom « 7 » : remplacé par « 08 »')
+egal(remplacerNumero('07 – 4e B – Interro', 7, 12), '12 – 4e B – Interro', '« 07 » remplacé par « 12 »')

@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 
 export interface ActionMenu {
   texte: string
@@ -16,14 +16,24 @@ export interface ActionMenu {
  * bouton `aria-haspopup="menu"` / `aria-expanded`, une liste `role="menu"` d'éléments
  * `role="menuitem"`. Clavier : flèches haut / bas, Début / Fin, Échap (referme et rend le focus au
  * bouton, sans fermer le panneau qui contiendrait le menu), Tab referme. Clic à côté : referme. Le
- * menu s'ouvre vers le haut s'il manque de place en dessous.
+ * menu s'ouvre vers le haut s'il manque de place en dessous, et s'aligne à gauche du bouton s'il sortirait de l'écran
+ * à gauche (bouton placé à gauche, sur téléphone).
  */
 export function MenuActions({ libelle, actions, classe = '', etiquette }: { libelle: string; actions: ActionMenu[]; classe?: string; etiquette?: ReactNode }) {
   const id = useId()
   const [ouvert, setOuvert] = useState(false)
   const [versLeHaut, setVersLeHaut] = useState(false)
+  // Menu aligné à gauche du bouton quand, aligné à droite, il sortirait de l'écran (bouton à gauche sur téléphone).
+  const [aGauche, setAGauche] = useState(false)
   const bouton = useRef<HTMLButtonElement>(null)
   const liste = useRef<HTMLUListElement>(null)
+
+  useLayoutEffect(() => {
+    if (!ouvert || !liste.current || !bouton.current) return
+    const largeur = liste.current.getBoundingClientRect().width
+    const r = bouton.current.getBoundingClientRect()
+    setAGauche(r.right - largeur < 8 && r.left + largeur <= window.innerWidth - 8)
+  }, [ouvert])
 
   useEffect(() => {
     if (!ouvert) return
@@ -88,7 +98,7 @@ export function MenuActions({ libelle, actions, classe = '', etiquette }: { libe
         {etiquette ?? <span aria-hidden="true">…</span>}
       </button>
       {ouvert && (
-        <ul ref={liste} id={`${id}-menu`} role="menu" aria-label={libelle} className={`carnet-menu-liste${versLeHaut ? ' vers-le-haut' : ''}`} onKeyDown={clavier}>
+        <ul ref={liste} id={`${id}-menu`} role="menu" aria-label={libelle} className={`carnet-menu-liste${versLeHaut ? ' vers-le-haut' : ''}${aGauche ? ' a-gauche' : ''}`} onKeyDown={clavier}>
           {actions.map((a) => (
             <li key={a.texte} role="none" className={a.separe ? 'separe' : undefined}>
               <button

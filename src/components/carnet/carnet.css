@@ -204,6 +204,7 @@
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 8px 24px rgba(24, 36, 48, 0.16);
 }
 .carnet-menu-liste.vers-le-haut { top: auto; bottom: calc(100% + 4px); }
+.carnet-menu-liste.a-gauche { right: auto; left: 0; }
 .carnet-menu-liste button {
   display: block; width: 100%; min-height: 44px; padding: 10px 12px; border: 0; border-radius: var(--radius);
   background: none; color: var(--ink); font: 500 0.9rem var(--sans); text-align: left; cursor: pointer;

@@ -22,7 +22,7 @@ export interface FormatNom {
 }
 
 export const ELEMENTS_NOM: { id: ElementNom; libelle: string; exemple: string; aide: string }[] = [
-  { id: 'numero', libelle: 'Numéro', exemple: '12', aide: 'numéro automatique, dans l’ordre de création de vos documents' },
+  { id: 'numero', libelle: 'Numéro', exemple: '07', aide: 'numéro automatique, dans l’ordre de création de vos documents' },
   { id: 'classe', libelle: 'Classe', exemple: '4e B', aide: 'classe de Mes classes choisie en haut du panneau' },
   { id: 'titre', libelle: 'Titre', exemple: 'Interro trigonométrie', aide: 'titre imprimé sur le document (toujours présent)' },
   { id: 'date', libelle: 'Date du document', exemple: '2026-12-17', aide: 'date choisie en haut du panneau, écrite année-mois-jour (se range dans l’ordre)' },
@@ -82,7 +82,7 @@ const propre = (t: string | null | undefined) => (t ?? '').replace(/\s+/g, ' ').
 export function composerNom(format: FormatNom, p: PartiesNom): string {
   const classe = format.elements.includes('classe') ? propre(p.classe) : ''
   const valeur = (e: ElementNom): string => {
-    if (e === 'numero') return p.numero && numeroValide(p.numero) ? String(p.numero) : ''
+    if (e === 'numero') return p.numero && numeroValide(p.numero) ? numeroTexte(p.numero) : ''
     if (e === 'date') return /^\d{4}-\d{2}-\d{2}$/.test(p.date ?? '') ? (p.date as string) : ''
     if (e === 'titre') return classe ? titreSansClasse(propre(p.titre), classe) : propre(p.titre)
     return propre(p[e])
@@ -107,6 +107,12 @@ export function titreSansClasse(titre: string, classe: string): string {
 /* ------------------------------------------------------------------------------------------ numéros */
 
 export const NUMERO_MAX = 9999
+
+/** Le numéro tel qu'il s'écrit dans un nom : deux chiffres au moins (« 07 », « 12 », « 123 »), pour que les noms se
+ * rangent dans l'ordre (décision du professeur, 18/12/2026). « 7 » et « 07 » se lisent pareil (`numeroDansNom`). */
+export function numeroTexte(n: number): string {
+  return String(n).padStart(2, '0')
+}
 
 export function numeroValide(n: unknown): n is number {
   return typeof n === 'number' && Number.isInteger(n) && n >= 1 && n <= NUMERO_MAX
@@ -143,9 +149,10 @@ export function remplacerNumero(nom: string, ancien: number | null, nouveau: num
   for (const j of JOINTURES) {
     const morceaux = nom.split(j)
     if (morceaux.length < 2) continue
-    const i = morceaux.findIndex((m) => m.trim() === String(ancien))
+    // « 7 » (nom d'avant le 18/12/2026) ou « 07 » : même numéro.
+    const i = morceaux.findIndex((m) => /^\d{1,4}$/.test(m.trim()) && Number(m.trim()) === ancien)
     if (i >= 0) {
-      morceaux[i] = morceaux[i].replace(String(ancien), String(nouveau))
+      morceaux[i] = morceaux[i].replace(/\d{1,4}/, numeroTexte(nouveau))
       return morceaux.join(j)
     }
   }
@@ -175,7 +182,7 @@ export function prochainNumero(documents: { titre: string; contenu: { numeroDocu
 export function nomAvecNumero(nom: string, ancien: number | null, nouveau: number, format?: FormatNom): string {
   const remplace = remplacerNumero(nom, ancien, nouveau)
   if (remplace !== null) return remplace
-  if (format && format.elements[0] === 'numero') return `${nouveau}${jointure(format.separateur)}${nom}`.slice(0, 200)
+  if (format && format.elements[0] === 'numero') return `${numeroTexte(nouveau)}${jointure(format.separateur)}${nom}`.slice(0, 200)
   return nom
 }
 

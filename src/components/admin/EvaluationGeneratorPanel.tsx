@@ -12,7 +12,7 @@ import { cartoucheDepuisCompte, ecoleParDefaut, messageErreur, plansLocauxAImpor
 import { ajusterUnites, messageAjustement as texteAjustement, type UnitePoints } from '../../lib/ajusterPoints'
 import { documentsRecents, lirePreparation, lireRattachement, texteModifie, titreParDefaut, typesDuPanneau, type GenreDocument, type RattachementDocument } from '../../lib/documentConception'
 import { ajouterVersion, classesDeLAnnee, listerClassesConception, MESSAGE_0021, type ClasseConception } from '../../lib/documentConceptionDonnees'
-import { avecTitreHtml, composerNom, lireNumero, nomAvecNumero, nomFichierDocument, titreFichierDocument, numeroDansNom, numeroDuDocument, prochainNumero, quoiDuDocument, remplacerNumero } from '../../lib/nomDocument'
+import { avecTitreHtml, composerNom, lireNumero, nomAvecNumero, numeroTexte, nomFichierDocument, titreFichierDocument, numeroDansNom, numeroDuDocument, prochainNumero, quoiDuDocument, remplacerNumero } from '../../lib/nomDocument'
 import { useFormatNomDocuments } from '../../lib/formatNomCompte'
 import { LEVELS } from '../../content/chaptersIndex'
 import { numeroAffichePoint, ordrePointsCourant, prefixeNumeroPoint, reglagePointsDe } from '../../lib/ordrePoints'
@@ -1158,7 +1158,7 @@ export function EvaluationGeneratorPanel({
     const numero = doc ? numeroDuDocument(doc.titre, plan) : null
     setNomSaisi(doc?.titre ?? '')
     setNomModifie(!!doc)
-    setNumeroSaisi(numero ? String(numero) : '')
+    setNumeroSaisi(numero ? numeroTexte(numero) : '')
     setNumeroModifie(!!doc)
     setClasseId(connecte ? (rattachement?.classeId ?? null) : null)
     setClasseNomGarde(rattachement?.classeNom ?? null)
@@ -1477,7 +1477,7 @@ export function EvaluationGeneratorPanel({
     const apres = (nom: string, numero: number | null) => {
       setNomSaisi(nom)
       setNomModifie(true)
-      setNumeroSaisi(numero ? String(numero) : '')
+      setNumeroSaisi(numero ? numeroTexte(numero) : '')
       setNumeroModifie(true)
       setTitre(titreFige)
       setTitreModifie(true)
@@ -2843,7 +2843,7 @@ export function EvaluationGeneratorPanel({
               id="eval-numero-document"
               type="text"
               autoComplete="off"
-              value={numeroModifie ? numeroSaisi : String(numeroAuto)}
+              value={numeroModifie ? numeroSaisi : numeroTexte(numeroAuto)}
               aria-describedby="eval-nom-fichier-aide"
               onChange={(e) => {
                 const saisie = e.target.value
@@ -2873,7 +2873,7 @@ export function EvaluationGeneratorPanel({
                 // Numéro changé dans le nom : le champ « N° » suit.
                 const n = numeroDansNom(saisie)
                 if (formatNom.elements.includes('numero') && n !== null && n !== numeroDocument) {
-                  setNumeroSaisi(String(n))
+                  setNumeroSaisi(numeroTexte(n))
                   setNumeroModifie(true)
                 }
               }}

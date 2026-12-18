@@ -278,6 +278,11 @@ async function parcours(browser, { mobile, sombre }) {
   await plus.focus()
   await page.keyboard.press('Enter')
   await page.waitForSelector('.pc-plus [role="menu"]')
+  {
+    // 18/12/2026 : sur téléphone, le bouton est à gauche ; le menu ne doit pas sortir de l'écran.
+    const r = await page.locator('.pc-plus [role="menu"]').evaluate((el) => { const b = el.getBoundingClientRect(); return { g: b.left, d: b.right, l: window.innerWidth } })
+    verifier(r.g >= 0 && r.d <= r.l, `menu Plus : entièrement dans l’écran (${Math.round(r.g)} → ${Math.round(r.d)} px sur ${r.l})`)
+  }
   const entrees = await page.locator('.pc-plus [role="menuitem"]').allInnerTexts()
   verifier(
     entrees.map((t) => t.replace(/\s+/g, ' ').trim()).join(' | ') === 'Modifier la classe | Page des élèves · publiée | Agenda de la classe | Élèves sur cet appareil | Imprimer l’agenda de la période',
@@ -298,7 +303,7 @@ async function parcours(browser, { mobile, sombre }) {
   await plus.click()
   await page.locator('.pc-plus [role="menuitem"]', { hasText: 'Modifier la classe' }).click()
   verifier(await visible(page, '.carnet-classe-edition'), 'Modifier la classe : formulaire ouvert')
-  if (!mobile && !sombre) {
+  if (!sombre) {
     await plus.click()
     await page.waitForTimeout(200)
     await page.screenshot({ path: join(CAPTURES, `03-menu-plus-${combo}.png`) })
