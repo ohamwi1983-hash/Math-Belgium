@@ -291,7 +291,20 @@ type Etat = { statut: "chargement" } | { statut: "erreur"; message: string } | {
 /** Indice d'une variante dans le catalogue de l'adaptateur (`null` : tirage libre ; `-1` : inconnue de ce catalogue). */
 function indiceVariante(adaptateur: Adaptateur, varianteId: string | null): number | null {
   if (varianteId === null) return null;
-  return (adaptateur.catalogueVariantes ?? []).findIndex((v) => v.id === varianteId);
+  const id = varianteDuCatalogue(adaptateur, varianteId);
+  return (adaptateur.catalogueVariantes ?? []).findIndex((v) => v.id === id);
+}
+
+/**
+ * Variante du catalogue de l'adaptateur pour un type noté par l'appli. Un type à deux axes « combo::sens » (5gen3 : le sens de
+ * la composition choisi en plus de la combinaison) est noté SOUS SON ID COMPLET — au retour vers « Pas à pas », le choix du
+ * type reprend cette variante-là — alors que l'adaptateur ne connaît que « combo » (sens tiré) : on s'y rapporte.
+ */
+function varianteDuCatalogue(adaptateur: Adaptateur, varianteId: string): string {
+  const ids = (adaptateur.catalogueVariantes ?? []).map((v) => v.id);
+  if (ids.includes(varianteId) || !varianteId.includes("::")) return varianteId;
+  const tete = varianteId.slice(0, varianteId.indexOf("::"));
+  return ids.includes(tete) ? tete : varianteId;
 }
 
 /** Rejeu d'un code par l'adaptateur (mêmes fonctions que la feuille d'exercices). */
@@ -314,7 +327,7 @@ function formeReconnue(adaptateur: Adaptateur, instance: unknown, varianteId: st
   const parVariante = adaptateur.genererInstanceAvecVariante;
   const toutes: (() => unknown)[] = [() => adaptateur.genererInstance(), ...(parVariante ? (adaptateur.catalogueVariantes ?? []).filter((v) => !v.retiree).map((v) => () => parVariante(v.id)) : [])];
   // La variante de l'exercice d'abord (s'il en a une), puis le tirage libre et toutes les variantes.
-  const lots: (() => unknown)[][] = varianteId !== null && parVariante ? [[() => parVariante(varianteId)], toutes] : [toutes];
+  const lots: (() => unknown)[][] = varianteId !== null && parVariante ? [[() => parVariante(varianteDuCatalogue(adaptateur, varianteId))], toutes] : [toutes];
   const fin = Date.now() + 400;
   for (const sources of lots) {
     for (let k = 1; k <= 24; k++) {
