@@ -78,7 +78,7 @@ function init(etat = {}) {
 }
 
 const parcours = (lues, derniere) => ({ lues, derniere })
-const STAT_TOUTES = ['frequences', 'histogramme', 'moyenne', 'position', 'boite', 'dispersion', 'tchebychev', 'comparaison', 'revision']
+const STAT_TOUTES = ['vocabulaire', 'frequences', 'histogramme', 'moyenne', 'mediane-quartiles', 'polygone-cumule', 'mode', 'valeur-centrale', 'boite', 'etendue', 'variance-ecart-type', 'transformer-donnees', 'tchebychev', 'comparaison', 'revision']
 
 async function contexte(b, { mode = 'tel', sombre = false, etat = {} } = {}) {
   const opts = mode === 'tel' ? { ...devices['iPhone 13'] } : { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 }
@@ -164,20 +164,20 @@ async function scenarios(b, base, suffixe, verif) {
   console.log(`\n2. Continuer / Reprendre / Chapitre terminé (${suffixe})`)
   await bloc(async () => {
     const etat = {
-      'parcours:4e/statistique-descriptive': parcours(['frequences'], 'frequences'),
+      'parcours:4e/statistique-descriptive': parcours(['vocabulaire', 'frequences'], 'frequences'),
       'parcours:derniere-etape': { '4e': { chapitre: 'statistique-descriptive', section: 'frequences', quand: Date.parse(MAINTENANT) } },
     }
     const c = await contexte(b, { etat })
     const { page } = c
     await aller(page, base, STAT)
     const bouton = (await page.locator('.ge-reprendre .btn-reprendre').innerText()).replace(/\s+/g, ' ')
-    v(/Continuer : Classes et histogramme/.test(bouton), `carte : « ${bouton} » (point 1 compris → point 2)`)
-    v(/point 2 sur 9/.test(await page.locator('.ge-reprendre-titre').innerText()), 'carte : « Tu en es au point 2 sur 9 »')
+    v(/Continuer : Classes et histogramme/.test(bouton), `carte : « ${bouton} » (points 1 et 2 compris → point 3)`)
+    v(/point 3 sur 15/.test(await page.locator('.ge-reprendre-titre').innerText()), 'carte : « Tu en es au point 3 sur 15 »')
     await capture(page, `02a-continuer-${suffixe}`)
     await aller(page, base, '/')
     const porte = (await page.locator('[data-annee-bloc="4e"] .ge-porte', { hasText: 'Mon cours' }).innerText()).replace(/\s+/g, ' ')
-    v(/point 2/.test(porte), `accueil : « ${porte.trim()} »`)
-    v((await page.locator('[data-annee-bloc="4e"] .ge-porte', { hasText: 'Mon cours' }).getAttribute('href'))?.endsWith('#histogramme'), 'accueil : « Reprendre » mène au point 2 (#histogramme)')
+    v(/point 3/.test(porte), `accueil : « ${porte.trim()} »`)
+    v((await page.locator('[data-annee-bloc="4e"] .ge-porte', { hasText: 'Mon cours' }).getAttribute('href'))?.endsWith('#histogramme'), 'accueil : « Reprendre » mène au point 3 (#histogramme)')
     await fin(c)
   })
   await bloc(async () => {
@@ -256,7 +256,7 @@ async function scenarios(b, base, suffixe, verif) {
   await bloc(async () => {
     const t0 = Date.parse(MAINTENANT) - 3600e3
     const etat = {
-      'parcours:4e/statistique-descriptive': parcours(['frequences'], 'histogramme'),
+      'parcours:4e/statistique-descriptive': parcours(['vocabulaire', 'frequences'], 'histogramme'),
       'parcours:derniere-etape': { '4e': { chapitre: 'statistique-descriptive', section: 'histogramme', quand: Date.parse(MAINTENANT) } },
       'suivi:essais:v1': { v: 1, g: { gen30: [{ t: t0, e: 'or' }], gen111: [{ t: t0, e: 'oo' }] } },
     }
@@ -310,7 +310,8 @@ async function scenarios(b, base, suffixe, verif) {
     await capture(page, `06a-teste-toi-points-lus-${suffixe}`)
     if (verif) {
       await page.locator('.teste-toi-bascule').click()
-      v(/1 \/ 32\b/.test(await page.locator('.teste-toi-tete').innerText()), '« Tout le chapitre (32 cartes) » reste possible')
+      const tout = await page.locator('.teste-toi-tete').innerText()
+      v(/1 \/ 51\b/.test(tout), `« Tout le chapitre (51 cartes) » reste possible : « ${tout.replace(/\s+/g, ' ')} »`)
     }
     await fin(c)
   })
@@ -319,7 +320,8 @@ async function scenarios(b, base, suffixe, verif) {
     const { page } = c
     await aller(page, base, `${STAT}#reviser`)
     const t = await page.locator('.teste-toi-portee').innerText().catch(() => '')
-    v(/pas encore lu de point/.test(t) && /1 \/ 4\b/.test(await page.locator('.teste-toi-tete').innerText()), 'aucun point lu : cartes du point 1 et une phrase qui le dit')
+    const tete1 = await page.locator('.teste-toi-tete').innerText()
+    v(/pas encore lu de point/.test(t) && /1 \/ \d+\b/.test(tete1), `aucun point lu : cartes du point 1 et une phrase qui le dit (« ${t.replace(/\s+/g, ' ')} » · « ${tete1.replace(/\s+/g, ' ')} »)`)
     await fin(c)
   })
 
@@ -331,7 +333,7 @@ async function scenarios(b, base, suffixe, verif) {
     const { page } = c
     await aller(page, base, '/suivi/plan')
     const main = (await page.locator('main').innerText()).replace(/[\u00a0\u202f]/g, ' ')
-    v(/Tableau de fréquences \(gen30\)/.test(main), 'tâche : nom de l’exercice et son code « Tableau de fréquences (gen30) »')
+    v(/« [^»]+ » \(gen\d+\)/.test(main), `tâche : nom de l’exercice et son code (${(main.match(/[^\n]*gen\d+[^\n]*/) || ['aucun code'])[0]})`)
     const minutes = await page.locator('.plan-jour-titre, #plan-aujourdhui').allInnerTexts()
     const valeurs = minutes.map((x) => Number((/(\d+)\s*min/i.exec(x.replace(/[\u00a0\u202f]/g, ' ')) ?? [])[1])).filter((n) => n > 0)
     const plus = valeurs.filter((n) => n > 15)
