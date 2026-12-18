@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { repriseUtilisee, varianteEnAttente } from "../export/exerciceAffiche";
 import {
   choixValide,
   choixVide,
@@ -6,6 +7,7 @@ import {
   facettesDe,
   libelleHasard,
   resumeChoix,
+  idsCompatibles,
   tirerId,
   titreAxe,
   valeurPossible,
@@ -149,8 +151,8 @@ export function ChoixTypeExercice({ options, onGenerer }: Props) {
   }, [cle, f]);
 
   const generer = useCallback(
-    (c: ChoixFacettes) => {
-      const id = tirerId(f, c);
+    (c: ChoixFacettes, prefere?: string | null) => {
+      const id = prefere && idsCompatibles(f, c).includes(prefere) ? prefere : tirerId(f, c);
       if (id === null) return;
       // Repères de vérification (Playwright) : dernière variante tirée par le choix du type, nombre de tirages — sur la page
       // (`.entrainement`), qui survit aux applis qui remontent le sélecteur à chaque variante.
@@ -173,7 +175,9 @@ export function ChoixTypeExercice({ options, onGenerer }: Props) {
     const tour = `${idGenerateur() ?? ""}|${zone.getAttribute("data-tour") ?? "0"}`;
     if (APPLIQUE.get(zone) === tour) return;
     APPLIQUE.set(zone, tour);
-    if (!estAuHasard(choixRef.current) && !codeDansUrl()) generer(choixRef.current);
+    // Ni sur l'exercice repris en changeant de mode (« Pas à pas ⁄ Énoncé complet », `exerciceAffiche.ts`) : le même exercice.
+    // Exercice d'« Énoncé complet » que l'appli doit rejouer elle-même (variante du type gardé) : cette variante-là.
+    if (!estAuHasard(choixRef.current) && !codeDansUrl() && !repriseUtilisee()) generer(choixRef.current, varianteEnAttente());
   }, [generer]);
 
   // « Nouvel exercice » du générateur : tiré dans le type gardé.
