@@ -6157,8 +6157,15 @@ devient un point. Introduction « Avant de commencer » (6 blocs) + 9 points →
   « intervalle de confiance » parmi les indices de dispersion ; « poids » (le site dit masse) ; p. 136, numérotation « 6.1 » ;
   exercices : ex. 11 sans effectif total (on ne peut dire qu'« au moins 75 % »), ex. 9 et 10 « plus de » au lieu de « au moins ».
   La demi-somme des deux valeurs du milieu (S6) n'est pas la règle du site : elle est seulement signalée (mise en garde du point 5).
-- **Preuves** : `scripts/verif-revision-points/purs-statistique.mjs` (748 contrôles), `navigateur-statistique.mjs` et `chapitre.mjs`
-  avec `CHAPITRE_VERIF=statistique` (voir le rapport de fin du lot pour les nombres de contrôles).
+- **Preuves** : `scripts/verif-revision-points/purs-statistique.mjs` (748 contrôles), `navigateur-statistique.mjs` (35 contrôles :
+  ancienne progression, anciennes adresses, page de classe et plan d'avant, carnet, ordre des points 0023, annotations de projection)
+  et `chapitre.mjs` avec `CHAPITRE_VERIF=statistique` (344 contrôles : 390 ⁄ 1 280, clair ⁄ sombre, 0 « $ », 0 erreur KaTeX,
+  0 débordement, 0 erreur console). Aussi : build complet, `verifier-correspondance-points` (17 chapitres, 45 anciens points),
+  `verifier-liens-chapitres`, `controle:lisibilite`, `controle:lecture` (66 842 formules), `test:lecture` (231 ⁄ 231),
+  `verifier-enonces-evaluation`, guide (`verif-guide` 1 417, `verif-contenu` 539, `verif-galeries` 225), `tester-page-classe-eleve`
+  (82), `tester-pas-compris` (35 tests), `verif-corrections/lancer.mjs` (58 + 32), `verif-espace/verif.mjs` (382) et
+  `verif-pas-compris.mjs` (863) sur un build de test, tous les `purs-*.mjs` et `ajouts-calcul-vectoriel.mjs` l'un après l'autre (0 échec).
+  Non relancé : `verif-eleve/verif-parcours-b.mjs` (décor « Statistique », ses textes « point 2 » datent d'avant).
 
 ## 5e (4h), Chapitre 2 — lots B, C et D de l'audit (générateurs 5gen6–5gen13)
 
