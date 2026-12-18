@@ -934,7 +934,7 @@ export function Editeur(p: PropsEditeur) {
       )}
       {code && (
         <span className="mc-aide-code">
-          <code>**…**</code> = gras · <code>$…$</code> = formule · <code>[[4e/statistique-descriptive#position]]</code> = lien vers un point. Un seul
+          <code>**…**</code> = gras · <code>$…$</code> = formule · <code>[[4e/statistique-descriptive#mediane-quartiles]]</code> = lien vers un point. Un seul
           paragraphe, sans retour à la ligne.
         </span>
       )}

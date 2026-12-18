@@ -6,15 +6,15 @@ export const CONTENU: ResumeContenu = {
  "chiffres": {
   "annees": 5,
   "chapitres": 41,
-  "points": 476,
+  "points": 482,
   "exercices": 650,
   "quiz": 35,
   "ateliers": 293,
-  "exemples": 1531,
+  "exemples": 1540,
   "demonstrations": 403,
-  "cartes": 1661,
-  "mots": 2144,
-  "figures": 792
+  "cartes": 1680,
+  "mots": 2146,
+  "figures": 796
  },
  "annees": [
   {
@@ -54,12 +54,12 @@ export const CONTENU: ResumeContenu = {
     {
      "slug": "statistique-descriptive",
      "titre": "Statistique descriptive à une variable",
-     "points": 9,
+     "points": 15,
      "exercices": 15,
      "ateliers": 8,
-     "exemples": 16,
-     "cartes": 32,
-     "mots": 42
+     "exemples": 25,
+     "cartes": 51,
+     "mots": 44
     },
     {
      "slug": "cercle-trigonometrique-triangles",

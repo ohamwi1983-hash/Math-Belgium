@@ -21,6 +21,8 @@
  *   CHAPITRE_VERIF=second-degre … : même contrôle pour le 4e « La fonction du second degré » redécoupé en 14 points (17/12/2026).
  *   CHAPITRE_VERIF=fonctions-reference … : même contrôle pour le 4e « Caractéristiques d'une fonction et fonctions de
  *     référence » redécoupé en 16 points, introduction comprise (17/12/2026) ; blocs repliés ouverts (`ouvrir`).
+ *   CHAPITRE_VERIF=statistique … : même contrôle pour le 4e « Statistique descriptive à une variable » redécoupé en 15 points,
+ *     introduction comprise (17/12/2026) ; blocs repliés ouverts (`ouvrir`).
  * Carte, les 11 points, Réviser, S'entraîner — 390 × 844 et 1 280 × 800, clair et sombre : aucun « $ » visible, aucune
  * formule KaTeX en erreur, aucun débordement horizontal, 0 erreur console. Captures (panneaux fermés) : carte après (et avant
  * si le build d'avant est donné), points 6 à 9 sur téléphone et ordinateur (complexes : points 1 à 10, et 2, 3, 9 sur téléphone).
@@ -195,6 +197,17 @@ const CONFIGS = {
     // blocs repliés ouverts.
     captures: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14],
     telephone: [1, 8, 10],
+    ouvrir: true,
+  },
+  statistique: {
+    annee: '4e',
+    ch: '/4e/statistique-descriptive',
+    points: ['vocabulaire', 'frequences', 'histogramme', 'moyenne', 'mediane-quartiles', 'polygone-cumule', 'mode', 'valeur-centrale', 'boite', 'etendue', 'variance-ecart-type', 'transformer-donnees', 'tchebychev', 'comparaison', 'revision'],
+    partie: /mesurer la dispersion/i,
+    // Captures : les points nouveaux et ceux qui reçoivent des blocs (ordinateur), trois sur téléphone (vocabulaire, polygone,
+    // valeur centrale : tableaux et exemples longs), blocs repliés ouverts.
+    captures: [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+    telephone: [0, 5, 7],
     ouvrir: true,
   },
 }

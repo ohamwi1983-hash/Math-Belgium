@@ -2,7 +2,7 @@ import type { EtapeCorrection, LigneCalcul } from "../../../export/genererFeuill
 import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } from "../../../export/corrigeTableau";
 import type { ExerciceTransformationDonnees } from "../../core/transformationDonnees.types";
 import { aCarre, affineLatex, contexte, ecrans, equationLatex, imageNonCalculee, nombreLatex, phrasesConclusion, uniteVariance, valeurAvecUnite } from "../../ui/formatTransformationDonnees";
-import { COURS_DISPERSION, nbp, formulesInsecables } from "../../ui/corrigeStatistique2";
+import { COURS_TRANSFORMATION, nbp, formulesInsecables } from "../../ui/corrigeStatistique2";
 
 /**
  * Corrigé détaillé « comme au tableau » de gen108 (effet d'une transformation des données) — règle
@@ -76,7 +76,7 @@ function lignesTransformation(e: E): LigneCalcul[] {
 
 function etapeTransformation(e: E): EtapeCorrection[] {
   return [
-    utilise("a", [texte("Chaque valeur subit la même transformation, qu'on écrit "), latex("y = a\\,x + b"), texte(` : a est le nombre qui MULTIPLIE chaque valeur, b le nombre AJOUTÉ à la fin (négatif si on retire) ${COURS_DISPERSION}.`)]),
+    utilise("a", [texte("Chaque valeur subit la même transformation, qu'on écrit "), latex("y = a\\,x + b"), texte(` : a est le nombre qui MULTIPLIE chaque valeur, b le nombre AJOUTÉ à la fin (négatif si on retire) ${COURS_TRANSFORMATION}.`)]),
     calcul("a", lignesTransformation(e)),
     resultat("a", reponseEcran(e, 0)),
     ...(e.forme === "avant" ? [piegeAvant(e)] : []),
@@ -99,7 +99,7 @@ function etapePosition(e: E): EtapeCorrection[] {
     utilise("b", [
       texte("La moyenne et la médiane subissent la même transformation que chaque valeur : "),
       latex("\\bar{y} = a\\,\\bar{x} + b"),
-      texte(` ; de même pour la médiane, puisque l'ordre des valeurs est conservé (ou exactement retourné si a < 0) ${COURS_DISPERSION}.`),
+      texte(` ; de même pour la médiane, puisque l'ordre des valeurs est conservé (ou exactement retourné si a < 0) ${COURS_TRANSFORMATION}.`),
     ]),
     calcul("b", [...lignesImage(e, "\\bar{y}", e.depart.moyenne, e.arrivee.moyenne), ...lignesImage(e, "\\text{médiane}_y", e.depart.mediane, e.arrivee.mediane)]),
     resultat("b", reponseEcran(e, 1)),
@@ -134,7 +134,7 @@ function etapeEcarts(e: E): EtapeCorrection[] {
       latex("V_y = a^2 \\times V_x"),
       texte(", "),
       latex("\\sigma_y = |a| \\times \\sigma_x"),
-      texte(` ${COURS_DISPERSION}.`),
+      texte(` ${COURS_TRANSFORMATION}.`),
     ]),
     calcul("c", [...lignesEcart(e, "E_y", e.depart.etendue, y.etendue), ...lignesVariance(e), ...lignesEcart(e, "\\sigma_y", e.depart.ecartType, y.ecartType)]),
     resultat("c", reponseEcran(e, 2)),
@@ -169,7 +169,7 @@ function lignesConstat(e: E): LigneCalcul[] {
 
 function etapeConclusion(e: E): EtapeCorrection[] {
   return [
-    utilise("d", [texte(`Un nombre ajouté à toutes les valeurs déplace la série sans changer ses écarts ; un nombre qui multiplie toutes les valeurs agrandit ou rétrécit ses écarts. On le constate sur les résultats des étapes 2 et 3 ${COURS_DISPERSION}.`)]),
+    utilise("d", [texte(`Un nombre ajouté à toutes les valeurs déplace la série sans changer ses écarts ; un nombre qui multiplie toutes les valeurs agrandit ou rétrécit ses écarts. On le constate sur les résultats des étapes 2 et 3 ${COURS_TRANSFORMATION}.`)]),
     calcul("d", lignesConstat(e)),
     resultat("d", phrasesConclusion(e)[0]!),
   ];

@@ -43,10 +43,10 @@ v(lignesCorrections([{ ...toutes[1], id: 'y', chapitre: 'disparu' }], { maintena
 
 // Lieux
 const st = findChapter('4e', 'statistique-descriptive')!
-v(parId.get(IDS.moy)!.lieu.titre === 'Point 3 · paragraphe 1' && parId.get(IDS.moy)!.lieu.sousTitre === 'Moyenne pondérée' && parId.get(IDS.moy)!.lieu.ancre === '#moyenne', `lieu paragraphe : ${JSON.stringify(parId.get(IDS.moy)!.lieu)}`)
-v(parId.get(IDS.ajout)!.lieu.titre === 'Point 3 · ajout' && parId.get(IDS.ajout)!.lieu.sousTitre.startsWith('après l’encadré « '), `lieu ajout : ${JSON.stringify(parId.get(IDS.ajout)!.lieu)}`)
-v(parId.get(IDS.masque)!.lieu.titre === 'Point 3 · encadré masqué', `lieu masqué : ${JSON.stringify(parId.get(IDS.masque)!.lieu)}`)
-v(parId.get(IDS.essentiel)!.lieu.titre === 'Point 1 · L’essentiel' && parId.get(IDS.essentiel)!.lieu.sousTitre.startsWith('phrase 1'), 'lieu essentiel')
+v(parId.get(IDS.moy)!.lieu.titre === 'Point 4 · paragraphe 1' && parId.get(IDS.moy)!.lieu.sousTitre === 'Moyenne pondérée' && parId.get(IDS.moy)!.lieu.ancre === '#moyenne', `lieu paragraphe : ${JSON.stringify(parId.get(IDS.moy)!.lieu)}`)
+v(parId.get(IDS.ajout)!.lieu.titre === 'Point 4 · ajout' && parId.get(IDS.ajout)!.lieu.sousTitre.startsWith('après l’encadré « '), `lieu ajout : ${JSON.stringify(parId.get(IDS.ajout)!.lieu)}`)
+v(parId.get(IDS.masque)!.lieu.titre === 'Point 4 · encadré masqué', `lieu masqué : ${JSON.stringify(parId.get(IDS.masque)!.lieu)}`)
+v(parId.get(IDS.essentiel)!.lieu.titre === 'Point 2 · L’essentiel' && parId.get(IDS.essentiel)!.lieu.sousTitre.startsWith('phrase 1'), 'lieu essentiel')
 v(parId.get(IDS.lexique)!.lieu.titre === 'Mots du cours · « population »', 'lieu lexique')
 v(parId.get(IDS.carte)!.lieu.titre === 'Point 1 · carte « Teste-toi » 1', 'lieu carte')
 v(decrireCible(st, 'lede', 'texte').titre === 'Présentation du chapitre', 'lieu lede')

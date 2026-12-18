@@ -347,10 +347,10 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'statistique-descriptive', sectionId: 'frequences', quizTheme: 'effectifsFrequences', label: '', quizChapitre: 4 },
   { chapitreSlug: 'statistique-descriptive', sectionId: 'histogramme', quizTheme: 'graphiques', label: '', quizChapitre: 4 },
   { chapitreSlug: 'statistique-descriptive', sectionId: 'moyenne', quizTheme: 'moyenne', label: '', quizChapitre: 4 },
-  { chapitreSlug: 'statistique-descriptive', sectionId: 'position', quizTheme: 'medianeQuartiles', label: 'Médiane et quartiles', quizChapitre: 4 },
-  { chapitreSlug: 'statistique-descriptive', sectionId: 'position', quizTheme: 'mode', label: 'Mode', quizChapitre: 4 },
+  { chapitreSlug: 'statistique-descriptive', sectionId: 'mediane-quartiles', quizTheme: 'medianeQuartiles', label: 'Médiane et quartiles', quizChapitre: 4 },
+  { chapitreSlug: 'statistique-descriptive', sectionId: 'mode', quizTheme: 'mode', label: 'Mode', quizChapitre: 4 },
   { chapitreSlug: 'statistique-descriptive', sectionId: 'boite', quizTheme: 'boiteMoustaches', label: '', quizChapitre: 4 },
-  { chapitreSlug: 'statistique-descriptive', sectionId: 'dispersion', quizTheme: 'dispersion', label: '', quizChapitre: 4 },
+  { chapitreSlug: 'statistique-descriptive', sectionId: 'variance-ecart-type', quizTheme: 'dispersion', label: 'Étendue, variance et écart-type', quizChapitre: 4 },
   { chapitreSlug: 'statistique-descriptive', sectionId: 'tchebychev', quizTheme: 'bienaymeTchebychev', label: '', quizChapitre: 4 },
   { chapitreSlug: 'statistique-descriptive', sectionId: 'comparaison', quizTheme: 'comparaisonSeries', label: '', quizChapitre: 4 },
   { chapitreSlug: 'statistique-descriptive', sectionId: 'revision', quizTheme: 'vocabulaire', label: 'Vocabulaire', quizChapitre: 4 },
@@ -1688,33 +1688,56 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
   // Appariement PAR CLÉ (build strict) — clé = badge ou label du bloc d'exemple du cours
   // (`src/content/chapters/4e/statistique-descriptive.ts`).
   'statistique-descriptive': {
+  vocabulaire: [
+    { cle: 'l\'enquête d\'une commune sur ses familles', enonce: "Une commune de 850 familles interroge 120 familles tirées au hasard. Pour chacune, elle note le nombre d'enfants, le moyen de transport le plus utilisé et la surface du jardin (en m²). Donne la population, un individu et l'échantillon de cette enquête. Puis indique la sorte de chaque caractère : qualitatif, quantitatif discret ou quantitatif continu." },
+  ],
   frequences: [
     { cle: 'liste brute, n = 20', enonce: "Voici le nombre de livres lus en un an par 20 élèves : 3 ; 5 ; 3 ; 7 ; 5 ; 12 ; 5 ; 3 ; 7 ; 5 ; 3 ; 12 ; 7 ; 5 ; 3 ; 7 ; 5 ; 12 ; 3 ; 5. Construis le tableau des effectifs : valeurs distinctes $x_i$ dans l'ordre croissant, effectifs $n_i$, fréquences $f_i$ (en %), effectifs cumulés et fréquences cumulées." },
   ],
   histogramme: [
     { cle: '4 classes, amplitude 2', enonce: "Voici le temps d'écran quotidien (en h) de 20 élèves : 1 ; 2 ; 3,5 ; 0,5 ; 6 ; 4 ; 1,5 ; 2,5 ; 5 ; 8 ; 0,5 ; 3 ; 1,8 ; 2,2 ; 4,5 ; 7 ; 1,2 ; 3,8 ; 5,5 ; 2,7. Répartis ces données dans les classes $[0\\,;2[$, $[2\\,;4[$, $[4\\,;6[$ et $[6\\,;8]$, donne l'effectif et la fréquence de chaque classe, puis construis l'histogramme." },
+    { cle: 'classes de largeurs différentes', enonce: "La surface (en m²) de 200 appartements est regroupée en classes : $[20\\,;40[$ : 30 ; $[40\\,;60[$ : 50 ; $[60\\,;80[$ : 46 ; $[80\\,;120[$ : 56 ; $[120\\,;180]$ : 18. En prenant 20 m² comme unité de largeur, calcule la hauteur de chaque barre de l'histogramme, pour que l'aire de chaque barre reste proportionnelle à l'effectif de sa classe." },
   ],
   moyenne: [
     { cle: 'données discrètes', enonce: "Calcule la moyenne pondérée $\\bar{x}$ de la série de valeurs $x_i=2,6,9,12$ et d'effectifs respectifs $n_i=5,8,4,3$." },
     { cle: 'données en classes', enonce: "Calcule une valeur approchée de la moyenne d'une série regroupée en classes $[0\\,;\\,4[$, $[4\\,;\\,8[$, $[8\\,;\\,12[$ et $[12\\,;\\,16[$, d'effectifs respectifs 5, 8, 4 et 3, en utilisant le centre de chaque classe." },
     { cle: 'la note à obtenir', enonce: "Léa a obtenu 12, 9 et 14 sur 20 aux trois premiers contrôles. Quelle note doit-elle obtenir au quatrième, qui compte autant que les autres, pour atteindre une moyenne de 12 ? Est-ce possible ?" },
   ],
-  position: [
+  'mediane-quartiles': [
     { cle: 'données discrètes, n = 20', enonce: "Détermine la médiane, le premier quartile $Q_1$ et le troisième quartile $Q_3$ de la série de valeurs $x_i=2,6,9,12$ et d'effectifs respectifs $n_i=5,8,4,3$ (effectif total $n=20$), à l'aide de la règle du seuil strictement dépassé sur les effectifs cumulés." },
-    { cle: 'liste brute ordonnée', enonce: "Détermine le mode de la série ordonnée suivante : 1,8 ; 1,8 ; 2,6 ; 2,6 ; 2,6 ; 2,6 ; 2,7 ; 2,9 ; 3,0 ; 3,1 ; 3,1 ; 3,1 ; 3,3 ; 3,3 ; 3,5 ; 3,9 ; 4,0 ; 4,1 ; 4,1 ; 4,3." },
+    { cle: 'liste rangée, n impair puis n pair', enonce: "Voici le nombre de frères et sœurs de 9 élèves, déjà rangé : 0 ; 1 ; 1 ; 1 ; 2 ; 2 ; 3 ; 4 ; 6. Détermine la médiane par la règle du seuil. Un dixième élève, qui a 5 frères et sœurs, s'ajoute à la série : détermine la nouvelle médiane." },
+  ],
+  'polygone-cumule': [
     { cle: 'lire la médiane sur le polygone', enonce: "Une série est regroupée en classes $[0\\,;\\,4[$, $[4\\,;\\,8[$, $[8\\,;\\,12[$ et $[12\\,;\\,16[$, d'effectifs respectifs 5, 8, 4 et 3. Trace le polygone des effectifs cumulés, puis lis graphiquement la médiane." },
+    { cle: 'lire « combien sous… »', enonce: "La surface (en m²) de 200 appartements est regroupée en classes : $[20\\,;40[$ : 30 ; $[40\\,;60[$ : 50 ; $[60\\,;80[$ : 46 ; $[80\\,;120[$ : 56 ; $[120\\,;180]$ : 18. À l'aide du polygone des effectifs cumulés (lecture et interpolation), estime le nombre d'appartements de moins de 100 m², puis le nombre d'appartements entre 60 et 150 m². Calcule aussi la médiane de la série." },
+  ],
+  mode: [
+    { cle: 'liste brute ordonnée', enonce: "Détermine le mode de la série ordonnée suivante : 1,8 ; 1,8 ; 2,6 ; 2,6 ; 2,6 ; 2,6 ; 2,7 ; 2,9 ; 3,0 ; 3,1 ; 3,1 ; 3,1 ; 3,3 ; 3,3 ; 3,5 ; 3,9 ; 4,0 ; 4,1 ; 4,1 ; 4,3." },
     { cle: 'classe modale', enonce: "Détermine la classe modale d'une série regroupée en classes $[0\\,;\\,4[$, $[4\\,;\\,8[$, $[8\\,;\\,12[$ et $[12\\,;\\,16[$, d'effectifs respectifs 5, 8, 4 et 3." },
     { cle: 'deux modes', enonce: "Détermine le ou les modes de la série : 2 ; 3 ; 3 ; 3 ; 5 ; 6 ; 7 ; 7 ; 7 ; 9." },
   ],
-  dispersion: [
+  'valeur-centrale': [
+    { cle: 'une même série, trois valeurs centrales', enonce: "Un journal d'école interroge 500 jeunes sur leur temps de jeux vidéo le samedi (en minutes) : $[0\\,;30[$ : 40 ; $[30\\,;60[$ : 95 ; $[60\\,;90[$ : 120 ; $[90\\,;120[$ : 85 ; $[120\\,;150[$ : 60 ; $[150\\,;180[$ : 45 ; $[180\\,;210[$ : 30 ; $[210\\,;240[$ : 15 ; $[240\\,;270]$ : 10. Le journal titre : « les jeunes jouent en moyenne plus d'une heure et demie ». Calcule le mode (centre de la classe modale), la moyenne et la médiane, puis commente ce titre de façon nuancée." },
+  ],
+  etendue: [
+    { cle: 'deux séries, même étendue', enonce: "Compare les séries A : 2 ; 10 ; 10 ; 10 ; 10 ; 18 et B : 2 ; 3 ; 4 ; 16 ; 17 ; 18 : calcule leurs moyennes et leurs étendues, puis explique pourquoi l'étendue ne suffit pas à décrire leur dispersion." },
+  ],
+  'variance-ecart-type': [
     { cle: 'x̄ donné, n = 24', enonce: "Calcule la variance puis l'écart-type de la série de valeurs $x_i=6,8,12,14$ et d'effectifs respectifs $n_i=5,8,4,7$ (effectif total $n=24$), sachant que $\\bar{x}=10$." },
     { cle: 'la série des sections 3 et 4', enonce: "Calcule la variance puis l'écart-type de la série de valeurs $x_i=2,6,9,12$ et d'effectifs respectifs $n_i=5,8,4,3$, sachant que $\\bar{x}=6{,}5$ (écart-type au centième, à partir de la variance arrondie à 2 décimales)." },
+    { cle: 'une machine à emballer bien réglée', enonce: "Une machine remplit des paquets de riz de 500 g. La masse de 50 paquets est regroupée en classes : $[490\\,;494[$ : 4 ; $[494\\,;498[$ : 10 ; $[498\\,;502[$ : 22 ; $[502\\,;506[$ : 10 ; $[506\\,;510]$ : 4. La machine est bien réglée si la moyenne est entre 498 et 502 g et si l'écart-type ne dépasse pas 5 g. Calcule la moyenne, la variance et l'écart-type (avec les centres des classes), puis conclus." },
+  ],
+  'transformer-donnees': [
     { cle: 'conversion en degrés Fahrenheit', enonce: "Une série de températures a pour moyenne 15 °C, médiane 14 °C, étendue 12 °C, variance 16 et écart-type 4 °C. On convertit chaque température en degrés Fahrenheit : on la multiplie par 1,8, puis on ajoute 32. Sans recalculer les valeurs une à une, détermine la moyenne, la médiane, l'étendue, la variance et l'écart-type des températures en degrés Fahrenheit." },
   ],
   tchebychev: [
     { cle: 'k = 2', enonce: "À l'aide de l'inégalité de Bienaymé-Tchebychev, détermine le pourcentage minimal des valeurs d'une série qui se trouvent dans l'intervalle $[\\bar{x}-2\\sigma\\,;\\,\\bar{x}+2\\sigma]$." },
     { cle: 'à partir du pourcentage', enonce: "On veut qu'au moins 95 % des valeurs d'une série se trouvent dans l'intervalle $[\\bar{x}-k\\sigma\\,;\\,\\bar{x}+k\\sigma]$. À l'aide de l'inégalité de Bienaymé-Tchebychev, détermine la valeur de k à utiliser." },
     { cle: '40 élèves', enonce: "Une classe de 40 élèves a obtenu une moyenne de 12 avec un écart-type de 2. À l'aide de l'inégalité de Bienaymé-Tchebychev, détermine le nombre minimal d'élèves dont la note est comprise entre 8 et 16." },
+    { cle: 'des pots de yaourt contrôlés', enonce: "Sur 200 pots de yaourt, la masse moyenne vaut 125 g et l'écart-type 2 g. À l'aide de l'inégalité de Bienaymé-Tchebychev, détermine un intervalle centré sur la moyenne qui contient au moins 60 % des pots. Détermine ensuite le pourcentage minimal et le nombre minimal de pots dont la masse est entre 122 et 128 g." },
+  ],
+  comparaison: [
+    { cle: 'deux machines de même moyenne', enonce: "Deux machines A et B fabriquent des pièces. Pendant 10 heures, on compte chaque heure les pièces ratées. A : 1 ; 2 ; 1 ; 2 ; 2 ; 1 ; 2 ; 1 ; 2 ; 1. B : 0 ; 4 ; 0 ; 3 ; 1 ; 0 ; 5 ; 0 ; 2 ; 0. Compare les deux machines à l'aide de leur moyenne et de leur écart-type, puis dis laquelle est la plus régulière." },
   ],
   },
   // Appariement PAR CLÉ (build strict : `CHAPITRES_ENONCES_VERIFIES`) — la clé est le badge (ou le
@@ -4533,13 +4556,15 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
           "Parce qu'une fois les données regroupées en classes, on ne connaît plus les valeurs individuelles à l'intérieur de chacune — seulement leur nombre. Le centre est la meilleure estimation ponctuelle possible de ces valeurs inconnues : à défaut d'information supplémentaire, on suppose qu'elles se répartissent à peu près uniformément de part et d'autre du milieu de la classe, ce qui rend le centre la valeur la moins biaisée pour représenter le groupe entier dans le calcul de la moyenne.",
       },
     ],
-    position: [
+    'mediane-quartiles': [
       {
         enonce:
           "Pourquoi faut-il prendre la première valeur dont l'effectif cumulé dépasse strictement le seuil (n/2, n/4 ou 3n/4), et jamais celle qui l'atteint tout juste ?",
         corrige:
           "Le seuil compte un nombre d'individus, pas une valeur particulière. Si l'effectif cumulé atteint exactement ce seuil à une certaine valeur, cela signifie que cette valeur regroupe pile les derniers individus comptés jusque-là — mais rien ne garantit encore qu'elle se trouve du bon côté de la coupure recherchée. Il faut passer à la valeur suivante, celle dont le cumulé dépasse réellement le seuil, pour être certain d'avoir dépassé la bonne proportion de la série. S'arrêter dès que le cumulé « approche » ou « atteint » le seuil revient à inclure une valeur qui appartient encore à la portion basse.",
       },
+    ],
+    'valeur-centrale': [
       {
         enonce:
           "Pourquoi la médiane est-elle beaucoup moins sensible qu'une moyenne à une valeur extrême, comme le château à 10 000 000 € au milieu de neuf maisons à 200 000 € ?",
@@ -4561,7 +4586,7 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
           "La série à la boîte la plus étroite a ses valeurs centrales resserrées autour de la médiane : celle-ci résume donc bien toute la série, puisque la plupart des individus lui ressemblent. La série à la boîte la plus large a une médiane tout aussi valide comme centre, mais beaucoup moins représentative : les valeurs s'en écartent davantage, donc connaître la seule médiane donne une image moins fidèle de l'ensemble des données de cette série.",
       },
     ],
-    dispersion: [
+    'variance-ecart-type': [
       {
         enonce:
           "Deux classes peuvent avoir exactement la même moyenne sans se ressembler du tout. Qu'apportent la variance et l'écart-type que la moyenne seule ne peut pas montrer ?",

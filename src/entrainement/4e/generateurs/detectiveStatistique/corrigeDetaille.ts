@@ -17,7 +17,7 @@ import {
   sommeProduits,
 } from "../../moteur/modeleDetectiveStatistique";
 import { aidesEcran, constat, descriptionFragments, piege, reponseFragments } from "../../ui/formatDetectiveStatistique";
-import { COURS_DISPERSION, COURS_MOYENNE, COURS_POSITION, egalOuEnviron, fragmentsAide, lignesSomme, produits, formulesInsecables } from "../../ui/corrigeStatistique2";
+import { COURS_VARIANCE, COURS_MEDIANE, COURS_MOYENNE, egalOuEnviron, fragmentsAide, lignesSomme, produits, formulesInsecables } from "../../ui/corrigeStatistique2";
 
 /**
  * Corrigé détaillé « comme au tableau » de gen112 (détective d'erreurs : statistique) — règle
@@ -260,7 +260,7 @@ function lignesConstat(e: E): LigneCalcul[] {
 }
 
 function cours(e: E): string {
-  return e.variante === "dispersion" ? COURS_DISPERSION : e.variante === "position" || e.variante === "cumules" ? COURS_POSITION : COURS_MOYENNE;
+  return e.variante === "dispersion" ? COURS_VARIANCE : e.variante === "position" || e.variante === "cumules" ? COURS_MEDIANE : COURS_MOYENNE;
 }
 
 function correctionDetailleeDetectiveStatistiqueBrut(e: E): EtapeCorrection[] {

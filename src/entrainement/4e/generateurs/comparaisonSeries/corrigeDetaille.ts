@@ -3,7 +3,7 @@ import { calcul, latex, ligne, piege, resultat, texte, utilise } from "../../../
 import type { ExerciceComparaisonSeries, QuestionSeuil, SerieComparaison } from "../../core/comparaisonSeries.types";
 import { segmentsCentrageAttendu, segmentsDispersionAttendu, segmentsInterpretationAttendu, texteProfilSerie, type SegmentTexte } from "../../ui/formatComparaisonSeries";
 import { construireSvgCourbesCumulees, type MarqueurCourbeCumulee, type SeuilCourbeCumulee } from "../../ui/figureComparaisonSeries";
-import { COURS_COMPARER, COURS_DISPERSION, COURS_FREQUENCES, COURS_POSITION, cumulesDe, egalOuEnviron, indiceSeuil, nb, nbp, nbTexte, formulesInsecables } from "../../ui/corrigeStatistique2";
+import { COURS_VARIANCE, COURS_MEDIANE, COURS_COMPARER, COURS_FREQUENCES, cumulesDe, egalOuEnviron, indiceSeuil, nb, nbp, nbTexte, formulesInsecables } from "../../ui/corrigeStatistique2";
 
 /**
  * Corrigé détaillé « comme au tableau » de gen38 (comparaison de deux séries) — règle
@@ -133,7 +133,7 @@ function corrigeCentrage(e: E): EtapeCorrection[] {
       latex("Q_2"),
       texte(" partage une série en deux moitiés de même effectif : c'est la première valeur dont l'effectif cumulé dépasse strictement "),
       latex("\\dfrac{n}{2}"),
-      texte(` ${COURS_POSITION}. On compare les médianes des deux séries ${COURS_COMPARER}.`),
+      texte(` ${COURS_MEDIANE}. On compare les médianes des deux séries ${COURS_COMPARER}.`),
       ...source(e),
     ]),
     avecFigure(calcul(SQ, [...lignesQuartile(e, "A", 2), ...lignesQuartile(e, "B", 2), comparaison(e.serieA.mediane, e.serieB.mediane, "on compare Q₂(A) et Q₂(B)")]), figure(e, [2])),
@@ -152,8 +152,8 @@ function corrigeDispersion(e: E): EtapeCorrection[] {
     utilise(SQ, [
       texte("Une série est d'autant plus homogène que ses valeurs sont peu dispersées : on compare l'écart interquartile "),
       latex("Q_3-Q_1"),
-      texte(` ${COURS_POSITION}`),
-      ...(q.nombreArguments === 2 ? [texte(" et l'écart-type "), latex("\\sigma"), texte(` ${COURS_DISPERSION}`)] : []),
+      texte(` ${COURS_MEDIANE}`),
+      ...(q.nombreArguments === 2 ? [texte(" et l'écart-type "), latex("\\sigma"), texte(` ${COURS_VARIANCE}`)] : []),
       texte(" des deux séries — le plus petit l'emporte."),
       ...source(e),
       ...(q.nombreArguments === 2 && e.variante === "graphique"
@@ -211,7 +211,7 @@ function corrigeInterpretation(e: E): EtapeCorrection[] {
     : calcul(SQ, [...lignesQuartile(e, "A", 1), ...lignesQuartile(e, "A", 3), ...lignesEcartInterquartile(e, "A"), ...lignesQuartile(e, "B", 1), ...lignesQuartile(e, "B", 3), ...lignesEcartInterquartile(e, "B"), comparaison(e.serieA.ecartInterquartile, e.serieB.ecartInterquartile, "homogénéité : on compare les écarts interquartiles")], [], "Dispersion");
   return [
     utilise(SQ, [
-      texte(`Le niveau général se compare avec les médianes ${COURS_POSITION}, l'homogénéité avec une mesure de dispersion (${recap ? "écart-type" : "écart interquartile"}) : la plus petite désigne la série la plus homogène ${COURS_COMPARER}.`),
+      texte(`Le niveau général se compare avec les médianes ${COURS_MEDIANE}, l'homogénéité avec une mesure de dispersion (${recap ? "écart-type" : "écart interquartile"}) : la plus petite désigne la série la plus homogène ${COURS_COMPARER}.`),
       ...source(e),
     ]),
     avecFigure(niveau, figure(e, [1, 2, 3])),

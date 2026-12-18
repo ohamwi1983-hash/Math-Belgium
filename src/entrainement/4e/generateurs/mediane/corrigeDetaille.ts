@@ -4,7 +4,9 @@ import type { ExerciceMediane, ExerciceMedianeClasses, ExerciceMedianeDiscrete }
 import { LABEL_X_MAX, LABEL_X_MIN, formatFormuleInterpolationLatex, libellePrecisionLecture, pointsEncadresLecture, polygonePoints } from "../../ui/formatMediane";
 import { precisionLecture, seuilLecture, valeurCibleLecture } from "../../moteur/verificationMediane";
 import {
-  COURS_POSITION,
+  COURS_MEDIANE,
+  COURS_MODE,
+  COURS_POLYGONE,
   FORMULE_SEUIL_LATEX,
   NOM_PARAMETRE,
   SYMBOLE_PARAMETRE,
@@ -75,7 +77,7 @@ export function etapeSeuilDiscrete(e: D, lettre: string, p: ParametrePosition): 
       latex("v_i"),
       texte(" dépasse STRICTEMENT le seuil "),
       latex(FORMULE_SEUIL_LATEX[p]),
-      texte(` ${COURS_POSITION}.`),
+      texte(` ${COURS_MEDIANE}.`),
     ]),
     calcul(lettre, lignes),
     resultat(lettre, [latex(`${symbole}=${nb(ligneRetenue.valeur)}`), texte(` ${e.contexte.unite}${p === "mediane" ? " (médiane)" : ""}`)]),
@@ -91,7 +93,7 @@ export function etapeMinMaxMode(e: D, lettre: string): EtapeCorrection[] {
   const u = e.contexte.unite;
   const plusieurs = e.modes.length > 1;
   return [
-    utilise(lettre, [texte(`Minimum et maximum : plus petite et plus grande valeur observée. Mode : la valeur (ou les valeurs) de plus grand effectif ${COURS_POSITION}.`)]),
+    utilise(lettre, [texte(`Minimum et maximum : plus petite et plus grande valeur observée. Mode : la valeur (ou les valeurs) de plus grand effectif ${COURS_MODE}.`)]),
     calcul(lettre, [
       ligne(`${LABEL_X_MIN}=${nb(e.min)}`, "première valeur du tableau"),
       ligne(`${LABEL_X_MAX}=${nb(e.max)}`, "dernière valeur du tableau"),
@@ -121,7 +123,7 @@ export function etapePolygone(e: C, lettre: string): EtapeCorrection[] {
   return [
     utilise(lettre, [
       texte(
-        `Polygone des effectifs cumulés : on part de (borne inférieure de la première classe ; 0), puis un sommet par classe en (borne supérieure ; effectif cumulé), reliés par des segments ${COURS_POSITION}.`,
+        `Polygone des effectifs cumulés : on part de (borne inférieure de la première classe ; 0), puis un sommet par classe en (borne supérieure ; effectif cumulé), reliés par des segments ${COURS_POLYGONE}.`,
       ),
     ]),
     {
@@ -179,7 +181,7 @@ export function etapeLecture(e: C, lettre: string, p: ParametrePosition): EtapeC
       latex(symbole),
       texte(" est l'abscisse du point d'ordonnée égale au seuil — entre les deux sommets qui encadrent le seuil, interpolation linéaire "),
       latex(formatFormuleInterpolationLatex(p).replace(/x_\{inf\}|x_\{sup\}|v_\{inf\}|v_\{sup\}/g, (m) => m.replace("{inf}", "{\\text{inf}}").replace("{sup}", "{\\text{sup}}"))),
-      texte(` ${COURS_POSITION}.`),
+      texte(` ${COURS_POLYGONE}.`),
     ]),
     calcul(lettre, lignes),
     resultat(lettre, [latex(`${symbole}${rel}${nb(cible)}`), texte(` ${u}${p === "mediane" ? " (médiane)" : ""}${rel === "=" ? "" : ` (${libellePrecisionLecture(precision)})`}`)]),
@@ -200,7 +202,7 @@ export function etapeSyntheseClasses(e: C, lettre: string): EtapeCorrection[] {
       latex(LABEL_X_MAX),
       texte(" : borne supérieure de la dernière ; étendue = "),
       latex(`${LABEL_X_MAX}-${LABEL_X_MIN}`),
-      texte(` ; classe modale : classe de plus grand effectif ; mode : centre de la classe modale ${COURS_POSITION}.`),
+      texte(` ; classe modale : classe de plus grand effectif ; mode : centre de la classe modale ${COURS_MODE}.`),
     ]),
     calcul(lettre, [
       ligne(`${LABEL_X_MIN}=${nb(e.xMin)}`, "borne inférieure de la première classe"),

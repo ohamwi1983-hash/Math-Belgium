@@ -55,7 +55,7 @@ export const loisProbabilite: ChapterContent = {
         items: [
           R`Quand toutes les issues ont la même chance, $P(A)$ $= \dfrac{\text{nombre de cas favorables}}{\text{nombre de cas possibles}}$.`,
           R`Le nombre de façons de choisir $p$ éléments parmi $n$, sans ordre, est $C_n^p = \dfrac{n!}{p!\,(n-p)!}$ ([[6e-4h/combinatoire#combinaisons]]).`,
-          R`La moyenne et l'écart-type d'une série statistique ([[4e/statistique-descriptive#dispersion]]) ; l'intégrale d'une fonction positive est une aire.`,
+          R`La moyenne et l'écart-type d'une série statistique ([[4e/statistique-descriptive#variance-ecart-type]]) ; l'intégrale d'une fonction positive est une aire.`,
         ],
       },
       {

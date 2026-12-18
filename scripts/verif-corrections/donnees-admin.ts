@@ -34,7 +34,7 @@ function v(n: number, ch: Base, cible: string, nature: VersionCorrection['nature
 // --- textes du code utilisés ---
 export const C_MOY = 's:moyenne/blocks/1/text'
 const moy = txt(st, C_MOY)
-export const C_POS = 's:position/blocks/3/text'
+export const C_POS = 's:mediane-quartiles/blocks/2/text'
 export const POS_CODE = txt(st, C_POS)
 /** Texte d'origine au moment de la correction (le code a changé depuis : « partage » → « coupe »). */
 export const POS_ANCIEN = remplacer(POS_CODE, 'La **médiane** coupe la série', 'La **médiane** partage la série')

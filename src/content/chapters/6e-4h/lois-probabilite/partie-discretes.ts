@@ -339,7 +339,7 @@ export const sectionsDiscretes: ChapterSection[] = [
           R`La **variance** $V(X)$ est la somme des carrés des écarts entre les valeurs de $X$ et son espérance, pondérés par les probabilités :`,
           R`$V(X) = \displaystyle\sum_{i=1}^{n} p_i\,[x_i - E(X)]^2$`,
           R`L'**écart-type** $\sigma(X)$ est la racine carrée de la variance : $\sigma(X) = \sqrt{V(X)}$. Il se mesure dans la même unité que $X$.`,
-          R`Variance et écart-type mesurent la **dispersion** des valeurs autour de l'espérance, comme en statistique ([[4e/statistique-descriptive#dispersion]]). Plus la variance est petite, plus les valeurs de $X$ sont en moyenne proches de $E(X)$.`,
+          R`Variance et écart-type mesurent la **dispersion** des valeurs autour de l'espérance, comme en statistique ([[4e/statistique-descriptive#variance-ecart-type]]). Plus la variance est petite, plus les valeurs de $X$ sont en moyenne proches de $E(X)$.`,
         ],
       },
       {

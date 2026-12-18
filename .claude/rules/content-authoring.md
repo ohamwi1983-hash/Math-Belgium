@@ -334,7 +334,7 @@ Leçons du deuxième redécoupage (6e (6h) « Nombres complexes », 9 → 15 poi
 - renvois des générateurs : réattribuer PAR SENS (une addition vers le point « addition », un quotient vers « inverse et
   quotient »), pas par simple décalage de numéro — y compris les renvois groupés (`cours(n)` de 6gen42) ;
 - tests par chapitre : copier `purs.mjs` / `navigateur.mjs` en `purs-<chapitre>.mjs` / `navigateur-<chapitre>.mjs` (ceux
-  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`, `integrales`, `combinatoire`, `variables-aleatoires`, `lieux`, `coniques`, `logarithmes`, `reciproques`, `exponentielles`, `geometrie-analytique`, `geometrie-espace`, `second-degre`, `equations-second-degre`, `fonctions-reference`) et découpe
+  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`, `integrales`, `combinatoire`, `variables-aleatoires`, `lieux`, `coniques`, `logarithmes`, `reciproques`, `exponentielles`, `geometrie-analytique`, `geometrie-espace`, `second-degre`, `equations-second-degre`, `fonctions-reference`, `statistique`) et découpe
   les captures en tranches de 7 500 px.
 
 Leçons du troisième redécoupage (6e (6h) « Les probabilités », 4 → 12 points, 3 anciens points éclatés sur 4) :
@@ -601,6 +601,29 @@ Leçons du redécoupage de la 4e « Équations et inéquations du second degré 
 - dans `navigateur-<chapitre>.mjs`, le lanceur de projection affiche les titres COURTS (`titreCourt` : « Le discriminant »), pas le
   `title` : y chercher une case par son titre court (`label.lanceur-etape`) ;
 - `chapitre.mjs` : `CHAPITRE_VERIF=equations-second-degre`.
+
+Leçons du redécoupage de la 4e « Statistique descriptive à une variable » (introduction + 9 → 15 points, 17/12/2026) :
+- un « Mon ordre des points » enregistré avant (souvent l'ordre du site d'alors) place les héritiers d'un ancien point À SA PLACE :
+  si le nouvel ordre fait passer un héritier avant un point gardé qui le suivait (l'étendue, née de `dispersion`, avant la boîte),
+  l'ancien ordre traduit ne redonne plus l'ordre du site. Choisir l'ordre des points pour qu'il le redonne (boîte 9, étendue 10,
+  au lieu de l'ordre S8 ⁄ S9 du manuel) et le dire ; `purs-*.mjs` le vérifie (« l'ordre du site d'avant donne l'ordre du site
+  d'après ») ;
+- l'héritier principal reprend MOT POUR MOT les phrases de « L'essentiel » de l'ancien point qui le concernent (mêmes rangs) : une
+  correction du cours 0018 posée sur `s:ancien/essentiel/n` (traduite vers le principal) s'applique encore au lieu d'être mise de
+  côté ; les autres phrases vont, réécrites, aux autres héritiers ;
+- un point GARDÉ peut recevoir un exemple nouveau à la fin : ses blocs n'ont pas d'`origineBlocs`, donc `purs-*.mjs` compte les
+  exemples nouveaux d'après la liste des blocs ajoutés, pas d'après `origineBlocs === null` ;
+- ce chapitre est le décor de plusieurs tests (« pas encore compris », corrections du cours) : les tests de logique PURE qui
+  demandaient un point riche (`tests-pas-compris.ts`) prennent l'ancien point reconstitué (`ancienPoint` + blocs actuels) ; les
+  scénarios Playwright (`verif-espace/verif-pas-compris.mjs`) sont réécrits sur le principal (rangs des passages, « point n ») ;
+  les fixtures qui écrivent une CIBLE exacte (`verif-corrections/donnees-admin.ts`) ou un numéro de point (`liste.test.ts`,
+  `verif-admin.mjs` : « Point 4 · paragraphe 1 ») suivent ;
+- unités dans un gabarit de construction : écrire l'espace insécable par un jeton (`~~` → U+00A0 au moment de la construction)
+  plutôt que de taper le caractère ; dans une formule, `$20\text{ m}^2$` ;
+- un sujet où le manuel suit une AUTRE convention que le site (médiane d'un effectif pair : demi-somme des deux valeurs du milieu,
+  contre la règle du seuil) : garder la règle du site, signaler l'autre dans une mise en garde, et choisir des exemples où les deux
+  donnent le même résultat ;
+- `chapitre.mjs` : `CHAPITRE_VERIF=statistique` (option `ouvrir`).
 
 ## Chapitres autonomes : jamais de numéro de chapitre, liens nommés, champ `utilise`
 

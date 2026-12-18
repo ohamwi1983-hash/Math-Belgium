@@ -2,7 +2,7 @@ import type { EtapeCorrection, LigneCalcul } from "../../../export/genererFeuill
 import { calcul, latex, ligne, piege, resultat, texte, utilise } from "../../../export/corrigeTableau";
 import type { ExerciceDispersion } from "../../core/dispersion.types";
 import { LABEL_ECART_TYPE, LABEL_PRODUIT, LABEL_SOMME_N, LABEL_SOMME_PRODUIT, LABEL_VARIANCE, LABEL_XBAR } from "../../ui/formatDispersion";
-import { COURS_DISPERSION, classeTexte, egalOuEnviron, exact, lignesSomme, lignesSommeProduits, ligneCentre, listeResultat, nb, nbp, nbt, net, couperSiLongue, formulesInsecables } from "../../ui/corrigeStatistique1";
+import { COURS_VARIANCE, classeTexte, egalOuEnviron, exact, lignesSomme, lignesSommeProduits, ligneCentre, listeResultat, nb, nbp, nbt, net, couperSiLongue, formulesInsecables } from "../../ui/corrigeStatistique1";
 
 /**
  * Corrigé détaillé « comme au tableau » de gen34 (variance et écart-type) — règle
@@ -31,7 +31,7 @@ export function etapeCentresMoyenne(e: E, lettre: string): EtapeCorrection[] {
       latex("x_i=\\dfrac{a+b}{2}"),
       texte(" ; puis "),
       latex(`${LABEL_XBAR}=\\dfrac{\\Sigma(x_i \\cdot n_i)}{${LABEL_SOMME_N}}`),
-      texte(` ${COURS_DISPERSION}.`),
+      texte(` ${COURS_VARIANCE}.`),
     ]),
     calcul(lettre, lignes),
     resultat(lettre, [...listeResultat(donnees.classes.map((c, i) => `x_{${i + 1}}=${nb(c.centre)}`)), texte(" ; "), latex(`${LABEL_XBAR}=${nb(e.xBar)}`), texte(` ${e.contexte.unite}`)]),
@@ -53,7 +53,7 @@ export function etapeTableau(e: E, lettre: string): EtapeCorrection[] {
       latex(`${nb(e.xBar)}`),
       texte(", élevé au carré, multiplié par l'effectif — "),
       latex(LABEL_PRODUIT),
-      texte(` ; puis les deux totaux ${COURS_DISPERSION}.`),
+      texte(` ; puis les deux totaux ${COURS_VARIANCE}.`),
     ]),
     calcul(lettre, lignes, [texte("Avec "), latex(`${LABEL_XBAR}=${nb(e.xBar)}`), texte(" :")]),
     resultat(lettre, [latex(`${LABEL_SOMME_N}=${nb(e.n)}`), texte(" et "), latex(`${LABEL_SOMME_PRODUIT}=${nb(e.sommeProduits)}`)]),
@@ -77,7 +77,7 @@ export function etapeVarianceEcartType(e: E, lettre: string): EtapeCorrection[] 
       latex(`${LABEL_VARIANCE}=\\dfrac{${LABEL_SOMME_PRODUIT}}{${LABEL_SOMME_N}}`),
       texte(" ; écart-type : "),
       latex(`${LABEL_ECART_TYPE}=\\sqrt{${LABEL_VARIANCE}}`),
-      texte(` ${COURS_DISPERSION}.`),
+      texte(` ${COURS_VARIANCE}.`),
     ]),
     calcul(lettre, lignes),
     resultat(lettre, [latex(`${LABEL_VARIANCE}${relV}${nb(e.varianceAttendue)}`), texte(` ${u}² et `), latex(`${LABEL_ECART_TYPE}${relS}${nb(e.ecartTypeAttendu)}`), texte(` ${u}`)]),
