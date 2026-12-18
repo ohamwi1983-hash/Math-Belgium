@@ -1176,7 +1176,8 @@ résolution détaillée. Rien ne change pour qui reste en « Pas à pas » (déf
   exercice et d'un générateur à l'autre), sinon le mode publié par le professeur pour la classe dont le code est gardé
   (`mode_exercices` de `classe:derniere`, 0026 — `comptes.md`, « Exercices en ligne (0026) »), sinon « Pas à pas ».
   `useModeExercices()` (`useSyncExternalStore`, `storage` des autres onglets). Changer de mode = appli remontée (`tour` + 1 :
-  en projection, nouvelle page d'annotations), carte de fin retirée.
+  en projection, nouvelle page d'annotations), carte de fin retirée — et, depuis le 18/12/2026, LE MÊME exercice dans les
+  deux sens (puce « Même exercice en changeant de mode » plus bas).
 - **Énoncé complet** (`entrainement/components/EnonceComplet.tsx` + `enonceComplet.css`, `lazy` : rien de plus pour le
   « Pas à pas ») : registre des adaptateurs chargé à la PREMIÈRE ouverture de ce mode (`import()`, ≈ le morceau du panneau des
   évaluations, gardé ensuite par le navigateur). Logique PURE `lib/enonceComplet.ts` : instance tirée par l'ADAPTATEUR
@@ -1218,3 +1219,47 @@ résolution détaillée. Rien ne change pour qui reste en « Pas à pas » (déf
   classe avec le faux Supabase, sans 0026, quiz sans interrupteur). Guide : carte « Pas à pas ou énoncé complet » (élève,
   M'entraîner), « Exercices en ligne » (professeur, page de classe), fiches « Faire un exercice » et « Publier la page de
   classe » ; scènes `scripts/guide/scenes/ec-enonce-complet.mjs` (`ec-eleve`, `ec-classe`).
+- **Même exercice en changeant de mode** (18/12/2026, souci du professeur : « lorsque je switch de « pas à pas » vers
+  « énoncé complet », ça change l'énoncé ») : basculer garde l'exercice affiché (mêmes nombres, même variante), dans les deux
+  sens ; « Nouvel exercice » tire du neuf comme avant. Module LÉGER `entrainement/export/exerciceAffiche.ts` :
+  - **Exercice affiché** : chaque instance tirée SOUS UNE GRAINE sur la page d'un générateur est notée (générateur, tour de la
+    page, graine, variante, indice de variante quand il est connu, EMPREINTE `signatureInstance` = sérialisation stable,
+    l'instance elle-même). Sources : `tirerSansCasParticulier` (désormais TOUJOURS sous `avecGraine(tirerGraine(), …)`, même
+    sans profil : même loi de tirage), `genererAvecCode` (rejeu d'un code, instance inchangée : règle d'or), « Énoncé complet »
+    (`tirerInstance`, puis `preciserVarianteIndex` : indice du catalogue de l'adaptateur). Les tirages NEUFS bruts des applis
+    (`demarrerSession…(R, genererX)`, `recommencer(genererX())`, `() => construireAvecVariante(id)`, premier exercice
+    `code ? genererAvecCode(…) : genererXLibre()`) sont passés à l'idiome existant `sansCasParticulier(undefined, …)` /
+    `tirerSansCasParticulier(undefined, …, id)` (outils `codemod.py` / `codemod3.py` du dossier de travail
+    `meme-exercice-modes/` : ≈ 160 applis, jamais une ligne `genererAvecCode` ni une fonction qu'elle appelle). Un profil
+    absent garde l'absence de filtre (aucun cas particulier ajouté ou retiré).
+  - **Jamais un exercice périmé** : l'exercice noté vaut pour le TOUR affiché seulement (`marquerTour`, posé par
+    `EntrainementPage` : appli remontée par la fin d'exercice = plus rien de noté) ; un clic sur un bouton qui relance
+    (`RELANCE_EXERCICE`, même liste que le choix du type) ou « Nouvel exercice de ce type » (`.ct-appliquer`) l'oublie en
+    phase de CAPTURE, avant que l'appli tire — un tirage resté brut ne laisse donc jamais l'ancien exercice à reprendre.
+  - **Bascule** (`EntrainementPage::changerMode`) : `preparerReprise("générateur|tour+1", exerciceAffiche(id))`.
+    « Pas à pas » → « Énoncé complet » (`EnonceComplet::premierExercice`, préparé DANS le même rendu que l'adaptateur pour que
+    le choix du type ne tire pas par-dessus) : (a) graine + variante rejouées par `genererAvecCode` de l'adaptateur, gardées
+    SEULEMENT si l'empreinte est celle des écrans (`controlerReprise`) ; (b) sinon l'instance des écrans TELLE QUELLE si elle
+    n'a pas changé depuis son tirage et si sa FORME (`formeInstance` : clés et types, sans valeurs) est celle d'une instance
+    que l'adaptateur produit (échantillons de la variante, puis du tirage libre et de chaque variante, 24 graines fixes, 400 ms
+    au plus) et que l'adaptateur la lit sans erreur — cas des applis dont le tirage libre mêle une famille ajoutée
+    (`…Libre` : 5gen21, 56gen38…) ou une option propre à l'écran (5gen3 « combo::sens ») ; (c) sinon nouvel exercice, comme
+    avant. « Énoncé complet » → « Pas à pas » : `lireCodeDepuisUrl()` rend d'abord le code de la reprise (sans `?code=` dans
+    l'adresse ; un vrai `?code=` reste lu ensuite) → l'appli rejoue par SON chemin du QR code, contrôlé par l'empreinte ;
+    après un (b), pas d'indice de catalogue : c'est `tirerSansCasParticulier` de l'appli qui rejoue SA fonction sous la même
+    graine (`repriseDeLAppli`, même variante, empreinte contrôlée, sinon tirage neuf ordinaire). Le choix du type d'exercice
+    n'est pas réappliqué sur un exercice repris (`repriseUtilisee`, comme sur un `?code=`). Repère de vérification :
+    `.ec-shell[data-repris]` = `oui` / `tel-quel` / `non` (rien : rien à reprendre).
+  - **Vérifications** : `node scripts/verif-enonce-complet/lancer.mjs meme-exercice` (empreintes, règle d'or, tirages neufs
+    notés, pour CHAQUE adaptateur 3 tirages libres + 1 par variante (≤ 6) rejoués par le code de reprise à l'identique,
+    cycle de la reprise) ; Playwright `scripts/verif-enonce-complet/verif-meme-exercice.mjs --dist <build> [--pages 4]
+    [--sortie f.json]` : pour chaque générateur à interrupteur, P→E repris, P→E→P (texte des écrans identique, formules par leur
+    TeX, textes des figures compris), E « Nouvel exercice » → P → E (repris, énoncé identique), type choisi en pastilles → E →
+    P. Mesuré le 18/12/2026 (build de production, 610 générateurs) : P→E 609 / 610 (557 rejoués par l'adaptateur, 52
+    montrés tels quels), P→E→P identique 609 / 610, E→P (énoncé complet → écrans → énoncé complet identique) 610 / 610, type
+    choisi P→E 604 / 604 et retour identique 603 / 604 ; 0 erreur console. Écarts (toujours un REPLI sur un nouvel exercice,
+    jamais un autre exercice montré comme le même) : gen41 et, d'un tirage à l'autre, 56gen54, gen103 (forme d'instance non
+    reconnue : P→E refusé) ; 5gen3 (type « combo::sens » : au retour, le sens est retiré au hasard) et, parfois, 5gen28,
+    5gen29, 56gen83, 56gen87 (type choisi sur un seul des deux axes : une autre variante du type au retour). `?code=` d'une
+    feuille, projection : 30 / 30 (`--extra`). Le texte des « Pas à pas » comparé ici est rendu par l'appli : les nombres
+    propres aux écrans (graduations, compteurs) ne sont qu'un contrôle de vraisemblance.
