@@ -34,7 +34,7 @@ if (!BUILD) {
 const MATIERE = '/evaluation?matiere=6e-6h~fonctions-logarithmes:proprietes,equations&classe=6e%20B'
 const TITRE = 'Évaluation figée — logarithmes'
 /** Nom de l'enregistrement (17/12/2026 : « numéro – classe – titre », distinct du titre imprimé ; ici sans classe). */
-const NOM = `1 – ${TITRE}`
+const NOM = `01 – ${TITRE}`
 
 let ok = 0
 const echecs = []
@@ -178,7 +178,7 @@ async function phaseFonctionnelle(browser) {
   await bouton.click()
   await page.waitForFunction(() => /enregistré dans vos documents/.test(document.querySelector('.conc-actions')?.textContent ?? ''), null, { timeout: 30000 })
   const message = await page.locator('.conc-actions .admin-eval-lien').last().innerText()
-  verifier(/« 1 – Évaluation figée — logarithmes » enregistré dans vos documents(?: \(version \d+\))?\. Questions comprises/.test(message), `message : ${message}`)
+  verifier(/« 01 – Évaluation figée — logarithmes » enregistré dans vos documents(?: \(version \d+\))?\. Questions comprises/.test(message), `message : ${message}`)
   let base = await db(page)
   const plan = base.plans.find((p) => p.titre === NOM)
   verifier(!!plan, 'plan enregistré')
@@ -293,7 +293,7 @@ async function phaseFonctionnelle(browser) {
   await page.waitForFunction(() => /dupliqué/.test(document.querySelector('.profil-message')?.textContent ?? ''), null, { timeout: 15000 })
   base = await db(page)
   // « Dupliquer » : numéro neuf (17/12/2026).
-  const copie = base.plans.find((p) => p.titre === `2 – ${TITRE} (copie)`)
+  const copie = base.plans.find((p) => p.titre === `02 – ${TITRE} (copie)`)
   const figCopie = base.plans_questions_figees.find((f) => f.plan_id === copie?.id)
   verifier(!!figCopie && figCopie.donnees === fig.donnees, 'Dupliquer : la copie figée suit (mêmes données)')
   await page.waitForSelector('.coffre-figees-bloc .coffre-apercu iframe', { timeout: 30000 })
