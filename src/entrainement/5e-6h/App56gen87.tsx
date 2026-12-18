@@ -62,6 +62,7 @@ import {
   precisionAnnonceeCibles,
 } from "../5e-4h/ui5e/formatEtudeLocale";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { instanceEnAttente } from "../export/exerciceAffiche";
 import { correctionDetailleeEtudeLocale, lettreEcranEtudeLocale } from "./generateurs56/etudeLocale/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
@@ -84,12 +85,19 @@ function nouvelleSession(mode: ModeDerivees = "donnees"): EtatSessionEtudeLocale
   return demarrerSessionEtudeLocale(REGLAGES_DEMO, () => tirerSansCasParticulier(CAS, genererExerciceEtudeLocaleLibre, null, (e) => avecMode(e, mode)));
 }
 
+/** Réglage « dérivée(s) donnée(s) ⁄ à calculer » de l'exercice repris d'« Énoncé complet » (montré tel quel : l'appli le
+ * rejoue elle-même), pour le rejouer à l'identique ; sinon `undefined` (`exerciceAffiche.ts::instanceEnAttente`). */
+function modeDeReprise(): ModeDerivees | undefined {
+  const e = instanceEnAttente() as ExerciceEtudeLocale | undefined;
+  return e ? (e.deriveesACalculer ? "calculer" : "donnees") : undefined;
+}
+
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
  * exercice est cette instance — tirée avec les MÊMES fonctions que l'adaptateur d'export
  * (`generateurs5e/etudeLocale/exportEvaluation.ts`) ; la suite reste un tirage normal. */
 function sessionInitiale(): EtatSessionEtudeLocale {
   const code = lireCodeDepuisUrl();
-  if (!code) return nouvelleSession();
+  if (!code) return nouvelleSession(modeDeReprise() ?? "donnees");
   return demarrerSessionEtudeLocale(REGLAGES_DEMO, () => genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceEtudeLocale, (id) => construireAvecVarianteId(id)));
 }
 

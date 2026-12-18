@@ -1258,8 +1258,7 @@ résolution détaillée. Rien ne change pour qui reste en « Pas à pas » (déf
     P. Mesuré le 18/12/2026 (build de production, 610 générateurs) : P→E 609 / 610 (557 rejoués par l'adaptateur, 52
     montrés tels quels), P→E→P identique 609 / 610, E→P (énoncé complet → écrans → énoncé complet identique) 610 / 610, type
     choisi P→E 604 / 604 et retour identique 603 / 604 ; 0 erreur console. Écarts (toujours un REPLI sur un nouvel exercice,
-    jamais un autre exercice montré comme le même) : 5gen3 (type « combo::sens » : au retour, le sens est retiré au hasard) et, parfois, 5gen28,
-    5gen29, 56gen83, 56gen87 (type choisi sur un seul des deux axes : une autre variante du type au retour). `?code=` d'une
+    jamais un autre exercice montré comme le même) — tous corrigés depuis, voir les deux puces suivantes. `?code=` d'une
     feuille, projection : 30 / 30 (`--extra`). Le texte des « Pas à pas » comparé ici est rendu par l'appli : les nombres
     propres aux écrans (graduations, compteurs) ne sont qu'un contrôle de vraisemblance.
   - **Tirage libre « variante d'abord »** (18/12/2026, demande du professeur : gen41, gen103, 56gen54, les trois écarts P→E du
@@ -1271,3 +1270,9 @@ résolution détaillée. Rien ne change pour qui reste en « Pas à pas » (déf
     prop facultative `varianteLibre` (absente : `genererLibre`, comme avant). `?code=` et papier inchangés. Test : section 5 de
     `meme-exercice.test.ts` (300 tirages par générateur rejoués à l'identique, part des variantes ajoutées contrôlée).
     Même remède pour tout autre générateur qui retomberait en (b)⁄(c).
+  - **Retour vers « Pas à pas » après un exercice montré tel quel** (18/12/2026, demande du professeur) : 5gen3 note le type
+    choisi sous son id COMPLET « combo::sens » (et non plus le seul combo) — `varianteEnAttente` le reprend et l'appli rejoue le
+    même sens sous la même graine ; 5gen28, 5gen29, 56gen83, 56gen87 (réglage d'écran « f′ donnée ⁄ à calculer » entré dans
+    l'instance par `presenter`) démarrent dans le RÉGLAGE de l'exercice repris (`exerciceAffiche.ts::instanceEnAttente`,
+    `modeDeReprise()` de chaque appli) au lieu du réglage par défaut : l'instance rejouée a la même empreinte. Sonde utilisée :
+    type choisi en pastilles après quelques allers-retours (c'est ainsi que le réglage avait changé), 15 essais par générateur.

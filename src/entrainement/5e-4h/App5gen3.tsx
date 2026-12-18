@@ -205,7 +205,9 @@ export function App5gen3() {
     viderHistorique();
     const [comboId, sensId] = id.split("::") as [string, SensComposition];
     setGeneration((n) => n + 1);
-    setEtat(demarrerSessionComposerFonctions(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecCombos(comboId, sensId), comboId)));
+    // Noté sous l’id COMPLET « combo::sens » du type choisi : au retour d’« Énoncé complet » (exercice montré tel quel), le
+    // choix du type reprend cette variante-là (`varianteEnAttente`) et l’appli rejoue le même sens sous la même graine.
+    setEtat(demarrerSessionComposerFonctions(REGLAGES_DEMO, sansCasParticulier(CAS, () => construireAvecCombos(comboId, sensId), id)));
   }
 
   const exercice = etat.exerciceCourant;

@@ -23,6 +23,7 @@ import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { Katex } from "./components/Katex";
 import type { ValidationEtapeProps } from "../components/ValidationEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { instanceEnAttente } from "../export/exerciceAffiche";
 import { correctionDetailleeTangente, lettreEtapeTangente } from "./generateurs5e/tangentes/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
@@ -46,9 +47,16 @@ function nouvelleSession(mode: ModeDerivee): EtatSessionTangente {
   return demarrerSessionTangentes(REGLAGES_DEMO, () => tirerSansCasParticulier(CAS, genererExerciceTangenteLibre, null, (e) => avecMode(e, mode)));
 }
 
+/** Réglage « dérivée(s) donnée(s) ⁄ à calculer » de l'exercice repris d'« Énoncé complet » (montré tel quel : l'appli le
+ * rejoue elle-même), pour le rejouer à l'identique ; sinon `undefined` (`exerciceAffiche.ts::instanceEnAttente`). */
+function modeDeReprise(): ModeDerivee | undefined {
+  const e = instanceEnAttente() as ExerciceTangente | undefined;
+  return e && e.variante !== "doubleTangence" ? (e.deriveeDonnee ? "donnee" : "calculer") : undefined;
+}
+
 function sessionInitiale(): EtatSessionTangente {
   const code = lireCodeDepuisUrl();
-  if (!code) return nouvelleSession("calculer");
+  if (!code) return nouvelleSession(modeDeReprise() ?? "calculer");
   return demarrerSessionTangentes(REGLAGES_DEMO, () => genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceTangente, (id) => construireAvecVarianteId(id)));
 }
 

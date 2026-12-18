@@ -211,6 +211,15 @@ export function varianteEnAttente(): string | null {
   return r && reprise && !reprise.utilisee && !reprise.ecart && r.varianteIndex === undefined ? r.varianteId : null;
 }
 
+/** Instance que l'appli doit encore rejouer elle-même (cas de `varianteEnAttente`), sinon `undefined`. Sert aux applis dont
+ * un RÉGLAGE D'ÉCRAN entre dans l'instance montrée (`presenter` : « f′ donnée ⁄ à calculer » de 5gen28, 5gen29 et leurs
+ * copies 5e (6h)) : au retour d'« Énoncé complet », l'appli reprend le réglage de l'exercice affiché au lieu de son réglage
+ * par défaut — sinon l'instance rejouée n'a pas la même empreinte et l'exercice change. */
+export function instanceEnAttente(): unknown {
+  const r = repriseDuTour();
+  return r && reprise && !reprise.utilisee && !reprise.ecart && r.varianteIndex === undefined ? r.instance : undefined;
+}
+
 /** Contrôle d'une reprise rejouée : l'instance obtenue a-t-elle l'empreinte de celle qui était affichée ? */
 export function controlerReprise(instance: unknown): boolean {
   const attendu = reprise?.exercice.signature ?? null;
