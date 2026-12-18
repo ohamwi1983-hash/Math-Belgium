@@ -13,6 +13,8 @@
  * `catalogueVariantes`, 1-indexée).
  */
 
+import { codeDeReprise, controlerReprise, marquerRepriseUtilisee, noterExerciceAffiche } from "./exerciceAffiche";
+
 const ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 const BITS_VARIANTE = 6;
 const MAX_VARIANTE = (1 << BITS_VARIANTE) - 1;
@@ -73,8 +75,25 @@ export function avecGraine<T>(graine: number, fn: () => T): T {
   }
 }
 
-/** Code présent dans l'URL courante (`?code=XXXXXX`), décodé — `null` s'il est absent ou invalide. */
+/** Dernier code rendu pour une REPRISE (« Énoncé complet » → « Pas à pas », `exerciceAffiche.ts`) : son rejeu est contrôlé. */
+let dernierCodeRepris: CodeExerciceDecode | null = null;
+
+/** Code présent dans l'URL courante (`?code=XXXXXX`), décodé — `null` s'il est absent ou invalide. Au retour de
+ * « Énoncé complet » vers « Pas à pas », d'abord le code de l'exercice qui était affiché (reprise du tour, sans `?code=`
+ * dans l'adresse) : l'appli remontée rejoue LE MÊME exercice, par le même chemin que le QR code d'une feuille. */
 export function lireCodeDepuisUrl(): CodeExerciceDecode | null {
+  if (typeof window === "undefined") return null;
+  const repris = codeDeReprise();
+  if (repris) {
+    dernierCodeRepris = repris;
+    marquerRepriseUtilisee();
+    return repris;
+  }
+  return lireCodeDeLAdresse();
+}
+
+/** Seulement le `?code=` de l'adresse (sans la reprise d'un changement de mode). */
+export function lireCodeDeLAdresse(): CodeExerciceDecode | null {
   if (typeof window === "undefined") return null;
   const brut = new URLSearchParams(window.location.search).get("code");
   return brut ? decoderCode(brut) : null;
@@ -90,5 +109,13 @@ export function genererAvecCode<T>(
   genererVariante: ((varianteId: string) => T) | undefined,
 ): T {
   const variante = code.varianteIndex !== null && catalogue ? catalogue[code.varianteIndex] : undefined;
-  return avecGraine(code.graine, () => (variante && genererVariante ? genererVariante(variante.id) : genererLibre()));
+  const forcee = variante && genererVariante ? variante : undefined;
+  const instance = avecGraine(code.graine, () => (forcee ? genererVariante!(forcee.id) : genererLibre()));
+  // Exercice affiché par la page (bascule « Pas à pas ⁄ Énoncé complet ») ; une reprise rejouée est contrôlée.
+  noterExerciceAffiche(code.graine, forcee ? forcee.id : null, instance, forcee ? code.varianteIndex : null);
+  if (code === dernierCodeRepris) {
+    dernierCodeRepris = null;
+    controlerReprise(instance);
+  }
+  return instance;
 }

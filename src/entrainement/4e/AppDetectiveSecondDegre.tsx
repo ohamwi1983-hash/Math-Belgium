@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { ExerciceDetectiveSecondDegre, IdDescriptionSecondDegre } from "./core/detectiveSecondDegre.types";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceDetectiveSecondDegre } from "./generateurs/detectiveSecondDegre";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeDetectiveSecondDegre } from "./generateurs/detectiveSecondDegre/corrigeDetaille";
@@ -36,7 +37,7 @@ import type { ValidationEtapeProps } from "../components/ValidationEcran";
 
 function exerciceInitial(): ExerciceDetectiveSecondDegre {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceDetectiveSecondDegre();
+  if (!code) return tirerSansCasParticulier(undefined, genererExerciceDetectiveSecondDegre);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceDetectiveSecondDegre, construireAvecVariante);
 }
 
@@ -103,7 +104,7 @@ export function AppDetectiveSecondDegre() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
-      recommencer(genererExerciceDetectiveSecondDegre());
+      recommencer(tirerSansCasParticulier(undefined, genererExerciceDetectiveSecondDegre));
       return;
     }
     setEtat(ecranSuivant(etat));
@@ -207,7 +208,7 @@ export function AppDetectiveSecondDegre() {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">{"Détective d'erreurs : second degré"}</h1>
         <p className="app-subtitle">Chapitre 2 — Équations et inéquations du second degré</p>
-        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(tirerSansCasParticulier(undefined, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">

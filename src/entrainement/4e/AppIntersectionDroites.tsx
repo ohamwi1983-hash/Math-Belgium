@@ -26,6 +26,7 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 
 const REGLAGES_DEMO: ReglagesSession = {
   nombreExercices: 1,
@@ -35,7 +36,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionIntersectionDroites {
-  return demarrerSessionIntersectionDroites(REGLAGES_DEMO, genererExerciceIntersectionDroites);
+  return demarrerSessionIntersectionDroites(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceIntersectionDroites));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -144,7 +145,7 @@ export function AppIntersectionDroites() {
   function onGenererDev(varianteId: string) {
     setEnAttente(null);
     reinitialiserHistorique();
-    setEtat(demarrerSessionIntersectionDroites(REGLAGES_DEMO, () => construireAvecVarianteId(varianteId as VarianteIntersectionDroites)));
+    setEtat(demarrerSessionIntersectionDroites(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVarianteId(varianteId as VarianteIntersectionDroites), varianteId)));
   }
 
   const exercice = etat.exerciceCourant;

@@ -54,6 +54,7 @@ import { cibleProblemesExpo } from "../6e-6h/ui6e/retoursExponentielles";
 /** Écrans dont la réponse est une expression en t (modèle, dérivée) ; les autres attendent un nombre. */
 const PHASES_EXPRESSION_T: ReadonlySet<string> = new Set(["aEcran1", "bEcran1", "bEcran2", "dEcran3", "eEcran1"]);
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { correctionDetailleeExponentiellesProblemes, lettrePhaseExponentiellesProblemes } from "./generateurs64/problemesCroissance/generateurs6e/exponentiellesProblemes/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
@@ -61,7 +62,7 @@ import { lignesDeLEtape } from "../export/corrigeTableau";
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionExponentiellesProblemes {
-  return demarrerSessionExponentiellesProblemes(REGLAGES_DEMO, genererExerciceExponentiellesProblemes);
+  return demarrerSessionExponentiellesProblemes(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceExponentiellesProblemes));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son premier
@@ -151,7 +152,7 @@ export function App64gen11() {
     setHistorique([]);
     setAideUtiliseeParPhase({});
     setEtat(
-      demarrerSessionExponentiellesProblemes(REGLAGES_DEMO, () => construireAvecFamilleId(id as Parameters<typeof construireAvecFamilleId>[0])),
+      demarrerSessionExponentiellesProblemes(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecFamilleId(id as Parameters<typeof construireAvecFamilleId>[0]), id)),
     );
   }
 

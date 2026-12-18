@@ -4,6 +4,7 @@ import type { ExerciceDetectiveTrig, IdDescriptionTrig } from "./generateurs56/d
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceDetectiveTrig } from "./generateurs56/detectiveTrig";
 import { correctionDetailleeDetectiveTrig } from "./generateurs56/detectiveTrig/corrigeDetaille";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier, tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import { descriptionCorrecte, indiceLigneFausse, nombreLignes } from "./generateurs56/detectiveTrig/moteur/modeleDetectiveTrig";
 import { diagnostiquerCorrection, verifierDescription, verifierLigne } from "./generateurs56/detectiveTrig/moteur/verificationDetectiveTrig";
 import { TENTATIVES_CHAMP, TENTATIVES_CHOIX } from "../5e-4h/moteur5e/sessionEcransTrig";
@@ -28,7 +29,7 @@ import { CopieEleve, EtapeDescriptionErreur, EtapeLigneFausse } from "../4e/comp
 
 function exerciceInitial(): ExerciceDetectiveTrig {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceDetectiveTrig();
+  if (!code) return tirerSansCasParticulier(undefined, genererExerciceDetectiveTrig);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceDetectiveTrig, construireAvecVariante);
 }
 
@@ -48,8 +49,8 @@ export function App56gen40() {
       idDebug="__debug56gen40"
       catalogue={CATALOGUE_VARIANTES.filter((v) => !v.retiree)}
       exerciceInitial={exerciceInitial}
-      genererLibre={genererExerciceDetectiveTrig}
-      genererVariante={construireAvecVariante}
+      genererLibre={sansCasParticulier(undefined, genererExerciceDetectiveTrig)}
+      genererVariante={(id: string) => tirerSansCasParticulier(undefined, () => construireAvecVariante(id as Parameters<typeof construireAvecVariante>[0]), id)}
       nombreEcrans={() => 3}
       titreEcran={(_, i) => TITRES_ECRANS[i]!}
       tentativesMax={(_, i) => (i === 2 ? TENTATIVES_CHAMP : TENTATIVES_CHOIX)}

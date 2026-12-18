@@ -5,6 +5,7 @@ import type { ExerciceDetectiveLimites } from "./generateurs56/detectiveLimites/
 import { useState } from "react";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExercice56gen58Libre, genererExerciceDetectiveLimites } from "./generateurs56/detectiveLimites";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import { DEFINITION_DETECTIVE_LIMITES } from "./generateurs56/detectiveLimites/ui/definitionDetectiveLimites";
 import type { PhaseDetectiveLimites } from "./generateurs56/detectiveLimites/ui/formatDetectiveLimites";
 
@@ -31,7 +32,7 @@ const CONFIG: ConfigAppEcrans<ExerciceDetectiveLimites, PhaseDetectiveLimites> =
 export function App56gen58() {
   const [premier] = useState(() => {
     const code = lireCodeDepuisUrl();
-    return code ? genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceDetectiveLimites, construireAvecVariante) : genererExercice56gen58Libre();
+    return code ? genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceDetectiveLimites, construireAvecVariante) : tirerSansCasParticulier(undefined, genererExercice56gen58Libre);
   });
   return <AppEcransTrigo config={{ ...CONFIG, premierExercice: premier }} />;
 }

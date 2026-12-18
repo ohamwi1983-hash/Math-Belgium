@@ -6,6 +6,7 @@ import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeDetectiveErreurs } from "./generateurs/detectiveErreurs/corrigeDetaille";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import { NOMBRE_ECRANS, activerAide, demarrer, ecranSuivant, soumettre, tentativesMaxEcran, type EtatDetectiveErreurs } from "./moteur/sessionDetectiveErreurs";
 import { champsAttendus, diagnostiquerCorrection, lireNombre, verifierDescription, verifierLigne, type StatutChamp } from "./moteur/verificationDetectiveErreurs";
 import { DECIMALES, SCENARIOS, descriptionCorrecte, indiceLigneFausse, nombreLatex } from "./moteur/modeleDetectiveErreurs";
@@ -45,7 +46,7 @@ import type { ValidationEtapeProps } from "../components/ValidationEcran";
 
 function exerciceInitial(): ExerciceDetectiveErreurs {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceDetectiveErreurs();
+  if (!code) return tirerSansCasParticulier(undefined, genererExerciceDetectiveErreurs);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceDetectiveErreurs, construireAvecVariante);
 }
 
@@ -119,7 +120,7 @@ export function AppDetectiveErreurs() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
-      recommencer(genererExerciceDetectiveErreurs());
+      recommencer(tirerSansCasParticulier(undefined, genererExerciceDetectiveErreurs));
       return;
     }
     setEtat(ecranSuivant(etat));
@@ -227,7 +228,7 @@ export function AppDetectiveErreurs() {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">Le détective d'erreurs</h1>
         <p className="app-subtitle">Chapitre 5 — Cercle trigonométrique & triangles quelconques</p>
-        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(tirerSansCasParticulier(undefined, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">

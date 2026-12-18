@@ -20,7 +20,11 @@ import '../entrainement/confortLecture.css'
 import { libelleChapitre, useOrdreChapitres } from '../lib/ordreChapitres'
 import { aEnonceComplet, choisirMode, useModeExercices, type ModeExercices } from '../lib/modeExercices'
 import { BasculeMode } from '../entrainement/components/BasculeMode'
+import { exerciceAffiche, marquerTour, oublierExerciceAffiche, preparerReprise } from '../entrainement/export/exerciceAffiche'
 import type { Block } from '../content/types'
+
+/** Boutons qui tirent un nouvel exercice (même liste que `ChoixTypeExercice.tsx::RELANCE`). */
+const RELANCE_EXERCICE = /^\s*(nouvel exercice|exercice suivant|un autre exercice|nouveau tirage|nouvelle série|nouvelle question)/i
 
 // Mode « Énoncé complet » (17/12/2026) : chargé seulement quand on le choisit (rien de plus pour le « Pas à pas »).
 const EnonceComplet = lazy(() => import('../entrainement/components/EnonceComplet'))
@@ -77,12 +81,37 @@ export function EntrainementPage() {
   const [fin, setFin] = useState<string | null>(null)
   const [tour, setTour] = useState(0)
   const fermerFin = useCallback(() => setFin(null), [])
-  // Changer de mode : nouvel exercice (appli remontée : en projection, nouvelle page d'annotations), carte de fin retirée.
-  const changerMode = useCallback((m: ModeExercices) => {
-    choisirMode(m)
-    setFin(null)
-    setTour((t) => t + 1)
-  }, [])
+  // Tour affiché (« générateur|tour ») : une reprise ne vaut que pour le tour qui suit le changement de mode.
+  marquerTour(`${generatorId ?? ''}|${tour}`)
+  const tourRef = useRef(tour)
+  tourRef.current = tour
+  // Changer de mode : appli remontée (en projection, nouvelle page d'annotations), carte de fin retirée — et LE MÊME
+  // exercice (décision du professeur du 18/12/2026) : l'exercice affiché (graine, variante, empreinte) est repris par le
+  // mode qui commence (`exerciceAffiche.ts` ; repli contrôlé sur un nouvel exercice quand il ne peut pas l'être).
+  const changerMode = useCallback(
+    (m: ModeExercices) => {
+      const suivant = tourRef.current + 1
+      if (generatorId) preparerReprise(`${generatorId}|${suivant}`, exerciceAffiche(generatorId))
+      choisirMode(m)
+      setFin(null)
+      setTour(suivant)
+    },
+    [generatorId],
+  )
+  // Un bouton qui relance (« Nouvel exercice »…, même liste que le choix du type d'exercice) ou « Nouvel exercice de ce
+  // type » : l'exercice noté est oublié AVANT que l'appli ne tire (phase de capture) — un tirage qui ne passerait pas par
+  // une graine ne laisse jamais derrière lui un exercice périmé à reprendre.
+  useEffect(() => {
+    const racine = racineRef.current
+    if (!racine) return
+    const surClic = (e: MouseEvent) => {
+      const b = e.target instanceof Element ? e.target.closest('button') : null
+      if (!b || b.disabled) return
+      if (b.classList.contains('ct-appliquer') || RELANCE_EXERCICE.test(b.textContent ?? '')) oublierExerciceAffiche()
+    }
+    racine.addEventListener('click', surClic, true)
+    return () => racine.removeEventListener('click', surClic, true)
+  }, [generatorId])
   const observateur = useMemo(
     () =>
       generatorId && entry
@@ -117,8 +146,6 @@ export function EntrainementPage() {
     [generatorId, entry, enProjection],
   )
   // Mode projection : module chargé à la demande (rien de plus dans le paquet principal pour un élève).
-  const tourRef = useRef(tour)
-  tourRef.current = tour
   useEffect(() => {
     if (!enProjection) return
     let vivant = true

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { ExerciceTraverserRiviere } from "./core/traverserRiviere.types";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceTraverserRiviere } from "./generateurs/traverserRiviere";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import { activerAide, demarrer, ecranSuivant, soumettre, TENTATIVES_SAISIE, type EtatTraverserRiviere } from "./moteur/sessionTraverserRiviere";
 import { diagnostiquerChamp, lireNombre, type StatutChamp } from "./moteur/verificationTraverserRiviere";
 import { nombreEcrans } from "./moteur/modeleTraverserRiviere";
@@ -46,7 +47,7 @@ import { correctionDetailleeTraverserRiviere } from "./generateurs/traverserRivi
 
 function exerciceInitial(): ExerciceTraverserRiviere {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceTraverserRiviere();
+  if (!code) return tirerSansCasParticulier(undefined, genererExerciceTraverserRiviere);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceTraverserRiviere, construireAvecVariante);
 }
 
@@ -99,7 +100,7 @@ export function AppTraverserRiviere() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
-      recommencer(genererExerciceTraverserRiviere());
+      recommencer(tirerSansCasParticulier(undefined, genererExerciceTraverserRiviere));
       return;
     }
     setEtat(ecranSuivant(etat));
@@ -147,7 +148,7 @@ export function AppTraverserRiviere() {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">Traverser une rivière : vitesses en composantes</h1>
         <p className="app-subtitle">Chapitre 6 — Calcul vectoriel</p>
-        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(tirerSansCasParticulier(undefined, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">

@@ -35,6 +35,7 @@ import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { correctionDetailleeInjectiviteFonctions } from "./generateurs6e/injectiviteFonctions/corrigeDetaille";
 import { formatReciproqueLatex } from "./ui6e/formatInjectiviteFonctions";
 
@@ -59,7 +60,7 @@ function libellePhaseInjectiviteFonctions(phase: PhaseInjectiviteFonctions): str
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionInjectiviteFonctions {
-  return demarrerSessionInjectiviteFonctions(REGLAGES_DEMO, genererExerciceInjectiviteFonctions);
+  return demarrerSessionInjectiviteFonctions(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceInjectiviteFonctions));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son premier
@@ -154,7 +155,7 @@ export function App6gen1() {
     setEnAttente(null);
     setHistorique([]);
     setAideUtiliseeParPhase({});
-    setEtat(demarrerSessionInjectiviteFonctions(REGLAGES_DEMO, () => construireAvecFamilleId(id as Parameters<typeof construireAvecFamilleId>[0])));
+    setEtat(demarrerSessionInjectiviteFonctions(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecFamilleId(id as Parameters<typeof construireAvecFamilleId>[0]), id)));
   }
 
   const exercice = etat.exerciceCourant;

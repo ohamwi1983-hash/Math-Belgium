@@ -7,6 +7,7 @@ import type { ExerciceDeuxDroitesPlan, ExercicePlanDetermine } from "./core/deux
 import type { Point3D } from "./core/geometrieEspace.types";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceDeuxDroitesPlan } from "./generateurs/deuxDroitesPlan";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import { activerAide, demarrer, ecranSuivant, soumettre, tentativesMaxEcran, type EtatDeuxDroitesPlan } from "./moteur/sessionDeuxDroitesPlan";
 import { consigneGenerale, ecrans, nombreEcrans, positionPoint, verifierNomPlan, type EcranDeuxDroitesPlan } from "./ui/formatDeuxDroitesPlan";
 import { segmentCouvrant } from "./ui/figureDeuxDroitesPlan";
@@ -37,7 +38,7 @@ import type { ValidationEtapeProps } from "../components/ValidationEcran";
 
 function exerciceInitial(): ExerciceDeuxDroitesPlan {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceDeuxDroitesPlan();
+  if (!code) return tirerSansCasParticulier(undefined, genererExerciceDeuxDroitesPlan);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceDeuxDroitesPlan, construireAvecVariante);
 }
 
@@ -121,7 +122,7 @@ export function AppPositionsDeuxDroites() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
-      recommencer(genererExerciceDeuxDroitesPlan());
+      recommencer(tirerSansCasParticulier(undefined, genererExerciceDeuxDroitesPlan));
       return;
     }
     setEtat(ecranSuivant(etat));
@@ -184,7 +185,7 @@ export function AppPositionsDeuxDroites() {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">Positions de deux droites et plan déterminé</h1>
         <p className="app-subtitle">Chapitre 8 — Géométrie dans l'espace</p>
-        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(tirerSansCasParticulier(undefined, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">

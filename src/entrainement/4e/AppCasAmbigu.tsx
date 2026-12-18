@@ -6,6 +6,7 @@ import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeCasAmbigu } from "./generateurs/casAmbigu/corrigeDetaille";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import { NOMBRE_ECRANS, activerAide, demarrer, ecranFerme, ecranSuivant, soumettre, tentativesMaxEcran, type EtatCasAmbigu } from "./moteur/sessionCasAmbigu";
 import { resoudreSSA } from "./moteur/modeleCasAmbigu";
 import { REPONSE_ARC_SANS_CANDIDAT, diagnostiquerChamps, lireNombreCasAmbigu, verifierArc, verifierComparaison, verifierNombre, type StatutChampCasAmbigu } from "./moteur/verificationCasAmbigu";
@@ -54,7 +55,7 @@ import type { ValidationEtapeProps } from "../components/ValidationEcran";
 
 function exerciceInitial(): ExerciceCasAmbigu {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceCasAmbigu();
+  if (!code) return tirerSansCasParticulier(undefined, genererExerciceCasAmbigu);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceCasAmbigu, construireAvecVariante);
 }
 
@@ -150,7 +151,7 @@ export function AppCasAmbigu() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
-      recommencer(genererExerciceCasAmbigu());
+      recommencer(tirerSansCasParticulier(undefined, genererExerciceCasAmbigu));
       return;
     }
     setEtat(ecranSuivant(etat));
@@ -239,7 +240,7 @@ export function AppCasAmbigu() {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">Cas ambigu : 0, 1 ou 2 triangles ?</h1>
         <p className="app-subtitle">Chapitre 5 — Cercle trigonométrique & triangles quelconques</p>
-        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(tirerSansCasParticulier(undefined, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">

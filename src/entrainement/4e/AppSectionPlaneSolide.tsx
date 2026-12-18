@@ -46,6 +46,7 @@ import {
   texteReponseSegmentDirect,
 } from "./ui/formatSectionPlaneSolide";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { SuiviVerdictContext, useNoterEssai } from "../../lib/suiviContexte";
 
 /** Corrigé détaillé de l'écran qui vient de se clore — mêmes constructeurs que le papier
@@ -87,7 +88,7 @@ const REGLAGES_DEMO: ReglagesSession = {
  * fois sur neuf (`…Libre`) ; un `?code=` imprimé
  * reprend, lui, le tirage de l'adaptateur (`genererExerciceSectionPlaneSolide`, inchangé). */
 function nouvelleSession(): EtatSessionSectionPlaneSolide {
-  return demarrerSessionSectionPlaneSolide(REGLAGES_DEMO, genererExerciceSectionPlaneSolideLibre);
+  return demarrerSessionSectionPlaneSolide(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceSectionPlaneSolideLibre));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -249,7 +250,7 @@ export function AppSectionPlaneSolide() {
   }
 
   function forcerVariante(varianteId: string) {
-    demarrerNouvelExercice(demarrerSessionSectionPlaneSolide(REGLAGES_DEMO, () => construireAvecVarianteId(varianteId as VarianteSectionPlaneSolide)));
+    demarrerNouvelExercice(demarrerSessionSectionPlaneSolide(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVarianteId(varianteId as VarianteSectionPlaneSolide), varianteId)));
   }
 
   const validation = enAttente

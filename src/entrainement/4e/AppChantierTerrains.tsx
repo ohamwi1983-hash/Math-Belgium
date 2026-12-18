@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { ExerciceChantierTerrains } from "./core/chantierTerrains.types";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceChantierTerrains } from "./generateurs/chantierTerrains";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import { activerAide, demarrer, ecranSuivant, soumettre, tentativesMaxEcran, type EtatChantierTerrains } from "./moteur/sessionChantierTerrains";
 import { diagnostiquerChamps, type StatutChamp } from "./moteur/verificationChantierTerrains";
 import { CONSIGNE_GENERALE, NOMBRE_ECRANS, TITRES_ECRANS, ecrans, questionFragments, recitFragments, type Ecran } from "./ui/formatChantierTerrains";
@@ -35,7 +36,7 @@ import { correctionDetailleeChantierTerrains } from "./generateurs/chantierTerra
 
 function exerciceInitial(): ExerciceChantierTerrains {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceChantierTerrains();
+  if (!code) return tirerSansCasParticulier(undefined, genererExerciceChantierTerrains);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceChantierTerrains, construireAvecVariante);
 }
 
@@ -103,7 +104,7 @@ export function AppChantierTerrains() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
-      recommencer(genererExerciceChantierTerrains());
+      recommencer(tirerSansCasParticulier(undefined, genererExerciceChantierTerrains));
       return;
     }
     setEtat(ecranSuivant(etat));
@@ -183,7 +184,7 @@ export function AppChantierTerrains() {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">Chantier et terrains : alignement, équerre, parallélisme, milieu</h1>
         <p className="app-subtitle">Chapitre 6 — Calcul vectoriel</p>
-        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(tirerSansCasParticulier(undefined, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">

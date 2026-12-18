@@ -72,6 +72,7 @@ import type { EtatSessionInequationRationnelle, PhaseInequationRationnelle } fro
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, creerGenerateurInequationRationnelle, type VarianteInequationRationnelleId } from "./generateurs/inequationRationnelle";
 import { SelecteurVarianteDev } from "./components/SelecteurVarianteDev";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { diagnostiquerChampPrincipal, diagnostiquerFactorisationCasGeneral } from "./moteur/verification";
 import {
   diagnostiquerMiseEnEvidenceFraction,
@@ -205,7 +206,7 @@ const REGLAGES_NIVEAU: ReglagesInequationRationnelle = {
 };
 
 function nouvelleSession(): EtatSessionInequationRationnelle {
-  return demarrerSessionInequationRationnelle(REGLAGES_DEMO, creerGenerateurInequationRationnelle(REGLAGES_NIVEAU));
+  return demarrerSessionInequationRationnelle(REGLAGES_DEMO, sansCasParticulier(undefined, creerGenerateurInequationRationnelle(REGLAGES_NIVEAU)));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), le premier
@@ -828,7 +829,7 @@ export function AppInequationRationnelle() {
     setHistorique([]);
     setFicheOuverteIndex(null);
     setNumeroExercice((n) => n + 1);
-    const session = demarrerSessionInequationRationnelle(REGLAGES_DEMO, () => construireAvecVarianteId(varianteId as VarianteInequationRationnelleId));
+    const session = demarrerSessionInequationRationnelle(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVarianteId(varianteId as VarianteInequationRationnelleId), varianteId));
     setEtat(session);
     setExerciceInitial(session.exerciceCourant);
   }

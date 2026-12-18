@@ -3,6 +3,7 @@ import { useState } from "react";
 import { AppEcransTrigo } from "../5e-4h/components5e/AppEcransTrigo";
 import type { ConfigAppEcrans } from "../5e-4h/components5e/AppEcransTrigo";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import type { ExerciceApproximationAffine } from "./generateurs56/approximationAffine/core/approximationAffine";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExercice56gen95Libre, genererExerciceApproximationAffine } from "./generateurs56/approximationAffine";
 import { DEFINITION_APPROXIMATION_AFFINE } from "./generateurs56/approximationAffine/ui/definitionApproximationAffine";
@@ -17,7 +18,7 @@ import type { PhaseApproximationAffine } from "./generateurs56/approximationAffi
  */
 function premierExercice(): ExerciceApproximationAffine {
   const code = lireCodeDepuisUrl();
-  return code ? genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceApproximationAffine, construireAvecVarianteId) : genererExercice56gen95Libre();
+  return code ? genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceApproximationAffine, construireAvecVarianteId) : tirerSansCasParticulier(undefined, genererExercice56gen95Libre);
 }
 
 export function App56gen95() {

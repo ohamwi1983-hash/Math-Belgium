@@ -3,6 +3,7 @@ import { useState } from "react";
 import { AppEcransTrigo } from "../5e-4h/components5e/AppEcransTrigo";
 import type { ConfigAppEcrans } from "../5e-4h/components5e/AppEcransTrigo";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import type { ExerciceConjuguee } from "./generateurs56/limitesConjuguee/core/limitesConjuguee";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExercice56gen59Libre, genererExerciceConjuguee } from "./generateurs56/limitesConjuguee";
 import { DEFINITION_LIMITES_CONJUGUEE } from "./generateurs56/limitesConjuguee/ui/definitionLimitesConjuguee";
@@ -17,7 +18,7 @@ import type { PhaseConjuguee } from "./generateurs56/limitesConjuguee/ui/formatL
  */
 function premierExercice(): ExerciceConjuguee {
   const code = lireCodeDepuisUrl();
-  return code ? genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceConjuguee, construireAvecVarianteId) : genererExercice56gen59Libre();
+  return code ? genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceConjuguee, construireAvecVarianteId) : tirerSansCasParticulier(undefined, genererExercice56gen59Libre);
 }
 
 export function App56gen59() {

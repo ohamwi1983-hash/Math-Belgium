@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { genererAvecCode, lireCodeDepuisUrl } from "../../export/codeExercice";
+import { tirerSansCasParticulier } from "../../export/casParticulierFacultatif";
 
 /**
  * Appli « mixte » des copies 6e (4h) qui réunissent DEUX générateurs 6e (6h) faits sur mesure (64gen9 : limites
@@ -43,7 +44,7 @@ interface Props<A, B> {
 }
 
 export function AppMixte64<A, B>(props: Props<A, B>) {
-  const neuf = (id?: string): A | B => (props.tirerNeuf ? props.tirerNeuf(id) : id === undefined ? props.genererLibre() : props.genererVariante(id));
+  const neuf = (id?: string): A | B => (props.tirerNeuf ? props.tirerNeuf(id) : id === undefined ? tirerSansCasParticulier(undefined, props.genererLibre) : tirerSansCasParticulier(undefined, () => props.genererVariante(id), id));
   const [courant, setCourant] = useState<{ x: A | B; cle: number }>(() => {
     const code = lireCodeDepuisUrl();
     const x = code ? genererAvecCode<A | B>(code, props.catalogue, props.genererLibre, props.genererVariante) : neuf();

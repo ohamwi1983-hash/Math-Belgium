@@ -7,7 +7,7 @@ import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExercice56gen86Li
 import { DEFINITION_DERIVABILITE } from "./generateurs56/derivabilite/ui/definitionDerivabilite";
 import type { PhaseDerivabilite } from "./generateurs56/derivabilite/ui/formatDerivabilite";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
-import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { casParticulierFacultatif, tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import { profilDerivabilite } from "./generateurs56/derivabilite/exportEvaluation";
 
 /** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
@@ -39,7 +39,7 @@ const CONFIG: ConfigAppEcrans<ExerciceDerivabilite, PhaseDerivabilite> = {
 export function App56gen86() {
   const [premier] = useState(() => {
     const code = lireCodeDepuisUrl();
-    return code ? genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceDerivabilite, construireAvecVarianteId) : genererExercice56gen86Libre();
+    return code ? genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceDerivabilite, construireAvecVarianteId) : tirerSansCasParticulier(undefined, genererExercice56gen86Libre);
   });
   return <AppEcransTrigo config={{ ...CONFIG, premierExercice: premier }} />;
 }

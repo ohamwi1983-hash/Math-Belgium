@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { ReglagesSession6e } from "./core6e/session6e.types";
 import { CATALOGUE_FAMILLES, construireAvecFamilleId, genererExerciceGraphiqueDeriveeLogarithme } from "./generateurs6e/graphiqueDeriveeLogarithme/index";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { correctionDetailleeGraphiqueDeriveeLog } from "./generateurs6e/graphiqueDeriveeLogarithme/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
@@ -35,7 +36,7 @@ const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 
 const LETTRES = "ABCD";
 
 function nouvelleSession(): EtatSessionGraphiqueDeriveeLogarithme {
-  return demarrerSessionGraphiqueDeriveeLogarithme(REGLAGES_DEMO, genererExerciceGraphiqueDeriveeLogarithme);
+  return demarrerSessionGraphiqueDeriveeLogarithme(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceGraphiqueDeriveeLogarithme));
 }
 
 /** Première session : l'exercice imprimé sur une feuille (`?code=XXXXXX`) s'il y en a un — MÊMES
@@ -109,7 +110,7 @@ export function App6gen20() {
     setHistorique([]);
     setFicheOuverteIndex(null);
     setNumeroExercice((n) => n + 1);
-    setEtat(demarrerSessionGraphiqueDeriveeLogarithme(REGLAGES_DEMO, () => construireAvecFamilleId(id as Parameters<typeof construireAvecFamilleId>[0])));
+    setEtat(demarrerSessionGraphiqueDeriveeLogarithme(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecFamilleId(id as Parameters<typeof construireAvecFamilleId>[0]), id)));
   }
 
   const tentativesUtilisees = etat.etapeCourante.tentativesUtilisees;

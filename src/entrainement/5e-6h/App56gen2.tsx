@@ -85,7 +85,7 @@ import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { Katex } from "../5e-4h/components/Katex";
 import { rendreEcranInserer } from "./generateurs56/suitesGeometriques/ecransInserer56";
-import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
 import { profilSuiteGeometrique } from "./generateurs56/profilsEvaluationSuites56";
 
 /** Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026) : profil de l'adaptateur mixte. */
@@ -263,7 +263,7 @@ function diagnostiquerChampTrouverQ(exercice: ExerciceSuiteGeometrique, texte: s
 }
 
 function nouvelleSession(): EtatSessionSuiteGeometrique {
-  return demarrerSessionSuiteGeometrique(REGLAGES_DEMO, genererExerciceSuiteGeometrique);
+  return demarrerSessionSuiteGeometrique(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceSuiteGeometrique));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -469,7 +469,7 @@ export function App56gen2Ancienne({ premier, controle }: PropsAncienne<ExerciceS
     setHistorique([]);
     setAideUtiliseeParPhase({});
     setNumeroSession((n) => n + 1);
-    setEtat(demarrerSessionSuiteGeometrique(REGLAGES_DEMO, () => construireAvecFamilleId(id as FamilleSuiteGeometriqueId)));
+    setEtat(demarrerSessionSuiteGeometrique(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecFamilleId(id as FamilleSuiteGeometriqueId), id)));
   }
 
   const exercice = etat.exerciceCourant;

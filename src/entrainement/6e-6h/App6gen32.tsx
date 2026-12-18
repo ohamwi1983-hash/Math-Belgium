@@ -19,6 +19,7 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeIndependanceBayes, lettreEcranIndependanceBayes } from "./generateurs6e/independanceBayes/corrigeDetaille";
@@ -35,7 +36,7 @@ import { correctionDetailleeIndependanceBayes, lettreEcranIndependanceBayes } fr
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionIndependanceBayes {
-  return demarrerSessionIndependanceBayes(REGLAGES_DEMO, genererExerciceIndependanceBayes);
+  return demarrerSessionIndependanceBayes(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceIndependanceBayes));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -119,7 +120,7 @@ export function App6gen32() {
     setHistorique([]);
     setAideParPhase({});
     setGeneration((g) => g + 1);
-    setEtat(demarrerSessionIndependanceBayes(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteIndependanceBayes)));
+    setEtat(demarrerSessionIndependanceBayes(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVarianteId(id as IdVarianteIndependanceBayes), id)));
   }
 
   const exercice = etat.exerciceCourant;

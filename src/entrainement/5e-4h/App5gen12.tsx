@@ -22,6 +22,7 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { correctionDetailleeGeometrieCercle, lettreGeometrieCercle } from "./generateurs5e/geometrieCercle/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
@@ -54,7 +55,7 @@ const PHASES_CALCULATRICE = new Set<PhaseGeometrieCercle>([
 ]);
 
 function nouvelleSession(): EtatSessionGeometrieCercle {
-  return demarrerSessionGeometrieCercle(REGLAGES_DEMO, genererExerciceGeometrieCercle);
+  return demarrerSessionGeometrieCercle(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceGeometrieCercle));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), le premier
@@ -153,7 +154,7 @@ export function App5gen12() {
     setNumeroExercice((n) => n + 1);
     setHistorique([]);
     setAideUtiliseeParPhase({});
-    setEtat(demarrerSessionGeometrieCercle(REGLAGES_DEMO, () => construireAvecScenarioId(id as ScenarioGeometrieCercle)));
+    setEtat(demarrerSessionGeometrieCercle(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecScenarioId(id as ScenarioGeometrieCercle), id)));
   }
 
   const exercice = etat.exerciceCourant;

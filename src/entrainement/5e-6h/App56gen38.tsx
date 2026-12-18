@@ -7,7 +7,7 @@ import type { ExercicePhiHorsExtremum } from "./generateurs56/phiHorsExtremum/co
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExercice56gen38Libre, genererExercicePhiHorsExtremum } from "./generateurs56/phiHorsExtremum";
 import type { IdVariantePhi } from "./generateurs56/phiHorsExtremum";
 import { DEFINITION_PHI_HORS_EXTREMUM_ECRAN } from "./generateurs56/phiHorsExtremum/ui/definitionPhiHorsExtremum";
-import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { casParticulierFacultatif, tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import { profilPhiHorsExtremum } from "./generateurs56/phiHorsExtremum/exportEvaluation";
 
 /** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
@@ -26,7 +26,7 @@ const VARIANTE = (id: string) => construireAvecVarianteId(id as IdVariantePhi);
 
 function premierExercice(): ExercicePhiHorsExtremum {
   const code = lireCodeDepuisUrl();
-  return code ? genererAvecCode(code, CATALOGUE_VARIANTES, genererExercicePhiHorsExtremum, VARIANTE) : genererExercice56gen38Libre();
+  return code ? genererAvecCode(code, CATALOGUE_VARIANTES, genererExercicePhiHorsExtremum, VARIANTE) : tirerSansCasParticulier(undefined, genererExercice56gen38Libre);
 }
 
 export function App56gen38() {

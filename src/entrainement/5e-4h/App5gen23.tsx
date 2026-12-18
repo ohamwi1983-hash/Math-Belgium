@@ -8,6 +8,7 @@ import type { ReactNode } from "react";
 import type { ReglagesSession5e } from "./core5e/session5e.types";
 import { CATALOGUE_FAMILLES, construireAvecFamilleId, genererExerciceLimitesContexte } from "./generateurs5e/limitesContexte";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import {
   consigneGenerale,
   estPhaseQCM,
@@ -61,7 +62,7 @@ import type { ValidationEtapeProps } from "../components/ValidationEcran";
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionLimitesContexte {
-  return demarrerSessionLimitesContexte(REGLAGES_DEMO, genererExerciceLimitesContexte);
+  return demarrerSessionLimitesContexte(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceLimitesContexte));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -168,7 +169,7 @@ export function App5gen23() {
     setHistorique([]);
     setAideParPhase({});
     setNumeroSession((n) => n + 1);
-    setEtat(demarrerSessionLimitesContexte(REGLAGES_DEMO, () => construireAvecFamilleId(id)));
+    setEtat(demarrerSessionLimitesContexte(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecFamilleId(id), id)));
   }
 
   const exercice = etat.exerciceCourant;

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { ExerciceValeurAberrante } from "./core/valeurAberrante.types";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceValeurAberrante } from "./generateurs/valeurAberrante";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeValeurAberrante } from "./generateurs/valeurAberrante/corrigeDetaille";
@@ -47,7 +48,7 @@ import type { ValidationEtapeProps } from "../components/ValidationEcran";
 
 function exerciceInitial(): ExerciceValeurAberrante {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceValeurAberrante();
+  if (!code) return tirerSansCasParticulier(undefined, genererExerciceValeurAberrante);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceValeurAberrante, construireAvecVariante);
 }
 
@@ -112,7 +113,7 @@ export function AppValeurAberrante() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
-      recommencer(genererExerciceValeurAberrante());
+      recommencer(tirerSansCasParticulier(undefined, genererExerciceValeurAberrante));
       return;
     }
     setEtat(ecranSuivant(etat));
@@ -216,7 +217,7 @@ export function AppValeurAberrante() {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">{"Moyenne ou médiane\u00a0? La valeur aberrante"}</h1>
         <p className="app-subtitle">Chapitre 4 — Statistique descriptive</p>
-        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(tirerSansCasParticulier(undefined, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">

@@ -32,6 +32,7 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { PHASES_CONTENANCE } from "./moteur6e/typesContenanceObjets";
 import { correctionDetailleeContenanceObjets } from "./generateurs6e/contenanceObjets/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
@@ -50,7 +51,7 @@ import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionContenance {
-  return demarrerSessionContenance(REGLAGES_DEMO, genererExerciceContenanceObjets);
+  return demarrerSessionContenance(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceContenanceObjets));
 }
 
 function sessionInitiale(): EtatSessionContenance {
@@ -142,7 +143,7 @@ export function App6gen83() {
   }
 
   function forcerVariante(id: string) {
-    reinitialiser(demarrerSessionContenance(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteContenanceObjets)));
+    reinitialiser(demarrerSessionContenance(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVarianteId(id as IdVarianteContenanceObjets), id)));
   }
 
   // Hook DEV-ONLY (même garde que `SelecteurVarianteDev`) : exercice tiré exposé pour Playwright.

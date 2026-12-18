@@ -44,11 +44,12 @@ import { MESSAGES_ILLISIBLE_EXPO } from "./components6e/RetourSaisieExpo";
 import { lisibleExpression } from "./moteur6e/lectureSaisieExpo";
 import { cibleDeriveeGraphique } from "./ui6e/retoursExponentielles";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionGraphiqueDeriveeExponentielle {
-  return demarrerSessionGraphiqueDeriveeExponentielle(REGLAGES_DEMO, genererExerciceGraphiqueDeriveeExponentielle);
+  return demarrerSessionGraphiqueDeriveeExponentielle(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceGraphiqueDeriveeExponentielle));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son premier
@@ -130,7 +131,7 @@ export function App6gen8() {
     setHistoriqueDerivee(null);
     setAideDeriveeUtilisee(false);
     setEtat(
-      demarrerSessionGraphiqueDeriveeExponentielle(REGLAGES_DEMO, () => construireAvecFamilleId(id as Parameters<typeof construireAvecFamilleId>[0])),
+      demarrerSessionGraphiqueDeriveeExponentielle(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecFamilleId(id as Parameters<typeof construireAvecFamilleId>[0]), id)),
     );
   }
 

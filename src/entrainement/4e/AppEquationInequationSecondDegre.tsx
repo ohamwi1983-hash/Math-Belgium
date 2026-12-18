@@ -39,6 +39,7 @@ import { Katex } from "./components/Katex";
 import type { EtatPuceProgression } from "../components/ProgressionPuces";
 import { ProgressionPuces } from "../components/ProgressionPuces";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { expressionLibreVersLatex } from "./ui/formatExpressionLatex";
@@ -52,7 +53,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionEquationInequationSecondDegre {
-  return demarrerSessionEquationInequationSecondDegre(REGLAGES_DEMO, genererExerciceEquationInequationSecondDegre);
+  return demarrerSessionEquationInequationSecondDegre(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceEquationInequationSecondDegre));
 }
 
 const LABEL_FAMILLE: Record<FamilleEquationInequationSecondDegre, string> = Object.fromEntries(
@@ -250,7 +251,7 @@ export function AppEquationInequationSecondDegre() {
     setGeneration((g) => g + 1);
     setHistorique([]);
     setFicheOuverteIndex(null);
-    setEtat(demarrerSessionEquationInequationSecondDegre(REGLAGES_DEMO, () => construireDepuisOption(id)));
+    setEtat(demarrerSessionEquationInequationSecondDegre(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireDepuisOption(id), id)));
   }
 
   const exercice = etat.exerciceCourant;

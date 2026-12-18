@@ -18,6 +18,7 @@ import {
 import type { EtatSessionCaracteristiquesFonction } from "./moteur/typesCaracteristiquesFonction";
 import { genererExerciceCaracteristiquesFonction } from "./generateurs/caracteristiquesFonction";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { EtapeDomaineCaracteristiques } from "./components/EtapeDomaineCaracteristiques";
 import { EtapeZerosCaracteristiques } from "./components/EtapeZerosCaracteristiques";
 import { EtapeCroissanceCaracteristiques } from "./components/EtapeCroissanceCaracteristiques";
@@ -59,7 +60,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionCaracteristiquesFonction {
-  return demarrerSessionCaracteristiquesFonction(REGLAGES_DEMO, genererExerciceCaracteristiquesFonction);
+  return demarrerSessionCaracteristiquesFonction(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceCaracteristiquesFonction));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER

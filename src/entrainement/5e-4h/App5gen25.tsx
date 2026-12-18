@@ -8,6 +8,7 @@ import { PREFIXE_CHOIX_FERME } from "./ui5e/retoursDerivees";
 import { lignesDeLEtape } from "../export/corrigeTableau";
 import { CATALOGUE_VARIANTES_EXPORT_ASSOCIATION } from "./generateurs5e/association/exportEvaluation";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { correctionDetailleeAssociation } from "./generateurs5e/association/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { SelecteurVarianteDev } from "./components5e/SelecteurVarianteDev";
@@ -47,7 +48,7 @@ const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 
 const LETTRES = ["A", "B", "C", "D", "E", "F", "G", "H"];
 
 function nouvelleSession(): EtatSessionAssociation {
-  return demarrerSessionAssociation(REGLAGES_DEMO, genererExerciceAssociationLibre);
+  return demarrerSessionAssociation(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceAssociationLibre));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -186,7 +187,7 @@ export function App5gen25() {
   function forcerVariante(id: string) {
     setEnAttente(null);
     viderHistorique();
-    setEtat(demarrerSessionAssociation(REGLAGES_DEMO, () => construireAvecFamilleId(id)));
+    setEtat(demarrerSessionAssociation(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecFamilleId(id), id)));
     setNumeroGeneration((g) => g + 1);
   }
 

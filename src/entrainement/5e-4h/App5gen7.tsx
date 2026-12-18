@@ -5,6 +5,7 @@ import type { EtatSessionPolygonesArcsSecteurs, PhasePolygonesArcsSecteurs } fro
 import type { ReglagesSession5e } from "./core5e/session5e.types";
 import { CATALOGUE_VARIANTES_POLYGONES, construireAvecPresence, genererExercicePolygonesArcsSecteurs, genererPolygonesAvecVariante } from "./generateurs5e/polygonesArcsSecteurs";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { SelecteurVarianteDev } from "./components5e/SelecteurVarianteDev";
 
 const OPTIONS_PRESENCE = [
@@ -48,7 +49,7 @@ import { lignesDeLEtape } from "../export/corrigeTableau";
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionPolygonesArcsSecteurs {
-  return demarrerSessionPolygonesArcsSecteurs(REGLAGES_DEMO, genererExercicePolygonesArcsSecteurs);
+  return demarrerSessionPolygonesArcsSecteurs(REGLAGES_DEMO, sansCasParticulier(undefined, genererExercicePolygonesArcsSecteurs));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`, QR code de la
@@ -233,7 +234,7 @@ export function App5gen7() {
     setHistorique([]);
     setAideUtiliseeParPhase({});
     setFicheOuverteIndex(null);
-    setEtat(demarrerSessionPolygonesArcsSecteurs(REGLAGES_DEMO, () => construireAvecPresence(id[0] === "1", id[1] === "1")));
+    setEtat(demarrerSessionPolygonesArcsSecteurs(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecPresence(id[0] === "1", id[1] === "1"), id)));
   }
 
   const exercice = etat.exerciceCourant;

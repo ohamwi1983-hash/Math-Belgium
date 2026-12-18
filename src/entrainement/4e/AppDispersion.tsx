@@ -3,6 +3,7 @@ import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeDispersion } from "./generateurs/dispersion/corrigeDetaille";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import type { ReactNode } from "react";
 import type { ReglagesSession } from "./core/session.types";
 import {
@@ -69,7 +70,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionDispersion {
-  return demarrerSessionDispersion(REGLAGES_DEMO, genererExerciceDispersion);
+  return demarrerSessionDispersion(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceDispersion));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`, QR code de la
@@ -159,7 +160,7 @@ export function AppDispersion() {
   }
 
   function onGenererDev(varianteId: string) {
-    setEtat(demarrerSessionDispersion(REGLAGES_DEMO, () => construireAvecVarianteId(varianteId as FamilleDispersion)));
+    setEtat(demarrerSessionDispersion(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVarianteId(varianteId as FamilleDispersion), varianteId)));
     reinitialiserAffichage();
   }
 

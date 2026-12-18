@@ -17,6 +17,7 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { phasesExercice } from "./moteur6e/modeleAiresFormesReelles";
 import { correctionDetailleeAiresFormesReelles } from "./generateurs6e/airesFormesReelles/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
@@ -34,7 +35,7 @@ import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionFormesReelles {
-  return demarrerSessionFormesReelles(REGLAGES_DEMO, genererExerciceAiresFormesReelles);
+  return demarrerSessionFormesReelles(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceAiresFormesReelles));
 }
 
 /** Première session : le code d'un exercice imprimé (`?code=XXXXXX`) en fixe le PREMIER exercice. */
@@ -107,7 +108,7 @@ export function App6gen81() {
   }
 
   function forcerVariante(id: string) {
-    reinitialiser(demarrerSessionFormesReelles(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteAiresFormesReelles)));
+    reinitialiser(demarrerSessionFormesReelles(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVarianteId(id as IdVarianteAiresFormesReelles), id)));
   }
 
   // Hook DEV-ONLY (même garde que `SelecteurVarianteDev`) : exercice tiré exposé pour Playwright.

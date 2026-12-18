@@ -33,12 +33,13 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionComparaisonSuites {
   // 5e (6h) : tirage de l'appli (« Malthus » une fois sur quatre) ; le `?code=` libre garde le tirage d'origine.
-  return demarrerSessionComparaisonSuites(REGLAGES_DEMO, genererExercice56gen11Libre);
+  return demarrerSessionComparaisonSuites(REGLAGES_DEMO, sansCasParticulier(undefined, genererExercice56gen11Libre));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -138,7 +139,7 @@ export function App56gen11() {
     setHistoriqueTableau(null);
     setAideUtiliseeTableau(false);
     setNumeroSession((n) => n + 1);
-    setEtat(demarrerSessionComparaisonSuites(REGLAGES_DEMO, () => construireAvecFamilleId(id as FamilleComparaisonSuites)));
+    setEtat(demarrerSessionComparaisonSuites(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecFamilleId(id as FamilleComparaisonSuites), id)));
   }
 
   const exercice = etat.exerciceCourant;

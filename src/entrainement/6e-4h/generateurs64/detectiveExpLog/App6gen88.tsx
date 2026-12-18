@@ -9,6 +9,7 @@ import type { ExerciceDetectiveLogarithmes, IdDescriptionLogarithmes, NombreExac
 import type { EnsembleReelGuide } from "../../../6e-6h/core6e/ensembleReel.types";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceDetectiveLogarithmes } from "./generateurs6e/detectiveLogarithmes";
 import { genererAvecCode, lireCodeDepuisUrl } from "../../../export/codeExercice";
+import { tirerSansCasParticulier } from "../../../export/casParticulierFacultatif";
 import { NOMBRE_ECRANS, activerAide, demarrer, ecranSuivant, soumettre, tentativesMaxEcran, type EtatDetectiveLogarithmes } from "./moteur6e/sessionDetectiveLogarithmes";
 import { diagnostiquerCorrection, verifierDescription, verifierLigne, type StatutChamp } from "./moteur6e/verificationDetectiveLogarithmes";
 import { SCENARIOS, descriptionCorrecte, indiceLigneFausse, valeursAttendues } from "./moteur6e/modeleDetectiveLogarithmes";
@@ -52,7 +53,7 @@ import type { ValidationEtapeProps } from "../../../components/ValidationEcran";
 
 function exerciceInitial(): ExerciceDetectiveLogarithmes {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceDetectiveLogarithmes();
+  if (!code) return tirerSansCasParticulier(undefined, genererExerciceDetectiveLogarithmes);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceDetectiveLogarithmes, construireAvecVariante);
 }
 
@@ -177,7 +178,7 @@ export function App64gen14Log({ premier, controle }: PropsCote64<ExerciceDetecti
         controle.suivant();
         return;
       }
-      recommencer(genererExerciceDetectiveLogarithmes());
+      recommencer(tirerSansCasParticulier(undefined, genererExerciceDetectiveLogarithmes));
       return;
     }
     setEtat(ecranSuivant(etat));
@@ -283,7 +284,7 @@ export function App64gen14Log({ premier, controle }: PropsCote64<ExerciceDetecti
         <p className="app-eyebrow">6e (4h) — Entraînement</p>
         <h1 className="app-title">Le détective d'erreurs : exponentielles et logarithmes</h1>
         <p className="app-subtitle">Fonctions exponentielles et logarithmes</p>
-        <SelecteurVarianteDev options={controle?.catalogue ?? CATALOGUE_VARIANTES} onGenerer={(id) => (controle ? controle.variante(id) : recommencer(construireAvecVariante(id)))} />
+        <SelecteurVarianteDev options={controle?.catalogue ?? CATALOGUE_VARIANTES} onGenerer={(id) => (controle ? controle.variante(id) : recommencer(tirerSansCasParticulier(undefined, () => construireAvecVariante(id), id)))} />
       </header>
 
       <main className="card">

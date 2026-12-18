@@ -34,6 +34,7 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeFrequenceProbabilite, lettreEcranFrequenceProbabilite } from "./generateurs6e/frequenceProbabilite/corrigeDetaille";
@@ -41,7 +42,7 @@ import { correctionDetailleeFrequenceProbabilite, lettreEcranFrequenceProbabilit
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionFrequenceProbabilite {
-  return demarrerSessionFrequenceProbabilite(REGLAGES_DEMO, genererExerciceFrequenceProbabilite);
+  return demarrerSessionFrequenceProbabilite(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceFrequenceProbabilite));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -123,7 +124,7 @@ export function App6gen75() {
   }
 
   function forcerVariante(id: string) {
-    reinitialiserExercice(demarrerSessionFrequenceProbabilite(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteFrequenceProbabilite)));
+    reinitialiserExercice(demarrerSessionFrequenceProbabilite(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVarianteId(id as IdVarianteFrequenceProbabilite), id)));
   }
 
   // Hook DEV-ONLY (même garde que `SelecteurVarianteDev`) : expose l'exercice tiré pour la

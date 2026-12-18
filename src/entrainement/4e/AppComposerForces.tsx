@@ -6,6 +6,7 @@ import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeComposerForces } from "./generateurs/composerForces/corrigeDetaille";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import { activerAide, demarrer, ecranSuivant, soumettre, tentativesMaxEcran, type EtatComposerForces } from "./moteur/sessionComposerForces";
 import { diagnostiquerSaisie, lireNombre, verifierTriangle } from "./moteur/verificationComposerForces";
 import { ecranIntensite, nombreEcrans, triangleUtile } from "./moteur/modeleComposerForces";
@@ -47,7 +48,7 @@ import type { ValidationEtapeProps } from "../components/ValidationEcran";
 
 function exerciceInitial(): ExerciceComposerForces {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceComposerForces();
+  if (!code) return tirerSansCasParticulier(undefined, genererExerciceComposerForces);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceComposerForces, construireAvecVariante);
 }
 
@@ -108,7 +109,7 @@ export function AppComposerForces() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
-      recommencer(genererExerciceComposerForces());
+      recommencer(tirerSansCasParticulier(undefined, genererExerciceComposerForces));
       return;
     }
     setEtat(ecranSuivant(etat));
@@ -195,7 +196,7 @@ export function AppComposerForces() {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">Composer deux forces ou deux vitesses</h1>
         <p className="app-subtitle">Chapitre 5 — Cercle trigonométrique &amp; triangles quelconques</p>
-        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(tirerSansCasParticulier(undefined, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">

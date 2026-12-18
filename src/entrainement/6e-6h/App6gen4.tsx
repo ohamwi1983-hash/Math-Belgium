@@ -48,6 +48,7 @@ import {
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { correctionDetailleeDeriveesCyclometriques, resultatsEcransDerivees, sequenceDeriveesCyclometriques } from "./generateurs6e/deriveesCyclometriques/corrigeDetaille";
 import { calculerRecapitulatifDeriveesCyclometriques, calculerSegmentsProgressionDeriveesCyclometriques } from "./ui6e/recapitulatifDeriveesCyclometriques";
 import { RecapitulatifPanel } from "./components6e/RecapitulatifPanel";
@@ -93,7 +94,7 @@ function titrePhase(phase: PhaseDeriveesCyclometriques, exercice: ExerciceDerive
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionDeriveesCyclometriques {
-  return demarrerSessionDeriveesCyclometriques(REGLAGES_DEMO, genererExerciceDeriveesCyclometriques);
+  return demarrerSessionDeriveesCyclometriques(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceDeriveesCyclometriques));
 }
 
 /** Première session : `?code=XXXXXX` (QR code d'une feuille) rouvre l'exercice imprimé — mêmes
@@ -172,7 +173,7 @@ export function App6gen4() {
     setEnAttente(null);
     setHistorique([]);
     setAideUtiliseeFermees([]);
-    setEtat(demarrerSessionDeriveesCyclometriques(REGLAGES_DEMO, () => construireAvecFamilleId(id as Parameters<typeof construireAvecFamilleId>[0])));
+    setEtat(demarrerSessionDeriveesCyclometriques(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecFamilleId(id as Parameters<typeof construireAvecFamilleId>[0]), id)));
   }
 
   const exercice = etat.exerciceCourant;

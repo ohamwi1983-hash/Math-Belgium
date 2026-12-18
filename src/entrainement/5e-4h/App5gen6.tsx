@@ -4,6 +4,7 @@ import type { ExerciceArcSecteur, QuantiteArcSecteur } from "./core5e/arcsSecteu
 import type { ReglagesSession5e } from "./core5e/session5e.types";
 import { CATALOGUE_VARIANTES_ARC_SECTEUR, genererArcSecteurAvecVariante, genererExerciceArcSecteur, genererExerciceConversion, genererExerciceDeuxVersTrois } from "./generateurs5e/arcsSecteurs";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { SelecteurVarianteDev } from "./components5e/SelecteurVarianteDev";
 
 const OPTIONS_MODE = [
@@ -43,7 +44,7 @@ import { FicheReponseEcran } from "../components/FicheReponseEcran";
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionArcSecteur {
-  return demarrerSessionArcSecteur(REGLAGES_DEMO, genererExerciceArcSecteur);
+  return demarrerSessionArcSecteur(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceArcSecteur));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`, QR code de la
@@ -173,7 +174,7 @@ export function App5gen6() {
     setAideUtiliseeParPhase({});
     setFicheOuverteIndex(null);
     setNumeroExercice((n) => n + 1);
-    setEtat(demarrerSessionArcSecteur(REGLAGES_DEMO, id === "conversion" ? genererExerciceConversion : genererExerciceDeuxVersTrois));
+    setEtat(demarrerSessionArcSecteur(REGLAGES_DEMO, sansCasParticulier<ExerciceArcSecteur>(undefined, id === "conversion" ? genererExerciceConversion : genererExerciceDeuxVersTrois, id)));
   }
 
   const exercice = etat.exerciceCourant;

@@ -19,6 +19,7 @@ import { Katex } from "./components/Katex";
 import type { ReponseEcranUniqueGraphiquesCyclometriques } from "./moteur6e/verificationGraphiquesCyclometriques";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { correctionDetailleeGraphiquesCyclometriques, reponseGraphiquesCyclo } from "./generateurs6e/graphiquesCyclometriques/corrigeDetaille";
 import { ProgressionPuces } from "../components/ProgressionPuces";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
@@ -28,7 +29,7 @@ import { saisieEnLatex6e } from "./ui6e/saisieEnLatex6e";
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionGraphiquesCyclometriques {
-  return demarrerSessionGraphiquesCyclometriques(REGLAGES_DEMO, genererExerciceGraphiquesCyclometriques);
+  return demarrerSessionGraphiquesCyclometriques(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceGraphiquesCyclometriques));
 }
 
 /** Première session : `?code=XXXXXX` (QR code d'une feuille) rouvre l'exercice imprimé — mêmes
@@ -134,7 +135,7 @@ export function App6gen5() {
     setEnAttente(null);
     viderHistorique();
     setEtat(
-      demarrerSessionGraphiquesCyclometriques(REGLAGES_DEMO, () => construireAvecFamilleId(id as Parameters<typeof construireAvecFamilleId>[0])),
+      demarrerSessionGraphiquesCyclometriques(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecFamilleId(id as Parameters<typeof construireAvecFamilleId>[0]), id)),
     );
   }
 

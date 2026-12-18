@@ -39,6 +39,7 @@ import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceSimplific
 import { EtapeReconnaissance } from "./components/EtapeReconnaissance";
 import { SelecteurVarianteDev } from "./components/SelecteurVarianteDev";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { EtapeChamp1 } from "./components/EtapeChamp1";
 import { EtapeRacinesFlexibles } from "./components/EtapeRacinesFlexibles";
 import { EtapeCEDirecte } from "./components/EtapeCEDirecte";
@@ -94,7 +95,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionSimplification {
-  return demarrerSessionSimplification(REGLAGES_DEMO, genererExerciceSimplification);
+  return demarrerSessionSimplification(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceSimplification));
 }
 
 /** Premier exercice : celui d'une feuille imprimée si l'URL porte un code (`?code=`, QR code de la
@@ -230,7 +231,7 @@ export function AppSimplification() {
     setHistorique([]);
     setFicheOuverteIndex(null);
     setNumeroExercice((n) => n + 1);
-    setEtat(demarrerSessionSimplification(REGLAGES_DEMO, () => construireAvecVarianteId(varianteId as TypeFraction)));
+    setEtat(demarrerSessionSimplification(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVarianteId(varianteId as TypeFraction), varianteId)));
   }
 
   const recapitulatif = calculerRecapitulatifSimplification(etat);

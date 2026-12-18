@@ -22,6 +22,7 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { correctionDetailleeTroisTermes } from "./generateurs56/troisTermes/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
@@ -39,7 +40,7 @@ import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionTroisTermes {
-  return demarrerSessionTroisTermes(REGLAGES_DEMO, genererExerciceTroisTermes);
+  return demarrerSessionTroisTermes(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceTroisTermes));
 }
 
 /** Première session : le code d'un exercice imprimé (`?code=XXXXXX`) en fixe le PREMIER exercice. */
@@ -124,7 +125,7 @@ export function App56gen5Ancienne({ premier, controle }: PropsAncienne<ExerciceT
       controle.variante(id);
       return;
     }
-    reinitialiser(demarrerSessionTroisTermes(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteTroisTermes)));
+    reinitialiser(demarrerSessionTroisTermes(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVarianteId(id as IdVarianteTroisTermes), id)));
   }
 
   // Hook DEV-ONLY (même garde que `SelecteurVarianteDev`) : exercice tiré exposé pour Playwright.

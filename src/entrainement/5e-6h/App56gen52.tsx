@@ -9,6 +9,7 @@ import type { ExerciceDecompositionFonction } from "../5e-4h/core5e/decompositio
 import { CATALOGUE_VARIANTES_DECOMPOSITION, construireAvecVariante, genererExerciceDecompositionFonction } from "./generateurs56/decompositionFonction";
 import { SelecteurVarianteDev } from "../5e-4h/components5e/SelecteurVarianteDev";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { correctionDetailleeDecompositionFonction } from "./generateurs56/decompositionFonction/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
@@ -38,7 +39,7 @@ const CONSIGNE_GENERALE = "Décompose cette fonction composée.";
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionDecompositionFonction {
-  return demarrerSessionDecompositionFonction(REGLAGES_DEMO, genererExerciceDecompositionFonction);
+  return demarrerSessionDecompositionFonction(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceDecompositionFonction));
 }
 
 /** Première session : `?code=XXXXXX` (QR code d'une feuille) → son premier exercice est l'instance
@@ -115,7 +116,7 @@ export function App56gen52Ancienne({ premier, controle }: PropsAncienne<Exercice
     }
     setEnAttente(null);
     viderHistorique();
-    setEtat(demarrerSessionDecompositionFonction(REGLAGES_DEMO, () => construireAvecVariante(id)));
+    setEtat(demarrerSessionDecompositionFonction(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVariante(id), id)));
     setGeneration((g) => g + 1);
   }
 

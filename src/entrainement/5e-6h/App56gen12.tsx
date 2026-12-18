@@ -46,7 +46,7 @@ import { correctionDetailleeSuiteRecurrenteAffine } from "./generateurs56/suiteR
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
 import { rendreEcranInstable } from "./generateurs56/suiteRecurrenteAffine/ecransInstable56";
-import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
 import { profilSuiteRecurrenteAffine } from "./generateurs56/profilsEvaluationSuites56";
 
 /** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
@@ -55,7 +55,7 @@ const CAS = casParticulierFacultatif<ExerciceSuiteRecurrenteAffine | ExerciceIns
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionSuiteRecurrenteAffine {
-  return demarrerSessionSuiteRecurrenteAffine(REGLAGES_DEMO, genererExerciceSuiteRecurrenteAffine);
+  return demarrerSessionSuiteRecurrenteAffine(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceSuiteRecurrenteAffine));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -175,7 +175,7 @@ export function App56gen12Ancienne({ premier, controle }: PropsAncienne<Exercice
     setHistorique([]);
     setAideUtiliseeParPhase({});
     setNumeroSession((n) => n + 1);
-    setEtat(demarrerSessionSuiteRecurrenteAffine(REGLAGES_DEMO, () => construireAvecRegime(id as RegimeSuiteRecurrenteAffine)));
+    setEtat(demarrerSessionSuiteRecurrenteAffine(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecRegime(id as RegimeSuiteRecurrenteAffine), id)));
   }
 
   const exercice = etat.exerciceCourant;

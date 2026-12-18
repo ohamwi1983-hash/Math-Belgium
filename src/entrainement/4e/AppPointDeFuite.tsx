@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { ExercicePointFuite, Pt } from "./core/pointFuite.types";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExercicePointFuite } from "./generateurs/pointFuite";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import {
   AIDES_AFFIRMATIONS,
   CONSIGNE_AFFIRMATIONS,
@@ -45,7 +46,7 @@ import { correctionDetailleePointFuite } from "./generateurs/pointFuite/corrigeD
 
 function exerciceInitial(): ExercicePointFuite {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExercicePointFuite();
+  if (!code) return tirerSansCasParticulier(undefined, genererExercicePointFuite);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExercicePointFuite, construireAvecVariante);
 }
 
@@ -137,7 +138,7 @@ export function AppPointDeFuite() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
-      recommencer(genererExercicePointFuite());
+      recommencer(tirerSansCasParticulier(undefined, genererExercicePointFuite));
       return;
     }
     setEcran((n) => n + 1);
@@ -286,7 +287,7 @@ export function AppPointDeFuite() {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">Perspective centrale : point de fuite</h1>
         <p className="app-subtitle">Chapitre 8 — Géométrie dans l'espace</p>
-        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(tirerSansCasParticulier(undefined, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">

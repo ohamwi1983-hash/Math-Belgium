@@ -5,6 +5,7 @@ import { latex, texte, lettreEtape, lignesDeLEtape } from "../export/corrigeTabl
 import type { ExerciceNatureQuadrilatere, NatureQuadrilatere } from "./core/natureQuadrilatere.types";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceNatureQuadrilatere } from "./generateurs/natureQuadrilatere";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import { ECRAN_CONCLUSION, NOMBRE_ECRANS, activerAide, demarrer, ecranSuivant, soumettre, tentativesMaxEcran, type EtatNatureQuadrilatere } from "./moteur/sessionNatureQuadrilatere";
 import { natureDe } from "./moteur/modeleNatureQuadrilatere";
 import {
@@ -63,7 +64,7 @@ import { correctionDetailleeNatureQuadrilatere } from "./generateurs/natureQuadr
 
 function exerciceInitial(): ExerciceNatureQuadrilatere {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceNatureQuadrilatere();
+  if (!code) return tirerSansCasParticulier(undefined, genererExerciceNatureQuadrilatere);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceNatureQuadrilatere, construireAvecVariante);
 }
 
@@ -235,7 +236,7 @@ export function AppNatureQuadrilatere() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
-      recommencer(genererExerciceNatureQuadrilatere());
+      recommencer(tirerSansCasParticulier(undefined, genererExerciceNatureQuadrilatere));
       return;
     }
     setEtat(ecranSuivant(etat));
@@ -320,7 +321,7 @@ export function AppNatureQuadrilatere() {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">Nature d'un quadrilatère</h1>
         <p className="app-subtitle">Chapitre 6 — Calcul vectoriel</p>
-        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(tirerSansCasParticulier(undefined, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">

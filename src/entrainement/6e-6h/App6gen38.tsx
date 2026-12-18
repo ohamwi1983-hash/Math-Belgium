@@ -18,6 +18,7 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { correctionDetailleeFormuleMoivre } from "./generateurs6e/formuleMoivre/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
@@ -33,7 +34,7 @@ import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionFormuleMoivre {
-  return demarrerSessionFormuleMoivre(REGLAGES_DEMO, genererExerciceFormuleMoivre);
+  return demarrerSessionFormuleMoivre(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceFormuleMoivre));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -117,7 +118,7 @@ export function App6gen38() {
     setHistorique([]);
     setAideParPhase({});
     setGeneration((g) => g + 1);
-    setEtat(demarrerSessionFormuleMoivre(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteFormuleMoivre)));
+    setEtat(demarrerSessionFormuleMoivre(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVarianteId(id as IdVarianteFormuleMoivre), id)));
   }
 
   const exercice = etat.exerciceCourant;

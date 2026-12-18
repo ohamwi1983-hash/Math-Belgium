@@ -301,7 +301,7 @@ export const DOMAINES_ELEVE: Domaine[] = [
         nouveau: true,
         motsCles: 'type variante situation cherche choisir hasard',
       },
-      { titre: 'Pas à pas ou énoncé complet', texte: 'Tout l’énoncé d’un coup, sur papier. Puis la résolution détaillée, comme au tableau.', ou: 'Dans un exercice', fiche: 'faire-exercice', nouveau: true, motsCles: 'énoncé complet pas à pas résolution détaillée papier' },
+      { titre: 'Pas à pas ou énoncé complet', texte: 'Tout l’énoncé d’un coup, sur papier. Puis la résolution détaillée, comme au tableau. Changer de mode garde le même exercice.', ou: 'Dans un exercice', fiche: 'faire-exercice', nouveau: true, motsCles: 'énoncé complet pas à pas résolution détaillée papier' },
     ],
   },
   {

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { ExerciceTransformationDonnees } from "./core/transformationDonnees.types";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceTransformationDonnees } from "./generateurs/transformationDonnees";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeTransformationDonnees } from "./generateurs/transformationDonnees/corrigeDetaille";
@@ -33,7 +34,7 @@ import type { ValidationEtapeProps } from "../components/ValidationEcran";
 
 function exerciceInitial(): ExerciceTransformationDonnees {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceTransformationDonnees();
+  if (!code) return tirerSansCasParticulier(undefined, genererExerciceTransformationDonnees);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceTransformationDonnees, construireAvecVariante);
 }
 
@@ -99,7 +100,7 @@ export function AppTransformationDonnees() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
-      recommencer(genererExerciceTransformationDonnees());
+      recommencer(tirerSansCasParticulier(undefined, genererExerciceTransformationDonnees));
       return;
     }
     setEtat(ecranSuivant(etat));
@@ -195,7 +196,7 @@ export function AppTransformationDonnees() {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">Effet d'une transformation des données</h1>
         <p className="app-subtitle">Chapitre 4 — Statistique descriptive</p>
-        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(tirerSansCasParticulier(undefined, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">

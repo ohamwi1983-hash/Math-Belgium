@@ -55,6 +55,7 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier, tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeBienaymeTchebychev } from "./generateurs/bienaymeTchebychev/corrigeDetaille";
@@ -67,7 +68,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionBienaymeTchebychev {
-  return demarrerSessionBienaymeTchebychev(REGLAGES_DEMO, genererExerciceBienaymeTchebychev);
+  return demarrerSessionBienaymeTchebychev(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceBienaymeTchebychev));
 }
 
 /** Première session : si l'URL porte `?code=` (QR code d'une feuille d'exercices), rouvre EXACTEMENT
@@ -78,7 +79,7 @@ function sessionInitiale(): EtatSessionBienaymeTchebychev {
   if (!code) return nouvelleSession();
   let premier = true;
   return demarrerSessionBienaymeTchebychev(REGLAGES_DEMO, () => {
-    if (!premier) return genererExerciceBienaymeTchebychev();
+    if (!premier) return tirerSansCasParticulier(undefined, genererExerciceBienaymeTchebychev);
     premier = false;
     return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceBienaymeTchebychev, (id) => construireAvecVarianteId(id as VarianteBienaymeTchebychev));
   });
@@ -248,7 +249,7 @@ export function AppBienaymeTchebychev() {
   function onGenererDev(varianteId: string) {
     setEnAttente(null);
     reinitialiserHistorique();
-    setEtat(demarrerSessionBienaymeTchebychev(REGLAGES_DEMO, () => construireAvecVarianteId(varianteId as VarianteBienaymeTchebychev)));
+    setEtat(demarrerSessionBienaymeTchebychev(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVarianteId(varianteId as VarianteBienaymeTchebychev), varianteId)));
   }
 
   /** Corrigé détaillé « comme au tableau » de l'écran en cours — UNE seule source pour la validation

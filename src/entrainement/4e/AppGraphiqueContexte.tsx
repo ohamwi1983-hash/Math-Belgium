@@ -25,6 +25,7 @@ import {
 import { construireSvgGraphiqueContexte } from "./ui/svgGraphiqueContexte";
 import type { GuideSvg } from "./ui/svgGraphiqueContexte";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { EnTeteExercice } from "./components/EnTeteExercice";
 import { EtapeLectureGraphique, EtapeTypeGraphique } from "./components/EtapesGraphiqueContexte";
 import { SelecteurVarianteDev } from "./components/SelecteurVarianteDev";
@@ -46,7 +47,7 @@ import { correctionDetailleeGraphiqueContexte } from "./generateurs/graphiqueCon
  */
 
 function nouvelleSession(): EtatSessionGraphiqueContexte {
-  return demarrerSessionGraphiqueContexte(genererExerciceGraphiqueContexte);
+  return demarrerSessionGraphiqueContexte(sansCasParticulier(undefined, genererExerciceGraphiqueContexte));
 }
 
 /** Première session : avec `?code=XXXXXX` (QR code d'une feuille imprimée), le premier exercice est
@@ -149,7 +150,7 @@ export function AppGraphiqueContexte() {
   }
 
   function onGenererDev(varianteId: string) {
-    demarrer(demarrerSessionGraphiqueContexte(() => construireAvecVarianteId(varianteId as IdContexteGraphique)));
+    demarrer(demarrerSessionGraphiqueContexte(sansCasParticulier(undefined, () => construireAvecVarianteId(varianteId as IdContexteGraphique), varianteId)));
   }
 
   function validerType(type: TypeQuestionGraphique) {

@@ -1,5 +1,6 @@
 import type { ProfilInstance } from "./genererFeuilleExercices";
 import { avecGraine, tirerGraine } from "./codeExercice";
+import { controlerReprise, noterExerciceAffiche, repriseDeLAppli } from "./exerciceAffiche";
 
 /**
  * « Cas particulier facultatif PARTOUT » (décision du professeur, 10/12/2026 — voir
@@ -72,31 +73,59 @@ export const statistiquesTirage = { essais: 0 };
  * exercice », variante choisie dans le sélecteur). `cle` : variante choisie, `null` / absente = tirage
  * libre — sert au cache des tirages ENTIÈREMENT particuliers (variante dont le nom annonce le cas,
  * générateur dont toutes les instances le sont) : choisie, elle continue à sortir.
- * `cas` absent : `generer()` tel quel (générateur sans profil).
+ * `cas` absent : `generer()` sans filtre (générateur sans profil), sous une graine neuve comme les autres.
  */
-export function tirerSansCasParticulier<T>(cas: CasParticulierFacultatif<T> | undefined, generer: () => T, cle?: string | null): T {
+export function tirerSansCasParticulier<T>(cas: CasParticulierFacultatif<T> | undefined, generer: () => T, cle?: string | null, presenter?: (instance: T) => T): T {
   statistiquesTirage.essais = 0;
-  if (!cas) return generer();
+  // Toujours SOUS UNE GRAINE (même sans profil) : la page note l'exercice affiché (`exerciceAffiche.ts`), que « Énoncé
+  // complet » ⁄ « Pas à pas » rejouent à l'identique quand on bascule. Même loi de tirage qu'un `Math.random` direct.
+  const neuf = (): { graine: number; instance: T } => {
+    const graine = tirerGraine();
+    return { graine, instance: avecGraine(graine, generer) };
+  };
+  // `presenter` : réglage de l'écran appliqué à l'instance RETENUE (option « dérivée donnée » de 5gen28…) — le profil juge
+  // toujours l'instance tirée ; c'est l'instance présentée qui est notée et rendue.
+  const retenir = (t: { graine: number; instance: T }): T => {
+    const montree = presenter ? presenter(t.instance) : t.instance;
+    noterExerciceAffiche(t.graine, cle ?? null, montree);
+    return montree;
+  };
+  // Retour de « Énoncé complet » qui avait montré TELLE QUELLE l'instance tirée ici : même fonction, même graine (aucun
+  // filtre au rejeu d'une graine) ; empreinte différente → tirage neuf ordinaire.
+  const repris = repriseDeLAppli(cle ?? null);
+  if (repris) {
+    const instance = avecGraine(repris.graine, generer);
+    if (controlerReprise(presenter ? presenter(instance) : instance)) return retenir({ graine: repris.graine, instance });
+  }
+  if (!cas) return retenir(neuf());
   const cleCache = `${cas.id}::${cle ?? "libre"}`;
-  if (toujoursParticulier.has(cleCache)) return trace(cas, cleCache, generer());
+  if (toujoursParticulier.has(cleCache)) {
+    const t = neuf();
+    trace(cas, cleCache, t.instance);
+    return retenir(t);
+  }
   const fin = Date.now() + BUDGET_MS;
-  let derniere: T | undefined;
+  let derniere: { graine: number; instance: T } | undefined;
   let essais = 0;
   while (essais < ESSAIS_MAX && (essais < ESSAIS_MIN || Date.now() < fin)) {
-    const instance = avecGraine(tirerGraine(), generer);
+    const tirage = neuf();
     essais++;
     statistiquesTirage.essais = essais;
     let particulier: boolean;
     try {
-      particulier = estCasParticulierFacultatif(cas.profil(instance), cas.parametres);
+      particulier = estCasParticulierFacultatif(cas.profil(tirage.instance), cas.parametres);
     } catch {
-      return instance;
+      return retenir(tirage);
     }
-    if (!particulier) return trace(cas, cleCache, instance);
-    derniere = instance;
+    if (!particulier) {
+      trace(cas, cleCache, tirage.instance);
+      return retenir(tirage);
+    }
+    derniere = tirage;
   }
   if (essais >= ESSAIS_TOUJOURS) toujoursParticulier.add(cleCache);
-  return trace(cas, cleCache, derniere as T);
+  trace(cas, cleCache, derniere!.instance);
+  return retenir(derniere!);
 }
 
 /** Trace de contrôle (build de développement / de test SEULEMENT : `window.__MB_TIRAGES_CAS__`, lue par les
@@ -117,6 +146,6 @@ function trace<T>(cas: CasParticulierFacultatif<T>, cle: string, instance: T): T
 
 /** Même chose, en fonction de génération (pour les applis qui passent un générateur à leur session :
  * `demarrerSession…(reglages, sansCasParticulier(CAS, genererLibre))`). */
-export function sansCasParticulier<T>(cas: CasParticulierFacultatif<T> | undefined, generer: () => T, cle?: string | null): () => T {
-  return () => tirerSansCasParticulier(cas, generer, cle);
+export function sansCasParticulier<T>(cas: CasParticulierFacultatif<T> | undefined, generer: () => T, cle?: string | null, presenter?: (instance: T) => T): () => T {
+  return () => tirerSansCasParticulier(cas, generer, cle, presenter);
 }

@@ -8,6 +8,7 @@ import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceOptimisat
 import { messageChoixOptimisation } from "./ui5e/retoursOptimisation";
 import { SelecteurVarianteDev } from "./components5e/SelecteurVarianteDev";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import {
   activerAideSuivante,
   demarrerSessionOptimisation,
@@ -29,7 +30,7 @@ import { Katex } from "./components/Katex";
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionOptimisation {
-  return demarrerSessionOptimisation(REGLAGES_DEMO, genererExerciceOptimisationLibre);
+  return demarrerSessionOptimisation(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceOptimisationLibre));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -163,7 +164,7 @@ export function App5gen32() {
     setHistorique([]);
     setAideUtiliseeParPhase({});
     setFicheOuverteIndex(null);
-    setEtat(demarrerSessionOptimisation(REGLAGES_DEMO, () => construireAvecVarianteId(id)));
+    setEtat(demarrerSessionOptimisation(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVarianteId(id), id)));
   }
 
   const exercice = etat.exerciceCourant;

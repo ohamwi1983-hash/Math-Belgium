@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { ExerciceDetectiveSuites, IdDescriptionSuites } from "./core5e/detectiveSuites.types";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceDetectiveSuites } from "./generateurs5e/detectiveSuites";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import { correctionDetailleeDetectiveSuites } from "./generateurs5e/detectiveSuites/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
@@ -50,7 +51,7 @@ import type { ValidationEtapeProps } from "../components/ValidationEcran";
 
 function exerciceInitial(): ExerciceDetectiveSuites {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceDetectiveSuites();
+  if (!code) return tirerSansCasParticulier(undefined, genererExerciceDetectiveSuites);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceDetectiveSuites, construireAvecVariante);
 }
 
@@ -135,7 +136,7 @@ export function App5gen49() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
-      recommencer(genererExerciceDetectiveSuites());
+      recommencer(tirerSansCasParticulier(undefined, genererExerciceDetectiveSuites));
       return;
     }
     setEtat(ecranSuivant(etat));
@@ -246,7 +247,7 @@ export function App5gen49() {
         <p className="app-eyebrow">5e — Entraînement</p>
         <h1 className="app-title">Détective d'erreurs : suites</h1>
         <p className="app-subtitle">Chapitre 3 — Suites</p>
-        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(tirerSansCasParticulier(undefined, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">

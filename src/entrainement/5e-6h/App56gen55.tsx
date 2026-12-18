@@ -9,6 +9,7 @@ import type { ReactNode } from "react";
 import type { ReglagesSession5e } from "../5e-4h/core5e/session5e.types";
 import { CATALOGUE_RESTREINTE, construireAvecRestreinte, genererExerciceComposeeGraphique } from "./generateurs56/composeeGraphique";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { SelecteurVarianteDev } from "../5e-4h/components5e/SelecteurVarianteDev";
 
 const OPTIONS_RESTREINTE = [
@@ -45,7 +46,7 @@ import { rendreEcranRacineInverse } from "./generateurs56/composeeGraphique/ecra
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionComposeeGraphique {
-  return demarrerSessionComposeeGraphique(REGLAGES_DEMO, genererExerciceComposeeGraphique);
+  return demarrerSessionComposeeGraphique(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceComposeeGraphique));
 }
 
 /** `?code=` (QR code des feuilles) : rouvre EXACTEMENT l'instance imprimée — même catalogue et mêmes
@@ -168,7 +169,7 @@ export function App56gen55Ancienne({ premier, controle }: PropsAncienne<Exercice
     setHistorique([]);
     setAideUtiliseeParQuestion({});
     setFicheOuverteIndex(null);
-    setEtat(demarrerSessionComposeeGraphique(REGLAGES_DEMO, () => construireAvecRestreinte(id as "f" | "g")));
+    setEtat(demarrerSessionComposeeGraphique(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecRestreinte(id as "f" | "g"), id)));
   }
 
   const exercice = etat.exerciceCourant;

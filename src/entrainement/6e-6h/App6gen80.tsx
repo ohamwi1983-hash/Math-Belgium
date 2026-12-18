@@ -21,6 +21,7 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { PHASES_ACCUMULER_GRANDEUR } from "./moteur6e/typesAccumulerGrandeur";
 import { correctionDetailleeAccumulerGrandeur } from "./generateurs6e/accumulerGrandeur/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
@@ -37,7 +38,7 @@ import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionAccumulerGrandeur {
-  return demarrerSessionAccumulerGrandeur(REGLAGES_DEMO, genererExerciceAccumulerGrandeur);
+  return demarrerSessionAccumulerGrandeur(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceAccumulerGrandeur));
 }
 
 /** Première session : le code d'un exercice imprimé (`?code=XXXXXX`) en fixe le PREMIER exercice. */
@@ -120,7 +121,7 @@ export function App6gen80() {
   }
 
   function forcerVariante(id: string) {
-    reinitialiser(demarrerSessionAccumulerGrandeur(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteAccumulerGrandeur)));
+    reinitialiser(demarrerSessionAccumulerGrandeur(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVarianteId(id as IdVarianteAccumulerGrandeur), id)));
   }
 
   // Hook DEV-ONLY (même garde que `SelecteurVarianteDev`) : exercice tiré exposé pour Playwright.

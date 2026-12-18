@@ -37,6 +37,7 @@ import {
   libellePositionOptimum,
 } from "./ui/formatOptimisation";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeOptimisation, etapeDePhaseOptimisation, lettreEtapeOptimisation } from "./generateurs/optimisation/corrigeDetaille";
@@ -54,7 +55,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionOptimisation {
-  return demarrerSessionOptimisation(REGLAGES_DEMO, genererExerciceOptimisation);
+  return demarrerSessionOptimisation(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceOptimisation));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son exercice est
@@ -236,7 +237,7 @@ export function AppOptimisation() {
     setGeneration((g) => g + 1);
     setHistorique([]);
     setFicheOuverteIndex(null);
-    setEtat(demarrerSessionOptimisation(REGLAGES_DEMO, () => construireAvecFamilleId(familleId as (typeof CATALOGUE_FAMILLES)[number]["id"])));
+    setEtat(demarrerSessionOptimisation(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecFamilleId(familleId as (typeof CATALOGUE_FAMILLES)[number]["id"]), familleId)));
   }
 
   const exercice = etat.exerciceCourant;

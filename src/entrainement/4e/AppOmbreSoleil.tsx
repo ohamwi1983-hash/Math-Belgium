@@ -34,6 +34,7 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 
 const CONSIGNE_GENERALE = "Détermine l'ombre portée au soleil.";
 
@@ -49,7 +50,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 /** Tirage libre de l'appli : l'ombre d'un solide posé au sol une fois sur quatre
  * (`genererExerciceOmbreSoleilLibre`) ; un `?code=` imprimé reste tiré comme par l'adaptateur. */
 function nouvelleSession(): EtatSessionOmbreSoleil {
-  return demarrerSessionOmbreSoleil(REGLAGES_DEMO, genererExerciceOmbreSoleilLibre);
+  return demarrerSessionOmbreSoleil(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceOmbreSoleilLibre));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -128,7 +129,7 @@ export function AppOmbreSoleil() {
   function onGenererDev(varianteId: string) {
     setEnAttente(null);
     reinitialiser();
-    setEtat(demarrerSessionOmbreSoleil(REGLAGES_DEMO, () => construireAvecVarianteId(varianteId as VarianteOmbreSoleil)));
+    setEtat(demarrerSessionOmbreSoleil(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVarianteId(varianteId as VarianteOmbreSoleil), varianteId)));
   }
 
   const exercice = etat.exerciceCourant;

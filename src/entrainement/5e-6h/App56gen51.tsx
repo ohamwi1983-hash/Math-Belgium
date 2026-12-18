@@ -3,7 +3,7 @@ import { useState } from "react";
 import type { PropsAncienne } from "./commun56/AppMixte56";
 import { AppMixte56 } from "./commun56/AppMixte56";
 import { CATALOGUE_IRR, construireIrr, DEFINITION_IRR, estIrr, genererIrr, profilIrr } from "./generateurs56/domaineDefinition/irrationnelles56";
-import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
 import { profilDomaineDefinition } from "../5e-4h/generateurs5e/profilsEvaluationFonctions1-2";
 import type { ExerciceIrr, FormeIrr, PhaseIrr } from "./generateurs56/domaineDefinition/irrationnelles56";
 import type { ReactNode } from "react";
@@ -46,7 +46,7 @@ import { rendreEcranIrr } from "./generateurs56/domaineDefinition/ecransIrr56";
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionDomaineDefinition {
-  return demarrerSessionDomaineDefinition(REGLAGES_DEMO, genererExerciceDomaineDefinition);
+  return demarrerSessionDomaineDefinition(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceDomaineDefinition));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -278,7 +278,7 @@ export function App56gen51Ancienne({ premier, controle }: PropsAncienne<Exercice
           setEnAttente(null);
           setHistorique([]);
           setGenerationExercice((g) => g + 1);
-          setEtat(demarrerSessionDomaineDefinition(REGLAGES_DEMO, () => construireAvecFamilleId(id)));
+          setEtat(demarrerSessionDomaineDefinition(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecFamilleId(id), id)));
         }}
       />
       <main className="card">

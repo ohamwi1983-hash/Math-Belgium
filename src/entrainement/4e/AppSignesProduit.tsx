@@ -53,6 +53,7 @@ import { formatSolutionEnsembleProduitLatex } from "./ui/formatSolutionEnsembleP
 import { Katex } from "./components/Katex";
 import { EnTeteExercice } from "./components/EnTeteExercice";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeSignesProduit, lettreEcranSignesProduit } from "./generateurs/signesProduit/corrigeDetaille";
@@ -76,7 +77,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionSignesProduit {
-  return demarrerSessionSignesProduit(REGLAGES_DEMO, genererExerciceSignesProduit);
+  return demarrerSessionSignesProduit(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceSignesProduit));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), le premier
@@ -368,7 +369,7 @@ export function AppSignesProduit() {
     setHistorique([]);
     setFicheOuverteIndex(null);
     setNumeroExercice((n) => n + 1);
-    setEtat(demarrerSessionSignesProduit(REGLAGES_DEMO, () => construireAvecVarianteId(varianteId as VarianteSignesProduitId)));
+    setEtat(demarrerSessionSignesProduit(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVarianteId(varianteId as VarianteSignesProduitId), varianteId)));
   }
 
   const recapitulatif = calculerRecapitulatifSignesProduit(etat);

@@ -4,7 +4,8 @@ import "katex/dist/katex.min.css";
 import "./enonceComplet.css";
 import type { AdaptateurFeuilleExercices, BlocCorrection, EtapeCorrection, FragmentConsigne, SectionExercice } from "../export/genererFeuilleExercices";
 import { estLignePiege } from "../export/corrigeTableau";
-import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { avecGraine, genererAvecCode, lireCodeDeLAdresse } from "../export/codeExercice";
+import { controlerReprise, formeInstance, preciserVarianteIndex, refuserReprise, reprendreTelQuel, repriseDuTour, signatureInstance, type ExerciceAffiche } from "../export/exerciceAffiche";
 import { exerciceComplet, lignesDansLOrdre, nombreDePas, tirerInstance, variantesProposees, verifierReponse, type ExerciceComplet, type VerdictReponse } from "../../lib/enonceComplet";
 import { normaliserSigneMoins } from "../../lib/normaliserSaisie";
 import { normaliserLogDecimal } from "../../lib/notationLog";
@@ -287,9 +288,89 @@ function Resolution({ ex, montrees, onSuivante }: { ex: ExerciceComplet; montree
 
 type Etat = { statut: "chargement" } | { statut: "erreur"; message: string } | { statut: "pret"; adaptateur: Adaptateur };
 
+/** Indice d'une variante dans le catalogue de l'adaptateur (`null` : tirage libre ; `-1` : inconnue de ce catalogue). */
+function indiceVariante(adaptateur: Adaptateur, varianteId: string | null): number | null {
+  if (varianteId === null) return null;
+  return (adaptateur.catalogueVariantes ?? []).findIndex((v) => v.id === varianteId);
+}
+
+/** Rejeu d'un code par l'adaptateur (mêmes fonctions que la feuille d'exercices). */
+function rejouer(adaptateur: Adaptateur, graine: number, varianteIndex: number | null): never {
+  return genererAvecCode(
+    { graine, varianteIndex },
+    adaptateur.catalogueVariantes,
+    () => adaptateur.genererInstance(),
+    adaptateur.genererInstanceAvecVariante ? (id) => adaptateur.genererInstanceAvecVariante!(id) : undefined,
+  );
+}
+
+/**
+ * L'instance des écrans a-t-elle exactement la FORME (structure, sans les valeurs) d'une instance que l'adaptateur produit ?
+ * Échantillons : la variante de l'exercice (ou le tirage libre et chaque variante), sous des graines fixes (24 au plus),
+ * dans un budget de 400 ms. Sinon ce n'est pas un objet que l'adaptateur sait lire : il ne sera jamais montré.
+ */
+function formeReconnue(adaptateur: Adaptateur, instance: unknown, varianteId: string | null): boolean {
+  const cible = formeInstance(instance);
+  const parVariante = adaptateur.genererInstanceAvecVariante;
+  const toutes: (() => unknown)[] = [() => adaptateur.genererInstance(), ...(parVariante ? (adaptateur.catalogueVariantes ?? []).filter((v) => !v.retiree).map((v) => () => parVariante(v.id)) : [])];
+  // La variante de l'exercice d'abord (s'il en a une), puis le tirage libre et toutes les variantes.
+  const lots: (() => unknown)[][] = varianteId !== null && parVariante ? [[() => parVariante(varianteId)], toutes] : [toutes];
+  const fin = Date.now() + 400;
+  for (const sources of lots) {
+    for (let k = 1; k <= 24; k++) {
+      for (const source of sources) {
+        if (Date.now() > fin) return false;
+        try {
+          if (formeInstance(avecGraine(k * 7919, source)) === cible) return true;
+        } catch {
+          /* échantillon impossible : on passe */
+        }
+      }
+    }
+  }
+  return false;
+}
+
+/**
+ * Premier exercice du mode (`variante` : celle de l'exercice montré — les « Nouvel exercice » suivants restent, comme avant,
+ * au hasard ou dans le type gardé par le choix du type d'exercice) :
+ * 1. celui que montraient les écrans « Pas à pas » juste avant la bascule (reprise du tour) :
+ *    a. même graine, même variante, rejouées par l'adaptateur — SEULEMENT si l'instance obtenue a la même empreinte que
+ *       celle des écrans ;
+ *    b. sinon (l'appli tire avec une autre fonction que l'adaptateur : tirage libre qui mêle une famille ajoutée…)
+ *       l'instance des écrans TELLE QUELLE, si elle n'a pas changé depuis son tirage et si sa forme est celle d'une
+ *       instance de l'adaptateur (`formeReconnue`) ; au retour, l'appli la rejouera elle-même ;
+ *    c. sinon nouvel exercice (comme avant) ;
+ * 2. sinon, page ouverte par le QR code d'une feuille (`?code=`) : LE MÊME exercice que la feuille ;
+ * 3. sinon un tirage neuf (jamais un cas particulier facultatif).
+ */
+function premierExercice(generatorId: string, adaptateur: Adaptateur): { instance: never; variante: string | null; repris: "oui" | "non" | null; telQuel?: ExerciceAffiche } {
+  const r = repriseDuTour();
+  if (r) {
+    const i = indiceVariante(adaptateur, r.varianteId);
+    if (i === null || (i >= 0 && adaptateur.genererInstanceAvecVariante)) {
+      const instance = rejouer(adaptateur, r.graine, i);
+      if (controlerReprise(instance)) return { instance, variante: r.varianteId, repris: "oui" };
+    } else refuserReprise();
+    if (r.instance !== undefined && r.signature !== null && signatureInstance(r.instance) === r.signature && formeReconnue(adaptateur, r.instance, r.varianteId)) {
+      return { instance: r.instance as never, variante: r.varianteId, repris: "oui", telQuel: r };
+    }
+  }
+  const repris = r ? "non" : null;
+  const code = lireCodeDeLAdresse();
+  if (code) {
+    const v = code.varianteIndex !== null && adaptateur.genererInstanceAvecVariante ? (adaptateur.catalogueVariantes?.[code.varianteIndex]?.id ?? null) : null;
+    return { instance: rejouer(adaptateur, code.graine, code.varianteIndex), variante: v, repris };
+  }
+  return { instance: tirerInstance(generatorId, adaptateur, null), variante: null, repris };
+}
+
 export default function EnonceComplet({ generatorId, chantier, titre, surtitre, projection }: Props) {
   const [etat, setEtat] = useState<Etat>({ statut: "chargement" });
   const [variante, setVariante] = useState<string | null>(null);
+  /** Repère de vérification : l'exercice des écrans a-t-il été repris (« oui » : rejoué par l'adaptateur ; « tel-quel » :
+   * l'instance des écrans elle-même), refusé (« non »), ou rien à reprendre. */
+  const [repris, setRepris] = useState<"oui" | "tel-quel" | "non" | null>(null);
   const [tirage, setTirage] = useState<{ ex: ExerciceComplet; n: number } | null>(null);
   const [saisie, setSaisie] = useState("");
   const [verdict, setVerdict] = useState<VerdictReponse | null>(null);
@@ -298,16 +379,49 @@ export default function EnonceComplet({ generatorId, chantier, titre, surtitre, 
   const idChamp = useId();
   const titreRef = useRef<HTMLHeadingElement>(null);
   const suivanteRef = useRef<HTMLButtonElement>(null);
-  const premier = useRef(true);
 
-  // Registre des adaptateurs (≈ 2 Mo) : chargé à la première ouverture de ce mode, gardé ensuite par le navigateur.
+  // Registre des adaptateurs (≈ 2 Mo) : chargé à la première ouverture de ce mode, gardé ensuite par le navigateur. Le
+  // premier exercice est préparé DANS LE MÊME rendu que l'adaptateur : le choix du type d'exercice (rendu avec lui) sait
+  // alors qu'un exercice repris des écrans est affiché et ne tire pas par-dessus.
   useEffect(() => {
     let vivant = true;
     import("../../lib/evaluationAdapterRegistry")
       .then((m) => {
         if (!vivant) return;
-        const adaptateur = m.EVALUATION_ADAPTER_REGISTRY[generatorId];
-        setEtat(adaptateur ? { statut: "pret", adaptateur } : { statut: "erreur", message: "Ce générateur n’a pas encore d’énoncé complet : reviens à « Pas à pas »." });
+        const adaptateur = m.EVALUATION_ADAPTER_REGISTRY[generatorId] as Adaptateur | undefined;
+        if (!adaptateur) {
+          setEtat({ statut: "erreur", message: "Ce générateur n’a pas encore d’énoncé complet : reviens à « Pas à pas »." });
+          return;
+        }
+        let premier: ExerciceComplet;
+        try {
+          const p = premierExercice(generatorId, adaptateur);
+          let ex: ExerciceComplet | null = null;
+          if (p.telQuel) {
+            // Instance des écrans montrée telle quelle : l'adaptateur doit la lire sans erreur, sinon nouvel exercice.
+            try {
+              ex = exerciceComplet(adaptateur, p.instance);
+              reprendreTelQuel(p.telQuel);
+              setRepris("tel-quel");
+            } catch {
+              refuserReprise();
+              const neuf = tirerInstance(generatorId, adaptateur, null);
+              preciserVarianteIndex(null);
+              ex = exerciceComplet(adaptateur, neuf);
+              setRepris("non");
+            }
+          } else {
+            preciserVarianteIndex(indiceVariante(adaptateur, p.variante));
+            ex = exerciceComplet(adaptateur, p.instance);
+            setRepris(p.repris);
+          }
+          premier = ex;
+        } catch {
+          setEtat({ statut: "erreur", message: "Cet exercice n’a pas pu se préparer : touche « Pas à pas », ou recharge la page." });
+          return;
+        }
+        setTirage({ ex: premier, n: 1 });
+        setEtat({ statut: "pret", adaptateur });
       })
       .catch(() => {
         if (vivant) setEtat({ statut: "erreur", message: "L’énoncé complet n’a pas pu se charger : vérifie ta connexion, puis recharge la page." });
@@ -319,14 +433,9 @@ export default function EnonceComplet({ generatorId, chantier, titre, surtitre, 
 
   const tirer = useCallback(
     (adaptateur: Adaptateur, v: string | null) => {
-      let instance: never;
-      // Premier exercice d'une page ouverte par le QR code d'une feuille (`?code=`) : LE MÊME exercice que la feuille.
-      const code = premier.current ? lireCodeDepuisUrl() : null;
-      premier.current = false;
       try {
-        instance = code
-          ? genererAvecCode(code, adaptateur.catalogueVariantes, () => adaptateur.genererInstance(), adaptateur.genererInstanceAvecVariante ? (id) => adaptateur.genererInstanceAvecVariante!(id) : undefined)
-          : tirerInstance(generatorId, adaptateur, v);
+        const instance = tirerInstance(generatorId, adaptateur, v);
+        preciserVarianteIndex(indiceVariante(adaptateur, v));
         const ex = exerciceComplet(adaptateur, instance);
         setTirage((t) => ({ ex, n: (t?.n ?? 0) + 1 }));
       } catch {
@@ -339,10 +448,6 @@ export default function EnonceComplet({ generatorId, chantier, titre, surtitre, 
     },
     [generatorId],
   );
-
-  useEffect(() => {
-    if (etat.statut === "pret" && !tirage) tirer(etat.adaptateur, variante);
-  }, [etat, tirage, tirer, variante]);
 
   const nouvel = () => {
     if (etat.statut !== "pret") return;
@@ -390,7 +495,7 @@ export default function EnonceComplet({ generatorId, chantier, titre, surtitre, 
   const options = useMemo(() => (etat.statut === "pret" ? variantesProposees(etat.adaptateur) : []), [etat]);
 
   return (
-    <div className="app-shell ec-shell">
+    <div className="app-shell ec-shell" data-repris={repris ?? undefined}>
       <header className="app-header">
         <p className="app-eyebrow">{surtitre}</p>
         <h1 className="app-title" ref={titreRef} tabIndex={-1}>

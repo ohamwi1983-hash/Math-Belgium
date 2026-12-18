@@ -9,6 +9,7 @@ import type { ExerciceArcSecteur, QuantiteArcSecteur } from "../5e-4h/core5e/arc
 import type { ReglagesSession5e } from "../5e-4h/core5e/session5e.types";
 import { CATALOGUE_VARIANTES_ARC_SECTEUR, genererArcSecteurAvecVariante, genererExerciceArcSecteur, genererExerciceConversion, genererExerciceDeuxVersTrois } from "../5e-4h/generateurs5e/arcsSecteurs";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { SelecteurVarianteDev } from "../5e-4h/components5e/SelecteurVarianteDev";
 
 const OPTIONS_MODE = [
@@ -49,7 +50,7 @@ import { rendreEcranDegres } from "./generateurs56/arcsSecteurs/ecransDegres56";
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionArcSecteur {
-  return demarrerSessionArcSecteur(REGLAGES_DEMO, genererExerciceArcSecteur);
+  return demarrerSessionArcSecteur(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceArcSecteur));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`, QR code de la

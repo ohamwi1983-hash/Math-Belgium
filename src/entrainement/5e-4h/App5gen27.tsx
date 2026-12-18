@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import type { ReglagesSession5e } from "./core5e/session5e.types";
 import { CATALOGUE_FAMILLES, construireAvecFamilleId, genererExerciceFonctionDerivee } from "./generateurs5e/fonctionDerivee/index";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { correctionDetailleeFonctionDerivee, lettreEcranFonctionDerivee } from "./generateurs5e/fonctionDerivee/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
@@ -49,7 +50,7 @@ import type { ValidationEtapeProps } from "../components/ValidationEcran";
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionFonctionDerivee {
-  return demarrerSessionFonctionDerivee(REGLAGES_DEMO, genererExerciceFonctionDerivee);
+  return demarrerSessionFonctionDerivee(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceFonctionDerivee));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -164,7 +165,7 @@ export function App5gen27() {
     setHistorique([]);
     setAideParPhase({});
     setNumeroGeneration((g) => g + 1);
-    setEtat(demarrerSessionFonctionDerivee(REGLAGES_DEMO, () => construireAvecFamilleId(id)));
+    setEtat(demarrerSessionFonctionDerivee(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecFamilleId(id), id)));
   }
 
   const exercice = etat.exerciceCourant;

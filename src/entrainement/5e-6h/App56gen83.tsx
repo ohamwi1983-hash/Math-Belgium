@@ -44,7 +44,7 @@ function avecMode(e: ExerciceTangente, mode: ModeDerivee): ExerciceTangente {
 }
 
 function nouvelleSession(mode: ModeDerivee): EtatSessionTangente {
-  return demarrerSessionTangentes(REGLAGES_DEMO, () => avecMode(tirerSansCasParticulier(CAS, genererExerciceTangenteLibre), mode));
+  return demarrerSessionTangentes(REGLAGES_DEMO, () => tirerSansCasParticulier(CAS, genererExerciceTangenteLibre, null, (e) => avecMode(e, mode)));
 }
 
 function sessionInitiale(): EtatSessionTangente {
@@ -142,7 +142,7 @@ export function App56gen83() {
   }
 
   function forcerVariante(id: string) {
-    repartir(demarrerSessionTangentes(REGLAGES_DEMO, () => avecMode(tirerSansCasParticulier(CAS, () => construireAvecVarianteId(id), id), mode)));
+    repartir(demarrerSessionTangentes(REGLAGES_DEMO, () => tirerSansCasParticulier(CAS, () => construireAvecVarianteId(id), id, (e) => avecMode(e, mode))));
   }
 
   function changerMode(m: ModeDerivee) {

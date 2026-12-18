@@ -3,6 +3,7 @@ import { useState } from "react";
 import { AppEcransTrigo } from "../5e-4h/components5e/AppEcransTrigo";
 import type { ConfigAppEcrans } from "../5e-4h/components5e/AppEcransTrigo";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import type { ExerciceOptimisationDistance } from "./generateurs56/optimisationDistance/core/optimisationDistance";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExercice56gen97Libre, genererExerciceOptimisationDistance } from "./generateurs56/optimisationDistance";
 import { DEFINITION_OPTIMISATION_DISTANCE } from "./generateurs56/optimisationDistance/ui/definitionOptimisationDistance";
@@ -18,7 +19,7 @@ import type { PhaseOptimisationDistance } from "./generateurs56/optimisationDist
  */
 function premierExercice(): ExerciceOptimisationDistance {
   const code = lireCodeDepuisUrl();
-  return code ? genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceOptimisationDistance, construireAvecVariante) : genererExercice56gen97Libre();
+  return code ? genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceOptimisationDistance, construireAvecVariante) : tirerSansCasParticulier(undefined, genererExercice56gen97Libre);
 }
 
 export function App56gen97() {

@@ -31,6 +31,7 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { correctionDetailleeModeliserSuite } from "./generateurs56/modeliserSuite/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
@@ -48,7 +49,7 @@ import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionModeliserSuite {
-  return demarrerSessionModeliserSuite(REGLAGES_DEMO, genererExerciceModeliserSuite);
+  return demarrerSessionModeliserSuite(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceModeliserSuite));
 }
 
 /** Première session : le code d'un exercice imprimé (`?code=XXXXXX`) en fixe le PREMIER exercice. */
@@ -137,7 +138,7 @@ export function App56gen9() {
   }
 
   function forcerVariante(id: string) {
-    reinitialiser(demarrerSessionModeliserSuite(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteModeliserSuite)));
+    reinitialiser(demarrerSessionModeliserSuite(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVarianteId(id as IdVarianteModeliserSuite), id)));
   }
 
   // Hook DEV-ONLY (même garde que `SelecteurVarianteDev`) : exercice tiré exposé pour Playwright.

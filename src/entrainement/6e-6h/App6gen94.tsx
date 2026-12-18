@@ -16,6 +16,7 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { correctionDetailleeDeuxEcritures } from "./generateurs6e/deuxEcrituresComplexe/corrigeDetaille";
 import { PHASES_DEUX_ECRITURES } from "./moteur6e/typesDeuxEcritures";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
@@ -35,7 +36,7 @@ import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionDeuxEcritures {
-  return demarrerSessionDeuxEcritures(REGLAGES_DEMO, genererExerciceDeuxEcritures);
+  return demarrerSessionDeuxEcritures(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceDeuxEcritures));
 }
 
 /** Première session : le code d'un exercice imprimé (`?code=XXXXXX`) en fixe le PREMIER exercice. */
@@ -110,7 +111,7 @@ export function App6gen94() {
   }
 
   function forcerVariante(id: string) {
-    reinitialiser(demarrerSessionDeuxEcritures(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteDeuxEcritures)));
+    reinitialiser(demarrerSessionDeuxEcritures(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVarianteId(id as IdVarianteDeuxEcritures), id)));
   }
 
   // Hook DEV-ONLY (même garde que `SelecteurVarianteDev`) : exercice tiré exposé pour Playwright.

@@ -32,11 +32,12 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionComparaisonSuites {
-  return demarrerSessionComparaisonSuites(REGLAGES_DEMO, genererExerciceComparaisonSuites);
+  return demarrerSessionComparaisonSuites(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceComparaisonSuites));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -136,7 +137,7 @@ export function App5gen18() {
     setHistoriqueTableau(null);
     setAideUtiliseeTableau(false);
     setNumeroSession((n) => n + 1);
-    setEtat(demarrerSessionComparaisonSuites(REGLAGES_DEMO, () => construireAvecFamilleId(id as FamilleComparaisonSuites)));
+    setEtat(demarrerSessionComparaisonSuites(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecFamilleId(id as FamilleComparaisonSuites), id)));
   }
 
   const exercice = etat.exerciceCourant;

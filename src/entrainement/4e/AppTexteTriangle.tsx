@@ -6,6 +6,7 @@ import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeTexteTriangle } from "./generateurs/texteTriangle/corrigeDetaille";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import { activerAide, demarrer, ecranSuivant, soumettre, tentativesMax, typeEcran, type EtatTexteTriangle } from "./moteur/sessionTexteTriangle";
 import { NOMBRE_ECRANS, type TypeEcran } from "./moteur/modeleTexteTriangle";
 import {
@@ -50,7 +51,7 @@ import type { ValidationEtapeProps } from "../components/ValidationEcran";
 
 function exerciceInitial(): ExerciceTexteTriangle {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceTexteTriangle();
+  if (!code) return tirerSansCasParticulier(undefined, genererExerciceTexteTriangle);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceTexteTriangle, construireAvecVariante);
 }
 
@@ -214,7 +215,7 @@ export function AppTexteTriangle() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
-      recommencer(genererExerciceTexteTriangle());
+      recommencer(tirerSansCasParticulier(undefined, genererExerciceTexteTriangle));
       return;
     }
     setEtat(ecranSuivant(etat));
@@ -326,7 +327,7 @@ export function AppTexteTriangle() {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">Du texte au triangle : problèmes en contexte</h1>
         <p className="app-subtitle">Chapitre 5 — Cercle trigonométrique et triangles quelconques</p>
-        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(tirerSansCasParticulier(undefined, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">

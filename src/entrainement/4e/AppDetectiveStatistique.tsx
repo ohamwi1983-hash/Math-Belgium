@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { ExerciceDetectiveStatistique, IdDescriptionStatistique } from "./core/detectiveStatistique.types";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceDetectiveStatistique } from "./generateurs/detectiveStatistique";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeDetectiveStatistique } from "./generateurs/detectiveStatistique/corrigeDetaille";
@@ -49,7 +50,7 @@ import type { ValidationEtapeProps } from "../components/ValidationEcran";
 
 function exerciceInitial(): ExerciceDetectiveStatistique {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceDetectiveStatistique();
+  if (!code) return tirerSansCasParticulier(undefined, genererExerciceDetectiveStatistique);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceDetectiveStatistique, construireAvecVariante);
 }
 
@@ -121,7 +122,7 @@ export function AppDetectiveStatistique() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
-      recommencer(genererExerciceDetectiveStatistique());
+      recommencer(tirerSansCasParticulier(undefined, genererExerciceDetectiveStatistique));
       return;
     }
     setEtat(ecranSuivant(etat));
@@ -256,7 +257,7 @@ export function AppDetectiveStatistique() {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">{"Détective d'erreurs\u00a0: statistique"}</h1>
         <p className="app-subtitle">Chapitre 4 — Statistique descriptive</p>
-        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(tirerSansCasParticulier(undefined, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">

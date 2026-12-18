@@ -4,6 +4,7 @@ import type { ExerciceSigneRacines, VerdictSignes } from "./core/signeRacines.ty
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceSigneRacines } from "./generateurs/signeRacines";
 import { correctionDetailleeSigneRacines } from "./generateurs/signeRacines/corrigeDetaille";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 import { activerAide, demarrer, ecranSuivant, soumettre, tentativesMaxEcran, type EtatSigneRacines } from "./moteur/sessionSigneRacines";
@@ -31,7 +32,7 @@ import type { ValidationEtapeProps } from "../components/ValidationEcran";
 
 function exerciceInitial(): ExerciceSigneRacines {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceSigneRacines();
+  if (!code) return tirerSansCasParticulier(undefined, genererExerciceSigneRacines);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceSigneRacines, construireAvecVariante);
 }
 
@@ -87,7 +88,7 @@ export function AppSigneRacines() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
-      recommencer(genererExerciceSigneRacines());
+      recommencer(tirerSansCasParticulier(undefined, genererExerciceSigneRacines));
       return;
     }
     setEtat(ecranSuivant(etat));
@@ -170,7 +171,7 @@ export function AppSigneRacines() {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">Signe des racines sans les calculer</h1>
         <p className="app-subtitle">Chapitre 2 — Équations et inéquations du second degré</p>
-        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(tirerSansCasParticulier(undefined, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">
