@@ -1,7 +1,8 @@
 // Copie 5e (6h) de `5e-4h/App5gen3.tsx` (56gen54 ← 5gen3, chantier D1 « Limites et asymptotes » du 04/12/2026) — copiée pour que les deux années puissent diverger.
 import type { PropsAncienne } from "./commun56/AppMixte56";
 import { AppMixte56 } from "./commun56/AppMixte56";
-import { CATALOGUE_NOUVEAU_54, DEFINITION_NOUVEAU_54, estDpi, estNouveau54, genererNouveau54, varianteNouveau54 } from "./generateurs56/composerFonctions/mixte56";
+import { CATALOGUE_PAIRES } from "./generateurs56/composerFonctions/paires56";
+import { CATALOGUE_DPI_56, CATALOGUE_NOUVEAU_54, DEFINITION_NOUVEAU_54, estDpi, estNouveau54, genererNouveau54, varianteNouveau54 } from "./generateurs56/composerFonctions/mixte56";
 import type { ExerciceNouveau54, PhaseNouveau54 } from "./generateurs56/composerFonctions/mixte56";
 import { useState, type ReactNode } from "react";
 import type { ReglagesSession5e } from "../5e-4h/core5e/session5e.types";
@@ -368,6 +369,15 @@ export function genererExercice56gen54Libre(): ExerciceComposerFonctions | Exerc
   return Math.random() < 1 / 3 ? genererNouveau54() : genererExerciceComposerFonctions();
 }
 
+/** Même loi que `genererExercice56gen54Libre`, la variante tirée d'abord (hors graine) : une variante ajoutée une fois sur
+ * trois (paires du manuel deux fois sur trois, à parts égales — `genererPaires` ; domaine par l'image une fois sur trois, à
+ * parts égales — `genererExerciceDomaineParImage`), sinon `null` (tirage d'origine, celui de l'adaptateur). */
+export function varianteLibre56gen54(): string | null {
+  if (Math.random() >= 1 / 3) return null;
+  const parmi = Math.random() < 2 / 3 ? CATALOGUE_PAIRES : CATALOGUE_DPI_56;
+  return parmi[Math.floor(Math.random() * parmi.length)]!.id;
+}
+
 export function variante56gen54(id: string): ExerciceComposerFonctions | ExerciceNouveau54 {
   return id.startsWith("paires-") || id.startsWith("image-") ? varianteNouveau54(id) : construireAvecComboSensTire(id);
 }
@@ -378,6 +388,7 @@ export function App56gen54() {
       catalogue={CATALOGUE_56GEN54}
       genererLibreAdaptateur={genererExerciceComposerFonctions}
       genererLibre={genererExercice56gen54Libre}
+      varianteLibre={varianteLibre56gen54}
       genererVariante={variante56gen54}
       estNouvelle={estNouveau54}
       casParticulier={CAS}

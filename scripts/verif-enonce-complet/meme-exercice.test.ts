@@ -14,6 +14,11 @@ import { EVALUATION_ADAPTER_REGISTRY } from '../../src/lib/evaluationAdapterRegi
 import { tirerInstance } from '../../src/lib/enonceComplet'
 import { avecGraine, genererAvecCode, lireCodeDepuisUrl } from '../../src/entrainement/export/codeExercice'
 import { tirerSansCasParticulier, casParticulierFacultatif } from '../../src/entrainement/export/casParticulierFacultatif'
+import { construireAvecVarianteId as construireOmbre, genererExerciceOmbreSoleil, varianteLibreAppliOmbreSoleil } from '../../src/entrainement/4e/generateurs/ombreSoleil'
+import { construireAvecVariante as construireParallelisme, genererExerciceDemontrerParallelisme, varianteLibreAppliDemontrerParallelisme } from '../../src/entrainement/4e/generateurs/demontrerParallelisme'
+import { profilDemontrerParallelisme } from '../../src/entrainement/4e/generateurs/demontrerParallelisme/profil'
+import { varianteLibre56gen54, variante56gen54 } from '../../src/entrainement/5e-6h/App56gen54'
+import { genererExerciceComposerFonctions } from '../../src/entrainement/5e-6h/generateurs56/composerFonctions'
 import {
   codeDeReprise,
   controlerReprise,
@@ -136,6 +141,40 @@ marquerTour('gen1|2')
 preparerReprise('gen1|3', null)
 marquerTour('gen1|3')
 verifier(repriseDuTour() === null, 'rien à reprendre : aucune reprise')
+
+// ---------------------------------------------------------------- 5. P → E des tirages libres « variante d'abord »
+// gen41, gen103, 56gen54 tirent, en « Pas à pas », des variantes que le tirage libre de l'adaptateur ne tire pas : la
+// variante est tirée d'abord et notée avec la graine ; « Énoncé complet » rejoue (graine, indice de la variante dans SON
+// catalogue) — même empreinte attendue, pour chaque tirage, et loi des variantes inchangée.
+{
+  const cas: { id: string; libre: () => string | null; variante: (v: string) => unknown; adapt: () => unknown; profil?: unknown; part: [string[], number] }[] = [
+    { id: 'gen41', libre: varianteLibreAppliOmbreSoleil, variante: (v) => construireOmbre(v as never), adapt: genererExerciceOmbreSoleil, part: [['solidePose'], 1 / 4] },
+    { id: 'gen103', libre: varianteLibreAppliDemontrerParallelisme, variante: construireParallelisme, adapt: genererExerciceDemontrerParallelisme, profil: casParticulierFacultatif('gen103', profilDemontrerParallelisme), part: [['alignes'], 1 / 3] },
+    { id: '56gen54', libre: varianteLibre56gen54, variante: variante56gen54, adapt: genererExerciceComposerFonctions, part: [[], 1 / 3] },
+  ]
+  for (const c of cas) {
+    const a = (EVALUATION_ADAPTER_REGISTRY as Record<string, { catalogueVariantes?: { id: string }[]; genererInstance: () => unknown; genererInstanceAvecVariante?: (id: string) => unknown }>)[c.id]!
+    page(c.id)
+    marquerTour(`${c.id}|0`)
+    let memes = 0
+    let ajoutees = 0
+    const N = 300
+    for (let i = 0; i < N; i++) {
+      const v = c.libre()
+      const x = v !== null ? tirerSansCasParticulier(c.profil as never, () => c.variante(v), v) : tirerSansCasParticulier(c.profil as never, c.adapt)
+      if (v !== null) ajoutees++
+      const e = exerciceAffiche(c.id)!
+      const idx = e.varianteId === null ? null : (a.catalogueVariantes ?? []).findIndex((w) => w.id === e.varianteId)
+      if (idx === -1) continue
+      const rejoue = genererAvecCode({ graine: e.graine, varianteIndex: idx }, a.catalogueVariantes, () => a.genererInstance(), a.genererInstanceAvecVariante ? (id) => a.genererInstanceAvecVariante!(id) : undefined)
+      if (signatureInstance(rejoue) === signatureInstance(x)) memes++
+    }
+    verifier(memes === N, `${c.id} : Pas à pas → Énoncé complet, ${memes} / ${N} rejoués à l'identique`)
+    const p = ajoutees / N
+    verifier(Math.abs(p - c.part[1]) < 0.09, `${c.id} : variantes ajoutées ${(p * 100).toFixed(0)} % (attendu ≈ ${(c.part[1] * 100).toFixed(0)} %)`)
+    console.log(`  ${c.id} : ${memes} / ${N} rejoués, variantes ajoutées ${(p * 100).toFixed(0)} %`)
+  }
+}
 
 console.log(`\nMême exercice : ${ok} vérifications réussies, ${echecs.length} échec(s).`)
 if (echecs.length) process.exit(1)

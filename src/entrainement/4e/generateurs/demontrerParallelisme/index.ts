@@ -694,3 +694,10 @@ export function genererExerciceDemontrerParallelisme(): ExerciceDemontrerParalle
 export function genererExerciceDemontrerParallelismeLibre(): ExerciceDemontrerParallelisme {
   return Math.random() < 1 / 3 ? genererAlignes() : genererExerciceDemontrerParallelisme();
 }
+
+/** Même loi que `genererExerciceDemontrerParallelismeLibre`, la VARIANTE tirée d'abord (hors graine) : « alignes » une fois
+ * sur trois, sinon `null` (= tirage libre de l'adaptateur). L'appli tire ensuite l'instance sous une graine notée avec cette
+ * variante : « Énoncé complet » la rejoue à l'identique (demande du professeur du 18/12/2026). */
+export function varianteLibreAppliDemontrerParallelisme(): VarianteDemontrerParallelisme | null {
+  return Math.random() < 1 / 3 ? "alignes" : null;
+}

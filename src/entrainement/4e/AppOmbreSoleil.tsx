@@ -16,8 +16,8 @@ import {
   tentativesMaxEcran,
 } from "./moteur/sessionOmbreSoleil";
 import type { EtatSessionOmbreSoleil, PhaseOmbreSoleil } from "./moteur/typesOmbreSoleil";
-import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceOmbreSoleil, genererExerciceOmbreSoleilLibre } from "./generateurs/ombreSoleil";
-import type { VarianteOmbreSoleil } from "./core/ombreSoleil.types";
+import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceOmbreSoleil, varianteLibreAppliOmbreSoleil } from "./generateurs/ombreSoleil";
+import type { ExerciceOmbreSoleil, VarianteOmbreSoleil } from "./core/ombreSoleil.types";
 import { SelecteurVarianteDev } from "./components/SelecteurVarianteDev";
 import { EtapeConclusionOmbreSoleil } from "./components/EtapeConclusionOmbreSoleil";
 import { EtapeDirectionInconnue } from "./components/EtapeDirectionInconnue";
@@ -34,7 +34,7 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
-import { sansCasParticulier } from "../export/casParticulierFacultatif";
+import { sansCasParticulier, tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 
 const CONSIGNE_GENERALE = "Détermine l'ombre portée au soleil.";
 
@@ -47,10 +47,16 @@ const REGLAGES_DEMO: ReglagesSession = {
   affichageExplication: true,
 };
 
-/** Tirage libre de l'appli : l'ombre d'un solide posé au sol une fois sur quatre
- * (`genererExerciceOmbreSoleilLibre`) ; un `?code=` imprimé reste tiré comme par l'adaptateur. */
+/** Tirage libre de l'appli : l'ombre d'un solide posé au sol une fois sur quatre (même loi que
+ * `genererExerciceOmbreSoleilLibre`) ; la variante est tirée D'ABORD et notée avec la graine, pour que « Énoncé complet »
+ * rejoue le même exercice (`varianteLibreAppliOmbreSoleil`). Un `?code=` imprimé reste tiré comme par l'adaptateur. */
+function tirerLibre(): ExerciceOmbreSoleil {
+  const v = varianteLibreAppliOmbreSoleil();
+  return v ? tirerSansCasParticulier(undefined, () => construireAvecVarianteId(v), v) : tirerSansCasParticulier(undefined, genererExerciceOmbreSoleil);
+}
+
 function nouvelleSession(): EtatSessionOmbreSoleil {
-  return demarrerSessionOmbreSoleil(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceOmbreSoleilLibre));
+  return demarrerSessionOmbreSoleil(REGLAGES_DEMO, tirerLibre);
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER

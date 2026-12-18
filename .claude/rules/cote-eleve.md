@@ -1258,8 +1258,16 @@ résolution détaillée. Rien ne change pour qui reste en « Pas à pas » (déf
     P. Mesuré le 18/12/2026 (build de production, 610 générateurs) : P→E 609 / 610 (557 rejoués par l'adaptateur, 52
     montrés tels quels), P→E→P identique 609 / 610, E→P (énoncé complet → écrans → énoncé complet identique) 610 / 610, type
     choisi P→E 604 / 604 et retour identique 603 / 604 ; 0 erreur console. Écarts (toujours un REPLI sur un nouvel exercice,
-    jamais un autre exercice montré comme le même) : gen41 et, d'un tirage à l'autre, 56gen54, gen103 (forme d'instance non
-    reconnue : P→E refusé) ; 5gen3 (type « combo::sens » : au retour, le sens est retiré au hasard) et, parfois, 5gen28,
+    jamais un autre exercice montré comme le même) : 5gen3 (type « combo::sens » : au retour, le sens est retiré au hasard) et, parfois, 5gen28,
     5gen29, 56gen83, 56gen87 (type choisi sur un seul des deux axes : une autre variante du type au retour). `?code=` d'une
     feuille, projection : 30 / 30 (`--extra`). Le texte des « Pas à pas » comparé ici est rendu par l'appli : les nombres
     propres aux écrans (graduations, compteurs) ne sont qu'un contrôle de vraisemblance.
+  - **Tirage libre « variante d'abord »** (18/12/2026, demande du professeur : gen41, gen103, 56gen54, les trois écarts P→E du
+    premier passage — forme d'instance non reconnue par l'échantillonnage du (b)) : l'appli tire D'ABORD la variante, hors
+    graine, avec la MÊME loi que son `…Libre` (`varianteLibreAppliOmbreSoleil` : « solidePose » une fois sur quatre ;
+    `varianteLibreAppliDemontrerParallelisme` : « alignes » une fois sur trois ; `App56gen54::varianteLibre56gen54` : une
+    variante ajoutée une fois sur trois, paires ⁄ domaine par l'image comme `genererNouveau54`), sinon `null` = tirage libre de
+    l'adaptateur ; l'instance est tirée sous une graine notée AVEC cette variante → (a) la rejoue à l'identique. `AppMixte56` :
+    prop facultative `varianteLibre` (absente : `genererLibre`, comme avant). `?code=` et papier inchangés. Test : section 5 de
+    `meme-exercice.test.ts` (300 tirages par générateur rejoués à l'identique, part des variantes ajoutées contrôlée).
+    Même remède pour tout autre générateur qui retomberait en (b)⁄(c).

@@ -1,7 +1,7 @@
 import { Fragment, useState } from "react";
 import type { ReactNode } from "react";
 import type { ExerciceDemontrerParallelisme } from "./core/demontrerParallelisme.types";
-import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceDemontrerParallelisme, genererExerciceDemontrerParallelismeLibre } from "./generateurs/demontrerParallelisme";
+import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceDemontrerParallelisme, varianteLibreAppliDemontrerParallelisme } from "./generateurs/demontrerParallelisme";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 import { activerAide, demarrer, ecranSuivant, nombreEcrans, type EtatDemontrerParallelisme } from "./moteur/sessionDemontrerParallelisme";
 import {
@@ -57,9 +57,16 @@ const CAS = casParticulierFacultatif("gen103", profilDemontrerParallelisme);
  * que l'adaptateur.
  */
 
+/** Tirage libre de l'appli (même loi que `genererExerciceDemontrerParallelismeLibre`) : la variante est tirée D'ABORD et
+ * notée avec la graine, pour que « Énoncé complet » rejoue le même exercice (demande du professeur du 18/12/2026). */
+function tirerLibre(): ExerciceDemontrerParallelisme {
+  const v = varianteLibreAppliDemontrerParallelisme();
+  return v ? tirerSansCasParticulier(CAS, () => construireAvecVariante(v), v) : tirerSansCasParticulier(CAS, genererExerciceDemontrerParallelisme);
+}
+
 function exerciceInitial(): ExerciceDemontrerParallelisme {
   const code = lireCodeDepuisUrl();
-  if (!code) return tirerSansCasParticulier(CAS, genererExerciceDemontrerParallelismeLibre);
+  if (!code) return tirerLibre();
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceDemontrerParallelisme, construireAvecVariante);
 }
 
@@ -129,7 +136,7 @@ export function AppDemontrerParallelisme() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
-      recommencer(tirerSansCasParticulier(CAS, genererExerciceDemontrerParallelismeLibre));
+      recommencer(tirerLibre());
       return;
     }
     setEtat(ecranSuivant(etat));

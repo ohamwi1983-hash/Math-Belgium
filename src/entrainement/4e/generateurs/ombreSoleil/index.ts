@@ -1052,3 +1052,10 @@ export function genererExerciceOmbreSoleil(): ExerciceOmbreSoleil {
 export function genererExerciceOmbreSoleilLibre(): ExerciceOmbreSoleil {
   return Math.random() < 1 / 4 ? construireSolidePose() : genererExerciceOmbreSoleil();
 }
+
+/** Même loi que `genererExerciceOmbreSoleilLibre`, la VARIANTE tirée d'abord (hors graine) : « solidePose » une fois sur
+ * quatre, sinon `null` (= tirage libre de l'adaptateur). L'appli tire ensuite l'instance sous une graine notée avec cette
+ * variante : « Énoncé complet » la rejoue à l'identique (même fonction, même graine — demande du professeur du 18/12/2026). */
+export function varianteLibreAppliOmbreSoleil(): VarianteOmbreSoleil | null {
+  return Math.random() < 1 / 4 ? "solidePose" : null;
+}

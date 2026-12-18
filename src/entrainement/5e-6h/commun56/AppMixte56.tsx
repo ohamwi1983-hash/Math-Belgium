@@ -52,6 +52,11 @@ interface Props<A, N, P extends string, Q extends string = P> {
   /** Config du socle d'écrans pour les nouvelles variantes (sans `premierExercice` ni crochets). */
   configNouvelle: Omit<ConfigAppEcrans<N, P>, "premierExercice" | "auNouvelExercice" | "auChoixVariante" | "catalogue" | "genererLibre" | "genererVariante">;
   genererLibreNouvelle: () => N;
+  /** Facultatif : tirage libre de l'appli décomposé, la VARIANTE tirée d'abord (hors graine) — un id du catalogue, ou `null`
+   * pour le tirage libre de l'adaptateur (`genererLibreAdaptateur`). Même loi que `genererLibre`, mais l'exercice est noté
+   * avec sa variante : « Énoncé complet » le rejoue à l'identique (demande du professeur du 18/12/2026). Absent :
+   * `genererLibre`, comme avant. */
+  varianteLibre?: () => string | null;
   /** « Voie 1 » (`.claude/rules/saisie-reponses.md`) : la nouvelle variante passe par LES ÉCRANS D'ORIGINE de la
    * copie (`AppVoie156`) au lieu du socle d'écrans. `definitionEcran` : définition propre à l'écran (consignes
    * d'écran, phases scindées…) ; absente : `configNouvelle.definition`. Le papier lit toujours la définition
@@ -64,14 +69,19 @@ interface Props<A, N, P extends string, Q extends string = P> {
 }
 
 export function AppMixte56<A, N, P extends string, Q extends string = P>(props: Props<A, N, P, Q>) {
+  const tirerLibre = (): A | N => {
+    if (!props.varianteLibre) return tirerSansCasParticulier(props.casParticulier, props.genererLibre);
+    const v = props.varianteLibre();
+    return v !== null ? tirerSansCasParticulier(props.casParticulier, () => props.genererVariante(v), v) : tirerSansCasParticulier<A | N>(props.casParticulier, props.genererLibreAdaptateur);
+  };
   const [courant, setCourant] = useState<{ x: A | N; cle: number }>(() => {
     const code = lireCodeDepuisUrl();
-    const x = code ? genererAvecCode<A | N>(code, props.catalogue, props.genererLibreAdaptateur, props.genererVariante) : tirerSansCasParticulier(props.casParticulier, props.genererLibre);
+    const x = code ? genererAvecCode<A | N>(code, props.catalogue, props.genererLibreAdaptateur, props.genererVariante) : tirerLibre();
     return { x, cle: 0 };
   });
   const controle: ControleMixte = {
     catalogue: props.catalogue,
-    suivant: () => setCourant((c) => ({ x: tirerSansCasParticulier(props.casParticulier, props.genererLibre), cle: c.cle + 1 })),
+    suivant: () => setCourant((c) => ({ x: tirerLibre(), cle: c.cle + 1 })),
     variante: (id) => setCourant((c) => ({ x: tirerSansCasParticulier(props.casParticulier, () => props.genererVariante(id), id), cle: c.cle + 1 })),
   };
   if (props.estNouvelle(courant.x) && props.voie1) {
