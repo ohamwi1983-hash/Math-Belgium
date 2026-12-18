@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { ExerciceCirculaire, ExerciceDiagrammesTrompeurs, ExerciceTrompeurBarres, ExerciceTrompeurCirculaire, Manipulation } from "./core/diagrammesTrompeurs.types";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceDiagrammesTrompeurs } from "./generateurs/diagrammesTrompeurs";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeDiagrammesTrompeurs } from "./generateurs/diagrammesTrompeurs/corrigeDetaille";
@@ -35,7 +36,7 @@ import type { ValidationEtapeProps } from "../components/ValidationEcran";
 
 function exerciceInitial(): ExerciceDiagrammesTrompeurs {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceDiagrammesTrompeurs();
+  if (!code) return tirerSansCasParticulier(undefined, genererExerciceDiagrammesTrompeurs);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceDiagrammesTrompeurs, construireAvecVariante);
 }
 
@@ -159,7 +160,7 @@ export function AppDiagrammesTrompeurs() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
-      recommencer(genererExerciceDiagrammesTrompeurs());
+      recommencer(tirerSansCasParticulier(undefined, genererExerciceDiagrammesTrompeurs));
       return;
     }
     setEtat(ecranSuivant(etat));
@@ -247,7 +248,7 @@ export function AppDiagrammesTrompeurs() {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">Diagrammes et graphiques trompeurs</h1>
         <p className="app-subtitle">Chapitre 4 — Statistique descriptive</p>
-        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(tirerSansCasParticulier(undefined, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">

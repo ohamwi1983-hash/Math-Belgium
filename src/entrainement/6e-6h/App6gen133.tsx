@@ -16,6 +16,7 @@ import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 import type { FragmentConsigne } from "../export/genererFeuilleExercices";
 import type { Exercice133, Phase133 } from "./core6e/representerConique";
@@ -55,7 +56,7 @@ const aideEnFragments = (a: AideEcran | null): FragmentConsigne[] => (a ? ([...a
 export function App6gen133() {
   const [etat, setEtat] = useState<Etat>(() => {
     const code = lireCodeDepuisUrl();
-    if (!code) return demarrerSessionEcrans(def, REGLAGES, genererExercice133);
+    if (!code) return demarrerSessionEcrans(def, REGLAGES, sansCasParticulier(undefined, genererExercice133));
     return demarrerSessionEcrans(def, REGLAGES, () => genererAvecCode(code, CATALOGUE_133, genererExercice133, construireAvecVariante133));
   });
   const [enAttente, setEnAttente] = useState<{ etatSuivant: Etat; revele: boolean } | null>(null);
@@ -108,7 +109,7 @@ export function App6gen133() {
   function suivant() {
     if (!enAttente) return;
     if (enAttente.etatSuivant.terminee) {
-      reinitialiser(demarrerSessionEcrans(def, REGLAGES, genererExercice133));
+      reinitialiser(demarrerSessionEcrans(def, REGLAGES, sansCasParticulier(undefined, genererExercice133)));
       return;
     }
     setEtat(enAttente.etatSuivant);
@@ -157,7 +158,7 @@ export function App6gen133() {
         <p className="app-eyebrow">6e — Entraînement</p>
         <h1 className="app-title">Représenter une conique</h1>
         <p className="app-subtitle">Chapitre 10 — Les coniques</p>
-        <SelecteurVarianteDev options={CATALOGUE_133} onGenerer={(id) => reinitialiser(demarrerSessionEcrans(def, REGLAGES, () => construireAvecVariante133(id)))} />
+        <SelecteurVarianteDev options={CATALOGUE_133} onGenerer={(id) => reinitialiser(demarrerSessionEcrans(def, REGLAGES, sansCasParticulier(undefined, () => construireAvecVariante133(id), id)))} />
         <ProgressionPuces segments={segments} onSegmentClick={(i) => setFicheOuverte(i)} />
       </header>
       <main className="card">

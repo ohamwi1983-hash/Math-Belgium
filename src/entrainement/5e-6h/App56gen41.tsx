@@ -3,6 +3,7 @@ import { useState } from "react";
 import { AppEcransTrigo } from "../5e-4h/components5e/AppEcransTrigo";
 import type { ConfigAppEcrans } from "../5e-4h/components5e/AppEcransTrigo";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import type { ExerciceRelevesSinusoide } from "./generateurs56/relevesSinusoide/core/relevesSinusoide";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExercice56gen41Libre, genererExerciceRelevesSinusoide } from "./generateurs56/relevesSinusoide";
 import type { IdVarianteReleves } from "./generateurs56/relevesSinusoide";
@@ -19,7 +20,7 @@ const VARIANTE = (id: string) => construireAvecVarianteId(id as IdVarianteReleve
 
 function premierExercice(): ExerciceRelevesSinusoide {
   const code = lireCodeDepuisUrl();
-  return code ? genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceRelevesSinusoide, VARIANTE) : genererExercice56gen41Libre();
+  return code ? genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceRelevesSinusoide, VARIANTE) : tirerSansCasParticulier(undefined, genererExercice56gen41Libre);
 }
 
 export function App56gen41() {

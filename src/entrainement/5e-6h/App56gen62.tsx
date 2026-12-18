@@ -3,6 +3,7 @@ import { useState } from "react";
 import { AppEcransTrigo } from "../5e-4h/components5e/AppEcransTrigo";
 import type { ConfigAppEcrans } from "../5e-4h/components5e/AppEcransTrigo";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import type { ExerciceFonctionAsymptotes } from "./generateurs56/fonctionAsymptotes/core/fonctionAsymptotes";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExercice56gen62Libre, genererExerciceFonctionAsymptotes } from "./generateurs56/fonctionAsymptotes";
 import { DEFINITION_FONCTION_ASYMPTOTES } from "./generateurs56/fonctionAsymptotes/ui/definitionFonctionAsymptotes";
@@ -17,7 +18,7 @@ import type { PhaseFonctionAsymptotes } from "./generateurs56/fonctionAsymptotes
  */
 function premierExercice(): ExerciceFonctionAsymptotes {
   const code = lireCodeDepuisUrl();
-  return code ? genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceFonctionAsymptotes, construireAvecVarianteId) : genererExercice56gen62Libre();
+  return code ? genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceFonctionAsymptotes, construireAvecVarianteId) : tirerSansCasParticulier(undefined, genererExercice56gen62Libre);
 }
 
 export function App56gen62() {

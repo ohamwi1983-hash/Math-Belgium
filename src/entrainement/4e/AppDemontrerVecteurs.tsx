@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { ExerciceDemontrerVecteurs, IdBase, IdConclusion } from "./core/demontrerVecteurs.types";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceDemontrerVecteurs } from "./generateurs/demontrerVecteurs";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import { activerAide, demarrer, ecranSuivant, soumettre, tentativesMaxEcran, type EtatDemontrerVecteurs } from "./moteur/sessionDemontrerVecteurs";
 import {
   diagnostiquerColinearite,
@@ -69,7 +70,7 @@ import { correctionDetailleeDemontrerVecteurs } from "./generateurs/demontrerVec
 
 function exerciceInitial(): ExerciceDemontrerVecteurs {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceDemontrerVecteurs();
+  if (!code) return tirerSansCasParticulier(undefined, genererExerciceDemontrerVecteurs);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceDemontrerVecteurs, construireAvecVariante);
 }
 
@@ -137,7 +138,7 @@ export function AppDemontrerVecteurs() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
-      recommencer(genererExerciceDemontrerVecteurs());
+      recommencer(tirerSansCasParticulier(undefined, genererExerciceDemontrerVecteurs));
       return;
     }
     setEtat(ecranSuivant(etat));
@@ -281,7 +282,7 @@ export function AppDemontrerVecteurs() {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">Démontrer avec des vecteurs</h1>
         <p className="app-subtitle">Chapitre 6 — Calcul vectoriel</p>
-        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(tirerSansCasParticulier(undefined, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">

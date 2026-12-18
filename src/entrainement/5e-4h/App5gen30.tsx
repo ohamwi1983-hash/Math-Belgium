@@ -40,6 +40,7 @@ import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { formatEnteteColonnesTableauFPrime, formatEnteteColonnesTableauFSeconde, formatReponseAttenduePhaseLatex, LIBELLE_ECRAN_LECTURE_GRAPHIQUE_DERIVEES } from "./ui5e/formatLectureGraphiqueDerivees";
 import { LIBELLE_TYPE_ASYMPTOTE } from "./ui5e/formatLectureGraphiqueLimites";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { correctionDetailleeLectureGraphiqueDerivees, lettreEcranLectureGraphiqueDerivees } from "./generateurs5e/lectureGraphiqueDerivees/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
@@ -47,7 +48,7 @@ import { lignesDeLEtape } from "../export/corrigeTableau";
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionLectureGraphiqueDerivees {
-  return demarrerSessionLectureGraphiqueDerivees(REGLAGES_DEMO, genererExerciceLectureGraphiqueDerivees);
+  return demarrerSessionLectureGraphiqueDerivees(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceLectureGraphiqueDerivees));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -196,7 +197,7 @@ export function App5gen30() {
         <p className="app-subtitle">Chapitre 5 — Dérivées et applications</p>
         <ProgressionPuces segments={calculerSegmentsProgression(etatPuces, aideParPhase, etatPuces.terminee)} onSegmentClick={(index) => setFicheOuverteIndex(index)} />
       </header>
-      <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => repartir(demarrerSessionLectureGraphiqueDerivees(REGLAGES_DEMO, () => construireAvecVarianteId(id)))} />
+      <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => repartir(demarrerSessionLectureGraphiqueDerivees(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVarianteId(id), id)))} />
       <main className="card">
         <div className="card-body">
           <RecapitulatifPanel entrees={calculerRecapitulatifLectureGraphiqueDerivees(etat)} />

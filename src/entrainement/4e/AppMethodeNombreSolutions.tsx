@@ -4,6 +4,7 @@ import type { ExerciceMethodeNombreSolutions, IdAffirmation, MethodeRapide } fro
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceMethodeNombreSolutions } from "./generateurs/methodeNombreSolutions";
 import { correctionDetailleeMethodeNombreSolutions } from "./generateurs/methodeNombreSolutions/corrigeDetaille";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 import { activerAide, demarrer, ecranSuivant, soumettre, tentativesMaxEcran, type EtatMethodeNombreSolutions } from "./moteur/sessionMethodeNombreSolutions";
@@ -34,7 +35,7 @@ import type { ValidationEtapeProps } from "../components/ValidationEcran";
 
 function exerciceInitial(): ExerciceMethodeNombreSolutions {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceMethodeNombreSolutions();
+  if (!code) return tirerSansCasParticulier(undefined, genererExerciceMethodeNombreSolutions);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceMethodeNombreSolutions, construireAvecVariante);
 }
 
@@ -103,7 +104,7 @@ export function AppMethodeNombreSolutions() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
-      recommencer(genererExerciceMethodeNombreSolutions());
+      recommencer(tirerSansCasParticulier(undefined, genererExerciceMethodeNombreSolutions));
       return;
     }
     setEtat(ecranSuivant(etat));
@@ -213,7 +214,7 @@ export function AppMethodeNombreSolutions() {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">Méthode et nombre de solutions</h1>
         <p className="app-subtitle">Chapitre 2 — Équations et inéquations du second degré</p>
-        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(tirerSansCasParticulier(undefined, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">

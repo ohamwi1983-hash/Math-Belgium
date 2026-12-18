@@ -19,6 +19,7 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { correctionDetailleeProprietesLogarithme } from "./generateurs64/proprietesLogarithme/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
@@ -26,7 +27,7 @@ import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionProprietesLogarithme {
-  return demarrerSessionProprietesLogarithme(REGLAGES_DEMO, genererExerciceProprietesLogarithme);
+  return demarrerSessionProprietesLogarithme(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceProprietesLogarithme));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -119,7 +120,7 @@ export function App64gen4() {
     setHistorique([]);
     setAideUtiliseeParPhase({});
     setNumeroExercice((n) => n + 1);
-    setEtat(demarrerSessionProprietesLogarithme(REGLAGES_DEMO, () => construireAvecVarianteId(id)));
+    setEtat(demarrerSessionProprietesLogarithme(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVarianteId(id), id)));
   }
 
   const exercice = etat.exerciceCourant;

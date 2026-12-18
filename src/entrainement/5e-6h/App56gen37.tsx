@@ -8,6 +8,7 @@ import { NOMS, fenetre, type ExerciceAssocierCourbes } from "./generateurs56/ass
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceAssocierCourbes } from "./generateurs56/associerCourbes";
 import { correctionDetailleeAssocierCourbes } from "./generateurs56/associerCourbes/corrigeDetaille";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import { TENTATIVES_CHOIX } from "../5e-4h/moteur5e/sessionEcransTrig";
 import { CONSIGNE_GENERALE, TITRES_ECRANS, aidesEcran, consignesEcrans, enonceExercice, explicationChoix, expressionNommee, reponseEcran } from "./generateurs56/associerCourbes/ui/formatAssocierCourbes";
 import { figureCourbe } from "./generateurs56/associerCourbes/ui/figureAssocierCourbes";
@@ -28,7 +29,7 @@ import { Katex } from "../5e-4h/components/Katex";
 
 function exerciceInitial(): ExerciceAssocierCourbes {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceAssocierCourbes();
+  if (!code) return tirerSansCasParticulier(undefined, genererExerciceAssocierCourbes);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceAssocierCourbes, construireAvecVariante);
 }
 

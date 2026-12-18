@@ -34,6 +34,7 @@ import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeTriangleLies } from "./generateurs/triangleLies/corrigeDetaille";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 
 const REGLAGES_DEMO: ReglagesSession = {
   nombreExercices: 1,
@@ -43,7 +44,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionTriangleLies {
-  return demarrerSessionTriangleLies(REGLAGES_DEMO, genererExerciceTriangleLies);
+  return demarrerSessionTriangleLies(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceTriangleLies));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`, QR code de la
@@ -172,7 +173,7 @@ export function AppTriangleLies() {
     setHistorique([]);
     setFicheOuverteIndex(null);
     setNumeroExercice((n) => n + 1);
-    setEtat(demarrerSessionTriangleLies(REGLAGES_DEMO, () => construireAvecFamilleId(familleId as FamilleTriangleLies)));
+    setEtat(demarrerSessionTriangleLies(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecFamilleId(familleId as FamilleTriangleLies), familleId)));
   }
 
   const exercice = etat.exerciceCourant;

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { AppEcransTrigo } from "../5e-4h/components5e/AppEcransTrigo";
 import type { ConfigAppEcrans } from "../5e-4h/components5e/AppEcransTrigo";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import type { ExerciceDetectiveDerivees } from "./generateurs56/detectiveDerivees/core/detectiveDerivees.types";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExercice56gen94Libre, genererExerciceDetectiveDerivees } from "./generateurs56/detectiveDerivees";
 import { DEFINITION_DETECTIVE_DERIVEES } from "./generateurs56/detectiveDerivees/ui/definitionDetectiveDerivees";
@@ -17,7 +18,7 @@ import type { PhaseDetectiveDerivees } from "./generateurs56/detectiveDerivees/u
  */
 function premierExercice(): ExerciceDetectiveDerivees {
   const code = lireCodeDepuisUrl();
-  return code ? genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceDetectiveDerivees, construireAvecVariante) : genererExercice56gen94Libre();
+  return code ? genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceDetectiveDerivees, construireAvecVariante) : tirerSansCasParticulier(undefined, genererExercice56gen94Libre);
 }
 
 export function App56gen94() {

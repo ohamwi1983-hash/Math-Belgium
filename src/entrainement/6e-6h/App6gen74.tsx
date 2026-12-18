@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { ReactNode } from "react";
 import type { ReglagesSession6e } from "./core6e/session6e.types";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeArbreTableauEffectifs, lettreEcranArbreTableau } from "./generateurs6e/arbreTableauEffectifs/corrigeDetaille";
@@ -48,7 +49,7 @@ import { FicheReponseEcran } from "../components/FicheReponseEcran";
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionArbreTableauEffectifs {
-  return demarrerSessionArbreTableauEffectifs(REGLAGES_DEMO, genererExerciceArbreTableauEffectifs);
+  return demarrerSessionArbreTableauEffectifs(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceArbreTableauEffectifs));
 }
 
 /** Première session : si l'URL porte `?code=` (QR code d'une feuille d'exercices ou d'une
@@ -126,7 +127,7 @@ export function App6gen74() {
     setHistorique([]);
     setAideParPhase({});
     setGeneration((g) => g + 1);
-    setEtat(demarrerSessionArbreTableauEffectifs(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteArbreTableauEffectifs)));
+    setEtat(demarrerSessionArbreTableauEffectifs(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVarianteId(id as IdVarianteArbreTableauEffectifs), id)));
   }
 
   // Hook DEV-ONLY : expose l'instance tirée pour la vérification Playwright (jamais lu par l'appli).

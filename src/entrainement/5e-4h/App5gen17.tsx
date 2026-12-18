@@ -92,6 +92,7 @@ import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { Katex } from "./components/Katex";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
@@ -155,7 +156,7 @@ const PHASES_CALCULATRICE_LISTE = new Set<PhaseSuiteClassique>([
 ]);
 
 function nouvelleSession(): EtatSessionSuiteClassique {
-  return demarrerSessionSuiteClassique(REGLAGES_DEMO, genererExerciceSuiteClassique);
+  return demarrerSessionSuiteClassique(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceSuiteClassique));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -442,7 +443,7 @@ export function App5gen17() {
     setHistorique([]);
     setAideUtiliseeParPhase({});
     setNumeroSession((n) => n + 1);
-    setEtat(demarrerSessionSuiteClassique(REGLAGES_DEMO, () => construireAvecScenarioId(id as ScenarioSuiteClassique)));
+    setEtat(demarrerSessionSuiteClassique(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecScenarioId(id as ScenarioSuiteClassique), id)));
   }
 
   const exercice = etat.exerciceCourant;

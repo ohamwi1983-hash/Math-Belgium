@@ -5,6 +5,7 @@ import type { ReglagesSession5e } from "./core5e/session5e.types";
 import { CATALOGUE_PROBLEMES_CONTEXTE, construireProblemeContexteAvecVariante, genererExerciceProblemeContexte } from "./generateurs5e/problemesContexte";
 import { SelecteurVarianteDev } from "./components5e/SelecteurVarianteDev";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { correctionDetailleeProblemesContexte, lettrePhaseContexte } from "./generateurs5e/problemesContexte/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
@@ -105,7 +106,7 @@ import type {
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionProblemeContexte {
-  return demarrerSessionProblemeContexte(REGLAGES_DEMO, genererExerciceProblemeContexte);
+  return demarrerSessionProblemeContexte(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceProblemeContexte));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -481,7 +482,7 @@ export function App5gen5() {
     setHistorique([]);
     setAideUtiliseeParPhase({});
     setFicheOuverteIndex(null);
-    setEtat(demarrerSessionProblemeContexte(REGLAGES_DEMO, () => construireProblemeContexteAvecVariante(id)));
+    setEtat(demarrerSessionProblemeContexte(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireProblemeContexteAvecVariante(id), id)));
   }
 
   const exercice = etat.exerciceCourant;

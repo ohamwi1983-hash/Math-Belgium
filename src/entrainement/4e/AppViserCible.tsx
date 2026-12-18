@@ -5,6 +5,7 @@ import { latex, texte, lettreEtape, lignesDeLEtape } from "../export/corrigeTabl
 import type { ExerciceViserCible, OptionVecteur, VerdictDirect } from "./core/viserCible.types";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceViserCible } from "./generateurs/viserCible";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import { activerAide, demarrer, ecransDe, ecranSuivant, soumettre, tentativesMax, typeEcran, type EtatViserCible, type TypeEcranViserCible } from "./moteur/sessionViserCible";
 import {
   composantesInversees,
@@ -71,7 +72,7 @@ import { correctionDetailleeViserCible } from "./generateurs/viserCible/corrigeD
 
 function exerciceInitial(): ExerciceViserCible {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceViserCible();
+  if (!code) return tirerSansCasParticulier(undefined, genererExerciceViserCible);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceViserCible, construireAvecVariante);
 }
 
@@ -162,7 +163,7 @@ export function AppViserCible() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
-      recommencer(genererExerciceViserCible());
+      recommencer(tirerSansCasParticulier(undefined, genererExerciceViserCible));
       return;
     }
     setEtat(ecranSuivant(etat));
@@ -352,7 +353,7 @@ export function AppViserCible() {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">Viser une cible : trajectoires rectilignes</h1>
         <p className="app-subtitle">Chapitre 6 — Calcul vectoriel</p>
-        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(tirerSansCasParticulier(undefined, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">

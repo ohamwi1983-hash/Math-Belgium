@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import type { ExerciceDeuxPlans, ExercicePositionsPlans } from "./core/positionsPlans.types";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExercicePositionsPlans } from "./generateurs/positionsPlans";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import { activerAide, demarrer, ecranSuivant, nombreEcrans, type EtatPositionsPlans } from "./moteur/sessionPositionsPlans";
 import {
   conclusionTroisPlans,
@@ -47,7 +48,7 @@ import type { ValidationEtapeProps } from "../components/ValidationEcran";
 
 function exerciceInitial(): ExercicePositionsPlans {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExercicePositionsPlans();
+  if (!code) return tirerSansCasParticulier(undefined, genererExercicePositionsPlans);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExercicePositionsPlans, construireAvecVariante);
 }
 
@@ -139,7 +140,7 @@ export function AppPositionsPlans() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
-      recommencer(genererExercicePositionsPlans());
+      recommencer(tirerSansCasParticulier(undefined, genererExercicePositionsPlans));
       return;
     }
     setEtat(ecranSuivant(etat));
@@ -217,7 +218,7 @@ export function AppPositionsPlans() {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">Positions de deux plans et de trois plans</h1>
         <p className="app-subtitle">Chapitre 8 — Géométrie dans l'espace</p>
-        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(tirerSansCasParticulier(undefined, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">

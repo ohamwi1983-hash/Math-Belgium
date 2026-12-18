@@ -19,6 +19,7 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import type { NatureCircuit } from "./core6e/impedancesComplexes";
 import { correctionDetailleeImpedances } from "./generateurs6e/impedancesComplexes/corrigeDetaille";
 import { PHASES_IMPEDANCES } from "./moteur6e/typesImpedances";
@@ -38,7 +39,7 @@ import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionImpedances {
-  return demarrerSessionImpedances(REGLAGES_DEMO, genererExerciceImpedances);
+  return demarrerSessionImpedances(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceImpedances));
 }
 
 /** Première session : le code d'un exercice imprimé (`?code=XXXXXX`) en fixe le PREMIER exercice. */
@@ -115,7 +116,7 @@ export function App6gen96() {
   }
 
   function forcerVariante(id: string) {
-    reinitialiser(demarrerSessionImpedances(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteImpedances)));
+    reinitialiser(demarrerSessionImpedances(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVarianteId(id as IdVarianteImpedances), id)));
   }
 
   // Hook DEV-ONLY (même garde que `SelecteurVarianteDev`) : exercice tiré exposé pour Playwright.

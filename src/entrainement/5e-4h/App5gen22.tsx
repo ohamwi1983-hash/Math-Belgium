@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import type { ReglagesSession5e } from "./core5e/session5e.types";
 import { CATALOGUE_FAMILLES, construireAvecFamilleId, genererExerciceLectureGraphiqueLimites } from "./generateurs5e/lectureGraphiqueLimites";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { SelecteurVarianteDev } from "./components5e/SelecteurVarianteDev";
 import {
   NIVEAU_AIDE_MAX_LECTURE_GRAPHIQUE,
@@ -33,7 +34,7 @@ import { FicheReponseEcran } from "../components/FicheReponseEcran";
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionLectureGraphiqueLimites {
-  return demarrerSessionLectureGraphiqueLimites(REGLAGES_DEMO, genererExerciceLectureGraphiqueLimites);
+  return demarrerSessionLectureGraphiqueLimites(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceLectureGraphiqueLimites));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -181,7 +182,7 @@ export function App5gen22() {
           setEnAttente(null);
           setHistorique([]);
           setNumeroGeneration((g) => g + 1);
-          setEtat(demarrerSessionLectureGraphiqueLimites(REGLAGES_DEMO, () => construireAvecFamilleId(id)));
+          setEtat(demarrerSessionLectureGraphiqueLimites(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecFamilleId(id), id)));
         }}
       />
       <main className="card">

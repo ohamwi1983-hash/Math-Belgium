@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { ExerciceConstructionParabole } from "./core/constructionParabole.types";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceConstructionParabole } from "./generateurs/constructionParabole";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import {
   TENTATIVES_MAX_CONSTRUCTION,
   activerAide,
@@ -37,7 +38,7 @@ import { correctionDetailleeConstructionParabole } from "./generateurs/construct
  */
 function exerciceInitial(): ExerciceConstructionParabole {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceConstructionParabole();
+  if (!code) return tirerSansCasParticulier(undefined, genererExerciceConstructionParabole);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceConstructionParabole, construireAvecVarianteId);
 }
 
@@ -104,7 +105,7 @@ export function AppConstructionParabole() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
-      recommencer(genererExerciceConstructionParabole());
+      recommencer(tirerSansCasParticulier(undefined, genererExerciceConstructionParabole));
       return;
     }
     setEtat(ecranSuivant(etat));
@@ -148,7 +149,7 @@ export function AppConstructionParabole() {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">Construction de la parabole au compas et à l'équerre</h1>
         <p className="app-subtitle">Chapitre 7 — Géométrie analytique plane</p>
-        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(construireAvecVarianteId(id))} />
+        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(tirerSansCasParticulier(undefined, () => construireAvecVarianteId(id), id))} />
       </header>
 
       <main className="card">

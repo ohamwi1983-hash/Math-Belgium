@@ -4,6 +4,7 @@ import type { ExerciceDetectiveFonction, IdDescriptionFonction } from "./core/de
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceDetectiveFonction } from "./generateurs/detectiveFonction";
 import { correctionDetailleeDetectiveFonction } from "./generateurs/detectiveFonction/corrigeDetaille";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 import { NOMBRE_ECRANS, activerAide, demarrer, ecranSuivant, soumettre, tentativesMaxEcran, type EtatDetectiveFonction as Etat } from "./moteur/sessionDetectiveFonction";
@@ -34,7 +35,7 @@ import type { ValidationEtapeProps } from "../components/ValidationEcran";
 
 function exerciceInitial(): ExerciceDetectiveFonction {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceDetectiveFonction();
+  if (!code) return tirerSansCasParticulier(undefined, genererExerciceDetectiveFonction);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceDetectiveFonction, construireAvecVariante);
 }
 
@@ -98,7 +99,7 @@ export function AppDetectiveFonction() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
-      recommencer(genererExerciceDetectiveFonction());
+      recommencer(tirerSansCasParticulier(undefined, genererExerciceDetectiveFonction));
       return;
     }
     setEtat(ecranSuivant(etat));
@@ -209,7 +210,7 @@ export function AppDetectiveFonction() {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">{"Détective d'erreurs : fonction du second degré"}</h1>
         <p className="app-subtitle">Chapitre 1 — La fonction du second degré</p>
-        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(tirerSansCasParticulier(undefined, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">

@@ -10,6 +10,7 @@ import type { EtatSessionPolygonesArcsSecteurs, PhasePolygonesArcsSecteurs } fro
 import type { ReglagesSession5e } from "../5e-4h/core5e/session5e.types";
 import { CATALOGUE_VARIANTES_POLYGONES, construireAvecPresence, genererExercicePolygonesArcsSecteurs, genererPolygonesAvecVariante } from "./generateurs56/polygonesArcsSecteurs";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { SelecteurVarianteDev } from "../5e-4h/components5e/SelecteurVarianteDev";
 
 const OPTIONS_PRESENCE = [
@@ -54,7 +55,7 @@ import { rendreEcranInscrit } from "./generateurs56/polygonesArcsSecteurs/ecrans
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionPolygonesArcsSecteurs {
-  return demarrerSessionPolygonesArcsSecteurs(REGLAGES_DEMO, genererExercicePolygonesArcsSecteurs);
+  return demarrerSessionPolygonesArcsSecteurs(REGLAGES_DEMO, sansCasParticulier(undefined, genererExercicePolygonesArcsSecteurs));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`, QR code de la

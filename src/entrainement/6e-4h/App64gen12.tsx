@@ -26,6 +26,7 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 
 /**
  * `6gen90` — « Échelles logarithmiques : rapports et sommes » (6e, chapitre 3, section
@@ -38,7 +39,7 @@ import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionEchelles {
-  return demarrerSessionEchelles(REGLAGES_DEMO, genererExerciceEchellesLogarithmiques);
+  return demarrerSessionEchelles(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceEchellesLogarithmiques));
 }
 
 /** Première session : le code d'un exercice imprimé (`?code=XXXXXX`) en fixe le PREMIER exercice. */
@@ -121,7 +122,7 @@ export function App64gen12() {
   }
 
   function forcerVariante(id: string) {
-    reinitialiser(demarrerSessionEchelles(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteEchelles)));
+    reinitialiser(demarrerSessionEchelles(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVarianteId(id as IdVarianteEchelles), id)));
   }
 
   // Hook DEV-ONLY (même garde que `SelecteurVarianteDev`) : exercice tiré exposé pour Playwright.

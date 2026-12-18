@@ -16,7 +16,7 @@ import { figureCercleRadians } from "./generateurs56/anglesRadians/ui/figureCerc
 import { CoqueTrig5e } from "../5e-4h/components5e/CoqueTrig5e";
 import { EtapeChampsTrig5e, EtapeChoixTrig5e, SaisieTrig } from "../5e-4h/components5e/EtapesTrig5e";
 import { RenduFragments } from "../4e/components/RenduFragments";
-import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { casParticulierFacultatif, tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import { profilAnglesRadians } from "./generateurs56/anglesRadians/profil";
 
 /** Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026) : profil de l'adaptateur mixte. */
@@ -37,7 +37,7 @@ const CAS = casParticulierFacultatif<ExerciceAnglesRadians | ExercicePrincipale>
 
 function exerciceInitial(): ExerciceAnglesRadians {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceAnglesRadians();
+  if (!code) return tirerSansCasParticulier(undefined, genererExerciceAnglesRadians);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceAnglesRadians, construireAvecVariante);
 }
 

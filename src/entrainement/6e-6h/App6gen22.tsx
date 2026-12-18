@@ -4,6 +4,7 @@ import type { ReglagesSession6e } from "./core6e/session6e.types";
 import type { ExerciceLogarithmesProblemes } from "./core6e/logarithmesProblemes.types";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceLogarithmesProblemes } from "./generateurs6e/logarithmesProblemes";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import {
   NIVEAU_AIDE_MAX,
   activerAideSuivante,
@@ -85,7 +86,7 @@ function placeholderAEcran3(exercice: ExerciceLogarithmesProblemes): string {
 }
 
 function nouvelleSession(): EtatSessionLogarithmesProblemes {
-  return demarrerSessionLogarithmesProblemes(REGLAGES_DEMO, genererExerciceLogarithmesProblemes);
+  return demarrerSessionLogarithmesProblemes(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceLogarithmesProblemes));
 }
 
 /** Première session : l'exercice imprimé sur une feuille (`?code=XXXXXX`) s'il y en a un — MÊMES
@@ -170,7 +171,7 @@ export function App6gen22() {
     setHistorique([]);
     setFicheOuverteIndex(null);
     setNumeroExercice((n) => n + 1);
-    setEtat(demarrerSessionLogarithmesProblemes(REGLAGES_DEMO, () => construireAvecVarianteId(id)));
+    setEtat(demarrerSessionLogarithmesProblemes(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVarianteId(id), id)));
   }
 
   const exercice = etat.exerciceCourant;

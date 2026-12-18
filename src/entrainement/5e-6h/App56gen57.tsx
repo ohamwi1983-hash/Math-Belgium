@@ -68,7 +68,7 @@ import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 import type { ValidationEtapeProps } from "../components/ValidationEcran";
 import { DEFINITION_LIMITE_MANUEL_ECRAN, rendreEcranLimiteManuel } from "./generateurs56/limitesReconnaissance/ecransManuel57";
-import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
 import { profilLimite } from "../5e-4h/generateurs5e/profilsEvaluationLimites20-21";
 
 /** Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026) : profil de l'adaptateur mixte. */
@@ -77,7 +77,7 @@ const CAS = casParticulierFacultatif<ExerciceLimite | ExerciceLimiteManuel>("56g
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionLimite {
-  return demarrerSessionLimite(REGLAGES_DEMO, genererExerciceLimite);
+  return demarrerSessionLimite(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceLimite));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -207,7 +207,7 @@ export function App56gen57Ancienne({ premier, controle }: PropsAncienne<Exercice
     setHistorique([]);
     setAideParPhase({});
     setNumeroGeneration((g) => g + 1);
-    setEtat(demarrerSessionLimite(REGLAGES_DEMO, () => construireAvecFamilleId(id)));
+    setEtat(demarrerSessionLimite(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecFamilleId(id), id)));
   }
 
   const exercice = etat.exerciceCourant;

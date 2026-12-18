@@ -21,6 +21,7 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { PHASES_INTEGRALE_GRAPHIQUE } from "./generateurs64/integraleGraphique/moteur/typesIntegraleGraphique";
 import { correctionDetailleeIntegraleGraphique } from "./generateurs64/integraleGraphique/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
@@ -37,7 +38,7 @@ import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionIntegraleGraphique {
-  return demarrerSessionIntegraleGraphique(REGLAGES_DEMO, genererExerciceIntegraleGraphique);
+  return demarrerSessionIntegraleGraphique(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceIntegraleGraphique));
 }
 
 /** Première session : le code d'un exercice imprimé (`?code=XXXXXX`) en fixe le PREMIER exercice. */
@@ -128,7 +129,7 @@ export function App64gen20() {
   }
 
   function forcerVariante(id: string) {
-    reinitialiser(demarrerSessionIntegraleGraphique(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteIntegraleGraphique)));
+    reinitialiser(demarrerSessionIntegraleGraphique(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVarianteId(id as IdVarianteIntegraleGraphique), id)));
   }
 
   // Hook DEV-ONLY (même garde que `SelecteurVarianteDev`) : exercice tiré exposé pour Playwright.

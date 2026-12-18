@@ -36,7 +36,7 @@ import { lignesDeLEtape } from "../export/corrigeTableau";
 import { rendreEcranManuel } from "./generateurs56/parametresSinusoide/ecransManuel56";
 import { DEFINITION_MANUEL_ECRAN } from "./generateurs56/parametresSinusoide/manuel56";
 import type { PhaseManuelEcran } from "./generateurs56/parametresSinusoide/manuel56";
-import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
 import { profilParametresSinusoide, PARAMETRES_SINUSOIDE } from "../5e-4h/generateurs5e/profilsEvaluationTrigonometrie";
 
 /** Tirages neufs sans cas particulier (« cas particulier facultatif partout », 10/12/2026) : profil de l'adaptateur mixte. */
@@ -45,7 +45,7 @@ const CAS = casParticulierFacultatif<ExerciceParametresSinusoide | ExerciceManue
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionParametresSinusoide {
-  return demarrerSessionParametresSinusoide(REGLAGES_DEMO, genererExerciceParametresSinusoide);
+  return demarrerSessionParametresSinusoide(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceParametresSinusoide));
 }
 
 /** Première session : si l'URL porte un code d'exercice (QR code d'une feuille, `?code=`), rouvre
@@ -191,7 +191,7 @@ export function App56gen34Ancienne({ premier, controle }: PropsAncienne<Exercice
     setHistorique([]);
     setAideUtiliseeParPhase({});
     setFicheOuverteIndex(null);
-    setEtat(demarrerSessionParametresSinusoide(REGLAGES_DEMO, () => construireAvecFormeId(id as FormeAffichageSinusoide)));
+    setEtat(demarrerSessionParametresSinusoide(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecFormeId(id as FormeAffichageSinusoide), id)));
   }
 
   const exercice = etat.exerciceCourant;

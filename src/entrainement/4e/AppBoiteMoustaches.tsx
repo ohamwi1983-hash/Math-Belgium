@@ -3,6 +3,7 @@ import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeBoiteMoustaches, lettrePhaseBoiteMoustaches } from "./generateurs/boiteMoustaches/corrigeDetaille";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import type { ReactNode } from "react";
 import type { ReglagesSession } from "./core/session.types";
 import {
@@ -51,7 +52,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionBoiteMoustaches {
-  return demarrerSessionBoiteMoustaches(REGLAGES_DEMO, genererExerciceBoiteMoustaches);
+  return demarrerSessionBoiteMoustaches(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceBoiteMoustaches));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`, QR code de la
@@ -131,7 +132,7 @@ export function AppBoiteMoustaches() {
     setEnAttente(null);
     setHistorique([]);
     setFicheOuverteIndex(null);
-    setEtat(demarrerSessionBoiteMoustaches(REGLAGES_DEMO, () => construireAvecVarianteId(id as VarianteBoiteMoustaches)));
+    setEtat(demarrerSessionBoiteMoustaches(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVarianteId(id as VarianteBoiteMoustaches), id)));
   }
 
   const exercice = etat.exerciceCourant;

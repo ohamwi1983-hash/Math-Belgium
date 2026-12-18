@@ -18,6 +18,7 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { correctionDetailleeSommeInfinie } from "./generateurs5e/sommeInfinieSituation/corrigeDetaille";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
@@ -34,7 +35,7 @@ import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionSommeInfinie {
-  return demarrerSessionSommeInfinie(REGLAGES_DEMO, genererExerciceSommeInfinie);
+  return demarrerSessionSommeInfinie(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceSommeInfinie));
 }
 
 /** Première session : le code d'un exercice imprimé (`?code=XXXXXX`) en fixe le PREMIER exercice. */
@@ -105,7 +106,7 @@ export function App5gen48() {
   }
 
   function forcerVariante(id: string) {
-    reinitialiser(demarrerSessionSommeInfinie(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteSommeInfinie)));
+    reinitialiser(demarrerSessionSommeInfinie(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVarianteId(id as IdVarianteSommeInfinie), id)));
   }
 
   // Hook DEV-ONLY (même garde que `SelecteurVarianteDev`) : exercice tiré exposé pour Playwright.

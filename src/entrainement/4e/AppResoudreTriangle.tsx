@@ -7,6 +7,7 @@ import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeResoudreTriangle } from "./generateurs/resoudreTriangle/corrigeDetaille";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import { NOMBRE_ECRANS, activerAide, demarrer, ecranSuivant, soumettre, tentativesMaxEcran, type EtatResoudreTriangle } from "./moteur/sessionResoudreTriangle";
 import { SOMMETS, plusGrandAngle, premiereLoi, type EtapeResolution } from "./moteur/resolutionTriangle";
 import { nombreFrLatex } from "./ui/nombreFr";
@@ -66,7 +67,7 @@ import type { ValidationEtapeProps } from "../components/ValidationEcran";
 
 function exerciceInitial(): ExerciceResoudreTriangle {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceResoudreTriangle();
+  if (!code) return tirerSansCasParticulier(undefined, genererExerciceResoudreTriangle);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceResoudreTriangle, construireAvecVariante);
 }
 
@@ -138,7 +139,7 @@ export function AppResoudreTriangle() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
-      recommencer(genererExerciceResoudreTriangle());
+      recommencer(tirerSansCasParticulier(undefined, genererExerciceResoudreTriangle));
       return;
     }
     setEtat(ecranSuivant(etat));
@@ -249,7 +250,7 @@ export function AppResoudreTriangle() {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">Résoudre complètement un triangle</h1>
         <p className="app-subtitle">Chapitre 5 — Cercle trigonométrique et triangles quelconques</p>
-        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(tirerSansCasParticulier(undefined, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { ExercicePerspectiveCavaliere, PointDessin } from "./core/perspectiveCavaliere.types";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExercicePerspectiveCavaliere } from "./generateurs/perspectiveCavaliere";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import { acquerir, activerAide, aPlacer, demarrer, echec, ecranSuivant, tentativesMax, type EtatPerspectiveCavaliere } from "./moteur/sessionPerspectiveCavaliere";
 import { aimanter, diagnostiquerSommet, sommet, verifierAretes, type BilanAretes } from "./moteur/verificationPerspectiveCavaliere";
 import {
@@ -47,7 +48,7 @@ import { correctionDetailleePerspectiveCavaliere } from "./generateurs/perspecti
 
 function exerciceInitial(): ExercicePerspectiveCavaliere {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExercicePerspectiveCavaliere();
+  if (!code) return tirerSansCasParticulier(undefined, genererExercicePerspectiveCavaliere);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExercicePerspectiveCavaliere, construireAvecVariante);
 }
 
@@ -149,7 +150,7 @@ export function AppPerspectiveCavaliere() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
-      recommencer(genererExercicePerspectiveCavaliere());
+      recommencer(tirerSansCasParticulier(undefined, genererExercicePerspectiveCavaliere));
       return;
     }
     setEtat(ecranSuivant(etat));
@@ -245,7 +246,7 @@ export function AppPerspectiveCavaliere() {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">Dessiner en perspective cavalière</h1>
         <p className="app-subtitle">Chapitre 8 — Géométrie dans l'espace</p>
-        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(tirerSansCasParticulier(undefined, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">

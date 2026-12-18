@@ -34,6 +34,7 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeParadoxes, lettreEcranParadoxes } from "./generateurs6e/paradoxesProbabilites/corrigeDetaille";
@@ -49,7 +50,7 @@ import { correctionDetailleeParadoxes, lettreEcranParadoxes } from "./generateur
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionParadoxes {
-  return demarrerSessionParadoxes(REGLAGES_DEMO, genererExerciceParadoxesProbabilites);
+  return demarrerSessionParadoxes(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceParadoxesProbabilites));
 }
 
 /** Première session : le code d'un exercice imprimé (`?code=XXXXXX`) en fixe le PREMIER exercice. */
@@ -141,7 +142,7 @@ export function App6gen76() {
   }
 
   function forcerVariante(id: string) {
-    reinitialiser(demarrerSessionParadoxes(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteParadoxesProbabilites)));
+    reinitialiser(demarrerSessionParadoxes(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVarianteId(id as IdVarianteParadoxesProbabilites), id)));
   }
 
   // Hook DEV-ONLY (même garde que `SelecteurVarianteDev`) : exercice tiré exposé pour Playwright.

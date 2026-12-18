@@ -3,6 +3,7 @@ import { useState } from "react";
 import { AppEcransTrigo } from "../5e-4h/components5e/AppEcransTrigo";
 import type { ConfigAppEcrans } from "../5e-4h/components5e/AppEcransTrigo";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import type { ExerciceTableauLimites } from "./generateurs56/tableauLimitesGraphique/core/tableauLimitesGraphique";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExercice56gen61Libre, genererExerciceTableauLimites } from "./generateurs56/tableauLimitesGraphique";
 import { DEFINITION_TABLEAU_LIMITES } from "./generateurs56/tableauLimitesGraphique/ui/definitionTableauLimites";
@@ -16,7 +17,7 @@ import type { PhaseTableauLimites } from "./generateurs56/tableauLimitesGraphiqu
  */
 function premierExercice(): ExerciceTableauLimites {
   const code = lireCodeDepuisUrl();
-  return code ? genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceTableauLimites, construireAvecVarianteId) : genererExercice56gen61Libre();
+  return code ? genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceTableauLimites, construireAvecVarianteId) : tirerSansCasParticulier(undefined, genererExercice56gen61Libre);
 }
 
 export function App56gen61() {

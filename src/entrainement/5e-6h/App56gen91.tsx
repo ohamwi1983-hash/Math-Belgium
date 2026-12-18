@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { AppEcransTrigo } from "../5e-4h/components5e/AppEcransTrigo";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import type { ConfigAppEcrans } from "../5e-4h/components5e/AppEcransTrigo";
 import type { ExerciceGraphiqueDerivee } from "./generateurs56/graphiqueDerivee/core/graphiqueDerivee";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExercice56gen91Libre, genererExerciceGraphiqueDerivee } from "./generateurs56/graphiqueDerivee";
@@ -30,7 +31,7 @@ const CONFIG: ConfigAppEcrans<ExerciceGraphiqueDerivee, string> = {
 export function App56gen91() {
   const [premier] = useState(() => {
     const code = lireCodeDepuisUrl();
-    return code ? genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceGraphiqueDerivee, construireAvecVarianteId) : genererExercice56gen91Libre();
+    return code ? genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceGraphiqueDerivee, construireAvecVarianteId) : tirerSansCasParticulier(undefined, genererExercice56gen91Libre);
   });
   return <AppEcransTrigo config={{ ...CONFIG, premierExercice: premier }} />;
 }

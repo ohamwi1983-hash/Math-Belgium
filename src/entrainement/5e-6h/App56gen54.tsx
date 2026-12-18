@@ -60,7 +60,7 @@ import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { ecranClos, saisieEnLatex, segmentsDepuisHistorique, type EcranClos } from "../4e/ui/historiqueProgression";
 import type { ReponseCondition } from "./generateurs56/composerFonctions/moteur/verificationComposerFonctions";
 import { rendreEcranNouveau54, texteSaisieNouveau54 } from "./generateurs56/composerFonctions/ecransNouveau54";
-import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { casParticulierFacultatif, sansCasParticulier } from "../export/casParticulierFacultatif";
 import { profilComposerFonctions } from "../5e-4h/generateurs5e/profilsEvaluationFonctions3-4";
 import { profilDomaineParImage } from "./generateurs56/composerFonctions/domaineParImage/profil";
 
@@ -70,7 +70,7 @@ const CAS = casParticulierFacultatif<ExerciceComposerFonctions | ExerciceNouveau
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionComposerFonctions {
-  return demarrerSessionComposerFonctions(REGLAGES_DEMO, genererExerciceComposerFonctions);
+  return demarrerSessionComposerFonctions(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceComposerFonctions));
 }
 
 /** `?code=` (QR code des feuilles) : rouvre EXACTEMENT l'instance imprimée — même catalogue et mêmes

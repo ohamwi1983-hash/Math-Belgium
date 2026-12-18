@@ -16,6 +16,7 @@ import {
 import type { EtatSessionApplicationPhysique, PhaseApplicationPhysique } from "./moteur/typesApplicationPhysique";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceApplicationPhysique } from "./generateurs/applicationPhysique";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import type { VarianteApplicationPhysique } from "./core/applicationPhysique.types";
 import {
   calculerRecapitulatifApplicationPhysique,
@@ -42,7 +43,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionApplicationPhysique {
-  return demarrerSessionApplicationPhysique(REGLAGES_DEMO, genererExerciceApplicationPhysique);
+  return demarrerSessionApplicationPhysique(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceApplicationPhysique));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`, QR code de la
@@ -175,7 +176,7 @@ export function AppApplicationPhysique() {
     setEnAttente(null);
     setHistorique([]);
     setNumeroExercice((n) => n + 1);
-    setEtat(demarrerSessionApplicationPhysique(REGLAGES_DEMO, () => construireAvecVarianteId(varianteId as VarianteApplicationPhysique)));
+    setEtat(demarrerSessionApplicationPhysique(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVarianteId(varianteId as VarianteApplicationPhysique), varianteId)));
   }
 
   const exercice = etat.exerciceCourant;

@@ -3,6 +3,7 @@ import { NOMS, fenetre, type ExerciceAssocierCourbes } from "./moteur5e/modeleAs
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceAssocierCourbes } from "./generateurs5e/associerCourbes";
 import { correctionDetailleeAssocierCourbes } from "./generateurs5e/associerCourbes/corrigeDetaille";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier, tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import { TENTATIVES_CHOIX } from "./moteur5e/sessionEcransTrig";
 import { CONSIGNE_GENERALE, TITRES_ECRANS, aidesEcran, consignesEcrans, enonceExercice, explicationChoix, expressionNommee, reponseEcran } from "./ui5e/formatAssocierCourbes";
 import { figureCourbe } from "./ui5e/figureAssocierCourbes";
@@ -23,7 +24,7 @@ import { Katex } from "./components/Katex";
 
 function exerciceInitial(): ExerciceAssocierCourbes {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceAssocierCourbes();
+  if (!code) return tirerSansCasParticulier(undefined, genererExerciceAssocierCourbes);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceAssocierCourbes, construireAvecVariante);
 }
 
@@ -44,8 +45,8 @@ export function App5gen53() {
       idDebug="__debug5gen53"
       catalogue={CATALOGUE_VARIANTES}
       exerciceInitial={exerciceInitial}
-      genererLibre={genererExerciceAssocierCourbes}
-      genererVariante={construireAvecVariante}
+      genererLibre={sansCasParticulier(undefined, genererExerciceAssocierCourbes)}
+      genererVariante={(id: string) => tirerSansCasParticulier(undefined, () => construireAvecVariante(id as Parameters<typeof construireAvecVariante>[0]), id)}
       nombreEcrans={() => 4}
       titreEcran={(_, i) => TITRES_ECRANS[i]!}
       tentativesMax={() => TENTATIVES_CHOIX}

@@ -2,6 +2,7 @@ import { Fragment, useState } from "react";
 import type { ReactNode } from "react";
 import type { CatalogueVarianteEntree, EtapeCorrection, FragmentConsigne } from "../../export/genererFeuilleExercices";
 import { genererAvecCode, lireCodeDepuisUrl } from "../../export/codeExercice";
+import { tirerSansCasParticulier } from "../../export/casParticulierFacultatif";
 import { lettreEtape, lignesDeLEtape } from "../../export/corrigeTableau";
 import { CorrigeDetailleEcran } from "../../components/CorrigeDetailleEcran";
 import { ProgressionPuces } from "../../components/ProgressionPuces";
@@ -142,7 +143,7 @@ export function AppEspaceLotH<E>(props: PropsAppEspace<E>) {
   const { titre, sousTitre, catalogue, generer, construireAvecVariante } = props;
   const [exercice, setExercice] = useState<E>(() => {
     const code = lireCodeDepuisUrl();
-    return code ? genererAvecCode(code, catalogue, generer, construireAvecVariante) : generer();
+    return code ? genererAvecCode(code, catalogue, generer, construireAvecVariante) : tirerSansCasParticulier(undefined, generer);
   });
   const [ecran, setEcran] = useState(0);
   const [etat, setEtat] = useState<EtatEcran>(() => etatVide(undefined));
@@ -173,7 +174,7 @@ export function AppEspaceLotH<E>(props: PropsAppEspace<E>) {
 
   function suivant() {
     if (ecran >= tous.length - 1) {
-      recommencer(generer());
+      recommencer(tirerSansCasParticulier(undefined, generer));
       return;
     }
     setEcran(ecran + 1);
@@ -387,7 +388,7 @@ export function AppEspaceLotH<E>(props: PropsAppEspace<E>) {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">{titre}</h1>
         <p className="app-subtitle">{sousTitre}</p>
-        <SelecteurVarianteDev options={catalogue} onGenerer={(id) => recommencer(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={catalogue} onGenerer={(id) => recommencer(tirerSansCasParticulier(undefined, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">

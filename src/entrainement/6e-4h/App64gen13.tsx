@@ -38,6 +38,7 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 
 /**
  * `6gen89` — « Linéariser des données : du tableau au modèle » (chapitre 3 de 6e, section
@@ -50,7 +51,7 @@ import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
 const REGLAGES_DEMO: ReglagesSession6e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionLinearisation {
-  return demarrerSessionLinearisation(REGLAGES_DEMO, genererExerciceLinearisation);
+  return demarrerSessionLinearisation(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceLinearisation));
 }
 
 /** Première session : le code d'un exercice imprimé (`?code=XXXXXX`) en fixe le PREMIER exercice. */
@@ -137,7 +138,7 @@ export function App64gen13() {
   }
 
   function forcerVariante(id: string) {
-    reinitialiser(demarrerSessionLinearisation(REGLAGES_DEMO, () => construireAvecVarianteId(id as IdVarianteLinearisation)));
+    reinitialiser(demarrerSessionLinearisation(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVarianteId(id as IdVarianteLinearisation), id)));
   }
 
   // Hook DEV-ONLY (même garde que `SelecteurVarianteDev`) : exercice tiré exposé pour Playwright.

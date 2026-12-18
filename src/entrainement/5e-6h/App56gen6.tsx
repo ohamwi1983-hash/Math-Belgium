@@ -34,11 +34,12 @@ import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { Katex } from "../5e-4h/components/Katex";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionConvergenceSuite {
-  return demarrerSessionConvergenceSuite(REGLAGES_DEMO, genererExerciceConvergenceSuite);
+  return demarrerSessionConvergenceSuite(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceConvergenceSuite));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -165,7 +166,7 @@ export function App56gen6() {
     setHistorique([]);
     setAideUtiliseeParPhase({});
     setNumeroGeneration((g) => g + 1);
-    setEtat(demarrerSessionConvergenceSuite(REGLAGES_DEMO, () => construireAvecVarianteId(id as VarianteConvergenceSuite)));
+    setEtat(demarrerSessionConvergenceSuite(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVarianteId(id as VarianteConvergenceSuite), id)));
   }
 
   const exercice = etat.exerciceCourant;

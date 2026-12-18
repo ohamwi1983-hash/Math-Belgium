@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { ExerciceValeurManquante } from "./core/valeurManquante.types";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceValeurManquante } from "./generateurs/valeurManquante";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 import { correctionDetailleeValeurManquante } from "./generateurs/valeurManquante/corrigeDetaille";
@@ -35,7 +36,7 @@ import type { ValidationEtapeProps } from "../components/ValidationEcran";
 
 function exerciceInitial(): ExerciceValeurManquante {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceValeurManquante();
+  if (!code) return tirerSansCasParticulier(undefined, genererExerciceValeurManquante);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceValeurManquante, construireAvecVariante);
 }
 
@@ -101,7 +102,7 @@ export function AppValeurManquante() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
-      recommencer(genererExerciceValeurManquante());
+      recommencer(tirerSansCasParticulier(undefined, genererExerciceValeurManquante));
       return;
     }
     setEtat(ecranSuivant(etat));
@@ -217,7 +218,7 @@ export function AppValeurManquante() {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">Retrouver une valeur manquante</h1>
         <p className="app-subtitle">Chapitre 4 — Statistique descriptive</p>
-        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(tirerSansCasParticulier(undefined, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">

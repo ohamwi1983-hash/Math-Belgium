@@ -7,7 +7,7 @@ import type { ExerciceLectureTangente } from "./generateurs56/lectureTangente/co
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExercice56gen84Libre, genererExerciceLectureTangente } from "./generateurs56/lectureTangente";
 import { DEFINITION_LECTURE_TANGENTE } from "./generateurs56/lectureTangente/ui/definitionLectureTangente";
 import type { PhaseLectureTangente } from "./generateurs56/lectureTangente/ui/formatLectureTangente";
-import { casParticulierFacultatif } from "../export/casParticulierFacultatif";
+import { casParticulierFacultatif, tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import { profilLectureTangente } from "./generateurs56/lectureTangente/exportEvaluation";
 
 /** Tirages NEUFS sans cas particulier (« cas particulier facultatif partout », 10/12/2026) ; un `?code=` rejoue sa graine telle quelle. */
@@ -38,7 +38,7 @@ const CONFIG: ConfigAppEcrans<ExerciceLectureTangente, PhaseLectureTangente> = {
 export function App56gen84() {
   const [premier] = useState(() => {
     const code = lireCodeDepuisUrl();
-    return code ? genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceLectureTangente, construireAvecVarianteId) : genererExercice56gen84Libre();
+    return code ? genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceLectureTangente, construireAvecVarianteId) : tirerSansCasParticulier(undefined, genererExercice56gen84Libre);
   });
   return <AppEcransTrigo config={{ ...CONFIG, premierExercice: premier }} />;
 }

@@ -35,6 +35,7 @@ import {
 } from "./ui/formatProblemesFonctionsReference";
 import { formatMessageErreur } from "./ui/messageErreur";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import { EtapeChoixProbleme, EtapeEnsembleProbleme, EtapeFonctionProbleme } from "./components/EtapesProblemesFonctionsReference";
 import { SelecteurVarianteDev } from "./components/SelecteurVarianteDev";
 import { Katex } from "./components/Katex";
@@ -65,7 +66,7 @@ const MESSAGE_CHOIX_FERME = "Ce n'était pas la bonne réponse (une seule tentat
 
 function demarrer(varianteId: string | null): EtatSessionProblemesFonctionsReference {
   return demarrerSessionProblemesFonctionsReference(REGLAGES_DEMO, () =>
-    varianteId ? construireAvecVarianteId(varianteId) : genererExerciceProblemesFonctionsReference(),
+    varianteId ? tirerSansCasParticulier(undefined, () => construireAvecVarianteId(varianteId), varianteId) : tirerSansCasParticulier(undefined, genererExerciceProblemesFonctionsReference),
   );
 }
 

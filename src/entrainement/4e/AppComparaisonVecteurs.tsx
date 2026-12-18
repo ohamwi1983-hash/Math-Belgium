@@ -9,6 +9,7 @@ import { activerAideSuivante, demarrerSessionComparaisonVecteurs, soumettreRepon
 import type { EtatSessionComparaisonVecteurs, PhaseComparaisonVecteurs } from "./moteur/typesComparaisonVecteurs";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceComparaisonVecteurs } from "./generateurs/comparaisonVecteurs";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { SelecteurVarianteDev } from "./components/SelecteurVarianteDev";
 import { EtapeSelectionComparaison } from "./components/EtapeSelectionComparaison";
 import { EtapeEgaliteComparaison } from "./components/EtapeEgaliteComparaison";
@@ -31,7 +32,7 @@ const REGLAGES_DEMO: ReglagesSession = {
 };
 
 function nouvelleSession(): EtatSessionComparaisonVecteurs {
-  return demarrerSessionComparaisonVecteurs(REGLAGES_DEMO, genererExerciceComparaisonVecteurs);
+  return demarrerSessionComparaisonVecteurs(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceComparaisonVecteurs));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`, QR code de la
@@ -146,7 +147,7 @@ export function AppComparaisonVecteurs() {
     setEnAttente(null);
     setHistorique([]);
     setNumeroExercice((n) => n + 1);
-    setEtat(demarrerSessionComparaisonVecteurs(REGLAGES_DEMO, () => construireAvecVarianteId(varianteId as ProprieteComparaison)));
+    setEtat(demarrerSessionComparaisonVecteurs(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVarianteId(varianteId as ProprieteComparaison), varianteId)));
   }
 
   /** Corrigé détaillé « comme au tableau » de l'écran en cours — UNE seule source pour la validation

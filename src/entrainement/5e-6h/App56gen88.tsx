@@ -62,11 +62,12 @@ import { ProgressionPuces } from "../components/ProgressionPuces";
 import type { EntreeHistoriqueEtape } from "../components/FicheReponseEcran";
 import { FicheReponseEcran } from "../components/FicheReponseEcran";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionExtremaBornes {
-  return demarrerSessionExtremaBornes(REGLAGES_DEMO, genererExerciceExtremaBornes);
+  return demarrerSessionExtremaBornes(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceExtremaBornes));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -219,7 +220,7 @@ export function App56gen88() {
     setAideUtiliseeParPhase({});
     setFicheOuverteIndex(null);
     setNumeroGeneration((g) => g + 1);
-    setEtat(demarrerSessionExtremaBornes(REGLAGES_DEMO, () => construireAvecVarianteId(id)));
+    setEtat(demarrerSessionExtremaBornes(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVarianteId(id), id)));
   }
 
   const exercice = etat.exerciceCourant;

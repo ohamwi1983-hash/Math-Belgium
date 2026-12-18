@@ -80,7 +80,7 @@ function avecMode(e: ExerciceEtudeLocale, mode: ModeDerivees): ExerciceEtudeLoca
 }
 
 function nouvelleSession(mode: ModeDerivees = "donnees"): EtatSessionEtudeLocale {
-  return demarrerSessionEtudeLocale(REGLAGES_DEMO, () => avecMode(tirerSansCasParticulier(CAS, genererExerciceEtudeLocaleLibre), mode));
+  return demarrerSessionEtudeLocale(REGLAGES_DEMO, () => tirerSansCasParticulier(CAS, genererExerciceEtudeLocaleLibre, null, (e) => avecMode(e, mode)));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -246,7 +246,7 @@ export function App5gen29() {
     setHistorique([]);
     setAideParPhase({});
     setNumeroGeneration((g) => g + 1);
-    setEtat(demarrerSessionEtudeLocale(REGLAGES_DEMO, () => avecMode(tirerSansCasParticulier(CAS, () => construireAvecVarianteId(id), id), mode)));
+    setEtat(demarrerSessionEtudeLocale(REGLAGES_DEMO, () => tirerSansCasParticulier(CAS, () => construireAvecVarianteId(id), id, (e) => avecMode(e, mode))));
   }
 
   function changerMode(m: ModeDerivees) {

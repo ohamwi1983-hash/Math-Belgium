@@ -7,6 +7,7 @@ import type { ReglagesSession5e } from "./core5e/session5e.types";
 import { CATALOGUE_VARIANTES, construireAvecVarianteId, genererExerciceContexteEconomique } from "./generateurs5e/contexteEconomique/index";
 import { SelecteurVarianteDev } from "./components5e/SelecteurVarianteDev";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import {
   activerAideSuivante,
   demarrerSessionContexteEconomique,
@@ -69,7 +70,7 @@ import { EtapeIterationDichotomie } from "./components5e/EtapeIterationDichotomi
 const REGLAGES_DEMO: ReglagesSession5e = { nombreExercices: 1, tentativesMax: 3 };
 
 function nouvelleSession(): EtatSessionContexteEconomique {
-  return demarrerSessionContexteEconomique(REGLAGES_DEMO, genererExerciceContexteEconomique);
+  return demarrerSessionContexteEconomique(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceContexteEconomique));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), son PREMIER
@@ -217,7 +218,7 @@ export function App5gen33() {
     setHistorique([]);
     setAideUtiliseeParPhase({});
     setFicheOuverteIndex(null);
-    setEtat(demarrerSessionContexteEconomique(REGLAGES_DEMO, () => construireAvecVarianteId(id)));
+    setEtat(demarrerSessionContexteEconomique(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVarianteId(id), id)));
   }
 
   const exercice = etat.exerciceCourant;

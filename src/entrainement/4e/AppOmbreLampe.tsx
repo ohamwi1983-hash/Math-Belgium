@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { ExerciceOmbreLampe } from "./core/ombreLampe.types";
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceOmbreLampe } from "./generateurs/ombreLampe";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import {
   aidesEcran,
   candidatCorrect,
@@ -42,7 +43,7 @@ import { correctionDetailleeOmbreLampe } from "./generateurs/ombreLampe/corrigeD
 
 function exerciceInitial(): ExerciceOmbreLampe {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceOmbreLampe();
+  if (!code) return tirerSansCasParticulier(undefined, genererExerciceOmbreLampe);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceOmbreLampe, construireAvecVariante);
 }
 
@@ -140,7 +141,7 @@ export function AppOmbreLampe() {
           <p>{texteConclusion(e)}</p>
         </div>
         <Solide3DSketch solide={solide} pointsExtra={fin.points} segmentsExtra={fin.segments} labelsSommets={false} />
-        <button type="button" className="btn btn-primary" onClick={() => recommencer(genererExerciceOmbreLampe())}>
+        <button type="button" className="btn btn-primary" onClick={() => recommencer(tirerSansCasParticulier(undefined, genererExerciceOmbreLampe))}>
           Nouvel exercice
         </button>
       </div>
@@ -153,7 +154,7 @@ export function AppOmbreLampe() {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">Ombre à la lampe</h1>
         <p className="app-subtitle">Chapitre 8 — Géométrie dans l'espace</p>
-        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(tirerSansCasParticulier(undefined, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">

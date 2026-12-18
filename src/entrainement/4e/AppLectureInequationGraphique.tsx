@@ -4,6 +4,7 @@ import type { ExerciceLectureInequation, IdLecture } from "./core/lectureInequat
 import { CATALOGUE_VARIANTES, construireAvecVariante, genererExerciceLectureInequation } from "./generateurs/lectureInequationGraphique";
 import { correctionDetailleeLectureInequation } from "./generateurs/lectureInequationGraphique/corrigeDetaille";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { tirerSansCasParticulier } from "../export/casParticulierFacultatif";
 import { CorrigeDetailleEcran } from "../components/CorrigeDetailleEcran";
 import { lettreEtape, lignesDeLEtape } from "../export/corrigeTableau";
 import { NOMBRE_ECRANS, activerAide, demarrer, ecranSuivant, soumettre, tentativesMaxEcran, type EtatLectureInequation } from "./moteur/sessionLectureInequation";
@@ -34,7 +35,7 @@ import type { ValidationEtapeProps } from "../components/ValidationEcran";
 
 function exerciceInitial(): ExerciceLectureInequation {
   const code = lireCodeDepuisUrl();
-  if (!code) return genererExerciceLectureInequation();
+  if (!code) return tirerSansCasParticulier(undefined, genererExerciceLectureInequation);
   return genererAvecCode(code, CATALOGUE_VARIANTES, genererExerciceLectureInequation, construireAvecVariante);
 }
 
@@ -94,7 +95,7 @@ export function AppLectureInequationGraphique() {
   function passerEcranSuivant() {
     if (!enAttente) return;
     if (enAttente.derniere) {
-      recommencer(genererExerciceLectureInequation());
+      recommencer(tirerSansCasParticulier(undefined, genererExerciceLectureInequation));
       return;
     }
     setEtat(ecranSuivant(etat));
@@ -208,7 +209,7 @@ export function AppLectureInequationGraphique() {
         <p className="app-eyebrow">4e — Entraînement</p>
         <h1 className="app-title">Lire une inéquation sur un graphique</h1>
         <p className="app-subtitle">Chapitre 2 — Équations et inéquations du second degré</p>
-        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(construireAvecVariante(id))} />
+        <SelecteurVarianteDev options={CATALOGUE_VARIANTES} onGenerer={(id) => recommencer(tirerSansCasParticulier(undefined, () => construireAvecVariante(id), id))} />
       </header>
 
       <main className="card">

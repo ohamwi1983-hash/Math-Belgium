@@ -7,6 +7,7 @@ import type { ExerciceModelisation56, Phase56 } from "./generateurs56/modelisati
 import type { ReglagesSession5e } from "../5e-4h/core5e/session5e.types";
 import { CATALOGUE_TECHNIQUES, construireAvecTechnique, construireAvecTechniqueEtPhase2, genererExerciceModelisationSinusoide } from "./generateurs56/modelisationSinusoide";
 import { genererAvecCode, lireCodeDepuisUrl } from "../export/codeExercice";
+import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import type { Phase2ChoixDev } from "./generateurs56/modelisationSinusoide";
 import type { ExerciceModelisationSinusoide, TechniquePhase1 } from "../5e-4h/core5e/modelisationSinusoide.types";
 import { SelecteurVarianteDev } from "../5e-4h/components5e/SelecteurVarianteDev";
@@ -234,7 +235,7 @@ function diagnostiquerListerIntervallesPhase(exercice: ExerciceModelisationSinus
 }
 
 function nouvelleSession(): EtatSessionModelisationSinusoide {
-  return demarrerSessionModelisationSinusoide(REGLAGES_DEMO, genererExerciceModelisationSinusoide);
+  return demarrerSessionModelisationSinusoide(REGLAGES_DEMO, sansCasParticulier(undefined, genererExerciceModelisationSinusoide));
 }
 
 /** Première session : si l'URL porte le code d'un exercice imprimé (`?code=XXXXXX`), le premier
