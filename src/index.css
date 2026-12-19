@@ -319,6 +319,17 @@ img, svg { max-width: 100%; }
   scrollbar-width: none;
 }
 .math-inline::-webkit-scrollbar { display: none; }
+/* Indice ou exposant EN FIN de formule (x₀, θ₁, √3, uₙ) : KaTeX pose une cellule de 2 px (`vlist-s`) compensée par
+   une marge de −2 px ; elle dépassait de la boîte de 2 px → 226 formules sur 2 640 (5 chapitres, 390 et 1 280 px)
+   défilaient de 2 px : décalage au doigt, et surtout chaque formule devenait un ARRÊT DE TABULATION (Chrome rend
+   atteignable au clavier une zone qui défile), entourée au focus. Correctif sans rien déplacer : 2 px de marge
+   intérieure à droite, compensés par une marge de −2 px, en `content-box` pour que les `max-width` (100 %,
+   `.colle`…) gardent la même largeur de contenu. Mesuré : mêmes positions de toutes les formules dans les 68 points
+   à 390 et 1 280 px ; 226 → 2 petits débords (deux vraies formules un peu trop larges, déjà au maximum). Écran
+   seulement (impression inchangée), jamais en projection. */
+@media screen {
+  .math-inline:not(.projection *) { box-sizing: content-box; padding-inline-end: 2px; margin-inline-end: -2px; }
+}
 
 .page {
   max-width: 760px;

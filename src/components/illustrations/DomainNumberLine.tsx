@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import type { IllustrationSpec } from '../../content/types'
 
 type Props = Extract<IllustrationSpec, { kind: 'domainLine' }>
@@ -9,13 +10,16 @@ const PLOT_RIGHT = 600
 
 /** Droite graduée : trait plein = valeurs acceptées, rond vide = point exclu. */
 export function DomainNumberLine({ min, max, segments, points, extraTicks, signLabels, rangeAnnotations, axisLabel, axisLabelAtEnd = false }: Omit<Props, 'caption'>) {
+  // Id unique par figure : une page de chapitre garde toutes ses étapes (une seule visible) ;
+  // un id fixe viserait le marqueur d'une étape cachée (display:none) et la flèche disparaîtrait.
+  const markerId = `domain-arrow-${useId()}`
   const toX = (value: number) => PLOT_LEFT + ((value - min) / (max - min)) * (PLOT_RIGHT - PLOT_LEFT)
   const resolve = (endpoint: number | 'min' | 'max') =>
     endpoint === 'min' ? PLOT_LEFT : endpoint === 'max' ? PLOT_RIGHT : toX(endpoint)
 
   return (
       <svg viewBox="0 0 640 120" role="img" aria-label={`Droite graduée montrant le domaine, avec l'axe ${axisLabel}`}>
-        <line x1="20" y1={AXIS_Y} x2="620" y2={AXIS_Y} className="svg-line" strokeWidth="1.5" markerEnd="url(#domain-arrow)" />
+        <line x1="20" y1={AXIS_Y} x2="620" y2={AXIS_Y} className="svg-line" strokeWidth="1.5" markerEnd={`url(#${markerId})`} />
 
         {segments.map((seg, i) => (
           <line
@@ -112,7 +116,7 @@ export function DomainNumberLine({ min, max, segments, points, extraTicks, signL
         <defs>
           {/* markerUnits="userSpaceOnUse" + dimensions compensées par le strokeWidth=1.5 de la ligne
               qui la référence — voir le commentaire détaillé dans ChainDiagram.tsx. */}
-          <marker id="domain-arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" markerUnits="userSpaceOnUse" orient="auto">
+          <marker id={markerId} markerWidth="12" markerHeight="12" refX="9" refY="6" markerUnits="userSpaceOnUse" orient="auto">
             <path d="M0,0 L12,6 L0,12 Z" className="svg-line" fill="currentColor" />
           </marker>
         </defs>

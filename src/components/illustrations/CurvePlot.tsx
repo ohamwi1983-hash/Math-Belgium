@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import type { IllustrationSpec } from '../../content/types'
 import { mathLabelTspans } from './mathLabel'
 
@@ -69,6 +70,9 @@ export function CurvePlot({
   compact = false,
   grid = false,
 }: Props) {
+  // Id unique par figure : une page de chapitre garde toutes ses étapes (une seule visible) ;
+  // un id fixe viserait le marqueur d'une étape cachée (display:none) et la flèche disparaîtrait.
+  const markerId = `cp-arrow-${useId()}`
   const { viewBox, xLeft: X_LEFT, xRight: X_RIGHT, yTop: Y_TOP, yBottom: Y_BOTTOM } = compact ? COMPACT : WIDE
 
   let yTop: number, yBottom: number
@@ -173,7 +177,7 @@ export function CurvePlot({
           )
         })()}
 
-      {showYAxis && <line x1={zeroX} y1={Y_BOTTOM} x2={zeroX} y2={Y_TOP} className="svg-line" strokeWidth="1.5" markerEnd="url(#cp-arrow)" />}
+      {showYAxis && <line x1={zeroX} y1={Y_BOTTOM} x2={zeroX} y2={Y_TOP} className="svg-line" strokeWidth="1.5" markerEnd={`url(#${markerId})`} />}
       {/* Bug corrigé (chapitre "Variables aléatoires") : tracée sans condition, cette ligne se
           plaçait à yScale(0) même quand 0 est hors de [yBottom;yTop] (cas d'un fixedYRange qui
           n'inclut pas 0) — avec overflow:visible sur le <svg>, elle atterrissait alors des
@@ -181,7 +185,7 @@ export function CurvePlot({
           l'axe des x conditionnel du chantier plateforme-maths (axesLeger) : ne tracer que si 0
           est réellement dans la plage visible. */}
       {yBottom <= 0 && yTop >= 0 && (
-        <line x1={X_LEFT} y1={zeroY} x2={X_RIGHT} y2={zeroY} className="svg-line" strokeWidth="1.5" markerEnd="url(#cp-arrow)" />
+        <line x1={X_LEFT} y1={zeroY} x2={X_RIGHT} y2={zeroY} className="svg-line" strokeWidth="1.5" markerEnd={`url(#${markerId})`} />
       )}
 
       {/* Bug corrigé (rollout "diagrammes d'application") : les étiquettes de graduation et le nom
@@ -399,7 +403,7 @@ export function CurvePlot({
       <defs>
         {/* markerUnits="userSpaceOnUse" + dimensions compensées par le strokeWidth=1.5 des lignes qui
             la référencent — voir le commentaire détaillé dans ChainDiagram.tsx. */}
-        <marker id="cp-arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" markerUnits="userSpaceOnUse" orient="auto">
+        <marker id={markerId} markerWidth="12" markerHeight="12" refX="9" refY="6" markerUnits="userSpaceOnUse" orient="auto">
           <path d="M0,0 L12,6 L0,12 Z" className="svg-line" fill="currentColor" />
         </marker>
       </defs>

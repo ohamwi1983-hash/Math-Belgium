@@ -534,6 +534,8 @@ export type IllustrationSpec =
       /** Point marqué sur le cercle à un angle donné, hors de tout secteur (ex. la nacelle). */
       markedPoint?: { angle: number; label?: string }
       centerLabel?: string
+      /** Étiquette du rayon. Avec un secteur : posée le long de son premier côté. Sans secteur : le rayon est
+       * tracé vers `startAngle` (0 par défaut, horizontal vers la droite) et l'étiquette posée au-dessus. */
       radiusLabel?: string
       pointALabel?: string
       pointBLabel?: string
