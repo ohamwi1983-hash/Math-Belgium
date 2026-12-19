@@ -7,9 +7,9 @@ export const CONTENU: ResumeContenu = {
   "annees": 5,
   "chapitres": 41,
   "points": 513,
-  "exercices": 650,
+  "exercices": 651,
   "quiz": 35,
-  "ateliers": 293,
+  "ateliers": 294,
   "exemples": 1572,
   "demonstrations": 403,
   "cartes": 1765,
@@ -111,8 +111,8 @@ export const CONTENU: ResumeContenu = {
      "slug": "fonctions-composees",
      "titre": "Fonctions : rappels et compléments",
      "points": 10,
-     "exercices": 12,
-     "ateliers": 12,
+     "exercices": 13,
+     "ateliers": 13,
      "exemples": 23,
      "cartes": 32,
      "mots": 55
@@ -300,26 +300,6 @@ export const CONTENU: ResumeContenu = {
      "mots": 46
     },
     {
-     "slug": "calcul-vectoriel-espace",
-     "titre": "Calcul vectoriel dans l'espace",
-     "points": 8,
-     "exercices": 15,
-     "ateliers": 3,
-     "exemples": 35,
-     "cartes": 30,
-     "mots": 21
-    },
-    {
-     "slug": "analytique-espace",
-     "titre": "Géométrie analytique de l'espace",
-     "points": 12,
-     "exercices": 13,
-     "ateliers": 4,
-     "exemples": 53,
-     "cartes": 45,
-     "mots": 32
-    },
-    {
      "slug": "probabilite",
      "titre": "Probabilité",
      "points": 8,
@@ -348,6 +328,26 @@ export const CONTENU: ResumeContenu = {
      "exemples": 50,
      "cartes": 41,
      "mots": 31
+    },
+    {
+     "slug": "calcul-vectoriel-espace",
+     "titre": "Calcul vectoriel dans l'espace",
+     "points": 8,
+     "exercices": 15,
+     "ateliers": 3,
+     "exemples": 35,
+     "cartes": 30,
+     "mots": 21
+    },
+    {
+     "slug": "analytique-espace",
+     "titre": "Géométrie analytique de l'espace",
+     "points": 12,
+     "exercices": 13,
+     "ateliers": 4,
+     "exemples": 53,
+     "cartes": 45,
+     "mots": 32
     }
    ]
   },

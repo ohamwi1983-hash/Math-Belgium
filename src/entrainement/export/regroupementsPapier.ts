@@ -1381,7 +1381,8 @@ REGROUPEMENTS["56gen74"] = simple(
 // 5e (6h), « Limites et asymptotes », nouveaux générateurs (chantier E1, 04/12/2026). 56gen69 : la limite et f sont la
 // ligne (une consigne pour le sandwich, une pour la comparaison) ; 56gen70 : les deux limites données (une consigne par
 // opération, le point de la limite reste dans la ligne) ou l'expression (« technique »). 56gen66 (données ou figure
-// propres), 56gen67 (tableau propre) et 56gen68 (marge numérique dans la consigne) : pas de regroupement.
+// propres), 56gen67 (tableau propre) et 56gen68 (marge numérique dans la consigne) : pas de regroupement. Même chose
+// pour sa copie 5e (4h) 5gen83 (point 9 de « Fonctions : rappels et compléments »).
 REGROUPEMENTS["56gen69"] = {
   formes: [
     {

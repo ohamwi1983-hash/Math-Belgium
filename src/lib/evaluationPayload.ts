@@ -136,6 +136,7 @@ export type IdGenerateurPilote =
   | '5gen1' | '5gen2' | '5gen3' | '5gen4' | '5gen5'
   | '5gen63'
   | '5gen62'
+  | '5gen83'
   | '5gen61'
   | '5gen58' | '5gen59' | '5gen60'
   | '5gen6' | '5gen7' | '5gen8' | '5gen9' | '5gen10' | '5gen11' | '5gen12' | '5gen13'

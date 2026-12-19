@@ -7908,3 +7908,43 @@ valeurs exactes 68,27 ⁄ 95,45 ⁄ 99,73 % ne paraissent que dans une vérifica
   390 px clair et 1 280 px sombre, un `?code=` par variante) ; `ch7-B-documents.mjs` (documents réels) ; `ch7-B-panneau.ts` ⁄
   `.mjs` (branchements ⁄ panneau, build de test avec un chapitre FACTICE temporaire aux titres de points réels « Qu'est-ce
   que … ? », jamais commité).
+
+## 5e (4h) ch. 1 — 5gen83 « Somme, produit et quotient : domaine et zéros » (copie de 56gen66, 19/12/2026)
+
+Décision du professeur (« générateur + atelier ») pour le point 9 `operations-fonctions` de « Fonctions : rappels et compléments »,
+redécoupé le même jour : COPIE ADAPTÉE de 56gen66 (5e (6h), « Limites et asymptotes », point 1 ; section « 5e (6h), « Limites et
+asymptotes » — 56gen66–56gen70 » plus haut). Dossier `5e-4h/generateurs5e/operationsFonctions/` (même découpage que l'original :
+`index.ts`, `ui/format.ts`, `ui/definition.ts`, `moteur/verification.ts`, `corrigeDetaille.ts`, `exportEvaluation.ts`), appli
+`App5gen83.tsx` (socle `AppEcransTrigo`, en-tête « Chapitre 1 — Fonctions : rappels et compléments »). Outils PARTAGÉS importés de
+la 5e (6h) sans copie (comme les copies 4h qui importent `scissionEcrans56`) : tirages et `aucun` ⁄ `nExistePas` de
+`communRbarre56`, lectures `lecture56`, messages `MESSAGES_56`, fractions `fraction56`, adaptateur papier `adaptateurEcrans56`.
+- **Gardé** (tout est au cours de 5e (4h) : intersection des domaines, g(x) ≠ 0 au point 9 ; racine et dénominateur au point 2 ;
+  zéros au point 1 ; rien des limites ni de ℝ̄) : les trois variantes `domaines`, `expressions`, `graphes`, MÊMES tirages — un même
+  `?code=` rouvre le même exercice dans les deux années (contrôlé sur 6 000 graines) —, mêmes écrans (ensemble construit, un champ
+  par zéro avec « Aucun zéro », choix fermé pour les zéros de f + g, « N'existe pas ⁄ Existe » pour le quotient lu), mêmes
+  vérifications, corrigé « comme au tableau », barème, profil (`forme` = variante + opération ⁄ combinaison, aucun cas
+  particulier, aucun `calcul` : la TI-30XB MultiView ne donne ni un domaine ni des zéros — rien à revoir), niveaux, pas de
+  regroupement (données ou figure propres à l'instance).
+- **Adapté** : renvois `COURS` = `COURS_OPERATIONS_FONCTIONS` « (cours, point 9) » et `COURS_CE` = `COURS_DOMAINE_DEFINITION`
+  « (cours, point 2) » (aide 1 du domaine des expressions, « Ce qu'on utilise » de l'étape b de leur corrigé) — jamais un numéro
+  du chapitre de 5e (6h) ; notation du cours `\operatorname{dom}` (au lieu de `\text{dom}\,`) ; mots du cours : « intersection
+  des domaines » (au lieu de « partie commune ») dans les aides, les messages, le corrigé et le barème ; titre « Somme, produit et
+  quotient de deux fonctions — Évaluation » ; aide 1 de l'expression en trois fragments KaTeX en ligne (le bloc à `\qquad`
+  sortait de l'écran à 390 px) ; placeholder de l'expression « ex : 3x^2 − √x » (la seconde écriture était tronquée à 390 px ;
+  « sqrt(…) » est rappelé sous le champ). Ces deux derniers défauts restent dans 56gen66.
+- **Registres** : `registry.ts` (`CH_5E_FONCTIONS_COMPOSEES`), `EVALUATION_ADAPTER_REGISTRY_5E` (`versionPapier`), union
+  `IdGenerateurPilote`, `generateursPilote.ts` (section `operations-fonctions`, processus 2 APPLIQUER), commentaire de
+  `regroupementsPapier.ts`, inventaire du guide (`contenuDetail.ts`, régénéré). Carte « S'entraîner » en fin de point 9.
+- **Mesures** (outils du dossier de travail `revision-points/5e4h-finitions/`) : tests purs (2 000 tirages par variante, 482 096
+  contrôles, 0 échec) — domaine recalculé au quart d'unité sur [−12 ; 14], zéros sûrs recalculés (somme : zéros communs ;
+  produit : ceux de f et de g ; quotient : ceux de f qui ne sont pas des zéros de g), combinaisons recalculées depuis f, g, h, i
+  (domaine et zéros au balayage), valeurs lues sur les courbes recalculées par interpolation propre ; réponses justes tapées comme
+  un élève (ensemble « [2 ; 5[ ∪ ]5 ; 7] », zéros dans l'ordre inverse, expression brute « (x+1)+(-12/x) », fraction « 3/2 »,
+  « n'existe pas ») justes, réponses fausses refusées, illisible → `parse_error` ; rejeu de graine identique ET identique à
+  56gen66 ; KaTeX strict de toutes les consignes, aides, réponses et lignes du corrigé ; aucun « point 1 », aucun « $ »,
+  « NaN », « ^ », « sqrt » ni majuscule d'insistance dans les textes ; une lettre de corrigé par écran ; barème = 4 ; niveau
+  jamais provisoire. Documents réels (build de test : évaluation 2 séries interdite ⁄ autorisée + aménagée + corrigé + grille,
+  feuille + aménagée, Word copie ⁄ corrigé ⁄ grille) : 24 documents, 0 débordement à 680 ⁄ 820 ⁄ 1 280 px, 0 `.katex-error`,
+  0 « $ », mêmes variantes dans les deux séries, `?code=` distincts. `verif-enonce-complet/lancer.mjs` 41 ⁄ 41 (1 833 instances)
+  et `verif-meme-exercice.mjs --ids 5gen83` (P→E, P→E→P, E→P→E, type choisi : tous ✓). iPhone 13 (390 px, clair ⁄ sombre) : un
+  `?code=` par variante, aides ouvertes, scrollWidth 390, 0 erreur console.

@@ -2660,8 +2660,22 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     "n": 9,
     "id": "operations-fonctions",
     "titre": "Somme, produit, quotient",
-    "exercices": [],
-    "ateliers": []
+    "exercices": [
+     {
+      "titre": "Somme, produit et quotient : domaine et zéros",
+      "code": "5gen83",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-4h/5gen83"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Additionner les ordonnées",
+      "tag": "additionner-ordonnees-widget"
+     }
+    ]
    },
    {
     "n": 10,
@@ -7568,433 +7582,6 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
    }
   ]
  },
- "6e-4h/calcul-vectoriel-espace": {
-  "points": [
-   {
-    "n": 1,
-    "id": "repere",
-    "titre": "Repérer un point",
-    "exercices": [
-     {
-      "titre": "Coordonnées d'un point de l'espace",
-      "code": "64gen28",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-4h/64gen28"
-     }
-    ],
-    "ateliers": [
-     {
-      "nom": "Placer un point dans l’espace",
-      "tag": "repere-espace-widget"
-     }
-    ]
-   },
-   {
-    "n": 2,
-    "id": "distance-origine",
-    "titre": "Distance à l’origine",
-    "exercices": [],
-    "ateliers": []
-   },
-   {
-    "n": 3,
-    "id": "vecteurs",
-    "titre": "Vecteurs de l’espace",
-    "exercices": [
-     {
-      "titre": "Somme de vecteurs dans un parallélépipède",
-      "code": "64gen29",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-4h/64gen29"
-     },
-     {
-      "titre": "Placer un point dans un cube",
-      "code": "64gen30",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-4h/64gen30"
-     },
-     {
-      "titre": "Parallélogramme dans l'espace",
-      "code": "64gen31",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-4h/64gen31"
-     },
-     {
-      "titre": "Décomposer un vecteur dans un parallélépipède",
-      "code": "64gen35",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-4h/64gen35"
-     }
-    ],
-    "ateliers": [
-     {
-      "nom": "Additionner des vecteurs dans l’espace",
-      "tag": "somme-vecteurs-espace-widget"
-     }
-    ]
-   },
-   {
-    "n": 4,
-    "id": "colineaires-coplanaires",
-    "titre": "Colinéaires et coplanaires",
-    "exercices": [],
-    "ateliers": [
-     {
-      "nom": "Trois vecteurs coplanaires ou non ?",
-      "tag": "coplanaires-widget"
-     }
-    ]
-   },
-   {
-    "n": 5,
-    "id": "composantes",
-    "titre": "Les composantes",
-    "exercices": [
-     {
-      "titre": "Combinaison de vecteurs de l'espace",
-      "code": "64gen33",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-4h/64gen33"
-     }
-    ],
-    "ateliers": []
-   },
-   {
-    "n": 6,
-    "id": "composantes-ab-milieu",
-    "titre": "Vecteur AB et milieu",
-    "exercices": [
-     {
-      "titre": "Point défini par une relation vectorielle",
-      "code": "64gen32",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-4h/64gen32"
-     },
-     {
-      "titre": "Milieu d’un segment",
-      "code": "64gen34",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-4h/64gen34"
-     },
-     {
-      "titre": "Vecteurs colinéaires, points alignés",
-      "code": "64gen38",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-4h/64gen38"
-     },
-     {
-      "titre": "Points coplanaires, vecteurs coplanaires",
-      "code": "64gen39",
-      "competences": [
-       "Transférer"
-      ],
-      "href": "/entrainement/6e-4h/64gen39"
-     }
-    ],
-    "ateliers": []
-   },
-   {
-    "n": 7,
-    "id": "distance-norme",
-    "titre": "Distance et norme",
-    "exercices": [
-     {
-      "titre": "Norme et distance dans l'espace",
-      "code": "64gen36",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-4h/64gen36"
-     },
-     {
-      "titre": "Avions : vecteurs-positions",
-      "code": "64gen37",
-      "competences": [
-       "Transférer"
-      ],
-      "href": "/entrainement/6e-4h/64gen37"
-     }
-    ],
-    "ateliers": []
-   },
-   {
-    "n": 8,
-    "id": "orthogonaux",
-    "titre": "Vecteurs orthogonaux",
-    "exercices": [
-     {
-      "titre": "Vecteurs orthogonaux",
-      "code": "64gen40",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-4h/64gen40"
-     },
-     {
-      "titre": "Détective d’erreurs : calcul vectoriel dans l’espace",
-      "code": "64gen41",
-      "competences": [
-       "Transférer"
-      ],
-      "href": "/entrainement/6e-4h/64gen41"
-     }
-    ],
-    "ateliers": []
-   }
-  ],
-  "quiz": [
-   {
-    "titre": "Quiz vrai/faux : réviser tout le chapitre",
-    "code": "64gen42",
-    "competences": [
-     "Connaître"
-    ],
-    "href": "/entrainement/6e-4h/64gen42"
-   }
-  ]
- },
- "6e-4h/analytique-espace": {
-  "points": [
-   {
-    "n": 1,
-    "id": "vecteur-directeur",
-    "titre": "Vecteur directeur",
-    "exercices": [
-     {
-      "titre": "Plans et droites particuliers",
-      "code": "64gen47",
-      "competences": [
-       "Connaître"
-      ],
-      "href": "/entrainement/6e-4h/64gen47"
-     }
-    ],
-    "ateliers": []
-   },
-   {
-    "n": 2,
-    "id": "equations-droite",
-    "titre": "Équations d’une droite",
-    "exercices": [
-     {
-      "titre": "Équations d’une droite de l’espace",
-      "code": "64gen43",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-4h/64gen43"
-     }
-    ],
-    "ateliers": [
-     {
-      "nom": "Une droite de l’espace",
-      "tag": "droite-espace-widget"
-     }
-    ]
-   },
-   {
-    "n": 3,
-    "id": "equations-plan",
-    "titre": "Équations d’un plan",
-    "exercices": [
-     {
-      "titre": "Équations d’un plan",
-      "code": "64gen45",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-4h/64gen45"
-     }
-    ],
-    "ateliers": []
-   },
-   {
-    "n": 4,
-    "id": "traces-plan",
-    "titre": "Traces d’un plan",
-    "exercices": [
-     {
-      "titre": "Traces d’un plan",
-      "code": "64gen48",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-4h/64gen48"
-     }
-    ],
-    "ateliers": [
-     {
-      "nom": "Les traces d’un plan",
-      "tag": "traces-plan-widget"
-     }
-    ]
-   },
-   {
-    "n": 5,
-    "id": "vecteur-normal",
-    "titre": "Vecteur normal",
-    "exercices": [
-     {
-      "titre": "Plan et vecteur normal",
-      "code": "64gen46",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-4h/64gen46"
-     }
-    ],
-    "ateliers": []
-   },
-   {
-    "n": 6,
-    "id": "droites-orthogonales",
-    "titre": "Droites orthogonales",
-    "exercices": [],
-    "ateliers": []
-   },
-   {
-    "n": 7,
-    "id": "parallelisme-orthogonalite",
-    "titre": "Parallèles et orthogonaux",
-    "exercices": [
-     {
-      "titre": "Deux plans : parallèles ou perpendiculaires",
-      "code": "64gen49",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-4h/64gen49"
-     }
-    ],
-    "ateliers": []
-   },
-   {
-    "n": 8,
-    "id": "intersection-deux-plans",
-    "titre": "Intersections",
-    "exercices": [
-     {
-      "titre": "Droite donnée par deux plans",
-      "code": "64gen44",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-4h/64gen44"
-     },
-     {
-      "titre": "Droite et plan : point de percée",
-      "code": "64gen50",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-4h/64gen50"
-     },
-     {
-      "titre": "Deux droites de l’espace",
-      "code": "64gen51",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-4h/64gen51"
-     }
-    ],
-    "ateliers": []
-   },
-   {
-    "n": 9,
-    "id": "trois-plans",
-    "titre": "Trois plans",
-    "exercices": [
-     {
-      "titre": "Positions de trois plans",
-      "code": "64gen53",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-4h/64gen53"
-     }
-    ],
-    "ateliers": [
-     {
-      "nom": "La position de trois plans",
-      "tag": "trois-plans-widget"
-     }
-    ]
-   },
-   {
-    "n": 10,
-    "id": "methode-gauss",
-    "titre": "Méthode de Gauss",
-    "exercices": [
-     {
-      "titre": "Méthode de Gauss",
-      "code": "64gen52",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/6e-4h/64gen52"
-     }
-    ],
-    "ateliers": []
-   },
-   {
-    "n": 11,
-    "id": "interpretation-solutions",
-    "titre": "Interpréter les solutions",
-    "exercices": [],
-    "ateliers": [
-     {
-      "nom": "Trois plans et leurs points communs",
-      "tag": "systeme-trois-plans-widget"
-     }
-    ]
-   },
-   {
-    "n": 12,
-    "id": "problemes",
-    "titre": "Résoudre un problème",
-    "exercices": [
-     {
-      "titre": "Détective d’erreurs : géométrie analytique de l’espace",
-      "code": "64gen55",
-      "competences": [
-       "Transférer"
-      ],
-      "href": "/entrainement/6e-4h/64gen55"
-     }
-    ],
-    "ateliers": []
-   }
-  ],
-  "quiz": [
-   {
-    "titre": "Quiz vrai/faux : réviser tout le chapitre",
-    "code": "64gen56",
-    "competences": [
-     "Connaître"
-    ],
-    "href": "/entrainement/6e-4h/64gen56"
-   }
-  ]
- },
  "6e-4h/probabilite": {
   "points": [
    {
@@ -8611,6 +8198,433 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      "Connaître"
     ],
     "href": "/entrainement/6e-4h/64gen97"
+   }
+  ]
+ },
+ "6e-4h/calcul-vectoriel-espace": {
+  "points": [
+   {
+    "n": 1,
+    "id": "repere",
+    "titre": "Repérer un point",
+    "exercices": [
+     {
+      "titre": "Coordonnées d'un point de l'espace",
+      "code": "64gen28",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen28"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Placer un point dans l’espace",
+      "tag": "repere-espace-widget"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "id": "distance-origine",
+    "titre": "Distance à l’origine",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 3,
+    "id": "vecteurs",
+    "titre": "Vecteurs de l’espace",
+    "exercices": [
+     {
+      "titre": "Somme de vecteurs dans un parallélépipède",
+      "code": "64gen29",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen29"
+     },
+     {
+      "titre": "Placer un point dans un cube",
+      "code": "64gen30",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen30"
+     },
+     {
+      "titre": "Parallélogramme dans l'espace",
+      "code": "64gen31",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen31"
+     },
+     {
+      "titre": "Décomposer un vecteur dans un parallélépipède",
+      "code": "64gen35",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen35"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Additionner des vecteurs dans l’espace",
+      "tag": "somme-vecteurs-espace-widget"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "id": "colineaires-coplanaires",
+    "titre": "Colinéaires et coplanaires",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "Trois vecteurs coplanaires ou non ?",
+      "tag": "coplanaires-widget"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "id": "composantes",
+    "titre": "Les composantes",
+    "exercices": [
+     {
+      "titre": "Combinaison de vecteurs de l'espace",
+      "code": "64gen33",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen33"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 6,
+    "id": "composantes-ab-milieu",
+    "titre": "Vecteur AB et milieu",
+    "exercices": [
+     {
+      "titre": "Point défini par une relation vectorielle",
+      "code": "64gen32",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen32"
+     },
+     {
+      "titre": "Milieu d’un segment",
+      "code": "64gen34",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen34"
+     },
+     {
+      "titre": "Vecteurs colinéaires, points alignés",
+      "code": "64gen38",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen38"
+     },
+     {
+      "titre": "Points coplanaires, vecteurs coplanaires",
+      "code": "64gen39",
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/6e-4h/64gen39"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 7,
+    "id": "distance-norme",
+    "titre": "Distance et norme",
+    "exercices": [
+     {
+      "titre": "Norme et distance dans l'espace",
+      "code": "64gen36",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen36"
+     },
+     {
+      "titre": "Avions : vecteurs-positions",
+      "code": "64gen37",
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/6e-4h/64gen37"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 8,
+    "id": "orthogonaux",
+    "titre": "Vecteurs orthogonaux",
+    "exercices": [
+     {
+      "titre": "Vecteurs orthogonaux",
+      "code": "64gen40",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen40"
+     },
+     {
+      "titre": "Détective d’erreurs : calcul vectoriel dans l’espace",
+      "code": "64gen41",
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/6e-4h/64gen41"
+     }
+    ],
+    "ateliers": []
+   }
+  ],
+  "quiz": [
+   {
+    "titre": "Quiz vrai/faux : réviser tout le chapitre",
+    "code": "64gen42",
+    "competences": [
+     "Connaître"
+    ],
+    "href": "/entrainement/6e-4h/64gen42"
+   }
+  ]
+ },
+ "6e-4h/analytique-espace": {
+  "points": [
+   {
+    "n": 1,
+    "id": "vecteur-directeur",
+    "titre": "Vecteur directeur",
+    "exercices": [
+     {
+      "titre": "Plans et droites particuliers",
+      "code": "64gen47",
+      "competences": [
+       "Connaître"
+      ],
+      "href": "/entrainement/6e-4h/64gen47"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 2,
+    "id": "equations-droite",
+    "titre": "Équations d’une droite",
+    "exercices": [
+     {
+      "titre": "Équations d’une droite de l’espace",
+      "code": "64gen43",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen43"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Une droite de l’espace",
+      "tag": "droite-espace-widget"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "id": "equations-plan",
+    "titre": "Équations d’un plan",
+    "exercices": [
+     {
+      "titre": "Équations d’un plan",
+      "code": "64gen45",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen45"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 4,
+    "id": "traces-plan",
+    "titre": "Traces d’un plan",
+    "exercices": [
+     {
+      "titre": "Traces d’un plan",
+      "code": "64gen48",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen48"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Les traces d’un plan",
+      "tag": "traces-plan-widget"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "id": "vecteur-normal",
+    "titre": "Vecteur normal",
+    "exercices": [
+     {
+      "titre": "Plan et vecteur normal",
+      "code": "64gen46",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen46"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 6,
+    "id": "droites-orthogonales",
+    "titre": "Droites orthogonales",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 7,
+    "id": "parallelisme-orthogonalite",
+    "titre": "Parallèles et orthogonaux",
+    "exercices": [
+     {
+      "titre": "Deux plans : parallèles ou perpendiculaires",
+      "code": "64gen49",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen49"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 8,
+    "id": "intersection-deux-plans",
+    "titre": "Intersections",
+    "exercices": [
+     {
+      "titre": "Droite donnée par deux plans",
+      "code": "64gen44",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen44"
+     },
+     {
+      "titre": "Droite et plan : point de percée",
+      "code": "64gen50",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen50"
+     },
+     {
+      "titre": "Deux droites de l’espace",
+      "code": "64gen51",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen51"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 9,
+    "id": "trois-plans",
+    "titre": "Trois plans",
+    "exercices": [
+     {
+      "titre": "Positions de trois plans",
+      "code": "64gen53",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen53"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "La position de trois plans",
+      "tag": "trois-plans-widget"
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "id": "methode-gauss",
+    "titre": "Méthode de Gauss",
+    "exercices": [
+     {
+      "titre": "Méthode de Gauss",
+      "code": "64gen52",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/6e-4h/64gen52"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 11,
+    "id": "interpretation-solutions",
+    "titre": "Interpréter les solutions",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "Trois plans et leurs points communs",
+      "tag": "systeme-trois-plans-widget"
+     }
+    ]
+   },
+   {
+    "n": 12,
+    "id": "problemes",
+    "titre": "Résoudre un problème",
+    "exercices": [
+     {
+      "titre": "Détective d’erreurs : géométrie analytique de l’espace",
+      "code": "64gen55",
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/6e-4h/64gen55"
+     }
+    ],
+    "ateliers": []
+   }
+  ],
+  "quiz": [
+   {
+    "titre": "Quiz vrai/faux : réviser tout le chapitre",
+    "code": "64gen56",
+    "competences": [
+     "Connaître"
+    ],
+    "href": "/entrainement/6e-4h/64gen56"
    }
   ]
  },

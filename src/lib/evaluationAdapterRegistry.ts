@@ -356,6 +356,8 @@ import { adaptateurEvaluationPointMoyen } from '../entrainement/5e-4h/generateur
 import { adaptateurEvaluationDroiteMayer } from '../entrainement/5e-4h/generateurs5e/droiteMayer/exportEvaluation'
 import { adaptateurEvaluationMoindresCarres } from '../entrainement/5e-4h/generateurs5e/moindresCarres/exportEvaluation'
 import { adaptateurEvaluationCorrelation } from '../entrainement/5e-4h/generateurs5e/covarianceCorrelation/exportEvaluation'
+// 5gen83 : copie 5e (4h) de 56gen66 (somme, produit, quotient : domaine et zéros ; point 9 du chapitre 1).
+import { adaptateurEvaluationOF4h } from '../entrainement/5e-4h/generateurs5e/operationsFonctions/exportEvaluation'
 
 export const EVALUATION_ADAPTER_REGISTRY_5E: Record<string, AdaptateurFeuilleExercices<never>> = {
   '5gen1': versionPapier(adaptateurEvaluationDomaineDefinition) as unknown as AdaptateurFeuilleExercices<never>,
@@ -369,6 +371,7 @@ export const EVALUATION_ADAPTER_REGISTRY_5E: Record<string, AdaptateurFeuilleExe
   '5gen60': versionPapier(adaptateurEvaluationComposeePoint) as unknown as AdaptateurFeuilleExercices<never>,
   '5gen59': versionPapier(adaptateurEvaluationLireDomaine) as unknown as AdaptateurFeuilleExercices<never>,
   '5gen58': versionPapier(adaptateurEvaluationDetectiveFonctions) as unknown as AdaptateurFeuilleExercices<never>,
+  '5gen83': versionPapier(adaptateurEvaluationOF4h) as unknown as AdaptateurFeuilleExercices<never>,
   '5gen6': versionPapier(adaptateurEvaluationArcSecteur) as unknown as AdaptateurFeuilleExercices<never>,
   '5gen7': versionPapier(adaptateurEvaluationPolygonesArcsSecteurs) as unknown as AdaptateurFeuilleExercices<never>,
   '5gen8': versionPapier(adaptateurEvaluationParametresSinusoide) as unknown as AdaptateurFeuilleExercices<never>,
