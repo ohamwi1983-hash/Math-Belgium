@@ -27,7 +27,7 @@ const R = String.raw
 export const loisProbabilite: ChapterContent = {
   level: '6e (4h)',
   levelSlug: '6e-4h',
-  chapterNumber: 7,
+  chapterNumber: 5,
   title: 'Variables aléatoires et lois de probabilités',
   slug: 'lois-probabilite',
   lede:

@@ -69,11 +69,11 @@ const CHAPITRES_FONCTIONNELS: { levelSlug: string; chapitreSlug: string }[] = [
   { levelSlug: LEVELSLUG_FONCTIONNEL_5E_6H, chapitreSlug: 'statistique-a-deux-variables' }, // copie de la 4h, générateurs 56gen109–118 (08/12/2026)
   { levelSlug: LEVELSLUG_FONCTIONNEL_6E_4H, chapitreSlug: 'fonctions-exponentielles-logarithmes' }, // générateurs 64gen1–8 (A) et 64gen9–16 (B), 14/12/2026
   { levelSlug: LEVELSLUG_FONCTIONNEL_6E_4H, chapitreSlug: 'integrales-primitives' }, // générateurs 64gen16–21 (A) et 64gen22–27 (B), 14/12/2026
-  { levelSlug: LEVELSLUG_FONCTIONNEL_6E_4H, chapitreSlug: 'calcul-vectoriel-espace' }, // générateurs 64gen28–34 (A) et 64gen35–42 (B), 14/12/2026
-  { levelSlug: LEVELSLUG_FONCTIONNEL_6E_4H, chapitreSlug: 'analytique-espace' }, // générateurs 64gen43–48 (A) et 64gen49–56 (B), 14/12/2026
   { levelSlug: LEVELSLUG_FONCTIONNEL_6E_4H, chapitreSlug: 'probabilite' }, // générateurs 64gen57–62 (A) et 64gen63–69 (B), 14/12/2026
   { levelSlug: LEVELSLUG_FONCTIONNEL_6E_4H, chapitreSlug: 'combinatoire' }, // générateurs 64gen70–75 (A) et 64gen76–82 (B), 14/12/2026
   { levelSlug: LEVELSLUG_FONCTIONNEL_6E_4H, chapitreSlug: 'lois-probabilite' },
+  { levelSlug: LEVELSLUG_FONCTIONNEL_6E_4H, chapitreSlug: 'calcul-vectoriel-espace' }, // générateurs 64gen28–34 (A) et 64gen35–42 (B), 14/12/2026
+  { levelSlug: LEVELSLUG_FONCTIONNEL_6E_4H, chapitreSlug: 'analytique-espace' }, // générateurs 64gen43–48 (A) et 64gen49–56 (B), 14/12/2026
 ]
 
 export function estChapitreFonctionnel(levelSlug: string | null, chapitreSlug: string): boolean {

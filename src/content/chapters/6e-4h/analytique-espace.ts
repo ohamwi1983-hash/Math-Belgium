@@ -25,7 +25,7 @@ const R = String.raw
 export const analytiqueEspace: ChapterContent = {
   level: '6e (4h)',
   levelSlug: '6e-4h',
-  chapterNumber: 4,
+  chapterNumber: 7,
   title: 'Géométrie analytique de l\'espace',
   slug: 'analytique-espace',
   lede:

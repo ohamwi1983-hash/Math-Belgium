@@ -23,7 +23,7 @@ const R = String.raw
 export const probabilite: ChapterContent = {
   level: '6e (4h)',
   levelSlug: '6e-4h',
-  chapterNumber: 5,
+  chapterNumber: 3,
   title: 'Probabilité',
   slug: 'probabilite',
   lede:

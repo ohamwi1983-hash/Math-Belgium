@@ -24,7 +24,7 @@ const R = String.raw
 export const combinatoire: ChapterContent = {
   level: '6e (4h)',
   levelSlug: '6e-4h',
-  chapterNumber: 6,
+  chapterNumber: 4,
   title: 'Analyse combinatoire',
   slug: 'combinatoire',
   lede:

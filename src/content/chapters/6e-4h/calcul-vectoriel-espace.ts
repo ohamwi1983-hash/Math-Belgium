@@ -23,7 +23,7 @@ const R = String.raw
 export const calculVectorielEspace: ChapterContent = {
   level: '6e (4h)',
   levelSlug: '6e-4h',
-  chapterNumber: 3,
+  chapterNumber: 6,
   title: 'Calcul vectoriel dans l\'espace',
   slug: 'calcul-vectoriel-espace',
   lede:
