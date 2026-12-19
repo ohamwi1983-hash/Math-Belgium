@@ -20,10 +20,6 @@ import { formatCoordonneesLatex, formatDomaineLatex, formatReponseAttenduePhaseL
 import { radicalSimplifieLatex } from "../../ui5e/formatEtudeLocale";
 import { cote, infini, lim, zeroSigne } from "../../ui5e/corrigeLimites";
 import {
-  COURS_ETUDIER,
-  COURS_LOCALE,
-  COURS_REGLES,
-  COURS_SIGNE,
   approche,
   deriveePoly,
   egalApprox,
@@ -52,6 +48,7 @@ import {
   type Q,
 } from "../../ui5e/corrigeDerivees2";
 import { asymptotesLatex, construireSvgEtudierFonction, tableauHtml } from "./figures";
+import { COURS_CHAINE, COURS_CONCAVITE, COURS_ETUDE_LOCALE, COURS_ETUDIER_DER, COURS_PRODUIT_CHAINE, COURS_REFERENCE_SOMME, COURS_VARIATIONS } from "../../ui5e/corrigeDerivees1";
 
 /**
  * Corrigé détaillé « comme au tableau » de 5gen31 (étudier une fonction) — règle
@@ -174,7 +171,7 @@ function etapeDomaine(e: ExerciceEtudierFonction, l: string): EtapeCorrection[] 
     ];
   } else lignes = [];
   return [
-    utilise(l, [t("f est définie là où son dénominateur ne s'annule pas : on résout « dénominateur = 0 » "), t(COURS_ETUDIER), t(".")]),
+    utilise(l, [t("f est définie là où son dénominateur ne s'annule pas : on résout « dénominateur = 0 » "), t(COURS_ETUDIER_DER), t(".")]),
     calcul(l, lignes),
     resultat(l, [f(formatDomaineLatex(e)), t(".")]),
   ];
@@ -199,7 +196,7 @@ function etapeLimites(e: ExerciceEtudierFonction, l: string, avecDomaine: boolea
       lignes.push(ligne(`=${infini(lim3)}`, [f(`x^{3}\\to ${cible}`), t(a > 0 ? ", multiplié par un nombre positif" : ", multiplié par un nombre négatif")]));
     }
     blocs.push(calcul(l, lignes));
-    utiliseFr = [t("f est un polynôme, défini sur ℝ : en −∞ et en +∞, il a la même limite que son terme de plus haut degré "), t(COURS_ETUDIER), t(".")];
+    utiliseFr = [t("f est un polynôme, défini sur ℝ : en −∞ et en +∞, il a la même limite que son terme de plus haut degré "), t(COURS_ETUDIER_DER), t(".")];
     res.push(t(" : limites infinies, f définie sur ℝ, polynôme de degré 3 — aucune asymptote."));
   } else if ("r" in n) {
     const { c, e: ee, k } = n.r;
@@ -232,7 +229,7 @@ function etapeLimites(e: ExerciceEtudierFonction, l: string, avecDomaine: boolea
         "En ±∞",
       ),
     );
-    utiliseFr = [t("Près d'une valeur exclue, le numérateur garde son signe et le dénominateur tend vers 0⁺ ou 0⁻ : la règle des signes donne ±∞. En ±∞, une fraction à numérateur fixe tend vers 0 "), t(COURS_ETUDIER), t(".")];
+    utiliseFr = [t("Près d'une valeur exclue, le numérateur garde son signe et le dénominateur tend vers 0⁺ ou 0⁻ : la règle des signes donne ±∞. En ±∞, une fraction à numérateur fixe tend vers 0 "), t(COURS_ETUDIER_DER), t(".")];
     const asym = asymptotesLatex(e);
     res.push(t(" : "), ...listeEt(asym.map((x) => [t(x.startsWith("x") ? "AV " : "AH "), f(x)])), t("."));
   } else {
@@ -256,7 +253,7 @@ function etapeLimites(e: ExerciceEtudierFonction, l: string, avecDomaine: boolea
         "En ±∞",
       ),
     );
-    utiliseFr = [t("Près de la valeur exclue, "), f(`${xMoins(ee)}\\to 0^{\\pm}`), t(" et la règle des signes donne ±∞. En ±∞, si "), f("f(x)-(ax+b)\\to 0"), t(", la droite "), f("y=ax+b"), t(" est asymptote oblique "), t(COURS_ETUDIER), t(".")];
+    utiliseFr = [t("Près de la valeur exclue, "), f(`${xMoins(ee)}\\to 0^{\\pm}`), t(" et la règle des signes donne ±∞. En ±∞, si "), f("f(x)-(ax+b)\\to 0"), t(", la droite "), f("y=ax+b"), t(" est asymptote oblique "), t(COURS_ETUDIER_DER), t(".")];
     res.push(t(" : AV "), f(`x=${ee}`), t(" et AO "), f(`y=${coef(a)}x${signe(b)}`), t("."));
   }
   if (!avecDomaine) utiliseFr = [t("Domaine : "), f(formatDomaineLatex(e)), t(" (aucune valeur interdite). "), ...utiliseFr];
@@ -278,7 +275,7 @@ function etapeFPrime(e: ExerciceEtudierFonction, l: string): EtapeCorrection[] {
   let u: Fragments;
   if ("p" in n) {
     lignes = [ligne(`f(x)=${polyV(coeffsP(n.p))}`, "énoncé"), ...lignesDeriveePoly("f'(x)", coeffsP(n.p))];
-    u = [t("f est un polynôme : on dérive terme à terme, "), f("(a\\,x^{n})'=n\\,a\\,x^{n-1}"), t(" "), t(COURS_REGLES), t(".")];
+    u = [t("f est un polynôme : on dérive terme à terme, "), f("(a\\,x^{n})'=n\\,a\\,x^{n-1}"), t(" "), t(COURS_REFERENCE_SOMME), t(".")];
   } else if ("r" in n) {
     const { c, e: ee } = n.r;
     const D = dLatex(n.r);
@@ -290,14 +287,14 @@ function etapeFPrime(e: ExerciceEtudierFonction, l: string): EtapeCorrection[] {
       ligne(`=\\dfrac{${-2 * c}${ee === 0 ? "x" : `(${xMoins(ee)})`}}{D(x)^{2}}`, [f(`-${parN(c)}\\cdot 2=${-2 * c}`)]),
       ligne(`=\\dfrac{${polyV([2 * c * ee, -2 * c])}}{\\left[${D}\\right]^{2}}`, "on distribue et on remplace D(x)"),
     ];
-    u = [t("f = numérateur constant ÷ D(x) : règle du quotient "), f("\\left(\\frac{u}{v}\\right)'=\\frac{u'v-uv'}{v^{2}}"), t(" avec u′ = 0, et règle de la chaîne pour "), f("D(x)"), t(" "), t(COURS_REGLES), t(".")];
+    u = [t("f = numérateur constant ÷ D(x) : règle du quotient "), f("\\left(\\frac{u}{v}\\right)'=\\frac{u'v-uv'}{v^{2}}"), t(" avec u′ = 0, et règle de la chaîne pour "), f("D(x)"), t(" "), t(COURS_PRODUIT_CHAINE), t(".")];
   } else {
     const { a, c, e: ee } = n.ao;
     lignes = [
       ligne(`f'(x)=${a}+${parN(c)}\\cdot\\left(-\\dfrac{1}{${carre(ee)}}\\right)`, [f(`(${coef(a)}x${signe(n.ao.b)})'=${a}`), t(" et "), f("\\left(\\frac{1}{u}\\right)'=-\\frac{u'}{u^{2}}"), t(", u′ = 1")]),
       ligne(`=${a}${c > 0 ? "-" : "+"}\\dfrac{${Math.abs(c)}}{${carre(ee)}}`),
     ];
-    u = [t("Terme à terme : la partie affine a pour dérivée son coefficient a, et "), f("\\left(\\frac{1}{u}\\right)'=-\\frac{u'}{u^{2}}"), t(" avec "), f(`u=${xMoins(ee)}`), t(" "), t(COURS_REGLES), t(".")];
+    u = [t("Terme à terme : la partie affine a pour dérivée son coefficient a, et "), f("\\left(\\frac{1}{u}\\right)'=-\\frac{u'}{u^{2}}"), t(" avec "), f(`u=${xMoins(ee)}`), t(" "), t(COURS_CHAINE), t(".")];
   }
   return [utilise(l, u), calcul(l, lignes), resultat(l, [...rep(e, "calculerFPrime"), t(".")])];
 }
@@ -327,13 +324,13 @@ function etapeTableauFPrime(e: ExerciceEtudierFonction, l: string): EtapeCorrect
     } else lignes.push(...lignesTrinome(dP[2], dP[1], dP[0]).lignes);
     blocs.push(calcul(l, lignes, [], "Zéros de f′"));
     blocs.push(calcul(l, tests.flatMap((x, i) => lignesSignePoly("f'", dP, x).map((li, j) => (j === 0 ? { ...li, justification: [t("sur "), f(intervalle(bornes[i], bornes[i + 1], noms))] } : li))), [], "Signe de f′"));
-    u = [t("On résout f′(x) = 0 (second degré), puis on prend une valeur test dans chaque intervalle : f′ > 0 ⇒ f croissante, f′ < 0 ⇒ f décroissante ; une racine où f′ change de signe est un extremum, sinon non "), t(COURS_SIGNE), t(".")];
+    u = [t("On résout f′(x) = 0 (second degré), puis on prend une valeur test dans chaque intervalle : f′ > 0 ⇒ f croissante, f′ < 0 ⇒ f décroissante ; une racine où f′ change de signe est un extremum, sinon non "), t(COURS_VARIATIONS), t(".")];
   } else if ("r" in n) {
     const { c, e: ee } = n.r;
     const N = [2 * c * ee, -2 * c];
     blocs.push(calcul(l, [ligne(`${polyV(N)}=0`, "numérateur de f′ nul"), ligne(`${-2 * c}x=${-2 * c * ee}`, "on isole le terme en x"), ligne(`x=${ee}`, `on divise par ${nbT(-2 * c)}`)], [t("Le dénominateur de f′ est un carré, positif sur le domaine : f′ a le signe de son numérateur "), f(`N(x)=${polyV(N)}`), t(".")], "Zéro de f′"));
     blocs.push(calcul(l, tests.flatMap((x, i) => lignesSignePoly("N", N, x).map((li, j) => (j === 0 ? { ...li, justification: [t("sur "), f(intervalle(bornes[i], bornes[i + 1], noms))] } : li))), [], "Signe de f′"));
-    u = [t("f′ a le signe de son numérateur (le dénominateur est un carré) : on trouve son zéro, puis une valeur test par intervalle (valeurs exclues comprises) "), t(COURS_SIGNE), t(".")];
+    u = [t("f′ a le signe de son numérateur (le dénominateur est un carré) : on trouve son zéro, puis une valeur test par intervalle (valeurs exclues comprises) "), t(COURS_VARIATIONS), t(".")];
   } else {
     const { a, c, e: ee } = n.ao;
     const r2 = q(c, a);
@@ -363,7 +360,7 @@ function etapeTableauFPrime(e: ExerciceEtudierFonction, l: string): EtapeCorrect
         "Signe de f′",
       ),
     );
-    u = [t("On résout f′(x) = 0 en isolant le carré "), f(carre(n.ao.e)), t(", puis on prend une valeur test dans chaque intervalle (la valeur exclue sépare deux intervalles) "), t(COURS_SIGNE), t(".")];
+    u = [t("On résout f′(x) = 0 en isolant le carré "), f(carre(n.ao.e)), t(", puis on prend une valeur test dans chaque intervalle (la valeur exclue sépare deux intervalles) "), t(COURS_VARIATIONS), t(".")];
   }
   const natures = racinesFPrime(e).map((r, i) => {
     const c = classificationFPrime(e)[i];
@@ -388,7 +385,7 @@ function etapeFSeconde(e: ExerciceEtudierFonction, l: string): EtapeCorrection[]
   if ("p" in n) {
     const dP = deriveePoly(coeffsP(n.p));
     lignes = [ligne(`f'(x)=${polyV(dP)}`, "étape précédente"), ...lignesDeriveePoly("f''(x)", dP)];
-    u = [t("On dérive f′ terme à terme "), t(COURS_REGLES), t(".")];
+    u = [t("On dérive f′ terme à terme "), t(COURS_REFERENCE_SOMME), t(".")];
     return [utilise(l, u), calcul(l, lignes), resultat(l, [...rep(e, "calculerFSeconde"), t(".")])];
   }
   if ("r" in n) {
@@ -411,11 +408,11 @@ function etapeFSeconde(e: ExerciceEtudierFonction, l: string): EtapeCorrection[]
       ligne(`=\\dfrac{${polyV([6 * c * ee * ee - 2 * c * k, -12 * c * ee, 6 * c])}}{\\left[${dLatex(n.r)}\\right]^{3}}`, [t("on développe "), f(xe2)]),
     ];
     if (ee === 0) lignes.pop();
-    u = [t("f′ est un quotient : numérateur u(x), dénominateur v(x) = "), f("D(x)^{2}"), t(" ; règle du quotient "), f("\\left(\\frac{u}{v}\\right)'=\\frac{u'v-uv'}{v^{2}}"), t(" et règle de la chaîne pour v ; on simplifie par D(x) "), t(COURS_REGLES), t(".")];
+    u = [t("f′ est un quotient : numérateur u(x), dénominateur v(x) = "), f("D(x)^{2}"), t(" ; règle du quotient "), f("\\left(\\frac{u}{v}\\right)'=\\frac{u'v-uv'}{v^{2}}"), t(" et règle de la chaîne pour v ; on simplifie par D(x) "), t(COURS_PRODUIT_CHAINE), t(".")];
   } else {
     const { c, e: ee } = n.ao;
     lignes = [ligne(`f''(x)=${c < 0 ? `-(${c})` : `-${c}`}\\cdot\\dfrac{-2}{${carre(ee, 3)}}`, [t("la constante a disparaît, et "), f("\\left(\\frac{1}{u^{2}}\\right)'=-\\frac{2u'}{u^{3}}"), t(" avec u′ = 1")]), ligne(`=${2 * c < 0 ? "-" : ""}\\dfrac{${Math.abs(2 * c)}}{${carre(ee, 3)}}`)];
-    u = [t("On dérive f′ terme à terme : la constante a pour dérivée 0 et "), f("\\left(\\frac{1}{u^{2}}\\right)'=-\\frac{2u'}{u^{3}}"), t(" "), t(COURS_REGLES), t(".")];
+    u = [t("On dérive f′ terme à terme : la constante a pour dérivée 0 et "), f("\\left(\\frac{1}{u^{2}}\\right)'=-\\frac{2u'}{u^{3}}"), t(" "), t(COURS_CHAINE), t(".")];
   }
   return [utilise(l, u), calcul(l, lignes), resultat(l, [...rep(e, "calculerFSeconde"), t(".")])];
 }
@@ -439,7 +436,7 @@ function etapeTableauFSeconde(e: ExerciceEtudierFonction, l: string): EtapeCorre
     const r = q(-d2[0], d2[1]);
     blocs.push(calcul(l, [ligne(`${polyV(d2)}=0`, [f("f''(x)=0")]), ligne(`${d2[1]}x=${-d2[0]}`, "on isole le terme en x"), ligne(`x=\\dfrac{${-d2[0]}}{${d2[1]}}`, `on divise par ${nbT(d2[1])}`), ...(r.d !== d2[1] || r.n !== -d2[0] ? [ligne(`=${qL(r)}`, "on simplifie")] : [])], [], "Zéro de f″"));
     blocs.push(calcul(l, tests.flatMap((x, i) => lignesSignePoly("f''", d2, x).map((li, j) => (j === 0 ? { ...li, justification: just(i) } : li))), [], "Signe de f″"));
-    u = [t("On résout f″(x) = 0, puis une valeur test par intervalle : f″ > 0 ⇒ f convexe (∪), f″ < 0 ⇒ f concave (∩) ; f″ qui change de signe donne un point d'inflexion "), t(COURS_SIGNE), t(".")];
+    u = [t("On résout f″(x) = 0, puis une valeur test par intervalle : f″ > 0 ⇒ f convexe (∪), f″ < 0 ⇒ f concave (∩) ; f″ qui change de signe donne un point d'inflexion "), t(COURS_CONCAVITE), t(".")];
   } else if ("r" in n) {
     const { c, e: ee, k } = n.r;
     const M = [6 * c * ee * ee - 2 * c * k, -12 * c * ee, 6 * c];
@@ -477,7 +474,7 @@ function etapeTableauFSeconde(e: ExerciceEtudierFonction, l: string): EtapeCorre
         ),
       );
     }
-    u = [t("Signe de f″ par son numérateur et son dénominateur, une valeur test par intervalle : f″ > 0 ⇒ convexe (∪), f″ < 0 ⇒ concave (∩) ; un point d'inflexion exige un changement de signe en un point du domaine "), t(COURS_SIGNE), t(".")];
+    u = [t("Signe de f″ par son numérateur et son dénominateur, une valeur test par intervalle : f″ > 0 ⇒ convexe (∪), f″ < 0 ⇒ concave (∩) ; un point d'inflexion exige un changement de signe en un point du domaine "), t(COURS_CONCAVITE), t(".")];
   } else {
     const { c, e: ee } = n.ao;
     blocs.push(calcul(l, [ligne(`${2 * c}\\neq 0`, "le numérateur de f″ ne s'annule jamais : aucun zéro")], [], "Zéros de f″"));
@@ -492,7 +489,7 @@ function etapeTableauFSeconde(e: ExerciceEtudierFonction, l: string): EtapeCorre
         "Signe de f″",
       ),
     );
-    u = [t("f″ ne s'annule pas, mais "), f("(x-e)^{3}"), t(" change de signe en la valeur exclue : une valeur test de chaque côté ; f″ > 0 ⇒ convexe (∪), f″ < 0 ⇒ concave (∩) "), t(COURS_SIGNE), t(".")];
+    u = [t("f″ ne s'annule pas, mais "), f("(x-e)^{3}"), t(" change de signe en la valeur exclue : une valeur test de chaque côté ; f″ > 0 ⇒ convexe (∪), f″ < 0 ⇒ concave (∩) "), t(COURS_CONCAVITE), t(".")];
   }
   const natures = racinesFSeconde(e).map((r, i) => [f(`x=${racineLatex(r)}`), t(classificationFSeconde(e)[i] === "pi" ? " : f″ change de signe, point d'inflexion" : " : pas de point d'inflexion")]);
   const sansPI = natures.length === 0 ? [t(exclues.length ? "Aucun point d'inflexion : f″ ne change de signe qu'en une valeur exclue, où f n'est pas définie." : "Aucun point d'inflexion.")] : [...listeEt(natures), t(".")];
@@ -633,7 +630,7 @@ function etapeCoordonnees(e: ExerciceEtudierFonction, l: string): EtapeCorrectio
     }
   }
   return [
-    utilise(l, [t("L'ordonnée d'un point de la courbe s'obtient en remplaçant x par son abscisse dans f(x) — et non dans f′(x) "), t(COURS_LOCALE), t(".")]),
+    utilise(l, [t("L'ordonnée d'un point de la courbe s'obtient en remplaçant x par son abscisse dans f(x) — et non dans f′(x) "), t(COURS_ETUDE_LOCALE), t(".")]),
     ...blocs.map((b) => calcul(l, b.lignes, [], b.label)),
     resultat(l, [...listeEt(formatCoordonneesLatex(e).map((x) => [f(x)])), t(".")]),
   ];
@@ -652,7 +649,7 @@ function etapeGraphique(e: ExerciceEtudierFonction, l: string): EtapeCorrection[
   });
   for (const a of asymptotesLatex(e)) lignes.push(ligne(a, a.startsWith("x") ? "asymptote verticale, en pointillés" : "asymptote, en pointillés"));
   return [
-    utilise(l, [t("On place les points remarquables (étape précédente) et les asymptotes, puis on trace une courbe qui respecte le tableau de variations et la concavité "), t(COURS_ETUDIER), t(".")]),
+    utilise(l, [t("On place les points remarquables (étape précédente) et les asymptotes, puis on trace une courbe qui respecte le tableau de variations et la concavité "), t(COURS_ETUDIER_DER), t(".")]),
     calcul(l, lignes, [], "À placer"),
     { ...resultat(l, [t("Courbe passant par les points remarquables, avec ses asymptotes et le sens de variation trouvé.")]), figureHtml: construireSvgEtudierFonction(e) },
   ];

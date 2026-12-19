@@ -3,8 +3,9 @@ import { calcul, ligne, piege, resultat, utilise, verification } from "../../../
 import type { ExerciceVitessePosition } from "../../core5e/vitessePosition.types";
 import { ordreEcransVitessePosition, type EcranVitessePosition } from "../../moteur5e/typesVitessePosition";
 import { formatPositionLatex, formatReponseAttenduePhaseLatex, formatVitesseLatex } from "../../ui5e/formatVitessePosition";
-import { COURS_VITESSE, approche, decimalExact, f, finaliserDerivees, lignesTrinome, nbT, q, qL, racineL, t } from "../../ui5e/corrigeDerivees2";
+import { approche, decimalExact, f, finaliserDerivees, lignesTrinome, nbT, q, qL, racineL, t } from "../../ui5e/corrigeDerivees2";
 import { valeurVitesseExacte } from "./index";
+import { COURS_VITESSE_DER } from "../../ui5e/corrigeDerivees1";
 
 /**
  * Corrigé détaillé « comme au tableau » de 5gen35 (vitesse et position) — règle
@@ -40,7 +41,7 @@ function etapeDerivee(e: ExerciceVitessePosition, l: string): EtapeCorrection[] 
     ligne(`=${formatVitesseLatex(e.a, e.b)}`),
   ];
   return [
-    utilise(l, [t("La vitesse instantanée est la dérivée de la distance parcourue : "), f("v(t)=s'(t)"), t(", en m/s ; on dérive terme à terme "), t(COURS_VITESSE), t(".")]),
+    utilise(l, [t("La vitesse instantanée est la dérivée de la distance parcourue : "), f("v(t)=s'(t)"), t(", en m/s ; on dérive terme à terme "), t(COURS_VITESSE_DER), t(".")]),
     calcul(l, lignes),
     resultat(l, [...rep(e, "derivee"), t(" (en m/s).")]),
   ];
@@ -49,7 +50,7 @@ function etapeDerivee(e: ExerciceVitessePosition, l: string): EtapeCorrection[] 
 function etapeAcceleration(e: ExerciceVitessePosition, l: string): EtapeCorrection[] {
   const lignes: LigneCalcul[] = [ligne(`v(t)=${formatVitesseLatex(e.a, e.b)}`, "étape précédente"), ligne(`a(t)=v'(t)`, "l'accélération est la dérivée de la vitesse"), ligne(`=${e.a}`, [t("car "), f(e.a === 1 ? "(t)'=1" : `(${e.a}t)'=${e.a}`), t(e.b === 0 ? "" : " et une constante a pour dérivée 0")])];
   return [
-    utilise(l, [t("L'accélération est la dérivée de la vitesse : "), f("a(t)=v'(t)"), t(", en m/s² "), t(COURS_VITESSE), t(".")]),
+    utilise(l, [t("L'accélération est la dérivée de la vitesse : "), f("a(t)=v'(t)"), t(", en m/s² "), t(COURS_VITESSE_DER), t(".")]),
     calcul(l, lignes),
     resultat(l, [...rep(e, "acceleration"), t(".")]),
   ];
@@ -77,7 +78,7 @@ function etapeResoudre(e: ExerciceVitessePosition, l: string): EtapeCorrection[]
   ];
   const racines = sol.racines.length ? sol.racines.map((r) => racineL(r)) : [`${e.racineRejetee}`, `${e.tCible}`];
   return [
-    utilise(l, B === 0 ? [t("On résout "), f(`s(t)=${D}`), t(" : c'est une équation de la forme "), f("t^2=k"), t(" (k > 0), qui a deux solutions opposées "), f("\\pm\\sqrt{k}"), t(" "), t(COURS_VITESSE), t(".")] : [t("On résout "), f(`s(t)=${D}`), t(" : on ramène l'équation à la forme "), f("t^2+bt+c=0"), t(", puis on utilise le discriminant "), f("\\Delta=b^2-4ac"), t(" "), t(COURS_VITESSE), t(".")]),
+    utilise(l, B === 0 ? [t("On résout "), f(`s(t)=${D}`), t(" : c'est une équation de la forme "), f("t^2=k"), t(" (k > 0), qui a deux solutions opposées "), f("\\pm\\sqrt{k}"), t(" "), t(COURS_VITESSE_DER), t(".")] : [t("On résout "), f(`s(t)=${D}`), t(" : on ramène l'équation à la forme "), f("t^2+bt+c=0"), t(", puis on utilise le discriminant "), f("\\Delta=b^2-4ac"), t(" "), t(COURS_VITESSE_DER), t(".")]),
     calcul(l, lignes),
     resultat(l, [t("Deux solutions : "), f(`t=${racines[0]}`), t(" et "), f(`t=${racines[1]}`), t(".")]),
     verification(l, [t("La solution positive vérifie l'équation :")], verif),
@@ -86,7 +87,7 @@ function etapeResoudre(e: ExerciceVitessePosition, l: string): EtapeCorrection[]
 
 function etapeRejet(e: ExerciceVitessePosition, l: string): EtapeCorrection[] {
   return [
-    utilise(l, [t("t est le temps écoulé depuis le départ (en s) : seule une solution positive a un sens dans ce contexte "), t(COURS_VITESSE), t(".")]),
+    utilise(l, [t("t est le temps écoulé depuis le départ (en s) : seule une solution positive a un sens dans ce contexte "), t(COURS_VITESSE_DER), t(".")]),
     calcul(l, [ligne(`t=${e.racineRejetee}<0`, "un temps négatif précède le départ : solution rejetée"), ligne(`t=${e.tCible}>0`, "solution retenue")]),
     resultat(l, [...rep(e, "rejet"), t(" ; on retient "), f(`t=${e.tCible}\\text{ s}`), t(".")]),
     piege(l, [t("Les deux solutions vérifient l'équation : on rejette l'une d'elles parce qu'elle n'a pas de sens physique, pas parce qu'elle serait fausse.")]),
@@ -100,7 +101,7 @@ function etapeVitessePointe(e: ExerciceVitessePosition, l: string): EtapeCorrect
   if (e.a !== 1 && e.b !== 0) lignes.push(ligne(`=${e.a * e.tCible}+${e.b}`));
   lignes.push(ligne(`=${v}`));
   return [
-    utilise(l, [t("La vitesse atteinte à l'instant "), f(`t=${e.tCible}`), t(" est la vitesse instantanée "), f(`v(${e.tCible})`), t(" "), t(COURS_VITESSE), t(".")]),
+    utilise(l, [t("La vitesse atteinte à l'instant "), f(`t=${e.tCible}`), t(" est la vitesse instantanée "), f(`v(${e.tCible})`), t(" "), t(COURS_VITESSE_DER), t(".")]),
     calcul(l, lignes),
     resultat(l, [...rep(e, "vitessePointe"), t(".")]),
     piege(l, [t("Évaluer s au lieu de v, ou calculer une vitesse moyenne (distance ÷ durée) : la vitesse atteinte est la vitesse instantanée "), f(`v(${e.tCible})`), t(".")]),
@@ -111,7 +112,7 @@ function etapeConversion(e: ExerciceVitessePosition, l: string): EtapeCorrection
   const v = valeurVitesseExacte(e, e.tCible);
   const kmh = v * 3.6;
   return [
-    utilise(l, [t("1 m/s = 3 600 m par heure = 3,6 km/h : on multiplie par 3,6 "), t(COURS_VITESSE), t(".")]),
+    utilise(l, [t("1 m/s = 3 600 m par heure = 3,6 km/h : on multiplie par 3,6 "), t(COURS_VITESSE_DER), t(".")]),
     calcul(l, [ligne(`v=${v}\\text{ m/s}`, "étape précédente"), ligne(`=${v}\\times 3{,}6\\text{ km/h}`, "1 m/s = 3,6 km/h"), ligne(`${decimalExact(kmh, 1) ? "=" : "\\approx "}${approche(kmh, decimalExact(kmh, 0) ? 0 : 1)}\\text{ km/h}`)]),
     resultat(l, [...rep(e, "conversion"), t(".")]),
   ];
@@ -132,7 +133,7 @@ function etapeSegment(e: ExerciceVitessePosition, l: string): EtapeCorrection[] 
   const val = e.D2 / v;
   lignes.push(ligne(`${decimalExact(val, 1) ? "=" : "\\approx "}${approche(val, 1)}`, decimalExact(val, 1) ? undefined : "arrondi au dixième"));
   return [
-    utilise(l, [t("Sur le second segment, la vitesse est constante (égale à la vitesse atteinte) : "), f("s(t)"), t(" ne s'applique plus, et durée = distance ÷ vitesse "), t(COURS_VITESSE), t(".")]),
+    utilise(l, [t("Sur le second segment, la vitesse est constante (égale à la vitesse atteinte) : "), f("s(t)"), t(" ne s'applique plus, et durée = distance ÷ vitesse "), t(COURS_VITESSE_DER), t(".")]),
     calcul(l, lignes),
     resultat(l, [...rep(e, "segmentConstant"), t(".")]),
     piege(l, [t("Utiliser encore "), f("s(t)"), t(" sur le second segment : la vitesse y est constante, le modèle du premier segment ne s'applique plus.")]),
@@ -152,7 +153,7 @@ function etapeTempsTotal(e: ExerciceVitessePosition, l: string): EtapeCorrection
   lignes.push(ligne(`=${qL(total)}`));
   lignes.push(ligne(`${decimalExact(val, 1) ? "=" : "\\approx "}${approche(val, 1)}`, decimalExact(val, 1) ? undefined : "arrondi au dixième"));
   return [
-    utilise(l, [t("Le temps total est la somme de la durée du premier segment (solution retenue) et de "), f("t_2"), t(" ; on additionne les valeurs exactes et on arrondit à la fin "), t(COURS_VITESSE), t(".")]),
+    utilise(l, [t("Le temps total est la somme de la durée du premier segment (solution retenue) et de "), f("t_2"), t(" ; on additionne les valeurs exactes et on arrondit à la fin "), t(COURS_VITESSE_DER), t(".")]),
     calcul(l, lignes.filter((x, i, a) => i === 0 || x.latex !== a[i - 1].latex)),
     resultat(l, [...rep(e, "tempsTotal"), t(".")]),
   ];

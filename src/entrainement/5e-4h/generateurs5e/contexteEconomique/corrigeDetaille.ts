@@ -4,8 +4,6 @@ import type { CoutTotalA, ExerciceContexteEconomique, ExerciceContexteEconomique
 import { ordreEcransContexteEconomique, type EcranContexteEconomique } from "../../moteur5e/typesContexteEconomique";
 import { formatNombreTexte, formatReponseAttenduePhaseLatex } from "../../ui5e/formatContexteEconomique";
 import {
-  COURS_ECONOMIQUE,
-  COURS_SIGNE,
   approche,
   dec,
   deriveePoly,
@@ -29,6 +27,7 @@ import {
   type Fragments,
 } from "../../ui5e/corrigeDerivees2";
 import { evaluerP } from "./index";
+import { COURS_ECONOMIQUE_DER, COURS_VARIATIONS } from "../../ui5e/corrigeDerivees1";
 
 /**
  * Corrigé détaillé « comme au tableau » de 5gen33 (contexte économique) — règle
@@ -69,7 +68,7 @@ function etapesA(e: ExerciceContexteEconomiqueA, l: (x: EcranContexteEconomique)
   // a) différence
   const la = l("coutMarginalDiscret");
   out.push(
-    utilise(la, [t("Le coût de la centaine supplémentaire se lit comme une différence de deux coûts totaux : "), f("C_T(q_0+1)-C_T(q_0)"), t(" "), t(COURS_ECONOMIQUE), t(".")]),
+    utilise(la, [t("Le coût de la centaine supplémentaire se lit comme une différence de deux coûts totaux : "), f("C_T(q_0+1)-C_T(q_0)"), t(" "), t(COURS_ECONOMIQUE_DER), t(".")]),
     calcul(la, v1.lignes, [], `En q = ${q0 + 1}`),
     calcul(la, v0.lignes, [], `En q = ${q0}`),
     calcul(la, [ligne(`C_T(${q0 + 1})-C_T(${q0})=${v1.valeur}-${v0.valeur}`, "on soustrait"), ligne(`=${v1.valeur - v0.valeur}`)], [], "Différence"),
@@ -78,14 +77,14 @@ function etapesA(e: ExerciceContexteEconomiqueA, l: (x: EcranContexteEconomique)
   // b) dérivée
   const lb = l("deriveeSymbolique");
   out.push(
-    utilise(lb, [t("Le coût marginal est la dérivée du coût total ; on dérive terme à terme, "), f("(a\\,q^{n})'=n\\,a\\,q^{n-1}"), t(" "), t(COURS_ECONOMIQUE), t(".")]),
+    utilise(lb, [t("Le coût marginal est la dérivée du coût total ; on dérive terme à terme, "), f("(a\\,q^{n})'=n\\,a\\,q^{n-1}"), t(" "), t(COURS_ECONOMIQUE_DER), t(".")]),
     calcul(lb, [ligne(`C_T(q)=${polyV(C, "q")}`, "énoncé"), ...lignesDeriveePoly("C'_T(q)", C, "q")]),
     resultat(lb, [...rep(e, "deriveeSymbolique"), t(".")]),
   );
   // c) valeur
   const lc = l("deriveeValeur");
   out.push(
-    utilise(lc, [t("On remplace "), f("q"), t(" par "), f(`q_0=${q0}`), t(" dans "), f(`C'_T(q)=${polyV(dC, "q")}`), t(" "), t(COURS_ECONOMIQUE), t(".")]),
+    utilise(lc, [t("On remplace "), f("q"), t(" par "), f(`q_0=${q0}`), t(" dans "), f(`C'_T(q)=${polyV(dC, "q")}`), t(" "), t(COURS_ECONOMIQUE_DER), t(".")]),
     calcul(lc, lignesValeurPoly(`C'_T(${q0})`, dC, q0, undefined, "q").lignes),
     resultat(lc, [...rep(e, "deriveeValeur"), t(" €.")]),
   );
@@ -101,7 +100,7 @@ function etapesA(e: ExerciceContexteEconomiqueA, l: (x: EcranContexteEconomique)
   ];
   if (fr.d !== 1) lignesD.push(ligne(egalApprox(qVal(fr), 2), "arrondi au centième"));
   out.push(
-    utilise(ld, [t("Écart absolu = différence (positive) des deux estimations ; écart en pourcentage = écart absolu ÷ estimation par la dérivée × 100 "), t(COURS_ECONOMIQUE), t(".")]),
+    utilise(ld, [t("Écart absolu = différence (positive) des deux estimations ; écart en pourcentage = écart absolu ÷ estimation par la dérivée × 100 "), t(COURS_ECONOMIQUE_DER), t(".")]),
     calcul(ld, lignesD),
     resultat(ld, [...rep(e, "comparaisonEcart"), t(".")]),
     piege(ld, [t("L'écart en pourcentage se rapporte à l'estimation par la dérivée, pas à l'estimation par différence.")]),
@@ -134,7 +133,7 @@ function etapesA(e: ExerciceContexteEconomiqueA, l: (x: EcranContexteEconomique)
     if (!exact && c.a !== 1) valeur.push(ligne(`=2\\sqrt{${c.a * c.c}}+${c.b}`, [f(`${2 * c.a}\\sqrt{\\frac{${c.c}}{${c.a}}}=2\\sqrt{${c.a}\\cdot ${c.c}}`)]));
     valeur.push(ligne(egalApprox(e.minimum.valeur, 2), exact ? undefined : "arrondi au centième"));
     out.push(
-      utilise(le, [t("Le coût moyen est "), f("C_M(q)=\\frac{C_T(q)}{q}"), t(" ; il est minimal là où sa dérivée s'annule en changeant de signe (− puis +) "), t(COURS_ECONOMIQUE), t(".")]),
+      utilise(le, [t("Le coût moyen est "), f("C_M(q)=\\frac{C_T(q)}{q}"), t(" ; il est minimal là où sa dérivée s'annule en changeant de signe (− puis +) "), t(COURS_ECONOMIQUE_DER), t(".")]),
       calcul(le, lignesE, [], "Coût moyen"),
       calcul(le, resol, [], "Production"),
       calcul(le, valeur, [], "Minimum"),
@@ -156,7 +155,7 @@ function etapesA(e: ExerciceContexteEconomiqueA, l: (x: EcranContexteEconomique)
     const val: LigneCalcul[] = [...v.lignes];
     if (v.valeur.d !== 1) val.push(ligne(egalApprox(qVal(v.valeur), 2), "arrondi au centième"));
     out.push(
-      utilise(le, [t("Le coût marginal "), f("C'_T"), t(" est minimal là où sa dérivée "), f("C''_T"), t(" s'annule en passant de − à + ; on calcule ensuite "), f("C'_T"), t(" en cette production "), t(COURS_ECONOMIQUE), t(".")]),
+      utilise(le, [t("Le coût marginal "), f("C'_T"), t(" est minimal là où sa dérivée "), f("C''_T"), t(" s'annule en passant de − à + ; on calcule ensuite "), f("C'_T"), t(" en cette production "), t(COURS_ECONOMIQUE_DER), t(".")]),
       calcul(le, lignesE, [], "Dérivée seconde"),
       calcul(le, resol, [], "Production"),
       calcul(le, val, [], "Minimum"),
@@ -181,13 +180,13 @@ function etapesB(e: ExerciceContexteEconomiqueB, l: (x: EcranContexteEconomique)
   const out: EtapeCorrection[] = [];
   const la = l("recetteTotale");
   out.push(
-    utilise(la, [t("Recette totale = quantité × prix unitaire : "), f("R_T(x)=x\\cdot p(x)"), t(" "), t(COURS_ECONOMIQUE), t(".")]),
+    utilise(la, [t("Recette totale = quantité × prix unitaire : "), f("R_T(x)=x\\cdot p(x)"), t(" "), t(COURS_ECONOMIQUE_DER), t(".")]),
     calcul(la, [ligne(`R_T(x)=x\\cdot p(x)`, "définition"), ligne(`=x(${polyV(p)})`, [f(`p(x)=${polyV(p)}`)]), ligne(`=${polyV(R)}`, [t("on distribue "), f("x")])]),
     resultat(la, [...rep(e, "recetteTotale"), t(".")]),
   );
   const lb = l("marginales");
   out.push(
-    utilise(lb, [t("Coût marginal et recette marginale sont les dérivées du coût total et de la recette totale ; on dérive terme à terme "), t(COURS_ECONOMIQUE), t(".")]),
+    utilise(lb, [t("Coût marginal et recette marginale sont les dérivées du coût total et de la recette totale ; on dérive terme à terme "), t(COURS_ECONOMIQUE_DER), t(".")]),
     calcul(lb, [ligne(`C_T(x)=${polyV(C)}`, "énoncé"), ...lignesDeriveePoly("C'_T(x)", C)], [], "Coût marginal"),
     calcul(lb, [ligne(`R_T(x)=${polyV(R)}`, "étape 1"), ...lignesDeriveePoly("R'_T(x)", R)], [], "Recette marginale"),
     resultat(lb, [...rep(e, "marginales"), t(".")]),
@@ -200,14 +199,14 @@ function etapesB(e: ExerciceContexteEconomiqueB, l: (x: EcranContexteEconomique)
   const sol = lignesTrinome(A2 / g, B2 / g, C2 / g, "x");
   const racines = sol.racines.map((r) => racineL(r));
   out.push(
-    utilise(lc, [t("Le bénéfice est maximal là où coût marginal et recette marginale sont égaux ("), f("B'=R'_T-C'_T=0"), t(") ; on ramène l'égalité à une équation du second degré "), t(COURS_ECONOMIQUE), t(".")]),
+    utilise(lc, [t("Le bénéfice est maximal là où coût marginal et recette marginale sont égaux ("), f("B'=R'_T-C'_T=0"), t(") ; on ramène l'égalité à une équation du second degré "), t(COURS_ECONOMIQUE_DER), t(".")]),
     calcul(lc, [ligne(`${polyV(deriveePoly(C))}=${polyV(deriveePoly(R))}`, [f("C'_T(x)=R'_T(x)")]), ligne(`${polyV([C2, B2, A2])}=0`, "on ramène tout dans le membre de gauche"), ...(g > 1 ? [ligne(`${polyV([C2 / g, B2 / g, A2 / g])}=0`, `on divise les deux membres par ${g}`)] : []), ...sol.lignes]),
     resultat(lc, [t("Solutions "), f(`x=${racines[0]}`), t(" et "), f(`x=${racines[1]}`), t(" : "), ...rep(e, "resoudreEgaliteMarginales"), t(".")]),
     piege(lc, [t("Une quantité produite est positive : la solution négative est rejetée.")]),
   );
   const ld = l("beneficeFormule");
   out.push(
-    utilise(ld, [t("Bénéfice = recette − coût : "), f("B(x)=R_T(x)-C_T(x)"), t(" ; le signe − se distribue sur tous les termes du coût "), t(COURS_ECONOMIQUE), t(".")]),
+    utilise(ld, [t("Bénéfice = recette − coût : "), f("B(x)=R_T(x)-C_T(x)"), t(" ; le signe − se distribue sur tous les termes du coût "), t(COURS_ECONOMIQUE_DER), t(".")]),
     calcul(ld, [
       ligne(`B(x)=R_T(x)-C_T(x)`, "définition"),
       ligne(`=${polyV(R)}-(${polyV(C)})`, "on remplace"),
@@ -218,7 +217,7 @@ function etapesB(e: ExerciceContexteEconomiqueB, l: (x: EcranContexteEconomique)
   );
   const le = l("beneficeDerivee");
   out.push(
-    utilise(le, [t("On dérive le bénéfice terme à terme (c'est aussi "), f("R'_T(x)-C'_T(x)"), t(") "), t(COURS_ECONOMIQUE), t(".")]),
+    utilise(le, [t("On dérive le bénéfice terme à terme (c'est aussi "), f("R'_T(x)-C'_T(x)"), t(") "), t(COURS_ECONOMIQUE_DER), t(".")]),
     calcul(le, [ligne(`B(x)=${polyV(B)}`, "étape précédente"), ...lignesDeriveePoly("B'(x)", B)]),
     resultat(le, [...rep(e, "beneficeDerivee"), t(".")]),
   );
@@ -231,7 +230,7 @@ function etapesB(e: ExerciceContexteEconomiqueB, l: (x: EcranContexteEconomique)
     return lignes;
   };
   out.push(
-    utilise(lf, [t("Le signe de B′ de part et d'autre de la quantité retenue donne les variations de B : + puis −, B croît puis décroît, maximum "), t(COURS_SIGNE), t(".")]),
+    utilise(lf, [t("Le signe de B′ de part et d'autre de la quantité retenue donne les variations de B : + puis −, B croît puis décroît, maximum "), t(COURS_VARIATIONS), t(".")]),
     calcul(lf, signer(e.pointTestAvant), [], `Avant x = ${e.xOpt}`),
     calcul(lf, signer(e.pointTestApres), [], `Après x = ${e.xOpt}`),
     resultat(lf, [...rep(e, "tableauSigneBenefice"), t(".")]),
@@ -239,7 +238,7 @@ function etapesB(e: ExerciceContexteEconomiqueB, l: (x: EcranContexteEconomique)
   const lg = l("beneficeMaximum");
   const vB = lignesValeurPoly(`B(${e.xOpt})`, B, e.xOpt);
   out.push(
-    utilise(lg, [t("Le bénéfice maximal est "), f(`B(${e.xOpt})`), t(" : on remplace "), f("x"), t(" par la quantité retenue dans "), f("B(x)"), t(", pas dans "), f("B'(x)"), t(" "), t(COURS_ECONOMIQUE), t(".")]),
+    utilise(lg, [t("Le bénéfice maximal est "), f(`B(${e.xOpt})`), t(" : on remplace "), f("x"), t(" par la quantité retenue dans "), f("B(x)"), t(", pas dans "), f("B'(x)"), t(" "), t(COURS_ECONOMIQUE_DER), t(".")]),
     calcul(lg, vB.lignes),
     resultat(lg, [...rep(e, "beneficeMaximum"), t(" centaines d'euros.")]),
     piege(lg, [t("On remplace "), f("x"), t(" dans "), f("B(x)"), t(", pas dans "), f("B'(x)"), t(".")]),
@@ -273,7 +272,7 @@ function etapesBonus(e: ExerciceContexteEconomiqueBonus, l: (x: EcranContexteEco
   const out: EtapeCorrection[] = [];
   const la = l("poserEquationReduite");
   out.push(
-    utilise(la, [t("L'égalité "), f("C'_T(q)=C_M(q)=\\frac{C_T(q)}{q}"), t(" équivaut ("), f("q>0"), t(") à "), f("q\\cdot C'_T(q)-C_T(q)=0"), t(" ; on développe et on réduit "), t(COURS_ECONOMIQUE), t(".")]),
+    utilise(la, [t("L'égalité "), f("C'_T(q)=C_M(q)=\\frac{C_T(q)}{q}"), t(" équivaut ("), f("q>0"), t(") à "), f("q\\cdot C'_T(q)-C_T(q)=0"), t(" ; on développe et on réduit "), t(COURS_ECONOMIQUE_DER), t(".")]),
     calcul(la, [
       ligne(`C'_T(q)=${polyV(dC, "q")}`, "dérivée terme à terme"),
       ligne(`P(q)=q(${polyV(dC, "q")})-(${polyV(C, "q")})`, [f("P(q)=q\\cdot C'_T(q)-C_T(q)")]),
@@ -295,7 +294,7 @@ function etapesBonus(e: ExerciceContexteEconomiqueBonus, l: (x: EcranContexteEco
     const garde = it.garderCote === "gauche" ? [it.gauche, it.milieu] : [it.milieu, it.droite];
     const signeG = evaluerP(c, it.gauche) > 0 ? 1 : -1;
     const blocs: EtapeCorrection[] = [
-      utilise(li, [t("Dichotomie : on calcule le milieu m de l'intervalle et le signe de P(m) ; on garde la moitié aux bornes de laquelle P prend des signes contraires (la solution s'y trouve) "), t(COURS_ECONOMIQUE), t(".")]),
+      utilise(li, [t("Dichotomie : on calcule le milieu m de l'intervalle et le signe de P(m) ; on garde la moitié aux bornes de laquelle P prend des signes contraires (la solution s'y trouve) "), t(COURS_ECONOMIQUE_DER), t(".")]),
       calcul(li, [ligne(`m=\\dfrac{${nombre(it.gauche)}+${nombre(it.droite)}}{2}`, "milieu de l'intervalle"), ligne(`=${nombre(it.milieu)}`)], [], "Milieu"),
       calcul(li, valeurP(it.milieu), [], "Signe de P(m)"),
       calcul(li, valeurP(it.gauche), [t(`À la borne gauche (signe ${signeG > 0 ? "+" : "−"}) :`)], "Borne gauche"),
@@ -307,7 +306,7 @@ function etapesBonus(e: ExerciceContexteEconomiqueBonus, l: (x: EcranContexteEco
   const der = e.iterations[e.iterations.length - 1];
   const [g, d] = der.garderCote === "gauche" ? [der.gauche, der.milieu] : [der.milieu, der.droite];
   out.push(
-    utilise(lr, [t("La solution est dans le dernier intervalle gardé ; son milieu l'approche à une demi-largeur près "), t(COURS_ECONOMIQUE), t(".")]),
+    utilise(lr, [t("La solution est dans le dernier intervalle gardé ; son milieu l'approche à une demi-largeur près "), t(COURS_ECONOMIQUE_DER), t(".")]),
     calcul(lr, [ligne(`q\\approx\\dfrac{${nombre(g)}+${nombre(d)}}{2}`, "milieu du dernier intervalle"), ligne(`=${nombre((g + d) / 2)}`), ligne(`\\dfrac{${nombre(d)}-${nombre(g)}}{2}=${nombre((d - g) / 2)}`, "demi-largeur : précision de la valeur approchée")]),
     resultat(lr, [...rep(e, "racineApprochee"), t(` (à ${formatNombreTexte(e.toleranceFinale)} près).`)]),
   );

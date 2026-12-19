@@ -6,15 +6,15 @@ export const CONTENU: ResumeContenu = {
  "chiffres": {
   "annees": 5,
   "chapitres": 41,
-  "points": 491,
+  "points": 498,
   "exercices": 650,
   "quiz": 35,
   "ateliers": 293,
-  "exemples": 1547,
+  "exemples": 1557,
   "demonstrations": 403,
-  "cartes": 1708,
-  "mots": 2146,
-  "figures": 798
+  "cartes": 1726,
+  "mots": 2147,
+  "figures": 805
  },
  "annees": [
   {
@@ -150,12 +150,12 @@ export const CONTENU: ResumeContenu = {
     {
      "slug": "derivees-applications",
      "titre": "Dérivées et applications",
-     "points": 11,
+     "points": 18,
      "exercices": 20,
      "ateliers": 15,
-     "exemples": 37,
-     "cartes": 42,
-     "mots": 56
+     "exemples": 47,
+     "cartes": 60,
+     "mots": 57
     },
     {
      "slug": "statistique-deux-variables",

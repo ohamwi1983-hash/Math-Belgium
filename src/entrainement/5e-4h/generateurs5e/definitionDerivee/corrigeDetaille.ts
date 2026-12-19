@@ -4,8 +4,8 @@ import type { ExerciceDefinitionDerivee } from "../../core5e/definitionDerivee.t
 import { ordreEcrans, type EcranDefinitionDerivee } from "../../moteur5e/typesDefinitionDerivee";
 import { formatReponseAttendueEcranLatex, nombreTexte } from "../../ui5e/formatDefinitionDerivee";
 import {
-  COURS_DEFINITION,
-  COURS_DERIVEE,
+  COURS_NOMBRE_DERIVE,
+  COURS_REGLES_DER,
   coefFacteur,
   dernierMembre,
   f,
@@ -411,7 +411,7 @@ export function correctionDetailleeDefinitionDerivee(e: ExerciceDefinitionDerive
     utilise("a", [
       t(`On remplace x par ${aT} dans f(x) pour obtenir f(${aT}), puis par `),
       f(`${a}+h`),
-      t(` pour obtenir f(${aT} + h), qu'on développe et réduit ${COURS_DEFINITION}.`),
+      t(` pour obtenir f(${aT} + h), qu'on développe et réduit ${COURS_NOMBRE_DERIVE}.`),
     ]),
     calcul("a", lignesFA(e), [], `f(${aT})`),
     calcul("a", lignesFAH(e), [], `f(${aT} + h)`),
@@ -425,7 +425,7 @@ export function correctionDetailleeDefinitionDerivee(e: ExerciceDefinitionDerive
         t("Taux d'accroissement : on calcule "),
         f(`f(${a}+h)-f(${a})`),
         t(forme ? ", mis au même dénominateur, on met h en évidence au numérateur, puis on divise par h " : e.famille === "racine" ? ", puis on multiplie le taux par l'expression conjuguée du numérateur pour simplifier h " : ", on met h en évidence, puis on divise par h "),
-        t(`${COURS_DEFINITION}.`),
+        t(`${COURS_NOMBRE_DERIVE}.`),
       ]),
       calcul(l, e.famille === "quadratique" || e.famille === "quadratiqueComplete" ? lignesQuotientQuadratique(e) : e.famille === "racine" ? lignesQuotientRacine(e) : lignesQuotientRationnel(e, forme!)),
       resultat(l, [f(formatReponseAttendueEcranLatex(e, "quotient")[0])]),
@@ -435,11 +435,11 @@ export function correctionDetailleeDefinitionDerivee(e: ExerciceDefinitionDerive
   etapes.push(
     utilise(lL, [
       f(`f'(${a})=\\lim\\limits_{h\\to 0}\\dfrac{f(${a}+h)-f(${a})}{h}`),
-      t(e.famille === "affine" ? ` : on simplifie le taux par h, puis on passe à la limite ${COURS_DEFINITION}.` : ` : le facteur h a été simplifié, on peut remplacer h par 0 ${COURS_DEFINITION}.`),
+      t(e.famille === "affine" ? ` : on simplifie le taux par h, puis on passe à la limite ${COURS_NOMBRE_DERIVE}.` : ` : le facteur h a été simplifié, on peut remplacer h par 0 ${COURS_NOMBRE_DERIVE}.`),
     ]),
     calcul(lL, lignesLimite(e)),
     resultat(lL, [f(formatReponseAttendueEcranLatex(e, "limite")[0])]),
-    verification(lL, [t(`Avec les règles de dérivation ${COURS_DERIVEE}, on retrouve la même valeur :`)], lignesVerification(e)),
+    verification(lL, [t(`Avec les règles de dérivation ${COURS_REGLES_DER}, on retrouve la même valeur :`)], lignesVerification(e)),
   );
   // Piège sous l'étape qu'il concerne.
   const p = piegeEtape(e);

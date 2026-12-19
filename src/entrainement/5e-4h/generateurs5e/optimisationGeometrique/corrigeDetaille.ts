@@ -5,9 +5,6 @@ import { ordreEcransOptimisation, type EcranOptimisation } from "../../moteur5e/
 import { formatReponseAttendueEcranLatex, formatValeurAvecPiLatex } from "../../ui5e/formatOptimisationGeometrique";
 import { alphaOptTrapeze, conclusionReelle, coutOptimalCylindre, pointsTest, uOptTrapeze, valeurFOptimisation, valeurNumeriqueAvecPi, xOptimal } from "../../moteur5e/verificationOptimisationGeometrique";
 import {
-  COURS_OPTIMISATION,
-  COURS_REGLES,
-  COURS_SIGNE,
   approche,
   dec,
   egalApprox,
@@ -24,6 +21,7 @@ import {
   valeurRacine,
   type Fragments,
 } from "../../ui5e/corrigeDerivees2";
+import { COURS_ETUDE_LOCALE, COURS_OPTIMISATION_DER, COURS_REFERENCE_SOMME, COURS_SOMME_PRODUIT, COURS_VARIATIONS } from "../../ui5e/corrigeDerivees1";
 
 /**
  * Corrigé détaillé « comme au tableau » de 5gen32 (optimisation géométrique) — règle
@@ -111,7 +109,7 @@ function trapeze(e: ExerciceTrapeze): Etapes {
   const A = valeurFOptimisation(e, alpha);
   return {
     lien: {
-      utilise: [t("Dans le triangle rectangle formé par un bord, la hauteur et sa projection horizontale : "), f("\\sin\\alpha=\\frac{h}{l}"), t(" et "), f("\\cos\\alpha=\\frac{p}{l}"), t(" ; la grande base dépasse le fond de deux projections "), t(COURS_OPTIMISATION), t(".")],
+      utilise: [t("Dans le triangle rectangle formé par un bord, la hauteur et sa projection horizontale : "), f("\\sin\\alpha=\\frac{h}{l}"), t(" et "), f("\\cos\\alpha=\\frac{p}{l}"), t(" ; la grande base dépasse le fond de deux projections "), t(COURS_OPTIMISATION_DER), t(".")],
       blocs: [
         {
           lignes: [
@@ -125,7 +123,7 @@ function trapeze(e: ExerciceTrapeze): Etapes {
       ],
     },
     construire: {
-      utilise: [t("Aire d'un trapèze : "), f("\\frac{b+B}{2}\\cdot h"), t(" ; on remplace B et h par leurs expressions en α "), t(COURS_OPTIMISATION), t(".")],
+      utilise: [t("Aire d'un trapèze : "), f("\\frac{b+B}{2}\\cdot h"), t(" ; on remplace B et h par leurs expressions en α "), t(COURS_OPTIMISATION_DER), t(".")],
       blocs: [
         {
           lignes: [
@@ -137,7 +135,7 @@ function trapeze(e: ExerciceTrapeze): Etapes {
       ],
     },
     deriver: {
-      utilise: [t("On distribue, puis on dérive terme à terme avec "), f("(\\sin\\alpha)'=\\cos\\alpha"), t(", "), f("(\\cos\\alpha)'=-\\sin\\alpha"), t(" (α en radians) et la règle du produit "), f("(uv)'=u'v+uv'"), t(" "), t(COURS_REGLES), t(".")],
+      utilise: [t("On distribue, puis on dérive terme à terme avec "), f("(\\sin\\alpha)'=\\cos\\alpha"), t(", "), f("(\\cos\\alpha)'=-\\sin\\alpha"), t(" (α en radians) et la règle du produit "), f("(uv)'=u'v+uv'"), t(" "), t(COURS_REFERENCE_SOMME), t(".")],
       blocs: [
         {
           lignes: [
@@ -151,7 +149,7 @@ function trapeze(e: ExerciceTrapeze): Etapes {
       ],
     },
     resoudre: {
-      utilise: [t("On remplace "), f("\\sin^{2}\\alpha"), t(" par "), f("1-\\cos^{2}\\alpha"), t(" et on pose "), f("u=\\cos\\alpha"), t(" : on obtient une équation du second degré en u ; comme 0° < α < 90°, on garde la solution comprise entre 0 et 1 "), t(COURS_OPTIMISATION), t(".")],
+      utilise: [t("On remplace "), f("\\sin^{2}\\alpha"), t(" par "), f("1-\\cos^{2}\\alpha"), t(" et on pose "), f("u=\\cos\\alpha"), t(" : on obtient une équation du second degré en u ; comme 0° < α < 90°, on garde la solution comprise entre 0 et 1 "), t(COURS_OPTIMISATION_DER), t(".")],
       blocs: [
         {
           lignes: [
@@ -171,11 +169,11 @@ function trapeze(e: ExerciceTrapeze): Etapes {
       verification: e.u ? { fr: [t("La solution retenue vérifie l'équation en u :")], lignes: [ligne(`${2 * l}\\cdot\\left(${qL(q(e.u.num, e.u.den), true)}\\right)^{2}+${b}\\cdot ${qL(q(e.u.num, e.u.den), true)}-${l}=0`)] } : undefined,
     },
     justifier: {
-      utilise: [t("Signe de F′ de part et d'autre de l'angle trouvé : + puis −, F croît puis décroît, maximum "), t(COURS_SIGNE), t(". On écrit "), f("\\cos^{2}\\alpha-\\sin^{2}\\alpha=2\\cos^{2}\\alpha-1"), t(".")],
+      utilise: [t("Signe de F′ de part et d'autre de l'angle trouvé : + puis −, F croît puis décroît, maximum "), t(COURS_VARIATIONS), t(". On écrit "), f("\\cos^{2}\\alpha-\\sin^{2}\\alpha=2\\cos^{2}\\alpha-1"), t(".")],
       blocs: [{ lignes: lignesPointsTest(e, (xL) => `${lb}\\cos ${xL}+${ll}(2\\cos^{2} ${xL}-1)`, (a) => lb * Math.cos(a) + ll * (Math.cos(a) ** 2 - Math.sin(a) ** 2)) }],
     },
     conclure: {
-      utilise: [t("On remplace α par sa valeur non arrondie dans h, B et F, avec "), f("\\cos\\alpha=u"), t(" et "), f("\\sin\\alpha=\\sqrt{1-u^{2}}"), t(" "), t(COURS_OPTIMISATION), t(".")],
+      utilise: [t("On remplace α par sa valeur non arrondie dans h, B et F, avec "), f("\\cos\\alpha=u"), t(" et "), f("\\sin\\alpha=\\sqrt{1-u^{2}}"), t(" "), t(COURS_OPTIMISATION_DER), t(".")],
       blocs: [
         { label: "Sinus", lignes: lignesSin },
         {
@@ -206,19 +204,19 @@ function cylindre(e: ExerciceCylindre): Etapes {
   const xi = Math.round(x);
   const etapes: Etapes = {
     lien: {
-      utilise: [t("Volume d'un cylindre : "), f("V=\\pi x^{2}h"), t(" ; on isole h "), t(COURS_OPTIMISATION), t(".")],
+      utilise: [t("Volume d'un cylindre : "), f("V=\\pi x^{2}h"), t(" ; on isole h "), t(COURS_OPTIMISATION_DER), t(".")],
       blocs: [{ lignes: [ligne(`\\pi x^{2}h=${V}\\pi`, [f(`V=${V}\\pi`)]), ligne(`x^{2}h=${V}`, "on divise par π"), ligne(`h=\\dfrac{${V}}{x^{2}}`, "on divise par x² (x > 0)")] }],
     },
     construire: {
-      utilise: [t("Aire totale = deux disques + surface latérale : "), f("S=2\\pi x^{2}+2\\pi x\\,h"), t(" ; on remplace h "), t(COURS_OPTIMISATION), t(".")],
+      utilise: [t("Aire totale = deux disques + surface latérale : "), f("S=2\\pi x^{2}+2\\pi x\\,h"), t(" ; on remplace h "), t(COURS_OPTIMISATION_DER), t(".")],
       blocs: [{ lignes: [ligne(`F(x)=2\\pi x^{2}+2\\pi x\\,h`, "aire totale"), ligne(`=2\\pi x^{2}+2\\pi x\\cdot\\dfrac{${V}}{x^{2}}`, [t("on remplace "), f("h")]), ligne(`=2\\pi x^{2}+\\dfrac{${2 * V}\\pi}{x}`, [t("on simplifie par "), f("x")])] }],
     },
     deriver: {
-      utilise: [t("On dérive terme à terme : "), f("(x^{2})'=2x"), t(" et "), f("\\left(\\frac{k}{x}\\right)'=-\\frac{k}{x^{2}}"), t(" "), t(COURS_REGLES), t(".")],
+      utilise: [t("On dérive terme à terme : "), f("(x^{2})'=2x"), t(" et "), f("\\left(\\frac{k}{x}\\right)'=-\\frac{k}{x^{2}}"), t(" "), t(COURS_REFERENCE_SOMME), t(".")],
       blocs: [{ lignes: [ligne(`F'(x)=2\\pi\\cdot 2x+${2 * V}\\pi\\cdot\\left(-\\dfrac{1}{x^{2}}\\right)`, "terme à terme"), ligne(`=4\\pi x-\\dfrac{${2 * V}\\pi}{x^{2}}`)] }],
     },
     resoudre: {
-      utilise: [t("On isole "), f("x^{3}"), t(" (x > 0), puis on prend la racine cubique "), t(COURS_OPTIMISATION), t(".")],
+      utilise: [t("On isole "), f("x^{3}"), t(" (x > 0), puis on prend la racine cubique "), t(COURS_OPTIMISATION_DER), t(".")],
       blocs: [
         {
           lignes: [
@@ -233,11 +231,11 @@ function cylindre(e: ExerciceCylindre): Etapes {
       ],
     },
     justifier: {
-      utilise: [t("Signe de F′ de part et d'autre du rayon trouvé : − puis +, F décroît puis croît, minimum "), t(COURS_SIGNE), t(".")],
+      utilise: [t("Signe de F′ de part et d'autre du rayon trouvé : − puis +, F décroît puis croît, minimum "), t(COURS_VARIATIONS), t(".")],
       blocs: [{ lignes: lignesPointsTest(e, (s) => `4\\pi\\cdot ${s}-\\dfrac{${2 * V}\\pi}{${s}^{2}}`, (a) => 4 * Math.PI * a - (2 * V * Math.PI) / (a * a)) }],
     },
     conclure: {
-      utilise: [t("À l'optimum, "), f(`x^{3}=${V / 2}`), t(" : on s'en sert pour simplifier h et F avant de remplacer x "), t(COURS_OPTIMISATION), t(".")],
+      utilise: [t("À l'optimum, "), f(`x^{3}=${V / 2}`), t(" : on s'en sert pour simplifier h et F avant de remplacer x "), t(COURS_OPTIMISATION_DER), t(".")],
       blocs: [
         { label: "Hauteur", lignes: [ligne(`h=\\dfrac{${V}}{x^{2}}`, "étape 1"), ligne(`=\\dfrac{2x^{3}}{x^{2}}`, [t("car "), f(`${V}=2x^{3}`)]), ligne("=2x"), ligne(exact ? `=${2 * xi}` : `\\approx ${approche(2 * x, 2)}`, exact ? undefined : "x non arrondi")] },
         {
@@ -259,7 +257,7 @@ function cylindre(e: ExerciceCylindre): Etapes {
     const aire = valeurFOptimisation(e, x);
     const cout = coutOptimalCylindre(e);
     etapes.application = {
-      utilise: [t("Coût = prix au cm² × aire totale minimale (ce n'est pas une nouvelle optimisation) "), t(COURS_OPTIMISATION), t(".")],
+      utilise: [t("Coût = prix au cm² × aire totale minimale (ce n'est pas une nouvelle optimisation) "), t(COURS_OPTIMISATION_DER), t(".")],
       blocs: [{ lignes: [ligne(`\\text{Coût}=${dec(prix, 2)}\\times\\text{Aire}_{\\min}`, "prix au cm² × aire"), ligne(`\\approx ${approche(cout, 2)}`, [t("aire non arrondie (≈ "), f(approche(aire, 2)), t(" cm²), arrondi au centime")])] }],
     };
   }
@@ -283,19 +281,19 @@ function marges(e: ExerciceMarges): Etapes {
     const y = T / (x + 2 * mh) - 2 * mv;
     return {
       lien: {
-        utilise: [t("Les dimensions totales de l'affiche sont "), f("x+2m_h"), t(" et "), f("y+2m_v"), t(" : "), f("T=(x+2m_h)(y+2m_v)"), t(" ; on isole y "), t(COURS_OPTIMISATION), t(".")],
+        utilise: [t("Les dimensions totales de l'affiche sont "), f("x+2m_h"), t(" et "), f("y+2m_v"), t(" : "), f("T=(x+2m_h)(y+2m_v)"), t(" ; on isole y "), t(COURS_OPTIMISATION_DER), t(".")],
         blocs: [{ lignes: [ligne(`${T}=(x+${2 * mh})(y+${2 * mv})`, [t("données : "), f(`T=${T}`), t(", "), f(`2m_h=${2 * mh}`), t(", "), f(`2m_v=${2 * mv}`)]), ligne(`y+${2 * mv}=\\dfrac{${T}}{x+${2 * mh}}`, `on divise par x + ${2 * mh}`), ligne(`y=\\dfrac{${T}}{x+${2 * mh}}-${2 * mv}`, `on retire ${2 * mv}`)] }],
       },
       construire: {
-        utilise: [t("Aire imprimée = "), f("x\\cdot y"), t(" ; on remplace y "), t(COURS_OPTIMISATION), t(".")],
+        utilise: [t("Aire imprimée = "), f("x\\cdot y"), t(" ; on remplace y "), t(COURS_OPTIMISATION_DER), t(".")],
         blocs: [{ lignes: [ligne(`F(x)=x\\cdot y`, "aire de la zone imprimée"), ligne(`=x\\left(\\dfrac{${T}}{x+${2 * mh}}-${2 * mv}\\right)`, [t("on remplace "), f("y")]), ligne(`=\\dfrac{${T}x}{x+${2 * mh}}-${2 * mv}x`, [t("on distribue "), f("x")])] }],
       },
       deriver: {
-        utilise: [t("Règle du quotient pour le premier terme, "), f("\\left(\\frac{u}{v}\\right)'=\\frac{u'v-uv'}{v^{2}}"), t(", puis dérivée du terme en x "), t(COURS_REGLES), t(".")],
+        utilise: [t("Règle du quotient pour le premier terme, "), f("\\left(\\frac{u}{v}\\right)'=\\frac{u'v-uv'}{v^{2}}"), t(", puis dérivée du terme en x "), t(COURS_SOMME_PRODUIT), t(".")],
         blocs: [{ lignes: [ligne(`\\left(\\dfrac{${T}x}{x+${2 * mh}}\\right)'=\\dfrac{${T}(x+${2 * mh})-${T}x}{(x+${2 * mh})^{2}}`, [f(`u=${T}x`), t(", "), f(`v=x+${2 * mh}`), t(", "), f("u'="), f(`${T}`), t(", "), f("v'=1")]), ligne(`=\\dfrac{${K}}{(x+${2 * mh})^{2}}`, "on réduit le numérateur"), ligne(`F'(x)=\\dfrac{${K}}{(x+${2 * mh})^{2}}-${2 * mv}`, [f(`(${2 * mv}x)'=${2 * mv}`)])] }],
       },
       resoudre: {
-        utilise: [t("On isole le carré, puis on prend la racine positive ("), f("x+2m_h"), t(" est une longueur) "), t(COURS_OPTIMISATION), t(".")],
+        utilise: [t("On isole le carré, puis on prend la racine positive ("), f("x+2m_h"), t(" est une longueur) "), t(COURS_OPTIMISATION_DER), t(".")],
         blocs: [
           {
             lignes: [
@@ -312,11 +310,11 @@ function marges(e: ExerciceMarges): Etapes {
         piege: [t("L'équation a deux solutions opposées pour "), f(`x+${2 * mh}`), t(" : une longueur est positive, on rejette la solution négative.")],
       },
       justifier: {
-        utilise: [t("Signe de F′ de part et d'autre de la largeur trouvée : + puis −, F croît puis décroît, maximum "), t(COURS_SIGNE), t(".")],
+        utilise: [t("Signe de F′ de part et d'autre de la largeur trouvée : + puis −, F croît puis décroît, maximum "), t(COURS_VARIATIONS), t(".")],
         blocs: [{ lignes: lignesPointsTest(e, (s) => `\\dfrac{${K}}{(${s}+${2 * mh})^{2}}-${2 * mv}`, testDerivee) }],
       },
       conclure: {
-        utilise: [t("On remplace x par sa valeur (non arrondie) dans y et dans F "), t(COURS_OPTIMISATION), t(".")],
+        utilise: [t("On remplace x par sa valeur (non arrondie) dans y et dans F "), t(COURS_OPTIMISATION_DER), t(".")],
         blocs: [
           { label: "Hauteur", lignes: [ligne(`y=\\dfrac{${T}}{x+${2 * mh}}-${2 * mv}`, "étape 1"), ...(exact ? [ligne(`=\\dfrac{${T}}{${xi + 2 * mh}}-${2 * mv}`), ligne(`=${qL(q(T - 2 * mv * (xi + 2 * mh), xi + 2 * mh))}`)] : [ligne(`=\\dfrac{${T}}{\\sqrt{${qL(carre, true)}}}-${2 * mv}`, [f(`x+${2 * mh}=\\sqrt{${qL(carre, true)}}`)])]), ...(exact && Number.isInteger(y) ? [] : [ligne(`\\approx ${approche(y, 2)}`)])] },
           { label: "Aire", lignes: [ligne(`F(x)=x\\cdot y`, "aire imprimée"), ...(exact ? [ligne(`=${xi}\\cdot ${qL(q(T - 2 * mv * (xi + 2 * mh), xi + 2 * mh))}`)] : []), ligne(`${rel(valeurFOptimisation(e, x))}`, exact ? undefined : "x et y non arrondis")] },
@@ -331,11 +329,11 @@ function marges(e: ExerciceMarges): Etapes {
   const cst = A + 4 * mh * mv;
   return {
     lien: {
-      utilise: [t("La zone imprimée est un rectangle : "), f("A=x\\,y"), t(" ; on isole y "), t(COURS_OPTIMISATION), t(".")],
+      utilise: [t("La zone imprimée est un rectangle : "), f("A=x\\,y"), t(" ; on isole y "), t(COURS_OPTIMISATION_DER), t(".")],
       blocs: [{ lignes: [ligne(`${A}=x\\,y`, [f(`A=${A}`)]), ligne(`y=\\dfrac{${A}}{x}`, "on divise par x (x > 0)")] }],
     },
     construire: {
-      utilise: [t("Aire totale = produit des dimensions totales "), f("(x+2m_h)(y+2m_v)"), t(" ; on remplace y et on développe "), t(COURS_OPTIMISATION), t(".")],
+      utilise: [t("Aire totale = produit des dimensions totales "), f("(x+2m_h)(y+2m_v)"), t(" ; on remplace y et on développe "), t(COURS_OPTIMISATION_DER), t(".")],
       blocs: [
         {
           lignes: [
@@ -348,11 +346,11 @@ function marges(e: ExerciceMarges): Etapes {
       ],
     },
     deriver: {
-      utilise: [t("On dérive terme à terme : constante → 0, "), f("(kx)'=k"), t(", "), f("\\left(\\frac{k}{x}\\right)'=-\\frac{k}{x^{2}}"), t(" "), t(COURS_REGLES), t(".")],
+      utilise: [t("On dérive terme à terme : constante → 0, "), f("(kx)'=k"), t(", "), f("\\left(\\frac{k}{x}\\right)'=-\\frac{k}{x^{2}}"), t(" "), t(COURS_REFERENCE_SOMME), t(".")],
       blocs: [{ lignes: [ligne(`F'(x)=${2 * mv}+${K}\\cdot\\left(-\\dfrac{1}{x^{2}}\\right)`, "terme à terme"), ligne(`=${2 * mv}-\\dfrac{${K}}{x^{2}}`)] }],
     },
     resoudre: {
-      utilise: [t("On isole "), f("x^{2}"), t(", puis on prend la racine positive (x est une longueur) "), t(COURS_OPTIMISATION), t(".")],
+      utilise: [t("On isole "), f("x^{2}"), t(", puis on prend la racine positive (x est une longueur) "), t(COURS_OPTIMISATION_DER), t(".")],
       blocs: [
         {
           lignes: [
@@ -367,11 +365,11 @@ function marges(e: ExerciceMarges): Etapes {
       piege: [t("L'équation a deux solutions opposées : une longueur est positive, on rejette la solution négative.")],
     },
     justifier: {
-      utilise: [t("Signe de F′ de part et d'autre de la largeur trouvée : − puis +, F décroît puis croît, minimum "), t(COURS_SIGNE), t(".")],
+      utilise: [t("Signe de F′ de part et d'autre de la largeur trouvée : − puis +, F décroît puis croît, minimum "), t(COURS_VARIATIONS), t(".")],
       blocs: [{ lignes: lignesPointsTest(e, (s) => `${2 * mv}-\\dfrac{${K}}{${s}^{2}}`, testDerivee) }],
     },
     conclure: {
-      utilise: [t("On remplace x par sa valeur (non arrondie) dans y et dans F "), t(COURS_OPTIMISATION), t(".")],
+      utilise: [t("On remplace x par sa valeur (non arrondie) dans y et dans F "), t(COURS_OPTIMISATION_DER), t(".")],
       blocs: [
         { label: "Hauteur", lignes: [ligne(`y=\\dfrac{${A}}{x}`, "étape 1"), ...(exact ? [ligne(`=\\dfrac{${A}}{${xi}}`), ligne(`=${qL(q(A, xi))}`)] : []), ...(exact && Number.isInteger(y) ? [] : [ligne(`\\approx ${approche(y, 2)}`)])] },
         { label: "Aire", lignes: [ligne(`F(x)=(x+${2 * mh})(y+${2 * mv})`, "aire totale"), ...(exact ? [ligne(`=${xi + 2 * mh}\\cdot ${qL(q(A + 2 * mv * xi, xi), true).startsWith("\\frac") ? `\\left(${qL(q(A + 2 * mv * xi, xi))}\\right)` : qL(q(A + 2 * mv * xi, xi))}`, [f(`y+${2 * mv}=${qL(q(A + 2 * mv * xi, xi))}`)])] : []), ligne(`${rel(valeurFOptimisation(e, x))}`, exact ? undefined : "x et y non arrondis")] },
@@ -393,11 +391,11 @@ function fenetre(e: ExerciceFenetre): Etapes {
     const Pn = valeurNumeriqueAvecPi(P);
     return {
       lien: {
-        utilise: [t("Le périmètre extérieur comprend la base 2r, les deux côtés h et le demi-cercle πr : "), f("P=2r+2h+\\pi r"), t(" ; on isole h "), t(COURS_OPTIMISATION), t(".")],
+        utilise: [t("Le périmètre extérieur comprend la base 2r, les deux côtés h et le demi-cercle πr : "), f("P=2r+2h+\\pi r"), t(" ; on isole h "), t(COURS_OPTIMISATION_DER), t(".")],
         blocs: [{ lignes: [ligne(`${Pi(P)}=2r+2h+\\pi r`, [f(`P=${Pi(P)}`)]), ligne(`2h=${Pi(P)}-2r-\\pi r`, "on isole 2h"), ligne(`h=\\dfrac{${Pi(P)}-(2+\\pi)r}{2}`, "on met r en évidence et on divise par 2")] }],
       },
       construire: {
-        utilise: [t("Aire = rectangle + demi-disque : "), f("2r\\,h+\\frac{\\pi r^{2}}{2}"), t(" ; on remplace h "), t(COURS_OPTIMISATION), t(".")],
+        utilise: [t("Aire = rectangle + demi-disque : "), f("2r\\,h+\\frac{\\pi r^{2}}{2}"), t(" ; on remplace h "), t(COURS_OPTIMISATION_DER), t(".")],
         blocs: [
           {
             lignes: [
@@ -410,11 +408,11 @@ function fenetre(e: ExerciceFenetre): Etapes {
         ],
       },
       deriver: {
-        utilise: [t("F est un polynôme du deuxième degré en r : on dérive terme à terme "), t(COURS_REGLES), t(".")],
+        utilise: [t("F est un polynôme du deuxième degré en r : on dérive terme à terme "), t(COURS_REFERENCE_SOMME), t(".")],
         blocs: [{ lignes: [ligne(`F'(r)=${PiF(P)}-2\\left(2+\\dfrac{\\pi}{2}\\right)r`, [f("(r^{2})'=2r")]), ligne(`=${Pi(P)}-(4+\\pi)r`, "on distribue 2")] }],
       },
       resoudre: {
-        utilise: [t("F′(r) est du premier degré : on isole r "), t(COURS_OPTIMISATION), t(".")],
+        utilise: [t("F′(r) est du premier degré : on isole r "), t(COURS_OPTIMISATION_DER), t(".")],
         blocs: [
           {
             lignes: [
@@ -427,11 +425,11 @@ function fenetre(e: ExerciceFenetre): Etapes {
         ],
       },
       justifier: {
-        utilise: [t("Signe de F′ de part et d'autre du rayon trouvé : + puis −, F croît puis décroît, maximum "), t(COURS_SIGNE), t(".")],
+        utilise: [t("Signe de F′ de part et d'autre du rayon trouvé : + puis −, F croît puis décroît, maximum "), t(COURS_VARIATIONS), t(".")],
         blocs: [{ lignes: lignesPointsTest(e, (s) => `${Pi(P)}-(4+\\pi)\\cdot ${s}`, (a) => Pn - (4 + Math.PI) * a) }],
       },
       conclure: {
-        utilise: [t("On remplace r par sa valeur (non arrondie) dans h et dans F "), t(COURS_OPTIMISATION), t(".")],
+        utilise: [t("On remplace r par sa valeur (non arrondie) dans h et dans F "), t(COURS_OPTIMISATION_DER), t(".")],
         blocs: [
           { label: "Hauteur", lignes: exact ? [ligne(`h=\\dfrac{${Pi(P)}-(2+\\pi)\\cdot ${ri}}{2}`, "étape 1"), ligne(`=\\dfrac{${2 * ri}}{2}`, "les termes en π s'annulent"), ligne(`=${ri}`)] : [ligne(`h=\\dfrac{${Pi(P)}-(2+\\pi)r}{2}`, "étape 1"), ligne(`\\approx ${approche((Pn - (2 + Math.PI) * r) / 2, 2)}`, "r non arrondi")] },
           {
@@ -448,11 +446,11 @@ function fenetre(e: ExerciceFenetre): Etapes {
   const An = valeurNumeriqueAvecPi(A);
   return {
     lien: {
-      utilise: [t("Aire = rectangle + demi-disque : "), f("A=2r\\,h+\\frac{\\pi r^{2}}{2}"), t(" ; on isole h "), t(COURS_OPTIMISATION), t(".")],
+      utilise: [t("Aire = rectangle + demi-disque : "), f("A=2r\\,h+\\frac{\\pi r^{2}}{2}"), t(" ; on isole h "), t(COURS_OPTIMISATION_DER), t(".")],
       blocs: [{ lignes: [ligne(`${Pi(A)}=2r\\,h+\\dfrac{\\pi r^{2}}{2}`, [f(`A=${Pi(A)}`)]), ligne(`2r\\,h=${Pi(A)}-\\dfrac{\\pi r^{2}}{2}`, "on isole 2rh"), ligne(`h=\\dfrac{${Pi(A)}}{2r}-\\dfrac{\\pi r}{4}`, "on divise chaque terme par 2r")] }],
     },
     construire: {
-      utilise: [t("Périmètre = base + deux côtés + demi-cercle : "), f("P=2r+2h+\\pi r"), t(" ; on remplace h "), t(COURS_OPTIMISATION), t(".")],
+      utilise: [t("Périmètre = base + deux côtés + demi-cercle : "), f("P=2r+2h+\\pi r"), t(" ; on remplace h "), t(COURS_OPTIMISATION_DER), t(".")],
       blocs: [
         {
           lignes: [
@@ -464,11 +462,11 @@ function fenetre(e: ExerciceFenetre): Etapes {
       ],
     },
     deriver: {
-      utilise: [t("On dérive terme à terme : "), f("(kr)'=k"), t(" et "), f("\\left(\\frac{k}{r}\\right)'=-\\frac{k}{r^{2}}"), t(" "), t(COURS_REGLES), t(".")],
+      utilise: [t("On dérive terme à terme : "), f("(kr)'=k"), t(" et "), f("\\left(\\frac{k}{r}\\right)'=-\\frac{k}{r^{2}}"), t(" "), t(COURS_REFERENCE_SOMME), t(".")],
       blocs: [{ lignes: [ligne(`F'(r)=2+\\dfrac{\\pi}{2}-\\dfrac{${Pi(A)}}{r^{2}}`, "terme à terme")] }],
     },
     resoudre: {
-      utilise: [t("On isole "), f("r^{2}"), t(", puis on prend la racine positive (r est une longueur) "), t(COURS_OPTIMISATION), t(".")],
+      utilise: [t("On isole "), f("r^{2}"), t(", puis on prend la racine positive (r est une longueur) "), t(COURS_OPTIMISATION_DER), t(".")],
       blocs: [
         {
           lignes: [
@@ -484,11 +482,11 @@ function fenetre(e: ExerciceFenetre): Etapes {
       piege: [t("L'équation a deux solutions opposées : une longueur est positive, on rejette la solution négative.")],
     },
     justifier: {
-      utilise: [t("Signe de F′ de part et d'autre du rayon trouvé : − puis +, F décroît puis croît, minimum "), t(COURS_SIGNE), t(".")],
+      utilise: [t("Signe de F′ de part et d'autre du rayon trouvé : − puis +, F décroît puis croît, minimum "), t(COURS_VARIATIONS), t(".")],
       blocs: [{ lignes: lignesPointsTest(e, (s) => `2+\\dfrac{\\pi}{2}-\\dfrac{${Pi(A)}}{${s}^{2}}`, (a) => 2 + Math.PI / 2 - An / (a * a)) }],
     },
     conclure: {
-      utilise: [t("On remplace r par sa valeur (non arrondie) dans h et dans F "), t(COURS_OPTIMISATION), t(".")],
+      utilise: [t("On remplace r par sa valeur (non arrondie) dans h et dans F "), t(COURS_OPTIMISATION_DER), t(".")],
       blocs: exact
         ? [
             { label: "Hauteur", lignes: [ligne(`h=\\dfrac{${Pi(A)}}{2\\cdot ${ri}}-\\dfrac{\\pi\\cdot ${ri}}{4}`, "étape 1"), ligne(`=${ri}+\\dfrac{${ri}\\pi}{4}-\\dfrac{${ri}\\pi}{4}`, "on divise chaque terme de A par 2r"), ligne(`=${ri}`)] },
@@ -515,15 +513,15 @@ function cubique(e: ExerciceCubique): Etapes {
   const poly = `${a === 1 ? "" : a === -1 ? "-" : a}x^{3}${b < 0 ? b : `+${b}`}x^{2}${d < 0 ? d : `+${d}`}`;
   return {
     coeffsImmediats: {
-      utilise: [t("En x = 0, tous les termes en x s'annulent : "), f("f(0)=d"), t(" ; et "), f("f'(x)=3ax^{2}+2bx+c"), t(" donne "), f("f'(0)=c"), t(" "), t(COURS_REGLES), t(".")],
+      utilise: [t("En x = 0, tous les termes en x s'annulent : "), f("f(0)=d"), t(" ; et "), f("f'(x)=3ax^{2}+2bx+c"), t(" donne "), f("f'(0)=c"), t(" "), t(COURS_ETUDE_LOCALE), t(".")],
       blocs: [{ lignes: [ligne(`f(0)=d`, "x = 0"), ligne(`d=${d}`, [f(`f(0)=${d}`), t(" (donnée)")]), ligne(`f'(x)=3ax^{2}+2bx+c`, "dérivée terme à terme"), ligne(`f'(0)=c`, "x = 0"), ligne(`c=0`, [f("f'(0)=0"), t(" (tangente horizontale en 0)")])] }],
     },
     relation: {
-      utilise: [t("La tangente est aussi horizontale en "), f(`x=${x2}`), t(" : "), f(`f'(${x2})=0`), t(" ; on isole b "), t(COURS_REGLES), t(".")],
+      utilise: [t("La tangente est aussi horizontale en "), f(`x=${x2}`), t(" : "), f(`f'(${x2})=0`), t(" ; on isole b "), t(COURS_ETUDE_LOCALE), t(".")],
       blocs: [{ lignes: [ligne(`f'(${x2})=3a\\cdot ${pa(x2)}^{2}+2b\\cdot ${pa(x2)}`, "c = 0"), ligne(`=${3 * x2 * x2}a${2 * x2 < 0 ? 2 * x2 : `+${2 * x2}`}b`), ligne(`${3 * x2 * x2}a${2 * x2 < 0 ? 2 * x2 : `+${2 * x2}`}b=0`, [f(`f'(${x2})=0`)]), ligne(`${2 * x2}b=${-3 * x2 * x2}a`, "on isole le terme en b"), ligne(`b=${kL}a`, `on divise par ${nbT(2 * x2)}`)] }],
     },
     resoudreA: {
-      utilise: [t("On remplace b par "), f(`${kL}a`), t(", c = 0 et d dans la condition de passage, puis on résout l'équation du premier degré en a "), t(COURS_REGLES), t(".")],
+      utilise: [t("On remplace b par "), f(`${kL}a`), t(", c = 0 et d dans la condition de passage, puis on résout l'équation du premier degré en a "), t(COURS_ETUDE_LOCALE), t(".")],
       blocs: [
         {
           lignes: [
@@ -540,7 +538,7 @@ function cubique(e: ExerciceCubique): Etapes {
       ],
     },
     expressionFinale: {
-      utilise: [t("On rassemble les quatre coefficients ; c = 0 : le terme en x n'apparaît pas "), t(COURS_REGLES), t(".")],
+      utilise: [t("On rassemble les quatre coefficients ; c = 0 : le terme en x n'apparaît pas "), t(COURS_ETUDE_LOCALE), t(".")],
       blocs: [{ lignes: [ligne(`b=${kL === "" || kL === "-" ? `${kL}${pa(a)}` : `${kL}\\cdot ${pa(a)}`}`, [f(`b=${kL}a`)]), ligne(`=${b}`), ligne(`f(x)=${poly}`, [f(`a=${a}`), t(", "), f(`b=${b}`), t(", "), f("c=0"), t(", "), f(`d=${d}`)])] }],
       verification: { fr: [t("Le point de passage :")], lignes: [ligne(`f(${x3})=${a}\\cdot ${pa(x3)}^{3}${b < 0 ? b : `+${b}`}\\cdot ${pa(x3)}^{2}${d < 0 ? d : `+${d}`}`), ligne(`=${a * x3 ** 3}${b * x3 * x3 < 0 ? b * x3 * x3 : `+${b * x3 * x3}`}${d < 0 ? d : `+${d}`}`), ligne(`=${y3}`)] },
     },
@@ -558,15 +556,15 @@ function boite(e: ExerciceBoite): Etapes {
   const V = x * b * b;
   return {
     lien: {
-      utilise: [t("Sur chaque côté du carton, on retire deux carrés découpés (un à chaque bout) : "), f("c=x+b+x"), t(" ; la hauteur de la boîte est "), f("x"), t(" "), t(COURS_OPTIMISATION), t(".")],
+      utilise: [t("Sur chaque côté du carton, on retire deux carrés découpés (un à chaque bout) : "), f("c=x+b+x"), t(" ; la hauteur de la boîte est "), f("x"), t(" "), t(COURS_OPTIMISATION_DER), t(".")],
       blocs: [{ lignes: [ligne(`${c}=x+b+x`, [f(`c=${c}`)]), ligne(`b=${c}-2x`, [t("on isole "), f("b")]), ligne(`0<x<${c / 2}`, [t("domaine : "), f("x>0"), t(" et "), f("b>0")])] }],
     },
     construire: {
-      utilise: [t("Volume d'un pavé droit = aire de la base × hauteur : "), f("V=b^{2}\\cdot x"), t(" ; on remplace "), f("b"), t(" "), t(COURS_OPTIMISATION), t(".")],
+      utilise: [t("Volume d'un pavé droit = aire de la base × hauteur : "), f("V=b^{2}\\cdot x"), t(" ; on remplace "), f("b"), t(" "), t(COURS_OPTIMISATION_DER), t(".")],
       blocs: [{ lignes: [ligne("F(x)=b^{2}\\cdot x", "aire de la base carrée × hauteur"), ligne(`=(${c}-2x)^{2}\\cdot x`, [t("on remplace "), f("b")]), ligne(`=x(${c}-2x)^{2}`)] }],
     },
     deriver: {
-      utilise: [t("Règle du produit "), f("(uv)'=u'v+uv'"), t(" avec "), f("u=x"), t(" et "), f(`v=(${c}-2x)^{2}`), t(", dont la dérivée est "), f(`2(${c}-2x)\\cdot(-2)`), t(" "), t(COURS_REGLES), t(".")],
+      utilise: [t("Règle du produit "), f("(uv)'=u'v+uv'"), t(" avec "), f("u=x"), t(" et "), f(`v=(${c}-2x)^{2}`), t(", dont la dérivée est "), f(`2(${c}-2x)\\cdot(-2)`), t(" "), t(COURS_SOMME_PRODUIT), t(".")],
       blocs: [
         {
           lignes: [
@@ -579,7 +577,7 @@ function boite(e: ExerciceBoite): Etapes {
       ],
     },
     resoudre: {
-      utilise: [t("Un produit est nul si l'un de ses facteurs est nul ; on garde la solution du domaine "), f(`0<x<${c / 2}`), t(" "), t(COURS_OPTIMISATION), t(".")],
+      utilise: [t("Un produit est nul si l'un de ses facteurs est nul ; on garde la solution du domaine "), f(`0<x<${c / 2}`), t(" "), t(COURS_OPTIMISATION_DER), t(".")],
       blocs: [
         {
           lignes: [
@@ -593,11 +591,11 @@ function boite(e: ExerciceBoite): Etapes {
       piege: [t("Garder "), f(`x=${c / 2}`), t(" : elle annule F′ mais donne une boîte plate (volume nul), hors du domaine.")],
     },
     justifier: {
-      utilise: [t("Signe de F′ de part et d'autre de la valeur trouvée : + puis −, F croît puis décroît, maximum "), t(COURS_SIGNE), t(".")],
+      utilise: [t("Signe de F′ de part et d'autre de la valeur trouvée : + puis −, F croît puis décroît, maximum "), t(COURS_VARIATIONS), t(".")],
       blocs: [{ lignes: lignesPointsTest(e, (s) => `(${c}-2\\cdot ${s})(${c}-6\\cdot ${s})`, (a) => (c - 2 * a) * (c - 6 * a)) }],
     },
     conclure: {
-      utilise: [t("On remplace x par "), f(`${x}`), t(" dans b(x) et dans F(x) "), t(COURS_OPTIMISATION), t(".")],
+      utilise: [t("On remplace x par "), f(`${x}`), t(" dans b(x) et dans F(x) "), t(COURS_OPTIMISATION_DER), t(".")],
       blocs: [
         { label: "Côté de la base", lignes: [ligne(`b=${c}-2\\cdot ${x}`, "étape 1"), ligne(`=${b}`)] },
         { label: "Volume", lignes: [ligne(`F(${x})=${x}\\cdot ${b}^{2}`, "étape 2"), ligne(`=${x}\\cdot ${b * b}`), ligne(`=${V}`)] },

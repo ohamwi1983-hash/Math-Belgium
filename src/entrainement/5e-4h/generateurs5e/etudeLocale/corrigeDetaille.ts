@@ -4,10 +4,8 @@ import type { ExerciceEtudeLocale, ExerciceEtudeLocalePolynomiale, ExerciceEtude
 import { ordreEcransEtudeLocale, type EcranEtudeLocale } from "../../moteur5e/typesEtudeLocale";
 import { tableauFPrimeAttendu, tableauFSecondeAttendu } from "../../moteur5e/verificationEtudeLocale";
 import { formatDLatexPublic, formatEnteteColonnesTableau, formatFDeXLatex, formatFPrimeDeXLatex, formatFSecondeDeXLatex, formatRacineLatex, formatReponseAttenduePhaseLatex } from "../../ui5e/formatEtudeLocale";
-import { lignesDeriveePoly } from "../../ui5e/corrigeDerivees1";
+import { COURS_CONCAVITE, COURS_ETUDE_LOCALE, COURS_VARIATIONS, lignesDeriveePoly } from "../../ui5e/corrigeDerivees1";
 import {
-  COURS_ETUDE,
-  COURS_SIGNE,
   centrePlusRacine,
   f,
   finaliser,
@@ -279,7 +277,7 @@ function resultatsNature(e: ExerciceEtudeLocale, mode: "fprime" | "fseconde"): F
   return liste(lignes);
 }
 
-const COURS_DERIVEE_ETUDE = "(cours, point 3)";
+const COURS_DERIVEE_ETUDE = "(cours, points 7 et 8)";
 
 export function correctionDetailleeEtudeLocale(e: ExerciceEtudeLocale): EtapeCorrection[] {
   const etapes: EtapeCorrection[] = [];
@@ -290,7 +288,7 @@ export function correctionDetailleeEtudeLocale(e: ExerciceEtudeLocale): EtapeCor
       case "domaine": {
         const r = e as ExerciceEtudeLocaleRationnelle;
         etapes.push(
-          utilise(l, [t(`f est définie là où son dénominateur ne s'annule pas ${COURS_ETUDE}.`)]),
+          utilise(l, [t(`f est définie là où son dénominateur ne s'annule pas ${COURS_ETUDE_LOCALE}.`)]),
           calcul(l, lignesDomaine(r)),
           resultat(l, [f(formatReponseAttenduePhaseLatex(e, "domaine")[0])]),
         );
@@ -334,7 +332,7 @@ export function correctionDetailleeEtudeLocale(e: ExerciceEtudeLocale): EtapeCor
       }
       case "resoudreFPrime":
         etapes.push(
-          utilise(l, [t("Les points critiques sont les zéros de "), f(formatFPrimeDeXLatex(e).replace(/=.*$/, "")), t(e.type === "polynomiale" ? ` : un trinôme du second degré ${COURS_ETUDE}.` : ` : un quotient est nul quand son numérateur est nul ${COURS_ETUDE}.`)]),
+          utilise(l, [t("Les points critiques sont les zéros de "), f(formatFPrimeDeXLatex(e).replace(/=.*$/, "")), t(e.type === "polynomiale" ? ` : un trinôme du second degré ${COURS_ETUDE_LOCALE}.` : ` : un quotient est nul quand son numérateur est nul ${COURS_ETUDE_LOCALE}.`)]),
           calcul(l, lignesZerosFPrime(e)),
           resultat(l, [f(formatReponseAttenduePhaseLatex(e, "resoudreFPrime")[0])]),
         );
@@ -342,7 +340,7 @@ export function correctionDetailleeEtudeLocale(e: ExerciceEtudeLocale): EtapeCor
       case "tableauFPrime": {
         const { attendu, ent, zones } = entetes(e, "fprime");
         etapes.push(
-          utilise(l, [t(`Là où f′ > 0, f est croissante ; là où f′ < 0, décroissante. Un zéro de f′ est un maximum si f′ passe de + à −, un minimum de − à +, ni l'un ni l'autre si f′ garde son signe ${COURS_SIGNE}.`)]),
+          utilise(l, [t(`Là où f′ > 0, f est croissante ; là où f′ < 0, décroissante. Un zéro de f′ est un maximum si f′ passe de + à −, un minimum de − à +, ni l'un ni l'autre si f′ garde son signe ${COURS_VARIATIONS}.`)]),
           calcul(l, lignesSigne(e, "fprime")),
           resultat(l, [f(tableauSignesEtudeLatex(attendu, ent, "fprime"))], "Tableau de signes"),
           resultat(l, [...phraseSens(zones, "fprime"), t(" "), ...resultatsNature(e, "fprime"), t(".")]),
@@ -356,7 +354,7 @@ export function correctionDetailleeEtudeLocale(e: ExerciceEtudeLocale): EtapeCor
         break;
       }
       case "extremums": {
-        etapes.push(utilise(l, [t("La valeur d'un extremum est "), f("f(x_0)"), t(` : on remplace x par son abscisse dans f(x), pas dans f′(x) ${COURS_ETUDE}.`)]));
+        etapes.push(utilise(l, [t("La valeur d'un extremum est "), f("f(x_0)"), t(` : on remplace x par son abscisse dans f(x), pas dans f′(x) ${COURS_ETUDE_LOCALE}.`)]));
         const valeurs = formatReponseAttenduePhaseLatex(e, "extremums");
         e.racinesFPrime.forEach((r, i) => {
           if (e.classificationFPrime[i] === "ni_lun_ni_lautre") return;
@@ -369,7 +367,7 @@ export function correctionDetailleeEtudeLocale(e: ExerciceEtudeLocale): EtapeCor
       }
       case "resoudreFSeconde":
         etapes.push(
-          utilise(l, [t("Les candidats points d'inflexion sont les zéros de "), f("f''(x)"), t(` (donnée) ${COURS_ETUDE}.`)]),
+          utilise(l, [t("Les candidats points d'inflexion sont les zéros de "), f("f''(x)"), t(` (donnée) ${COURS_ETUDE_LOCALE}.`)]),
           calcul(l, lignesZerosFSeconde(e)),
           resultat(l, [f(formatReponseAttenduePhaseLatex(e, "resoudreFSeconde")[0])]),
         );
@@ -377,7 +375,7 @@ export function correctionDetailleeEtudeLocale(e: ExerciceEtudeLocale): EtapeCor
       case "tableauFSeconde": {
         const { attendu, ent, zones } = entetes(e, "fseconde");
         etapes.push(
-          utilise(l, [t(`Là où f″ > 0, f est convexe (∪) ; là où f″ < 0, concave (∩). Un zéro de f″ est un point d'inflexion si f″ y change de signe ${COURS_SIGNE}.`)]),
+          utilise(l, [t(`Là où f″ > 0, f est convexe (∪) ; là où f″ < 0, concave (∩). Un zéro de f″ est un point d'inflexion si f″ y change de signe ${COURS_CONCAVITE}.`)]),
           calcul(l, lignesSigne(e, "fseconde")),
           resultat(l, [f(tableauSignesEtudeLatex(attendu, ent, "fseconde"))], "Tableau de signes"),
           resultat(l, [...phraseSens(zones, "fseconde"), t(" "), ...resultatsNature(e, "fseconde"), t(".")]),
@@ -386,7 +384,7 @@ export function correctionDetailleeEtudeLocale(e: ExerciceEtudeLocale): EtapeCor
         break;
       }
       case "inflexions": {
-        etapes.push(utilise(l, [t("Ordonnée du point d'inflexion : "), f("f(x_0)"), t(` — on remplace dans f(x), pas dans f″(x) ${COURS_ETUDE}.`)]));
+        etapes.push(utilise(l, [t("Ordonnée du point d'inflexion : "), f("f(x_0)"), t(` — on remplace dans f(x), pas dans f″(x) ${COURS_ETUDE_LOCALE}.`)]));
         e.racinesFSeconde.forEach((r, i) => {
           if (e.classificationFSeconde[i] !== "pi") return;
           etapes.push(calcul(l, lignesValeur(e, r, "x_0"), [], `f(${racineEnTexte(formatRacineLatex(r))})`));

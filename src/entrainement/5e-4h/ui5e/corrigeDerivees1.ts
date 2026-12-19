@@ -21,12 +21,30 @@ import { fracQ, pgcd, q, qAdd, qMul, qVal, type Q } from "./corrigeTrigonometrie
  *   `docx`) et phrases « f est croissante sur … » tirées du MÊME tableau attendu que l'écran.
  */
 
-export const COURS_DEFINITION = "(cours, point 1)";
-export const COURS_TANGENTES = "(cours, point 2)";
-export const COURS_DERIVEE = "(cours, point 3)";
-export const COURS_SIGNE = "(cours, point 4)";
-export const COURS_ETUDE = "(cours, point 5)";
-export const COURS_LECTURE = "(cours, point 6)";
+// Redécoupage du 19/12/2026 (18 points) : une constante par point, attribuée PAR SENS ; listes quand une étape sert deux notions.
+export const COURS_TAUX_MOYEN = "(cours, point 1)";
+export const COURS_NOMBRE_DERIVE = "(cours, point 2)";
+export const COURS_TANGENTE = "(cours, point 3)";
+export const COURS_APPROXIMATION = "(cours, point 4)";
+export const COURS_DERIVABILITE = "(cours, point 5)";
+export const COURS_INTERPRETER = "(cours, point 6)";
+export const COURS_REFERENCE = "(cours, point 7)";
+export const COURS_SOMME_PRODUIT = "(cours, point 8)";
+export const COURS_CHAINE = "(cours, point 9)";
+export const COURS_REFERENCE_SOMME = "(cours, points 7 et 8)";
+export const COURS_PRODUIT_CHAINE = "(cours, points 8 et 9)";
+export const COURS_REGLES_DER = "(cours, points 7, 8 et 9)";
+export const COURS_VARIATIONS = "(cours, point 10)";
+export const COURS_CONCAVITE = "(cours, point 11)";
+export const COURS_VARIATIONS_CONCAVITE = "(cours, points 10 et 11)";
+export const COURS_DERIVABILITE_VARIATIONS = "(cours, points 5 et 10)";
+export const COURS_ETUDE_LOCALE = "(cours, point 12)";
+export const COURS_LECTURE_DER = "(cours, point 13)";
+export const COURS_ETUDIER_DER = "(cours, point 14)";
+export const COURS_OPTIMISATION_DER = "(cours, point 15)";
+export const COURS_ECONOMIQUE_DER = "(cours, point 16)";
+export const COURS_BORNES_DER = "(cours, point 17)";
+export const COURS_VITESSE_DER = "(cours, point 18)";
 
 export type Fragments = FragmentConsigne[];
 export const t = texte;

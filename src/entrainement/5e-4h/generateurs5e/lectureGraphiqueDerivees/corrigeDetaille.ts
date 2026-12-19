@@ -6,8 +6,9 @@ import { listeAsymptotes } from "../../moteur5e/typesLectureGraphiqueLimites";
 import { pointsTangenteHorizontale, tableauFPrimeAttendu, tableauFSecondeAttendu } from "../../moteur5e/verificationLectureGraphiqueDerivees";
 import { formatEnteteColonnesTableauFPrime, formatEnteteColonnesTableauFSeconde, formatReponseAttenduePhaseLatex, abscisseInflexionLatex } from "../../ui5e/formatLectureGraphiqueDerivees";
 import {
-  COURS_LECTURE,
-  COURS_SIGNE,
+  COURS_CONCAVITE,
+  COURS_LECTURE_DER,
+  COURS_VARIATIONS,
   dixiemeL,
   dixiemeT,
   f,
@@ -87,7 +88,7 @@ export function correctionDetailleeLectureGraphiqueDerivees(e: ExerciceLectureGr
             f("y=L"),
             t(" : la courbe s'en rapproche à une extrémité ; oblique "),
             f("y=ax+b"),
-            t(` : b se lit sur l'axe vertical, a = pente entre deux points de la droite ${COURS_LECTURE}.`),
+            t(` : b se lit sur l'axe vertical, a = pente entre deux points de la droite ${COURS_LECTURE_DER}.`),
           ]),
           calcul(l, lignesAsymptotes(e)),
           { ...resultat(l, aucune ? [t("Aucune asymptote.")] : liste(formatReponseAttenduePhaseLatex(e, "asymptotes"))), figureHtml: svgLectureGraphiqueDerivees(e, true) },
@@ -107,7 +108,7 @@ export function correctionDetailleeLectureGraphiqueDerivees(e: ExerciceLectureGr
                 ),
               );
         etapes.push(
-          utilise(l, [t("f′(x) est la pente de la tangente : elle est nulle au sommet d'une bosse, au fond d'un creux, et en un palier où la courbe s'aplatit un instant "), t(`${COURS_LECTURE}.`)]),
+          utilise(l, [t("f′(x) est la pente de la tangente : elle est nulle au sommet d'une bosse, au fond d'un creux, et en un palier où la courbe s'aplatit un instant "), t(`${COURS_LECTURE_DER}.`)]),
           calcul(l, lignes),
           resultat(l, liste2(formatReponseAttenduePhaseLatex(e, "zerosFPrime"))),
         );
@@ -129,7 +130,7 @@ export function correctionDetailleeLectureGraphiqueDerivees(e: ExerciceLectureGr
           );
         }
         etapes.push(
-          utilise(l, [t(`f′ > 0 là où la courbe monte, f′ < 0 là où elle descend ; f′ n'existe pas en une asymptote verticale. Un zéro de f′ est un maximum (↗ puis ↘), un minimum (↘ puis ↗) ou ni l'un ni l'autre ${COURS_SIGNE}.`)]),
+          utilise(l, [t(`f′ > 0 là où la courbe monte, f′ < 0 là où elle descend ; f′ n'existe pas en une asymptote verticale. Un zéro de f′ est un maximum (↗ puis ↘), un minimum (↘ puis ↗) ou ni l'un ni l'autre ${COURS_VARIATIONS}.`)]),
           calcul(l, lignes),
           resultat(l, [f(tableauSignesEtudeLatex(attendu, ent, "fprime"))], "Tableau de signes"),
           resultat(l, [...phraseSens(zones, "fprime"), ...(points.length ? [t(" "), ...liste(formatReponseAttenduePhaseLatex(e, "tableauFPrime")), t(".")] : [])]),
@@ -144,7 +145,7 @@ export function correctionDetailleeLectureGraphiqueDerivees(e: ExerciceLectureGr
       }
       case "extremums":
         etapes.push(
-          utilise(l, [t(`La valeur d'un extremum est l'ordonnée du sommet (ou du fond) : on la lit sur l'axe vertical, à hauteur du point ${COURS_LECTURE}.`)]),
+          utilise(l, [t(`La valeur d'un extremum est l'ordonnée du sommet (ou du fond) : on la lit sur l'axe vertical, à hauteur du point ${COURS_LECTURE_DER}.`)]),
           calcul(
             l,
             e.extrema.map((x) => ligne(`f(${dixiemeL(x.position)})\\approx ${dixiemeL(x.valeur)}`, `${x.classification === "max" ? "sommet" : "fond"} (${dixiemeT(x.position)} ; ${dixiemeT(x.valeur)}) : ordonnée lue sur l'axe vertical`)),
@@ -165,7 +166,7 @@ export function correctionDetailleeLectureGraphiqueDerivees(e: ExerciceLectureGr
                 return ligne(`x\\approx ${abscisseInflexionLatex(p.position)}`, `${palier ? "palier : " : ""}la courbe passe de ${avant} à ${apres} (ligne de la grille la plus proche)`);
               });
         etapes.push(
-          utilise(l, [t(`Un point d'inflexion est un point où la courbe passe de ∪ (tournée vers le haut) à ∩ (tournée vers le bas), ou l'inverse ; entre une bosse et un creux voisins, il y en a toujours un ${COURS_LECTURE}.`)]),
+          utilise(l, [t(`Un point d'inflexion est un point où la courbe passe de ∪ (tournée vers le haut) à ∩ (tournée vers le bas), ou l'inverse ; entre une bosse et un creux voisins, il y en a toujours un ${COURS_LECTURE_DER}.`)]),
           calcul(l, lignes),
           resultat(l, liste2(formatReponseAttenduePhaseLatex(e, "inflexions"))),
         );
@@ -180,7 +181,7 @@ export function correctionDetailleeLectureGraphiqueDerivees(e: ExerciceLectureGr
         );
         for (const p of e.inflexions) lignes.push(ligne(`f''(x)=0\\ \\text{en}\\ x\\approx ${abscisseInflexionLatex(p.position)}`, "f″ change de signe : point d'inflexion"));
         etapes.push(
-          utilise(l, [t(`f″ > 0 là où la courbe est tournée vers le haut (∪), f″ < 0 là où elle est tournée vers le bas (∩) ; chaque point d'inflexion sépare deux zones de signes contraires ${COURS_SIGNE}.`)]),
+          utilise(l, [t(`f″ > 0 là où la courbe est tournée vers le haut (∪), f″ < 0 là où elle est tournée vers le bas (∩) ; chaque point d'inflexion sépare deux zones de signes contraires ${COURS_CONCAVITE}.`)]),
           calcul(l, lignes),
           resultat(l, [f(tableauSignesEtudeLatex(attendu, ent, "fseconde"))], "Tableau de signes"),
           resultat(l, phraseSens(zones, "fseconde")),

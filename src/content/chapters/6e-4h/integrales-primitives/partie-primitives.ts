@@ -423,7 +423,7 @@ export const sectionsPrimitives: ChapterSection[] = [
     blocks: [
       {
         kind: 'para',
-        text: R`Chaque formule de dérivée, lue à l'envers, donne une primitive. Le tableau ci-dessous vient des dérivées vues en 5e ([[5e-4h/derivees-applications#fonction-derivee]]) et de celles des exponentielles et des logarithmes ([[6e-4h/fonctions-exponentielles-logarithmes#derivees]]). Ici, $F$ est une primitive de $f$ et $G$ une primitive de $g$.`,
+        text: R`Chaque formule de dérivée, lue à l'envers, donne une primitive. Le tableau ci-dessous vient des dérivées vues en 5e ([[5e-4h/derivees-applications#derivees-de-reference]]) et de celles des exponentielles et des logarithmes ([[6e-4h/fonctions-exponentielles-logarithmes#derivees]]). Ici, $F$ est une primitive de $f$ et $G$ une primitive de $g$.`,
       },
       {
         kind: 'featureTable',
@@ -466,7 +466,7 @@ export const sectionsPrimitives: ChapterSection[] = [
       { kind: 'subheading', text: 'Les fonctions composées' },
       {
         kind: 'para',
-        text: R`Soit $u$ une variable liée à $x$ par $u = g(x)$, et $F$ une primitive de $f$. La dérivée d'une fonction composée ([[5e-4h/derivees-applications#fonction-derivee]]) donne une nouvelle formule de primitive.`,
+        text: R`Soit $u$ une variable liée à $x$ par $u = g(x)$, et $F$ une primitive de $f$. La dérivée d'une fonction composée ([[5e-4h/derivees-applications#regle-chaine]]) donne une nouvelle formule de primitive.`,
       },
       {
         kind: 'exempleLibre',

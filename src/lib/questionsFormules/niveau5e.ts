@@ -372,23 +372,25 @@ export const FORMULES_5E: BanqueFormules = {
 
   // ── Ch. 5 — Dérivées et applications ───────────────────────────────────────────────────────────
   'derivees-applications': {
-    'definition-derivee': [
+    'taux-moyen': [
+      {
+        id: r`$\dfrac{\Delta y}{\Delta x} = \dfrac{f(a+h)-f(a)}{h}$`,
+        enonce: r`Donne le taux moyen de variation de $f$ entre $a$ et $a+h$. Que représente-t-il sur le graphique de $f$ ?`,
+        corrige: r`$\dfrac{\Delta y}{\Delta x} = \dfrac{f(a+h)-f(a)}{h}$ : c'est la pente de la sécante qui passe par $(a\,;f(a))$ et $(a+h\,;f(a+h))$.`,
+      },
+    ],
+    'derivee-en-un-point': [
       {
         id: r`$f'(a) = \displaystyle\lim_{h \to 0} \dfrac{f(a+h)-f(a)}{h}$`,
         enonce: r`Donne la définition du nombre dérivé $f'(a)$ comme limite d'un taux d'accroissement.`,
         corrige: r`$f'(a) = \displaystyle\lim_{h \to 0} \dfrac{f(a+h)-f(a)}{h}$.`,
       },
     ],
-    tangentes: [
+    'tangente-equation': [
       {
         id: r`$y = f(a) + f'(a)(x-a)$`,
         enonce: r`Donne l'équation de la tangente à la courbe de $f$ au point d'abscisse $a$. Quand cette tangente est-elle horizontale ?`,
         corrige: r`$y = f(a) + f'(a)(x-a)$ ; elle est horizontale si $f'(a) = 0$.`,
-      },
-      {
-        id: r`$f(a+h) \approx f(a) + f'(a)\,h$`,
-        enonce: r`Donne l'approximation affine de $f(a+h)$ pour $h$ petit.`,
-        corrige: r`$f(a+h) \approx f(a) + f'(a)\,h$.`,
       },
       {
         id: r`$f(x) - t(x) = (x-a)^2 \cdot Q(x)$`,
@@ -406,7 +408,21 @@ export const FORMULES_5E: BanqueFormules = {
         corrige: r`$y_P = f(a) + f'(a)(x_P - a)$ : on remplace $x$ et $y$ par les coordonnées de $P$ dans l'équation de la tangente, puis on résout en $a$.`,
       },
     ],
-    'fonction-derivee': [
+    'approximation-affine': [
+      {
+        id: r`$f(a+h) \approx f(a) + f'(a)\,h$`,
+        enonce: r`Donne l'approximation affine de $f(a+h)$ pour $h$ petit.`,
+        corrige: r`$f(a+h) \approx f(a) + f'(a)\,h$.`,
+      },
+    ],
+    'interpreter-derivee': [
+      {
+        id: r`unité de $f'(a)$`,
+        enonce: r`Une température $T(t)$ est mesurée en °C, le temps $t$ en heures. Dans quelle unité s'exprime le taux de variation instantané $T'(a)$, et que dit son signe ?`,
+        corrige: r`En °C/h : unité de $T$ par unité de $t$. Si $T'(a) > 0$, la température augmente à l'instant $a$ ; si $T'(a) < 0$, elle diminue.`,
+      },
+    ],
+    'derivees-de-reference': [
       {
         id: r`$(x^n)' = n x^{n-1} \quad (\sqrt{x})' = \dfrac{1}{2\sqrt{x}} \quad \left(\frac{1}{x}\right)' = -\dfrac{1}{x^2}$`,
         enonce: r`Donne les dérivées de $x^n$, de $\sqrt{x}$ et de $\dfrac{1}{x}$.`,
@@ -417,28 +433,27 @@ export const FORMULES_5E: BanqueFormules = {
         enonce: r`Donne les dérivées de $\sin x$, de $\cos x$ et de $\tan x$.`,
         corrige: r`$(\sin x)' = \cos x$, $(\cos x)' = -\sin x$, $(\tan x)' = \dfrac{1}{\cos^2 x}$.`,
       },
+    ],
+    'somme-produit-quotient': [
+      {
+        id: r`$(uv)' = u'v+uv'$`,
+        enonce: r`Donne la dérivée d'un produit $uv$ et celle d'un quotient $\dfrac{u}{v}$.`,
+        corrige: r`$(uv)' = u'v+uv'$ et $\left(\dfrac{u}{v}\right)' = \dfrac{u'v-uv'}{v^2}$.`,
+      },
+    ],
+    'regle-chaine': [
       {
         id: r`$(u^n)' = n u^{n-1} u' \quad (\sqrt{u})' = \dfrac{u'}{2\sqrt{u}} \quad \left(\frac{1}{u}\right)' = -\dfrac{u'}{u^2}$`,
         enonce: r`Donne les dérivées de $u^n$, de $\sqrt{u}$ et de $\dfrac{1}{u}$, où $u$ est une fonction de $x$.`,
         corrige: r`$(u^n)' = n u^{n-1} u'$, $(\sqrt{u})' = \dfrac{u'}{2\sqrt{u}}$, $\left(\dfrac{1}{u}\right)' = -\dfrac{u'}{u^2}$.`,
       },
       {
-        id: r`$(uv)' = u'v+uv'$`,
-        enonce: r`Donne la dérivée d'un produit $uv$ et celle d'un quotient $\dfrac{u}{v}$.`,
-        corrige: r`$(uv)' = u'v+uv'$ et $\left(\dfrac{u}{v}\right)' = \dfrac{u'v-uv'}{v^2}$.`,
-      },
-      {
         id: r`$f(x)=g(u(x)) \Rightarrow f'(x) = u'(x) \cdot g'(u(x))$`,
         enonce: r`Si $f(x) = g(u(x))$, que vaut $f'(x)$ ?`,
         corrige: r`$f'(x) = u'(x) \cdot g'(u(x))$ (règle de la chaîne).`,
       },
-      {
-        id: r`unité de $f'(a)$`,
-        enonce: r`Une température $T(t)$ est mesurée en °C, le temps $t$ en heures. Dans quelle unité s'exprime le taux de variation instantané $T'(a)$, et que dit son signe ?`,
-        corrige: r`En °C/h : unité de $T$ par unité de $t$. Si $T'(a) > 0$, la température augmente à l'instant $a$ ; si $T'(a) < 0$, elle diminue.`,
-      },
     ],
-    'signe-derivees': [
+    'sens-variation': [
       {
         id: r`$f'(x) > 0$`,
         enonce: r`Que peut-on dire de $f$ sur un intervalle où $f'(x) > 0$ ? Où $f'(x) < 0$ ? Où $f''(x) > 0$ ? Où $f''(x) < 0$ ?`,

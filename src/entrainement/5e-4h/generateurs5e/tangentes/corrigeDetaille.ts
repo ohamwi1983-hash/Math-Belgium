@@ -4,8 +4,9 @@ import type { ExerciceTangente, ExerciceTangenteDoubleTangence, ExerciceTangente
 import { ordreEcransTangente, type EcranTangente } from "../../moteur5e/typesTangentes";
 import { conditionContactLatex, formatFDeXLatex, formatFPrimeDeXLatex, formatReponseAttenduePhaseLatex, pointPLatex } from "../../ui5e/formatTangentes";
 import {
-  COURS_DERIVEE,
-  COURS_TANGENTES,
+  COURS_CHAINE,
+  COURS_REFERENCE_SOMME,
+  COURS_TANGENTE,
   dernierMembre,
   droiteEntiere,
   f,
@@ -123,16 +124,16 @@ function etapesPointDonne(e: ExerciceTangentePointDonne): EtapeCorrection[] {
     // f′ donnée : rien à dériver.
   } else if (e.sousFamille === "polynomiale") {
     etapes.push(
-      utilise(L("deriver"), [t("Dérivée d'un polynôme : on dérive terme à terme avec "), f("(x^n)'=n\\,x^{n-1}"), t(`, une constante a pour dérivée 0 ${COURS_DERIVEE}.`)]),
+      utilise(L("deriver"), [t("Dérivée d'un polynôme : on dérive terme à terme avec "), f("(x^n)'=n\\,x^{n-1}"), t(`, une constante a pour dérivée 0 ${COURS_REFERENCE_SOMME}.`)]),
       calcul(L("deriver"), lignesDeriveePoly("f'(x)", e.coeffs).lignes),
     );
   } else {
-    etapes.push(utilise(L("deriver"), [t("Règle de la chaîne pour une racine : "), f("(\\sqrt{u})'=\\frac{u'}{2\\sqrt{u}}"), t(`, ici u est du premier degré ${COURS_DERIVEE}.`)]), calcul(L("deriver"), lignesDeriveeRadicale(e)));
+    etapes.push(utilise(L("deriver"), [t("Règle de la chaîne pour une racine : "), f("(\\sqrt{u})'=\\frac{u'}{2\\sqrt{u}}"), t(`, ici u est du premier degré ${COURS_CHAINE}.`)]), calcul(L("deriver"), lignesDeriveeRadicale(e)));
   }
   if (!e.deriveeDonnee) etapes.push(resultat(L("deriver"), [f(fPrime)]));
   // f(a) et f'(a).
   const [faEcran, fpaEcran] = formatReponseAttenduePhaseLatex(e, "substituer");
-  etapes.push(utilise(L("substituer"), [t(`f(${nbT(a)}) : on remplace x par ${nbT(a)} dans f(x) ; f′(${nbT(a)}) : dans f′(x) ${COURS_TANGENTES}.`)]));
+  etapes.push(utilise(L("substituer"), [t(`f(${nbT(a)}) : on remplace x par ${nbT(a)} dans f(x) ; f′(${nbT(a)}) : dans f′(x) ${COURS_TANGENTE}.`)]));
   if (e.sousFamille === "polynomiale") {
     const derivee = e.coeffs.slice(1).map((c, i) => (i + 1) * c);
     etapes.push(calcul(L("substituer"), lignesValeurPoly(`f(${a})`, e.coeffs, q(a)).lignes, [], `f(${nbT(a)})`));
@@ -144,7 +145,7 @@ function etapesPointDonne(e: ExerciceTangentePointDonne): EtapeCorrection[] {
   etapes.push(resultat(L("substituer"), [f(faEcran), t(" et "), f(fpaEcran)]));
   // Tangente.
   const tangente = formatReponseAttenduePhaseLatex(e, "tangente")[0];
-  etapes.push(utilise(L("tangente"), [t("Équation de la tangente au point d'abscisse a : "), f("y=f(a)+f'(a)(x-a)"), t(`, puis on distribue et on réduit ${COURS_TANGENTES}.`)]));
+  etapes.push(utilise(L("tangente"), [t("Équation de la tangente au point d'abscisse a : "), f("y=f(a)+f'(a)(x-a)"), t(`, puis on distribue et on réduit ${COURS_TANGENTE}.`)]));
   if (e.sousFamille === "polynomiale") {
     const fa = valeurFPointDonne(e, a);
     const fpa = deriveeFPointDonne(e, a);
@@ -172,7 +173,7 @@ function etapesDeriverPoly(e: ExerciceTangente, coeffs: number[]): EtapeCorrecti
   if (e.deriveeDonnee) return [];
   const L = lettreEtapeTangente(e, "deriver");
   return [
-    utilise(L, [t("Dérivée d'un polynôme : on dérive terme à terme avec "), f("(x^n)'=n\\,x^{n-1}"), t(`, une constante a pour dérivée 0 ${COURS_DERIVEE}.`)]),
+    utilise(L, [t("Dérivée d'un polynôme : on dérive terme à terme avec "), f("(x^n)'=n\\,x^{n-1}"), t(`, une constante a pour dérivée 0 ${COURS_REFERENCE_SOMME}.`)]),
     calcul(L, lignesDeriveePoly("f'(x)", coeffs).lignes),
     resultat(L, [f(formatFPrimeDeXLatex(e))]),
   ];
@@ -190,7 +191,7 @@ function etapesHorizontale(e: ExerciceTangenteHorizontale): EtapeCorrection[] {
     const delta = B * B - 4 * C;
     return [
       ...etapesDeriverPoly(e, coeffs),
-      utilise(L("resoudre"), [t("La tangente est horizontale là où sa pente est nulle : on résout "), f("f'(x)=0"), t(`, une équation du second degré ${COURS_TANGENTES}.`)]),
+      utilise(L("resoudre"), [t("La tangente est horizontale là où sa pente est nulle : on résout "), f("f'(x)=0"), t(`, une équation du second degré ${COURS_TANGENTE}.`)]),
       calcul(L("resoudre"), [
         ligne(`${polyLatex(derivee)}=0`, "tangente horizontale : pente nulle, f′(x) = 0"),
         ligne(`\\iff ${polyLatex([C, B, 1])}=0`, `on divise par ${nbT(k)}`),
@@ -206,10 +207,10 @@ function etapesHorizontale(e: ExerciceTangenteHorizontale): EtapeCorrection[] {
   const racineDouble = e.racines.length === 1;
   const etapes: EtapeCorrection[] = [
     ...etapesDeriverPoly(e, coeffs),
-    utilise(L("resoudre"), [t("La tangente est horizontale là où sa pente est nulle : on résout "), f("f'(x)=0"), t(`, une équation du second degré ${COURS_TANGENTES}.`)]),
+    utilise(L("resoudre"), [t("La tangente est horizontale là où sa pente est nulle : on résout "), f("f'(x)=0"), t(`, une équation du second degré ${COURS_TANGENTE}.`)]),
     calcul(L("resoudre"), lignesRes),
     resultat(L("resoudre"), [f(formatReponseAttenduePhaseLatex(e, "resoudre")[0]), ...(racineDouble ? [t(" (racine double : un seul point)")] : [])]),
-    utilise(L("coordonnees"), [t("Un point de tangence a deux coordonnées : pour chaque solution x, son ordonnée est "), f("y=f(x)"), t(` — on remplace dans f, pas dans f′ ${COURS_TANGENTES}.`)]),
+    utilise(L("coordonnees"), [t("Un point de tangence a deux coordonnées : pour chaque solution x, son ordonnée est "), f("y=f(x)"), t(` — on remplace dans f, pas dans f′ ${COURS_TANGENTE}.`)]),
   ];
   for (const r of e.racines) etapes.push(calcul(L("coordonnees"), lignesValeurPoly(`f(${r})`, coeffs, q(r)).lignes, [], `x = ${nbT(r)}`));
   etapes.push(resultat(L("coordonnees"), [t(racineDouble ? "Point de tangence : " : "Points de tangence : "), ...liste(formatReponseAttenduePhaseLatex(e, "coordonnees"))]));
@@ -249,16 +250,16 @@ function etapesDoubleTangence(e: ExerciceTangenteDoubleTangence): EtapeCorrectio
   const [fpqEcran, conclusion] = formatReponseAttenduePhaseLatex(e, "verifierPente");
   const lignesPente = [...lignesValeurPoly(`f'(${qq})`, derivee, q(qq)).lignes, ligne(`=f'(${p})`, "même pente que la tangente t")];
   return [
-    utilise(L("tangenteEnP"), [t("On dérive terme à terme avec "), f("(x^n)'=n\\,x^{n-1}"), t(", puis la tangente au point d'abscisse p : "), f("y=f(p)+f'(p)(x-p)"), t(` ${COURS_TANGENTES}.`)]),
+    utilise(L("tangenteEnP"), [t("On dérive terme à terme avec "), f("(x^n)'=n\\,x^{n-1}"), t(", puis la tangente au point d'abscisse p : "), f("y=f(p)+f'(p)(x-p)"), t(` ${COURS_TANGENTE}.`)]),
     calcul(L("tangenteEnP"), lignesDer, [], "f′(x)"),
     calcul(L("tangenteEnP"), lignesValeurPoly(`f'(${p})`, derivee, q(p)).lignes, [], `f′(${nbT(p)})`),
     calcul(L("tangenteEnP"), lignesValeurPoly(`f(${p})`, e.coeffs, q(p)).lignes, [], `f(${nbT(p)})`),
     calcul(L("tangenteEnP"), lignesTangenteEntiere(p, fp, m, dernierMembre(tEcran)), [], "Tangente t"),
     resultat(L("tangenteEnP"), [f(fppEcran), t(" et t : "), f(tEcran)]),
-    utilise(L("trouverQ"), [t("Les points communs à la courbe et à t sont les solutions de "), f("f(x)=t(x)"), t(" ; la tangence en p fait de p une racine double : "), f("f(x)-t(x)"), t(` est divisible par ${p === 0 ? "x²" : "(x − p)²"} ${COURS_TANGENTES}.`)]),
+    utilise(L("trouverQ"), [t("Les points communs à la courbe et à t sont les solutions de "), f("f(x)=t(x)"), t(" ; la tangence en p fait de p une racine double : "), f("f(x)-t(x)"), t(` est divisible par ${p === 0 ? "x²" : "(x − p)²"} ${COURS_TANGENTE}.`)]),
     calcul(L("trouverQ"), sansDoublons(lignesQ)),
     resultat(L("trouverQ"), [t("Second point commun : "), f(formatReponseAttenduePhaseLatex(e, "trouverQ")[0])]),
-    utilise(L("verifierPente"), [t("La droite t est tangente en q si la pente de la courbe en q, "), f(`f'(${qq})`), t(`, est égale à la pente de t ${COURS_TANGENTES}.`)]),
+    utilise(L("verifierPente"), [t("La droite t est tangente en q si la pente de la courbe en q, "), f(`f'(${qq})`), t(`, est égale à la pente de t ${COURS_TANGENTE}.`)]),
     calcul(L("verifierPente"), sansDoublons(lignesPente)),
     resultat(L("verifierPente"), [f(fpqEcran), t(", donc "), f(conclusion)]),
     piege(L("verifierPente"), [t("Un point commun ne suffit pas : la droite n'est tangente en q que si la pente de la courbe y est la même que celle de t.")]),
@@ -289,15 +290,15 @@ function etapesPente(e: ExerciceTangentePente): EtapeCorrection[] {
   }
   const etapes: EtapeCorrection[] = [
     ...etapesDeriverPoly(e, c),
-    utilise(L("resoudrePente"), [t("La pente de la tangente au point d'abscisse x est f′(x) : on résout "), f(`f'(x)=${e.m}`), t(` ${COURS_TANGENTES}.`)]),
+    utilise(L("resoudrePente"), [t("La pente de la tangente au point d'abscisse x est f′(x) : on résout "), f(`f'(x)=${e.m}`), t(` ${COURS_TANGENTE}.`)]),
     calcul(L("resoudrePente"), sansDoublons(lignesRes)),
     resultat(L("resoudrePente"), [f(formatReponseAttenduePhaseLatex(e, "resoudrePente")[0])]),
     piege(L("resoudrePente"), [t("On résout "), f(`f'(x)=${e.m}`), t(", pas "), f("f'(x)=0"), t(" : la tangente n'est pas horizontale.")]),
-    utilise(L("coordonnees"), [t("Pour chaque solution x, l'ordonnée du point de contact est "), f("y=f(x)"), t(` ${COURS_TANGENTES}.`)]),
+    utilise(L("coordonnees"), [t("Pour chaque solution x, l'ordonnée du point de contact est "), f("y=f(x)"), t(` ${COURS_TANGENTE}.`)]),
   ];
   for (const r of e.racines) etapes.push(calcul(L("coordonnees"), lignesValeurPoly(`f(${r})`, c, q(r)).lignes, [], `x = ${nbT(r)}`));
   etapes.push(resultat(L("coordonnees"), [t(e.racines.length === 1 ? "Point de contact : " : "Points de contact : "), ...liste(formatReponseAttenduePhaseLatex(e, "coordonnees"))]));
-  etapes.push(utilise(L("tangentesPente"), [t("En chaque point de contact (x₀ ; f(x₀)), la tangente a la pente imposée : "), f(`y=f(x_0)+${par(e.m)}(x-x_0)`), t(` ${COURS_TANGENTES}.`)]));
+  etapes.push(utilise(L("tangentesPente"), [t("En chaque point de contact (x₀ ; f(x₀)), la tangente a la pente imposée : "), f(`y=f(x_0)+${par(e.m)}(x-x_0)`), t(` ${COURS_TANGENTE}.`)]));
   const droites = formatReponseAttenduePhaseLatex(e, "tangentesPente");
   e.racines.forEach((r, i) => etapes.push(calcul(L("tangentesPente"), lignesTangenteFinale(e, r, dernierMembre(droites[i])), [], `Tangente en x = ${nbT(r)}`)));
   etapes.push(resultat(L("tangentesPente"), liste(droites)));
@@ -327,7 +328,7 @@ function etapesPointExterieur(e: ExerciceTangentePointExterieur): EtapeCorrectio
   ];
   const etapes: EtapeCorrection[] = [
     ...etapesDeriverPoly(e, c),
-    utilise(L("condition"), [t("La tangente au point d'abscisse t a pour équation "), f("y=f(t)+f'(t)(x-t)"), t(" ; elle passe par P si les coordonnées de P vérifient cette équation "), t(`${COURS_TANGENTES}.`)]),
+    utilise(L("condition"), [t("La tangente au point d'abscisse t a pour équation "), f("y=f(t)+f'(t)(x-t)"), t(" ; elle passe par P si les coordonnées de P vérifient cette équation "), t(`${COURS_TANGENTE}.`)]),
     calcul(L("condition"), sansDoublons(lignesCond)),
     resultat(L("condition"), [f(conditionContactLatex(e))]),
     utilise(L("abscissesContact"), [t("On résout l'équation du second degré en t : chaque solution est l'abscisse d'un point de contact.")]),
@@ -341,7 +342,7 @@ function etapesPointExterieur(e: ExerciceTangentePointExterieur): EtapeCorrectio
     ),
     resultat(L("abscissesContact"), [f(formatReponseAttenduePhaseLatex(e, "abscissesContact")[0])]),
     piege(L("abscissesContact"), [t("P n'est pas sur la courbe : la pente f′("), f(`${e.xP}`), t(") n'est celle d'aucune tangente passant par P.")]),
-    utilise(L("tangentesContact"), [t("En chaque abscisse de contact t : "), f("y=f(t)+f'(t)(x-t)"), t(`, puis on distribue et on réduit ${COURS_TANGENTES}.`)]),
+    utilise(L("tangentesContact"), [t("En chaque abscisse de contact t : "), f("y=f(t)+f'(t)(x-t)"), t(`, puis on distribue et on réduit ${COURS_TANGENTE}.`)]),
   ];
   const droites = formatReponseAttenduePhaseLatex(e, "tangentesContact");
   e.contacts.forEach((u, i) => etapes.push(calcul(L("tangentesContact"), lignesTangenteFinale(e, u, dernierMembre(droites[i])), [], `Tangente en t = ${nbT(u)}`)));

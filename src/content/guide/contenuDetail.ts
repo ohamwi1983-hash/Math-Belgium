@@ -3370,7 +3370,14 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
   "points": [
    {
     "n": 1,
-    "id": "definition-derivee",
+    "id": "taux-moyen",
+    "titre": "Taux de variation",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 2,
+    "id": "derivee-en-un-point",
     "titre": "f′(a) par la définition",
     "exercices": [
      {
@@ -3390,8 +3397,8 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 2,
-    "id": "tangentes",
+    "n": 3,
+    "id": "tangente-equation",
     "titre": "Tangentes",
     "exercices": [
      {
@@ -3401,14 +3408,6 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
        "Appliquer"
       ],
       "href": "/entrainement/5e-4h/5gen28"
-     },
-     {
-      "titre": "Approximation affine",
-      "code": "5gen68",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/5e-4h/5gen68"
      },
      {
       "titre": "Lire f(a) et f′(a) sur un graphique",
@@ -3423,7 +3422,24 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "nom": "Zoome sur la courbe",
       "tag": "zoom-tangente-widget"
-     },
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "id": "approximation-affine",
+    "titre": "Approximation affine",
+    "exercices": [
+     {
+      "titre": "Approximation affine",
+      "code": "5gen68",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-4h/5gen68"
+     }
+    ],
+    "ateliers": [
      {
       "nom": "L'erreur de l'approximation affine",
       "tag": "approximation-erreur-widget"
@@ -3431,18 +3447,26 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 3,
-    "id": "fonction-derivee",
-    "titre": "Règles de dérivation",
+    "n": 5,
+    "id": "derivabilite",
+    "titre": "Fonction dérivée",
     "exercices": [
      {
-      "titre": "Fonction dérivée",
-      "code": "5gen27",
+      "titre": "Dérivable ou non en a ?",
+      "code": "5gen75",
       "competences": [
        "Appliquer"
       ],
-      "href": "/entrainement/5e-4h/5gen27"
-     },
+      "href": "/entrainement/5e-4h/5gen75"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 6,
+    "id": "interpreter-derivee",
+    "titre": "Interpréter f′(a)",
+    "exercices": [
      {
       "titre": "Taux de variation instantané en contexte",
       "code": "5gen70",
@@ -3452,11 +3476,42 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
       "href": "/entrainement/5e-4h/5gen70"
      }
     ],
+    "ateliers": []
+   },
+   {
+    "n": 7,
+    "id": "derivees-de-reference",
+    "titre": "Dérivées de référence",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 8,
+    "id": "somme-produit-quotient",
+    "titre": "Somme, produit, quotient",
+    "exercices": [],
     "ateliers": [
      {
       "nom": "Le rectangle qui grandit",
       "tag": "rectangle-produit-widget"
-     },
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "id": "regle-chaine",
+    "titre": "Règle de la chaîne",
+    "exercices": [
+     {
+      "titre": "Fonction dérivée",
+      "code": "5gen27",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-4h/5gen27"
+     }
+    ],
+    "ateliers": [
      {
       "nom": "Les engrenages de la chaîne",
       "tag": "engrenages-chaine-widget"
@@ -3464,9 +3519,16 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 4,
-    "id": "signe-derivees",
-    "titre": "Signe de f′ et de f″",
+    "n": 10,
+    "id": "sens-variation",
+    "titre": "Signe de f′",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 11,
+    "id": "concavite",
+    "titre": "Signe de f″",
     "exercices": [
      {
       "titre": "Association graphique/mots ↔ signe de f′/f″",
@@ -3475,14 +3537,6 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
        "Appliquer"
       ],
       "href": "/entrainement/5e-4h/5gen25"
-     },
-     {
-      "titre": "Dérivable ou non en a ?",
-      "code": "5gen75",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/5e-4h/5gen75"
      }
     ],
     "ateliers": [
@@ -3493,7 +3547,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 5,
+    "n": 12,
     "id": "etude-locale",
     "titre": "Étude locale",
     "exercices": [
@@ -3522,7 +3576,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 6,
+    "n": 13,
     "id": "lecture-graphique-derivees",
     "titre": "Lecture graphique",
     "exercices": [
@@ -3551,7 +3605,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 7,
+    "n": 14,
     "id": "etudier-fonction",
     "titre": "Étude complète",
     "exercices": [
@@ -3580,7 +3634,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 8,
+    "n": 15,
     "id": "optimisation-geometrique",
     "titre": "Optimisation géométrique",
     "exercices": [
@@ -3613,7 +3667,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 9,
+    "n": 16,
     "id": "contexte-economique",
     "titre": "Contexte économique",
     "exercices": [
@@ -3638,7 +3692,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 10,
+    "n": 17,
     "id": "extrema-bornes",
     "titre": "Extremums sur [a ; b]",
     "exercices": [
@@ -3659,7 +3713,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 11,
+    "n": 18,
     "id": "vitesse-position",
     "titre": "Vitesse et position",
     "exercices": [

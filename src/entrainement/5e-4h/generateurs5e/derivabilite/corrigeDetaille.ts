@@ -2,9 +2,9 @@ import type { EtapeCorrection, LigneCalcul } from "../../../export/genererFeuill
 import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } from "../../../export/corrigeTableau";
 import type { ExerciceDerivabilite, PolyU } from "../../core5e/derivabilite";
 import { deriveeEnA, enX, fa, limDroite, limTauxDroite, limTauxGauche, unilaterale, verdict } from "../../core5e/derivabilite";
-import { COURS_DEFINITION, COURS_DERIVEE, COURS_SIGNE, COURS_TANGENTES } from "../../ui5e/corrigeDerivees1";
 import { polyL } from "../../ui5e/ecrituresLimitesLotG";
 import { aPlusH, figureVerdict, limD, limG, limiteL, reponse, tangenteL, tauxL, xMoinsA } from "../../ui5e/formatDerivabilite";
+import { COURS_DERIVABILITE, COURS_TANGENTE } from "../../ui5e/corrigeDerivees1";
 
 /**
  * Corrigé détaillé « comme au tableau » de `5gen75`, une lettre par écran : a) f(a) et limites
@@ -58,7 +58,7 @@ function etapeA(e: E): EtapeCorrection[] {
   }
   const continue_ = verdict(e) !== "discontinue";
   return [
-    utilise("a", [t("f est continue en a si "), f("\\lim\\limits_{x\\to a^-}f(x)=\\lim\\limits_{x\\to a^+}f(x)=f(a)"), t(` ; une fonction dérivable en a y est continue ${COURS_SIGNE}.`)]),
+    utilise("a", [t("f est continue en a si "), f("\\lim\\limits_{x\\to a^-}f(x)=\\lim\\limits_{x\\to a^+}f(x)=f(a)"), t(` ; une fonction dérivable en a y est continue ${COURS_DERIVABILITE}.`)]),
     calcul("a", L),
     resultat("a", [...reponse(e, "continuite"), t(continue_ ? " : f est continue en a." : " : f n'est pas continue en a (saut).")]),
     piege("a", [t(e.variante.startsWith("morceaux") ? "Calculer la limite à droite avec le premier morceau, ou f(a) avec le second." : "Croire qu'une fonction continue est forcément dérivable : c'est la suite qui décide.")]),
@@ -104,7 +104,7 @@ function etapeTaux(e: E, cote: "g" | "d", lettre: string): EtapeCorrection[] {
     ];
   } else L = lignesTauxPoly(e, cote === "g" ? e.gauche : e.droite, cote);
   return [
-    utilise(lettre, [t(`Le nombre dérivé à ${cote === "g" ? "gauche" : "droite"} est la limite du taux d'accroissement quand h tend vers 0 ${cote === "g" ? "par valeurs négatives" : "par valeurs positives"} : `), f(`${cote === "g" ? limG : limD}\\dfrac{f(a+h)-f(a)}{h}`), t(` ${COURS_DEFINITION}.`)]),
+    utilise(lettre, [t(`Le nombre dérivé à ${cote === "g" ? "gauche" : "droite"} est la limite du taux d'accroissement quand h tend vers 0 ${cote === "g" ? "par valeurs négatives" : "par valeurs positives"} : `), f(`${cote === "g" ? limG : limD}\\dfrac{f(a+h)-f(a)}{h}`), t(` ${COURS_DERIVABILITE}.`)]),
     calcul(lettre, L),
     resultat(lettre, reponse(e, cote === "g" ? "gauche" : "droite")),
     ...(Number.isFinite(lim) ? [] : [piege(lettre, [t("Prendre cette limite infinie pour un nombre dérivé : f′(a) doit être un NOMBRE.")])]),
@@ -124,7 +124,7 @@ function etapeVerdict(e: E, lettre: string): EtapeCorrection[] {
   };
   L.push(ligne(v === "derivable" ? `f'(${e.a})=${deriveeEnA(e)}` : `f'(${e.a})\\text{ n'existe pas}`, justification[v]));
   return [
-    utilise(lettre, [t("f est dérivable en a si les nombres dérivés à gauche et à droite existent (finis) et sont égaux ; deux pentes différentes : point anguleux ; taux qui tend vers l'infini : tangente verticale ; pas continue : pas dérivable "), t(`${COURS_SIGNE}.`)]),
+    utilise(lettre, [t("f est dérivable en a si les nombres dérivés à gauche et à droite existent (finis) et sont égaux ; deux pentes différentes : point anguleux ; taux qui tend vers l'infini : tangente verticale ; pas continue : pas dérivable "), t(`${COURS_DERIVABILITE}.`)]),
     { ...calcul(lettre, L), figureHtml: figureVerdict(e) },
     resultat(lettre, reponse(e, "verdict")),
     ...(v === "anguleux" ? [verification(lettre, [t("f est pourtant continue en a (étape 1) : continue ne veut pas dire dérivable.")])] : []),
@@ -144,7 +144,7 @@ function etapeTangente(e: E, lettre: string): EtapeCorrection[] {
     L.push(ligne(tangenteL(e), "on distribue et on réduit"));
   } else L.push(ligne(tangenteL(e), "on remplace"));
   return [
-    utilise(lettre, [t("La tangente en a a pour équation "), f("y=f'(a)\\,(x-a)+f(a)"), t(` ${COURS_TANGENTES} ; ici f′(a) est le nombre dérivé commun ${COURS_DERIVEE}.`)]),
+    utilise(lettre, [t("La tangente en a a pour équation "), f("y=f'(a)\\,(x-a)+f(a)"), t(` ${COURS_TANGENTE} ; ici f′(a) est le nombre dérivé commun ${COURS_DERIVABILITE}.`)]),
     calcul(lettre, L),
     resultat(lettre, reponse(e, "tangente")),
     verification(lettre, [t("En "), f(`x=${a}`), t(", on retrouve "), f(`y=${b}`), t(" = f(a).")]),

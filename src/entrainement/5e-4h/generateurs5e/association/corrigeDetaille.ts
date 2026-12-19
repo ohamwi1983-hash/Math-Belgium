@@ -4,7 +4,7 @@ import { construireSvgFonction, type OptionsSvgFonction, type ViewBoxSvg } from 
 import { lettreCorrecte, nombreElementsAssociation, type ExerciceAssociation, type FonctionVarieeAssociation, type PolynomeAssociation } from "../../core5e/association.types";
 import { cadrageVariee, deriveeVariee, domaineVariee, evaluerVariee, exclusionVariee, extremumsVariee, nombreTexte, X_MAX_VARIEE, X_MIN_VARIEE } from "./fonctionsVariees";
 import { monomesDe } from "../../ui5e/corrigeLimites";
-import { COURS_DERIVEE, COURS_SIGNE, dixiemeL, dixiemeT, f, finaliser, jf, par, sansDoublons, somme, t } from "../../ui5e/corrigeDerivees1";
+import { COURS_DERIVABILITE_VARIATIONS, COURS_REGLES_DER, COURS_VARIATIONS, COURS_VARIATIONS_CONCAVITE, dixiemeL, dixiemeT, f, finaliser, jf, par, sansDoublons, somme, t } from "../../ui5e/corrigeDerivees1";
 import { evaluerPolynome } from "../domaineDefinition/polynome";
 import { derivee, formeCubique } from "./index";
 import { specJustification, OPTIONS_SINGULARITE } from "../../moteur5e/justificationAssociation";
@@ -306,15 +306,15 @@ function monoX(c: number): string {
 function utiliseFamille(e: ExerciceAssociation): EtapeCorrection {
   switch (e.famille) {
     case "grapheDerivee":
-      return utilise("a", [t(`Là où f croît, f′ > 0 (graphique de f′ au-dessus de l'axe des x) ; là où f décroît, f′ < 0 ; en un sommet de f, f′ s'annule en changeant de signe ${COURS_SIGNE}.`)]);
+      return utilise("a", [t(`Là où f croît, f′ > 0 (graphique de f′ au-dessus de l'axe des x) ; là où f décroît, f′ < 0 ; en un sommet de f, f′ s'annule en changeant de signe ${COURS_VARIATIONS}.`)]);
     case "grapheVerbal":
-      return utilise("a", [t(`Sur chaque graphique, on lit le sens de variation (signe de f′), la position des sommets — ou du point d'inflexion — par rapport à l'axe des ordonnées, et f(0), là où la courbe coupe cet axe ${COURS_SIGNE}.`)]);
+      return utilise("a", [t(`Sur chaque graphique, on lit le sens de variation (signe de f′), la position des sommets — ou du point d'inflexion — par rapport à l'axe des ordonnées, et f(0), là où la courbe coupe cet axe ${COURS_VARIATIONS_CONCAVITE}.`)]);
     case "grapheDeriveeVariee":
-      return utilise("a", [t(`Là où f croît, f′ > 0 (graphique de f′ au-dessus de l'axe des x) ; là où f décroît, f′ < 0 ; en un sommet de f, f′ s'annule en changeant de signe ; là où f n'est pas définie (asymptote verticale), f′ ne l'est pas non plus ${COURS_SIGNE}.`)]);
+      return utilise("a", [t(`Là où f croît, f′ > 0 (graphique de f′ au-dessus de l'axe des x) ; là où f décroît, f′ < 0 ; en un sommet de f, f′ s'annule en changeant de signe ; là où f n'est pas définie (asymptote verticale), f′ ne l'est pas non plus ${COURS_VARIATIONS}.`)]);
     case "grapheVerbalVarie":
-      return utilise("a", [t(`Sur chaque graphique, on lit où f est définie (asymptote verticale, début de la courbe), le sens de variation (signe de f′), la position des sommets par rapport à l'axe des ordonnées, et f(0), là où la courbe coupe cet axe ${COURS_SIGNE}.`)]);
+      return utilise("a", [t(`Sur chaque graphique, on lit où f est définie (asymptote verticale, début de la courbe), le sens de variation (signe de f′), la position des sommets par rapport à l'axe des ordonnées, et f(0), là où la courbe coupe cet axe ${COURS_VARIATIONS}.`)]);
     default:
-      return utilise("a", [t("On dérive chaque fonction : "), f("(x^n)'=n\\,x^{n-1}"), t(", "), f("(uv)'=u'v+uv'"), t(", et pour une puissance de ax + b la règle de la chaîne "), f("(u^n)'=n\\,u^{n-1}\\cdot u'"), t(` ${COURS_DERIVEE}.`)]);
+      return utilise("a", [t("On dérive chaque fonction : "), f("(x^n)'=n\\,x^{n-1}"), t(", "), f("(uv)'=u'v+uv'"), t(", et pour une puissance de ax + b la règle de la chaîne "), f("(u^n)'=n\\,u^{n-1}\\cdot u'"), t(` ${COURS_REGLES_DER}.`)]);
   }
 }
 
@@ -381,7 +381,7 @@ export function correctionDetailleeAssociation(e: ExerciceAssociation): EtapeCor
       return ligne(`${i + 1}\\to ${lettreDe(e, i)}`, "pente de f lue sur le graphique : signe de f′ zone par zone");
     });
     return finaliser([
-      utilise("a", [t("Là où f monte, f′ > 0 ; là où elle descend, f′ < 0. En un coin, une tangente verticale, un rebroussement, un saut ou un trou, f′ n'existe pas "), t(COURS_DERIVEE), t(".")]),
+      utilise("a", [t("Là où f monte, f′ > 0 ; là où elle descend, f′ < 0. En un coin, une tangente verticale, un rebroussement, un saut ou un trou, f′ n'existe pas "), t(COURS_DERIVABILITE_VARIATIONS), t(".")]),
       calcul("a", lignes, [], "Association"),
       resultat("a", [f(lignes.map((l) => l.latex).join(",\\ "))]),
       ...etapesJustification(e),

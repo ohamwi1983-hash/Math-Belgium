@@ -1,6 +1,14 @@
 import type { ChapterContent } from '../../types'
 import { lexiqueDeriveesApplications } from '../../lexiques/5e-4h/derivees-applications'
 
+const R = String.raw
+
+// Redécoupage du 19/12/2026 (synthèses du manuel, 18 points) : `definition-derivee` est éclaté en deux points
+// (`taux-moyen`, `derivee-en-un-point` principal) ; `tangentes` en deux (`tangente-equation` principal,
+// `approximation-affine`) ; `fonction-derivee` en six (`taux-moyen`, `derivabilite` principal, `interpreter-derivee`,
+// `derivees-de-reference`, `somme-produit-quotient`, `regle-chaine`) ; `signe-derivees` en trois (`derivabilite`,
+// `sens-variation` principal, `concavite`). Les anciennes données sont traduites à la lecture
+// (`src/lib/correspondancePoints.ts`, `anciensIds`, `origineBlocs`, `origineCartes`).
 export const deriveesApplications: ChapterContent = {
   level: '5e (4h)',
   levelSlug: '5e-4h',
@@ -12,12 +20,137 @@ export const deriveesApplications: ChapterContent = {
 
   sections: [
     {
-      id: 'definition-derivee',
+      id: 'taux-moyen',
       number: 1,
+      title: 'Taux de variation et sécante',
+      kicker: 'variation de x et de y, taux moyen de variation, pente de la sécante',
+      titreCourt: 'Taux de variation',
+      partie: 'Le nombre dérivé et la tangente',
+      essentiel: [
+        R`Quand x passe de $a$ à $a+h$, la variation de x vaut $\Delta x = h$. Celle de y vaut $\Delta y = f(a+h)-f(a)$.`,
+        R`Le taux moyen de variation est le quotient $\dfrac{\Delta y}{\Delta x} = \dfrac{f(a+h)-f(a)}{h}$. Sur le graphique, c'est la pente de la sécante.`,
+      ],
+      enTroisPhrases: [
+        R`Un taux de variation dit de combien y change, en moyenne, quand x avance d'une unité.`,
+        R`On divise la variation de y par la variation de x : $\dfrac{\Delta y}{\Delta x}$.`,
+        R`Ce taux moyen est la pente de la sécante qui relie deux points de la courbe.`,
+      ],
+      origineCartes: [null, null, null],
+      origineBlocs: [null, 'fonction-derivee:2', null, null, null, null, 'definition-derivee:16'],
+      cartes: [
+        { question: R`$f(x) = x^2$ : taux moyen de variation entre 1 et 3 ?`, reponse: R`$\dfrac{f(3)-f(1)}{3-1} = \dfrac{9-1}{2} = 4$.` },
+        { question: R`Où est l'erreur ? « Entre les jours 6 et 9, les malades passent de 532 à 829 : le taux vaut 297. »`, reponse: R`297 est la variation $\Delta y$. Le taux divise par $\Delta x = 3$ : 99 malades par jour.` },
+        { question: 'Que représente le taux moyen de variation sur le graphique de f ?', reponse: R`La pente de la sécante qui passe par $(a\,;f(a))$ et $(a+h\,;f(a+h))$.` },
+      ],
+      blocks: [
+        {
+          kind: 'para',
+          text: R`Une fonction change de valeur quand x change. Pour mesurer ce changement entre deux points, on compare deux écarts : celui de x et celui de y.`,
+        },
+        {
+          kind: 'intuition',
+          label: 'Tu connais déjà ça',
+          text:
+            'Depuis la 4e, tu connais le taux d\'accroissement d\'une fonction du premier degré : le nombre m, la pente de la droite. Le nombre f′(a), c\'est la même idée, mais pour **n\'importe quelle** courbe, en un point précis. Le principe ne change pas. La seule nouveauté : la pente change maintenant d\'un point à l\'autre.',
+        },
+        {
+          kind: 'definition',
+          label: 'Variation et taux moyen de variation',
+          items: [
+            R`Quand x passe de $a$ à $b$, l'écart $b-a$ est la **variation de x**. On la note $\Delta x$ (on lit « delta x ») ou $h$.`,
+            R`La variation de y qui lui correspond est $\Delta y = f(b)-f(a)$. Si $b = a+h$, on écrit $\Delta y = f(a+h)-f(a)$.`,
+            R`Le **taux moyen de variation** de f entre $a$ et $a+h$ est le quotient $\dfrac{\Delta y}{\Delta x} = \dfrac{f(a+h)-f(a)}{h}$. On l'appelle aussi le taux d'accroissement.`,
+            R`Sur le graphique, ce taux est la pente de la sécante : la droite qui passe par les points $A(a\,;f(a))$ et $B(a+h\,;f(a+h))$.`,
+          ],
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'curvePlot',
+            curves: [
+              { fn: (x) => (x * x) / 2 - x + 1, tone: 'accent' },
+              { fn: (x) => x - 0.5, tone: 'good', xMin: 0.2, xMax: 3.7 },
+              { fn: () => 0.5, tone: 'faint', xMin: 1, xMax: 3 },
+            ],
+            xMin: -0.6,
+            xMax: 4,
+            xTicks: [1, 3],
+            fixedYRange: { min: -0.6, max: 4 },
+            points: [
+              { x: 1, y: 0.5, label: 'A', tone: 'accent', labelPos: 'left' },
+              { x: 3, y: 2.5, label: 'B', tone: 'accent', labelPos: 'left' },
+            ],
+            textLabels: [
+              { x: 2, y: 0.15, text: 'Δx = 2', tone: 'ink', anchor: 'middle' },
+              { x: 3.15, y: 1.5, text: 'Δy = 2', tone: 'ink', anchor: 'start' },
+            ],
+            xAxisLabel: 'x',
+            yAxisLabel: 'f(x)',
+            caption: R`$f(x)=\dfrac{x^2}{2}-x+1$. Entre A et B, $\Delta x = 2$ et $\Delta y = 2$ : le taux moyen vaut $\dfrac{2}{2} = 1$. C'est la pente de la sécante (AB), en vert.`,
+          },
+        },
+        {
+          kind: 'exemple',
+          badge: 'des malades : même durée, taux moyens différents',
+          formula: R`Pendant une épidémie, le nombre de malades vaut $N(t) = 18t^2-t^3+100$, où t est le temps en jours. Calcule la variation et le taux moyen de variation de N sur trois périodes de 3 jours : $[0\,;3]$, $[6\,;9]$ et $[12\,;15]$.`,
+          steps: [
+            { tag: 'valeurs de N', text: R`$N(0) = 100$ ; $N(3) = 235$ ; $N(6) = 532$ ; $N(9) = 829$ ; $N(12) = 964$ ; $N(15) = 775$` },
+            { tag: 'sur [0 ; 3]', text: R`$\Delta N = 235-100 = 135$ malades, taux moyen $\dfrac{135}{3} = 45$ malades par jour` },
+            { tag: 'sur [6 ; 9]', text: R`$\Delta N = 829-532 = 297$ malades, taux moyen $\dfrac{297}{3} = 99$ malades par jour` },
+            { tag: 'sur [12 ; 15]', text: R`$\Delta N = 775-964 = -189$ malades, taux moyen $\dfrac{-189}{3} = -63$ malades par jour` },
+          ],
+          result: {
+            tag: 'conclusion',
+            text: R`Les trois périodes durent 3 jours, mais les taux moyens sont très différents. L'épidémie accélère, puis recule. Un taux négatif veut dire que le nombre de malades baisse.`,
+          },
+          illustration: {
+            kind: 'curvePlot',
+            curves: [
+              { fn: (t) => 18 * t * t - t * t * t + 100, tone: 'accent', xMin: 0, xMax: 18 },
+              { fn: (t) => 100 + 45 * t, tone: 'good', xMin: 0, xMax: 3 },
+              { fn: (t) => 532 + 99 * (t - 6), tone: 'good', xMin: 6, xMax: 9 },
+              { fn: (t) => 964 - 63 * (t - 12), tone: 'bad', xMin: 12, xMax: 15 },
+            ],
+            xMin: -0.8,
+            xMax: 18.5,
+            xTicks: [3, 6, 9, 12, 15],
+            yTicks: [500, 1000],
+            fixedYRange: { min: 0, max: 1100 },
+            xAxisLabel: 't (jours)',
+            yAxisLabel: 'N(t) (malades)',
+            caption: R`Les trois sécantes : pentes 45 et 99 (en vert), puis $-63$ (en rouge). Plus la sécante est raide, plus le taux moyen est grand.`,
+          },
+        },
+        {
+          kind: 'astuce',
+          label: 'Variation ou taux ?',
+          text: R`La variation $\Delta y$ se compte dans l'unité de y : des malades. Le taux $\dfrac{\Delta y}{\Delta x}$ se compte en unité de y **par** unité de x : des malades par jour. Deux variations égales sur des durées différentes ne donnent donc pas le même taux.`,
+        },
+        {
+          kind: 'application',
+          titre: 'Radar fixe ou radar-tronçon ?',
+          domaines: ['Sécurité routière', 'Physique'],
+          text:
+            'Un radar fixe mesure ta vitesse à un instant précis. ' +
+            'C\'est presque la vitesse instantanée, le nombre dérivé de ta position. ' +
+            'Un **radar-tronçon** fait autrement. Une caméra note l\'heure où tu entres sur un tronçon de route. ' +
+            'Une autre caméra note l\'heure où tu en sors. L\'ordinateur divise la distance par la durée. ' +
+            'Il calcule un taux d\'accroissement : la pente d\'une sécante, comme dans ce point. ' +
+            'Par exemple, $5$ km en $2{,}5$ minutes, c\'est $\\dfrac{5}{2{,}5} = 2$ km par minute, soit $120$ km/h. ' +
+            'Freiner juste devant une caméra ne sert à rien : c\'est la moyenne qui compte. ' +
+            'Et si ta moyenne vaut $120$ km/h, ta vitesse a forcément atteint $120$ km/h au moins une fois. ' +
+            'Sinon, tu serais resté tout le temps plus lent, et ta moyenne aussi.',
+        },
+      ],
+    },
+    {
+      id: 'derivee-en-un-point',
+      number: 2,
       title: "Calculer f′(a) par la définition",
       kicker: "taux d'accroissement, limite quand h→0, interprétation géométrique (pente de la tangente)",
       titreCourt: 'f′(a) par la définition',
       partie: 'Le nombre dérivé et la tangente',
+      anciensIds: ['definition-derivee'],
       essentiel: [
         'Le taux d\'accroissement $\\dfrac{f(a+h)-f(a)}{h}$ est la pente de la sécante. Sa limite quand h tend vers 0 est le nombre dérivé $f\'(a) = \\lim\\limits_{h \\to 0} \\dfrac{f(a+h)-f(a)}{h}$. C\'est la pente de la tangente en a.',
         'Calcule f(a) et f(a+h), puis simplifie le taux par h. Fais ensuite tendre h vers 0 sur l\'expression **simplifiée**. Ne remplace jamais h par 0 avant : le taux brut vaut toujours $\\frac{0}{0}$.',
@@ -28,6 +161,8 @@ export const deriveesApplications: ChapterContent = {
         'On calcule la limite du taux $\\dfrac{f(a+h)-f(a)}{h}$ quand $h$ tend vers 0.',
         'Simplifie d\'abord par $h$ : remplacer $h$ par 0 trop tôt donne $\\frac{0}{0}$.',
       ],
+      origineCartes: ['definition-derivee:0', 'definition-derivee:1', 'definition-derivee:2', 'definition-derivee:3'],
+      origineBlocs: ['definition-derivee:0', 'definition-derivee:1', 'definition-derivee:2', 'definition-derivee:3', 'definition-derivee:4', 'definition-derivee:5', 'definition-derivee:6', 'definition-derivee:7', 'definition-derivee:8', 'definition-derivee:9', 'definition-derivee:10', 'definition-derivee:11', 'definition-derivee:12', 'definition-derivee:13', 'definition-derivee:14', 'definition-derivee:15'],
       cartes: [
         { question: 'Que représente $\\dfrac{f(a+h)-f(a)}{h}$ sur le graphique de f ?', reponse: 'La pente de la sécante qui relie les points $(a\\,;f(a))$ et $(a+h\\,;f(a+h))$.' },
         { question: '$f(x) = x^2-3$ : que vaut le taux d\'accroissement en 2, simplifié ?', reponse: '$4+h$ (pour $h \\neq 0$), donc $f\'(2) = 4$.' },
@@ -162,7 +297,7 @@ export const deriveesApplications: ChapterContent = {
             { tag: 'taux d\'accroissement — forme 0⁄0 : multiplier par l\'expression conjuguée', text: '$\\dfrac{\\sqrt{9+h}-3}{h}$ $= \\dfrac{(\\sqrt{9+h}-3)(\\sqrt{9+h}+3)}{h\\,(\\sqrt{9+h}+3)}$' },
             { tag: 'simplifier par h', text: '$= \\dfrac{(9+h)-9}{h\\,(\\sqrt{9+h}+3)} = \\dfrac{1}{\\sqrt{9+h}+3}$ (valable pour h≠0)' },
           ],
-          result: { tag: 'passer à la limite', text: '$f\'(4) = \\displaystyle\\lim_{h \\to 0} \\dfrac{1}{\\sqrt{9+h}+3} = \\dfrac{1}{6}$. Contrôle par la règle de la chaîne (point [[#fonction-derivee]]) : $f\'(x) = \\dfrac{1}{2\\sqrt{x+5}}$, donc $f\'(4) = \\dfrac{1}{6}$.' },
+          result: { tag: 'passer à la limite', text: '$f\'(4) = \\displaystyle\\lim_{h \\to 0} \\dfrac{1}{\\sqrt{9+h}+3} = \\dfrac{1}{6}$. Contrôle par la règle de la chaîne (point [[#regle-chaine]]) : $f\'(x) = \\dfrac{1}{2\\sqrt{x+5}}$, donc $f\'(4) = \\dfrac{1}{6}$.' },
         },
         {
           kind: 'historique',
@@ -185,48 +320,31 @@ export const deriveesApplications: ChapterContent = {
           chantier: '5e-4h',
           whereLabel: '5e (4h) → « 26. Calculer f′(a) par la définition »',
         },
-        {
-          kind: 'application',
-          titre: 'Radar fixe ou radar-tronçon ?',
-          domaines: ['Sécurité routière', 'Physique'],
-          text:
-            'Un radar fixe mesure ta vitesse à un instant précis. ' +
-            'C\'est presque la vitesse instantanée, le nombre dérivé de ta position. ' +
-            'Un **radar-tronçon** fait autrement. Une caméra note l\'heure où tu entres sur un tronçon de route. ' +
-            'Une autre caméra note l\'heure où tu en sors. L\'ordinateur divise la distance par la durée. ' +
-            'Il calcule un taux d\'accroissement : la pente d\'une sécante, comme dans ce point. ' +
-            'Par exemple, $5$ km en $2{,}5$ minutes, c\'est $\\dfrac{5}{2{,}5} = 2$ km par minute, soit $120$ km/h. ' +
-            'Freiner juste devant une caméra ne sert à rien : c\'est la moyenne qui compte. ' +
-            'Et si ta moyenne vaut $120$ km/h, ta vitesse a forcément atteint $120$ km/h au moins une fois. ' +
-            'Sinon, tu serais resté tout le temps plus lent, et ta moyenne aussi.',
-        },
       ],
     },
     {
-      id: 'tangentes',
-      number: 2,
+      id: 'tangente-equation',
+      number: 3,
       title: 'Tangentes',
       kicker: 'y=f(a)+f′(a)(x−a) ; tangente horizontale ⟺ f′(a)=0 ; tangente vs sécante ; double tangence',
       titreCourt: 'Tangentes',
       partie: 'Le nombre dérivé et la tangente',
+      anciensIds: ['tangentes'],
       essentiel: [
         'Tangente au point d\'abscisse a : $y = f(a) + f\'(a)(x-a)$ ; elle est horizontale exactement quand $f\'(a) = 0$.',
         'Près du point de contact, la tangente ne touche la courbe qu\'en ce point. Plus loin, elle peut la recouper. Une même droite peut même être tangente en deux points : c\'est une double tangence.',
-        'Approximation affine : pour h petit, $f(a+h) \\approx f(a) + f\'(a)\\,h$.',
       ],
       enTroisPhrases: [
         'La tangente touche la courbe en un point, avec la pente $f\'(a)$.',
         'Son équation au point d\'abscisse $a$ : $y = f(a) + f\'(a)(x-a)$.',
         'Elle est horizontale exactement quand $f\'(a) = 0$.',
       ],
+      origineCartes: ['tangentes:0', 'tangentes:1', 'tangentes:2'],
+      origineBlocs: ['tangentes:0', 'tangentes:1', 'tangentes:2', 'tangentes:3', 'tangentes:4', 'tangentes:5', null, null, 'tangentes:6', 'tangentes:7', 'tangentes:8', 'tangentes:9', 'tangentes:10', 'tangentes:11', 'tangentes:12', 'tangentes:13', 'tangentes:19', null, 'tangentes:20', 'tangentes:22'],
       cartes: [
         { question: 'Tangente à la courbe de $f(x) = x^2-2x+1$ au point d\'abscisse 3 ?', reponse: '$f(3) = 4$ et $f\'(3) = 4$ : $y = 4x-8$.' },
         { question: 'Quels sont les deux contrôles d\'une équation de tangente ?', reponse: 'Elle passe par $(a\\,;f(a))$, et le coefficient de x vaut $f\'(a)$.' },
         { question: 'Où est l\'erreur ? « La droite $y = 3x-2$ recoupe $y = x^3$ en $x = -2$ : elle n\'est donc pas tangente en 1. »', reponse: 'Près du point de contact, une tangente ne touche la courbe qu\'en ce point. Plus loin, elle peut très bien la recouper.' },
-        { question: 'Estime $1{,}02^3$ grâce à la tangente à $y = x^3$ en 1.', reponse: '$f(1) + f\'(1)\\cdot 0{,}02 = 1 + 3 \\cdot 0{,}02 = 1{,}06$ (valeur exacte : $1{,}061\\,208$).' },
-      ],
-      utilise: [
-        { cible: '5e-4h/trigonometrie#arcs-secteurs', poids: 'utile', rappel: '1 radian intercepte un arc de longueur égale au rayon ; 360° correspondent à $2\\pi$ radians. $\\text{angle}_{rad} = \\text{angle}_{deg} \\times \\dfrac{\\pi}{180}$.' },
       ],
       blocks: [
         { kind: 'video', title: 'Équation d\'une tangente : y = f(a) + f′(a)(x − a), tangente horizontale, tangente ≠ sécante', youtubeId: 'fD-HtssXw2w' },
@@ -247,14 +365,14 @@ export const deriveesApplications: ChapterContent = {
           kind: 'rappel',
           label: 'Rappel — équation de la tangente en un point',
           items: [
-            'La tangente à la courbe de f, au point d\'abscisse a, passe par (a;f(a)). Sa pente est f′(a). L\'abscisse, c\'est la première coordonnée d\'un point : sa position sur l\'axe des x. La pente de la tangente **est** le nombre dérivé, c\'est même sa définition (point [[#definition-derivee]]). Son équation : $y = f(a) + f\'(a)(x-a)$.',
+            'La tangente à la courbe de f, au point d\'abscisse a, passe par (a;f(a)). Sa pente est f′(a). L\'abscisse, c\'est la première coordonnée d\'un point : sa position sur l\'axe des x. La pente de la tangente **est** le nombre dérivé, c\'est même sa définition (point [[#derivee-en-un-point]]). Son équation : $y = f(a) + f\'(a)(x-a)$.',
           ],
         },
         {
           kind: 'rappel',
           label: 'Pour dériver un polynôme dès maintenant',
           items: [
-            'Dérive terme à terme avec $(x^n)\' = n\\,x^{n-1}$, $(k \\cdot u)\' = k \\cdot u\'$ et $(u+v)\' = u\'+v\'$. Ces règles sont démontrées et complétées au point [[#fonction-derivee]]. Exemple : $(x^2-2x+1)\' = 2x-2$. Tu peux toujours contrôler une valeur $f\'(a)$ par la définition (point [[#definition-derivee]]).',
+            'Dérive terme à terme avec $(x^n)\' = n\\,x^{n-1}$, $(k \\cdot u)\' = k \\cdot u\'$ et $(u+v)\' = u\'+v\'$. Ces règles sont démontrées et complétées au point [[#somme-produit-quotient]]. Exemple : $(x^2-2x+1)\' = 2x-2$. Tu peux toujours contrôler une valeur $f\'(a)$ par la définition (point [[#derivee-en-un-point]]).',
           ],
         },
         {
@@ -286,6 +404,49 @@ export const deriveesApplications: ChapterContent = {
             yAxisLabel: 'f(x)',
             caption:
               '$f(x)=(x-1)^2$ — la tangente au point (3;4) est penchée, de pente $f\'(3)=4$. Au point (1;0), elle est horizontale, de pente $f\'(1)=0$.',
+          },
+        },
+        {
+          kind: 'methode',
+          label: 'Tracer une tangente avec un point et sa pente',
+          items: [
+            R`Place le point de contact $A(a\,;f(a))$.`,
+            R`À partir de A, avance de 1 vers la droite. Monte de $f'(a)$ si ce nombre est positif, descends de $|f'(a)|$ s'il est négatif. Tu obtiens un second point B.`,
+            R`Trace la droite (AB) : c'est la tangente. Si la pente est une fraction, avance du dénominateur et monte du numérateur.`,
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'tracer la tangente avec sa pente',
+          formula: R`$f(x) = x^3-2x^2+1$. Écris l'équation de la tangente au point d'abscisse 2, puis trace-la sans tableau de valeurs.`,
+          steps: [
+            { tag: 'f(2) et f′(2)', text: R`$f(2) = 8-8+1 = 1$ ; $f'(x) = 3x^2-4x$, donc $f'(2) = 12-8 = 4$` },
+            { tag: 'équation de la tangente', text: R`$y = 1+4(x-2)$, soit $y = 4x-7$` },
+            { tag: 'tracé — un point et la pente', text: R`On part de $A(2\,;1)$. On avance de 1 et on monte de 4 : on arrive en $B(3\,;5)$. On trace la droite (AB).` },
+          ],
+          result: { tag: 'contrôle', text: R`B est bien sur la droite : $4 \cdot 3-7 = 5$.` },
+          illustration: {
+            kind: 'curvePlot',
+            curves: [
+              { fn: (x) => x * x * x - 2 * x * x + 1, tone: 'accent' },
+              { fn: (x) => 4 * x - 7, tone: 'good', xMin: 0.9, xMax: 3.3 },
+              { fn: () => 1, tone: 'faint', xMin: 2, xMax: 3 },
+            ],
+            xMin: -1.2,
+            xMax: 3.6,
+            xTicks: [2, 3],
+            fixedYRange: { min: -3, max: 7 },
+            points: [
+              { x: 2, y: 1, label: 'A(2;1)', tone: 'accent', labelPos: 'left' },
+              { x: 3, y: 5, label: 'B(3;5)', tone: 'good', labelPos: 'left' },
+            ],
+            textLabels: [
+              { x: 2.5, y: 0.45, text: '+1', tone: 'ink', anchor: 'middle' },
+              { x: 3.12, y: 2.9, text: '+4', tone: 'ink', anchor: 'start' },
+            ],
+            xAxisLabel: 'x',
+            yAxisLabel: 'f(x)',
+            caption: R`$f(x)=x^3-2x^2+1$ et sa tangente en A, de pente 4 : on avance de 1, on monte de 4.`,
           },
         },
         {
@@ -341,7 +502,7 @@ export const deriveesApplications: ChapterContent = {
           kind: 'attention',
           label: 'Tangente ≠ sécante',
           text:
-            'Une **sécante** relie **deux** points différents de la courbe, (a;f(a)) et (b;f(b)). Sa pente, c\'est $\\dfrac{f(b)-f(a)}{b-a}$ : le taux d\'accroissement du point [[#definition-derivee]]. La **tangente** en a est la position **limite** de cette sécante quand b se rapproche de a. Sa pente est f′(a). **Localement** (tout près du point de contact), elle ne touche la courbe qu\'en ce point. Mais plus loin, elle peut très bien recouper la courbe. Par exemple, la tangente à $y=x^3$ en 1, $y=3x-2$, la recoupe en $x=-2$. Une même droite peut même être tangente en deux points (double tangence, ci-dessous).',
+            'Une **sécante** relie **deux** points différents de la courbe, (a;f(a)) et (b;f(b)). Sa pente, c\'est $\\dfrac{f(b)-f(a)}{b-a}$ : le taux d\'accroissement du point [[#taux-moyen]]. La **tangente** en a est la position **limite** de cette sécante quand b se rapproche de a. Sa pente est f′(a). **Localement** (tout près du point de contact), elle ne touche la courbe qu\'en ce point. Mais plus loin, elle peut très bien recouper la courbe. Par exemple, la tangente à $y=x^3$ en 1, $y=3x-2$, la recoupe en $x=-2$. Une même droite peut même être tangente en deux points (double tangence, ci-dessous).',
         },
         {
           kind: 'astuce',
@@ -403,6 +564,76 @@ export const deriveesApplications: ChapterContent = {
             { kind: 'para', text: 'C\'est ce qu\'utilise l\'exemple de la double tangence. On a $x^4-2x^2+1 = (x-1)^2(x+1)^2$ : racine double en 1 (point de contact) et racine double en $-1$ (second point de tangence).' },
           ],
         },
+        {
+          kind: 'historique',
+          titre: 'Le professeur qui a préparé le terrain pour Newton',
+          text:
+            '**Isaac Barrow** devient en 1663 le premier titulaire de la chaire lucasienne de mathématiques à Cambridge. Une chaire, c\'est un poste de professeur à l\'université. Le jeune Isaac Newton y étudie alors. Dans ses leçons de géométrie, Barrow utilise une méthode qu\'il appelle le « triangle différentiel ». C\'est un tout petit triangle, formé par un minuscule morceau de la courbe, sa projection horizontale et sa projection verticale. Le rapport de ses côtés donne directement la pente de la tangente. C\'est l\'idée même que tu viens d\'appliquer dans ce point. En 1669, Barrow quitte son poste pour se consacrer à la théologie, l\'étude de la religion. Il deviendra chapelain du roi, puis directeur du Trinity College en 1673. Il recommande Newton pour lui succéder : Newton avait relu ses leçons d\'optique. Newton bâtira sur ces bases géométriques tout le calcul différentiel.',
+          image: {
+            src: '/images/historique/barrow.jpg',
+            alt: 'Portrait d\'Isaac Barrow',
+            caption: 'Isaac Barrow (1630–1677), portrait anonyme.',
+          },
+        },
+        {
+          kind: 'historique',
+          titre: 'Une méthode « pour les maximums, les minimums et les tangentes »',
+          text: R`En 1684, l'Allemand **Gottfried Wilhelm Leibniz** publie un court article en latin. Son titre annonce « une nouvelle méthode pour les maximums et les minimums, et aussi pour les tangentes ». Il y donne déjà les règles de la somme, du produit et du quotient. De son côté, l'Anglais **Isaac Newton** a trouvé les mêmes idées vers 1665, en étudiant le mouvement des corps. Il ne les publie que bien plus tard. Une longue dispute éclate : qui a trouvé en premier ? Aujourd'hui, on sait que chacun l'a fait seul. Le mot « tangente » vient du latin tangere, qui veut dire « toucher ».`,
+          image: {
+            src: '/images/historique/leibniz.jpg',
+            alt: 'Portrait de Gottfried Wilhelm Leibniz',
+            caption: 'Gottfried Wilhelm Leibniz (1646–1716), portrait attribué à Bernhard Christoph Francke, vers 1700.',
+          },
+        },
+        {
+          kind: 'entrainement',
+          title: 'Tangentes',
+          generatorId: '5gen28',
+          description: [
+            'Écris l\'équation de la tangente en un point donné. Trouve les points où la tangente est horizontale. Ou trouve le second point de contact d\'une double tangence, en calculant la pente en ce point.',
+          ],
+          chantier: '5e-4h',
+          whereLabel: '5e (4h) → « 28. Tangentes »',
+        },
+        {
+          kind: 'entrainement',
+          title: 'Lire f(a) et f′(a) sur un graphique',
+          generatorId: '5gen73',
+          description: [
+            'Une courbe et sa tangente sont tracées en A. Lis f(a), puis calcule f′(a) avec deux points de la tangente (attention à l\'échelle). Écris l\'équation de la tangente, puis compare les nombres dérivés en trois points. Ou l\'inverse : la tangente est donnée, retrouve le bon graphique.',
+          ],
+          chantier: '5e-4h',
+          whereLabel: '5e (4h) → « 73. Lire f(a) et f′(a) sur un graphique »',
+        },
+      ],
+    },
+    {
+      id: 'approximation-affine',
+      number: 4,
+      title: 'Approximation affine',
+      kicker: 'la tangente comme règle : f(a+h) ≈ f(a) + f′(a)·h, erreur commise',
+      titreCourt: 'Approximation affine',
+      partie: 'Le nombre dérivé et la tangente',
+      essentiel: [
+        'Approximation affine : pour h petit, $f(a+h) \\approx f(a) + f\'(a)\\,h$.',
+        R`L'erreur commise est l'écart entre la valeur exacte et cette valeur approchée. Elle est d'autant plus petite que h est petit.`,
+      ],
+      enTroisPhrases: [
+        R`Près du point de contact, la tangente ressemble beaucoup à la courbe.`,
+        R`On estime $f(a+h)$ par $f(a)+f'(a)\,h$ quand h est petit.`,
+        R`Pour sin, cos et tan, l'angle doit être en radians.`,
+      ],
+      origineCartes: ['tangentes:3', null, null],
+      origineBlocs: ['tangentes:14', 'tangentes:15', 'tangentes:16', 'tangentes:17', 'tangentes:18', 'tangentes:21'],
+      cartes: [
+        { question: 'Estime $1{,}02^3$ grâce à la tangente à $y = x^3$ en 1.', reponse: '$f(1) + f\'(1)\\cdot 0{,}02 = 1 + 3 \\cdot 0{,}02 = 1{,}06$ (valeur exacte : $1{,}061\\,208$).' },
+        { question: R`Estime $\sqrt{4{,}1}$ avec la tangente à $y = \sqrt{x}$ en 4.`, reponse: R`$2+\dfrac{1}{4} \cdot 0{,}1 = 2{,}025$ (valeur exacte : $2{,}0248…$).` },
+        { question: R`$\sqrt{15{,}98} = f(16+h)$ : que vaut h ?`, reponse: R`$h = -0{,}02$ : h garde son signe.` },
+      ],
+      utilise: [
+        { cible: '5e-4h/trigonometrie#arcs-secteurs', poids: 'utile', rappel: '1 radian intercepte un arc de longueur égale au rayon ; 360° correspondent à $2\\pi$ radians. $\\text{angle}_{rad} = \\text{angle}_{deg} \\times \\dfrac{\\pi}{180}$.' },
+      ],
+      blocks: [
         { kind: 'subheading', text: 'La tangente, meilleure approximation de la courbe' },
         {
           kind: 'rappel',
@@ -438,27 +669,6 @@ export const deriveesApplications: ChapterContent = {
             'Choisis $\\sqrt{x}$ en 4, $x^5$ en 1 ou $\\dfrac{1}{x}$ en 1, puis fais varier h. Le segment rouge est l\'erreur commise entre $f(a+h)$ et $f(a)+f\'(a)\\,h$. Le tableau montre que $\\dfrac{\\text{erreur}}{h^2}$ se stabilise quand h devient petit. Diviser h par 10 divise l\'erreur par environ 100.',
         },
         {
-          kind: 'historique',
-          titre: 'Le professeur qui a préparé le terrain pour Newton',
-          text:
-            '**Isaac Barrow** devient en 1663 le premier titulaire de la chaire lucasienne de mathématiques à Cambridge. Une chaire, c\'est un poste de professeur à l\'université. Le jeune Isaac Newton y étudie alors. Dans ses leçons de géométrie, Barrow utilise une méthode qu\'il appelle le « triangle différentiel ». C\'est un tout petit triangle, formé par un minuscule morceau de la courbe, sa projection horizontale et sa projection verticale. Le rapport de ses côtés donne directement la pente de la tangente. C\'est l\'idée même que tu viens d\'appliquer dans ce point. En 1669, Barrow quitte son poste pour se consacrer à la théologie, l\'étude de la religion. Il deviendra chapelain du roi, puis directeur du Trinity College en 1673. Il recommande Newton pour lui succéder : Newton avait relu ses leçons d\'optique. Newton bâtira sur ces bases géométriques tout le calcul différentiel.',
-          image: {
-            src: '/images/historique/barrow.jpg',
-            alt: 'Portrait d\'Isaac Barrow',
-            caption: 'Isaac Barrow (1630–1677), portrait anonyme.',
-          },
-        },
-        {
-          kind: 'entrainement',
-          title: 'Tangentes',
-          generatorId: '5gen28',
-          description: [
-            'Écris l\'équation de la tangente en un point donné. Trouve les points où la tangente est horizontale. Ou trouve le second point de contact d\'une double tangence, en calculant la pente en ce point.',
-          ],
-          chantier: '5e-4h',
-          whereLabel: '5e (4h) → « 28. Tangentes »',
-        },
-        {
           kind: 'entrainement',
           title: 'Approximation affine',
           generatorId: '5gen68',
@@ -468,61 +678,43 @@ export const deriveesApplications: ChapterContent = {
           chantier: '5e-4h',
           whereLabel: '5e (4h) → « 68. Approximation affine »',
         },
-        {
-          kind: 'entrainement',
-          title: 'Lire f(a) et f′(a) sur un graphique',
-          generatorId: '5gen73',
-          description: [
-            'Une courbe et sa tangente sont tracées en A. Lis f(a), puis calcule f′(a) avec deux points de la tangente (attention à l\'échelle). Écris l\'équation de la tangente, puis compare les nombres dérivés en trois points. Ou l\'inverse : la tangente est donnée, retrouve le bon graphique.',
-          ],
-          chantier: '5e-4h',
-          whereLabel: '5e (4h) → « 73. Lire f(a) et f′(a) sur un graphique »',
-        },
       ],
     },
     {
-      id: 'fonction-derivee',
-      number: 3,
-      title: 'Fonction dérivée',
-      kicker:
-        'fonction dérivée, domaine de dérivabilité, interprétation du nombre dérivé, dérivées de référence, règles de la somme/produit/quotient/chaîne',
-      titreCourt: 'Règles de dérivation',
-      partie: 'Le nombre dérivé et la tangente',
+      id: 'derivabilite',
+      number: 5,
+      title: 'Fonction dérivée et dérivabilité',
+      kicker: 'domaine de dérivabilité, fonction dérivée par la définition, points où f′(a) n\'existe pas, dérivable ⟹ continue',
+      titreCourt: 'Fonction dérivée',
+      partie: 'La fonction dérivée et ses règles',
+      anciensIds: ['fonction-derivee'],
       essentiel: [
         'f est dérivable en a si f′(a) existe et est un nombre réel. La fonction dérivée f′ associe à chaque x de $\\text{dom}_d f$ le nombre $f\'(x)$.',
-        '$(k \\cdot u)\' = k \\cdot u\'$, $(u+v)\' = u\'+v\'$, $(uv)\' = u\'v+uv\'$, $\\left(\\dfrac{u}{v}\\right)\' = \\dfrac{u\'v-uv\'}{v^2}$ et, si $f(x) = g(u(x))$, $f\'(x) = u\'(x) \\cdot g\'(u(x))$.',
-        'Un taux de variation s\'exprime dans l\'unité de f par unité de la variable. Son signe dit si la grandeur augmente ou diminue.',
+        'Point anguleux, rebroussement, tangente verticale : f′(a) n\'existe pas. Dérivable ⟹ continue, mais l\'inverse est faux ($|x|$ en 0).',
       ],
       enTroisPhrases: [
         'La fonction dérivée $f\'$ donne la pente de la tangente en chaque $x$.',
-        'On la calcule avec des règles : $(u+v)\' = u\'+v\'$ et $(uv)\' = u\'v+uv\'$.',
-        'Pour un quotient : $\\left(\\dfrac{u}{v}\\right)\' = \\dfrac{u\'v-uv\'}{v^2}$, attention au signe moins.',
+        R`On la trouve par la définition : le taux $\dfrac{f(x+h)-f(x)}{h}$, puis h tend vers 0.`,
+        R`En un point anguleux ou à tangente verticale, $f'(a)$ n'existe pas.`,
       ],
+      origineCartes: ['signe-derivees:2', 'signe-derivees:3', null],
+      origineBlocs: ['fonction-derivee:0', 'fonction-derivee:3', 'fonction-derivee:4', 'signe-derivees:10', 'signe-derivees:11', 'signe-derivees:12', 'signe-derivees:14', 'signe-derivees:16'],
       cartes: [
-        { question: 'Dérivées de $\\sqrt{x}$ et de $\\dfrac{1}{x}$ ?', reponse: '$\\dfrac{1}{2\\sqrt{x}}$ (pour $x > 0$) et $-\\dfrac{1}{x^2}$.' },
-        { question: 'Où est l\'erreur ? « $f(x) = (2x+1)(x^2-3)$, donc $f\'(x) = 2 \\cdot 2x = 4x$. »', reponse: 'Le produit des dérivées : $(uv)\' = u\'v+uv\'$, ici $f\'(x) = 6x^2+2x-6$.' },
-        { question: '$f(x) = (2x-1)^3$ : que vaut $f\'(x)$ ?', reponse: '$f\'(x) = 2 \\cdot 3(2x-1)^2 = 6(2x-1)^2$ : sans oublier le facteur $u\'(x) = 2$.' },
-        { question: 'Une température (en °C) dépend du temps (en h) : dans quelle unité s\'exprime $f\'(a)$ ?', reponse: 'En °C/h : unité de f par unité de la variable.' },
+        { question: '$f(x) = |x|$ : que vaut $f\'(0)$ ?', reponse: 'Il n\'existe pas : point anguleux (pentes −1 et 1), même si f a un minimum en 0.' },
+        { question: 'La tangente en a est verticale : a-t-on $f\'(a) = 0$ ?', reponse: 'Non : le taux d\'accroissement tend vers $\\pm\\infty$, f′(a) n\'existe pas. $f\'(a) = 0$ donne une tangente horizontale.' },
+        { question: R`$f(x) = 3x^2+x$ : que donne la définition pour $f'(x)$ ?`, reponse: R`Le taux vaut $6x+3h+1$, donc $f'(x) = 6x+1$.` },
       ],
       utilise: [
-        { cible: '5e-4h/fonctions-composees#decomposer', poids: 'indispensable', rappel: '$(f\\circ g)(x) = f(g(x))$ se lit « f rond g » et se calcule de droite à gauche : d\'abord g, ensuite f. En général, $f\\circ g \\ne g\\circ f$. Décomposer : repère la toute dernière opération effectuée (la fonction la plus extérieure), enlève-la, recommence. Recompose ta chaîne à la fin : tu dois retrouver h(x) exactement.' },
-        { cible: '5e-4h/trigonometrie#arcs-secteurs', poids: 'utile', rappel: '1 radian intercepte un arc de longueur égale au rayon ; 360° correspondent à $2\\pi$ radians. $\\text{angle}_{rad} = \\text{angle}_{deg} \\times \\dfrac{\\pi}{180}$.' },
+        { cible: '5e-4h/limites-asymptotes#limite-en-un-reel', poids: 'utile', rappel: '$\\lim\\limits_{x \\to a} f(x) = L$ : f(x) se rapproche d\'autant plus de L que x se rapproche de a. Si la limite à gauche et la limite à droite diffèrent, la limite en a n\'existe pas.' },
       ],
       blocks: [
         { kind: 'video', title: 'La fonction dérivée : dérivabilité, taux de variation, dérivées de référence', youtubeId: 'ln0Bj-SX6K0' },
-        { kind: 'video', title: 'Règles de dérivation : somme, produit, quotient et règle de la chaîne', youtubeId: 'a-iBVzWtiO8' },
-        {
-          kind: 'intuition',
-          label: 'Tu connais déjà ça',
-          text:
-            'Depuis la 4e, tu connais le taux d\'accroissement d\'une fonction du premier degré : le nombre m, la pente de la droite. Le nombre f′(a), c\'est la même idée, mais pour **n\'importe quelle** courbe, en un point précis. Le principe ne change pas. La seule nouveauté : la pente change maintenant d\'un point à l\'autre.',
-        },
         {
           kind: 'rappel',
           label: 'Rappel — domaine de dérivabilité et fonction dérivée',
           items: [
             'f est **dérivable en a** si f′(a) existe. La limite du taux d\'accroissement en a doit donc être un nombre réel (pas ±∞, pas indéfinie). Le **domaine de dérivabilité** de f, noté $\\text{dom}_d f$, est l\'ensemble des réels où f est dérivable. Il peut être plus petit que dom f, le domaine de f (les x pour lesquels f(x) se calcule). Par exemple, $\\sqrt{x}$ est définie en 0, mais pas dérivable en 0 !',
-            'Calcule f′(a) par la définition (point [[#definition-derivee]]), mais pour n\'importe quel a de $\\text{dom}_d f$. Ne le fais plus pour une seule valeur. Tu obtiens une nouvelle fonction : la **fonction dérivée** f′. Elle associe à chaque x son nombre dérivé f′(x).',
+            'Calcule f′(a) par la définition (point [[#derivee-en-un-point]]), mais pour n\'importe quel a de $\\text{dom}_d f$. Ne le fais plus pour une seule valeur. Tu obtiens une nouvelle fonction : la **fonction dérivée** f′. Elle associe à chaque x son nombre dérivé f′(x).',
           ],
         },
         {
@@ -543,425 +735,6 @@ export const deriveesApplications: ChapterContent = {
             tag: 'passer à la limite',
             text: '$f\'(x) = \\displaystyle\\lim_{h \\to 0} (4x+2h-3) = 4x-3$, $\\text{dom}_d f = \\mathbb{R}$',
           },
-        },
-        {
-          kind: 'rappel',
-          label: 'Rappel — interpréter le nombre dérivé (et le comparer au taux de variation)',
-          items: [
-            'Le taux de variation est moyen : il se calcule entre deux points. Le nombre dérivé est instantané : il se calcule en un seul point, à un instant précis. Chacun se lit de deux façons : sur le graphique et en physique. Voici comment :',
-          ],
-        },
-        {
-          kind: 'definition',
-          label: 'Taux de variation (moyen, entre deux points)',
-          items: [
-            '**Définition** : $\\dfrac{f(a+h)-f(a)}{h}$',
-            '**Lecture graphique** : pente de la sécante $(AB)$, avec $A(a\\,;f(a))$ et $B(a+h\\,;f(a+h))$.',
-            '**Lecture physique** : vitesse **moyenne** de variation entre les instants $a$ et $a+h$.',
-          ],
-        },
-        {
-          kind: 'definition',
-          label: 'Nombre dérivé (instantané, en un point)',
-          items: [
-            '**Définition** : $f\'(a) = \\displaystyle\\lim_{h \\to 0} \\dfrac{f(a+h)-f(a)}{h}$',
-            '**Lecture graphique** : pente de la tangente en $A$, c\'est la limite de la sécante $(AB)$ quand $B$ glisse vers $A$.',
-            '**Lecture physique** : vitesse **instantanée** de variation à l\'instant $a$ (voir point [[#vitesse-position]]).',
-          ],
-        },
-        {
-          kind: 'attention',
-          label: 'Unité et signe d\'un taux de variation',
-          text:
-            'Un taux de variation, moyen ou instantané, est un quotient. Il s\'exprime dans l\'unité de $f$ **par** unité de la variable. Par exemple : °C/h pour une température selon le temps en heures, m/s pour une position en mètres, €/pièce pour un bénéfice. Le **signe** de $f\'(a)$ dit si la grandeur augmente ($f\'(a) > 0$) ou diminue ($f\'(a) < 0$) à l\'instant $a$. Mais $f\'(a)$ n\'est ni la valeur $f(a)$ de la grandeur, ni sa variation moyenne sur un intervalle.',
-        },
-        {
-          kind: 'exemple',
-          badge: 'unité et signe d\'un taux de variation',
-          formula: 'La température d\'une serre vaut $T(t) = -0{,}5t^2+4t+12$ (en °C, t en heures depuis 8 h, $t \\in [0\\,;8]$). Calcule le taux de variation moyen entre $t = 2$ et $t = 4$. Calcule ensuite $T\'(3)$ et $T\'(6)$, avec leur unité, et interprète leur signe.',
-          steps: [
-            { tag: 'taux moyen entre t = 2 et t = 4', text: '$T(2) = -2+8+12 = 18$ ; $T(4) = -8+16+12 = 20$ ; $\\dfrac{T(4)-T(2)}{4-2} = \\dfrac{2}{2} = 1$ °C/h' },
-            { tag: 'taux instantanés', text: '$T\'(t) = -t+4$ : $T\'(3) = 1$ °C/h et $T\'(6) = -2$ °C/h' },
-          ],
-          result: { tag: 'interprétation', text: 'à 11 h ($t = 3$), la température monte d\'environ 1 °C par heure. À 14 h ($t = 6$), elle baisse d\'environ 2 °C par heure. $T\'(6) = -2$ n\'est ni la température ($T(6) = 18$ °C), ni une variation moyenne.' },
-        },
-        { kind: 'subheading', text: 'Dérivées de référence' },
-        {
-          kind: 'featureTable',
-          headers: ['f(x)', "f′(x)"],
-          rows: [
-            ['$x^n$', '$n\\,x^{n-1}$'],
-            ['$\\sqrt{x}$ (dérivable pour $x > 0$)', '$\\dfrac{1}{2\\sqrt{x}}$'],
-            ['$\\dfrac{1}{x}$', '$-\\dfrac{1}{x^2}$'],
-            ['$\\sin x$', '$\\cos x$'],
-            ['$\\cos x$', '$-\\sin x$'],
-            ['$\\tan x$', '$\\dfrac{1}{\\cos^2 x}$'],
-            ['$k$ (constante)', '$0$'],
-          ],
-        },
-        {
-          kind: 'exempleLibre',
-          label: 'Démonstration — 1⁄x et √x, retrouvées à partir de la définition (point 1)',
-          blocks: [
-            {
-              kind: 'para',
-              text:
-                'Ce sont les deux entrées les moins évidentes du tableau ci-dessus. Mieux vaut savoir d\'où elles viennent que les apprendre par cœur. Tu peux les retrouver directement, avec la méthode du point [[#definition-derivee]].',
-            },
-            { kind: 'para', text: '**a.** $f(x) = 1/x$ ($x \\in \\mathbb{R}_0$)' },
-            {
-              kind: 'para',
-              text:
-                'Taux d\'accroissement — même dénominateur, puis simplifié par h : ' +
-                '$\\dfrac{1/(x+h) - 1/x}{h} = \\dfrac{x-(x+h)}{h \\cdot x(x+h)} = \\dfrac{-h}{h \\cdot x(x+h)} = \\dfrac{-1}{x(x+h)}$',
-            },
-            { kind: 'para', text: 'Passe à la limite : $f\'(x) = \\displaystyle\\lim_{h \\to 0} \\dfrac{-1}{x(x+h)} = -\\dfrac{1}{x^2}$' },
-            { kind: 'para', text: '**b.** $f(x) = \\sqrt{x}$ ($x > 0$ : en 0, on diviserait par $\\sqrt{0}$, et la tangente y est verticale)' },
-            {
-              kind: 'para',
-              text:
-                'Forme indéterminée $\\frac{0}{0}$ : multiplie par l\'expression conjuguée : ' +
-                '$\\dfrac{\\sqrt{x+h}-\\sqrt{x}}{h} = \\dfrac{(x+h)-x}{h(\\sqrt{x+h}+\\sqrt{x})} = \\dfrac{1}{\\sqrt{x+h}+\\sqrt{x}}$',
-            },
-            { kind: 'para', text: 'Passe à la limite : $f\'(x) = \\displaystyle\\lim_{h \\to 0} \\dfrac{1}{\\sqrt{x+h}+\\sqrt{x}} = \\dfrac{1}{2\\sqrt{x}}$' },
-            {
-              kind: 'para',
-              text:
-                'Les dérivées de sin x et cos x se démontrent aussi par la définition. Mais elles utilisent des limites de trigonométrie qu\'on admet à ce niveau. Retiens simplement le résultat, déjà dans le tableau de référence.',
-            },
-          ],
-        },
-        { kind: 'subheading', text: 'Règles de calcul' },
-        {
-          kind: 'methode',
-          label: 'Les 5 règles de calcul',
-          items: [
-            '**Constante en facteur** — $(k \\cdot u)\' = k \\cdot u\'$ (exemple : $(5x^3)\' = 15x^2$).',
-            '**Somme** — $(u+v)\' = u\'+v\'$ (chaque terme se dérive indépendamment).',
-            '**Produit** — $(u \\cdot v)\' = u\'v + uv\'$.',
-            '**Quotient** — $(u/v)\' = \\dfrac{u\'v - uv\'}{v^2}$ (l\'ordre compte dans le numérateur : u\' **en premier**).',
-            '**Composée (chaîne)** — une fonction appliquée au résultat d\'une autre. Si $f(x)=g(u(x))$, alors $f\'(x) = u\'(x) \\cdot g\'(u(x))$. Dérive « de l\'extérieur vers l\'intérieur », puis multiplie par la dérivée de l\'intérieur.',
-          ],
-        },
-        {
-          kind: 'exempleLibre',
-          label: 'Démonstration — (k·u)′ = k·u′ et (u + v)′ = u′ + v′',
-          blocks: [
-            { kind: 'para', text: 'Prends deux fonctions u et v dérivables en x, et un réel k.' },
-            { kind: 'para', text: '**a.** Le taux d\'accroissement de $k \\cdot u$ vaut $\\dfrac{k\\,u(x+h)-k\\,u(x)}{h}$ $= k \\cdot \\dfrac{u(x+h)-u(x)}{h}$, qui tend vers $k \\cdot u\'(x)$ quand $h \\to 0$. Donc $(k \\cdot u)\' = k \\cdot u\'$.' },
-            { kind: 'para', text: '**b.** Le taux d\'accroissement de $u+v$ vaut $\\dfrac{\\big(u(x+h)+v(x+h)\\big)-\\big(u(x)+v(x)\\big)}{h}$, qu\'on regroupe en $\\dfrac{u(x+h)-u(x)}{h}$ $+\\,\\dfrac{v(x+h)-v(x)}{h}$.' },
-            { kind: 'para', text: 'La limite d\'une somme est la somme des limites : quand $h \\to 0$, on obtient $u\'(x)+v\'(x)$. Donc $(u+v)\' = u\'+v\'$.' },
-          ],
-        },
-        {
-          kind: 'exempleLibre',
-          label: 'Démonstration — la dérivée d’un produit, à partir de la définition',
-          blocks: [
-            { kind: 'para', text: 'Soit $f = u \\cdot v$, avec u et v dérivables en x. On cherche la limite de $\\dfrac{u(x+h)\\,v(x+h)-u(x)\\,v(x)}{h}$.' },
-            { kind: 'para', text: '**L\'astuce : ajouter et retirer** $u(x)\\,v(x+h)$ au numérateur, puis regrouper : $u(x+h)\\,v(x+h)-u(x)\\,v(x)$ $= \\big(u(x+h)-u(x)\\big)\\,v(x+h)$ $+\\,u(x)\\,\\big(v(x+h)-v(x)\\big)$.' },
-            { kind: 'para', text: 'On divise par h : $\\dfrac{f(x+h)-f(x)}{h}$ $= \\dfrac{u(x+h)-u(x)}{h} \\cdot v(x+h)$ $+\\,u(x) \\cdot \\dfrac{v(x+h)-v(x)}{h}$.' },
-            { kind: 'para', text: 'Quand $h \\to 0$, le premier quotient tend vers $u\'(x)$ et le second vers $v\'(x)$. Et $v(x+h)$ tend vers $v(x)$, car v est dérivable, donc continue (point [[#signe-derivees]]). Donc $(uv)\'(x) = u\'(x)\\,v(x)+u(x)\\,v\'(x)$.' },
-            { kind: 'para', text: 'Pourquoi pas $u\' \\cdot v\'$ ? Pense à un rectangle de côtés u et v. Quand x avance de h, son aire gagne deux bandes, $v \\cdot \\Delta u$ et $u \\cdot \\Delta v$. Elle gagne aussi un petit coin $\\Delta u \\cdot \\Delta v$, qui devient tout petit comparé à h quand h tend vers 0. C\'est l\'atelier « le rectangle qui grandit ».' },
-          ],
-        },
-        {
-          kind: 'exempleLibre',
-          label: 'Démonstration — (x²)′ = 2x, (x³)′ = 3x², puis (xⁿ)′ = n·xⁿ⁻¹',
-          blocks: [
-            { kind: 'para', text: '**a.** $(x+h)^2-x^2 = 2xh+h^2$ : le taux d\'accroissement vaut $2x+h$, qui tend vers $2x$. Donc $(x^2)\' = 2x$.' },
-            { kind: 'para', text: '**b.** $(x+h)^3-x^3 = 3x^2h+3xh^2+h^3$ : le taux vaut $3x^2+3xh+h^2$, qui tend vers $3x^2$. Donc $(x^3)\' = 3x^2$.' },
-            { kind: 'para', text: '**c. De proche en proche.** Suppose que $(x^n)\' = n\\,x^{n-1}$ pour un entier $n \\geq 1$ (c\'est vrai pour $n = 1$ : $(x)\' = 1$). Comme $x^{n+1} = x \\cdot x^n$, la règle du produit donne $(x^{n+1})\' = 1 \\cdot x^n+x \\cdot n\\,x^{n-1} = (n+1)\\,x^n$.' },
-            { kind: 'para', text: 'La formule passe donc d\'un entier n au suivant. Elle est vraie pour $n = 1$, donc pour 2, puis pour 3, puis pour 4… donc pour tout entier $n \\geq 1$. C\'est un raisonnement par récurrence.' },
-          ],
-        },
-        {
-          kind: 'exempleLibre',
-          label: 'Démonstration — la dérivée d’un quotient, à partir de celle de 1⁄v',
-          blocks: [
-            { kind: 'para', text: '**a. La dérivée de** $\\dfrac{1}{v}$, avec v dérivable et $v(x) \\neq 0$. Le taux d\'accroissement vaut $\\dfrac{1}{h}\\left(\\dfrac{1}{v(x+h)}-\\dfrac{1}{v(x)}\\right) = \\dfrac{v(x)-v(x+h)}{h\\,v(x)\\,v(x+h)}$ $= -\\dfrac{v(x+h)-v(x)}{h} \\cdot \\dfrac{1}{v(x)\\,v(x+h)}$.' },
-            { kind: 'para', text: 'Quand $h \\to 0$, il tend vers $-v\'(x) \\cdot \\dfrac{1}{v(x)^2}$ : $\\left(\\dfrac{1}{v}\\right)\' = -\\dfrac{v\'}{v^2}$ (la ligne $\\dfrac{1}{u}$ du tableau de la règle de la chaîne, plus bas).' },
-            { kind: 'para', text: '**b. Le quotient est un produit** : $\\dfrac{u}{v} = u \\cdot \\dfrac{1}{v}$. La règle du produit donne $\\left(\\dfrac{u}{v}\\right)\' = u\' \\cdot \\dfrac{1}{v}+u \\cdot \\left(-\\dfrac{v\'}{v^2}\\right)$ $= \\dfrac{u\'v}{v^2}-\\dfrac{uv\'}{v^2} = \\dfrac{u\'v-uv\'}{v^2}$.' },
-          ],
-        },
-        {
-          kind: 'exempleLibre',
-          label: 'Démonstration — (tan x)′ = 1 / cos² x',
-          blocks: [
-            { kind: 'para', text: '$\\tan x = \\dfrac{\\sin x}{\\cos x}$, pour $\\cos x \\neq 0$. Avec $u = \\sin x$, $u\' = \\cos x$, $v = \\cos x$ et $v\' = -\\sin x$, la règle du quotient donne :' },
-            { kind: 'para', text: '$(\\tan x)\' = \\dfrac{\\cos x \\cdot \\cos x-\\sin x \\cdot (-\\sin x)}{\\cos^2 x}$ $= \\dfrac{\\cos^2 x+\\sin^2 x}{\\cos^2 x} = \\dfrac{1}{\\cos^2 x}$, car $\\cos^2 x+\\sin^2 x = 1$.' },
-            { kind: 'para', text: 'En coupant la fraction en deux, $\\dfrac{\\cos^2 x}{\\cos^2 x}+\\dfrac{\\sin^2 x}{\\cos^2 x}$, on obtient aussi $(\\tan x)\' = 1+\\tan^2 x$.' },
-          ],
-        },
-        { kind: 'subheading', text: 'La règle de la chaîne : cas particuliers courants' },
-        {
-          kind: 'featureTable',
-          headers: ['f(x) — u fonction dérivable de x', "f′(x)"],
-          rows: [
-            ['$u^n$', "$n\\,u^{n-1} \\cdot u'$"],
-            ['$\\dfrac{1}{u}$', "$-\\dfrac{u'}{u^2}$"],
-            ['$\\sqrt{u}$ (avec $u > 0$)', "$\\dfrac{u'}{2\\sqrt{u}}$"],
-            ['$\\sin u$', "$u' \\cos u$"],
-            ['$\\cos u$', "$-u' \\sin u$"],
-            ['$\\tan u$', "$\\dfrac{u'}{\\cos^2 u}$"],
-          ],
-        },
-        {
-          kind: 'para',
-          text:
-            'Ce tableau vient directement de la formule générale. Par exemple, pour $f(x)=u^n$ : $g(u)=u^n$, donc $g\'(u)=n\\,u^{n-1}$, et $f\'(x)=u\'(x) \\cdot g\'(u(x))=n\\,u^{n-1} \\cdot u\'$. Chaque ligne du tableau n\'est qu\'une application de cette même règle, avec une « extérieure » g différente à chaque fois.',
-        },
-        {
-          kind: 'para',
-          text:
-            '**Une autre notation.** Leibniz écrivait la dérivée $\\dfrac{dy}{dx}$. C\'est un « tout petit écart de y » divisé par un « tout petit écart de x ». C\'est le taux d\'accroissement, à la limite. La règle de la chaîne s\'y lit presque comme une simplification de fractions : $\\dfrac{dy}{dx} = \\dfrac{dy}{du} \\cdot \\dfrac{du}{dx}$. Tu retrouveras cette notation en physique.',
-        },
-        {
-          kind: 'exemple',
-          badge: 'règle du produit',
-          formula: '$f(x) = (2x+1)(x^2-3)$. Calcule f\'(x).',
-          steps: [
-            { tag: 'identifier u et v', text: '$u(x)=2x+1$, $u\'(x)=2$ ; $v(x)=x^2-3$, $v\'(x)=2x$' },
-            { tag: 'appliquer (uv)\'=u\'v+uv\'', text: '$f\'(x) = 2(x^2-3) + (2x+1)(2x) = 2x^2-6 + 4x^2+2x$' },
-          ],
-          result: { tag: 'résultat, réduit', text: '$f\'(x) = 6x^2 + 2x - 6$' },
-        },
-        {
-          kind: 'para',
-          text:
-            'Vérification par développement direct : $f(x)=(2x+1)(x^2-3)=2x^3+x^2-6x-3$. Sa dérivée ' +
-            'terme à terme redonne bien $6x^2+2x-6$.',
-        },
-        {
-          kind: 'wrongRight',
-          wrongTag: 'piège — produit des dérivées',
-          wrong: '$u\'(x) \\cdot v\'(x) = 2 \\cdot 2x = 4x \\neq f\'(x)$',
-          rightTag: 'correct — règle du produit',
-          right: '$u\'v+uv\' = 6x^2+2x-6 = f\'(x)$',
-        },
-        {
-          kind: 'atelier',
-          tag: 'rectangle-produit-widget',
-          label: 'Manipule toi-même : le rectangle qui grandit',
-          caption:
-            'Un rectangle de côtés $u$ et $v$ : quand x avance de h, son aire gagne deux bandes, $v\\cdot\\Delta u$ et $u\\cdot\\Delta v$. Elle gagne aussi un petit coin $\\Delta u\\cdot\\Delta v$. Fais tendre h vers 0 : les bandes donnent $u\'v+uv\'$ et le coin disparaît. $u\'\\cdot v\'$ n\'est donc jamais la dérivée.',
-        },
-        {
-          kind: 'attention',
-          label: '(uv)\' ≠ u\'·v\', et (u⁄v)\' ≠ u\'⁄v\'',
-          text:
-            'C\'est l\'erreur la plus fréquente de ce chapitre. On dérive chaque facteur d\'un produit ou d\'un quotient **séparément**, puis on recombine le tout. Seules la somme et la composition ont une règle « simple ». Le produit et le quotient demandent **toujours** la formule complète : $u\'v+uv\'$ ou $\\dfrac{u\'v-uv\'}{v^2}$. Jamais de raccourci !',
-        },
-        {
-          kind: 'exemple',
-          badge: 'règle du quotient',
-          formula: '$f(x) = \\dfrac{x^2+1}{x-2}$. Calcule f\'(x).',
-          steps: [
-            { tag: 'identifier u et v', text: '$u(x)=x^2+1$, $u\'(x)=2x$ ; $v(x)=x-2$, $v\'(x)=1$' },
-            {
-              tag: 'appliquer (u⁄v)\'=(u\'v−uv\') / v², ordre du numérateur respecté',
-              text: '$f\'(x) = \\dfrac{2x(x-2) - (x^2+1)(1)}{(x-2)^2} = \\dfrac{2x^2-4x-x^2-1}{(x-2)^2}$',
-            },
-          ],
-          result: { tag: 'résultat, réduit', text: '$f\'(x) = \\dfrac{x^2-4x-1}{(x-2)^2}$' },
-        },
-        {
-          kind: 'exemple',
-          badge: 'règle de la chaîne (composée)',
-          formula: '$f(x) = (2x-1)^3$. Calcule f\'(x).',
-          steps: [
-            { tag: 'décomposer — intérieure u(x)=2x−1, extérieure g(u)=u³', text: '$u\'(x)=2$ ; $g\'(u)=3u^2$' },
-            { tag: 'appliquer f′(x)=u′(x)·g′(u(x))', text: '$f\'(x) = 2 \\cdot 3(2x-1)^2 = 6(2x-1)^2$' },
-          ],
-          result: { tag: 'résultat', text: '$f\'(x) = 6(2x-1)^2$' },
-          illustration: {
-            kind: 'chain',
-            stages: ['u=2x−1'],
-            highlightIndex: 0,
-            outputLabel: '(2x−1)³',
-            caption:
-              'décomposition de $f(x)=(2x-1)^3$ — intérieure $u(x)=2x-1$ (encadré), sortie $g(u)=u^3$. ' +
-              'On dérive l\'extérieure g d\'abord ($3u^2$), puis on multiplie par $u\'(x)=2$ : ' +
-              'l\'ordre inverse de la construction.',
-          },
-        },
-        {
-          kind: 'para',
-          text:
-            'Vérification par développement direct : $(2x-1)^3=8x^3-12x^2+6x-1$, dérivée $= ' +
-            '24x^2-24x+6$. Et $6(2x-1)^2=6(4x^2-4x+1)=24x^2-24x+6$. Les deux méthodes tombent ' +
-            'exactement d\'accord.',
-        },
-        {
-          kind: 'atelier',
-          tag: 'engrenages-chaine-widget',
-          label: 'Manipule toi-même : les engrenages de la chaîne',
-          caption:
-            'Trois roues $x \\to u \\to y$, avec $u = 2x-1$ et $y = u^3$ comme dans l\'exemple. Quand x avance un peu, u tourne 2 fois plus, et y tourne $3u^2$ fois plus que u. Les « vitesses » se multiplient : $\\dfrac{dy}{dx} = \\dfrac{du}{dx} \\cdot \\dfrac{dy}{du}$.',
-        },
-        {
-          kind: 'astuce',
-          label: 'Repérer d\'abord la structure, avant de dériver',
-          text:
-            'Avant tout calcul, demande-toi : est-ce une **somme** de termes séparés (règle de base) ? Un **produit** de deux facteurs ? Un **quotient** ? Ou une fonction « dans » une autre (composée) ? Repère ça d\'abord : tu éviteras d\'appliquer la mauvaise règle. Piège fréquent : traiter une composée (ex. $\\sin(2x)$) comme si l\'intérieur ne comptait pas. On oublie alors le facteur de la chaîne ! Et simplifie d\'abord quand c\'est possible : $3x^2 \\cdot x^4 = 3x^6$ se dérive directement en $18x^5$, sans règle du produit.',
-        },
-        {
-          kind: 'historique',
-          titre: 'Le premier manuel qui réunit tout le calcul différentiel',
-          text:
-            'En 1748, l\'Italienne **Maria Gaetana Agnesi** publie Instituzioni Analitiche. C\'est le premier livre qui présente, de façon claire et complète, tout le calcul différentiel **et** intégral. On y trouve exactement les règles de dérivation que tu viens d\'apprendre : somme, produit, quotient, composée. Pour la première fois, elles forment un vrai cours bien construit, et non une suite d\'articles de recherche dispersés. Le livre est traduit dans plusieurs langues et utilisé dans toute l\'Europe pendant des dizaines d\'années. En 1750, à 32 ans, Agnesi devient la première femme nommée professeure de mathématiques dans une université, à Bologne. Elle n\'y a pourtant jamais enseigné : elle a préféré se consacrer à aider les pauvres et les malades.',
-          image: {
-            src: '/images/historique/agnesi.jpg',
-            alt: 'Portrait de Maria Gaetana Agnesi',
-            caption: 'Maria Gaetana Agnesi (1718–1799), gravure, 18e siècle.',
-          },
-        },
-        {
-          kind: 'entrainement',
-          title: 'Fonction dérivée',
-          generatorId: '5gen27',
-          description: [
-            'Reconnais la structure de f(x) : règle de base, produit, quotient ou composée. ' +
-              'Décompose-la si besoin, puis calcule f′(x) — avec ou sans fonctions trigonométriques.',
-          ],
-          chantier: '5e-4h',
-          whereLabel: '5e (4h) → « 27. Fonction dérivée »',
-        },
-        {
-          kind: 'entrainement',
-          title: 'Taux de variation instantané en contexte',
-          generatorId: '5gen70',
-          description: [
-            'Température, altitude d\'un drone, bénéfice, population : calcule le taux de variation moyen sur un intervalle. Calcule ensuite le taux instantané f′(a), donne son unité et interprète son signe dans le contexte.',
-          ],
-          chantier: '5e-4h',
-          whereLabel: '5e (4h) → « 70. Taux de variation instantané en contexte »',
-        },
-      ],
-    },
-    {
-      id: 'signe-derivees',
-      number: 4,
-      title: 'Signe de f′ et de f″ : variations et concavité',
-      kicker: 'signe de f′ ⟺ sens de variation ; signe de f″ ⟺ concavité ; point d\'inflexion',
-      titreCourt: 'Signe de f′ et de f″',
-      partie: 'Signe de f′ et de f″ : étudier une fonction',
-      essentiel: [
-        '$f\' > 0$ : f croissante ; $f\' < 0$ : f décroissante. Si $f\'(a) = 0$ **et** f′ change de signe en a, f a un extremum local en a. C\'est un maximum si f′ passe de + à −.',
-        '$f\'\' > 0$ : f convexe ($\\cup$) ; $f\'\' < 0$ : f concave ($\\cap$) ; un point d\'inflexion est un point où f″ change de signe.',
-        'Point anguleux, rebroussement, tangente verticale : f′(a) n\'existe pas. Dérivable ⟹ continue, mais l\'inverse est faux ($|x|$ en 0).',
-      ],
-      enTroisPhrases: [
-        'Le signe de $f\'$ dit si $f$ monte ou descend ; celui de $f\'\'$ donne sa courbure.',
-        'Si $f\' > 0$, $f$ est croissante ; si $f\'\' > 0$, $f$ est convexe, en forme de bol.',
-        'Un point d\'inflexion est un point où $f\'\'$ change de signe.',
-      ],
-      cartes: [
-        { question: 'f′ passe de − à + en a : quelle conclusion ?', reponse: 'f décroît puis croît : minimum local en a.' },
-        { question: 'Où est l\'erreur ? « $f\'\'(x) > 0$ sur cet intervalle, donc f y est croissante. »', reponse: 'f″ donne la **forme** (convexe, $\\cup$), pas le sens de variation, qui se lit sur f′.' },
-        { question: '$f(x) = |x|$ : que vaut $f\'(0)$ ?', reponse: 'Il n\'existe pas : point anguleux (pentes −1 et 1), même si f a un minimum en 0.' },
-        { question: 'La tangente en a est verticale : a-t-on $f\'(a) = 0$ ?', reponse: 'Non : le taux d\'accroissement tend vers $\\pm\\infty$, f′(a) n\'existe pas. $f\'(a) = 0$ donne une tangente horizontale.' },
-      ],
-      utilise: [
-        { cible: '5e-4h/limites-asymptotes#limite-en-un-reel', poids: 'utile', rappel: '$\\lim\\limits_{x \\to a} f(x) = L$ : f(x) se rapproche d\'autant plus de L que x se rapproche de a. Si la limite à gauche et la limite à droite diffèrent, la limite en a n\'existe pas.' },
-      ],
-      blocks: [
-        { kind: 'video', title: 'Signe de f′ et de f″ : variations, extremums, concavité, point d\'inflexion', youtubeId: 'oSM5X-KVRrk' },
-        {
-          kind: 'para',
-          text:
-            'Tu sais maintenant définir f′(a) (point [[#definition-derivee]]) et l\'interpréter comme la pente d\'une tangente (point [[#tangentes]]). Tu sais aussi calculer f′(x) avec les règles de calcul (point [[#fonction-derivee]]). Il reste à voir ce que le **signe** de f′ (et de f″) dit de f. Il donne son sens de variation, sa concavité et la place de ses extremums. La concavité, c\'est la forme de la courbe : en bol ou en dôme.',
-        },
-        {
-          kind: 'intuition',
-          label: 'Pense à une colline',
-          text:
-            'Au sommet d\'une colline, la pente est nulle : c\'est plat pendant un instant, avant de redescendre. Même chose au fond d\'une vallée. Un extremum, c\'est un maximum (le point le plus haut des environs) ou un minimum (le plus bas). Voilà pourquoi un extremum d\'une courbe sans pointe a une tangente **horizontale** : $f\'(a)=0$. Mais attention, une pente nulle ne suffit pas. Il faut aussi que la pente change vraiment de signe autour de ce point. Sinon, ce n\'est qu\'un replat, pas un vrai sommet.',
-        },
-        {
-          kind: 'rappel',
-          label: 'Rappel — signe de f′ ⟺ sens de variation de f',
-          items: [
-            '$f\'(x) > 0$ sur un intervalle ⟹ f est **croissante** sur cet intervalle (la courbe monte).',
-            '$f\'(x) < 0$ sur un intervalle ⟹ f est **décroissante** sur cet intervalle (la courbe descend).',
-            '$f\'(a) = 0$ **et** f′ **change de signe** en a ⟹ f admet un **extremum local** en a. C\'est un maximum si f′ passe de + à −, un minimum si f′ passe de − à +. Local veut dire : le plus haut ou le plus bas tout près de a, pas forcément sur toute la courbe. Ce cas vaut pour une fonction dérivable, en un point à l\'intérieur de son domaine. Les points où f′(a) n\'existe pas sont vus plus bas.',
-          ],
-        },
-        {
-          kind: 'rappel',
-          label: 'Rappel — signe de f″ ⟺ concavité de f',
-          items: [
-            'f″ est la dérivée de f′ : c\'est la **dérivée seconde** de f. $f\'\'(x) > 0$ sur un intervalle ⟹ f est **convexe** (symbole ∪). La courbe a la forme d\'un « bol » et reste au-dessus de chacune de ses tangentes.',
-            '$f\'\'(x) < 0$ sur un intervalle ⟹ f est **concave** (symbole ∩). La courbe a la forme d\'un « dôme » et reste en dessous de chacune de ses tangentes.',
-            'Un **point d\'inflexion** est un point où f″ **change de signe**. La courbe y traverse sa tangente : elle passe d\'une forme (bol ou dôme) à l\'autre.',
-          ],
-        },
-        {
-          kind: 'exemple',
-          badge: 'signe de f′ et de f″ sur une cubique',
-          formula: '$f(x) = x^3 - 3x$. Étudie le signe de f\'(x) et de f\'\'(x), et déduis-en variations, extremums et concavité.',
-          steps: [
-            { tag: 'dériver une première fois', text: '$f\'(x) = 3x^2-3 = 3(x-1)(x+1)$' },
-            {
-              tag: 'signe de f′ — racines en x=−1 et x=1',
-              text: '$x<-1$ : $f\'(x)>0$ (croissante) ; $-1<x<1$ : $f\'(x)<0$ (décroissante) ; $x>1$ : $f\'(x)>0$ (croissante)',
-            },
-            { tag: 'extremums — là où f′ change de signe', text: 'maximum local en $x=-1$ : $f(-1)=-1+3=2$ ; minimum local en $x=1$ : $f(1)=1-3=-2$' },
-            { tag: 'dériver une seconde fois', text: '$f\'\'(x) = 6x$' },
-          ],
-          result: {
-            tag: 'concavité et point d\'inflexion',
-            text: '$f\'\'(x)<0$ pour $x<0$ (concave, ∩) ; $f\'\'(x)>0$ pour $x>0$ (convexe, ∪) ; $f\'\'(0)=0$ avec changement de signe ⟹ **point d\'inflexion en (0;0)**.',
-          },
-          illustration: {
-            kind: 'curvePlot',
-            curves: [
-              { fn: (x) => x * x * x - 3 * x, tone: 'good', xMax: -1 },
-              { fn: (x) => x * x * x - 3 * x, tone: 'bad', xMin: -1, xMax: 1 },
-              { fn: (x) => x * x * x - 3 * x, tone: 'good', xMin: 1 },
-            ],
-            xMin: -2.5,
-            xMax: 2.5,
-            xTicks: [],
-            fixedYRange: { min: -3.5, max: 3.5 },
-            points: [
-              { x: -1, y: 2, label: 'max local (−1;2)', tone: 'good', labelPos: 'above' },
-              { x: 1, y: -2, label: 'min local (1;−2)', tone: 'bad', labelPos: 'below' },
-              { x: 0, y: 0, label: 'inflexion (0;0)', tone: 'accent', labelPos: 'right' },
-            ],
-            xAxisLabel: 'x',
-            yAxisLabel: 'f(x)',
-            caption: 'f(x)=x³−3x — vert = f′>0 (croissante), rouge = f′<0 (décroissante), point orange = inflexion',
-          },
-        },
-        {
-          kind: 'atelier',
-          tag: 'f-fprime-fseconde-widget',
-          label: 'Manipule toi-même : f, f′ et f″ côte à côte',
-          caption:
-            'Fais glisser x. La pente de la tangente à f (violet) est exactement la hauteur du point sur f′. Le signe de f″ donne la forme de f (vert : convexe ∪, orange : concave ∩). Mode « devine f′ » : esquisse f′ avant de la révéler. Mode « lecture inverse » : retrouve les variations de f à partir de f′ seule (comme au point [[#lecture-graphique-derivees]]).',
-        },
-        {
-          kind: 'attention',
-          label: 'f′(a)=0 ne garantit pas un extremum',
-          text:
-            'Prends une fonction dérivable et un point intérieur, pas à un bout du domaine. Là, la condition $f\'(a)=0$ est **nécessaire** pour un extremum local : sans elle, pas d\'extremum. Mais elle ne suffit jamais à elle seule. Il faut en plus que f′ **change vraiment de signe** autour de a. Le point [[#etude-locale]] montre un cas classique où ça échoue : un point critique sans extremum, $f(x)=x^3$ en $x=0$.',
-        },
-        {
-          kind: 'exempleLibre',
-          label: 'Démonstration — en un extremum intérieur où f est dérivable, f′(a) = 0',
-          blocks: [
-            { kind: 'para', text: 'Suppose que f admet un maximum local en a, intérieur à son domaine, et que f est dérivable en a. Pour h assez proche de 0, $f(a+h) \\leq f(a)$, donc $f(a+h)-f(a) \\leq 0$.' },
-            { kind: 'para', text: '**À droite** ($h > 0$) : un nombre négatif ou nul divisé par un nombre positif, donc $\\dfrac{f(a+h)-f(a)}{h} \\leq 0$. Sa limite quand $h \\to 0^+$ vérifie donc $f\'(a) \\leq 0$.' },
-            { kind: 'para', text: '**À gauche** ($h < 0$) : on divise par un nombre négatif, donc $\\dfrac{f(a+h)-f(a)}{h} \\geq 0$. Sa limite quand $h \\to 0^-$ vérifie donc $f\'(a) \\geq 0$.' },
-            { kind: 'para', text: 'f est dérivable en a : ces deux limites sont le même nombre $f\'(a)$, qui vérifie $f\'(a) \\leq 0$ et $f\'(a) \\geq 0$. Donc $f\'(a) = 0$. Pour un minimum local, même raisonnement, inégalités inversées.' },
-            { kind: 'para', text: 'Les deux hypothèses comptent. À une borne (une extrémité) d\'un intervalle fermé, un seul côté existe (point [[#extrema-bornes]]). En un point anguleux comme $|x|$ en 0, les deux limites diffèrent et $f\'(0)$ n\'existe pas.' },
-          ],
-        },
-        {
-          kind: 'astuce',
-          label: 'Lire d\'abord f′, puis seulement f″',
-          text:
-            'Ne mélange jamais les deux lectures. Le signe de f′ renseigne sur la **direction** de la courbe (monte/descend). Le signe de f″ renseigne sur sa **forme** (bol/dôme). Un extremum se lit sur f′, un point d\'inflexion se lit sur f″. Jamais l\'inverse !',
         },
         {
           kind: 'rappel',
@@ -1026,6 +799,817 @@ export const deriveesApplications: ChapterContent = {
           ],
         },
         {
+          kind: 'exempleLibre',
+          label: 'Dérivée à gauche et à droite : point anguleux, tangente verticale',
+          blocks: [
+            {
+              kind: 'para',
+              text:
+                'Pour savoir si f est dérivable en a, on calcule deux limites du taux d\'accroissement. On fait tendre h vers 0 par la gauche ($h < 0$), puis par la droite ($h > 0$). La fonction f est dérivable en a seulement si ces deux nombres dérivés existent (finis) et sont égaux.',
+            },
+            { kind: 'para', text: '**a.** $f(x) = |x-2|$ en $a = 2$. D\'abord $f(2) = 0$, et $|x-2|$ tend vers 0 des deux côtés : f est continue en 2.' },
+            { kind: 'para', text: 'À gauche ($h < 0$, donc $|h| = -h$) : $\\dfrac{f(2+h)-f(2)}{h} = \\dfrac{|h|}{h} = \\dfrac{-h}{h} = -1$, donc $\\lim\\limits_{h \\to 0^-} \\dfrac{f(2+h)-f(2)}{h} = -1$.' },
+            { kind: 'para', text: 'À droite ($h > 0$, donc $|h| = h$) : $\\dfrac{f(2+h)-f(2)}{h} = \\dfrac{h}{h} = 1$, donc $\\lim\\limits_{h \\to 0^+} \\dfrac{f(2+h)-f(2)}{h} = 1$.' },
+            { kind: 'para', text: 'Deux nombres dérivés finis mais différents ($-1$ et $1$) : f n\'est pas dérivable en 2. La courbe a un **point anguleux**, alors que f est continue en 2.' },
+            { kind: 'para', text: '**b.** $g(x) = \\sqrt{x}$ en $a = 0$ (g n\'est définie qu\'à droite de 0). $g(0) = 0$ et $\\sqrt{x}$ tend vers 0 quand $x \\to 0^+$ : g est continue en 0.' },
+            { kind: 'para', text: 'À droite ($h > 0$) : $\\dfrac{g(h)-g(0)}{h} = \\dfrac{\\sqrt{h}}{h} = \\dfrac{1}{\\sqrt{h}}$, qui tend vers $+\\infty$ quand $h \\to 0^+$.' },
+            { kind: 'para', text: 'Une limite infinie n\'est pas un nombre dérivé : g n\'est pas dérivable en 0. Sa courbe y a une **tangente verticale**.' },
+            { kind: 'para', text: 'Pour une fonction définie par morceaux, on prend de chaque côté de a le morceau qui s\'y applique. Si f fait un saut en a, elle n\'est même pas continue : elle ne peut pas être dérivable.' },
+          ],
+        },
+        {
+          kind: 'entrainement',
+          title: 'Dérivable ou non en a ?',
+          generatorId: '5gen75',
+          description: [
+            'Étudie la continuité d\'une fonction en a, puis ses nombres dérivés à gauche et à droite. Est-elle dérivable ? Y a-t-il un point anguleux, une tangente verticale ou un saut ? Fonctions par morceaux, |x − a| et √(x − a).',
+          ],
+          chantier: '5e-4h',
+          whereLabel: '5e (4h) → « 75. Dérivable ou non en a ? »',
+        },
+      ],
+    },
+    {
+      id: 'interpreter-derivee',
+      number: 6,
+      title: 'Interpréter le nombre dérivé',
+      kicker: 'taux moyen ou instantané ; pente de la sécante ou de la tangente ; vitesse moyenne ou instantanée ; unité et signe',
+      titreCourt: 'Interpréter f′(a)',
+      partie: 'La fonction dérivée et ses règles',
+      essentiel: [
+        R`Le taux moyen se calcule entre deux instants : c'est une vitesse moyenne. Le nombre dérivé $f'(a)$ est le taux instantané : la vitesse à l'instant a.`,
+        'Un taux de variation s\'exprime dans l\'unité de f par unité de la variable. Son signe dit si la grandeur augmente ou diminue.',
+      ],
+      enTroisPhrases: [
+        R`Le taux moyen se calcule entre deux points ; le nombre dérivé, en un seul point.`,
+        R`Sur le graphique : pente de la sécante, puis pente de la tangente.`,
+        R`En physique : vitesse moyenne, puis vitesse instantanée, avec son unité.`,
+      ],
+      origineCartes: ['fonction-derivee:3', null, null],
+      origineBlocs: ['fonction-derivee:5', 'fonction-derivee:6', 'fonction-derivee:7', 'fonction-derivee:8', 'fonction-derivee:9', null, 'fonction-derivee:36'],
+      cartes: [
+        { question: 'Une température (en °C) dépend du temps (en h) : dans quelle unité s\'exprime $f\'(a)$ ?', reponse: 'En °C/h : unité de f par unité de la variable.' },
+        { question: R`Un caillou tombe de 44,1 m en 3 s. Quelle est sa vitesse moyenne ?`, reponse: R`$\dfrac{44{,}1}{3} = 14{,}7$ m/s. Au moment du choc, sa vitesse est le double : $29{,}4$ m/s.` },
+        { question: 'Taux moyen ou nombre dérivé : lequel donne une vitesse instantanée ?', reponse: R`Le nombre dérivé $f'(a)$, limite du taux moyen quand h tend vers 0.` },
+      ],
+      blocks: [
+        {
+          kind: 'rappel',
+          label: 'Rappel — interpréter le nombre dérivé (et le comparer au taux de variation)',
+          items: [
+            'Le taux de variation est moyen : il se calcule entre deux points. Le nombre dérivé est instantané : il se calcule en un seul point, à un instant précis. Chacun se lit de deux façons : sur le graphique et en physique. Voici comment :',
+          ],
+        },
+        {
+          kind: 'definition',
+          label: 'Taux de variation (moyen, entre deux points)',
+          items: [
+            '**Définition** : $\\dfrac{f(a+h)-f(a)}{h}$',
+            '**Lecture graphique** : pente de la sécante $(AB)$, avec $A(a\\,;f(a))$ et $B(a+h\\,;f(a+h))$.',
+            '**Lecture physique** : vitesse **moyenne** de variation entre les instants $a$ et $a+h$.',
+          ],
+        },
+        {
+          kind: 'definition',
+          label: 'Nombre dérivé (instantané, en un point)',
+          items: [
+            '**Définition** : $f\'(a) = \\displaystyle\\lim_{h \\to 0} \\dfrac{f(a+h)-f(a)}{h}$',
+            '**Lecture graphique** : pente de la tangente en $A$, c\'est la limite de la sécante $(AB)$ quand $B$ glisse vers $A$.',
+            '**Lecture physique** : vitesse **instantanée** de variation à l\'instant $a$ (voir point [[#vitesse-position]]).',
+          ],
+        },
+        {
+          kind: 'attention',
+          label: 'Unité et signe d\'un taux de variation',
+          text:
+            'Un taux de variation, moyen ou instantané, est un quotient. Il s\'exprime dans l\'unité de $f$ **par** unité de la variable. Par exemple : °C/h pour une température selon le temps en heures, m/s pour une position en mètres, €/pièce pour un bénéfice. Le **signe** de $f\'(a)$ dit si la grandeur augmente ($f\'(a) > 0$) ou diminue ($f\'(a) < 0$) à l\'instant $a$. Mais $f\'(a)$ n\'est ni la valeur $f(a)$ de la grandeur, ni sa variation moyenne sur un intervalle.',
+        },
+        {
+          kind: 'exemple',
+          badge: 'unité et signe d\'un taux de variation',
+          formula: 'La température d\'une serre vaut $T(t) = -0{,}5t^2+4t+12$ (en °C, t en heures depuis 8 h, $t \\in [0\\,;8]$). Calcule le taux de variation moyen entre $t = 2$ et $t = 4$. Calcule ensuite $T\'(3)$ et $T\'(6)$, avec leur unité, et interprète leur signe.',
+          steps: [
+            { tag: 'taux moyen entre t = 2 et t = 4', text: '$T(2) = -2+8+12 = 18$ ; $T(4) = -8+16+12 = 20$ ; $\\dfrac{T(4)-T(2)}{4-2} = \\dfrac{2}{2} = 1$ °C/h' },
+            { tag: 'taux instantanés', text: '$T\'(t) = -t+4$ : $T\'(3) = 1$ °C/h et $T\'(6) = -2$ °C/h' },
+          ],
+          result: { tag: 'interprétation', text: 'à 11 h ($t = 3$), la température monte d\'environ 1 °C par heure. À 14 h ($t = 6$), elle baisse d\'environ 2 °C par heure. $T\'(6) = -2$ n\'est ni la température ($T(6) = 18$ °C), ni une variation moyenne.' },
+        },
+        {
+          kind: 'exemple',
+          badge: 'caillou dans un puits : vitesse moyenne et vitesse instantanée',
+          formula: R`On lâche un caillou dans un puits de 44,1 m de profondeur. Après t secondes, il a parcouru $d(t) = 4{,}9t^2$ mètres. Quand touche-t-il le fond ? Quelle est sa vitesse moyenne pendant la chute ? Et sa vitesse au moment du choc ?`,
+          steps: [
+            { tag: 'durée de la chute', text: R`$4{,}9t^2 = 44{,}1 \iff t^2 = 9 \iff t = 3$ s (on rejette $t = -3$)` },
+            { tag: 'vitesse moyenne — taux moyen sur [0 ; 3]', text: R`$\dfrac{d(3)-d(0)}{3-0} = \dfrac{44{,}1}{3} = 14{,}7$ m/s` },
+            { tag: 'taux moyens sur des durées de plus en plus courtes', text: R`sur $[2\,;3]$ : $\dfrac{44{,}1-19{,}6}{1} = 24{,}5$ m/s ; sur $[2{,}9\,;3]$ : $28{,}91$ m/s ; sur $[2{,}99\,;3]$ : $29{,}351$ m/s` },
+            { tag: 'vitesse instantanée — le nombre dérivé', text: R`$d'(t) = 9{,}8t$, donc $d'(3) = 29{,}4$ m/s` },
+          ],
+          result: {
+            tag: 'conclusion',
+            text: R`Les taux moyens se rapprochent de $d'(3)$. Au moment du choc, le caillou va deux fois plus vite que sa vitesse moyenne : $29{,}4$ m/s, environ 106 km/h.`,
+          },
+        },
+        {
+          kind: 'entrainement',
+          title: 'Taux de variation instantané en contexte',
+          generatorId: '5gen70',
+          description: [
+            'Température, altitude d\'un drone, bénéfice, population : calcule le taux de variation moyen sur un intervalle. Calcule ensuite le taux instantané f′(a), donne son unité et interprète son signe dans le contexte.',
+          ],
+          chantier: '5e-4h',
+          whereLabel: '5e (4h) → « 70. Taux de variation instantané en contexte »',
+        },
+      ],
+    },
+    {
+      id: 'derivees-de-reference',
+      number: 7,
+      title: 'Dérivées des fonctions de référence',
+      kicker: 'k, xⁿ, 1⁄x, √x, sin, cos, tan : le tableau, et d\'où viennent ses lignes',
+      titreCourt: 'Dérivées de référence',
+      partie: 'La fonction dérivée et ses règles',
+      essentiel: [
+        R`Les dérivées de référence se retiennent : $(x^n)' = n\,x^{n-1}$, $\left(\dfrac{1}{x}\right)' = -\dfrac{1}{x^2}$ et $(\sqrt{x})' = \dfrac{1}{2\sqrt{x}}$ pour $x > 0$.`,
+        R`$(\sin x)' = \cos x$, $(\cos x)' = -\sin x$ et $(\tan x)' = \dfrac{1}{\cos^2 x}$, avec x en radians. La dérivée d'une constante est nulle.`,
+      ],
+      enTroisPhrases: [
+        R`Chaque fonction de référence a une dérivée à connaître par cœur.`,
+        R`$(x^n)' = n\,x^{n-1}$ ; celles de $\dfrac{1}{x}$ et de $\sqrt{x}$ se retrouvent par la définition.`,
+        R`Pour sin et cos, l'angle est en radians, et $(\cos x)' = -\sin x$.`,
+      ],
+      origineCartes: ['fonction-derivee:0', null, null],
+      origineBlocs: [null, 'fonction-derivee:10', 'fonction-derivee:11', 'fonction-derivee:12', null, null],
+      cartes: [
+        { question: 'Dérivées de $\\sqrt{x}$ et de $\\dfrac{1}{x}$ ?', reponse: '$\\dfrac{1}{2\\sqrt{x}}$ (pour $x > 0$) et $-\\dfrac{1}{x^2}$.' },
+        { question: R`Que valent $(x^5)'$ et $(7)'$ ?`, reponse: R`$5x^4$ et $0$.` },
+        { question: R`Où la tangente à $y = \sin x$ est-elle horizontale, entre 0 et $\pi$ ?`, reponse: R`En $x = \dfrac{\pi}{2}$, là où $(\sin x)' = \cos x$ vaut 0.` },
+      ],
+      utilise: [
+        { cible: '5e-4h/trigonometrie#arcs-secteurs', poids: 'utile', rappel: '1 radian intercepte un arc de longueur égale au rayon ; 360° correspondent à $2\\pi$ radians. $\\text{angle}_{rad} = \\text{angle}_{deg} \\times \\dfrac{\\pi}{180}$.' },
+      ],
+      blocks: [
+        {
+          kind: 'para',
+          text: R`Calculer chaque dérivée par la définition serait long. Pour les fonctions de référence, les fonctions de base comme $x^n$, $\sqrt{x}$ ou $\sin x$, on retient le résultat une fois pour toutes. Le tableau ci-dessous les rassemble.`,
+        },
+        { kind: 'subheading', text: 'Dérivées de référence' },
+        {
+          kind: 'featureTable',
+          headers: ['f(x)', "f′(x)"],
+          rows: [
+            ['$x^n$', '$n\\,x^{n-1}$'],
+            ['$\\sqrt{x}$ (dérivable pour $x > 0$)', '$\\dfrac{1}{2\\sqrt{x}}$'],
+            ['$\\dfrac{1}{x}$', '$-\\dfrac{1}{x^2}$'],
+            ['$\\sin x$', '$\\cos x$'],
+            ['$\\cos x$', '$-\\sin x$'],
+            ['$\\tan x$', '$\\dfrac{1}{\\cos^2 x}$'],
+            ['$k$ (constante)', '$0$'],
+          ],
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Démonstration — 1⁄x et √x, retrouvées à partir de la définition (point 1)',
+          blocks: [
+            {
+              kind: 'para',
+              text:
+                'Ce sont les deux entrées les moins évidentes du tableau ci-dessus. Mieux vaut savoir d\'où elles viennent que les apprendre par cœur. Tu peux les retrouver directement, avec la méthode du point [[#derivee-en-un-point]].',
+            },
+            { kind: 'para', text: '**a.** $f(x) = 1/x$ ($x \\in \\mathbb{R}_0$)' },
+            {
+              kind: 'para',
+              text:
+                'Taux d\'accroissement — même dénominateur, puis simplifié par h : ' +
+                '$\\dfrac{1/(x+h) - 1/x}{h} = \\dfrac{x-(x+h)}{h \\cdot x(x+h)} = \\dfrac{-h}{h \\cdot x(x+h)} = \\dfrac{-1}{x(x+h)}$',
+            },
+            { kind: 'para', text: 'Passe à la limite : $f\'(x) = \\displaystyle\\lim_{h \\to 0} \\dfrac{-1}{x(x+h)} = -\\dfrac{1}{x^2}$' },
+            { kind: 'para', text: '**b.** $f(x) = \\sqrt{x}$ ($x > 0$ : en 0, on diviserait par $\\sqrt{0}$, et la tangente y est verticale)' },
+            {
+              kind: 'para',
+              text:
+                'Forme indéterminée $\\frac{0}{0}$ : multiplie par l\'expression conjuguée : ' +
+                '$\\dfrac{\\sqrt{x+h}-\\sqrt{x}}{h} = \\dfrac{(x+h)-x}{h(\\sqrt{x+h}+\\sqrt{x})} = \\dfrac{1}{\\sqrt{x+h}+\\sqrt{x}}$',
+            },
+            { kind: 'para', text: 'Passe à la limite : $f\'(x) = \\displaystyle\\lim_{h \\to 0} \\dfrac{1}{\\sqrt{x+h}+\\sqrt{x}} = \\dfrac{1}{2\\sqrt{x}}$' },
+            {
+              kind: 'para',
+              text:
+                'Les dérivées de sin x et cos x se démontrent aussi par la définition. Mais elles utilisent des limites de trigonométrie qu\'on admet à ce niveau. Retiens simplement le résultat, déjà dans le tableau de référence.',
+            },
+          ],
+        },
+        {
+          kind: 'illustrationGroup',
+          items: [
+            {
+              kind: 'curvePlot',
+              curves: [
+                { fn: (x) => Math.sin(x), tone: 'accent' },
+                { fn: (x) => x, tone: 'good', xMin: -0.7, xMax: 0.9 },
+                { fn: () => 1, tone: 'good', xMin: 0.9, xMax: 2.25 },
+              ],
+              xMin: -0.8,
+              xMax: 6.6,
+              xTicks: [Math.PI / 2, Math.PI, 2 * Math.PI],
+              xTickLabels: { [Math.PI / 2]: 'π/2', [Math.PI]: 'π', [2 * Math.PI]: '2π' },
+              fixedYRange: { min: -1.5, max: 1.5 },
+              points: [
+                { x: 0, y: 0, label: 'pente 1', tone: 'good', labelPos: 'right' },
+                { x: Math.PI / 2, y: 1, label: 'pente 0', tone: 'good', labelPos: 'above' },
+              ],
+              xAxisLabel: 'x',
+              yAxisLabel: 'y',
+              caption: R`$y = \sin x$ : sa tangente a la pente 1 en 0 et la pente 0 en $\dfrac{\pi}{2}$.`,
+            },
+            {
+              kind: 'curvePlot',
+              curves: [{ fn: (x) => Math.cos(x), tone: 'good' }],
+              xMin: -0.8,
+              xMax: 6.6,
+              xTicks: [Math.PI / 2, Math.PI, 2 * Math.PI],
+              xTickLabels: { [Math.PI / 2]: 'π/2', [Math.PI]: 'π', [2 * Math.PI]: '2π' },
+              fixedYRange: { min: -1.5, max: 1.5 },
+              points: [
+                { x: 0, y: 1, label: 'cos 0 = 1', tone: 'good', labelPos: 'right' },
+                { x: Math.PI / 2, y: 0, label: '', tone: 'good' },
+              ],
+              xAxisLabel: 'x',
+              yAxisLabel: 'y',
+              caption: R`$y = \cos x$ : sa hauteur en chaque x est la pente de la courbe de $\sin x$.`,
+            },
+          ],
+        },
+        {
+          kind: 'astuce',
+          label: 'Retrouver le signe de (cos x)′ sur le dessin',
+          text: R`Regarde la courbe de $\cos x$ : elle descend entre 0 et $\pi$, donc sa dérivée y est négative. C'est bien le cas de $-\sin x$, négative entre 0 et $\pi$. Le signe « − » de $(\cos x)' = -\sin x$ se retrouve ainsi sans calcul.`,
+        },
+      ],
+    },
+    {
+      id: 'somme-produit-quotient',
+      number: 8,
+      title: 'Dérivée d\'une somme, d\'un produit, d\'un quotient',
+      kicker: 'k·u, u + v, u·v, u⁄v : les règles, leurs démonstrations et leurs pièges',
+      titreCourt: 'Somme, produit, quotient',
+      partie: 'La fonction dérivée et ses règles',
+      essentiel: [
+        R`$(k \cdot u)' = k \cdot u'$, $(u+v)' = u'+v'$, $(uv)' = u'v+uv'$ et $\left(\dfrac{u}{v}\right)' = \dfrac{u'v-uv'}{v^2}$.`,
+        R`Jamais $(uv)' = u' \cdot v'$ ni $\left(\dfrac{u}{v}\right)' = \dfrac{u'}{v'}$ : le produit et le quotient demandent la formule complète.`,
+      ],
+      enTroisPhrases: [
+        R`On dérive une somme, un produit ou un quotient de fonctions avec des règles.`,
+        R`$(u+v)' = u'+v'$ et $(uv)' = u'v+uv'$ : jamais le produit des dérivées.`,
+        'Pour un quotient : $\\left(\\dfrac{u}{v}\\right)\' = \\dfrac{u\'v-uv\'}{v^2}$, attention au signe moins.',
+      ],
+      origineCartes: ['fonction-derivee:1', null, null],
+      origineBlocs: ['fonction-derivee:1', 'fonction-derivee:13', 'fonction-derivee:14', 'fonction-derivee:15', 'fonction-derivee:16', 'fonction-derivee:17', 'fonction-derivee:18', 'fonction-derivee:19', 'fonction-derivee:24', 'fonction-derivee:25', 'fonction-derivee:26', 'fonction-derivee:27', 'fonction-derivee:28', 'fonction-derivee:29', null],
+      cartes: [
+        { question: 'Où est l\'erreur ? « $f(x) = (2x+1)(x^2-3)$, donc $f\'(x) = 2 \\cdot 2x = 4x$. »', reponse: 'Le produit des dérivées : $(uv)\' = u\'v+uv\'$, ici $f\'(x) = 6x^2+2x-6$.' },
+        { question: R`$f(x) = x^2\cos x$ : que vaut $f'(x)$ ?`, reponse: R`$2x\cos x-x^2\sin x$, par la règle du produit.` },
+        { question: R`Que vaut $\left(\dfrac{1}{v}\right)'$ ?`, reponse: R`$-\dfrac{v'}{v^2}$, là où $v \neq 0$.` },
+      ],
+      blocks: [
+        { kind: 'video', title: 'Règles de dérivation : somme, produit, quotient et règle de la chaîne', youtubeId: 'a-iBVzWtiO8' },
+        { kind: 'subheading', text: 'Règles de calcul' },
+        {
+          kind: 'methode',
+          label: 'Les 5 règles de calcul',
+          items: [
+            '**Constante en facteur** — $(k \\cdot u)\' = k \\cdot u\'$ (exemple : $(5x^3)\' = 15x^2$).',
+            '**Somme** — $(u+v)\' = u\'+v\'$ (chaque terme se dérive indépendamment).',
+            '**Produit** — $(u \\cdot v)\' = u\'v + uv\'$.',
+            '**Quotient** — $(u/v)\' = \\dfrac{u\'v - uv\'}{v^2}$ (l\'ordre compte dans le numérateur : u\' **en premier**).',
+            '**Composée (chaîne)** — une fonction appliquée au résultat d\'une autre. Si $f(x)=g(u(x))$, alors $f\'(x) = u\'(x) \\cdot g\'(u(x))$. Dérive « de l\'extérieur vers l\'intérieur », puis multiplie par la dérivée de l\'intérieur.',
+          ],
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Démonstration — (k·u)′ = k·u′ et (u + v)′ = u′ + v′',
+          blocks: [
+            { kind: 'para', text: 'Prends deux fonctions u et v dérivables en x, et un réel k.' },
+            { kind: 'para', text: '**a.** Le taux d\'accroissement de $k \\cdot u$ vaut $\\dfrac{k\\,u(x+h)-k\\,u(x)}{h}$ $= k \\cdot \\dfrac{u(x+h)-u(x)}{h}$, qui tend vers $k \\cdot u\'(x)$ quand $h \\to 0$. Donc $(k \\cdot u)\' = k \\cdot u\'$.' },
+            { kind: 'para', text: '**b.** Le taux d\'accroissement de $u+v$ vaut $\\dfrac{\\big(u(x+h)+v(x+h)\\big)-\\big(u(x)+v(x)\\big)}{h}$, qu\'on regroupe en $\\dfrac{u(x+h)-u(x)}{h}$ $+\\,\\dfrac{v(x+h)-v(x)}{h}$.' },
+            { kind: 'para', text: 'La limite d\'une somme est la somme des limites : quand $h \\to 0$, on obtient $u\'(x)+v\'(x)$. Donc $(u+v)\' = u\'+v\'$.' },
+          ],
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Démonstration — la dérivée d’un produit, à partir de la définition',
+          blocks: [
+            { kind: 'para', text: 'Soit $f = u \\cdot v$, avec u et v dérivables en x. On cherche la limite de $\\dfrac{u(x+h)\\,v(x+h)-u(x)\\,v(x)}{h}$.' },
+            { kind: 'para', text: '**L\'astuce : ajouter et retirer** $u(x)\\,v(x+h)$ au numérateur, puis regrouper : $u(x+h)\\,v(x+h)-u(x)\\,v(x)$ $= \\big(u(x+h)-u(x)\\big)\\,v(x+h)$ $+\\,u(x)\\,\\big(v(x+h)-v(x)\\big)$.' },
+            { kind: 'para', text: 'On divise par h : $\\dfrac{f(x+h)-f(x)}{h}$ $= \\dfrac{u(x+h)-u(x)}{h} \\cdot v(x+h)$ $+\\,u(x) \\cdot \\dfrac{v(x+h)-v(x)}{h}$.' },
+            { kind: 'para', text: 'Quand $h \\to 0$, le premier quotient tend vers $u\'(x)$ et le second vers $v\'(x)$. Et $v(x+h)$ tend vers $v(x)$, car v est dérivable, donc continue (point [[#derivabilite]]). Donc $(uv)\'(x) = u\'(x)\\,v(x)+u(x)\\,v\'(x)$.' },
+            { kind: 'para', text: 'Pourquoi pas $u\' \\cdot v\'$ ? Pense à un rectangle de côtés u et v. Quand x avance de h, son aire gagne deux bandes, $v \\cdot \\Delta u$ et $u \\cdot \\Delta v$. Elle gagne aussi un petit coin $\\Delta u \\cdot \\Delta v$, qui devient tout petit comparé à h quand h tend vers 0. C\'est l\'atelier « le rectangle qui grandit ».' },
+          ],
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Démonstration — (x²)′ = 2x, (x³)′ = 3x², puis (xⁿ)′ = n·xⁿ⁻¹',
+          blocks: [
+            { kind: 'para', text: '**a.** $(x+h)^2-x^2 = 2xh+h^2$ : le taux d\'accroissement vaut $2x+h$, qui tend vers $2x$. Donc $(x^2)\' = 2x$.' },
+            { kind: 'para', text: '**b.** $(x+h)^3-x^3 = 3x^2h+3xh^2+h^3$ : le taux vaut $3x^2+3xh+h^2$, qui tend vers $3x^2$. Donc $(x^3)\' = 3x^2$.' },
+            { kind: 'para', text: '**c. De proche en proche.** Suppose que $(x^n)\' = n\\,x^{n-1}$ pour un entier $n \\geq 1$ (c\'est vrai pour $n = 1$ : $(x)\' = 1$). Comme $x^{n+1} = x \\cdot x^n$, la règle du produit donne $(x^{n+1})\' = 1 \\cdot x^n+x \\cdot n\\,x^{n-1} = (n+1)\\,x^n$.' },
+            { kind: 'para', text: 'La formule passe donc d\'un entier n au suivant. Elle est vraie pour $n = 1$, donc pour 2, puis pour 3, puis pour 4… donc pour tout entier $n \\geq 1$. C\'est un raisonnement par récurrence.' },
+          ],
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Démonstration — la dérivée d’un quotient, à partir de celle de 1⁄v',
+          blocks: [
+            { kind: 'para', text: '**a. La dérivée de** $\\dfrac{1}{v}$, avec v dérivable et $v(x) \\neq 0$. Le taux d\'accroissement vaut $\\dfrac{1}{h}\\left(\\dfrac{1}{v(x+h)}-\\dfrac{1}{v(x)}\\right) = \\dfrac{v(x)-v(x+h)}{h\\,v(x)\\,v(x+h)}$ $= -\\dfrac{v(x+h)-v(x)}{h} \\cdot \\dfrac{1}{v(x)\\,v(x+h)}$.' },
+            { kind: 'para', text: 'Quand $h \\to 0$, il tend vers $-v\'(x) \\cdot \\dfrac{1}{v(x)^2}$ : $\\left(\\dfrac{1}{v}\\right)\' = -\\dfrac{v\'}{v^2}$ (la ligne $\\dfrac{1}{u}$ du tableau de la règle de la chaîne, point [[#regle-chaine]]).' },
+            { kind: 'para', text: '**b. Le quotient est un produit** : $\\dfrac{u}{v} = u \\cdot \\dfrac{1}{v}$. La règle du produit donne $\\left(\\dfrac{u}{v}\\right)\' = u\' \\cdot \\dfrac{1}{v}+u \\cdot \\left(-\\dfrac{v\'}{v^2}\\right)$ $= \\dfrac{u\'v}{v^2}-\\dfrac{uv\'}{v^2} = \\dfrac{u\'v-uv\'}{v^2}$.' },
+          ],
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Démonstration — (tan x)′ = 1 / cos² x',
+          blocks: [
+            { kind: 'para', text: '$\\tan x = \\dfrac{\\sin x}{\\cos x}$, pour $\\cos x \\neq 0$. Avec $u = \\sin x$, $u\' = \\cos x$, $v = \\cos x$ et $v\' = -\\sin x$, la règle du quotient donne :' },
+            { kind: 'para', text: '$(\\tan x)\' = \\dfrac{\\cos x \\cdot \\cos x-\\sin x \\cdot (-\\sin x)}{\\cos^2 x}$ $= \\dfrac{\\cos^2 x+\\sin^2 x}{\\cos^2 x} = \\dfrac{1}{\\cos^2 x}$, car $\\cos^2 x+\\sin^2 x = 1$.' },
+            { kind: 'para', text: 'En coupant la fraction en deux, $\\dfrac{\\cos^2 x}{\\cos^2 x}+\\dfrac{\\sin^2 x}{\\cos^2 x}$, on obtient aussi $(\\tan x)\' = 1+\\tan^2 x$.' },
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'règle du produit',
+          formula: '$f(x) = (2x+1)(x^2-3)$. Calcule f\'(x).',
+          steps: [
+            { tag: 'identifier u et v', text: '$u(x)=2x+1$, $u\'(x)=2$ ; $v(x)=x^2-3$, $v\'(x)=2x$' },
+            { tag: 'appliquer (uv)\'=u\'v+uv\'', text: '$f\'(x) = 2(x^2-3) + (2x+1)(2x) = 2x^2-6 + 4x^2+2x$' },
+          ],
+          result: { tag: 'résultat, réduit', text: '$f\'(x) = 6x^2 + 2x - 6$' },
+        },
+        {
+          kind: 'para',
+          text:
+            'Vérification par développement direct : $f(x)=(2x+1)(x^2-3)=2x^3+x^2-6x-3$. Sa dérivée ' +
+            'terme à terme redonne bien $6x^2+2x-6$.',
+        },
+        {
+          kind: 'wrongRight',
+          wrongTag: 'piège — produit des dérivées',
+          wrong: '$u\'(x) \\cdot v\'(x) = 2 \\cdot 2x = 4x \\neq f\'(x)$',
+          rightTag: 'correct — règle du produit',
+          right: '$u\'v+uv\' = 6x^2+2x-6 = f\'(x)$',
+        },
+        {
+          kind: 'atelier',
+          tag: 'rectangle-produit-widget',
+          label: 'Manipule toi-même : le rectangle qui grandit',
+          caption:
+            'Un rectangle de côtés $u$ et $v$ : quand x avance de h, son aire gagne deux bandes, $v\\cdot\\Delta u$ et $u\\cdot\\Delta v$. Elle gagne aussi un petit coin $\\Delta u\\cdot\\Delta v$. Fais tendre h vers 0 : les bandes donnent $u\'v+uv\'$ et le coin disparaît. $u\'\\cdot v\'$ n\'est donc jamais la dérivée.',
+        },
+        {
+          kind: 'attention',
+          label: '(uv)\' ≠ u\'·v\', et (u⁄v)\' ≠ u\'⁄v\'',
+          text:
+            'C\'est l\'erreur la plus fréquente de ce chapitre. On dérive chaque facteur d\'un produit ou d\'un quotient **séparément**, puis on recombine le tout. Seules la somme et la composition ont une règle « simple ». Le produit et le quotient demandent **toujours** la formule complète : $u\'v+uv\'$ ou $\\dfrac{u\'v-uv\'}{v^2}$. Jamais de raccourci !',
+        },
+        {
+          kind: 'exemple',
+          badge: 'règle du quotient',
+          formula: '$f(x) = \\dfrac{x^2+1}{x-2}$. Calcule f\'(x).',
+          steps: [
+            { tag: 'identifier u et v', text: '$u(x)=x^2+1$, $u\'(x)=2x$ ; $v(x)=x-2$, $v\'(x)=1$' },
+            {
+              tag: 'appliquer (u⁄v)\'=(u\'v−uv\') / v², ordre du numérateur respecté',
+              text: '$f\'(x) = \\dfrac{2x(x-2) - (x^2+1)(1)}{(x-2)^2} = \\dfrac{2x^2-4x-x^2-1}{(x-2)^2}$',
+            },
+          ],
+          result: { tag: 'résultat, réduit', text: '$f\'(x) = \\dfrac{x^2-4x-1}{(x-2)^2}$' },
+        },
+        {
+          kind: 'exemple',
+          badge: 'avec un cosinus, puis une division par x²',
+          formula: R`Calcule la dérivée de $f(x) = x^2\cos x$, puis celle de $g(x) = \dfrac{3x+2}{x^2}$, pour $x \neq 0$.`,
+          steps: [
+            { tag: 'f est un produit : u = x², v = cos x', text: R`$u' = 2x$ et $v' = -\sin x$, donc $f'(x) = 2x\cos x+x^2(-\sin x) = 2x\cos x-x^2\sin x$` },
+            { tag: 'g est un quotient : u = 3x + 2, v = x²', text: R`$g'(x) = \dfrac{3 \cdot x^2-(3x+2) \cdot 2x}{x^4} = \dfrac{-3x^2-4x}{x^4}$` },
+            { tag: 'simplifier par x', text: R`$g'(x) = \dfrac{-x(3x+4)}{x^4} = -\dfrac{3x+4}{x^3}$` },
+          ],
+          result: { tag: 'à retenir', text: R`Le signe « − » de $(\cos x)'$ et l'ordre $u'v-uv'$ du quotient sont les deux pièges de ces calculs.` },
+        },
+      ],
+    },
+    {
+      id: 'regle-chaine',
+      number: 9,
+      title: 'Dérivée d\'une fonction composée',
+      kicker: 'règle de la chaîne : dériver l\'extérieur, puis multiplier par la dérivée de l\'intérieur',
+      titreCourt: 'Règle de la chaîne',
+      partie: 'La fonction dérivée et ses règles',
+      essentiel: [
+        R`Si $f(x) = g(u(x))$, alors $f'(x) = g'(u(x)) \cdot u'(x)$. On dérive la fonction extérieure, puis on multiplie par la dérivée de l'intérieur.`,
+        R`Cas courants : $(u^n)' = n\,u^{n-1} \cdot u'$, $(\sqrt{u})' = \dfrac{u'}{2\sqrt{u}}$, $(\sin u)' = u'\cos u$. N'oublie jamais le facteur $u'$.`,
+      ],
+      enTroisPhrases: [
+        R`Une fonction composée est une fonction appliquée au résultat d'une autre.`,
+        R`On dérive l'extérieur, puis on multiplie par la dérivée de l'intérieur.`,
+        R`Le piège : oublier ce facteur, comme dans $(2x-1)^3$, où il vaut 2.`,
+      ],
+      origineCartes: ['fonction-derivee:2', null, null],
+      origineBlocs: [null, 'fonction-derivee:20', 'fonction-derivee:21', 'fonction-derivee:22', 'fonction-derivee:23', 'fonction-derivee:30', 'fonction-derivee:31', null, null, null, 'fonction-derivee:32', 'fonction-derivee:33', 'fonction-derivee:34', 'fonction-derivee:35'],
+      cartes: [
+        { question: '$f(x) = (2x-1)^3$ : que vaut $f\'(x)$ ?', reponse: '$f\'(x) = 2 \\cdot 3(2x-1)^2 = 6(2x-1)^2$ : sans oublier le facteur $u\'(x) = 2$.' },
+        { question: R`Où est l'erreur ? « $\left((x^2-4x)^3\right)' = 3(x^2-4x)^2$. »`, reponse: R`Il manque la dérivée de l'intérieur : $3(x^2-4x)^2(2x-4)$.` },
+        { question: R`Que vaut $\left(\sin(x^2+3)\right)'$ ?`, reponse: R`$2x\cos(x^2+3)$.` },
+      ],
+      utilise: [
+        { cible: '5e-4h/fonctions-composees#decomposer', poids: 'indispensable', rappel: '$(f\\circ g)(x) = f(g(x))$ se lit « f rond g » et se calcule de droite à gauche : d\'abord g, ensuite f. En général, $f\\circ g \\ne g\\circ f$. Décomposer : repère la toute dernière opération effectuée (la fonction la plus extérieure), enlève-la, recommence. Recompose ta chaîne à la fin : tu dois retrouver h(x) exactement.' },
+      ],
+      blocks: [
+        {
+          kind: 'para',
+          text: R`La **règle de la chaîne** dérive une fonction composée : une fonction appliquée au résultat d'une autre. Si $f(x) = g(u(x))$, avec u dérivable en x et g dérivable en $u(x)$, alors $f'(x) = g'(u(x)) \cdot u'(x)$. On dérive d'abord la fonction extérieure g, en gardant l'intérieur $u(x)$ tel quel. Puis on multiplie par la dérivée de l'intérieur. Cette règle est admise.`,
+        },
+        { kind: 'subheading', text: 'La règle de la chaîne : cas particuliers courants' },
+        {
+          kind: 'featureTable',
+          headers: ['f(x) — u fonction dérivable de x', "f′(x)"],
+          rows: [
+            ['$u^n$', "$n\\,u^{n-1} \\cdot u'$"],
+            ['$\\dfrac{1}{u}$', "$-\\dfrac{u'}{u^2}$"],
+            ['$\\sqrt{u}$ (avec $u > 0$)', "$\\dfrac{u'}{2\\sqrt{u}}$"],
+            ['$\\sin u$', "$u' \\cos u$"],
+            ['$\\cos u$', "$-u' \\sin u$"],
+            ['$\\tan u$', "$\\dfrac{u'}{\\cos^2 u}$"],
+          ],
+        },
+        {
+          kind: 'para',
+          text:
+            'Ce tableau vient directement de la formule générale. Par exemple, pour $f(x)=u^n$ : $g(u)=u^n$, donc $g\'(u)=n\\,u^{n-1}$, et $f\'(x)=u\'(x) \\cdot g\'(u(x))=n\\,u^{n-1} \\cdot u\'$. Chaque ligne du tableau n\'est qu\'une application de cette même règle, avec une « extérieure » g différente à chaque fois.',
+        },
+        {
+          kind: 'para',
+          text:
+            '**Une autre notation.** Leibniz écrivait la dérivée $\\dfrac{dy}{dx}$. C\'est un « tout petit écart de y » divisé par un « tout petit écart de x ». C\'est le taux d\'accroissement, à la limite. La règle de la chaîne s\'y lit presque comme une simplification de fractions : $\\dfrac{dy}{dx} = \\dfrac{dy}{du} \\cdot \\dfrac{du}{dx}$. Tu retrouveras cette notation en physique.',
+        },
+        {
+          kind: 'exemple',
+          badge: 'règle de la chaîne (composée)',
+          formula: '$f(x) = (2x-1)^3$. Calcule f\'(x).',
+          steps: [
+            { tag: 'décomposer — intérieure u(x)=2x−1, extérieure g(u)=u³', text: '$u\'(x)=2$ ; $g\'(u)=3u^2$' },
+            { tag: 'appliquer f′(x)=u′(x)·g′(u(x))', text: '$f\'(x) = 2 \\cdot 3(2x-1)^2 = 6(2x-1)^2$' },
+          ],
+          result: { tag: 'résultat', text: '$f\'(x) = 6(2x-1)^2$' },
+          illustration: {
+            kind: 'chain',
+            stages: ['u=2x−1'],
+            highlightIndex: 0,
+            outputLabel: '(2x−1)³',
+            caption:
+              'décomposition de $f(x)=(2x-1)^3$ — intérieure $u(x)=2x-1$ (encadré), sortie $g(u)=u^3$. ' +
+              'On dérive l\'extérieure g d\'abord ($3u^2$), puis on multiplie par $u\'(x)=2$ : ' +
+              'l\'ordre inverse de la construction.',
+          },
+        },
+        {
+          kind: 'para',
+          text:
+            'Vérification par développement direct : $(2x-1)^3=8x^3-12x^2+6x-1$, dérivée $= ' +
+            '24x^2-24x+6$. Et $6(2x-1)^2=6(4x^2-4x+1)=24x^2-24x+6$. Les deux méthodes tombent ' +
+            'exactement d\'accord.',
+        },
+        {
+          kind: 'exemple',
+          badge: 'dériver une composée en deux étapes',
+          formula: R`$f(x) = (x^2-4x)^3$. Calcule $f'(x)$ en deux étapes.`,
+          steps: [
+            { tag: 'décomposer', text: R`intérieur : $u(x) = x^2-4x$ ; extérieur : « élever au cube », $g(u) = u^3$` },
+            { tag: "étape 1 — dériver l'extérieur, en gardant l'intérieur", text: R`$g'(u) = 3u^2 = 3(x^2-4x)^2$` },
+            { tag: "étape 2 — multiplier par la dérivée de l'intérieur", text: R`$u'(x) = 2x-4$` },
+          ],
+          result: { tag: 'résultat', text: R`$f'(x) = 3(x^2-4x)^2(2x-4) = 6(x-2)(x^2-4x)^2$` },
+        },
+        {
+          kind: 'wrongRight',
+          wrongTag: "piège — dérivée de l'intérieur oubliée",
+          wrong: R`$f'(x) = 3(x^2-4x)^2$`,
+          rightTag: 'correct — on multiplie par u′(x) = 2x − 4',
+          right: R`$f'(x) = 3(x^2-4x)^2(2x-4)$`,
+        },
+        {
+          kind: 'exemple',
+          badge: 'composée avec un sinus',
+          formula: R`$f(x) = \sin(x^2+3)$. Calcule $f'(x)$.`,
+          steps: [
+            { tag: 'décomposer', text: R`$x \to x^2+3 \to \sin(x^2+3)$ : intérieur $u(x) = x^2+3$, extérieur : le sinus` },
+            { tag: "dériver l'extérieur, puis multiplier", text: R`$f'(x) = \cos(x^2+3) \cdot (x^2+3)' = \cos(x^2+3) \cdot 2x$` },
+          ],
+          result: { tag: 'résultat', text: R`$f'(x) = 2x\cos(x^2+3)$` },
+        },
+        {
+          kind: 'atelier',
+          tag: 'engrenages-chaine-widget',
+          label: 'Manipule toi-même : les engrenages de la chaîne',
+          caption:
+            'Trois roues $x \\to u \\to y$, avec $u = 2x-1$ et $y = u^3$ comme dans l\'exemple. Quand x avance un peu, u tourne 2 fois plus, et y tourne $3u^2$ fois plus que u. Les « vitesses » se multiplient : $\\dfrac{dy}{dx} = \\dfrac{du}{dx} \\cdot \\dfrac{dy}{du}$.',
+        },
+        {
+          kind: 'astuce',
+          label: 'Repérer d\'abord la structure, avant de dériver',
+          text:
+            'Avant tout calcul, demande-toi : est-ce une **somme** de termes séparés (règle de base) ? Un **produit** de deux facteurs ? Un **quotient** ? Ou une fonction « dans » une autre (composée) ? Repère ça d\'abord : tu éviteras d\'appliquer la mauvaise règle. Piège fréquent : traiter une composée (ex. $\\sin(2x)$) comme si l\'intérieur ne comptait pas. On oublie alors le facteur de la chaîne ! Et simplifie d\'abord quand c\'est possible : $3x^2 \\cdot x^4 = 3x^6$ se dérive directement en $18x^5$, sans règle du produit.',
+        },
+        {
+          kind: 'historique',
+          titre: 'Le premier manuel qui réunit tout le calcul différentiel',
+          text:
+            'En 1748, l\'Italienne **Maria Gaetana Agnesi** publie Instituzioni Analitiche. C\'est le premier livre qui présente, de façon claire et complète, tout le calcul différentiel **et** intégral. On y trouve exactement les règles de dérivation que tu viens d\'apprendre : somme, produit, quotient, composée. Pour la première fois, elles forment un vrai cours bien construit, et non une suite d\'articles de recherche dispersés. Le livre est traduit dans plusieurs langues et utilisé dans toute l\'Europe pendant des dizaines d\'années. En 1750, à 32 ans, Agnesi devient la première femme nommée professeure de mathématiques dans une université, à Bologne. Elle n\'y a pourtant jamais enseigné : elle a préféré se consacrer à aider les pauvres et les malades.',
+          image: {
+            src: '/images/historique/agnesi.jpg',
+            alt: 'Portrait de Maria Gaetana Agnesi',
+            caption: 'Maria Gaetana Agnesi (1718–1799), gravure, 18e siècle.',
+          },
+        },
+        {
+          kind: 'entrainement',
+          title: 'Fonction dérivée',
+          generatorId: '5gen27',
+          description: [
+            'Reconnais la structure de f(x) : règle de base, produit, quotient ou composée. ' +
+              'Décompose-la si besoin, puis calcule f′(x) — avec ou sans fonctions trigonométriques.',
+          ],
+          chantier: '5e-4h',
+          whereLabel: '5e (4h) → « 27. Fonction dérivée »',
+        },
+      ],
+    },
+    {
+      id: 'sens-variation',
+      number: 10,
+      title: 'Signe de f′ et sens de variation',
+      kicker: 'f′ > 0 : croissante ; f′ < 0 : décroissante ; f′ qui change de signe : extremum local',
+      titreCourt: 'Signe de f′',
+      partie: 'Signe de f′ et de f″ : étudier une fonction',
+      anciensIds: ['signe-derivees'],
+      essentiel: [
+        '$f\' > 0$ : f croissante ; $f\' < 0$ : f décroissante. Si $f\'(a) = 0$ **et** f′ change de signe en a, f a un extremum local en a. C\'est un maximum si f′ passe de + à −.',
+        R`$f'(a) = 0$ ne suffit pas : il faut aussi que f′ change de signe autour de a.`,
+      ],
+      enTroisPhrases: [
+        R`Le signe de $f'$ dit si la courbe de $f$ monte ou descend.`,
+        R`Si $f' > 0$, $f$ est croissante ; si $f' < 0$, elle est décroissante.`,
+        R`Un extremum local demande que $f'$ change de signe, pas seulement $f'(a) = 0$.`,
+      ],
+      origineCartes: ['signe-derivees:0', null, null],
+      origineBlocs: ['signe-derivees:0', 'signe-derivees:1', 'signe-derivees:2', 'signe-derivees:3', null, 'signe-derivees:7', 'signe-derivees:8'],
+      cartes: [
+        { question: 'f′ passe de − à + en a : quelle conclusion ?', reponse: 'f décroît puis croît : minimum local en a.' },
+        { question: R`$f(x) = 2x^3-3x^2-12x+5$ : où f est-elle décroissante ?`, reponse: R`Sur $[-1\,;2]$ : $f'(x) = 6(x+1)(x-2)$ y est négative.` },
+        { question: R`f′ vaut 0 en a, mais reste positive des deux côtés : extremum ?`, reponse: R`Non : f reste croissante. C'est un point critique sans extremum.` },
+      ],
+      blocks: [
+        { kind: 'video', title: 'Signe de f′ et de f″ : variations, extremums, concavité, point d\'inflexion', youtubeId: 'oSM5X-KVRrk' },
+        {
+          kind: 'para',
+          text:
+            'Tu sais maintenant définir f′(a) (point [[#derivee-en-un-point]]) et l\'interpréter comme la pente d\'une tangente (point [[#tangente-equation]]). Tu sais aussi calculer f′(x) avec les règles de calcul (points [[#somme-produit-quotient,#regle-chaine]]). Il reste à voir ce que le **signe** de f′ (et de f″) dit de f. Il donne son sens de variation, sa concavité et la place de ses extremums. La concavité, c\'est la forme de la courbe : en bol ou en dôme.',
+        },
+        {
+          kind: 'intuition',
+          label: 'Pense à une colline',
+          text:
+            'Au sommet d\'une colline, la pente est nulle : c\'est plat pendant un instant, avant de redescendre. Même chose au fond d\'une vallée. Un extremum, c\'est un maximum (le point le plus haut des environs) ou un minimum (le plus bas). Voilà pourquoi un extremum d\'une courbe sans pointe a une tangente **horizontale** : $f\'(a)=0$. Mais attention, une pente nulle ne suffit pas. Il faut aussi que la pente change vraiment de signe autour de ce point. Sinon, ce n\'est qu\'un replat, pas un vrai sommet.',
+        },
+        {
+          kind: 'rappel',
+          label: 'Rappel — signe de f′ ⟺ sens de variation de f',
+          items: [
+            '$f\'(x) > 0$ sur un intervalle ⟹ f est **croissante** sur cet intervalle (la courbe monte).',
+            '$f\'(x) < 0$ sur un intervalle ⟹ f est **décroissante** sur cet intervalle (la courbe descend).',
+            '$f\'(a) = 0$ **et** f′ **change de signe** en a ⟹ f admet un **extremum local** en a. C\'est un maximum si f′ passe de + à −, un minimum si f′ passe de − à +. Local veut dire : le plus haut ou le plus bas tout près de a, pas forcément sur toute la courbe. Ce cas vaut pour une fonction dérivable, en un point à l\'intérieur de son domaine. Les points où f′(a) n\'existe pas sont vus au point [[#derivabilite]].',
+          ],
+        },
+        {
+          kind: 'exempleLibre',
+          label: "Exemple résolu — variations et extremums d'une cubique",
+          blocks: [
+            { kind: 'para', text: R`Étudie le sens de variation de $f(x) = 2x^3-3x^2-12x+5$ et trouve ses extremums locaux.` },
+            { kind: 'para', text: R`**Dérivée** : $f'(x) = 6x^2-6x-12 = 6(x^2-x-2) = 6(x+1)(x-2)$. Elle s'annule en $-1$ et en $2$.` },
+            { kind: 'para', text: R`**Signe** : une valeur test dans chaque intervalle suffit. $f'(-2) = 24 > 0$, $f'(0) = -12 < 0$ et $f'(3) = 24 > 0$.` },
+            {
+              kind: 'signTable',
+              caption: 'Signe de f′(x) = 6(x + 1)(x − 2) et variations de f',
+              rows: [
+                {
+                  label: 'x',
+                  cells: [
+                    { text: '−∞', tone: 'plain' },
+                    { text: '', tone: 'plain' },
+                    { text: '−1', tone: 'zero' },
+                    { text: '', tone: 'plain' },
+                    { text: '2', tone: 'zero' },
+                    { text: '', tone: 'plain' },
+                    { text: '+∞', tone: 'plain' },
+                  ],
+                },
+                {
+                  label: 'Signe de f′(x)',
+                  cells: [
+                    { text: '', tone: 'plain' },
+                    { text: '+', tone: 'pos' },
+                    { text: '0', tone: 'zero' },
+                    { text: '−', tone: 'neg' },
+                    { text: '0', tone: 'zero' },
+                    { text: '+', tone: 'pos' },
+                    { text: '', tone: 'plain' },
+                  ],
+                },
+                {
+                  label: 'Variations de f',
+                  cells: [
+                    { text: '', tone: 'plain' },
+                    { text: '↗', tone: 'plain' },
+                    { text: 'max (12)', tone: 'zero' },
+                    { text: '↘', tone: 'plain' },
+                    { text: 'min (−15)', tone: 'zero' },
+                    { text: '↗', tone: 'plain' },
+                    { text: '', tone: 'plain' },
+                  ],
+                },
+              ],
+            },
+            { kind: 'para', text: R`**Conclusion** : f est croissante sur $]-\infty\,;-1]$, décroissante sur $[-1\,;2]$, puis croissante sur $[2\,;+\infty[$. Maximum local $f(-1) = 12$, minimum local $f(2) = -15$ : f′ change bien de signe aux deux zéros.` },
+          ],
+        },
+        {
+          kind: 'attention',
+          label: 'f′(a)=0 ne garantit pas un extremum',
+          text:
+            'Prends une fonction dérivable et un point intérieur, pas à un bout du domaine. Là, la condition $f\'(a)=0$ est **nécessaire** pour un extremum local : sans elle, pas d\'extremum. Mais elle ne suffit jamais à elle seule. Il faut en plus que f′ **change vraiment de signe** autour de a. Le point [[#etude-locale]] montre un cas classique où ça échoue : un point critique sans extremum, $f(x)=x^3$ en $x=0$.',
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Démonstration — en un extremum intérieur où f est dérivable, f′(a) = 0',
+          blocks: [
+            { kind: 'para', text: 'Suppose que f admet un maximum local en a, intérieur à son domaine, et que f est dérivable en a. Pour h assez proche de 0, $f(a+h) \\leq f(a)$, donc $f(a+h)-f(a) \\leq 0$.' },
+            { kind: 'para', text: '**À droite** ($h > 0$) : un nombre négatif ou nul divisé par un nombre positif, donc $\\dfrac{f(a+h)-f(a)}{h} \\leq 0$. Sa limite quand $h \\to 0^+$ vérifie donc $f\'(a) \\leq 0$.' },
+            { kind: 'para', text: '**À gauche** ($h < 0$) : on divise par un nombre négatif, donc $\\dfrac{f(a+h)-f(a)}{h} \\geq 0$. Sa limite quand $h \\to 0^-$ vérifie donc $f\'(a) \\geq 0$.' },
+            { kind: 'para', text: 'f est dérivable en a : ces deux limites sont le même nombre $f\'(a)$, qui vérifie $f\'(a) \\leq 0$ et $f\'(a) \\geq 0$. Donc $f\'(a) = 0$. Pour un minimum local, même raisonnement, inégalités inversées.' },
+            { kind: 'para', text: 'Les deux hypothèses comptent. À une borne (une extrémité) d\'un intervalle fermé, un seul côté existe (point [[#extrema-bornes]]). En un point anguleux comme $|x|$ en 0, les deux limites diffèrent et $f\'(0)$ n\'existe pas.' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'concavite',
+      number: 11,
+      title: 'Signe de f″ et concavité',
+      kicker: 'f″ > 0 : convexe (∪) ; f″ < 0 : concave (∩) ; f″ qui change de signe : point d\'inflexion',
+      titreCourt: 'Signe de f″',
+      partie: 'Signe de f′ et de f″ : étudier une fonction',
+      essentiel: [
+        '$f\'\' > 0$ : f convexe ($\\cup$) ; $f\'\' < 0$ : f concave ($\\cap$) ; un point d\'inflexion est un point où f″ change de signe.',
+        R`Avec f′, on lit l'allure : si $f' > 0$ et $f'' > 0$, la courbe monte de plus en plus vite. $f''(a) = 0$ seul ne suffit pas : pense à $x^4$ en 0.`,
+      ],
+      enTroisPhrases: [
+        R`La dérivée seconde $f''$ est la dérivée de $f'$ ; son signe donne la forme de la courbe.`,
+        R`Si $f'' > 0$, $f$ est convexe, en forme de bol ; si $f'' < 0$, elle est concave.`,
+        'Un point d\'inflexion est un point où $f\'\'$ change de signe.',
+      ],
+      origineCartes: ['signe-derivees:1', null, null],
+      origineBlocs: ['signe-derivees:4', 'signe-derivees:5', 'signe-derivees:6', null, 'signe-derivees:9', null, null, null, 'signe-derivees:13', 'signe-derivees:15'],
+      cartes: [
+        { question: 'Où est l\'erreur ? « $f\'\'(x) > 0$ sur cet intervalle, donc f y est croissante. »', reponse: 'f″ donne la **forme** (convexe, $\\cup$), pas le sens de variation, qui se lit sur f′.' },
+        { question: R`Où est l'erreur ? « $f''(0) = 0$, donc $f(x) = x^4$ a un point d'inflexion en 0. »`, reponse: R`$f''(x) = 12x^2 \geq 0$ ne change pas de signe : pas de point d'inflexion.` },
+        { question: R`$f' > 0$ et $f'' < 0$ : comment monte la courbe ?`, reponse: 'Elle monte de moins en moins vite.' },
+      ],
+      blocks: [
+        {
+          kind: 'rappel',
+          label: 'Rappel — signe de f″ ⟺ concavité de f',
+          items: [
+            'f″ est la dérivée de f′ : c\'est la **dérivée seconde** de f. $f\'\'(x) > 0$ sur un intervalle ⟹ f est **convexe** (symbole ∪). La courbe a la forme d\'un « bol » et reste au-dessus de chacune de ses tangentes.',
+            '$f\'\'(x) < 0$ sur un intervalle ⟹ f est **concave** (symbole ∩). La courbe a la forme d\'un « dôme » et reste en dessous de chacune de ses tangentes.',
+            'Un **point d\'inflexion** est un point où f″ **change de signe**. La courbe y traverse sa tangente : elle passe d\'une forme (bol ou dôme) à l\'autre.',
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'signe de f′ et de f″ sur une cubique',
+          formula: '$f(x) = x^3 - 3x$. Étudie le signe de f\'(x) et de f\'\'(x), et déduis-en variations, extremums et concavité.',
+          steps: [
+            { tag: 'dériver une première fois', text: '$f\'(x) = 3x^2-3 = 3(x-1)(x+1)$' },
+            {
+              tag: 'signe de f′ — racines en x=−1 et x=1',
+              text: '$x<-1$ : $f\'(x)>0$ (croissante) ; $-1<x<1$ : $f\'(x)<0$ (décroissante) ; $x>1$ : $f\'(x)>0$ (croissante)',
+            },
+            { tag: 'extremums — là où f′ change de signe', text: 'maximum local en $x=-1$ : $f(-1)=-1+3=2$ ; minimum local en $x=1$ : $f(1)=1-3=-2$' },
+            { tag: 'dériver une seconde fois', text: '$f\'\'(x) = 6x$' },
+          ],
+          result: {
+            tag: 'concavité et point d\'inflexion',
+            text: '$f\'\'(x)<0$ pour $x<0$ (concave, ∩) ; $f\'\'(x)>0$ pour $x>0$ (convexe, ∪) ; $f\'\'(0)=0$ avec changement de signe ⟹ **point d\'inflexion en (0;0)**.',
+          },
+          illustration: {
+            kind: 'curvePlot',
+            curves: [
+              { fn: (x) => x * x * x - 3 * x, tone: 'good', xMax: -1 },
+              { fn: (x) => x * x * x - 3 * x, tone: 'bad', xMin: -1, xMax: 1 },
+              { fn: (x) => x * x * x - 3 * x, tone: 'good', xMin: 1 },
+            ],
+            xMin: -2.5,
+            xMax: 2.5,
+            xTicks: [],
+            fixedYRange: { min: -3.5, max: 3.5 },
+            points: [
+              { x: -1, y: 2, label: 'max local (−1;2)', tone: 'good', labelPos: 'above' },
+              { x: 1, y: -2, label: 'min local (1;−2)', tone: 'bad', labelPos: 'below' },
+              { x: 0, y: 0, label: 'inflexion (0;0)', tone: 'accent', labelPos: 'right' },
+            ],
+            xAxisLabel: 'x',
+            yAxisLabel: 'f(x)',
+            caption: 'f(x)=x³−3x — vert = f′>0 (croissante), rouge = f′<0 (décroissante), point orange = inflexion',
+          },
+        },
+        {
+          kind: 'atelier',
+          tag: 'f-fprime-fseconde-widget',
+          label: 'Manipule toi-même : f, f′ et f″ côte à côte',
+          caption:
+            'Fais glisser x. La pente de la tangente à f (violet) est exactement la hauteur du point sur f′. Le signe de f″ donne la forme de f (vert : convexe ∪, orange : concave ∩). Mode « devine f′ » : esquisse f′ avant de la révéler. Mode « lecture inverse » : retrouve les variations de f à partir de f′ seule (comme au point [[#lecture-graphique-derivees]]).',
+        },
+        {
+          kind: 'attention',
+          label: 'f″(a) = 0 ne garantit pas un point d\'inflexion',
+          text: R`Pour $f(x) = x^4$, on trouve $f''(x) = 12x^2$, donc $f''(0) = 0$. Pourtant $12x^2$ reste positif des deux côtés de 0 : la courbe garde sa forme de bol. Il n'y a pas de point d'inflexion en 0. Comme pour un extremum avec f′, il faut que f″ change vraiment de signe.`,
+        },
+        {
+          kind: 'astuce',
+          label: 'Lire d\'abord f′, puis seulement f″',
+          text:
+            'Ne mélange jamais les deux lectures. Le signe de f′ renseigne sur la **direction** de la courbe (monte/descend). Le signe de f″ renseigne sur sa **forme** (bol/dôme). Un extremum se lit sur f′, un point d\'inflexion se lit sur f″. Jamais l\'inverse !',
+        },
+        {
+          kind: 'para',
+          text: R`Les deux signes se lisent ensemble. Le signe de f′ dit si la courbe monte ou descend. Le signe de f″ dit si elle le fait de plus en plus vite ou de moins en moins vite.`,
+        },
+        {
+          kind: 'featureTable',
+          headers: ['Signe de f′', 'Signe de f″', 'La courbe de f…'],
+          rows: [
+            [R`$f' > 0$`, R`$f'' > 0$`, 'monte de plus en plus vite'],
+            [R`$f' > 0$`, R`$f'' < 0$`, 'monte de moins en moins vite'],
+            [R`$f' < 0$`, R`$f'' < 0$`, 'descend de plus en plus vite'],
+            [R`$f' < 0$`, R`$f'' > 0$`, 'descend de moins en moins vite'],
+          ],
+        },
+        {
+          kind: 'illustrationGroup',
+          items: [
+            {
+              kind: 'curvePlot',
+              curves: [{ fn: (x) => x * x, tone: 'accent', xMin: 0.2, xMax: 2 }],
+              xMin: 0,
+              xMax: 2.2,
+              xTicks: [],
+              fixedYRange: { min: -0.3, max: 4.4 },
+              xAxisLabel: 'x',
+              yAxisLabel: 'y',
+              caption: R`$f' > 0$, $f'' > 0$ : monte de plus en plus vite`,
+            },
+            {
+              kind: 'curvePlot',
+              curves: [{ fn: (x) => -x * x + 4 * x, tone: 'accent', xMin: 0, xMax: 1.8 }],
+              xMin: 0,
+              xMax: 2.2,
+              xTicks: [],
+              fixedYRange: { min: -0.3, max: 4.4 },
+              xAxisLabel: 'x',
+              yAxisLabel: 'y',
+              caption: R`$f' > 0$, $f'' < 0$ : monte de moins en moins vite`,
+            },
+            {
+              kind: 'curvePlot',
+              curves: [{ fn: (x) => 4 - x * x, tone: 'accent', xMin: 0.2, xMax: 2 }],
+              xMin: 0,
+              xMax: 2.2,
+              xTicks: [],
+              fixedYRange: { min: -0.3, max: 4.4 },
+              xAxisLabel: 'x',
+              yAxisLabel: 'y',
+              caption: R`$f' < 0$, $f'' < 0$ : descend de plus en plus vite`,
+            },
+            {
+              kind: 'curvePlot',
+              curves: [{ fn: (x) => x * x - 4 * x + 4, tone: 'accent', xMin: 0, xMax: 1.8 }],
+              xMin: 0,
+              xMax: 2.2,
+              xTicks: [],
+              fixedYRange: { min: -0.3, max: 4.4 },
+              xAxisLabel: 'x',
+              yAxisLabel: 'y',
+              caption: R`$f' < 0$, $f'' > 0$ : descend de moins en moins vite`,
+            },
+          ],
+        },
+        {
           kind: 'application',
           titre: "Trouver le moment où une épidémie progresse le plus vite",
           illustrations: [
@@ -1066,25 +1650,6 @@ export const deriveesApplications: ChapterContent = {
           domaines: ['Santé publique', 'Biologie'],
         },
         {
-          kind: 'exempleLibre',
-          label: 'Dérivée à gauche et à droite : point anguleux, tangente verticale',
-          blocks: [
-            {
-              kind: 'para',
-              text:
-                'Pour savoir si f est dérivable en a, on calcule deux limites du taux d\'accroissement. On fait tendre h vers 0 par la gauche ($h < 0$), puis par la droite ($h > 0$). La fonction f est dérivable en a seulement si ces deux nombres dérivés existent (finis) et sont égaux.',
-            },
-            { kind: 'para', text: '**a.** $f(x) = |x-2|$ en $a = 2$. D\'abord $f(2) = 0$, et $|x-2|$ tend vers 0 des deux côtés : f est continue en 2.' },
-            { kind: 'para', text: 'À gauche ($h < 0$, donc $|h| = -h$) : $\\dfrac{f(2+h)-f(2)}{h} = \\dfrac{|h|}{h} = \\dfrac{-h}{h} = -1$, donc $\\lim\\limits_{h \\to 0^-} \\dfrac{f(2+h)-f(2)}{h} = -1$.' },
-            { kind: 'para', text: 'À droite ($h > 0$, donc $|h| = h$) : $\\dfrac{f(2+h)-f(2)}{h} = \\dfrac{h}{h} = 1$, donc $\\lim\\limits_{h \\to 0^+} \\dfrac{f(2+h)-f(2)}{h} = 1$.' },
-            { kind: 'para', text: 'Deux nombres dérivés finis mais différents ($-1$ et $1$) : f n\'est pas dérivable en 2. La courbe a un **point anguleux**, alors que f est continue en 2.' },
-            { kind: 'para', text: '**b.** $g(x) = \\sqrt{x}$ en $a = 0$ (g n\'est définie qu\'à droite de 0). $g(0) = 0$ et $\\sqrt{x}$ tend vers 0 quand $x \\to 0^+$ : g est continue en 0.' },
-            { kind: 'para', text: 'À droite ($h > 0$) : $\\dfrac{g(h)-g(0)}{h} = \\dfrac{\\sqrt{h}}{h} = \\dfrac{1}{\\sqrt{h}}$, qui tend vers $+\\infty$ quand $h \\to 0^+$.' },
-            { kind: 'para', text: 'Une limite infinie n\'est pas un nombre dérivé : g n\'est pas dérivable en 0. Sa courbe y a une **tangente verticale**.' },
-            { kind: 'para', text: 'Pour une fonction définie par morceaux, on prend de chaque côté de a le morceau qui s\'y applique. Si f fait un saut en a, elle n\'est même pas continue : elle ne peut pas être dérivable.' },
-          ],
-        },
-        {
           kind: 'entrainement',
           title: 'Association graphique/mots ↔ signe de f′/f″',
           generatorId: '5gen25',
@@ -1094,21 +1659,11 @@ export const deriveesApplications: ChapterContent = {
           chantier: '5e-4h',
           whereLabel: '5e (4h) → « 25. Association graphique/mots ↔ signe de f′/f″ »',
         },
-        {
-          kind: 'entrainement',
-          title: 'Dérivable ou non en a ?',
-          generatorId: '5gen75',
-          description: [
-            'Étudie la continuité d\'une fonction en a, puis ses nombres dérivés à gauche et à droite. Est-elle dérivable ? Y a-t-il un point anguleux, une tangente verticale ou un saut ? Fonctions par morceaux, |x − a| et √(x − a).',
-          ],
-          chantier: '5e-4h',
-          whereLabel: '5e (4h) → « 75. Dérivable ou non en a ? »',
-        },
       ],
     },
     {
       id: 'etude-locale',
-      number: 5,
+      number: 12,
       title: 'Étude locale (extremums et points critiques)',
       kicker: 'tableau de signes de f′, extremums locaux, point critique sans extremum, racines irrationnelles, fonction rationnelle, concavité par f″',
       titreCourt: 'Étude locale',
@@ -1148,7 +1703,7 @@ export const deriveesApplications: ChapterContent = {
           kind: 'exempleLibre',
           label: 'Exemple résolu — tableau de signes complet, 2 extremums réels',
           blocks: [
-            { kind: 'para', text: 'Reprends $f(x) = x^3-3x$ (point [[#signe-derivees]]) et dresse le tableau de signes complet de f′.' },
+            { kind: 'para', text: 'Reprends $f(x) = x^3-3x$ (point [[#concavite]]) et dresse le tableau de signes complet de f′.' },
             {
               kind: 'signTable',
               caption: 'Signe de f′(x) = 3(x−1)(x+1) et variations de f(x)=x³−3x',
@@ -1464,11 +2019,43 @@ export const deriveesApplications: ChapterContent = {
           chantier: '5e-4h',
           whereLabel: '5e (4h) → « 69. Déterminer une fonction par des conditions »',
         },
+        {
+          kind: 'exemple',
+          badge: 'un toboggan sans à-coup',
+          formula: R`Un toboggan descend de 3 m de haut sur 6 m de long. Son profil est la courbe de $f(x) = ax^3+bx^2+cx+d$, pour $x \in [0\,;6]$, en mètres. Pour glisser sans à-coup, la pente doit être nulle au départ et à l'arrivée. Trouve f.`,
+          steps: [
+            { tag: 'traduire les quatre conditions', text: R`$f(0) = 3$ ; $f(6) = 0$ ; $f'(0) = 0$ ; $f'(6) = 0$, avec $f'(x) = 3ax^2+2bx+c$` },
+            { tag: 'en x = 0', text: R`$d = 3$ et $c = 0$` },
+            { tag: 'en x = 6 — résoudre le système', text: R`$216a+36b+3 = 0$ et $108a+12b = 0$. Donc $b = -9a$, puis $-108a = -3 \iff a = \dfrac{1}{36}$ et $b = -\dfrac{1}{4}$` },
+            { tag: 'vérifier', text: R`$f'(x) = \dfrac{x^2}{12}-\dfrac{x}{2} = \dfrac{x(x-6)}{12} \leq 0$ sur $[0\,;6]$ : le toboggan ne remonte jamais` },
+          ],
+          result: {
+            tag: 'profil trouvé',
+            text: R`$f(x) = \dfrac{x^3}{36}-\dfrac{x^2}{4}+3$. La pente est la plus forte au point d'inflexion $(3\,;1{,}5)$ : $f'(3) = -0{,}75$.`,
+          },
+          illustration: {
+            kind: 'curvePlot',
+            curves: [{ fn: (x) => (x * x * x) / 36 - (x * x) / 4 + 3, tone: 'accent', xMin: 0, xMax: 6 }],
+            xMin: -0.4,
+            xMax: 6.6,
+            xTicks: [3, 6],
+            yTicks: [1.5, 3],
+            fixedYRange: { min: -0.5, max: 3.8 },
+            points: [
+              { x: 0, y: 3, label: 'départ (0;3)', tone: 'good', labelPos: 'right' },
+              { x: 3, y: 1.5, label: 'inflexion (3;1,5)', tone: 'accent', labelPos: 'right' },
+              { x: 6, y: 0, label: 'arrivée (6;0)', tone: 'good', labelPos: 'above' },
+            ],
+            xAxisLabel: 'x (m)',
+            yAxisLabel: 'hauteur (m)',
+            caption: R`Le profil du toboggan : tangente horizontale au départ et à l'arrivée, pente la plus forte au milieu.`,
+          },
+        },
       ],
     },
     {
       id: 'lecture-graphique-derivees',
-      number: 6,
+      number: 13,
       title: 'Lecture graphique — dérivées et applications',
       kicker: 'lire directement sur un graphique de f : variations, extremums, concavité — sans calcul',
       titreCourt: 'Lecture graphique',
@@ -1497,14 +2084,14 @@ export const deriveesApplications: ChapterContent = {
         {
           kind: 'para',
           text:
-            'Toutes les notions des points [[#signe-derivees,#etude-locale]] se lisent directement sur un graphique de f. Tu n\'as besoin de calculer **aucune** dérivée : il suffit de reconnaître les formes.',
+            'Toutes les notions des points [[#sens-variation,#concavite,#etude-locale]] se lisent directement sur un graphique de f. Tu n\'as besoin de calculer **aucune** dérivée : il suffit de reconnaître les formes.',
         },
         {
           kind: 'methode',
           label: 'Ce qu\'il faut repérer sur un graphique de f',
           items: [
             'La courbe **monte** ⟹ f′>0 sur cet intervalle. La courbe **descend** ⟹ f′<0.',
-            'Un sommet (pic ou creux), là où la courbe change de direction ⟹ extremum local. Si la courbe est lisse en ce point, f′ y vaut 0 et change de signe. En un point anguleux, f′ n\'existe pas (point [[#signe-derivees]]).',
+            'Un sommet (pic ou creux), là où la courbe change de direction ⟹ extremum local. Si la courbe est lisse en ce point, f′ y vaut 0 et change de signe. En un point anguleux, f′ n\'existe pas (point [[#derivabilite]]).',
             'La courbe a la forme d\'un « bol » (au-dessus de ses tangentes) ⟹ convexe, f″>0. La forme d\'un « dôme » (en dessous de ses tangentes) ⟹ concave, f″<0.',
             'Le point où la courbe passe de « bol » à « dôme » (ou l\'inverse) ⟹ point d\'inflexion.',
           ],
@@ -1660,11 +2247,43 @@ export const deriveesApplications: ChapterContent = {
           chantier: '5e-4h',
           whereLabel: '5e (4h) → « 74. Du graphique de f′ aux variations de f »',
         },
+        {
+          kind: 'exemple',
+          badge: "qui est f, qui est f′ ?",
+          formula: R`Les deux courbes $C_1$ et $C_2$ ci-dessous représentent une fonction f et sa dérivée f′. On ne dit pas laquelle est laquelle. Retrouve-les par simple lecture.`,
+          steps: [
+            { tag: 'repérer les sommets lisses de C₁', text: R`$C_1$ a un maximum en $x = -1$ et un minimum en $x = 1$ : sa tangente y est horizontale` },
+            { tag: 'que fait C₂ en ces abscisses ?', text: R`$C_2$ coupe l'axe des abscisses en $-1$ et en $1$ : elle vaut 0 là où la pente de $C_1$ est nulle` },
+            { tag: 'contrôler avec les signes', text: R`$C_2$ est positive avant $-1$ et après $1$, là où $C_1$ monte. Elle est négative entre les deux, là où $C_1$ descend.` },
+          ],
+          result: {
+            tag: 'conclusion',
+            text: R`$C_1$ est la courbe de f et $C_2$ celle de f′. Ici, $f(x) = \dfrac{x^3}{3}-x$ et $f'(x) = x^2-1$.`,
+          },
+          illustration: {
+            kind: 'curvePlot',
+            curves: [
+              { fn: (x) => (x * x * x) / 3 - x, tone: 'accent', xMin: -2.4, xMax: 2.4 },
+              { fn: (x) => x * x - 1, tone: 'good', xMin: -2.15, xMax: 2.15 },
+            ],
+            xMin: -2.6,
+            xMax: 2.6,
+            xTicks: [-1, 1],
+            fixedYRange: { min: -2.2, max: 3.8 },
+            textLabels: [
+              { x: -2.45, y: -1.9, text: 'C₁', tone: 'accent', anchor: 'start' },
+              { x: -1.55, y: 3.1, text: 'C₂', tone: 'good', anchor: 'end' },
+            ],
+            xAxisLabel: 'x',
+            yAxisLabel: 'y',
+            caption: R`Deux courbes : $C_1$ en orange, $C_2$ en vert. Les zéros de $C_2$ tombent sous les sommets de $C_1$.`,
+          },
+        },
       ],
     },
     {
       id: 'etudier-fonction',
-      number: 7,
+      number: 14,
       title: 'Étudier une fonction',
       kicker: 'domaine → limites/asymptotes → f′ et variations → f″ et concavité → coordonnées → graphique',
       titreCourt: 'Étude complète',
@@ -1769,7 +2388,7 @@ export const deriveesApplications: ChapterContent = {
           kind: 'astuce',
           label: 'Réutilise l\'étude des limites sans la refaire',
           text:
-            'Le domaine et la nature de l\'asymptote verticale suivent **exactement** les techniques de [[5e-4h/limites-asymptotes#etude-complete]]. Vraie asymptote ou point vide ? On le décide par le test du numérateur. L\'asymptote oblique se trouve par division euclidienne ou par la méthode des limites ([[5e-4h/limites-asymptotes#calcul-asymptote-oblique]]). L\'étude complète ajoute seulement f′, f″ et leurs tableaux de signes à ce que tu sais déjà.',
+            'Le domaine et la nature de l\'asymptote verticale suivent **exactement** les techniques de [[5e-4h/limites-asymptotes#etude-complete]]. Vraie asymptote ou point vide ? On simplifie la fraction, puis on calcule la limite : finie, c\'est un point vide ; infinie, c\'est une asymptote verticale. L\'asymptote oblique se trouve par division euclidienne ou par la méthode des limites ([[5e-4h/limites-asymptotes#calcul-asymptote-oblique]]). L\'étude complète ajoute seulement f′, f″ et leurs tableaux de signes à ce que tu sais déjà.',
         },
         {
           kind: 'exemple',
@@ -1851,7 +2470,7 @@ export const deriveesApplications: ChapterContent = {
     },
     {
       id: 'optimisation-geometrique',
-      number: 8,
+      number: 15,
       title: 'Optimisation géométrique',
       kicker: 'maximiser/minimiser une aire ou un volume sous contrainte, dérivée nulle au point optimal',
       titreCourt: 'Optimisation géométrique',
@@ -2072,11 +2691,26 @@ export const deriveesApplications: ChapterContent = {
           ],
           whereLabel: '5e (4h) → « 71. Optimisation : distance et temps minimaux »',
         },
+        {
+          kind: 'exemple',
+          badge: 'le chemin le plus rapide : ramer, puis marcher',
+          formula: R`Une barque est à 3 km du rivage, en face du point H. Un village V est sur le rivage, à 6 km de H. On rame à 3 km/h et on marche à 5 km/h. En quel point M du rivage faut-il accoster pour arriver au village le plus vite possible ?`,
+          steps: [
+            { tag: 'une seule variable : x = HM, avec x ∈ [0 ; 6]', text: R`trajet en barque : $\sqrt{9+x^2}$ km (Pythagore) ; trajet à pied : $6-x$ km` },
+            { tag: 'durée en heures — t = d ⁄ v sur chaque morceau', text: R`$T(x) = \dfrac{\sqrt{9+x^2}}{3}+\dfrac{6-x}{5}$` },
+            { tag: 'dériver (règle de la chaîne) et résoudre T′(x) = 0', text: R`$T'(x) = \dfrac{x}{3\sqrt{9+x^2}}-\dfrac{1}{5} = 0 \iff 5x = 3\sqrt{9+x^2} \iff 16x^2 = 81 \iff x = \dfrac{9}{4}$` },
+            { tag: 'nature, puis bornes', text: R`$T' < 0$ avant $\dfrac{9}{4}$ et $T' > 0$ après : c'est un minimum. Aux bornes, $T(0) = 2{,}2$ h et $T(6) = \sqrt{5} \approx 2{,}24$ h.` },
+          ],
+          result: {
+            tag: 'conclusion',
+            text: R`Il faut accoster à 2,25 km de H : on rame 3,75 km, puis on marche 3,75 km. Durée minimale : $1{,}25+0{,}75 = 2$ heures.`,
+          },
+        },
       ],
     },
     {
       id: 'contexte-economique',
-      number: 9,
+      number: 16,
       title: 'Contexte économique',
       kicker: 'coût marginal = dérivée du coût total ; profit maximal ; interprétation économique de f\'',
       titreCourt: 'Contexte économique',
@@ -2197,7 +2831,7 @@ export const deriveesApplications: ChapterContent = {
           kind: 'exempleLibre',
           label: 'Démonstration — bénéfice maximal : Rm = Cm ; coût moyen minimal : coût marginal = coût moyen',
           blocks: [
-            { kind: 'para', text: '**a.** Le bénéfice $B(x) = R(x)-C(x)$ est dérivable. En un maximum intérieur, $B\'(x) = 0$ (point [[#signe-derivees]]) : $R\'(x)-C\'(x) = 0$, donc $R\'(x) = C\'(x)$. La recette marginale égale le coût marginal.' },
+            { kind: 'para', text: '**a.** Le bénéfice $B(x) = R(x)-C(x)$ est dérivable. En un maximum intérieur, $B\'(x) = 0$ (point [[#sens-variation]]) : $R\'(x)-C\'(x) = 0$, donc $R\'(x) = C\'(x)$. La recette marginale égale le coût marginal.' },
             { kind: 'para', text: '**b.** Le coût moyen $C_M(q) = \\dfrac{C(q)}{q}$ est un quotient. Avec $u = C$ et $v = q$, la règle du quotient donne $C_M\'(q) = \\dfrac{C\'(q) \\cdot q-C(q) \\cdot 1}{q^2}$.' },
             { kind: 'para', text: 'En un minimum intérieur, $C_M\'(q) = 0$, donc $q\\,C\'(q) = C(q)$. On obtient $C\'(q) = \\dfrac{C(q)}{q} = C_M(q)$ : le coût marginal égale le coût moyen.' },
             { kind: 'para', text: 'Dans les deux cas, l\'égalité n\'est qu\'une condition nécessaire. La nature de l\'extremum se vérifie par le signe de $B\'$ ou de $C_M\'$.' },
@@ -2269,7 +2903,7 @@ export const deriveesApplications: ChapterContent = {
     },
     {
       id: 'extrema-bornes',
-      number: 10,
+      number: 17,
       title: 'Extrema en contexte borné',
       kicker: 'sur un intervalle fermé [a;b] : comparer les extremums locaux et les valeurs aux bornes',
       titreCourt: 'Extremums sur [a ; b]',
@@ -2381,7 +3015,7 @@ export const deriveesApplications: ChapterContent = {
     },
     {
       id: 'vitesse-position',
-      number: 11,
+      number: 18,
       title: 'Vitesse et position',
       kicker: 's(t) position, v(t)=s\'(t) vitesse, a(t)=v\'(t)=s\'\'(t) accélération',
       titreCourt: 'Vitesse et position',
@@ -2408,7 +3042,7 @@ export const deriveesApplications: ChapterContent = {
           kind: 'rappel',
           label: 'Rappel — dériver la position donne la vitesse, dériver la vitesse donne l\'accélération',
           items: [
-            'Un **mobile**, c\'est un objet qui se déplace. Prends un mouvement en ligne droite, décrit par une position $s(t)$ (en mètres, t en secondes). La **vitesse** est $v(t) = s\'(t)$ et l\'**accélération** est $a(t) = v\'(t) = s\'\'(t)$. L\'accélération dit de combien la vitesse change à chaque seconde. C\'est la même logique que le sens de variation (point [[#signe-derivees]]), appliquée à la physique. La vitesse v est la dérivée de la **position**, l\'accélération a est la dérivée de la **vitesse**.',
+            'Un **mobile**, c\'est un objet qui se déplace. Prends un mouvement en ligne droite, décrit par une position $s(t)$ (en mètres, t en secondes). La **vitesse** est $v(t) = s\'(t)$ et l\'**accélération** est $a(t) = v\'(t) = s\'\'(t)$. L\'accélération dit de combien la vitesse change à chaque seconde. C\'est la même logique que le sens de variation (point [[#sens-variation]]), appliquée à la physique. La vitesse v est la dérivée de la **position**, l\'accélération a est la dérivée de la **vitesse**.',
           ],
         },
         {
@@ -2471,7 +3105,7 @@ export const deriveesApplications: ChapterContent = {
           rows: [
             ['Distance parcourue', 'temps', 'vitesse instantanée'],
             ['Volume', 'temps', 'débit'],
-            ['Coût de production', 'quantité produite', 'coût marginal (section 9)'],
+            ['Coût de production', 'quantité produite', 'coût marginal (point [[#contexte-economique]])'],
             ['Concentration d\'un produit de réaction', 'temps', 'vitesse de réaction (pour un réactif, l\'opposé de la dérivée : sa concentration diminue)'],
             ['Longueur d\'une barre métallique', 'température', 'allongement par degré : $\\alpha \\cdot L_0$ (α = coefficient de dilatation)'],
           ],
@@ -2491,7 +3125,7 @@ export const deriveesApplications: ChapterContent = {
           kind: 'astuce',
           label: 'La position est extrémale exactement quand v=0',
           text:
-            'Comme pour tout extremum (point [[#signe-derivees]]), la position s(t) est maximale ou minimale quand sa dérivée v(t) s\'annule **et** change de signe. Repère toujours ce moment en premier : il organise toute l\'interprétation du mouvement.',
+            'Comme pour tout extremum (point [[#sens-variation]]), la position s(t) est maximale ou minimale quand sa dérivée v(t) s\'annule **et** change de signe. Repère toujours ce moment en premier : il organise toute l\'interprétation du mouvement.',
         },
         {
           kind: 'exemple',
@@ -2578,6 +3212,7 @@ export const deriveesApplications: ChapterContent = {
       {
         title: 'Nombre dérivé & tangente',
         formulas: [
+          { text: R`$\dfrac{\Delta y}{\Delta x} = \dfrac{f(a+h)-f(a)}{h}$`, condition: 'taux moyen de variation entre a et a + h : pente de la sécante' },
           { text: '$f\'(a) = \\displaystyle\\lim_{h \\to 0} \\dfrac{f(a+h)-f(a)}{h}$' },
           { text: '$y = f(a) + f\'(a)(x-a)$', condition: 'équation de la tangente en x=a' },
           { text: '$f\'(a) = 0$', condition: 'tangente horizontale en x=a' },
@@ -2660,6 +3295,7 @@ export const deriveesApplications: ChapterContent = {
 
   recap: {
     items: [
+      R`**Taux de variation** — $\dfrac{\Delta y}{\Delta x} = \dfrac{f(a+h)-f(a)}{h}$ : le taux moyen entre $a$ et $a+h$, la pente de la sécante. Il s'exprime en unité de $y$ par unité de $x$.`,
       '**Définition de** $\\boldsymbol{f\'(a)}$ — la limite du taux d\'accroissement ' +
         '$\\dfrac{f(a+h)-f(a)}{h}$ quand $h \\to 0$ ([[5e-4h/limites-asymptotes#limite-en-un-reel]]). C\'est la pente de la tangente ' +
         'en $a$.',
@@ -2690,7 +3326,7 @@ export const deriveesApplications: ChapterContent = {
       title: 'Quiz vrai ou faux — tout le chapitre',
       generatorId: '5gen43',
       description: [
-        '10 thèmes de 35 affirmations, un par section : définition, tangentes, règles de ' +
+        '10 thèmes de 35 affirmations : définition, tangentes, règles de ' +
           'dérivation, signe de f′ et f″, étude locale et lecture graphique, étude complète, ' +
           'optimisation, économie, intervalle fermé, mouvement. Choisis un thème, réponds vrai ou ' +
           'faux — la justification est toujours révélée.',
@@ -2701,3 +3337,4 @@ export const deriveesApplications: ChapterContent = {
   },
   lexique: lexiqueDeriveesApplications,
 }
+
