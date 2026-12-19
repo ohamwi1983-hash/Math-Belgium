@@ -4,7 +4,7 @@ import type { EtapeCorrection, LigneCalcul } from "../../../export/genererFeuill
 import { calcul, ligne, piege, resultat, utilise, verification } from "../../../export/corrigeTableau";
 import type { ExercicePositionAsymptote } from "../../core5e/asymptoteOblique.types";
 import { cotesAttendus, ORDRE_POSITION, pointRecoupementAttendu, type PhasePositionAsymptote } from "../../moteur5e/sessionPositionAsymptote";
-import { COURS_OBLIQUE, finaliser, fracL, mulP, par, polyFacteur, polyLatex, subP, t, f } from "../../ui5e/corrigeLimites";
+import { COURS_ASYMPTOTE_OBLIQUE, finaliser, fracL, mulP, par, polyFacteur, polyLatex, subP, t, f } from "../../ui5e/corrigeLimites";
 import { dLatex, droiteLatex, ecartLatex, pLatex, phraseCotes, phraseVerdict, pointLatex, qPoly, rLatex } from "../../ui5e/formatPositionAsymptote";
 import { normaliserLimites } from "../../../../lib/notationLog";
 
@@ -79,7 +79,7 @@ function etapes(e: ExercicePositionAsymptote): EtapeCorrection[] {
     ligne(`P(x)-${qFois}=${polyLatex(subP(e.coeffsP, QD))}`, "on soustrait terme à terme"),
   ];
   const a: EtapeCorrection[] = [
-    utilise("a", [t("Pour comparer la courbe de f à la droite "), f(`d\\ :\\ ${droiteLatex(e)}`), t(", on étudie l'écart "), f(ec), t(" ; on le réduit au même dénominateur "), f("D(x)"), t(` ${COURS_OBLIQUE}.`)]),
+    utilise("a", [t("Pour comparer la courbe de f à la droite "), f(`d\\ :\\ ${droiteLatex(e)}`), t(", on étudie l'écart "), f(ec), t(" ; on le réduit au même dénominateur "), f("D(x)"), t(` ${COURS_ASYMPTOTE_OBLIQUE}.`)]),
     calcul("a", lignesA),
     resultat("a", [f(`${ec}=${fracR}`)]),
     piege("a", [t("Le signe − porte sur tout le produit "), f(e.a === 0 ? `${par(e.b)}\\cdot D(x)` : `${nomDroite}\\cdot D(x)`), t(" : on change le signe de chacun de ses termes.")]),
@@ -99,7 +99,7 @@ function etapes(e: ExercicePositionAsymptote): EtapeCorrection[] {
     lignesB.push(ligne(`${ec}=${fracR}${e.s > 0 ? ">" : "<"}0`, "quotient de deux nombres " + (e.s > 0 ? "positifs" : "de signes contraires")));
   }
   const b: EtapeCorrection[] = [
-    utilise("b", [t("Le signe de "), f(ec), t(" donne la position : positif, la courbe est au-dessus de d ; négatif, en dessous ; nul, point commun. Signe d'un quotient : celui du numérateur et celui du dénominateur "), t(COURS_OBLIQUE), t(".")]),
+    utilise("b", [t("Le signe de "), f(ec), t(" donne la position : positif, la courbe est au-dessus de d ; négatif, en dessous ; nul, point commun. Signe d'un quotient : celui du numérateur et celui du dénominateur "), t(COURS_ASYMPTOTE_OBLIQUE), t(".")]),
     calcul("b", lignesB),
     { ...resultat("b", [...phraseVerdict(e), t(" Tableau de signes :")]), figureHtml: tableauSignesPositionHtml(e) },
     piege("b", [t("Une asymptote horizontale ou oblique peut être recoupée : seule l'étude du signe le dit.")]),

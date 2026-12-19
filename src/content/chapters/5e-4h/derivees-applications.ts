@@ -35,7 +35,8 @@ export const deriveesApplications: ChapterContent = {
         { question: '$f(x) = \\sqrt{x}$ : comment simplifier le taux d\'accroissement par h ?', reponse: 'On multiplie par l\'expression conjuguée $\\sqrt{x+h}+\\sqrt{x}$ : il reste $\\dfrac{1}{\\sqrt{x+h}+\\sqrt{x}}$.' },
       ],
       utilise: [
-        { cible: '5e-4h/limites-asymptotes#limites-calcul', poids: 'indispensable', rappel: '$\\lim\\limits_{x \\to a} f(x) = L$ : f(x) se rapproche d\'autant plus de L que x se rapproche de a. Si la limite à gauche et la limite à droite diffèrent, la limite en a n\'existe pas. Trois formes indéterminées : $\\dfrac{0}{0}$, on factorise et on simplifie ; $\\dfrac{\\infty}{\\infty}$, on met en évidence le terme de plus haut degré ; $\\infty-\\infty$, terme dominant ou expression conjuguée s\'il y a des racines.' },
+        { cible: '5e-4h/limites-asymptotes#limite-en-un-reel', poids: 'indispensable', rappel: '$\\lim\\limits_{x \\to a} f(x) = L$ : f(x) se rapproche d\'autant plus de L que x se rapproche de a. Si la limite à gauche et la limite à droite diffèrent, la limite en a n\'existe pas.' },
+        { cible: '5e-4h/limites-asymptotes#operations-limites', poids: 'indispensable', rappel: 'Trois formes indéterminées : $\\dfrac{0}{0}$, on factorise et on simplifie ; $\\dfrac{\\infty}{\\infty}$, on met en évidence le terme de plus haut degré ; $\\infty-\\infty$, terme dominant ou expression conjuguée s\'il y a des racines.' },
       ],
       blocks: [
         { kind: 'video', title: 'Calculer f′(a) par la définition : taux d\'accroissement, sécante et tangente', youtubeId: 'H1pEUBMk200' },
@@ -49,7 +50,7 @@ export const deriveesApplications: ChapterContent = {
           kind: 'rappel',
           label: 'Rappel — définition du nombre dérivé',
           items: [
-            'Le **taux d\'accroissement** de f entre a et a+h, c\'est $\\dfrac{f(a+h)-f(a)}{h}$. C\'est la pente de la **sécante** : la droite qui relie les points (a;f(a)) et (a+h;f(a+h)). Fais tendre h vers 0, comme pour une limite ([[5e-4h/limites-asymptotes#limites-calcul]]). « Tendre vers 0 », c\'est se rapprocher de 0 autant qu\'on veut, sans jamais l\'atteindre. La limite de ce taux, c\'est le **nombre dérivé** f′(a) : $f\'(a) = \\displaystyle\\lim_{h \\to 0} \\dfrac{f(a+h)-f(a)}{h}$.',
+            'Le **taux d\'accroissement** de f entre a et a+h, c\'est $\\dfrac{f(a+h)-f(a)}{h}$. C\'est la pente de la **sécante** : la droite qui relie les points (a;f(a)) et (a+h;f(a+h)). Fais tendre h vers 0, comme pour une limite ([[5e-4h/limites-asymptotes#limite-en-un-reel]]). « Tendre vers 0 », c\'est se rapprocher de 0 autant qu\'on veut, sans jamais l\'atteindre. La limite de ce taux, c\'est le **nombre dérivé** f′(a) : $f\'(a) = \\displaystyle\\lim_{h \\to 0} \\dfrac{f(a+h)-f(a)}{h}$.',
           ],
         },
         {
@@ -131,13 +132,13 @@ export const deriveesApplications: ChapterContent = {
           kind: 'attention',
           label: 'Ne jamais remplacer h par 0 avant d\'avoir simplifié',
           text:
-            'Le taux d\'accroissement brut $\\dfrac{f(a+h)-f(a)}{h}$ vaut toujours $\\frac{0}{0}$ en $h=0$. C\'est une forme indéterminée ([[5e-4h/limites-asymptotes#limites-calcul]]) : telle quelle, elle ne permet pas de conclure. Il faut donc d\'abord **simplifier** par h, avant de faire tendre h vers 0. On factorise, ou on utilise l\'expression conjuguée pour une racine. Jamais l\'inverse !',
+            'Le taux d\'accroissement brut $\\dfrac{f(a+h)-f(a)}{h}$ vaut toujours $\\frac{0}{0}$ en $h=0$. C\'est une forme indéterminée ([[5e-4h/limites-asymptotes#operations-limites]]) : telle quelle, elle ne permet pas de conclure. Il faut donc d\'abord **simplifier** par h, avant de faire tendre h vers 0. On factorise, ou on utilise l\'expression conjuguée pour une racine. Jamais l\'inverse !',
         },
         {
           kind: 'astuce',
           label: 'La même méthode, même avec une racine',
           text:
-            'Pour $f(x)=\\sqrt{x}$, le taux d\'accroissement brut donne lui aussi la forme $\\frac{0}{0}$. Il se simplifie avec l\'expression conjuguée ([[5e-4h/limites-asymptotes#limites-calcul]]) : la même expression, avec un + au lieu du − devant la racine. La méthode générale ne change jamais. Seule la technique de simplification s\'adapte à la forme de f.',
+            'Pour $f(x)=\\sqrt{x}$, le taux d\'accroissement brut donne lui aussi la forme $\\frac{0}{0}$. Il se simplifie avec l\'expression conjuguée ([[5e-4h/limites-asymptotes#expression-conjuguee]]) : la même expression, avec un + au lieu du − devant la racine. La méthode générale ne change jamais. Seule la technique de simplification s\'adapte à la forme de f.',
         },
         {
           kind: 'exemple',
@@ -861,7 +862,7 @@ export const deriveesApplications: ChapterContent = {
         { question: 'La tangente en a est verticale : a-t-on $f\'(a) = 0$ ?', reponse: 'Non : le taux d\'accroissement tend vers $\\pm\\infty$, f′(a) n\'existe pas. $f\'(a) = 0$ donne une tangente horizontale.' },
       ],
       utilise: [
-        { cible: '5e-4h/limites-asymptotes#limites-calcul', poids: 'utile', rappel: '$\\lim\\limits_{x \\to a} f(x) = L$ : f(x) se rapproche d\'autant plus de L que x se rapproche de a. Si la limite à gauche et la limite à droite diffèrent, la limite en a n\'existe pas.' },
+        { cible: '5e-4h/limites-asymptotes#limite-en-un-reel', poids: 'utile', rappel: '$\\lim\\limits_{x \\to a} f(x) = L$ : f(x) se rapproche d\'autant plus de L que x se rapproche de a. Si la limite à gauche et la limite à droite diffèrent, la limite en a n\'existe pas.' },
       ],
       blocks: [
         { kind: 'video', title: 'Signe de f′ et de f″ : variations, extremums, concavité, point d\'inflexion', youtubeId: 'oSM5X-KVRrk' },
@@ -1683,8 +1684,8 @@ export const deriveesApplications: ChapterContent = {
         { question: 'Extremums de $f(x) = x^3-3x^2+4$ ?', reponse: '$f\'(x) = 3x(x-2)$ : maximum local $(0\\,;4)$, minimum local $(2\\,;0)$.' },
       ],
       utilise: [
-        { cible: '5e-4h/limites-asymptotes#etude-complete', poids: 'indispensable', rappel: 'Dans l\'ordre : domaine ; pour chaque valeur exclue, teste le numérateur ; degrés ; limites à chaque borne ; recoupement ; synthèse. Un point vide n\'est **pas** une asymptote verticale : si le numérateur s\'annule aussi, on simplifie et la limite est finie.' },
-        { cible: '5e-4h/limites-asymptotes#asymptote-oblique', poids: 'indispensable', rappel: '$a = \\lim\\limits_{x \\to \\pm\\infty} \\dfrac{f(x)}{x}$, puis $b = \\lim\\limits_{x \\to \\pm\\infty} [f(x) - ax]$ ; ou la division euclidienne : l\'asymptote est le quotient, jamais le reste.' },
+        { cible: '5e-4h/limites-asymptotes#etude-complete', poids: 'indispensable', rappel: 'Dans l\'ordre : domaine ; pour chaque valeur exclue, teste le numérateur ; degrés ; limites à chaque borne ; recoupement ; synthèse. Un point vide n\'est **pas** une asymptote verticale : si le numérateur s\'annule aussi, simplifie, puis calcule la limite : finie, c\'est un point vide ; infinie, c\'est une asymptote verticale.' },
+        { cible: '5e-4h/limites-asymptotes#calcul-asymptote-oblique', poids: 'indispensable', rappel: '$a = \\lim\\limits_{x \\to \\pm\\infty} \\dfrac{f(x)}{x}$, puis $b = \\lim\\limits_{x \\to \\pm\\infty} [f(x) - ax]$ ; ou la division euclidienne : l\'asymptote est le quotient, jamais le reste.' },
       ],
       blocks: [
         { kind: 'video', title: 'Étudier une fonction : démarche complète, tableau de variations, asymptotes et synthèse', youtubeId: 'R-cGVkXmkxI' },
@@ -1768,7 +1769,7 @@ export const deriveesApplications: ChapterContent = {
           kind: 'astuce',
           label: 'Réutilise l\'étude des limites sans la refaire',
           text:
-            'Le domaine et la nature de l\'asymptote verticale suivent **exactement** les techniques de [[5e-4h/limites-asymptotes#etude-complete]]. Vraie asymptote ou point vide ? On le décide par le test du numérateur. L\'asymptote oblique se trouve par division euclidienne ou par la méthode des limites ([[5e-4h/limites-asymptotes#asymptote-oblique]]). L\'étude complète ajoute seulement f′, f″ et leurs tableaux de signes à ce que tu sais déjà.',
+            'Le domaine et la nature de l\'asymptote verticale suivent **exactement** les techniques de [[5e-4h/limites-asymptotes#etude-complete]]. Vraie asymptote ou point vide ? On le décide par le test du numérateur. L\'asymptote oblique se trouve par division euclidienne ou par la méthode des limites ([[5e-4h/limites-asymptotes#calcul-asymptote-oblique]]). L\'étude complète ajoute seulement f′, f″ et leurs tableaux de signes à ce que tu sais déjà.',
         },
         {
           kind: 'exemple',
@@ -2660,7 +2661,7 @@ export const deriveesApplications: ChapterContent = {
   recap: {
     items: [
       '**Définition de** $\\boldsymbol{f\'(a)}$ — la limite du taux d\'accroissement ' +
-        '$\\dfrac{f(a+h)-f(a)}{h}$ quand $h \\to 0$ ([[5e-4h/limites-asymptotes#limites-calcul]]). C\'est la pente de la tangente ' +
+        '$\\dfrac{f(a+h)-f(a)}{h}$ quand $h \\to 0$ ([[5e-4h/limites-asymptotes#limite-en-un-reel]]). C\'est la pente de la tangente ' +
         'en $a$.',
       '**Tangente** — $y=f(a)+f\'(a)(x-a)$. Horizontale ⟺ $f\'(a)=0$. Près du point de contact, elle ne touche la courbe qu\'en ce point, mais elle peut la recouper plus loin. Une même droite peut même être tangente en deux points. Près de $a$, elle approche $f$ : $f(a+h) \\approx f(a)+f\'(a)\\,h$.',
       '**Fonction dérivée** — règles de la somme, du produit ($u\'v+uv\'$), du quotient ' +

@@ -3,7 +3,7 @@ import { calcul, ligne, piege, resultat, utilise, verification } from "../../../
 import type { ExerciceClubLoisirs, ExerciceEauSalee, ExerciceLimitesContexte, ExercicePopulation, ExercicePrixRevient } from "../../core5e/limitesContexte.types";
 import { ordreComplet, type PhaseLimitesContexte } from "../../moteur5e/typesLimitesContexte";
 import { concentrationLatex, valeurClubReelle, formatReponseAttendueTexte, formatTermesDonneesLatex, nombreTexte } from "../../ui5e/formatLimitesContexte";
-import { COURS_CONTEXTE, COURS_LIMITES, decL, egalOuApprox, estExact, finaliser, fracBrute, fracL, lim, nbT, par, pgcd, t, f } from "../../ui5e/corrigeLimites";
+import { COURS_ASYMPTOTE_OBLIQUE, COURS_CONTEXTE_LIMITES, COURS_OPERATIONS_LIMITES, COURS_RATIONNELLE_INFINI, decL, egalOuApprox, estExact, finaliser, fracBrute, fracL, lim, nbT, par, pgcd, t, f } from "../../ui5e/corrigeLimites";
 
 /**
  * Corrigé détaillé « comme au tableau » de 5gen23 (limites et asymptotes en contexte) — règle
@@ -65,7 +65,7 @@ function etapesPrixRevient(e: ExercicePrixRevient): EtapeCorrection[] {
   const L = lim("+\\infty");
   const unite = e.contexte.unitePluriel;
   return [
-    utilise("a", [t("Quand "), f("x\\to+\\infty"), t(", un terme "), f("\\dfrac{k}{x}"), t(` (k constant) tend vers 0 ; la limite d'une somme est la somme des limites ${COURS_LIMITES}.`)]),
+    utilise("a", [t("Quand "), f("x\\to+\\infty"), t(", un terme "), f("\\dfrac{k}{x}"), t(` (k constant) tend vers 0 ; la limite d'une somme est la somme des limites ${COURS_OPERATIONS_LIMITES}.`)]),
     calcul("a", [
       ligne(`${L} C_u(x)=${L}\\left(${b}+\\dfrac{${a}}{x}\\right)`, "on remplace Cᵤ(x)"),
       ligne(`=${b}+${L}\\dfrac{${a}}{x}`, "limite d'une somme"),
@@ -73,7 +73,7 @@ function etapesPrixRevient(e: ExercicePrixRevient): EtapeCorrection[] {
       ligne(`=${b}`),
     ]),
     resultat("a", [f(`${L} C_u(x)=${b}`), t(` : la droite y = ${b} est asymptote horizontale.`)]),
-    utilise("b", [t("On compare "), f("C_u(x)"), t(" à sa limite : le signe de l'écart dit si la courbe est au-dessus ou en dessous, et l'écart qui diminue dit dans quel sens elle évolue "), t(COURS_CONTEXTE), t(".")]),
+    utilise("b", [t("On compare "), f("C_u(x)"), t(" à sa limite : le signe de l'écart dit si la courbe est au-dessus ou en dessous, et l'écart qui diminue dit dans quel sens elle évolue "), t(COURS_CONTEXTE_LIMITES), t(".")]),
     calcul("b", [
       ligne(`C_u(x)-${b}=\\dfrac{${a}}{x}`, "écart entre le coût unitaire et la limite"),
       ligne(`\\dfrac{${a}}{x}>0`, `pour x > 0 : le coût unitaire reste au-dessus de ${b} €`),
@@ -81,7 +81,7 @@ function etapesPrixRevient(e: ExercicePrixRevient): EtapeCorrection[] {
     ]),
     resultat("b", [t(formatReponseAttendueTexte(e, "interpreter") ?? "")]),
     piege("b", [t(`Le coût unitaire s'approche de ${b} € sans jamais l'atteindre : l'écart `), f(`\\frac{${a}}{x}`), t(" n'est jamais nul.")]),
-    utilise("c", [t("Une asymptote n'a de sens dans le contexte que si les valeurs de x proches de 0 appartiennent au domaine réel du problème "), t(COURS_CONTEXTE), t(".")]),
+    utilise("c", [t("Une asymptote n'a de sens dans le contexte que si les valeurs de x proches de 0 appartiennent au domaine réel du problème "), t(COURS_CONTEXTE_LIMITES), t(".")]),
     calcul("c", [ligne(`x\\geq ${seuil}`, `nombre minimal accepté : ${seuil} ${unite}`), ligne(`0<${seuil}`, "x = 0 (et les valeurs proches de 0) sont hors du domaine réel")]),
     resultat("c", [t(formatReponseAttendueTexte(e, "vaSens") ?? "")]),
     piege("c", [t("Mathématiquement, x = 0 est une asymptote verticale de la courbe ; dans le contexte, ces valeurs n'existent pas.")]),
@@ -101,11 +101,11 @@ function etapesEauSalee(e: ExerciceEauSalee): EtapeCorrection[] {
   const Ct = concentrationLatex(e);
   const L = lim("+\\infty", "t");
   return [
-    utilise("a", [t(`La concentration est la quantité ${e.contexte.quantitePhrase} divisée par le volume total, au même instant : `), f("C(t)=\\dfrac{Q(t)}{V(t)}"), t(` ${COURS_CONTEXTE}.`)]),
+    utilise("a", [t(`La concentration est la quantité ${e.contexte.quantitePhrase} divisée par le volume total, au même instant : `), f("C(t)=\\dfrac{Q(t)}{V(t)}"), t(` ${COURS_CONTEXTE_LIMITES}.`)]),
     calcul("a", [ligne("C(t)=\\dfrac{Q(t)}{V(t)}", "concentration = quantité / volume"), ligne(`=${Ct}`, [t("on remplace "), f(Q), t(" et "), f(V)])]),
     resultat("a", [f(`C(t)=${Ct}`)]),
     piege("a", [t("On divise par le volume total V(t), et non par le seul volume ajouté.")]),
-    utilise("b", [t("Forme "), f("\\frac{\\infty}{\\infty}"), t(" : on divise le numérateur et le dénominateur par t, puis "), f("\\frac{k}{t}\\to 0"), t(` ${COURS_LIMITES}.`)]),
+    utilise("b", [t("Forme "), f("\\frac{\\infty}{\\infty}"), t(" : on divise le numérateur et le dénominateur par t, puis "), f("\\frac{k}{t}\\to 0"), t(` ${COURS_RATIONNELLE_INFINI}.`)]),
     calcul("b", [
       ligne(`C(t)=\\dfrac{${cr}}{\\frac{${v0}}{t}+${r}}`, "on divise numérateur et dénominateur par t"),
       ligne(`${L} C(t)=\\dfrac{${cr}}{0+${r}}`, [f(`\\frac{${v0}}{t}\\to 0`)]),
@@ -113,7 +113,7 @@ function etapesEauSalee(e: ExerciceEauSalee): EtapeCorrection[] {
       ligne(`=${c}`, "on simplifie"),
     ]),
     resultat("b", [f(`${L} C(t)=${c}`), t(` : la concentration tend vers ${c} g/L.`)]),
-    utilise("c", [t("Pour t très grand, on compare le volume initial au volume ajouté : celui qui domine impose sa concentration "), t(COURS_CONTEXTE), t(".")]),
+    utilise("c", [t("Pour t très grand, on compare le volume initial au volume ajouté : celui qui domine impose sa concentration "), t(COURS_CONTEXTE_LIMITES), t(".")]),
     calcul("c", [
       ligne(`${L}\\dfrac{${v0}}{${rt}}=0`, "le volume initial devient négligeable devant le volume ajouté"),
       ligne(`\\dfrac{${crt}}{${rt}}=${c}`, "concentration du seul liquide ajouté"),
@@ -171,11 +171,11 @@ function etapesClub(e: ExerciceClubLoisirs): EtapeCorrection[] {
   const relX2 = carre && estExact(x2, 4) ? `=${fracL(-B - racine, 2 * A)}` : `\\approx ${decL(x2, 2)}`;
   const fracRes = `\\dfrac{${c}}{x+${d}}`;
   return [
-    utilise("a", [t("On calcule "), f("f(x)"), t(" dans l'échelle du modèle, puis on multiplie par le facteur de conversion "), t(COURS_CONTEXTE), t(".")]),
+    utilise("a", [t("On calcule "), f("f(x)"), t(" dans l'échelle du modèle, puis on multiplie par le facteur de conversion "), t(COURS_CONTEXTE_LIMITES), t(".")]),
     calcul("a", v0.lignes, [t("À la création ("), f("x=0"), t(") :")], "Création"),
     calcul("a", vx.lignes, [t(`Après ${xEval} mois (`), f(`x=${xEval}`), t(") :")], `Après ${xEval} mois`),
     resultat("a", [t(`${v0.exact ? "" : "Environ "}${v0.arrondi} ${unite} à la création et ${vx.exact ? "" : "environ "}${vx.arrondi} ${unite} après ${xEval} mois.`.replace(/^(\d)/, "$1"))]),
-    utilise("b", [t("f est croissante : on cherche quand f atteint le seuil ("), f(`f(x)=${k0}`), t("), on multiplie par "), f(`x+${d}>0`), t(", on résout l'équation du second degré, on garde la solution positive puis le premier entier qui la dépasse "), t(COURS_CONTEXTE), t(".")]),
+    utilise("b", [t("f est croissante : on cherche quand f atteint le seuil ("), f(`f(x)=${k0}`), t("), on multiplie par "), f(`x+${d}>0`), t(", on résout l'équation du second degré, on garde la solution positive puis le premier entier qui la dépasse "), t(COURS_CONTEXTE_LIMITES), t(".")]),
     calcul("b", [
       ligne(`f(x)=${k0}`, "le seuil est atteint"),
       ligne(`${affine(a, b)}-\\dfrac{${c}}{x+${d}}=${k0}`, "on remplace f(x)"),
@@ -193,13 +193,13 @@ function etapesClub(e: ExerciceClubLoisirs): EtapeCorrection[] {
     resultat("b", [t(`Le seuil de ${k0 * facteur} ${unite} est atteint pour la première fois après ${moisAttendu} mois.`)]),
     verification("b", [t("De part et d'autre : "), f(`f(${moisAttendu - 1})${valeurClub(e, moisAttendu - 1).n / valeurClub(e, moisAttendu - 1).d < k0 ? "<" : "\\geq"}${k0}`), t(" et "), f(`f(${moisAttendu})\\geq ${k0}`), t(".")]),
     piege("b", [t("On prend le premier nombre entier de mois pour lequel le seuil est atteint (on arrondit vers le haut), pas l'entier le plus proche.")]),
-    utilise("c", [t("La droite "), f("y=ax+b"), t(" est asymptote oblique en "), f("+\\infty"), t(" si "), f("f(x)-(ax+b)"), t(` tend vers 0 ${COURS_LIMITES}.`)]),
+    utilise("c", [t("La droite "), f("y=ax+b"), t(" est asymptote oblique en "), f("+\\infty"), t(" si "), f("f(x)-(ax+b)"), t(` tend vers 0 ${COURS_ASYMPTOTE_OBLIQUE}.`)]),
     calcul("c", [
       ligne(`f(x)-(${affine(a, b)})=-${fracRes}`, "on retire la partie affine"),
       ligne(`${lim("+\\infty")}\\left(-${fracRes}\\right)=0`, "numérateur constant, dénominateur → +∞"),
     ]),
     resultat("c", [f(`y=${affine(a, b)}`)]),
-    utilise("d", [t("La pente a de l'asymptote est l'augmentation de f par mois, à long terme, dans l'échelle du modèle ; on la convertit avec le facteur "), t(COURS_CONTEXTE), t(".")]),
+    utilise("d", [t("La pente a de l'asymptote est l'augmentation de f par mois, à long terme, dans l'échelle du modèle ; on la convertit avec le facteur "), t(COURS_CONTEXTE_LIMITES), t(".")]),
     calcul("d", [ligne(`a=${a}`, "pente de l'asymptote oblique"), ligne(`${a}\\times ${facteur}=${a * facteur}`, `1 unité = ${facteur} ${unite}`)]),
     resultat("d", [t(`À long terme, ${e.contexte.grandeurArticle} augmente d'environ ${a * facteur} ${unite} par mois.`)]),
   ];
@@ -221,14 +221,14 @@ function etapesPopulation(e: ExercicePopulation): EtapeCorrection[] {
   const unite = e.contexte.unitePourValeur;
   const bTxt = nbT(b);
   return [
-    utilise("a", [t("Division euclidienne du numérateur par "), f(`x+${p}`), t(" : on écrit le numérateur comme un multiple de "), f(`x+${p}`), t(" plus un reste constant "), t(COURS_CONTEXTE), t(".")]),
+    utilise("a", [t("Division euclidienne du numérateur par "), f(`x+${p}`), t(" : on écrit le numérateur comme un multiple de "), f(`x+${p}`), t(" plus un reste constant "), t(COURS_CONTEXTE_LIMITES), t(".")]),
     calcul("a", [
       ligne(`f(x)=${fx}`, "modèle de l'énoncé"),
       ligne(`=\\dfrac{${b}(x+${p})${a < 0 ? "-" : "+"}${Math.abs(a)}}{x+${p}}`, [f(`${b}(x+${p})=${b === 1 ? "" : b}x+${b * p}`), t(" et "), f(`${constante}-${par(b * p)}=${a}`)]),
       ligne(`=${b}${a < 0 ? "-" : "+"}\\dfrac{${Math.abs(a)}}{x+${p}}`, "on sépare la fraction"),
     ]),
     resultat("a", [f(`a=${a}`), t(" et "), f(`b=${b}`), t(" : "), f(`f(x)=\\dfrac{${a}}{x+${p}}+${b}`), t(".")]),
-    utilise("b", [t("La limite en "), f("+\\infty"), t(" est b (la fraction tend vers 0) ; on compare la valeur de départ "), f("f(0)"), t(` à cette limite ${COURS_LIMITES}.`)]),
+    utilise("b", [t("La limite en "), f("+\\infty"), t(" est b (la fraction tend vers 0) ; on compare la valeur de départ "), f("f(0)"), t(` à cette limite ${COURS_CONTEXTE_LIMITES}.`)]),
     calcul("b", [
       ligne(`${lim("+\\infty")} f(x)=${b}`, [f(`${a < 0 ? "-" : ""}\\frac{${Math.abs(a)}}{x+${p}}\\to 0`)]),
       ligne(`f(0)-${b}=${fracBrute(a, p)}`, "écart entre le départ et la limite"),
@@ -237,7 +237,7 @@ function etapesPopulation(e: ExercicePopulation): EtapeCorrection[] {
     ]),
     resultat("b", [t(formatReponseAttendueTexte(e, "interpreter") ?? "")]),
     piege("b", [t(`La grandeur s'approche de ${bTxt} ${unite} sans jamais l'atteindre ni la dépasser : l'écart `), f(`\\frac{${a}}{x+${p}}`), t(" garde son signe pour x ≥ 0.")]),
-    utilise("c", [t("x = année demandée − année de référence ; on évalue f(x), on arrondit au centième puis on compare au seuil "), t(COURS_CONTEXTE), t(".")]),
+    utilise("c", [t("x = année demandée − année de référence ; on évalue f(x), on arrondit au centième puis on compare au seuil "), t(COURS_CONTEXTE_LIMITES), t(".")]),
     calcul("c", [
       ligne(`x=${anneeEval}-${anneeRef}`, "années écoulées"),
       ligne(`=${x}`),

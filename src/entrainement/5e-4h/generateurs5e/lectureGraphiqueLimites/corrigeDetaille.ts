@@ -3,7 +3,7 @@ import { calcul, ligne, piege, resultat, utilise } from "../../../export/corrige
 import type { ExerciceLectureGraphiqueLimites } from "../../core5e/lectureGraphiqueLimites.types";
 import { listeAsymptotes, listeComportements } from "../../moteur5e/typesLectureGraphiqueLimites";
 import { formatReponseAttendueCompleterLimitesLatex, formatReponseAttendueNommerAsymptotesLatex } from "../../ui5e/formatLectureGraphiqueLimites";
-import { COURS_LECTURE, cote, finaliser, infini, infiniT, lim, nbT, polyLatex, t, f } from "../../ui5e/corrigeLimites";
+import { COURS_LECTURE_LIMITES, cote, finaliser, infini, infiniT, lim, nbT, polyLatex, t, f } from "../../ui5e/corrigeLimites";
 import { construireSvgCorrige } from "./figures";
 
 /**
@@ -86,7 +86,7 @@ export function correctionDetailleeLectureGraphiqueLimites(e: ExerciceLectureGra
       f("+\\infty"),
       t(", on regarde les extrémités du graphique : une valeur finie si la courbe s'approche d'une droite horizontale, ±∞ sinon. "),
       t(avecVA ? "De part et d'autre d'une valeur où f n'est pas définie, on lit chaque côté séparément : la branche monte (+∞), descend (−∞) ou arrive sur un point plein (limite finie) " : "Ici, la courbe est définie partout : seules les limites en −∞ et en +∞ sont à lire "),
-      t(`${COURS_LECTURE}.`),
+      t(`${COURS_LECTURE_LIMITES}.`),
     ]),
     calcul("a", lignesLimites(e)),
     resultat("a", liste(formatReponseAttendueCompleterLimitesLatex(e))),
@@ -104,7 +104,7 @@ export function correctionDetailleeLectureGraphiqueLimites(e: ExerciceLectureGra
       f("y=L"),
       t(" pour une limite finie L en −∞ ou en +∞ ; asymptote oblique "),
       f("y=ax+b"),
-      t(` quand la courbe s'approche d'une droite oblique ${COURS_LECTURE}.`),
+      t(` quand la courbe s'approche d'une droite oblique ${COURS_LECTURE_LIMITES}.`),
     ]),
     calcul("b", lignesAsymptotes(e)),
     { ...resultat("b", aucune ? [t("Aucune asymptote.")] : liste(formatReponseAttendueNommerAsymptotesLatex(e))), figureHtml: construireSvgCorrige(e) },

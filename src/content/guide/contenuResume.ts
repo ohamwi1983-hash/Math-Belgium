@@ -6,15 +6,15 @@ export const CONTENU: ResumeContenu = {
  "chiffres": {
   "annees": 5,
   "chapitres": 41,
-  "points": 482,
+  "points": 491,
   "exercices": 650,
   "quiz": 35,
   "ateliers": 293,
-  "exemples": 1540,
+  "exemples": 1547,
   "demonstrations": 403,
-  "cartes": 1680,
+  "cartes": 1708,
   "mots": 2146,
-  "figures": 796
+  "figures": 798
  },
  "annees": [
   {
@@ -140,11 +140,11 @@ export const CONTENU: ResumeContenu = {
     {
      "slug": "limites-asymptotes",
      "titre": "Limites et asymptotes",
-     "points": 5,
+     "points": 14,
      "exercices": 10,
      "ateliers": 10,
-     "exemples": 28,
-     "cartes": 20,
+     "exemples": 35,
+     "cartes": 48,
      "mots": 47
     },
     {

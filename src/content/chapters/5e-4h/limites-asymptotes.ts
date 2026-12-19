@@ -1,6 +1,12 @@
 import type { ChapterContent } from '../../types'
 import { lexiqueLimitesAsymptotes } from '../../lexiques/5e-4h/limites-asymptotes'
 
+const R = String.raw
+
+// Redécoupage du 18/12/2026 (synthèses du manuel, 14 points) : `limites-calcul` est éclaté en neuf points
+// (bornes-domaine … expression-conjuguee, principal `operations-limites`) ; `asymptote-oblique` en deux
+// (`definir-asymptote`, `calcul-asymptote-oblique` principal). Les anciennes données sont traduites à la lecture
+// (`src/lib/correspondancePoints.ts`, `anciensIds`, `origineBlocs`, `origineCartes`).
 export const limitesAsymptotes: ChapterContent = {
   level: '5e (4h)',
   levelSlug: '5e-4h',
@@ -18,39 +24,32 @@ export const limitesAsymptotes: ChapterContent = {
 
   sections: [
     {
-      id: 'limites-calcul',
+      id: 'bornes-domaine',
       number: 1,
-      title: 'Limites, reconnaissance et calcul',
-      kicker:
-        'bornes du domaine, définition intuitive, limite à gauche/à droite, limites de référence, ' +
-        'formes indéterminées et techniques de levée',
-      titreCourt: 'Calculer une limite',
-      partie: 'Calculer limites et asymptotes',
+      title: 'Les bornes du domaine',
+      kicker: 'où calculer une limite : aux bornes du domaine et en ses points',
+      titreCourt: 'Bornes du domaine',
+      partie: 'Qu\'est-ce qu\'une limite ?',
       essentiel: [
-        '$\\lim\\limits_{x \\to a} f(x) = L$ : plus x se rapproche de a, plus f(x) se rapproche de L. Si la limite à gauche et la limite à droite sont différentes, la limite en a n\'existe pas.',
-        'Il y a trois formes indéterminées. Devant $\\dfrac{0}{0}$, on factorise et on simplifie. Devant $\\dfrac{\\infty}{\\infty}$, on met en évidence le terme de plus haut degré. Devant $\\infty-\\infty$, on prend le terme dominant, ou l\'expression conjuguée s\'il y a des racines carrées.',
-        'Devant la forme $\\dfrac{k}{0}$ avec $k \\neq 0$, la limite est infinie. Son signe se lit à gauche et à droite. En $-\\infty$, $\\sqrt{x^2} = |x| = -x$.',
+        R`Les **bornes du domaine** sont les bouts des intervalles où la fonction est définie. On y ajoute $-\infty$ ou $+\infty$ si le domaine part à l'infini.`,
+        R`Pour une fonction rationnelle, les bornes sont les valeurs qui annulent le dénominateur. On ne calcule une limite qu'en une borne ou en un point du domaine.`,
       ],
       enTroisPhrases: [
-        'Une limite dit de quoi $f(x)$ se rapproche quand $x$ se rapproche d\'une valeur.',
-        'Devant $\\dfrac{0}{0}$, on factorise et on simplifie ; devant $\\dfrac{\\infty}{\\infty}$, on met en évidence le plus haut degré.',
-        'Devant $\\dfrac{k}{0}$ avec $k \\neq 0$, la limite est infinie : lis son signe de chaque côté.',
+        R`Une limite se calcule là où la fonction est définie tout près.`,
+        R`Les bornes du domaine sont les bouts de ses intervalles, et parfois $-\infty$ ou $+\infty$.`,
+        R`Pour une fraction, les valeurs qui annulent le dénominateur sont des bornes.`,
       ],
+      origineCartes: [null, null],
+      origineBlocs: ['limites-calcul:0', 'limites-calcul:5', 'limites-calcul:6', 'limites-calcul:7', null],
       cartes: [
-        { question: '$\\lim\\limits_{x \\to 2} \\dfrac{x^2-5x+6}{x-2}$ ?', reponse: 'Forme $\\dfrac{0}{0}$ : $\\dfrac{(x-2)(x-3)}{x-2} = x-3$, donc la limite vaut $-1$.' },
-        { question: '$\\lim\\limits_{x \\to +\\infty} \\dfrac{3x^2-5x+1}{x^2+2}$ ?', reponse: '3 : même degré, rapport des coefficients dominants.' },
-        { question: '$\\lim\\limits_{x \\to -3^-} \\dfrac{2x-5}{x+3}$ ?', reponse: '$\\dfrac{-11}{0^-} = +\\infty$ : ce n\'est pas une forme indéterminée.' },
-        { question: '$\\lim\\limits_{x \\to +\\infty} \\left[\\sqrt{x^2+4x} - x\\right]$ ?', reponse: 'Conjuguée : $\\dfrac{4x}{\\sqrt{x^2+4x}+x}$, puis terme dominant : la limite vaut 2, pas 0.' },
+        { question: R`Quelles sont les bornes du domaine de $f(x)=\dfrac{x-1}{x^2-x-6}$ ?`, reponse: R`$-2$, $3$, $-\infty$ et $+\infty$ : le domaine est $\mathbb{R}\setminus\{-2\,;3\}$.` },
+        { question: R`$f(x)=\dfrac{\sqrt{x+2}}{x-1}$ : peut-on calculer sa limite en $-5$ ?`, reponse: R`Non : $f$ n'est pas définie près de $-5$, car il faut $x \geq -2$.` },
       ],
       utilise: [
         { cible: '5e-4h/fonctions-composees#domaine', poids: 'indispensable', rappel: 'dom f est l\'ensemble des x pour lesquels f(x) peut être calculé. Un dénominateur doit être $\\ne 0$, le radicande d\'une racine d\'indice pair doit être $\\ge 0$ ; une racine impaire ou une valeur absolue n\'impose aucune condition. On pose une condition par opération à risque, on résout chacune, puis on combine par **intersection**. Une racine au dénominateur impose $\\text{radicande} > 0$, une inégalité stricte.' },
       ],
       blocks: [
         { kind: 'video', title: 'Introduction : que devient f(x) ?', youtubeId: 'Ox4FLOO-Fus' },
-        { kind: 'video', title: 'Notion de limite : bornes du domaine, limite à gauche/à droite, limites de référence', youtubeId: 'GXuoF1-6fLU' },
-        { kind: 'video', title: 'Formes indéterminées et opérations sur les limites : 0⁄0, ∞⁄∞, ∞ − ∞', youtubeId: 'BdqbQlLk19I' },
-        { kind: 'video', title: 'Calculer des limites : ∞⁄∞, ∞ − ∞ et limite qui n\'existe pas', youtubeId: 'n3lIgfR4_GQ' },
-        { kind: 'video', title: 'Point vide ou asymptote verticale ? Tester le numérateur avant de conclure', youtubeId: 'h6Ft2QTFVk4' },
         {
           kind: 'intuition',
           label: 'Tu connais déjà ça',
@@ -99,6 +98,65 @@ export const limitesAsymptotes: ChapterContent = {
               'qui annulent le dénominateur',
           },
         },
+        {
+          kind: 'exemple',
+          badge: 'bornes du domaine avec une racine carrée',
+          formula: R`Prends $f(x)=\dfrac{\sqrt{x+2}}{x-1}$. Trouve son domaine et ses bornes. Où peut-on calculer une limite de $f$ ?`,
+          steps: [
+            { tag: 'condition de la racine', text: R`Sous la racine carrée, il faut $x+2 \geq 0$, donc $x \geq -2$.` },
+            { tag: 'condition du dénominateur', text: R`Il faut aussi $x-1 \neq 0$, donc $x \neq 1$.` },
+            { tag: 'domaine — deux intervalles', text: R`Le domaine est $[-2\,;1[\,\cup\,]1\,;+\infty[$.` },
+            { tag: 'bornes', text: R`Les bornes sont $-2$, $1$ et $+\infty$. Le domaine ne part pas vers la gauche : $-\infty$ n'est pas une borne.` },
+          ],
+          result: {
+            tag: 'où calculer une limite',
+            text: R`En $-2$, en $1$, en $+\infty$, et en tout point du domaine. Pas en $-5$ : $f$ n'est pas définie près de $-5$.`,
+          },
+          illustration: {
+            kind: 'domainLine',
+            min: -4,
+            max: 5,
+            segments: [
+              { from: -2, to: 1 },
+              { from: 1, to: 'max' },
+            ],
+            points: [
+              { value: -2, closed: true, label: '−2', tone: 'good' },
+              { value: 1, closed: false, label: '1', tone: 'bad' },
+            ],
+            extraTicks: [{ value: 0, label: '0' }],
+            axisLabel: 'dom f',
+            caption: R`domaine de $f(x)=\dfrac{\sqrt{x+2}}{x-1}$ : à partir de $-2$ (compris), sauf le point $1$, qui annule le dénominateur`,
+          },
+        },
+      ],
+    },
+    {
+      id: 'limite-en-un-reel',
+      number: 2,
+      title: 'Limite en un réel',
+      kicker: 'définition intuitive ; limite finie ou infinie quand x se rapproche d\'un réel a',
+      titreCourt: 'Limite en un réel',
+      partie: 'Qu\'est-ce qu\'une limite ?',
+      essentiel: [
+        R`$\lim\limits_{x \to a} f(x) = L$ : plus x se rapproche de a, plus f(x) se rapproche de L.`,
+        R`La limite peut aussi être infinie : f(x) devient aussi grand que tu veux ($+\infty$), ou aussi négatif que tu veux ($-\infty$).`,
+        R`Pour deviner une limite, calcule f(x) pour des x proches de a : $a-0{,}1$, $a-0{,}01$… puis $a+0{,}1$, $a+0{,}01$…`,
+      ],
+      enTroisPhrases: [
+        R`Une limite dit de quoi $f(x)$ se rapproche quand $x$ se rapproche d'une valeur.`,
+        R`Si $f(x)$ se rapproche d'un nombre $L$, la limite est finie et vaut $L$.`,
+        R`Si $f(x)$ devient aussi grand que tu veux, la limite vaut $+\infty$.`,
+      ],
+      origineCartes: [null, null, null],
+      origineBlocs: ['limites-calcul:1', 'limites-calcul:8', 'limites-calcul:9', 'limites-calcul:10', 'limites-calcul:11', null, 'limites-calcul:40'],
+      cartes: [
+        { question: R`Que veut dire $\lim\limits_{x \to 1} f(x) = 3$ ?`, reponse: R`Plus x se rapproche de 1, plus f(x) se rapproche de 3. La valeur f(1), elle, peut ne pas exister.` },
+        { question: R`$f(0{,}999)=2{,}999$ et $f(1{,}001)=3{,}001$. Quelle limite en 1 peut-on deviner ?`, reponse: R`3. Le tableau donne une idée ; seul le calcul le prouve.` },
+        { question: R`$\lim\limits_{x \to 1} \dfrac{1}{(x-1)^2}$ ?`, reponse: R`$+\infty$ : pour $x = 0{,}99$ ou $x = 1{,}01$, on trouve déjà $10 000$.` },
+      ],
+      blocks: [
+        { kind: 'video', title: 'Notion de limite : bornes du domaine, limite à gauche/à droite, limites de référence', youtubeId: 'GXuoF1-6fLU' },
         {
           kind: 'intuition',
           label: 'Se rapprocher sans jamais toucher',
@@ -151,6 +209,72 @@ export const limitesAsymptotes: ChapterContent = {
             'aucune largeur ne marche.',
         },
         {
+          kind: 'exempleLibre',
+          label: 'Exemple résolu — découvrir une limite avec un tableau de valeurs',
+          blocks: [
+            { kind: 'para', text: R`Prends $f(x)=\dfrac{x^2+x-2}{x-1}$. Elle n'est pas définie en 1. Que devient $f(x)$ quand x se rapproche de 1 ?` },
+            { kind: 'para', text: R`**Approcher par la gauche.** Prends $x = 1-0{,}1$, puis $1-0{,}01$, puis $1-0{,}001$ : des nombres plus petits que 1, de plus en plus proches de 1. **Approcher par la droite.** Prends $1+0{,}1$, $1+0{,}01$, $1+0{,}001$.` },
+            {
+              kind: 'featureTable',
+              caption: 'Valeurs de f(x) = (x² + x − 2) ⁄ (x − 1) près de 1',
+              headers: ['x (à gauche)', 'f(x)', 'x (à droite)', 'f(x)'],
+              rows: [
+                ['0,9', '2,9', '1,1', '3,1'],
+                ['0,99', '2,99', '1,01', '3,01'],
+                ['0,999', '2,999', '1,001', '3,001'],
+              ],
+            },
+            { kind: 'para', text: R`Des deux côtés, $f(x)$ se rapproche de 3. On écrit $\lim\limits_{x \to 1} f(x) = 3$. Le calcul le confirme : $x^2+x-2=(x-1)(x+2)$. Donc $f(x)=x+2$ pour $x \neq 1$, et $1+2=3$.` },
+            { kind: 'para', text: R`**Une limite infinie.** Prends maintenant $g(x)=\dfrac{1}{(x-1)^2}$. Les mêmes valeurs de x donnent $g(0{,}9)=100$, $g(0{,}99)=10 000$ et $g(0{,}999)=1 000 000$. À droite de 1, c'est pareil. $g(x)$ devient aussi grand que tu veux : $\lim\limits_{x \to 1} g(x) = +\infty$.` },
+            { kind: 'para', text: R`**Attention.** Un tableau de valeurs donne une idée de la limite. Il ne la prouve pas : la preuve vient du calcul, comme ici avec la factorisation.` },
+          ],
+        },
+        {
+          kind: 'historique',
+          titre: 'Chasser le flou avec des epsilon et des delta',
+          text:
+            'Même la définition de Cauchy restait un peu floue : que veut vraiment dire ' +
+            '« aussi proche qu\'on veut » ? Le mathématicien allemand **Karl ' +
+            'Weierstrass** répond dans les années 1850-1860. Il transforme cette idée intuitive en ' +
+            'une définition totalement rigoureuse, faite uniquement de nombres. Pour **tout** ' +
+            '$\\varepsilon>0$ (une marge d\'erreur aussi petite que tu veux), il existe un ' +
+            '$\\delta>0$ tel que $|x-a|<\\delta$ entraîne $|f(x)-L|<\\varepsilon$. Cette ' +
+            'définition, dite « epsilon-delta », met fin à deux siècles de débats sur ce ' +
+            "qu'est une limite. C'est encore elle qu'on enseigne partout aujourd'hui. Ce chapitre, " +
+            'lui, garde exprès la version intuitive que tu viens d\'apprendre.',
+          image: {
+            src: '/images/historique/weierstrass.jpg',
+            alt: 'Portrait de Karl Weierstrass',
+            caption: 'Karl Weierstrass (1815–1897), photographie d\'époque.',
+          },
+        },
+      ],
+    },
+    {
+      id: 'gauche-droite',
+      number: 3,
+      title: 'Limite à gauche, limite à droite',
+      kicker: 'x → a⁻ et x → a⁺ ; deux limites différentes : la limite en a n\'existe pas',
+      titreCourt: 'Gauche et droite',
+      partie: 'Qu\'est-ce qu\'une limite ?',
+      essentiel: [
+        R`La **limite à gauche** ne regarde que les x plus petits que a ($x \to a^-$). La **limite à droite** ne regarde que les x plus grands que a ($x \to a^+$).`,
+        R`Si la limite à gauche et la limite à droite sont différentes, la limite en a n'existe pas. La courbe fait un **saut**.`,
+      ],
+      enTroisPhrases: [
+        R`On peut se rapprocher de a par la gauche ou par la droite.`,
+        R`On calcule alors la limite à gauche et la limite à droite séparément.`,
+        R`Si elles sont différentes, la limite en a n'existe pas : la courbe fait un saut.`,
+      ],
+      origineCartes: [null, null, null],
+      origineBlocs: ['limites-calcul:12', 'limites-calcul:31', 'limites-calcul:32', null],
+      cartes: [
+        { question: R`La limite à gauche en 2 vaut 5, la limite à droite vaut $-1$. Que vaut $\lim\limits_{x \to 2} f(x)$ ?`, reponse: R`Elle n'existe pas. Ce n'est pas la moyenne 2 : les deux côtés ne vont pas au même endroit.` },
+        { question: R`Un parking coûte 3,50 € jusqu'à 2 h, puis 5 € juste après. La limite du prix en 2 h existe-t-elle ?`, reponse: R`Non : 3,5 à gauche, 5 à droite. Le graphique fait un saut.` },
+        { question: R`Une fonction définie en a a-t-elle toujours une limite en a ?`, reponse: R`Non : la limite à gauche et la limite à droite peuvent être différentes.` },
+      ],
+      blocks: [
+        {
           kind: 'rappel',
           label: 'Rappel — limite à gauche, limite à droite',
           items: [
@@ -160,37 +284,179 @@ export const limitesAsymptotes: ChapterContent = {
               'valeurs **plus grandes** que a (jamais égales). Si les deux sont différentes, ' +
               '$\\displaystyle\\lim_{x \\to a} f(x)$ n\'existe pas. Tu peux quand même donner la ' +
               'limite à gauche et la limite à droite séparément. Regarde l\'exemple du saut, plus bas, ' +
-              'et les deux exemples d\'asymptote verticale.',
+              'et les deux exemples d\'asymptote verticale du point [[#rationnelle-en-un-reel]].',
           ],
         },
         {
-          kind: 'intuition',
-          label: 'Pourquoi seul le terme dominant compte',
-          text:
-            'Prends $3x^2-5x+1$ et compare la taille de ses trois termes. Un terme est un des morceaux ' +
-            'qu\'on additionne. Pour $x=10$ : $3x^2=300$, ' +
-            '$5x=50$ et $1$. Le terme $3x^2$ pèse déjà 85,5 % du total ($300$ sur $351$). Pour ' +
-            '$x=1\\,000$ : $3\\,000\\,000$ contre $5\\,000$ et $1$, soit 99,83 %. Pour $x=10^6$ : ' +
-            '99,9998 %. Plus x grandit, plus les autres termes deviennent des **miettes** à côté de ' +
-            '$3x^2$. C\'est ce que fait la mise en évidence : ' +
-            '$3x^2-5x+1 = 3x^2\\left(1-\\frac{5}{3x}+\\frac{1}{3x^2}\\right)$, et la parenthèse tend ' +
-            'vers $1$. À l\'infini, un polynôme se comporte comme son terme dominant. C\'est le terme de ' +
-            'plus haut degré : celui où x a le plus grand exposant. Et un quotient se comporte comme ' +
-            'le quotient des deux termes dominants.',
+          kind: 'exemple',
+          badge: 'quand la limite n\'existe pas — limites différentes à gauche et à droite',
+          formula: 'Prends $f(x) = x+3$ si $x \\le 2$, et $f(x) = x-3$ si $x>2$. La limite $\\displaystyle\\lim_{x \\to 2} f(x)$ existe-t-elle ?',
+          steps: [
+            { tag: 'valeur en x=2 — donnée par la première branche (x≤2)', text: '$f(2) = 2+3 = 5$' },
+            { tag: 'limite à gauche — première branche (x<2), quand x→2⁻', text: '$\\displaystyle\\lim_{x \\to 2^-} f(x) = 2+3 = 5$' },
+            { tag: 'limite à droite — deuxième branche (x>2), quand x→2⁺', text: '$\\displaystyle\\lim_{x \\to 2^+} f(x) = 2-3 = -1$' },
+          ],
+          result: {
+            tag: 'conclusion — comparer la gauche et la droite',
+            text: 'La limite à gauche vaut $5$ et la limite à droite vaut $-1$ : $5 \\neq -1$. Donc $\\displaystyle\\lim_{x \\to 2} f(x)$ n\'existe pas. La courbe fait un **saut** en x=2 : elle se coupe et repart plus bas. C\'est vrai même si $f(2)=5$ existe.',
+          },
+          illustration: {
+            kind: 'curvePlot',
+            curves: [
+              { fn: (x) => x + 3, tone: 'accent', xMin: -2, xMax: 2 },
+              { fn: (x) => x - 3, tone: 'accent', xMin: 2, xMax: 7 },
+            ],
+            xMin: -2,
+            xMax: 7,
+            xTicks: [2],
+            points: [
+              { x: 0.5, y: 3.5, label: '', tone: 'good' },
+              { x: 1.2, y: 4.2, label: '', tone: 'good' },
+              { x: 1.6, y: 4.6, label: '', tone: 'good' },
+              { x: 2, y: 5, label: '(2;5)', tone: 'accent', style: 'filled', labelPos: 'right' },
+              { x: 3.5, y: 0.5, label: '', tone: 'bad' },
+              { x: 2.8, y: -0.2, label: '', tone: 'bad' },
+              { x: 2.4, y: -0.6, label: '', tone: 'bad' },
+              { x: 2, y: -1, label: '(2;−1)', tone: 'bad', style: 'open', labelPos: 'below' },
+            ],
+            xAxisLabel: 'x',
+            yAxisLabel: 'f(x)',
+            caption:
+              '$f(x)=x+3$ si $x\\le 2$, $f(x)=x-3$ si $x>2$. En vert, des points d\'abscisses (x) $0{,}5$ ; $1{,}2$ ; ' +
+              '$1{,}6$ s\'approchent de 2 par la gauche. Leurs ordonnées (y) montent vers 5. En rouge, des points ' +
+              'd\'abscisses $3{,}5$ ; $2{,}8$ ; $2{,}4$ s\'approchent par la droite. Leurs ordonnées descendent ' +
+              'vers $-1$ (point vide). Deux cibles différentes : c\'est un saut',
+          },
         },
         {
-          kind: 'rappel',
-          label: 'Rappel — limites de référence à connaître',
+          kind: 'attention',
+          label: 'Une fonction définie en a n\'a pas forcément une limite en a',
+          text:
+            'Même si f(a) existe, on ne sait rien de $\\displaystyle\\lim_{x \\to a} f(x)$ ! Ce sont ' +
+            'deux questions différentes. Une fonction peut être définie partout, sans aucun trou ' +
+            'dans son domaine. Elle peut pourtant ne pas avoir de limite en un point précis. Ça arrive ' +
+            'dès que la limite à gauche et la limite à droite de ce point sont différentes. C\'est un ' +
+            '**saut** dans la courbe.',
+        },
+        {
+          kind: 'exemple',
+          badge: 'un tarif de parking en escalier',
+          formula: R`Un parking est gratuit pendant la première demi-heure. Ensuite, il coûte 2 € jusqu'à 1 h, 3,50 € jusqu'à 2 h, 5 € jusqu'à 3 h et 6 € jusqu'à 4 h. Le prix $P(t)$, en euros, dépend de la durée $t$, en heures. Que se passe-t-il en $t=2$ ? Et en $t=1{,}5$ ?`,
+          steps: [
+            { tag: 'limite à gauche de 2', text: R`Pour t un peu plus petit que 2 (par exemple 1 h 50), on paie 3,50 €. Donc $\lim\limits_{t \to 2^-} P(t) = 3{,}5$.` },
+            { tag: 'limite à droite de 2', text: R`Pour t un peu plus grand que 2 (par exemple 2 h 10), on paie 5 €. Donc $\lim\limits_{t \to 2^+} P(t) = 5$.` },
+            { tag: 'comparer', text: R`$3{,}5 \neq 5$ : la limite de $P$ en 2 n'existe pas. Pourtant, $P(2)=3{,}5$ existe : 2 h tout juste coûtent 3,50 €.` },
+            { tag: 'en t = 1,5 — entre deux marches', text: R`Autour de 1 h 30, on paie 3,50 € des deux côtés. Donc $\lim\limits_{t \to 1{,}5} P(t) = 3{,}5$.` },
+          ],
+          result: {
+            tag: 'conclusion',
+            text: R`Le graphique est un escalier. À chaque marche ($t = 0{,}5$, $1$, $2$ et $3$), la limite à gauche et la limite à droite sont différentes : la limite n'existe pas. Entre deux marches, elle existe.`,
+          },
+          illustration: {
+            kind: 'curvePlot',
+            curves: [
+              { fn: () => 0, tone: 'accent', xMin: 0, xMax: 0.5 },
+              { fn: () => 2, tone: 'accent', xMin: 0.5, xMax: 1 },
+              { fn: () => 3.5, tone: 'accent', xMin: 1, xMax: 2 },
+              { fn: () => 5, tone: 'accent', xMin: 2, xMax: 3 },
+              { fn: () => 6, tone: 'accent', xMin: 3, xMax: 4 },
+            ],
+            xMin: 0,
+            xMax: 4.4,
+            xTicks: [0.5, 1, 2, 3, 4],
+            xTickLabels: { 0.5: '0,5' },
+            yTicks: [2, 3.5, 5, 6],
+            yTickLabels: { 3.5: '3,5' },
+            fixedYRange: { min: -0.6, max: 7.2 },
+            points: [
+              { x: 0.5, y: 0, label: '', tone: 'accent', style: 'filled' },
+              { x: 0.5, y: 2, label: '', tone: 'accent', style: 'open' },
+              { x: 1, y: 2, label: '', tone: 'accent', style: 'filled' },
+              { x: 1, y: 3.5, label: '', tone: 'accent', style: 'open' },
+              { x: 2, y: 3.5, label: 'P(2) = 3,5', tone: 'good', style: 'filled', labelPos: 'below' },
+              { x: 2, y: 5, label: '', tone: 'bad', style: 'open' },
+              { x: 3, y: 5, label: '', tone: 'accent', style: 'filled' },
+              { x: 3, y: 6, label: '', tone: 'accent', style: 'open' },
+              { x: 4, y: 6, label: '', tone: 'accent', style: 'filled' },
+            ],
+            xAxisLabel: 't (h)',
+            yAxisLabel: 'P(t) (€)',
+            caption: R`Le prix du parking : un escalier. En $t=2$, la courbe saute de 3,5 à 5. Le rond plein du bas dit que 2 h tout juste coûtent 3,50 € ; le rond vide du haut n'est pas atteint.`,
+          },
+        },
+      ],
+    },
+    {
+      id: 'limites-en-infini',
+      number: 4,
+      title: 'Limite en l\'infini',
+      kicker: 'x → +∞ ou x → −∞ : f(x) tend vers un nombre b, vers +∞ ou vers −∞',
+      titreCourt: 'Limite en l\'infini',
+      partie: 'Qu\'est-ce qu\'une limite ?',
+      essentiel: [
+        R`$\lim\limits_{x \to +\infty} f(x) = b$ : quand x devient très grand, f(x) se rapproche de b. En $-\infty$, on regarde des x très négatifs.`,
+        R`La limite en l'infini peut aussi être $+\infty$ ou $-\infty$. Une limite finie b en l'infini donne une asymptote horizontale $y=b$.`,
+      ],
+      enTroisPhrases: [
+        R`On regarde ce que devient f(x) quand x part très loin.`,
+        R`Pour le deviner, calcule f(x) pour $x = 10$, $100$, $1 000$… ou $-10$, $-100$…`,
+        R`Si f(x) se rapproche de b, la droite $y = b$ est une asymptote horizontale.`,
+      ],
+      origineCartes: [null, null, null],
+      origineBlocs: [null, null, 'limites-calcul:15', null, null, null],
+      cartes: [
+        { question: R`$f(1 000) \approx 3{,}007$ et $f(10 000) \approx 3{,}0007$. Quelle limite en $+\infty$ peut-on deviner ?`, reponse: R`3. Le calcul le confirme pour $f(x)=\dfrac{3x+1}{x-2}$.` },
+        { question: R`$\lim\limits_{x \to +\infty} \dfrac{2x-5}{x+3}$ ?`, reponse: R`2 : la droite $y=2$ est une asymptote horizontale.` },
+        { question: R`$\lim\limits_{x \to -\infty} x^3$ ?`, reponse: R`$-\infty$ : $(-10)^3=-1 000$, $(-100)^3=-1 000 000$…` },
+      ],
+      blocks: [
+        {
+          kind: 'definition',
+          label: 'Limite en l\'infini — les trois cas',
           items: [
-            '$\\displaystyle\\lim_{x \\to +\\infty} x^n = +\\infty$ (n≥1) ; en −∞, +∞ si n est pair, −∞ si n est impair.',
-            '$\\displaystyle\\lim_{x \\to \\pm\\infty} 1/x = 0$ ; $\\displaystyle\\lim_{x \\to 0^+} 1/x = +\\infty$ ; $\\displaystyle\\lim_{x \\to 0^-} 1/x = -\\infty$.',
-            '$\\displaystyle\\lim_{x \\to +\\infty} \\sqrt{x} = +\\infty$.',
-            'La limite d\'un **polynôme** en ±∞, c\'est la limite de son terme de plus haut ' +
-              'degré. Tous les autres termes deviennent tout petits à côté de lui.',
-            'La limite d\'une **fonction rationnelle** $\\dfrac{N(x)}{D(x)}$ en ±∞ se lit en comparant les ' +
-              'degrés. $\\deg N<\\deg D \\Rightarrow 0$. $\\deg N=\\deg D \\Rightarrow$ rapport des coefficients dominants. ' +
-              '$\\deg N>\\deg D \\Rightarrow$ limite infinie. Le coefficient dominant est le nombre placé ' +
-              'devant le terme dominant.',
+            R`$\lim\limits_{x \to +\infty} f(x) = b$ : quand x devient très grand, f(x) se rapproche de b, aussi près que tu veux.`,
+            R`$\lim\limits_{x \to +\infty} f(x) = +\infty$ : quand x devient très grand, f(x) dépasse n'importe quel nombre. Avec $-\infty$, f(x) descend sous n'importe quel nombre.`,
+            R`En $-\infty$, c'est la même idée, pour des x très négatifs : $-10$, $-100$, $-1 000$…`,
+          ],
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Exemple résolu — découvrir une limite en l\'infini avec des puissances de 10',
+          blocks: [
+            { kind: 'para', text: R`Prends $f(x)=\dfrac{3x+1}{x-2}$. Que devient $f(x)$ quand x part vers $+\infty$ ? Et vers $-\infty$ ?` },
+            {
+              kind: 'featureTable',
+              caption: 'Valeurs de f(x) = (3x + 1) ⁄ (x − 2) pour des x très grands ou très négatifs',
+              headers: ['x', 'f(x)', 'x', 'f(x)'],
+              rows: [
+                ['10', '3,875', '−10', '≈ 2,4167'],
+                ['100', '≈ 3,0714', '−100', '≈ 2,9314'],
+                ['1 000', '≈ 3,0070', '−1 000', '≈ 2,9930'],
+                ['10 000', '≈ 3,0007', '−10 000', '≈ 2,9993'],
+              ],
+            },
+            { kind: 'para', text: R`À droite, $f(x)$ descend vers 3. À gauche, il monte vers 3. Donc $\lim\limits_{x \to +\infty} f(x) = \lim\limits_{x \to -\infty} f(x) = 3$.` },
+            {
+              kind: 'illustration',
+              illustration: {
+                kind: 'curvePlot',
+                curves: [
+                  { fn: (x) => (3 * x + 1) / (x - 2), tone: 'accent', xMin: -20, xMax: 1.2 },
+                  { fn: (x) => (3 * x + 1) / (x - 2), tone: 'accent', xMin: 2.8, xMax: 30 },
+                ],
+                xMin: -20,
+                xMax: 30,
+                xTicks: [-10, 10, 20],
+                fixedYRange: { min: -6, max: 12 },
+                verticalAsymptotes: [{ x: 2 }],
+                horizontalAsymptotes: [{ y: 3, label: 'y=3' }],
+                xAxisLabel: 'x',
+                yAxisLabel: 'f(x)',
+                caption: R`$f(x)=\dfrac{3x+1}{x-2}$ : aux deux bouts du graphique, la courbe se rapproche de la droite $y=3$`,
+              },
+            },
+            { kind: 'para', text: R`La droite $y=3$ est une **asymptote horizontale** : la courbe s'en rapproche sans fin (point [[#definir-asymptote]]).` },
+            { kind: 'para', text: R`**Une limite infinie.** Pour $x^3$ : $(-10)^3=-1 000$, $(-100)^3=-1 000 000$… Le résultat descend sous n'importe quel nombre : $\lim\limits_{x \to -\infty} x^3 = -\infty$.` },
           ],
         },
         {
@@ -230,6 +496,75 @@ export const limitesAsymptotes: ChapterContent = {
             caption: 'Un parachutiste en chute libre, proche de sa vitesse terminale. Photo : Rstpch, CC BY-SA 4.0, via Wikimedia Commons.',
           },
         },
+        {
+          kind: 'intuition',
+          label: 'L\'infini sur un dessin',
+          text: R`Regarde des rails de chemin de fer, bien droits. Tout près de toi, ils sont écartés. Au loin, ils semblent se rapprocher. Sur un dessin, ils filent vers un seul point de l'horizon, le **point de fuite**. Les rails ne l'atteignent jamais : il est « à l'infini ». C'est l'idée d'une limite : se rapprocher sans fin d'un endroit qu'on n'atteint pas.`,
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'vectorPlane',
+            xMin: -8,
+            xMax: 8,
+            yMin: -0.6,
+            yMax: 9.4,
+            showAxes: false,
+            vectors: [
+              { from: { x: -8, y: 8 }, to: { x: 8, y: 8 }, tone: 'faint', dashed: true, arrow: false },
+              { from: { x: -6, y: 0 }, to: { x: -0.45, y: 7.4 }, tone: 'ink', arrow: false },
+              { from: { x: 6, y: 0 }, to: { x: 0.45, y: 7.4 }, tone: 'ink', arrow: false },
+              { from: { x: -6.6, y: 0.6 }, to: { x: 6.6, y: 0.6 }, tone: 'accent', arrow: false },
+              { from: { x: -4.95, y: 2.4 }, to: { x: 4.95, y: 2.4 }, tone: 'accent', arrow: false },
+              { from: { x: -3.63, y: 3.6 }, to: { x: 3.63, y: 3.6 }, tone: 'accent', arrow: false },
+              { from: { x: -2.64, y: 4.8 }, to: { x: 2.64, y: 4.8 }, tone: 'accent', arrow: false },
+              { from: { x: -1.82, y: 5.8 }, to: { x: 1.82, y: 5.8 }, tone: 'accent', arrow: false },
+              { from: { x: -1.24, y: 6.5 }, to: { x: 1.24, y: 6.5 }, tone: 'accent', arrow: false },
+              { from: { x: -0.83, y: 7 }, to: { x: 0.83, y: 7 }, tone: 'accent', arrow: false },
+            ],
+            points: [
+              { x: 0, y: 8, label: 'point de fuite', tone: 'bad', labelPos: 'above' },
+              { x: -6.4, y: 8, label: 'horizon', tone: 'ink', labelPos: 'above', node: false },
+            ],
+            caption: R`Deux rails parallèles, dessinés comme l'œil les voit : ils semblent se rejoindre au point de fuite, sur l'horizon, sans jamais l'atteindre.`,
+          },
+        },
+        {
+          kind: 'historique',
+          titre: 'Le symbole ∞ a plus de 350 ans',
+          text: R`Le symbole $\infty$ apparaît en 1655, dans un livre du mathématicien anglais **John Wallis** sur les courbes. Il ressemble à une boucle qu'on peut parcourir sans fin. On ne sait pas bien d'où vient sa forme. Une idée : ce serait une variante d'une ancienne écriture romaine de 1 000, un nombre « très grand » à l'époque. Attention : $+\infty$ n'est pas un nombre. On ne calcule pas avec lui comme avec 5 ou 12.`,
+        },
+      ],
+    },
+    {
+      id: 'operations-limites',
+      number: 5,
+      title: 'Opérations sur les limites et formes indéterminées',
+      kicker: 'somme, produit, quotient de limites ; ∞ − ∞, 0 × ∞, 0⁄0 et ∞⁄∞ ; trois techniques pour les lever',
+      titreCourt: 'Formes indéterminées',
+      partie: 'Calculer une limite',
+      // Redécoupage du 18/12/2026 : héritier principal de l'ancien point « Limites, reconnaissance et calcul ».
+      anciensIds: ['limites-calcul'],
+      essentiel: [
+        R`Les tableaux donnent la limite d'une somme, d'un produit ou d'un quotient, à partir des limites de chaque morceau. Les cas en rouge sont des **formes indéterminées**.`,
+        R`Les formes indéterminées sont $\infty-\infty$, $0 \times \infty$, $\dfrac{0}{0}$ et $\dfrac{\infty}{\infty}$. Devant elles, on transforme l'expression avant de conclure.`,
+        R`Devant $\dfrac{0}{0}$, on factorise et on simplifie. Devant $\dfrac{\infty}{\infty}$, on met en évidence le terme de plus haut degré.`,
+      ],
+      enTroisPhrases: [
+        R`La limite d'une somme, d'un produit ou d'un quotient se lit dans des tableaux.`,
+        R`Quatre cas n'ont pas de réponse d'avance : ce sont les formes indéterminées.`,
+        R`$\infty-\infty$ ne vaut pas 0 et $\dfrac{0}{0}$ ne vaut pas 1 : il faut transformer l'expression.`,
+      ],
+      origineCartes: [null, null, null, null],
+      origineBlocs: ['limites-calcul:2', 'limites-calcul:16', 'limites-calcul:17', 'limites-calcul:18', 'limites-calcul:19', 'limites-calcul:20', 'limites-calcul:21', 'limites-calcul:22', null, 'limites-calcul:39', null],
+      cartes: [
+        { question: R`$\lim f = +\infty$ et $\lim g = -\infty$ : que vaut $\lim (f+g)$ ?`, reponse: R`On ne le sait pas d'avance : $\infty-\infty$ est une forme indéterminée.` },
+        { question: R`$\lim f = 3$ et $\lim g = +\infty$ : que vaut $\lim \dfrac{f}{g}$ ?`, reponse: R`0 : un nombre divisé par un infini tend vers 0.` },
+        { question: R`Une forme $\dfrac{0}{0}$ vaut-elle 0 ou 1 ?`, reponse: R`Ni l'un ni l'autre d'avance. En 2, $\dfrac{x^2-4}{x-2}$ tend vers 4, et $\dfrac{(x-2)^2}{x-2}$ tend vers 0.` },
+        { question: R`Quelles sont les quatre formes indéterminées ?`, reponse: R`$\infty-\infty$, $0 \times \infty$, $\dfrac{0}{0}$ et $\dfrac{\infty}{\infty}$.` },
+      ],
+      blocks: [
+        { kind: 'video', title: 'Formes indéterminées et opérations sur les limites : 0⁄0, ∞⁄∞, ∞ − ∞', youtubeId: 'BdqbQlLk19I' },
         {
           kind: 'intuition',
           label: 'Pourquoi ne peut-on pas juste calculer ?',
@@ -305,6 +640,162 @@ export const limitesAsymptotes: ChapterContent = {
           ],
         },
         {
+          kind: 'attention',
+          label: 'Une quatrième forme indéterminée : 0 × ∞',
+          text: R`Le tableau du produit a un cas rouge : $0 \times \infty$. Ici aussi, tout dépend des fonctions. En $+\infty$, $x \cdot \dfrac{3}{x} = 3$. Mais $x^2 \cdot \dfrac{1}{x} = x$ tend vers $+\infty$, et $x \cdot \dfrac{1}{x^2} = \dfrac{1}{x}$ tend vers 0. Chaque fois, un facteur tend vers $+\infty$ et l'autre vers 0. Pour lever cette forme, écris le produit comme une seule fraction, puis simplifie.`,
+        },
+        {
+          kind: 'astuce',
+          label: 'Repérer la forme avant de se lancer dans le calcul',
+          text:
+            'Remplace d\'abord x par la valeur cible. Si la cible est ±∞, observe plutôt la tendance. ' +
+            'Tu sais tout de suite si la forme est **déterminée** ou **indéterminée**. Déterminée : le ' +
+            'calcul direct est possible. Indéterminée ($\\dfrac{0}{0}$, $\\dfrac{\\infty}{\\infty}$, $\\infty-\\infty$) : ' +
+            'il faut d\'abord transformer l\'expression. ' +
+            'Sauter ce diagnostic fait perdre du temps sur des formes qui n\'en avaient pas besoin.',
+        },
+        {
+          kind: 'piege',
+          label: '0⁄0 ne vaut pas 1, ∞ − ∞ ne vaut pas 0',
+          text: R`Une forme indéterminée n'a pas de valeur d'avance. En 2, $\dfrac{x^2-4}{x-2}$ et $\dfrac{(x-2)^2}{x-2}$ ont toutes les deux la forme $\dfrac{0}{0}$. Pourtant, la première tend vers 4 et la seconde vers 0. De même, $\dfrac{3x^2+1}{x^2}$ a la forme $\dfrac{\infty}{\infty}$ en $+\infty$. Elle tend vers 3, pas vers 1. Seul le calcul décide.`,
+        },
+      ],
+    },
+    {
+      id: 'limites-polynome',
+      number: 6,
+      title: 'Limites d\'un polynôme',
+      kicker: 'en un réel : remplacer x ; en +∞ ou en −∞ : le terme de plus haut degré décide',
+      titreCourt: 'Limites d\'un polynôme',
+      partie: 'Calculer une limite',
+      essentiel: [
+        R`En un réel a, la limite d'un polynôme est sa valeur en a : on remplace x par a.`,
+        R`En $+\infty$ ou en $-\infty$, un polynôme a la même limite que son **terme dominant**, le terme de plus haut degré.`,
+        R`$x^n$ tend vers $+\infty$ en $+\infty$. En $-\infty$, il tend vers $+\infty$ si n est pair, vers $-\infty$ si n est impair.`,
+      ],
+      enTroisPhrases: [
+        R`Un polynôme est une somme de termes en x, x², x³…`,
+        R`En un réel, sa limite se trouve en remplaçant x par ce nombre.`,
+        R`En $+\infty$ ou en $-\infty$, seul son terme de plus haut degré compte.`,
+      ],
+      origineCartes: [null, null, null],
+      origineBlocs: ['limites-calcul:13', 'limites-calcul:14', null, null],
+      cartes: [
+        { question: R`$\lim\limits_{x \to -\infty} (-2x^3+5x^2-1)$ ?`, reponse: R`$+\infty$ : même limite que $-2x^3$, et $x^3$ tend vers $-\infty$.` },
+        { question: R`$\lim\limits_{x \to 2} (-2x^3+5x^2-1)$ ?`, reponse: R`3 : on remplace x par 2, et $-16+20-1=3$.` },
+        { question: R`$\lim\limits_{x \to -\infty} x^4$ ?`, reponse: R`$+\infty$ : l'exposant 4 est pair.` },
+      ],
+      blocks: [
+        {
+          kind: 'intuition',
+          label: 'Pourquoi seul le terme dominant compte',
+          text:
+            'Prends $3x^2-5x+1$ et compare la taille de ses trois termes. Un terme est un des morceaux ' +
+            'qu\'on additionne. Pour $x=10$ : $3x^2=300$, ' +
+            '$5x=50$ et $1$. Le terme $3x^2$ pèse déjà 85,5 % du total ($300$ sur $351$). Pour ' +
+            '$x=1\\,000$ : $3\\,000\\,000$ contre $5\\,000$ et $1$, soit 99,83 %. Pour $x=10^6$ : ' +
+            '99,9998 %. Plus x grandit, plus les autres termes deviennent des **miettes** à côté de ' +
+            '$3x^2$. C\'est ce que fait la mise en évidence : ' +
+            '$3x^2-5x+1 = 3x^2\\left(1-\\frac{5}{3x}+\\frac{1}{3x^2}\\right)$, et la parenthèse tend ' +
+            'vers $1$. À l\'infini, un polynôme se comporte comme son terme dominant. C\'est le terme de ' +
+            'plus haut degré : celui où x a le plus grand exposant. Et un quotient se comporte comme ' +
+            'le quotient des deux termes dominants.',
+        },
+        {
+          kind: 'rappel',
+          label: 'Rappel — limites de référence à connaître',
+          items: [
+            '$\\displaystyle\\lim_{x \\to +\\infty} x^n = +\\infty$ (n≥1) ; en −∞, +∞ si n est pair, −∞ si n est impair.',
+            '$\\displaystyle\\lim_{x \\to \\pm\\infty} 1/x = 0$ ; $\\displaystyle\\lim_{x \\to 0^+} 1/x = +\\infty$ ; $\\displaystyle\\lim_{x \\to 0^-} 1/x = -\\infty$.',
+            '$\\displaystyle\\lim_{x \\to +\\infty} \\sqrt{x} = +\\infty$.',
+            'La limite d\'un **polynôme** en ±∞, c\'est la limite de son terme de plus haut ' +
+              'degré. Tous les autres termes deviennent tout petits à côté de lui.',
+            'La limite d\'une **fonction rationnelle** $\\dfrac{N(x)}{D(x)}$ en ±∞ se lit en comparant les ' +
+              'degrés. $\\deg N<\\deg D \\Rightarrow 0$. $\\deg N=\\deg D \\Rightarrow$ rapport des coefficients dominants. ' +
+              '$\\deg N>\\deg D \\Rightarrow$ limite infinie. Le coefficient dominant est le nombre placé ' +
+              'devant le terme dominant.',
+          ],
+        },
+        {
+          kind: 'methode',
+          label: 'Méthode — limite d\'un polynôme',
+          items: [
+            R`**En un réel a** : remplace x par a. La limite est la valeur du polynôme en a.`,
+            R`En $+\infty$ ou en $-\infty$ : garde seulement le terme de plus haut degré $ax^n$. Les autres termes deviennent tout petits à côté de lui.`,
+            R`Lis le signe sur $ax^n$ : le signe de a, puis celui de $x^n$. En $-\infty$, $x^n$ est positif si n est pair, négatif si n est impair.`,
+            R`Pour le justifier, mets $ax^n$ en évidence. Les termes en $\dfrac{1}{x}$, $\dfrac{1}{x^2}$… de la parenthèse tendent vers 0.`,
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'limites d\'un polynôme — en un réel et à l\'infini',
+          formula: R`Prends $P(x)=-2x^3+5x^2-1$. Calcule sa limite en 2, en $+\infty$ et en $-\infty$.`,
+          steps: [
+            { tag: 'en 2 — remplacer x', text: R`$P(2)=-2\cdot 8+5\cdot 4-1=-16+20-1=3$, donc $\lim\limits_{x \to 2} P(x)=3$.` },
+            { tag: 'mettre −2x³ en évidence', text: R`$P(x)=-2x^3\left(1-\dfrac{5}{2x}+\dfrac{1}{2x^3}\right)$. La parenthèse tend vers 1 en $+\infty$ et en $-\infty$.` },
+            { tag: 'en +∞', text: R`$x^3$ tend vers $+\infty$, donc $-2x^3$ tend vers $-\infty$ : $\lim\limits_{x \to +\infty} P(x)=-\infty$.` },
+            { tag: 'en −∞ — exposant impair', text: R`$x^3$ tend vers $-\infty$, donc $-2x^3$ tend vers $+\infty$ : $\lim\limits_{x \to -\infty} P(x)=+\infty$.` },
+          ],
+          result: {
+            tag: 'conclusion',
+            text: R`À l'infini, le terme $-2x^3$ décide de tout. Les termes $5x^2$ et $-1$ ne changent rien à la limite.`,
+          },
+        },
+      ],
+    },
+    {
+      id: 'rationnelle-en-un-reel',
+      number: 7,
+      title: 'Fonction rationnelle en un réel',
+      kicker: 'k⁄0 : une limite infinie, signe de chaque côté ; 0⁄0 : factoriser, simplifier, recommencer ; point vide',
+      titreCourt: 'Rationnelle en un réel',
+      partie: 'Calculer une limite',
+      essentiel: [
+        R`Pour la limite d'une fonction rationnelle en a, remplace d'abord x par a. Si le dénominateur ne s'annule pas, la limite est la valeur de la fraction en a.`,
+        R`Devant la forme $\dfrac{k}{0}$ avec $k \neq 0$, la limite est infinie. Son signe se lit à gauche et à droite.`,
+        R`Devant $\dfrac{0}{0}$, factorise, simplifie, puis recommence avec la fraction simplifiée. Limite finie : un point vide. Limite infinie : une asymptote verticale.`,
+      ],
+      enTroisPhrases: [
+        R`On remplace x par a et on regarde la fraction obtenue.`,
+        R`Devant $\dfrac{k}{0}$ avec $k \neq 0$, la limite est infinie : lis son signe de chaque côté.`,
+        R`Devant $\dfrac{0}{0}$, on factorise, on simplifie, puis on recommence.`,
+      ],
+      origineCartes: ['limites-calcul:0', 'limites-calcul:2', null, null],
+      origineBlocs: ['limites-calcul:4', null, null, null, 'limites-calcul:23', 'limites-calcul:33', 'limites-calcul:34', 'limites-calcul:35', 'limites-calcul:36', 'limites-calcul:37', 'limites-calcul:38', null, null],
+      cartes: [
+        { question: '$\\lim\\limits_{x \\to 2} \\dfrac{x^2-5x+6}{x-2}$ ?', reponse: 'Forme $\\dfrac{0}{0}$ : $\\dfrac{(x-2)(x-3)}{x-2} = x-3$, donc la limite vaut $-1$.' },
+        { question: '$\\lim\\limits_{x \\to -3^-} \\dfrac{2x-5}{x+3}$ ?', reponse: '$\\dfrac{-11}{0^-} = +\\infty$ : ce n\'est pas une forme indéterminée.' },
+        { question: R`$\dfrac{x^2-4}{(x-2)^2}$ : point vide ou asymptote verticale en 2 ?`, reponse: R`Asymptote verticale : après la simplification, $\dfrac{x+2}{x-2}$ donne $\dfrac{4}{0}$.` },
+        { question: R`$\lim\limits_{x \to 0^-} \dfrac{1}{x^3}$ ?`, reponse: R`$-\infty$ : l'exposant 3 est impair, et x est négatif.` },
+      ],
+      blocks: [
+        { kind: 'video', title: 'Point vide ou asymptote verticale ? Tester le numérateur avant de conclure', youtubeId: 'h6Ft2QTFVk4' },
+        {
+          kind: 'methode',
+          label: 'Méthode — limite d\'une fonction rationnelle en un réel a',
+          items: [
+            R`Remplace x par a dans le numérateur et dans le dénominateur.`,
+            R`Si le dénominateur ne s'annule pas, la limite est la valeur de la fraction en a.`,
+            R`Forme $\dfrac{k}{0}$ avec $k \neq 0$ : la limite est infinie. Étudie le signe du dénominateur près de a, avec un tableau de signes. Donne la limite à gauche, puis la limite à droite.`,
+            R`Forme $\dfrac{0}{0}$ : factorise le numérateur et le dénominateur par $x-a$. Simplifie, puis recommence avec la nouvelle fraction.`,
+          ],
+        },
+        {
+          kind: 'para',
+          text: R`Près de 0 ou de a, tout se joue sur le signe de $x^n$ ou de $(x-a)^n$. Une puissance paire est toujours positive. Une puissance impaire a le même signe que x (ou que $x-a$).`,
+        },
+        {
+          kind: 'featureTable',
+          caption: 'Limites de 1 ⁄ xⁿ et de 1 ⁄ (x − a)ⁿ, pour n naturel non nul',
+          headers: ['fonction et cible', 'n pair', 'n impair'],
+          rows: [
+            [R`$\dfrac{1}{x^n}$ quand $x \to 0^-$`, R`$+\infty$`, R`$-\infty$`],
+            [R`$\dfrac{1}{x^n}$ quand $x \to 0^+$`, R`$+\infty$`, R`$+\infty$`],
+            [R`$\dfrac{1}{(x-a)^n}$ quand $x \to a^-$`, R`$+\infty$`, R`$-\infty$`],
+            [R`$\dfrac{1}{(x-a)^n}$ quand $x \to a^+$`, R`$+\infty$`, R`$+\infty$`],
+          ],
+        },
+        {
           kind: 'exemple',
           badge: 'forme 0⁄0 — factorisation',
           formula: '$\\displaystyle\\lim_{x \\to 2} \\dfrac{x^2-5x+6}{x-2}$',
@@ -330,282 +821,16 @@ export const limitesAsymptotes: ChapterContent = {
           },
         },
         {
-          kind: 'atelier',
-          tag: 'terme-dominant-widget',
-          label: 'Manipule toi-même — le terme dominant écrase les autres',
-          caption:
-            'Fais grandir x de 1 à 1 000 000. Les barres montrent le poids de chaque terme de ' +
-            '3x² − 5x + 1 et de x² + 2. Le terme dominant finit par tout peser. Le quotient se ' +
-            'rapproche alors de 3 ÷ 1 = 3.',
-        },
-        {
-          kind: 'exemple',
-          badge: 'forme ∞⁄∞ — mise en évidence du terme dominant',
-          formula: '$\\displaystyle\\lim_{x \\to +\\infty} \\dfrac{3x^2-5x+1}{x^2+2}$',
-          steps: [
-            { tag: 'vérifier la forme', text: 'numérateur $\\to +\\infty$ et dénominateur $\\to +\\infty$ : les deux partent vers l\'infini → forme $\\dfrac{\\infty}{\\infty}$' },
-            {
-              tag: 'mettre x² en évidence au numérateur ET au dénominateur',
-              text: '$\\dfrac{3x^2-5x+1}{x^2+2} = \\dfrac{x^2(3-5/x+1/x^2)}{x^2(1+2/x^2)} = \\dfrac{3-5/x+1/x^2}{1+2/x^2}$',
-            },
-          ],
-          result: { tag: 'passer à la limite — chaque terme en 1⁄x, 1⁄x² tend vers 0', text: '$\\displaystyle\\lim_{x \\to +\\infty} = \\dfrac{3}{1} = 3$' },
-          illustration: {
-            kind: 'curvePlot',
-            curves: [{ fn: (x) => (3 * x * x - 5 * x + 1) / (x * x + 2), tone: 'accent' }],
-            xMin: 0,
-            xMax: 22,
-            xTicks: [4, 20],
-            fixedYRange: { min: -0.8, max: 4 },
-            horizontalAsymptotes: [{ y: 3, label: 'y=3' }],
-            points: [
-              { x: 4, y: (3 * 16 - 20 + 1) / (16 + 2), label: 'f(4)≈1,61', tone: 'accent', labelPos: 'right' },
-              { x: 20, y: (3 * 400 - 100 + 1) / (400 + 2), label: 'f(20)≈2,74', tone: 'accent', labelPos: 'below' },
-            ],
-            xAxisLabel: 'x',
-            yAxisLabel: 'f(x)',
-            caption: '$f(x)=\\dfrac{3x^2-5x+1}{x^2+2}$ : plus x augmente, plus la courbe se rapproche de $y=3$. Elle passe un moment sous l\'axe des x (entre 0,23 et 1,43 environ), puis remonte. Elle croise $y=3$ une seule fois, en $x=-1$, en dehors du dessin.',
-          },
-        },
-        {
-          kind: 'exemple',
-          badge: 'terme dominant — trois autres cas',
-          formula:
-            'Calcule $\\displaystyle\\lim_{x \\to -\\infty} \\dfrac{2x^3-x}{x^2+1}$, puis ' +
-            '$\\displaystyle\\lim_{x \\to +\\infty} \\dfrac{5x+1}{x^2-3}$, puis ' +
-            '$\\displaystyle\\lim_{x \\to +\\infty} (x^3-5x^2)$.',
-          steps: [
-            {
-              tag: 'premier cas — degré plus grand en haut : x³ et x² en évidence',
-              text: '$\\dfrac{2x^3-x}{x^2+1} = \\dfrac{x^3\\left(2-\\frac{1}{x^2}\\right)}{x^2\\left(1+\\frac{1}{x^2}\\right)} = x\\cdot\\dfrac{2-\\frac{1}{x^2}}{1+\\frac{1}{x^2}}$',
-            },
-            {
-              tag: 'passer à la limite — le signe vient de x',
-              text: 'Quand $x \\to -\\infty$, la fraction tend vers $\\dfrac{2}{1}=2>0$ et $x \\to -\\infty$ : le produit tend vers $-\\infty$.',
-            },
-            {
-              tag: 'deuxième cas — degré plus grand en bas : x et x² en évidence',
-              text: '$\\dfrac{5x+1}{x^2-3} = \\dfrac{x\\left(5+\\frac{1}{x}\\right)}{x^2\\left(1-\\frac{3}{x^2}\\right)} = \\dfrac{1}{x}\\cdot\\dfrac{5+\\frac{1}{x}}{1-\\frac{3}{x^2}}$ : $\\dfrac{1}{x} \\to 0$ pendant que la fraction tend vers $5$, donc le produit tend vers $0\\cdot 5=0$.',
-            },
-            {
-              tag: 'troisième cas — ∞−∞ entre deux termes d\'un polynôme',
-              text: '$x^3 \\to +\\infty$ et $-5x^2 \\to -\\infty$ : forme $\\infty-\\infty$. Mets $x^3$ en évidence : $x^3-5x^2 = x^3\\left(1-\\dfrac{5}{x}\\right)$, avec $x^3 \\to +\\infty$ et $1-\\dfrac{5}{x} \\to 1$.',
-            },
-          ],
-          result: {
-            tag: 'conclusion — le terme dominant gagne',
-            text:
-              '$\\displaystyle\\lim_{x \\to -\\infty} \\dfrac{2x^3-x}{x^2+1} = -\\infty$ ; ' +
-              '$\\displaystyle\\lim_{x \\to +\\infty} \\dfrac{5x+1}{x^2-3} = 0$ ; ' +
-              '$\\displaystyle\\lim_{x \\to +\\infty} (x^3-5x^2) = +\\infty$. Le signe de l\'infini se lit ' +
-              'sur le terme dominant. Si le degré qui reste est impair, regarde aussi le signe de x.',
-          },
-        },
-        {
-          kind: 'exempleLibre',
-          label: 'Démonstration — degrés égaux : la limite vaut le rapport des coefficients dominants',
-          blocks: [
-            {
-              kind: 'para',
-              text:
-                'Prends $f(x)=\\dfrac{ax^2+bx+c}{a\'x^2+b\'x+c\'}$, avec $a\\neq 0$ et $a\'\\neq 0$. Le ' +
-                'degré est 2 en haut et en bas. On veut montrer que $\\displaystyle\\lim_{x \\to +\\infty} f(x)' +
-                ' = \\lim_{x \\to -\\infty} f(x) = \\dfrac{a}{a\'}$.',
-            },
-            {
-              kind: 'para',
-              text:
-                '**1.** Pour $x\\neq 0$, mets $x^2$ en évidence au numérateur : ' +
-                '$ax^2+bx+c = x^2\\left(a+\\dfrac{b}{x}+\\dfrac{c}{x^2}\\right)$. Vérifie en développant : ' +
-                '$x^2\\cdot\\dfrac{b}{x} = bx$ et $x^2\\cdot\\dfrac{c}{x^2} = c$.',
-            },
-            {
-              kind: 'para',
-              text:
-                '**2.** De même au dénominateur : ' +
-                '$a\'x^2+b\'x+c\' = x^2\\left(a\'+\\dfrac{b\'}{x}+\\dfrac{c\'}{x^2}\\right)$.',
-            },
-            {
-              kind: 'para',
-              text:
-                '**3.** Simplifie par $x^2$, qui n\'est pas nul : ' +
-                '$f(x) = \\dfrac{a+\\frac{b}{x}+\\frac{c}{x^2}}{a\'+\\frac{b\'}{x}+\\frac{c\'}{x^2}}$.',
-            },
-            {
-              kind: 'para',
-              text:
-                '**4.** Calcule la limite, en $+\\infty$ comme en $-\\infty$. Les limites de référence ' +
-                'donnent $\\dfrac{1}{x} \\to 0$ et $\\dfrac{1}{x^2} \\to 0$. Multipliés par une constante, ' +
-                '$\\dfrac{b}{x}$, $\\dfrac{c}{x^2}$, $\\dfrac{b\'}{x}$ et $\\dfrac{c\'}{x^2}$ tendent donc ' +
-                'tous vers $0$. Le numérateur tend vers $a+0+0=a$, le dénominateur vers $a\'+0+0=a\'$.',
-            },
-            {
-              kind: 'para',
-              text:
-                '**5.** C\'est le quotient de deux limites finies, avec $a\'\\neq 0$ au dénominateur. La ' +
-                'première ligne du tableau du quotient donne : $\\displaystyle\\lim_{x \\to \\pm\\infty} f(x) = \\dfrac{a}{a\'}$.',
-            },
-            {
-              kind: 'para',
-              text:
-                '**Conclusion.** Quand les degrés sont égaux, seuls les coefficients dominants comptent. ' +
-                'Tous les autres termes sont divisés par une puissance de x : ils tendent vers 0. La même preuve ' +
-                'marche pour n\'importe quel degré $n$, en mettant $x^n$ en évidence. Exemple : ' +
-                '$\\dfrac{3x^2-5x+1}{x^2+2} \\to \\dfrac{3}{1} = 3$.',
-            },
-          ],
-        },
-        {
-          kind: 'exemple',
-          badge: 'forme ∞−∞ — expression conjuguée',
-          formula: '$\\displaystyle\\lim_{x \\to +\\infty} [\\sqrt{x^2+1} - x]$',
-          steps: [
-            { tag: 'vérifier la forme', text: 'Les deux termes $\\sqrt{x^2+1}$ et x tendent vers +∞ : c\'est la forme ∞−∞. Impossible de conclure directement.' },
-            {
-              tag: 'multiplier par l\'expression conjuguée',
-              text: '$\\sqrt{x^2+1} - x = \\dfrac{(\\sqrt{x^2+1}-x)(\\sqrt{x^2+1}+x)}{\\sqrt{x^2+1}+x} = \\dfrac{x^2+1-x^2}{\\sqrt{x^2+1}+x} = \\dfrac{1}{\\sqrt{x^2+1}+x}$',
-            },
-          ],
-          result: { tag: 'passer à la limite — le dénominateur tend vers +∞', text: '$\\displaystyle\\lim_{x \\to +\\infty} = 0$' },
-          illustration: {
-            kind: 'curvePlot',
-            curves: [{ fn: (x) => Math.sqrt(x * x + 1) - x, tone: 'accent' }],
-            xMin: 0,
-            xMax: 20,
-            // Pas de graduation en x=10 : coïncide avec le point f(10) juste en dessous, qui
-            // affiche déjà cette valeur — chevauchement constaté à l'écran.
-            xTicks: [],
-            fixedYRange: { min: 0, max: 1.1 },
-            horizontalAsymptotes: [{ y: 0, label: 'y=0' }],
-            points: [
-              // 'right' plutôt que 'above' par défaut : x=0 coïncide avec l'axe des y, "f(0)=1"
-              // en 'above' chevauchait l'étiquette "f(x)" de l'axe — chevauchement constaté.
-              { x: 0, y: 1, label: 'f(0)=1', tone: 'accent', labelPos: 'right' },
-              { x: 10, y: Math.sqrt(101) - 10, label: 'f(10)≈0,05', tone: 'accent', labelPos: 'below' },
-            ],
-            xAxisLabel: 'x',
-            yAxisLabel: 'f(x)',
-            caption:
-              '$f(x)=\\sqrt{x^2+1}-x$ : la courbe descend. Plus x augmente, plus elle se rapproche de 0, ' +
-              'donc de l\'axe des x lui-même',
-          },
-        },
-        {
-          kind: 'exemple',
-          badge: 'forme 0⁄0 avec une racine — conjuguée au numérateur',
-          formula: '$\\displaystyle\\lim_{x \\to 4} \\dfrac{\\sqrt{x}-2}{x-4}$',
-          steps: [
-            {
-              tag: 'vérifier la forme',
-              text: 'En $x=4$ : numérateur $\\sqrt{4}-2=0$ et dénominateur $4-4=0$ → forme $\\dfrac{0}{0}$. Aucun facteur commun visible : la racine carrée le cache.',
-            },
-            {
-              tag: 'multiplier en haut et en bas par la conjuguée √x + 2',
-              text: '$\\dfrac{\\sqrt{x}-2}{x-4} = \\dfrac{(\\sqrt{x}-2)(\\sqrt{x}+2)}{(x-4)(\\sqrt{x}+2)} = \\dfrac{x-4}{(x-4)(\\sqrt{x}+2)}$, car $(\\sqrt{x}-2)(\\sqrt{x}+2) = (\\sqrt{x})^2-2^2 = x-4$',
-            },
-            { tag: 'simplifier, valable pour x≠4', text: '$\\dfrac{x-4}{(x-4)(\\sqrt{x}+2)} = \\dfrac{1}{\\sqrt{x}+2}$' },
-          ],
-          result: {
-            tag: 'conclusion — limite',
-            text: '$\\displaystyle\\lim_{x \\to 4} \\dfrac{\\sqrt{x}-2}{x-4} = \\dfrac{1}{\\sqrt{4}+2} = \\dfrac{1}{4}$',
-          },
-        },
-        {
-          kind: 'exemple',
-          badge: 'forme ∞−∞ avec une limite non nulle — conjuguée, puis terme dominant',
-          formula: '$\\displaystyle\\lim_{x \\to +\\infty} \\left[\\sqrt{x^2+4x} - x\\right]$',
-          steps: [
-            { tag: 'vérifier la forme', text: '$\\sqrt{x^2+4x} \\to +\\infty$ et $x \\to +\\infty$ → forme $\\infty-\\infty$' },
-            {
-              tag: 'multiplier par l\'expression conjuguée',
-              text: '$\\sqrt{x^2+4x}-x = \\dfrac{\\left(\\sqrt{x^2+4x}-x\\right)\\left(\\sqrt{x^2+4x}+x\\right)}{\\sqrt{x^2+4x}+x} = \\dfrac{x^2+4x-x^2}{\\sqrt{x^2+4x}+x} = \\dfrac{4x}{\\sqrt{x^2+4x}+x}$. C\'est une nouvelle forme $\\dfrac{\\infty}{\\infty}$.',
-            },
-            {
-              tag: 'mettre x en évidence, sous la racine aussi (x > 0)',
-              text: '$\\sqrt{x^2+4x} = \\sqrt{x^2\\left(1+\\frac{4}{x}\\right)} = x\\sqrt{1+\\frac{4}{x}}$, donc $\\dfrac{4x}{x\\sqrt{1+\\frac{4}{x}}+x} = \\dfrac{4}{\\sqrt{1+\\frac{4}{x}}+1}$',
-            },
-          ],
-          result: {
-            tag: 'passer à la limite — 4⁄x tend vers 0',
-            text: '$\\displaystyle\\lim_{x \\to +\\infty} \\left[\\sqrt{x^2+4x}-x\\right] = \\dfrac{4}{\\sqrt{1}+1} = 2$ : cette fois, l\'écart ne tend pas vers 0.',
-          },
-          illustration: {
-            kind: 'curvePlot',
-            curves: [{ fn: (x) => Math.sqrt(x * x + 4 * x) - x, tone: 'accent' }],
-            xMin: 0,
-            xMax: 40,
-            xTicks: [20, 40],
-            fixedYRange: { min: 0, max: 2.6 },
-            horizontalAsymptotes: [{ y: 2, label: 'y=2' }],
-            points: [{ x: 10, y: Math.sqrt(140) - 10, label: 'f(10)≈1,83', tone: 'accent', labelPos: 'below' }],
-            xAxisLabel: 'x',
-            yAxisLabel: 'f(x)',
-            caption:
-              '$f(x)=\\sqrt{x^2+4x}-x$ : l\'écart entre $\\sqrt{x^2+4x}$ et $x$ se rapproche de $2$, ' +
-              'pas de $0$. La conjuguée seule ne donne pas la limite : il faut finir le calcul',
-          },
-        },
-        {
-          kind: 'exemple',
-          badge: 'quand la limite n\'existe pas — limites différentes à gauche et à droite',
-          formula: 'Prends $f(x) = x+3$ si $x \\le 2$, et $f(x) = x-3$ si $x>2$. La limite $\\displaystyle\\lim_{x \\to 2} f(x)$ existe-t-elle ?',
-          steps: [
-            { tag: 'valeur en x=2 — donnée par la première branche (x≤2)', text: '$f(2) = 2+3 = 5$' },
-            { tag: 'limite à gauche — première branche (x<2), quand x→2⁻', text: '$\\displaystyle\\lim_{x \\to 2^-} f(x) = 2+3 = 5$' },
-            { tag: 'limite à droite — deuxième branche (x>2), quand x→2⁺', text: '$\\displaystyle\\lim_{x \\to 2^+} f(x) = 2-3 = -1$' },
-          ],
-          result: {
-            tag: 'conclusion — comparer la gauche et la droite',
-            text: 'La limite à gauche vaut $5$ et la limite à droite vaut $-1$ : $5 \\neq -1$. Donc $\\displaystyle\\lim_{x \\to 2} f(x)$ n\'existe pas. La courbe fait un **saut** en x=2 : elle se coupe et repart plus bas. C\'est vrai même si $f(2)=5$ existe.',
-          },
-          illustration: {
-            kind: 'curvePlot',
-            curves: [
-              { fn: (x) => x + 3, tone: 'accent', xMin: -2, xMax: 2 },
-              { fn: (x) => x - 3, tone: 'accent', xMin: 2, xMax: 7 },
-            ],
-            xMin: -2,
-            xMax: 7,
-            xTicks: [2],
-            points: [
-              { x: 0.5, y: 3.5, label: '', tone: 'good' },
-              { x: 1.2, y: 4.2, label: '', tone: 'good' },
-              { x: 1.6, y: 4.6, label: '', tone: 'good' },
-              { x: 2, y: 5, label: '(2;5)', tone: 'accent', style: 'filled', labelPos: 'right' },
-              { x: 3.5, y: 0.5, label: '', tone: 'bad' },
-              { x: 2.8, y: -0.2, label: '', tone: 'bad' },
-              { x: 2.4, y: -0.6, label: '', tone: 'bad' },
-              { x: 2, y: -1, label: '(2;−1)', tone: 'bad', style: 'open', labelPos: 'below' },
-            ],
-            xAxisLabel: 'x',
-            yAxisLabel: 'f(x)',
-            caption:
-              '$f(x)=x+3$ si $x\\le 2$, $f(x)=x-3$ si $x>2$. En vert, des points d\'abscisses (x) $0{,}5$ ; $1{,}2$ ; ' +
-              '$1{,}6$ s\'approchent de 2 par la gauche. Leurs ordonnées (y) montent vers 5. En rouge, des points ' +
-              'd\'abscisses $3{,}5$ ; $2{,}8$ ; $2{,}4$ s\'approchent par la droite. Leurs ordonnées descendent ' +
-              'vers $-1$ (point vide). Deux cibles différentes : c\'est un saut',
-          },
-        },
-        {
-          kind: 'attention',
-          label: 'Une fonction définie en a n\'a pas forcément une limite en a',
-          text:
-            'Même si f(a) existe, on ne sait rien de $\\displaystyle\\lim_{x \\to a} f(x)$ ! Ce sont ' +
-            'deux questions différentes. Une fonction peut être définie partout, sans aucun trou ' +
-            'dans son domaine. Elle peut pourtant ne pas avoir de limite en un point précis. Ça arrive ' +
-            'dès que la limite à gauche et la limite à droite de ce point sont différentes. C\'est un ' +
-            '**saut** dans la courbe.',
-        },
-        {
           kind: 'intuition',
           label: 'Pour ne plus confondre les deux',
           text:
             'Deux situations se ressemblent, mais ne sont pas pareilles. Un **point vide** : le ' +
-            'numérateur **et** le dénominateur s\'annulent au même endroit. Tu simplifies, et il ne ' +
+            'numérateur **et** le dénominateur s\'annulent au même endroit. Tu simplifies, et la limite devient finie : il ne ' +
             'reste qu\'un petit trou invisible dans la courbe, comme un nid-de-poule rebouché. ' +
-            'Une **vraie asymptote verticale** : seul le dénominateur s\'annule. La courbe longe alors ' +
+            'Une **vraie asymptote verticale** : une fois la fraction simplifiée, seul le dénominateur s\'annule. La courbe longe alors ' +
             'une droite verticale et s\'envole vers $+\\infty$ ou $-\\infty$. C\'est comme un gouffre, ' +
-            'impossible à combler. Le réflexe à avoir : teste toujours le numérateur **avant** de conclure.',
+            'impossible à combler. Le réflexe à avoir : teste toujours le numérateur **avant** de conclure. ' +
+            'S\'il s\'annule aussi, simplifie, puis calcule la limite.',
         },
         {
           kind: 'exemple',
@@ -747,33 +972,205 @@ export const limitesAsymptotes: ChapterContent = {
             'violette pointillée montre la vraie asymptote : le gouffre, impossible à franchir.',
         },
         {
-          kind: 'astuce',
-          label: 'Repérer la forme avant de se lancer dans le calcul',
-          text:
-            'Remplace d\'abord x par la valeur cible. Si la cible est ±∞, observe plutôt la tendance. ' +
-            'Tu sais tout de suite si la forme est **déterminée** ou **indéterminée**. Déterminée : le ' +
-            'calcul direct est possible. Indéterminée ($\\dfrac{0}{0}$, $\\dfrac{\\infty}{\\infty}$, $\\infty-\\infty$) : ' +
-            'il faut d\'abord transformer l\'expression. ' +
-            'Sauter ce diagnostic fait perdre du temps sur des formes qui n\'en avaient pas besoin.',
+          kind: 'exemple',
+          badge: 'facteur au carré — le numérateur s\'annule, la limite reste infinie',
+          formula: R`Prends $f(x)=\dfrac{x^2-4}{x^2-4x+4}$. Le numérateur et le dénominateur s'annulent tous les deux en 2. Est-ce un point vide ?`,
+          steps: [
+            { tag: 'remplacer x par 2', text: R`$2^2-4=0$ et $2^2-4\cdot 2+4=0$ : forme $\dfrac{0}{0}$.` },
+            { tag: 'factoriser et simplifier par x − 2', text: R`$\dfrac{x^2-4}{x^2-4x+4}=\dfrac{(x-2)(x+2)}{(x-2)^2}=\dfrac{x+2}{x-2}$, pour $x \neq 2$.` },
+            { tag: 'recommencer avec la fraction simplifiée', text: R`En 2 : $\dfrac{2+2}{2-2}=\dfrac{4}{0}$. Cette fois, c'est une forme $\dfrac{k}{0}$ : la limite est infinie.` },
+            { tag: 'signe de chaque côté', text: R`$x-2<0$ à gauche de 2 et $x-2>0$ à droite. Donc $\lim\limits_{x \to 2^-} f(x)=-\infty$ et $\lim\limits_{x \to 2^+} f(x)=+\infty$. Vérification : $f(1{,}9)=-39$ et $f(2{,}1)=41$.` },
+          ],
+          result: {
+            tag: 'conclusion — une asymptote verticale',
+            text: R`La droite $x=2$ est une asymptote verticale, pas un point vide. Le facteur $x-2$ était deux fois en bas et une seule fois en haut : il en reste un au dénominateur.`,
+          },
+          illustration: {
+            kind: 'curvePlot',
+            curves: [
+              { fn: (x) => (x + 2) / (x - 2), tone: 'accent', xMin: -6, xMax: 1.55 },
+              { fn: (x) => (x + 2) / (x - 2), tone: 'accent', xMin: 2.45, xMax: 8 },
+            ],
+            xMin: -6,
+            xMax: 8,
+            xTicks: [2],
+            fixedYRange: { min: -8, max: 10 },
+            verticalAsymptotes: [{ x: 2 }],
+            horizontalAsymptotes: [{ y: 1, label: 'y=1' }],
+            textLabels: [{ x: 2.3, y: -7, text: 'x=2', tone: 'faint', anchor: 'start' }],
+            xAxisLabel: 'x',
+            yAxisLabel: 'f(x)',
+            caption: R`$f(x)=\dfrac{x^2-4}{x^2-4x+4}$ : c'est la courbe de $\dfrac{x+2}{x-2}$. En $x=2$, elle part vers l'infini : une vraie asymptote verticale, malgré le numérateur nul`,
+          },
         },
         {
           kind: 'historique',
-          titre: 'Chasser le flou avec des epsilon et des delta',
-          text:
-            'Même la définition de Cauchy restait un peu floue : que veut vraiment dire ' +
-            '« aussi proche qu\'on veut » ? Le mathématicien allemand **Karl ' +
-            'Weierstrass** répond dans les années 1850-1860. Il transforme cette idée intuitive en ' +
-            'une définition totalement rigoureuse, faite uniquement de nombres. Pour **tout** ' +
-            '$\\varepsilon>0$ (une marge d\'erreur aussi petite que tu veux), il existe un ' +
-            '$\\delta>0$ tel que $|x-a|<\\delta$ entraîne $|f(x)-L|<\\varepsilon$. Cette ' +
-            'définition, dite « epsilon-delta », met fin à deux siècles de débats sur ce ' +
-            "qu'est une limite. C'est encore elle qu'on enseigne partout aujourd'hui. Ce chapitre, " +
-            'lui, garde exprès la version intuitive que tu viens d\'apprendre.',
-          image: {
-            src: '/images/historique/weierstrass.jpg',
-            alt: 'Portrait de Karl Weierstrass',
-            caption: 'Karl Weierstrass (1815–1897), photographie d\'époque.',
+          titre: 'Une calculatrice peut se tromper sur une limite',
+          text: R`Prends $f(x)=\dfrac{(1+x^8)^2-1}{x^8}$, qui a la forme $\dfrac{0}{0}$ en 0. Le calcul donne $f(x)=2+x^8$, donc sa limite en 0 vaut 2. Pourtant, une calculatrice ou un tableur peut afficher $f(0{,}01)=0$ ! En effet, $0{,}01^8 = 10^{-16}$ est minuscule. La machine ne garde qu'une quinzaine de chiffres : pour elle, $1+10^{-16}$ vaut exactement 1. Le numérateur devient alors 0. Une machine aide à deviner une limite ; seul le calcul la prouve.`,
+        },
+      ],
+    },
+    {
+      id: 'rationnelle-en-infini',
+      number: 8,
+      title: 'Fonction rationnelle en l\'infini',
+      kicker: 'garder le quotient des termes de plus haut degré ; trois cas selon les degrés',
+      titreCourt: 'Rationnelle en l\'infini',
+      partie: 'Calculer une limite',
+      essentiel: [
+        R`En $+\infty$ ou en $-\infty$, une fonction rationnelle a la même limite que le quotient de ses deux termes dominants.`,
+        R`Si les degrés sont égaux, la limite est le rapport des coefficients dominants. Si le degré du bas est plus grand, la limite vaut 0. Si le degré du haut est plus grand, elle est infinie.`,
+      ],
+      enTroisPhrases: [
+        R`À l'infini, on garde seulement les termes de plus haut degré, en haut et en bas.`,
+        R`Mêmes degrés : la limite est le rapport des coefficients dominants.`,
+        R`Degré plus grand en bas : 0 ; degré plus grand en haut : une limite infinie.`,
+      ],
+      origineCartes: ['limites-calcul:1', null, null],
+      origineBlocs: ['limites-calcul:3', null, 'limites-calcul:24', 'limites-calcul:25', 'limites-calcul:26', 'limites-calcul:27', 'limites-calcul:41'],
+      cartes: [
+        { question: '$\\lim\\limits_{x \\to +\\infty} \\dfrac{3x^2-5x+1}{x^2+2}$ ?', reponse: '3 : même degré, rapport des coefficients dominants.' },
+        { question: R`$\lim\limits_{x \to +\infty} \dfrac{5x+1}{x^2-3}$ ?`, reponse: R`0 : le degré du dénominateur est plus grand.` },
+        { question: R`$\lim\limits_{x \to -\infty} \dfrac{2x^3-x}{x^2+1}$ ?`, reponse: R`$-\infty$ : même limite que $\dfrac{2x^3}{x^2}=2x$.` },
+      ],
+      blocks: [
+        { kind: 'video', title: 'Calculer des limites : ∞⁄∞, ∞ − ∞ et limite qui n\'existe pas', youtubeId: 'n3lIgfR4_GQ' },
+        {
+          kind: 'methode',
+          label: 'Méthode — fonction rationnelle en +∞ ou en −∞',
+          items: [
+            R`Garde le terme de plus haut degré du numérateur et celui du dénominateur. Simplifie leur quotient.`,
+            R`Degré du numérateur plus petit : le quotient tend vers 0. Exemple : $\dfrac{5x}{x^2}=\dfrac{5}{x}$ tend vers 0.`,
+            R`Degrés égaux : le quotient est un nombre, le rapport des coefficients dominants. Exemple : $\dfrac{3x^2}{x^2}=3$.`,
+            R`Degré du numérateur plus grand : la limite est infinie. Lis son signe sur le quotient simplifié, par exemple $\dfrac{2x^3}{x^2}=2x$.`,
+            R`Pour le justifier, mets en évidence le terme de plus haut degré, en haut et en bas, comme dans les exemples ci-dessous.`,
+          ],
+        },
+        {
+          kind: 'atelier',
+          tag: 'terme-dominant-widget',
+          label: 'Manipule toi-même — le terme dominant écrase les autres',
+          caption:
+            'Fais grandir x de 1 à 1 000 000. Les barres montrent le poids de chaque terme de ' +
+            '3x² − 5x + 1 et de x² + 2. Le terme dominant finit par tout peser. Le quotient se ' +
+            'rapproche alors de 3 ÷ 1 = 3.',
+        },
+        {
+          kind: 'exemple',
+          badge: 'forme ∞⁄∞ — mise en évidence du terme dominant',
+          formula: '$\\displaystyle\\lim_{x \\to +\\infty} \\dfrac{3x^2-5x+1}{x^2+2}$',
+          steps: [
+            { tag: 'vérifier la forme', text: 'numérateur $\\to +\\infty$ et dénominateur $\\to +\\infty$ : les deux partent vers l\'infini → forme $\\dfrac{\\infty}{\\infty}$' },
+            {
+              tag: 'mettre x² en évidence au numérateur ET au dénominateur',
+              text: '$\\dfrac{3x^2-5x+1}{x^2+2} = \\dfrac{x^2(3-5/x+1/x^2)}{x^2(1+2/x^2)} = \\dfrac{3-5/x+1/x^2}{1+2/x^2}$',
+            },
+          ],
+          result: { tag: 'passer à la limite — chaque terme en 1⁄x, 1⁄x² tend vers 0', text: '$\\displaystyle\\lim_{x \\to +\\infty} = \\dfrac{3}{1} = 3$' },
+          illustration: {
+            kind: 'curvePlot',
+            curves: [{ fn: (x) => (3 * x * x - 5 * x + 1) / (x * x + 2), tone: 'accent' }],
+            xMin: 0,
+            xMax: 22,
+            xTicks: [4, 20],
+            fixedYRange: { min: -0.8, max: 4 },
+            horizontalAsymptotes: [{ y: 3, label: 'y=3' }],
+            points: [
+              { x: 4, y: (3 * 16 - 20 + 1) / (16 + 2), label: 'f(4)≈1,61', tone: 'accent', labelPos: 'right' },
+              { x: 20, y: (3 * 400 - 100 + 1) / (400 + 2), label: 'f(20)≈2,74', tone: 'accent', labelPos: 'below' },
+            ],
+            xAxisLabel: 'x',
+            yAxisLabel: 'f(x)',
+            caption: '$f(x)=\\dfrac{3x^2-5x+1}{x^2+2}$ : plus x augmente, plus la courbe se rapproche de $y=3$. Elle passe un moment sous l\'axe des x (entre 0,23 et 1,43 environ), puis remonte. Elle croise $y=3$ une seule fois, en $x=-1$, en dehors du dessin.',
           },
+        },
+        {
+          kind: 'exemple',
+          badge: 'terme dominant — trois autres cas',
+          formula:
+            'Calcule $\\displaystyle\\lim_{x \\to -\\infty} \\dfrac{2x^3-x}{x^2+1}$, puis ' +
+            '$\\displaystyle\\lim_{x \\to +\\infty} \\dfrac{5x+1}{x^2-3}$, puis ' +
+            '$\\displaystyle\\lim_{x \\to +\\infty} (x^3-5x^2)$.',
+          steps: [
+            {
+              tag: 'premier cas — degré plus grand en haut : x³ et x² en évidence',
+              text: '$\\dfrac{2x^3-x}{x^2+1} = \\dfrac{x^3\\left(2-\\frac{1}{x^2}\\right)}{x^2\\left(1+\\frac{1}{x^2}\\right)} = x\\cdot\\dfrac{2-\\frac{1}{x^2}}{1+\\frac{1}{x^2}}$',
+            },
+            {
+              tag: 'passer à la limite — le signe vient de x',
+              text: 'Quand $x \\to -\\infty$, la fraction tend vers $\\dfrac{2}{1}=2>0$ et $x \\to -\\infty$ : le produit tend vers $-\\infty$.',
+            },
+            {
+              tag: 'deuxième cas — degré plus grand en bas : x et x² en évidence',
+              text: '$\\dfrac{5x+1}{x^2-3} = \\dfrac{x\\left(5+\\frac{1}{x}\\right)}{x^2\\left(1-\\frac{3}{x^2}\\right)} = \\dfrac{1}{x}\\cdot\\dfrac{5+\\frac{1}{x}}{1-\\frac{3}{x^2}}$ : $\\dfrac{1}{x} \\to 0$ pendant que la fraction tend vers $5$, donc le produit tend vers $0\\cdot 5=0$.',
+            },
+            {
+              tag: 'troisième cas — ∞−∞ entre deux termes d\'un polynôme',
+              text: '$x^3 \\to +\\infty$ et $-5x^2 \\to -\\infty$ : forme $\\infty-\\infty$. Mets $x^3$ en évidence : $x^3-5x^2 = x^3\\left(1-\\dfrac{5}{x}\\right)$, avec $x^3 \\to +\\infty$ et $1-\\dfrac{5}{x} \\to 1$.',
+            },
+          ],
+          result: {
+            tag: 'conclusion — le terme dominant gagne',
+            text:
+              '$\\displaystyle\\lim_{x \\to -\\infty} \\dfrac{2x^3-x}{x^2+1} = -\\infty$ ; ' +
+              '$\\displaystyle\\lim_{x \\to +\\infty} \\dfrac{5x+1}{x^2-3} = 0$ ; ' +
+              '$\\displaystyle\\lim_{x \\to +\\infty} (x^3-5x^2) = +\\infty$. Le signe de l\'infini se lit ' +
+              'sur le terme dominant. Si le degré qui reste est impair, regarde aussi le signe de x.',
+          },
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Démonstration — degrés égaux : la limite vaut le rapport des coefficients dominants',
+          blocks: [
+            {
+              kind: 'para',
+              text:
+                'Prends $f(x)=\\dfrac{ax^2+bx+c}{a\'x^2+b\'x+c\'}$, avec $a\\neq 0$ et $a\'\\neq 0$. Le ' +
+                'degré est 2 en haut et en bas. On veut montrer que $\\displaystyle\\lim_{x \\to +\\infty} f(x)' +
+                ' = \\lim_{x \\to -\\infty} f(x) = \\dfrac{a}{a\'}$.',
+            },
+            {
+              kind: 'para',
+              text:
+                '**1.** Pour $x\\neq 0$, mets $x^2$ en évidence au numérateur : ' +
+                '$ax^2+bx+c = x^2\\left(a+\\dfrac{b}{x}+\\dfrac{c}{x^2}\\right)$. Vérifie en développant : ' +
+                '$x^2\\cdot\\dfrac{b}{x} = bx$ et $x^2\\cdot\\dfrac{c}{x^2} = c$.',
+            },
+            {
+              kind: 'para',
+              text:
+                '**2.** De même au dénominateur : ' +
+                '$a\'x^2+b\'x+c\' = x^2\\left(a\'+\\dfrac{b\'}{x}+\\dfrac{c\'}{x^2}\\right)$.',
+            },
+            {
+              kind: 'para',
+              text:
+                '**3.** Simplifie par $x^2$, qui n\'est pas nul : ' +
+                '$f(x) = \\dfrac{a+\\frac{b}{x}+\\frac{c}{x^2}}{a\'+\\frac{b\'}{x}+\\frac{c\'}{x^2}}$.',
+            },
+            {
+              kind: 'para',
+              text:
+                '**4.** Calcule la limite, en $+\\infty$ comme en $-\\infty$. Les limites de référence ' +
+                'donnent $\\dfrac{1}{x} \\to 0$ et $\\dfrac{1}{x^2} \\to 0$. Multipliés par une constante, ' +
+                '$\\dfrac{b}{x}$, $\\dfrac{c}{x^2}$, $\\dfrac{b\'}{x}$ et $\\dfrac{c\'}{x^2}$ tendent donc ' +
+                'tous vers $0$. Le numérateur tend vers $a+0+0=a$, le dénominateur vers $a\'+0+0=a\'$.',
+            },
+            {
+              kind: 'para',
+              text:
+                '**5.** C\'est le quotient de deux limites finies, avec $a\'\\neq 0$ au dénominateur. La ' +
+                'première ligne du tableau du quotient (point [[#operations-limites]]) donne : $\\displaystyle\\lim_{x \\to \\pm\\infty} f(x) = \\dfrac{a}{a\'}$.',
+            },
+            {
+              kind: 'para',
+              text:
+                '**Conclusion.** Quand les degrés sont égaux, seuls les coefficients dominants comptent. ' +
+                'Tous les autres termes sont divisés par une puissance de x : ils tendent vers 0. La même preuve ' +
+                'marche pour n\'importe quel degré $n$, en mettant $x^n$ en évidence. Exemple : ' +
+                '$\\dfrac{3x^2-5x+1}{x^2+2} \\to \\dfrac{3}{1} = 3$.',
+            },
+          ],
         },
         {
           kind: 'entrainement',
@@ -786,6 +1183,130 @@ export const limitesAsymptotes: ChapterContent = {
           ],
           chantier: '5e-4h',
           whereLabel: '5e (4h) → « 20. Limites, reconnaissance et calcul »',
+        },
+      ],
+    },
+    {
+      id: 'expression-conjuguee',
+      number: 9,
+      title: 'Racines carrées : l\'expression conjuguée',
+      kicker: 'forme ∞ − ∞ ou 0⁄0 avec une racine carrée ; √(x²) = |x| en −∞',
+      titreCourt: 'Expression conjuguée',
+      partie: 'Calculer une limite',
+      essentiel: [
+        R`Devant $\infty-\infty$ ou $\dfrac{0}{0}$ avec une racine carrée, multiplie en haut et en bas par l'expression conjuguée : pour $\sqrt{A}-B$, c'est $\sqrt{A}+B$.`,
+        R`En $-\infty$, $\sqrt{x^2} = |x| = -x$.`,
+      ],
+      enTroisPhrases: [
+        R`Une racine carrée peut cacher une forme indéterminée.`,
+        R`On multiplie alors en haut et en bas par l'expression conjuguée.`,
+        R`En $-\infty$, x est négatif : $\sqrt{x^2} = -x$.`,
+      ],
+      origineCartes: ['limites-calcul:3', null, null],
+      origineBlocs: [null, 'limites-calcul:28', 'limites-calcul:29', 'limites-calcul:30', 'limites-calcul:42', 'limites-calcul:43'],
+      cartes: [
+        { question: '$\\lim\\limits_{x \\to +\\infty} \\left[\\sqrt{x^2+4x} - x\\right]$ ?', reponse: 'Conjuguée : $\\dfrac{4x}{\\sqrt{x^2+4x}+x}$, puis terme dominant : la limite vaut 2, pas 0.' },
+        { question: R`Expression conjuguée de $\sqrt{x+9}-3$ ?`, reponse: R`$\sqrt{x+9}+3$ : leur produit vaut $(x+9)-9=x$.` },
+        { question: R`En $-\infty$, que vaut $\sqrt{x^2}$ ?`, reponse: R`$|x|=-x$, car x est négatif.` },
+      ],
+      blocks: [
+        {
+          kind: 'rappel',
+          label: 'Rappel — l\'expression conjuguée',
+          items: [
+            R`L'expression conjuguée de $\sqrt{A}-B$ est $\sqrt{A}+B$. Celle de $\sqrt{A}+B$ est $\sqrt{A}-B$ : on change seulement le signe du milieu.`,
+            R`Leur produit fait disparaître la racine : $(\sqrt{A}-B)(\sqrt{A}+B)=A-B^2$. C'est le produit remarquable $(a-b)(a+b)=a^2-b^2$.`,
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'forme ∞−∞ — expression conjuguée',
+          formula: '$\\displaystyle\\lim_{x \\to +\\infty} [\\sqrt{x^2+1} - x]$',
+          steps: [
+            { tag: 'vérifier la forme', text: 'Les deux termes $\\sqrt{x^2+1}$ et x tendent vers +∞ : c\'est la forme ∞−∞. Impossible de conclure directement.' },
+            {
+              tag: 'multiplier par l\'expression conjuguée',
+              text: '$\\sqrt{x^2+1} - x = \\dfrac{(\\sqrt{x^2+1}-x)(\\sqrt{x^2+1}+x)}{\\sqrt{x^2+1}+x} = \\dfrac{x^2+1-x^2}{\\sqrt{x^2+1}+x} = \\dfrac{1}{\\sqrt{x^2+1}+x}$',
+            },
+          ],
+          result: { tag: 'passer à la limite — le dénominateur tend vers +∞', text: '$\\displaystyle\\lim_{x \\to +\\infty} = 0$' },
+          illustration: {
+            kind: 'curvePlot',
+            curves: [{ fn: (x) => Math.sqrt(x * x + 1) - x, tone: 'accent' }],
+            xMin: 0,
+            xMax: 20,
+            // Pas de graduation en x=10 : coïncide avec le point f(10) juste en dessous, qui
+            // affiche déjà cette valeur — chevauchement constaté à l'écran.
+            xTicks: [],
+            fixedYRange: { min: 0, max: 1.1 },
+            horizontalAsymptotes: [{ y: 0, label: 'y=0' }],
+            points: [
+              // 'right' plutôt que 'above' par défaut : x=0 coïncide avec l'axe des y, "f(0)=1"
+              // en 'above' chevauchait l'étiquette "f(x)" de l'axe — chevauchement constaté.
+              { x: 0, y: 1, label: 'f(0)=1', tone: 'accent', labelPos: 'right' },
+              { x: 10, y: Math.sqrt(101) - 10, label: 'f(10)≈0,05', tone: 'accent', labelPos: 'below' },
+            ],
+            xAxisLabel: 'x',
+            yAxisLabel: 'f(x)',
+            caption:
+              '$f(x)=\\sqrt{x^2+1}-x$ : la courbe descend. Plus x augmente, plus elle se rapproche de 0, ' +
+              'donc de l\'axe des x lui-même',
+          },
+        },
+        {
+          kind: 'exemple',
+          badge: 'forme 0⁄0 avec une racine — conjuguée au numérateur',
+          formula: '$\\displaystyle\\lim_{x \\to 4} \\dfrac{\\sqrt{x}-2}{x-4}$',
+          steps: [
+            {
+              tag: 'vérifier la forme',
+              text: 'En $x=4$ : numérateur $\\sqrt{4}-2=0$ et dénominateur $4-4=0$ → forme $\\dfrac{0}{0}$. Aucun facteur commun visible : la racine carrée le cache.',
+            },
+            {
+              tag: 'multiplier en haut et en bas par la conjuguée √x + 2',
+              text: '$\\dfrac{\\sqrt{x}-2}{x-4} = \\dfrac{(\\sqrt{x}-2)(\\sqrt{x}+2)}{(x-4)(\\sqrt{x}+2)} = \\dfrac{x-4}{(x-4)(\\sqrt{x}+2)}$, car $(\\sqrt{x}-2)(\\sqrt{x}+2) = (\\sqrt{x})^2-2^2 = x-4$',
+            },
+            { tag: 'simplifier, valable pour x≠4', text: '$\\dfrac{x-4}{(x-4)(\\sqrt{x}+2)} = \\dfrac{1}{\\sqrt{x}+2}$' },
+          ],
+          result: {
+            tag: 'conclusion — limite',
+            text: '$\\displaystyle\\lim_{x \\to 4} \\dfrac{\\sqrt{x}-2}{x-4} = \\dfrac{1}{\\sqrt{4}+2} = \\dfrac{1}{4}$',
+          },
+        },
+        {
+          kind: 'exemple',
+          badge: 'forme ∞−∞ avec une limite non nulle — conjuguée, puis terme dominant',
+          formula: '$\\displaystyle\\lim_{x \\to +\\infty} \\left[\\sqrt{x^2+4x} - x\\right]$',
+          steps: [
+            { tag: 'vérifier la forme', text: '$\\sqrt{x^2+4x} \\to +\\infty$ et $x \\to +\\infty$ → forme $\\infty-\\infty$' },
+            {
+              tag: 'multiplier par l\'expression conjuguée',
+              text: '$\\sqrt{x^2+4x}-x = \\dfrac{\\left(\\sqrt{x^2+4x}-x\\right)\\left(\\sqrt{x^2+4x}+x\\right)}{\\sqrt{x^2+4x}+x} = \\dfrac{x^2+4x-x^2}{\\sqrt{x^2+4x}+x} = \\dfrac{4x}{\\sqrt{x^2+4x}+x}$. C\'est une nouvelle forme $\\dfrac{\\infty}{\\infty}$.',
+            },
+            {
+              tag: 'mettre x en évidence, sous la racine aussi (x > 0)',
+              text: '$\\sqrt{x^2+4x} = \\sqrt{x^2\\left(1+\\frac{4}{x}\\right)} = x\\sqrt{1+\\frac{4}{x}}$, donc $\\dfrac{4x}{x\\sqrt{1+\\frac{4}{x}}+x} = \\dfrac{4}{\\sqrt{1+\\frac{4}{x}}+1}$',
+            },
+          ],
+          result: {
+            tag: 'passer à la limite — 4⁄x tend vers 0',
+            text: '$\\displaystyle\\lim_{x \\to +\\infty} \\left[\\sqrt{x^2+4x}-x\\right] = \\dfrac{4}{\\sqrt{1}+1} = 2$ : cette fois, l\'écart ne tend pas vers 0.',
+          },
+          illustration: {
+            kind: 'curvePlot',
+            curves: [{ fn: (x) => Math.sqrt(x * x + 4 * x) - x, tone: 'accent' }],
+            xMin: 0,
+            xMax: 40,
+            xTicks: [20, 40],
+            fixedYRange: { min: 0, max: 2.6 },
+            horizontalAsymptotes: [{ y: 2, label: 'y=2' }],
+            points: [{ x: 10, y: Math.sqrt(140) - 10, label: 'f(10)≈1,83', tone: 'accent', labelPos: 'below' }],
+            xAxisLabel: 'x',
+            yAxisLabel: 'f(x)',
+            caption:
+              '$f(x)=\\sqrt{x^2+4x}-x$ : l\'écart entre $\\sqrt{x^2+4x}$ et $x$ se rapproche de $2$, ' +
+              'pas de $0$. La conjuguée seule ne donne pas la limite : il faut finir le calcul',
+          },
         },
         {
           kind: 'exemple',
@@ -812,33 +1333,32 @@ export const limitesAsymptotes: ChapterContent = {
       ],
     },
     {
-      id: 'asymptote-oblique',
-      number: 2,
-      title: 'Asymptote oblique',
-      kicker:
-        'définir une asymptote (AV/AH/AO, cas général) ; y = ax + b, avec a = lim f(x) / x et ' +
-        'b = lim (f(x) − ax) — lien avec le degré de N et D',
-      titreCourt: 'Asymptote oblique',
-      partie: 'Calculer limites et asymptotes',
+      id: 'definir-asymptote',
+      number: 10,
+      title: 'Asymptotes : définition, verticales et horizontales',
+      kicker: 'AV, AH et AO par les limites ; asymptotes d\'une fonction rationnelle ; un polynôme n\'en a pas',
+      titreCourt: 'Définir une asymptote',
+      partie: 'Les asymptotes',
       essentiel: [
-        'AV $x=a$ : une limite infinie en a, d\'un côté suffit. AH $y=b$ : f(x) tend vers b en $+\\infty$ ou en $-\\infty$. AO $y=ax+b$ : $f(x)-(ax+b)$ tend vers 0.',
-        '$a = \\lim\\limits_{x \\to \\pm\\infty} \\dfrac{f(x)}{x}$, puis $b = \\lim\\limits_{x \\to \\pm\\infty} [f(x) - ax]$ ; ou la division euclidienne : l\'asymptote est le quotient, jamais le reste.',
-        'Fonction rationnelle : asymptote horizontale si deg(N) ≤ deg(D), oblique seulement si deg(N) = deg(D) + 1. Le signe de $f(x)-(ax+b)$ donne la position de la courbe.',
+        R`AV $x=a$ : une limite infinie en a, d'un côté suffit. AH $y=b$ : f(x) tend vers b en $+\infty$ ou en $-\infty$. AO $y=ax+b$ : $f(x)-(ax+b)$ tend vers 0.`,
+        R`Pour une fonction rationnelle, la droite $x=a$ est une asymptote verticale si la limite en a est infinie, après la simplification. Si elle est finie, c'est un point vide.`,
+        R`Asymptote horizontale si deg(N) ≤ deg(D), avec $y=0$ si le degré du haut est plus petit. Un polynôme de degré 2 ou plus n'a aucune asymptote.`,
       ],
       enTroisPhrases: [
-        'Une asymptote est une droite dont la courbe se rapproche sans fin.',
-        'Pour une asymptote oblique $y = ax+b$ : $a = \\lim\\limits_{x \\to \\pm\\infty} \\dfrac{f(x)}{x}$, puis $b = \\lim\\limits_{x \\to \\pm\\infty} [f(x) - ax]$.',
-        'Par la division euclidienne, l\'asymptote est le quotient, jamais le reste.',
+        R`Une asymptote est une droite dont la courbe se rapproche sans fin.`,
+        R`Une limite infinie en a donne une asymptote verticale $x=a$.`,
+        R`Une limite b en $+\infty$ ou en $-\infty$ donne une asymptote horizontale $y=b$.`,
       ],
+      origineCartes: [null, null, null, null],
+      origineBlocs: ['asymptote-oblique:0', 'asymptote-oblique:2', 'asymptote-oblique:3', 'asymptote-oblique:4', 'asymptote-oblique:5', null, null, null, null],
       cartes: [
-        { question: 'Asymptote oblique de $f(x) = \\dfrac{x^2-3x+5}{x-1}$ ?', reponse: '$f(x) = x-2 + \\dfrac{3}{x-1}$ : l\'asymptote est $y = x-2$.' },
-        { question: 'deg(N) = deg(D) : quel type d\'asymptote ?', reponse: 'Horizontale (a = 0) : y vaut le rapport des coefficients dominants.' },
-        { question: 'deg(N) = deg(D) + 2 : y a-t-il une asymptote oblique ?', reponse: 'Non : a est infini. La courbe part vers l\'infini plus vite qu\'une droite.' },
-        { question: '$f(x)-(x+1) = \\dfrac{2x-4}{x^2+2x+5}$ : où la courbe est-elle au-dessus de $y = x+1$ ?', reponse: 'Le dénominateur est toujours positif : au-dessus pour $x > 2$, en dessous pour $x < 2$, point commun $(2\\,;3)$.' },
+        { question: R`$\lim\limits_{x \to +\infty} f(x) = 3$. Quelle asymptote ?`, reponse: R`L'asymptote horizontale $y=3$, et non la droite $x=3$.` },
+        { question: R`$f(x)=\dfrac{x^3+1}{x^2-1}$ a-t-elle une asymptote verticale $x=-1$ ?`, reponse: R`Non : $-1$ annule aussi le numérateur, et la limite en $-1$ vaut $-\dfrac{3}{2}$. C'est un point vide.` },
+        { question: R`Une fonction rationnelle peut-elle couper son asymptote verticale ?`, reponse: R`Non : a n'est pas dans son domaine. Mais elle peut couper son asymptote horizontale.` },
+        { question: R`$f(x)=-\dfrac{4}{x^2}$ : quelles asymptotes ?`, reponse: R`Les deux axes : $x=0$ (limite $-\infty$ en 0) et $y=0$ (limite 0 en $+\infty$ et en $-\infty$).` },
       ],
       blocks: [
         { kind: 'video', title: 'Définir une asymptote : verticale, horizontale, oblique', youtubeId: 'Fa8J6v_n4Pw' },
-        { kind: 'video', title: 'Asymptote oblique : comparer les degrés, deux méthodes, piège du reste', youtubeId: 'sVluREzWUF0' },
         {
           kind: 'intuition',
           label: 'Pour visualiser une asymptote horizontale',
@@ -931,6 +1451,77 @@ export const limitesAsymptotes: ChapterContent = {
             },
           ],
         },
+        {
+          kind: 'methode',
+          label: 'Méthode — les asymptotes d\'une fonction rationnelle N(x) ⁄ D(x)',
+          items: [
+            R`**Verticales** : pour chaque valeur a qui annule le dénominateur, calcule la limite en a. Devant la forme $\dfrac{0}{0}$, simplifie d'abord.`,
+            R`Limite infinie : la droite $x=a$ est une asymptote verticale. Limite finie : c'est un point vide, pas une asymptote.`,
+            R`**Horizontale** : compare les degrés. Si deg(N) < deg(D), c'est $y=0$. Si deg(N) = deg(D), y vaut le rapport des coefficients dominants.`,
+            R`**Oblique** : seulement si deg(N) = deg(D) + 1. Son calcul est au point [[#calcul-asymptote-oblique]].`,
+            R`Si deg(N) ≥ deg(D) + 2, il n'y a ni asymptote horizontale, ni asymptote oblique.`,
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'les asymptotes de trois fonctions rationnelles',
+          formula: R`Trouve toutes les asymptotes de $f(x)=\dfrac{2x+1}{x-3}$, de $g(x)=\dfrac{x+4}{x^2-1}$ et de $k(x)=\dfrac{x^2-1}{x^2+x-2}$.`,
+          steps: [
+            { tag: 'f — la valeur exclue 3', text: R`En 3 : $\dfrac{7}{0}$, une limite infinie. Asymptote verticale $x=3$.` },
+            { tag: 'f — degrés égaux', text: R`Rapport des coefficients dominants : $\dfrac{2}{1}=2$. Asymptote horizontale $y=2$.` },
+            { tag: 'g — les valeurs exclues −1 et 1', text: R`$x^2-1$ s'annule en $-1$ et en 1. En $-1$ : $\dfrac{3}{0}$ ; en 1 : $\dfrac{5}{0}$. Deux asymptotes verticales, $x=-1$ et $x=1$.` },
+            { tag: 'g — degré plus petit en haut', text: R`Degré 1 en haut, degré 2 en bas : asymptote horizontale $y=0$.` },
+            { tag: 'k — en 1, forme 0⁄0', text: R`$x^2+x-2=(x-1)(x+2)$. Donc $k(x)=\dfrac{(x-1)(x+1)}{(x-1)(x+2)}=\dfrac{x+1}{x+2}$, qui tend vers $\dfrac{2}{3}$ en 1. C'est un point vide.` },
+            { tag: 'k — en −2 et à l\'infini', text: R`En $-2$ : $\dfrac{-1}{0}$, asymptote verticale $x=-2$. Degrés égaux, rapport $\dfrac{1}{1}$ : asymptote horizontale $y=1$.` },
+          ],
+          result: {
+            tag: 'bilan',
+            text: R`Pour f : $x=3$ et $y=2$. Pour g : $x=-1$, $x=1$ et $y=0$. Pour k : $x=-2$ et $y=1$, avec un point vide en $\left(1\,;\dfrac{2}{3}\right)$.`,
+          },
+        },
+        {
+          kind: 'wrongRight',
+          wrongTag: 'faux — une asymptote à chaque valeur exclue',
+          wrong: R`$f(x)=\dfrac{x^3+1}{x^2-1}$ : le dénominateur s'annule en $-1$ et en 1. Donc deux asymptotes verticales, $x=-1$ et $x=1$.`,
+          rightTag: 'juste — une limite en chaque valeur exclue',
+          right: R`En $-1$, le numérateur s'annule aussi : $x^3+1=(x+1)(x^2-x+1)$. Après la simplification, $f(x)=\dfrac{x^2-x+1}{x-1}$, qui tend vers $-\dfrac{3}{2}$. Point vide en $\left(-1\,;-\dfrac{3}{2}\right)$. Seule $x=1$ est une asymptote verticale.`,
+        },
+        {
+          kind: 'attention',
+          label: 'Un polynôme n\'a pas d\'asymptote',
+          text: R`Un polynôme est défini partout : il n'a pas d'asymptote verticale. S'il est de degré 2 ou plus, ses limites en $+\infty$ et en $-\infty$ sont infinies, et aucune droite ne le suit. Il n'a donc ni asymptote horizontale, ni asymptote oblique. Un polynôme de degré 0 ou 1 est déjà une droite : on ne parle pas d'asymptote.`,
+        },
+      ],
+    },
+    {
+      id: 'calcul-asymptote-oblique',
+      number: 11,
+      title: 'Asymptote oblique',
+      kicker: 'y = ax + b, avec a = lim f(x) ⁄ x et b = lim (f(x) − ax), ou par division euclidienne ; position de la courbe',
+      titreCourt: 'Asymptote oblique',
+      partie: 'Les asymptotes',
+      // Redécoupage du 18/12/2026 : héritier principal de l'ancien point « Asymptote oblique ».
+      anciensIds: ['asymptote-oblique'],
+      essentiel: [
+        R`AO $y=ax+b$ : $f(x)-(ax+b)$ tend vers 0. Pour une fonction rationnelle, elle existe seulement si deg(N) = deg(D) + 1.`,
+        R`$a = \lim\limits_{x \to \pm\infty} \dfrac{f(x)}{x}$, puis $b = \lim\limits_{x \to \pm\infty} [f(x) - ax]$ ; ou la division euclidienne : l'asymptote est le quotient, jamais le reste.`,
+        R`Fonction rationnelle : asymptote horizontale si deg(N) ≤ deg(D), oblique seulement si deg(N) = deg(D) + 1. Le signe de $f(x)-(ax+b)$ donne la position de la courbe.`,
+      ],
+      enTroisPhrases: [
+        R`Une asymptote oblique est une droite penchée dont la courbe se rapproche sans fin.`,
+        R`Pour une asymptote oblique $y = ax+b$ : $a = \lim\limits_{x \to \pm\infty} \dfrac{f(x)}{x}$, puis $b = \lim\limits_{x \to \pm\infty} [f(x) - ax]$.`,
+        R`Par la division euclidienne, l'asymptote est le quotient, jamais le reste.`,
+      ],
+      origineCartes: ['asymptote-oblique:0', 'asymptote-oblique:1', 'asymptote-oblique:2', 'asymptote-oblique:3'],
+      origineBlocs: ['asymptote-oblique:1', 'asymptote-oblique:6', 'asymptote-oblique:7', 'asymptote-oblique:8', 'asymptote-oblique:9', 'asymptote-oblique:10', 'asymptote-oblique:11', 'asymptote-oblique:12', 'asymptote-oblique:13', 'asymptote-oblique:14', 'asymptote-oblique:15', 'asymptote-oblique:16', 'asymptote-oblique:17', null, 'asymptote-oblique:18'],
+      cartes: [
+        { question: 'Asymptote oblique de $f(x) = \\dfrac{x^2-3x+5}{x-1}$ ?', reponse: '$f(x) = x-2 + \\dfrac{3}{x-1}$ : l\'asymptote est $y = x-2$.' },
+        { question: 'deg(N) = deg(D) : quel type d\'asymptote ?', reponse: 'Horizontale (a = 0) : y vaut le rapport des coefficients dominants.' },
+        { question: 'deg(N) = deg(D) + 2 : y a-t-il une asymptote oblique ?', reponse: 'Non : a est infini. La courbe part vers l\'infini plus vite qu\'une droite.' },
+        { question: '$f(x)-(x+1) = \\dfrac{2x-4}{x^2+2x+5}$ : où la courbe est-elle au-dessus de $y = x+1$ ?', reponse: 'Le dénominateur est toujours positif : au-dessus pour $x > 2$, en dessous pour $x < 2$, point commun $(2\\,;3)$.' },
+      ],
+      blocks: [
+        { kind: 'video', title: 'Asymptote oblique : comparer les degrés, deux méthodes, piège du reste', youtubeId: 'sVluREzWUF0' },
         {
           kind: 'rappel',
           label: 'Rappel — condition d\'existence d\'une asymptote oblique',
@@ -1159,6 +1750,11 @@ export const limitesAsymptotes: ChapterContent = {
           text: 'Prends un reste constant $c$, non nul, et un dénominateur qui ne s\'annule jamais. Alors l\'écart $\\dfrac{c}{D(x)}$ garde le signe de $c$. La courbe reste du même côté de son asymptote sur tout $\\mathbb{R}$ : au-dessus si $c>0$, en dessous si $c<0$. Elle ne la recoupe jamais.',
         },
         {
+          kind: 'astuce',
+          label: 'Déjà écrite avec un reste : les asymptotes se lisent sans calcul',
+          text: R`Si f est écrite $ax+b+\dfrac{c}{x-p}$, avec $c \neq 0$, tout se lit. Le reste $\dfrac{c}{x-p}$ tend vers 0 en $+\infty$ et en $-\infty$ : la droite $y=ax+b$ est asymptote (oblique si $a \neq 0$). Et la droite $x=p$ est une asymptote verticale. Exemple : $f(x)=3x-2+\dfrac{5}{x+1}$ a pour asymptotes $y=3x-2$ et $x=-1$.`,
+        },
+        {
           kind: 'entrainement',
           title: 'Asymptote oblique',
           generatorId: '5gen21',
@@ -1175,7 +1771,7 @@ export const limitesAsymptotes: ChapterContent = {
     },
     {
       id: 'lecture-graphique',
-      number: 3,
+      number: 12,
       title: 'Limites et asymptotes — lecture graphique',
       kicker: 'lire limites et asymptotes directement sur un graphique, sans calcul',
       titreCourt: 'Lecture graphique',
@@ -1437,7 +2033,7 @@ export const limitesAsymptotes: ChapterContent = {
               kind: 'para',
               text:
                 '**1.** Si le degré de $N$ dépassait celui de $D$, la limite en $+\\infty$ serait infinie ' +
-                '(comparaison des degrés, point [[#limites-calcul]]). Comme $L$ est fini, $\\deg N \\leq \\deg D$. Appelle $n$ ' +
+                '(comparaison des degrés, point [[#rationnelle-en-infini]]). Comme $L$ est fini, $\\deg N \\leq \\deg D$. Appelle $n$ ' +
                 'le degré de $D$.',
             },
             {
@@ -1567,7 +2163,7 @@ export const limitesAsymptotes: ChapterContent = {
     },
     {
       id: 'limites-contexte',
-      number: 4,
+      number: 13,
       title: 'Limites et asymptotes en contexte',
       kicker: 'traduire saturation, seuil et long terme en limite ; interpréter une asymptote horizontale',
       titreCourt: 'Limites en contexte',
@@ -1846,14 +2442,14 @@ export const limitesAsymptotes: ChapterContent = {
     },
     {
       id: 'etude-complete',
-      number: 5,
+      number: 14,
       title: 'Étude complète',
       kicker: 'domaine → asymptotes verticales → asymptote horizontale/oblique → limites aux bornes → recoupement ; construire une fonction à partir de ses asymptotes',
       titreCourt: 'Étude complète',
       partie: 'Lire, interpréter, étudier',
       essentiel: [
         'Dans l\'ordre : domaine ; pour chaque valeur exclue, teste le numérateur ; degrés ; limites à chaque borne ; recoupement ; synthèse.',
-        'Un point vide n\'est **pas** une asymptote verticale : si le numérateur s\'annule aussi, on simplifie et la limite est finie.',
+        'Un point vide n\'est **pas** une asymptote verticale. Si le numérateur s\'annule aussi, simplifie, puis calcule la limite : finie, c\'est un point vide ; infinie, c\'est une asymptote verticale.',
         'Une courbe peut croiser son asymptote horizontale ou oblique : là où le reste de la division euclidienne vaut 0.',
       ],
       enTroisPhrases: [
@@ -1884,8 +2480,8 @@ export const limitesAsymptotes: ChapterContent = {
           items: [
             '**Domaine** — exclus les valeurs qui annulent le dénominateur.',
             'Pour chaque valeur exclue, vérifie si le numérateur s\'annule **aussi** à ce point. Si ' +
-              'oui, c\'est un « point vide », pas une vraie asymptote verticale. Si non, c\'est ' +
-              'une vraie asymptote verticale.',
+              'non, c\'est une vraie asymptote verticale. Si oui, simplifie, puis calcule la limite : ' +
+              'finie, c\'est un « point vide » ; infinie, c\'est une vraie asymptote verticale.',
             'Compare les degrés du numérateur et du dénominateur. Tu sais alors ce qui se passe à ' +
               'l\'infini : asymptote horizontale, oblique, ou aucune.',
             'Calcule les limites à **chaque** borne du domaine : en chaque asymptote verticale, des ' +
@@ -2207,16 +2803,18 @@ export const limitesAsymptotes: ChapterContent = {
           kind: 'piege',
           label: 'Un point vide n\'est pas une asymptote verticale',
           text:
-            'Si le numérateur s\'annule **aussi** à la valeur exclue, le facteur se simplifie et la ' +
-            'limite est **finie**. C\'est un simple trou dans la courbe, invisible sur un graphique à ' +
-            'l\'échelle normale. Ce n\'est jamais un vrai départ vers l\'infini. Vérifie toujours le ' +
+            'Si le numérateur s\'annule **aussi** à la valeur exclue, le facteur commun se simplifie. Si la ' +
+            'limite devient **finie**, c\'est un simple trou dans la courbe, invisible sur un graphique à ' +
+            'l\'échelle normale. Ce n\'est jamais un vrai départ vers l\'infini. Mais le facteur peut rester ' +
+            'au dénominateur après la simplification : la limite est alors infinie, et c\'est bien une ' +
+            'asymptote verticale (exemple au point [[#rationnelle-en-un-reel]]). Vérifie toujours le ' +
             'numérateur **avant** de conclure à une asymptote verticale : c\'est une étape à ne jamais sauter.',
         },
         {
           kind: 'astuce',
           label: 'Recouper le résultat par 2 méthodes indépendantes',
           text:
-            'Fais comme pour l\'asymptote oblique du point [[#asymptote-oblique]]. La division euclidienne ' +
+            'Fais comme pour l\'asymptote oblique du point [[#calcul-asymptote-oblique]]. La division euclidienne ' +
             '**et** la méthode des limites ($a=\\lim f(x)/x$, $b=\\lim\\,[f(x)-ax]$) doivent toujours donner ' +
             '**la même** droite. C\'est un bon moyen de repérer une erreur de calcul avant de conclure.',
         },
@@ -2357,6 +2955,10 @@ export const limitesAsymptotes: ChapterContent = {
 
   recap: {
     items: [
+      '**Bornes et limites** — on calcule une limite en une borne du domaine ou en un point du domaine. ' +
+        '$\\lim\\limits_{x \\to a} f(x)=L$ : plus $x$ se rapproche de $a$, plus $f(x)$ se rapproche de $L$. Si la ' +
+        'limite à gauche et la limite à droite sont différentes, la limite n\'existe pas. En $\\pm\\infty$, la limite ' +
+        'peut être un nombre $b$ (asymptote horizontale $y=b$), $+\\infty$ ou $-\\infty$.',
       '**Limites et formes indéterminées** — $\\dfrac{0}{0}$ se résout par factorisation, puis ' +
         'simplification. Elle peut révéler un point vide, invisible sur le graphique. ' +
         'Avec des polynômes, $\\dfrac{\\infty}{\\infty}$ et $\\infty-\\infty$ : mets en évidence le terme ' +
@@ -2364,6 +2966,11 @@ export const limitesAsymptotes: ChapterContent = {
         'Repère toujours la forme **avant** de choisir la technique. Dans les cas déterminés, le tableau ' +
         'des opérations (somme, produit, quotient) donne le résultat direct. Même si $f(a)$ est définie, ' +
         '$\\lim\\limits_{x \\to a} f(x)$ n\'existe pas forcément : c\'est le cas d\'un saut.',
+      '**Polynômes et fonctions rationnelles** — en $\\pm\\infty$, un polynôme a la limite de son terme de plus haut ' +
+        'degré. Pour une fonction rationnelle en $a$, remplace $x$ par $a$. Devant $\\dfrac{k}{0}$ avec $k \\neq 0$, la ' +
+        'limite est infinie : lis son signe de chaque côté. Devant $\\dfrac{0}{0}$, factorise, simplifie, puis recommence.',
+      '**Asymptotes verticales et horizontales** — $x=a$ est une asymptote verticale si la limite en $a$ est infinie, ' +
+        'après simplification. Si elle est finie, c\'est un point vide. Un polynôme de degré $2$ ou plus n\'a aucune asymptote.',
       '**Asymptote oblique** — $y=ax+b$, avec $a=\\lim \\dfrac{f(x)}{x}$ puis $b=\\lim\\,[f(x)-ax]$. ' +
         'Cela revient à la division euclidienne $N=D\\times(ax+b)+\\text{reste}$. Le reste ne fait ' +
         '**jamais** partie de l\'équation de l\'asymptote. Il y a une asymptote horizontale dès que ' +
@@ -2390,7 +2997,7 @@ export const limitesAsymptotes: ChapterContent = {
         'Pour une asymptote oblique : ai-je bien vérifié $\\deg(N)=\\deg(D)+1$, et exclu le reste de ' +
           'l\'équation finale ?',
         'Pour une lecture graphique : ai-je vérifié séparément le signe de **chaque** côté d\'une asymptote verticale ?',
-        'Pour une asymptote verticale : ai-je bien vérifié que le numérateur ne s\'annule **pas** au même point ? Sinon, c\'est un point vide, pas une asymptote.',
+        'Pour une asymptote verticale : ai-je calculé la limite en la valeur exclue, après simplification ? Finie : c\'est un point vide ; infinie : c\'est une asymptote verticale.',
       ],
     },
     forward:
@@ -2412,3 +3019,4 @@ export const limitesAsymptotes: ChapterContent = {
     },
   },
 }
+

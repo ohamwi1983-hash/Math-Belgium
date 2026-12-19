@@ -553,6 +553,9 @@ paths:
   sur `vite preview` (clair et sombre) : les 15 illustrations du chapitre capturées et relues
   individuellement, aucun `$...$` non résolu, aucune régression sur les illustrations déjà en
   place.
+  - **Redécoupage en 14 points (18/12/2026)** : les points `limites-calcul` et `asymptote-oblique` n'existent plus (héritiers
+    principaux `operations-limites`, `calcul-asymptote-oblique`) — voir la section « 5e (4h), Chapitre 4 — Limites et asymptotes :
+    redécoupage en 14 points » ; les « section n » de cette entrée et des suivantes parlent des anciens points.
 
 - **4e, Chapitre 3 — Caractéristiques d'une fonction et fonctions de référence**
   (`caracteristiques-fonctions-reference`) : réordonné pour suivre l'ordre d'une page « Synthèse »
@@ -6166,6 +6169,102 @@ devient un point. Introduction « Avant de commencer » (6 blocs) + 9 points →
   (82), `tester-pas-compris` (35 tests), `verif-corrections/lancer.mjs` (58 + 32), `verif-espace/verif.mjs` (382) et
   `verif-pas-compris.mjs` (863) sur un build de test, tous les `purs-*.mjs` et `ajouts-calcul-vectoriel.mjs` l'un après l'autre (0 échec).
   Non relancé : `verif-eleve/verif-parcours-b.mjs` (décor « Statistique », ses textes « point 2 » datent d'avant).
+
+## 5e (4h), Chapitre 4 — Limites et asymptotes : redécoupage en 14 points sur les synthèses du manuel (18/12/2026)
+
+Quinzième chapitre redécoupé (même mécanisme, `content-authoring.md`, « Redécouper un chapitre ») et PREMIER de la 5e (4h).
+5 points → 14, sur les synthèses S1–S10 du manuel 5e (4h) (chapitre « Limites et asymptotes », p. 135–170 : introduction,
+explorations 1–8, synthèses p. 144–155, exercices 1–22). Deux anciens points éclatés (`limites-calcul`, 44 blocs, en 9 ;
+`asymptote-oblique`, 19 blocs, en 2) ; les 3 autres gardent leur id et leurs blocs aux mêmes rangs.
+- **Plan** : « Qu'est-ce qu'une limite ? » : 1 `bornes-domaine` (S1 : vidéo d'introduction, « Tu connais déjà ça », rappel et
+  droite du domaine), 2 `limite-en-un-reel` (S2 : vidéo « notion de limite », voiture et mur, définition intuitive, Cauchy, atelier
+  ε, Weierstrass), 3 `gauche-droite` (S3 : rappel, exemple du saut, attention « définie en a »), 4 `limites-en-infini` (S4 :
+  parachutiste) ; « Calculer une limite » : 5 `operations-limites` (`anciensIds: ['limites-calcul']`, S5 : vidéo des formes
+  indéterminées, ∞ − ∞, méthode « 3 formes, 3 techniques », tableaux somme ⁄ produit ⁄ quotient, astuce « repérer la forme »),
+  6 `limites-polynome` (S6 : terme dominant, limites de référence), 7 `rationnelle-en-un-reel` (S7 : vidéo « point vide ou
+  asymptote », 0⁄0 par factorisation, vraie asymptote verticale, racine double, point vide, piège, atelier « nid-de-poule »),
+  8 `rationnelle-en-infini` (S8 : vidéo ∞⁄∞, atelier du terme dominant, exemples, démonstration des degrés égaux, carte 5gen20),
+  9 `expression-conjuguee` (propre au site, gardé : trois exemples à la conjuguée, √(x²) = −x en −∞, carte 5gen64) ; « Les
+  asymptotes » : 10 `definir-asymptote` (S9, S10 AV ⁄ AH : vidéo « définir une asymptote », intuition, définition, historique du
+  mot, trois petites courbes), 11 `calcul-asymptote-oblique` (`anciensIds: ['asymptote-oblique']`, S10 AO : tout le reste, carte
+  5gen21) ; « Lire, interpréter, étudier » : 12 `lecture-graphique`, 13 `limites-contexte`, 14 `etude-complete` (GARDÉS). 111
+  anciens blocs répartis sans perte (ordre relatif gardé dans chaque héritier), 104 identiques, 7 retouchés, 24 nouveaux.
+- **Choix** : l'héritier PRINCIPAL de `limites-calcul` est le point 5 (formes indéterminées : « reconnaissance et calcul », la
+  méthode et la vidéo des formes indéterminées, le plus de blocs) ; celui de `asymptote-oblique` le point 11 (titre, vidéo, phrases
+  2 et 3 de « L'essentiel » gardées à leur rang, les 4 cartes, 5gen21). La carte 5gen20 (k⁄0, 0⁄0 ET ∞⁄∞) va au point de la
+  DERNIÈRE notion qu'elle demande (8). Les ids évitent ceux de la 5e (6h) `limites-et-asymptotes` (`limite-reel`,
+  `rationnelles-reel`, `rationnelles-infini`…). Ordre du manuel, sauf l'expression conjuguée (absente du manuel) placée après S8 ;
+  un « Mon ordre des points » d'avant redonne exactement l'ordre du site d'après. La méthode « lien avec le degré » reste dans
+  l'asymptote oblique (elle y sert à chaque exemple) ; le point 10 reçoit sa propre méthode courte (chaque point se lit seul).
+  Aucun sous-titre dans les anciens points (aucune sous-partie du carnet à suivre). Contextes du manuel (syllabus, citerne, club,
+  population, revue) : déjà au point 13 sous une autre forme (coût unitaire, eau salée, club, population) — rien d'ajouté.
+- **Ajouts depuis le manuel** (24 blocs, 28 cartes, français facile, aucune phrase ni figure du manuel, 72 contrôles sympy dans
+  `calculs.py` du dossier de travail) : point 1 — exemple « bornes du domaine avec une racine carrée » (√(x + 2)⁄(x − 1) :
+  [−2 ; 1[ ∪ ]1 ; +∞[, bornes −2, 1, +∞ ; pas de limite en −5), droite du domaine ; point 2 — tableau a ± 1⁄10ⁿ
+  ((x² + x − 2)⁄(x − 1) → 3 ; 1⁄(x − 1)² → +∞, 100, 10 000, 1 000 000), « un tableau donne une idée, pas une preuve » ; point 3 —
+  « un tarif de parking en escalier » (à nous : gratuit 30 min, 2 €, 3,50 €, 5 €, 6 € ; en 2 h, 3,5 à gauche, 5 à droite, P(2) =
+  3,5 ; en 1 h 30 la limite existe ; graphique en escalier à ronds pleins et vides) ; point 4 — définition des trois cas en
+  l'infini, puissances de 10 pour (3x + 1)⁄(x − 2) → 3 (3,875 ; ≈ 3,0714 … ≈ 2,9993) avec sa courbe, x³ → −∞, intuition « l'infini
+  sur un dessin » (rails et point de fuite, figure `vectorPlane` dessinée par nous, jamais la photo du manuel), « Le sais-tu ? » le
+  symbole ∞ (John Wallis, 1655) ; point 5 — attention « 0 × ∞ » (x·3⁄x, x²·1⁄x, x·1⁄x²), piège « 0⁄0 ne vaut pas 1, ∞ − ∞ ne vaut
+  pas 0 » ; point 6 — méthode et exemple « limites d'un polynôme » (−2x³ + 5x² − 1 : 3 en 2, −∞ en +∞, +∞ en −∞) ; point 7 —
+  méthode des trois cas (S7), tableau 1⁄xⁿ et 1⁄(x − a)ⁿ (n pair ⁄ impair), exemple « facteur au carré » ((x² − 4)⁄(x² − 4x + 4) =
+  (x + 2)⁄(x − 2) : asymptote verticale malgré le numérateur nul ; f(1,9) = −39, f(2,1) = 41), « Le sais-tu ? » une calculatrice
+  qui se trompe (((1 + x⁸)² − 1)⁄x⁸ = 2 + x⁸ → 2, mais f(0,01) affiche 0 : 1 + 10⁻¹⁶ = 1 pour la machine) ; point 8 — méthode des
+  trois cas des degrés ; point 9 — rappel de l'expression conjuguée ; point 10 — méthode « asymptotes d'une fonction rationnelle »
+  (AV par la limite après simplification, AH par les degrés, AO renvoyée au point 11), exemple « les asymptotes de trois fonctions
+  rationnelles » ((2x + 1)⁄(x − 3), (x + 4)⁄(x² − 1), (x² − 1)⁄(x² + x − 2) avec un point vide (1 ; 2⁄3)), faux ⁄ juste
+  (x³ + 1)⁄(x² − 1) (point vide (−1 ; −3⁄2), seule x = 1 est asymptote verticale), attention « un polynôme n'a pas d'asymptote »
+  (degré 2 ou plus ; degré 0 ou 1 : c'est déjà une droite) ; point 11 — astuce « déjà écrite avec un reste » (3x − 2 + 5⁄(x + 1)).
+  Cartes du manuel reformulées (« lim = 3 ⇒ y = 3, pas x = 3 », −4⁄x² et les deux axes, « la limite n'est pas la moyenne »,
+  (2x − 5)⁄(x + 3) → 2, une rationnelle ne coupe jamais son asymptote verticale). Déjà au site, donc pas repris : tableaux des
+  opérations, exemples S7 ((2x − 5)⁄(x + 3), (x² − 9)⁄(x + 3)), saut défini par morceaux, courbe qui coupe son asymptote (ex. 7),
+  construction inverse (ex. 15), esquisse depuis un tableau de limites (ex. 16), contextes (ex. 17–20). Non ajouté (décision du
+  professeur à prendre) : ex. 22 « Pour aller plus loin » (sin x⁄x → 1), absent du chapitre 5e (4h).
+- **Retouches** (7, formules identiques) : rappel « gauche ⁄ droite » « les deux exemples d'asymptote verticale du point
+  [[#rationnelle-en-un-reel]] » ; démonstration des degrés égaux « le tableau du quotient (point [[#operations-limites]]) » ;
+  intuition « pour ne plus confondre » (règle exacte) ; démonstration de la lecture graphique « point [[#rationnelle-en-infini]] »
+  (au lieu de [[#limites-calcul]]) ; étude complète : méthode (item 2), piège « un point vide n'est pas une asymptote verticale »
+  (règle exacte, renvoi au point 7), astuce « point [[#calcul-asymptote-oblique]] ». Hors blocs : « L'essentiel » 2 de l'étude
+  complète, synthèse (+ 3 items : bornes et limites, polynômes et rationnelles, asymptotes verticales et horizontales ; case de
+  la liste de contrôle « asymptote verticale »), `rappel` de l'`utilise` des dérivées vers l'étude complète.
+- **Erreur du manuel et du site** (règle exacte rétablie) : « AV x = a si a est racine du dénominateur sans être racine du
+  numérateur » (p. 151, p. 154) est FAUX en général ((x − 1)⁄(x − 1)², (x² − 4)⁄(x − 2)² : asymptote verticale malgré le
+  numérateur nul). Le site disait la même chose (étude complète : « L'essentiel », méthode, piège ; intuition « point vide ou
+  gouffre » ; liste de contrôle ; deux corrigés de compréhension ; `rappel` des dérivées) : partout, « simplifie, puis calcule la
+  limite : finie → point vide ; infinie → asymptote verticale ». Les générateurs (5gen24, 5gen67, quiz 5gen42) étaient déjà justes
+  ou ne tirent que des cas simples (quiz : « une forme 0⁄0 donne toujours un point vide » est FAUX, avec (x − 1)⁄(x − 1)²).
+- **Autres erreurs ⁄ imprécisions du manuel relevées** (non reprises) : p. 146, exemple b, « lim à droite ≠ f(2) donc la limite
+  n'existe pas » (le bon argument : limite à gauche 5 ≠ limite à droite −1 — c'est celui du site) et « discontinue » (hors
+  chapitre) ; « un polynôme n'a jamais d'asymptote » sans réserve (vrai dès le degré 2 ; une fonction constante ou du premier degré
+  est elle-même une droite) ; p. 145 « au graphique de f : → f(x) » (x manquant) ; p. 152 « (non respectivement) » ; ex. 7,
+  « une courbe ne coupe jamais une AV » vrai pour une rationnelle seulement (le site le dit ainsi) ; ex. 17 « 0,03 € par
+  photocopie » ; ex. 20 « en terme de » ; numérotation « 6.1 … 6.11 », renvois « chapitre 2 », « fig. », « tab. », « explorations ».
+  Vérifiés exacts : S1 (ℝ \ {−2 ; 3}), S2 ((2x − 5)⁄(x − 1)² → −∞ en 1), S3 (+∞ ⁄ −∞ en −3), S4 (→ 2), ex. 5 (point vide
+  (−1 ; −3⁄2), AV x = 1, AO y = x), ex. 6, ex. 12 (4x + 3 + 9⁄(x − 2)), ex. 21 (x¹⁶ + 80).
+- **Suivi** : lexique (39 `etape` reportées vers les nouveaux points) ; `generateursPilote.ts` (5gen20 → 8, 5gen64 → 9, 5gen21 → 11) ;
+  thèmes vrai ⁄ faux (`reconnaissanceEtCalcul` → 8, libellé explicite « Reconnaissance et calcul » ; `operationsEtFormes` → 5 ;
+  `gaucheDroiteExistence` → 3 ; `asymptoteOblique` → 11, libellé « Asymptote oblique ») ; `ENONCES_DEMONSTRATION` par point
+  (+ 7 énoncés) ; compréhension (∞ − ∞ → 5, point vide → 7 (corrigé exact), « définie sans limite » → 3, deux questions → 11) ;
+  « Formule » (ids gardés : formes indéterminées → 5, xⁿ → 6, 1⁄x → 7, définitions AV ⁄ AH ⁄ AO → 10, a et b → 11) ; liens des
+  autres chapitres PAR SENS (dérivées : définition de la limite ×4 → 2, forme 0⁄0 → 5, conjuguée → 9, asymptote oblique ×2 → 11 ;
+  l'`utilise` « indispensable » des dérivées scindé en deux entrées, 2 et 5 ; suites et 6e (4h) exponentielles-logarithmes : formes
+  indéterminées → 5) ; renvois des corrigés PAR SENS : `ui5e/corrigeLimites.ts`, anciennes constantes `COURS_LIMITES` ⁄
+  `COURS_OBLIQUE` ⁄ `COURS_LECTURE` ⁄ `COURS_CONTEXTE` ⁄ `COURS_ETUDE` retirées (aucune copie 5e (6h) ne les importait), un jeu de 14
+  (`COURS_BORNES_DOMAINE` … `COURS_ETUDE_COMPLETE`) réparti dans 6 corrigés (valeur en un réel, k⁄0, 0⁄0 → 7 ; existence gauche ⁄
+  droite → 3 ; polynôme → 6 ; ∞⁄∞ → 8 ; somme de limites → 5 ; AV ⁄ point vide → 10…) ; renvois écrits en clair : 5gen64 (→ 5 et 9),
+  5gen65 (« points 10 et 14 », 11, 10, 7), 5gen66 (12, 10, 11), détective 5gen67 (8, 6, 7, 9, 11, « points 3 et 7 »).
+- **Preuves** : `scripts/verif-revision-points/purs-limites.mjs` (583 contrôles), `navigateur-limites.mjs` (33 contrôles :
+  ancienne progression, anciennes adresses, page de classe et plan d'avant, carnet, ordre des points 0023, annotations de
+  projection ; classe 5e A) et `chapitre.mjs` avec `CHAPITRE_VERIF=limites` (325 contrôles : 390 ⁄ 1 280, clair ⁄ sombre,
+  0 « $ », 0 erreur KaTeX, 0 débordement, 0 erreur console). Aussi : build complet (144 pages),
+  `verifier-correspondance-points` (18 chapitres, 47 anciens points), `verifier-liens-chapitres`, `controle:lisibilite`,
+  `controle:lecture` (67 031 formules), `test:lecture` (231 ⁄ 231), `verifier-enonces-evaluation`, guide (`verif-guide` 1 417,
+  `verif-contenu` 539, `verif-galeries` 225), `tester-page-classe-eleve` (82), `verif-enonce-complet/lancer.mjs` (41),
+  `verif-espace/verif.mjs` (382) et `verif-pas-compris.mjs` (863) sur un build de test, les 19 `purs*.mjs` et
+  `ajouts-calcul-vectoriel.mjs` (471) l'un après l'autre (0 échec). Relu sur les captures : étiquette « f(10) » qui couvrait la
+  courbe retirée (point 4), étiquette « x=2 » posée en bas (point 7), formule trop longue du « juste » coupée en deux (point 10).
+  Non relancé : `verif-eleve/verif-parcours-b.mjs` (sa fixture ne cite pas ce chapitre).
 
 ## 5e (4h), Chapitre 2 — lots B, C et D de l'audit (générateurs 5gen6–5gen13)
 

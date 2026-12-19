@@ -4,9 +4,11 @@ import type { ExerciceEtudeComplete, ExerciceEtudeCompleteBonus, ExerciceEtudeCo
 import { ordreComplet, type PhaseEtudeComplete } from "../../moteur5e/typesEtudeComplete";
 import { formatDenominateurLatex, formatNumerateurLatex, formatPenteOrdonnee, formatReponseAttenduePhaseLatex } from "../../ui5e/formatEtudeComplete";
 import {
-  COURS_ETUDE,
-  COURS_LIMITES,
-  COURS_OBLIQUE,
+  COURS_ASYMPTOTE_OBLIQUE,
+  COURS_DEFINIR_ASYMPTOTE,
+  COURS_ETUDE_COMPLETE,
+  COURS_RATIONNELLE_INFINI,
+  COURS_RATIONNELLE_REEL,
   cote,
   degre,
   divisionEuclidienne,
@@ -163,7 +165,7 @@ function etapeDomaine(d: Donnees, l: string): EtapeCorrection[] {
   }
   const exclues = [...new Set(d.racinesD)].sort((u, v) => u - v);
   return [
-    utilise(l, [t("f est définie là où le dénominateur ne s'annule pas : on factorise D(x) (facteur lu, identité remarquable ou discriminant) pour trouver ses racines "), t(COURS_ETUDE), t(".")]),
+    utilise(l, [t("f est définie là où le dénominateur ne s'annule pas : on factorise D(x) (facteur lu, identité remarquable ou discriminant) pour trouver ses racines "), t(COURS_ETUDE_COMPLETE), t(".")]),
     calcul(l, lignes),
     resultat(l, [f(`\\operatorname{dom} f=\\mathbb{R}\\setminus\\{${exclues.join("\\,;\\,")}\\}`)]),
     piege(l, [t("Une valeur qui annule aussi le numérateur reste exclue du domaine : f n'y est pas définie.")]),
@@ -183,7 +185,7 @@ function etapeTypeLimite(e: ExerciceEtudeCompletePipeline, d: Donnees, l: string
     res.push(...(i ? [t(" et ")] : []), f(`x=${x.position}`), t(" : forme "), f(v.valeur === 0 ? "\\frac{0}{0}" : `\\frac{${v.valeur}}{0}`), t(v.valeur === 0 ? " (point vide à simplifier)" : " (limite infinie)"));
   });
   return [
-    utilise(l, [t("On remplace x par chaque valeur exclue dans le numérateur : si N(r) = 0, forme "), f("\\frac{0}{0}"), t(" (on simplifie) ; sinon forme "), f("\\frac{k}{0}"), t(` avec k ≠ 0 : limite infinie ${COURS_LIMITES}.`)]),
+    utilise(l, [t("On remplace x par chaque valeur exclue dans le numérateur : si N(r) = 0, forme "), f("\\frac{0}{0}"), t(" (on simplifie) ; sinon forme "), f("\\frac{k}{0}"), t(` avec k ≠ 0 : limite infinie ${COURS_RATIONNELLE_REEL}.`)]),
     ...blocs,
     resultat(l, [...res, t(".")]),
   ];
@@ -226,11 +228,11 @@ function etapesPointVide(e: ExerciceEtudeCompletePipeline, d: Donnees, lS: strin
   const valeur = fracL(vN.valeur, vD.valeur);
   const pointVide = formatReponseAttenduePhaseLatex(e, "pointVideLimite")[0];
   return [
-    utilise(lS, [t(`N et D s'annulent en x = ${nbT(r)} : `), f(fac), t(" est un facteur commun. On divise N(x) par "), f(fac), t(" (division euclidienne, un terme du quotient à la fois), puis on simplifie la fraction "), t(COURS_ETUDE), t(".")]),
+    utilise(lS, [t(`N et D s'annulent en x = ${nbT(r)} : `), f(fac), t(" est un facteur commun. On divise N(x) par "), f(fac), t(" (division euclidienne, un terme du quotient à la fois), puis on simplifie la fraction "), t(COURS_ETUDE_COMPLETE), t(".")]),
     calcul(lS, lignes, [], "Numérateur"),
     calcul(lS, lignesSimpl, [t("On nomme les facteurs restants :")]),
     resultat(lS, [f(`f(x)=${reponse}`), t(" pour "), f(`x\\neq ${r}`), t(".")]),
-    utilise(lL, [t("La forme simplifiée est définie en "), f(`x=${r}`), t(" : on y remplace x (jamais dans la forme de départ, qui donne "), f("\\frac{0}{0}"), t(`) ${COURS_LIMITES}.`)]),
+    utilise(lL, [t("La forme simplifiée est définie en "), f(`x=${r}`), t(" : on y remplace x (jamais dans la forme de départ, qui donne "), f("\\frac{0}{0}"), t(`) ${COURS_RATIONNELLE_REEL}.`)]),
     calcul(lL, vN.lignes, [f(`N_1(x)=${simplN}`), t(" :")], "Numérateur"),
     calcul(lL, vD.lignes, [f(`D_1(x)=${polyLatex(d.D1)}`), t(" :")], "Dénominateur"),
     calcul(lL, [ligne(`${lim(r)} f(x)=\\dfrac{N_1(${r})}{D_1(${r})}`, "forme simplifiée"), ligne(`=${fracBrute(vN.valeur, vD.valeur)}`), ligne(`=${valeur}`, "on simplifie")], [], "Limite"),
@@ -271,7 +273,7 @@ function etapeLimitesGD(d: Donnees, x: Exclusion, l: string): EtapeCorrection[] 
     }
   }
   return [
-    utilise(l, [t("Près de "), f(`${r}`), t(", le numérateur et les autres facteurs gardent leur signe ; seul "), f(facteurR), t(double ? " tend vers 0, en restant positif (racine double)" : " tend vers 0, négatif à gauche et positif à droite (racine simple)"), t(" : un nombre non nul divisé par 0⁺ ou 0⁻ donne ±∞ selon la règle des signes "), t(COURS_LIMITES), t(".")]),
+    utilise(l, [t("Près de "), f(`${r}`), t(", le numérateur et les autres facteurs gardent leur signe ; seul "), f(facteurR), t(double ? " tend vers 0, en restant positif (racine double)" : " tend vers 0, négatif à gauche et positif à droite (racine simple)"), t(" : un nombre non nul divisé par 0⁺ ou 0⁻ donne ±∞ selon la règle des signes "), t(COURS_RATIONNELLE_REEL), t(".")]),
     calcul(l, lignes, d.pv ? introForme(d) : [t("Avec "), f(`f(x)=\\dfrac{N(x)}{${dFactorise(d)}}`), t(" :")]),
     resultat(l, double ? [f(`${lim(r)} f(x)=${infini(sg)}`)] : [f(`${lim(cote(r, "gauche"))} f(x)=${infini(sg)}`), t(" et "), f(`${lim(cote(r, "droite"))} f(x)=${infini(sd)}`), t(".")]),
     piege(l, double ? [t("Racine double : le carré ne change pas de signe, les limites à gauche et à droite sont les mêmes.")] : [t("Racine simple : le facteur change de signe en "), f(`x=${r}`), t(", il faut étudier les deux côtés.")]),
@@ -290,7 +292,7 @@ function etapeAV(e: ExerciceEtudeCompletePipeline, d: Donnees, l: string): Etape
   });
   const avs = d.vraies.map((x) => `x=${x.position}`);
   return [
-    utilise(l, [t("La droite "), f("x=r"), t(" est asymptote verticale quand f(x) tend vers ±∞ (d'un côté au moins) quand x tend vers r ; une limite finie (point vide) n'en donne pas "), t(COURS_ETUDE), t(".")]),
+    utilise(l, [t("La droite "), f("x=r"), t(" est asymptote verticale quand f(x) tend vers ±∞ (d'un côté au moins) quand x tend vers r ; une limite finie (point vide) n'en donne pas "), t(COURS_DEFINIR_ASYMPTOTE), t(".")]),
     calcul(l, lignes),
     resultat(l, [t("AV : "), ...avs.flatMap((a, i) => [...(i ? [t(" et ")] : []), f(a)]), t(".")]),
   ];
@@ -343,7 +345,7 @@ function etapeInfini(d: Donnees, l: string): EtapeCorrection[] {
     res.push(f(`${lim("-\\infty")} f(x)=${infini(signeInfini(k, n, false))}`), t(" et "), f(`${lim("+\\infty")} f(x)=${infini(signeInfini(k, n, true))}`), t("."));
   }
   return [
-    utilise(l, [t("En "), f("\\pm\\infty"), t(", une fonction rationnelle a la même limite que le quotient des termes de plus haut degré de son numérateur et de son dénominateur "), t(COURS_LIMITES), t(".")]),
+    utilise(l, [t("En "), f("\\pm\\infty"), t(", une fonction rationnelle a la même limite que le quotient des termes de plus haut degré de son numérateur et de son dénominateur "), t(COURS_RATIONNELLE_INFINI), t(".")]),
     calcul(l, lignes),
     resultat(l, res),
   ];
@@ -370,7 +372,7 @@ function etapeCoefDirecteur(d: Donnees, l: string): EtapeCorrection[] {
     res = [t("La limite de "), f("\\frac{f(x)}{x}"), t(" est infinie : pas d'asymptote oblique.")];
   }
   return [
-    utilise(l, [t("Coefficient directeur d'une éventuelle asymptote oblique : "), f(`a=${L}\\dfrac{f(x)}{x}`), t(" ; elle existe si a est fini et non nul "), t(COURS_OBLIQUE), t(".")]),
+    utilise(l, [t("Coefficient directeur d'une éventuelle asymptote oblique : "), f(`a=${L}\\dfrac{f(x)}{x}`), t(" ; elle existe si a est fini et non nul "), t(COURS_ASYMPTOTE_OBLIQUE), t(".")]),
     calcul(l, lignes),
     resultat(l, res),
   ];
@@ -401,7 +403,7 @@ function etapeCoefB(e: ExerciceEtudeCompletePipeline, d: Donnees, l: string): Et
   } else lignes.push(ligne(`=${b}`, "numérateur de degré inférieur : le quotient tend vers 0"));
   const intro: FragmentConsigne[] = d.pv ? introForme(d).map((x) => (x.type === "latex" && x.valeur.startsWith("D_1(x)=") ? f(`D_1(x)=${polyLatex(d.D1)}`) : x)) : [t("Avec "), f(`N(x)=${polyLatex(d.N)}`), t(" et "), f(`D(x)=${polyLatex(d.D)}`), t(" :")];
   return [
-    utilise(l, [t("Ordonnée à l'origine de l'asymptote : "), f(`b=${L}\\left[f(x)-ax\\right]`), t(" avec "), f(`a=${a}`), t(" ; on réduit au même dénominateur, puis on compare les termes de plus haut degré "), t(COURS_OBLIQUE), t(".")]),
+    utilise(l, [t("Ordonnée à l'origine de l'asymptote : "), f(`b=${L}\\left[f(x)-ax\\right]`), t(" avec "), f(`a=${a}`), t(" ; on réduit au même dénominateur, puis on compare les termes de plus haut degré "), t(COURS_ASYMPTOTE_OBLIQUE), t(".")]),
     calcul(l, lignes, intro),
     resultat(l, [f(`b=${b}`)]),
     piege(l, [t("b n'est pas l'ordonnée à l'origine de f : c'est la limite de "), f("f(x)-ax"), t(".")]),
@@ -428,7 +430,7 @@ function etapeAsymptoteInfini(e: ExerciceEtudeCompletePipeline, d: Donnees, l: s
   }
   void d;
   return [
-    utilise(l, [t("Limite finie L en ±∞ : asymptote horizontale "), f("y=L"), t(" ; limite infinie mais a fini et non nul : asymptote oblique "), f("y=ax+b"), t(" ; sinon aucune "), t(COURS_ETUDE), t(".")]),
+    utilise(l, [t("Limite finie L en ±∞ : asymptote horizontale "), f("y=L"), t(" ; limite infinie mais a fini et non nul : asymptote oblique "), f("y=ax+b"), t(" ; sinon aucune "), t(COURS_ETUDE_COMPLETE), t(".")]),
     calcul(l, lignes),
     resultat(l, res),
   ];
@@ -454,7 +456,7 @@ function etapeCasSpecial(e: ExerciceEtudeCompletePipeline, d: Donnees, l: string
   const vN = evalP(d.N1, cs.x);
   const vD = evalP(d.D1, cs.x);
   return [
-    utilise(l, [t("La courbe recoupe son asymptote là où "), f(`f(x)=${expr}`), t(" : on multiplie par le dénominateur, on réduit, et il reste le reste de la division euclidienne égal à 0 "), t(COURS_ETUDE), t(".")]),
+    utilise(l, [t("La courbe recoupe son asymptote là où "), f(`f(x)=${expr}`), t(" : on multiplie par le dénominateur, on réduit, et il reste le reste de la division euclidienne égal à 0 "), t(COURS_ETUDE_COMPLETE), t(".")]),
     calcul(l, lignes, d.pv ? introForme(d).map((x) => (x.type === "latex" && x.valeur.startsWith("D_1(x)=") ? f(`D_1(x)=${polyLatex(d.D1)}`) : x)) : [t("Avec "), f(`N(x)=${polyLatex(d.N)}`), t(" et "), f(`D(x)=${polyLatex(d.D)}`), t(" :")]),
     resultat(l, [t("La courbe recoupe son asymptote au point "), f(formatReponseAttenduePhaseLatex(e, "casSpecial")[0]), t(".")]),
     verification(l, [t("On recalcule "), f(`f(${cs.x})`), t(" :")], [ligne(`f(${cs.x})=${fracBrute(vN, vD)}`, `on remplace x par ${nbT(cs.x)} dans la forme ${d.pv ? "simplifiée" : "de départ"}`), ligne(`=${fracL(vN, vD)}`)]),
@@ -519,7 +521,7 @@ function correctionBonus(e: ExerciceEtudeCompleteBonus): EtapeCorrection[] {
   const numerateur = subP(mulP(asym, [-r, 1]), [-1]);
   const L = lim("\\pm\\infty");
   return finaliser([
-    utilise("a", [t("On part de l'asymptote demandée et on lui ajoute un terme qui tend vers 0 en ±∞ et dont le dénominateur s'annule en "), f(`x=${r}`), t(" : "), f(`\\dfrac{1}{${den}}`), t(` ${COURS_ETUDE}.`)]),
+    utilise("a", [t("On part de l'asymptote demandée et on lui ajoute un terme qui tend vers 0 en ±∞ et dont le dénominateur s'annule en "), f(`x=${r}`), t(" : "), f(`\\dfrac{1}{${den}}`), t(` ${COURS_ETUDE_COMPLETE}.`)]),
     calcul("a", [
       ligne(`f(x)=${partie}+\\dfrac{1}{${den}}`, "asymptote + un terme qui tend vers 0"),
       ligne(`=\\dfrac{${polyFacteur(asym)}${r === 0 ? "\\cdot x" : `(${den})`}+1}{${den}}`, "même dénominateur"),
