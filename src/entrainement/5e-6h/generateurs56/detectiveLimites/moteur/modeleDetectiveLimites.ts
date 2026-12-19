@@ -119,7 +119,7 @@ export function descriptionFragments(id: string, e: E): Frag[] {
     case "signeZero":
       return [t(d.side < 0 ? "Pour x < " : "Pour x > "), l(`${d.p}`), t(", le dénominateur "), l(polyL([1, -d.p])), t(" est "), t(d.side < 0 ? "négatif : il tend vers " : "positif : il tend vers "), l(d.side < 0 ? "0^-" : "0^+"), t(", pas vers "), l(d.side < 0 ? "0^+" : "0^-"), t(".")];
     case "szPointVide":
-      return [t("Le numérateur s'annule aussi en "), l(`x=${d.p}`), t(" : c'est un point vide, pas une limite infinie.")];
+      return [t("Le numérateur s'annule aussi en "), l(`x=${d.p}`), t(" : après simplification, la limite est finie (point vide), pas infinie.")];
     case "szDiviseZero":
       return [t("Un nombre non nul divisé par une quantité qui tend vers 0 tend vers 0.")];
     case "szRemplacer":

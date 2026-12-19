@@ -450,7 +450,8 @@ export const sectionsAsymptotes: ChapterSection[] = [
           '**Polynôme de degré 2 ou plus** : aucune asymptote. La courbe part vers l\'infini plus vite que toute droite. ' +
             'Une fonction constante ou du premier degré est une droite : elle est sa propre asymptote.',
           '**Asymptotes verticales** d\'une fonction rationnelle : calcule la limite en chaque racine du dénominateur. ' +
-            'Si le numérateur ne s\'annule pas, c\'est une asymptote verticale. S\'il s\'annule aussi, simplifie : ce peut être un point vide.',
+            'Si le numérateur ne s\'annule pas, c\'est une asymptote verticale. S\'il s\'annule aussi, simplifie, puis calcule la limite : ' +
+            'finie, c\'est un point vide ; infinie, c\'est une asymptote verticale.',
           '**Asymptote horizontale** si deg(N) ≤ deg(D) : $y=0$ si deg(N) < deg(D), le rapport des coefficients dominants s\'ils sont égaux.',
           '**Asymptote oblique** si deg(N) = deg(D) + 1 : par la division euclidienne ou par les formules de Cauchy.',
         ],
@@ -1334,7 +1335,7 @@ export const sectionsAsymptotes: ChapterSection[] = [
           'Pour $f(x)=\\dfrac{ax+b}{x+d}$ : l\'asymptote verticale $x=-d$ donne $d$, car le dénominateur s\'y annule. L\'asymptote horizontale $y=a$ donne $a$ (rapport des coefficients dominants).',
           'Pour $f(x)=mx+p+\\dfrac{c}{x-r}$ : l\'asymptote oblique $y=mx+p$ donne $m$ et $p$ ; l\'asymptote verticale $x=r$ donne $r$.',
           'La dernière inconnue se trouve avec le **point** du graphe. Remplace $x$ et $f(x)$ par ses coordonnées, puis résous l\'équation du premier degré obtenue.',
-          'Vérifie : la limite en la valeur exclue doit être infinie (numérateur non nul). La fonction doit aussi passer par le point.',
+          'Vérifie : la limite en la valeur exclue doit être infinie. Ici, le dénominateur n\'a qu\'un facteur : il suffit que le numérateur ne s\'y annule pas. La fonction doit aussi passer par le point.',
         ],
       },
       {
@@ -1821,7 +1822,7 @@ export const sectionsAsymptotes: ChapterSection[] = [
     partie: 'Asymptotes',
     essentiel: [
       'Dans l\'ordre : domaine ; pour chaque valeur exclue, teste le numérateur ; asymptotes à l\'infini ; limites à chaque borne ; recoupement ; synthèse.',
-      'Un point vide n\'est **pas** une asymptote verticale : si le numérateur s\'annule aussi, on simplifie et la limite est finie.',
+      'Un point vide n\'est **pas** une asymptote verticale. Si le numérateur s\'annule aussi, simplifie, puis calcule la limite : finie, c\'est un point vide ; infinie, c\'est une asymptote verticale.',
       'Avec une racine carrée, étudie $+\\infty$ et $-\\infty$ séparément. Loin de l\'origine, la courbe suit son asymptote : elle donne une valeur approchée de $f(100)$.',
     ],
     enTroisPhrases: [
@@ -1849,8 +1850,8 @@ export const sectionsAsymptotes: ChapterSection[] = [
         items: [
           '**Domaine** — exclus les valeurs qui annulent le dénominateur.',
           'Pour chaque valeur exclue, vérifie si le numérateur s\'annule **aussi** à ce point. Si ' +
-            'oui, c\'est un « point vide », pas une vraie asymptote verticale. Si non, c\'est ' +
-            'une vraie asymptote verticale.',
+            'non, c\'est une vraie asymptote verticale. Si oui, simplifie, puis calcule la limite : ' +
+            'finie, c\'est un « point vide » ; infinie, c\'est une vraie asymptote verticale.',
           'Compare les degrés du numérateur et du dénominateur. Tu sais alors ce qui se passe à ' +
             'l\'infini : asymptote horizontale, oblique, ou aucune.',
           'Calcule les limites à **chaque** borne du domaine : en chaque asymptote verticale, des ' +
@@ -2112,9 +2113,11 @@ export const sectionsAsymptotes: ChapterSection[] = [
         kind: 'piege',
         label: 'Un point vide n\'est pas une asymptote verticale',
         text:
-          'Si le numérateur s\'annule **aussi** à la valeur exclue, le facteur se simplifie et la ' +
-          'limite est **finie**. C\'est un simple trou dans la courbe, invisible sur un graphique à ' +
-          'l\'échelle normale. Ce n\'est jamais un vrai départ vers l\'infini. Vérifie toujours le ' +
+          'Si le numérateur s\'annule **aussi** à la valeur exclue, le facteur commun se simplifie. Si la ' +
+          'limite devient **finie**, c\'est un simple trou dans la courbe, invisible sur un graphique à ' +
+          'l\'échelle normale. Ce n\'est jamais un vrai départ vers l\'infini. Mais un facteur peut rester ' +
+          'au dénominateur : $\\dfrac{x-1}{(x-1)^2} = \\dfrac{1}{x-1}$. La limite est alors infinie, et c\'est bien ' +
+          'une asymptote verticale. Vérifie toujours le ' +
           'numérateur **avant** de conclure à une asymptote verticale : c\'est une étape à ne jamais sauter.',
       },
       {
@@ -2278,8 +2281,8 @@ export const recapItemsAsymptotes: string[] = [
     'théorique. Écris $f(x)=b+\\dfrac{a}{x+d}$ (avec $d>0$) par division euclidienne. Tu obtiens à la ' +
     'fois la valeur à long terme $b$ et le sens : croissance si $a<0$, régression si $a>0$. Vérifie que ' +
     'l\'asymptote a un sens, et ne fais pas une confiance aveugle à la calculatrice.',
-  '**Étude complète** — domaine, puis point vide ou vraie asymptote verticale (test du ' +
-    'numérateur). Ensuite les asymptotes à l\'infini, les limites à chaque borne, et la ' +
+  '**Étude complète** — domaine, puis point vide ou vraie asymptote verticale (limite en chaque ' +
+    'valeur exclue, après simplification). Ensuite les asymptotes à l\'infini, les limites à chaque borne, et la ' +
     'synthèse. Une courbe peut croiser son asymptote horizontale ou oblique, là ' +
     'où le reste de la division euclidienne s\'annule. Loin de l\'origine, l\'asymptote donne une ' +
     'valeur approchée : $f(100)\\approx 100m+p$.',

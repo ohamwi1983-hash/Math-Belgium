@@ -5590,7 +5590,7 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
         enonce:
           "Quelle est la différence entre un point vide et une vraie asymptote verticale, pour une fraction dont le dénominateur s'annule en $a$ ?",
         corrige:
-          "Tout dépend du numérateur en $a$. S'il s'annule aussi (forme $\\dfrac{0}{0}$), on simplifie par $x - a$ et la limite est souvent finie : il reste un petit trou dans la courbe, un point vide. S'il ne s'annule pas (forme $\\dfrac{k}{0}$), le quotient devient énorme : $x = a$ est une vraie asymptote verticale.",
+          "Tout dépend de la limite en $a$. Si le numérateur ne s'annule pas (forme $\\dfrac{k}{0}$), le quotient devient énorme : $x = a$ est une vraie asymptote verticale. S'il s'annule aussi (forme $\\dfrac{0}{0}$), on simplifie par $x - a$, puis on recalcule la limite. Si elle est finie, il reste un petit trou dans la courbe, un point vide. Si elle est infinie, c'est encore une vraie asymptote verticale : par exemple, $\\dfrac{x-1}{(x-1)^2} = \\dfrac{1}{x-1}$.",
       },
       {
         enonce:
@@ -5702,7 +5702,7 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
         enonce:
           "Pourquoi faut-il tester le numérateur avant de conclure qu'une valeur exclue donne une asymptote verticale ?",
         corrige:
-          "Un dénominateur nul donne seulement une forme « nombre sur $0$ ». Si le numérateur s'annule aussi, le facteur commun se simplifie et la limite est souvent finie : c'est un point vide, pas une asymptote. Seul un numérateur non nul garantit une vraie asymptote verticale.",
+          "Un dénominateur nul donne seulement une forme « nombre sur $0$ ». Si le numérateur ne s'annule pas, la limite est infinie : c'est une vraie asymptote verticale. S'il s'annule aussi, on simplifie le facteur commun, puis on calcule la limite. Finie, c'est un point vide, pas une asymptote. Infinie, c'est bien une asymptote verticale : un facteur reste en bas, comme dans $\\dfrac{x-1}{(x-1)^2} = \\dfrac{1}{x-1}$.",
       },
       {
         enonce:

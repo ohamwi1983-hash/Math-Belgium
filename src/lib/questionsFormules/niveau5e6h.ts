@@ -423,7 +423,7 @@ export const FORMULES_5E_6H: BanqueFormules = {
       {
         id: r`étude complète : domaine, AV, AH ou AO, limites aux bornes, recoupement`,
         enonce: r`Dans quel ordre mène-t-on l'étude complète d'une fonction rationnelle ?`,
-        corrige: r`Domaine ; pour chaque valeur exclue, on teste le numérateur (point vide ou asymptote verticale) ; asymptote horizontale ou oblique ; limites à chaque borne ; recoupement de l'asymptote ; synthèse (esquisse).`,
+        corrige: r`Domaine ; pour chaque valeur exclue, on teste le numérateur ; s'il s'annule aussi, on simplifie, puis on calcule la limite (finie : point vide ; infinie : asymptote verticale) ; asymptote horizontale ou oblique ; limites à chaque borne ; recoupement de l'asymptote ; synthèse (esquisse).`,
       },
       {
         id: r`$f(100) \approx 100m + p$`,

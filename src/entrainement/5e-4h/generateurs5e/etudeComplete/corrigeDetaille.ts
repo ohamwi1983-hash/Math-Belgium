@@ -237,7 +237,7 @@ function etapesPointVide(e: ExerciceEtudeCompletePipeline, d: Donnees, lS: strin
     calcul(lL, vD.lignes, [f(`D_1(x)=${polyLatex(d.D1)}`), t(" :")], "Dénominateur"),
     calcul(lL, [ligne(`${lim(r)} f(x)=\\dfrac{N_1(${r})}{D_1(${r})}`, "forme simplifiée"), ligne(`=${fracBrute(vN.valeur, vD.valeur)}`), ligne(`=${valeur}`, "on simplifie")], [], "Limite"),
     resultat(lL, [f(`${lim(r)} f(x)=${pointVide}`), t(" : limite finie, pas d'asymptote verticale en "), f(`x=${r}`), t(" ; la courbe a un point retiré "), f(`(${r}\\,;\\,${pointVide})`), t(".")]),
-    piege(lL, [t("Une forme "), f("\\frac{0}{0}"), t(" n'est pas une asymptote verticale : après simplification, la limite est finie.")]),
+    piege(lL, [t("Une forme "), f("\\frac{0}{0}"), t(" ne donne pas forcément une asymptote verticale : ici, après simplification, la limite est finie.")]),
   ];
 }
 

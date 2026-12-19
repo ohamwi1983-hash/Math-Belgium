@@ -316,7 +316,7 @@ export function texteAideNiveau1(exercice: ExerciceEtudeComplete, phase: PhaseEt
   }
   switch (phase) {
     case "domaine":
-      return "Une valeur est exclue du domaine si elle annule le dénominateur de f — même si elle annule aussi le numérateur (point vide).";
+      return "Une valeur est exclue du domaine si elle annule le dénominateur de f — même si elle annule aussi le numérateur.";
     case "typeLimite":
       return "Remplace x par la valeur exclue. Si le numérateur s'annule aussi, c'est la forme $\\frac{0}{0}$ ; sinon c'est la forme $\\frac{k}{0}$ avec $k\\neq 0$, et la limite est infinie.";
     case "pointVideSimplification":
@@ -327,7 +327,7 @@ export function texteAideNiveau1(exercice: ExerciceEtudeComplete, phase: PhaseEt
     case "limitesGD2":
       return "Étudie le signe du dénominateur juste avant et juste après la valeur exclue. Piège : avec une racine double, le dénominateur ne change pas de signe, les deux limites sont les mêmes.";
     case "av":
-      return "Un point vide (forme $\\frac{0}{0}$, simplifiable) n'est pas une asymptote verticale : seule une valeur où le dénominateur seul s'annule en donne une.";
+      return "Un point vide (limite finie après simplification) n'est pas une asymptote verticale : une valeur exclue en donne une quand la limite y est infinie.";
     case "infini":
       return "En $\\pm\\infty$, ne garde que les termes de plus haut degré du numérateur et du dénominateur.";
     case "coefDirecteur":

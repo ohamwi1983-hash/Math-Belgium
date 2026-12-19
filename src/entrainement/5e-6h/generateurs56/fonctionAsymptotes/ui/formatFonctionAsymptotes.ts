@@ -141,7 +141,7 @@ export function champs(e: E, p: PhaseFonctionAsymptotes): ChampEcran[] {
 
 export function aide1(e: E, p: PhaseFonctionAsymptotes): AideEcran {
   const ob = estOblique(e);
-  if (p === "av") return { texte: [tx("Une fonction rationnelle a une asymptote verticale là où son dénominateur s'annule (et pas son numérateur).")] };
+  if (p === "av") return { texte: [tx("Une fonction rationnelle a une asymptote verticale là où son dénominateur s'annule et pas son numérateur, une fois la fraction simplifiée.")] };
   if (p === "horiz" && estDeuxAV(e)) return { texte: [tx("En l'infini, une fraction dont le numérateur est un nombre et le dénominateur un polynôme tend vers 0 :")], latex: "\\lim\\limits_{x\\to\\pm\\infty}\\dfrac{n}{(x-r)(x-s)}=0" };
   if (p === "horiz") {
     if (ob) return { texte: [tx("La droite "), lx("y=mx+p"), tx(" est asymptote oblique quand l'écart tend vers 0 en l'infini :")], latex: "f(x)-(mx+p)=\\dfrac{c}{x-r}\\ \\xrightarrow[x\\to\\pm\\infty]{}\\ 0" };

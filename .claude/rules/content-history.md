@@ -6375,6 +6375,32 @@ id et leurs blocs aux mêmes rangs.
   courbe déplacées en `textLabels` (toboggan, C₁, cos 0 = 1), graduations π et 2π du sinus remplacées par π⁄2 et 3π⁄2, quatre
   petites figures du point 11 en `compact`. Non relancé : `verif-eleve/verif-parcours-b.mjs` (sa fixture ne cite pas ce chapitre).
 
+## 5e (6h) — règle « point vide ou asymptote verticale » corrigée (19/12/2026)
+
+Suite du redécoupage du 5e (4h) « Limites et asymptotes » (18/12/2026) : même règle exacte en 5e (6h). « Le numérateur
+s'annule aussi ⟹ point vide » est FAUX en général ((x − 1)⁄(x − 1)² = 1⁄(x − 1) : asymptote verticale). Partout : « s'il
+s'annule aussi, simplifie, puis calcule la limite : finie → point vide ; infinie → asymptote verticale ». Reste vrai et gardé :
+« dénominateur nul, numérateur non nul ⟹ limite infinie » (forme k⁄0). Textes seulement : aucun id de point, de bloc ni de
+sous-titre, aucun tirage, aucune réponse attendue, aucune banque vrai ⁄ faux touchés.
+- **`limites-et-asymptotes`** : kicker du point 8 (« factoriser, simplifier, recommencer ; point vide ») ; intuition « Pour ne plus
+  confondre les deux » (point 8, même texte que le 5e (4h)) ; méthode « toutes les asymptotes » (point 12) ; méthode « retrouver une
+  fonction à partir de ses asymptotes » (« numérateur non nul » suffit ICI : un seul facteur en bas) ; étude complète (point 16) :
+  « L'essentiel » 2, méthode (item 2), piège « Un point vide n'est pas une asymptote verticale » (contre-exemple (x − 1)⁄(x − 1)²
+  écrit sur place, ce chapitre n'a pas l'exemple « facteur au carré ») ; synthèse « Étude complète » ; liste de contrôle.
+- **`derivees-et-applications`** (point « étudier ») : `rappel` de l'`utilise` vers `#etude-fonction` (recopie de « L'essentiel ») et
+  astuce « Réutilise l'étude des limites » (« par la limite en la valeur exclue, après simplification »).
+- **Tables** : « Formule » `etude-fonction` (corrigé) ; compréhension `rationnelles-reel` et `etude-fonction` (corrigés ; « Seul un
+  numérateur non nul garantit une vraie asymptote verticale » était faux).
+- **Générateurs 5e (6h)** : 56gen62 (aide, `utilise` ×2 « une fois la fraction simplifiée », piège « s'il s'annulait aussi en p »),
+  étude complète 56gen64 (aides « domaine » et « av », retours « av » et sous la réponse « type de limite », piège du corrigé « une forme 0⁄0 ne
+  donne pas forcément… : ici… », grille papier de la construction inverse : critère « limite infinie en ce point », erreur « avec une
+  limite finie »), détective des limites 56gen58 (leurres `szPointVide`, `ppNumZero` : « après simplification, la limite est finie »). Banques
+  `quizLimitesAsymptotes` ⁄ `quizDeriveesApplications`, `limitesReconnaissance`, `asymptotesIrrationnelles`, `continuiteEnUnReel` :
+  déjà justes, inchangés.
+- **5e (4h), phrases oubliées** (mêmes textes que les copies 5e (6h)) : 5gen65, 5gen24 (aides, retours, piège, grille papier), leurre
+  `szPointVide` du détective 5gen67 — corrigés pareil. Non touché (redécoupage en cours ailleurs) : astuce « On le décide par le test
+  du numérateur » de `5e-4h/derivees-applications.ts` ; laissé (pas faux) : « (test du numérateur) » de la synthèse 5e (4h).
+
 ## 5e (4h), Chapitre 2 — lots B, C et D de l'audit (générateurs 5gen6–5gen13)
 
 Lot B (retours de saisie) : illisible sans tentative et message par nature de champ, messages ciblés,

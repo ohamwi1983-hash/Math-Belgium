@@ -316,7 +316,7 @@ export const sectionsCalculer: ChapterSection[] = [
     id: 'rationnelles-reel',
     number: 8,
     title: 'Polynômes et fonctions rationnelles en un réel',
-    kicker: 'remplacer x par a ; forme k⁄0 : limite infinie, signe de chaque côté ; forme 0 ⁄ 0 : factoriser, point vide',
+    kicker: 'remplacer x par a ; forme k⁄0 : limite infinie, signe de chaque côté ; forme 0 ⁄ 0 : factoriser, simplifier, recommencer ; point vide',
     titreCourt: 'Rationnelles en un réel',
     partie: 'Calculer des limites',
     essentiel: [
@@ -460,11 +460,12 @@ export const sectionsCalculer: ChapterSection[] = [
         label: 'Pour ne plus confondre les deux',
         text:
           'Deux situations se ressemblent, mais ne sont pas pareilles. Un **point vide** : le ' +
-          'numérateur **et** le dénominateur s\'annulent au même endroit. Tu simplifies, et il ne ' +
+          'numérateur **et** le dénominateur s\'annulent au même endroit. Tu simplifies, et la limite devient finie : il ne ' +
           'reste qu\'un petit trou invisible dans la courbe, comme un nid-de-poule rebouché. ' +
-          'Une **vraie asymptote verticale** : seul le dénominateur s\'annule. La courbe longe alors ' +
+          'Une **vraie asymptote verticale** : une fois la fraction simplifiée, seul le dénominateur s\'annule. La courbe longe alors ' +
           'une droite verticale et s\'envole vers $+\\infty$ ou $-\\infty$. C\'est comme un gouffre, ' +
-          'impossible à combler. Le réflexe à avoir : teste toujours le numérateur **avant** de conclure.',
+          'impossible à combler. Le réflexe à avoir : teste toujours le numérateur **avant** de conclure. ' +
+          'S\'il s\'annule aussi, simplifie, puis calcule la limite.',
       },
       {
         kind: 'exemple',

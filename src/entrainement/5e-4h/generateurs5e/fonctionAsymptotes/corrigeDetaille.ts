@@ -30,7 +30,7 @@ function etapeA(e: E): EtapeCorrection[] {
     L.push(ligne(`d=${-d.p}`, d.p > 0 ? `on retranche ${d.p}` : `on ajoute ${-d.p}`));
   }
   return [
-    utilise("a", [t("Une fonction rationnelle a une asymptote verticale "), f("x=p"), t(" là où son dénominateur s'annule et pas son numérateur (cours, points 10 et 14).")]),
+    utilise("a", [t("Une fonction rationnelle a une asymptote verticale "), f("x=p"), t(" là où son dénominateur s'annule et pas son numérateur, une fois la fraction simplifiée (cours, points 10 et 14).")]),
     calcul("a", L),
     resultat("a", reponse(e, "av")),
     piege("a", ob ? [t("Se tromper de signe : "), f("x-p"), t(" s'annule en "), f("x=p"), t(", pas en "), f("x=-p"), t(".")] : [t("Prendre "), f(`d=${d.p}`), t(" : "), f("x+d"), t(" s'annule en "), f("x=-d"), t(".")]),
@@ -134,7 +134,7 @@ function etapeE(e: E): EtapeCorrection[] {
     utilise("e", [t("Asymptote verticale : la limite en p est infinie ; nombre non nul divisé par "), f("0^{+}"), t(" donne un infini du signe de ce nombre (cours, point 7).")]),
     calcul("e", L),
     resultat("e", reponse(e, "verifier")),
-    piege("e", [t("Conclure sans tester le numérateur : s'il s'annulait aussi en p, ce serait un point vide, pas une asymptote.")]),
+    piege("e", [t("Conclure sans tester le numérateur : s'il s'annulait aussi en p, il faudrait simplifier, puis recalculer la limite ; ce pourrait être un point vide.")]),
   ];
 }
 

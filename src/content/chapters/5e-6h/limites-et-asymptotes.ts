@@ -53,7 +53,7 @@ export const limitesEtAsymptotes: ChapterContent = {
         'Pour une asymptote oblique : ai-je bien vérifié $\\deg(N)=\\deg(D)+1$, et exclu le reste de ' +
           'l\'équation finale ?',
         'Pour une lecture graphique : ai-je vérifié séparément le signe de **chaque** côté d\'une asymptote verticale ?',
-        'Pour une asymptote verticale : ai-je bien vérifié que le numérateur ne s\'annule **pas** au même point ? Sinon, c\'est un point vide, pas une asymptote.',
+        'Pour une asymptote verticale : ai-je calculé la limite en la valeur exclue, après simplification ? Finie : c\'est un point vide ; infinie : c\'est une asymptote verticale.',
         'Avec une racine carrée : ai-je cherché la limite en $+\\infty$ et en $-\\infty$ **séparément** ? ' +
           'En $-\\infty$, ai-je bien écrit $\\sqrt{x^2}=|x|=-x$ ?',
         'Pour le domaine d\'une composée $g \\circ f$ : ai-je vérifié les deux conditions, $x \\in \\operatorname{dom} f$ ' +
