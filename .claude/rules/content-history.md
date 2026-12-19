@@ -6790,6 +6790,20 @@ Dix-huitième chapitre redécoupé (même mécanisme, `content-authoring.md`, «
   nouvelles qui défilaient à 390 px coupées en deux (vérification de 5 − 3n, prime partagée, coût du forage) ; listes de termes
   « (3 ; 2 ; 0…) » écrites terme par terme (lues « le couple … »). Défaut déjà là, laissé (blocs gardés à l'identique) : à 390 px,
   une vingtaine de formules d'avant défilent (démonstrations des sommes, exemples « isoler x », emprunt).
+- **Formules et tableau qui défilaient corrigés (19/12/2026, même jour)** : mesure à 390 et 1 280 px, tiroirs et pas à pas
+  ouverts, de tout élément qui défile de plus de 2 px dans les 14 points — avant : 26 formules à 390 px (points 1, 3, 4, 7, 8,
+  10, 12, 14 ; de 3 à 378 px) et 3 à 1 280 px (double échelle 196 px, b² = a × c 25 px, écarts vₙ₊₁ 7 px), plus le tableau du
+  sens de variation du point 5 (69 px à 390 px). Formules coupées en plusieurs `$…$` aux signes =, ⟹ (le signe ouvre le morceau
+  suivant, jamais dans une parenthèse, aucun mot ajouté) : double échelle (2Sₙ, uₖ + uₙ₊₁₋ₖ), u₂₀, les deux « isoler x », 175 =
+  …, rang n (arithmétique et géométrique), Sₙ et qSₙ de la démonstration de la somme, S₈, b² = a × c et l'équation réduite,
+  0,999…, S₆₄, vₙ₊₁ = …, point fixe et écart de l'emprunt ; uₙ₊₁ = (n + 1)² + 3(n + 1) (4 px). Tableau du sens de variation
+  RETOURNÉ (même bloc `featureTable`, mêmes cases) : une ligne par cas de q (0 < q < 1, q = 1, q > 1, q < 0), une colonne par
+  signe de u₁ — 3 colonnes au lieu de 5, il tient à 390 px sans toucher au composant. Les quatre autres tableaux du chapitre ne
+  défilaient pas. Après : 0 défilement de plus de 2 px, à 390 et 1 280 px, dans les 14 points, « Réviser » et la carte.
+  `purs-suites.mjs` : `RETOUCHES_VISUELLES` (16 blocs d'avant : même sorte de bloc, formules identiques une fois recollées, seule
+  différence « $ $ » à la place d'une espace ; tableau : mêmes cases) — 923 contrôles. Aussi `navigateur-suites.mjs` (37),
+  `chapitre.mjs` `CHAPITRE_VERIF=suites` (328), `controle:lecture`, `controle:lisibilite`, `verifier-liens-chapitres`,
+  `verifier-correspondance-points`, `tsc -b`.
 
 ## 5e (4h), Chapitre 2 — lots B, C et D de l'audit (générateurs 5gen6–5gen13)
 
