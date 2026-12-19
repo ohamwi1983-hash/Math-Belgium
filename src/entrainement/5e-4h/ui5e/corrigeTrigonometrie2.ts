@@ -22,11 +22,29 @@ import { reduireRationnelPi } from "../generateurs5e/parametresSinusoide/rationn
 
 export type Fragments = FragmentConsigne[];
 
-export const COURS_PARAMETRES = "(cours, point 4)";
+export {
+  COURS_ENCADRER_PI,
+  COURS_RADIAN,
+  COURS_ARC_SECTEUR,
+  COURS_FIGURES_COMPOSEES,
+  COURS_PROBLEMES_CERCLE,
+  COURS_CERCLE_TRIGO,
+  COURS_VALEURS_EXACTES,
+  COURS_FONCTION_SINUS,
+  COURS_FONCTION_COSINUS,
+  COURS_FONCTION_TANGENTE,
+  COURS_PARAMETRES_SINUSOIDE,
+  COURS_LECTURE_GRAPHIQUE,
+  COURS_EXTREMUMS_SINUSOIDE,
+  COURS_EQUATIONS_BASE,
+  COURS_EQUATION_ARGUMENT,
+  COURS_EQUATIONS_TRANSFORMER,
+  COURS_MODELISER_CONTEXTE,
+  COURS_INEQUATIONS,
+  COURS_EQUATIONS_TOUTES,
+} from "./corrigeTrigonometrie1";
+/** Ancienne constante (point 5 d'avant le redécoupage) : gardée pour la seule copie 5e (6h) qui l'importe (56gen parametresSinusoideGraphique). */
 export const COURS_LECTURE = "(cours, point 5)";
-export const COURS_EXTREMUMS = "(cours, point 6)";
-export const COURS_EQUATIONS = "(cours, point 7)";
-export const COURS_MODELISER = "(cours, point 8)";
 
 /** Formules des justifications et des résultats rédigés groupées `{…}` (insécables). */
 export const finaliserCorrige = finaliserSecondDegre;

@@ -408,16 +408,16 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'fonctions-composees', sectionId: 'domaine-composee', quizTheme: 'domaineComposee', label: 'Domaine d’une composée', quizChapitre: 1 },
   { chapitreSlug: 'fonctions-composees', sectionId: 'graphique', quizTheme: 'lectureGraphique', label: '', quizChapitre: 1 },
   { chapitreSlug: 'fonctions-composees', sectionId: 'cout-recette-profit', quizTheme: 'problemesContexte', label: 'Problèmes en contexte', quizChapitre: 1 },
-  { chapitreSlug: 'trigonometrie', sectionId: 'arcs-secteurs', quizTheme: 'arcsEtSecteurs', label: '', quizChapitre: 2 },
+  { chapitreSlug: 'trigonometrie', sectionId: 'arc-secteur', quizTheme: 'arcsEtSecteurs', label: 'Arcs et secteurs', quizChapitre: 2 },
   // Le thème « Radians, arcs, secteurs et polygones » couvre aussi le § 2 (polygones, arcs sur k côtés).
   { chapitreSlug: 'trigonometrie', sectionId: 'polygones', quizTheme: 'arcsEtSecteurs', label: '', quizChapitre: 2 },
-  { chapitreSlug: 'trigonometrie', sectionId: 'parametres', quizTheme: 'parametresSinusoide', label: '', quizChapitre: 2 },
+  { chapitreSlug: 'trigonometrie', sectionId: 'parametres-sinusoide', quizTheme: 'parametresSinusoide', label: 'Paramètres d’une fonction sinusoïdale', quizChapitre: 2 },
   { chapitreSlug: 'trigonometrie', sectionId: 'lecture-graphique', quizTheme: 'graphesSinusoides', label: '', quizChapitre: 2 },
-  { chapitreSlug: 'trigonometrie', sectionId: 'equations', quizTheme: 'equationsTrigonometriques', label: 'Équations trigonométriques', quizChapitre: 2 },
-  { chapitreSlug: 'trigonometrie', sectionId: 'equations', quizTheme: 'identitesEtFactorisation', label: 'Produit nul, substitution, égalité', quizChapitre: 2 },
+  { chapitreSlug: 'trigonometrie', sectionId: 'equations-de-base', quizTheme: 'equationsTrigonometriques', label: 'Équations trigonométriques', quizChapitre: 2 },
+  { chapitreSlug: 'trigonometrie', sectionId: 'equations-a-transformer', quizTheme: 'identitesEtFactorisation', label: 'Produit nul, substitution, égalité', quizChapitre: 2 },
   { chapitreSlug: 'trigonometrie', sectionId: 'extremums', quizTheme: 'extremumsSinusoide', label: '', quizChapitre: 2 },
   { chapitreSlug: 'trigonometrie', sectionId: 'geometrie-cercle', quizTheme: 'geometrieEtModelisation', label: '', quizChapitre: 2 },
-  { chapitreSlug: 'trigonometrie', sectionId: 'modeliser', quizTheme: 'geometrieEtModelisation', label: '', quizChapitre: 2 },
+  { chapitreSlug: 'trigonometrie', sectionId: 'modeliser-sinusoide', quizTheme: 'geometrieEtModelisation', label: 'Modéliser une fonction sinusoïdale en contexte', quizChapitre: 2 },
   { chapitreSlug: 'suites', sectionId: 'suites-arithmetiques', quizTheme: 'suitesArithmetiques', label: '', quizChapitre: 3 },
   { chapitreSlug: 'suites', sectionId: 'suites-geometriques', quizTheme: 'suitesGeometriques', label: '', quizChapitre: 3 },
   { chapitreSlug: 'suites', sectionId: 'convergence', quizTheme: 'convergenceDivergence', label: '', quizChapitre: 3 },
@@ -2225,9 +2225,10 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
   ],
   },
   'trigonometrie': {
-  'arcs-secteurs': [
-    { cle: 'conversion + arc + secteur', enonce: "Un secteur circulaire a un rayon $r = 6$ cm et un angle au centre de $60°$. Convertis cet angle en radians, puis calcule la longueur de l'arc et l'aire du secteur (valeurs exactes, puis approchées au centième)." },
+  'arc-secteur': [
+    { cle: 'un arc de 80°', enonce: "Un cercle a un rayon de $9\\text{ cm}$. Un angle au centre de $80°$ découpe un arc et un secteur. Calcule la longueur de l'arc et l'aire du secteur, en passant par la fraction du disque." },
     { cle: 'Démonstration — longueur d\'arc et aire d\'un secteur', enonce: "Démontre que, pour un secteur circulaire de rayon $r$ et d'angle au centre $\\theta$ (en radians), la longueur de l'arc vaut $s = r\\theta$ et l'aire du secteur vaut $A = \\dfrac{1}{2}r^2\\theta$." },
+    { cle: 'conversion + arc + secteur', enonce: "Un secteur circulaire a un rayon $r = 6$ cm et un angle au centre de $60°$. Convertis cet angle en radians, puis calcule la longueur de l'arc et l'aire du secteur (valeurs exactes, puis approchées au centième)." },
     { cle: 'arc et aire donnés', enonce: "Un secteur circulaire a un arc de longueur $s = 10$ cm et une aire $A = 40$ cm². Calcule son rayon, puis son angle au centre en radians et en degrés (valeur approchée au centième)." },
   ],
   'polygones': [
@@ -2240,8 +2241,15 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
     { cle: 'angle au centre à partir de la corde', enonce: "Dans un cercle de rayon $r = 10$ cm, une corde mesure $c = 12$ cm. Calcule l'angle au centre qui intercepte cette corde (en degrés et en radians), puis l'aire du segment circulaire correspondant (valeurs approchées au centième)." },
     { cle: 'lentille — deux segments circulaires', enonce: "Deux cercles de rayons $r_1 = 10$ cm et $r_2 = 8$ cm se coupent selon une corde commune de longueur $c = 12$ cm ; leurs centres sont de part et d'autre de cette corde. Calcule l'aire de la lentille, la région commune aux deux disques (valeur approchée au centième)." },
     { cle: 'Démonstration — la corde et l\'aire du segment', enonce: "Dans un cercle de centre O et de rayon $r$, deux rayons OA et OB forment un angle au centre $\\theta$ (en radians, $0 < \\theta \\leq \\pi$). Démontre que la corde $c = |AB|$ vérifie $c^2 = 2r^2(1 - \\cos\\theta)$, puis que l'aire du segment circulaire délimité par la corde [AB] vaut $\\dfrac{1}{2}r^2(\\theta - \\sin\\theta)$." },
+    { cle: "le rayon d'un plat cassé", enonce: "Un archéologue trouve un morceau d'un plat rond. Une corde du plat mesure $24\\text{ cm}$ et sa flèche (la distance entre le milieu de la corde et le bord) vaut $4\\text{ cm}$. Calcule le rayon du plat." },
   ],
-  'parametres': [
+  'cercle-trigonometrique': [
+    { cle: 'mesures principales', enonce: "Donne la mesure principale de $\\dfrac{23\\pi}{6}$, de $\\dfrac{11\\pi}{4}$ et de $-\\dfrac{7\\pi}{3}$ (leur mesure dans $]{-\\pi}\\,;\\pi]$)." },
+  ],
+  'valeurs-exactes': [
+    { cle: 'valeurs exactes par symétrie', enonce: "Utilise les angles associés pour donner la valeur exacte de $\\cos\\dfrac{5\\pi}{6}$, de $\\sin\\left(-\\dfrac{2\\pi}{3}\\right)$ et de $\\cos\\dfrac{4\\pi}{3}$. Vérifie les signes sur le cercle trigonométrique." },
+  ],
+  'parametres-sinusoide': [
     { cle: 'identifier les paramètres', enonce: "On donne $f(x) = 3\\sin(2x - \\dfrac{\\pi}{3}) + 1$. Détermine l'amplitude A (puis le maximum et le minimum de f), la pulsation $\\omega$, la période T, la fréquence, le déphasage $\\varphi$, le décalage horizontal $\\Phi$ et le décalage vertical b." },
     { cle: 'construction complète', enonce: "On donne $f(x) = 3\\sin(2x + \\dfrac{\\pi}{4}) + 1$. Détermine A, b, la période T et le décalage horizontal $\\Phi$, puis donne les cinq points remarquables d'une période (en partant de $\\Phi$) qui permettent de tracer la courbe." },
     { cle: 'Démonstration — la période et le décalage horizontal', enonce: "Soit $f(x) = A\\sin(\\omega x + \\varphi) + b$ avec $\\omega > 0$. Démontre que la période de $f$ vaut $T = \\dfrac{2\\pi}{\\omega}$, puis que $f(x) = A\\sin(\\omega(x - \\Phi)) + b$ avec $\\Phi = -\\dfrac{\\varphi}{\\omega}$." },
@@ -2253,21 +2261,30 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
     { cle: 'maximums, minimums, puis extremums réunis', enonce: "On donne $f(x) = 2\\sin(3x + \\dfrac{\\pi}{6}) - 1$. Détermine séparément les abscisses des maximums, puis celles des minimums, puis tous les extremums réunis ($k \\in \\mathbb{Z}$)." },
     { cle: 'Démonstration — les extremums réunis reviennent tous les π', enonce: "Soit $f(x) = A\\sin(\\omega x + \\varphi) + b$ avec $A \\neq 0$ et $\\omega > 0$. Démontre que les abscisses de tous les extremums de $f$ (maximums et minimums réunis) forment une seule famille, de période $\\dfrac{\\pi}{\\omega}$." },
   ],
-  'equations': [
+  'equations-de-base': [
     { cle: 'Démonstration — les solutions de sin x = c par symétrie', enonce: "Soit $c \\in [-1\\,;1]$ et $\\alpha$ un réel tel que $\\sin\\alpha = c$. Démontre que $\\sin x = c \\iff x = \\alpha + 2k\\pi$ ou $x = (\\pi - \\alpha) + 2k\\pi$, avec $k \\in \\mathbb{Z}$." },
+    { cle: 'sin x = −0,4 en degrés', enonce: "Résous $\\sin x = -0{,}4$ dans $[0°\\,;360°[$ (calculatrice en mode degré). Représente les solutions sur le cercle trigonométrique." },
+  ],
+  'equation-argument': [
     { cle: 'deux familles de solutions', enonce: "Résous $2\\cos(3x - \\dfrac{\\pi}{4}) = 1$ dans $\\mathbb{R}$, puis donne les solutions qui appartiennent à $[0\\,;2\\pi[$." },
     { cle: 'tangente — une seule famille', enonce: "Résous $\\tan\\left(2x - \\dfrac{\\pi}{3}\\right) = 1$ dans $[0\\,;2\\pi[$." },
+  ],
+  'equations-a-transformer': [
     { cle: 'produit nul — réunion des solutions', enonce: "Résous $\\sin(x)\\cdot\\left(2\\cos(x)-1\\right) = 0$ dans $[0\\,;2\\pi[$." },
     { cle: 'à factoriser d\'abord', enonce: "Résous $\\cos^2(x) - \\dfrac{1}{2}\\cos(x) = 0$ dans $[0\\,;2\\pi[$." },
     { cle: 'une racine à rejeter', enonce: "Résous $2\\sin^2(x) - \\cos(x) + 1 = 0$ dans $[0\\,;2\\pi[$." },
     { cle: 'deux racines gardées', enonce: "Résous $2\\sin^2(x) - 3\\sin(x) + 1 = 0$ dans $[0\\,;2\\pi[$." },
     { cle: 'convertir, puis égaler les arguments', enonce: "Résous $\\cos(2x) = \\sin(x)$ dans $[0\\,;2\\pi[$." },
+    { cle: 'un signe moins à faire entrer', enonce: "Résous $\\cos(2x) = -\\sin(x)$ dans $[0\\,;2\\pi[$." },
   ],
-  'modeliser': [
+  'modeliser-sinusoide': [
     { cle: 'Exemple résolu — une grande roue', enonce: "Une grande roue a un rayon de 15 m ; le centre de la roue est situé à 17 m du sol. Elle effectue un tour complet en 8 minutes. À l'instant $t=0$ (l'embarquement), une nacelle se trouve à son point le plus bas. Détermine le modèle complet $hauteur(t) = A\\sin(\\omega t + \\varphi) + b$ (avec $t$ en minutes), en justifiant chaque paramètre, puis vérifie ton résultat en calculant $hauteur(4)$." },
     { cle: 'maximum atteint à un instant', enonce: "Dans une ville, la température moyenne mensuelle varie entre $-2$ °C et $14$ °C, avec une période de 12 mois ; le maximum est atteint en juillet, à $t_0 = 7$ ($t$ en mois). Détermine le modèle $f(t) = A\\sin(\\omega t + \\varphi) + b$, avec $\\varphi \\in \\, ]-\\pi\\,;\\pi]$, puis vérifie-le à l'aide du minimum." },
     { cle: 'deux points de la courbe', enonce: "La température (en °C) dans une serre suit un modèle $f(t) = 4\\sin(\\omega t + \\varphi) + 10$, avec $t$ en heures et $\\omega > 0$. À $t = 1$, il fait 10 °C ; à $t = 3$, il fait 12 °C. En chacun de ces deux instants, l'argument $\\omega t + \\varphi$ est compris entre $-\\dfrac{\\pi}{2}$ et $\\dfrac{\\pi}{2}$. Détermine $\\omega$ et $\\varphi$, puis vérifie ton modèle." },
     { cle: 'départ hors d\'un extremum', enonce: "Une grande roue a un rayon de 15 m ; son centre est à 17 m du sol et elle fait un tour complet en 8 minutes. À l'instant $t = 0$, une nacelle est à $24{,}5$ m du sol et elle monte. Détermine le modèle $hauteur(t) = A\\sin(\\omega t + \\varphi) + b$ (avec $t$ en minutes) : justifie le choix de $\\varphi$ parmi les deux solutions possibles, puis vérifie ton modèle à l'aide du premier maximum." },
+    { cle: 'une grande roue chronométrée en secondes', enonce: "Une grande roue a un rayon de $20\\text{ m}$ ; son centre est à $24\\text{ m}$ du sol et elle fait 30 tours par heure. À $t = 0$, une nacelle est à $14\\text{ m}$ du sol et elle monte. Détermine sa hauteur $h(t) = A\\sin(\\omega t + \\varphi) + b$, avec $t$ en secondes. Donne aussi la pulsation (en rad/s), la fréquence (en hertz) et le décalage horizontal $\\Phi = -\\dfrac{\\varphi}{\\omega}$." },
+  ],
+  'inequations-sinusoidales': [
     { cle: 'un arc, puis retour à t', enonce: "Une grande roue a un rayon de 15 m, son centre est à 17 m du sol et elle fait un tour complet en 8 minutes ; la hauteur d'une nacelle (en m) est $hauteur(t) = 15\\sin\\left(\\dfrac{\\pi}{4}t - \\dfrac{\\pi}{2}\\right) + 17$, avec $t$ en minutes. Pendant les 8 premières minutes, quand la nacelle est-elle à au moins 24,5 m du sol ? Résous $hauteur(t) \\geq 24{,}5$ pour $t \\in [0\\,;8]$." },
   ],
   },
@@ -5929,16 +5946,18 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
     ],
   },
   trigonometrie: {
-    'arcs-secteurs': [
-      {
-        enonce: "Pourquoi un radian est-il considéré comme « sans unité » alors qu'un degré est bien une unité ?",
-        corrige:
-          "Le radian est défini comme le rapport entre la longueur d'un arc et le rayon — un rapport de deux grandeurs de même nature (deux longueurs), donc un nombre pur, sans dimension. Le degré, lui, est une fraction arbitraire du tour complet, un découpage choisi par convention et non un rapport géométrique — c'est pourquoi un angle en radians est un simple nombre réel (la formule $s=r\\theta$ n'a besoin d'aucun facteur de conversion), alors qu'un angle en degrés a besoin de son symbole ° pour être compris.",
-      },
+    'encadrer-nombre-pi': [
       {
         enonce: "Pourquoi doubler le nombre de côtés des polygones d'Archimède resserre-t-il l'encadrement de π, plutôt que de le laisser inchangé ?",
         corrige:
           "Les deux polygones (inscrit et circonscrit) se rapprochent chacun du cercle à mesure que n augmente — leurs côtés deviennent des segments de plus en plus courts, presque confondus avec l'arc de cercle qu'ils approchent. L'écart entre leurs deux périmètres diminue donc avec n, ce qui resserre l'intervalle dans lequel π est encadré.",
+      },
+    ],
+    'radian': [
+      {
+        enonce: "Pourquoi un radian est-il considéré comme « sans unité » alors qu'un degré est bien une unité ?",
+        corrige:
+          "Le radian est défini comme le rapport entre la longueur d'un arc et le rayon — un rapport de deux grandeurs de même nature (deux longueurs), donc un nombre pur, sans dimension. Le degré, lui, est une fraction arbitraire du tour complet, un découpage choisi par convention et non un rapport géométrique — c'est pourquoi un angle en radians est un simple nombre réel (la formule $s=r\\theta$ n'a besoin d'aucun facteur de conversion), alors qu'un angle en degrés a besoin de son symbole ° pour être compris.",
       },
     ],
     polygones: [
@@ -5965,7 +5984,14 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
           "Pythagore ne s'applique qu'à un triangle rectangle. Le triangle formé par les deux rayons et la corde est isocèle, mais son angle au sommet (l'angle au centre θ) n'est en général pas de 90°. La loi des cosinus généralise Pythagore à un angle quelconque, ce qui est indispensable ici.",
       },
     ],
-    parametres: [
+    'fonction-tangente': [
+      {
+        enonce: "Pourquoi tan a-t-elle une période de π, alors que sin et cos ont une période de 2π ?",
+        corrige:
+          "$\\tan(x+\\pi)=\\sin(x+\\pi)/\\cos(x+\\pi)$. Or $\\sin(x+\\pi)=-\\sin x$ et $\\cos(x+\\pi)=-\\cos x$ — les deux signes changent en même temps, donc leur rapport (tan) retrouve exactement sa valeur de départ après seulement un demi-tour, alors que sin et cos, eux, changent réellement de valeur après un demi-tour et ont besoin du tour complet pour revenir à l'identique.",
+      },
+    ],
+    'parametres-sinusoide': [
       {
         enonce: "Pourquoi parle-t-on de « pulsation » ω plutôt que directement de la période T dans l'écriture $A\\sin(\\omega x+\\varphi)+b$ ?",
         corrige:
@@ -5975,11 +6001,6 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
         enonce: "φ et Φ (le décalage horizontal) désignent-ils la même chose ? Justifie.",
         corrige:
           "Non. φ est la constante ajoutée dans l'argument, $\\omega x+\\varphi$. Φ est la valeur soustraite à x dans la forme $\\omega(x-\\Phi)$, reliée à φ par $\\Phi=-\\varphi/\\omega$. Un exercice qui demande « le déphasage » veut φ ; un exercice qui demande « le décalage horizontal » ou « de combien la courbe est translatée » veut Φ.",
-      },
-      {
-        enonce: "Pourquoi tan a-t-elle une période de π, alors que sin et cos ont une période de 2π ?",
-        corrige:
-          "$\\tan(x+\\pi)=\\sin(x+\\pi)/\\cos(x+\\pi)$. Or $\\sin(x+\\pi)=-\\sin x$ et $\\cos(x+\\pi)=-\\cos x$ — les deux signes changent en même temps, donc leur rapport (tan) retrouve exactement sa valeur de départ après seulement un demi-tour, alors que sin et cos, eux, changent réellement de valeur après un demi-tour et ont besoin du tour complet pour revenir à l'identique.",
       },
     ],
     'lecture-graphique': [
@@ -6006,7 +6027,21 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
           "Les maximums seuls viennent de la condition $\\sin(u)=1$ (une seule famille, période $2\\pi$). Tous les extremums réunis viennent de $|\\sin(u)|=1$, c'est-à-dire $\\sin(u)=\\pm1$ (les deux familles ensemble, période effective $\\pi$) — deux conditions mathématiquement différentes, qui donnent donc deux formules différentes.",
       },
     ],
-    modeliser: [
+    'equations-de-base': [
+      {
+        enonce: "Pourquoi $\\cos(x)=t$ et $\\sin(x)=t$ ont-elles en général deux familles de solutions, alors que $\\tan(x)=t$ n'en a qu'une seule ?",
+        corrige:
+          "Le cercle trigonométrique est symétrique : pour une même ordonnée (sinus), il y a en général deux points distincts, symétriques par rapport à l'axe vertical ; pour une même abscisse (cosinus), deux points symétriques par rapport à l'axe horizontal. tan, définie comme le quotient sin/cos, prend la même valeur en deux points diamétralement opposés du cercle, qui ne forment qu'une seule famille, de période π.",
+      },
+    ],
+    'equation-argument': [
+      {
+        enonce: "Pourquoi faut-il diviser par a aussi bien le terme constant que le terme de période ($2k\\pi$) en revenant de u à x ?",
+        corrige:
+          "L'équation en u comprend une infinité de solutions, toutes espacées de $2\\pi$ (le « $+2k\\pi$ »). En remplaçant u par ax+b et en isolant x, cet espacement doit lui aussi être divisé par a — sinon, les solutions trouvées en x auraient la mauvaise période ($2\\pi$ au lieu de $2\\pi/a$), une erreur fréquente qui ne touche que la constante sans corriger l'espacement.",
+      },
+    ],
+    'modeliser-sinusoide': [
       {
         enonce: "Pourquoi calcule-t-on toujours φ en dernier dans la construction d'un modèle sinusoïdal, jamais en premier ?",
         corrige:
@@ -6016,18 +6051,6 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
         enonce: "Pourquoi une équation comme $\\sin(\\varphi)=-1$ a-t-elle une infinité de solutions, et comment choisit-on celle à garder ?",
         corrige:
           "Parce que le sinus est périodique de période $2\\pi$ — une infinité de valeurs de φ, toutes distantes d'un multiple de $2\\pi$, vérifient la même équation et donnent exactement la même fonction. On choisit par convention la plus simple, en général celle de l'intervalle $]-\\pi;\\pi]$.",
-      },
-    ],
-    equations: [
-      {
-        enonce: "Pourquoi $\\cos(x)=t$ et $\\sin(x)=t$ ont-elles en général deux familles de solutions, alors que $\\tan(x)=t$ n'en a qu'une seule ?",
-        corrige:
-          "Le cercle trigonométrique est symétrique : pour une même ordonnée (sinus), il y a en général deux points distincts, symétriques par rapport à l'axe vertical ; pour une même abscisse (cosinus), deux points symétriques par rapport à l'axe horizontal. tan, définie comme le quotient sin/cos, prend la même valeur en deux points diamétralement opposés du cercle, qui ne forment qu'une seule famille, de période π.",
-      },
-      {
-        enonce: "Pourquoi faut-il diviser par a aussi bien le terme constant que le terme de période ($2k\\pi$) en revenant de u à x ?",
-        corrige:
-          "L'équation en u comprend une infinité de solutions, toutes espacées de $2\\pi$ (le « $+2k\\pi$ »). En remplaçant u par ax+b et en isolant x, cet espacement doit lui aussi être divisé par a — sinon, les solutions trouvées en x auraient la mauvaise période ($2\\pi$ au lieu de $2\\pi/a$), une erreur fréquente qui ne touche que la constante sans corriger l'espacement.",
       },
     ],
   },

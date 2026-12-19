@@ -2700,8 +2700,8 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
   "points": [
    {
     "n": 1,
-    "id": "arcs-secteurs",
-    "titre": "Arcs et secteurs",
+    "id": "encadrer-nombre-pi",
+    "titre": "Encadrer π",
     "exercices": [
      {
       "titre": "Encadrer π comme Archimède",
@@ -2710,7 +2710,32 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
        "Appliquer"
       ],
       "href": "/entrainement/5e-4h/5gen56"
-     },
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Fais varier le nombre de côtés n",
+      "tag": "archimede-widget"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "id": "radian",
+    "titre": "Le radian",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "Le radian, un rayon enroulé",
+      "tag": "radian-enroule-widget"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "id": "arc-secteur",
+    "titre": "Arcs et secteurs",
+    "exercices": [
      {
       "titre": "Arcs et secteurs",
       "code": "5gen6",
@@ -2720,19 +2745,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
       "href": "/entrainement/5e-4h/5gen6"
      }
     ],
-    "ateliers": [
-     {
-      "nom": "Fais varier le nombre de côtés n",
-      "tag": "archimede-widget"
-     },
-     {
-      "nom": "Le radian, un rayon enroulé",
-      "tag": "radian-enroule-widget"
-     }
-    ]
+    "ateliers": []
    },
    {
-    "n": 2,
+    "n": 4,
     "id": "polygones",
     "titre": "Figures composées",
     "exercices": [
@@ -2753,7 +2769,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 3,
+    "n": 5,
     "id": "geometrie-cercle",
     "titre": "Segments circulaires",
     "exercices": [
@@ -2774,9 +2790,16 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 4,
-    "id": "parametres",
-    "titre": "Paramètres d'une sinusoïde",
+    "n": 6,
+    "id": "cercle-trigonometrique",
+    "titre": "Cercle trigonométrique",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 7,
+    "id": "valeurs-exactes",
+    "titre": "Valeurs exactes",
     "exercices": [
      {
       "titre": "Angles en radians sur le cercle",
@@ -2785,7 +2808,41 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
        "Connaître"
       ],
       "href": "/entrainement/5e-4h/5gen51"
-     },
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 8,
+    "id": "fonction-sinus",
+    "titre": "La fonction sinus",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "Le cercle trigonométrique relié au graphique",
+      "tag": "cercle-trigo-widget"
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "id": "fonction-cosinus",
+    "titre": "La fonction cosinus",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 10,
+    "id": "fonction-tangente",
+    "titre": "La fonction tangente",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 11,
+    "id": "parametres-sinusoide",
+    "titre": "Paramètres d'une sinusoïde",
+    "exercices": [
      {
       "titre": "Paramètres d'une fonction sinusoïdale",
       "code": "5gen8",
@@ -2805,17 +2862,13 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ],
     "ateliers": [
      {
-      "nom": "Le cercle trigonométrique relié au graphique",
-      "tag": "cercle-trigo-widget"
-     },
-     {
       "nom": "Fais varier A, T (ou ω), φ et b",
       "tag": "sinusoide-widget"
      }
     ]
    },
    {
-    "n": 5,
+    "n": 12,
     "id": "lecture-graphique",
     "titre": "Lecture graphique",
     "exercices": [
@@ -2844,7 +2897,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 6,
+    "n": 13,
     "id": "extremums",
     "titre": "Extremums d'une sinusoïde",
     "exercices": [
@@ -2865,9 +2918,28 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 7,
-    "id": "equations",
-    "titre": "Équations trigonométriques",
+    "n": 14,
+    "id": "equations-de-base",
+    "titre": "Équations de base",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 15,
+    "id": "equation-argument",
+    "titre": "trig(ax + b) = c",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "Résous trig(ax+b) = c en direct",
+      "tag": "equation-trig-widget"
+     }
+    ]
+   },
+   {
+    "n": 16,
+    "id": "equations-a-transformer",
+    "titre": "Équations à transformer",
     "exercices": [
      {
       "titre": "Équations trigonométriques trig(ax+b)=k",
@@ -2880,10 +2952,6 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ],
     "ateliers": [
      {
-      "nom": "Résous trig(ax+b) = c en direct",
-      "tag": "equation-trig-widget"
-     },
-     {
       "nom": "T = cos x, garder ou rejeter",
       "tag": "substitution-cos-widget"
      },
@@ -2894,8 +2962,8 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 8,
-    "id": "modeliser",
+    "n": 17,
+    "id": "modeliser-sinusoide",
     "titre": "Modéliser en contexte",
     "exercices": [
      {
@@ -2907,28 +2975,12 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
       "href": "/entrainement/5e-4h/5gen54"
      },
      {
-      "titre": "Inéquations trigonométriques",
-      "code": "5gen55",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/5e-4h/5gen55"
-     },
-     {
       "titre": "Modéliser une fonction sinusoïdale en contexte",
       "code": "5gen13",
       "competences": [
        "Appliquer"
       ],
       "href": "/entrainement/5e-4h/5gen13"
-     },
-     {
-      "titre": "Détective d'erreurs : trigonométrie",
-      "code": "5gen50",
-      "competences": [
-       "Transférer"
-      ],
-      "href": "/entrainement/5e-4h/5gen50"
      },
      {
       "titre": "Modéliser des relevés réels par une sinusoïde",
@@ -2945,12 +2997,37 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
       "tag": "duree-jour-latitude-widget"
      },
      {
-      "nom": "Au-dessus du seuil sur la grande roue",
-      "tag": "seuil-grande-roue-widget"
-     },
-     {
       "nom": "Construis le modèle pas à pas",
       "tag": "modele-sinusoidal-widget"
+     }
+    ]
+   },
+   {
+    "n": 18,
+    "id": "inequations-sinusoidales",
+    "titre": "Inéquations",
+    "exercices": [
+     {
+      "titre": "Inéquations trigonométriques",
+      "code": "5gen55",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-4h/5gen55"
+     },
+     {
+      "titre": "Détective d'erreurs : trigonométrie",
+      "code": "5gen50",
+      "competences": [
+       "Transférer"
+      ],
+      "href": "/entrainement/5e-4h/5gen50"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Au-dessus du seuil sur la grande roue",
+      "tag": "seuil-grande-roue-widget"
      }
     ]
    }

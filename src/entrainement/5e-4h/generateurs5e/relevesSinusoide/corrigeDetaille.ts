@@ -14,7 +14,8 @@ import { modeleL, nomF, omegaExactL, pL, reponse, TL, vL } from "../../ui5e/form
 type E = ExerciceRelevesSinusoide;
 const t = texte;
 const f = latex;
-const COURS = "(cours, point 8)";
+const COURS = "(cours, point 17)";
+const COURS_INEQ = "(cours, point 18)";
 const egal = (x: number, d: number) => (exactA(x, d) ? `=${nbL(x, d)}` : `\\approx ${nbL(x, d, true)}`);
 const par = (s: string) => (s.startsWith("-") ? `(${s})` : s);
 
@@ -97,7 +98,7 @@ function etapeDuree(e: E): EtapeCorrection[] {
     ligne(`\\dfrac{D}{\\omega}=\\dfrac{${TL(e)}}{2\\pi}\\cdot D\\approx ${nbL(e.duree, Math.max(dec, 2), true)}`, "on divise par ω : longueur en temps"),
   ];
   return [
-    utilise(sq, [t("La grandeur dépasse le seuil quand "), f("\\sin u\\geq m"), t(" : l'arc du haut, de longueur "), f("\\pi-2\\arcsin m"), t(" en "), f("u"), t(" ; divisée par "), f("\\omega"), t(", cette longueur donne la durée "), t(COURS), t(".")]),
+    utilise(sq, [t("La grandeur dépasse le seuil quand "), f("\\sin u\\geq m"), t(" : l'arc du haut, de longueur "), f("\\pi-2\\arcsin m"), t(" en "), f("u"), t(" ; divisée par "), f("\\omega"), t(", cette longueur donne la durée "), t(COURS_INEQ), t(".")]),
     calcul(sq, res),
     resultat(sq, [...reponse(e, "duree")]),
     verification(sq, [t(`La durée est bien comprise entre 0 et une période (${nbL(e.T, 2).replace("{,}", ",")} ${unite}) ; elle dépasse la moitié de la période si et seulement si le seuil est sous la valeur moyenne `), f(`b=${pL(e.b)}`), t(".")]),

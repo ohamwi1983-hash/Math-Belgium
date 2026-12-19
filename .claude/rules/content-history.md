@@ -787,6 +787,10 @@ paths:
   chevauchement, aucun chevauchement avec "sin"/"cos", `0` `.katex-error`, aucun `$...$` non résolu ;
   diagramme original à 5 points de `4e/cercle-trigonometrique-triangles.ts` confirmé pixel identique
   à avant ; re-rendu des 22 chapitres du site sans régression. `npm run build`/`npm run lint` propres.
+  - **Redécoupage en 18 points (19/12/2026)** : les points `arcs-secteurs`, `parametres`, `equations` et `modeliser` n'existent plus
+    (héritiers principaux `arc-secteur`, `parametres-sinusoide`, `equations-de-base`, `modeliser-sinusoide`) — voir la section « 5e (4h),
+    Chapitre 2 — Trigonométrie : redécoupage en 18 points » ; les « section n », « § n » et noms de points des entrées de ce chapitre
+    parlent des anciens points.
 
 - **6e (6h), Chapitre 10 — Les coniques** (`coniques`, nouveau fichier) : chapitre entièrement
   nouveau (pas un patch), migré depuis un artifact HTML autonome fourni par l'utilisateur (fichier
@@ -6504,6 +6508,113 @@ leur id et leurs blocs aux mêmes rangs.
   pas ce chapitre). Défaut déjà là, laissé (blocs gardés à l'identique) : « 108,90 € » et « 111 € » de l'encart TVA peuvent passer à la
   ligne avant « € » (espace ordinaire) ; à 390 px, la formule « $B(x) = 16x - (0{,}1x^2 + 6x + 160) = …$ » de l'exemple « bénéfice et
   seuil de rentabilité » défile.
+
+## 5e (4h), Chapitre 2 — Trigonométrie : redécoupage en 18 points sur les synthèses du manuel (19/12/2026)
+
+Dix-huitième chapitre redécoupé (même mécanisme, `content-authoring.md`, « Redécouper un chapitre ») et quatrième de la 5e (4h).
+8 points → 18, sur les synthèses S1–S11 du manuel 5e (4h) (chapitre « Des fonctions trigonométriques aux équations », p. 95–134 :
+introduction, explorations 1–11, synthèses p. 106–118, exercices 1–28). Quatre anciens points éclatés (`arcs-secteurs`, 22 blocs,
+en 3 ; `parametres`, 34 blocs, en 6 ; `equations`, 41 blocs, en 3 ; `modeliser`, 30 blocs, en 2) ; `polygones`, `geometrie-cercle`,
+`lecture-graphique` et `extremums` gardent leur id et leurs blocs aux mêmes rangs (`geometrie-cercle` gagne un exemple à la fin).
+- **Plan** : « Arcs, secteurs et aires » : 1 `encadrer-nombre-pi` (S1 : vidéo 1⁄3, sous-titre, polygones d'Archimède, tableau, atelier,
+  carte 5gen56), 2 `radian` (S4 : vidéo 2⁄3, « pourquoi pas les degrés », définition, conversion, atelier « radian enroulé », angles
+  remarquables), 3 `arc-secteur` (`anciensIds: ['arcs-secteurs']`, S2 + S4 : démonstration s = rθ, mises en garde, exemples, carte
+  5gen6), 4 `polygones` (GARDÉ), 5 `geometrie-cercle` (GARDÉ) ; « Le cercle trigonométrique » : 6 `cercle-trigonometrique` (S3 + S4 :
+  vidéo 3⁄3, « machine à fabriquer des courbes », rappel), 7 `valeurs-exactes` (cercle à 16 angles, tableau, carte 5gen51, Hipparque) ;
+  « Les fonctions sinusoïdales » : 8 `fonction-sinus` (S5 : vidéo sin ⁄ cos ⁄ tan, tableau des trois fonctions, parité, courbe de sin,
+  atelier « cercle relié au graphique »), 9 `fonction-cosinus` (S6 : courbe de cos), 10 `fonction-tangente` (S7 : courbe de tan),
+  11 `parametres-sinusoide` (`anciensIds: ['parametres']`, S8 : vidéo A, ω, φ, b, balançoire, rôle des paramètres, Φ, démonstration,
+  exemples, ateliers, construction pas à pas, cartes 5gen8 et 5gen52), 12 `lecture-graphique` (GARDÉ, S9), 13 `extremums` (GARDÉ) ;
+  « Équations et modélisation » : 14 `equations-de-base` (`anciensIds: ['equations']`, S11 : sin x = c, cos x = c, tan x = c, démonstration
+  par symétrie), 15 `equation-argument` (vidéo trig(ax + b) = c, méthode, deux familles, piège du 2kπ, |c| > 1, tangente), 16
+  `equations-a-transformer` (tableau « quelle méthode ? », produit nul, second degré en sin ou cos, égalité de deux expressions, carte
+  5gen10), 17 `modeliser-sinusoide` (`anciensIds: ['modeliser']`, S10 : grande roue, deux candidats pour φ, deux points, durée du jour,
+  atelier « construis le modèle », Fourier, cartes 5gen13, 5gen54, 5gen57), 18 `inequations-sinusoidales` (f(t) ≥ y₀, carte 5gen55,
+  détective 5gen50 à la fin du chapitre). 127 anciens blocs (22 + 34 + 41 + 30) répartis sans perte, ordre relatif gardé dans chaque
+  héritier ; avec les points gardés, 172 blocs d'avant retrouvés (167 identiques, 5 retouchés), 32 nouveaux.
+- **Choix** : l'ORDRE du site est gardé (équations AVANT modélisation, alors que le manuel met S10 avant S11) : l'inéquation et le
+  choix de φ s'appuient sur les équations ; il redonne aussi l'ordre traduit d'un « Mon ordre des points » d'avant (8 anciens points
+  dans l'ordre → 18 points dans l'ordre, vérifié). Les blocs d'avant présentaient sin, cos et tan ENSEMBLE (un tableau, une vidéo)
+  mais chacun avait SA courbe : un point par fonction (S5, S6, S7), le tableau commun et la parité restent au point de la fonction
+  sinus, le premier. La construction point par point (S8) reste dans le point des paramètres (un seul point, 18 blocs). Le cas général
+  trig(ax + b) = c devient un point à lui (il porte la vidéo et le piège du 2kπ) ; la carte 5gen10 (quatre sortes d'équations) va au
+  dernier des trois points d'équations ; l'héritier principal `equations-de-base` n'a pas de carte. Héritiers principaux : `arc-secteur`
+  (titre court, phrase 3 de « L'essentiel », cartes 1 et 2, carte 5gen6 ; le lien des dérivées qui rappelait le radian suit le point
+  `radian`), `parametres-sinusoide` (titre, kicker, titre court, phrases 2 et 3 de « L'essentiel », « En trois phrases », cartes 0 à 2,
+  cartes 5gen8 ⁄ 5gen52), `equations-de-base` (phrase 1 de « L'essentiel »), `modeliser-sinusoide` (titre, titre court, phrases 1 et 2 de
+  « L'essentiel », « En trois phrases », cartes 0 à 2). Ids : `encadrer-pi` et `equations-elementaires` sont déjà des ids des copies 5e (6h)
+  (« Fonctions trigonométriques », « Équations et inéquations trigonométriques ») : pris `encadrer-nombre-pi` et `equations-de-base`.
+  Notations du SITE gardées partout : $f(x) = A\sin(\omega x + \varphi) + b$, φ = déphasage, Φ = −φ⁄ω = décalage horizontal, s = rθ
+  (le manuel écrit a sin(bx + c) + d en S8, A sin(ωt + φ) + b en S10, « déphasage » pour −φ⁄ω et « phase à l'origine » pour φ, et l).
+  Aucun sous-titre renommé.
+- **Retouches annoncées** (formules identiques) : tableau « quelle méthode ? » (les deux exemples de trig(ax + b) = c « (point
+  [[#equation-argument]]) »), paragraphe des équations de base (« tableau du point [[#valeurs-exactes]] » au lieu de `[[#parametres]]`),
+  cas général (« (point [[#equations-de-base]]) » au lieu de « (ci-dessus) »), inéquation (« (points [[#equations-de-base,#equation-argument]]) »
+  au lieu de « (point précédent) »), exemple « un arc » (la grande roue « de l'exemple résolu du point [[#modeliser-sinusoide]] »).
+- **Ajouts depuis le manuel** (32 blocs, 26 cartes, français facile, aucune phrase ni figure du manuel, nombres refaits et vérifiés :
+  63 contrôles sympy dans `calculs.py` du dossier de travail) : point 1 — paragraphe et tableau des cinq étapes d'Archimède (6, 12, 24,
+  48, 96 côtés : 3,14103 < π < 3,14271) ; point 2 — la conversion comme proportionnalité, tableau 180° ⁄ 1° ⁄ ≈ 57,3° ⁄ 135° ; point 3 —
+  définitions (arc, secteur, proportionnels à l'angle, formules en degrés, S2), exemple « un arc de 80° » (r = 9 cm : 4π ≈ 12,57 cm,
+  18π ≈ 56,55 cm²) ; point 5 — exemple « le rayon d'un plat cassé » (corde 24 cm, flèche 4 cm → r = 20 cm ; exercice 18) ; point 6 —
+  définitions « angle orienté » et « mesure principale » (S4), exemple (23π⁄6 → −π⁄6, 11π⁄4 → 3π⁄4, −7π⁄3 → −π⁄3), attention
+  « ]−π ; π], et pas [0 ; 2π[ » ; point 7 — rappel des angles associés (exploration 7), exemple « valeurs exactes par symétrie »
+  (cos 5π⁄6, sin(−2π⁄3), cos 4π⁄3), 4 cartes vrai ⁄ faux ; point 8 — définitions période et amplitude (S5), « la fonction sinus en bref »
+  (s'annule en kπ), « la valve d'une roue de vélo » (exploration 5), « À quoi ça sert ? » panneau solaire (exploration 4, à nous :
+  3 sin(15°(t − 7)) kW, 1,5 kW à 9 h, ≈ 2,6 kW à 11 h, 3 kW à 13 h) ; point 9 — paragraphe, « en bref » (s'annule en π⁄2 + kπ,
+  cos x = sin(x + π⁄2)), figure sin ⁄ cos, « l'ombre d'un rayon de roue » (exploration 6) ; point 10 — tan x = sin x⁄cos x et asymptote
+  verticale, « en bref » (période π, image ℝ, asymptotes), « pourquoi la période est π » ; point 11 — récapitulatif de l'effet de chaque
+  paramètre (S8, avec la bonne condition : compression horizontale si |ω| > 1) ; point 14 — exemple « sin x = −0,4 en degrés » (203,58° et
+  336,42°, figure du cercle) ; point 16 — exemple « cos(2x) = −sin(x) » (S = {π⁄2 ; 7π⁄6 ; 11π⁄6}, exercice 13) ; point 17 — définitions
+  « le vocabulaire de la physique » (pulsation ⁄ vitesse angulaire en rad⁄s, fréquence en hertz, ω = 2π · fréquence ; S10), exemple
+  « une grande roue chronométrée en secondes » (à nous : rayon 20 m, centre 24 m, 30 tours par heure → T = 120 s, ω = π⁄60 ≈ 0,0524 rad⁄s
+  soit 3° par seconde, fréquence ≈ 0,0083 Hz, φ = −π⁄6, Φ = 10 s, h(40) = 44 m), attention « déphasage n'a pas le même sens partout »,
+  « Le sais-tu ? » règle des douzièmes (exercice 20, à nous : marnage 6 m, basse mer à 8 h, heures justes), « À quoi ça sert ? » son
+  aigu ou grave (exercice 19 : 440 Hz, T ≈ 0,00227 s, longueur d'onde ≈ 0,78 m ; 110 Hz : 3,13 m). Cartes nouvelles dans 13 des 14
+  points nés du découpage (vrai ⁄ faux du brief : « sin x = 1,2 a deux solutions », « tan a pour période 2π »,
+  « la mesure principale est dans [0 ; 2π[ », « cos x = c donne π − α »). Synthèse (+ 3 items : encadrer π, cercle trigonométrique,
+  fonctions de référence ; fréquence ajoutée à « Modéliser »), formulaire (+ groupes « Encadrer π » et « Cercle trigonométrique et
+  fonctions de référence », formules en degrés de l'arc et du secteur, fréquence et ω = 2π · fréquence), lexique (+ angle orienté,
+  mesure principale, angle associé, asymptote verticale, hertz). Déjà au site, donc pas repris : essuie-glace (ex. 15), grande roue
+  et deux candidats pour φ (S10), tracé point par point de 3 sin(2x + π⁄4) + 1 (S8, même fonction au site), lecture graphique (S9),
+  équations sin ⁄ cos ⁄ tan et leurs figures (S11), mise en évidence (ex. 13 : « à factoriser d'abord »), ateliers (explorations 5, 6).
+- **Erreurs ⁄ imprécisions du manuel** (non reprises) : p. 113 (S8) « compression si |b| > 0 » (c'est |b| > 1 ; étirement si 0 < |b| < 1)
+  et « Il n'y pas de retournement » ; S8 a sin(bx + c) + d puis S10 A sin(ωt + φ) + b (la lettre b change de rôle, et « f » désigne la
+  fonction ET la fréquence) ; p. 124 ex. 6 d « angle inscrit » pour un angle au centre ; p. 131–132 ex. 20 (323 min ⁄ 6 = 53,8 min
+  arrondi à 54 : 11 h 17, pas 11 h 16) ; p. 132 ex. 22 « 2,5 sin π⁄6 t + 5 » sans parenthèses ; p. 107 « cercle de centre C » pour le
+  cercle trigonométrique (centré en O au site) ; numérotation « 5.1 … 5.7 », renvois « fig. », « Exploration 10 ». Vérifiés exacts :
+  S1 (3,14103 < π < 3,14271 à 96 côtés ; 3 + 10⁄71 et 3 + 1⁄7), S10 (4°⁄s = π⁄45 ≈ 0,0698 rad⁄s, T = 90 s, déphasage −7,5 s).
+- **Suivi** : lexique (étapes reportées sur les 18 points, 5 mots nouveaux) ; `generateursPilote.ts` (5gen56 → 1, 5gen6 → 3, 5gen51 → 7,
+  5gen8 ⁄ 5gen52 → 11, 5gen10 → 16, 5gen13 ⁄ 5gen54 ⁄ 5gen57 → 17, 5gen55 ⁄ 5gen50 → 18 ; lignes rangées dans l'ordre des points) ;
+  thèmes vrai ⁄ faux (`arcsEtSecteurs` → 3, libellé « Arcs et secteurs » ; `parametresSinusoide` → 11, libellé explicite ;
+  `equationsTrigonometriques` → 14 ; `identitesEtFactorisation` → 16 ; `geometrieEtModelisation` de `modeliser` → 17, libellé « Modéliser
+  une fonction sinusoïdale en contexte » ; les lignes des points gardés ne bougent pas) ; `ENONCES_DEMONSTRATION` par point (+ 7 énoncés) ;
+  compréhension (Archimède → 1, radian → 2, période de tan → 10, pulsation et φ ⁄ Φ → 11, deux familles → 14, diviser par a → 15,
+  modéliser → 17) ; « Formule » (ids gardés : conversion → 2, s = rθ et θ = s⁄r → 3, paramètres → 11, sin x = c et cos x = c → 14,
+  sin² + cos², conversions, tan existe → 16, ω, φ, deux points → 17, sin u ≥ m → 18) ; lien des dérivées (deux `utilise` « 1 radian
+  intercepte… ») vers `#radian`, `purs-derivees.mjs` le ramène à `#arcs-secteurs` avant de comparer (`VERS_AVANT_TRIGO`) ; renvois des
+  corrigés PAR SENS : jeu de 18 constantes dans `ui5e/corrigeTrigonometrie1.ts` (`COURS_ENCADRER_PI` … `COURS_INEQUATIONS`, une par
+  point, + `COURS_EQUATIONS_TOUTES` « (cours, points 14 à 16) »), réexporté par `corrigeTrigonometrie2.ts` ; anciennes constantes
+  `COURS_ARCS`, `COURS_POLYGONES`, `COURS_GEOMETRIE_CERCLE`, `COURS_PARAMETRES` (fichier 1) et `COURS_LECTURE` (fichier 2) GARDÉES pour
+  les seules copies 5e (6h) qui les importent, les autres retirées ; 5gen6 (conversion → 2, arc et secteur → 3), 5gen7 → 4, 5gen12
+  (aire du secteur → 3, conversion → 2, le reste → 5), 5gen8 → 11, 5gen9 → 12, 5gen11 → 13, 5gen10 par ligne (|c| > 1, formules,
+  valeur ±1 → 14 ; diviser tout par a → 15 ; produit nul, relation fondamentale, angles complémentaires, égalité → 16 ; « les quatre
+  techniques » → 14 à 16), 5gen13 par ligne (modèle → 17 ; équation f(t) = y₀ → 14 ⁄ 15 ; extremums → 13 ; inéquation → 18) ; renvois
+  écrits en clair : détective 5gen50 (`sectionCours` : secteur → 3, paramètres → 11, équation → 15, produit → 16 ; même chose dans
+  `formatDetectiveTrig.ts`), 5gen51 (tour complet → 6, quadrants et valeurs → 7, tan → 10), 5gen52 → 11, 5gen53 → 12, 5gen54 → 17,
+  5gen55 → 18, 5gen57 (modèle → 17, seuil → 18), formats `formatInequationsTrigo`, `formatSinusoidePoints`, `formatPhiHorsExtremum`,
+  `formatRelevesSinusoide`. 5gen56 garde « (cours, point 1) » (Archimède est toujours au point 1). Copies 5e (6h) (56gen…) : leurs
+  renvois visent leur propre chapitre, rien à changer.
+- **Preuves** : `scripts/verif-revision-points/purs-trigo.mjs` (911 contrôles : anciens blocs retrouvés à leur place, 5 retouches
+  annoncées, 32 blocs nouveaux, 7 exemples nouveaux avec énoncé soigné ; cartes, « Pas compris », plan, projection, impression, carnet,
+  « Mon ordre des points », plan d'évaluation, libellés, corrections), `navigateur-trigo.mjs` (33, Playwright + faux Supabase : ancienne
+  adresse `#parametres`, progression, cartes, ordre et masquage, annotations de projection — clé `:18` de l'atelier, la première figure
+  d'un point allant dans la diapo « L'essentiel »), `chapitre.mjs` avec `CHAPITRE_VERIF=trigo` (398 : 390 ⁄ 1280 px, clair ⁄ sombre, 0 $,
+  0 erreur KaTeX, 0 débordement, 0 erreur console) ; chiffres des exemples nouveaux vérifiés par sympy (63 contrôles). Relecture des
+  captures : graduations de la figure du cosinus (étiquettes déplacées dans les quadrants vides), étiquettes −0,4 ⁄ 203,58° ⁄ 336,42° du
+  cercle de sin x = −0,4, formules longues coupées pour 390 px, `]{-\pi}\,;\pi]` (espace KaTeX). Défauts déjà là, non corrigés :
+  branches de tan qui sortent du cadre (`fixedYRange` ne coupe pas), étiquettes H ⁄ F et « AB = 2r sin α » de la figure d'Archimède,
+  graduations des anciennes courbes sin ⁄ cos touchées par la courbe, étiquette « y = 1 (ligne moyenne) » barrée, formule résultat de la
+  « construction complète » qui défile dans son cadre à 1280 px, formules de l'ancien `modeliser` qui défilent à 390 px.
 
 ## 5e (4h), Chapitre 2 — lots B, C et D de l'audit (générateurs 5gen6–5gen13)
 

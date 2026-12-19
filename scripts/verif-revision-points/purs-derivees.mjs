@@ -48,7 +48,15 @@ const CHAMPS_CHANGES = new Set()
 // « Fonctions : rappels et compléments » redécoupé après ce chapitre (19/12/2026) : ses nouveaux ids, cités par les `utilise`
 // des points gardés, sont ramenés à l'ancien point (`contexte`) avant de comparer.
 const VERS_AVANT_COMP = { 'isoler-reinjecter': 'contexte', 'cout-recette-profit': 'contexte' }
-const versAvantComp = (u) => u?.map((e) => ({ ...e, cible: e.cible.replace(/(5e-4h\/fonctions-composees#)([a-z-]+)/, (m, d, id) => d + (VERS_AVANT_COMP[id] ?? id)) }))
+// « Trigonométrie » redécoupé à son tour (19/12/2026) : le lien vers `#arcs-secteurs` suit le point du radian.
+const VERS_AVANT_TRIGO = { radian: 'arcs-secteurs' }
+const versAvantComp = (u) =>
+  u?.map((e) => ({
+    ...e,
+    cible: e.cible
+      .replace(/(5e-4h\/fonctions-composees#)([a-z-]+)/, (m, d, id) => d + (VERS_AVANT_COMP[id] ?? id))
+      .replace(/(5e-4h\/trigonometrie#)([a-z-]+)/, (m, d, id) => d + (VERS_AVANT_TRIGO[id] ?? id)),
+  }))
 
 // Textes retouchés à dessein (formules identiques) : renvois `[[#…]]` vers les nouveaux points, règle exacte du point vide.
 const RETOUCHES = new Map([

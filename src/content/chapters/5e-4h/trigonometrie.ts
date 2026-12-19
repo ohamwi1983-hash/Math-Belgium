@@ -1,5 +1,6 @@
 import type { ChapterContent } from '../../types'
 import { lexiqueTrigonometrie } from '../../lexiques/5e-4h/trigonometrie'
+const R = String.raw
 
 const PI = Math.PI
 
@@ -30,32 +31,30 @@ export const trigonometrie: ChapterContent = {
 
   sections: [
     {
-      id: 'arcs-secteurs',
+      id: 'encadrer-nombre-pi',
       number: 1,
-      title: 'Arcs et secteurs',
-      kicker: "radian, longueur d'arc s = rθ, aire de secteur A = ½r²θ",
-      titreCourt: 'Arcs et secteurs',
+      title: 'Encadrer le nombre π',
+      kicker: "polygones d'Archimède : n sin α ≤ π ≤ n tan α, avec α = 180°⁄n",
+      titreCourt: 'Encadrer π',
       partie: 'Arcs, secteurs et aires',
       essentiel: [
         'Archimède encadre π entre deux polygones réguliers à n côtés : $n\\sin\\alpha \\leq \\pi \\leq n\\tan\\alpha$, avec $\\alpha = 180°/n$.',
-        "Un angle de 1 radian découpe sur le cercle un arc aussi long que le rayon. 360° valent $2\\pi$ radians. " +
-        "$\\text{angle}_{rad} = \\text{angle}_{deg} \\times \\dfrac{\\pi}{180}$.",
-        'Longueur d\'arc $s = r\\theta$, aire de secteur $A = \\frac{1}{2}r^2\\theta$ : θ toujours en **radians**.',
+        R`Plus $n$ est grand, plus l'encadrement est serré. À 96 côtés, Archimède trouve $3 + \dfrac{10}{71} < \pi < 3 + \dfrac{1}{7}$.`,
       ],
       enTroisPhrases: [
-        'On mesure les angles en radians pour calculer des arcs et des aires de secteurs.',
-        'On a $360^{\\circ} = 2\\pi$ radians ; pour convertir, multiplie les degrés par $\\dfrac{\\pi}{180}$.',
-        'Longueur d\'arc $s = r\\theta$, aire de secteur $A = \\frac{1}{2}r^2\\theta$, avec $\\theta$ toujours en **radians**.',
+        R`On coince le nombre π entre deux valeurs, grâce à deux polygones réguliers.`,
+        R`Le polygone inscrit donne $n\sin\alpha$, le polygone circonscrit donne $n\tan\alpha$, avec $\alpha = \dfrac{180°}{n}$.`,
+        R`En doublant le nombre de côtés, l'encadrement de π se resserre.`,
       ],
+      origineBlocs: ['arcs-secteurs:0', 'arcs-secteurs:2', 'arcs-secteurs:3', 'arcs-secteurs:4', 'arcs-secteurs:5', 'arcs-secteurs:6', 'arcs-secteurs:7', 'arcs-secteurs:8', 'arcs-secteurs:9', 'arcs-secteurs:10', null, null, 'arcs-secteurs:11'],
+      origineCartes: [null, null, null],
       cartes: [
-        { question: 'Convertis 60° en radians.', reponse: '$60 \\times \\dfrac{\\pi}{180} = \\dfrac{\\pi}{3}$ rad.' },
-        { question: 'Secteur de rayon 6 cm et d\'angle $\\dfrac{\\pi}{3}$ : longueur d\'arc et aire ?', reponse: '$s = 6 \\times \\dfrac{\\pi}{3} = 2\\pi$ cm et $A = \\frac{1}{2} \\times 6^2 \\times \\dfrac{\\pi}{3} = 6\\pi$ cm².' },
-        { question: 'Pourquoi $s = r\\theta$ n\'accepte-t-elle que des radians ?', reponse: 'Le secteur est la fraction $\\dfrac{\\theta}{2\\pi}$ du disque ; en degrés, on obtiendrait $s = \\dfrac{\\pi r \\theta}{180}$.' },
-        { question: 'Combien de radians valent 45° ? Et 90° ?', reponse: '$\\dfrac{\\pi}{4}$ et $\\dfrac{\\pi}{2}$.' },
+        { question: R`Pourquoi prend-on $\alpha = \dfrac{180°}{n}$ et pas $\dfrac{360°}{n}$ ?`, reponse: R`$\dfrac{360°}{n}$ est l'angle au centre d'un côté. Le triangle rectangle CHB n'en garde que la moitié.` },
+        { question: R`Quel encadrement de π donnent les deux hexagones ($n = 6$) ?`, reponse: R`$6\sin 30° = 3$ et $6\tan 30° = 2\sqrt{3} \approx 3{,}464$ : $3 \le \pi \le 3{,}464$.` },
+        { question: "Combien de côtés avait le dernier polygone d'Archimède ?", reponse: R`96 côtés : il est parti de 6 côtés et il a doublé quatre fois.` },
       ],
       blocks: [
         { kind: 'video', title: 'Arcs et secteurs (1/3) : encadrer π avec Archimède', youtubeId: 'PDFxI__g9nI' },
-        { kind: 'video', title: 'Arcs et secteurs (2/3) : le radian, longueur d\'arc et aire d\'un secteur', youtubeId: 't1kbJB41t6I' },
         { kind: 'subheading', text: 'Comment encadrer le nombre π ?' },
         {
           kind: 'para',
@@ -175,6 +174,25 @@ export const trigonometrie: ChapterContent = {
             "À 96 côtés, Archimède obtenait $3 + \\dfrac{10}{71} < \\pi < 3 + \\dfrac{1}{7}$.",
         },
         {
+          kind: 'para',
+          text:
+            R`Voici les cinq étapes d'Archimède, refaites avec une calculatrice. ` +
+            R`À chaque étape, on double le nombre de côtés : l'angle $\alpha$ est divisé par deux. ` +
+            R`Les deux nombres se rapprochent de π, l'un par en dessous, l'autre par au-dessus.`,
+        },
+        {
+          kind: 'featureTable',
+          caption: 'À 96 côtés, π est coincé entre 3,14103 et 3,14271',
+          headers: ['n côtés', 'α = 180°/n', 'inscrit : n·sin α', 'circonscrit : n·tan α'],
+          rows: [
+            ['6', '30°', '3,00000', '3,46410'],
+            ['12', '15°', '3,10583', '3,21539'],
+            ['24', '7,5°', '3,13263', '3,15966'],
+            ['48', '3,75°', '3,13935', '3,14609'],
+            ['96', '1,875°', '3,14103', '3,14271'],
+          ],
+        },
+        {
           kind: 'entrainement',
           title: 'Encadrer π comme Archimède',
           generatorId: '5gen56',
@@ -187,6 +205,34 @@ export const trigonometrie: ChapterContent = {
           chantier: '5e-4h',
           whereLabel: '5e (4h) → « 56. Encadrer π comme Archimède »',
         },
+      ],
+    },
+    {
+      id: 'radian',
+      number: 2,
+      title: "Le radian, une autre unité d'angle",
+      kicker: "1 rad : l'angle qui découpe un arc aussi long que le rayon ; 180° = π rad",
+      titreCourt: 'Le radian',
+      partie: 'Arcs, secteurs et aires',
+      essentiel: [
+        "Un angle de 1 radian découpe sur le cercle un arc aussi long que le rayon. 360° valent $2\\pi$ radians. " +
+        "$\\text{angle}_{rad} = \\text{angle}_{deg} \\times \\dfrac{\\pi}{180}$.",
+        R`La conversion est une situation de proportionnalité : $1° \approx 0{,}0175$ rad et $1$ rad $\approx 57{,}3°$.`,
+      ],
+      enTroisPhrases: [
+        R`Le radian est une unité pour mesurer les angles, comme le degré.`,
+        R`Un angle de 1 radian découpe sur le cercle un arc aussi long que le rayon.`,
+        R`On a $180° = \pi$ rad : pour convertir, multiplie les degrés par $\dfrac{\pi}{180}$.`,
+      ],
+      origineBlocs: ['arcs-secteurs:1', 'arcs-secteurs:12', 'arcs-secteurs:13', 'arcs-secteurs:14', null, null, 'arcs-secteurs:19', 'arcs-secteurs:20'],
+      origineCartes: ['arcs-secteurs:0', 'arcs-secteurs:3', null],
+      cartes: [
+        { question: 'Convertis 60° en radians.', reponse: '$60 \\times \\dfrac{\\pi}{180} = \\dfrac{\\pi}{3}$ rad.' },
+        { question: 'Combien de radians valent 45° ? Et 90° ?', reponse: '$\\dfrac{\\pi}{4}$ et $\\dfrac{\\pi}{2}$.' },
+        { question: 'Combien de degrés vaut 1 radian, environ ?', reponse: R`$1 \times \dfrac{180}{\pi} \approx 57{,}3°$.` },
+      ],
+      blocks: [
+        { kind: 'video', title: 'Arcs et secteurs (2/3) : le radian, longueur d\'arc et aire d\'un secteur', youtubeId: 't1kbJB41t6I' },
         {
           kind: 'intuition',
           label: 'Pourquoi ne pas garder les degrés ?',
@@ -214,6 +260,90 @@ export const trigonometrie: ChapterContent = {
             '$\\text{angle}_{rad} = \\text{angle}_{deg} \\times \\dfrac{\\pi}{180}$ et, dans ' +
               'l\'autre sens, $\\text{angle}_{deg} = \\text{angle}_{rad} \\times \\dfrac{180}{\\pi}$.',
           ],
+        },
+        {
+          kind: 'para',
+          text:
+            R`Convertir des degrés en radians, c'est une situation de **proportionnalité**. ` +
+            R`Un angle deux fois plus grand a une mesure deux fois plus grande, dans les deux unités. ` +
+            R`Un tableau suffit. ` +
+            R`On part de $180° = \pi$ rad, puis on multiplie ou on divise les deux lignes par le même nombre.`,
+        },
+        {
+          kind: 'featureTable',
+          caption: 'Tableau de proportionnalité : on passe d’une colonne à l’autre en multipliant les deux lignes par le même nombre',
+          headers: ['degrés', '180°', '1°', '≈ 57,3°', '135°'],
+          rows: [
+            ['radians', R`$\pi$`, R`$\dfrac{\pi}{180} \approx 0{,}0175$`, R`$1$`, R`$\dfrac{135\pi}{180} = \dfrac{3\pi}{4}$`],
+          ],
+        },
+        {
+          kind: 'atelier',
+          tag: 'radian-enroule-widget',
+          label: 'Manipule toi-même : le radian, un rayon enroulé',
+          caption:
+            "Fais grandir θ : le rayon r se reporte le long du cercle, un trait coloré par radian. " +
+            "1 rad, c'est un arc de la longueur du rayon. Un tour complet en contient 2π ≈ 6,28. " +
+            "L'arc s = r·θ, l'aire du secteur A = ½·r²·θ et l'angle en degrés s'affichent en direct.",
+        },
+        {
+          kind: 'astuce',
+          label: 'Astuce — les angles remarquables par cœur',
+          items: [
+            '$30^\\circ = \\dfrac{\\pi}{6}$ · $45^\\circ = \\dfrac{\\pi}{4}$ · $60^\\circ = \\dfrac{\\pi}{3}$',
+            '$90^\\circ = \\dfrac{\\pi}{2}$ · $180^\\circ = \\pi$ · $360^\\circ = 2\\pi$',
+          ],
+          text: 'Apprends ces six correspondances degré/radian par cœur : elles reviennent dans presque tous les exercices.',
+        },
+      ],
+    },
+    {
+      id: 'arc-secteur',
+      number: 3,
+      title: "Longueur d'un arc et aire d'un secteur",
+      kicker: "proportionnelles à l'angle au centre : s = rθ et A = ½r²θ, θ en radians",
+      titreCourt: 'Arcs et secteurs',
+      partie: 'Arcs, secteurs et aires',
+      anciensIds: ['arcs-secteurs'],
+      essentiel: [
+        R`Un arc est un morceau de cercle. Un secteur est une part de disque, limitée par deux rayons et un arc.`,
+        R`Leur longueur et leur aire sont proportionnelles à l'angle au centre. En degrés : $s = \dfrac{\alpha}{360°} \cdot 2\pi r$ et $A = \dfrac{\alpha}{360°} \cdot \pi r^2$.`,
+        'Longueur d\'arc $s = r\\theta$, aire de secteur $A = \\frac{1}{2}r^2\\theta$ : θ toujours en **radians**.',
+      ],
+      enTroisPhrases: [
+        R`On calcule la longueur d'un arc et l'aire d'un secteur de disque.`,
+        R`En radians : longueur d'arc $s = r\theta$ et aire du secteur $A = \frac{1}{2}r^2\theta$.`,
+        R`Un angle donné en degrés se convertit d'abord en radians.`,
+      ],
+      origineBlocs: [null, null, 'arcs-secteurs:15', 'arcs-secteurs:16', 'arcs-secteurs:17', 'arcs-secteurs:18', 'arcs-secteurs:21'],
+      origineCartes: ['arcs-secteurs:1', 'arcs-secteurs:2', null],
+      cartes: [
+        { question: 'Secteur de rayon 6 cm et d\'angle $\\dfrac{\\pi}{3}$ : longueur d\'arc et aire ?', reponse: '$s = 6 \\times \\dfrac{\\pi}{3} = 2\\pi$ cm et $A = \\frac{1}{2} \\times 6^2 \\times \\dfrac{\\pi}{3} = 6\\pi$ cm².' },
+        { question: 'Pourquoi $s = r\\theta$ n\'accepte-t-elle que des radians ?', reponse: 'Le secteur est la fraction $\\dfrac{\\theta}{2\\pi}$ du disque ; en degrés, on obtiendrait $s = \\dfrac{\\pi r \\theta}{180}$.' },
+        { question: R`En degrés, quelle fraction du disque est un secteur de $80°$ ?`, reponse: R`$\dfrac{80}{360} = \dfrac{2}{9}$ du disque : son aire vaut $\dfrac{2}{9}\pi r^2$.` },
+      ],
+      blocks: [
+        {
+          kind: 'definition',
+          label: 'Arc de cercle et secteur circulaire',
+          items: [
+            R`Un **arc de cercle** est la partie du cercle comprise entre deux de ses points. Deux points découpent deux arcs : en général, on parle du plus petit.`,
+            R`Un **secteur circulaire** est la partie du disque limitée par deux rayons et un arc, comme une part de pizza.`,
+            R`La longueur de l'arc et l'aire du secteur sont **proportionnelles** à l'angle au centre. Avec un angle $\alpha$ en degrés, le secteur est la fraction $\dfrac{\alpha}{360°}$ du disque. Donc $s = \dfrac{\alpha}{360°} \cdot 2\pi r$ et $A = \dfrac{\alpha}{360°} \cdot \pi r^2$.`,
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'un arc de 80° — par la fraction du disque',
+          formula: R`Un cercle a un rayon $r = 9\text{ cm}$. Un angle au centre de $80°$ découpe un arc et un secteur. Calcule la longueur de l'arc et l'aire du secteur.`,
+          steps: [
+            { tag: 'fraction du disque — α⁄360°', text: R`$\dfrac{80}{360} = \dfrac{2}{9}$` },
+            { tag: "longueur de l'arc — la fraction du périmètre 2πr", text: R`$s = \dfrac{2}{9} \times 2\pi \times 9 = 4\pi \approx 12{,}57\text{ cm}$` },
+          ],
+          result: {
+            tag: "aire du secteur — la fraction de l'aire πr²",
+            text: R`$A = \dfrac{2}{9} \times \pi \times 9^2 = 18\pi \approx 56{,}55\text{ cm}^2$`,
+          },
         },
         {
           kind: 'exempleLibre',
@@ -300,24 +430,6 @@ export const trigonometrie: ChapterContent = {
           },
         },
         {
-          kind: 'atelier',
-          tag: 'radian-enroule-widget',
-          label: 'Manipule toi-même : le radian, un rayon enroulé',
-          caption:
-            "Fais grandir θ : le rayon r se reporte le long du cercle, un trait coloré par radian. " +
-            "1 rad, c'est un arc de la longueur du rayon. Un tour complet en contient 2π ≈ 6,28. " +
-            "L'arc s = r·θ, l'aire du secteur A = ½·r²·θ et l'angle en degrés s'affichent en direct.",
-        },
-        {
-          kind: 'astuce',
-          label: 'Astuce — les angles remarquables par cœur',
-          items: [
-            '$30^\\circ = \\dfrac{\\pi}{6}$ · $45^\\circ = \\dfrac{\\pi}{4}$ · $60^\\circ = \\dfrac{\\pi}{3}$',
-            '$90^\\circ = \\dfrac{\\pi}{2}$ · $180^\\circ = \\pi$ · $360^\\circ = 2\\pi$',
-          ],
-          text: 'Apprends ces six correspondances degré/radian par cœur : elles reviennent dans presque tous les exercices.',
-        },
-        {
           kind: 'entrainement',
           title: 'Arcs et secteurs',
           generatorId: '5gen6',
@@ -333,7 +445,7 @@ export const trigonometrie: ChapterContent = {
     },
     {
       id: 'polygones',
-      number: 2,
+      number: 4,
       title: 'Polygones, arcs et secteurs',
       kicker: "figures composées — additionner ou soustraire des aires élémentaires",
       titreCourt: 'Figures composées',
@@ -532,7 +644,7 @@ export const trigonometrie: ChapterContent = {
     },
     {
       id: 'geometrie-cercle',
-      number: 3,
+      number: 5,
       title: 'Problèmes de géométrie du cercle',
       kicker: 'secteurs, segments circulaires, et la loi des cosinus',
       titreCourt: 'Segments circulaires',
@@ -882,39 +994,45 @@ export const trigonometrie: ChapterContent = {
           chantier: '5e-4h',
           whereLabel: '5e (4h) → « 12. Problèmes de géométrie du cercle »',
         },
+        {
+          kind: 'exemple',
+          badge: "le rayon d'un plat cassé — une corde et sa flèche",
+          formula:
+            R`Un archéologue trouve un morceau d'un plat rond. Il mesure une corde de $24\text{ cm}$ entre deux points du bord. ` +
+            R`La **flèche** est la distance entre le milieu de cette corde et le bord du plat : elle vaut $4\text{ cm}$. Quel était le rayon du plat ?`,
+          steps: [
+            { tag: 'M milieu de la corde [AB] : le triangle OMA est rectangle en M', text: R`$|MA| = \dfrac{24}{2} = 12\text{ cm}$ et $|OM| = r - 4$` },
+            { tag: 'Pythagore dans le triangle OMA', text: R`$(r-4)^2 + 12^2 = r^2$, donc $r^2 - 8r + 16 + 144 = r^2$ et $8r = 160$` },
+          ],
+          result: { tag: 'rayon du plat', text: R`$r = 20\text{ cm}$ : le plat mesurait $40\text{ cm}$ de diamètre.` },
+        },
       ],
     },
     {
-      id: 'parametres',
-      number: 4,
-      title: "Paramètres d'une fonction sinusoïdale",
-      kicker: 'f(x) = A sin(ωx+φ) + b — le sens de chaque lettre',
-      titreCourt: 'Paramètres d\'une sinusoïde',
-      partie: 'Les fonctions sinusoïdales',
+      id: 'cercle-trigonometrique',
+      number: 6,
+      title: 'Le cercle trigonométrique et les angles orientés',
+      kicker: 'x et x + 2kπ ont le même point image ; mesure principale dans ]−π ; π]',
+      titreCourt: 'Cercle trigonométrique',
+      partie: 'Le cercle trigonométrique',
       essentiel: [
-        "Le point image de x sur le cercle trigonométrique a pour abscisse cos x et pour ordonnée sin x. " +
-        "Les fonctions sin et cos ont pour image [−1 ; 1] et pour période 2π. " +
-        "La fonction tan a pour période π ; elle n'est pas définie en $\\dfrac{\\pi}{2} + k\\pi$.",
-        '$f(x) = A\\sin(\\omega x + \\varphi) + b$ : $A = \\dfrac{max - min}{2}$, $b = \\dfrac{max + min}{2}$, $T = \\dfrac{2\\pi}{\\omega}$.',
-        "Le déphasage φ n'est pas le décalage horizontal $\\Phi = -\\dfrac{\\varphi}{\\omega}$. " +
-        "Pour tracer : découpe une période en 4 à partir de Φ. " +
-        "La courbe passe par b, max, b, min, b (si $A > 0$).",
+        R`Le cercle trigonométrique a un rayon 1 et un sens positif. Le point image de $x$ a pour coordonnées $(\cos x\,;\sin x)$.`,
+        R`Les réels $x + 2k\pi$ ($k \in \mathbb{Z}$) ont tous le même point image : ce sont les mesures d'un même angle orienté. Sa mesure principale est celle qui est dans $]{-\pi}\,;\pi]$.`,
       ],
       enTroisPhrases: [
-        'Une fonction sinusoïdale se répète en vagues, comme $\\sin x$.',
-        'Pour $f(x) = A\\sin(\\omega x + \\varphi) + b$ : $A = \\dfrac{max - min}{2}$, $b = \\dfrac{max + min}{2}$, $T = \\dfrac{2\\pi}{\\omega}$.',
-        'Piège : le déphasage $\\varphi$ n\'est pas le décalage horizontal $\\Phi = -\\dfrac{\\varphi}{\\omega}$.',
+        R`On enroule la droite des réels autour d'un cercle de rayon 1.`,
+        R`Le point image de $x$ a pour coordonnées $(\cos x\,;\sin x)$.`,
+        R`Un angle orienté a une infinité de mesures, mais une seule mesure principale, dans $]{-\pi}\,;\pi]$.`,
       ],
+      origineBlocs: ['parametres:0', 'parametres:3', 'parametres:4', 'parametres:5', 'parametres:6', null, null, null],
+      origineCartes: [null, null, null],
       cartes: [
-        { question: '$f(x) = 3\\sin(2x - \\dfrac{\\pi}{3}) + 1$ : période et décalage horizontal ?', reponse: '$T = \\dfrac{2\\pi}{2} = \\pi$ et $\\Phi = -\\dfrac{\\varphi}{\\omega} = \\dfrac{\\pi}{6}$.' },
-        { question: '$\\omega = 3$ : tous les combien la courbe se répète-t-elle ?', reponse: 'Tous les $\\dfrac{2\\pi}{3}$, pas tous les 3.' },
-        { question: 'Maximum 4, minimum −2 : que valent A et b ?', reponse: '$A = \\dfrac{4-(-2)}{2} = 3$ et $b = \\dfrac{4+(-2)}{2} = 1$.' },
-        { question: 'cos est-elle paire ou impaire ? Et sin ?', reponse: 'cos est paire : $\\cos(-x) = \\cos x$ ; sin est impaire : $\\sin(-x) = -\\sin x$.' },
+        { question: R`Quelle est la mesure principale de $\dfrac{23\pi}{6}$ ?`, reponse: R`$\dfrac{23\pi}{6} - 4\pi = -\dfrac{\pi}{6}$, qui est bien dans $]{-\pi}\,;\pi]$.` },
+        { question: R`Vrai ou faux : la mesure principale est toujours dans $[0\,;2\pi[$.`, reponse: R`Faux : elle est dans $]{-\pi}\,;\pi]$. Par exemple, celle de $\dfrac{3\pi}{2}$ est $-\dfrac{\pi}{2}$.` },
+        { question: R`Pourquoi $x$ et $x + 2\pi$ ont-ils le même point image ?`, reponse: R`Le cercle a pour périmètre $2\pi$ : ajouter $2\pi$, c'est faire un tour de plus.` },
       ],
       blocks: [
         { kind: 'video', title: 'Arcs et secteurs (3/3) : le cercle trigonométrique', youtubeId: '_1kh3SXWfwM' },
-        { kind: 'video', title: 'Paramètres d\'une sinusoïde (1/2) : sinus, cosinus, tangente', youtubeId: 'fr8hM_dcfEA' },
-        { kind: 'video', title: 'Paramètres d\'une sinusoïde (2/2) : A, ω, φ, b et construction du graphique', youtubeId: 'HUE0XAg5ImY' },
         {
           kind: 'para',
           text:
@@ -954,6 +1072,62 @@ export const trigonometrie: ChapterContent = {
             "Elle ne vaut pas seulement pour un angle aigu (plus petit qu'un angle droit) d'un triangle rectangle.",
           ],
         },
+        {
+          kind: 'definition',
+          label: 'Angle orienté et mesure principale',
+          items: [
+            R`Prends le point $A(1\,;0)$ et un point M du cercle trigonométrique. Les rayons [OA] et [OM] forment un **angle orienté** : on va de A vers M, en tournant dans le sens positif.`,
+            R`Si l'arc parcouru de A à M mesure $x$, alors $x$ est une mesure de cet angle, en radians. Chaque tour en plus ajoute $2\pi$. Les nombres $x + 2k\pi$, avec $k$ entier ($k \in \mathbb{Z}$), sont toutes les mesures du même angle.`,
+            R`Parmi toutes ces mesures, une seule est dans l'intervalle $]{-\pi}\,;\pi]$. C'est la **mesure principale** de l'angle.`,
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'mesures principales — enlever ou ajouter des tours',
+          formula: R`Donne la mesure principale de $\dfrac{23\pi}{6}$, de $\dfrac{11\pi}{4}$ et de $-\dfrac{7\pi}{3}$.`,
+          steps: [
+            { tag: '23π⁄6 : enlever deux tours (4π)', text: R`$\dfrac{23\pi}{6} - 4\pi = \dfrac{23\pi - 24\pi}{6}$, soit $-\dfrac{\pi}{6}$` },
+            { tag: '11π⁄4 : enlever un tour (2π)', text: R`$\dfrac{11\pi}{4} - 2\pi = \dfrac{11\pi - 8\pi}{4} = \dfrac{3\pi}{4}$` },
+            { tag: '−7π⁄3 : ajouter un tour (2π)', text: R`$-\dfrac{7\pi}{3} + 2\pi = \dfrac{-7\pi + 6\pi}{3} = -\dfrac{\pi}{3}$` },
+          ],
+          result: { tag: 'mesures principales — toutes dans ]−π ; π]', text: R`$-\dfrac{\pi}{6}$, $\dfrac{3\pi}{4}$ et $-\dfrac{\pi}{3}$` },
+        },
+        {
+          kind: 'attention',
+          label: 'Attention — ]−π ; π], et pas [0 ; 2π[',
+          text:
+            R`Ramener un angle dans $[0\,;2\pi[$ aide à placer son point image : beaucoup d'exercices le demandent. ` +
+            R`Mais la mesure principale, elle, est dans $]{-\pi}\,;\pi]$. ` +
+            R`Par exemple, la mesure principale de $\dfrac{3\pi}{2}$ est $-\dfrac{\pi}{2}$. ` +
+            R`Celle de $\pi$ est $\pi$ lui-même : le crochet est fermé à droite.`,
+        },
+      ],
+    },
+    {
+      id: 'valeurs-exactes',
+      number: 7,
+      title: 'Valeurs exactes dans les quatre quadrants',
+      kicker: 'cos et sin des angles remarquables ; les angles associés lus sur le cercle',
+      titreCourt: 'Valeurs exactes',
+      partie: 'Le cercle trigonométrique',
+      essentiel: [
+        R`Les angles $\dfrac{\pi}{6}$, $\dfrac{\pi}{4}$ et $\dfrac{\pi}{3}$ donnent des valeurs exactes de cos et sin à connaître par cœur.`,
+        R`Dans les autres quadrants, les symétries du cercle donnent les mêmes valeurs, au signe près. Par exemple, $\sin(\pi - x) = \sin x$ et $\cos(\pi - x) = -\cos x$.`,
+      ],
+      enTroisPhrases: [
+        R`On lit les valeurs exactes de cos et sin sur le cercle trigonométrique.`,
+        R`Les angles de $30°$, $45°$ et $60°$ donnent $\dfrac{1}{2}$, $\dfrac{\sqrt{2}}{2}$ ou $\dfrac{\sqrt{3}}{2}$.`,
+        R`Dans un autre quadrant, on garde la même valeur et on choisit le signe.`,
+      ],
+      origineBlocs: ['parametres:7', 'parametres:8', null, null, 'parametres:9', 'parametres:10'],
+      origineCartes: [null, null, null, null],
+      cartes: [
+        { question: R`Vrai ou faux : $\cos(-x) = \cos x$.`, reponse: R`Vrai : les points images de $x$ et de $-x$ sont symétriques par rapport à l'axe horizontal. Ils ont la même abscisse.` },
+        { question: R`Vrai ou faux : $\cos(\pi - x) = \cos x$.`, reponse: R`Faux : $\cos(\pi - x) = -\cos x$. Les deux points sont symétriques par rapport à l'axe vertical.` },
+        { question: R`Vrai ou faux : $\sin\left(\dfrac{\pi}{2} - x\right) = \cos x$.`, reponse: R`Vrai : c'est la règle des angles complémentaires.` },
+        { question: R`Valeur exacte de $\cos\dfrac{5\pi}{6}$ ?`, reponse: R`$-\dfrac{\sqrt{3}}{2}$ : la même valeur que pour $\dfrac{\pi}{6}$, mais le point est à gauche.` },
+      ],
+      blocks: [
         {
           kind: 'illustration',
           illustration: {
@@ -1001,6 +1175,30 @@ export const trigonometrie: ChapterContent = {
           ],
         },
         {
+          kind: 'rappel',
+          label: 'Les angles associés, lus sur le cercle',
+          items: [
+            R`$x$ et $-x$ (symétrie par rapport à l'axe horizontal) : $\cos(-x) = \cos x$ et $\sin(-x) = -\sin x$.`,
+            R`$x$ et $\pi - x$ (symétrie par rapport à l'axe vertical) : $\sin(\pi - x) = \sin x$ et $\cos(\pi - x) = -\cos x$.`,
+            R`$x$ et $\pi + x$ (les deux bouts d'un diamètre) : $\sin(\pi + x) = -\sin x$ et $\cos(\pi + x) = -\cos x$.`,
+            R`$x$ et $\dfrac{\pi}{2} - x$ (leur somme vaut un angle droit) : $\sin\left(\dfrac{\pi}{2} - x\right) = \cos x$ et $\cos\left(\dfrac{\pi}{2} - x\right) = \sin x$.`,
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'valeurs exactes par symétrie',
+          formula: R`Utilise les angles associés pour donner la valeur exacte de $\cos\dfrac{5\pi}{6}$, de $\sin\left(-\dfrac{2\pi}{3}\right)$ et de $\cos\dfrac{4\pi}{3}$.`,
+          steps: [
+            { tag: '5π⁄6 = π − π⁄6', text: R`$\cos\dfrac{5\pi}{6} = -\cos\dfrac{\pi}{6} = -\dfrac{\sqrt{3}}{2}$` },
+            { tag: '−2π⁄3 est l’opposé de 2π⁄3, et 2π⁄3 = π − π⁄3', text: R`$\sin\left(-\dfrac{2\pi}{3}\right) = -\sin\dfrac{2\pi}{3}$ et $-\sin\dfrac{2\pi}{3} = -\sin\dfrac{\pi}{3} = -\dfrac{\sqrt{3}}{2}$` },
+            { tag: '4π⁄3 = π + π⁄3', text: R`$\cos\dfrac{4\pi}{3} = -\cos\dfrac{\pi}{3} = -\dfrac{1}{2}$` },
+          ],
+          result: {
+            tag: 'contrôle — les signes lus sur le cercle',
+            text: R`$\dfrac{5\pi}{6}$ et $\dfrac{4\pi}{3}$ sont à gauche : leur cosinus est négatif. $-\dfrac{2\pi}{3}$ est en bas : son sinus est négatif.`,
+          },
+        },
+        {
           kind: 'entrainement',
           title: 'Angles en radians sur le cercle',
           generatorId: '5gen51',
@@ -1026,6 +1224,33 @@ export const trigonometrie: ChapterContent = {
             "Aucun de ses écrits originaux n'a survécu. " +
             "Tout ce qu'on sait de son travail vient des résumés de Ptolémée. Ptolémée les a écrits trois siècles plus tard, dans son propre traité d'astronomie.",
         },
+      ],
+    },
+    {
+      id: 'fonction-sinus',
+      number: 8,
+      title: 'La fonction sinus',
+      kicker: 'période 2π, amplitude 1, image [−1 ; 1], elle s’annule en x = kπ',
+      titreCourt: 'La fonction sinus',
+      partie: 'Les fonctions sinusoïdales',
+      essentiel: [
+        R`La période d'une fonction est le plus petit réel $T > 0$ tel que $f(x + T) = f(x)$ pour tout $x$. L'amplitude est la moitié de l'écart entre le maximum et le minimum.`,
+        R`$x \mapsto \sin x$ est définie sur $\mathbb{R}$, de période $2\pi$, d'image $[-1\,;1]$ et d'amplitude 1. Elle s'annule en $x = k\pi$ et elle est impaire.`,
+      ],
+      enTroisPhrases: [
+        R`La courbe de $\sin x$ est une vague qui se répète tous les $2\pi$.`,
+        R`Elle reste entre $-1$ et $1$ : son amplitude vaut 1.`,
+        R`Elle s'annule en $x = k\pi$, quand le point image est sur l'axe horizontal.`,
+      ],
+      origineBlocs: ['parametres:1', 'parametres:11', 'parametres:12', 'parametres:13', 'parametres:14', 'parametres:15', null, null, 'parametres:18', null, null],
+      origineCartes: ['parametres:3', null, null],
+      cartes: [
+        { question: 'cos est-elle paire ou impaire ? Et sin ?', reponse: 'cos est paire : $\\cos(-x) = \\cos x$ ; sin est impaire : $\\sin(-x) = -\\sin x$.' },
+        { question: R`Quelle est la période de $\sin x$ ? Son amplitude ?`, reponse: R`Période $2\pi$, amplitude $\dfrac{1 - (-1)}{2} = 1$.` },
+        { question: R`Où la fonction sinus s'annule-t-elle ?`, reponse: R`En $x = k\pi$, avec $k \in \mathbb{Z}$ : en $0$, $\pi$, $-\pi$, $2\pi$…` },
+      ],
+      blocks: [
+        { kind: 'video', title: 'Paramètres d\'une sinusoïde (1/2) : sinus, cosinus, tangente', youtubeId: 'fr8hM_dcfEA' },
         { kind: 'subheading', text: 'Les trois fonctions de référence : sinus, cosinus, tangente' },
         {
           kind: 'para',
@@ -1080,6 +1305,86 @@ export const trigonometrie: ChapterContent = {
           },
         },
         {
+          kind: 'definition',
+          label: 'Période et amplitude',
+          items: [
+            R`Une fonction f est **périodique** de période T quand T est le plus petit réel positif (non nul) qui vérifie $f(x + T) = f(x)$. Cette égalité vaut pour tout x du domaine. Pour tracer son graphique, on dessine un morceau de longueur T, puis on le recopie.`,
+            R`L'**amplitude** d'une fonction sinus ou cosinus est la moitié de l'écart entre sa plus grande valeur et sa plus petite : $\dfrac{max - min}{2}$.`,
+          ],
+        },
+        {
+          kind: 'rappel',
+          label: 'La fonction sinus en bref',
+          items: [
+            R`Domaine : $\mathbb{R}$. Période : $2\pi$. Image : $[-1\,;1]$. Amplitude : 1.`,
+            R`Elle s'annule en $x = k\pi$, avec $k \in \mathbb{Z}$ : le point image est alors sur l'axe horizontal.`,
+          ],
+        },
+        {
+          kind: 'atelier',
+          tag: 'cercle-trigo-widget',
+          label: 'Manipule toi-même — le cercle trigonométrique relié au graphique',
+          caption:
+            "Fais tourner x : le point parcourt le cercle. La courbe de sin, cos ou tan se trace en même temps. " +
+            "L'aimant accroche les angles remarquables ($\\dfrac{\\pi}{6}$, $\\dfrac{\\pi}{4}$, $\\dfrac{\\pi}{3}$…). " +
+            "Il affiche alors les valeurs exactes, comme $\\dfrac{\\sqrt{3}}{2}$ ou $\\dfrac{\\sqrt{2}}{2}$.",
+        },
+        {
+          kind: 'intuition',
+          label: "Pour visualiser — la valve d'une roue de vélo",
+          text:
+            R`Retourne un vélo et fais tourner une roue, à vitesse constante. ` +
+            R`Regarde la valve : elle monte, redescend, puis remonte. ` +
+            R`Au fil du temps, sa hauteur par rapport à l'axe de la roue dessine une sinusoïde. ` +
+            R`Un tour de roue, c'est une période.`,
+        },
+        {
+          kind: 'application',
+          titre: "Prévoir la puissance d'un panneau solaire",
+          text:
+            R`La puissance d'un panneau solaire dépend de la hauteur du soleil. ` +
+            R`Voici un modèle simple pour une belle journée : le soleil se lève à 7 h et se couche à 19 h. ` +
+            R`Sa course fait un demi-tour en 12 heures, soit $15°$ par heure. ` +
+            R`La puissance vaut alors $P(t) = 3\sin\big(15° \cdot (t - 7)\big)$ kW, pour $t$ entre 7 et 19. ` +
+            R`À 9 h, $P = 3\sin 30° = 1{,}5\text{ kW}$. ` +
+            R`À 11 h, $P = 3\sin 60° \approx 2{,}6\text{ kW}$. ` +
+            R`À 13 h, en plein midi solaire, $P = 3\sin 90° = 3\text{ kW}$ : c'est le maximum. ` +
+            R`Les installateurs font ce genre de calcul pour estimer la production d'une journée.`,
+          domaines: ['Énergie', 'Physique'],
+        },
+      ],
+    },
+    {
+      id: 'fonction-cosinus',
+      number: 9,
+      title: 'La fonction cosinus',
+      kicker: 'période 2π, amplitude 1 ; elle s’annule en x = π⁄2 + kπ ; cos x = sin(x + π⁄2)',
+      titreCourt: 'La fonction cosinus',
+      partie: 'Les fonctions sinusoïdales',
+      essentiel: [
+        R`$x \mapsto \cos x$ est définie sur $\mathbb{R}$, de période $2\pi$, d'image $[-1\,;1]$ et d'amplitude 1. Elle s'annule en $x = \dfrac{\pi}{2} + k\pi$ et elle est paire.`,
+        R`Sa courbe est celle de $\sin x$, décalée de $\dfrac{\pi}{2}$ vers la gauche : $\cos x = \sin\left(x + \dfrac{\pi}{2}\right)$.`,
+      ],
+      enTroisPhrases: [
+        R`La courbe de $\cos x$ est la même vague que celle de $\sin x$, mais décalée.`,
+        R`Période $2\pi$, image $[-1\,;1]$, amplitude 1 : comme pour le sinus.`,
+        R`Elle s'annule en $x = \dfrac{\pi}{2} + k\pi$, quand le point image est sur l'axe vertical.`,
+      ],
+      origineBlocs: [null, 'parametres:16', null, null, null],
+      origineCartes: [null, null],
+      cartes: [
+        { question: R`Où la fonction cosinus s'annule-t-elle ?`, reponse: R`En $x = \dfrac{\pi}{2} + k\pi$ : là où le point image est tout en haut ou tout en bas du cercle.` },
+        { question: R`De combien faut-il décaler la courbe de sin pour obtenir celle de cos ?`, reponse: R`De $\dfrac{\pi}{2}$ vers la gauche : $\cos x = \sin\left(x + \dfrac{\pi}{2}\right)$.` },
+      ],
+      blocks: [
+        {
+          kind: 'para',
+          text:
+            R`Le cosinus se lit sur l'axe **horizontal** du cercle trigonométrique : c'est l'abscisse du point image. ` +
+            R`Quand $x$ avance, cette abscisse part de 1 et descend jusqu'à $-1$ en $x = \pi$. Ensuite, elle remonte. ` +
+            R`Sa courbe est donc, elle aussi, une vague.`,
+        },
+        {
           kind: 'illustration',
           illustration: {
             kind: 'curvePlot',
@@ -1108,6 +1413,88 @@ export const trigonometrie: ChapterContent = {
           },
         },
         {
+          kind: 'rappel',
+          label: 'La fonction cosinus en bref',
+          items: [
+            R`Domaine : $\mathbb{R}$. Période : $2\pi$. Image : $[-1\,;1]$. Amplitude : 1.`,
+            R`Elle s'annule en $x = \dfrac{\pi}{2} + k\pi$, avec $k \in \mathbb{Z}$ : le point image est alors sur l'axe vertical.`,
+            R`$\cos x = \sin\left(x + \dfrac{\pi}{2}\right)$ : la courbe de cos est celle de sin, décalée de $\dfrac{\pi}{2}$ vers la gauche.`,
+          ],
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'curvePlot',
+            curves: [
+              { fn: Math.sin, tone: 'faint' },
+              { fn: Math.cos, tone: 'accent' },
+            ],
+            xMin: -PI,
+            xMax: 2 * PI,
+            xTicks: [-PI / 2, PI / 2, PI, 3 * (PI / 2), 2 * PI],
+            // Chaque graduation est un zéro de sin ou de cos : l'étiquette sous l'axe touchait une courbe. Elle est posée à
+            // la main dans le quart vide (à gauche de la graduation, au-dessus ou au-dessous de l'axe).
+            xTickLabels: { [-PI / 2]: '', [PI / 2]: '', [PI]: '', [3 * (PI / 2)]: '', [2 * PI]: '' },
+            textLabels: [
+              { x: -PI / 2 - 0.12, y: 0.3, text: '−π⁄2', tone: 'ink', anchor: 'end' },
+              { x: PI / 2 - 0.12, y: -0.38, text: 'π⁄2', tone: 'ink', anchor: 'end' },
+              { x: PI - 0.12, y: -0.38, text: 'π', tone: 'ink', anchor: 'end' },
+              { x: 3 * (PI / 2) - 0.12, y: 0.3, text: '3π⁄2', tone: 'ink', anchor: 'end' },
+              { x: 2 * PI - 0.12, y: 0.3, text: '2π', tone: 'ink', anchor: 'end' },
+            ],
+            fixedYRange: { min: -1.5, max: 1.5 },
+            xAxisLabel: 'x',
+            yAxisLabel: 'y',
+            caption:
+              'en orange y = cos x, en gris y = sin x. La courbe de cos est celle de sin, décalée de π⁄2 vers la gauche. ' +
+              'Le maximum de sin en π⁄2 devient celui de cos en 0',
+          },
+        },
+        {
+          kind: 'intuition',
+          label: "Pour visualiser — l'ombre d'un rayon de roue",
+          text:
+            R`Fais tourner une roue sous une lampe placée tout en haut, juste au-dessus de l'axe. ` +
+            R`L'ombre d'un rayon sur le sol s'allonge et se raccourcit, à droite puis à gauche. ` +
+            R`Sa longueur, comptée positive à droite et négative à gauche, suit le cosinus de l'angle. ` +
+            R`La hauteur du bout du rayon, elle, suit le sinus.`,
+        },
+      ],
+    },
+    {
+      id: 'fonction-tangente',
+      number: 10,
+      title: 'La fonction tangente',
+      kicker: 'tan x = sin x⁄cos x : période π, asymptotes verticales en x = π⁄2 + kπ',
+      titreCourt: 'La fonction tangente',
+      partie: 'Les fonctions sinusoïdales',
+      essentiel: [
+        R`$\tan x = \dfrac{\sin x}{\cos x}$ existe seulement si $\cos x \neq 0$. Son domaine est $\mathbb{R} \setminus \left\{\dfrac{\pi}{2} + k\pi\right\}$.`,
+        R`La tangente a pour période $\pi$ et pour image $\mathbb{R}$. Elle s'annule en $x = k\pi$. Sa courbe a des asymptotes verticales en $x = \dfrac{\pi}{2} + k\pi$.`,
+      ],
+      enTroisPhrases: [
+        R`La tangente est le quotient du sinus par le cosinus.`,
+        R`Elle n'existe pas là où $\cos x = 0$, en $x = \dfrac{\pi}{2} + k\pi$.`,
+        R`Sa période est $\pi$, et pas $2\pi$ : sa courbe se répète deux fois par tour.`,
+      ],
+      origineBlocs: [null, 'parametres:17', null, null],
+      origineCartes: [null, null, null],
+      cartes: [
+        { question: R`Vrai ou faux : la fonction tangente a pour période $2\pi$.`, reponse: R`Faux : sa période est $\pi$, car $\tan(x + \pi) = \tan x$.` },
+        { question: R`Où sont les asymptotes verticales de la courbe de $\tan x$ ?`, reponse: R`En $x = \dfrac{\pi}{2} + k\pi$, là où $\cos x = 0$.` },
+        { question: R`Valeur exacte de $\tan\dfrac{3\pi}{4}$ ?`, reponse: R`$\dfrac{\sin(3\pi/4)}{\cos(3\pi/4)} = \dfrac{\sqrt{2}/2}{-\sqrt{2}/2} = -1$.` },
+      ],
+      blocks: [
+        {
+          kind: 'para',
+          text:
+            R`La **tangente** d'un réel $x$ est le quotient $\tan x = \dfrac{\sin x}{\cos x}$. ` +
+            R`Elle n'existe que si $\cos x \neq 0$. ` +
+            R`Quand $x$ s'approche de $\dfrac{\pi}{2}$, le cosinus devient tout petit : le quotient devient très grand. ` +
+            R`La courbe monte alors le long d'une droite verticale, sans jamais la toucher. ` +
+            R`Cette droite est une asymptote verticale de la courbe.`,
+        },
+        {
           kind: 'illustration',
           illustration: {
             kind: 'curvePlot',
@@ -1124,14 +1511,55 @@ export const trigonometrie: ChapterContent = {
           },
         },
         {
-          kind: 'atelier',
-          tag: 'cercle-trigo-widget',
-          label: 'Manipule toi-même — le cercle trigonométrique relié au graphique',
-          caption:
-            "Fais tourner x : le point parcourt le cercle. La courbe de sin, cos ou tan se trace en même temps. " +
-            "L'aimant accroche les angles remarquables ($\\dfrac{\\pi}{6}$, $\\dfrac{\\pi}{4}$, $\\dfrac{\\pi}{3}$…). " +
-            "Il affiche alors les valeurs exactes, comme $\\dfrac{\\sqrt{3}}{2}$ ou $\\dfrac{\\sqrt{2}}{2}$.",
+          kind: 'rappel',
+          label: 'La fonction tangente en bref',
+          items: [
+            R`Domaine : $\mathbb{R} \setminus \left\{\dfrac{\pi}{2} + k\pi,\ k \in \mathbb{Z}\right\}$. Période : $\pi$. Image : $\mathbb{R}$.`,
+            R`Elle s'annule en $x = k\pi$, avec $k \in \mathbb{Z}$, là où $\sin x = 0$.`,
+            R`Asymptotes verticales : les droites $x = \dfrac{\pi}{2} + k\pi$, avec $k \in \mathbb{Z}$.`,
+          ],
         },
+        {
+          kind: 'intuition',
+          label: 'Pourquoi la période est π, et pas 2π ?',
+          text:
+            R`Les points images de $x$ et de $x + \pi$ sont aux deux bouts d'un diamètre. ` +
+            R`Leurs coordonnées sont opposées : $\sin(x + \pi) = -\sin x$ et $\cos(x + \pi) = -\cos x$. ` +
+            R`Dans le quotient, les deux signes moins se compensent : $\tan(x + \pi) = \tan x$. ` +
+            R`La courbe se répète donc tous les $\pi$.`,
+        },
+      ],
+    },
+    {
+      id: 'parametres-sinusoide',
+      number: 11,
+      title: "Paramètres d'une fonction sinusoïdale",
+      kicker: 'f(x) = A sin(ωx+φ) + b — le sens de chaque lettre',
+      titreCourt: 'Paramètres d\'une sinusoïde',
+      partie: 'Les fonctions sinusoïdales',
+      anciensIds: ['parametres'],
+      essentiel: [
+        R`Une fonction sinusoïdale s'écrit $f(x) = A\sin(\omega x + \varphi) + b$ : chaque lettre transforme la courbe de $\sin x$.`,
+        '$f(x) = A\\sin(\\omega x + \\varphi) + b$ : $A = \\dfrac{max - min}{2}$, $b = \\dfrac{max + min}{2}$, $T = \\dfrac{2\\pi}{\\omega}$.',
+        "Le déphasage φ n'est pas le décalage horizontal $\\Phi = -\\dfrac{\\varphi}{\\omega}$. " +
+        "Pour tracer : découpe une période en 4 à partir de Φ. " +
+        "La courbe passe par b, max, b, min, b (si $A > 0$).",
+      ],
+      enTroisPhrases: [
+        'Une fonction sinusoïdale se répète en vagues, comme $\\sin x$.',
+        'Pour $f(x) = A\\sin(\\omega x + \\varphi) + b$ : $A = \\dfrac{max - min}{2}$, $b = \\dfrac{max + min}{2}$, $T = \\dfrac{2\\pi}{\\omega}$.',
+        'Piège : le déphasage $\\varphi$ n\'est pas le décalage horizontal $\\Phi = -\\dfrac{\\varphi}{\\omega}$.',
+      ],
+      origineBlocs: ['parametres:2', 'parametres:19', 'parametres:20', 'parametres:21', 'parametres:22', 'parametres:23', 'parametres:24', 'parametres:25', 'parametres:26', 'parametres:27', 'parametres:28', 'parametres:29', 'parametres:30', 'parametres:31', null, null, 'parametres:32', 'parametres:33'],
+      origineCartes: ['parametres:0', 'parametres:1', 'parametres:2', null],
+      cartes: [
+        { question: '$f(x) = 3\\sin(2x - \\dfrac{\\pi}{3}) + 1$ : période et décalage horizontal ?', reponse: '$T = \\dfrac{2\\pi}{2} = \\pi$ et $\\Phi = -\\dfrac{\\varphi}{\\omega} = \\dfrac{\\pi}{6}$.' },
+        { question: '$\\omega = 3$ : tous les combien la courbe se répète-t-elle ?', reponse: 'Tous les $\\dfrac{2\\pi}{3}$, pas tous les 3.' },
+        { question: 'Maximum 4, minimum −2 : que valent A et b ?', reponse: '$A = \\dfrac{4-(-2)}{2} = 3$ et $b = \\dfrac{4+(-2)}{2} = 1$.' },
+        { question: R`Quel est l'effet de $\omega = 3$ sur la courbe de $\sin x$ ?`, reponse: R`Une compression horizontale : la période passe de $2\pi$ à $\dfrac{2\pi}{3}$. Si $0 < \omega < 1$, c'est un étirement.` },
+      ],
+      blocks: [
+        { kind: 'video', title: 'Paramètres d\'une sinusoïde (2/2) : A, ω, φ, b et construction du graphique', youtubeId: 'HUE0XAg5ImY' },
         {
           kind: 'intuition',
           label: 'Pour visualiser',
@@ -1306,6 +1734,23 @@ export const trigonometrie: ChapterContent = {
           },
         },
         {
+          kind: 'para',
+          text:
+            R`**Récapitulatif — l'effet de chaque paramètre.** On part de la courbe de $\sin x$. ` +
+            R`Chaque paramètre la transforme d'une façon précise.`,
+        },
+        {
+          kind: 'featureTable',
+          caption: 'Ce que fait chaque paramètre de f(x) = A sin(ωx + φ) + b',
+          headers: ['paramètre', 'il donne', 'effet sur la courbe de sin x'],
+          rows: [
+            [R`$A$`, R`l'amplitude $|A|$`, R`étirement vertical si $|A| > 1$, compression si $0 < |A| < 1$ ; si $A < 0$, la courbe est aussi retournée`],
+            [R`$\omega$`, R`la période $T = \dfrac{2\pi}{|\omega|}$`, R`compression horizontale si $|\omega| > 1$, étirement si $0 < |\omega| < 1$`],
+            [R`$\varphi$`, R`le décalage horizontal $\Phi = -\dfrac{\varphi}{\omega}$`, R`translation horizontale de $\Phi$ (vers la droite si $\Phi > 0$)`],
+            [R`$b$`, R`le décalage vertical`, R`translation verticale de $b$ : la ligne moyenne devient $y = b$`],
+          ],
+        },
+        {
           kind: 'entrainement',
           title: "Paramètres d'une fonction sinusoïdale",
           generatorId: '5gen8',
@@ -1334,7 +1779,7 @@ export const trigonometrie: ChapterContent = {
     },
     {
       id: 'lecture-graphique',
-      number: 5,
+      number: 12,
       title: "Paramètres d'une fonction sinusoïdale — lecture graphique",
       kicker: 'retrouver A, ω, φ, b sans aucune formule de départ',
       titreCourt: 'Lecture graphique',
@@ -1470,7 +1915,7 @@ export const trigonometrie: ChapterContent = {
     },
     {
       id: 'extremums',
-      number: 6,
+      number: 13,
       title: "Extremums d'une fonction sinusoïdale",
       kicker: 'sin(u)=±1 réunis — attention à la période effective',
       titreCourt: 'Extremums d\'une sinusoïde',
@@ -1639,43 +2084,30 @@ export const trigonometrie: ChapterContent = {
       ],
     },
     {
-      id: 'equations',
-      number: 7,
-      title: 'Équations trigonométriques',
-      kicker: 'trig(ax+b) = c, produit nul, second degré en sin ou cos, égalité de deux expressions',
-      titreCourt: 'Équations trigonométriques',
+      id: 'equations-de-base',
+      number: 14,
+      title: 'Les équations sin x = c, cos x = c et tan x = c',
+      kicker: 'deux familles de solutions pour sin et cos, une seule pour tan — en radians et en degrés',
+      titreCourt: 'Équations de base',
       partie: 'Équations et modélisation',
+      anciensIds: ['equations'],
       essentiel: [
         '$\\sin x = c$ : $x = \\alpha + 2k\\pi$ ou $x = (\\pi - \\alpha) + 2k\\pi$ ; $\\cos x = c$ : $x = \\alpha + 2k\\pi$ ou $x = -\\alpha + 2k\\pi$ ; $\\tan x = c$ : $x = \\alpha + k\\pi$, une seule famille.',
-        'trig(ax+b) = c : pose $u = ax + b$, résous au cercle, puis divise **tout** par a, terme de période compris. Si $|c| > 1$, sin et cos n\'ont aucune solution.',
-        'Produit nul : chaque facteur nul, puis la réunion — jamais de division par un facteur. Second degré : pose $t = \\cos x$ (ou $\\sin x$) et rejette toute racine hors de $[-1\\,;1]$.',
+        R`Pour sin et cos, il faut $-1 \le c \le 1$. En degrés, on remplace $2k\pi$ par $k \cdot 360°$, et $\pi$ par $180°$.`,
       ],
       enTroisPhrases: [
-        'On cherche tous les $x$ qui vérifient une égalité avec sin, cos ou tan.',
-        '$\\sin x = c$ donne $x = \\alpha + 2k\\pi$ ou $x = (\\pi - \\alpha) + 2k\\pi$.',
-        'Pour $\\sin(ax+b) = c$, pose $u = ax + b$, puis divise **tout** par $a$, période comprise.',
+        R`On cherche tous les angles dont le sinus, le cosinus ou la tangente vaut $c$.`,
+        R`$\sin x = c$ donne $x = \alpha + 2k\pi$ ou $x = (\pi - \alpha) + 2k\pi$.`,
+        R`$\cos x = c$ donne $x = \pm\alpha + 2k\pi$, et $\tan x = c$ donne $x = \alpha + k\pi$.`,
       ],
+      origineBlocs: ['equations:2', 'equations:3', 'equations:4', 'equations:5', 'equations:6', 'equations:7', 'equations:8', 'equations:9', 'equations:10', 'equations:11', null],
+      origineCartes: [null, null, null],
       cartes: [
-        { question: 'Résous $\\sin(x)\\cdot\\left(2\\cos(x)-1\\right) = 0$ dans $[0\\,;2\\pi[$.', reponse: '$S = \\left\\{0\\,;\\dfrac{\\pi}{3}\\,;\\pi\\,;\\dfrac{5\\pi}{3}\\right\\}$.' },
-        { question: '$2\\cos(3x - \\dfrac{\\pi}{4}) = 1$ : quelle période pour chaque famille en x ?', reponse: '$\\dfrac{2\\pi}{3}$ : le $2k\\pi$ se divise aussi par 3.' },
-        { question: 'Avec $t = \\cos x$, on trouve $t = 1$ ou $t = -\\dfrac{3}{2}$ : que garder ?', reponse: 'Seulement $t = 1$, car $-\\dfrac{3}{2}$ est hors de $[-1\\,;1]$ : il reste $\\cos x = 1$.' },
-        { question: 'Comment résoudre $\\tan(A) = -\\tan(B)$ ?', reponse: 'On écrit $-\\tan(B) = \\tan(-B)$, d\'où $A = -B + k\\pi$.' },
+        { question: R`Vrai ou faux : l'équation $\sin x = 1{,}2$ a deux solutions dans $[0\,;2\pi[$.`, reponse: R`Faux : un sinus est toujours entre $-1$ et $1$. L'équation n'a aucune solution.` },
+        { question: R`Vrai ou faux : $\cos x = c$ donne $x = \alpha + 2k\pi$ ou $x = \pi - \alpha + 2k\pi$.`, reponse: R`Faux : c'est la règle du sinus. Pour le cosinus, $x = \alpha + 2k\pi$ ou $x = -\alpha + 2k\pi$.` },
+        { question: R`Solutions de $\tan x = 1$, en degrés ?`, reponse: R`$x = 45° + k \cdot 180°$, avec $k \in \mathbb{Z}$.` },
       ],
       blocks: [
-        { kind: 'video', title: 'Équations trigonométriques trig(ax + b) = c', youtubeId: 'mOwnAw5DlCY' },
-        {
-          kind: 'featureTable',
-          caption: 'Quelle méthode ? Reconnais d\'abord la forme de l\'équation',
-          headers: ['forme de l\'équation', 'technique', 'exemple de référence'],
-          rows: [
-            ['$\\sin(ax+b) = c$ ou $\\cos(ax+b) = c$', 'poser $u = ax+b$, deux familles au cercle, diviser tout par $a$', '« deux familles de solutions »'],
-            ['$\\tan(ax+b) = c$', 'une seule famille, période $\\pi/a$ ; valeurs interdites', '« tangente — une seule famille »'],
-            ['$A \\cdot B = 0$', 'chaque facteur nul, réunion des solutions', '« produit nul »'],
-            ['facteur commun ($\\cos^2 x - c\\cos x = 0$)', 'mettre en évidence, jamais diviser', '« à factoriser d\'abord »'],
-            ['$\\sin^2$ et $\\cos$ mélangés', '$\\sin^2 + \\cos^2 = 1$, poser $t$, rejeter $|t| > 1$', '« une racine à rejeter »'],
-            ['$\\cos(A) = \\sin(B)$, $\\tan(A) = -\\tan(B)$', 'même fonction des deux côtés, égaler les arguments', '« convertir, puis égaler »'],
-          ],
-        },
         { kind: 'subheading', text: 'Résoudre sin x = c, cos x = c, tan x = c' },
         {
           kind: 'para',
@@ -1684,7 +2116,7 @@ export const trigonometrie: ChapterContent = {
             "Pour que $\\sin x = c$ ou $\\cos x = c$ ait une solution, il faut $-1 \\le c \\le 1$. " +
             "Il n'y a aucune condition pour $\\tan x = c$. " +
             "Dans les trois cas, trouve d'abord un angle $\\alpha$. " +
-            "Utilise la calculatrice ou une valeur remarquable (une valeur exacte à connaître, comme celles du tableau du point [[#parametres]]). " +
+            "Utilise la calculatrice ou une valeur remarquable (une valeur exacte à connaître, comme celles du tableau du point [[#valeurs-exactes]]). " +
             "Ensuite, la **symétrie du cercle trigonométrique** te donne toutes les solutions. " +
             "Dans ce chapitre, la lettre $c$ désigne toujours le nombre du côté droit de l'égalité. " +
             "La lettre $k$ désigne toujours un **entier** ($k \\in \\mathbb{Z}$) : c'est celui des « $+2k\\pi$ ».",
@@ -1796,13 +2228,67 @@ export const trigonometrie: ChapterContent = {
             caption: 'tan x = c : deux points opposés sur le cercle , aux deux bouts d\'un diamètre. Ils donnent une seule famille de solutions (période π)',
           },
         },
+        {
+          kind: 'exemple',
+          badge: 'sin x = −0,4 en degrés, avec la calculatrice',
+          formula: R`Résous $\sin x = -0{,}4$ dans $[0°\,;360°[$. Représente les solutions sur le cercle trigonométrique.`,
+          steps: [
+            { tag: 'condition — −1 ≤ −0,4 ≤ 1 : il y a des solutions', text: R`calculatrice en mode degré : $\alpha = \sin^{-1}(-0{,}4) \approx -23{,}58°$` },
+            { tag: 'les deux familles, en degrés', text: R`$x \approx -23{,}58° + k \cdot 360°$ ou $x \approx 180° + 23{,}58° + k \cdot 360°$, soit $x \approx 203{,}58° + k \cdot 360°$` },
+            { tag: 'garder celles de [0° ; 360°[', text: R`première famille, avec $k = 1$ : $336{,}42°$ ; seconde famille, avec $k = 0$ : $203{,}58°$` },
+          ],
+          result: { tag: 'résultat — 2 solutions', text: R`$S \approx \{203{,}58°\,;336{,}42°\}$` },
+          // asin(0,4) ≈ 0,41152 rad : les deux points d'ordonnée −0,4, en −0,41152 (336,42°) et en π + 0,41152 (203,58°).
+          illustration: {
+            kind: 'circleAngles',
+            // Étiquettes en `freeLabels`, sous la droite y = −0,4 et hors du cercle : posées sur les points, elles étaient
+            // barrées par la droite.
+            points: [
+              { angle: -0.41152, label: '', tone: 'accent' },
+              { angle: PI + 0.41152, label: '', tone: 'accent' },
+            ],
+            horizontalLine: { y: -0.4, label: '' },
+            freeLabels: [
+              { x: -0.2, y: -0.3, text: '−0,4', tone: 'accent' },
+              { x: 1.25, y: -0.8, text: '336,42°', tone: 'accent' },
+              { x: -1.25, y: -0.8, text: '203,58°', tone: 'accent' },
+            ],
+            caption: "les deux points du cercle d'ordonnée −0,4, symétriques par rapport à l'axe vertical",
+          },
+        },
+      ],
+    },
+    {
+      id: 'equation-argument',
+      number: 15,
+      title: 'Le cas général : trig(ax + b) = c',
+      kicker: 'poser u = ax + b, résoudre au cercle, puis diviser tout par a',
+      titreCourt: 'trig(ax + b) = c',
+      partie: 'Équations et modélisation',
+      essentiel: [
+        R`trig(ax+b) = c : pose $u = ax + b$, résous au cercle, puis divise **tout** par a, terme de période compris.`,
+        R`Si $|c| > 1$, sin et cos n'ont aucune solution. La période des solutions en $x$ devient $\dfrac{2\pi}{a}$ (et $\dfrac{\pi}{a}$ pour tan).`,
+      ],
+      enTroisPhrases: [
+        R`On résout une équation dont l'argument est $ax + b$, et pas seulement $x$.`,
+        R`Pour $\sin(ax+b) = c$, pose $u = ax + b$, puis divise **tout** par $a$, période comprise.`,
+        R`La période des solutions devient $\dfrac{2\pi}{a}$ : il y a plus de solutions par tour.`,
+      ],
+      origineBlocs: ['equations:0', 'equations:12', 'equations:13', 'equations:14', 'equations:15', 'equations:16', 'equations:17', 'equations:18', 'equations:19', 'equations:20'],
+      origineCartes: ['equations:1', null],
+      cartes: [
+        { question: '$2\\cos(3x - \\dfrac{\\pi}{4}) = 1$ : quelle période pour chaque famille en x ?', reponse: '$\\dfrac{2\\pi}{3}$ : le $2k\\pi$ se divise aussi par 3.' },
+        { question: R`$\cos(u) = 1{,}5$ : combien de solutions ?`, reponse: R`Aucune : un cosinus ne dépasse jamais 1. L'ensemble des solutions est vide.` },
+      ],
+      blocks: [
+        { kind: 'video', title: 'Équations trigonométriques trig(ax + b) = c', youtubeId: 'mOwnAw5DlCY' },
         { kind: 'subheading', text: 'Le cas général — trig(ax+b) = c' },
         {
           kind: 'para',
           text:
             "Résoudre $\\sin(ax+b) = c$ (ou avec un cosinus) suit toujours la même démarche, en trois temps. " +
             "Tu isoles l'argument $u = ax+b$ : ce qu'il y a dans les parenthèses. " +
-            "Tu résous $trig(u) = c$ avec le cercle trigonométrique (ci-dessus). " +
+            "Tu résous $trig(u) = c$ avec le cercle trigonométrique (point [[#equations-de-base]]). " +
             "Puis tu reviens à x. " +
             "Pour cela, divise **toute l'équation en u** par a, y compris le terme de période. " +
             "Ici, $a$ joue le rôle de $\\omega$ et $b$ celui de $\\varphi$ dans $A\\sin(\\omega x+\\varphi)+b$. " +
@@ -1921,6 +2407,45 @@ export const trigonometrie: ChapterContent = {
             { tag: 'valeurs interdites', text: 'aucune de ces valeurs ne donne $u = \\dfrac{\\pi}{2} + k\\pi$ (on a toujours $u = \\dfrac{\\pi}{4} + k\\pi$) : toutes sont acceptées' },
           ],
           result: { tag: 'résultat — 4 solutions', text: '$S = \\left\\{\\dfrac{7\\pi}{24}\\,;\\dfrac{19\\pi}{24}\\,;\\dfrac{31\\pi}{24}\\,;\\dfrac{43\\pi}{24}\\right\\}$' },
+        },
+      ],
+    },
+    {
+      id: 'equations-a-transformer',
+      number: 16,
+      title: "Équations à transformer d'abord",
+      kicker: 'produit nul, second degré en sin ou cos, égalité de deux expressions',
+      titreCourt: 'Équations à transformer',
+      partie: 'Équations et modélisation',
+      essentiel: [
+        'Produit nul : chaque facteur nul, puis la réunion — jamais de division par un facteur. Second degré : pose $t = \\cos x$ (ou $\\sin x$) et rejette toute racine hors de $[-1\\,;1]$.',
+        R`Égalité de deux expressions : écris les deux côtés avec la même fonction, par exemple $\sin\theta = \cos\left(\dfrac{\pi}{2} - \theta\right)$, puis égale les arguments.`,
+      ],
+      enTroisPhrases: [
+        R`Certaines équations doivent d'abord être transformées pour revenir aux équations de base.`,
+        R`Produit nul : chaque facteur nul. Second degré : pose $t = \cos x$ ou $t = \sin x$.`,
+        R`Ne divise jamais par un facteur qui peut être nul : tu perdrais des solutions.`,
+      ],
+      origineBlocs: ['equations:1', 'equations:21', 'equations:22', 'equations:23', 'equations:24', 'equations:25', 'equations:26', 'equations:27', 'equations:28', 'equations:29', 'equations:30', 'equations:31', 'equations:32', 'equations:33', 'equations:34', 'equations:35', 'equations:36', 'equations:37', null, 'equations:38', 'equations:39', 'equations:40'],
+      origineCartes: ['equations:0', 'equations:2', 'equations:3'],
+      cartes: [
+        { question: 'Résous $\\sin(x)\\cdot\\left(2\\cos(x)-1\\right) = 0$ dans $[0\\,;2\\pi[$.', reponse: '$S = \\left\\{0\\,;\\dfrac{\\pi}{3}\\,;\\pi\\,;\\dfrac{5\\pi}{3}\\right\\}$.' },
+        { question: 'Avec $t = \\cos x$, on trouve $t = 1$ ou $t = -\\dfrac{3}{2}$ : que garder ?', reponse: 'Seulement $t = 1$, car $-\\dfrac{3}{2}$ est hors de $[-1\\,;1]$ : il reste $\\cos x = 1$.' },
+        { question: 'Comment résoudre $\\tan(A) = -\\tan(B)$ ?', reponse: 'On écrit $-\\tan(B) = \\tan(-B)$, d\'où $A = -B + k\\pi$.' },
+      ],
+      blocks: [
+        {
+          kind: 'featureTable',
+          caption: 'Quelle méthode ? Reconnais d\'abord la forme de l\'équation',
+          headers: ['forme de l\'équation', 'technique', 'exemple de référence'],
+          rows: [
+            ['$\\sin(ax+b) = c$ ou $\\cos(ax+b) = c$', 'poser $u = ax+b$, deux familles au cercle, diviser tout par $a$', '« deux familles de solutions » (point [[#equation-argument]])'],
+            ['$\\tan(ax+b) = c$', 'une seule famille, période $\\pi/a$ ; valeurs interdites', '« tangente — une seule famille » (point [[#equation-argument]])'],
+            ['$A \\cdot B = 0$', 'chaque facteur nul, réunion des solutions', '« produit nul »'],
+            ['facteur commun ($\\cos^2 x - c\\cos x = 0$)', 'mettre en évidence, jamais diviser', '« à factoriser d\'abord »'],
+            ['$\\sin^2$ et $\\cos$ mélangés', '$\\sin^2 + \\cos^2 = 1$, poser $t$, rejeter $|t| > 1$', '« une racine à rejeter »'],
+            ['$\\cos(A) = \\sin(B)$, $\\tan(A) = -\\tan(B)$', 'même fonction des deux côtés, égaler les arguments', '« convertir, puis égaler »'],
+          ],
         },
         { kind: 'subheading', text: 'Équation « produit nul »' },
         {
@@ -2064,6 +2589,18 @@ export const trigonometrie: ChapterContent = {
             "Cela donne $A = -B + k\\pi$.",
         },
         {
+          kind: 'exemple',
+          badge: 'un signe moins à faire entrer dans le cosinus',
+          formula: R`Résous $\cos(2x) = -\sin(x)$ dans $[0\,;2\pi[$.`,
+          steps: [
+            { tag: 'écrire −sin(x) avec un cosinus', text: R`$-\sin(x) = \sin(-x) = \cos\left(\dfrac{\pi}{2} + x\right)$, donc $\cos(2x) = \cos\left(x + \dfrac{\pi}{2}\right)$` },
+            { tag: 'première famille', text: R`$2x = x + \dfrac{\pi}{2} + 2k\pi \iff x = \dfrac{\pi}{2} + 2k\pi$` },
+            { tag: 'seconde famille', text: R`$2x = -x - \dfrac{\pi}{2} + 2k\pi$, donc $3x = -\dfrac{\pi}{2} + 2k\pi$ et $x = -\dfrac{\pi}{6} + \dfrac{2k\pi}{3}$` },
+            { tag: 'garder les valeurs de [0 ; 2π[', text: R`première famille : $\dfrac{\pi}{2}$ ; seconde famille ($k = 1, 2, 3$) : $\dfrac{\pi}{2}$, $\dfrac{7\pi}{6}$, $\dfrac{11\pi}{6}$` },
+          ],
+          result: { tag: 'résultat (π⁄2 n’est compté qu’une fois)', text: R`$S = \left\{\dfrac{\pi}{2}\,;\dfrac{7\pi}{6}\,;\dfrac{11\pi}{6}\right\}$` },
+        },
+        {
           kind: 'atelier',
           tag: 'intersections-trig-widget',
           label: 'Manipule toi-même : les solutions sont des intersections',
@@ -2101,29 +2638,32 @@ export const trigonometrie: ChapterContent = {
       ],
     },
     {
-      id: 'modeliser',
-      number: 8,
+      id: 'modeliser-sinusoide',
+      number: 17,
       title: 'Modéliser une fonction sinusoïdale en contexte',
-      kicker: 'construire A, b, T (donc ω), puis φ à partir d\'une condition initiale — puis résoudre f(t) ≥ y₀',
+      kicker: "construire A, b, T (donc ω), puis φ à partir d'une condition initiale ; pulsation et fréquence en hertz",
       titreCourt: 'Modéliser en contexte',
       partie: 'Équations et modélisation',
+      anciensIds: ['modeliser'],
       essentiel: [
         'Toujours dans cet ordre : $A = \\dfrac{max - min}{2}$, $b = \\dfrac{max + min}{2}$, $\\omega = \\dfrac{2\\pi}{T}$, puis φ par la condition initiale.',
         "Si le départ n'est pas un extremum, $\\sin\\varphi = m$ a deux candidats : $\\arcsin(m)$ et $\\pi - \\arcsin(m)$. " +
         "Le sens de variation au départ permet de choisir. " +
         "Vérifie le modèle sur une deuxième donnée.",
-        'Inéquation : $\\sin(u) \\geq m$ donne l\'arc du haut, $u \\in [\\arcsin(m)\\,;\\pi - \\arcsin(m)] + 2k\\pi$ ; on revient à t par $t = \\dfrac{u - \\varphi}{\\omega}$.',
+        R`Quand $t$ est en secondes, $\omega$ est en rad⁄s et la fréquence $\dfrac{1}{T}$ en hertz (Hz). On a $\omega = 2\pi \cdot \text{fréquence}$.`,
       ],
       enTroisPhrases: [
         'On décrit un phénomène qui se répète par une fonction sinusoïdale.',
         'Dans l\'ordre : $A$, puis $b$, puis $\\omega = \\dfrac{2\\pi}{T}$, puis $\\varphi$ par la condition de départ.',
         'Vérifie toujours le modèle sur une deuxième donnée.',
       ],
+      origineBlocs: ['modeliser:0', 'modeliser:1', 'modeliser:2', 'modeliser:3', 'modeliser:4', 'modeliser:5', 'modeliser:6', 'modeliser:7', 'modeliser:8', null, null, null, 'modeliser:9', 'modeliser:10', 'modeliser:11', 'modeliser:12', 'modeliser:13', 'modeliser:14', 'modeliser:15', 'modeliser:16', null, 'modeliser:25', null, 'modeliser:26', 'modeliser:27', 'modeliser:29'],
+      origineCartes: ['modeliser:0', 'modeliser:1', 'modeliser:2', null],
       cartes: [
         { question: 'Grande roue : rayon 15 m, centre à 17 m, un tour en 8 min. A, b et ω ?', reponse: '$A = 15$, $b = 17$ et $\\omega = \\dfrac{2\\pi}{8} = \\dfrac{\\pi}{4}$.' },
         { question: 'Même roue, départ au point le plus bas : quel φ ?', reponse: '$15\\sin(\\varphi) + 17 = 2$, donc $\\sin(\\varphi) = -1$ et $\\varphi = -\\dfrac{\\pi}{2}$.' },
         { question: '$\\sin\\varphi = \\dfrac{1}{2}$ et la nacelle monte : $\\dfrac{\\pi}{6}$ ou $\\dfrac{5\\pi}{6}$ ?', reponse: '$\\dfrac{\\pi}{6}$ : la nacelle monte si $\\cos\\varphi > 0$, or $\\cos\\dfrac{5\\pi}{6} < 0$.' },
-        { question: 'Pour $\\sin(u) \\leq m$, quel arc garder ?', reponse: 'L\'arc du bas : $u \\in [\\pi - \\arcsin(m)\\,;2\\pi + \\arcsin(m)] + 2k\\pi$.' },
+        { question: 'Une roue fait un tour en 120 s. Quelle est sa fréquence ? Sa pulsation ?', reponse: R`Fréquence $\dfrac{1}{120} \approx 0{,}0083\text{ Hz}$ ; pulsation $\omega = \dfrac{2\pi}{120} = \dfrac{\pi}{60}$ rad⁄s.` },
       ],
       blocks: [
         { kind: 'video', title: 'Modéliser une situation périodique par une sinusoïde (grande roue)', youtubeId: 'fw20BqIfKCU' },
@@ -2314,6 +2854,47 @@ export const trigonometrie: ChapterContent = {
             "Ici, c'est le point haut à t=4, un demi-tour plus tard, comme dans l'exemple ci-dessus. " +
             "Une erreur de signe sur φ se voit tout de suite. La vérification donne alors un minimum au lieu d'un maximum, ou l'inverse.",
         },
+        {
+          kind: 'definition',
+          label: 'Le vocabulaire de la physique',
+          items: [
+            R`Quand la variable est un temps $t$, en secondes, on écrit $f(t) = A\sin(\omega t + \varphi) + b$. Les lettres gardent le même rôle.`,
+            R`$\omega$ est la **pulsation**, qu'on appelle aussi **vitesse angulaire** : l'angle parcouru en une seconde. Elle se mesure en radians par seconde (rad⁄s), parfois en degrés par seconde.`,
+            R`La période $T = \dfrac{2\pi}{|\omega|}$ est la durée d'un cycle, en secondes. La **fréquence** est le nombre de cycles par seconde : $\dfrac{1}{T}$. Son unité est le **hertz** (Hz) : 1 Hz, c'est un cycle par seconde.`,
+            R`Ces nombres sont liés : $\omega = 2\pi \cdot \text{fréquence} = \dfrac{2\pi}{T}$.`,
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'une grande roue chronométrée en secondes',
+          formula:
+            R`Une grande roue a un rayon de $20\text{ m}$. Son centre est à $24\text{ m}$ du sol. Elle fait 30 tours par heure. ` +
+            R`À $t = 0$, une nacelle est à $14\text{ m}$ du sol et elle monte. ` +
+            R`Trouve sa hauteur $h(t)$, avec $t$ en secondes. Donne aussi la fréquence et le décalage horizontal.`,
+          steps: [
+            { tag: 'A et b, à partir des hauteurs extrêmes (4 m et 44 m)', text: R`$A = 20$ et $b = 24$` },
+            { tag: 'période et pulsation — 30 tours par heure', text: R`$T = \dfrac{3600}{30} = 120\text{ s}$ ; $\omega = \dfrac{2\pi}{120} = \dfrac{\pi}{60} \approx 0{,}0524$ rad⁄s, soit $3°$ par seconde` },
+            { tag: 'fréquence', text: R`$\dfrac{1}{T} = \dfrac{1}{120} \approx 0{,}0083\text{ Hz}$` },
+            {
+              tag: 'φ — condition initiale h(0) = 14, la nacelle monte',
+              text: R`$20\sin\varphi + 24 = 14$, donc $\sin\varphi = -\dfrac{1}{2}$. Les candidats sont $-\dfrac{\pi}{6}$ et $-\dfrac{5\pi}{6}$. Elle monte si $\cos\varphi > 0$ : $\varphi = -\dfrac{\pi}{6}$`,
+            },
+            { tag: 'décalage horizontal Φ = −φ⁄ω', text: R`$\Phi = \dfrac{\pi/6}{\pi/60} = 10\text{ s}$ : la nacelle passe à la hauteur du centre, en montant, à $t = 10\text{ s}$` },
+          ],
+          result: {
+            tag: 'modèle — contrôle au point le plus haut',
+            text: R`$h(t) = 20\sin\left(\dfrac{\pi}{60}t - \dfrac{\pi}{6}\right) + 24$ ; $h(40) = 20\sin\dfrac{\pi}{2} + 24 = 44\text{ m}$`,
+          },
+        },
+        {
+          kind: 'attention',
+          label: 'Attention — « déphasage » ne veut pas dire la même chose partout',
+          text:
+            R`Sur ce site, le déphasage est le nombre $\varphi$, en radians. Le nombre $\Phi = -\dfrac{\varphi}{\omega}$ est le décalage horizontal. ` +
+            R`Dans un livre de physique, $\varphi$ s'appelle souvent la **phase à l'origine**. ` +
+            R`Le mot « déphasage » y désigne parfois le décalage $\Phi$, en secondes. ` +
+            R`Regarde l'unité : $\varphi$ est en radians, $\Phi$ en secondes.`,
+        },
         { kind: 'subheading', text: 'Deux points de la courbe : un système en ω et φ' },
         {
           kind: 'para',
@@ -2477,6 +3058,117 @@ export const trigonometrie: ChapterContent = {
             "Partout, b ≈ 12 h. " +
             "C'est l'amplitude A qui grandit avec la latitude, jusqu'au jour et à la nuit polaires au-delà de 66,5°.",
         },
+        {
+          kind: 'historique',
+          titre: 'La règle des douzièmes des marins',
+          text:
+            R`Les marins prévoient la hauteur de l'eau avec une règle simple. ` +
+            R`Le marnage est l'écart de hauteur entre la basse mer et la pleine mer. ` +
+            R`Pendant les 6 heures de la marée montante, l'eau monte de $\frac{1}{12}$ du marnage la première heure. ` +
+            R`Ensuite, elle monte de $\frac{2}{12}$, $\frac{3}{12}$, $\frac{3}{12}$, $\frac{2}{12}$ et enfin $\frac{1}{12}$. ` +
+            R`Prenons un marnage de $6\text{ m}$ et une basse mer à 8 h. ` +
+            R`L'eau a monté de $0{,}5\text{ m}$ à 9 h, de $1{,}5\text{ m}$ à 10 h et de $3\text{ m}$ à 11 h. ` +
+            R`Cette règle imite une sinusoïde : l'eau monte lentement près de la basse mer et de la pleine mer, et vite à mi-marée. ` +
+            R`Le modèle $3 - 3\cos\left(\dfrac{\pi}{6}t\right)$, avec $t$ en heures depuis la basse mer, donne $0{,}40\text{ m}$, $1{,}5\text{ m}$ et $3\text{ m}$ : presque les mêmes nombres.`,
+        },
+        {
+          kind: 'atelier',
+          tag: 'modele-sinusoidal-widget',
+          label: 'Manipule toi-même — construis le modèle pas à pas',
+          caption:
+            "Règle le rayon, la hauteur du centre et la période. Règle ensuite la hauteur de départ h₀ et le sens de la nacelle. " +
+            "$\\varphi$ n'est jamais réglé directement. " +
+            "$\\sin\\varphi = \\dfrac{h_0 - b}{A}$ donne deux candidats, $\\varphi_1 = \\arcsin m$ et $\\varphi_2 = \\pi - \\arcsin m$. " +
+            "C'est le sens (montée ou descente) qui permet de choisir. " +
+            "Le réglage de départ reproduit l'exemple de la grande roue.",
+        },
+        {
+          kind: 'application',
+          titre: 'Entendre un son aigu ou grave',
+          text:
+            R`Un son pur fait vibrer l'air de façon sinusoïdale. ` +
+            R`Sa fréquence, en hertz, dit combien de vibrations ont lieu chaque seconde. ` +
+            R`Plus la fréquence est grande, plus le son est haut. ` +
+            R`Le la du diapason vibre à $440\text{ Hz}$ : sa période vaut $T = \dfrac{1}{440} \approx 0{,}00227\text{ s}$. ` +
+            R`Le son avance dans l'air à environ $344\text{ m/s}$. ` +
+            R`Pendant une période, il parcourt une **longueur d'onde** : $344 \times \dfrac{1}{440} \approx 0{,}78\text{ m}$. ` +
+            R`Un la plus grave de deux octaves, à $110\text{ Hz}$, a une longueur d'onde de $3{,}13\text{ m}$.`,
+          domaines: ['Physique', 'Musique'],
+        },
+        {
+          kind: 'historique',
+          titre: "Le mathématicien qui a vu qu'on peut tout décomposer en sinusoïdes",
+          image: {
+            src: '/images/historique/fourier.jpg',
+            alt: 'Portrait de Joseph Fourier',
+            caption:
+              'Joseph Fourier (1768–1830), gravure d\'après un portrait de Julien-Léopold ' +
+              'Boilly, début du 19e siècle. Domaine public.',
+          },
+          text:
+            "Pourquoi une sinusoïde, et pas une autre forme, pour décrire un phénomène qui se répète ? " +
+            "Le mathématicien français **Joseph Fourier** répond à cette question en 1822, dans un mémoire sur la propagation de la chaleur. " +
+            "Il affirme qu'en combinant assez de sinusoïdes de fréquences différentes, on peut reconstruire presque n'importe quel signal périodique. " +
+            "Cela marche même pour un signal qui ne ressemble pas du tout à une sinusoïde. Par exemple : un signal carré, un battement du cœur, un son complexe. " +
+            "Fourier l'illustre sur de nombreux exemples, sans le démontrer en toute rigueur. " +
+            "La preuve viendra de **Dirichlet**, en 1829. " +
+            "Ce résultat s'appelle aujourd'hui l'analyse de Fourier. " +
+            "Il explique pourquoi la sinusoïde est **la** brique de base de tous les phénomènes périodiques. " +
+            "La grande roue de ce point n'en est que le cas le plus simple : une seule sinusoïde, sans combinaison.",
+        },
+        {
+          kind: 'entrainement',
+          title: 'Modéliser une fonction sinusoïdale en contexte',
+          generatorId: '5gen13',
+          description: [
+            "Construis pas à pas le modèle complet A sin(ωt + φ) + b. " +
+            "Tu pars d'une grande roue, ou d'un maximum et d'un minimum avec un point extremum. " +
+            "Tu peux aussi partir de deux points de la courbe, ou de paramètres donnés. " +
+            "Utilise ensuite le modèle pour résoudre une équation f(t) = y₀, trouver des extremums ou résoudre une inéquation f(t) ≥ y₀.",
+          ],
+          chantier: '5e-4h',
+          whereLabel: '5e (4h) → « 13. Modéliser une fonction sinusoïdale en contexte »',
+        },
+        {
+          kind: 'entrainement',
+          title: 'Modéliser des relevés réels par une sinusoïde',
+          generatorId: '5gen57',
+          description: [
+            "Tu pars de relevés réels. " +
+            "Ce peut être l'annuaire des marées d'un port, ou la durée du jour au fil de l'année dans une ville. " +
+            "Ce peut aussi être les températures moyennes de chaque mois. " +
+            "Lis le maximum, le minimum et la période. " +
+            "Construis le modèle A sin(ωt + φ) + b (φ par le maximum). " +
+            "Prévois ensuite une valeur et calcule pendant combien de temps la grandeur dépasse un seuil.",
+          ],
+          chantier: '5e-4h',
+          whereLabel: '5e (4h) → « 57. Modéliser des relevés réels par une sinusoïde »',
+        },
+      ],
+    },
+    {
+      id: 'inequations-sinusoidales',
+      number: 18,
+      title: 'Résoudre une inéquation sinusoïdale',
+      kicker: 'f(t) ≥ y₀ : isoler le sinus, lire un arc du cercle, revenir à t',
+      titreCourt: 'Inéquations',
+      partie: 'Équations et modélisation',
+      essentiel: [
+        'Inéquation : $\\sin(u) \\geq m$ donne l\'arc du haut, $u \\in [\\arcsin(m)\\,;\\pi - \\arcsin(m)] + 2k\\pi$ ; on revient à t par $t = \\dfrac{u - \\varphi}{\\omega}$.',
+        R`Pour $\sin(u) \leq m$, c'est l'arc du bas. Dessine toujours le cercle et la droite $y = m$ avant de choisir l'arc.`,
+      ],
+      enTroisPhrases: [
+        R`On cherche pendant combien de temps une grandeur dépasse un seuil.`,
+        R`Isole le sinus, puis lis un arc sur le cercle : l'arc du haut pour $\sin(u) \geq m$.`,
+        R`Reviens à $t$ avec $t = \dfrac{u - \varphi}{\omega}$, sur chaque borne de l'arc.`,
+      ],
+      origineBlocs: ['modeliser:17', 'modeliser:18', 'modeliser:19', 'modeliser:20', 'modeliser:21', 'modeliser:22', 'modeliser:23', 'modeliser:24', 'modeliser:28'],
+      origineCartes: ['modeliser:3', null],
+      cartes: [
+        { question: 'Pour $\\sin(u) \\leq m$, quel arc garder ?', reponse: 'L\'arc du bas : $u \\in [\\pi - \\arcsin(m)\\,;2\\pi + \\arcsin(m)] + 2k\\pi$.' },
+        { question: R`$h(t) = 15\sin\left(\dfrac{\pi}{4}t - \dfrac{\pi}{2}\right) + 17$ : quand la nacelle est-elle à au moins 24,5 m ?`, reponse: R`Quand $\sin\left(\dfrac{\pi}{4}t - \dfrac{\pi}{2}\right) \geq \dfrac{1}{2}$ : sur le premier tour, de $t = \dfrac{8}{3}$ à $t = \dfrac{16}{3}$ min.` },
+      ],
+      blocks: [
         { kind: 'subheading', text: 'Résoudre une inéquation f(t) ≥ y₀ ou f(t) ≤ y₀' },
         {
           kind: 'para',
@@ -2484,7 +3176,7 @@ export const trigonometrie: ChapterContent = {
             "Une fois le modèle construit, une question revient souvent. " +
             "**Pendant combien de temps** la grandeur dépasse-t-elle un seuil $y_0$ (une valeur limite), ou reste-t-elle en dessous ? " +
             "On résout alors une inéquation (une inégalité qui contient l'inconnue) : $A\\sin(\\omega t+\\varphi)+b \\geq y_0$. " +
-            "La démarche est la même que pour une équation (point précédent). " +
+            "La démarche est la même que pour une équation (points [[#equations-de-base,#equation-argument]]). " +
             "Isole le sinus, puis lis la réponse sur le cercle : un **arc** cette fois, pas deux points. " +
             "Reviens enfin à $t$.",
         },
@@ -2508,7 +3200,7 @@ export const trigonometrie: ChapterContent = {
           kind: 'exemple',
           badge: 'un arc, puis retour à t',
           formula:
-            "Reprends la grande roue de l'exemple résolu (départ au point bas). " +
+            "Reprends la grande roue de l'exemple résolu du point [[#modeliser-sinusoide]] (départ au point bas). " +
             "Pendant les 8 premières minutes, quand la nacelle est-elle à au moins 24,5 m du sol ? " +
             "On résout $15\\sin\\left(\\dfrac{\\pi}{4}t - \\dfrac{\\pi}{2}\\right) + 17 \\geq 24{,}5$ pour $t \\in [0\\,;8]$.",
           steps: [
@@ -2594,51 +3286,6 @@ export const trigonometrie: ChapterContent = {
           whereLabel: '5e (4h) → « 55. Inéquations trigonométriques »',
         },
         {
-          kind: 'atelier',
-          tag: 'modele-sinusoidal-widget',
-          label: 'Manipule toi-même — construis le modèle pas à pas',
-          caption:
-            "Règle le rayon, la hauteur du centre et la période. Règle ensuite la hauteur de départ h₀ et le sens de la nacelle. " +
-            "$\\varphi$ n'est jamais réglé directement. " +
-            "$\\sin\\varphi = \\dfrac{h_0 - b}{A}$ donne deux candidats, $\\varphi_1 = \\arcsin m$ et $\\varphi_2 = \\pi - \\arcsin m$. " +
-            "C'est le sens (montée ou descente) qui permet de choisir. " +
-            "Le réglage de départ reproduit l'exemple de la grande roue.",
-        },
-        {
-          kind: 'historique',
-          titre: "Le mathématicien qui a vu qu'on peut tout décomposer en sinusoïdes",
-          image: {
-            src: '/images/historique/fourier.jpg',
-            alt: 'Portrait de Joseph Fourier',
-            caption:
-              'Joseph Fourier (1768–1830), gravure d\'après un portrait de Julien-Léopold ' +
-              'Boilly, début du 19e siècle. Domaine public.',
-          },
-          text:
-            "Pourquoi une sinusoïde, et pas une autre forme, pour décrire un phénomène qui se répète ? " +
-            "Le mathématicien français **Joseph Fourier** répond à cette question en 1822, dans un mémoire sur la propagation de la chaleur. " +
-            "Il affirme qu'en combinant assez de sinusoïdes de fréquences différentes, on peut reconstruire presque n'importe quel signal périodique. " +
-            "Cela marche même pour un signal qui ne ressemble pas du tout à une sinusoïde. Par exemple : un signal carré, un battement du cœur, un son complexe. " +
-            "Fourier l'illustre sur de nombreux exemples, sans le démontrer en toute rigueur. " +
-            "La preuve viendra de **Dirichlet**, en 1829. " +
-            "Ce résultat s'appelle aujourd'hui l'analyse de Fourier. " +
-            "Il explique pourquoi la sinusoïde est **la** brique de base de tous les phénomènes périodiques. " +
-            "La grande roue de ce point n'en est que le cas le plus simple : une seule sinusoïde, sans combinaison.",
-        },
-        {
-          kind: 'entrainement',
-          title: 'Modéliser une fonction sinusoïdale en contexte',
-          generatorId: '5gen13',
-          description: [
-            "Construis pas à pas le modèle complet A sin(ωt + φ) + b. " +
-            "Tu pars d'une grande roue, ou d'un maximum et d'un minimum avec un point extremum. " +
-            "Tu peux aussi partir de deux points de la courbe, ou de paramètres donnés. " +
-            "Utilise ensuite le modèle pour résoudre une équation f(t) = y₀, trouver des extremums ou résoudre une inéquation f(t) ≥ y₀.",
-          ],
-          chantier: '5e-4h',
-          whereLabel: '5e (4h) → « 13. Modéliser une fonction sinusoïdale en contexte »',
-        },
-        {
           kind: 'entrainement',
           title: 'Détective d\'erreurs : trigonométrie',
           generatorId: '5gen50',
@@ -2653,27 +3300,18 @@ export const trigonometrie: ChapterContent = {
           chantier: '5e-4h',
           whereLabel: '5e (4h) → « 50. Détective d\'erreurs : trigonométrie »',
         },
-        {
-          kind: 'entrainement',
-          title: 'Modéliser des relevés réels par une sinusoïde',
-          generatorId: '5gen57',
-          description: [
-            "Tu pars de relevés réels. " +
-            "Ce peut être l'annuaire des marées d'un port, ou la durée du jour au fil de l'année dans une ville. " +
-            "Ce peut aussi être les températures moyennes de chaque mois. " +
-            "Lis le maximum, le minimum et la période. " +
-            "Construis le modèle A sin(ωt + φ) + b (φ par le maximum). " +
-            "Prévois ensuite une valeur et calcule pendant combien de temps la grandeur dépasse un seuil.",
-          ],
-          chantier: '5e-4h',
-          whereLabel: '5e (4h) → « 57. Modéliser des relevés réels par une sinusoïde »',
-        },
       ],
     },
   ],
 
   formulaire: {
     groups: [
+      {
+        title: 'Encadrer π (Archimède)',
+        formulas: [
+          { text: R`$n\sin\alpha \leq \pi \leq n\tan\alpha$`, condition: R`polygones réguliers à $n$ côtés inscrit et circonscrit, avec $\alpha = \dfrac{180°}{n}$` },
+        ],
+      },
       {
         title: 'Radians et secteur circulaire',
         formulas: [
@@ -2684,6 +3322,7 @@ export const trigonometrie: ChapterContent = {
           { text: '$\\theta = \\dfrac{s}{r}$', condition: "angle à partir de l'arc et du rayon" },
           { text: '$r = \\dfrac{2A}{s}$', condition: "rayon à partir de l'aire et de l'arc (car $A = \\frac{1}{2}r \\cdot s$)" },
           { text: '$r = \\sqrt{\\dfrac{2A}{\\theta}}$', condition: "rayon à partir de l'aire et de l'angle" },
+          { text: R`$s = \dfrac{\alpha}{360°} \cdot 2\pi r$, $\ A = \dfrac{\alpha}{360°} \cdot \pi r^2$`, condition: R`avec un angle $\alpha$ en degrés : la fraction $\dfrac{\alpha}{360°}$ du disque` },
         ],
       },
       {
@@ -2698,6 +3337,15 @@ export const trigonometrie: ChapterContent = {
           { text: '$\\cos\\theta = 1 - \\dfrac{c^2}{2r^2}$', condition: 'angle au centre à partir de la corde c' },
           { text: '$A_{balayée} = \\dfrac{1}{2}\\theta(r_1^2 - r_2^2)$', condition: 'essuie-glace — différence de deux secteurs' },
           { text: '$A_{lentille} = A_{seg,1} + A_{seg,2}$', condition: 'chaque segment avec son rayon et son angle' },
+        ],
+      },
+      {
+        title: 'Cercle trigonométrique et fonctions de référence',
+        formulas: [
+          { text: R`$x$ et $x + 2k\pi$ ont le même point image`, condition: R`mesure principale : celle de $]{-\pi}\,;\pi]$` },
+          { text: R`$\cos(-x) = \cos x$, $\ \sin(\pi - x) = \sin x$, $\ \cos(\pi - x) = -\cos x$`, condition: 'angles associés, lus sur le cercle' },
+          { text: R`$\sin x = 0 \iff x = k\pi$ ; $\ \cos x = 0 \iff x = \dfrac{\pi}{2} + k\pi$`, condition: R`$\sin$ et $\cos$ : période $2\pi$, image $[-1\,;1]$, amplitude 1` },
+          { text: R`$\tan x = \dfrac{\sin x}{\cos x}$`, condition: R`période $\pi$ ; asymptotes verticales $x = \dfrac{\pi}{2} + k\pi$` },
         ],
       },
       {
@@ -2753,6 +3401,7 @@ export const trigonometrie: ChapterContent = {
           { text: '$\\sin\\varphi = m$ : $\\varphi = \\arcsin m$ ou $\\varphi = \\pi - \\arcsin m$', condition: 'départ hors d\'un extremum — le sens de variation tranche' },
           { text: '$\\omega t_i + \\varphi = \\alpha_i = \\arcsin\\left(\\dfrac{f_i - b}{A}\\right)$', condition: 'deux points $(t_1\\,;f_1)$, $(t_2\\,;f_2)$ sur une même montée' },
           { text: '$\\omega = \\dfrac{\\alpha_2 - \\alpha_1}{t_2 - t_1}$, $\\ \\varphi = \\alpha_1 - \\omega t_1$', condition: 'système à deux points — soustraire, puis remplacer' },
+          { text: R`$\text{fréquence} = \dfrac{1}{T}$, $\ \omega = 2\pi \cdot \text{fréquence}$`, condition: R`$t$ en secondes : $\omega$ en rad⁄s, fréquence en hertz (Hz)` },
         ],
       },
     ],
@@ -2760,6 +3409,7 @@ export const trigonometrie: ChapterContent = {
 
   recap: {
     items: [
+      R`**Encadrer** $\boldsymbol{\pi}$ — avec deux polygones réguliers à $n$ côtés : $n\sin\alpha \leq \pi \leq n\tan\alpha$, où $\alpha = \dfrac{180^\circ}{n}$.`,
       '**Radian** — $\\text{angle}_{\\text{rad}} = \\text{angle}_{\\text{deg}} \\times ' +
         '\\dfrac{\\pi}{180}$. Les formules $s=r\\theta$ et $A=\\dfrac{1}{2}r^2\\theta$ n\'utilisent que des ' +
         'radians ; à l\'envers, $\\theta = \\dfrac{s}{r}$ et $r = \\dfrac{2A}{s}$.',
@@ -2770,6 +3420,8 @@ export const trigonometrie: ChapterContent = {
         '($\\dfrac{1}{2}r^2\\sin\\theta$). Loi des cosinus pour une corde : $c^2 = 2r^2(1-\\cos\\theta)$, ' +
         'et « à l\'envers » pour retrouver l\'angle. Essuie-glace : différence de deux secteurs ; ' +
         'lentille : somme de deux segments.',
+      R`**Cercle trigonométrique** — le point image de $x$ a pour coordonnées $(\cos x\,;\sin x)$ ; $x$ et $x + 2k\pi$ ont le même point image. La mesure principale est dans $]{-\pi}\,;\pi]$. Les symétries du cercle donnent les angles associés : $\cos(\pi - x) = -\cos x$, $\sin(\pi - x) = \sin x$…`,
+      R`**Fonctions de référence** — $\sin$ et $\cos$ : domaine $\mathbb{R}$, période $2\pi$, image $[-1\,;1]$, amplitude $1$ ; $\sin x = 0$ en $x = k\pi$, $\cos x = 0$ en $x = \dfrac{\pi}{2} + k\pi$. $\tan$ : période $\pi$, image $\mathbb{R}$, asymptotes verticales $x = \dfrac{\pi}{2} + k\pi$.`,
       '**Paramètres d\'une sinusoïde** — $A=\\dfrac{\\max-\\min}{2}$, $b=\\dfrac{\\max+\\min}{2}$, ' +
         '$T=\\dfrac{2\\pi}{\\omega}$ (jamais l\'inverse), fréquence $= \\dfrac{1}{T}$. Le déphasage ' +
         '$\\varphi$, combiné à $\\omega$, décale la courbe horizontalement de $\\Phi = ' +
@@ -2793,7 +3445,8 @@ export const trigonometrie: ChapterContent = {
       "Hors d'un extremum, il y a deux candidats : le sens de variation permet de choisir. " +
       "Avec deux points sur une même montée : $\\omega t_i + \\varphi = \\arcsin\\left(\\dfrac{f_i - b}{A}\\right)$. " +
       "On résout ce système en soustrayant les deux équations. " +
-      "Une inéquation $f(t)\\geq y_0$ se lit comme un arc du cercle, puis se ramène à $t$.",
+      "Une inéquation $f(t)\\geq y_0$ se lit comme un arc du cercle, puis se ramène à $t$. " +
+      "Avec $t$ en secondes, la fréquence $\\dfrac{1}{T}$ est en hertz et $\\omega = 2\\pi \\cdot \\text{fréquence}$.",
     ],
     checklist: {
       label: 'Astuce — avant de rendre ta copie',
@@ -2833,3 +3486,4 @@ export const trigonometrie: ChapterContent = {
 
   lexique: lexiqueTrigonometrie,
 }
+

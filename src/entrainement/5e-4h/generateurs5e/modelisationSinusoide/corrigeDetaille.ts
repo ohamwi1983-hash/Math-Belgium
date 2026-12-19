@@ -4,7 +4,7 @@ import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } f
 import { ordreComplet, type PhaseModelisationSinusoide } from "../../moteur5e/typesModelisationSinusoide";
 import { formatTermesReponseAttendueModelisationSinusoide, nombreLatex } from "../../ui5e/formatModelisationSinusoide";
 import { numerateurPhiB2 } from "./techniqueB2";
-import { COURS_MODELISER, dec, EPi, eAdd, eSub, eMul, exprLatex, finaliserCorrige, kDansIntervalle, listeLatex, q, somme } from "../../ui5e/corrigeTrigonometrie2";
+import { dec, EPi, eAdd, eSub, eMul, exprLatex, finaliserCorrige, kDansIntervalle, listeLatex, q, somme, COURS_EQUATIONS_BASE, COURS_EQUATION_ARGUMENT, COURS_EXTREMUMS_SINUSOIDE, COURS_INEQUATIONS, COURS_MODELISER_CONTEXTE } from "../../ui5e/corrigeTrigonometrie2";
 
 /**
  * Corrigé détaillé « comme au tableau » de 5gen13 (modéliser une fonction sinusoïdale en contexte)
@@ -62,14 +62,14 @@ function etapesAmplitude(e: E, sq: string): EtapeCorrection[] {
   const d = e.phase1;
   if (d.technique === "b1") {
     return [
-      utilise(sq, [texte(`La nacelle monte d'un rayon au-dessus de l'axe de la roue et descend d'un rayon en dessous : l'amplitude est le rayon ${COURS_MODELISER}.`)]),
+      utilise(sq, [texte(`La nacelle monte d'un rayon au-dessus de l'axe de la roue et descend d'un rayon en dessous : l'amplitude est le rayon ${COURS_MODELISER_CONTEXTE}.`)]),
       calcul(sq, [ligne("A=R", "amplitude = rayon de la roue"), ligne(`=${d.rayon}`, "R lu dans les données")]),
       resultat(sq, reponse(e, "amplitude")),
     ];
   }
   if (d.technique !== "b2") return [];
   return [
-    utilise(sq, [texte(`L'amplitude est la moitié de l'écart entre le maximum et le minimum ${COURS_MODELISER} : `), latex("A=\\dfrac{\\max-\\min}{2}"), texte(".")]),
+    utilise(sq, [texte(`L'amplitude est la moitié de l'écart entre le maximum et le minimum ${COURS_MODELISER_CONTEXTE} : `), latex("A=\\dfrac{\\max-\\min}{2}"), texte(".")]),
     calcul(sq, [
       ligne("A=\\dfrac{\\max-\\min}{2}", "moitié de l'écart"),
       ligne(`=\\dfrac{${d.max}-${d.min < 0 ? `(${d.min})` : d.min}}{2}`, "on remplace"),
@@ -84,7 +84,7 @@ function etapesDecalage(e: E, sq: string): EtapeCorrection[] {
   const d = e.phase1;
   if (d.technique === "b1") {
     return [
-      utilise(sq, [texte(`Le décalage vertical est la hauteur de l'axe de la roue : le point le plus bas, plus un rayon ${COURS_MODELISER}.`)]),
+      utilise(sq, [texte(`Le décalage vertical est la hauteur de l'axe de la roue : le point le plus bas, plus un rayon ${COURS_MODELISER_CONTEXTE}.`)]),
       calcul(sq, [ligne("b=R+h_{sol}", "hauteur de l'axe"), ligne(`=${d.rayon}+${d.hauteurSol}`, "on remplace"), ligne(`=${d.fonction.b}`)]),
       resultat(sq, reponse(e, "decalage")),
       verification(sq, [texte("Le point le plus bas est un rayon sous l'axe :")], [ligne(`b-A=${d.fonction.b}-${d.rayon}`), ligne(`=${d.hauteurSol}`, "c'est bien la hauteur du point le plus bas")]),
@@ -92,7 +92,7 @@ function etapesDecalage(e: E, sq: string): EtapeCorrection[] {
   }
   if (d.technique !== "b2") return [];
   return [
-    utilise(sq, [texte(`Le décalage vertical est la position d'équilibre, à mi-hauteur entre le maximum et le minimum ${COURS_MODELISER} : `), latex("b=\\dfrac{\\max+\\min}{2}"), texte(".")]),
+    utilise(sq, [texte(`Le décalage vertical est la position d'équilibre, à mi-hauteur entre le maximum et le minimum ${COURS_MODELISER_CONTEXTE} : `), latex("b=\\dfrac{\\max+\\min}{2}"), texte(".")]),
     calcul(sq, [
       ligne("b=\\dfrac{\\max+\\min}{2}", "milieu du maximum et du minimum"),
       ligne(`=\\dfrac{${d.max}+${d.min < 0 ? `(${d.min})` : d.min}}{2}`, "on remplace"),
@@ -113,7 +113,7 @@ function etapesPulsation(e: E, sq: string): EtapeCorrection[] {
   if (exact !== `\\dfrac{2\\pi}{${N}}`) lignes.push(ligne(`=${exact}`, "on simplifie"));
   lignes.push(ligne(`\\approx ${n4(d.fonction.omega)}`));
   return [
-    utilise(sq, [texte(`La pulsation se déduit de la période ${COURS_MODELISER} : `), latex("\\omega=\\dfrac{2\\pi}{T}"), texte(".")]),
+    utilise(sq, [texte(`La pulsation se déduit de la période ${COURS_MODELISER_CONTEXTE} : `), latex("\\omega=\\dfrac{2\\pi}{T}"), texte(".")]),
     calcul(sq, lignes),
     resultat(sq, reponse(e, "pulsation")),
   ];
@@ -153,7 +153,7 @@ function etapesPhi(e: E, sq: string): EtapeCorrection[] {
       latex("\\dfrac{\\pi}{2}"),
       texte(" ; en un minimum, sin(ωt + φ) = −1 et l'argument vaut "),
       latex("-\\dfrac{\\pi}{2}"),
-      texte(` (à 2π près) ${COURS_MODELISER}. On ramène φ dans ]−π ; π].`),
+      texte(` (à 2π près) ${COURS_MODELISER_CONTEXTE}. On ramène φ dans ]−π ; π].`),
     ]),
     calcul(sq, lignes),
     resultat(sq, reponse(e, "phi")),
@@ -193,7 +193,7 @@ function etapesSysteme(e: E, sq: string): EtapeCorrection[] {
   };
   return [
     utilise(sq, [
-      texte(`En chaque point, on isole le sinus, puis on prend l'arcsin : l'argument est entre −π/2 et π/2 ${COURS_MODELISER}. On obtient deux équations du premier degré en ω et φ`),
+      texte(`En chaque point, on isole le sinus, puis on prend l'arcsin : l'argument est entre −π/2 et π/2 ${COURS_MODELISER_CONTEXTE}. On obtient deux équations du premier degré en ω et φ`),
       ...(ph === "\\varphi" ? [texte(".")] : [texte(" ; on note "), latex("\\varphi_0"), texte(" la valeur de φ qui donne ces arguments (elle sera ramenée dans ]−π ; π] à la fin).")]),
     ]),
     bloc(d.t1, d.v1, d.alpha1, 1),
@@ -226,7 +226,7 @@ function etapesResolution(e: E, sq: string): EtapeCorrection[] {
   const diff = d.t1 - d.t2;
   const sum = d.t1 + d.t2;
   return [
-    utilise(sq, [texte(`On soustrait les deux équations membre à membre : φ s'élimine et on obtient ω ; on les additionne pour obtenir φ ${COURS_MODELISER}.`)]),
+    utilise(sq, [texte(`On soustrait les deux équations membre à membre : φ s'élimine et on obtient ω ; on les additionne pour obtenir φ ${COURS_MODELISER_CONTEXTE}.`)]),
     calcul(
       sq,
       [
@@ -269,7 +269,7 @@ function etapesFonction(e: E, sq: string): EtapeCorrection[] {
     lignes.push(ligne(`=${d.A}\\sin(\\omega t+\\varphi)${d.b === 0 ? "" : d.b > 0 ? `+${d.b}` : d.b}`, "A et b donnés"), ligne(`\\approx ${rhs}`, "ω et φ de l'étape précédente"));
   }
   return [
-    utilise(sq, d.technique === "b1" ? [texte(`On remplace A, ω et b dans le modèle ; aucune donnée ne fixe la position de la nacelle à t = 0 : φ reste sous forme littérale ${COURS_MODELISER}.`)] : [texte(`On remplace A, ω, φ et b dans le modèle ${COURS_MODELISER}.`)]),
+    utilise(sq, d.technique === "b1" ? [texte(`On remplace A, ω et b dans le modèle ; aucune donnée ne fixe la position de la nacelle à t = 0 : φ reste sous forme littérale ${COURS_MODELISER_CONTEXTE}.`)] : [texte(`On remplace A, ω, φ et b dans le modèle ${COURS_MODELISER_CONTEXTE}.`)]),
     calcul(sq, lignes),
     resultat(sq, reponse(e, "fonctionFinale")),
     ...(d.technique === "b1" ? [piege(sq, [texte("N'invente pas de valeur pour φ : rien dans l'énoncé ne fixe la position de la nacelle à t = 0.")])] : []),
@@ -289,7 +289,7 @@ function etapesArgumentResoudre(e: E, q2: QuestionResoudre, sq: string): EtapeCo
   if (q2.aucuneSolution) {
     lignes.push(ligneM(m, m > 0 ? ">1" : "<-1", "un sinus est toujours compris entre −1 et 1 : aucune solution"));
     return [
-      utilise(sq, [texte(`On pose u = ωt + φ et on isole le sinus ${COURS_MODELISER} ; un sinus reste toujours entre −1 et 1.`)]),
+      utilise(sq, [texte(`On pose u = ωt + φ et on isole le sinus ${COURS_EQUATION_ARGUMENT} ; un sinus reste toujours entre −1 et 1.`)]),
       calcul(sq, lignes),
       resultat(sq, reponse(e, "argumentResoudre")),
     ];
@@ -304,7 +304,7 @@ function etapesArgumentResoudre(e: E, q2: QuestionResoudre, sq: string): EtapeCo
     ligne(`\\approx ${n4(Math.PI - alpha)}+2k\\pi`),
   );
   return [
-    utilise(sq, [texte(`On pose u = ωt + φ et on isole le sinus ; puis deux angles supplémentaires ont le même sinus ${COURS_MODELISER} : `), latex("\\sin u=m\\iff u=\\arcsin m+2k\\pi"), texte(" ou "), latex("u=\\pi-\\arcsin m+2k\\pi"), texte(".")]),
+    utilise(sq, [texte(`On pose u = ωt + φ et on isole le sinus ; puis deux angles supplémentaires ont le même sinus ${COURS_EQUATIONS_BASE} : `), latex("\\sin u=m\\iff u=\\arcsin m+2k\\pi"), texte(" ou "), latex("u=\\pi-\\arcsin m+2k\\pi"), texte(".")]),
     calcul(sq, lignes),
     resultat(sq, reponse(e, "argumentResoudre")),
     piege(sq, [texte("Deux séries de solutions : n'oublie pas u = π − arcsin m + 2kπ.")]),
@@ -324,7 +324,7 @@ function lignesIsolerT(U: string, P: string, Pfois: string, c: number, p: number
 
 function etapesIsolerT(e: E, sq: string, series: { U: string; c: number }[], P: string, Pfois: string, p: number, phase: PhaseModelisationSinusoide): EtapeCorrection[] {
   return [
-    utilise(sq, [texte(`Dans chaque série, on remplace u par ωt + φ, on retranche φ, puis on divise tout par ω — la constante et la période ${COURS_MODELISER}.`)]),
+    utilise(sq, [texte(`Dans chaque série, on remplace u par ωt + φ, on retranche φ, puis on divise tout par ω — la constante et la période ${COURS_EQUATION_ARGUMENT}.`)]),
     ...series.map((s, i) => calcul(sq, lignesIsolerT(s.U, P, Pfois, s.c, p), [], series.length > 1 ? `${i === 0 ? "1ʳᵉ" : "2ᵉ"} série` : "Calcul")),
     resultat(sq, reponse(e, phase)),
     piege(sq, [texte("La période se divise aussi par ω : diviser seulement la constante donne de fausses solutions.")]),
@@ -363,7 +363,7 @@ function etapesSolutions(e: E, sq: string, series: { U: string; c: number }[], P
 
 function etapesPoserExtremum(e: E, sq: string): EtapeCorrection[] {
   return [
-    utilise(sq, [texte("Un maximum correspond à sin u = 1, un minimum à sin u = −1 ; réunies, les deux séries donnent un extremum tous les π "), texte(COURS_MODELISER), texte(".")]),
+    utilise(sq, [texte("Un maximum correspond à sin u = 1, un minimum à sin u = −1 ; réunies, les deux séries donnent un extremum tous les π "), texte(COURS_EXTREMUMS_SINUSOIDE), texte(".")]),
     calcul(sq, [
       ligne("u=\\dfrac{\\pi}{2}+2k\\pi", "maximums : sin u = 1"),
       ligne("u=-\\dfrac{\\pi}{2}+2k\\pi", "minimums : sin u = −1"),
@@ -389,7 +389,7 @@ function etapesIsolerSin(e: E, q3: QuestionInequation, sq: string): EtapeCorrect
   }
   lignes.push(ligne(`m=${fractionM(q3.k, b, A)}`, "valeur visée pour le sinus"), ligneM(m, suffixe, justification));
   return [
-    utilise(sq, [texte(`On pose u = ωt + φ et on isole le sinus ${COURS_MODELISER} ; comme sin u reste entre −1 et 1, si |m| > 1 l'inéquation est toujours vraie ou jamais vraie.`)]),
+    utilise(sq, [texte(`On pose u = ωt + φ et on isole le sinus ${COURS_INEQUATIONS} ; comme sin u reste entre −1 et 1, si |m| > 1 l'inéquation est toujours vraie ou jamais vraie.`)]),
     calcul(sq, lignes),
     resultat(sq, reponse(e, "isolerSinInequation")),
   ];
@@ -407,7 +407,7 @@ function etapesResoudreU(e: E, q3: QuestionInequation, sq: string): EtapeCorrect
   if (q3.sens === "le") lignes.push(ligne(`\\pi-\\alpha\\approx ${n4(q3.borneInfU)}`, "borne de gauche"));
   lignes.push(ligne(`${d}\\approx ${n4(q3.borneSupU)}`, "borne de droite"));
   return [
-    utilise(sq, [texte(`Sur le cercle trigonométrique, ${q3.sens === "ge" ? "sin u ≥ m sur l'arc qui contient π/2, de arcsin m à π − arcsin m" : "sin u ≤ m sur l'arc complémentaire, de π − arcsin m à 2π + arcsin m"} ${COURS_MODELISER}.`)]),
+    utilise(sq, [texte(`Sur le cercle trigonométrique, ${q3.sens === "ge" ? "sin u ≥ m sur l'arc qui contient π/2, de arcsin m à π − arcsin m" : "sin u ≤ m sur l'arc complémentaire, de π − arcsin m à 2π + arcsin m"} ${COURS_INEQUATIONS}.`)]),
     calcul(sq, lignes),
     resultat(sq, reponse(e, "resoudreUInequation")),
     piege(sq, [texte("Choisis le bon arc du cercle : pour ≥, celui qui contient π/2 ; pour ≤, l'arc complémentaire.")]),
@@ -417,7 +417,7 @@ function etapesResoudreU(e: E, q3: QuestionInequation, sq: string): EtapeCorrect
 function etapesIsolerTInequation(e: E, q3: QuestionInequation, sq: string): EtapeCorrection[] {
   const { g, d } = bornesU(q3);
   return [
-    utilise(sq, [texte(`Sur chaque borne, t = (u − φ)/ω : on retranche φ, puis on divise par ω > 0 (l'ordre des bornes est conservé) ${COURS_MODELISER}.`)]),
+    utilise(sq, [texte(`Sur chaque borne, t = (u − φ)/ω : on retranche φ, puis on divise par ω > 0 (l'ordre des bornes est conservé) ${COURS_INEQUATIONS}.`)]),
     calcul(sq, [
       ligne(`t_g=\\dfrac{${g}-\\varphi}{\\omega}`, "borne de gauche"),
       ligne(`\\approx ${n4(q3.borneInfT)}`, "ω et φ non arrondis"),
@@ -447,7 +447,7 @@ function etapesListerIntervalles(e: E, q3: QuestionInequation, sq: string): Etap
     );
   }
   return [
-    utilise(sq, [texte(`On ajoute à l'intervalle [t_g ; t_d] des multiples de la période T = 2π/ω et on garde ce qui tombe dans la fenêtre [0 ; ${nombreLatex(q3.fenetre, 2).replace("{,}", ",")}] ${COURS_MODELISER}.`)]),
+    utilise(sq, [texte(`On ajoute à l'intervalle [t_g ; t_d] des multiples de la période T = 2π/ω et on garde ce qui tombe dans la fenêtre [0 ; ${nombreLatex(q3.fenetre, 2).replace("{,}", ",")}] ${COURS_INEQUATIONS}.`)]),
     calcul(sq, lignes),
     resultat(sq, reponse(e, "listerIntervallesInequation", " ∪ ")),
   ];
