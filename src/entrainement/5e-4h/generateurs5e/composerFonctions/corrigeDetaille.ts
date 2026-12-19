@@ -8,7 +8,7 @@ import { formatConditionLatex, formatTermesConditionsLatex } from "../../ui5e/fo
 import { formatEnsembleReelLatex } from "../../ui5e/formatDomaineDefinition";
 import { finaliserCorrige, sansDoublons } from "../../ui5e/corrigeTrigonometrie1";
 import {
-  COURS_COMPOSER,
+  COURS_DOMAINE_COMPOSEE,
   ensembleDepuisPredicat,
   etudeTrinome,
   ensFacteur,
@@ -229,7 +229,7 @@ function etapeFormule(dir: CompositionDirigee, l: string): EtapeCorrection[] {
     blocs.push(calcul(l, assemble, [], "Assemblage"));
   }
   return [
-    utilise(l, [f(`${composeeLatex(dir)}=${ext}\\big(${gx}\\big)`), t(" : dans "), f(`${ext}(x)`), t(", on remplace chaque "), f("x"), t(" par l'expression de "), f(gx), t(`, puis on simplifie ${COURS_COMPOSER}.`)]),
+    utilise(l, [f(`${composeeLatex(dir)}=${ext}\\big(${gx}\\big)`), t(" : dans "), f(`${ext}(x)`), t(", on remplace chaque "), f("x"), t(" par l'expression de "), f(gx), t(`, puis on simplifie ${COURS_DOMAINE_COMPOSEE}.`)]),
     ...blocs,
     resultat(l, [f(expressionLatex(dir))]),
     piege(l, [t("Ne pas confondre "), f(`${ext}\\big(${int}(x)\\big)`), t(" et "), f(`${int}\\big(${ext}(x)\\big)`), t(" : la fonction écrite à droite ("), f(int), t(") est appliquée en premier.")]),
@@ -526,7 +526,7 @@ function etapeConditions(dir: CompositionDirigee, l: string): EtapeCorrection[] 
   const blocs: Bloc[] = [...dExt.blocs.map((b) => ({ ...b, label: b.label ?? `Domaine de ${ext}` })), { intro: [], lignes, label: "Condition" }];
   if (conds.length > 1) blocs.push({ intro: [t("Les deux bornes donnent deux conditions :")], lignes: conds.map((c, i) => ligne(c, i === 0 ? "première condition" : "seconde condition")) });
   return [
-    utilise(l, [t("Pour que "), f(`${ext}\\big(${intN}(x)\\big)`), t(" existe, "), f(`${intN}(x)`), t(" doit appartenir au domaine de "), f(ext), t(" : on résout d'abord les conditions d'existence de "), f(ext), t(` ${COURS_COMPOSER}.`)]),
+    utilise(l, [t("Pour que "), f(`${ext}\\big(${intN}(x)\\big)`), t(" existe, "), f(`${intN}(x)`), t(" doit appartenir au domaine de "), f(ext), t(" : on résout d'abord les conditions d'existence de "), f(ext), t(` ${COURS_DOMAINE_COMPOSEE}.`)]),
     ...blocsVersEtapes(l, blocs),
     resultat(l, etListe(conds)),
   ];
@@ -537,7 +537,7 @@ function etapeC1(dir: CompositionDirigee, l: string): EtapeCorrection[] {
   const intN = dir.nomInterieure;
   const d = domaineFonction(dir.interieure, intN);
   return [
-    utilise(l, [t("Première condition : "), f("x"), t(" appartient au domaine de "), f(intN), t(` (radicande positif ou nul, dénominateur non nul) ${COURS_COMPOSER}.`)]),
+    utilise(l, [t("Première condition : "), f("x"), t(" appartient au domaine de "), f(intN), t(` (radicande positif ou nul, dénominateur non nul) ${COURS_DOMAINE_COMPOSEE}.`)]),
     ...blocsVersEtapes(l, d.blocs),
     resultat(l, [f(`\\operatorname{dom}${intN}=${ens(dir.interieure.domaine)}`)]),
   ];
@@ -558,10 +558,10 @@ function etapeC2(dir: CompositionDirigee, l: string): EtapeCorrection[] {
     utilise(l, [
       t(
         typeInt === "racineSurFraction"
-          ? `${intN}(x) est un quotient : là où son dénominateur est positif, on multiplie par lui puis on élève au carré (deux membres positifs) ; là où il est négatif, ${intN}(x) est négatif ${COURS_COMPOSER}.`
+          ? `${intN}(x) est un quotient : là où son dénominateur est positif, on multiplie par lui puis on élève au carré (deux membres positifs) ; là où il est négatif, ${intN}(x) est négatif ${COURS_DOMAINE_COMPOSEE}.`
           : seuilNegatif
-            ? `${intN}(x) est une racine carrée, donc positive ou nulle : face à un seuil négatif, on conclut par le signe, sans élever au carré ; face à un seuil positif, élever au carré ne change pas le sens ${COURS_COMPOSER}.`
-            : `${intN}(x) est une racine carrée, donc positive, et le seuil est positif : élever au carré ne change pas le sens ${COURS_COMPOSER}.`,
+            ? `${intN}(x) est une racine carrée, donc positive ou nulle : face à un seuil négatif, on conclut par le signe, sans élever au carré ; face à un seuil positif, élever au carré ne change pas le sens ${COURS_DOMAINE_COMPOSEE}.`
+            : `${intN}(x) est une racine carrée, donc positive, et le seuil est positif : élever au carré ne change pas le sens ${COURS_DOMAINE_COMPOSEE}.`,
       ),
     ]),
     ...blocsVersEtapes(l, blocs),
@@ -602,7 +602,7 @@ function etapeDomaine(dir: CompositionDirigee, l: string, avecPiege: boolean): E
   return [
     utilise(l, [
       f(`\\operatorname{dom}(${nomC})`),
-      t(" : les "), f("x"), t(" du domaine de "), f(intN), t(" dont l'image "), f(`${intN}(x)`), t(" appartient au domaine de "), f(ext), t(` — une double condition, puis l'intersection ${COURS_COMPOSER}.`),
+      t(" : les "), f("x"), t(" du domaine de "), f(intN), t(" dont l'image "), f(`${intN}(x)`), t(" appartient au domaine de "), f(ext), t(` — une double condition, puis l'intersection ${COURS_DOMAINE_COMPOSEE}.`),
     ]),
     ...blocsVersEtapes(l, blocs),
     resultat(l, [f(`\\operatorname{dom}(${nomC})=${ens(dir.domaine)}`)]),

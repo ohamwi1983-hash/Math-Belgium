@@ -27,6 +27,8 @@
  *     blocs repliés ouverts (`ouvrir`).
  *   CHAPITRE_VERIF=derivees … : même contrôle pour le 5e (4h) « Dérivées et applications » redécoupé en 18 points (19/12/2026) ;
  *     blocs repliés ouverts (`ouvrir`).
+ *   CHAPITRE_VERIF=composees … : même contrôle pour le 5e (4h) « Fonctions : rappels et compléments » redécoupé en 10 points,
+ *     introduction comprise (19/12/2026) ; blocs repliés ouverts (`ouvrir`).
  * Carte, les 11 points, Réviser, S'entraîner — 390 × 844 et 1 280 × 800, clair et sombre : aucun « $ » visible, aucune
  * formule KaTeX en erreur, aucun débordement horizontal, 0 erreur console. Captures (panneaux fermés) : carte après (et avant
  * si le build d'avant est donné), points 6 à 9 sur téléphone et ordinateur (complexes : points 1 à 10, et 2, 3, 9 sur téléphone).
@@ -235,6 +237,17 @@ const CONFIGS = {
     // la chaîne, concavité), blocs repliés ouverts.
     captures: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
     telephone: [0, 8, 10],
+    ouvrir: true,
+  },
+  composees: {
+    annee: '5e-4h',
+    ch: '/5e-4h/fonctions-composees',
+    points: ['vocabulaire-fonction', 'domaine', 'composer-deux-fonctions', 'ordre-composition', 'decomposer-fonction', 'domaine-composee', 'graphique', 'isoler-reinjecter', 'operations-fonctions', 'cout-recette-profit'],
+    partie: /décrire une fonction et son domaine/i,
+    // Captures : tous les points (8 nés du redécoupage, 2 gardés qui gagnent un bloc) sur ordinateur ; trois sur téléphone
+    // (vocabulaire, somme de fonctions, entreprise : figures et exemples longs), blocs repliés ouverts.
+    captures: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    telephone: [0, 8, 9],
     ouvrir: true,
   },
 }

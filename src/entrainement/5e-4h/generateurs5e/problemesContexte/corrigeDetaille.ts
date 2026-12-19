@@ -24,7 +24,7 @@ import {
   volumeKPiLatex,
 } from "../../ui5e/formatProblemesContexte";
 import { finaliserCorrige, sansDoublons } from "../../ui5e/corrigeTrigonometrie1";
-import { COURS_CONTEXTE, etudeTrinome, etListe, jf, nb, t, f } from "../../ui5e/corrigeFonctions1";
+import { COURS_COUT_RECETTE, COURS_ISOLER_REINJECTER, COURS_OPERATIONS_FONCTIONS, etudeTrinome, etListe, jf, nb, t, f } from "../../ui5e/corrigeFonctions1";
 import { coeffA, coeffB, coutTotalTheorique } from "./scenarioB";
 import { hauteurCylindre } from "./scenarioA";
 import { chiffreAffaires, coutTotal } from "./scenarioC";
@@ -138,12 +138,12 @@ function correctionA1(e: ExerciceScenarioAConteneur, r: RetenusContexte): EtapeC
   const hRet = hauteurCylindre(V, xRet);
   const hExacte = Math.abs(hRet - Math.round(hRet)) < 1e-9;
   return [
-    utilise(la, [t("Contenance d'un cylindre "), f("V=\\pi r^2 h"), t(", aire des deux bases "), f("2\\pi r^2"), t(", aire latérale "), f("2\\pi r\\cdot h"), t(` (périmètre × hauteur) ${COURS_CONTEXTE}.`)]),
+    utilise(la, [t("Contenance d'un cylindre "), f("V=\\pi r^2 h"), t(", aire des deux bases "), f("2\\pi r^2"), t(", aire latérale "), f("2\\pi r\\cdot h"), t(` (périmètre × hauteur) ${COURS_ISOLER_REINJECTER}.`)]),
     calcul(la, tab),
     resultat(la, etListe(formatTermesTableauA(e))),
     piege(la, [t("On calcule l'aire latérale avec h non arrondi ; on n'arrondit qu'à la fin (à l'unité).")]),
     // b) Généralisation.
-    utilise(lb, [t(`Mêmes formules, avec le rayon x à la place d'un rayon donné ; V reste un paramètre ${COURS_CONTEXTE}.`)]),
+    utilise(lb, [t(`Mêmes formules, avec le rayon x à la place d'un rayon donné ; V reste un paramètre ${COURS_ISOLER_REINJECTER}.`)]),
     calcul(lb, [
       ligne("V=\\pi x^2\\cdot h(x)", "contenance"),
       ligne("h(x)=\\dfrac{V}{\\pi x^2}", jf("on divise par ", { l: "\\pi x^2" })),
@@ -155,7 +155,7 @@ function correctionA1(e: ExerciceScenarioAConteneur, r: RetenusContexte): EtapeC
     resultat(lb, etListe(formatTermesFormulesGeneralisationA())),
     piege(lb, [t("Garder V comme paramètre : les expressions valent pour toute contenance.")]),
     // c) Égalité des aires.
-    utilise(lc, [t("On pose "), f("f(x)=g(x)"), t(" et on isole "), f("x"), t(" : on obtient une équation du type "), f("x^3=c"), t(` ${COURS_CONTEXTE}.`)]),
+    utilise(lc, [t("On pose "), f("f(x)=g(x)"), t(" et on isole "), f("x"), t(" : on obtient une équation du type "), f("x^3=c"), t(` ${COURS_OPERATIONS_FONCTIONS}.`)]),
     calcul(lc, [
       ligne("f(x)=g(x)"),
       ligne("\\iff \\dfrac{2V}{x}=2\\pi x^2", "on remplace f et g"),
@@ -167,12 +167,12 @@ function correctionA1(e: ExerciceScenarioAConteneur, r: RetenusContexte): EtapeC
     resultat(lc, [f(formatTermeXEgaliteAiresA(e)), t(" cm")]),
     piege(lc, [t("Le rayon où les deux aires sont égales n'est pas celui qui minimise la quantité totale de matériau.")]),
     // d) Lecture du minimum.
-    utilise(ld, [t("Le rayon qui minimise "), f("(f+g)(x)"), t(` est l'abscisse du point le plus bas de sa courbe ${COURS_CONTEXTE}.`)]),
+    utilise(ld, [t("Le rayon qui minimise "), f("(f+g)(x)"), t(` est l'abscisse du point le plus bas de sa courbe ${COURS_OPERATIONS_FONCTIONS}.`)]),
     { ...calcul(ld, [ligne(`x=${Math.round(e.xOptimal)}`, "abscisse du point le plus bas de la courbe verte (sur une ligne du quadrillage)")]), figureHtml: grapheA1(e, true) },
     resultat(ld, [f(formatTermeXOptimalA(e)), t(" cm")]),
     piege(ld, [t("On lit le minimum de "), f("f+g"), t(", pas l'intersection des courbes de "), f("f"), t(" et de "), f("g"), t(".")]),
     // e) Justification.
-    utilise(le, [t("On reprend "), f("h(x)=\\dfrac{V}{\\pi x^2}"), t(" au rayon lu, puis on compare au diamètre "), f("2x"), t(` ${COURS_CONTEXTE}.`)]),
+    utilise(le, [t("On reprend "), f("h(x)=\\dfrac{V}{\\pi x^2}"), t(" au rayon lu, puis on compare au diamètre "), f("2x"), t(` ${COURS_OPERATIONS_FONCTIONS}.`)]),
     calcul(le, [
       ligne(`h(${xRet})=\\dfrac{${VL}}{\\pi\\cdot ${xRet}^2}=\\dfrac{${nombreLatex(k, 0)}}{${xRet * xRet}}${hExacte ? "=" : "\\approx "}${nombreLatex(hRet, 2)}`, "au rayon lu"),
       ligne(`2x=2\\cdot ${xRet}=${2 * xRet}`, "le diamètre"),
@@ -208,14 +208,14 @@ function correctionA2(e: ExerciceScenarioAStockCommande): EtapeCorrection[] {
   const etude = etudeTrinome(trinome);
   const x0 = e.xIntersection;
   return [
-    utilise(la, [f("f(x)=ax+b"), t(" : "), f("a"), t(" est la variation de "), f("f"), t(" divisée par celle de "), f("x"), t(" ; "), f("g(x)=\\dfrac{k}{x}"), t(` : un relevé donne k ${COURS_CONTEXTE}.`)]),
+    utilise(la, [f("f(x)=ax+b"), t(" : "), f("a"), t(" est la variation de "), f("f"), t(" divisée par celle de "), f("x"), t(" ; "), f("g(x)=\\dfrac{k}{x}"), t(` : un relevé donne k ${COURS_COUT_RECETTE}.`)]),
     calcul(la, aCalc, [], "Coefficient a"),
     calcul(la, bCalc, [], "Constante b"),
     calcul(la, kCalc, [], "Constante k"),
     resultat(la, etListe(formatTermesFormulesGeneralisationSimpleA(e))),
     verification(la, [t("Second relevé : "), f(`f(${r2.x})=${nb(e.a)}\\cdot ${r2.x}+${nb(e.b)}=${d(r2.f)}`), t(" et "), f(`g(${r2.x})=\\dfrac{${nb(e.k)}}{${r2.x}}=${d(r2.g)}`), t(".")]),
     piege(la, [t("k se calcule par "), f("x\\cdot g(x)"), t(", pas par "), f("\\dfrac{g(x)}{x}"), t(".")]),
-    utilise(lb, [t("On pose "), f("f(x)=g(x)"), t(" et on multiplie par x (positif) : équation du second degré, résolue par Δ ; seule la solution positive a un sens "), t(COURS_CONTEXTE), t(".")]),
+    utilise(lb, [t("On pose "), f("f(x)=g(x)"), t(" et on multiplie par x (positif) : équation du second degré, résolue par Δ ; seule la solution positive a un sens "), t(COURS_OPERATIONS_FONCTIONS), t(".")]),
     calcul(lb, [
       ligne("f(x)=g(x)"),
       ligne(`\\iff ${coef}x+${e.b}=\\dfrac{${e.k}}{x}`, "on remplace f et g"),
@@ -225,7 +225,7 @@ function correctionA2(e: ExerciceScenarioAStockCommande): EtapeCorrection[] {
     calcul(lb, [...etude.lignes, ligne(`x=${x0}`, "la solution négative est rejetée : une taille de lot est positive")], [], "Résolution"),
     resultat(lb, [f(formatTermeIntersectionSimpleA(e)), t(` ${e.contexte.unite}`)]),
     verification(lb, [f(`f(${x0})=${nb(e.a)}\\cdot ${x0}+${nb(e.b)}=${e.a * x0 + e.b}`), t(" et "), f(`g(${x0})=\\dfrac{${e.k}}{${x0}}=${nb(e.k / x0)}`), t(" : les deux coûts sont égaux.")]),
-    utilise(lc, [t("Le coût total minimal se lit au point le plus bas de la courbe de "), f("f+g"), t(` ${COURS_CONTEXTE}.`)]),
+    utilise(lc, [t("Le coût total minimal se lit au point le plus bas de la courbe de "), f("f+g"), t(` ${COURS_OPERATIONS_FONCTIONS}.`)]),
     { ...calcul(lc, [ligne(`x=${Math.round(e.xExtremum)}`, "abscisse du point le plus bas de la courbe verte (sur une ligne du quadrillage)")]), figureHtml: grapheA2(e, true) },
     resultat(lc, [f(formatTermeExtremumSimpleA(e)), t(` ${e.contexte.unite}`)]),
     piege(lc, [t("Le lot où les deux coûts sont égaux n'est pas celui qui minimise le coût total : on lit le minimum de "), f("f+g"), t(", pas l'intersection de "), f("f"), t(" et "), f("g"), t(".")]),
@@ -325,21 +325,21 @@ function correctionB(e: ExerciceScenarioB, r: RetenusContexte): EtapeCorrection[
     return sansDoublons(lignes);
   };
   return [
-    utilise(la, [t("Le coût total vaut le coût unitaire multiplié par x : "), f(`${latexFormuleFB(e.modele).replace(/^f\(x\)=/, "\\text{cu}(x)\\times x=")}`), t(`. Chaque relevé donne une équation en a et b ${COURS_CONTEXTE}.`)]),
+    utilise(la, [t("Le coût total vaut le coût unitaire multiplié par x : "), f(`${latexFormuleFB(e.modele).replace(/^f\(x\)=/, "\\text{cu}(x)\\times x=")}`), t(`. Chaque relevé donne une équation en a et b ${COURS_COUT_RECETTE}.`)]),
     calcul(la, sys),
     resultat(la, etListe(formatTermesSystemeBLatex(e))),
     piege(la, [t("Le relevé donne le coût unitaire : on le multiplie par x avant de l'égaler au coût total.")]),
-    utilise(lb, [t(`Système de deux équations du premier degré : on élimine une inconnue en soustrayant les équations${n.transformation ? ` (après avoir ${n.transformation.replace("on multiplie", "multiplié").replace("on divise", "divisé")})` : ""}, puis on remplace ${COURS_CONTEXTE}.`)]),
+    utilise(lb, [t(`Système de deux équations du premier degré : on élimine une inconnue en soustrayant les équations${n.transformation ? ` (après avoir ${n.transformation.replace("on multiplie", "multiplié").replace("on divise", "divisé")})` : ""}, puis on remplace ${COURS_COUT_RECETTE}.`)]),
     calcul(lb, depart, [], "Système"),
     ...(n.lignes.length ? [calcul(lb, n.lignes, [t(n.transformation ? `Pour éliminer une inconnue, ${n.transformation} :` : "")], "Mise en forme")] : []),
     calcul(lb, elimination, [], "Élimination"),
     calcul(lb, substitution, [], "Substitution"),
     resultat(lb, [f(formatTermeABLatex(a, b))]),
     verification(lb, [t("Dans l'équation (2) : "), f(`${substitue(p2.x, a, b)}=${d(F(p2))}`), t(", c'est bien le coût total du second relevé.")]),
-    utilise(lc, [t("On remplace a et b par leurs valeurs dans "), f(latexFormuleFB(e.modele)), t(` ${COURS_CONTEXTE}.`)]),
+    utilise(lc, [t("On remplace a et b par leurs valeurs dans "), f(latexFormuleFB(e.modele)), t(` ${COURS_COUT_RECETTE}.`)]),
     calcul(lc, [ligne(latexFormuleFB(e.modele), "forme du coût total"), ligne(`=${formatTermeFormuleBLatex(aR, bR, e.modele).replace(/^f\(x\)=/, "")}`, jf("avec ", { l: `a=${d(aR)}` }, " et ", { l: `b=${d(bR)}` }))]),
     resultat(lc, [f(formatTermeFormuleBLatex(aR, bR, e.modele))]),
-    utilise(ld, [t("On remplace "), f("x"), t(" par la valeur demandée dans "), f("f(x)"), t(` ${COURS_CONTEXTE}.`)]),
+    utilise(ld, [t("On remplace "), f("x"), t(" par la valeur demandée dans "), f("f(x)"), t(` ${COURS_COUT_RECETTE}.`)]),
     calcul(ld, evaluation(e.xEval1), [], `Pour x = ${e.xEval1}`),
     calcul(ld, evaluation(e.xEval2), [], `Pour x = ${e.xEval2}`),
     resultat(ld, [...etListe(formatTermesEvaluationBLatex(e, aR, bR)), t(" (en centaines d'euros)")]),
@@ -365,14 +365,14 @@ function correctionC(e: ExerciceScenarioC): EtapeCorrection[] {
   const formeCV: Record<string, string> = { racineCarree: "k\\sqrt{x}", racineCubique: "k\\sqrt[3]{x}", carre: "kx^2", cube: "kx^3" };
   const valeurEn1: Record<string, string> = { racineCarree: "k\\sqrt{1}", racineCubique: "k\\sqrt[3]{1}", carre: "k\\cdot 1^2", cube: "k\\cdot 1^3" };
   return [
-    utilise(la, [f("\\text{CT}(x)=\\text{CF}+\\text{CV}(x)+\\text{CP}(x)"), t(` : on additionne le coût fixe et les deux coûts de la ligne du tableau ${COURS_CONTEXTE}.`)]),
+    utilise(la, [f("\\text{CT}(x)=\\text{CF}+\\text{CV}(x)+\\text{CP}(x)"), t(` : on additionne le coût fixe et les deux coûts de la ligne du tableau ${COURS_COUT_RECETTE}.`)]),
     calcul(la, lignesDepuisChaine(formatTermesLectureC(e)[0]!, ["coût fixe et ligne du tableau", "on additionne"])),
     resultat(la, [f(premierEtDernier(formatTermesLectureC(e)[0]!)), t(" milliers d'euros")]),
-    utilise(lb, [t("Coût moyen par unité : "), f("\\text{CM}=\\dfrac{\\text{CT}(x)}{x}"), t(` ; CT est en milliers d'euros, on le multiplie par 1 000 pour l'avoir en euros ${COURS_CONTEXTE}.`)]),
+    utilise(lb, [t("Coût moyen par unité : "), f("\\text{CM}=\\dfrac{\\text{CT}(x)}{x}"), t(` ; CT est en milliers d'euros, on le multiplie par 1 000 pour l'avoir en euros ${COURS_COUT_RECETTE}.`)]),
     calcul(lb, lignesDepuisChaine(sansEuro(formatTermeCoutMoyenC(e)), ["coût total en euros, divisé par le nombre d'unités"])),
     resultat(lb, [f(premierEtDernier(sansEuro(formatTermeCoutMoyenC(e)))), t(" €")]),
     piege(lb, [t("Le tableau est en milliers d'euros : sans la multiplication par 1 000, le coût moyen est mille fois trop petit.")]),
-    utilise(lc, [t(`CV a l'${allure[e.formeCV]} ; CP est une droite qui passe par l'origine. La ligne `), f("x=1"), t(` du tableau donne les coefficients ${COURS_CONTEXTE}.`)]),
+    utilise(lc, [t(`CV a l'${allure[e.formeCV]} ; CP est une droite qui passe par l'origine. La ligne `), f("x=1"), t(` du tableau donne les coefficients ${COURS_COUT_RECETTE}.`)]),
     calcul(lc, [
       ligne(`\\text{CV}(x)=${formeCV[e.formeCV]}`, allure[e.formeCV]),
       ligne(`\\text{CV}(1)=${valeurEn1[e.formeCV]}=k`, "en x = 1"),
@@ -381,11 +381,11 @@ function correctionC(e: ExerciceScenarioC): EtapeCorrection[] {
       ligne(`m=\\text{CP}(1)=${d(ligne1.cp)}`, "ligne x = 1 du tableau"),
     ]),
     resultat(lc, etListe(formatTermesReconnaissanceC(e))),
-    utilise(ld, [t("Bénéfice "), f("=\\text{CA}(x)-\\text{CT}(x)"), t(` ; un résultat négatif est une perte ${COURS_CONTEXTE}.`)]),
+    utilise(ld, [t("Bénéfice "), f("=\\text{CA}(x)-\\text{CT}(x)"), t(` ; un résultat négatif est une perte ${COURS_COUT_RECETTE}.`)]),
     calcul(ld, [ligne(`\\text{CT}(${e.xBenefice})=${d(e.cf)}+${d(lb_.cv)}+${d(lb_.cp)}`, "coût fixe et ligne du tableau"), ligne(`=${d(ctB)}`)], [], "Coût total"),
     calcul(ld, lignesDepuisChaine(formatTermeBeneficeC(e), ["chiffre d'affaires du tableau, coût total calculé", "on soustrait"]), [], "Bénéfice"),
     resultat(ld, [f(premierEtDernier(formatTermeBeneficeC(e))), t(" milliers d'euros")]),
-    utilise(le, [t("L'entreprise devient rentable quand le chiffre d'affaires dépasse le coût total : seuil = abscisse du point où les courbes de "), f("\\text{CA}"), t(" et de "), f("\\text{CT}"), t(` se croisent ${COURS_CONTEXTE}.`)]),
+    utilise(le, [t("L'entreprise devient rentable quand le chiffre d'affaires dépasse le coût total : seuil = abscisse du point où les courbes de "), f("\\text{CA}"), t(" et de "), f("\\text{CT}"), t(` se croisent ${COURS_COUT_RECETTE}.`)]),
     { ...calcul(le, [ligne(formatTermeSeuilC(e), "abscisse du croisement des courbes rose et verte")]), figureHtml: grapheC(e, true) },
     resultat(le, [f(formatTermeSeuilC(e))]),
     ...verificationSeuilC(e, le),

@@ -7,6 +7,13 @@ export const FORMULES_5E: BanqueFormules = {
 
   // ── Ch. 1 — Fonctions : rappels et compléments ─────────────────────────────────────────────────
   'fonctions-composees': {
+    'vocabulaire-fonction': [
+      {
+        id: r`zéros et ordonnée à l'origine`,
+        enonce: r`Comment trouve-t-on les zéros d'une fonction $f$ ? Et son ordonnée à l'origine ? Où les lit-on sur sa courbe ?`,
+        corrige: r`Zéros : les solutions de $f(x) = 0$, abscisses des points où la courbe coupe l'axe des $x$. Ordonnée à l'origine : $f(0)$, hauteur du point où la courbe coupe l'axe des $y$.`,
+      },
+    ],
     domaine: [
       {
         id: r`dénominateur : $D(x) \neq 0$`,
@@ -34,33 +41,37 @@ export const FORMULES_5E: BanqueFormules = {
         corrige: r`L'ensemble des valeurs $f(x)$ atteintes quand $x$ parcourt $\operatorname{dom} f$ ; sur un graphique, la projection de la courbe sur l'axe des $y$.`,
       },
     ],
-    decomposer: [
+    'composer-deux-fonctions': [
       {
         id: r`$(f\circ g)(x) = f(g(x))$`,
         enonce: r`Donne la définition de $(f\circ g)(x)$. Laquelle des deux fonctions agit en premier ?`,
         corrige: r`$(f\circ g)(x) = f(g(x))$ : $g$ agit en premier, $f$ en second.`,
       },
+    ],
+    'ordre-composition': [
       {
         id: r`$f(x) = mx + p$, $g(x) = m'x + p'$ : $(f\circ g)(x) = mm'x + (mp' + p)$`,
         enonce: r`Pour $f(x) = mx + p$ et $g(x) = m'x + p'$, donne $(f\circ g)(x)$. Quel type de fonction obtient-on, et quelle est sa pente ?`,
         corrige: r`$(f\circ g)(x) = mm'x + (mp' + p)$ : une fonction affine, de pente $mm'$ (produit des pentes).`,
       },
       {
+        id: r`$(f\circ g)\circ h = f\circ(g\circ h)$`,
+        enonce: r`Que peut-on dire de $(f\circ g)\circ h$ et de $f\circ(g\circ h)$ ? Peut-on échanger l'ordre des fonctions dans une composée ?`,
+        corrige: r`$(f\circ g)\circ h = f\circ(g\circ h)$ (associativité) : seule la place des parenthèses est libre, jamais l'ordre des fonctions.`,
+      },
+    ],
+    'decomposer-fonction': [
+      {
         id: r`décomposer : repérer la dernière opération effectuée, l’éplucher, recommencer`,
         enonce: r`Comment décompose-t-on une écriture composée $h(x)$ en fonctions de référence ?`,
         corrige: r`On repère la dernière opération effectuée, on l'« épluche », puis on recommence sur ce qui reste ; chaque étage est une fonction de référence (affine, polynôme simple, puissance, racine, inverse, valeur absolue).`,
       },
     ],
-    composer: [
+    'domaine-composee': [
       {
         id: r`$\operatorname{dom}(f\circ g) = \{x \in \operatorname{dom} g : g(x) \in \operatorname{dom} f\}$`,
         enonce: r`Exprime le domaine de $f\circ g$ à l'aide de $\operatorname{dom} g$ et de $\operatorname{dom} f$. Que se passe-t-il si l'image de $g$ n'a aucun point commun avec $\operatorname{dom} f$ ?`,
         corrige: r`$\operatorname{dom}(f\circ g) = \{x \in \operatorname{dom} g : g(x) \in \operatorname{dom} f\}$ (les deux conditions à la fois) ; sinon $\operatorname{dom}(f\circ g) = \varnothing$ : la composée n'est définie nulle part.`,
-      },
-      {
-        id: r`$(f\circ g)\circ h = f\circ(g\circ h)$`,
-        enonce: r`Que peut-on dire de $(f\circ g)\circ h$ et de $f\circ(g\circ h)$ ? Peut-on échanger l'ordre des fonctions dans une composée ?`,
-        corrige: r`$(f\circ g)\circ h = f\circ(g\circ h)$ (associativité) : seule la place des parenthèses est libre, jamais l'ordre des fonctions.`,
       },
     ],
     graphique: [
@@ -70,17 +81,26 @@ export const FORMULES_5E: BanqueFormules = {
         corrige: r`$(g\circ f)(a) = g(f(a))$ : on lit $f(a)$ sur $C_f$, puis on reporte cette valeur sur l'axe des $x$ de $C_g$. Elle n'existe pas si $f(a)$ sort du domaine de $g$ (une portion simplement non tracée n'est pas « n'existe pas »).`,
       },
     ],
-    contexte: [
+    'isoler-reinjecter': [
       {
         id: r`$h(r) = \dfrac{V}{\pi r^2}$`,
         enonce: r`Un cylindre fermé a pour volume $V$ et pour rayon $r$. Exprime sa hauteur $h(r)$, puis son aire totale $A(r)$.`,
         corrige: r`$h(r) = \dfrac{V}{\pi r^2}$ ; $A(r) = 2\pi r^2 + 2\pi r \cdot h(r) = 2\pi r^2 + \dfrac{2V}{r}$.`,
+      },
+    ],
+    'operations-fonctions': [
+      {
+        id: r`$(f+g)(x) = f(x) + g(x)$`,
+        enonce: r`Comment définit-on la somme $f + g$ et le quotient $\dfrac{f}{g}$ de deux fonctions ? Quel est leur domaine ?`,
+        corrige: r`$(f+g)(x) = f(x) + g(x)$ et $\left(\dfrac{f}{g}\right)(x) = \dfrac{f(x)}{g(x)}$. $f + g$ est définie sur l'intersection des domaines de $f$ et de $g$ ; pour $\dfrac{f}{g}$, il faut en plus $g(x) \neq 0$.`,
       },
       {
         id: r`$A(r) = 2\pi r^2 + \dfrac{2V}{r}$`,
         enonce: r`Pour un cylindre fermé de volume $V$ donné, quelle relation entre la hauteur $h$ et le rayon $r$ rend l'aire totale minimale ? Pour quel rayon ?`,
         corrige: r`L'aire est minimale quand $h = 2r$, en $r = \sqrt[3]{\dfrac{V}{2\pi}}$.`,
       },
+    ],
+    'cout-recette-profit': [
       {
         id: r`$c(x) = \dfrac{C(x)}{x}$`,
         enonce: r`Le coût total de production de $x$ objets vaut $C(x)$. Comment obtient-on le coût unitaire $c(x)$ ? De quoi se compose le coût total ?`,

@@ -2462,15 +2462,21 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
   ]
  },
  "5e-4h/fonctions-composees": {
-  "avant": [
-   {
-    "nom": "Projections : domaine et image",
-    "tag": "projections-domaine-image-widget"
-   }
-  ],
   "points": [
    {
     "n": 1,
+    "id": "vocabulaire-fonction",
+    "titre": "Vocabulaire",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "Projections : domaine et image",
+      "tag": "projections-domaine-image-widget"
+     }
+    ]
+   },
+   {
+    "n": 2,
     "id": "domaine",
     "titre": "Domaine de définition",
     "exercices": [
@@ -2499,18 +2505,10 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 2,
-    "id": "decomposer",
-    "titre": "Composer, décomposer",
+    "n": 3,
+    "id": "composer-deux-fonctions",
+    "titre": "Composer deux fonctions",
     "exercices": [
-     {
-      "titre": "Décomposer une fonction composée",
-      "code": "5gen2",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/5e-4h/5gen2"
-     },
      {
       "titre": "Composée en un point",
       "code": "5gen60",
@@ -2528,7 +2526,24 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      {
       "nom": "Composer en un point",
       "tag": "composer-en-un-point-widget"
-     },
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "id": "ordre-composition",
+    "titre": "L'ordre compte",
+    "exercices": [
+     {
+      "titre": "Composer des polynômes",
+      "code": "5gen61",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-4h/5gen61"
+     }
+    ],
+    "ateliers": [
      {
       "nom": "F∘g = g∘f ?",
       "tag": "commutent-affines-widget"
@@ -2540,8 +2555,24 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 3,
-    "id": "composer",
+    "n": 5,
+    "id": "decomposer-fonction",
+    "titre": "Décomposer",
+    "exercices": [
+     {
+      "titre": "Décomposer une fonction composée",
+      "code": "5gen2",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-4h/5gen2"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 6,
+    "id": "domaine-composee",
     "titre": "Domaine d'une composée",
     "exercices": [
      {
@@ -2551,14 +2582,6 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
        "Appliquer"
       ],
       "href": "/entrainement/5e-4h/5gen3"
-     },
-     {
-      "titre": "Composer des polynômes",
-      "code": "5gen61",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/5e-4h/5gen61"
      },
      {
       "titre": "Domaine d’une composée par l’image",
@@ -2585,7 +2608,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 4,
+    "n": 7,
     "id": "graphique",
     "titre": "Lecture graphique",
     "exercices": [
@@ -2622,9 +2645,28 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 5,
-    "id": "contexte",
+    "n": 8,
+    "id": "isoler-reinjecter",
     "titre": "Fonctions en contexte",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "Le bidon optimal",
+      "tag": "bidon-optimal-widget"
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "id": "operations-fonctions",
+    "titre": "Somme, produit, quotient",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 10,
+    "id": "cout-recette-profit",
+    "titre": "Coût, recette, bénéfice",
     "exercices": [
      {
       "titre": "Problèmes-contexte",
@@ -2636,10 +2678,6 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
      }
     ],
     "ateliers": [
-     {
-      "nom": "Le bidon optimal",
-      "tag": "bidon-optimal-widget"
-     },
      {
       "nom": "Le seuil de rentabilité",
       "tag": "seuil-rentabilite-widget"

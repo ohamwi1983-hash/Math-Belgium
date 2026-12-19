@@ -229,5 +229,8 @@
   ["\\ln(x) + \\log(x)","l n de x plus log de x"],
   ["\\sum_{k=0}^{n} C_n^k","somme pour k allant de 0 à n, de C n k"],
   ["e^{x} + 1","e exposant x, plus 1"],
-  ["e^{x+1}","e exposant x plus 1"]
+  ["e^{x+1}","e exposant x plus 1"],
+  ["(f+g)(x) = f(x) + g(x)","parenthèse, f plus g, fin de parenthèse, de x égale f de x plus g de x"],
+  ["\\left(\\dfrac{f}{g}\\right)(x) = \\dfrac{f(x)}{g(x)}","parenthèse, f sur g, fin de parenthèse, de x égale f de x sur g de x"],
+  ["(a+b)(a-b)","parenthèse, a plus b, fin de parenthèse, fois, parenthèse, a moins b, fin de parenthèse"]
 ]

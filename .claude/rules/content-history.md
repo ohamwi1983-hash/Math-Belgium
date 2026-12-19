@@ -16,6 +16,10 @@ paths:
   Descriptions de carte en Unicode (f∘g, ∞), jamais de `$…$`. Détail : `.claude/rules/feuilles-evaluations.md`,
   « 5e ch. 1, lot G ».
   - **Encarts, second lot (14/12/2026)** : +1 « À quoi ça sert ? » au point 2 (`decomposer`, bon de réduction avant ⁄ après la TVA : $f\circ g \ne g\circ f$), ajouté en fin de point (aucun rang décalé).
+  - **Redécoupage en 10 points (19/12/2026)** : l'introduction devient le point 1 `vocabulaire-fonction` ; les points `decomposer`,
+    `composer` et `contexte` n'existent plus (héritiers principaux `composer-deux-fonctions`, `domaine-composee`, `isoler-reinjecter`)
+    — voir la section « 5e (4h), Chapitre 1 — Fonctions : rappels et compléments : redécoupage en 10 points » ; les « § n » de
+    cette entrée parlent des anciens points.
 - **4e, Chapitre 1 — La fonction du second degré** (`fonction-second-degre`) : migré en intégralité
   depuis l'artifact d'origine. A nécessité, découverts en cours de migration (absents du schéma
   initial) : les kinds `list`, `signTable`, `illustrationGroup`, `video`, et les deux kinds
@@ -6400,6 +6404,106 @@ sous-titre, aucun tirage, aucune réponse attendue, aucune banque vrai ⁄ faux 
 - **5e (4h), phrases oubliées** (mêmes textes que les copies 5e (6h)) : 5gen65, 5gen24 (aides, retours, piège, grille papier), leurre
   `szPointVide` du détective 5gen67 — corrigés pareil. Non touché (redécoupage en cours ailleurs) : astuce « On le décide par le test
   du numérateur » de `5e-4h/derivees-applications.ts` ; laissé (pas faux) : « (test du numérateur) » de la synthèse 5e (4h).
+
+## 5e (4h), Chapitre 1 — Fonctions : rappels et compléments : redécoupage en 10 points sur les synthèses du manuel (19/12/2026)
+
+Dix-septième chapitre redécoupé (même mécanisme, `content-authoring.md`, « Redécouper un chapitre »), troisième de la 5e (4h) et
+deuxième (après la 4e « Caractéristiques ») dont l'INTRODUCTION devient un point. Introduction « Avant de commencer : une
+fonction, c'est une machine » (10 blocs) + 5 points → 10 points, sur les synthèses S1–S5 du manuel 5e (4h) (chapitre « Fonctions :
+rappels et compléments », p. 81–94 : introduction, explorations 1–3, synthèses p. 86–89, exercices 1–9). Trois anciens points
+éclatés (`decomposer`, 24 blocs, en 3 ; `composer`, 23 blocs, en 2 ; `contexte`, 16 blocs, en 3) ; `domaine` et `graphique` gardent
+leur id et leurs blocs aux mêmes rangs.
+- **Introduction : option A** (vrai point). Ses 10 blocs (distributeur, machine, Euler, « trois mots », projection sur les axes,
+  atelier, évaluer) forment le début du point 1 `vocabulaire-fonction` (origines « intro:n », `anciensIds: ['intro']`, mêmes
+  rangs) : c'est exactement la synthèse S1 (vocabulaire), rien ne se perd. Corrections `intro/…` traduites ; un « Mon ordre des
+  points » d'avant range ce point en tête (`placerHeritiersIntroduction` : aucun point ne le précède). Non traduisible (voulu) :
+  aucune progression ni séance n'existait pour l'introduction, le point 1 démarre « non vu ».
+- **Plan** : « Décrire une fonction et son domaine » : 1 `vocabulaire-fonction` (S1 : introduction + définitions, zéros,
+  ordonnée à l'origine), 2 `domaine` (GARDÉ, S2) ; « Composer et décomposer » : 3 `composer-deux-fonctions`
+  (`anciensIds: ['decomposer']`, S4 : vidéo, machines, chaussettes, piège 5 ⁄ 9, ateliers, « g après f », carte 5gen60),
+  4 `ordre-composition` (S4 « f∘g ≠ g∘f » : expressions, affines, ateliers, TVA, associativité, pipe, carte 5gen61), 5
+  `decomposer-fonction` (S5 : sous-titre « Décomposer » en tête, méthode, 3 et 4 étages, Leibniz, carte 5gen2), 6
+  `domaine-composee` (`anciensIds: ['composer']`, S4 domaine : substituer, double condition, démonstration, domaines non vide et
+  vide, ateliers, cartes 5gen3 et 5gen62) ; « Sur un graphique, en contexte » : 7 `graphique` (GARDÉ), 8 `isoler-reinjecter`
+  (`anciensIds: ['contexte']`, bidon, domaine physique, chaîne de montage), 9 `operations-fonctions` (S3 : somme, produit,
+  quotient ; la démonstration « le bidon le moins coûteux », une SOMME de deux aires), 10 `cout-recette-profit` (sous-titre
+  « coût unitaire » et la suite : quotient, R∘q, deux relevés, seuil de rentabilité, atelier, carte 5gen5). 109 anciens blocs
+  (10 + 99) répartis sans perte (ordre relatif gardé dans chaque héritier), 109 identiques, 0 retouché, 25 nouveaux.
+- **Choix** : ORDRE fixé pour qu'un « Mon ordre des points » d'avant redonne l'ordre du site : `ordre-composition` hérite de
+  `decomposer` ET de `composer` (rang du premier cité) ; si le domaine d'une composée venait avant la décomposition, l'ordre
+  d'avant traduit donnerait 3, 5, 6, 4. Le manuel met S5 (décomposer) après S4 : la décomposition passe donc avant le domaine d'une
+  composée (l'ancien ordre du site aussi : `decomposer` avant `composer`). S3 (opérations) n'avait aucun bloc à lui : le point
+  9 reprend la démonstration du bidon (une somme 2πr² + 2V⁄r), qui lui revient par le sens, et hérite ainsi de `contexte` — il se
+  range entre le bidon et l'entreprise, où il sert (aire totale = somme, bénéfice = différence, coût unitaire = quotient), au lieu
+  d'un point sans héritage rangé à la fin. Héritiers principaux : le point 3 (titre, vidéo, phrase 1 de « L'essentiel », carte 0
+  de `decomposer`), le point 6 (« L'essentiel », « En trois phrases », sous-titre et titre court de `composer` en entier), le point
+  8 (vidéo, phrases 1 et 2 de « L'essentiel » de `contexte`). Aucun texte d'avant retouché : chaque « ci-dessus » reste vrai dans
+  son nouveau point (piège 5 ⁄ 9 et atelier « machine à composer » ensemble au point 3). Aucun sous-titre renommé.
+- **Ajouts depuis le manuel** (25 blocs, 13 cartes, 2 questions « Formule », 3 de compréhension, français facile, aucune phrase
+  ni figure du manuel, 38 contrôles sympy dans `calculs.py` du dossier de travail) : point 1 — définitions (S1 : au plus une image,
+  variable, graphique y = f(x), zéro « on dit aussi racine », ordonnée à l'origine), exemple « zéros et ordonnée à l'origine sur une
+  courbe » ((x + 2)(x − 1)(x − 3)⁄3 : −2, 1, 3 ; f(0) = 2 ; f(2) = −4⁄3, figure), attention « zéro ou ordonnée à l'origine ? » ;
+  point 2 — exemple « six fonctions, six domaines » (ex. 1 : polynôme, ∛(2x − 6), 5⁄(x² − 4x), √(9 − 3x), √((x − 4)⁄(x + 1)) contre
+  √(x − 4)⁄(x + 1)) ; point 3 — « g après f » et la condition sur les domaines (S4), exemple « des images en chaîne, quand c'est
+  possible » (exploration 2 B : 4 − 2x et √x, h(3) n'existe pas) ; point 4 — paragraphe d'entrée ; point 5 — intuition « une
+  calculatrice très simple » (exploration 3 : √(3x + 4) en 7), exemple « un calcul à la main révèle les étages » (S5 : 1⁄(2x + 1)²
+  en 1,5 = 0,0625) ; point 6 — exemple « x² et √x dans les deux ordres » (S4 ex. 2 : |x| sur ℝ, x sur [0 ; +∞[) et faux ⁄ juste
+  « √(x²) = x » ; point 7 — attention « la première lecture peut déjà échouer » (ex. 6) ; point 8 — exemple « un prix de vente qui
+  dépend d'un prix d'achat » (exploration 2 A, à nous : 15x + 40, puis 1,8c, 27x + 72) ; point 9 — définitions, figure de la somme
+  (√(x + 1) et x − 2, empilement 2 + 1 = 3), exemple « domaines d'une somme, d'un produit et d'un quotient », attention
+  « l'intersection, jamais la réunion », sous-titre, figure « bidon de 1 000 cm³ » (B, L, A = B + L) et piège « le minimum d'une
+  somme n'est pas au croisement » (ex. 9 : croisement r ≈ 6,83 cm, A ≈ 586 cm² ; minimum r ≈ 5,42 cm, A ≈ 554 cm²) ; point 10 —
+  paragraphe, définitions (coût total, recette, bénéfice ⁄ profit, seuil de rentabilité, profit marginal, coût unitaire ;
+  exploration 1), exemple « des tasses » (à nous : 2,40 €, 540 €, 6 € ; seuil 150 tasses, profit marginal 3,60 €, coût unitaire
+  6 € au seuil, sous 4 € dès 338 tasses, figure R, C, B = R − C). Synthèse (+ 2 items : vocabulaire ; somme, produit, quotient),
+  formulaire (profit marginal à la fin d'un groupe ; groupe « Vocabulaire et opérations » à la fin), lexique (+ « profit
+  marginal »). Déjà au site, donc pas repris : décomposer en étages (S5), f∘g ≠ g∘f (S4), domaine d'une composée, (√x)² et
+  t² (démonstration), lecture graphique (ex. 6), coût unitaire par deux relevés (ex. 7), seuil de rentabilité (ex. 8), bidon
+  (ex. 9 : exemple, atelier, démonstration sans dérivée).
+- **Erreurs ⁄ imprécisions du manuel** (non reprises) : p. 89 (S5) « 1⁄17,576 ≈ 0,0269 » (1⁄2,6³ = 1⁄17,576 ≈ 0,0569 — le site
+  prend 1⁄(2x + 1)² en 1,5, = 0,0625) ; p. 87 fig. 5, étiquette « g(x) = 2√x + 1 » pour une courbe qui commence en x = −1 (c'est
+  2√(x + 1)) ; p. 87, « le radicand doit être positif » (positif OU NUL, comme la CE écrite juste après) ; « R₀ » (le site écrit
+  ℝ \ {0}) ; p. 92 ex. 7, tableau qui ne suit pas a + b⁄q (a = 623, b = 1 802 : 923,3 pour 6 unités, le manuel écrit 926 ; 848,3
+  contre 852 ; 4 unités : 1 073,5) ; p. 91 « Domaine de definition » ; numérotation « 4.1 … 4.8 », renvois « fig. », « Synthèses …
+  Exercices … ». Vérifiés exacts : exploration 1 (seuil 260 jouets ; coût unitaire < 2 € dès 538, 1 612⁄3 ≈ 537,3), S2 (dom
+  ℝ \ {−2 ; 2}, [−3⁄2 ; +∞[), S4 (√(3x − 1) sur [1⁄3 ; +∞[, 3√x − 1 sur ℝ⁺ ; |x| et x), ex. 9 (croisement ≈ 8,6 cm, minimum
+  ≈ 6,8 cm pour 2 l).
+- **Suivi** : lexique (30 `etape` reportées, dont 4 nouvelles : image, graphe, projection et évaluer, de l'ancienne introduction, vont au point 1 avec zéro et ordonnée à l'origine) ;
+  `generateursPilote.ts` (5gen60 → 3, 5gen61 → 4, 5gen2 → 5, 5gen3 ⁄ 5gen62 → 6, 5gen5 → 10 ; lignes rangées dans l'ordre des
+  points) ; thèmes vrai ⁄ faux (`decomposition` → 5, libellé « Décomposition » ; `composition` et `domaineComposee` → 6 (point de
+  5gen3) ; `problemesContexte` → 10, libellé « Problèmes en contexte » ; les thèmes du point gardé `domaine` ne bougent pas) ;
+  `ENONCES_DEMONSTRATION` par point (+ 8 énoncés) ; compréhension (ordre f∘g → 3, décomposer → 5, domaine d'une composée → 6,
+  domaine physique et aire latérale → 8 ; + 2 au point 9, + 1 au point 10) ; « Formule » (ids gardés : f∘g → 3, affines et
+  associativité → 4, décomposer → 5, dom(f∘g) → 6, h(r) → 8, A(r) minimale → 9, c(x) et B(x) → 10 ; + 2 nouvelles aux points 1 et
+  9) ; liens des dérivées PAR SENS (l'entrée « indispensable » de la règle de la chaîne scindée : composer → 3, décomposer → 5 ;
+  bidon → 8 ; coût unitaire et bénéfice → 10 ; `#domaine` gardé : rien à suivre dans les limites) ; `purs-derivees.mjs` ramène
+  ces deux cibles nouvelles à `#contexte` avant de comparer (`versAvantComp`) ; renvois des corrigés PAR SENS : jeu de 10
+  constantes dans `ui5e/corrigeFonctions1.ts` (`COURS_VOCABULAIRE_FONCTION` … `COURS_COUT_RECETTE`, une par point), anciennes
+  `COURS_COMPOSER` ⁄ `COURS_GRAPHIQUE` ⁄ `COURS_CONTEXTE` retirées, `COURS_DOMAINE` et `COURS_DECOMPOSER` GARDÉES pour les seules
+  copies 5e (6h) qui les importent (56gen1, 56gen2 : leurs numéros visent leur propre chapitre) ; 5gen1 → 2, 5gen2 → 5 (« h après
+  g » : le calcul suivi pas à pas), 5gen3 → 6, 5gen4 → 7, 5gen5 par ligne (bidon → 8 ; aires égales, minimum de f + g, hauteur =
+  diamètre → 9 ; coûts → 10) ; renvois écrits en clair : 5gen60 (→ 3, → 2), 5gen61 (→ 4), 5gen62 (→ 6, → 2), 5gen63 (→ 3, → 7),
+  détective 5gen58 (→ 2, « points 2 et 9 » pour le domaine d'une somme, → 6, → 3, → 7). 5gen59 garde « (cours, point 1) » : la
+  projection sur les axes est maintenant au point 1 (même numéro, nouveau sens). 56gen54 (copie 5e (6h) de 5gen3) : ses constantes
+  locales visent son propre chapitre, rien à changer. Lecture en mots : `(f + g)(x)`, `(f·g)(x)`, `(f⁄g)(x)` se lisaient « …, fin
+  de parenthèse, fois x » ; règle `operationDeFonctions` de `lectureFormules.ts` (« …, fin de parenthèse, de x »), + 3 cas figés.
+- **Preuves** : `scripts/verif-revision-points/purs-composees.mjs` (610 contrôles), `navigateur-composees.mjs` (33
+  contrôles : ancienne progression, anciennes adresses, page de classe et plan d'avant, carnet, ordre des points 0023 avec le point
+  né de l'introduction en tête, annotations de projection ; classe 5e A) et `chapitre.mjs` avec `CHAPITRE_VERIF=composees`
+  (255 contrôles : 390 ⁄ 1 280, clair ⁄ sombre, 0 « $ », 0 erreur KaTeX, 0 débordement, 0 erreur console). Aussi :
+  build complet (144 pages), `verifier-correspondance-points` (20 chapitres, 55 anciens points), `verifier-liens-chapitres`,
+  `controle:lisibilite`, `controle:lecture` (67 074 formules), `test:lecture` (234 ⁄ 234), `verifier-enonces-evaluation`, guide
+  (`verif-guide` 1 417, `verif-contenu` 539, `verif-galeries` 225), `tester-page-classe-eleve` (82), `verif-enonce-complet/lancer.mjs`
+  (41), `verif-renumerotation/verif-generateurs.mjs --ids` des 12 générateurs du chapitre (24 : renvois traduits sous un ordre
+  inversé), `verif-espace/verif.mjs` (382) et `verif-pas-compris.mjs` (863) sur un build de test, les 20 `purs*.mjs` (dont `purs-limites` 583 et `purs-derivees` 1 013) et
+  `ajouts-calcul-vectoriel.mjs` (471) l'un après l'autre (0 échec). Relu sur les captures : étiquette « zéros » qui touchait la
+  courbe (point 1), graduations 1 et −1 sous les courbes de la somme retirées (point 9), courbes du bidon qui montaient dans le nom
+  de l'axe (`xMin` relevé), étiquettes « B = L » et « B = R − C » posées sur un trait puis déplacées, « seuil : 150 tasses » sous
+  les graduations, « € » renvoyé à la ligne (espace insécable), quatre formules nouvelles qui défilaient à 390 px coupées en
+  deux (domaines de la somme et du produit, bénéfice et coût par tasse, contrôle de la décomposition). Non relancé : `verif-eleve/verif-parcours-b.mjs` (sa fixture ne cite
+  pas ce chapitre). Défaut déjà là, laissé (blocs gardés à l'identique) : « 108,90 € » et « 111 € » de l'encart TVA peuvent passer à la
+  ligne avant « € » (espace ordinaire) ; à 390 px, la formule « $B(x) = 16x - (0{,}1x^2 + 6x + 160) = …$ » de l'exemple « bénéfice et
+  seuil de rentabilité » défile.
 
 ## 5e (4h), Chapitre 2 — lots B, C et D de l'audit (générateurs 5gen6–5gen13)
 

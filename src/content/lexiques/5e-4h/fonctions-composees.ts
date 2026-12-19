@@ -3,34 +3,38 @@ import type { MotDuCours } from '../../types'
 /**
  * « Mots du cours » du chapitre 5e (4h) « Fonctions : rappels et compléments » (français simple, 01/12/2026).
  * Définitions SIMPLES (1 ou 2 phrases courtes), exemples tirés du chapitre quand c'est possible, `etape` =
- * section où le mot est expliqué (bouton « Revoir le point n » ; absent pour « Avant de commencer »).
+ * section où le mot est expliqué (bouton « Revoir le point n »). Redécoupage du 19/12/2026 : l'ancienne introduction est le point 1.
  * Voir `.claude/rules/content-authoring.md`, « Français simple et mots du cours ».
  */
 export const lexiqueFonctionsComposees: MotDuCours[] = [
-  // Avant de commencer : la machine
+  // Point 1 : le vocabulaire (ancienne introduction « la machine »)
   {
     mot: 'image',
     formes: ['images', 'ensemble image'],
     definition: 'L\'ensemble de toutes les valeurs $f(x)$ que la fonction atteint, noté $\\operatorname{Im} f$. L\'image d\'un nombre a, c\'est le nombre $f(a)$.',
     exemple: 'Pour $f(x) = x^2 - 2x$ : $\\operatorname{Im} f = [-1\\,;\\,+\\infty[$.',
+    etape: 'vocabulaire-fonction',
   },
   {
     mot: 'graphe',
     formes: ['graphes'],
     definition: 'L\'ensemble des points $(x\\,;\\,f(x))$ : la courbe de la fonction. On le note $C_f$.',
     exemple: 'Le point $(3\\,;\\,3)$ est sur le graphe de $f(x) = x^2 - 2x$.',
+    etape: 'vocabulaire-fonction',
   },
   {
     mot: 'projection',
     formes: ['projections', 'projeter', 'projetant', 'projette'],
     definition: 'Projeter une courbe sur un axe, c\'est ramener chacun de ses points tout droit jusqu\'à cet axe.',
     exemple: 'La projection de la courbe sur l\'axe des y donne $\\operatorname{Im} f$.',
+    etape: 'vocabulaire-fonction',
   },
   {
     mot: 'évaluer',
     formes: ['évalue', 'évaluée', 'évaluant'],
     definition: 'Évaluer f en une valeur, c\'est remplacer x par cette valeur et faire le calcul.',
     exemple: 'Évaluer $f(x) = x^2 - 2x$ en 3 donne $f(3) = 3$.',
+    etape: 'vocabulaire-fonction',
   },
   {
     mot: 'asymptote',
@@ -44,7 +48,7 @@ export const lexiqueFonctionsComposees: MotDuCours[] = [
     definition: 'Une droite qui frôle une courbe en un point, en suivant sa direction à cet endroit.',
     exemple: 'Leibniz appelait déjà « fonction » une tangente à une courbe.',
   },
-  // Point 1 : le domaine de définition
+  // Point 2 : le domaine de définition
   {
     mot: 'domaine de définition',
     formes: ['domaine', 'domaines', 'domaines de définition'],
@@ -149,7 +153,7 @@ export const lexiqueFonctionsComposees: MotDuCours[] = [
     formes: ['zéros'],
     definition: 'Une valeur de x qui rend une expression égale à 0.',
     exemple: 'Les zéros de $x^2-5x+6$ sont 2 et 3.',
-    etape: 'domaine',
+    etape: 'vocabulaire-fonction',
   },
   {
     mot: 'quotient',
@@ -179,27 +183,27 @@ export const lexiqueFonctionsComposees: MotDuCours[] = [
     exemple: '$x^2-5x+6$ est un polynôme.',
     etape: 'domaine',
   },
-  // Point 2 : composer, décomposer
+  // Points 3 à 5 : composer, l'ordre, décomposer
   {
     mot: 'composer',
     formes: ['composition'],
     pasDans: ['function composition'],
     definition: 'Appliquer deux fonctions l\'une après l\'autre : la sortie de la première devient l\'entrée de la seconde.',
     exemple: 'Composer g puis f donne $(f\\circ g)(x) = f(g(x))$.',
-    etape: 'decomposer',
+    etape: 'composer-deux-fonctions',
   },
   {
     mot: 'composée',
     formes: ['composées', 'fonction composée', 'fonctions composées'],
     definition: 'La fonction obtenue en composant deux fonctions. On la note $f\\circ g$.',
     exemple: 'Avec $f(x) = x+1$ et $g(x) = x^2$ : $(f\\circ g)(2) = f(4) = 5$.',
-    etape: 'decomposer',
+    etape: 'composer-deux-fonctions',
   },
   {
     mot: 'rond',
     definition: 'Le nom du symbole ∘ de la composition. On lit $f\\circ g$ « f rond g ».',
     exemple: '$f\\circ g$ se calcule de droite à gauche : g d\'abord, puis f.',
-    etape: 'decomposer',
+    etape: 'composer-deux-fonctions',
     pasDans: ['rond vide', 'rond plein', 'ronds vides'],
   },
   {
@@ -207,85 +211,85 @@ export const lexiqueFonctionsComposees: MotDuCours[] = [
     formes: ['décomposition', 'décompositions', 'décompose', 'décomposant'],
     definition: 'Retrouver les fonctions simples qui, enchaînées, donnent une écriture composée.',
     exemple: '$h(x) = 5 - \\sqrt[3]{|x|}$ se décompose en $|x|$, puis $\\sqrt[3]{t}$, puis $5 - t$.',
-    etape: 'decomposer',
+    etape: 'decomposer-fonction',
   },
   {
     mot: 'étage',
     formes: ['étages'],
     definition: 'Une des fonctions simples d\'une chaîne de composition.',
     exemple: '$h(x) = \\sqrt{|3x-5|+2}$ a 4 étages.',
-    etape: 'decomposer',
+    etape: 'decomposer-fonction',
   },
   {
     mot: 'fonction extérieure',
     formes: ['fonction la plus extérieure', 'fonctions extérieures'],
     definition: 'La fonction qui agit en dernier. C\'est la toute dernière opération effectuée.',
     exemple: 'Dans $f\\circ g$, la fonction extérieure est f.',
-    etape: 'decomposer',
+    etape: 'decomposer-fonction',
   },
   {
     mot: 'fonction intérieure',
     formes: ['fonctions intérieures'],
     definition: 'La fonction qui agit en premier dans une composée.',
     exemple: 'Dans $f\\circ g$, la fonction intérieure est g.',
-    etape: 'composer',
+    etape: 'domaine-composee',
   },
   {
     mot: 'fonction affine',
     formes: ['fonctions affines', 'affine', 'affines'],
     definition: 'Une fonction du type $mx + p$. Son graphe est une droite.',
     exemple: '$f(x) = 2x + 3$ est une fonction affine.',
-    etape: 'decomposer',
+    etape: 'ordre-composition',
   },
   {
     mot: 'pente',
     formes: ['pentes'],
     definition: 'L\'inclinaison d\'une droite : de combien elle monte quand x augmente de 1. C\'est le nombre m de $mx + p$.',
     exemple: 'La droite de $f(x) = 2x + 3$ a une pente de 2.',
-    etape: 'decomposer',
+    etape: 'ordre-composition',
   },
   {
     mot: 'ordonnée à l\'origine',
     formes: ['ordonnées à l\'origine'],
     definition: 'La hauteur où une droite coupe l\'axe des y. C\'est le nombre p de $mx + p$.',
     exemple: 'La droite de $f(x) = 2x + 3$ a une ordonnée à l\'origine de 3.',
-    etape: 'decomposer',
+    etape: 'vocabulaire-fonction',
   },
   {
     mot: 'translation',
     formes: ['translations'],
     definition: 'Un glissement d\'une courbe, sans la tourner ni la déformer.',
     exemple: '$g(x) = x - 1$ fait glisser toutes les valeurs de 1 vers le bas.',
-    etape: 'decomposer',
+    etape: 'ordre-composition',
   },
-  // Point 3 : composer à partir des expressions
+  // Point 6 : le domaine d'une composée (et l'ordre, point 4)
   {
     mot: 'substituer',
     formes: ['substitution', 'substitue', 'substituant'],
     definition: 'Remplacer une lettre par une expression.',
     exemple: 'Dans $f(t) = t^2 + 1$, substituer $g(x) = 2x-3$ à t donne $(2x-3)^2+1$.',
-    etape: 'composer',
+    etape: 'domaine-composee',
   },
   {
     mot: 'ensemble vide',
     definition: 'L\'ensemble qui ne contient aucun nombre. On le note ∅.',
     exemple: 'Pour $f(x) = \\sqrt{x-10}$ et $g(x) = -x^2$ : $\\operatorname{dom}(f\\circ g) = \\varnothing$.',
-    etape: 'composer',
+    etape: 'domaine-composee',
   },
   {
     mot: 'associative',
     formes: ['associativité'],
     definition: 'La composition est associative : on peut déplacer les parenthèses sans changer le résultat.',
     exemple: '$(f\\circ g)\\circ h = f\\circ(g\\circ h)$.',
-    etape: 'composer',
+    etape: 'ordre-composition',
   },
   {
     mot: 'commutative',
     definition: 'Une opération est commutative si l\'ordre ne compte pas. La composition ne l\'est pas.',
     exemple: '$f\\circ g \\ne g\\circ f$ en général.',
-    etape: 'composer',
+    etape: 'ordre-composition',
   },
-  // Point 4 : lecture graphique
+  // Point 7 : lecture graphique
   {
     mot: 'abscisse',
     formes: ['abscisses'],
@@ -313,72 +317,79 @@ export const lexiqueFonctionsComposees: MotDuCours[] = [
     exemple: 'Si $f(a)$ tombe hors de la portion tracée de $C_g$, on ne peut pas lire $g(f(a))$.',
     etape: 'graphique',
   },
-  // Point 5 : fonctions en contexte
+  // Points 8 à 10 : en contexte, opérations, entreprise
   {
     mot: 'modèle',
     formes: ['modèles', 'modélisé'],
     definition: 'La formule qui décrit une situation réelle.',
     exemple: 'Pour un bidon de 1 000 cm³ : $h(r) = \\dfrac{1\\,000}{\\pi r^2}$, avec $r > 0$.',
-    etape: 'contexte',
+    etape: 'isoler-reinjecter',
   },
   {
     mot: 'aire latérale',
     definition: 'L\'aire du tour d\'un cylindre, sans le fond ni le couvercle.',
     exemple: '$A_{lat}(r) = 2\\pi r \\cdot h(r)$.',
-    etape: 'contexte',
+    etape: 'isoler-reinjecter',
   },
   {
     mot: 'minimum',
     formes: ['minimale', 'minimal'],
     definition: 'La plus petite valeur prise par une fonction.',
     exemple: 'L\'aire du bidon est minimale quand sa hauteur égale son diamètre.',
-    etape: 'contexte',
+    etape: 'operations-fonctions',
   },
   {
     mot: 'coût unitaire',
     formes: ['coûts unitaires'],
     definition: 'Le coût d\'un seul objet : le coût total divisé par le nombre d\'objets.',
     exemple: '$c(x) = \\dfrac{C(x)}{x}$.',
-    etape: 'contexte',
+    etape: 'cout-recette-profit',
   },
   {
     mot: 'coût fixe',
     formes: ['coûts fixes'],
     definition: 'Ce que l\'entreprise paie même si elle ne fabrique rien.',
     exemple: 'Dans $C(x) = 6x + 200$, le coût fixe vaut 200 €.',
-    etape: 'contexte',
+    etape: 'cout-recette-profit',
   },
   {
     mot: 'recette',
     formes: ['recettes'],
     definition: 'L\'argent rapporté par les ventes.',
     exemple: '$R(q) = 12q$ : 12 € par objet vendu.',
-    etape: 'contexte',
+    etape: 'cout-recette-profit',
   },
   {
     mot: 'chiffre d\'affaires',
     definition: 'L\'argent total des ventes, noté CA.',
     exemple: 'À 16 € l\'objet : $CA(x) = 16x$.',
-    etape: 'contexte',
+    etape: 'cout-recette-profit',
   },
   {
     mot: 'bénéfice',
     formes: ['bénéfices'],
     definition: 'Ce qu\'il reste quand on enlève le coût total au chiffre d\'affaires.',
     exemple: '$B(x) = CA(x) - C(x)$.',
-    etape: 'contexte',
+    etape: 'cout-recette-profit',
   },
   {
     mot: 'seuil de rentabilité',
     definition: 'La quantité à partir de laquelle l\'entreprise gagne de l\'argent.',
     exemple: 'Avec $B(x) = -0{,}1x^2 + 10x - 160$, le seuil de rentabilité est de 20 objets.',
-    etape: 'contexte',
+    etape: 'cout-recette-profit',
   },
   {
     mot: 'trinôme',
     formes: ['trinômes'],
     definition: 'Une expression à trois termes, du type $ax^2 + bx + c$.',
     exemple: '$r^2 + r_0 r - 2r_0^2$ est un trinôme en r.',
-    etape: 'contexte',
+    etape: 'operations-fonctions',
+  },
+  {
+    mot: 'profit marginal',
+    formes: ['profits marginaux'],
+    definition: 'Ce que rapporte en plus la vente d\'un objet de plus : $B(x+1) - B(x)$.',
+    exemple: 'Pour les tasses, $B(x) = 3{,}6x - 540$ : le profit marginal vaut $3{,}60$ €.',
+    etape: 'cout-recette-profit',
   },
 ]

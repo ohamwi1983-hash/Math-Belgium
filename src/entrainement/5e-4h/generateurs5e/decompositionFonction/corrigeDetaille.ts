@@ -3,7 +3,7 @@ import { calcul, ligne, piege, resultat, utilise } from "../../../export/corrige
 import type { CoucheGeneree, ExerciceDecompositionFonction, TypeCoucheCatalogue } from "../../core5e/decompositionFonction.types";
 import { labelLigne } from "../../ui5e/formatDecompositionFonction";
 import { finaliserCorrige } from "../../ui5e/corrigeTrigonometrie1";
-import { COURS_DECOMPOSER, jf, t, f, type Fragments } from "../../ui5e/corrigeFonctions1";
+import { COURS_DECOMPOSER_FONCTION, jf, t, f, type Fragments } from "../../ui5e/corrigeFonctions1";
 
 /**
  * Corrigé détaillé « comme au tableau » de 5gen2 (décomposer une fonction composée) — règle
@@ -81,7 +81,7 @@ export function correctionDetailleeDecompositionFonction(e: ExerciceDecompositio
     utilise(L, [
       t("On suit le calcul de "), f("f(x)"), t(" pour un "), f("x"), t(` donné : chaque opération, appliquée au résultat précédent tout entier, est une fonction simple. La plus intérieure est appliquée en premier ; `),
       f("h\\circ g"),
-      t(" se lit « "), f("h"), t(" après "), f("g"), t(` » ${COURS_DECOMPOSER}.`),
+      t(" se lit « "), f("h"), t(" après "), f("g"), t(` » ${COURS_DECOMPOSER_FONCTION}.`),
     ]),
     calcul(L, couches, [t("Une fonction par opération, de l'intérieur vers l'extérieur :")], "Fonctions"),
     calcul(L, recompo, [t("On recompose, une substitution par ligne :")], "Recomposition"),
