@@ -55,7 +55,7 @@ TEMPLATE.innerHTML =
   '.trace{fill:var(--accent,#b65c1f);}' +
   '.pt-vide{fill:var(--surface-2,#f7f9fb);stroke:var(--accent,#b65c1f);stroke-width:2.2;}' +
   '.legende{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:center;font-size:0.8rem;margin:0 0 8px;}' +
-  '.legende span{display:inline-flex;align-items:center;gap:6px;}' +
+  '.legende > span{display:inline-flex;align-items:center;gap:6px;}' +
   '.legende i{display:inline-block;width:20px;height:4px;}' +
   '.valeurs{font-size:1rem;min-height:3.4em;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 8px;}' +
   '</style>' +
