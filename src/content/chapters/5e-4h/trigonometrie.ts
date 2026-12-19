@@ -436,7 +436,7 @@ export const trigonometrie: ChapterContent = {
           steps: [
             {
               tag: 'relier A et s — A = ½r²θ = ½r·(rθ) = ½r·s',
-              text: '$A = \\dfrac{1}{2}r \\cdot s \\iff r = \\dfrac{2A}{s} = \\dfrac{2 \\times 40}{10} = 8$ cm',
+              text: '$A = \\dfrac{1}{2}r \\cdot s$ $\\iff r = \\dfrac{2A}{s} = \\dfrac{2 \\times 40}{10}$ $= 8$ cm',
             },
             { tag: 'angle en radians — θ = s⁄r', text: '$\\theta = \\dfrac{10}{8} = 1{,}25$ rad' },
             { tag: 'vérification avec A = ½r²θ', text: '$A = \\dfrac{1}{2} \\times 8^2 \\times 1{,}25 = 40$ cm²' },
@@ -595,7 +595,7 @@ export const trigonometrie: ChapterContent = {
             "L'aire du cercle moins l'aire du polygone régulier doit valoir exactement $n$ fois l'aire d'un seul segment. " +
             "Ce segment est la région entre un côté et son arc. " +
             "Ici, $6 \\times 1{,}45 \\approx 8{,}70$ cm². " +
-            "Compare avec $\\pi r^2 - \\text{aire hexagone} = 16\\pi - 24\\sqrt{3} \\approx 50{,}27 - 41{,}57 \\approx 8{,}70$ cm² : ça correspond !",
+            "Compare avec $\\pi r^2 - \\text{aire hexagone}$ $= 16\\pi - 24\\sqrt{3}$ $\\approx 50{,}27 - 41{,}57$ $\\approx 8{,}70$ cm² : ça correspond !",
         },
         {
           kind: 'atelier',
@@ -699,7 +699,7 @@ export const trigonometrie: ChapterContent = {
           label: "Rappel — aire d'un segment circulaire",
           items: [
             "Pour un segment circulaire d'angle au centre θ (radians) et de rayon r, pars du secteur. " +
-            "Retire-lui le triangle formé par les deux rayons et la corde : $A_{segment} = \\frac{1}{2}r^2\\theta - \\frac{1}{2}r^2\\sin(\\theta) = \\frac{1}{2}r^2(\\theta - \\sin\\theta)$.",
+            "Retire-lui le triangle formé par les deux rayons et la corde : $A_{segment} = \\frac{1}{2}r^2\\theta - \\frac{1}{2}r^2\\sin(\\theta)$ $= \\frac{1}{2}r^2(\\theta - \\sin\\theta)$.",
           ],
         },
         {
@@ -711,8 +711,8 @@ export const trigonometrie: ChapterContent = {
             'circulaire délimité par la corde [AB], puis la longueur de cette corde.',
           steps: [
             { tag: 'aire du secteur OAB — A = ½r²θ', text: '$A_{secteur} = \\frac{1}{2} \\times 100 \\times \\dfrac{2\\pi}{3} \\approx 104{,}72$ cm²' },
-            { tag: 'aire du triangle OAB — deux côtés r, angle inclus θ : A = ½r²sin(θ)', text: '$A_{triangle} = 50\\sin(120°) = 25\\sqrt{3} \\approx 43{,}30$ cm²' },
-            { tag: 'corde AB — loi des cosinus, AB² = r²+r²−2r²cos(θ)', text: '$AB^2 = 200 \\times (1 - \\cos(120°)) = 200 \\times 1{,}5 = 300$' },
+            { tag: 'aire du triangle OAB — deux côtés r, angle inclus θ : A = ½r²sin(θ)', text: '$A_{triangle} = 50\\sin(120°)$ $= 25\\sqrt{3}$ $\\approx 43{,}30$ cm²' },
+            { tag: 'corde AB — loi des cosinus, AB² = r²+r²−2r²cos(θ)', text: '$AB^2 = 200 \\times (1 - \\cos(120°))$ $= 200 \\times 1{,}5$ $= 300$' },
           ],
           result: {
             tag: 'résultat',
@@ -747,7 +747,7 @@ export const trigonometrie: ChapterContent = {
           label: 'Méthode — retrouver l\'angle au centre à partir de la corde',
           items: [
             'Dans le triangle isocèle formé par les deux rayons et la corde, la loi des ' +
-              'cosinus s\'écrit $c^2 = r^2 + r^2 - 2r^2\\cos\\theta = 2r^2(1-\\cos\\theta)$.',
+              'cosinus s\'écrit $c^2 = r^2 + r^2 - 2r^2\\cos\\theta$ $= 2r^2(1-\\cos\\theta)$.',
             "Utilisée « à l'envers », elle donne l'angle : $\\cos\\theta = 1 - \\dfrac{c^2}{2r^2}$, donc $\\theta = \\arccos\\left(1 - \\dfrac{c^2}{2r^2}\\right)$. " +
             "À la calculatrice, c'est la touche $\\cos^{-1}$, en mode radian pour les aires.",
             'Ensuite seulement, calcule les aires : secteur $\\frac{1}{2}r^2\\theta$, triangle ' +
@@ -794,7 +794,7 @@ export const trigonometrie: ChapterContent = {
           ],
           result: {
             tag: 'surface balayée — grand secteur moins petit secteur',
-            text: '$A = \\dfrac{2500\\pi}{3} - \\dfrac{100\\pi}{3} = 800\\pi \\approx 2513{,}27$ cm²',
+            text: '$A = \\dfrac{2500\\pi}{3} - \\dfrac{100\\pi}{3}$ $= 800\\pi$ $\\approx 2513{,}27$ cm²',
           },
           // Unité = 10 cm. Bras de 0° à 120° autour du pivot O : arcs y = √(r² − x²) de rayons 1 et 5,
           // extrémités (1 ; 0), (5 ; 0), (cos 120° ; sin 120°) = (−0,5 ; 0,866), 5·(…) = (−2,5 ; 4,330).
@@ -840,7 +840,7 @@ export const trigonometrie: ChapterContent = {
             'au centre qui intercepte cette corde, puis l\'aire du segment circulaire ' +
             'correspondant.',
           steps: [
-            { tag: 'loi des cosinus « à l\'envers »', text: '$\\cos\\theta = 1 - \\dfrac{12^2}{2 \\times 10^2} = 1 - 0{,}72 = 0{,}28$' },
+            { tag: 'loi des cosinus « à l\'envers »', text: '$\\cos\\theta = 1 - \\dfrac{12^2}{2 \\times 10^2}$ $= 1 - 0{,}72$ $= 0{,}28$' },
             { tag: 'angle au centre', text: '$\\theta = \\arccos(0{,}28) \\approx 73{,}74° \\approx 1{,}2870$ rad' },
             { tag: 'secteur et triangle', text: '$A_{secteur} = \\frac{1}{2} \\times 100 \\times 1{,}2870 \\approx 64{,}35$ cm² ; $A_{triangle} = 50\\sin\\theta = 50 \\times 0{,}96 = 48$ cm²' },
           ],
@@ -881,8 +881,8 @@ export const trigonometrie: ChapterContent = {
             "Calcule l'aire de la lentille : la région commune aux deux disques.",
           steps: [
             { tag: 'segment du grand cercle (exemple précédent)', text: '$\\theta_1 \\approx 1{,}2870$ rad, $A_{seg,1} \\approx 16{,}35$ cm²' },
-            { tag: 'angle au centre du petit cercle', text: '$\\cos\\theta_2 = 1 - \\dfrac{144}{2 \\times 64} = -0{,}125 \\implies \\theta_2 \\approx 97{,}18° \\approx 1{,}6961$ rad' },
-            { tag: 'segment du petit cercle', text: '$A_{seg,2} = \\frac{1}{2} \\times 64 \\times (1{,}6961 - \\sin\\theta_2) \\approx 54{,}28 - 31{,}75 \\approx 22{,}53$ cm²' },
+            { tag: 'angle au centre du petit cercle', text: '$\\cos\\theta_2 = 1 - \\dfrac{144}{2 \\times 64}$ $= -0{,}125$ $\\implies \\theta_2 \\approx 97{,}18°$ $\\approx 1{,}6961$ rad' },
+            { tag: 'segment du petit cercle', text: '$A_{seg,2} = \\frac{1}{2} \\times 64 \\times (1{,}6961 - \\sin\\theta_2)$ $\\approx 54{,}28 - 31{,}75$ $\\approx 22{,}53$ cm²' },
           ],
           result: { tag: 'lentille — somme des deux segments', text: '$A_{lentille} \\approx 16{,}35 + 22{,}53 = 38{,}88$ cm²' },
           // Corde commune verticale x = 0, de (0 ; −6) à (0 ; 6). O₁ à √(10² − 6²) = 8 à gauche,
@@ -1889,8 +1889,8 @@ export const trigonometrie: ChapterContent = {
             { tag: 'maximum lu : (1,5 ; 5) — minimum lu : (3,5 ; −1)', text: '$A = 3,\\ b = 2$' },
             { tag: 'deux maximums consécutifs : x=1,5 puis x=5,5', text: '$T = 4 \\implies \\omega = \\pi/2$' },
             { tag: 'traversée montante de la ligne moyenne (y=2) en x₀ = 0,5', text: '$\\varphi = -\\omega \\cdot x_0 = -\\pi/4$' },
-            { tag: 'contrôle par le maximum (x_max = 1,5)', text: '$\\varphi = \\dfrac{\\pi}{2} - \\dfrac{\\pi}{2} \\times 1{,}5 = \\dfrac{\\pi}{2} - \\dfrac{3\\pi}{4} = -\\dfrac{\\pi}{4}$ : même valeur, déjà dans $]-\\pi\\,;\\pi]$' },
-            { tag: 'vérification', text: '$f(1{,}5) = 3\\sin\\left(\\dfrac{3\\pi}{4} - \\dfrac{\\pi}{4}\\right) + 2 = 3\\sin\\left(\\dfrac{\\pi}{2}\\right) + 2 = 5$ : c\'est bien le maximum lu' },
+            { tag: 'contrôle par le maximum (x_max = 1,5)', text: '$\\varphi = \\dfrac{\\pi}{2} - \\dfrac{\\pi}{2} \\times 1{,}5$ $= \\dfrac{\\pi}{2} - \\dfrac{3\\pi}{4}$ $= -\\dfrac{\\pi}{4}$ : même valeur, déjà dans $]-\\pi\\,;\\pi]$' },
+            { tag: 'vérification', text: '$f(1{,}5) = 3\\sin\\left(\\dfrac{3\\pi}{4} - \\dfrac{\\pi}{4}\\right) + 2$ $= 3\\sin\\left(\\dfrac{\\pi}{2}\\right) + 2$ $= 5$ : c\'est bien le maximum lu' },
           ],
           result: { tag: 'résultat', text: '$f(x) = 3\\sin(\\dfrac{\\pi}{2}x - \\dfrac{\\pi}{4}) + 2$' },
           illustration: {
@@ -2052,7 +2052,7 @@ export const trigonometrie: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Retour à $x$ : on divise tout par ω, $\\omega x + \\varphi = \\dfrac{\\pi}{2} + k\\pi \\iff ' +
+                'Retour à $x$ : on divise tout par ω, $\\omega x + \\varphi = \\dfrac{\\pi}{2} + k\\pi$ $\\iff ' +
                 'x = \\dfrac{\\pi}{2\\omega} - \\dfrac{\\varphi}{\\omega} + k \\cdot \\dfrac{\\pi}{\\omega}$. Les extremums réunis ' +
                 'reviennent tous les $\\dfrac{\\pi}{\\omega}$, la moitié de la période $T = \\dfrac{2\\pi}{\\omega}$.',
             },
@@ -2371,7 +2371,7 @@ export const trigonometrie: ChapterContent = {
           steps: [
             { tag: 'isoler cos(u), avec u = 3x − π⁄4', text: '$\\cos(u) = \\dfrac{1}{2}$' },
             { tag: 'cercle trigonométrique — cos(u)=1⁄2 : deux familles', text: '$u = \\pi/3 + 2k\\pi$ ou $u = -\\pi/3 + 2k\\pi$' },
-            { tag: 'remplacer u par 3x−π⁄4, isoler x — diviser tout par 3', text: '$3x-\\pi/4 = \\pi/3+2k\\pi \\implies x = 7\\pi/36 + (2\\pi/3)k$' },
+            { tag: 'remplacer u par 3x−π⁄4, isoler x — diviser tout par 3', text: '$3x-\\pi/4 = \\pi/3+2k\\pi$ $\\implies x = 7\\pi/36 + (2\\pi/3)k$' },
             { tag: 'deux familles de solutions dans ℝ', text: '$x = \\dfrac{7\\pi}{36} + \\dfrac{2k\\pi}{3}$ ou $x = -\\dfrac{\\pi}{36} + \\dfrac{2k\\pi}{3}$, $k\\in\\mathbb{Z}$' },
             {
               tag: 'garder celles de [0 ; 2π[ — la période 2π⁄3 tient 3 fois dans un tour',
@@ -2380,7 +2380,7 @@ export const trigonometrie: ChapterContent = {
           ],
           result: {
             tag: 'résultat — 6 solutions dans [0 ; 2π[ (a = 3 : trois tours)',
-            text: '$S = \\left\\{\\dfrac{7\\pi}{36}\\,;\\dfrac{23\\pi}{36}\\,;\\dfrac{31\\pi}{36}\\,;\\dfrac{47\\pi}{36}\\,;\\dfrac{55\\pi}{36}\\,;\\dfrac{71\\pi}{36}\\right\\}$',
+            text: '$S = \\left\\{\\frac{7\\pi}{36}\\,;\\frac{23\\pi}{36}\\,;\\frac{31\\pi}{36}\\,;\\frac{47\\pi}{36}\\,;\\frac{55\\pi}{36}\\,;\\frac{71\\pi}{36}\\right\\}$',
           },
           illustration: {
             kind: 'circleAngles',
@@ -2460,7 +2460,7 @@ export const trigonometrie: ChapterContent = {
           formula: 'Résous $\\tan\\left(2x - \\dfrac{\\pi}{3}\\right) = 1$ dans $[0\\,;2\\pi[$.',
           steps: [
             { tag: 'u = 2x − π⁄3 : tan(u) = 1, une seule famille (période π)', text: '$u = \\dfrac{\\pi}{4} + k\\pi$' },
-            { tag: 'revenir à x — diviser tout par 2', text: '$2x = \\dfrac{\\pi}{4} + \\dfrac{\\pi}{3} + k\\pi = \\dfrac{7\\pi}{12} + k\\pi \\implies x = \\dfrac{7\\pi}{24} + \\dfrac{k\\pi}{2}$' },
+            { tag: 'revenir à x — diviser tout par 2', text: '$2x = \\dfrac{\\pi}{4} + \\dfrac{\\pi}{3} + k\\pi$ $= \\dfrac{7\\pi}{12} + k\\pi$ $\\implies x = \\dfrac{7\\pi}{24} + \\dfrac{k\\pi}{2}$' },
             { tag: 'garder celles de [0 ; 2π[ — k = 0, 1, 2, 3', text: '$\\dfrac{7\\pi}{24},\\ \\dfrac{19\\pi}{24},\\ \\dfrac{31\\pi}{24},\\ \\dfrac{43\\pi}{24}$ (pour $k = 4$ : $\\dfrac{55\\pi}{24} > 2\\pi$)' },
             { tag: 'valeurs interdites', text: 'aucune de ces valeurs ne donne $u = \\dfrac{\\pi}{2} + k\\pi$ (on a toujours $u = \\dfrac{\\pi}{4} + k\\pi$) : toutes sont acceptées' },
           ],
@@ -2501,7 +2501,7 @@ export const trigonometrie: ChapterContent = {
             ['$\\tan(ax+b) = c$', 'une seule famille, période $\\pi/a$ ; valeurs interdites', '« tangente — une seule famille » (point [[#equation-argument]])'],
             ['$A \\cdot B = 0$', 'chaque facteur nul, réunion des solutions', '« produit nul »'],
             ['facteur commun ($\\cos^2 x - c\\cos x = 0$)', 'mettre en évidence, jamais diviser', '« à factoriser d\'abord »'],
-            ['$\\sin^2$ et $\\cos$ mélangés', '$\\sin^2 + \\cos^2 = 1$, poser $t$, rejeter $|t| > 1$', '« une racine à rejeter »'],
+            ['$\\sin^2$ et $\\cos$ mélangés', '$\\sin^2 + \\cos^2$ $= 1$, poser $t$, rejeter $|t| > 1$', '« une racine à rejeter »'],
             ['$\\cos(A) = \\sin(B)$, $\\tan(A) = -\\tan(B)$', 'même fonction des deux côtés, égaler les arguments', '« convertir, puis égaler »'],
           ],
         },
@@ -2521,7 +2521,7 @@ export const trigonometrie: ChapterContent = {
           formula: 'Résous $\\sin(x)\\cdot\\left(2\\cos(x)-1\\right) = 0$ dans $[0\\,;2\\pi[$.',
           steps: [
             { tag: 'premier facteur nul', text: '$\\sin(x) = 0 \\implies x = 0$ ou $x = \\pi$' },
-            { tag: 'second facteur nul', text: '$2\\cos(x) - 1 = 0 \\iff \\cos(x) = \\dfrac{1}{2} \\implies x = \\dfrac{\\pi}{3}$ ou $x = \\dfrac{5\\pi}{3}$' },
+            { tag: 'second facteur nul', text: '$2\\cos(x) - 1 = 0$ $\\iff \\cos(x) = \\dfrac{1}{2}$ $\\implies x = \\dfrac{\\pi}{3}$ ou $x = \\dfrac{5\\pi}{3}$' },
           ],
           result: { tag: 'réunion des deux facteurs', text: '$S = \\left\\{0\\,;\\dfrac{\\pi}{3}\\,;\\pi\\,;\\dfrac{5\\pi}{3}\\right\\}$' },
         },
@@ -2570,7 +2570,7 @@ export const trigonometrie: ChapterContent = {
           badge: 'une racine à rejeter',
           formula: 'Résous $2\\sin^2(x) - \\cos(x) + 1 = 0$ dans $[0\\,;2\\pi[$.',
           steps: [
-            { tag: 'remplacer sin²(x) par 1 − cos²(x)', text: '$2\\left(1 - \\cos^2(x)\\right) - \\cos(x) + 1 = 0 \\iff 2\\cos^2(x) + \\cos(x) - 3 = 0$' },
+            { tag: 'remplacer sin²(x) par 1 − cos²(x)', text: '$2\\left(1 - \\cos^2(x)\\right) - \\cos(x) + 1 = 0$ $\\iff 2\\cos^2(x) + \\cos(x) - 3 = 0$' },
             { tag: 'poser t = cos(x)', text: '$2t^2 + t - 3 = 0$, $\\Delta = 1 + 24 = 25$, $t = \\dfrac{-1 \\pm 5}{4}$ : $t = 1$ ou $t = -\\dfrac{3}{2}$' },
             { tag: 'rejeter t = −3⁄2 (hors de [−1 ; 1])', text: 'il reste $\\cos(x) = 1$' },
             { tag: 'résoudre cos(x) = 1', text: '$x = 0 + 2k\\pi$, donc $x = 0$ dans $[0\\,;2\\pi[$' },
@@ -2633,8 +2633,8 @@ export const trigonometrie: ChapterContent = {
           formula: 'Résous $\\cos(2x) = \\sin(x)$ dans $[0\\,;2\\pi[$.',
           steps: [
             { tag: 'écrire sin(x) avec un cosinus', text: '$\\sin(x) = \\cos\\left(\\dfrac{\\pi}{2} - x\\right)$, donc $\\cos(2x) = \\cos\\left(\\dfrac{\\pi}{2} - x\\right)$' },
-            { tag: 'première famille', text: '$2x = \\dfrac{\\pi}{2} - x + 2k\\pi \\iff 3x = \\dfrac{\\pi}{2} + 2k\\pi \\iff x = \\dfrac{\\pi}{6} + \\dfrac{2k\\pi}{3}$' },
-            { tag: 'seconde famille', text: '$2x = -\\left(\\dfrac{\\pi}{2} - x\\right) + 2k\\pi \\iff x = -\\dfrac{\\pi}{2} + 2k\\pi$' },
+            { tag: 'première famille', text: '$2x = \\dfrac{\\pi}{2} - x + 2k\\pi$ $\\iff 3x = \\dfrac{\\pi}{2} + 2k\\pi$ $\\iff x = \\dfrac{\\pi}{6} + \\dfrac{2k\\pi}{3}$' },
+            { tag: 'seconde famille', text: '$2x = -\\left(\\dfrac{\\pi}{2} - x\\right) + 2k\\pi$ $\\iff x = -\\dfrac{\\pi}{2} + 2k\\pi$' },
             { tag: 'garder les valeurs de [0 ; 2π[', text: 'première famille : $\\dfrac{\\pi}{6}$, $\\dfrac{5\\pi}{6}$, $\\dfrac{3\\pi}{2}$ ; seconde famille : $\\dfrac{3\\pi}{2}$' },
           ],
           result: { tag: 'résultat (3π⁄2 n\'est compté qu\'une fois)', text: '$S = \\left\\{\\dfrac{\\pi}{6}\\,;\\dfrac{5\\pi}{6}\\,;\\dfrac{3\\pi}{2}\\right\\}$' },
@@ -2652,7 +2652,7 @@ export const trigonometrie: ChapterContent = {
           formula: R`Résous $\cos(2x) = -\sin(x)$ dans $[0\,;2\pi[$.`,
           steps: [
             { tag: 'écrire −sin(x) avec un cosinus', text: R`$-\sin(x) = \sin(-x) = \cos\left(\dfrac{\pi}{2} + x\right)$, donc $\cos(2x) = \cos\left(x + \dfrac{\pi}{2}\right)$` },
-            { tag: 'première famille', text: R`$2x = x + \dfrac{\pi}{2} + 2k\pi \iff x = \dfrac{\pi}{2} + 2k\pi$` },
+            { tag: 'première famille', text: R`$2x = x + \dfrac{\pi}{2} + 2k\pi$ $\iff x = \dfrac{\pi}{2} + 2k\pi$` },
             { tag: 'seconde famille', text: R`$2x = -x - \dfrac{\pi}{2} + 2k\pi$, donc $3x = -\dfrac{\pi}{2} + 2k\pi$ et $x = -\dfrac{\pi}{6} + \dfrac{2k\pi}{3}$` },
             { tag: 'garder les valeurs de [0 ; 2π[', text: R`première famille : $\dfrac{\pi}{2}$ ; seconde famille ($k = 1, 2, 3$) : $\dfrac{\pi}{2}$, $\dfrac{7\pi}{6}$, $\dfrac{11\pi}{6}$` },
           ],
@@ -2864,13 +2864,13 @@ export const trigonometrie: ChapterContent = {
             '$t = 0$, la nacelle est à $24{,}5$ m du sol et elle **monte**. Détermine le modèle.',
           steps: [
             { tag: 'A, b, ω inchangés', text: '$A = 15$, $b = 17$, $\\omega = \\dfrac{\\pi}{4}$' },
-            { tag: 'condition initiale hauteur(0) = 24,5', text: '$15\\sin(\\varphi) + 17 = 24{,}5 \\iff \\sin(\\varphi) = \\dfrac{1}{2}$' },
+            { tag: 'condition initiale hauteur(0) = 24,5', text: '$15\\sin(\\varphi) + 17 = 24{,}5$ $\\iff \\sin(\\varphi) = \\dfrac{1}{2}$' },
             { tag: 'deux candidats dans ]−π ; π]', text: '$\\varphi_1 = \\arcsin\\left(\\dfrac{1}{2}\\right) = \\dfrac{\\pi}{6}$ ou $\\varphi_2 = \\pi - \\dfrac{\\pi}{6} = \\dfrac{5\\pi}{6}$' },
             {
               tag: 'le sens de variation tranche',
               text: 'au départ, $u = \\varphi$. La nacelle monte si le point du cercle monte, donc si $\\cos\\varphi > 0$. Or $\\cos\\dfrac{\\pi}{6} > 0$ et $\\cos\\dfrac{5\\pi}{6} < 0$ : on garde $\\varphi = \\dfrac{\\pi}{6}$',
             },
-            { tag: 'vérification — le maximum doit arriver bientôt', text: '$hauteur\\left(\\dfrac{4}{3}\\right) = 15\\sin\\left(\\dfrac{\\pi}{3} + \\dfrac{\\pi}{6}\\right) + 17$ $= 15 + 17 = 32$ m : le point haut, atteint après 1 min 20 s' },
+            { tag: 'vérification — le maximum doit arriver bientôt', text: '$hauteur\\left(\\dfrac{4}{3}\\right)$ $= 15\\sin\\left(\\dfrac{\\pi}{3} + \\dfrac{\\pi}{6}\\right) + 17$ $= 15 + 17 = 32$ m : le point haut, atteint après 1 min 20 s' },
           ],
           result: { tag: 'modèle', text: '$hauteur(t) = 15\\sin\\left(\\dfrac{\\pi}{4}t + \\dfrac{\\pi}{6}\\right) + 17$ (avec $\\varphi = \\dfrac{5\\pi}{6}$, la nacelle descendrait)' },
           illustration: {
@@ -3115,7 +3115,7 @@ export const trigonometrie: ChapterContent = {
           label: 'Manipule toi-même : la durée du jour selon la latitude',
           caption:
             "Fais varier la latitude. " +
-            "La durée du jour au fil de l'année est calculée avec la formule astronomique $\\cos H_0 = -\\tan(\\text{latitude})\\cdot\\tan(\\delta)$. " +
+            "La durée du jour au fil de l'année est calculée avec la formule astronomique $\\cos H_0$ $= -\\tan(\\text{latitude})\\cdot\\tan(\\delta)$. " +
             "Elle est comparée au même modèle que ci-dessus, $12 + A\\sin\\left(\\dfrac{2\\pi(j - 80)}{365{,}24}\\right)$, où $j$ est le numéro du jour dans l'année. " +
             "Partout, b ≈ 12 h. " +
             "C'est l'amplitude A qui grandit avec la latitude, jusqu'au jour et à la nuit polaires au-delà de 66,5°.",
@@ -3227,7 +3227,7 @@ export const trigonometrie: ChapterContent = {
       origineBlocs: ['modeliser:17', 'modeliser:18', 'modeliser:19', 'modeliser:20', 'modeliser:21', 'modeliser:22', 'modeliser:23', 'modeliser:24', 'modeliser:28'],
       origineCartes: ['modeliser:3', null],
       cartes: [
-        { question: 'Pour $\\sin(u) \\leq m$, quel arc garder ?', reponse: 'L\'arc du bas : $u \\in [\\pi - \\arcsin(m)\\,;2\\pi + \\arcsin(m)] + 2k\\pi$.' },
+        { question: 'Pour $\\sin(u) \\leq m$, quel arc garder ?', reponse: 'L\'arc du bas : $u \\in [\\pi - \\arcsin(m)\\,;2\\pi + \\arcsin(m)]$ $+ 2k\\pi$.' },
         { question: R`$h(t) = 15\sin\left(\dfrac{\pi}{4}t - \dfrac{\pi}{2}\right) + 17$ : quand la nacelle est-elle à au moins 24,5 m ?`, reponse: R`Quand $\sin\left(\dfrac{\pi}{4}t - \dfrac{\pi}{2}\right) \geq \dfrac{1}{2}$ : sur le premier tour, de $t = \dfrac{8}{3}$ à $t = \dfrac{16}{3}$ min.` },
       ],
       blocks: [
@@ -3251,7 +3251,7 @@ export const trigonometrie: ChapterContent = {
             "Si $A < 0$, le sens de l'inégalité s'inverse.",
             'Si $m > 1$ ou $m < -1$, l\'inéquation est toujours vraie ou toujours fausse : ' +
               'conclus directement.',
-            "Sinon, lis l'arc solution sur le cercle : $\\sin(u) \\geq m$ $\\iff u \\in [\\arcsin(m)\\,;\\pi - \\arcsin(m)] + 2k\\pi$ (l'arc du haut). " +
+            "Sinon, lis l'arc solution sur le cercle : $\\sin(u) \\geq m$ $\\iff u \\in [\\arcsin(m)\\,;\\pi - \\arcsin(m)]$ $+ 2k\\pi$ (l'arc du haut). " +
             "Pour $\\sin(u) \\leq m$, c'est l'autre partie du cercle, l'arc du bas : $u \\in [\\pi - \\arcsin(m)\\,;2\\pi + \\arcsin(m)]$ $+ 2k\\pi$.",
             "Reviens à $t$ sur chaque borne : $t = \\dfrac{u - \\varphi}{\\omega}$. " +
             "Avec $\\omega > 0$, l'ordre des bornes ne change pas.",
@@ -3455,8 +3455,8 @@ export const trigonometrie: ChapterContent = {
         title: 'Inéquations sinusoïdales',
         formulas: [
           { text: '$\\arcsin m$', condition: 'l\'angle de $[-\\pi/2\\,;\\pi/2]$ dont le sinus vaut $m$' },
-          { text: '$\\sin u \\geq m \\iff u \\in [\\arcsin m\\,;\\pi-\\arcsin m]+2k\\pi$', condition: 'arc du haut' },
-          { text: '$\\sin u \\leq m \\iff u \\in [\\pi-\\arcsin m\\,;2\\pi+\\arcsin m]+2k\\pi$', condition: 'arc complémentaire' },
+          { text: '$\\sin u \\geq m$ $\\iff u \\in [\\arcsin m\\,;\\pi-\\arcsin m]$ $+2k\\pi$', condition: 'arc du haut' },
+          { text: '$\\sin u \\leq m$ $\\iff u \\in [\\pi-\\arcsin m\\,;2\\pi+\\arcsin m]$ $+2k\\pi$', condition: 'arc complémentaire' },
         ],
       },
       {

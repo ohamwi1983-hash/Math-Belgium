@@ -59,7 +59,7 @@ const RETOUCHES = new Map([
 // bout). Comparés sans exiger l'identité : même sorte de bloc, formules identiques une fois recollées.
 const RETOUCHES_VISUELLES = new Map([
   [`${AS}:4`, 'figure d\'Archimède : cadre élargi à droite, étiquettes A, B, H, F, AB=2r sinα, DE=2r tanα déplacées'],
-  ['geometrie-cercle:3', 'segment circulaire : secteur tourné vers le haut (le rayon [OB] barrait « O »)'],
+  ['geometrie-cercle:3', 'segment circulaire : secteur tourné vers le haut (le rayon [OB] barrait « O ») ; aire du triangle et corde AB coupées'],
   [`${PA}:15`, 'courbe de sin : graduations kπ posées au-dessus de l\'axe'],
   [`${PA}:16`, 'courbe de cos : graduations π⁄2 + kπ au-dessus de l\'axe, « x » sous l\'axe'],
   [`${PA}:17`, 'courbe de tan : branches bornées à |tan x| ≤ 10, graduations kπ à droite'],
@@ -68,11 +68,44 @@ const RETOUCHES_VISUELLES = new Map([
   ['extremums:6', 'extremums réunis : « −1 » à droite de l\'axe'],
   [`${MO}:4`, 'grande roue : formule de la phase coupée'],
   [`${MO}:5`, 'grande roue : figure (« t=0 », « t (min) ») déplacées'],
-  [`${MO}:6`, 'grande roue : vérification hauteur(4) coupée'],
-  [`${MO}:12`, 'deux candidats pour φ : vérification hauteur(4⁄3) coupée'],
+  [`${MO}:6`, 'deux candidats pour φ : vérification hauteur(4⁄3) coupée ; condition initiale coupée à ⟺ (19/12)'],
+  [`${MO}:12`, 'deux points de la courbe : 4 sin(3ω + φ) + 10 = 12 coupée'],
   [`${MO}:19`, 'méthode de l\'inéquation : sin(u) ≥ m ⟺ … et « + 2kπ » coupés'],
   [`${MO}:21`, 'figure de l\'inéquation : « 8/3 », « 16/3 », « t (min) »'],
+  // Finitions du 19/12/2026 : toutes les formules qui défilaient de plus de 2 px à 390 ⁄ 1 280 px, coupées aux signes.
+  [`${AS}:18`, 'r = 2A⁄s : coupée à ⟺ et au dernier ='],
+  ['polygones:6', 'astuce de l\'aire totale : coupée aux = et ≈'],
+  ['geometrie-cercle:2', 'rappel du segment circulaire : coupée au second ='],
+  ['geometrie-cercle:6', 'méthode de l\'angle au centre : c² = … coupée au second ='],
+  ['geometrie-cercle:8', 'essuie-glace : aire coupée aux = et ≈'],
+  ['geometrie-cercle:9', 'angle au centre à partir de la corde : cos θ coupée aux ='],
+  ['geometrie-cercle:10', 'lentille : cos θ₂ et segment du petit cercle coupés'],
+  ['extremums:4', 'retour à x (ω x + φ = π⁄2 + kπ) : coupée à ⟺'],
+  [`${EQ}:15`, 'deux familles de solutions : x coupée à ⟹ ; ensemble S en \\frac (voir FORMULES_REECRITES)'],
+  [`${EQ}:20`, 'tangente, une seule famille : 2x = … coupée à = et ⟹'],
+  [`${EQ}:23`, 'produit nul : second facteur coupé à ⟺ et ⟹'],
+  [`${EQ}:29`, 'une racine à rejeter : coupée à ⟺'],
+  [`${EQ}:36`, 'convertir, puis égaler les arguments : familles coupées à ⟺'],
+  [`${MO}:16`, 'atelier de la durée du jour : cos H₀ coupée au ='],
 ])
+// Blocs retouchés à dessein (RETOUCHES) ET dont une formule est coupée : formules comparées recollées.
+const RETOUCHES_COUPEES = new Set([`${EQ}:1`])
+// Formule réécrite (pas seulement coupée), le 19/12/2026 : l'ensemble des six solutions défilait de 16 px à 390 px ;
+// ses fractions passent de \dfrac à \frac (même lecture en mots). Appliqué au bloc d'avant avant de comparer.
+const FORMULES_REECRITES = new Map([
+  [`${EQ}:15`, [['S = \\left\\{\\dfrac{7\\pi}{36}\\,;\\dfrac{23\\pi}{36}\\,;\\dfrac{31\\pi}{36}\\,;\\dfrac{47\\pi}{36}\\,;\\dfrac{55\\pi}{36}\\,;\\dfrac{71\\pi}{36}\\right\\}', 'S = \\left\\{\\frac{7\\pi}{36}\\,;\\frac{23\\pi}{36}\\,;\\frac{31\\pi}{36}\\,;\\frac{47\\pi}{36}\\,;\\frac{55\\pi}{36}\\,;\\frac{71\\pi}{36}\\right\\}']]],
+])
+const reecrire = (cle, b) => {
+  let t = JSON.stringify(b)
+  for (const [a, n] of FORMULES_REECRITES.get(cle) ?? []) {
+    const [aj, nj] = [a, n].map((x) => JSON.stringify(x).slice(1, -1))
+    verifier(t.split(aj).length === 2, `${cle} : formule à réécrire trouvée une fois`)
+    t = t.replace(aj, () => nj)
+  }
+  return JSON.parse(t)
+}
+// Cartes « Teste-toi » dont une formule est coupée (19/12/2026) : mêmes champs, formules recollées identiques.
+const CARTES_COUPEES = new Set([`${MO}:3`])
 const formulesRecollees = (x) => [...JSON.stringify(x).matchAll(/\$([^$]+)\$/g)].map((m) => m[1]).join('').replace(/\s+/g, '')
 // Blocs nouveaux attendus (place après le redécoupage).
 const NOUVEAUX = [
@@ -165,12 +198,13 @@ try {
         verifier(!RETOUCHES.has(cle), `${cle} : retouche annoncée mais bloc identique`)
         verifier(!RETOUCHES_VISUELLES.has(cle), `${cle} : retouche visuelle annoncée mais bloc identique`)
       } else if (RETOUCHES_VISUELLES.has(cle)) {
-        egal(formulesRecollees(nouveau), formulesRecollees(b), `${cle} : mêmes formules, une fois recollées`)
+        egal(formulesRecollees(nouveau), formulesRecollees(reecrire(cle, b)), `${cle} : mêmes formules, une fois recollées`)
         egal(nouveau.kind, b.kind, `${cle} : même sorte de bloc`)
         retouchesVisuelles.push(cle)
       } else {
         verifier(RETOUCHES.has(cle), `${cle} → ${place.section}:${place.rang} : bloc changé sans raison annoncée\n    avant ${JSON.stringify(b).slice(0, 400)}\n    après ${JSON.stringify(nouveau).slice(0, 400)}`)
-        egal(formules(nouveau), formules(b), `${cle} : mêmes formules`)
+        if (RETOUCHES_COUPEES.has(cle)) egal(formulesRecollees(nouveau), formulesRecollees(b), `${cle} : mêmes formules, une fois recollées`)
+        else egal(formules(nouveau), formules(b), `${cle} : mêmes formules`)
         egal(nouveau.kind, b.kind, `${cle} : même sorte de bloc`)
         retouches.push(`${cle} → ${place.section}:${place.rang} (${RETOUCHES.get(cle)})`)
       }
@@ -180,7 +214,13 @@ try {
       verifier(cle !== null, `carte ${s.id}:${i} introuvable`)
       if (!cle) return
       const [sec, n] = [cle.slice(0, cle.lastIndexOf(':')), Number(cle.slice(cle.lastIndexOf(':') + 1))]
-      egal(sectionBrute(sec).cartes[n], c, `carte ${s.id}:${i} → ${cle}`)
+      const carte = sectionBrute(sec).cartes[n]
+      if (CARTES_COUPEES.has(`${s.id}:${i}`)) {
+        verifier(JSON.stringify(carte) !== JSON.stringify(c), `carte ${s.id}:${i} : coupée à dessein`)
+        egal(Object.keys(carte), Object.keys(c), `carte ${s.id}:${i} → ${cle} : mêmes champs`)
+        egal(formulesRecollees(carte), formulesRecollees(c), `carte ${s.id}:${i} → ${cle} : mêmes formules, une fois recollées`)
+        egal(carte.question, c.question, `carte ${s.id}:${i} → ${cle} : même question`)
+      } else egal(carte, c, `carte ${s.id}:${i} → ${cle}`)
     })
     if (!ANCIENS[s.id]) {
       const { ajout, partie, cartes: nCartes } = GARDES[s.id]

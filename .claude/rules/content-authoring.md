@@ -718,6 +718,10 @@ Leçons du redécoupage du 5e (4h) « Trigonométrie » (8 → 18 points, 4 anci
   vide, à gauche de la graduation. Sur un `circleAngles` avec `horizontalLine`, les étiquettes des points sont barrées par la droite :
   les mettre en `freeLabels`, sous la droite et hors du cercle. L'intervalle $]-\pi\,;\pi]$ s'écrit `]{-\pi}\,;\pi]` (sinon KaTeX
   lit « − » comme une soustraction et l'espace : « ] − π ; π] ») ;
+- formules qui défilent : mesurer TOUT le chapitre, pas seulement les points ouverts — onglet Réviser (formulaire, mots du cours),
+  chaque carte « Teste-toi » réponse montrée, légendes d'ateliers dans la colonne de droite à 1 280 px (le formulaire défilait
+  même à 1 280 px) ; un ensemble de solutions qu'on ne peut pas couper sans casser l'accolade passe de `\dfrac` à `\frac` (même
+  lecture en mots) ;
 - `chapitre.mjs` : `CHAPITRE_VERIF=trigo` (option `ouvrir`).
 
 Leçons du redécoupage du 5e (4h) « Suites » (6 → 14 points, 3 anciens points éclatés, 19/12/2026) :
