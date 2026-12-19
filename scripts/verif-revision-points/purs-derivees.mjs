@@ -71,6 +71,14 @@ const RETOUCHES = new Map([
   ['vitesse-position:6', 'tableau « fonction ⁄ variable ⁄ dérivée » : « (point [[#contexte-economique]]) » au lieu de « (section 9) » écrit en clair'],
   ['vitesse-position:9', 'astuce : « comme pour tout extremum (point [[#sens-variation]]) »'],
 ])
+// Figures retouchées le 19/12/2026 (étiquettes posées à la main par `textLabels`, courbes bornées par `xMin` ⁄ `xMax`, fenêtre) :
+// SEULS les champs de l'illustration changent — le reste du bloc (texte, formules, rang) est comparé à l'identique.
+const FIGURES_RETOUCHEES = new Set([
+  'definition-derivee:4', 'tangentes:5', 'tangentes:11', 'signe-derivees:5', 'signe-derivees:13', 'etude-locale:4', 'etude-locale:11',
+  'lecture-graphique-derivees:3', 'lecture-graphique-derivees:5', 'lecture-graphique-derivees:7', 'etudier-fonction:3', 'etudier-fonction:6',
+  'optimisation-geometrique:2', 'optimisation-geometrique:9', 'contexte-economique:5', 'extrema-bornes:3', 'vitesse-position:3', 'vitesse-position:4',
+])
+const sansFigure = (b) => JSON.stringify({ ...b, illustration: undefined, illustrations: undefined })
 // Blocs nouveaux attendus (place après le redécoupage).
 const NOUVEAUX = [
   'taux-moyen:0', 'taux-moyen:2', 'taux-moyen:3', 'taux-moyen:4', 'taux-moyen:5',
@@ -150,6 +158,7 @@ try {
   let blocsCompares = 0
   let identiques = 0
   const retouches = []
+  const figuresRetouchees = []
   for (const s of anciensPoints) {
     s.blocks.forEach((b, i) => {
       const place = cp.blocActuel(apres, s.id, i)
@@ -161,6 +170,10 @@ try {
       if (JSON.stringify(nouveau) === JSON.stringify(b)) {
         identiques++
         verifier(!RETOUCHES.has(cle), `${cle} : retouche annoncée mais bloc identique`)
+        verifier(!FIGURES_RETOUCHEES.has(cle), `${cle} : figure retouchée annoncée mais bloc identique`)
+      } else if (FIGURES_RETOUCHEES.has(cle) && !RETOUCHES.has(cle)) {
+        egal(sansFigure(nouveau), sansFigure(b), `${cle} : seule la figure change`)
+        figuresRetouchees.push(cle)
       } else {
         verifier(RETOUCHES.has(cle), `${cle} → ${place.section}:${place.rang} : bloc changé sans raison annoncée\n    avant ${JSON.stringify(b).slice(0, 400)}\n    après ${JSON.stringify(nouveau).slice(0, 400)}`)
         egal(formules(nouveau), formules(b), `${cle} : mêmes formules`)
@@ -192,6 +205,7 @@ try {
     }
   }
   egal(RETOUCHES.size, retouches.length, 'toutes les retouches annoncées sont faites')
+  egal(FIGURES_RETOUCHEES.size, figuresRetouchees.length, 'toutes les figures retouchées annoncées le sont')
   {
     const astuce = JSON.stringify(sectionBrute('etudier-fonction').blocks[5])
     verifier(!/test du numérateur/.test(astuce) && /infinie, c'est une asymptote verticale/.test(astuce.replace(/\\'/g, "'")), 'étudier une fonction : l\'astuce dit la règle exacte du point vide')

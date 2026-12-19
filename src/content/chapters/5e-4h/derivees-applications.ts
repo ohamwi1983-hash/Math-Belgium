@@ -78,10 +78,11 @@ export const deriveesApplications: ChapterContent = {
             xTicks: [1, 3],
             fixedYRange: { min: -0.6, max: 4 },
             points: [
-              { x: 1, y: 0.5, label: 'A', tone: 'accent', labelPos: 'left' },
+              { x: 1, y: 0.5, label: '', tone: 'accent' },
               { x: 3, y: 2.5, label: 'B', tone: 'accent', labelPos: 'right' },
             ],
             textLabels: [
+              { x: 0.97, y: 0.78, text: 'A', tone: 'accent', anchor: 'middle' },
               { x: 2, y: 0.15, text: 'Δx = 2', tone: 'ink', anchor: 'middle' },
               { x: 3.15, y: 1.5, text: 'Δy = 2', tone: 'ink', anchor: 'start' },
             ],
@@ -210,7 +211,7 @@ export const deriveesApplications: ChapterContent = {
           illustration: {
             kind: 'curvePlot',
             curves: [
-              { fn: (x) => x * x - 3, tone: 'accent' },
+              { fn: (x) => x * x - 3, tone: 'accent', xMax: 3.31 },
               { fn: (x) => 1 + 5 * (x - 2), tone: 'faint', xMin: 1.6, xMax: 3.3 },
               { fn: (x) => 1 + 4.5 * (x - 2), tone: 'faint', xMin: 1.6, xMax: 2.9 },
               { fn: (x) => 1 + 4 * (x - 2), tone: 'good', xMin: 1, xMax: 3.4 },
@@ -219,7 +220,8 @@ export const deriveesApplications: ChapterContent = {
             xMax: 3.4,
             xTicks: [2],
             fixedYRange: { min: -3.5, max: 8 },
-            points: [{ x: 2, y: 1, label: 'A(2;1)', tone: 'accent', labelPos: 'right' }],
+            points: [{ x: 2, y: 1, label: '', tone: 'accent' }],
+            textLabels: [{ x: 1.85, y: 1.5, text: 'A(2;1)', tone: 'accent', anchor: 'end' }],
             xAxisLabel: 'x',
             yAxisLabel: 'f(x)',
             caption:
@@ -389,17 +391,24 @@ export const deriveesApplications: ChapterContent = {
           illustration: {
             kind: 'curvePlot',
             curves: [
-              { fn: (x) => (x - 1) * (x - 1), tone: 'accent' },
-              { fn: (x) => 4 + 4 * (x - 3), tone: 'good', xMin: 1.6, xMax: 4.5 },
+              { fn: (x) => (x - 1) * (x - 1), tone: 'accent', xMax: 4.3 },
+              { fn: (x) => 4 + 4 * (x - 3), tone: 'good', xMin: 2, xMax: 4.5 },
               { fn: () => 0, tone: 'good', xMin: 0.5, xMax: 1.5 },
             ],
             xMin: -0.5,
             xMax: 4.5,
             xTicks: [3],
-            fixedYRange: { min: -1, max: 11 },
+            fixedYRange: { min: -1.6, max: 11 },
+            // Étiquettes posées à la main (19/12/2026) : « labelPos » les mettait sur la tangente et sur la courbe. Celle de
+            // (3;4) va sous la tangente, à droite (zone vide : la parabole est au-dessus de sa tangente) ; celle de (1;0)
+            // sous l'axe des x, que rien ne traverse à cet endroit.
             points: [
-              { x: 3, y: 4, label: 'a=3 : (3;4)', tone: 'accent', labelPos: 'above' },
-              { x: 1, y: 0, label: 'a=1 : tangente horizontale', tone: 'good', labelPos: 'above' },
+              { x: 3, y: 4, label: '', tone: 'accent' },
+              { x: 1, y: 0, label: '', tone: 'good' },
+            ],
+            textLabels: [
+              { x: 3.2, y: 2.4, text: 'a=3 : (3;4)', tone: 'accent', anchor: 'start' },
+              { x: 0.15, y: -1.05, text: 'a=1 : tangente horizontale', tone: 'good', anchor: 'start' },
             ],
             xAxisLabel: 'x',
             yAxisLabel: 'f(x)',
@@ -533,7 +542,7 @@ export const deriveesApplications: ChapterContent = {
           illustration: {
             kind: 'curvePlot',
             curves: [
-              { fn: (x) => x ** 4 - 2 * x * x + 2 * x + 1, tone: 'accent' },
+              { fn: (x) => x ** 4 - 2 * x * x + 2 * x + 1, tone: 'accent', xMax: 1.76 },
               { fn: (x) => 2 * x, tone: 'good' },
             ],
             xMin: -1.9,
@@ -542,8 +551,9 @@ export const deriveesApplications: ChapterContent = {
             fixedYRange: { min: -4, max: 8 },
             points: [
               { x: -1, y: -2, label: '(−1;−2)', tone: 'good', labelPos: 'right' },
-              { x: 1, y: 2, label: '(1;2)', tone: 'good', labelPos: 'left' },
+              { x: 1, y: 2, label: '', tone: 'good' },
             ],
+            textLabels: [{ x: 1.08, y: 0.9, text: '(1;2)', tone: 'good', anchor: 'start' }],
             xAxisLabel: 'x',
             yAxisLabel: 'f(x)',
             caption: 'f(x)=x⁴−2x²+2x+1 et la droite y=2x, tangente à la courbe en deux points',
@@ -1511,9 +1521,9 @@ export const deriveesApplications: ChapterContent = {
           illustration: {
             kind: 'curvePlot',
             curves: [
-              { fn: (x) => x * x * x - 3 * x, tone: 'good', xMax: -1 },
+              { fn: (x) => x * x * x - 3 * x, tone: 'good', xMin: -2.1, xMax: -1 },
               { fn: (x) => x * x * x - 3 * x, tone: 'bad', xMin: -1, xMax: 1 },
-              { fn: (x) => x * x * x - 3 * x, tone: 'good', xMin: 1 },
+              { fn: (x) => x * x * x - 3 * x, tone: 'good', xMin: 1, xMax: 2.1 },
             ],
             xMin: -2.5,
             xMax: 2.5,
@@ -1522,8 +1532,9 @@ export const deriveesApplications: ChapterContent = {
             points: [
               { x: -1, y: 2, label: 'max local (−1;2)', tone: 'good', labelPos: 'above' },
               { x: 1, y: -2, label: 'min local (1;−2)', tone: 'bad', labelPos: 'below' },
-              { x: 0, y: 0, label: 'inflexion (0;0)', tone: 'accent', labelPos: 'right' },
+              { x: 0, y: 0, label: '', tone: 'accent' },
             ],
+            textLabels: [{ x: -0.15, y: -0.8, text: 'inflexion (0;0)', tone: 'accent', anchor: 'end' }],
             xAxisLabel: 'x',
             yAxisLabel: 'f(x)',
             caption: 'f(x)=x³−3x — vert = f′>0 (croissante), rouge = f′<0 (décroissante), point orange = inflexion',
@@ -1639,11 +1650,15 @@ export const deriveesApplications: ChapterContent = {
                   tone: 'good',
                 },
               ],
+              // Fenêtre élargie (19/12/2026) : le nom de l'axe des x n'est plus traversé par la courbe, celui de l'axe
+              // des y reste au-dessus du pic ; l'étiquette du pic va à sa droite.
               xMin: 0,
-              xMax: 10,
+              xMax: 14,
               xTicks: [5, 10],
               yTicks: [3],
-              points: [{ x: 5, y: 3, label: 'pic des nouveaux cas', tone: 'good', labelPos: 'above' }],
+              fixedYRange: { min: -0.2, max: 4.3 },
+              points: [{ x: 5, y: 3, label: '', tone: 'good' }],
+              textLabels: [{ x: 5.5, y: 3.05, text: 'pic des nouveaux cas', tone: 'good', anchor: 'start' }],
               xAxisLabel: 'temps (semaines)',
               yAxisLabel: "nouveaux cas N'(t) (milliers par semaine)",
               caption:
@@ -1780,14 +1795,15 @@ export const deriveesApplications: ChapterContent = {
           illustration: {
             kind: 'curvePlot',
             curves: [
-              { fn: (x) => x * x * x + 2, tone: 'accent' },
+              { fn: (x) => x * x * x + 2, tone: 'accent', xMin: -1.71, xMax: 1.71 },
               { fn: () => 2, tone: 'good', xMin: -0.65, xMax: 0.65 },
             ],
             xMin: -2,
             xMax: 2,
             xTicks: [],
             fixedYRange: { min: -3, max: 7 },
-            points: [{ x: 0, y: 2, label: 'point critique (0;2)', tone: 'accent', labelPos: 'above' }],
+            points: [{ x: 0, y: 2, label: '', tone: 'accent' }],
+            textLabels: [{ x: 0.15, y: 1.1, text: 'point critique (0;2)', tone: 'accent', anchor: 'start' }],
             xAxisLabel: 'x',
             yAxisLabel: 'f(x)',
             caption: 'f(x)=x³+2 — f′ reste ≥0 partout : la courbe ne fait que croiser sa tangente horizontale, aucun extremum',
@@ -1974,8 +1990,9 @@ export const deriveesApplications: ChapterContent = {
               xMax: 12,
               xTicks: [2, 4, 6, 8, 10, 12],
               yTicks: [2.5],
-              fixedYRange: { min: 0, max: 3 },
-              points: [{ x: 2, y: 2.5, label: 'pic — concentration max', tone: 'good', labelPos: 'above' }],
+              fixedYRange: { min: 0, max: 3.6 },
+              points: [{ x: 2, y: 2.5, label: '', tone: 'good' }],
+              textLabels: [{ x: 2.6, y: 2.75, text: 'pic — concentration max', tone: 'good', anchor: 'start' }],
               xAxisLabel: 'temps depuis la prise (h)',
               yAxisLabel: 'concentration C(t)',
               caption:
@@ -2122,9 +2139,9 @@ export const deriveesApplications: ChapterContent = {
           illustration: {
             kind: 'curvePlot',
             curves: [
-              { fn: (x) => -(x * x * x) + 3 * x, tone: 'bad', xMax: -1 },
+              { fn: (x) => -(x * x * x) + 3 * x, tone: 'bad', xMin: -2.1, xMax: -1 },
               { fn: (x) => -(x * x * x) + 3 * x, tone: 'good', xMin: -1, xMax: 1 },
-              { fn: (x) => -(x * x * x) + 3 * x, tone: 'bad', xMin: 1 },
+              { fn: (x) => -(x * x * x) + 3 * x, tone: 'bad', xMin: 1, xMax: 2.1 },
             ],
             xMin: -2.5,
             xMax: 2.5,
@@ -2171,7 +2188,8 @@ export const deriveesApplications: ChapterContent = {
             xMax: 1.8,
             xTicks: [],
             fixedYRange: { min: -4.5, max: 4.5 },
-            points: [{ x: 0, y: 0, label: 'C : tangente horizontale', tone: 'accent', labelPos: 'above' }],
+            points: [{ x: 0, y: 0, label: '', tone: 'accent' }],
+            textLabels: [{ x: 0.12, y: -0.95, text: 'C : tangente horizontale', tone: 'accent', anchor: 'start' }],
             xAxisLabel: 'x',
             yAxisLabel: 'f(x)',
             caption:
@@ -2213,15 +2231,20 @@ export const deriveesApplications: ChapterContent = {
           },
           illustration: {
             kind: 'curvePlot',
-            curves: [{ fn: (x) => x * x - x - 2, tone: 'good' }],
+            curves: [{ fn: (x) => x * x - x - 2, tone: 'good', xMin: -2.19, xMax: 3.19 }],
             xMin: -2.5,
             xMax: 3.5,
             xTicks: [-1, 0.5, 2],
-            fixedYRange: { min: -3, max: 5 },
+            fixedYRange: { min: -3.4, max: 5 },
             points: [
-              { x: -1, y: 0, label: '−1', tone: 'accent', labelPos: 'above' },
-              { x: 2, y: 0, label: '2', tone: 'accent', labelPos: 'above' },
-              { x: 0.5, y: -2.25, label: "minimum de f′", tone: 'good', labelPos: 'below' },
+              { x: -1, y: 0, label: '', tone: 'accent' },
+              { x: 2, y: 0, label: '', tone: 'accent' },
+              { x: 0.5, y: -2.25, label: '', tone: 'good' },
+            ],
+            textLabels: [
+              { x: -0.88, y: 0.35, text: '−1', tone: 'accent', anchor: 'start' },
+              { x: 1.88, y: 0.35, text: '2', tone: 'accent', anchor: 'end' },
+              { x: 0.62, y: -3.05, text: 'minimum de f′', tone: 'good', anchor: 'start' },
             ],
             xAxisLabel: 'x',
             yAxisLabel: "f′(x)",
@@ -2369,18 +2392,26 @@ export const deriveesApplications: ChapterContent = {
           illustration: {
             kind: 'curvePlot',
             curves: [
-              { fn: (x) => (x - 1) + 4 / (x - 1), tone: 'accent', xMin: -4, xMax: 0.85 },
-              { fn: (x) => (x - 1) + 4 / (x - 1), tone: 'accent', xMin: 1.15, xMax: 6 },
+              // Branches bornées à la fenêtre (19/12/2026) : `fixedYRange` ne coupe pas ce qui dépasse.
+              { fn: (x) => (x - 1) + 4 / (x - 1), tone: 'accent', xMin: -4, xMax: 0.47 },
+              { fn: (x) => (x - 1) + 4 / (x - 1), tone: 'accent', xMin: 1.42, xMax: 6 },
             ],
             xMin: -4,
             xMax: 6,
             xTicks: [1],
             fixedYRange: { min: -8, max: 10 },
-            verticalAsymptotes: [{ x: 1, label: 'x=1' }],
-            obliqueAsymptotes: [{ a: 1, b: -1, label: 'y=x−1' }],
+            // Étiquettes posées à la main : celles des asymptotes et des extremums tombaient sur la courbe.
+            verticalAsymptotes: [{ x: 1, label: '' }],
+            obliqueAsymptotes: [{ a: 1, b: -1, label: '' }],
             points: [
-              { x: -1, y: -4, label: 'max local (−1;−4)', tone: 'good', labelPos: 'below' },
-              { x: 3, y: 4, label: 'min local (3;4)', tone: 'bad', labelPos: 'above' },
+              { x: -1, y: -4, label: '', tone: 'good' },
+              { x: 3, y: 4, label: '', tone: 'bad' },
+            ],
+            textLabels: [
+              { x: 0.85, y: 7.4, text: 'x=1', tone: 'ink', anchor: 'end' },
+              { x: 5.9, y: 2.9, text: 'y=x−1', tone: 'good', anchor: 'end' },
+              { x: -0.6, y: -7.1, text: 'max local (−1;−4)', tone: 'good', anchor: 'end' },
+              { x: 2.2, y: 7.6, text: 'min local (3;4)', tone: 'bad', anchor: 'start' },
             ],
             xAxisLabel: 'x',
             yAxisLabel: 'f(x)',
@@ -2433,16 +2464,21 @@ export const deriveesApplications: ChapterContent = {
           },
           illustration: {
             kind: 'curvePlot',
-            curves: [{ fn: (x) => x * x * x - 3 * x * x + 4, tone: 'accent' }],
+            curves: [{ fn: (x) => x * x * x - 3 * x * x + 4, tone: 'accent', xMin: -1.195, xMax: 3.195 }],
             xMin: -1.6,
             xMax: 3.4,
             xTicks: [-1, 1, 2],
             fixedYRange: { min: -2, max: 6 },
             points: [
-              { x: 0, y: 4, label: 'max (0;4)', tone: 'accent', labelPos: 'above' },
-              { x: 2, y: 0, label: 'min (2;0)', tone: 'accent', labelPos: 'below' },
-              { x: 1, y: 2, label: 'PI (1;2)', tone: 'good', labelPos: 'right' },
+              { x: 0, y: 4, label: '', tone: 'accent' },
+              { x: 2, y: 0, label: '', tone: 'accent' },
+              { x: 1, y: 2, label: '', tone: 'good' },
               { x: -1, y: 0, label: '', tone: 'accent' },
+            ],
+            textLabels: [
+              { x: 0.12, y: 4.5, text: 'max (0;4)', tone: 'accent', anchor: 'start' },
+              { x: 2.15, y: -0.95, text: 'min (2;0)', tone: 'accent', anchor: 'start' },
+              { x: 1.15, y: 2.3, text: 'PI (1;2)', tone: 'good', anchor: 'start' },
             ],
             xAxisLabel: 'x',
             yAxisLabel: 'y',
@@ -2530,10 +2566,11 @@ export const deriveesApplications: ChapterContent = {
             kind: 'curvePlot',
             curves: [{ fn: (x) => 20 * x - x * x, tone: 'accent', xMin: 0, xMax: 20 }],
             xMin: -1,
-            xMax: 21,
+            xMax: 28, // axe prolongé : son nom « x (largeur, m) » n'est plus traversé par la parabole (19/12/2026)
             xTicks: [10],
             fixedYRange: { min: -5, max: 115 },
-            points: [{ x: 10, y: 100, label: 'x=10 m, A=100 m²', tone: 'good', labelPos: 'above' }],
+            points: [{ x: 10, y: 100, label: '', tone: 'good' }],
+            textLabels: [{ x: 10.8, y: 104, text: 'x=10 m, A=100 m²', tone: 'good', anchor: 'start' }],
             xAxisLabel: 'x (largeur, m)',
             yAxisLabel: 'A(x) (aire, m²)',
             caption: 'A(x)=20x−x² — le maximum de l\'aire est atteint au sommet de la parabole, en x=10 (rectangle carré)',
@@ -2610,7 +2647,8 @@ export const deriveesApplications: ChapterContent = {
               xMax: 8,
               xTicks: [2, 4, 6, 8],
               fixedYRange: { min: 0, max: 700 },
-              points: [{ x: 3.75, y: 264, label: 'minimum — r ≈ 3,75 cm', tone: 'good', labelPos: 'above' }],
+              points: [{ x: 3.75, y: 264, label: '', tone: 'good' }],
+              textLabels: [{ x: 3.75, y: 195, text: 'minimum — r ≈ 3,75 cm', tone: 'good', anchor: 'middle' }],
               xAxisLabel: 'rayon r (cm)',
               yAxisLabel: 'aire totale (cm²)',
               caption:
@@ -2806,8 +2844,12 @@ export const deriveesApplications: ChapterContent = {
             xTicks: [10],
             fixedYRange: { min: -10, max: 650 },
             points: [
-              { x: 10, y: 400, label: 'R(10)=400 €', tone: 'good', labelPos: 'above' },
-              { x: 10, y: 220, label: 'C(10)=220 € — B(10)=180 € (max)', tone: 'bad', labelPos: 'below' },
+              { x: 10, y: 400, label: '', tone: 'good' },
+              { x: 10, y: 220, label: '', tone: 'bad' },
+            ],
+            textLabels: [
+              { x: 9.6, y: 450, text: 'R(10)=400 €', tone: 'good', anchor: 'end' },
+              { x: 7.3, y: 105, text: 'C(10)=220 € — B(10)=180 € (max)', tone: 'bad', anchor: 'start' },
             ],
             xAxisLabel: 'x (quantité)',
             yAxisLabel: '€',
@@ -2974,9 +3016,16 @@ export const deriveesApplications: ChapterContent = {
             fixedYRange: { min: -1, max: 24 },
             points: [
               { x: 1, y: 6, label: 'max local (1;6)', tone: 'good', labelPos: 'above' },
-              { x: 3, y: 2, label: 'min local (3;2)', tone: 'bad', labelPos: 'below' },
-              { x: 0, y: 2, label: 'f(0)=2', tone: 'bad', labelPos: 'left' },
-              { x: 5, y: 22, label: 'f(5)=22 (MAXIMUM ABSOLU)', tone: 'accent', labelPos: 'left' },
+              { x: 3, y: 2, label: '', tone: 'bad' },
+              { x: 0, y: 2, label: '', tone: 'bad' },
+              { x: 5, y: 22, label: '', tone: 'accent' },
+            ],
+            // Posées à la main (19/12/2026) : « f(0)=2 » barrait l'axe des y, « min local » touchait l'axe des t, la
+            // parenthèse de « MAXIMUM ABSOLU » touchait la courbe.
+            textLabels: [
+              { x: 4.7, y: 22.2, text: 'f(5)=22 (MAXIMUM ABSOLU)', tone: 'accent', anchor: 'end' },
+              { x: 0.18, y: 0.7, text: 'f(0)=2', tone: 'bad', anchor: 'start' },
+              { x: 3.1, y: 0.7, text: 'min local (3;2)', tone: 'bad', anchor: 'start' },
             ],
             xAxisLabel: 't',
             yAxisLabel: 'f(t)',
@@ -3077,7 +3126,7 @@ export const deriveesApplications: ChapterContent = {
             kind: 'curvePlot',
             curves: [{ fn: (t) => -t * t + 8 * t, tone: 'accent', xMin: 0, xMax: 8 }],
             xMin: -0.5,
-            xMax: 8.5,
+            xMax: 10, // axe prolongé : son nom « t (s) » n'est plus traversé par la parabole (19/12/2026)
             xTicks: [4],
             fixedYRange: { min: -1, max: 19 },
             points: [{ x: 4, y: 16, label: 's(4)=16 m (maximum)', tone: 'good', labelPos: 'above' }],
@@ -3095,7 +3144,8 @@ export const deriveesApplications: ChapterContent = {
             xMax: 8.5,
             xTicks: [4],
             fixedYRange: { min: -9, max: 9 },
-            points: [{ x: 4, y: 0, label: 'v(4)=0', tone: 'good', labelPos: 'above' }],
+            points: [{ x: 4, y: 0, label: '', tone: 'good' }],
+            textLabels: [{ x: 4.3, y: 1.1, text: 'v(4)=0', tone: 'good', anchor: 'start' }],
             xAxisLabel: 't (s)',
             yAxisLabel: 'v(t) (m/s)',
             caption:
