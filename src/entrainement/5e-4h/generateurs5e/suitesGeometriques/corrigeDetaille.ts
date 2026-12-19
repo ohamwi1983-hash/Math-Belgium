@@ -13,37 +13,7 @@ import type {
 import type { PhaseSuiteGeometrique } from "../../moteur5e/typesSuiteGeometrique";
 import { ordreComplet } from "../../moteur5e/typesSuiteGeometrique";
 import { formatTermesReponseAttendueSuiteGeometrique } from "../../ui5e/formatSuiteGeometrique";
-import {
-  COURS_CONVERGENCE,
-  dedoublonner,
-  lignesArrondi,
-  lignesSommeGeometrique,
-  COURS_GEOMETRIQUE,
-  abs,
-  divise,
-  egal,
-  ent,
-  estEntier,
-  fois,
-  fr,
-  fragmentsListe,
-  frT,
-  inverse,
-  justifDiviser,
-  lignesDiviser,
-  lignesPremierDegre,
-  lin,
-  moins,
-  nomIndice,
-  par,
-  parT,
-  plus,
-  puiss,
-  puissanceLatex,
-  puissanceLatexT,
-  quotientLatex,
-  type Q,
-} from "../../ui5e/corrigeSuites1";
+import { COURS_GEOMETRIQUE_FORMULE, COURS_INCONNUE_GEOMETRIQUE, COURS_SOMME_GEOMETRIQUE, COURS_SOMME_INFINIE, dedoublonner, lignesArrondi, lignesSommeGeometrique, abs, divise, egal, ent, estEntier, fois, fr, fragmentsListe, frT, inverse, justifDiviser, lignesDiviser, lignesPremierDegre, lin, moins, nomIndice, par, parT, plus, puiss, puissanceLatex, puissanceLatexT, quotientLatex, type Q } from "../../ui5e/corrigeSuites1";
 
 /**
  * Corrigé détaillé « comme au tableau » de 5gen15 (suites géométriques) — règle
@@ -144,7 +114,7 @@ function etapeTrouverQ(exercice: P, sq: string): EtapeCorrection[] {
     utilise(sq, [
       t(d.combo === "u1_up" ? "Terme général d'une suite géométrique : " : "Entre deux termes d'une suite géométrique, on multiplie par q autant de fois que l'écart des rangs : "),
       f(d.combo === "u1_up" ? "u_n=u_1\\times q^{n-1}" : "u_m=u_p\\times q^{m-p}"),
-      t(`. On isole la puissance de q, puis on prend la racine ; si l'exposant est pair, q a deux valeurs opposées ${COURS_GEOMETRIQUE}.`),
+      t(`. On isole la puissance de q, puis on prend la racine ; si l'exposant est pair, q a deux valeurs opposées ${COURS_GEOMETRIQUE_FORMULE}.`),
     ]),
     calcul(sq, lignes),
     resultat(sq, reponse(exercice, "trouverQ")),
@@ -165,7 +135,7 @@ function etapeTrouverU1(exercice: P, phase: PhaseSuiteGeometrique, sq: string): 
   const P0 = d.up.indice;
   const C = puiss(q, P0 - 1);
   return [
-    utilise(sq, [t(`q est connu${precisionBranche(phase)} ; terme général d'une suite géométrique, écrit pour le terme donné : `), f("u_n=u_1\\times q^{n-1}"), t(` ${COURS_GEOMETRIQUE}.`)]),
+    utilise(sq, [t(`q est connu${precisionBranche(phase)} ; terme général d'une suite géométrique, écrit pour le terme donné : `), f("u_n=u_1\\times q^{n-1}"), t(` ${COURS_GEOMETRIQUE_FORMULE}.`)]),
     calcul(sq, [
       ligne(`${u(P0)}=u_1\\times q^{${P0}-1}`, `terme général pour n = ${P0}`),
       ligne(`${fr(d.up.valeur)}=u_1\\times ${puissanceLatex(q, P0 - 1)}`, "on remplace le terme et q"),
@@ -180,7 +150,7 @@ function etapeTrouverU1(exercice: P, phase: PhaseSuiteGeometrique, sq: string): 
 function etapeFormule(exercice: P, phase: PhaseSuiteGeometrique, sq: string): EtapeCorrection[] {
   const { u1, q } = branche(exercice, phase);
   return [
-    utilise(sq, [t(`Terme général d'une suite géométrique${precisionBranche(phase)} : `), f("u_n=u_1\\times q^{n-1}"), t(` ${COURS_GEOMETRIQUE}.`)]),
+    utilise(sq, [t(`Terme général d'une suite géométrique${precisionBranche(phase)} : `), f("u_n=u_1\\times q^{n-1}"), t(` ${COURS_GEOMETRIQUE_FORMULE}.`)]),
     calcul(sq, [ligne(`u_n=u_1\\times q^{n-1}`, "terme général"), ligne(`=${fr(u1)}\\times ${puissanceLatex(q, "n-1")}`, "on remplace u₁ et q")]),
     resultat(sq, reponse(exercice, phase)),
     verification(sq, [t("Pour n = 1, on doit retrouver u₁ :")], [ligne(`u_1=${fr(u1)}\\times ${puissanceLatex(q, 0)}`), ligne(`=${fr(u1)}`, "car une puissance d'exposant 0 vaut 1 ✓")]),
@@ -200,7 +170,7 @@ function etapeTermesProches(exercice: P, phase: PhaseSuiteGeometrique, sq: strin
   }
   const dernier = indices[indices.length - 1];
   return [
-    utilise(sq, [t("Terme général pour le premier terme demandé, "), f("u_n=u_1\\times q^{n-1}"), t(", puis on multiplie par q pour passer au suivant : "), f("u_{n+1}=u_n\\times q"), t(` ${COURS_GEOMETRIQUE}.`)]),
+    utilise(sq, [t("Terme général pour le premier terme demandé, "), f("u_n=u_1\\times q^{n-1}"), t(", puis on multiplie par q pour passer au suivant : "), f("u_{n+1}=u_n\\times q"), t(` ${COURS_GEOMETRIQUE_FORMULE}.`)]),
     calcul(sq, lignes),
     resultat(sq, reponse(exercice, phase)),
     verification(sq, [t("Le dernier terme, avec la formule :")], [ligne(`${u(dernier)}=${fr(u1)}\\times ${puissanceLatex(q, dernier - 1)}`), ligne(`=${fr(valeurs[valeurs.length - 1])}`, "✓")]),
@@ -211,7 +181,7 @@ function etapeTermeEloigne(exercice: P, phase: PhaseSuiteGeometrique, sq: string
   const { u1, q } = branche(exercice, phase);
   const N = exercice.indiceTermeEloigne;
   return [
-    utilise(sq, [t("Terme général d'une suite géométrique : "), f("u_n=u_1\\times q^{n-1}"), t(` ${COURS_GEOMETRIQUE}.`)]),
+    utilise(sq, [t("Terme général d'une suite géométrique : "), f("u_n=u_1\\times q^{n-1}"), t(` ${COURS_GEOMETRIQUE_FORMULE}.`)]),
     calcul(sq, [ligne(`${u(N)}=u_1\\times q^{${N}-1}`, `terme général pour n = ${N}`), ...lignesTermeGeometrique("", u1, q, N - 1, "on remplace u₁ et q")]),
     resultat(sq, reponse(exercice, phase)),
     piege(sq, [t("L'exposant est "), f(`${N}-1=${N - 1}`), t(", pas "), f(`${N}`), t(".")]),
@@ -222,7 +192,7 @@ function etapeSomme(exercice: P, phase: PhaseSuiteGeometrique, sq: string): Etap
   const { u1, q } = branche(exercice, phase);
   const N = exercice.indiceSn;
   return [
-    utilise(sq, [t("Somme des n premiers termes d'une suite géométrique (q ≠ 1) : "), f("S_n=u_1\\times\\dfrac{1-q^n}{1-q}"), t(` ${COURS_GEOMETRIQUE}.`)]),
+    utilise(sq, [t("Somme des n premiers termes d'une suite géométrique (q ≠ 1) : "), f("S_n=u_1\\times\\dfrac{1-q^n}{1-q}"), t(` ${COURS_SOMME_GEOMETRIQUE}.`)]),
     calcul(sq, lignesSommeGeometrique(N, u1, q)),
     resultat(sq, reponse(exercice, phase)),
     piege(sq, [t(`${nomIndice("S", N)} compte ${N} termes : l'exposant de q au numérateur est ${N}, pas ${N - 1}.`)]),
@@ -232,7 +202,7 @@ function etapeSomme(exercice: P, phase: PhaseSuiteGeometrique, sq: string): Etap
 function etapeSommeInfinie(exercice: P, phase: PhaseSuiteGeometrique, sq: string): EtapeCorrection[] {
   const { u1, q } = branche(exercice, phase);
   const existe = Math.abs(q.num) < q.den;
-  const ut = utilise(sq, [t("La somme infinie d'une suite géométrique existe seulement si |q| < 1 ; elle vaut alors "), f("S_\\infty=\\dfrac{u_1}{1-q}"), t(` ${COURS_CONVERGENCE}.`)]);
+  const ut = utilise(sq, [t("La somme infinie d'une suite géométrique existe seulement si |q| < 1 ; elle vaut alors "), f("S_\\infty=\\dfrac{u_1}{1-q}"), t(` ${COURS_SOMME_INFINIE}.`)]);
   if (!existe) {
     return [
       ut,
@@ -285,7 +255,7 @@ function etapePoser(exercice: ExerciceAlgebriqueTermeGeneral | ExerciceAlgebriqu
   if (exercice.famille === "algebriqueTermeGeneral") {
     const { p, n: N, q, up, un } = exercice;
     return [
-      utilise(sq, [t("Entre deux termes d'une suite géométrique, on multiplie par q autant de fois que l'écart des rangs : "), f("u_n=q^{n-p}\\times u_p"), t(` ${COURS_GEOMETRIQUE}.`)]),
+      utilise(sq, [t("Entre deux termes d'une suite géométrique, on multiplie par q autant de fois que l'écart des rangs : "), f("u_n=q^{n-p}\\times u_p"), t(` ${COURS_INCONNUE_GEOMETRIQUE}.`)]),
       calcul(sq, [
         ligne(`${u(N)}=q^{${N}-${p}}\\times ${u(p)}`, `relation entre ${nomIndice("u", N)} et ${nomIndice("u", p)}`),
         ligne(`${linT(un)}=${puissanceLatex(q, N - p)}\\times(${linT(up)})`, "on remplace les deux termes et q"),
@@ -305,7 +275,7 @@ function etapePoser(exercice: ExerciceAlgebriqueTermeGeneral | ExerciceAlgebriqu
     ];
   }
   return [
-    utilise(sq, [t("Somme des n premiers termes, égalée à la valeur donnée : "), f("S_n=u_1\\times\\dfrac{1-q^n}{1-q}"), t(` ${COURS_GEOMETRIQUE}.`)]),
+    utilise(sq, [t("Somme des n premiers termes, égalée à la valeur donnée : "), f("S_n=u_1\\times\\dfrac{1-q^n}{1-q}"), t(` ${COURS_INCONNUE_GEOMETRIQUE}.`)]),
     calcul(sq, [
       ligne(`${S(N)}=u_1\\times\\dfrac{1-q^{${N}}}{1-q}`, `somme des ${N} premiers termes`),
       ligne(`${fr(e.k)}=(${linT(e.u1)})\\times\\dfrac{1-${puissanceLatexT(e.q, N)}}{1-${parT(e.q)}}`, "on remplace u₁ par son expression, q et n"),
@@ -396,7 +366,7 @@ function etapeCalculerTermes(exercice: ExerciceAlgebriqueTermeGeneral | Exercice
 function etapeCalculerSn(exercice: ExerciceAlgebriqueSommeSn, sq: string): EtapeCorrection[] {
   if (exercice.sousCas !== "B") return [];
   return [
-    utilise(sq, [t("Somme des n premiers termes d'une suite géométrique (q ≠ 1) : "), f("S_n=u_1\\times\\dfrac{1-q^n}{1-q}"), t(` ${COURS_GEOMETRIQUE}.`)]),
+    utilise(sq, [t("Somme des n premiers termes d'une suite géométrique (q ≠ 1) : "), f("S_n=u_1\\times\\dfrac{1-q^n}{1-q}"), t(` ${COURS_SOMME_GEOMETRIQUE}.`)]),
     calcul(sq, lignesSommeGeometrique(exercice.n, ent(exercice.u1), exercice.q)),
     resultat(sq, reponse(exercice, "calculerSn")),
   ];
@@ -405,7 +375,7 @@ function etapeCalculerSn(exercice: ExerciceAlgebriqueSommeSn, sq: string): Etape
 function etapePoserRangN(exercice: ExerciceAlgebriqueRangN, sq: string): EtapeCorrection[] {
   const { u1, q, k } = exercice;
   return [
-    utilise(sq, [t("Le terme de rang n vaut la valeur donnée ; terme général d'une suite géométrique : "), f("u_n=u_1\\times q^{n-1}"), t(` ${COURS_GEOMETRIQUE}.`)]),
+    utilise(sq, [t("Le terme de rang n vaut la valeur donnée ; terme général d'une suite géométrique : "), f("u_n=u_1\\times q^{n-1}"), t(` ${COURS_INCONNUE_GEOMETRIQUE}.`)]),
     calcul(sq, [ligne(`u_n=${k}`, "le terme cherché vaut la valeur donnée"), ligne(`u_1\\times q^{n-1}=${k}`, "terme général"), ligne(`${u1}\\times ${puissanceLatex(q, "n-1")}=${k}`, "on remplace u₁ et q")]),
     resultat(sq, reponse(exercice, "poserEquationRangN")),
   ];

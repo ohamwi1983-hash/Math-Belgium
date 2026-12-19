@@ -257,16 +257,11 @@ export const FORMULES_5E: BanqueFormules = {
 
   // ── Ch. 3 — Suites ─────────────────────────────────────────────────────────────────────────────
   suites: {
-    'suites-arithmetiques': [
+    'arithmetique-formule': [
       {
         id: r`$u_n = u_1 + (n-1)r$`,
         enonce: r`Donne le terme général $u_n$ d'une suite arithmétique de premier terme $u_1$ et de raison $r$, puis la relation entre deux termes quelconques $u_n$ et $u_p$.`,
         corrige: r`$u_n = u_1 + (n-1)r$ ; $u_n = u_p + (n-p)r$.`,
-      },
-      {
-        id: r`$S_n = \dfrac{n(u_1+u_n)}{2}$`,
-        enonce: r`Donne la somme $S_n$ des $n$ premiers termes d'une suite arithmétique. Combien de termes compte la somme $u_p + \ldots + u_n$, et que vaut-elle ?`,
-        corrige: r`$S_n = \dfrac{n(u_1+u_n)}{2}$ ; $u_p + \ldots + u_n$ compte $n-p+1$ termes et vaut $(n-p+1)\times\dfrac{u_p+u_n}{2}$.`,
       },
       {
         id: r`$u_n = \dfrac{u_{n-1}+u_{n+1}}{2}$`,
@@ -274,21 +269,18 @@ export const FORMULES_5E: BanqueFormules = {
         corrige: r`$u_n = \dfrac{u_{n-1}+u_{n+1}}{2}$ (moyenne arithmétique de ses voisins), pour $n \ge 2$.`,
       },
     ],
-    'suites-geometriques': [
+    'somme-arithmetique': [
+      {
+        id: r`$S_n = \dfrac{n(u_1+u_n)}{2}$`,
+        enonce: r`Donne la somme $S_n$ des $n$ premiers termes d'une suite arithmétique. Combien de termes compte la somme $u_p + \ldots + u_n$, et que vaut-elle ?`,
+        corrige: r`$S_n = \dfrac{n(u_1+u_n)}{2}$ ; $u_p + \ldots + u_n$ compte $n-p+1$ termes et vaut $(n-p+1)\times\dfrac{u_p+u_n}{2}$.`,
+      },
+    ],
+    'geometrique-formule': [
       {
         id: r`$u_n = u_1 \times q^{n-1}$`,
         enonce: r`Donne le terme général $u_n$ d'une suite géométrique de premier terme $u_1$ et de raison $q$, puis la relation entre deux termes quelconques $u_n$ et $u_p$.`,
         corrige: r`$u_n = u_1 \times q^{n-1}$ ; $u_n = u_p \times q^{n-p}$.`,
-      },
-      {
-        id: r`$q = 1 + \dfrac{t}{100}$`,
-        enonce: r`Quelle raison $q$ correspond à une hausse de $t$ % à chaque étape ? À une baisse de $t$ % ?`,
-        corrige: r`Hausse : $q = 1 + \dfrac{t}{100}$ ; baisse : $q = 1 - \dfrac{t}{100}$.`,
-      },
-      {
-        id: r`$S_n = u_1 \times \dfrac{1-q^n}{1-q}$`,
-        enonce: r`Donne la somme $S_n$ des $n$ premiers termes d'une suite géométrique de premier terme $u_1$ et de raison $q \neq 1$.`,
-        corrige: r`$S_n = u_1 \times \dfrac{1-q^n}{1-q}$.`,
       },
       {
         id: r`$u_n = \sqrt{u_{n-1} \times u_{n+1}}$`,
@@ -296,7 +288,21 @@ export const FORMULES_5E: BanqueFormules = {
         corrige: r`$u_n = \sqrt{u_{n-1} \times u_{n+1}}$ (moyenne géométrique de ses voisins), pour $n \ge 2$.`,
       },
     ],
-    convergence: [
+    'pourcentages-raison': [
+      {
+        id: r`$q = 1 + \dfrac{t}{100}$`,
+        enonce: r`Quelle raison $q$ correspond à une hausse de $t$ % à chaque étape ? À une baisse de $t$ % ?`,
+        corrige: r`Hausse : $q = 1 + \dfrac{t}{100}$ ; baisse : $q = 1 - \dfrac{t}{100}$.`,
+      },
+    ],
+    'somme-geometrique': [
+      {
+        id: r`$S_n = u_1 \times \dfrac{1-q^n}{1-q}$`,
+        enonce: r`Donne la somme $S_n$ des $n$ premiers termes d'une suite géométrique de premier terme $u_1$ et de raison $q \neq 1$.`,
+        corrige: r`$S_n = u_1 \times \dfrac{1-q^n}{1-q}$.`,
+      },
+    ],
+    'limite-convergence': [
       {
         id: r`$r>0 \Rightarrow \lim u_n = +\infty$`,
         enonce: r`Quelle est la limite d'une suite arithmétique de premier terme $u_1$, selon le signe de sa raison $r$ ?`,
@@ -310,11 +316,15 @@ export const FORMULES_5E: BanqueFormules = {
           r`$q = -1$ : pas de limite (elle oscille entre $u_1$ et $-u_1$) ; $q < -1$ : pas de limite ($|u_n|$ grandit sans borne en changeant de signe).`,
         ],
       },
+    ],
+    'somme-infinie-geometrique': [
       {
         id: r`$S_\infty = \dfrac{u_1}{1-q}$`,
         enonce: r`Que vaut la somme infinie $S_\infty$ des termes d'une suite géométrique de premier terme $u_1$ et de raison $q$ ? À quelle condition existe-t-elle ?`,
         corrige: r`$S_\infty = \dfrac{u_1}{1-q}$, seulement si $|q| < 1$.`,
       },
+    ],
+    'comparer-degres': [
       {
         id: r`degré(P) < degré(Q) $\Rightarrow \lim u_n = 0$`,
         enonce: r`Comment trouve-t-on la limite de $u_n = \dfrac{P(n)}{Q(n)}$ ($P$ et $Q$ polynômes) en comparant les degrés de $P$ et de $Q$ ?`,

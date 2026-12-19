@@ -5,7 +5,7 @@ import type { ExerciceSommeInfinie } from "../../core5e/sommeInfinieSituation.ty
 import { PHASES } from "../../moteur5e/typesSommeInfinieSituation";
 import type { PhaseSommeInfinie } from "../../moteur5e/typesSommeInfinieSituation";
 import { aideNiveau1, calculSommeLatex, fracLatex, nbLatex, nombrePeriodiqueLatex, reponseRecap } from "../../ui5e/formatSommeInfinieSituation";
-import { COURS_CONVERGENCE, sansRepetition } from "../../ui5e/corrigeSuites2";
+import { COURS_SOMME_INFINIE, sansRepetition } from "../../ui5e/corrigeSuites2";
 
 /**
  * Corrigé détaillé « comme au tableau » de `5gen48` (somme infinie en situation) — règle
@@ -171,8 +171,8 @@ function conclusion(e: E): FragmentConsigne[] {
 
 function utiliseEtape(e: E, phase: PhaseSommeInfinie, sq: string): EtapeCorrection {
   const aide = aideNiveau1(e, phase);
-  if (phase === "sommeInfinie") return utilise(sq, [t("La somme infinie des termes d'une suite géométrique existe seulement si "), f("|q|<1"), t(" ; elle vaut alors "), f("S_\\infty=\\dfrac{u_1}{1-q}"), t(` ${COURS_CONVERGENCE}.`)]);
-  return utilise(sq, [t(aide.texte), ...(aide.latex ? [t(" "), f(aide.latex)] : []), t(` ${COURS_CONVERGENCE}.`)]);
+  if (phase === "sommeInfinie") return utilise(sq, [t("La somme infinie des termes d'une suite géométrique existe seulement si "), f("|q|<1"), t(" ; elle vaut alors "), f("S_\\infty=\\dfrac{u_1}{1-q}"), t(` ${COURS_SOMME_INFINIE}.`)]);
+  return utilise(sq, [t(aide.texte), ...(aide.latex ? [t(" "), f(aide.latex)] : []), t(` ${COURS_SOMME_INFINIE}.`)]);
 }
 
 function etape(e: E, phase: PhaseSommeInfinie, sq: string): EtapeCorrection[] {

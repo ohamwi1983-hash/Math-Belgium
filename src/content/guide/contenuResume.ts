@@ -6,15 +6,15 @@ export const CONTENU: ResumeContenu = {
  "chiffres": {
   "annees": 5,
   "chapitres": 41,
-  "points": 513,
+  "points": 521,
   "exercices": 651,
   "quiz": 35,
   "ateliers": 294,
-  "exemples": 1572,
+  "exemples": 1583,
   "demonstrations": 403,
-  "cartes": 1765,
+  "cartes": 1781,
   "mots": 2153,
-  "figures": 808
+  "figures": 809
  },
  "annees": [
   {
@@ -130,11 +130,11 @@ export const CONTENU: ResumeContenu = {
     {
      "slug": "suites",
      "titre": "Suites",
-     "points": 6,
+     "points": 14,
      "exercices": 13,
      "ateliers": 9,
-     "exemples": 22,
-     "cartes": 23,
+     "exemples": 33,
+     "cartes": 39,
      "mots": 49
     },
     {

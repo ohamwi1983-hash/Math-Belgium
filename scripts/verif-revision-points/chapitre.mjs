@@ -31,6 +31,8 @@
  *     introduction comprise (19/12/2026) ; blocs repliés ouverts (`ouvrir`).
  *   CHAPITRE_VERIF=trigo … : même contrôle pour le 5e (4h) « Trigonométrie » redécoupé en 18 points (19/12/2026) ; blocs
  *     repliés ouverts (`ouvrir`).
+ *   CHAPITRE_VERIF=suites … : même contrôle pour le 5e (4h) « Suites » redécoupé en 14 points (19/12/2026) ; blocs repliés
+ *     ouverts (`ouvrir`).
  * Carte, les 11 points, Réviser, S'entraîner — 390 × 844 et 1 280 × 800, clair et sombre : aucun « $ » visible, aucune
  * formule KaTeX en erreur, aucun débordement horizontal, 0 erreur console. Captures (panneaux fermés) : carte après (et avant
  * si le build d'avant est donné), points 6 à 9 sur téléphone et ordinateur (complexes : points 1 à 10, et 2, 3, 9 sur téléphone).
@@ -261,6 +263,17 @@ const CONFIGS = {
     // ordinateur ; trois sur téléphone (le radian, la fonction cosinus, modéliser), blocs repliés ouverts.
     captures: [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 13, 14, 15, 16, 17],
     telephone: [1, 8, 16],
+    ouvrir: true,
+  },
+  suites: {
+    annee: '5e-4h',
+    ch: '/5e-4h/suites',
+    points: ['suite-numerique', 'arithmetique-formule', 'somme-arithmetique', 'inconnue-arithmetique', 'geometrique-formule', 'pourcentages-raison', 'somme-geometrique', 'inconnue-geometrique', 'limite-convergence', 'somme-infinie-geometrique', 'comparer-degres', 'problemes-classiques', 'comparaison-suites', 'recurrente-affine'],
+    partie: /suites numériques et suites arithmétiques/i,
+    // Captures : les 11 points nés du redécoupage et les 2 points gardés qui gagnent un « Le sais-tu ? » sur ordinateur ; trois
+    // sur téléphone (suite numérique, suite géométrique : figure nouvelle, pourcentages), blocs repliés ouverts.
+    captures: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    telephone: [0, 4, 5],
     ouvrir: true,
   },
 }

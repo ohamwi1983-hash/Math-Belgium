@@ -19,7 +19,7 @@ import {
   somme,
   substitutionLatex,
 } from "../../ui5e/formatDefinirSuite";
-import { COURS_NATURE, COURS_SUITES, plusEnt, sansRepetition, sommeEntiers } from "../../ui5e/corrigeSuites2";
+import { COURS_ARITH_ET_GEO, COURS_RECONNAITRE_NATURE, COURS_SUITE_NUMERIQUE, plusEnt, sansRepetition, sommeEntiers } from "../../ui5e/corrigeSuites2";
 
 /**
  * Corrigé détaillé « comme au tableau » de `5gen44` (définir et reconnaître une suite) — règle
@@ -236,19 +236,19 @@ function etapesNotations(e: ExerciceNotations): EtapeCorrection[] {
   const valeur = premiersTermes(e, e.p)[e.p - 1];
   const autre = indiceAutre(e);
   return [
-    utilise("a", [f("u_{n+1}"), t(` est le terme de rang n + 1 : dans la formule de `), f("u_n"), t(` on remplace chaque n par (n + 1), parenthèses comprises, puis on simplifie ${COURS_SUITES}.`)]),
+    utilise("a", [f("u_{n+1}"), t(` est le terme de rang n + 1 : dans la formule de `), f("u_n"), t(` on remplace chaque n par (n + 1), parenthèses comprises, puis on simplifie ${COURS_SUITE_NUMERIQUE}.`)]),
     calcul("a", lignesDecale(e.f, "suivant")),
     resultat("a", reponseFragments(e, "suivant")),
     piege("a", [t("Confondre "), f("u_{n+1}"), t(" (terme de rang n + 1) et "), f(`u_n+1=${F}+1`), t(" (le terme de rang n, plus 1).")]),
     utilise("b", [
       f(`u_{${autre}}`),
       t(e.autre === "double" ? " est le terme de rang 2n : on remplace chaque n par 2n, puis on simplifie " : " est le terme de rang n − 1 : on remplace chaque n par (n − 1), puis on simplifie "),
-      t(`${COURS_SUITES}.`),
+      t(`${COURS_SUITE_NUMERIQUE}.`),
     ]),
     calcul("b", lignesDecale(e.f, e.autre)),
     resultat("b", reponseFragments(e, "autre")),
     piege("b", e.autre === "double" ? [t("Confondre "), f("u_{2n}"), t(" (terme de rang 2n) et "), f("2u_n"), t(" (double du terme de rang n).")] : [t("Confondre "), f("u_{n-1}"), t(" (terme de rang n − 1) et "), f("u_n-1"), t(" (le terme de rang n, moins 1).")]),
-    utilise("c", [t(`On remplace n par ${e.p} dans la formule de `), f("u_n"), t(` et on calcule en respectant les priorités : puissances, puis produits, puis sommes ${COURS_SUITES}.`)]),
+    utilise("c", [t(`On remplace n par ${e.p} dans la formule de `), f("u_n"), t(` et on calcule en respectant les priorités : puissances, puis produits, puis sommes ${COURS_SUITE_NUMERIQUE}.`)]),
     calcul("c", lignesTerme(e.f, e.p, valeur)),
     resultat("c", reponseFragments(e, "terme")),
   ];
@@ -286,7 +286,7 @@ function etapesRecurrence(e: ExerciceRecurrence): EtapeCorrection[] {
     const k = i + 2;
     const prec = premiersTermes(e, k - 1)[k - 2];
     etapes.push(
-      utilise(sq, [t("La relation de récurrence donne chaque terme à partir du précédent : on remplace "), f("u_n"), t(" par "), f(`u_{${k - 1}}=${qLatex(prec)}`), t(`, valeur exacte ${COURS_SUITES}.`)]),
+      utilise(sq, [t("La relation de récurrence donne chaque terme à partir du précédent : on remplace "), f("u_n"), t(" par "), f(`u_{${k - 1}}=${qLatex(prec)}`), t(`, valeur exacte ${COURS_SUITE_NUMERIQUE}.`)]),
       calcul(sq, lignesRecurrence(e, k)),
       resultat(sq, reponseFragments(e, `terme${k}` as "terme2" | "terme3" | "terme4")),
     );
@@ -500,7 +500,7 @@ const METHODE_NATURE: FragmentConsigne[] = [
   f("u_{n+1}-u_n"),
   t(" est un nombre constant (la raison r), géométrique si "),
   f("\\dfrac{u_{n+1}}{u_n}"),
-  t(` est un nombre constant (la raison q) ; une expression qui contient encore n (ou uₙ) n'est pas constante ${COURS_NATURE}.`),
+  t(` est un nombre constant (la raison q) ; une expression qui contient encore n (ou uₙ) n'est pas constante ${COURS_ARITH_ET_GEO}.`),
 ];
 
 function piegeNature(e: ExerciceNature): FragmentConsigne[] {
@@ -540,12 +540,12 @@ function etapeVerdict(e: ExerciceNatureFormule | ExerciceNatureRecurrence, D: st
 function etapesNatureFormule(e: ExerciceNatureFormule): EtapeCorrection[] {
   const { differences, numerateur } = lignesDifferenceFormule(e.f);
   return [
-    utilise("a", [t("On écrit "), f("u_{n+1}"), t(" (chaque n remplacé par n + 1), puis on soustrait "), f("u_n"), t(` tout entier, entre parenthèses, et on réduit ${COURS_SUITES}.`)]),
+    utilise("a", [t("On écrit "), f("u_{n+1}"), t(" (chaque n remplacé par n + 1), puis on soustrait "), f("u_n"), t(` tout entier, entre parenthèses, et on réduit ${COURS_RECONNAITRE_NATURE}.`)]),
     calcul("a", lignesDecale(e.f, "suivant"), [t("Terme suivant :")]),
     calcul("a", differences, [t("Différence :")]),
     ...(numerateur ? [calcul("a", numerateur, [t("Numérateur :")])] : []),
     resultat("a", reponseFragments(e, "difference")),
-    utilise("b", [t("On divise "), f("u_{n+1}"), t(" par "), f("u_n"), t(` (le terme suivant au numérateur) et on simplifie ce qui peut l'être ${COURS_SUITES}.`)]),
+    utilise("b", [t("On divise "), f("u_{n+1}"), t(" par "), f("u_n"), t(` (le terme suivant au numérateur) et on simplifie ce qui peut l'être ${COURS_RECONNAITRE_NATURE}.`)]),
     calcul("b", lignesQuotientFormule(e.f)),
     resultat("b", reponseFragments(e, "quotient")),
     ...etapeVerdict(e, latexDifferenceFormule(e.f), latexQuotientFormule(e.f)),
@@ -554,10 +554,10 @@ function etapesNatureFormule(e: ExerciceNatureFormule): EtapeCorrection[] {
 
 function etapesNatureRecurrence(e: ExerciceNatureRecurrence): EtapeCorrection[] {
   return [
-    utilise("a", [t("On soustrait "), f("u_n"), t(` aux deux membres de la relation de récurrence, puis on réduit ${COURS_SUITES}.`)]),
+    utilise("a", [t("On soustrait "), f("u_n"), t(` aux deux membres de la relation de récurrence, puis on réduit ${COURS_RECONNAITRE_NATURE}.`)]),
     calcul("a", lignesDifferenceRecurrence(e)),
     resultat("a", reponseFragments(e, "difference")),
-    utilise("b", [t("On divise les deux membres de la relation par "), f("u_n"), t(` (aucun terme n'est nul), puis on simplifie ${COURS_SUITES}.`)]),
+    utilise("b", [t("On divise les deux membres de la relation par "), f("u_n"), t(` (aucun terme n'est nul), puis on simplifie ${COURS_RECONNAITRE_NATURE}.`)]),
     calcul("b", lignesQuotientRecurrence(e)),
     resultat("b", reponseFragments(e, "quotient")),
     ...etapeVerdict(e, latexDifferenceRecurrence(e.g), latexQuotientRecurrence(e.g)),
@@ -586,15 +586,15 @@ function etapesNatureTermes(e: ExerciceNatureTermes): EtapeCorrection[] {
         ? [t("Les premiers rapports sont égaux, pas le dernier : s'arrêter aux premiers fait conclure à tort à une suite géométrique. Un seul rapport différent suffit à l'exclure.")]
         : [t("Ne regarder que les deux premiers termes, ou calculer les écarts dans le mauvais ordre ("), f("u_k-u_{k+1}"), t(") et les rapports à l'envers.")];
   return [
-    utilise("a", [t(`Un écart entre deux termes consécutifs, c'est un terme MOINS le précédent, dans cet ordre : `), f("u_{k+1}-u_k"), t(` ${COURS_SUITES}.`)]),
+    utilise("a", [t(`Un écart entre deux termes consécutifs, c'est un terme MOINS le précédent, dans cet ordre : `), f("u_{k+1}-u_k"), t(` ${COURS_RECONNAITRE_NATURE}.`)]),
     calcul("a", lignesEcarts),
     resultat("a", reponseFragments(e, "ecarts")),
-    utilise("b", [t("Un rapport entre deux termes consécutifs, c'est un terme DIVISÉ par le précédent : "), f("\\dfrac{u_{k+1}}{u_k}"), t(`, valeur exacte ${COURS_NATURE}.`)]),
+    utilise("b", [t("Un rapport entre deux termes consécutifs, c'est un terme DIVISÉ par le précédent : "), f("\\dfrac{u_{k+1}}{u_k}"), t(`, valeur exacte ${COURS_ARITH_ET_GEO}.`)]),
     calcul("b", lignesRapports),
     resultat("b", reponseFragments(e, "rapports")),
     utilise("c", [
       t("Une suite arithmétique a TOUS ses écarts égaux, une suite géométrique TOUS ses rapports égaux. Une liste finie peut réfuter (un seul écart ou rapport différent suffit) mais jamais prouver : d'où le mot « compatibles » "),
-      t(`${COURS_NATURE}.`),
+      t(`${COURS_ARITH_ET_GEO}.`),
     ]),
     calcul("c", [comparer(d, (k) => `u_{${k + 2}}-u_{${k + 1}}`, "écarts"), comparer(qs, (k) => `\\dfrac{u_{${k + 2}}}{u_{${k + 1}}}`, "rapports")], [t("On compare les écarts entre eux, puis les rapports :")]),
     resultat("c", conclusionVerdict(e)),
