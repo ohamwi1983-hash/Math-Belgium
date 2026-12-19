@@ -14,6 +14,8 @@ import { latex, ligne, texte } from "../../export/corrigeTableau";
 export type Fragments = FragmentConsigne[];
 
 /** Renvois aux sections numérotées du chapitre `content/chapters/5e-4h/suites.ts`. */
+/** Nouveau jeu de renvois (5e (4h) redécoupé le 19/12/2026), défini dans `corrigeSuites1.ts`. Anciennes constantes : copies 5e (6h). */
+export { COURS_SUITE_NUMERIQUE, COURS_ARITHMETIQUE_FORMULE, COURS_SOMME_ARITHMETIQUE, COURS_INCONNUE_ARITHMETIQUE, COURS_GEOMETRIQUE_FORMULE, COURS_RECONNAITRE_NATURE, COURS_POURCENTAGES, COURS_SOMME_GEOMETRIQUE, COURS_INCONNUE_GEOMETRIQUE, COURS_LIMITE_SUITE, COURS_SOMME_INFINIE, COURS_DEGRES, COURS_PROBLEMES_CLASSIQUES, COURS_RANG_BASCULE, COURS_RECURRENTE_AFFINE, COURS_ARITH_ET_GEO } from "./corrigeSuites1";
 export const COURS_SUITES = "(cours, point 1)";
 export const COURS_ARITHMETIQUES = "(cours, point 1)";
 export const COURS_GEOMETRIQUES = "(cours, point 2)";

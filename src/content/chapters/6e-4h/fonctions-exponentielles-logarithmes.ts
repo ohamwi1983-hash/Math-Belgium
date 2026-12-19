@@ -49,7 +49,7 @@ export const fonctionsExponentiellesLogarithmes: ChapterContent = {
       {
         kind: 'intuition',
         label: 'Ce que tu sais déjà',
-        text: R`En 5e, tu as vu les suites géométriques ([[5e-4h/suites#suites-geometriques]]) : chaque terme est le précédent multiplié par la même raison. Une fonction exponentielle fait la même chose, mais sa variable peut prendre toutes les valeurs réelles, pas seulement 1, 2, 3…`,
+        text: R`En 5e, tu as vu les suites géométriques ([[5e-4h/suites#geometrique-formule]]) : chaque terme est le précédent multiplié par la même raison. Une fonction exponentielle fait la même chose, mais sa variable peut prendre toutes les valeurs réelles, pas seulement 1, 2, 3…`,
       },
     ],
   },

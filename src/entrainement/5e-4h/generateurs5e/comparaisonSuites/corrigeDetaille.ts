@@ -2,7 +2,7 @@ import type { EtapeCorrection, LigneCalcul } from "../../../export/genererFeuill
 import { calcul, latex, ligne, piege, resultat, texte, utilise } from "../../../export/corrigeTableau";
 import type { ExerciceComparaisonSuites } from "../../core5e/comparaisonSuites.types";
 import { formuleU, formuleV } from "../../ui5e/formatComparaisonSuites";
-import { COURS_COMPARAISON, jf } from "../../ui5e/corrigeSuites1";
+import { COURS_RANG_BASCULE, jf } from "../../ui5e/corrigeSuites1";
 
 /**
  * Corrigé détaillé « comme au tableau » de 5gen18 (comparaison numérique de deux suites) — règle
@@ -78,7 +78,7 @@ function etapeTableau(e: E): EtapeCorrection[] {
       f(formuleU(e)),
       t(" et "),
       f(formuleV(e)),
-      t(` ${COURS_COMPARAISON}.`),
+      t(` ${COURS_RANG_BASCULE}.`),
     ]),
     calcul(sq, [ligne(formuleU(e), "suite A"), ligne(formuleV(e), "suite B")], [], "Formules"),
     ...blocs,
@@ -116,7 +116,7 @@ function etapeConclusion(e: E): EtapeCorrection[] {
   const cond = aDepasse ? "A_n>B_n" : "B_n>A_n";
   const contraire = aDepasse ? "A_n\\leq B_n" : "B_n\\leq A_n";
   return [
-    utilise(sq, [t("On descend le tableau : le rang cherché est le premier n tel que "), f(cond), t(" ; au rang précédent, on a encore "), f(contraire), t(` ${COURS_COMPARAISON}.`)]),
+    utilise(sq, [t("On descend le tableau : le rang cherché est le premier n tel que "), f(cond), t(" ; au rang précédent, on a encore "), f(contraire), t(` ${COURS_RANG_BASCULE}.`)]),
     calcul(sq, lignes),
     resultat(sq, [f(`n=${e.nSeuil}`), t(` : ${reponseTexteComparaison(e).replace(/^À/, "à").replace(/^Au/, "au")}.`)]),
     piege(

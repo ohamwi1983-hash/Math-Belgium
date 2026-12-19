@@ -5,7 +5,7 @@ import type { ExerciceModeliserSeuil, ExerciceModeliserSuite } from "../../core5
 import { phasesPourExercice } from "../../moteur5e/typesModeliserSuite";
 import type { PhaseModeliserSuite } from "../../moteur5e/typesModeliserSuite";
 import { avecUnite, methodeCorrige, nbL, nbT, reponseFragments, reponseRecap, valeur } from "../../ui5e/formatModeliserSuite";
-import { COURS_ARITHMETIQUES, COURS_GEOMETRIQUES, COURS_PROBLEMES, listeFormules, sansRepetition } from "../../ui5e/corrigeSuites2";
+import { COURS_ARITHMETIQUE_FORMULE, COURS_GEOMETRIQUE_FORMULE, COURS_POURCENTAGES, COURS_PROBLEMES_CLASSIQUES, COURS_SOMME_ARITHMETIQUE, COURS_SOMME_GEOMETRIQUE, listeFormules, sansRepetition } from "../../ui5e/corrigeSuites2";
 
 /**
  * Corrigé détaillé « comme au tableau » de `5gen47` (modéliser une situation par une suite) — règle
@@ -40,8 +40,12 @@ function decimaleCourte(x: number): boolean {
   return Math.abs(x * 1e4 - Math.round(x * 1e4)) < 1e-6;
 }
 
-function cours(e: E): string {
-  return e.nature === "arithmetique" ? COURS_ARITHMETIQUES : COURS_GEOMETRIQUES;
+/** Renvoi au point du cours selon ce que l'étape utilise : la raison d'une évolution en % est au point « Pourcentages ». */
+function cours(e: E, quoi: "raison" | "terme" | "somme"): string {
+  const arith = e.nature === "arithmetique";
+  if (quoi === "somme") return arith ? COURS_SOMME_ARITHMETIQUE : COURS_SOMME_GEOMETRIQUE;
+  if (quoi === "raison" && !arith) return COURS_POURCENTAGES;
+  return arith ? COURS_ARITHMETIQUE_FORMULE : COURS_GEOMETRIQUE_FORMULE;
 }
 
 // ============================================================================
@@ -242,31 +246,31 @@ function etape(e: E, phase: PhaseModeliserSuite, sq: string): EtapeCorrection[] 
           ...(e.nature === "arithmetique"
             ? [t(". Une suite où l'on ajoute toujours la même quantité est arithmétique : "), f("u_{n+1}=u_n+r")]
             : [t(". Une suite où l'on multiplie toujours par le même nombre est géométrique : "), f("u_{n+1}=u_n\\times q")]),
-          t(` ${COURS_PROBLEMES}.`),
+          t(` ${COURS_PROBLEMES_CLASSIQUES}.`),
         ]),
         calcul(sq, lignesNature(e), [t("D'une année à la suivante :")]),
         resultat(sq, reponseFragments(e, "nature")),
       ];
     case "premierTerme":
-      return [utilise(sq, [...u, t(` ${COURS_PROBLEMES}.`)]), calcul(sq, lignesPremierTerme(e)), resultat(sq, resultatRecap(e, phase))];
+      return [utilise(sq, [...u, t(` ${COURS_PROBLEMES_CLASSIQUES}.`)]), calcul(sq, lignesPremierTerme(e)), resultat(sq, resultatRecap(e, phase))];
     case "raison":
-      return [utilise(sq, [...u, t(` ${cours(e)}.`)]), calcul(sq, lignesRaison(e)), resultat(sq, resultatRecap(e, phase))];
+      return [utilise(sq, [...u, t(` ${cours(e, "raison")}.`)]), calcul(sq, lignesRaison(e)), resultat(sq, resultatRecap(e, phase))];
     case "rang":
     case "nombreTermes": {
       const k = e.variante === "terme" ? e.rang : e.variante === "somme" ? e.nombre : 0;
       const nom = phase === "rang" ? "n" : "N";
       return [
-        utilise(sq, [t(`Le rang d'une année est le nombre d'années écoulées depuis ${e.annee1} (rang 1), plus 1 `), t(`${COURS_PROBLEMES}.`)]),
+        utilise(sq, [t(`Le rang d'une année est le nombre d'années écoulées depuis ${e.annee1} (rang 1), plus 1 `), t(`${COURS_PROBLEMES_CLASSIQUES}.`)]),
         calcul(sq, [ligne(`${nom}=${anneeDuRang(e, k)}-${e.annee1}+1`, `l'année ${e.annee1} a le rang 1`), ligne(`=${k}`)]),
         resultat(sq, resultatRecap(e, phase)),
       ];
     }
     case "terme":
-      return e.variante === "terme" ? [utilise(sq, [...u, t(` ${cours(e)}.`)]), calcul(sq, lignesTerme(e, e.rang)), resultat(sq, conclusion(e))] : [];
+      return e.variante === "terme" ? [utilise(sq, [...u, t(` ${cours(e, "terme")}.`)]), calcul(sq, lignesTerme(e, e.rang)), resultat(sq, conclusion(e))] : [];
     case "somme":
       if (e.variante !== "somme") return [];
       return [
-        utilise(sq, [...u, t(` ${cours(e)}.`)]),
+        utilise(sq, [...u, t(` ${cours(e, "somme")}.`)]),
         ...(e.nature === "arithmetique" ? [calcul(sq, lignesTerme(e, e.nombre), [t("Dernier terme de la somme :")])] : []),
         calcul(sq, lignesSomme(e, e.nombre), e.nature === "arithmetique" ? [t("Somme :")] : []),
         resultat(sq, conclusion(e)),
@@ -274,12 +278,12 @@ function etape(e: E, phase: PhaseModeliserSuite, sq: string): EtapeCorrection[] 
     case "tableau":
       if (e.variante !== "seuil") return [];
       return [
-        utilise(sq, [...u, t(` ${cours(e)}.`)]),
+        utilise(sq, [...u, t(` ${cours(e, "terme")}.`)]),
         ...e.rangsTable.map((k, i) => calcul(sq, lignesTerme(e, k, i === 0), [f(`n=${k}`), t(` (année ${anneeDuRang(e, k)}) :`)])),
         resultat(sq, listeFormules(e.rangsTable.map((k) => `u_{${k}}${egal(e, terme(e, k))}`))),
       ];
     case "annee":
-      return e.variante === "seuil" ? [utilise(sq, [...u, t(` ${COURS_PROBLEMES}.`)]), calcul(sq, lignesAnnee(e)), resultat(sq, conclusion(e))] : [];
+      return e.variante === "seuil" ? [utilise(sq, [...u, t(` ${COURS_PROBLEMES_CLASSIQUES}.`)]), calcul(sq, lignesAnnee(e)), resultat(sq, conclusion(e))] : [];
   }
 }
 

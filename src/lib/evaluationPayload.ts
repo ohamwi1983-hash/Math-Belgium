@@ -418,9 +418,9 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'trigonometrie', sectionId: 'extremums', quizTheme: 'extremumsSinusoide', label: '', quizChapitre: 2 },
   { chapitreSlug: 'trigonometrie', sectionId: 'geometrie-cercle', quizTheme: 'geometrieEtModelisation', label: '', quizChapitre: 2 },
   { chapitreSlug: 'trigonometrie', sectionId: 'modeliser', quizTheme: 'geometrieEtModelisation', label: '', quizChapitre: 2 },
-  { chapitreSlug: 'suites', sectionId: 'suites-arithmetiques', quizTheme: 'suitesArithmetiques', label: '', quizChapitre: 3 },
-  { chapitreSlug: 'suites', sectionId: 'suites-geometriques', quizTheme: 'suitesGeometriques', label: '', quizChapitre: 3 },
-  { chapitreSlug: 'suites', sectionId: 'convergence', quizTheme: 'convergenceDivergence', label: '', quizChapitre: 3 },
+  { chapitreSlug: 'suites', sectionId: 'arithmetique-formule', quizTheme: 'suitesArithmetiques', label: 'Suites arithmétiques', quizChapitre: 3 },
+  { chapitreSlug: 'suites', sectionId: 'geometrique-formule', quizTheme: 'suitesGeometriques', label: 'Suites géométriques', quizChapitre: 3 },
+  { chapitreSlug: 'suites', sectionId: 'limite-convergence', quizTheme: 'convergenceDivergence', label: 'Convergence et divergence', quizChapitre: 3 },
   { chapitreSlug: 'suites', sectionId: 'problemes-classiques', quizTheme: 'problemesClassiques', label: '', quizChapitre: 3 },
   { chapitreSlug: 'suites', sectionId: 'comparaison-suites', quizTheme: 'comparaisonNumerique', label: '', quizChapitre: 3 },
   { chapitreSlug: 'suites', sectionId: 'recurrente-affine', quizTheme: 'suiteRecurrenteAffine', label: '', quizChapitre: 3 },
@@ -2274,28 +2274,55 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
   'suites': {
   // Appariement PAR CLÉ (build strict : `CHAPITRES_ENONCES_VERIFIES`) — la clé est le badge
   // (`exemple`) ou le label (`exempleLibre`) du bloc ; chaque énoncé reprend les nombres du cours.
-  'suites-arithmetiques': [
+  'suite-numerique': [
+    { cle: "les premiers termes d'une suite définie par récurrence", enonce: "La suite $(u_n)$ est définie par $u_1 = 3$ et $u_{n+1} = 2u_n - 4$. Calcule ses cinq premiers termes, puis les écarts entre deux termes qui se suivent. Peut-on dire qu'on ajoute toujours le même nombre ?" },
+  ],
+  'arithmetique-formule': [
     { cle: 'retrouver la raison', enonce: "Le premier terme d'une suite arithmétique vaut $u_1 = 7$ et son sixième terme vaut $u_6 = 22$. Calcule la raison $r$, puis écris les six premiers termes." },
+    { cle: "vérifier qu'une suite est arithmétique", enonce: "La suite $(u_n)$ est définie par $u_n = 5 - 3n$. Montre qu'elle est arithmétique, puis donne sa raison et son sens de variation." },
+    { cle: '12 ; m ; 108 : suite arithmétique', enonce: "Les nombres $12$ ; $m$ ; $108$ sont, dans cet ordre, trois termes consécutifs d'une suite arithmétique. Détermine $m$ et la raison." },
+  ],
+  'somme-arithmetique': [
     { cle: 'Démonstration — la « double échelle »', enonce: "Démontre que la somme des n premiers termes d'une suite arithmétique vaut $S_n = \\dfrac{n(u_1+u_n)}{2}$." },
     { cle: 'somme des 20 premiers termes', enonce: "Calcule la somme des 20 premiers termes d'une suite arithmétique de premier terme $u_1 = 4$ et de raison $r = 3$." },
     { cle: 'somme de u5 à u20', enonce: "La suite arithmétique $(u_n)$ est définie par $u_n = 3n + 1$. Calcule la somme $u_5 + u_6 + \\ldots + u_{20}$." },
+  ],
+  'inconnue-arithmetique': [
     { cle: 'isoler x entre deux termes', enonce: "Dans une suite arithmétique de raison $r = 2$, on donne $u_3 = 2x+1$ et $u_7 = 5x-3$. Détermine $x$, puis $u_3$ et $u_7$." },
     { cle: 'isoler x dans une somme', enonce: "Une suite arithmétique a pour premier terme $u_1 = x$ et pour raison $r = 3$. La somme de ses 10 premiers termes vaut $S_{10} = 175$. Détermine $x$." },
     { cle: 'isoler le rang n', enonce: "Une suite arithmétique a pour premier terme $u_1 = 5$ et pour raison $r = 3$. Détermine le rang $n$ pour lequel $u_n = 302$." },
+    { cle: 'partager une prime en parts qui diminuent', enonce: "Une entreprise partage une prime de $2\\,100$ € entre 6 vendeurs. Les parts forment une suite arithmétique et le dernier vendeur reçoit $100$ €. Combien reçoit le premier vendeur ? Quelle est la raison ?" },
   ],
-  'suites-geometriques': [
+  'geometrique-formule': [
     { cle: 'retrouver la raison', enonce: "Le premier terme d'une suite géométrique vaut $u_1 = \\dfrac{1}{2}$ et son septième terme vaut $u_7 = 32$. Calcule la raison $q$, sachant qu'elle est positive." },
+    { cle: "vérifier qu'une suite est géométrique", enonce: "La suite $(u_n)$ est définie par $u_n = 4 \\times 3^n$. Montre qu'elle est géométrique, puis donne son premier terme et sa raison." },
+    { cle: '12 ; m ; 108 : suite géométrique', enonce: "Les nombres $12$ ; $m$ ; $108$ sont, dans cet ordre, trois termes consécutifs d'une suite géométrique. Détermine toutes les valeurs possibles de $m$ et la raison correspondante." },
+  ],
+  'pourcentages-raison': [
     { cle: 'Exemple résolu — intérêts simples ou intérêts composés ?', enonce: "Tu places 1 000 € à 4 % par an pendant 10 ans. On note $u_n$ le capital à la fin de la n-ième année. Exprime $u_n$ et calcule $u_{10}$, d'abord avec des intérêts simples (4 % du capital de départ chaque année), puis avec des intérêts composés (4 % du capital déjà atteint chaque année). Compare les deux placements." },
+    { cle: 'deux hausses successives', enonce: "Un loyer augmente de $6$ % une année, puis de $10$ % l'année suivante. De quel pourcentage a-t-il augmenté en deux ans ?" },
+    { cle: 'le même pourcentage chaque année', enonce: "Le prix d'un objet de collection passe de $50$ € à $80$ € en 5 ans, en augmentant chaque année du même pourcentage. Calcule ce pourcentage, arrondi au dixième." },
+  ],
+  'somme-geometrique': [
     { cle: 'Démonstration — établir la formule de la somme', enonce: "Démontre que la somme des n premiers termes d'une suite géométrique de raison $q \\neq 1$ vaut $S_n = u_1 \\times \\dfrac{1-q^n}{1-q}$." },
     { cle: 'somme des 8 premiers termes', enonce: "Calcule la somme des 8 premiers termes d'une suite géométrique de premier terme $u_1 = 3$ et de raison $q = 2$." },
     { cle: 'somme de u4 à u9', enonce: "La suite géométrique $(u_n)$ a pour premier terme $u_1 = 3$ et pour raison $q = 2$. Calcule la somme $u_4 + u_5 + \\ldots + u_9$." },
+  ],
+  'inconnue-geometrique': [
     { cle: 'isoler x entre deux termes', enonce: "Dans une suite géométrique de raison $q = 2$, on donne $u_3 = x+5$ et $u_5 = 3x+8$. Détermine $x$, puis $u_3$ et $u_5$." },
     { cle: 'trois termes consécutifs, x à trouver', enonce: "Pour quelle(s) valeur(s) de $x$ les nombres $a = x-1$, $b = 3x-3$ et $c = x+15$ sont-ils, dans cet ordre, trois termes consécutifs d'une suite géométrique ? Donne alors ces trois termes et la raison." },
     { cle: 'isoler le rang n', enonce: "Une suite géométrique a pour premier terme $u_1 = 3$ et pour raison $q = 2$. Détermine le rang $n$ pour lequel $u_n = 384$, en réduisant à la même base." },
+    { cle: "le coût d'un forage", enonce: "Pour creuser un puits, une entreprise fait payer $80$ € le premier mètre ; chaque mètre suivant coûte $5$ % de plus que le précédent. Avec un budget de $5\\,000$ €, combien de mètres peut-on creuser ?" },
   ],
-  'convergence': [
+  'limite-convergence': [
+    { cle: 'converge ou diverge ?', enonce: "Pour chacune des suites $u_n = 17 - 4n$, $v_n = 5 \\times 0{,}2^n$, $w_n = (-3)^n$ et $t_n = 2 \\times 1{,}5^n$, donne la limite quand $n$ tend vers $+\\infty$, puis dis si la suite converge ou diverge." },
+  ],
+  'somme-infinie-geometrique': [
     { cle: 'somme infinie', enonce: "Calcule la somme de tous les termes de la suite géométrique de premier terme $u_1 = 6$ et de raison $q = \\dfrac{1}{3}$ : $6 + 2 + \\dfrac{2}{3} + \\dfrac{2}{9} + \\ldots$ Justifie d'abord que cette somme existe." },
     { cle: '0,999… = 1', enonce: "Écris le nombre $0{,}999\\ldots$ (une infinité de 9) comme la somme infinie d'une suite géométrique, puis calcule cette somme." },
+    { cle: 'un carré colorié moitié par moitié', enonce: "Un carré a une aire de $16$ cm². On colorie la moitié du carré, puis la moitié de ce qui reste blanc, et ainsi de suite, sans fin. Calcule l'aire totale coloriée." },
+  ],
+  'comparer-degres': [
     { cle: 'degrés égaux', enonce: "Calcule la limite de la suite $u_n = \\dfrac{3n-1}{2n+5}$ quand $n$ tend vers $+\\infty$, en divisant le numérateur et le dénominateur par la plus haute puissance de $n$ du dénominateur." },
   ],
   'problemes-classiques': [
@@ -6032,19 +6059,28 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
     ],
   },
   suites: {
-    'suites-arithmetiques': [
+    'suite-numerique': [
       {
         enonce: "Pourquoi une suite définie par récurrence a-t-elle besoin d'un terme de départ donné explicitement, alors qu'une suite définie explicitement n'en a pas besoin ?",
         corrige:
           "Une définition par récurrence n'exprime un terme qu'en fonction du ou des termes précédents — sans un premier terme connu, il n'existe aucun point de départ à partir duquel calculer les suivants. Une définition explicite donne directement $u_n$ en fonction de $n$ seul, sans jamais faire référence à un terme antérieur.",
       },
+    ],
+    'arithmetique-formule': [
       {
         enonce: "Pourquoi un terme d'une suite arithmétique est-il toujours la moyenne arithmétique de ses deux voisins ?",
         corrige:
           "Par définition, $u_{n-1}$ et $u_{n+1}$ s'écrivent $u_n-r$ et $u_n+r$. Leur somme vaut $2u_n$ (les $\\pm r$ s'annulent), donc leur moyenne vaut exactement $u_n$ — une conséquence directe du fait que la raison ajoutée est constante, pas une coïncidence propre à un exemple particulier.",
       },
     ],
-    'suites-geometriques': [
+    'somme-arithmetique': [
+      {
+        enonce: "Pourquoi, dans la « double échelle », toutes les paires de termes ont-elles la même somme $u_1 + u_n$ ?",
+        corrige:
+          "En avançant d'un rang depuis le début, on ajoute $r$ ; en reculant d'un rang depuis la fin, on retire $r$. Les deux changements s'annulent : chaque paire $u_k + u_{n+1-k}$ garde la somme $u_1 + u_n$. Les $n$ paires donnent $2S_n = n(u_1 + u_n)$.",
+      },
+    ],
+    'geometrique-formule': [
       {
         enonce: "Pourquoi une suite géométrique de raison négative oscille-t-elle, alors qu'une raison positive la laisse toujours croissante ou décroissante ?",
         corrige:
@@ -6058,10 +6094,17 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
       {
         enonce: "Pourquoi un terme d'une suite géométrique est-il la moyenne géométrique, et non arithmétique, de ses deux voisins ?",
         corrige:
-          "$u_{n-1}$ et $u_{n+1}$ s'écrivent $u_n/q$ et $u_n\\times q$. Leur produit vaut $u_n^2$ (les facteurs q s'annulent par multiplication), donc leur moyenne géométrique $\\sqrt{u_{n-1}\\times u_{n+1}}$ vaut exactement $u_n$ — le pendant multiplicatif exact de la propriété analogue pour une suite arithmétique.",
+          "$u_{n-1}$ et $u_{n+1}$ s'écrivent $u_n/q$ et $u_n\\times q$. Leur produit vaut $u_n^2$ (les facteurs q s'annulent par multiplication), donc $u_n^2 = u_{n-1}\\times u_{n+1}$ : pour des termes positifs, la moyenne géométrique $\\sqrt{u_{n-1}\\times u_{n+1}}$ vaut exactement $u_n$ (sinon, elle vaut $|u_n|$) — le pendant multiplicatif exact de la propriété analogue pour une suite arithmétique.",
       },
     ],
-    convergence: [
+    'pourcentages-raison': [
+      {
+        enonce: "Pourquoi une hausse de 10 % suivie d'une baisse de 10 % ne ramène-t-elle pas au prix de départ ?",
+        corrige:
+          "La baisse porte sur un prix déjà augmenté, donc plus grand. Les coefficients se multiplient : $1{,}10\\times0{,}90 = 0{,}99$. Le prix final vaut 99 % du prix de départ : il a baissé de 1 %.",
+      },
+    ],
+    'limite-convergence': [
       {
         enonce: "Pourquoi une suite arithmétique ne peut-elle jamais converger, sauf si sa raison est nulle ?",
         corrige:
@@ -6076,6 +6119,20 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
         enonce: "Pourquoi une suite géométrique de raison $q=-1$ ne diverge-t-elle pas vers l'infini, bien qu'elle ne converge pas non plus ?",
         corrige:
           "Les termes alternent entre $u_1$ et $-u_1$ sans jamais dépasser ces deux valeurs en valeur absolue — la suite reste bornée, elle ne peut donc tendre ni vers $+\\infty$ ni vers $-\\infty$. Mais elle ne se stabilise non plus sur aucune valeur unique : sa limite n'existe tout simplement pas, un troisième cas distinct de la convergence et de la divergence infinie.",
+      },
+    ],
+    'somme-infinie-geometrique': [
+      {
+        enonce: "Pourquoi la somme infinie d'une suite géométrique n'existe-t-elle que si $|q| < 1$ ?",
+        corrige:
+          "Dans $S_n = u_1\\times\\dfrac{1-q^n}{1-q}$, seul $q^n$ dépend de $n$. Si $|q| < 1$, $q^n$ tend vers 0 et $S_n$ se rapproche de $\\dfrac{u_1}{1-q}$. Si $|q| \\geq 1$ (et $u_1 \\neq 0$), $q^n$ ne se stabilise pas, et les sommes $S_n$ non plus : la somme infinie n'existe pas.",
+      },
+    ],
+    'comparer-degres': [
+      {
+        enonce: "Pourquoi divise-t-on le numérateur et le dénominateur par la plus haute puissance de $n$ du dénominateur pour trouver la limite de $\\dfrac{P(n)}{Q(n)}$ ?",
+        corrige:
+          "Diviser le haut et le bas par le même nombre ne change pas la fraction. Avec cette puissance, le dénominateur tend vers son coefficient dominant (un nombre non nul), et tous les termes en $\\dfrac{1}{n}$, $\\dfrac{1}{n^2}$… tendent vers 0. Il ne reste que la comparaison des termes dominants.",
       },
     ],
     'problemes-classiques': [

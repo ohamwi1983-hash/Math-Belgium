@@ -12,7 +12,7 @@ import type {
 import type { PhaseSuiteArithmetique } from "../../moteur5e/typesSuiteArithmetique";
 import { ordreComplet } from "../../moteur5e/typesSuiteArithmetique";
 import { formatReponseAttenduePhaseLatex } from "../../ui5e/formatSuiteArithmetique";
-import { COURS_ARITHMETIQUE, ent, fois, fr, fragmentsListe, justifRetirer, lignesPremierDegre, lin, mono, nomIndice, par, plus, signe, signeMono, somme, versQ, type Q } from "../../ui5e/corrigeSuites1";
+import { COURS_ARITHMETIQUE_FORMULE, COURS_INCONNUE_ARITHMETIQUE, COURS_SOMME_ARITHMETIQUE, ent, fois, fr, fragmentsListe, justifRetirer, lignesPremierDegre, lin, mono, nomIndice, par, plus, signe, signeMono, somme, versQ, type Q } from "../../ui5e/corrigeSuites1";
 
 /**
  * Corrigé détaillé « comme au tableau » de 5gen14 (suites arithmétiques) — règle
@@ -50,11 +50,11 @@ const FORMULE_TERME = "u_n=u_1+(n-1)r";
 const FORMULE_SOMME = "S_n=\\dfrac{n}{2}(2u_1+(n-1)r)";
 
 function utiliseTerme(sq: string, avant = "Terme général d'une suite arithmétique : "): EtapeCorrection {
-  return utilise(sq, [t(avant), f(FORMULE_TERME), t(` ${COURS_ARITHMETIQUE}.`)]);
+  return utilise(sq, [t(avant), f(FORMULE_TERME), t(` ${COURS_ARITHMETIQUE_FORMULE}.`)]);
 }
 
 function utiliseSomme(sq: string): EtapeCorrection {
-  return utilise(sq, [t("Somme des n premiers termes d'une suite arithmétique : "), f(FORMULE_SOMME), t(` ${COURS_ARITHMETIQUE}.`)]);
+  return utilise(sq, [t("Somme des n premiers termes d'une suite arithmétique : "), f(FORMULE_SOMME), t(` ${COURS_SOMME_ARITHMETIQUE}.`)]);
 }
 
 // ============================================================================
@@ -145,7 +145,7 @@ function etapeTrouverR(exercice: ExercicePrincipalSuiteArithmetique, sq: string)
   if (d.combo === "up_uq") {
     const [bas, haut] = d.up.indice < d.uq.indice ? [d.up, d.uq] : [d.uq, d.up];
     return [
-      utilise(sq, [t("Entre deux termes d'une suite arithmétique, on ajoute r autant de fois que l'écart des rangs : "), f("u_q=u_p+(q-p)r"), t(` ${COURS_ARITHMETIQUE}.`)]),
+      utilise(sq, [t("Entre deux termes d'une suite arithmétique, on ajoute r autant de fois que l'écart des rangs : "), f("u_q=u_p+(q-p)r"), t(` ${COURS_INCONNUE_ARITHMETIQUE}.`)]),
       calcul(sq, lignesRaison(bas, haut, r)),
       resultat(sq, reponse(exercice, "trouverR")),
       verificationRaison(sq, bas, haut, r),
@@ -171,7 +171,7 @@ function etapeTrouverU1(exercice: Base, sq: string): EtapeCorrection[] {
     const N = un.indice;
     const deuxSsurN = (2 * sn) / N;
     return [
-      utilise(sq, [t("Somme de n termes consécutifs, avec le premier et le dernier terme : "), f("S_n=\\dfrac{n}{2}(u_1+u_n)"), t(` ${COURS_ARITHMETIQUE}.`)]),
+      utilise(sq, [t("Somme de n termes consécutifs, avec le premier et le dernier terme : "), f("S_n=\\dfrac{n}{2}(u_1+u_n)"), t(` ${COURS_SOMME_ARITHMETIQUE}.`)]),
       calcul(sq, [
         ligne(`${S(N)}=\\dfrac{${N}}{2}(u_1+${u(N)})`, `somme des ${N} premiers termes`),
         ligne(`${n(sn)}=\\dfrac{${N}}{2}(u_1${signe(un.valeur)})`, `on remplace ${nomIndice("S", N)} et ${nomIndice("u", N)}`),
@@ -228,7 +228,7 @@ function etapeTermesProches(exercice: Base, sq: string): EtapeCorrection[] {
   }
   const dernier = indices[indices.length - 1];
   return [
-    utilise(sq, [t("Terme général pour le premier terme demandé, "), f(FORMULE_TERME), t(", puis on ajoute r pour passer au suivant : "), f("u_{n+1}=u_n+r"), t(` ${COURS_ARITHMETIQUE}.`)]),
+    utilise(sq, [t("Terme général pour le premier terme demandé, "), f(FORMULE_TERME), t(", puis on ajoute r pour passer au suivant : "), f("u_{n+1}=u_n+r"), t(` ${COURS_ARITHMETIQUE_FORMULE}.`)]),
     calcul(sq, lignes),
     resultat(sq, reponse(exercice, "termesProches")),
     verification(sq, [t("Le dernier terme, avec la formule :")], [ligne(`${u(dernier)}=${n(u1)}+${dernier - 1}\\times ${par(r)}`), ligne(`=${n(valeurs[valeurs.length - 1])}`, "✓")]),
@@ -263,7 +263,7 @@ function etapeCoherence(exercice: ExerciceCoherenceSuiteArithmetique, sq: string
   const ecart = q.valeur - p.valeur;
   const attendu = (q.indice - p.indice) * r;
   return [
-    utilise(sq, [t("Entre deux termes d'une suite arithmétique, l'écart des termes vaut l'écart des rangs multiplié par r : "), f("u_q-u_p=(q-p)\\times r"), t(` ${COURS_ARITHMETIQUE}.`)]),
+    utilise(sq, [t("Entre deux termes d'une suite arithmétique, l'écart des termes vaut l'écart des rangs multiplié par r : "), f("u_q-u_p=(q-p)\\times r"), t(` ${COURS_INCONNUE_ARITHMETIQUE}.`)]),
     calcul(sq, [
       ligne(`${u(q.indice)}-${u(p.indice)}=${n(q.valeur)}-${par(p.valeur)}`, "écart des deux termes donnés"),
       ligne(`=${n(ecart)}`),
@@ -324,7 +324,7 @@ function etapePoser(exercice: ExerciceAlgebriqueTermeGeneral | ExerciceAlgebriqu
     const { p, n: N, r, up, un } = exercice;
     const c = (N - p) * r;
     return [
-      utilise(sq, [t("Entre deux termes d'une suite arithmétique, on ajoute r autant de fois que l'écart des rangs : "), f("u_n=u_p+(n-p)\\times r"), t(` ${COURS_ARITHMETIQUE}.`)]),
+      utilise(sq, [t("Entre deux termes d'une suite arithmétique, on ajoute r autant de fois que l'écart des rangs : "), f("u_n=u_p+(n-p)\\times r"), t(` ${COURS_INCONNUE_ARITHMETIQUE}.`)]),
       calcul(sq, [
         ligne(`${u(N)}=${u(p)}+(${N}-${p})\\times r`, `relation entre ${nomIndice("u", N)} et ${nomIndice("u", p)}`),
         ligne(`${linT(un)}=${linT(up)}+${par(N - p)}\\times ${par(r)}`, "on remplace les deux termes et r"),
@@ -346,7 +346,7 @@ function etapePoser(exercice: ExerciceAlgebriqueTermeGeneral | ExerciceAlgebriqu
   }
   const remplace = e.sousCas === "A" ? "on remplace u₁ par son expression, r et n" : e.sousCas === "B" ? "on remplace u₁, r par son expression et n" : "on remplace u₁ et r par leurs expressions, et n";
   return [
-    utilise(sq, [t("Somme des n premiers termes, égalée à la valeur donnée : "), f(FORMULE_SOMME), t(` ${COURS_ARITHMETIQUE}.`)]),
+    utilise(sq, [t("Somme des n premiers termes, égalée à la valeur donnée : "), f(FORMULE_SOMME), t(` ${COURS_INCONNUE_ARITHMETIQUE}.`)]),
     calcul(sq, [ligne(`${S(N)}=\\dfrac{${N}}{2}(2u_1+(${N}-1)r)`, `somme des ${N} premiers termes`), ligne(`${e.k}=${equationSomme(e).replace(/=-?\d+$/, "")}`, remplace)]),
     resultat(sq, reponse(exercice, "poserEquationAlgebrique")),
     piege(

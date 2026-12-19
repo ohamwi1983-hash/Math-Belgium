@@ -14,31 +14,7 @@ import { construireSvgCarresMilieux, construireSvgPartageCarre, construireSvgZig
 import type { PhaseSuiteClassique } from "../../moteur5e/typesSuiteClassique";
 import { ordreComplet } from "../../moteur5e/typesSuiteClassique";
 import { formatTermesReponseAttendueLatex, formatTermesSuitesFinalesLatex, texteReponseAttendueQCM } from "../../ui5e/formatSuiteClassique";
-import {
-  COURS_ARITHMETIQUE,
-  COURS_CONVERGENCE,
-  COURS_GEOMETRIQUE,
-  COURS_PROBLEMES,
-  dec,
-  decimalExact,
-  divise,
-  ent,
-  fois,
-  fr,
-  fragmentsListe,
-  frT,
-  jf,
-  lignesArrondi,
-  lignesSommeGeometrique,
-  memeDenominateur,
-  nomIndice,
-  moins,
-  par,
-  plus,
-  q,
-  versQ,
-  type Q,
-} from "../../ui5e/corrigeSuites1";
+import { COURS_ARITHMETIQUE_FORMULE, COURS_GEOMETRIQUE_FORMULE, COURS_LIMITE_SUITE, COURS_PROBLEMES_CLASSIQUES, COURS_SOMME_ARITHMETIQUE, COURS_SOMME_GEOMETRIQUE, COURS_SOMME_INFINIE, dec, decimalExact, divise, ent, fois, fr, fragmentsListe, frT, jf, lignesArrondi, lignesSommeGeometrique, memeDenominateur, nomIndice, moins, par, plus, q, versQ, type Q } from "../../ui5e/corrigeSuites1";
 
 /**
  * Corrigé détaillé « comme au tableau » de 5gen17 (problèmes classiques sur les suites) — règle
@@ -103,7 +79,7 @@ function echiquier(e: ExerciceEchiquier, phase: PhaseSuiteClassique): Etape {
   const k = e.caseDemandee;
   if (phase === "u64") {
     return {
-      utilise: [t("Les nombres de grains forment une suite géométrique de premier terme u₁ = 1 et de raison q = 2 : "), f("u_n=u_1\\times q^{n-1}"), t(` ${COURS_GEOMETRIQUE}.`)],
+      utilise: [t("Les nombres de grains forment une suite géométrique de premier terme u₁ = 1 et de raison q = 2 : "), f("u_n=u_1\\times q^{n-1}"), t(` ${COURS_GEOMETRIQUE_FORMULE}.`)],
       lignes: [
         ligne(`u_{${k}}=u_1\\times q^{${k}-1}`, `terme général pour n = ${k}`),
         ligne(`=1\\times 2^{${k - 1}}`, "on remplace u₁ = 1 et q = 2"),
@@ -115,7 +91,7 @@ function echiquier(e: ExerciceEchiquier, phase: PhaseSuiteClassique): Etape {
   }
   if (phase === "sommeTotaleEchiquier") {
     return {
-      utilise: [t("Somme des n premiers termes d'une suite géométrique : "), f("S_n=u_1\\times\\dfrac{1-q^n}{1-q}"), t(` ${COURS_GEOMETRIQUE}.`)],
+      utilise: [t("Somme des n premiers termes d'une suite géométrique : "), f("S_n=u_1\\times\\dfrac{1-q^n}{1-q}"), t(` ${COURS_SOMME_GEOMETRIQUE}.`)],
       lignes: [
         ligne("S_{64}=u_1\\times\\dfrac{1-q^{64}}{1-q}", "somme des 64 cases"),
         ligne("=1\\times\\dfrac{1-2^{64}}{1-2}", "on remplace u₁ = 1 et q = 2"),
@@ -155,7 +131,7 @@ function papyrus(e: ExercicePapyrusRhind, phase: PhaseSuiteClassique): Etape {
   const D = versQ(e.delta);
   if (phase === "poserSysteme") {
     return {
-      utilise: [t("Les 5 parts forment une suite arithmétique : "), f("u_n=a+(n-1)\\Delta"), t(`. On traduit la somme des parts, puis la règle du partage ${COURS_ARITHMETIQUE}.`)],
+      utilise: [t("Les 5 parts forment une suite arithmétique : "), f("u_n=a+(n-1)\\Delta"), t(`. On traduit la somme des parts, puis la règle du partage ${COURS_SOMME_ARITHMETIQUE}.`)],
       lignes: [
         ligne(`u_1+u_2=a+(a+\\Delta)`, "les 2 plus petites parts"),
         ligne(`=2a+\\Delta`, "on regroupe"),
@@ -207,7 +183,7 @@ function papyrus(e: ExercicePapyrusRhind, phase: PhaseSuiteClassique): Etape {
   const s2 = plus(parts[0], parts[1]);
   const s3 = plus(plus(parts[2], parts[3]), parts[4]);
   return {
-    utilise: [t("Chaque part s'obtient en ajoutant Δ à la précédente, en partant de a : "), f("u_{n+1}=u_n+\\Delta"), t(` ${COURS_ARITHMETIQUE}.`)],
+    utilise: [t("Chaque part s'obtient en ajoutant Δ à la précédente, en partant de a : "), f("u_{n+1}=u_n+\\Delta"), t(` ${COURS_ARITHMETIQUE_FORMULE}.`)],
     lignes,
     verif: {
       texte: [t("La règle du partage est respectée :")],
@@ -226,7 +202,7 @@ function combinees(e: ExerciceSuitesCombinees, phase: PhaseSuiteClassique): Etap
   const m = e.premierTerme;
   if (phase === "poserEquationCombinees") {
     return {
-      utilise: [t("y, x, z est une suite géométrique : x est la moyenne géométrique de y et z, "), f("x^2=yz"), t(` ${COURS_GEOMETRIQUE}.`)],
+      utilise: [t("y, x, z est une suite géométrique : x est la moyenne géométrique de y et z, "), f("x^2=yz"), t(` ${COURS_GEOMETRIQUE_FORMULE}.`)],
       lignes: [ligne(`x\\cdot y\\cdot z=${P}`, "donnée"), ligne(`x\\cdot(yz)=${P}`, "on regroupe y et z"), ligne(`x\\cdot x^2=${P}`, "car yz = x²"), ligne(`x^3=${P}`)],
       piege: [t("Comme "), f("x^2=yz"), t(", le produit "), f("x\\cdot y\\cdot z"), t(" vaut "), f("x^3"), t(" — et non "), f("x^2"), t(".")],
     };
@@ -234,7 +210,7 @@ function combinees(e: ExerciceSuitesCombinees, phase: PhaseSuiteClassique): Etap
   if (phase === "resoudreRCombinees") {
     const r = e.r;
     return {
-      utilise: [t("m, y, z est une suite arithmétique de raison r : "), f(`y=${m}+r`), t(" et "), f(`z=${m}+2r`), t(" ; on remplace dans "), f("x^2=yz"), t(` ${COURS_ARITHMETIQUE}.`)],
+      utilise: [t("m, y, z est une suite arithmétique de raison r : "), f(`y=${m}+r`), t(" et "), f(`z=${m}+2r`), t(" ; on remplace dans "), f("x^2=yz"), t(` ${COURS_ARITHMETIQUE_FORMULE}.`)],
       lignes: [
         ligne(`x=\\sqrt[3]{${P}}`, "on résout x³ = " + `${P}`.replace("-", "−")),
         ligne(`=${x}`),
@@ -253,7 +229,7 @@ function combinees(e: ExerciceSuitesCombinees, phase: PhaseSuiteClassique): Etap
   }
   const [, y, z] = e.arithmetique;
   return {
-    utilise: [t("Avec x et r trouvés, y et z s'obtiennent en ajoutant r puis 2r au premier terme : "), f(`y=${m}+r`), t(", "), f(`z=${m}+2r`), t(` ${COURS_ARITHMETIQUE}.`)],
+    utilise: [t("Avec x et r trouvés, y et z s'obtiennent en ajoutant r puis 2r au premier terme : "), f(`y=${m}+r`), t(", "), f(`z=${m}+2r`), t(` ${COURS_ARITHMETIQUE_FORMULE}.`)],
     lignes: [ligne(`y=${m}+${par(e.r)}`, "on remplace r"), ligne(`=${y}`), ligne(`z=${m}+2\\times ${par(e.r)}`, "on remplace r"), ligne(`=${z}`)],
     verif: { texte: [t("y, x, z est bien géométrique et le produit vaut la donnée :")], lignes: [ligne(`yz=${par(y)}\\times ${par(z)}`), ligne(`=${y * z}`, "c'est x² ✓"), ligne(`xyz=${par(x)}\\times ${par(y * z)}`), ligne(`=${P}`, "✓")] },
   };
@@ -267,7 +243,7 @@ function vitesse(e: ExerciceVitesse, phase: PhaseSuiteClassique): Etape {
   const n = e.n;
   if (phase === "distance11") {
     return {
-      utilise: [t("Les distances parcourues chaque seconde forment une suite arithmétique : "), f("u_n=u_1+(n-1)r"), t(` ${COURS_ARITHMETIQUE}.`)],
+      utilise: [t("Les distances parcourues chaque seconde forment une suite arithmétique : "), f("u_n=u_1+(n-1)r"), t(` ${COURS_ARITHMETIQUE_FORMULE}.`)],
       lignes: [
         ligne(`u_{${n}}=u_1+(${n}-1)r`, `terme général pour n = ${n}`),
         ligne(`=${dec(e.u1)}+${n - 1}\\times ${dec(e.r)}`, "on remplace u₁ et r"),
@@ -280,7 +256,7 @@ function vitesse(e: ExerciceVitesse, phase: PhaseSuiteClassique): Etape {
   if (phase === "sommeTotale11") {
     const interieur = 2 * e.u1 + (n - 1) * e.r;
     return {
-      utilise: [t("Distance totale = somme des n premiers termes d'une suite arithmétique : "), f("S_n=\\dfrac{n}{2}(2u_1+(n-1)r)"), t(` ${COURS_ARITHMETIQUE}.`)],
+      utilise: [t("Distance totale = somme des n premiers termes d'une suite arithmétique : "), f("S_n=\\dfrac{n}{2}(2u_1+(n-1)r)"), t(` ${COURS_SOMME_ARITHMETIQUE}.`)],
       lignes: [
         ligne(`S_{${n}}=\\dfrac{${n}}{2}(2u_1+(${n}-1)r)`, `somme des ${n} premiers termes`),
         ligne(`=\\dfrac{${n}}{2}(2\\times ${dec(e.u1)}+${n - 1}\\times ${dec(e.r)})`, "on remplace u₁ et r"),
@@ -322,7 +298,7 @@ function fibonacci(e: ExerciceFibonacci, phase: PhaseSuiteClassique): Etape {
       lignes.push(ligne(`=${T[i]}`));
     }
     return {
-      utilise: [t("Chaque terme est la somme des deux précédents : "), f("u_n=u_{n-2}+u_{n-1}"), t(` ${COURS_PROBLEMES}.`)],
+      utilise: [t("Chaque terme est la somme des deux précédents : "), f("u_n=u_{n-2}+u_{n-1}"), t(` ${COURS_PROBLEMES_CLASSIQUES}.`)],
       lignes,
     };
   }
@@ -407,14 +383,14 @@ function zigzag(e: ExerciceTrianglesZigzag, phase: PhaseSuiteClassique): Etape {
       lignes.push(ligne(`\\approx ${dec((valeurQ(longueurs[i])) * Math.sqrt(3))}`));
     }
     return {
-      utilise: [t("BH₁ est une hauteur du triangle équilatéral : "), f("\\ell_1=\\dfrac{c\\sqrt3}{2}"), t(". Dans chaque triangle rectangle Tₖ, l'angle en C vaut 60° : "), f("\\cos 60^\\circ=\\dfrac{1}{2}"), t(`, donc chaque segment mesure la moitié du précédent (suite géométrique de raison 1/2) ${COURS_GEOMETRIQUE}.`)],
+      utilise: [t("BH₁ est une hauteur du triangle équilatéral : "), f("\\ell_1=\\dfrac{c\\sqrt3}{2}"), t(". Dans chaque triangle rectangle Tₖ, l'angle en C vaut 60° : "), f("\\cos 60^\\circ=\\dfrac{1}{2}"), t(`, donc chaque segment mesure la moitié du précédent (suite géométrique de raison 1/2) ${COURS_GEOMETRIQUE_FORMULE}.`)],
       lignes,
       figure: construireSvgZigzag(e),
     };
   }
   if (phase === "longueurZigzag") {
     return {
-      utilise: [t("Les longueurs forment une suite géométrique de raison "), f("q=\\dfrac{1}{2}"), t(" ; comme |q| < 1, la somme infinie existe : "), f("S_\\infty=\\dfrac{u_1}{1-q}"), t(` ${COURS_CONVERGENCE}.`)],
+      utilise: [t("Les longueurs forment une suite géométrique de raison "), f("q=\\dfrac{1}{2}"), t(" ; comme |q| < 1, la somme infinie existe : "), f("S_\\infty=\\dfrac{u_1}{1-q}"), t(` ${COURS_SOMME_INFINIE}.`)],
       lignes: [
         ligne("L_\\infty=\\dfrac{\\ell_1}{1-q}", "somme infinie des segments"),
         ligne(`=\\dfrac{${r3(l1)}}{1-\\frac{1}{2}}`, "on remplace ℓ₁ et q"),
@@ -440,14 +416,14 @@ function zigzag(e: ExerciceTrianglesZigzag, phase: PhaseSuiteClassique): Etape {
       lignes.push(ligne(`\\approx ${dec(valeurQ(A[i]) * Math.sqrt(3))}`));
     }
     return {
-      utilise: [t("Aire d'un triangle rectangle : produit des côtés de l'angle droit divisé par 2. D'un triangle au suivant, les longueurs sont divisées par 2, donc les aires par "), f("2^2=4"), t(` : suite géométrique de raison 1/4 ${COURS_GEOMETRIQUE}.`)],
+      utilise: [t("Aire d'un triangle rectangle : produit des côtés de l'angle droit divisé par 2. D'un triangle au suivant, les longueurs sont divisées par 2, donc les aires par "), f("2^2=4"), t(` : suite géométrique de raison 1/4 ${COURS_GEOMETRIQUE_FORMULE}.`)],
       lignes,
       piege: [t("Les longueurs sont divisées par 2 d'un triangle au suivant, mais les aires par "), f("2^2=4"), t(" : raison "), f("\\dfrac14"), t(", pas "), f("\\dfrac12"), t(".")],
     };
   }
   const u1 = moins(A[0], A[1]);
   return {
-    utilise: [t("L'aire de Uₖ vaut "), f("A_k-A_{k+1}"), t(" ; ces aires forment une suite géométrique de raison 1/4, de premier terme "), f("A_1-A_2"), t(", et "), f("S_\\infty=\\dfrac{u_1}{1-q}"), t(` ${COURS_CONVERGENCE}.`)],
+    utilise: [t("L'aire de Uₖ vaut "), f("A_k-A_{k+1}"), t(" ; ces aires forment une suite géométrique de raison 1/4, de premier terme "), f("A_1-A_2"), t(", et "), f("S_\\infty=\\dfrac{u_1}{1-q}"), t(` ${COURS_SOMME_INFINIE}.`)],
     lignes: [
       ligne("S_\\infty=\\dfrac{A_1-A_2}{1-\\frac{1}{4}}", "somme infinie des aires des Uₖ"),
       ligne(`=\\dfrac{${r3T(A[0])}-${r3T(A[1])}}{\\frac{3}{4}}`, "on remplace A₁ et A₂"),
@@ -475,7 +451,7 @@ function carres(e: ExerciceCarresEmboites, phase: PhaseSuiteClassique): Etape {
   const qA = q(1, p);
   if (phase === "sommePartielleA") {
     return {
-      utilise: [t("Fraction coloriée : "), f(`u_1=\\dfrac{${c}}{${p}}`), t(", et chaque étape colorie "), f(`\\dfrac{1}{${p}}`), t(" de ce qui a été colorié à l'étape précédente : "), f(`q=\\dfrac{1}{${p}}`), t(" ; "), f("S_n=u_1\\times\\dfrac{1-q^n}{1-q}"), t(` ${COURS_GEOMETRIQUE}.`)],
+      utilise: [t("Fraction coloriée : "), f(`u_1=\\dfrac{${c}}{${p}}`), t(", et chaque étape colorie "), f(`\\dfrac{1}{${p}}`), t(" de ce qui a été colorié à l'étape précédente : "), f(`q=\\dfrac{1}{${p}}`), t(" ; "), f("S_n=u_1\\times\\dfrac{1-q^n}{1-q}"), t(` ${COURS_SOMME_GEOMETRIQUE}.`)],
       lignes: lignesSommeGeometrique(5, u1, qA, 3),
       piege: [f("S_5"), t(" est la somme de 5 termes : la formule utilise "), f("q^5"), t(".")],
       figure: construireSvgPartageCarre(e),
@@ -484,7 +460,7 @@ function carres(e: ExerciceCarresEmboites, phase: PhaseSuiteClassique): Etape {
   if (phase === "limitePuissanceA") {
     const v10 = 1 / p ** 10;
     return {
-      utilise: [t("On calcule quelques puissances de "), f(`\\dfrac{1}{${p}}`), t(" : comme "), f(`0<\\dfrac{1}{${p}}<1`), t(`, elles se rapprochent de 0 ${COURS_CONVERGENCE}.`)],
+      utilise: [t("On calcule quelques puissances de "), f(`\\dfrac{1}{${p}}`), t(" : comme "), f(`0<\\dfrac{1}{${p}}<1`), t(`, elles se rapprochent de 0 ${COURS_LIMITE_SUITE}.`)],
       lignes: [
         ligne(`\\left(\\dfrac{1}{${p}}\\right)^2=\\dfrac{1}{${p ** 2}}`, "on multiplie le dénominateur par lui-même"),
         ligne(`\\left(\\dfrac{1}{${p}}\\right)^3=\\dfrac{1}{${p ** 3}}`),
@@ -498,7 +474,7 @@ function carres(e: ExerciceCarresEmboites, phase: PhaseSuiteClassique): Etape {
     const B = moins(ent(1), qA);
     const s = divise(u1, B);
     return {
-      utilise: [t("Les fractions coloriées forment une suite géométrique de raison "), f(`q=\\dfrac{1}{${p}}`), t(", avec |q| < 1 : "), f("S_\\infty=\\dfrac{u_1}{1-q}"), t(` ${COURS_CONVERGENCE}.`)],
+      utilise: [t("Les fractions coloriées forment une suite géométrique de raison "), f(`q=\\dfrac{1}{${p}}`), t(", avec |q| < 1 : "), f("S_\\infty=\\dfrac{u_1}{1-q}"), t(` ${COURS_SOMME_INFINIE}.`)],
       lignes: [
         ligne("S_\\infty=\\dfrac{u_1}{1-q}", "somme infinie"),
         ligne(`=\\dfrac{${frT(u1)}}{1-\\frac{1}{${p}}}`, "on remplace u₁ et q"),
@@ -514,7 +490,7 @@ function carres(e: ExerciceCarresEmboites, phase: PhaseSuiteClassique): Etape {
   const aires = e.airesB;
   if (phase === "airesB") {
     return {
-      utilise: [t("Les 4 triangles des coins, repliés vers l'intérieur, recouvrent exactement le nouveau carré : son aire est la moitié de celle du carré précédent (suite géométrique de raison 1/2) " + COURS_GEOMETRIQUE + ".")],
+      utilise: [t("Les 4 triangles des coins, repliés vers l'intérieur, recouvrent exactement le nouveau carré : son aire est la moitié de celle du carré précédent (suite géométrique de raison 1/2) " + COURS_GEOMETRIQUE_FORMULE + ".")],
       lignes: [
         ligne(`a_1=${a}^2`, "aire du premier carré : côté²"),
         ligne(`=${a * a}`),
@@ -528,7 +504,7 @@ function carres(e: ExerciceCarresEmboites, phase: PhaseSuiteClassique): Etape {
     };
   }
   return {
-    utilise: [t("Les aires forment une suite géométrique de premier terme "), f("a^2"), t(" et de raison "), f("q=\\dfrac{1}{2}"), t(" ; |q| < 1, donc "), f("S_\\infty=\\dfrac{u_1}{1-q}"), t(` ${COURS_CONVERGENCE}.`)],
+    utilise: [t("Les aires forment une suite géométrique de premier terme "), f("a^2"), t(" et de raison "), f("q=\\dfrac{1}{2}"), t(" ; |q| < 1, donc "), f("S_\\infty=\\dfrac{u_1}{1-q}"), t(` ${COURS_SOMME_INFINIE}.`)],
     lignes: [
       ligne("S_\\infty=\\dfrac{a_1}{1-q}", "somme infinie des aires"),
       ligne(`=\\dfrac{${a * a}}{1-\\frac{1}{2}}`, "on remplace a₁ et q"),

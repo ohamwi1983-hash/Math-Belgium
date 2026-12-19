@@ -4,7 +4,7 @@ import { analyser, equationBrute, equationSimplifiee, evaluerPoly, raisonEn, ter
 import type { ExerciceTroisTermes, Poly } from "../../core5e/troisTermes.types";
 import { phasesJouees } from "../../moteur5e/typesTroisTermes";
 import { conclusionSolutions, equationBruteLatex, equationSimplifieeLatex, fractionLatex, jeton, membresDeveloppesLatex, nb, polyLatex, polySubstitueLatex, relationSubstitueeLatex, reponseBreveFragments } from "../../ui5e/formatTroisTermes";
-import { COURS_ARITHMETIQUES, COURS_GEOMETRIQUES, sansRepetition } from "../../ui5e/corrigeSuites2";
+import { COURS_ARITHMETIQUE_FORMULE, COURS_GEOMETRIQUE_FORMULE, sansRepetition } from "../../ui5e/corrigeSuites2";
 
 /**
  * Corrigé détaillé « comme au tableau » de `5gen46` (trois termes consécutifs) — règle
@@ -34,8 +34,8 @@ function etapeRelation(e: E): EtapeCorrection[] {
     utilise(
       "a",
       arith
-        ? [t("Dans une suite arithmétique, la raison est la différence entre un terme et le précédent ; avec trois termes consécutifs a, b, c, on l'écrit de deux façons : "), f("r=b-a=c-b"), t(` ${COURS_ARITHMETIQUES}.`)]
-        : [t("Dans une suite géométrique, la raison est le quotient d'un terme par le précédent ; avec trois termes consécutifs a, b, c (non nuls), on l'écrit de deux façons : "), f("q=\\dfrac{b}{a}=\\dfrac{c}{b}"), t(` ${COURS_GEOMETRIQUES}.`)],
+        ? [t("Dans une suite arithmétique, la raison est la différence entre un terme et le précédent ; avec trois termes consécutifs a, b, c, on l'écrit de deux façons : "), f("r=b-a=c-b"), t(` ${COURS_ARITHMETIQUE_FORMULE}.`)]
+        : [t("Dans une suite géométrique, la raison est le quotient d'un terme par le précédent ; avec trois termes consécutifs a, b, c (non nuls), on l'écrit de deux façons : "), f("q=\\dfrac{b}{a}=\\dfrac{c}{b}"), t(` ${COURS_GEOMETRIQUE_FORMULE}.`)],
     ),
     calcul(
       "a",
@@ -168,7 +168,7 @@ function etapeTermes(e: E): EtapeCorrection[] {
     else verifs.push(ligne(`b\\times q=${jeton(vb)}\\times ${raison.den === 1 ? jeton(raison.num) : `\\left(${fractionLatex(raison)}\\right)`}`, an.valables.length > 1 ? `pour x = ${nb(x).replace("-", "−")}` : undefined), ligne(`=${nb(vc)}`, "on retrouve c ✓"));
   }
   return [
-    utilise("d", arith ? [t("On remplace x par la valeur trouvée dans chaque expression, puis on calcule la raison "), f("r=b-a"), t(` ${COURS_ARITHMETIQUES}.`)] : [t("Pour chaque valeur qui convient, on remplace x dans les trois expressions, puis on calcule la raison "), f("q=\\dfrac{b}{a}"), t(` ${COURS_GEOMETRIQUES}.`)]),
+    utilise("d", arith ? [t("On remplace x par la valeur trouvée dans chaque expression, puis on calcule la raison "), f("r=b-a"), t(` ${COURS_ARITHMETIQUE_FORMULE}.`)] : [t("Pour chaque valeur qui convient, on remplace x dans les trois expressions, puis on calcule la raison "), f("q=\\dfrac{b}{a}"), t(` ${COURS_GEOMETRIQUE_FORMULE}.`)]),
     ...blocs,
     resultat("d", reponseBreveFragments(e)),
     verification("d", [t(arith ? "La seconde différence donne la même raison :" : "En multipliant b par q, on doit retrouver c :")], verifs),

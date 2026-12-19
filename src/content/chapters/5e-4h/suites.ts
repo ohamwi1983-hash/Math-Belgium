@@ -1,6 +1,15 @@
 import type { ChapterContent } from '../../types'
 import { lexiqueSuites } from '../../lexiques/5e-4h/suites'
 
+const R = String.raw
+
+// Redécoupage du 19/12/2026 (synthèses du manuel, 14 points) : `suites-arithmetiques` est éclaté en quatre points
+// (`suite-numerique`, `arithmetique-formule` principal, `somme-arithmetique`, `inconnue-arithmetique`) ;
+// `suites-geometriques` en cinq (`suite-numerique`, `geometrique-formule` principal, `pourcentages-raison`,
+// `somme-geometrique`, `inconnue-geometrique`) ; `convergence` en trois (`limite-convergence` principal,
+// `somme-infinie-geometrique`, `comparer-degres`). `problemes-classiques`, `comparaison-suites` et `recurrente-affine`
+// gardent leur id et leurs blocs aux mêmes rangs. Les anciennes données sont traduites à la lecture
+// (`src/lib/correspondancePoints.ts`, `anciensIds`, `origineBlocs`, `origineCartes`).
 export const suites: ChapterContent = {
   level: '5e (4h)',
   levelSlug: '5e-4h',
@@ -18,31 +27,31 @@ export const suites: ChapterContent = {
 
   sections: [
     {
-      id: 'suites-arithmetiques',
+      id: 'suite-numerique',
       number: 1,
-      title: 'Suites numériques et suites arithmétiques',
-      kicker: 'notation uₙ, raison r, formule générale, inconnue x ou rang n, somme',
-      titreCourt: 'Suites arithmétiques',
-      partie: 'Deux familles de suites',
+      title: 'Suite numérique : termes, rangs, deux façons de la définir',
+      kicker: 'terme, rang, notation uₙ, formule explicite ou récurrence',
+      titreCourt: 'Suite numérique',
+      partie: 'Suites numériques et suites arithmétiques',
       essentiel: [
-        'Une suite est arithmétique si on passe d\'un terme au suivant en ajoutant toujours la même raison r. Formule : $u_n = u_1 + (n-1)r$, avec $(n-1)$ et jamais n.',
-        'Pour deux termes de rangs p et n : $u_n = u_p + (n-p)r$. Somme des n premiers termes : $S_n = \\dfrac{n(u_1+u_n)}{2}$.',
-        'De $u_p$ à $u_n$, il y a $n - p + 1$ termes. Un rang cherché doit être un entier naturel non nul.',
+        R`Une **suite numérique** est une liste ordonnée de nombres réels. Le terme de rang $n$ se note $u_n$ : on lit « u indice n ».`,
+        R`Une formule explicite donne $u_n$ directement à partir de $n$. Une récurrence donne un terme à partir du précédent, avec un terme de départ connu.`,
+        R`$u_{n+1}$ est le terme de rang $n+1$ : ce n'est pas $u_n + 1$. De $u_p$ à $u_n$, il y a $n - p + 1$ termes.`,
       ],
       enTroisPhrases: [
-        'Dans une suite arithmétique, on ajoute toujours le même nombre $r$, la raison.',
-        'Son terme général est $u_n = u_1 + (n-1)r$, avec $(n-1)$ et jamais $n$.',
-        'La somme des $n$ premiers termes vaut $S_n = \\dfrac{n(u_1+u_n)}{2}$.',
+        R`Une suite, c'est une liste de nombres rangés : un nombre pour chaque rang.`,
+        R`On la définit par une formule en $n$, ou par récurrence à partir du terme précédent.`,
+        R`Attention : $u_{n+1}$ est le terme suivant, ce n'est pas $u_n + 1$.`,
       ],
+      origineCartes: [null, null, null],
+      origineBlocs: ['suites-arithmetiques:0', 'suites-arithmetiques:2', 'suites-arithmetiques:3', 'suites-arithmetiques:4', 'suites-arithmetiques:5', 'suites-arithmetiques:6', null, null, 'suites-geometriques:32', 'suites-geometriques:33', null],
       cartes: [
-        { question: '$u_1 = 7$ et $u_6 = 22$ : que vaut la raison ?', reponse: '$22 = 7 + 5r$, donc $r = 3$.' },
-        { question: 'Somme des 20 premiers termes, avec $u_1 = 4$ et $r = 3$ ?', reponse: '$u_{20} = 61$, donc $S_{20} = \\dfrac{20\\times(4+61)}{2} = 650$.' },
-        { question: 'Combien de termes de $u_5$ à $u_{20}$ ?', reponse: '$20 - 5 + 1 = 16$ termes, pas 15.' },
-        { question: 'Comment montrer que $u_n = n^2$ n\'est pas arithmétique ?', reponse: 'Un contre-exemple suffit : $4 - 1 = 3 \\neq 9 - 4 = 5$.' },
+        { question: R`$u_n = \dfrac{n}{n+1}$ : que vaut $u_4$ ?`, reponse: R`$u_4 = \dfrac{4}{4+1} = \dfrac{4}{5}$.` },
+        { question: R`$u_1 = 3$ et $u_{n+1} = 2u_n - 4$ : que vaut $u_3$ ?`, reponse: R`$u_2 = 2\times3-4 = 2$, puis $u_3 = 2\times2-4 = 0$.` },
+        { question: R`Combien y a-t-il de termes entre $u_8$ et $u_{20}$, sans compter ces deux-là ?`, reponse: R`$20 - 8 - 1 = 11$ termes. De $u_8$ à $u_{20}$, les deux compris, il y en a 13.` },
       ],
       blocks: [
         { kind: 'video', title: 'Qu\'est-ce qu\'une suite numérique ? Terme, rang, formule explicite et récurrence', youtubeId: 'VL39ShU_-Yw' },
-        { kind: 'video', title: 'Suites arithmétiques : raison, formule uₙ = u₁ + (n−1)r et somme des termes', youtubeId: 'aWb7XAIoPVI' },
         { kind: 'subheading', text: "Qu'est-ce qu'une suite numérique ?" },
         {
           kind: 'intuition',
@@ -84,6 +93,69 @@ export const suites: ChapterContent = {
             'c\'est un peu comme $f(n)$. On écrit simplement le rang n en bas plutôt qu\'entre ' +
             'parenthèses, par habitude.',
         },
+        {
+          kind: 'exemple',
+          badge: "les premiers termes d'une suite définie par récurrence",
+          formula: R`La suite $(u_n)$ est définie par $u_1 = 3$ et $u_{n+1} = 2u_n - 4$. Calcule ses cinq premiers termes, puis les écarts entre deux termes qui se suivent.`,
+          steps: [
+            { tag: 'appliquer la récurrence pas à pas', text: R`$u_2 = 2\times3-4 = 2$ ; $u_3 = 2\times2-4 = 0$ ; $u_4 = 2\times0-4 = -4$ ; $u_5 = 2\times(-4)-4 = -12$` },
+            { tag: 'calculer les écarts', text: R`$2-3 = -1$ ; $0-2 = -2$ ; $-4-0 = -4$ ; $-12-(-4) = -8$` },
+          ],
+          result: {
+            tag: 'résultat',
+            text: R`Les termes sont $3$ ; $2$ ; $0$ ; $-4$ ; $-12$. Les écarts ne sont pas tous égaux : on n'ajoute pas toujours le même nombre. Une récurrence ne donne pas toujours une suite régulière.`,
+          },
+        },
+        {
+          kind: 'astuce',
+          label: 'Astuce — compter les termes entre deux rangs',
+          text: R`De $u_8$ à $u_{20}$, les deux compris, il y a $20 - 8 + 1 = 13$ termes. Entre $u_8$ et $u_{20}$, sans compter ces deux termes, il y en a $20 - 8 - 1 = 11$. Pense aux piquets d'une clôture : on compte les piquets, pas les espaces entre eux.`,
+        },
+        { kind: 'subheading', text: 'Définir et reconnaître une suite' },
+        {
+          kind: 'attention',
+          label: 'Attention — uₙ₊₁ n\'est pas uₙ + 1, u₂ₙ n\'est pas 2uₙ',
+          text:
+            'L\'indice est un **rang** : $u_{n+1}$ est le terme de rang $n+1$. On l\'obtient en ' +
+            'remplaçant **chaque** $n$ par $(n+1)$ dans la formule. Avec $u_n = n^2 + 3n$ : ' +
+            '$u_{n+1} = (n+1)^2 + 3(n+1) = n^2 + 5n + 4$, alors que $u_n + 1 = n^2 + 3n + 1$. ' +
+            'De même, $u_{2n} = (2n)^2 + 3\\times 2n = 4n^2 + 6n$ est le terme de rang $2n$. Ne ' +
+            'le confonds pas avec $2u_n = 2n^2 + 6n$, le double du terme. Ne confonds pas non ' +
+            'plus $u_{n-1}$ avec $u_n - 1$.',
+        },
+        {
+          kind: 'para',
+          text: R`Les deux grandes familles de suites viennent aux points [[#arithmetique-formule,#geometrique-formule]]. La méthode pour reconnaître la sorte d'une suite est à la fin du point [[#geometrique-formule]].`,
+        },
+      ],
+    },
+    {
+      id: 'arithmetique-formule',
+      number: 2,
+      title: 'Suite arithmétique : raison, formule et graphique',
+      kicker: 'raison r, sens de variation, uₙ = u₁ + (n − 1)r, points alignés, moyenne',
+      titreCourt: 'Suite arithmétique',
+      partie: 'Suites numériques et suites arithmétiques',
+      anciensIds: ['suites-arithmetiques'],
+      essentiel: [
+        'Une suite est arithmétique si on passe d\'un terme au suivant en ajoutant toujours la même raison r. Formule : $u_n = u_1 + (n-1)r$, avec $(n-1)$ et jamais n.',
+        R`Le graphique d'une suite arithmétique est fait de points isolés et alignés : sa croissance est discrète et linéaire.`,
+        R`Un terme est la moyenne arithmétique de ses deux voisins : $u_n = \dfrac{u_{n-1}+u_{n+1}}{2}$.`,
+      ],
+      enTroisPhrases: [
+        R`Dans une suite arithmétique, on ajoute toujours le même nombre $r$, la raison.`,
+        R`Son terme général est $u_n = u_1 + (n-1)r$, avec $(n-1)$ et jamais $n$.`,
+        R`Son graphique est fait de points isolés et alignés.`,
+      ],
+      origineCartes: ['suites-arithmetiques:0', 'suites-arithmetiques:3', null],
+      origineBlocs: ['suites-arithmetiques:1', 'suites-arithmetiques:7', 'suites-arithmetiques:8', 'suites-arithmetiques:9', null, 'suites-arithmetiques:10', 'suites-arithmetiques:11', 'suites-arithmetiques:12', 'suites-arithmetiques:13', 'suites-arithmetiques:14', null, 'suites-arithmetiques:16', null],
+      cartes: [
+        { question: '$u_1 = 7$ et $u_6 = 22$ : que vaut la raison ?', reponse: '$22 = 7 + 5r$, donc $r = 3$.' },
+        { question: 'Comment montrer que $u_n = n^2$ n\'est pas arithmétique ?', reponse: 'Un contre-exemple suffit : $4 - 1 = 3 \\neq 9 - 4 = 5$.' },
+        { question: R`Vrai ou faux : dans une suite arithmétique, $u_{12}$ est toujours le double de $u_6$.`, reponse: R`Faux. Avec $u_n = n + 1$ : $u_6 = 7$ et $u_{12} = 13$, et non 14.` },
+      ],
+      blocks: [
+        { kind: 'video', title: 'Suites arithmétiques : raison, formule uₙ = u₁ + (n−1)r et somme des termes', youtubeId: 'aWb7XAIoPVI' },
         { kind: 'subheading', text: 'Suite arithmétique — raison additive' },
         {
           kind: 'para',
@@ -108,6 +180,19 @@ export const suites: ChapterContent = {
               'de trois termes qui se suivent dont les deux différences ne sont pas égales. ' +
               'Ex. $u_n = n^2$ : $u_1 = 1$, $u_2 = 4$, $u_3 = 9$, et $4 - 1 = 3 \\neq 9 - 4 = 5$.',
           ],
+        },
+        {
+          kind: 'exemple',
+          badge: "vérifier qu'une suite est arithmétique",
+          formula: R`La suite $(u_n)$ est définie par $u_n = 5 - 3n$. Montre qu'elle est arithmétique. Donne sa raison et son sens de variation.`,
+          steps: [
+            { tag: 'écrire le terme précédent', text: R`$u_{n-1} = 5 - 3(n-1) = 8 - 3n$` },
+            { tag: 'calculer la différence', text: R`$u_n - u_{n-1} = (5 - 3n) - (8 - 3n) = -3$ : le résultat ne dépend pas de $n$` },
+          ],
+          result: {
+            tag: 'résultat',
+            text: R`La suite est arithmétique de raison $r = -3$. Comme $r < 0$, elle est décroissante : $2$ ; $-1$ ; $-4$ ; …`,
+          },
         },
         {
           kind: 'exemple',
@@ -176,7 +261,7 @@ export const suites: ChapterContent = {
               'décroît — les deux suites se croisent exactement au rang 4',
           },
         },
-        { kind: 'subheading', text: 'Moyenne arithmétique et somme des termes' },
+        { kind: 'subheading', text: 'Moyenne arithmétique' },
         {
           kind: 'rappel',
           label: 'Un terme est la moyenne arithmétique de ses deux voisins',
@@ -186,6 +271,47 @@ export const suites: ChapterContent = {
               '$u_n = \\dfrac{u_{n-1}+u_{n+1}}{2}$ (n ≥ 2). La moyenne arithmétique de deux ' +
               'nombres, c\'est leur somme divisée par 2.',
           ],
+        },
+        {
+          kind: 'exemple',
+          badge: '12 ; m ; 108 : suite arithmétique',
+          formula: R`Les nombres $12$ ; $m$ ; $108$ sont trois termes qui se suivent dans une suite arithmétique. Trouve $m$ et la raison.`,
+          steps: [
+            { tag: 'm est la moyenne de ses deux voisins', text: R`$m = \dfrac{12 + 108}{2} = \dfrac{120}{2} = 60$` },
+            { tag: 'calculer la raison', text: R`$r = 60 - 12 = 48$ (contrôle : $108 - 60 = 48$)` },
+          ],
+          result: { tag: 'résultat', text: R`$m = 60$ et $r = 48$ : les trois termes sont $12$ ; $60$ ; $108$.` },
+        },
+      ],
+    },
+    {
+      id: 'somme-arithmetique',
+      number: 3,
+      title: "Somme des termes d'une suite arithmétique",
+      kicker: 'double échelle, Sₙ = n(u₁ + uₙ)/2, compter les termes',
+      titreCourt: 'Somme arithmétique',
+      partie: 'Suites numériques et suites arithmétiques',
+      essentiel: [
+        R`Somme des n premiers termes : $S_n = \dfrac{n(u_1+u_n)}{2}$. C'est n fois la moyenne du premier et du dernier terme.`,
+        R`De $u_p$ à $u_n$, il y a $n - p + 1$ termes. La somme vaut alors $(n-p+1)\times\dfrac{u_p+u_n}{2}$.`,
+      ],
+      enTroisPhrases: [
+        R`On additionne vite les termes d'une suite arithmétique.`,
+        R`La somme des $n$ premiers termes vaut $S_n = \dfrac{n(u_1+u_n)}{2}$.`,
+        R`De $u_p$ à $u_n$, compte $n - p + 1$ termes, et non $n - p$.`,
+      ],
+      origineCartes: ['suites-arithmetiques:1', 'suites-arithmetiques:2', null],
+      origineBlocs: ['suites-arithmetiques:15', null, 'suites-arithmetiques:17', 'suites-arithmetiques:18', 'suites-arithmetiques:19', 'suites-arithmetiques:20', 'suites-arithmetiques:21', 'suites-arithmetiques:22', 'suites-arithmetiques:23', 'suites-arithmetiques:24', null],
+      cartes: [
+        { question: 'Somme des 20 premiers termes, avec $u_1 = 4$ et $r = 3$ ?', reponse: '$u_{20} = 61$, donc $S_{20} = \\dfrac{20\\times(4+61)}{2} = 650$.' },
+        { question: 'Combien de termes de $u_5$ à $u_{20}$ ?', reponse: '$20 - 5 + 1 = 16$ termes, pas 15.' },
+        { question: R`Que vaut $1 + 2 + 3 + \ldots + 100$ ?`, reponse: R`$S_{100} = \dfrac{100\times(1+100)}{2} = 5\,050$.` },
+      ],
+      blocks: [
+        { kind: 'subheading', text: 'Moyenne arithmétique et somme des termes' },
+        {
+          kind: 'para',
+          text: R`La moyenne arithmétique est au point [[#arithmetique-formule]]. Ici, on additionne beaucoup de termes d'une suite arithmétique, sans les écrire tous. Une astuce les range par paires qui ont toutes la même somme. C'est la « double échelle » de la démonstration ci-dessous.`,
         },
         {
           kind: 'exempleLibre',
@@ -304,6 +430,37 @@ export const suites: ChapterContent = {
           ],
           result: { tag: 'somme', text: '$S = 16 \\times \\dfrac{16 + 61}{2} = 8 \\times 77 = 616$' },
         },
+        {
+          kind: 'application',
+          titre: 'Combien de bois pour une échelle de cueillette ?',
+          text: R`Pour cueillir les fruits, on utilise des échelles dont les échelons raccourcissent vers le haut. Imagine une échelle de 8 échelons. Celui du bas mesure 62 cm et celui du haut 34 cm. Les longueurs diminuent toujours de la même quantité : elles forment une suite arithmétique. Entre le premier et le huitième échelon, il y a 7 pas. La raison vaut donc $r = \dfrac{34 - 62}{7} = -4$ : chaque échelon a 4 cm de moins que celui du dessous. Pour commander le bois, le menuisier additionne les 8 longueurs : $S_8 = \dfrac{8\times(62+34)}{2} = 384\text{ cm}$. Il lui faut 3,84 m de bois pour les échelons.`,
+          domaines: ['Agriculture', 'Menuiserie'],
+        },
+      ],
+    },
+    {
+      id: 'inconnue-arithmetique',
+      number: 4,
+      title: 'Retrouver une inconnue dans une suite arithmétique',
+      kicker: 'uₙ = uₚ + (n − p)r, inconnue x, rang n',
+      titreCourt: 'Inconnue (arithmétique)',
+      partie: 'Suites numériques et suites arithmétiques',
+      essentiel: [
+        R`Pour deux termes de rangs p et n : $u_n = u_p + (n-p)r$. Écris la relation, puis résous l'équation du premier degré.`,
+        R`Un rang cherché doit être un entier naturel non nul. Sinon, le nombre donné n'est pas un terme de la suite.`,
+      ],
+      enTroisPhrases: [
+        R`On cherche un nombre inconnu : une valeur $x$ ou un rang $n$.`,
+        R`On relie deux termes par $u_n = u_p + (n-p)r$, puis on résout l'équation.`,
+        R`Un rang doit être un nombre entier plus grand que zéro.`,
+      ],
+      origineCartes: [null, null],
+      origineBlocs: ['suites-arithmetiques:25', 'suites-arithmetiques:26', 'suites-arithmetiques:27', 'suites-arithmetiques:28', 'suites-arithmetiques:29', 'suites-arithmetiques:30', 'suites-arithmetiques:31', null, 'suites-arithmetiques:32'],
+      cartes: [
+        { question: R`$u_3 = 11$ et $u_7 = 23$ : que vaut la raison ?`, reponse: R`$23 = 11 + 4r$, donc $r = 3$.` },
+        { question: R`$u_1 = 4$ et $r = 6$ : 101 est-il un terme de la suite ?`, reponse: R`$4 + (n-1)\times 6 = 101$ donne $n - 1 = \dfrac{97}{6}$, qui n'est pas entier : non.` },
+      ],
+      blocks: [
         { kind: 'subheading', text: 'Retrouver une inconnue : x ou le rang n' },
         {
           kind: 'para',
@@ -373,6 +530,20 @@ export const suites: ChapterContent = {
           result: { tag: 'résultat', text: '$u_{100} = 302$' },
         },
         {
+          kind: 'exemple',
+          badge: 'partager une prime en parts qui diminuent',
+          formula: R`Une entreprise partage une prime de $2\,100\text{ €}$ entre 6 vendeurs. Les parts forment une suite arithmétique. Le dernier vendeur reçoit $100\text{ €}$. Combien reçoit le premier ? Quelle est la raison ?`,
+          steps: [
+            { tag: 'écrire la somme des 6 parts', text: R`$S_6 = \dfrac{6\,(u_1 + u_6)}{2} = 3\,(u_1 + 100) = 2\,100$` },
+            { tag: 'isoler u₁', text: R`$u_1 + 100 = 700 \implies u_1 = 600$` },
+            { tag: 'relier u₁ et u₆', text: R`$u_6 = u_1 + 5r \implies 100 = 600 + 5r \implies r = -100$` },
+          ],
+          result: {
+            tag: 'résultat',
+            text: R`Le premier vendeur reçoit $600\text{ €}$. Chaque part a $100\text{ €}$ de moins que la précédente : $600$ ; $500$ ; $400$ ; $300$ ; $200$ ; $100$.`,
+          },
+        },
+        {
           kind: 'entrainement',
           title: 'Suites arithmétiques, formule générale et termes',
           generatorId: '5gen14',
@@ -388,27 +559,29 @@ export const suites: ChapterContent = {
       ],
     },
     {
-      id: 'suites-geometriques',
-      number: 2,
-      title: 'Suites géométriques',
-      kicker: 'raison multiplicative q, formule générale, moyenne et somme',
-      titreCourt: 'Suites géométriques',
-      partie: 'Deux familles de suites',
+      id: 'geometrique-formule',
+      number: 5,
+      title: 'Suite géométrique : raison, formule et graphique',
+      kicker: 'raison q, variations, uₙ = u₁·qⁿ⁻¹, croissance exponentielle, moyenne',
+      titreCourt: 'Suite géométrique',
+      partie: 'Suites géométriques',
+      anciensIds: ['suites-geometriques'],
       essentiel: [
         'Une suite est géométrique si on multiplie toujours par la même raison q, non nulle. Formules : $u_n = u_1 \\times q^{n-1}$ et $u_n = u_p \\times q^{\\,n-p}$.',
-        'Somme des n premiers termes ($q \\neq 1$) : $S_n = u_1 \\times \\dfrac{1-q^n}{1-q}$. De $u_p$ à $u_n$ : premier terme $u_p$ et $N = n - p + 1$ termes.',
-        'Une hausse de t % donne $q = 1 + \\dfrac{t}{100}$, une baisse $q = 1 - \\dfrac{t}{100}$ : des pourcentages successifs se multiplient. Avec un exposant pair, $q^k = a$ a deux solutions opposées si $a > 0$.',
+        R`La raison et le signe de $u_1$ donnent le sens de variation. Si $q < 0$, la suite est oscillante : ses termes changent de signe à chaque pas.`,
+        R`Avec un exposant pair, $q^k = a$ a deux solutions opposées si $a > 0$. Trois termes qui se suivent vérifient $b^2 = a\times c$.`,
       ],
       enTroisPhrases: [
-        'Dans une suite géométrique, on multiplie toujours par le même nombre $q$, la raison.',
-        'Son terme général est $u_n = u_1 \\times q^{n-1}$.',
-        'Une hausse de $t$ % donne $q = 1 + \\dfrac{t}{100}$ ; des pourcentages successifs se multiplient.',
+        R`Dans une suite géométrique, on multiplie toujours par le même nombre $q$, la raison.`,
+        R`Son terme général est $u_n = u_1 \times q^{n-1}$.`,
+        R`Si $q$ est négatif, la suite oscille : ses termes changent de signe à chaque pas.`,
       ],
+      origineCartes: ['suites-geometriques:3', null, null],
+      origineBlocs: ['suites-geometriques:0', 'suites-geometriques:1', 'suites-geometriques:2', 'suites-geometriques:3', null, 'suites-geometriques:4', 'suites-geometriques:5', 'suites-geometriques:6', 'suites-geometriques:7', 'suites-geometriques:8', 'suites-geometriques:9', null, null, null, 'suites-geometriques:15', null, null, 'suites-geometriques:34', 'suites-geometriques:35'],
       cartes: [
-        { question: '+10 % puis −10 % : le prix revient-il à sa valeur de départ ?', reponse: 'Non : $1{,}10 \\times 0{,}90 = 0{,}99$, il a baissé de 1 %.' },
-        { question: '$u_1 = 3$ et $q = 2$ : somme des 8 premiers termes ?', reponse: '$S_8 = 3 \\times \\dfrac{1-2^8}{1-2} = 3 \\times 255 = 765$.' },
-        { question: '$u_1 = 3$ et $q = 2$ : à quel rang la suite vaut-elle 384 ?', reponse: '$2^{n-1} = 128 = 2^7$, donc $n = 8$.' },
         { question: 'a, b, c sont trois termes qui se suivent dans une suite géométrique : quelle relation ?', reponse: '$b^2 = a \\times c$, et aucun terme n\'est nul.' },
+        { question: 'Vrai ou faux : une suite géométrique de raison négative est décroissante.', reponse: R`Faux. Elle oscille : ses termes changent de signe à chaque pas, par exemple $1$ ; $-2$ ; $4$ ; $-8$ ; …` },
+        { question: R`$q^6 = 64$ : que vaut $q$ ?`, reponse: R`$q = 2$ ou $q = -2$, car l'exposant 6 est pair.` },
       ],
       blocks: [
         { kind: 'video', title: 'Suites géométriques : raison q, formule uₙ = u₁·qⁿ⁻¹ et somme des termes', youtubeId: 'XWAtOBtrBRk' },
@@ -441,6 +614,19 @@ export const suites: ChapterContent = {
             'Même principe pour montrer qu\'elle ne l\'est **pas** : il suffit de deux rapports ' +
               'qui se suivent et qui sont différents. Ex. $u_n = n^2$ : $\\dfrac{4}{1} = 4 \\neq \\dfrac{9}{4}$.',
           ],
+        },
+        {
+          kind: 'exemple',
+          badge: "vérifier qu'une suite est géométrique",
+          formula: R`La suite $(u_n)$ est définie par $u_n = 4\times 3^n$. Montre qu'elle est géométrique. Donne son premier terme et sa raison.`,
+          steps: [
+            { tag: 'calculer le rapport de deux termes qui se suivent', text: R`$\dfrac{u_n}{u_{n-1}} = \dfrac{4\times3^n}{4\times3^{n-1}} = 3^{n-(n-1)} = 3$` },
+            { tag: 'calculer le premier terme', text: R`$u_1 = 4\times3^1 = 12$` },
+          ],
+          result: {
+            tag: 'résultat',
+            text: R`Le rapport ne dépend pas de $n$ : la suite est géométrique de raison $q = 3$. Son premier terme est $u_1 = 12$, et non 4.`,
+          },
         },
         {
           kind: 'atelier',
@@ -524,6 +710,124 @@ export const suites: ChapterContent = {
               '$v_1=3{,}5$, $q=0{,}6$, elle décroît et tend vers 0',
           },
         },
+        {
+          kind: 'para',
+          text: R`Si le premier terme est négatif, tout s'inverse. Avec $q > 1$, les termes s'éloignent de 0 vers le bas : la suite décroît. Avec $0 < q < 1$, ils remontent vers 0 : la suite croît.`,
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'curvePlot',
+            curves: [],
+            xMin: 0.5, xMax: 7.5,
+            xTicks: [1, 2, 3, 4, 5, 6, 7],
+            fixedYRange: { min: -8, max: 0.6 },
+            points: [
+              { x: 1, y: -1, label: '', tone: 'accent' },
+              { x: 2, y: -1.4, label: '', tone: 'accent' },
+              { x: 3, y: -1.96, label: '', tone: 'accent' },
+              { x: 4, y: -2.744, label: '', tone: 'accent' },
+              { x: 5, y: -3.8416, label: '', tone: 'accent' },
+              { x: 6, y: -5.37824, label: '', tone: 'accent' },
+              { x: 7, y: -7.529536, label: '(u_n) q=1,4', tone: 'accent', labelPos: 'left' },
+              { x: 1, y: -3.5, label: '', tone: 'bad' },
+              { x: 2, y: -2.1, label: '', tone: 'bad' },
+              { x: 3, y: -1.26, label: '', tone: 'bad' },
+              { x: 4, y: -0.756, label: '', tone: 'bad' },
+              { x: 5, y: -0.4536, label: '', tone: 'bad' },
+              { x: 6, y: -0.27216, label: '', tone: 'bad' },
+              { x: 7, y: -0.163296, label: '', tone: 'bad' },
+            ],
+            textLabels: [{ x: 1.25, y: -4.1, text: '(v_n) q=0,6', tone: 'bad', anchor: 'start' }],
+            xAxisLabel: 'n',
+            yAxisLabel: 'u_n',
+            caption: R`$(u_n)$ : $u_1=-1$, $q=1{,}4$, elle décroît de plus en plus vite — $(v_n)$ : $v_1=-3{,}5$, $q=0{,}6$, elle croît et se rapproche de 0`,
+          },
+        },
+        { kind: 'subheading', text: 'Moyenne géométrique' },
+        {
+          kind: 'rappel',
+          label: 'Un terme est la moyenne géométrique de ses deux voisins',
+          items: [
+            'Prends un terme d\'une suite géométrique à termes positifs, sauf le premier et le dernier. Il ' +
+              'vaut toujours la **moyenne géométrique** de ses deux voisins : ' +
+              '$u_n = \\sqrt{u_{n-1} \\times u_{n+1}}$ (n ≥ 2). La moyenne géométrique de deux ' +
+              'nombres, c\'est la racine carrée de leur produit. Si des termes sont négatifs, retiens ' +
+              'plutôt $u_n^2 = u_{n-1} \\times u_{n+1}$.',
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: '12 ; m ; 108 : suite géométrique',
+          formula: R`Les nombres $12$ ; $m$ ; $108$ sont trois termes qui se suivent dans une suite géométrique. Trouve $m$ et la raison.`,
+          steps: [
+            { tag: 'relation entre trois termes qui se suivent', text: R`$m^2 = 12\times108 = 1\,296$` },
+            { tag: 'deux solutions opposées', text: R`$m = 36$ ou $m = -36$` },
+            { tag: 'raison de chaque suite', text: R`$m = 36$ : $q = \dfrac{36}{12} = 3$. $m = -36$ : $q = \dfrac{-36}{12} = -3$ (contrôle : $\dfrac{108}{-36} = -3$).` },
+          ],
+          result: {
+            tag: 'résultat',
+            text: R`Deux suites conviennent : $12$ ; $36$ ; $108$ de raison 3, et $12$ ; $-36$ ; $108$ de raison $-3$. Garde seulement $m = 36$ si l'énoncé demande des termes positifs.`,
+          },
+        },
+        { kind: 'subheading', text: "Reconnaître la nature d'une suite" },
+        {
+          kind: 'methode',
+          label: 'Méthode — reconnaître la nature d\'une suite',
+          items: [
+            '**Formule explicite** : calcule $u_{n+1} - u_n$ et $\\dfrac{u_{n+1}}{u_n}$, puis ' +
+              'simplifie. Un résultat constant (sans $n$) donne la raison $r$ ou $q$. Si les deux ' +
+              'dépendent de $n$, la suite n\'est ni arithmétique ni géométrique.',
+            '**Récurrence** : soustrais $u_n$ (ou divise par $u_n$) dans la relation. ' +
+              '$u_{n+1} = 2(u_n + 3) - u_n$ se réduit à $u_{n+1} - u_n = 6$ : arithmétique ; ' +
+              '$u_{n+1} = 2u_n + 1$ donne $u_{n+1} - u_n = u_n + 1$, qui n\'est pas constant.',
+            '**Liste de termes** : calcule **tous** les écarts et **tous** les rapports. Un seul ' +
+              'écart différent suffit à exclure « arithmétique ». Mais une liste finie ne ' +
+              'prouve jamais la nature de la suite : les termes suivants pourraient changer de ' +
+              'règle. On dit seulement que la liste est **compatible** avec une suite arithmétique ' +
+              'ou géométrique : elle ne la contredit pas.',
+          ],
+        },
+        {
+          kind: 'entrainement',
+          title: 'Définir et reconnaître une suite',
+          generatorId: '5gen44',
+          description: [
+            'Exprime uₙ₊₁, u₂ₙ ou uₙ₋₁ à partir d\'une formule explicite et calcule un terme. ' +
+              'Calcule les premiers termes d\'une suite récurrente non affine. Décide si une ' +
+              'suite (formule, récurrence ou liste de termes) est arithmétique, géométrique ou ' +
+              'ni l\'une ni l\'autre. Si elle l\'est, donne sa raison.',
+          ],
+          chantier: '5e-4h',
+          whereLabel: '5e (4h) → « 44. Définir et reconnaître une suite »',
+        },
+      ],
+    },
+    {
+      id: 'pourcentages-raison',
+      number: 6,
+      title: "Pourcentages et raison d'une suite géométrique",
+      kicker: 'hausse ou baisse de t %, évolutions successives, taux moyen',
+      titreCourt: 'Pourcentages',
+      partie: 'Suites géométriques',
+      essentiel: [
+        R`Une hausse de t % donne $q = 1 + \dfrac{t}{100}$, une baisse $q = 1 - \dfrac{t}{100}$.`,
+        R`Des pourcentages successifs se multiplient, ils ne s'additionnent jamais. Trois baisses de 10 % donnent $0{,}9^3 = 0{,}729$ : une baisse de 27,1 %.`,
+        R`Même pourcentage pendant $n$ périodes : $q^n = \dfrac{\text{valeur finale}}{\text{valeur de départ}}$, puis $q$ est la racine n-ième de ce quotient.`,
+      ],
+      enTroisPhrases: [
+        R`Un pourcentage fixe à chaque étape donne une suite géométrique.`,
+        R`Une hausse de $t$ % donne $q = 1 + \dfrac{t}{100}$ ; une baisse, $q = 1 - \dfrac{t}{100}$.`,
+        R`Des pourcentages successifs se multiplient : ils ne s'additionnent jamais.`,
+      ],
+      origineCartes: ['suites-geometriques:0', null, null],
+      origineBlocs: ['suites-geometriques:10', 'suites-geometriques:11', 'suites-geometriques:12', 'suites-geometriques:13', null, null, null],
+      cartes: [
+        { question: '+10 % puis −10 % : le prix revient-il à sa valeur de départ ?', reponse: 'Non : $1{,}10 \\times 0{,}90 = 0{,}99$, il a baissé de 1 %.' },
+        { question: 'Trois baisses successives de 10 % : quelle baisse au total ?', reponse: R`$0{,}9^3 = 0{,}729$ : une baisse de 27,1 %, et non de 30 %.` },
+        { question: R`Un prix passe de $50\text{ €}$ à $80\text{ €}$ en 5 ans, avec le même pourcentage chaque année. Quelle raison ?`, reponse: R`$q^5 = 1{,}6$, donc $q = 1{,}6^{\frac{1}{5}} \approx 1{,}099$ : environ +9,9 % par an.` },
+      ],
+      blocks: [
         { kind: 'subheading', text: 'Pourcentages : de t % à la raison q' },
         {
           kind: 'rappel',
@@ -589,16 +893,64 @@ export const suites: ChapterContent = {
             '$1{,}10 \\times 0{,}90 = 0{,}99$ : au total, le prix a **baissé de 1 %**. Des ' +
             'pourcentages successifs se multiplient, ils ne s\'additionnent jamais.',
         },
+        {
+          kind: 'exemple',
+          badge: 'deux hausses successives',
+          formula: R`Un loyer augmente de 6 % une année, puis de 10 % l'année suivante. De quel pourcentage a-t-il augmenté en deux ans ?`,
+          steps: [
+            { tag: 'traduire chaque hausse en multiplication', text: R`$+6\,\%$ : $\times\,1{,}06$ ; $+10\,\%$ : $\times\,1{,}10$` },
+            { tag: 'multiplier les deux nombres', text: R`$1{,}06\times1{,}10 = 1{,}166$` },
+          ],
+          result: { tag: 'résultat', text: R`Le loyer est multiplié par $1{,}166$ : il augmente de 16,6 %, et non de 16 %.` },
+        },
+        {
+          kind: 'attention',
+          label: 'Attention — trois baisses de 10 % ne font pas −30 %',
+          text: R`Un article perd 10 % de sa valeur trois fois de suite. Chaque baisse multiplie le prix par 0,9. Au total : $0{,}9^3 = 0{,}729$. Le prix a donc baissé de 27,1 %, et non de 30 %. Chaque nouvelle baisse porte sur un prix déjà plus petit.`,
+        },
+        {
+          kind: 'exemple',
+          badge: 'le même pourcentage chaque année',
+          formula: R`Le prix d'un objet de collection passe de $50\text{ €}$ à $80\text{ €}$ en 5 ans. On suppose qu'il augmente chaque année du même pourcentage. Quel est ce pourcentage ?`,
+          steps: [
+            { tag: 'poser la suite géométrique', text: R`$50\times q^5 = 80 \implies q^5 = \dfrac{80}{50} = 1{,}6$` },
+            { tag: 'prendre la racine 5e (le prix monte : q > 0)', text: R`$q = \sqrt[5]{1{,}6} = 1{,}6^{\frac{1}{5}} \approx 1{,}0986$. À la calculatrice : $1{,}6$ puissance $(1 \div 5)$.` },
+            { tag: 'contrôler', text: R`$50\times1{,}0986^5 \approx 80$` },
+          ],
+          result: {
+            tag: 'résultat',
+            text: R`$q \approx 1{,}0986$ : le prix augmente d'environ 9,9 % par an. Ce n'est pas 60 % divisé par 5, soit 12 % : les hausses se multiplient.`,
+          },
+        },
+      ],
+    },
+    {
+      id: 'somme-geometrique',
+      number: 7,
+      title: "Somme des termes d'une suite géométrique",
+      kicker: 'Sₙ − qSₙ, Sₙ = u₁(1 − qⁿ)/(1 − q), somme qui ne commence pas à u₁',
+      titreCourt: 'Somme géométrique',
+      partie: 'Suites géométriques',
+      essentiel: [
+        'Somme des n premiers termes ($q \\neq 1$) : $S_n = u_1 \\times \\dfrac{1-q^n}{1-q}$. De $u_p$ à $u_n$ : premier terme $u_p$ et $N = n - p + 1$ termes.',
+        R`Pour $u_p + \ldots + u_n$ : $S = u_p \times \dfrac{1-q^N}{1-q}$, avec $N = n - p + 1$.`,
+      ],
+      enTroisPhrases: [
+        R`On additionne vite les termes d'une suite géométrique.`,
+        R`Pour $q \neq 1$ : $S_n = u_1 \times \dfrac{1-q^n}{1-q}$.`,
+        R`Si la somme commence à $u_p$, mets $u_p$ devant et compte les termes.`,
+      ],
+      origineCartes: ['suites-geometriques:1', null],
+      origineBlocs: ['suites-geometriques:14', null, 'suites-geometriques:16', 'suites-geometriques:17', 'suites-geometriques:18', 'suites-geometriques:19', 'suites-geometriques:20', 'suites-geometriques:29', 'suites-geometriques:30', 'suites-geometriques:36'],
+      cartes: [
+        { question: '$u_1 = 3$ et $q = 2$ : somme des 8 premiers termes ?', reponse: '$S_8 = 3 \\times \\dfrac{1-2^8}{1-2} = 3 \\times 255 = 765$.' },
+        { question: R`Que vaut $1 + 2 + 4 + \ldots + 2^9$ ?`, reponse: R`10 termes, $u_1 = 1$ et $q = 2$ : $S_{10} = \dfrac{1-2^{10}}{1-2} = 1\,023$.` },
+      ],
+      blocks: [
         { kind: 'subheading', text: 'Moyenne géométrique et somme des termes' },
         {
-          kind: 'rappel',
-          label: 'Un terme est la moyenne géométrique de ses deux voisins',
-          items: [
-            'Prends un terme d\'une suite géométrique, sauf le premier et le dernier. Il ' +
-              'vaut toujours la **moyenne géométrique** de ses deux voisins : ' +
-              '$u_n = \\sqrt{u_{n-1} \\times u_{n+1}}$ (n ≥ 2). La moyenne géométrique de deux ' +
-              'nombres, c\'est la racine carrée de leur produit.',
-          ],
+          kind: 'para',
+          text: R`La moyenne géométrique est au point [[#geometrique-formule]]. Ici, on additionne les termes d'une suite géométrique. Une astuce fait disparaître presque tous les termes d'un coup. On écrit la somme, puis la même somme multipliée par $q$, et on soustrait.`,
         },
         {
           kind: 'exempleLibre',
@@ -671,6 +1023,79 @@ export const suites: ChapterContent = {
           ],
           result: { tag: 'somme — u₄ devant la fraction, pas u₁', text: '$S = 24 \\times \\dfrac{1-2^{6}}{1-2} = 24 \\times \\dfrac{-63}{-1} = 1512$' },
         },
+        {
+          kind: 'astuce',
+          label: 'Astuce — et si |q| < 1 ?',
+          text:
+            'Quand $-1 < q < 1$, la formule de la somme reste valable pour n\'importe quel $n$ ' +
+            'fini. Mais elle prend aussi un sens quand $n$ devient très grand. C\'est le point ' +
+            'de départ de la **somme infinie**, que tu verras au point [[#somme-infinie-geometrique]].',
+        },
+        {
+          kind: 'historique',
+          titre: 'Le paradoxe qui a résisté 2000 ans à la logique',
+          text:
+            "Vers le 5e siècle avant J.-C., le philosophe grec **Zénon d'Élée** imagine un " +
+            'paradoxe resté célèbre. Un paradoxe, c\'est un raisonnement qui semble juste mais ' +
+            "qui mène à une conclusion impossible. Achille, le coureur le plus rapide, veut " +
+            "rattraper une tortue partie avec un peu d'avance. Il doit d'abord atteindre le " +
+            'point de départ de la tortue. Mais pendant ce temps, la tortue a avancé un peu plus ' +
+            'loin. Achille doit alors atteindre ce nouveau point, et la tortue a de nouveau ' +
+            "avancé. Cette suite de distances à parcourir ne s'arrête jamais : il y a une " +
+            "infinité d'étapes. Zénon en conclut, à tort, qu'Achille ne peut **jamais** " +
+            'rattraper la tortue. L\'erreur ne sera comprise que des siècles plus tard. Une ' +
+            'somme d\'une infinité de termes peut très bien avoir une valeur finie. C\'est ' +
+            'exactement l\'idée que tu viens d\'entrevoir avec $|q|<1$. Tu la retrouveras ' +
+            'expliquée au point [[#somme-infinie-geometrique]]. Achille rattrape bel et bien la ' +
+            'tortue, en un temps fini.',
+          image: {
+            src: '/images/historique/zeno.jpg',
+            alt: "Fresque représentant Zénon d'Élée",
+            caption:
+              "Zénon d'Élée montrant aux jeunes gens les portes de la Vérité et du Mensonge, " +
+              'fresque attribuée à Pellegrino Tibaldi ou Bartolomeo Carducci, fin du 16e ' +
+              'siècle, bibliothèque de l\'Escurial (Madrid).',
+          },
+        },
+        {
+          kind: 'entrainement',
+          title: 'Sommes de termes consécutifs',
+          generatorId: '5gen45',
+          description: [
+            'Calcule la somme de uₚ à uₙ d\'une suite arithmétique ou géométrique. Ou calcule une ' +
+              'somme écrite en extension : 7 + 11 + … + 203, nombres impairs, multiples d\'un ' +
+              'nombre, 3 + 6 + 12 + … + 3072. Compte les termes, trouve le premier terme de la ' +
+              'somme, puis applique la bonne formule.',
+          ],
+          chantier: '5e-4h',
+          whereLabel: '5e (4h) → « 45. Sommes de termes consécutifs »',
+        },
+      ],
+    },
+    {
+      id: 'inconnue-geometrique',
+      number: 8,
+      title: 'Retrouver une inconnue dans une suite géométrique',
+      kicker: 'uₙ = uₚ·qⁿ⁻ᵖ, trois termes consécutifs, rang n par la même base',
+      titreCourt: 'Inconnue (géométrique)',
+      partie: 'Suites géométriques',
+      essentiel: [
+        R`Pour deux termes de rangs p et n : $u_n = u_p \times q^{\,n-p}$.`,
+        R`Trois termes qui se suivent : $2b = a + c$ dans une suite arithmétique, $b^2 = a\times c$ dans une suite géométrique. Aucun terme d'une suite géométrique n'est nul.`,
+        R`Pour un rang, écris les deux côtés comme des puissances de la même base. Si c'est impossible, calcule les termes un à un.`,
+      ],
+      enTroisPhrases: [
+        R`On cherche une inconnue $x$ ou un rang $n$ dans une suite géométrique.`,
+        R`On relie deux termes par $u_n = u_p \times q^{\,n-p}$, puis on résout.`,
+        R`Pour le rang, réduis à la même base ou calcule les termes un à un.`,
+      ],
+      origineCartes: ['suites-geometriques:2', null],
+      origineBlocs: ['suites-geometriques:21', 'suites-geometriques:22', 'suites-geometriques:23', 'suites-geometriques:24', 'suites-geometriques:25', 'suites-geometriques:26', 'suites-geometriques:27', 'suites-geometriques:28', null, 'suites-geometriques:31', 'suites-geometriques:37'],
+      cartes: [
+        { question: '$u_1 = 3$ et $q = 2$ : à quel rang la suite vaut-elle 384 ?', reponse: '$2^{n-1} = 128 = 2^7$, donc $n = 8$.' },
+        { question: R`Trois termes $a$, $b$, $c$ se suivent dans une suite arithmétique : quelle relation ?`, reponse: R`$2b = a + c$ : $b$ est la moyenne de $a$ et de $c$.` },
+      ],
+      blocks: [
         { kind: 'subheading', text: 'Retrouver une inconnue : x ou le rang n' },
         {
           kind: 'rappel',
@@ -758,39 +1183,15 @@ export const suites: ChapterContent = {
             '$1{,}08^{10} \\approx 2{,}159$, donc $n - 1 = 10$ et $n = 11$.',
         },
         {
-          kind: 'astuce',
-          label: 'Astuce — et si |q| < 1 ?',
-          text:
-            'Quand $-1 < q < 1$, la formule de la somme reste valable pour n\'importe quel $n$ ' +
-            'fini. Mais elle prend aussi un sens quand $n$ devient très grand. C\'est le point ' +
-            'de départ de la **somme infinie**, que tu verras juste après, au point [[#convergence]], sur ' +
-            'la convergence.',
-        },
-        {
-          kind: 'historique',
-          titre: 'Le paradoxe qui a résisté 2000 ans à la logique',
-          text:
-            "Vers le 5e siècle avant J.-C., le philosophe grec **Zénon d'Élée** imagine un " +
-            'paradoxe resté célèbre. Un paradoxe, c\'est un raisonnement qui semble juste mais ' +
-            "qui mène à une conclusion impossible. Achille, le coureur le plus rapide, veut " +
-            "rattraper une tortue partie avec un peu d'avance. Il doit d'abord atteindre le " +
-            'point de départ de la tortue. Mais pendant ce temps, la tortue a avancé un peu plus ' +
-            'loin. Achille doit alors atteindre ce nouveau point, et la tortue a de nouveau ' +
-            "avancé. Cette suite de distances à parcourir ne s'arrête jamais : il y a une " +
-            "infinité d'étapes. Zénon en conclut, à tort, qu'Achille ne peut **jamais** " +
-            'rattraper la tortue. L\'erreur ne sera comprise que des siècles plus tard. Une ' +
-            'somme d\'une infinité de termes peut très bien avoir une valeur finie. C\'est ' +
-            'exactement l\'idée que tu viens d\'entrevoir avec $|q|<1$. Tu la retrouveras ' +
-            'expliquée au point suivant, sur la convergence. Achille rattrape bel et bien la ' +
-            'tortue, en un temps fini.',
-          image: {
-            src: '/images/historique/zeno.jpg',
-            alt: "Fresque représentant Zénon d'Élée",
-            caption:
-              "Zénon d'Élée montrant aux jeunes gens les portes de la Vérité et du Mensonge, " +
-              'fresque attribuée à Pellegrino Tibaldi ou Bartolomeo Carducci, fin du 16e ' +
-              'siècle, bibliothèque de l\'Escurial (Madrid).',
-          },
+          kind: 'exemple',
+          badge: "le coût d'un forage",
+          formula: R`Pour creuser un puits, une entreprise fait payer $80\text{ €}$ le premier mètre. Chaque mètre suivant coûte 5 % de plus que le précédent. Avec un budget de $5\,000\text{ €}$, combien de mètres peut-on creuser ?`,
+          steps: [
+            { tag: 'coût d’un mètre : suite géométrique', text: R`Le n-ième mètre coûte $u_n = 80\times1{,}05^{n-1}$, avec $u_1 = 80$ et $q = 1{,}05$.` },
+            { tag: 'coût total : somme des n premiers termes', text: R`$S_n = 80\times\dfrac{1-1{,}05^n}{1-1{,}05} = 1\,600\times(1{,}05^n - 1)$` },
+            { tag: 'pas de même base : calculer les sommes une à une', text: R`$S_{29} \approx 4\,985{,}82\text{ €}$ et $S_{30} \approx 5\,315{,}11\text{ €}$` },
+          ],
+          result: { tag: 'résultat', text: R`Avec $5\,000\text{ €}$, on creuse 29 mètres : le 30e mètre ferait dépasser le budget.` },
         },
         {
           kind: 'entrainement',
@@ -804,61 +1205,6 @@ export const suites: ChapterContent = {
           ],
           chantier: '5e-4h',
           whereLabel: '5e (4h) → « 15. Suites géométriques, formule générale et termes »',
-        },
-        { kind: 'subheading', text: 'Définir et reconnaître une suite' },
-        {
-          kind: 'attention',
-          label: 'Attention — uₙ₊₁ n\'est pas uₙ + 1, u₂ₙ n\'est pas 2uₙ',
-          text:
-            'L\'indice est un **rang** : $u_{n+1}$ est le terme de rang $n+1$. On l\'obtient en ' +
-            'remplaçant **chaque** $n$ par $(n+1)$ dans la formule. Avec $u_n = n^2 + 3n$ : ' +
-            '$u_{n+1} = (n+1)^2 + 3(n+1) = n^2 + 5n + 4$, alors que $u_n + 1 = n^2 + 3n + 1$. ' +
-            'De même, $u_{2n} = (2n)^2 + 3\\times 2n = 4n^2 + 6n$ est le terme de rang $2n$. Ne ' +
-            'le confonds pas avec $2u_n = 2n^2 + 6n$, le double du terme. Ne confonds pas non ' +
-            'plus $u_{n-1}$ avec $u_n - 1$.',
-        },
-        {
-          kind: 'methode',
-          label: 'Méthode — reconnaître la nature d\'une suite',
-          items: [
-            '**Formule explicite** : calcule $u_{n+1} - u_n$ et $\\dfrac{u_{n+1}}{u_n}$, puis ' +
-              'simplifie. Un résultat constant (sans $n$) donne la raison $r$ ou $q$. Si les deux ' +
-              'dépendent de $n$, la suite n\'est ni arithmétique ni géométrique.',
-            '**Récurrence** : soustrais $u_n$ (ou divise par $u_n$) dans la relation. ' +
-              '$u_{n+1} = 2(u_n + 3) - u_n$ se réduit à $u_{n+1} - u_n = 6$ : arithmétique ; ' +
-              '$u_{n+1} = 2u_n + 1$ donne $u_{n+1} - u_n = u_n + 1$, qui n\'est pas constant.',
-            '**Liste de termes** : calcule **tous** les écarts et **tous** les rapports. Un seul ' +
-              'écart différent suffit à exclure « arithmétique ». Mais une liste finie ne ' +
-              'prouve jamais la nature de la suite : les termes suivants pourraient changer de ' +
-              'règle. On dit seulement que la liste est **compatible** avec une suite arithmétique ' +
-              'ou géométrique : elle ne la contredit pas.',
-          ],
-        },
-        {
-          kind: 'entrainement',
-          title: 'Définir et reconnaître une suite',
-          generatorId: '5gen44',
-          description: [
-            'Exprime uₙ₊₁, u₂ₙ ou uₙ₋₁ à partir d\'une formule explicite et calcule un terme. ' +
-              'Calcule les premiers termes d\'une suite récurrente non affine. Décide si une ' +
-              'suite (formule, récurrence ou liste de termes) est arithmétique, géométrique ou ' +
-              'ni l\'une ni l\'autre. Si elle l\'est, donne sa raison.',
-          ],
-          chantier: '5e-4h',
-          whereLabel: '5e (4h) → « 44. Définir et reconnaître une suite »',
-        },
-        {
-          kind: 'entrainement',
-          title: 'Sommes de termes consécutifs',
-          generatorId: '5gen45',
-          description: [
-            'Calcule la somme de uₚ à uₙ d\'une suite arithmétique ou géométrique. Ou calcule une ' +
-              'somme écrite en extension : 7 + 11 + … + 203, nombres impairs, multiples d\'un ' +
-              'nombre, 3 + 6 + 12 + … + 3072. Compte les termes, trouve le premier terme de la ' +
-              'somme, puis applique la bonne formule.',
-          ],
-          chantier: '5e-4h',
-          whereLabel: '5e (4h) → « 45. Sommes de termes consécutifs »',
         },
         {
           kind: 'entrainement',
@@ -876,30 +1222,27 @@ export const suites: ChapterContent = {
       ],
     },
     {
-      id: 'convergence',
-      number: 3,
-      title: 'Convergence et divergence des suites',
-      kicker: "limite à l'infini, arithmétique, géométrique, et le cas des autres suites",
+      id: 'limite-convergence',
+      number: 9,
+      title: "Limite d'une suite, convergence et divergence",
+      kicker: "limite à l'infini, suites arithmétiques et géométriques",
       titreCourt: 'Convergence et divergence',
       partie: 'Limites et problèmes classiques',
+      anciensIds: ['convergence'],
       essentiel: [
         'Si $\\lim_{n\\to+\\infty} u_n$ est un réel a, la suite **converge** vers a. Si la limite est infinie ou n\'existe pas, elle est **divergente**.',
-        'Géométrique : $|q| < 1$ donne $\\lim u_n = 0$ ; $q = -1$ oscille, sans limite et sans tendre vers l\'infini. Somme infinie : $S_\\infty = \\dfrac{u_1}{1-q}$, seulement si $-1 < q < 1$.',
-        '$u_n = \\dfrac{P(n)}{Q(n)}$ : divise par la plus haute puissance de n du dénominateur. À degrés égaux, la limite est le rapport des coefficients dominants.',
+        R`Arithmétique : $+\infty$ si $r > 0$, $-\infty$ si $r < 0$. Géométrique : $|q| < 1$ donne $\lim u_n = 0$ ; $q = -1$ oscille, sans limite et sans tendre vers l'infini.`,
       ],
       enTroisPhrases: [
-        'On regarde ce que deviennent les termes d\'une suite quand $n$ devient très grand.',
-        'Si la limite est un réel $a$, la suite **converge** vers $a$ ; sinon, elle est **divergente**.',
-        'Une suite géométrique avec $|q| < 1$ tend vers 0 ; sa somme infinie vaut $\\dfrac{u_1}{1-q}$.',
+        R`On regarde ce que deviennent les termes d'une suite quand $n$ devient très grand.`,
+        R`Si la limite est un réel $a$, la suite **converge** vers $a$ ; sinon, elle est **divergente**.`,
+        R`Une suite géométrique avec $|q| < 1$ tend vers 0 ; avec $q \leq -1$, elle n'a pas de limite.`,
       ],
+      origineCartes: ['convergence:0', null],
+      origineBlocs: ['convergence:0', 'convergence:1', 'convergence:2', 'convergence:3', 'convergence:4', 'convergence:5', 'convergence:6', 'convergence:7', 'convergence:8', 'convergence:9', 'convergence:10', null, 'convergence:24', null],
       cartes: [
         { question: 'Suite géométrique de raison $q = -1$ : quelle limite ?', reponse: 'Aucune : elle oscille entre $u_1$ et $-u_1$, sans tendre vers l\'infini.' },
-        { question: 'Somme infinie de $6 + 2 + \\dfrac{2}{3} + \\ldots$ ?', reponse: '$q = \\dfrac{1}{3}$, donc $S_\\infty = \\dfrac{6}{1-\\frac{1}{3}} = 9$.' },
-        { question: '$\\lim_{n\\to+\\infty} \\dfrac{3n-1}{2n+5}$ ?', reponse: '$\\dfrac{3}{2}$ : même degré, rapport des coefficients dominants.' },
-        { question: 'Pourquoi $0{,}999\\ldots = 1$ ?', reponse: 'C\'est une somme infinie avec $u_1 = 0{,}9$ et $q = 0{,}1$ : $S_\\infty = \\dfrac{0{,}9}{1 - 0{,}1} = 1$.' },
-      ],
-      utilise: [
-        { cible: '5e-4h/limites-asymptotes#operations-limites', poids: 'utile', rappel: 'Trois formes indéterminées : $\\dfrac{0}{0}$, on factorise et on simplifie ; $\\dfrac{\\infty}{\\infty}$, on met en évidence le terme de plus haut degré ; $\\infty-\\infty$, terme dominant ou expression conjuguée s\'il y a des racines.' },
+        { question: R`Vrai ou faux : une suite qui tend vers $+\infty$ converge.`, reponse: R`Faux : sa limite n'est pas un nombre réel. Elle diverge.` },
       ],
       blocks: [
         { kind: 'video', title: 'Convergence et divergence des suites : limites, q = −1 et comparaison des degrés', youtubeId: '52jNqfKWQ_8' },
@@ -1003,16 +1346,101 @@ export const suites: ChapterContent = {
             '« converger ». Rétrécis ε : N recule, mais il existe toujours. Pour q = −1, ' +
             'aucune bande étroite ne convient.',
         },
+        {
+          kind: 'exemple',
+          badge: 'converge ou diverge ?',
+          formula: R`Pour chaque suite, donne la limite quand $n \to +\infty$. Dis si la suite converge ou diverge : $u_n = 17 - 4n$ ; $v_n = 5\times0{,}2^n$ ; $w_n = (-3)^n$ ; $t_n = 2\times1{,}5^n$.`,
+          steps: [
+            { tag: 'uₙ : arithmétique de raison −4', text: R`$r = -4 < 0$, donc $\lim u_n = -\infty$ : elle diverge.` },
+            { tag: 'vₙ : géométrique de raison 0,2', text: R`$0 < q < 1$, donc $\lim v_n = 0$ : elle converge vers 0.` },
+            { tag: 'wₙ : géométrique de raison −3', text: R`$q \leq -1$ : elle oscille et $|w_n|$ grandit sans borne ($-3$ ; $9$ ; $-27$ ; …). Elle n'a pas de limite : elle diverge.` },
+            { tag: 'tₙ : géométrique de raison 1,5', text: R`$q > 1$ et $t_1 = 3 > 0$, donc $\lim t_n = +\infty$ : elle diverge.` },
+          ],
+          result: { tag: 'résultat', text: R`Seule $(v_n)$ converge. Les trois autres divergent, chacune d'une façon différente.` },
+        },
+        {
+          kind: 'application',
+          titre: "Pourquoi une population animale ne grandit pas indéfiniment",
+          illustrations: [
+            {
+              kind: 'sequencePlot',
+              points: [
+                { n: 0, value: 50, label: '50' },
+                { n: 1, value: 95, label: '95' },
+                { n: 2, value: 170, label: '170' },
+                { n: 3, value: 280, label: '280' },
+                { n: 4, value: 380, label: '380' },
+                { n: 5, value: 440, label: '440' },
+                { n: 6, value: 470, label: '470' },
+                { n: 7, value: 485, label: '485' },
+                { n: 8, value: 492, label: '492' },
+              ],
+              connector: 'straight',
+              referenceLine: { value: 500, label: 'K' },
+              trendLabel: { afterIndex: 8, text: 'Pₙ → 500' },
+              xAxisLabel: 'année n',
+              yAxisLabel: 'effectif de la population',
+              caption:
+                "La croissance ralentit d'année en année. Le nombre d'animaux se rapproche de la " +
+                'capacité limite K = 500 sans jamais vraiment la dépasser. C\'est exactement le ' +
+                'comportement d\'une suite convergente de ce point.',
+            },
+          ],
+          text:
+            "Une population animale introduite dans un nouveau milieu croît d'abord vite, " +
+            'presque comme une suite géométrique. Chaque génération se reproduit librement. ' +
+            'Mais les ressources (nourriture, territoire, eau) sont limitées. Au fil du ' +
+            "temps, la croissance ralentit. Le nombre d'animaux se stabilise autour " +
+            "d'une valeur appelée **capacité limite du milieu**. D'une année sur l'autre, " +
+            'la population se comporte alors comme une suite qui **converge** vers ' +
+            'cette valeur. Comme les suites de ce point, elle se rapproche sans fin de sa ' +
+            "limite, sans forcément jamais l'atteindre. Les écologues (les scientifiques qui " +
+            'étudient les milieux naturels) utilisent ce modèle. Ils estiment ainsi combien ' +
+            "d'animaux un territoire peut accueillir sur la durée. Ils repèrent aussi quand une " +
+            'population dépasse cette limite pendant longtemps.',
+          domaines: ['Biologie', 'Écologie'],
+        },
+        {
+          kind: 'historique',
+          titre: 'Une vague qui colle au segment sans jamais raccourcir',
+          text: R`Trace un segment $[AB]$ de 4 cm. Sur ce segment, dessine deux demi-cercles de diamètre 2 cm, l'un au-dessus, l'autre en dessous : la courbe ondule comme une vague. Sa longueur vaut $2\times\dfrac{\pi\times2}{2} = 2\pi$, environ 6,28 cm. Remplace ensuite chaque demi-cercle par deux demi-cercles deux fois plus petits. Les vagues sont plus nombreuses et plus basses. Pourtant, la longueur vaut encore $4\times\dfrac{\pi\times1}{2} = 2\pi$. À chaque étape, l'aire entre la courbe et le segment est divisée par 2 : elle tend vers 0. La courbe se colle donc au segment. Mais la suite des longueurs est constante : elle converge vers $2\pi$, et non vers 4. Une courbe peut se rapprocher d'un segment sans que sa longueur se rapproche de la sienne. Un escalier ou un zigzag de petits triangles qui se colle à une droite cache le même piège.`,
+        },
+      ],
+    },
+    {
+      id: 'somme-infinie-geometrique',
+      number: 10,
+      title: "Somme infinie d'une suite géométrique",
+      kicker: 'S∞ = u₁/(1 − q) si |q| < 1, 0,999… = 1, sommes infinies en situation',
+      titreCourt: 'Somme infinie',
+      partie: 'Limites et problèmes classiques',
+      essentiel: [
+        R`Somme infinie d'une suite géométrique : $S_\infty = \dfrac{u_1}{1-q}$, seulement si $-1 < q < 1$.`,
+        R`Si $|q| \geq 1$, la somme infinie n'existe pas. C'est vrai aussi pour $q = 1$, où la suite converge pourtant.`,
+      ],
+      enTroisPhrases: [
+        R`On additionne une infinité de termes, et le total reste un nombre.`,
+        R`Si $|q| < 1$, la somme infinie vaut $S_\infty = \dfrac{u_1}{1-q}$.`,
+        R`Vérifie toujours $|q| < 1$ avant d'appliquer la formule.`,
+      ],
+      origineCartes: ['convergence:1', 'convergence:3', null],
+      origineBlocs: ['convergence:11', 'convergence:12', 'convergence:13', 'convergence:14', 'convergence:15', 'convergence:16', 'convergence:17', 'convergence:18', null, 'convergence:26'],
+      cartes: [
+        { question: 'Somme infinie de $6 + 2 + \\dfrac{2}{3} + \\ldots$ ?', reponse: '$q = \\dfrac{1}{3}$, donc $S_\\infty = \\dfrac{6}{1-\\frac{1}{3}} = 9$.' },
+        { question: 'Pourquoi $0{,}999\\ldots = 1$ ?', reponse: 'C\'est une somme infinie avec $u_1 = 0{,}9$ et $q = 0{,}1$ : $S_\\infty = \\dfrac{0{,}9}{1 - 0{,}1} = 1$.' },
+        { question: R`Que vaut la somme infinie $8 + 4 + 2 + 1 + \ldots$ ?`, reponse: R`$q = \dfrac{1}{2}$, donc $S_\infty = \dfrac{8}{1-\frac{1}{2}} = 16$.` },
+      ],
+      blocks: [
         { kind: 'subheading', text: "La somme infinie d'une suite géométrique" },
         {
           kind: 'para',
           text:
             'Que devient $S_n = u_1 \\times \\dfrac{1-q^n}{1-q}$ quand $n$ devient ' +
-            'très grand ? Si $|q| < 1$, le tableau ci-dessus dit que $q^n \\to 0$. Le numérateur ' +
+            'très grand ? Si $|q| < 1$, le tableau du point [[#limite-convergence]] dit que $q^n \\to 0$. Le numérateur ' +
             '$1 - q^n$ tend donc vers 1. La somme se rapproche alors d\'une valeur **finie**. ' +
             'Cette valeur s\'appelle la **somme infinie** : c\'est la somme de tous les termes, ' +
             'sans fin. On additionne une infinité de termes, et pourtant le total reste borné : ' +
-            'Achille rattrape bien la tortue.',
+            'Achille rattrape bien la tortue (point [[#somme-geometrique]]).',
         },
         {
           kind: 'rappel',
@@ -1085,6 +1513,61 @@ export const suites: ChapterContent = {
               'totale $= h + 2\\,S_\\infty$ : seule la première chute $h$ compte une fois.',
           ],
         },
+        {
+          kind: 'exemple',
+          badge: 'un carré colorié moitié par moitié',
+          formula: R`Un carré a une aire de $16\text{ cm}^2$. On colorie la moitié du carré. Puis on colorie la moitié de ce qui reste blanc, et ainsi de suite, sans fin. Calcule l'aire totale coloriée.`,
+          steps: [
+            { tag: 'aires coloriées à chaque étape', text: R`$8$ ; $4$ ; $2$ ; $1$ ; … : suite géométrique de premier terme $u_1 = 8$ et de raison $q = \dfrac{1}{2}$` },
+            { tag: 'vérifier |q| < 1, puis appliquer la formule', text: R`$S_\infty = \dfrac{8}{1-\frac{1}{2}} = \dfrac{8}{\frac{1}{2}} = 16$` },
+          ],
+          result: {
+            tag: 'résultat',
+            text: R`L'aire coloriée vaut $16\text{ cm}^2$ : tout le carré. Après 4 étapes, il ne reste que $1\text{ cm}^2$ de blanc, et ce reste tend vers 0.`,
+          },
+        },
+        {
+          kind: 'entrainement',
+          title: 'Somme infinie en situation',
+          generatorId: '5gen48',
+          description: [
+            'Nombre dont les décimales se répètent sans fin, à écrire en fraction simplifiée au ' +
+              'maximum. Balle qui rebondit sans fin, poursuite d\'Achille et de la tortue découpée ' +
+              'en étapes (Zénon), triangles ou hexagones emboîtés. Trouve le premier terme et la ' +
+              'raison, vérifie la condition |q| < 1, calcule la somme infinie S∞, puis réponds au ' +
+              'problème.',
+          ],
+          chantier: '5e-4h',
+          whereLabel: '5e (4h) → « 48. Somme infinie en situation »',
+        },
+      ],
+    },
+    {
+      id: 'comparer-degres',
+      number: 11,
+      title: "Limite d'un quotient de deux polynômes en n",
+      kicker: 'uₙ = P(n)/Q(n) : diviser par la plus haute puissance du dénominateur',
+      titreCourt: 'Comparer les degrés',
+      partie: 'Limites et problèmes classiques',
+      essentiel: [
+        '$u_n = \\dfrac{P(n)}{Q(n)}$ : divise par la plus haute puissance de n du dénominateur. À degrés égaux, la limite est le rapport des coefficients dominants.',
+        R`Si le degré de P est plus petit, la limite vaut 0. S'il est plus grand, la limite vaut $+\infty$ ou $-\infty$.`,
+      ],
+      enTroisPhrases: [
+        R`On cherche la limite d'une fraction de deux polynômes en $n$.`,
+        R`On divise en haut et en bas par la plus haute puissance de $n$ du dénominateur.`,
+        R`À degrés égaux, la limite est le rapport des coefficients dominants.`,
+      ],
+      origineCartes: ['convergence:2', null],
+      origineBlocs: ['convergence:19', 'convergence:20', 'convergence:21', 'convergence:22', 'convergence:23', 'convergence:25'],
+      cartes: [
+        { question: '$\\lim_{n\\to+\\infty} \\dfrac{3n-1}{2n+5}$ ?', reponse: '$\\dfrac{3}{2}$ : même degré, rapport des coefficients dominants.' },
+        { question: R`$\lim\limits_{n\to+\infty} \dfrac{2n^2+1}{n^3-5}$ ?`, reponse: R`$0$ : le degré du numérateur (2) est plus petit que celui du dénominateur (3).` },
+      ],
+      utilise: [
+        { cible: '5e-4h/limites-asymptotes#operations-limites', poids: 'utile', rappel: 'Trois formes indéterminées : $\\dfrac{0}{0}$, on factorise et on simplifie ; $\\dfrac{\\infty}{\\infty}$, on met en évidence le terme de plus haut degré ; $\\infty-\\infty$, terme dominant ou expression conjuguée s\'il y a des racines.' },
+      ],
+      blocks: [
         { kind: 'subheading', text: 'Les autres suites — comparer les degrés' },
         {
           kind: 'para',
@@ -1129,48 +1612,6 @@ export const suites: ChapterContent = {
             's\'annulent à la limite, sans calcul en plus.',
         },
         {
-          kind: 'application',
-          titre: "Pourquoi une population animale ne grandit pas indéfiniment",
-          illustrations: [
-            {
-              kind: 'sequencePlot',
-              points: [
-                { n: 0, value: 50, label: '50' },
-                { n: 1, value: 95, label: '95' },
-                { n: 2, value: 170, label: '170' },
-                { n: 3, value: 280, label: '280' },
-                { n: 4, value: 380, label: '380' },
-                { n: 5, value: 440, label: '440' },
-                { n: 6, value: 470, label: '470' },
-                { n: 7, value: 485, label: '485' },
-                { n: 8, value: 492, label: '492' },
-              ],
-              connector: 'straight',
-              referenceLine: { value: 500, label: 'K' },
-              trendLabel: { afterIndex: 8, text: 'Pₙ → 500' },
-              xAxisLabel: 'année n',
-              yAxisLabel: 'effectif de la population',
-              caption:
-                "La croissance ralentit d'année en année. Le nombre d'animaux se rapproche de la " +
-                'capacité limite K = 500 sans jamais vraiment la dépasser. C\'est exactement le ' +
-                'comportement d\'une suite convergente de ce point.',
-            },
-          ],
-          text:
-            "Une population animale introduite dans un nouveau milieu croît d'abord vite, " +
-            'presque comme une suite géométrique. Chaque génération se reproduit librement. ' +
-            'Mais les ressources (nourriture, territoire, eau) sont limitées. Au fil du ' +
-            "temps, la croissance ralentit. Le nombre d'animaux se stabilise autour " +
-            "d'une valeur appelée **capacité limite du milieu**. D'une année sur l'autre, " +
-            'la population se comporte alors comme une suite qui **converge** vers ' +
-            'cette valeur. Comme les suites de ce point, elle se rapproche sans fin de sa ' +
-            "limite, sans forcément jamais l'atteindre. Les écologues (les scientifiques qui " +
-            'étudient les milieux naturels) utilisent ce modèle. Ils estiment ainsi combien ' +
-            "d'animaux un territoire peut accueillir sur la durée. Ils repèrent aussi quand une " +
-            'population dépasse cette limite pendant longtemps.',
-          domaines: ['Biologie', 'Écologie'],
-        },
-        {
           kind: 'entrainement',
           title: 'Convergence et divergence des suites',
           generatorId: '5gen16',
@@ -1182,25 +1623,11 @@ export const suites: ChapterContent = {
           chantier: '5e-4h',
           whereLabel: '5e (4h) → « 16. Convergence et divergence des suites »',
         },
-        {
-          kind: 'entrainement',
-          title: 'Somme infinie en situation',
-          generatorId: '5gen48',
-          description: [
-            'Nombre dont les décimales se répètent sans fin, à écrire en fraction simplifiée au ' +
-              'maximum. Balle qui rebondit sans fin, poursuite d\'Achille et de la tortue découpée ' +
-              'en étapes (Zénon), triangles ou hexagones emboîtés. Trouve le premier terme et la ' +
-              'raison, vérifie la condition |q| < 1, calcule la somme infinie S∞, puis réponds au ' +
-              'problème.',
-          ],
-          chantier: '5e-4h',
-          whereLabel: '5e (4h) → « 48. Somme infinie en situation »',
-        },
       ],
     },
     {
       id: 'problemes-classiques',
-      number: 4,
+      number: 12,
       title: 'Problèmes classiques sur les suites',
       kicker: 'des énigmes historiques qui se résolvent avec les mêmes outils',
       titreCourt: 'Problèmes classiques',
@@ -1481,11 +1908,16 @@ export const suites: ChapterContent = {
           chantier: '5e-4h',
           whereLabel: '5e (4h) → « 49. Détective d\'erreurs : suites »',
         },
+        {
+          kind: 'historique',
+          titre: 'Le plus vieux problème de suite arithmétique',
+          text: R`Le papyrus de Rhind est l'un des plus anciens textes de mathématiques connus. Le scribe Ahmès l'a copié en Égypte, il y a plus de 3 500 ans. Son problème 40 demande de partager 100 pains entre 5 personnes. Les parts doivent former une suite arithmétique. De plus, les trois plus grandes parts réunies valent 7 fois les deux plus petites. Avec nos outils, cela donne $5u_1 + 10r = 100$ et $3u_1 + 9r = 7\,(2u_1 + r)$. On trouve $u_1 = \dfrac{5}{3}$ et $r = \dfrac{55}{6}$. Les parts valent $\dfrac{5}{3}$ ; $\dfrac{65}{6}$ ; $20$ ; $\dfrac{175}{6}$ et $\dfrac{115}{3}$ pains. Ahmès, lui, n'écrit aucune équation. Il essaie d'abord des parts simples, de total 60. Puis il les multiplie toutes par le même nombre pour arriver à 100.`,
+        },
       ],
     },
     {
       id: 'comparaison-suites',
-      number: 5,
+      number: 13,
       title: 'Comparaison numérique de deux suites',
       kicker: 'balayage numérique, tableau, rang de bascule',
       titreCourt: 'Rang de bascule',
@@ -1668,11 +2100,16 @@ export const suites: ChapterContent = {
           chantier: '5e-4h',
           whereLabel: '5e (4h) → « 18. Comparaison numérique de deux suites »',
         },
+        {
+          kind: 'historique',
+          titre: 'Malthus et la course entre deux suites',
+          text: R`En 1798, l'économiste anglais Thomas Malthus publie un essai devenu célèbre. Selon lui, la population, sans obstacle, double tous les 25 ans : elle suit une suite géométrique. La nourriture, elle, n'augmente que d'une même quantité tous les 25 ans : une suite arithmétique. Avec ses nombres, $1$ ; $2$ ; $4$ ; $8$ ; … contre $1$ ; $2$ ; $3$ ; $4$ ; …, la population passe devant dès le troisième rang. Malthus en conclut que la population finira par manquer de nourriture. L'histoire lui a donné tort : les progrès de l'agriculture ont nourri bien plus de monde que prévu. Mais son raisonnement est bien celui du rang de bascule.`,
+        },
       ],
     },
     {
       id: 'recurrente-affine',
-      number: 6,
+      number: 14,
       title: 'Suite récurrente affine et régime permanent',
       kicker: 'uₙ₊₁ = a·uₙ + b — ni arithmétique, ni géométrique',
       titreCourt: 'Récurrente affine',
@@ -1711,7 +2148,7 @@ export const suites: ChapterContent = {
           kind: 'intuition',
           label: 'Le même mot, pour une suite différente',
           text:
-            'Tu as déjà vu le mot **converger** au point [[#convergence]] : se rapprocher sans fin d\'une ' +
+            'Tu as déjà vu le mot **converger** au point [[#limite-convergence]] : se rapprocher sans fin d\'une ' +
             'valeur. Le **régime permanent**, c\'est exactement cette valeur limite. Mais ici, ' +
             'la suite ne dépend plus de n directement : elle dépend de son propre terme ' +
             'précédent. L\'idée reste la même. À force de répéter la même opération, les ' +
@@ -1864,7 +2301,7 @@ export const suites: ChapterContent = {
             {
               kind: 'para',
               text:
-                '**Conclusion.** Si $|a| < 1$, $a^{n-1} \\to 0$ (point [[#convergence]]), donc $v_n \\to 0$ et ' +
+                '**Conclusion.** Si $|a| < 1$, $a^{n-1} \\to 0$ (point [[#limite-convergence]]), donc $v_n \\to 0$ et ' +
                 '$u_n \\to L$ : la convergence est **démontrée**. Si $|a| > 1$ (et $u_1 \\neq L$), ' +
                 '$|v_n|$ grandit sans borne : la suite diverge. Si $a = -1$, l\'écart change de ' +
                 'signe à chaque étape sans rétrécir. La suite oscille alors entre $u_1$ et $2L - u_1$.',
@@ -1985,7 +2422,7 @@ export const suites: ChapterContent = {
           { text: '$u_n = u_p \\times q^{n-p}$', condition: 'relation entre deux termes — rang n : réduire à la même base' },
           { text: '$S_n = u_1 \\times \\dfrac{1-q^n}{1-q}$', condition: '$q \\neq 1$' },
           { text: '$S_\\infty = \\dfrac{u_1}{1-q}$', condition: 'somme infinie — seulement si $|q|<1$' },
-          { text: '$u_n = \\sqrt{u_{n-1} \\times u_{n+1}}$', condition: 'moyenne géométrique — pour $n \\ge 2$' },
+          { text: '$u_n = \\sqrt{u_{n-1} \\times u_{n+1}}$', condition: 'moyenne géométrique — termes positifs, pour $n \\ge 2$ ; en général $u_n^2 = u_{n-1} \\times u_{n+1}$' },
         ],
       },
       {
@@ -2020,6 +2457,8 @@ export const suites: ChapterContent = {
 
   recap: {
     items: [
+      R`**Suite numérique** — une liste ordonnée de réels $u_1$, $u_2$, …, $u_n$. Formule explicite : $u_n$ en fonction de $n$. ` +
+        R`Récurrence : un terme à partir du précédent, avec un terme de départ. $u_{n+1}$ n'est pas $u_n + 1$.`,
       '**Suite arithmétique** — $u_n = u_1 + (n-1)r$. Croissante si $r>0$, décroissante si $r<0$. ' +
         'Somme $S_n = \\dfrac{n(u_1+u_n)}{2}$ (de $u_p$ à $u_n$ : $n-p+1$ termes). Inconnue $x$ ou ' +
         'rang $n$ : relie deux termes par $u_n = u_p + (n-p)r$, puis résous l\'équation du premier ' +
@@ -2076,3 +2515,4 @@ export const suites: ChapterContent = {
   },
   lexique: lexiqueSuites,
 }
+

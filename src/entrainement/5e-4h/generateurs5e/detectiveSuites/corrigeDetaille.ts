@@ -27,7 +27,7 @@ import {
 } from "../../moteur5e/modeleDetectiveSuites";
 import { diviserFractionQ, fractionQ, multiplierFractionQ, puissanceFractionQ, soustraireFractionQ } from "../../moteur5e/fractionQ";
 import { descriptionFragments, piege, reponseFragments, souderPonctuation } from "../../ui5e/formatDetectiveSuites";
-import { COURS_ARITHMETIQUES, COURS_CONVERGENCE, COURS_GEOMETRIQUES, COURS_PROBLEMES, sansRepetition } from "../../ui5e/corrigeSuites2";
+import { COURS_DEGRES, COURS_POURCENTAGES, COURS_SOMME_ARITHMETIQUE, COURS_SOMME_GEOMETRIQUE, COURS_SOMME_INFINIE, sansRepetition } from "../../ui5e/corrigeSuites2";
 
 /**
  * Corrigé détaillé « comme au tableau » de `5gen49` (détective d'erreurs : suites) — règle
@@ -57,13 +57,13 @@ function parV(x: FractionQ): string {
 function renvoi(e: DonneesDetectiveSuites): string {
   switch (e.variante) {
     case "arithmetique":
-      return COURS_ARITHMETIQUES;
+      return COURS_SOMME_ARITHMETIQUE;
     case "geometrique":
-      return COURS_GEOMETRIQUES;
+      return COURS_SOMME_GEOMETRIQUE;
     case "pourcentage":
-      return COURS_PROBLEMES;
+      return COURS_POURCENTAGES;
     case "convergence":
-      return COURS_CONVERGENCE;
+      return e.support === "sommeInfinie" ? COURS_SOMME_INFINIE : COURS_DEGRES;
   }
 }
 

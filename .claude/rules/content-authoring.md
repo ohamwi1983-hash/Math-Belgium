@@ -334,7 +334,7 @@ Leçons du deuxième redécoupage (6e (6h) « Nombres complexes », 9 → 15 poi
 - renvois des générateurs : réattribuer PAR SENS (une addition vers le point « addition », un quotient vers « inverse et
   quotient »), pas par simple décalage de numéro — y compris les renvois groupés (`cours(n)` de 6gen42) ;
 - tests par chapitre : copier `purs.mjs` / `navigateur.mjs` en `purs-<chapitre>.mjs` / `navigateur-<chapitre>.mjs` (ceux
-  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`, `integrales`, `combinatoire`, `variables-aleatoires`, `lieux`, `coniques`, `logarithmes`, `reciproques`, `exponentielles`, `geometrie-analytique`, `geometrie-espace`, `second-degre`, `equations-second-degre`, `fonctions-reference`, `statistique`, `limites`, `derivees`, `composees`) et découpe
+  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`, `integrales`, `combinatoire`, `variables-aleatoires`, `lieux`, `coniques`, `logarithmes`, `reciproques`, `exponentielles`, `geometrie-analytique`, `geometrie-espace`, `second-degre`, `equations-second-degre`, `fonctions-reference`, `statistique`, `limites`, `derivees`, `composees`, `suites`) et découpe
   les captures en tranches de 7 500 px.
 
 Leçons du troisième redécoupage (6e (6h) « Les probabilités », 4 → 12 points, 3 anciens points éclatés sur 4) :
@@ -692,6 +692,29 @@ Leçons du redécoupage du 5e (4h) « Fonctions : rappels et compléments » (in
 - lecture en mots : `(f + g)(x)` se lisait « …, fin de parenthèse, fois x » ; une notation nouvelle d'un chapitre se relit avec
   `lireFormule` (règle `operationDeFonctions` ajoutée, cas figés dans `lecture-formules-cas.json`) ;
 - `chapitre.mjs` : `CHAPITRE_VERIF=composees` (option `ouvrir`).
+
+Leçons du redécoupage du 5e (4h) « Suites » (6 → 14 points, 3 anciens points éclatés, 19/12/2026) :
+- un bloc qui porte DEUX synthèses du manuel à la fois (le rappel « formule générale » dit aussi comment VÉRIFIER qu'une suite est
+  arithmétique ou géométrique : S2 et S4 ; S6 et S8) ne se coupe pas : les synthèses « reconnaître » et « formules » restent dans un
+  seul point par famille, et le graphique (S3, S7) les rejoint ; le dire dans l'historique ;
+- un sous-titre qui annonce DEUX notions envoyées dans deux points (« Moyenne arithmétique et somme des termes ») part avec la plus
+  grosse part de sa sous-partie (la somme) : une séance d'avant qui l'avait cochée retrouve la somme ; l'autre notion reçoit un
+  sous-titre NOUVEAU dans son point (« Moyenne arithmétique »), et le point qui garde le sous-titre commence par un paragraphe qui
+  renvoie à l'autre (« La moyenne arithmétique est au point [[#…]] ») ;
+- un point né du découpage peut hériter de DEUX anciens points en tête du chapitre (`suite-numerique` ← l'ancien point 1 et le
+  sous-titre « Définir et reconnaître » de l'ancien point 2) : un « Mon ordre des points » d'avant le range au rang du premier
+  (vérifié), une seule fois ;
+- les copies 5e (6h) importent TOUTES les constantes de renvoi de `corrigeSuites1.ts` ⁄ `corrigeSuites2.ts` : jeu complet de
+  constantes nouvelles (une par point, `COURS_SUITE_NUMERIQUE` … `COURS_RECURRENTE_AFFINE`, plus `COURS_ARITH_ET_GEO`) défini dans
+  `corrigeSuites1.ts` et réexporté par `corrigeSuites2.ts` ; anciennes gardées pour les copies ; table « fichier + ligne → constante »
+  avec assertions, imports recalculés ; un renvoi qui dépend de la donnée se calcule (`cours(e, "raison" | "terme" | "somme")` du
+  modèle de 5gen47, `renvoi(e)` du détective selon `e.support`, étape de 5gen45 selon la phase) ;
+- une affirmation du site fausse pour une partie des cas (moyenne géométrique $u_n = \sqrt{u_{n-1}u_{n+1}}$, vraie seulement pour des
+  termes positifs) se corrige comme une règle fausse : retouche annoncée du bloc qui AJOUTE une formule (`purs-*.mjs` :
+  `FORMULES_CHANGEES`), formulaire, corrigé de compréhension (`COMPREHENSION_CORRIGEES`) ;
+- lecture en mots : une liste de termes écrite en UNE formule entre parenthèses (`$(3\,;2\,;0)$`) se lit « le couple 3 ; 2 ; 0 » ;
+  écrire les termes séparément (« $3$ ; $2$ ; $0$ ») ;
+- `chapitre.mjs` : `CHAPITRE_VERIF=suites` (option `ouvrir`).
 
 ## Chapitres autonomes : jamais de numéro de chapitre, liens nommés, champ `utilise`
 

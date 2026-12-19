@@ -2970,8 +2970,34 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
   "points": [
    {
     "n": 1,
-    "id": "suites-arithmetiques",
-    "titre": "Suites arithmétiques",
+    "id": "suite-numerique",
+    "titre": "Suite numérique",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 2,
+    "id": "arithmetique-formule",
+    "titre": "Suite arithmétique",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 3,
+    "id": "somme-arithmetique",
+    "titre": "Somme arithmétique",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "La double échelle",
+      "tag": "gauss-double-echelle-widget"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "id": "inconnue-arithmetique",
+    "titre": "Inconnue (arithmétique)",
     "exercices": [
      {
       "titre": "Suites arithmétiques, formule générale et termes",
@@ -2982,26 +3008,13 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
       "href": "/entrainement/5e-4h/5gen14"
      }
     ],
-    "ateliers": [
-     {
-      "nom": "La double échelle",
-      "tag": "gauss-double-echelle-widget"
-     }
-    ]
+    "ateliers": []
    },
    {
-    "n": 2,
-    "id": "suites-geometriques",
-    "titre": "Suites géométriques",
+    "n": 5,
+    "id": "geometrique-formule",
+    "titre": "Suite géométrique",
     "exercices": [
-     {
-      "titre": "Suites géométriques, formule générale et termes",
-      "code": "5gen15",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/5e-4h/5gen15"
-     },
      {
       "titre": "Définir et reconnaître une suite",
       "code": "5gen44",
@@ -3009,22 +3022,6 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
        "Appliquer"
       ],
       "href": "/entrainement/5e-4h/5gen44"
-     },
-     {
-      "titre": "Sommes de termes consécutifs",
-      "code": "5gen45",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/5e-4h/5gen45"
-     },
-     {
-      "titre": "Trois termes consécutifs",
-      "code": "5gen46",
-      "competences": [
-       "Appliquer"
-      ],
-      "href": "/entrainement/5e-4h/5gen46"
      }
     ],
     "ateliers": [
@@ -3035,18 +3032,69 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 3,
-    "id": "convergence",
-    "titre": "Convergence et divergence",
+    "n": 6,
+    "id": "pourcentages-raison",
+    "titre": "Pourcentages",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 7,
+    "id": "somme-geometrique",
+    "titre": "Somme géométrique",
     "exercices": [
      {
-      "titre": "Convergence et divergence des suites",
-      "code": "5gen16",
+      "titre": "Sommes de termes consécutifs",
+      "code": "5gen45",
       "competences": [
        "Appliquer"
       ],
-      "href": "/entrainement/5e-4h/5gen16"
+      "href": "/entrainement/5e-4h/5gen45"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 8,
+    "id": "inconnue-geometrique",
+    "titre": "Inconnue (géométrique)",
+    "exercices": [
+     {
+      "titre": "Suites géométriques, formule générale et termes",
+      "code": "5gen15",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-4h/5gen15"
      },
+     {
+      "titre": "Trois termes consécutifs",
+      "code": "5gen46",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-4h/5gen46"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 9,
+    "id": "limite-convergence",
+    "titre": "Convergence et divergence",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "Les 4 comportements en direct",
+      "tag": "convergence-suite-widget"
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "id": "somme-infinie-geometrique",
+    "titre": "Somme infinie",
+    "exercices": [
      {
       "titre": "Somme infinie en situation",
       "code": "5gen48",
@@ -3058,17 +3106,29 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ],
     "ateliers": [
      {
-      "nom": "Les 4 comportements en direct",
-      "tag": "convergence-suite-widget"
-     },
-     {
       "nom": "Une infinité de termes, une somme finie",
       "tag": "somme-infinie-zenon-widget"
      }
     ]
    },
    {
-    "n": 4,
+    "n": 11,
+    "id": "comparer-degres",
+    "titre": "Comparer les degrés",
+    "exercices": [
+     {
+      "titre": "Convergence et divergence des suites",
+      "code": "5gen16",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-4h/5gen16"
+     }
+    ],
+    "ateliers": []
+   },
+   {
+    "n": 12,
     "id": "problemes-classiques",
     "titre": "Problèmes classiques",
     "exercices": [
@@ -3113,7 +3173,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 5,
+    "n": 13,
     "id": "comparaison-suites",
     "titre": "Rang de bascule",
     "exercices": [
@@ -3134,7 +3194,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 6,
+    "n": 14,
     "id": "recurrente-affine",
     "titre": "Récurrente affine",
     "exercices": [

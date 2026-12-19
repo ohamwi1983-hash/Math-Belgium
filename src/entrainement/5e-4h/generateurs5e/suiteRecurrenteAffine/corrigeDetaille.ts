@@ -3,7 +3,7 @@ import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } f
 import type { ExerciceSuiteRecurrenteAffine } from "../../core5e/suiteRecurrenteAffine.types";
 import type { FractionQ } from "../../core5e/suitesGeometriques.types";
 import { aLatex, formatRegimeConfirmeLatex, formatReponseAttenduePhaseLatex } from "../../ui5e/formatSuiteRecurrenteAffine";
-import { COURS_RECURRENTE, dec, decimalExact, fois, fr, fragmentsListe, jf, nt, signe, valeur } from "../../ui5e/corrigeSuites1";
+import { COURS_RECURRENTE_AFFINE, dec, decimalExact, fois, fr, fragmentsListe, jf, nt, signe, valeur } from "../../ui5e/corrigeSuites1";
 
 /**
  * Corrigé détaillé « comme au tableau » de 5gen19 (suite récurrente affine et régime permanent) —
@@ -43,7 +43,7 @@ function etapePoser(e: E): EtapeCorrection[] {
       f(convergent ? "1-\\dfrac{p}{100}" : "1+\\dfrac{p}{100}"),
       t(" ; la quantité fixe ajoutée ou retirée à chaque étape est b. Suite récurrente affine : "),
       f(`${V}_{n+1}=a\\times ${V}_n+b`),
-      t(` ${COURS_RECURRENTE}.`),
+      t(` ${COURS_RECURRENTE_AFFINE}.`),
     ]),
     calcul(sq, [
       ligne(`a=1${convergent ? "-" : "+"}\\dfrac{${p}}{100}`, convergent ? `on retire ${p} %` : `on ajoute ${p} %`),
@@ -69,7 +69,7 @@ function etapeRegime(e: E): EtapeCorrection[] {
   const A = aLatex(e);
   const a = valeur(e.a);
   const unMoinsA = dec(1 - a);
-  const ut = utilise(sq, [t("Un régime permanent existe seulement si "), f("|a|<1"), t(" ; à l'équilibre, la valeur ne change plus d'une étape à l'autre : "), f(`${V}_{n+1}=${V}_n=L`), t(", donc "), f("L=a\\times L+b"), t(` ${COURS_RECURRENTE}.`)]);
+  const ut = utilise(sq, [t("Un régime permanent existe seulement si "), f("|a|<1"), t(" ; à l'équilibre, la valeur ne change plus d'une étape à l'autre : "), f(`${V}_{n+1}=${V}_n=L`), t(", donc "), f("L=a\\times L+b"), t(` ${COURS_RECURRENTE_AFFINE}.`)]);
   if (e.regime === "convergent") {
     const L = e.L as FractionQ;
     const Lv = valeur(L);

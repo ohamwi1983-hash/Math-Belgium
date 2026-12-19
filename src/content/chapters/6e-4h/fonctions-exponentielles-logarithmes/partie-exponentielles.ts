@@ -49,7 +49,7 @@ export const sectionsExponentielles: ChapterSection[] = [
         kind: 'rappel',
         label: 'Ce que tu sais déjà',
         items: [
-          R`En 5e, tu as vu les suites géométriques ([[5e-4h/suites#suites-geometriques]]). Chaque terme y est le précédent multiplié par la même raison $q$ : $u_{n+1} = q \cdot u_n$.`,
+          R`En 5e, tu as vu les suites géométriques ([[5e-4h/suites#geometrique-formule]]). Chaque terme y est le précédent multiplié par la même raison $q$ : $u_{n+1} = q \cdot u_n$.`,
           R`Une suite géométrique décrit une croissance exponentielle **pas à pas** (1, 2, 3…). Ici, la variable $x$ peut prendre toutes les valeurs réelles : demi-heures, minutes, secondes…`,
         ],
       },

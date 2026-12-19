@@ -5,7 +5,7 @@ import type { ExerciceArithExtension, ExerciceSommesTermes, RaisonQ } from "../.
 import { phasesPourExercice } from "../../moteur5e/typesSommesTermes";
 import type { PhaseSommesTermes } from "../../moteur5e/typesSommesTermes";
 import { aideNiveau1, jeton, nbTexte, nb, qLatex, qPuissance, reponseFragments, reponseRecap } from "../../ui5e/formatSommesTermes";
-import { COURS_ARITHMETIQUES, COURS_GEOMETRIQUES, lignesSommeArithmetique, listeFormules, sansRepetition } from "../../ui5e/corrigeSuites2";
+import { COURS_ARITHMETIQUE_FORMULE, COURS_GEOMETRIQUE_FORMULE, COURS_SOMME_ARITHMETIQUE, COURS_SOMME_GEOMETRIQUE, lignesSommeArithmetique, listeFormules, sansRepetition } from "../../ui5e/corrigeSuites2";
 
 /**
  * Corrigé détaillé « comme au tableau » de `5gen45` (sommes de termes consécutifs) — règle
@@ -236,7 +236,9 @@ function aideNiveu1Texte(e: E, phase: PhaseSommesTermes): FragmentConsigne[] {
 }
 
 function utiliseEtape(e: E, phase: PhaseSommesTermes, sq: string): EtapeCorrection {
-  const cours = estGeom(e) ? COURS_GEOMETRIQUES : COURS_ARITHMETIQUES;
+  // Raison, premier terme et formule générale : point de la suite ; compter les termes et sommer : point de la somme.
+  const formule = phase === "premierTerme" || phase === "raison" || phase === "formuleGenerale";
+  const cours = estGeom(e) ? (formule ? COURS_GEOMETRIQUE_FORMULE : COURS_SOMME_GEOMETRIQUE) : formule ? COURS_ARITHMETIQUE_FORMULE : COURS_SOMME_ARITHMETIQUE;
   return utilise(sq, [...aideNiveu1Texte(e, phase), t(` ${cours}.`)]);
 }
 

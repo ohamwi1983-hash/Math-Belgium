@@ -17,6 +17,27 @@ import { additionnerFractionQ, diviserFractionQ, entierVersFractionQ, fractionQ,
  * - Décimaux à la virgule (`dec`), nombre écrit dans un texte (`nt`, « − » typographique).
  */
 
+/**
+ * Renvois au cours de la 5e (4h) « Suites » redécoupé le 19/12/2026 (14 points) — une constante par point.
+ * Les anciennes constantes ci-dessous (`COURS_ARITHMETIQUE`…) ne servent plus qu'aux copies 5e (6h) qui les importent.
+ */
+export const COURS_SUITE_NUMERIQUE = "(cours, point 1)";
+export const COURS_ARITHMETIQUE_FORMULE = "(cours, point 2)";
+export const COURS_SOMME_ARITHMETIQUE = "(cours, point 3)";
+export const COURS_INCONNUE_ARITHMETIQUE = "(cours, point 4)";
+export const COURS_GEOMETRIQUE_FORMULE = "(cours, point 5)";
+export const COURS_RECONNAITRE_NATURE = "(cours, point 5)";
+export const COURS_POURCENTAGES = "(cours, point 6)";
+export const COURS_SOMME_GEOMETRIQUE = "(cours, point 7)";
+export const COURS_INCONNUE_GEOMETRIQUE = "(cours, point 8)";
+export const COURS_LIMITE_SUITE = "(cours, point 9)";
+export const COURS_SOMME_INFINIE = "(cours, point 10)";
+export const COURS_DEGRES = "(cours, point 11)";
+export const COURS_PROBLEMES_CLASSIQUES = "(cours, point 12)";
+export const COURS_RANG_BASCULE = "(cours, point 13)";
+export const COURS_RECURRENTE_AFFINE = "(cours, point 14)";
+export const COURS_ARITH_ET_GEO = "(cours, points 2 et 5)";
+/** Anciennes constantes (avant le 19/12/2026), gardées pour les copies 5e (6h) seulement. */
 export const COURS_ARITHMETIQUE = "(cours, point 1)";
 export const COURS_GEOMETRIQUE = "(cours, point 2)";
 export const COURS_CONVERGENCE = "(cours, point 3)";

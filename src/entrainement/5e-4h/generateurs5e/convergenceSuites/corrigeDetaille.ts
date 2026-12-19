@@ -3,7 +3,7 @@ import { calcul, latex, ligne, piege, resultat, texte, utilise } from "../../../
 import type { ExerciceConvergenceArithmetique, ExerciceConvergenceGeometrique, ExerciceConvergenceQuelconque, ExerciceConvergenceSuite, PolynomeConvergence } from "../../core5e/convergenceSuites.types";
 import type { PhaseConvergenceSuite } from "../../moteur5e/typesConvergenceSuites";
 import { formatExpressionDiviseeLatex, libelleClassificationAttendue } from "../../ui5e/formatConvergenceSuites";
-import { COURS_CONVERGENCE, abs, fois, fr, par, puissanceLatex, q } from "../../ui5e/corrigeSuites1";
+import { COURS_DEGRES, COURS_LIMITE_SUITE, abs, fois, fr, par, puissanceLatex, q } from "../../ui5e/corrigeSuites1";
 
 /**
  * Corrigé détaillé « comme au tableau » de 5gen16 (convergence et divergence) — règle
@@ -63,7 +63,7 @@ function arithmetique(e: ExerciceConvergenceArithmetique): EtapeCorrection[] {
     ];
   }
   return [
-    utilise(sq, [t("Limite d'une suite arithmétique : si "), f("r>0"), t(", elle diverge vers +∞ ; si "), f("r<0"), t(", vers −∞ ; si "), f("r=0"), t(`, elle est constante et converge vers u₁ ${COURS_CONVERGENCE}.`)]),
+    utilise(sq, [t("Limite d'une suite arithmétique : si "), f("r>0"), t(", elle diverge vers +∞ ; si "), f("r<0"), t(", vers −∞ ; si "), f("r=0"), t(`, elle est constante et converge vers u₁ ${COURS_LIMITE_SUITE}.`)]),
     calcul(sq, lignes),
     resultatConvergence(e, sq),
     piege(sq, [t(e.r === 0 ? "r = 0 : la suite est constante — elle converge (vers u₁), même si elle « ne bouge pas »." : "Une suite arithmétique de raison non nulle n'a jamais de limite finie : elle ne converge pas, même si sa raison est petite.")]),
@@ -159,7 +159,7 @@ function geometrique(e: ExerciceConvergenceGeometrique): EtapeCorrection[] {
       f("q=-1"),
       t(" oscille ; "),
       f("q<-1"),
-      t(` oscille avec une amplitude croissante ${COURS_CONVERGENCE}.`),
+      t(` oscille avec une amplitude croissante ${COURS_LIMITE_SUITE}.`),
     ]),
     calcul(sq, lignes),
     resultatConvergence(e, sq),
@@ -227,7 +227,7 @@ function quelconqueDiviser(e: ExerciceConvergenceQuelconque): EtapeCorrection[] 
   const nd = e.degQ === 2 ? "n^2" : "n";
   const divisee = formatExpressionDiviseeLatex(e).replace(/^u_n\s*=\s*/, "").replace(/\s+/g, "");
   return [
-    utilise(sq, [t("On divise le numérateur et le dénominateur par la plus haute puissance de n du dénominateur, ici "), f(nd), t(` : la fraction ne change pas, et chaque terme se simplifie ${COURS_CONVERGENCE}.`)]),
+    utilise(sq, [t("On divise le numérateur et le dénominateur par la plus haute puissance de n du dénominateur, ici "), f(nd), t(` : la fraction ne change pas, et chaque terme se simplifie ${COURS_DEGRES}.`)]),
     calcul(sq, [
       ligne(`u_n=\\dfrac{${polynomeLatex(e.P)}}{${polynomeLatex(e.Q)}}`, "suite donnée"),
       ligne(`=\\dfrac{${polynomeDiviseBrut(e.P, e.degQ)}}{${polynomeDiviseBrut(e.Q, e.degQ)}}`, [t("on divise chaque terme par "), f(nd)]),
@@ -263,7 +263,7 @@ function quelconqueConclure(e: ExerciceConvergenceQuelconque): EtapeCorrection[]
     lignes.push(ligne(`${LIM}u_n=${plus ? "+" : "-"}\\infty`, `${a > 0 ? "+" : "−"}∞ divisé par un nombre ${b > 0 ? "positif" : "négatif"}`));
   }
   return [
-    utilise(sq, [t("Quand n tend vers +∞, "), f("\\dfrac{1}{n}"), t(" et "), f("\\dfrac{1}{n^2}"), t(" tendent vers 0 ; on prend la limite du numérateur et celle du dénominateur, puis celle du quotient " + COURS_CONVERGENCE + ".")]),
+    utilise(sq, [t("Quand n tend vers +∞, "), f("\\dfrac{1}{n}"), t(" et "), f("\\dfrac{1}{n^2}"), t(" tendent vers 0 ; on prend la limite du numérateur et celle du dénominateur, puis celle du quotient " + COURS_DEGRES + ".")]),
     calcul(sq, lignes),
     resultatConvergence(e, sq),
     ...(e.degP > e.degQ ? [piege(sq, [t("Le signe de la limite est celui du quotient des coefficients dominants : "), f(`\\dfrac{${a}}{${b}}`), t(a * b > 0 ? " est positif." : " est négatif.")])] : []),
