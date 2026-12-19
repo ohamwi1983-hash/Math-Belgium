@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
+import { prefixeNumeroPoint } from '../../lib/ordrePoints'
 import { chapitresDeLaClasse, dateCourte, progressionClasse, type ChapitreProgression, type Classe, type Seance } from '../../lib/carnet'
 
 /**
@@ -50,7 +51,8 @@ export function ProgressionClasse({ classe, seances, autres }: { classe: Classe;
               <li key={section.id} className={section.vues === section.total ? 'vue' : section.vues > 0 ? 'partielle' : 'reste'}>
                 <p className="carnet-prog-section">
                   <span>
-                    {section.numero}. {section.titre}
+                    {prefixeNumeroPoint(section.numero)}{section.titre}
+                    {section.masque && <span className="carnet-masque">masqué pour vos élèves</span>}
                   </span>
                   <span className="carnet-prog-etat">{section.vues === section.total ? (section.total > 1 ? 'vue' : `vue le ${dateCourte(section.premiereFois as string)}`) : section.vues > 0 ? `${section.vues} / ${section.total}` : 'reste'}</span>
                 </p>

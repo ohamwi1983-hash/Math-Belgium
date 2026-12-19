@@ -128,7 +128,7 @@ export const sectionsCalculer: ChapterSection[] = [
       },
       {
         kind: 'exempleLibre',
-        label: 'Démonstration — 1⁄x et √x, retrouvées à partir de la définition (point 1)',
+        label: 'Démonstration — 1⁄x et √x, retrouvées à partir de la définition du nombre dérivé',
         blocks: [
           {
             kind: 'para',

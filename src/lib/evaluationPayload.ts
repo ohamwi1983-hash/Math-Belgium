@@ -4137,6 +4137,28 @@ export function nettoyerChoixIntrouvables(ligne: LigneSelection, chapitre: Chapi
   }
 }
 
+/** Démonstrations dont le TITRE (label du bloc, donc l'id de la question) a changé : ancien id → id actuel. Un plan
+ * enregistré avant garde ainsi la question choisie (et ses points). 19/12/2026 : le titre de la démonstration des
+ * dérivées de 1⁄x et √x citait « (point 1) », devenu faux en 5e (4h) après le redécoupage en 18 points. */
+const ANCIENS_IDS_QUESTIONS: Record<string, string> = {
+  'Démonstration — 1⁄x et √x, retrouvées à partir de la définition (point 1)': 'Démonstration — 1⁄x et √x, retrouvées à partir de la définition du nombre dérivé',
+}
+
+/** Ligne « Formule + démonstration » dont des questions choisies portent un ancien id (`ANCIENS_IDS_QUESTIONS`) :
+ * mêmes questions sous leur id actuel (points et réglages de points suivent). Renvoie la même ligne si rien ne change. */
+export function renommerChoixAnciens(ligne: LigneSelection): LigneSelection {
+  if (ligne.type !== 'demonstration' || !ligne.choix?.some((id) => id in ANCIENS_IDS_QUESTIONS)) return ligne
+  const nouveau = (id: string) => ANCIENS_IDS_QUESTIONS[id] ?? id
+  const renommerCles = <T,>(r: Record<string, T> | undefined, prefixe: string) =>
+    r ? Object.fromEntries(Object.entries(r).map(([k, v]) => [k.startsWith(prefixe) ? prefixe + nouveau(k.slice(prefixe.length)) : k, v])) : undefined
+  return {
+    ...ligne,
+    choix: ligne.choix.map(nouveau),
+    pointsParChoix: ligne.pointsParChoix ? Object.fromEntries(Object.entries(ligne.pointsParChoix).map(([k, v]) => [nouveau(k), v])) : undefined,
+    modePoints: renommerCles(ligne.modePoints, 'choix:') as LigneSelection['modePoints'],
+  }
+}
+
 /** Lignes d'un plan enregistré qui visent un ANCIEN point d'un chapitre redécoupé (`ChapterSection.anciensIds`,
  * `lib/correspondancePoints.ts`) : relues sous les points actuels, au rechargement seulement (le plan stocké, ses
  * graines et ses documents ne changent pas). Exercice → le point qui propose ce générateur ; vrai/faux → le point de
@@ -4147,7 +4169,9 @@ export function nettoyerChoixIntrouvables(ligne: LigneSelection, chapitre: Chapi
 export function traduireLignesAnciennes(lignes: LigneSelection[], chapitres: (ChapitreQuestionsFormules & { slug: string })[]): { lignes: LigneSelection[]; traduites: number } {
   let traduites = 0
   const sortie: LigneSelection[] = []
-  for (const l of lignes) {
+  for (const l0 of lignes) {
+    const l = renommerChoixAnciens(l0)
+    if (l !== l0) traduites++
     const chapitre = chapitres.find((c) => c.slug === l.chapitreSlug)
     if (!chapitre || chapitre.sections.some((s) => s.id === l.sectionId)) {
       sortie.push(l)

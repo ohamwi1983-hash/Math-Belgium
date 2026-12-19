@@ -2,6 +2,7 @@ import { useEffect, useId, useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { findChapter } from '../../content/chaptersIndex'
 import { ajouterJours } from '../../lib/calendrierFwb'
+import { prefixeNumeroPoint } from '../../lib/ordrePoints'
 import { chapitresDeLaClasse, dateIso, dateLongue, libelleNiveau, progressionClasse, type Classe, type Seance } from '../../lib/carnet'
 import { construireAgenda, lundiDe, periodeRaccourci, periodeTexte } from '../../lib/carnetAgenda'
 import { agendaPeriodeHtml } from '../../lib/carnetFiche'
@@ -594,7 +595,8 @@ function ProgressionPoints({
                 {etat === 'vue' ? '✓' : etat === 'commencee' ? '▸' : '○'}
               </span>
               <span className="carnet-sections-titre">
-                {s.numero}. {s.titre}
+                {prefixeNumeroPoint(s.numero)}{s.titre}
+                {s.masque && <span className="carnet-masque">masqué pour vos élèves</span>}
                 {etat === 'commencee' && <span className="carnet-commence"> (commencé{s.total > 1 ? ` · ${s.vues}/${s.total}` : ''})</span>}
                 <span className="carnet-sr">{etat === 'vue' ? ' : vu' : etat === 'commencee' ? '' : ' : à venir'}</span>
                 {nb > 0 && (

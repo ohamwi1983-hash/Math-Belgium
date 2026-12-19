@@ -661,6 +661,8 @@ export interface SectionProgression {
   vues: number
   total: number
   premiereFois: string | null
+  /** Point masqué par « Mon ordre des points » (numéro 0 : pas de numéro à afficher). */
+  masque?: true
 }
 
 export interface ChapitreProgression {
@@ -708,7 +710,7 @@ export function progressionClasse(seances: Seance[], chapitres: ChapterContent[]
           ? section.sousParties.map((p) => ({ id: p.id, titre: texteBrut(p.titre), premiereFois: premiere.get(p.id) ?? null, seances: nombre.get(p.id) ?? 0 }))
           : [{ id: section.id, titre: texteBrut(section.titre), premiereFois: premiere.get(section.id) ?? null, seances: nombre.get(section.id) ?? 0 }]
       const dates = unites.map((u) => u.premiereFois).filter((d): d is string => d !== null).sort()
-      return { id: section.id, numero: section.numero, titre: texteBrut(section.titre), unites, vues: dates.length, total: unites.length, premiereFois: dates[0] ?? null }
+      return { id: section.id, numero: section.numero, titre: texteBrut(section.titre), unites, vues: dates.length, total: unites.length, premiereFois: dates[0] ?? null, ...(section.masque ? { masque: true as const } : {}) }
     })
     return {
       levelSlug: chapitre.levelSlug,

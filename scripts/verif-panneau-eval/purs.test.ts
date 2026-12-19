@@ -7,7 +7,7 @@ import { dateRelative, documentsRecents, lirePreparation, lireRattachement, para
 import { classesDeLAnnee } from '../../src/lib/documentConceptionDonnees'
 import { planSansCartouche } from '../../src/lib/partages'
 import { ligneDeLaSerie } from '../../src/lib/repartitionSeries'
-import { construireItemsPayload, type ChapitreAvecSections, type EnTeteEvaluation, type LigneSelection } from '../../src/lib/evaluationPayload'
+import { construireItemsPayload, deriveQuestionsOuvertes, renommerChoixAnciens, traduireLignesAnciennes, type ChapitreAvecSections, type EnTeteEvaluation, type LigneSelection } from '../../src/lib/evaluationPayload'
 import { construirePlan, enregistrerPlan, itemsDepuisSerie, lirePlansEnregistres, type Adaptateur, type PlanDocument } from '../../src/lib/evaluationLocal'
 import { nouveauTirage } from '../../src/lib/partageTirage'
 import { EVALUATION_ADAPTER_REGISTRY } from '../../src/lib/evaluationAdapterRegistry'
@@ -201,6 +201,25 @@ verifier(l2.length === 1 && l2[0].id === l1[0].id && l2[0].nom === 'Interro 4Gb 
 const l3 = enregistrerPlan('Autre', origine)
 verifier(l3.length === 2 && l3[0].id !== l1[0].id, 'navigateur : sans id, nouvel enregistrement')
 verifier(egal(lirePlansEnregistres().find((p) => p.nom === 'Autre')?.plan, origine), 'ancien plan (sans rattachement) relu à l’identique')
+
+/* 7. Démonstration renommée (19/12/2026) : un plan enregistré avec l'ancien titre garde son choix ----- */
+{
+  const ancien = 'Démonstration — 1⁄x et √x, retrouvées à partir de la définition (point 1)'
+  const nouveau = 'Démonstration — 1⁄x et √x, retrouvées à partir de la définition du nombre dérivé'
+  for (const [niveau, slug] of [['5e-4h', 'derivees-applications'], ['5e-6h', 'derivees-et-applications']] as const) {
+    const ch = findChapter(niveau, slug)!
+    const section = ch.sections.find((s) => deriveQuestionsOuvertes(slug, s).some((q) => q.id === nouveau))
+    verifier(section, `${niveau} : la démonstration a son nouveau titre`)
+    verifier(!ch.sections.some((s) => deriveQuestionsOuvertes(slug, s).some((q) => q.id === ancien)), `${niveau} : l'ancien titre n'existe plus`)
+    const ligne = { type: 'demonstration', chapitreSlug: slug, sectionId: section!.id, nombre: 1, points: 3, choix: [ancien], pointsParChoix: { [ancien]: 5 }, modePoints: { [`choix:${ancien}`]: 'verrouille' } } as unknown as LigneSelection
+    const r = renommerChoixAnciens(ligne)
+    verifier(egal(r.choix, [nouveau]) && r.pointsParChoix?.[nouveau] === 5 && r.modePoints?.[`choix:${nouveau}`] === 'verrouille', `${niveau} : choix, points et réglage renommés`)
+    const t = traduireLignesAnciennes([ligne], [{ ...ch, slug }])
+    verifier(egal(t.lignes[0].choix, [nouveau]) && t.traduites === 1, `${niveau} : relu au rechargement du plan`)
+  }
+  const autre = { type: 'demonstration', chapitreSlug: 'x', sectionId: 'y', nombre: 1, points: 1, choix: ['autre'] } as unknown as LigneSelection
+  verifier(renommerChoixAnciens(autre) === autre, 'ligne sans ancien titre : inchangée')
+}
 
 console.log(`${ok} vérifications réussies, ${echecs} échec(s)`)
 if (echecs > 0) process.exit(1)

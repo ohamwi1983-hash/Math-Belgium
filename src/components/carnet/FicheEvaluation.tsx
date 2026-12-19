@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 
 import { Link } from 'react-router-dom'
 import { RichText } from '../Math'
 import { BlocEvaluation, PastilleCompetence } from '../eleve/BlocEvaluation'
+import { prefixeNumeroPoint } from '../../lib/ordrePoints'
 import { dateIso, type Classe, type Seance } from '../../lib/carnet'
 import type { Evenement } from '../../lib/agendaEvenements'
 import { rappelEvaluation } from '../../lib/espaceProfesseur'
@@ -240,7 +241,7 @@ export function FicheEvaluation({
                         <ul>
                           {ch.points.map((p) => (
                             <li key={p.id}>
-                              {p.numero}. <RichText text={p.titre} />
+                              {prefixeNumeroPoint(p.numero)}<RichText text={p.titre} />
                               {p.exercices.length > 0 && (
                                 <span className="fi-codes">
                                   {p.exercices.map((x) => (
