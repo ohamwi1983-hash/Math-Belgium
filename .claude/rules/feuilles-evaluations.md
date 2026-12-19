@@ -7935,3 +7935,16 @@ la 5e (6h) sans copie (comme les copies 4h qui importent `scissionEcrans56`) : t
 - **Registres** : `registry.ts` (`CH_5E_FONCTIONS_COMPOSEES`), `EVALUATION_ADAPTER_REGISTRY_5E` (`versionPapier`), union
   `IdGenerateurPilote`, `generateursPilote.ts` (section `operations-fonctions`, processus 2 APPLIQUER), commentaire de
   `regroupementsPapier.ts`, inventaire du guide (`contenuDetail.ts`, régénéré). Carte « S'entraîner » en fin de point 9.
+- **Mesures** (outils du dossier de travail `revision-points/5e4h-finitions/`) : tests purs (2 000 tirages par variante, 482 096
+  contrôles, 0 échec) — domaine recalculé au quart d'unité sur [−12 ; 14], zéros sûrs recalculés (somme : zéros communs ;
+  produit : ceux de f et de g ; quotient : ceux de f qui ne sont pas des zéros de g), combinaisons recalculées depuis f, g, h, i
+  (domaine et zéros au balayage), valeurs lues sur les courbes recalculées par interpolation propre ; réponses justes tapées comme
+  un élève (ensemble « [2 ; 5[ ∪ ]5 ; 7] », zéros dans l'ordre inverse, expression brute « (x+1)+(-12/x) », fraction « 3/2 »,
+  « n'existe pas ») justes, réponses fausses refusées, illisible → `parse_error` ; rejeu de graine identique ET identique à
+  56gen66 ; KaTeX strict de toutes les consignes, aides, réponses et lignes du corrigé ; aucun « point 1 », aucun « $ »,
+  « NaN », « ^ », « sqrt » ni majuscule d'insistance dans les textes ; une lettre de corrigé par écran ; barème = 4 ; niveau
+  jamais provisoire. Documents réels (build de test : évaluation 2 séries interdite ⁄ autorisée + aménagée + corrigé + grille,
+  feuille + aménagée, Word copie ⁄ corrigé ⁄ grille) : 24 documents, 0 débordement à 680 ⁄ 820 ⁄ 1 280 px, 0 `.katex-error`,
+  0 « $ », mêmes variantes dans les deux séries, `?code=` distincts. `verif-enonce-complet/lancer.mjs` 41 ⁄ 41 (1 833 instances)
+  et `verif-meme-exercice.mjs --ids 5gen83` (P→E, P→E→P, E→P→E, type choisi : tous ✓). iPhone 13 (390 px, clair ⁄ sombre) : un
+  `?code=` par variante, aides ouvertes, scrollWidth 390, 0 erreur console.

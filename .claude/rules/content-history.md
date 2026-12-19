@@ -6398,6 +6398,7 @@ id et leurs blocs aux mêmes rangs.
   liste `FIGURES_RETOUCHEES` (18 blocs d'avant dont SEULE l'illustration change — contrôlé : le bloc sans `illustration` est
   identique), en plus de `RETOUCHES`. Défaut déjà là, laissé (texte de l'étiquette) : « MAXIMUM ABSOLU » en majuscules
   d'insistance dans la figure du point 17.
+  Preuves : `purs-derivees.mjs` (1 167), `navigateur-derivees.mjs` (33), `chapitre.mjs` `CHAPITRE_VERIF=derivees` (398).
 
 ## 5e (6h) — règle « point vide ou asymptote verticale » corrigée (19/12/2026)
 
@@ -6545,6 +6546,12 @@ leur id et leurs blocs aux mêmes rangs.
     au format du français facile. Piège évité : `.legende span{display:inline-flex}` atteignait aussi les `span` de KaTeX (formules
     étirées) — sélecteur `.legende > span` (le même défaut reste dans `operations-courbes-widget` de la 5e (6h)).
   - **Générateur** : voir `.claude/rules/feuilles-evaluations.md`, « 5e (4h) ch. 1 — 5gen83 ».
+  - **Preuves** : atelier ouvert depuis sa carte « Manipuler » (Playwright, 390 ⁄ 1 280 px, clair ⁄ sombre, 780 contrôles) —
+    préréglages, opérations, curseur, − ⁄ +, « Toute la courbe » ; « f(x) n'existe pas » en x = −1,5, « g(2) = 0 : le quotient
+    n'existe pas », « g(x) n'existe pas » (rôles échangés, x = −1,8), quotient coupé en deux morceaux, fenêtre identique pour
+    tous les x des six réglages, 0 `NaN` ⁄ `Infinity` ⁄ `$` dans le Shadow DOM, 0 erreur console ; `purs-composees.mjs` (610),
+    `navigateur-composees.mjs` (33), `chapitre.mjs` `CHAPITRE_VERIF=composees` (255), build complet (144 pages), guide
+    (`verif-guide` 1 417, `verif-contenu` 539, `verif-galeries` 225).
 
 ## 5e (4h), Chapitre 2 — lots B, C et D de l'audit (générateurs 5gen6–5gen13)
 
