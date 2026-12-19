@@ -52,6 +52,29 @@ const RETOUCHES = new Map([
 // Retouches qui ajoutent une formule (les autres gardent exactement leurs formules).
 // (écrites comme `formules()` les lit : dans le JSON du bloc, barres obliques doublées)
 const FORMULES_CHANGEES = new Map([[`${SG}:15`, ['u_n^2 = u_{n-1} \\\\times u_{n+1}']]])
+// Retouches VISUELLES (19/12/2026, finitions) : formules longues coupées en plusieurs $…$ aux signes =, ⟹ (elles défilaient
+// sur le côté à 390 px) et tableau du sens de variation retourné (une ligne par cas de q : à 5 colonnes, il défilait).
+// Même sorte de bloc, mêmes formules une fois recollées ; aucun mot changé.
+const RETOUCHES_VISUELLES = new Map([
+  [`${SA}:17`, 'double échelle : 2Sₙ = … et uₖ + uₙ₊₁₋ₖ = … coupées'],
+  [`${SA}:21`, 'somme des 20 premiers termes : u₂₀ = … coupée'],
+  [`${SA}:29`, 'isoler x entre deux termes : relier, isoler x coupées'],
+  [`${SA}:30`, 'isoler x dans une somme : 175 = … coupée'],
+  [`${SA}:31`, 'isoler le rang n : 5 + (n − 1) × 3 = 302 ⟹ … coupée'],
+  [`${SG}:2`, 'tableau du sens de variation : une ligne par cas de q, une colonne par signe de u₁'],
+  [`${SG}:16`, 'démonstration de la somme : Sₙ = … et qSₙ = … coupées'],
+  [`${SG}:18`, 'somme des 8 premiers termes : S₈ = … coupée'],
+  [`${SG}:23`, 'isoler x entre deux termes : relier, isoler x coupées'],
+  [`${SG}:25`, 'trois termes consécutifs : relation b² = a × c et équation réduite coupées'],
+  [`${SG}:27`, 'isoler le rang n : isoler la puissance, même base coupées'],
+  [`${SG}:33`, 'uₙ₊₁ n\'est pas uₙ + 1 : uₙ₊₁ = … coupée'],
+  [`${CV}:16`, '0,999… = 0,9 + 0,09 + … coupée'],
+  ['problemes-classiques:3', 'échiquier : S₆₄ = … coupée'],
+  ['recurrente-affine:10', 'démonstration des écarts : vₙ₊₁ = … coupée (renvoi déjà retouché, voir RETOUCHES)'],
+  ['recurrente-affine:13', 'emprunt : point fixe L = … et vₙ = … coupées'],
+])
+const formulesRecollees = (x) => [...JSON.stringify(x).matchAll(/\$([^$]+)\$/g)].map((m) => m[1]).join('').replace(/\s+/g, '')
+const casesTableau = (x) => (x.kind === 'featureTable' ? [...x.headers, ...x.rows.flat()].map((c) => JSON.stringify(c)).sort() : null)
 // Blocs nouveaux attendus (place après le redécoupage).
 const NOUVEAUX = [
   'suite-numerique:6', 'suite-numerique:7', 'suite-numerique:10',
@@ -136,6 +159,7 @@ try {
   let blocsCompares = 0
   let identiques = 0
   const retouches = []
+  const retouchesVisuelles = []
   for (const s of anciensPoints) {
     s.blocks.forEach((b, i) => {
       const place = cp.blocActuel(apres, s.id, i)
@@ -147,6 +171,16 @@ try {
       if (JSON.stringify(nouveau) === JSON.stringify(b)) {
         identiques++
         verifier(!RETOUCHES.has(cle), `${cle} : retouche annoncée mais bloc identique`)
+        verifier(!RETOUCHES_VISUELLES.has(cle), `${cle} : retouche visuelle annoncée mais bloc identique`)
+      } else if (RETOUCHES_VISUELLES.has(cle)) {
+        const avantRecolle = formulesRecollees(b)
+        // Un bloc déjà retouché à dessein (renvoi) garde aussi son texte d'avant, à part les coupures.
+        egal(formulesRecollees(nouveau), avantRecolle, `${cle} : mêmes formules, une fois recollées`)
+        egal(nouveau.kind, b.kind, `${cle} : même sorte de bloc`)
+        if (b.kind === 'featureTable') egal(casesTableau(nouveau), casesTableau(b), `${cle} : mêmes cases du tableau`)
+        else if (!RETOUCHES.has(cle)) egal(JSON.stringify(nouveau).replace(/\$ \$/g, ' '), JSON.stringify(b), `${cle} : seule différence : « $ $ » à la place d'une espace (coupures)`)
+        retouchesVisuelles.push(`${cle} → ${place.section}:${place.rang} (${RETOUCHES_VISUELLES.get(cle)})`)
+        if (RETOUCHES.has(cle)) retouches.push(`${cle} → ${place.section}:${place.rang} (${RETOUCHES.get(cle)})`)
       } else {
         verifier(RETOUCHES.has(cle), `${cle} → ${place.section}:${place.rang} : bloc changé sans raison annoncée\n    avant ${JSON.stringify(b).slice(0, 400)}\n    après ${JSON.stringify(nouveau).slice(0, 400)}`)
         egal(formules(nouveau), [...formules(b), ...(FORMULES_CHANGEES.get(cle) ?? [])].sort(), `${cle} : mêmes formules${FORMULES_CHANGEES.has(cle) ? ' (+ celle annoncée)' : ''}`)
@@ -178,6 +212,7 @@ try {
     }
   }
   egal(RETOUCHES.size, retouches.length, 'toutes les retouches annoncées sont faites')
+  egal(RETOUCHES_VISUELLES.size, retouchesVisuelles.length, 'toutes les retouches visuelles annoncées sont faites')
   {
     const t = JSON.stringify(apresBrut.sections)
     verifier(!/section [0-9]/.test(t) && !/point suivant|point précédent|juste après, au point/.test(t), 'plus aucun « section n », « point suivant », « juste après » dans les points')
@@ -473,6 +508,7 @@ try {
 
   console.log(`Contenu : ${blocsCompares} blocs d'avant retrouvés (${identiques} identiques, ${retouches.length} retouchés à dessein), ${ajoutes.length} blocs nouveaux.`)
   for (const x of retouches) console.log(`  retouché : ${x}`)
+  for (const x of retouchesVisuelles) console.log(`  retouche visuelle : ${x}`)
   for (const x of ajoutes) console.log(`  nouveau  : ${x} (${sectionApres(x.split(':')[0]).blocks[Number(x.split(':')[1])].kind})`)
 } finally {
   await vite.close()

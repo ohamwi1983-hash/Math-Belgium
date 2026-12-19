@@ -118,7 +118,7 @@ export const suites: ChapterContent = {
           text:
             'L\'indice est un **rang** : $u_{n+1}$ est le terme de rang $n+1$. On l\'obtient en ' +
             'remplaçant **chaque** $n$ par $(n+1)$ dans la formule. Avec $u_n = n^2 + 3n$ : ' +
-            '$u_{n+1} = (n+1)^2 + 3(n+1) = n^2 + 5n + 4$, alors que $u_n + 1 = n^2 + 3n + 1$. ' +
+            '$u_{n+1} = (n+1)^2 + 3(n+1)$ $= n^2 + 5n + 4$, alors que $u_n + 1 = n^2 + 3n + 1$. ' +
             'De même, $u_{2n} = (2n)^2 + 3\\times 2n = 4n^2 + 6n$ est le terme de rang $2n$. Ne ' +
             'le confonds pas avec $2u_n = 2n^2 + 6n$, le double du terme. Ne confonds pas non ' +
             'plus $u_{n-1}$ avec $u_n - 1$.',
@@ -332,7 +332,7 @@ export const suites: ChapterContent = {
             {
               kind: 'para',
               text:
-                '**2.** en additionnant, colonne par colonne : $2S_n = (u_1+u_n) + (u_2+u_{n-1}) + (u_3+u_{n-2}) + \\ldots + (u_n+u_1)$',
+                '**2.** en additionnant, colonne par colonne : $2S_n = (u_1+u_n) + (u_2+u_{n-1})$ $+ (u_3+u_{n-2}) + \\ldots + (u_n+u_1)$',
             },
             {
               kind: 'para',
@@ -340,8 +340,8 @@ export const suites: ChapterContent = {
                 '**3.** Il reste à prouver que **chaque** parenthèse vaut exactement $u_1+u_n$. ' +
                 'Prends la k-ième parenthèse. Elle associe $u_k$ (le k-ième terme depuis le ' +
                 'début) et $u_{n+1-k}$ (le k-ième terme depuis la fin). Avec $u_k = u_1+(k-1)r$ ' +
-                'et $u_{n+1-k} = u_1+(n-k)r$ : $u_k + u_{n+1-k} = 2u_1 + [(k-1)+(n-k)]r = 2u_1 + ' +
-                '(n-1)r = u_1 + [u_1+(n-1)r] = u_1+u_n$',
+                'et $u_{n+1-k} = u_1+(n-k)r$ : $u_k + u_{n+1-k} = 2u_1 + [(k-1)+(n-k)]r$ $= 2u_1 + ' +
+                '(n-1)r$ $= u_1 + [u_1+(n-1)r]$ $= u_1+u_n$',
             },
             {
               kind: 'para',
@@ -398,7 +398,7 @@ export const suites: ChapterContent = {
           formula:
             "Calcule la somme des 20 premiers termes d'une suite arithmétique de premier terme " +
             '$u_1 = 4$ et de raison $r = 3$.',
-          steps: [{ tag: 'terme u20 — formule générale', text: '$u_{20} = 4 + (20-1)\\times3 = 4 + 57 = 61$' }],
+          steps: [{ tag: 'terme u20 — formule générale', text: '$u_{20} = 4 + (20-1)\\times3$ $= 4 + 57 = 61$' }],
           result: { tag: 'somme S20', text: '$S_{20} = \\dfrac{20\\times(4+61)}{2} = 10\\times65 = 650$' },
         },
         {
@@ -500,8 +500,8 @@ export const suites: ChapterContent = {
             'Dans une suite arithmétique de raison $r = 2$, on donne $u_3 = 2x+1$ et ' +
             '$u_7 = 5x-3$. Détermine $x$, puis $u_3$ et $u_7$.',
           steps: [
-            { tag: 'relier les deux termes', text: '$u_7 = u_3 + (7-3)r \\implies 5x-3 = 2x+1+4\\times 2$' },
-            { tag: 'isoler x', text: '$5x - 2x = 9 + 3 \\implies 3x = 12 \\implies x = 4$' },
+            { tag: 'relier les deux termes', text: '$u_7 = u_3 + (7-3)r$ $\\implies 5x-3 = 2x+1+4\\times 2$' },
+            { tag: 'isoler x', text: '$5x - 2x = 9 + 3$ $\\implies 3x = 12$ $\\implies x = 4$' },
           ],
           result: { tag: 'résultat', text: '$x = 4$ : $u_3 = 9$ et $u_7 = 17$ (contrôle : $9 + 4\\times 2 = 17$)' },
         },
@@ -513,7 +513,7 @@ export const suites: ChapterContent = {
             'somme de ses 10 premiers termes vaut $S_{10} = 175$. Détermine $x$.',
           steps: [
             { tag: 'exprimer u₁₀ en fonction de x', text: '$u_{10} = x + 9\\times 3 = x + 27$' },
-            { tag: 'remplacer dans la formule de la somme', text: '$175 = \\dfrac{10\\,(x + x + 27)}{2} = 5(2x+27) = 10x + 135$' },
+            { tag: 'remplacer dans la formule de la somme', text: '$175 = \\dfrac{10\\,(x + x + 27)}{2}$ $= 5(2x+27)$ $= 10x + 135$' },
           ],
           result: { tag: 'résultat', text: '$10x = 40 \\implies x = 4$' },
         },
@@ -524,7 +524,7 @@ export const suites: ChapterContent = {
             'Une suite arithmétique a pour premier terme $u_1 = 5$ et pour raison $r = 3$. À ' +
             'quel rang $n$ vaut-elle 302 ?',
           steps: [
-            { tag: 'poser uₙ = 302', text: '$5 + (n-1)\\times 3 = 302 \\implies (n-1)\\times 3 = 297$' },
+            { tag: 'poser uₙ = 302', text: '$5 + (n-1)\\times 3 = 302$ $\\implies (n-1)\\times 3 = 297$' },
             { tag: 'isoler n', text: '$n - 1 = 99 \\implies n = 100$ — un entier naturel : 302 est bien un terme' },
           ],
           result: { tag: 'résultat', text: '$u_{100} = 302$' },
@@ -597,10 +597,14 @@ export const suites: ChapterContent = {
         },
         {
           kind: 'featureTable',
-          headers: ['', '0 < q < 1', 'q = 1', 'q > 1', 'q < 0'],
+          // Une ligne par cas de q, une colonne par signe de u₁ (19/12/2026) : à 5 colonnes, le tableau défilait sur le côté
+          // à 390 px. Mêmes cases, lues dans l'autre sens.
+          headers: ['', 'u₁ > 0', 'u₁ < 0'],
           rows: [
-            ['u₁ > 0', 'décroissante', 'constante', 'croissante', 'oscillante'],
-            ['u₁ < 0', 'croissante', 'constante', 'décroissante', 'oscillante'],
+            ['0 < q < 1', 'décroissante', 'croissante'],
+            ['q = 1', 'constante', 'constante'],
+            ['q > 1', 'croissante', 'décroissante'],
+            ['q < 0', 'oscillante', 'oscillante'],
           ],
         },
         {
@@ -965,13 +969,13 @@ export const suites: ChapterContent = {
               kind: 'para',
               text:
                 '**1.** Écris $S_n$ en remplaçant chaque terme par sa formule générale ' +
-                '$u_1q^{k-1}$ : $S_n = u_1 + u_1q + u_1q^2 + \\ldots + u_1q^{n-2} + u_1q^{n-1}$',
+                '$u_1q^{k-1}$ : $S_n = u_1 + u_1q + u_1q^2 + \\ldots$ $+ u_1q^{n-2} + u_1q^{n-1}$',
             },
             {
               kind: 'para',
               text:
                 '**2.** Multiplie cette égalité par $q$, terme à terme. Chaque exposant ' +
-                'augmente de 1 : $qS_n = u_1q + u_1q^2 + u_1q^3 + \\ldots + u_1q^{n-1} + u_1q^n$',
+                'augmente de 1 : $qS_n = u_1q + u_1q^2 + u_1q^3 + \\ldots$ $+ u_1q^{n-1} + u_1q^n$',
             },
             {
               kind: 'para',
@@ -1001,7 +1005,7 @@ export const suites: ChapterContent = {
           formula:
             "Calcule la somme des 8 premiers termes d'une suite géométrique de premier terme " +
             '$u_1 = 3$ et de raison $q = 2$.',
-          steps: [{ tag: 'application directe de la formule, n = 8', text: '$S_8 = 3 \\times \\dfrac{1-2^8}{1-2} = 3 \\times \\dfrac{1-256}{-1} = 3 \\times 255$' }],
+          steps: [{ tag: 'application directe de la formule, n = 8', text: '$S_8 = 3 \\times \\dfrac{1-2^8}{1-2}$ $= 3 \\times \\dfrac{1-256}{-1}$ $= 3 \\times 255$' }],
           result: { tag: 'résultat', text: '$S_8 = 765$' },
         },
         {
@@ -1119,8 +1123,8 @@ export const suites: ChapterContent = {
             'Dans une suite géométrique de raison $q = 2$, on donne $u_3 = x+5$ et ' +
             '$u_5 = 3x+8$. Détermine $x$, puis $u_3$ et $u_5$.',
           steps: [
-            { tag: 'relier les deux termes', text: '$u_5 = u_3 \\times q^{5-3} \\implies 3x+8 = (x+5)\\times 4 = 4x + 20$' },
-            { tag: 'isoler x', text: '$3x - 4x = 20 - 8 \\implies -x = 12 \\implies x = -12$' },
+            { tag: 'relier les deux termes', text: '$u_5 = u_3 \\times q^{5-3}$ $\\implies 3x+8 = (x+5)\\times 4$ $= 4x + 20$' },
+            { tag: 'isoler x', text: '$3x - 4x = 20 - 8$ $\\implies -x = 12$ $\\implies x = -12$' },
           ],
           result: { tag: 'résultat', text: '$x = -12$ : $u_3 = -7$ et $u_5 = -28$ (contrôle : $-7 \\times 4 = -28$)' },
         },
@@ -1147,8 +1151,8 @@ export const suites: ChapterContent = {
             'Pour quelle(s) valeur(s) de $x$ les nombres $a = x-1$, $b = 3x-3$ et $c = x+15$ sont-ils, ' +
             'dans cet ordre, trois termes consécutifs d\'une suite géométrique ?',
           steps: [
-            { tag: 'relation b² = a × c', text: '$(3x-3)^2 = (x-1)(x+15) \\implies 9x^2-18x+9 = x^2+14x-15$' },
-            { tag: 'équation réduite', text: '$8x^2-32x+24 = 0 \\implies x^2-4x+3 = 0$' },
+            { tag: 'relation b² = a × c', text: '$(3x-3)^2 = (x-1)(x+15)$ $\\implies 9x^2-18x+9 = x^2+14x-15$' },
+            { tag: 'équation réduite', text: '$8x^2-32x+24 = 0$ $\\implies x^2-4x+3 = 0$' },
             { tag: 'discriminant', text: '$\\Delta = 16-12 = 4$, donc $x = 1$ ou $x = 3$' },
             { tag: 'vérifier chaque solution', text: 'Pour $x = 1$ : $0$ ; $0$ ; $16$ — un terme nul, valeur écartée. Pour $x = 3$ : $2$ ; $6$ ; $18$.' },
           ],
@@ -1172,8 +1176,8 @@ export const suites: ChapterContent = {
             'Une suite géométrique a pour premier terme $u_1 = 3$ et pour raison $q = 2$. À quel ' +
             'rang $n$ vaut-elle 384 ?',
           steps: [
-            { tag: 'isoler la puissance', text: '$3\\times 2^{n-1} = 384 \\implies 2^{n-1} = \\dfrac{384}{3} = 128$' },
-            { tag: 'réduire à la même base', text: '$128 = 2^7 \\implies 2^{n-1} = 2^7 \\implies n - 1 = 7$' },
+            { tag: 'isoler la puissance', text: '$3\\times 2^{n-1} = 384$ $\\implies 2^{n-1} = \\dfrac{384}{3} = 128$' },
+            { tag: 'réduire à la même base', text: '$128 = 2^7$ $\\implies 2^{n-1} = 2^7$ $\\implies n - 1 = 7$' },
           ],
           result: { tag: 'résultat', text: '$n = 8$ : $u_8 = 384$' },
         },
@@ -1483,7 +1487,7 @@ export const suites: ChapterContent = {
             'Écris le nombre $0{,}999\\ldots$ (une infinité de 9) comme la somme infinie d\'une ' +
             'suite géométrique, puis calcule cette somme.',
           steps: [
-            { tag: 'découper en termes', text: '$0{,}999\\ldots = 0{,}9 + 0{,}09 + 0{,}009 + \\ldots$ : géométrique, $u_1 = 0{,}9$ et $q = 0{,}1$' },
+            { tag: 'découper en termes', text: '$0{,}999\\ldots$ $= 0{,}9 + 0{,}09 + 0{,}009 + \\ldots$ : géométrique, $u_1 = 0{,}9$ et $q = 0{,}1$' },
             { tag: 'vérifier |q| < 1, puis appliquer la formule', text: '$S_\\infty = \\dfrac{0{,}9}{1 - 0{,}1} = \\dfrac{0{,}9}{0{,}9}$' },
           ],
           result: {
@@ -1684,7 +1688,7 @@ export const suites: ChapterContent = {
             "chaque case, jusqu'à la 64ᵉ. Combien de grains de blé cela représente-t-il au total ?",
           steps: [
             { tag: 'reconnaître la suite — géométrique, u1=1, q=2', text: 'Le nombre de grains sur la case n est $u_n = 1\\times2^{n-1}$.' },
-            { tag: 'le total est la somme des 64 premiers termes', text: '$S_{64} = u_1 \\times \\dfrac{1-q^{64}}{1-q} = 1 \\times \\dfrac{1-2^{64}}{1-2} = 2^{64}-1$' },
+            { tag: 'le total est la somme des 64 premiers termes', text: '$S_{64} = u_1 \\times \\dfrac{1-q^{64}}{1-q}$ $= 1 \\times \\dfrac{1-2^{64}}{1-2}$ $= 2^{64}-1$' },
           ],
           result: {
             tag: 'résultat',
@@ -2288,7 +2292,7 @@ export const suites: ChapterContent = {
               text:
                 '**1.** Pose $v_n = u_n - L$ : c\'est l\'écart entre le terme $u_n$ et le régime ' +
                 'permanent $L$. Comme $L = a\\times L + b$, tu peux remplacer $b$ par $L - aL$ : ' +
-                '$v_{n+1} = u_{n+1} - L = a\\times u_n + L - aL - L = a\\times(u_n - L) = a\\times v_n$.',
+                '$v_{n+1} = u_{n+1} - L$ $= a\\times u_n + L - aL - L$ $= a\\times(u_n - L)$ $= a\\times v_n$.',
             },
             {
               kind: 'para',
@@ -2378,8 +2382,8 @@ export const suites: ChapterContent = {
             'fixe $L$ de la récurrence. Que se passe-t-il si on emprunte exactement $L$ euros ? ' +
             'Moins ? Plus ?',
           steps: [
-            { tag: 'point fixe', text: '$L = \\dfrac{b}{1-a} = \\dfrac{-300}{1-1{,}005} = \\dfrac{-300}{-0{,}005} = 60\\,000$' },
-            { tag: 'a = 1,005 > 1 : L n\'est pas une limite', text: "$v_n = u_n - 60\\,000 = (u_1 - 60\\,000)\\times1{,}005^{n-1}$ : l'écart à 60 000 € grandit de 0,5 % chaque mois" },
+            { tag: 'point fixe', text: '$L = \\dfrac{b}{1-a} = \\dfrac{-300}{1-1{,}005}$ $= \\dfrac{-300}{-0{,}005}$ $= 60\\,000$' },
+            { tag: 'a = 1,005 > 1 : L n\'est pas une limite', text: "$v_n = u_n - 60\\,000$ $= (u_1 - 60\\,000)\\times1{,}005^{n-1}$ : l'écart à 60 000 € grandit de 0,5 % chaque mois" },
           ],
           result: {
             tag: 'résultat',

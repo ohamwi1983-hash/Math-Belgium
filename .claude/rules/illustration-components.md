@@ -127,6 +127,19 @@ Toutes les illustrations utilisent les classes CSS `svg-ink` / `svg-line` / `svg
 `svg-good` / `svg-bad` / `svg-faint` définies dans `src/index.css`, qui pointent vers les variables
 de thème — elles s'adaptent donc automatiquement au thème sombre.
 
+## Données de base d'un graphe (`curvePlot`, `vectorPlane`) — leçon du 19/12/2026
+
+Demande du professeur (6e (6h) « Fonctions réciproques & cyclométriques ») : un graphe montre TOUJOURS ses axes nommés, ses points
+particuliers marqués AVEC leurs coordonnées exactes quand le texte voisin s'en sert, le nom de chaque courbe dans sa couleur dès
+qu'il y en a plusieurs (y = x comprise), ses asymptotes tracées ET nommées. Sans toucher aux composants :
+- étiquette placée à la main (`textLabels`, ou `vectorPlane.points` avec `node: false`) plutôt que `labelPos`, qui tombe souvent
+  sur une courbe ou un pointillé ; une graduation de `xTicks` ⁄ `yTicks` posée sur une asymptote, sur l'autre axe (« 0 ») ou
+  sur un zéro de la courbe est barrée : la retirer, la vider (`xTickLabels: { [x]: '' }`) ou l'écrire à côté en `textLabels` ;
+- le nom d'axe « x » est collé au bout de l'axe : borner la courbe (`xMax`) pour qu'elle n'y arrive pas ;
+- figure avec y = x : repère ORTHONORMÉ, soit en `curvePlot` large une étendue en x égale à 2,35 × l'étendue en y
+  (540 × 230 px), soit un `vectorPlane` au rapport 16⁄15 ;
+- `unitCircleArc` et `setMapping` n'ont aucun champ d'étiquette libre : tout ajout demande une extension du composant.
+
 ## Indices dans les étiquettes (`mathLabel.tsx`)
 
 Les labels d'illustration (`points[].label`, `yAxisLabel`, `textLabels[].text`, etc.) sont du texte

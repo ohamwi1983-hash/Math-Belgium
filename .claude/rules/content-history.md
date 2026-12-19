@@ -5663,6 +5663,23 @@ exponentielles » (autre worktree) : dans les fichiers partagés, seuls les lien
   nouveaux ids ; tous à 0 échec), `verif-espace/verif.mjs` (382) et `verif-pas-compris.mjs` (867)
   sur un build de test, `verif-guide` (1 417), `verif-contenu` (539), `verif-galeries` (225), `npm run build` complet (144 pages).
   Carte « avant » : le `dist-avant` du redécoupage des exponentielles (même commit de base `0924571e`), recopié.
+- **Figures complétées (19/12/2026)** — demande du professeur : « les graphes manquent énormément de données de base ». 41 figures
+  inventoriées (point, rang, ce qui manque), 31 retouchées, sans changer aucun texte ni aucune légende, aucun composant (un autre
+  agent corrigeait les flèches d'axes) : noms d'axes partout (« x », « y » ou la grandeur) ; points particuliers MARQUÉS avec
+  leurs coordonnées EXACTES (extrémités de arcsin (−1 ; −π⁄2), (1 ; π⁄2), de arccos (−1 ; π), (1 ; 0), restrictions de sin et
+  cos, couples symétriques (a ; b) ⁄ (b ; a), points cités par le texte voisin, max ⁄ min (1 ; π⁄4 − 1⁄2)) ; chaque courbe
+  nommée dans sa couleur quand il y en a plusieurs (f, f⁻¹, sin, arcsin, y = √x…), la droite y = x toujours nommée ; asymptotes
+  nommées (x = 1, y = 1, x = ±π⁄2, y = ±π⁄2, obliques) ; graduations qui ne touchent plus une courbe ni un pointillé (une
+  graduation posée SUR une asymptote ou sur un zéro de la courbe est retirée ou remplacée par un `textLabels` à côté). Les
+  figures où y = x est tracée sont en REPÈRE ORTHONORMÉ dans le cadre large (540 × 230 : étendue en x = 2,35 × étendue en y) :
+  la diagonale fait 45° et le reflet se voit. Schéma de l'angle de vue : sans axes (une scène, pas un graphe), distance « x »
+  nommée. `purs-reciproques.mjs` : `RETOUCHES_VISUELLES` (21 blocs ; 2 autres déjà dans `RETOUCHES`, description complétée).
+  Méthode : un banc hors du site (rendu `renderToStaticMarkup` des composants, Playwright) mesure chaque étiquette (boîte
+  `getBBox`) contre les traits échantillonnés et les autres étiquettes, et cherche le plus petit déplacement libre — à
+  reprendre pour tout chapitre à figures chargées (outils dans le dossier de travail `finitions2/graphes-6e6h/outils/`).
+  Non corrigé (composant requis) : `unitCircleArc` n'a aucun champ d'étiquette (« x » sort du cadre à gauche, pas de nom
+  d'axes) ; `setMapping` n'a que les noms A ⁄ B ; dans un `illustrationGroup`, un `curvePlot` large est réduit à ~25 % sur
+  téléphone (étiquettes de 3 px). Captures avant ⁄ après : `finitions2/graphes-6e6h/{avant,apres,montages}`.
 
 ## 6e (6h), Chapitre 2 — Fonctions exponentielles : redécoupage en 12 points sur les synthèses du manuel (17/12/2026)
 
@@ -6790,6 +6807,20 @@ Dix-huitième chapitre redécoupé (même mécanisme, `content-authoring.md`, «
   nouvelles qui défilaient à 390 px coupées en deux (vérification de 5 − 3n, prime partagée, coût du forage) ; listes de termes
   « (3 ; 2 ; 0…) » écrites terme par terme (lues « le couple … »). Défaut déjà là, laissé (blocs gardés à l'identique) : à 390 px,
   une vingtaine de formules d'avant défilent (démonstrations des sommes, exemples « isoler x », emprunt).
+- **Formules et tableau qui défilaient corrigés (19/12/2026, même jour)** : mesure à 390 et 1 280 px, tiroirs et pas à pas
+  ouverts, de tout élément qui défile de plus de 2 px dans les 14 points — avant : 26 formules à 390 px (points 1, 3, 4, 7, 8,
+  10, 12, 14 ; de 3 à 378 px) et 3 à 1 280 px (double échelle 196 px, b² = a × c 25 px, écarts vₙ₊₁ 7 px), plus le tableau du
+  sens de variation du point 5 (69 px à 390 px). Formules coupées en plusieurs `$…$` aux signes =, ⟹ (le signe ouvre le morceau
+  suivant, jamais dans une parenthèse, aucun mot ajouté) : double échelle (2Sₙ, uₖ + uₙ₊₁₋ₖ), u₂₀, les deux « isoler x », 175 =
+  …, rang n (arithmétique et géométrique), Sₙ et qSₙ de la démonstration de la somme, S₈, b² = a × c et l'équation réduite,
+  0,999…, S₆₄, vₙ₊₁ = …, point fixe et écart de l'emprunt ; uₙ₊₁ = (n + 1)² + 3(n + 1) (4 px). Tableau du sens de variation
+  RETOURNÉ (même bloc `featureTable`, mêmes cases) : une ligne par cas de q (0 < q < 1, q = 1, q > 1, q < 0), une colonne par
+  signe de u₁ — 3 colonnes au lieu de 5, il tient à 390 px sans toucher au composant. Les quatre autres tableaux du chapitre ne
+  défilaient pas. Après : 0 défilement de plus de 2 px, à 390 et 1 280 px, dans les 14 points, « Réviser » et la carte.
+  `purs-suites.mjs` : `RETOUCHES_VISUELLES` (16 blocs d'avant : même sorte de bloc, formules identiques une fois recollées, seule
+  différence « $ $ » à la place d'une espace ; tableau : mêmes cases) — 923 contrôles. Aussi `navigateur-suites.mjs` (37),
+  `chapitre.mjs` `CHAPITRE_VERIF=suites` (328), `controle:lecture`, `controle:lisibilite`, `verifier-liens-chapitres`,
+  `verifier-correspondance-points`, `tsc -b`.
 
 ## 5e (4h), Chapitre 2 — lots B, C et D de l'audit (générateurs 5gen6–5gen13)
 
