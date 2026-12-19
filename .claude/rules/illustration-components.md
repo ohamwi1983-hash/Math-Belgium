@@ -146,12 +146,21 @@ qu'il y en a plusieurs (y = x comprise), ses asymptotes tracées ET nommées. Sa
   `axisNames` ⁄ `valueLabel` ⁄ décalages le même jour, voir son entrée).
 - `circleDiagram` : `radiusLabel` SANS secteur trace le rayon (vers `startAngle`, 0 par défaut) et l'étiquette au-dessus
   (avant : rien n'était dessiné — « r = 15 » de la grande roue) ; avec un secteur, rendu inchangé (l'étiquette d'un secteur à
-  `startAngle: 0` reste barrée par le rayon : à déplacer en contenu si besoin).
-- `curvePlot` dans un `illustrationGroup` : sur téléphone (≤ 480 px), format compact et groupe en UNE colonne
-  (`DansGroupeIllustrations`, `groupeIllustrations.ts`, `.diag-multi:has(.cp-groupe-telephone)`) — mesuré : plus petit texte
-  2,5 → 11,4 px à 390 px sur 49 graphes de groupe de 6 chapitres ; pleine largeur, ordinateur, impression et pré-rendu
-  inchangés (empreintes SVG identiques). Une étiquette posée pour le format large peut toucher la courbe au format compact
-  (texte deux fois plus grand par rapport au dessin) : relire la capture à 390 px.
+  `startAngle: 0` reste barrée par le rayon : à déplacer en contenu — 5e (6h)
+  « Fonctions trigonométriques », roue du forain : `pointALabel: 'r=15'` au bout du rayon horizontal, court pour ne pas sortir
+  du cadre de 300 ; jamais une figure en miroir qui contredirait le sens de rotation du modèle).
+- `curvePlot` dans un `illustrationGroup` : d'après sa LARGEUR RÉELLE à l'écran (19/12/2026, ordinateur ET téléphone ; avant :
+  téléphone seulement, par `(max-width: 480px)`). `CurvePlot` mesure son `<svg>` (`groupeIllustrations.ts::useLargeurRendue`,
+  `useLayoutEffect` + `ResizeObserver` ; étape cachée = largeur inconnue = format écrit) et passe au format COMPACT sous 486 px
+  (graduations 12,5 sur 640 : < 9,5 px) ; il pose `cp-groupe-adapte` et le groupe prend des colonnes d'au moins 290 px
+  (`index.css`, `.diag-multi:has(.cp-groupe-adapte)`, écran seulement : deux colonnes sur ordinateur, une dans un encadré
+  d'exemple ou sur téléphone ; graphe `compact` plus bridé à 50 % ; marge intérieure du cadre 10 px au-delà de 480 px).
+  Mesures avant ⁄ après : `content-history.md`, puce « suite 3 » du 19/12/2026. **Rendu de référence** (format écrit dans le
+  contenu, grille d'origine, AUCUNE classe) : pré-rendu (`window.__prerendu`), impression (`beforeprint` + media `print`, remis
+  par `flushSync` avant la mise en page), fichier exporté (`buildHtml.ts` clone la page sous `avecFiguresDeReference`), chapitre
+  caché du panneau « Imprimer le chapitre » (`FiguresDeReference.Provider` dans `ImpressionPage`) — empreintes SVG identiques à
+  avant. Une étiquette posée pour le format large peut toucher la courbe au format compact (texte deux fois plus grand par
+  rapport au dessin) : relire les captures à 1 280 ET 390 px.
 
 ## Indices dans les étiquettes (`mathLabel.tsx`)
 

@@ -5681,6 +5681,20 @@ exponentielles » (autre worktree) : dans les fichiers partagés, seuls les lien
   d'axes) ; `setMapping` n'a que les noms A ⁄ B ; dans un `illustrationGroup`, un `curvePlot` large est réduit à ~25 % sur
   téléphone (étiquettes de 3 px). Captures avant ⁄ après : `finitions2/graphes-6e6h/{avant,apres,montages}`.
 - 19/12/2026 (chantier « composants ») : trois cercles d'arcfonctions (point « définir les arcfonctions ») avec axes « cos » ⁄ « sin » (⁄ « tan ») fléchés et nommés, « x » dans le cadre et, pour arctan, sur la tangente (props `axisNames`, `valueLabelOffset`, `valueLabel` de `unitCircleArc`) ; mini-graphes du test de la droite horizontale lisibles sur téléphone (groupe en une colonne, format compact) et « y = 0,5 » de la parabole posé près de l'axe (la courbe le barrait). `purs-reciproques.mjs` : retouches visuelles `cyclometriques:15` et `reciproque:8` déclarées (1 066 vérifications, 0 échec).
+- 19/12/2026 (chantier « suite 3 », tout le site) : **graphes de groupe lisibles sur ordinateur aussi** — un `curvePlot` d'un
+  `illustrationGroup` choisit son format d'après sa largeur RÉELLE (compact sous 486 px) et le groupe se range en colonnes d'au
+  moins 290 px (`illustration-components.md`, « Données de base d'un graphe »). Mesuré sur les 41 groupes à graphe de 14
+  chapitres (toutes les étapes, tiroirs ouverts) : à 1 280 px, plus petit texte de figure 1,2 → 9,6 px, groupes sous 10 px
+  38 → 6 (les six à 9,6 px : groupes d'un encadré d'exemple, 513 px, une colonne au format large — même taille qu'un graphe
+  pleine largeur dans un encadré) ; à 390 px, 11,4 px avant comme après (mêmes formats). 297 graphes pleine largeur : SVG
+  identiques (1 280 ⁄ 390 px, clair ⁄ sombre). Impression, pré-rendu, fichier exporté, panneau « Imprimer le chapitre » : rendu
+  de référence (aucune classe, format écrit). Même jour : « même exercice » en basculant Pas à pas ⁄ Énoncé complet sur le
+  build de TEST (`cote-eleve.md`, puce « Build de test (développement) et `<StrictMode>` ») — mesuré par
+  `verif-meme-exercice.mjs` (611 générateurs) : build de production avant, P→E→P 608 ⁄ 611 (56gen53, gen13, gen44 repassés
+  seuls : 3 ⁄ 3) ; build de test avant, 0 ⁄ 136 (arrêté : tout échouait) ; build de test après, P→E 610 ⁄ 611, P→E→P
+  610 ⁄ 611, E→P→E 611 ⁄ 611, type choisi 605 ⁄ 605 et retour 605 ⁄ 605, 0 erreur console (56gen89 repassé seul : 16 ⁄ 16 ;
+  ses exercices sont montrés « tels quels », reconnus par un échantillonnage borné à 400 ms : machine chargée par un build en
+  parallèle). Captures : `finitions2/suite3/{avant,apres}/`.
 
 ## 6e (6h), Chapitre 2 — Fonctions exponentielles : redécoupage en 12 points sur les synthèses du manuel (17/12/2026)
 
@@ -9602,6 +9616,12 @@ qui défilaient à 390 px (points 3 et 4 : contrôle hexagone, aire du segment, 
 « = ». Vérifié sur le build (iPhone 13 en dsf 3 et 1 280 px, les 11 points, tiroirs ouverts) : 0 `$` brut, 0 `[[`, 0
 `.katex-error`, 0 formule marquée `data-deborde`, `scrollWidth` = largeur, mots soulignés, bulle « aigu » = définition
 du son, 0 erreur console.
+- 19/12/2026 (chantier « suite 3 ») : grande roue du point « modéliser » (P à 30°, secteur à `startAngle: 0`) — « r = 15 »,
+  posé par `radiusLabel` le long du premier côté du secteur, était barré par le rayon horizontal ; il passe au bout de ce
+  rayon, hors du cercle (`pointALabel: 'r=15'`, écrit comme dans la première roue du point : avec espaces, il sortait du
+  cadre à droite), sans toucher à `CircleDiagram.tsx`. P reste à droite : la roue tourne dans le sens
+  trigonométrique (30° → 150° à t = 30 s dans le tableau), une figure en miroir aurait contredit le modèle. Aucun texte
+  changé ; pas de `purs-*.mjs` pour ce chapitre. Captures : `finitions2/suite3/{avant,apres}/roue-*`.
 
 ## 5e (6h), Chapitre 3 — Limites et asymptotes : squelette et plan des chantiers (coordinateur C56L, 04/12/2026)
 

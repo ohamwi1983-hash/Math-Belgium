@@ -1294,3 +1294,15 @@ résolution détaillée. Rien ne change pour qui reste en « Pas à pas » (déf
     type choisi en pastilles après quelques allers-retours (c'est ainsi que le réglage avait changé), 15 essais par générateur :
     0 échec pour les cinq (5gen3 : 30 essais) ; `verif-meme-exercice.mjs` sur ces cinq + gen41, gen103, 56gen54, gen1, gen10,
     5gen20, 6gen9 (deux passages) : tout identique, type choisi 12 / 12.
+  - **Build de test (développement) et `<StrictMode>`** (19/12/2026, « P→E→P 0 ⁄ 2 » signalé sur 5gen83 et 56gen66) : en
+    développement, React appelle DEUX fois l'initialiseur de `useState` (et rend deux fois chaque composant) et garde le
+    PREMIER résultat ; le second tirage, jeté, était le dernier NOTÉ — « Énoncé complet » reprenait cet exercice jeté (empreinte
+    juste : `data-repris="oui"`) et le retour à « Pas à pas » montrait un autre exercice que celui du départ. Pas propre à ces
+    deux générateurs : sur le build de test, P→E→P échouait partout ; sur un build de PRODUCTION (aucun double appel), tous
+    passaient (la mesure du 18/12 était faite sur un build de production). Remède dans
+    `exerciceAffiche.ts::noterExerciceAffiche`, en développement seulement (`import.meta.env.DEV`) : la PREMIÈRE note d'un tour
+    de code synchrone est gardée (`noteDuTour`, remis à zéro par `queueMicrotask` et par `oublierExerciceAffiche`). Production :
+    aucun changement. Mesuré (`verif-meme-exercice.mjs`, 611 générateurs, build de test) : P→E→P 0 ⁄ 136 avant (arrêté),
+    610 ⁄ 611 après (le 611ᵉ, 56gen89, repassé seul 16 ⁄ 16) ; détail : `content-history.md`, puce « suite 3 » du 19/12/2026.
+    Un générateur qui échoue seul sur une machine chargée (exercice montré « tel quel » : échantillonnage borné à 400 ms) se
+    repasse seul avant de conclure.
