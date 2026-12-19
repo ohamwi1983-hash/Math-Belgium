@@ -23,6 +23,8 @@
  *     référence » redécoupé en 16 points, introduction comprise (17/12/2026) ; blocs repliés ouverts (`ouvrir`).
  *   CHAPITRE_VERIF=statistique … : même contrôle pour le 4e « Statistique descriptive à une variable » redécoupé en 15 points,
  *     introduction comprise (17/12/2026) ; blocs repliés ouverts (`ouvrir`).
+ *   CHAPITRE_VERIF=limites … : même contrôle pour le 5e (4h) « Limites et asymptotes » redécoupé en 14 points (18/12/2026) ;
+ *     blocs repliés ouverts (`ouvrir`).
  * Carte, les 11 points, Réviser, S'entraîner — 390 × 844 et 1 280 × 800, clair et sombre : aucun « $ » visible, aucune
  * formule KaTeX en erreur, aucun débordement horizontal, 0 erreur console. Captures (panneaux fermés) : carte après (et avant
  * si le build d'avant est donné), points 6 à 9 sur téléphone et ordinateur (complexes : points 1 à 10, et 2, 3, 9 sur téléphone).
@@ -208,6 +210,17 @@ const CONFIGS = {
     // valeur centrale : tableaux et exemples longs), blocs repliés ouverts.
     captures: [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
     telephone: [0, 5, 7],
+    ouvrir: true,
+  },
+  limites: {
+    annee: '5e-4h',
+    ch: '/5e-4h/limites-asymptotes',
+    points: ['bornes-domaine', 'limite-en-un-reel', 'gauche-droite', 'limites-en-infini', 'operations-limites', 'limites-polynome', 'rationnelle-en-un-reel', 'rationnelle-en-infini', 'expression-conjuguee', 'definir-asymptote', 'calcul-asymptote-oblique', 'lecture-graphique', 'limites-contexte', 'etude-complete'],
+    partie: /qu.est-ce qu.une limite/i,
+    // Captures : les 11 points nés du redécoupage et l'étude complète (textes corrigés) sur ordinateur ; trois sur téléphone
+    // (parking en escalier, limite en l'infini, asymptotes d'une rationnelle), blocs repliés ouverts.
+    captures: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13],
+    telephone: [2, 3, 9],
     ouvrir: true,
   },
 }

@@ -3132,8 +3132,72 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
   "points": [
    {
     "n": 1,
-    "id": "limites-calcul",
-    "titre": "Calculer une limite",
+    "id": "bornes-domaine",
+    "titre": "Bornes du domaine",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 2,
+    "id": "limite-en-un-reel",
+    "titre": "Limite en un réel",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "Aussi près que tu veux",
+      "tag": "aussi-pres-que-tu-veux-widget"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "id": "gauche-droite",
+    "titre": "Gauche et droite",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 4,
+    "id": "limites-en-infini",
+    "titre": "Limite en l'infini",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 5,
+    "id": "operations-limites",
+    "titre": "Formes indéterminées",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "∞ − ∞ ne vaut rien d'avance",
+      "tag": "infini-moins-infini-widget"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "id": "limites-polynome",
+    "titre": "Limites d'un polynôme",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 7,
+    "id": "rationnelle-en-un-reel",
+    "titre": "Rationnelle en un réel",
+    "exercices": [],
+    "ateliers": [
+     {
+      "nom": "Nid-de-poule ou gouffre ?",
+      "tag": "point-vide-ou-asymptote-widget"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "id": "rationnelle-en-infini",
+    "titre": "Rationnelle en l'infini",
     "exercices": [
      {
       "titre": "Limites, reconnaissance et calcul",
@@ -3142,7 +3206,20 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
        "Appliquer"
       ],
       "href": "/entrainement/5e-4h/5gen20"
-     },
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Le terme dominant écrase les autres",
+      "tag": "terme-dominant-widget"
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "id": "expression-conjuguee",
+    "titre": "Expression conjuguée",
+    "exercices": [
      {
       "titre": "Limites avec racines carrées : expression conjuguée",
       "code": "5gen64",
@@ -3152,28 +3229,18 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
       "href": "/entrainement/5e-4h/5gen64"
      }
     ],
-    "ateliers": [
-     {
-      "nom": "Aussi près que tu veux",
-      "tag": "aussi-pres-que-tu-veux-widget"
-     },
-     {
-      "nom": "∞ − ∞ ne vaut rien d'avance",
-      "tag": "infini-moins-infini-widget"
-     },
-     {
-      "nom": "Le terme dominant écrase les autres",
-      "tag": "terme-dominant-widget"
-     },
-     {
-      "nom": "Nid-de-poule ou gouffre ?",
-      "tag": "point-vide-ou-asymptote-widget"
-     }
-    ]
+    "ateliers": []
    },
    {
-    "n": 2,
-    "id": "asymptote-oblique",
+    "n": 10,
+    "id": "definir-asymptote",
+    "titre": "Définir une asymptote",
+    "exercices": [],
+    "ateliers": []
+   },
+   {
+    "n": 11,
+    "id": "calcul-asymptote-oblique",
     "titre": "Asymptote oblique",
     "exercices": [
      {
@@ -3197,7 +3264,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 3,
+    "n": 12,
     "id": "lecture-graphique",
     "titre": "Lecture graphique",
     "exercices": [
@@ -3226,7 +3293,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 4,
+    "n": 13,
     "id": "limites-contexte",
     "titre": "Limites en contexte",
     "exercices": [
@@ -3251,7 +3318,7 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     ]
    },
    {
-    "n": 5,
+    "n": 14,
     "id": "etude-complete",
     "titre": "Étude complète",
     "exercices": [

@@ -334,7 +334,7 @@ Leçons du deuxième redécoupage (6e (6h) « Nombres complexes », 9 → 15 poi
 - renvois des générateurs : réattribuer PAR SENS (une addition vers le point « addition », un quotient vers « inverse et
   quotient »), pas par simple décalage de numéro — y compris les renvois groupés (`cours(n)` de 6gen42) ;
 - tests par chapitre : copier `purs.mjs` / `navigateur.mjs` en `purs-<chapitre>.mjs` / `navigateur-<chapitre>.mjs` (ceux
-  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`, `integrales`, `combinatoire`, `variables-aleatoires`, `lieux`, `coniques`, `logarithmes`, `reciproques`, `exponentielles`, `geometrie-analytique`, `geometrie-espace`, `second-degre`, `equations-second-degre`, `fonctions-reference`, `statistique`) et découpe
+  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`, `integrales`, `combinatoire`, `variables-aleatoires`, `lieux`, `coniques`, `logarithmes`, `reciproques`, `exponentielles`, `geometrie-analytique`, `geometrie-espace`, `second-degre`, `equations-second-degre`, `fonctions-reference`, `statistique`, `limites`) et découpe
   les captures en tranches de 7 500 px.
 
 Leçons du troisième redécoupage (6e (6h) « Les probabilités », 4 → 12 points, 3 anciens points éclatés sur 4) :
@@ -624,6 +624,24 @@ Leçons du redécoupage de la 4e « Statistique descriptive à une variable » (
   contre la règle du seuil) : garder la règle du site, signaler l'autre dans une mise en garde, et choisir des exemples où les deux
   donnent le même résultat ;
 - `chapitre.mjs` : `CHAPITRE_VERIF=statistique` (option `ouvrir`).
+
+Leçons du redécoupage du 5e (4h) « Limites et asymptotes » (5 → 14 points, 2 anciens points éclatés, 18/12/2026) — premier de la 5e (4h) :
+- un texte d'avant qui énonce une règle FAUSSE (« numérateur nul aussi ⟹ point vide », reprise du manuel) se corrige pendant le
+  redécoupage, sans toucher aux rangs : retouche annoncée du bloc (formules identiques ; un renvoi `[[#…]]` n'est pas une formule),
+  « L'essentiel » d'un point GARDÉ réécrit (`purs-*.mjs` : `CHAMPS_CHANGES`), corrigés de compréhension comparés sans leur corrigé
+  (`COMPREHENSION_CORRIGEES`), et le `rappel` d'un `utilise` d'un autre chapitre qui recopiait la phrase. Chercher la phrase partout
+  (`grep` sur un morceau : cours, synthèse, liste de contrôle, compréhension, `utilise`, générateurs) ;
+- l'en-tête d'un point gardé qui change (« L'essentiel ») ne passe pas par `@@tete:id@@` : le script de préparation du gabarit le
+  copie depuis le commit de référence avec un remplacement vérifié (`assert … count == 1`) ; ses cartes restent des jetons
+  `@@c:id:a-b@@`, sinon la construction croit que le point gardé perd ses cartes ;
+- un `utilise` d'un autre chapitre dont le `rappel` couvre DEUX héritiers (définition de la limite ET formes indéterminées) se
+  scinde en deux entrées, une par héritier, plutôt que de viser un seul point ;
+- un ancien point sans aucun `subheading` n'a pas de sous-partie au carnet : `purs-*.mjs` le vérifie (`sousParties.length === 0`)
+  et ne teste que le point entier ;
+- 5e (4h) : la classe de test est la 5e A (`C5A`, code `B3C5DE`), qui a DÉJÀ une page de classe dans `verif-espace/donnees.mjs` :
+  la modifier (`Object.assign`) au lieu d'en ajouter une seconde ; ses séances sur les « Suites » sont plus anciennes que celle du
+  scénario (25/11), donc le carnet montre bien le chapitre redécoupé ;
+- `chapitre.mjs` : `CHAPITRE_VERIF=limites` (option `ouvrir`).
 
 ## Chapitres autonomes : jamais de numéro de chapitre, liens nommés, champ `utilise`
 
