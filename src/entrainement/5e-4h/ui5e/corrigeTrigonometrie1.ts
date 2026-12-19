@@ -18,6 +18,30 @@ import { decouperLigneCalcul, latex, ligne, texte } from "../../export/corrigeTa
  * Une transformation par ligne, égalités toujours VRAIES (« ≈ » seulement après une valeur approchée).
  */
 
+/** Renvois au cours de la 5e (4h) « Trigonométrie », un par point (redécoupage en 18 points du 19/12/2026). */
+export const COURS_ENCADRER_PI = "(cours, point\u00a01)";
+export const COURS_RADIAN = "(cours, point\u00a02)";
+export const COURS_ARC_SECTEUR = "(cours, point\u00a03)";
+export const COURS_FIGURES_COMPOSEES = "(cours, point\u00a04)";
+export const COURS_PROBLEMES_CERCLE = "(cours, point\u00a05)";
+export const COURS_CERCLE_TRIGO = "(cours, point\u00a06)";
+export const COURS_VALEURS_EXACTES = "(cours, point\u00a07)";
+export const COURS_FONCTION_SINUS = "(cours, point\u00a08)";
+export const COURS_FONCTION_COSINUS = "(cours, point\u00a09)";
+export const COURS_FONCTION_TANGENTE = "(cours, point\u00a010)";
+export const COURS_PARAMETRES_SINUSOIDE = "(cours, point\u00a011)";
+export const COURS_LECTURE_GRAPHIQUE = "(cours, point\u00a012)";
+export const COURS_EXTREMUMS_SINUSOIDE = "(cours, point\u00a013)";
+export const COURS_EQUATIONS_BASE = "(cours, point\u00a014)";
+export const COURS_EQUATION_ARGUMENT = "(cours, point\u00a015)";
+export const COURS_EQUATIONS_TRANSFORMER = "(cours, point\u00a016)";
+export const COURS_MODELISER_CONTEXTE = "(cours, point\u00a017)";
+export const COURS_INEQUATIONS = "(cours, point\u00a018)";
+/** Toutes les équations (points 14 à 16 : de base, trig(ax + b) = c, à transformer). */
+export const COURS_EQUATIONS_TOUTES = "(cours, points\u00a014 à 16)";
+
+/** Anciennes constantes (8 points d'avant le redécoupage) : gardées pour les seules copies 5e (6h) qui les importent
+ * (56gen arcsSecteurs, polygonesArcsSecteurs, parametresSinusoide, geometrieCercle) ; leurs numéros visent leur propre chapitre. */
 export const COURS_ARCS = "(cours, point\u00a01)";
 export const COURS_POLYGONES = "(cours, point\u00a02)";
 export const COURS_GEOMETRIE_CERCLE = "(cours, point\u00a03)";

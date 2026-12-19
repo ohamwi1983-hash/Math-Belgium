@@ -13,7 +13,6 @@ import {
   type FormuleArcSecteur,
 } from "../../ui5e/formatArcsSecteurs";
 import {
-  COURS_ARCS,
   FORMULE_DEG_VERS_RAD,
   FORMULE_RAD_VERS_DEG,
   approche,
@@ -30,6 +29,8 @@ import {
   q,
   sansDoublons,
   type Q,
+  COURS_ARC_SECTEUR,
+  COURS_RADIAN,
 } from "../../ui5e/corrigeTrigonometrie1";
 
 /**
@@ -71,27 +72,27 @@ export function etapeAvecThetaRadians(e: ExerciceModeDeuxVersTrois): number | nu
 function ceQuOnUtilise(k: string): FragmentConsigne[] {
   switch (k) {
     case "thetaRad<-thetaDeg":
-      return [t("Conversion des degrés en radians : "), f(FORMULE_DEG_VERS_RAD), t(` ${COURS_ARCS}.`)];
+      return [t("Conversion des degrés en radians : "), f(FORMULE_DEG_VERS_RAD), t(` ${COURS_RADIAN}.`)];
     case "thetaDeg<-thetaRad":
-      return [t("Conversion des radians en degrés : "), f(FORMULE_RAD_VERS_DEG), t(` ${COURS_ARCS}.`)];
+      return [t("Conversion des radians en degrés : "), f(FORMULE_RAD_VERS_DEG), t(` ${COURS_RADIAN}.`)];
     case "thetaRad<-l,r":
-      return [t("Longueur d'arc "), f("s=r\\theta"), t(" (θ en radians), d'où "), f("\\theta_{rad}=\\dfrac{s}{r}"), t(` ${COURS_ARCS}.`)];
+      return [t("Longueur d'arc "), f("s=r\\theta"), t(" (θ en radians), d'où "), f("\\theta_{rad}=\\dfrac{s}{r}"), t(` ${COURS_ARC_SECTEUR}.`)];
     case "thetaRad<-A,r":
-      return [t("Aire du secteur "), f("A=\\dfrac{1}{2}r^2\\theta"), t(" (θ en radians), d'où "), f("\\theta_{rad}=\\dfrac{2A}{r^2}"), t(` ${COURS_ARCS}.`)];
+      return [t("Aire du secteur "), f("A=\\dfrac{1}{2}r^2\\theta"), t(" (θ en radians), d'où "), f("\\theta_{rad}=\\dfrac{2A}{r^2}"), t(` ${COURS_ARC_SECTEUR}.`)];
     case "r<-l,thetaRad":
-      return [t("Longueur d'arc "), f("s=r\\theta"), t(" (θ en radians), d'où "), f("r=\\dfrac{s}{\\theta_{rad}}"), t(` ${COURS_ARCS}.`)];
+      return [t("Longueur d'arc "), f("s=r\\theta"), t(" (θ en radians), d'où "), f("r=\\dfrac{s}{\\theta_{rad}}"), t(` ${COURS_ARC_SECTEUR}.`)];
     case "r<-A,thetaRad":
-      return [t("Aire du secteur "), f("A=\\dfrac{1}{2}r^2\\theta"), t(" (θ en radians) : on isole d'abord "), f("r^2=\\dfrac{2A}{\\theta_{rad}}"), t(`, puis on prend la racine carrée ${COURS_ARCS}.`)];
+      return [t("Aire du secteur "), f("A=\\dfrac{1}{2}r^2\\theta"), t(" (θ en radians) : on isole d'abord "), f("r^2=\\dfrac{2A}{\\theta_{rad}}"), t(`, puis on prend la racine carrée ${COURS_ARC_SECTEUR}.`)];
     case "r<-A,l":
-      return [t("Les deux formules "), f("s=r\\theta"), t(" et "), f("A=\\dfrac{1}{2}r^2\\theta"), t(" donnent "), f("A=\\dfrac{1}{2}rs"), t(", d'où "), f("r=\\dfrac{2A}{s}"), t(` ${COURS_ARCS}.`)];
+      return [t("Les deux formules "), f("s=r\\theta"), t(" et "), f("A=\\dfrac{1}{2}r^2\\theta"), t(" donnent "), f("A=\\dfrac{1}{2}rs"), t(", d'où "), f("r=\\dfrac{2A}{s}"), t(` ${COURS_ARC_SECTEUR}.`)];
     case "l<-r,thetaRad":
-      return [t("Longueur d'arc, θ en radians : "), f("s=r\\theta"), t(` ${COURS_ARCS}.`)];
+      return [t("Longueur d'arc, θ en radians : "), f("s=r\\theta"), t(` ${COURS_ARC_SECTEUR}.`)];
     case "l<-A,r":
-      return [t("Aire du secteur "), f("A=\\dfrac{1}{2}rs"), t(" (car "), f("s=r\\theta"), t("), d'où "), f("s=\\dfrac{2A}{r}"), t(` ${COURS_ARCS}.`)];
+      return [t("Aire du secteur "), f("A=\\dfrac{1}{2}rs"), t(" (car "), f("s=r\\theta"), t("), d'où "), f("s=\\dfrac{2A}{r}"), t(` ${COURS_ARC_SECTEUR}.`)];
     case "A<-r,thetaRad":
-      return [t("Aire du secteur, θ en radians : "), f("A=\\dfrac{1}{2}r^2\\theta"), t(` ${COURS_ARCS}.`)];
+      return [t("Aire du secteur, θ en radians : "), f("A=\\dfrac{1}{2}r^2\\theta"), t(` ${COURS_ARC_SECTEUR}.`)];
     case "A<-l,r":
-      return [t("Aire du secteur avec la longueur de l'arc : "), f("A=\\dfrac{1}{2}rs"), t(" (car "), f("s=r\\theta"), t(`) ${COURS_ARCS}.`)];
+      return [t("Aire du secteur avec la longueur de l'arc : "), f("A=\\dfrac{1}{2}rs"), t(" (car "), f("s=r\\theta"), t(`) ${COURS_ARC_SECTEUR}.`)];
   }
   return [];
 }
@@ -246,7 +247,7 @@ function etapesConversion(e: ExerciceModeConversion): EtapeCorrection[] {
     lignes = lignesRadiansDecimauxVersDegres(e.valeurDepart);
   }
   return [
-    utilise(sq, versRad ? [t("Conversion des degrés en radians : "), f(FORMULE_DEG_VERS_RAD), t(` ${COURS_ARCS}.`)] : [t("Conversion des radians en degrés : "), f(FORMULE_RAD_VERS_DEG), t(` ${COURS_ARCS}.`)]),
+    utilise(sq, versRad ? [t("Conversion des degrés en radians : "), f(FORMULE_DEG_VERS_RAD), t(` ${COURS_RADIAN}.`)] : [t("Conversion des radians en degrés : "), f(FORMULE_RAD_VERS_DEG), t(` ${COURS_RADIAN}.`)]),
     calcul(sq, lignes),
     resultat(sq, [f(reponseConversionLatex(e))]),
     ...(verif ? [verif] : []),

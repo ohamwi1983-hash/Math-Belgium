@@ -6,7 +6,7 @@ import { additionnerRationnelPi, inverseRationnelPi, multiplierParEntier, multip
 import { formatEquationSubstitueeLatex, formatSolutionsExtremumsLatex, formatTermesEtatActuelExtremums } from "../../ui5e/formatExtremumsSinusoide";
 import { formatCoefficientAmplitudeLatex } from "../../ui5e/formatParametresSinusoide";
 import { borneFenetreExtremums, fenetreExtremumsTexte, valeurTrigVisee } from "./index";
-import { avecFinale, COURS_EXTREMUMS, finaliserCorrige, kDansIntervalle, rpLatex, rpPar, rpTermeK, somme } from "../../ui5e/corrigeTrigonometrie2";
+import { avecFinale, finaliserCorrige, kDansIntervalle, rpLatex, rpPar, rpTermeK, somme, COURS_EXTREMUMS_SINUSOIDE } from "../../ui5e/corrigeTrigonometrie2";
 
 /**
  * Corrigé détaillé « comme au tableau » de 5gen11 (extremums d'une fonction sinusoïdale) — règle
@@ -75,7 +75,7 @@ function etapesEquation(e: E): EtapeCorrection[] {
       latex(`${nom} u=-1`),
       texte(" si A < 0 ; le minimum dans l'autre cas ; maximums et minimums réunis : "),
       latex(`${nom} u=\\pm 1`),
-      texte(` ${COURS_EXTREMUMS}.`),
+      texte(` ${COURS_EXTREMUMS_SINUSOIDE}.`),
     ]),
     calcul("a", lignes),
     resultat("a", [latex(formatEquationSubstitueeLatex(e))]),
@@ -116,13 +116,13 @@ function etapesIsoler(e: E): EtapeCorrection[] {
   const tAx0 = a.degrePi === 0 && a.numerateur === a.denominateur ? rpPar(x0) : `${rpLatex(a)}\\cdot ${rpPar(x0)}`;
   if (b.numerateur === 0 && unite) {
     return [
-      utilise("b", [texte(`Le coefficient de x vaut 1 et l'argument n'a pas de constante ${COURS_EXTREMUMS} : x est déjà isolé.`)]),
+      utilise("b", [texte(`Le coefficient de x vaut 1 et l'argument n'a pas de constante ${COURS_EXTREMUMS_SINUSOIDE} : x est déjà isolé.`)]),
       calcul("b", [ligne(finale.replace(/\s*=\s*/, "="), "u = x : rien à transformer")]),
       resultat("b", [latex(finale)]),
     ];
   }
   return [
-    utilise("b", [texte(`On isole x dans la série : on retranche la constante de l'argument, puis on divise tout par le coefficient de x — la constante et la période ${COURS_EXTREMUMS}.`)]),
+    utilise("b", [texte(`On isole x dans la série : on retranche la constante de l'argument, puis on divise tout par le coefficient de x — la constante et la période ${COURS_EXTREMUMS_SINUSOIDE}.`)]),
     calcul("b", fin),
     resultat("b", [latex(finale)]),
     verification("b", [texte("Pour k = 0, l'argument redonne la valeur de la série en u :")], [ligne(`${somme([tAx0, b.numerateur === 0 ? "" : rpLatex(b)])}=${rpLatex(verifie)}`, "constante de la série de l'étape a")]),

@@ -116,12 +116,14 @@ export const FORMULES_5E: BanqueFormules = {
 
   // ── Ch. 2 — Trigonométrie ──────────────────────────────────────────────────────────────────────
   trigonometrie: {
-    'arcs-secteurs': [
+    'radian': [
       {
         id: r`$\text{angle}_{rad} = \text{angle}_{deg} \times \dfrac{\pi}{180}$`,
         enonce: r`Comment convertit-on un angle de degrés en radians ? Et de radians en degrés ?`,
         corrige: r`$\text{angle}_{rad} = \text{angle}_{deg} \times \dfrac{\pi}{180}$ et $\text{angle}_{deg} = \text{angle}_{rad} \times \dfrac{180}{\pi}$.`,
       },
+    ],
+    'arc-secteur': [
       {
         id: r`$s = r\theta$`,
         enonce: r`Un secteur circulaire de rayon $r$ a un angle au centre $\theta$, en radians. Donne la longueur $s$ de son arc et son aire $A$.`,
@@ -157,7 +159,7 @@ export const FORMULES_5E: BanqueFormules = {
         corrige: r`$A_{\text{balayée}} =\dfrac{1}{2}\theta(r_1^2 - r_2^2)$ (différence de deux secteurs).`,
       },
     ],
-    parametres: [
+    'parametres-sinusoide': [
       {
         id: r`$A = \dfrac{max-min}{2} \quad b = \dfrac{max+min}{2}$`,
         enonce: r`Pour $f(x) = A\sin(\omega x + \varphi) + b$, comment calcule-t-on l'amplitude $A$ et la valeur moyenne $b$ à partir du maximum et du minimum de $f$ ?`,
@@ -198,7 +200,7 @@ export const FORMULES_5E: BanqueFormules = {
         corrige: r`Maximums : $\cos(u) = 1 \iff u = 2k\pi$ ; minimums : $\cos(u) = -1 \iff u = \pi + 2k\pi$ ; tous : $|\cos(u)| = 1 \iff u = k\pi$.`,
       },
     ],
-    equations: [
+    'equations-de-base': [
       {
         id: r`$\sin x = c \Rightarrow x=\alpha+2k\pi$ ou $x=(\pi-\alpha)+2k\pi$`,
         enonce: r`Donne toutes les solutions de $\sin x = c$, à l'aide d'une solution particulière $\alpha$ ($k \in \mathbb{Z}$). Quand cette équation n'a-t-elle aucune solution ?`,
@@ -209,6 +211,8 @@ export const FORMULES_5E: BanqueFormules = {
         enonce: r`Donne toutes les solutions de $\cos x = c$, puis celles de $\tan x = c$, à l'aide d'une solution particulière $\alpha$ ($k \in \mathbb{Z}$).`,
         corrige: r`$\cos x = c$ : $x = \alpha + 2k\pi$ ou $x = -\alpha + 2k\pi$ (aucune solution si $|c| > 1$) ; $\tan x = c$ : $x = \alpha + k\pi$ (une seule famille).`,
       },
+    ],
+    'equations-a-transformer': [
       {
         id: r`$\sin^2 x + \cos^2 x = 1$`,
         enonce: r`Pour résoudre une équation du second degré en $\sin x$ et $\cos x$, quelle identité et quelle substitution utilise-t-on ? Quelles valeurs de l'inconnue auxiliaire rejette-t-on ?`,
@@ -225,7 +229,7 @@ export const FORMULES_5E: BanqueFormules = {
         corrige: r`$\tan u$ existe $\iff u \neq \dfrac{\pi}{2}+k\pi$, $k \in \mathbb{Z}$.`,
       },
     ],
-    modeliser: [
+    'modeliser-sinusoide': [
       {
         id: r`$\omega = \dfrac{2\pi}{T}$`,
         enonce: r`Un phénomène est modélisé par $f(t) = A\sin(\omega t + \varphi) + b$, avec $A > 0$. Comment calcule-t-on $\omega$ à partir de la durée $T$ d'un cycle complet ? Quelle équation donne $\varphi$ si le maximum est atteint en $t_0$ ?`,
@@ -241,6 +245,8 @@ export const FORMULES_5E: BanqueFormules = {
         enonce: r`Deux points $(t_1\,;f_1)$ et $(t_2\,;f_2)$ d'une même montée donnent $\omega t_1 + \varphi = \alpha_1$ et $\omega t_2 + \varphi = \alpha_2$. Comment obtient-on $\omega$, puis $\varphi$ ?`,
         corrige: r`On soustrait membre à membre : $\omega = \dfrac{\alpha_2 - \alpha_1}{t_2 - t_1}$ ; puis on remplace : $\varphi = \alpha_1 - \omega t_1$.`,
       },
+    ],
+    'inequations-sinusoidales': [
       {
         id: r`$\sin u \geq m \iff u \in [\arcsin m\,;\pi-\arcsin m]+2k\pi$`,
         enonce: r`Pour $-1 < m < 1$, donne les solutions de l'inéquation $\sin u \ge m$.`,

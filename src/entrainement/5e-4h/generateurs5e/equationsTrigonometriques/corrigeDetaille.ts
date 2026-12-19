@@ -36,7 +36,6 @@ import { tangenteIndefinie } from "./produitFacteurs";
 import type { Expr, Fragments, Lin } from "../../ui5e/corrigeTrigonometrie2";
 import {
   avecFinale,
-  COURS_EQUATIONS,
   coefX,
   dec,
   E,
@@ -68,6 +67,10 @@ import {
   UN,
   ZERO,
   dfrac,
+  COURS_EQUATIONS_BASE,
+  COURS_EQUATIONS_TOUTES,
+  COURS_EQUATIONS_TRANSFORMER,
+  COURS_EQUATION_ARGUMENT,
 } from "../../ui5e/corrigeTrigonometrie2";
 
 /**
@@ -206,10 +209,10 @@ function lignesArgument(f: ExerciceEquationTrig, al: Alpha): LigneCalcul[] {
 }
 
 function utiliseArgument(f: ExerciceEquationTrig, sq: string): EtapeCorrection {
-  if (f.aucuneSolution) return utilise(sq, [texte(`Un ${NOM_FR[f.fonction]} est toujours compris entre −1 et 1 ${COURS_EQUATIONS} : si la valeur visée n'est pas dans [−1 ; 1], l'équation n'a pas de solution.`)]);
-  if (f.casSpecial) return utilise(sq, [texte(`Pour la valeur ${f.k.valeur > 0 ? "1" : "−1"}, les deux séries de la formule du cours sont confondues ${COURS_EQUATIONS} : une seule série, de période 2π.`)]);
+  if (f.aucuneSolution) return utilise(sq, [texte(`Un ${NOM_FR[f.fonction]} est toujours compris entre −1 et 1 ${COURS_EQUATIONS_BASE} : si la valeur visée n'est pas dans [−1 ; 1], l'équation n'a pas de solution.`)]);
+  if (f.casSpecial) return utilise(sq, [texte(`Pour la valeur ${f.k.valeur > 0 ? "1" : "−1"}, les deux séries de la formule du cours sont confondues ${COURS_EQUATIONS_BASE} : une seule série, de période 2π.`)]);
   const intro = f.fonction === "sin" ? "Deux angles supplémentaires ont le même sinus" : f.fonction === "cos" ? "Deux angles opposés ont le même cosinus" : "La tangente a une seule série de solutions, de période π";
-  return utilise(sq, [texte(`${intro} ${COURS_EQUATIONS} : `), ...formulesOu(latexAideArgumentNiveau2(f.fonction).split(/\\ \\text\{ ou \} \\ /)), texte(".")]);
+  return utilise(sq, [texte(`${intro} ${COURS_EQUATIONS_BASE} : `), ...formulesOu(latexAideArgumentNiveau2(f.fonction).split(/\\ \\text\{ ou \} \\ /)), texte(".")]);
 }
 
 /** Les deux séries d'une formule du cours en DEUX formules reliées par le texte « ou » : d'un seul
@@ -277,7 +280,7 @@ function etapesReconnaissance(e: T): EtapeCorrection[] {
             ? "deux tangentes, dont une précédée d'un signe −"
             : "deux fonctions trigonométriques différentes de part et d'autre";
   return [
-    utilise("a", [texte(`Les quatre techniques du cours ${COURS_EQUATIONS} : application directe (une fonction égale à une constante), produit nul, substitution pythagoricienne (`), latex("\\sin^2 x+\\cos^2 x=1"), texte("), égalité de deux fonctions après conversion.")]),
+    utilise("a", [texte(`Les quatre techniques du cours ${COURS_EQUATIONS_TOUTES} : application directe (une fonction égale à une constante), produit nul, substitution pythagoricienne (`), latex("\\sin^2 x+\\cos^2 x=1"), texte("), égalité de deux fonctions après conversion.")]),
     calcul("a", [ligneReconnaissance(e, enonce, pourquoi)]),
     resultat("a", [texte(LIBELLE[e.famille])]),
   ];
@@ -288,7 +291,7 @@ function etapesReconnaissance(e: T): EtapeCorrection[] {
 // ---------------------------------------------------------------------------------------------
 
 const UTILISE_SOLUTIONS = "On donne à k des valeurs entières successives dans chaque série et on garde les valeurs de [0 ; 2π[ (0 compris, 2π exclu), chacune une seule fois.";
-const UTILISE_ISOLER = `Dans chaque série, on fait passer la constante de l'argument dans l'autre membre, puis on divise tout par le coefficient de x — la constante et la période ${COURS_EQUATIONS}.`;
+const UTILISE_ISOLER = `Dans chaque série, on fait passer la constante de l'argument dans l'autre membre, puis on divise tout par le coefficient de x — la constante et la période ${COURS_EQUATION_ARGUMENT}.`;
 
 interface BlocSeries {
   label: string;
@@ -424,14 +427,14 @@ function correctionProduit(e: ExerciceProduitFacteurs): EtapeCorrection[] {
     }
   });
   etapes.push(
-    utilise(sSep, [texte(`Un produit est nul si et seulement si l'un de ses facteurs est nul ${COURS_EQUATIONS} : `), latex("A\\cdot B=0\\iff A=0\\ \\text{ou}\\ B=0"), texte(".")]),
+    utilise(sSep, [texte(`Un produit est nul si et seulement si l'un de ses facteurs est nul ${COURS_EQUATIONS_TRANSFORMER} : `), latex("A\\cdot B=0\\iff A=0\\ \\text{ou}\\ B=0"), texte(".")]),
     calcul(sSep, lignesSep),
     resultat(sSep, ouLatex(formatAideSepararFacteursNiveau2Latex(e))),
   );
   if (e.sousCas === "factoree") etapes.push(piege(sSep, [texte("Un produit nul donne deux équations à résoudre séparément, puis on réunit leurs solutions.")]));
   // Arguments
   const sArg = lettre(e, "argumentProduit");
-  etapes.push(utilise(sArg, [texte(`Pour chaque équation, la formule du cours ${COURS_EQUATIONS} : deux séries pour sin et cos (une seule pour la valeur ±1), une seule pour tan, aucune si la valeur visée n'est pas dans [−1 ; 1].`)]));
+  etapes.push(utilise(sArg, [texte(`Pour chaque équation, la formule du cours ${COURS_EQUATIONS_BASE} : deux séries pour sin et cos (une seule pour la valeur ±1), une seule pour tan, aucune si la valeur visée n'est pas dans [−1 ; 1].`)]));
   facteurs.forEach((f, i) => etapes.push(calcul(sArg, lignesArgument(f, alphas[i]!), [latex(dfrac(formatEquationEnonceLatex(f)))], nomEq[i])));
   const termesArg = facteurs.flatMap((f) => (f.aucuneSolution ? [] : formatTermesArgumentDirecteLatex(f)));
   etapes.push(resultat(sArg, termesArg.length ? ouLatex(termesArg) : [texte("Aucune série.")]));
@@ -482,7 +485,7 @@ function correctionPythagoricienne(e: ExercicePythagoricienne): EtapeCorrection[
   const remplace = somme([`${-alpha === -1 ? "-" : `${-alpha}`}\\left(1-${cible2}\\right)`, terme(beta, cible), terme(alpha + gamma, "")]);
   const distribue = somme([`${-alpha}`, terme(alpha, cible2), terme(beta, cible), terme(alpha + gamma, "")]);
   etapes.push(
-    utilise(sb, [texte(`La relation fondamentale ${COURS_EQUATIONS} donne `), latex(`${autre2}=1-${cible2}`), texte(" : on remplace, puis on développe et on réduit.")]),
+    utilise(sb, [texte(`La relation fondamentale ${COURS_EQUATIONS_TRANSFORMER} donne `), latex(`${autre2}=1-${cible2}`), texte(" : on remplace, puis on développe et on réduit.")]),
     calcul(sb, [
       ligne(formatEnonceMixteLatex(e).replace(/\s*=\s*/, "="), "équation de départ"),
       ligne(`${remplace}=0`, [texte("on remplace "), latex(autre2), texte(" par "), latex(`1-${cible2}`)]),
@@ -520,7 +523,7 @@ function correctionPythagoricienne(e: ExercicePythagoricienne): EtapeCorrection[
   );
   // d) retour à x
   const sd = "d";
-  etapes.push(utilise(sd, [texte(`${fc === "cos" ? "Un cosinus" : "Un sinus"} est toujours compris entre −1 et 1 : une racine hors de [−1 ; 1] est rejetée ; pour les autres, on résout ${fc}(x) = t avec la formule du cours ${COURS_EQUATIONS}.`)]));
+  etapes.push(utilise(sd, [texte(`${fc === "cos" ? "Un cosinus" : "Un sinus"} est toujours compris entre −1 et 1 : une racine hors de [−1 ; 1] est rejetée ; pour les autres, on résout ${fc}(x) = t avec la formule du cours ${COURS_EQUATIONS_BASE}.`)]));
   const seriesRacines: BlocSeries[] = [];
   [e.racine1, e.racine2].forEach((r, i) => {
     const nomT = `t_${i + 1}`;
@@ -564,7 +567,7 @@ function correctionEgalite(e: ExerciceEgaliteExpressions): EtapeCorrection[] {
   const sb = "b";
   const identite = tan ? `-\\tan\\left(${argB}\\right)=\\tan\\left(-${bPar}\\right)` : `${fnB}\\left(${argB}\\right)=${fnCible}\\left(\\dfrac{\\pi}{2}-${bPar}\\right)`;
   etapes.push(
-    utilise(sb, tan ? [texte(`La tangente est impaire ${COURS_EQUATIONS} : `), latex("-\\tan\\theta=\\tan(-\\theta)"), texte(".")] : [texte(`Deux angles complémentaires ${COURS_EQUATIONS} : `), latex(e.identite === "cosVersCos" ? "\\sin\\theta=\\cos\\left(\\dfrac{\\pi}{2}-\\theta\\right)" : "\\cos\\theta=\\sin\\left(\\dfrac{\\pi}{2}-\\theta\\right)"), texte(".")]),
+    utilise(sb, tan ? [texte(`La tangente est impaire ${COURS_EQUATIONS_TRANSFORMER} : `), latex("-\\tan\\theta=\\tan(-\\theta)"), texte(".")] : [texte(`Deux angles complémentaires ${COURS_EQUATIONS_TRANSFORMER} : `), latex(e.identite === "cosVersCos" ? "\\sin\\theta=\\cos\\left(\\dfrac{\\pi}{2}-\\theta\\right)" : "\\cos\\theta=\\sin\\left(\\dfrac{\\pi}{2}-\\theta\\right)"), texte(".")]),
     calcul(sb, [
       ligne(dfrac(formatEnonceEgaliteLatex(e)).replace(/\s*=\s*/, "="), "équation de départ"),
       ligne(identite, tan ? "la tangente est impaire" : "angles complémentaires"),
@@ -609,7 +612,7 @@ function correctionEgalite(e: ExerciceEgaliteExpressions): EtapeCorrection[] {
     famille("2ᵉ série", droite, debut, e.branches[1]!);
   }
   etapes.push(
-    utilise(sc, [texte(`Deux ${tan ? "tangentes" : e.identite === "cosVersCos" ? "cosinus" : "sinus"} égaux ${COURS_EQUATIONS} : `), ...formulesOu(tan ? ["\\tan A=\\tan B\\iff A=B+k\\pi"] : e.identite === "cosVersCos" ? ["\\cos A=\\cos B\\iff A=B+2k\\pi", "A=-B+2k\\pi"] : ["\\sin A=\\sin B\\iff A=B+2k\\pi", "A=\\pi-B+2k\\pi"]), texte(" ; dans chaque série, on isole x.")]),
+    utilise(sc, [texte(`Deux ${tan ? "tangentes" : e.identite === "cosVersCos" ? "cosinus" : "sinus"} égaux ${COURS_EQUATIONS_TRANSFORMER} : `), ...formulesOu(tan ? ["\\tan A=\\tan B\\iff A=B+k\\pi"] : e.identite === "cosVersCos" ? ["\\cos A=\\cos B\\iff A=B+2k\\pi", "A=-B+2k\\pi"] : ["\\sin A=\\sin B\\iff A=B+2k\\pi", "A=\\pi-B+2k\\pi"]), texte(" ; dans chaque série, on isole x.")]),
     ...blocs.map((b) => calcul(sc, b.lignes, [], b.label)),
     resultat(sc, ouLatex(formatAideResoudreEgaliteNiveau2Latex(e))),
   );

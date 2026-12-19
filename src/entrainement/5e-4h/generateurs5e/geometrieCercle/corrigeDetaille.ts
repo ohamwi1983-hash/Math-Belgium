@@ -5,8 +5,6 @@ import type { PhaseGeometrieCercle } from "../../moteur5e/typesGeometrieCercle";
 import { construireSvgGeometrieCercle } from "../../export5e/svgGraphGeometrieCercle";
 import { formatValeurPhaseLatex, phasesDuScenario, texteAideNiveau2 } from "../../ui5e/formatGeometrieCercle";
 import {
-  COURS_ARCS,
-  COURS_GEOMETRIE_CERCLE,
   FORMULE_DEG_VERS_RAD,
   approche,
   demiCarreLatex,
@@ -23,6 +21,9 @@ import {
   q,
   sansDoublons,
   type Q,
+  COURS_ARC_SECTEUR,
+  COURS_RADIAN,
+  COURS_PROBLEMES_CERCLE,
 } from "../../ui5e/corrigeTrigonometrie1";
 
 /**
@@ -48,9 +49,9 @@ export function lettreGeometrieCercle(e: ExerciceGeometrieCercle, phase: PhaseGe
 
 const resultatPhase = (sq: string, e: ExerciceGeometrieCercle, phase: PhaseGeometrieCercle) => resultat(sq, [f(formatValeurPhaseLatex(e, phase))]);
 
-const UTILISE_SECTEUR: FragmentConsigne[] = [t("Aire d'un secteur circulaire, θ en radians : "), f("A=\\dfrac{1}{2}r^2\\theta"), t(` ${COURS_ARCS}.`)];
-const UTILISE_TRIANGLE: FragmentConsigne[] = [t("Aire d'un triangle à partir de deux côtés (deux rayons r) et de l'angle compris θ : "), f("A=\\dfrac{1}{2}r^2\\sin\\theta"), t(` ${COURS_GEOMETRIE_CERCLE}.`)];
-const UTILISE_SEGMENT: FragmentConsigne[] = [t("Le triangle est contenu dans le secteur : segment = secteur − triangle, soit "), f("A_{segment}=\\dfrac{1}{2}r^2(\\theta-\\sin\\theta)"), t(` ${COURS_GEOMETRIE_CERCLE}.`)];
+const UTILISE_SECTEUR: FragmentConsigne[] = [t("Aire d'un secteur circulaire, θ en radians : "), f("A=\\dfrac{1}{2}r^2\\theta"), t(` ${COURS_ARC_SECTEUR}.`)];
+const UTILISE_TRIANGLE: FragmentConsigne[] = [t("Aire d'un triangle à partir de deux côtés (deux rayons r) et de l'angle compris θ : "), f("A=\\dfrac{1}{2}r^2\\sin\\theta"), t(` ${COURS_PROBLEMES_CERCLE}.`)];
+const UTILISE_SEGMENT: FragmentConsigne[] = [t("Le triangle est contenu dans le secteur : segment = secteur − triangle, soit "), f("A_{segment}=\\dfrac{1}{2}r^2(\\theta-\\sin\\theta)"), t(` ${COURS_PROBLEMES_CERCLE}.`)];
 
 function utiliseCosinus(indice: string): FragmentConsigne[] {
   const r = indice ? `r_${indice}` : "r";
@@ -60,7 +61,7 @@ function utiliseCosinus(indice: string): FragmentConsigne[] {
     f(`c^2=${r}^2+${r}^2-2${r}^2\\cos ${th}`),
     t(", d'où "),
     f(`\\cos ${th}=\\dfrac{2${r}^2-c^2}{2${r}^2}`),
-    t(`, puis la touche cos⁻¹ de la calculatrice en mode radian ${COURS_GEOMETRIE_CERCLE}.`),
+    t(`, puis la touche cos⁻¹ de la calculatrice en mode radian ${COURS_PROBLEMES_CERCLE}.`),
   ];
 }
 
@@ -75,7 +76,7 @@ function etapesSecteurBalaye(e: ExerciceSecteurBalaye): EtapeCorrection[] {
   const balayee = q(A1.n * A2.d - A2.n * A1.d, A1.d * A2.d);
   const valeurA = (x: Q) => (x.n * Math.PI) / x.d;
   return [
-    { ...utilise("a", [t("Conversion des degrés en radians : "), f(FORMULE_DEG_VERS_RAD), t(` ${COURS_ARCS}.`)]), figureHtml: construireSvgGeometrieCercle(e) },
+    { ...utilise("a", [t("Conversion des degrés en radians : "), f(FORMULE_DEG_VERS_RAD), t(` ${COURS_RADIAN}.`)]), figureHtml: construireSvgGeometrieCercle(e) },
     calcul("a", [...lignesDegresVersRadians(e.thetaDeg), ligne(`\\approx ${approche(e.thetaRad, 1)}`, jf("arrondi au dixième ; on garde la valeur exacte ", { l: piQ(theta) }, " pour la suite"))]),
     resultatPhase("a", e, "conversionRad"),
     utilise("b", UTILISE_SECTEUR),
@@ -180,7 +181,7 @@ function etapesLentille(e: ExerciceLentille): EtapeCorrection[] {
   return [
     ...etapesSegment(e, s1, nomsLentille(1), ["a", "b", "c", "d"]),
     ...etapesSegment(e, s2, nomsLentille(2), ["e", "f", "g", "h"]),
-    utilise("i", [t("Les centres sont de part et d'autre de la corde commune : la lentille est la réunion des deux segments, qui ne se recouvrent pas "), t(`${COURS_GEOMETRIE_CERCLE}.`)]),
+    utilise("i", [t("Les centres sont de part et d'autre de la corde commune : la lentille est la réunion des deux segments, qui ne se recouvrent pas "), t(`${COURS_PROBLEMES_CERCLE}.`)]),
     calcul("i", [
       ligne("A_{lentille}=A_{segment,1}+A_{segment,2}", "on additionne les deux segments"),
       ligne(`\\approx ${approche(s1.aireSegment, 4)}+${approche(s2.aireSegment, 4)}`, "aires des étapes d et h, non arrondies au centième"),

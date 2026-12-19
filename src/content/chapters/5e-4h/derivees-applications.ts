@@ -633,7 +633,7 @@ export const deriveesApplications: ChapterContent = {
         { question: R`$\sqrt{15{,}98} = f(16+h)$ : que vaut h ?`, reponse: R`$h = -0{,}02$ : h garde son signe.` },
       ],
       utilise: [
-        { cible: '5e-4h/trigonometrie#arcs-secteurs', poids: 'utile', rappel: '1 radian intercepte un arc de longueur égale au rayon ; 360° correspondent à $2\\pi$ radians. $\\text{angle}_{rad} = \\text{angle}_{deg} \\times \\dfrac{\\pi}{180}$.' },
+        { cible: '5e-4h/trigonometrie#radian', poids: 'utile', rappel: '1 radian intercepte un arc de longueur égale au rayon ; 360° correspondent à $2\\pi$ radians. $\\text{angle}_{rad} = \\text{angle}_{deg} \\times \\dfrac{\\pi}{180}$.' },
       ],
       blocks: [
         { kind: 'subheading', text: 'La tangente, meilleure approximation de la courbe' },
@@ -947,7 +947,7 @@ export const deriveesApplications: ChapterContent = {
         { question: R`Où la tangente à $y = \sin x$ est-elle horizontale, entre 0 et $\pi$ ?`, reponse: R`En $x = \dfrac{\pi}{2}$, là où $(\sin x)' = \cos x$ vaut 0.` },
       ],
       utilise: [
-        { cible: '5e-4h/trigonometrie#arcs-secteurs', poids: 'utile', rappel: '1 radian intercepte un arc de longueur égale au rayon ; 360° correspondent à $2\\pi$ radians. $\\text{angle}_{rad} = \\text{angle}_{deg} \\times \\dfrac{\\pi}{180}$.' },
+        { cible: '5e-4h/trigonometrie#radian', poids: 'utile', rappel: '1 radian intercepte un arc de longueur égale au rayon ; 360° correspondent à $2\\pi$ radians. $\\text{angle}_{rad} = \\text{angle}_{deg} \\times \\dfrac{\\pi}{180}$.' },
       ],
       blocks: [
         {

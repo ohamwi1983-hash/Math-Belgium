@@ -5,7 +5,7 @@ import { ORDRE_PHASES_SINUSOIDE_GRAPHIQUE, type PhaseParametresSinusoideGraphiqu
 import type { RationnelPi } from "../parametresSinusoide/rationnelPi";
 import { additionnerRationnelPi, diviserParEntier, inverseRationnelPi, multiplierParEntier, multiplierRationnelPi, negatifRationnelPi, reduireRationnelPi } from "../parametresSinusoide/rationnelPi";
 import { formatChampParametreGraphiqueLatex, phaseRetenue, phiRetenu } from "../../ui5e/formatParametresSinusoideGraphique";
-import { avecFinale, COURS_LECTURE, finaliserCorrige, fr, q, qAdd, qSub, rpLatex, rpPar } from "../../ui5e/corrigeTrigonometrie2";
+import { avecFinale, finaliserCorrige, fr, q, qAdd, qSub, rpLatex, rpPar, COURS_LECTURE_GRAPHIQUE } from "../../ui5e/corrigeTrigonometrie2";
 
 /**
  * Corrigé détaillé « comme au tableau » de 5gen9 (paramètres d'une sinusoïde lus sur son graphique)
@@ -60,7 +60,7 @@ function etapesDecalage(e: E): EtapeCorrection[] {
     ligne(`=\\dfrac{${2 * e.b}}{2}`),
   ];
   const etapes: EtapeCorrection[] = [
-    utilise("a", [texte(`Le décalage vertical b est l'ordonnée de la ligne médiane, à mi-chemin entre le maximum et le minimum ${COURS_LECTURE} : `), latex("b=\\dfrac{\\max f+\\min f}{2}"), texte(".")]),
+    utilise("a", [texte(`Le décalage vertical b est l'ordonnée de la ligne médiane, à mi-chemin entre le maximum et le minimum ${COURS_LECTURE_GRAPHIQUE} : `), latex("b=\\dfrac{\\max f+\\min f}{2}"), texte(".")]),
     calcul("a", avecFinale(lignes, "=", `${e.b}`)),
     resultat("a", [latex(formatChampParametreGraphiqueLatex(e, "decalage"))]),
   ];
@@ -79,7 +79,7 @@ function etapesAmplitude(e: E): EtapeCorrection[] {
     ligne(`=\\dfrac{${fr(qSub(M, m))}}{2}`),
   ];
   return [
-    utilise("b", [texte(`L'amplitude est la distance entre un sommet et la ligne médiane, la moitié de l'écart entre le maximum et le minimum ${COURS_LECTURE} : `), latex("|A|=\\dfrac{\\max f-\\min f}{2}"), texte(".")]),
+    utilise("b", [texte(`L'amplitude est la distance entre un sommet et la ligne médiane, la moitié de l'écart entre le maximum et le minimum ${COURS_LECTURE_GRAPHIQUE} : `), latex("|A|=\\dfrac{\\max f-\\min f}{2}"), texte(".")]),
     calcul("b", avecFinale(lignes, "=", fr(A))),
     resultat("b", [latex(formatChampParametreGraphiqueLatex(e, "amplitude"))]),
     verification("b", [texte("Un sommet est à |A| au-dessus de la ligne médiane :")], [ligne(`b+|A|=${e.b}+${fr(A)}`), ligne(`=${fr(M)}`, "c'est bien le maximum lu")]),
@@ -90,7 +90,7 @@ function etapesAmplitude(e: E): EtapeCorrection[] {
 function etapesPeriode(e: E): EtapeCorrection[] {
   const [x1, x2] = maximums(e);
   return [
-    utilise("c", [texte(`La période T est la distance horizontale entre deux maximums consécutifs ${COURS_LECTURE}.`)]),
+    utilise("c", [texte(`La période T est la distance horizontale entre deux maximums consécutifs ${COURS_LECTURE_GRAPHIQUE}.`)]),
     calcul("c", [
       ligne(`x_1=${rpLatex(x1)}`, "lu sur le graphique : abscisse d'un maximum"),
       ligne(`x_2=${rpLatex(x2)}`, "lu sur le graphique : abscisse du maximum suivant"),
@@ -112,7 +112,7 @@ function etapesPulsation(e: E): EtapeCorrection[] {
     lignes.push(ligne(`=\\dfrac{${2 * T.denominateur}}{${T.numerateur}}`, "on simplifie par π"));
   }
   return [
-    utilise("d", [texte(`La pulsation se déduit de la période ${COURS_LECTURE} : `), latex("\\omega=\\dfrac{2\\pi}{T}"), texte(".")]),
+    utilise("d", [texte(`La pulsation se déduit de la période ${COURS_LECTURE_GRAPHIQUE} : `), latex("\\omega=\\dfrac{2\\pi}{T}"), texte(".")]),
     calcul("d", avecFinale(lignes, "=", rpLatex(omega), "on simplifie")),
     resultat("d", [latex(formatChampParametreGraphiqueLatex(e, "pulsation"))]),
     verification("d", [texte("Sur une période, l'argument ωx avance d'un tour :")], [ligne(`\\omega\\cdot T=${rpLatex(omega)}\\cdot ${rpPar(T)}`), ligne("=2\\pi")]),
@@ -123,7 +123,7 @@ function etapesFrequence(e: E): EtapeCorrection[] {
   const T = reduireRationnelPi(e.T);
   const f = inverseRationnelPi(T);
   return [
-    utilise("e", [texte(`La fréquence est l'inverse de la période ${COURS_LECTURE} : `), latex("f_{req}=\\dfrac{1}{T}"), texte(".")]),
+    utilise("e", [texte(`La fréquence est l'inverse de la période ${COURS_LECTURE_GRAPHIQUE} : `), latex("f_{req}=\\dfrac{1}{T}"), texte(".")]),
     calcul("e", avecFinale([ligne("f_{req}=\\dfrac{1}{T}", "formule du cours"), ligne(`=\\dfrac{1}{${rpLatex(T)}}`, "période lue à l'étape c")], "=", rpLatex(f))),
     resultat("e", [latex(formatChampParametreGraphiqueLatex(e, "frequence"))]),
   ];
@@ -133,7 +133,7 @@ function etapesPhi(e: E): EtapeCorrection[] {
   const x0 = phiRetenu(e);
   const [x1] = maximums(e);
   return [
-    utilise("f", [texte(`Le décalage horizontal Φ est l'abscisse x₀ d'un point où la courbe traverse sa ligne médiane en montant, juste après un minimum ${COURS_LECTURE}.`)]),
+    utilise("f", [texte(`Le décalage horizontal Φ est l'abscisse x₀ d'un point où la courbe traverse sa ligne médiane en montant, juste après un minimum ${COURS_LECTURE_GRAPHIQUE}.`)]),
     calcul("f", [
       ligne(`y=${e.b}`, "ligne médiane, trouvée à l'étape a"),
       ligne(`x_0=${rpLatex(x0)}`, "lu sur le graphique : la courbe traverse la ligne médiane en montant"),
@@ -177,7 +177,7 @@ function etapesPhase(e: E): EtapeCorrection[] {
   }
   const somme = additionnerRationnelPi(multiplierRationnelPi(omega, x0), retenu);
   return [
-    utilise("g", [texte(`En x₀, l'argument ωx + φ vaut 0 (passage ascendant), d'où la formule du cours ${COURS_LECTURE} : `), latex("\\varphi=-\\omega\\cdot x_0"), texte(", ramenée dans ]−π ; π] en ajoutant ou en retirant des tours de 2π.")]),
+    utilise("g", [texte(`En x₀, l'argument ωx + φ vaut 0 (passage ascendant), d'où la formule du cours ${COURS_LECTURE_GRAPHIQUE} : `), latex("\\varphi=-\\omega\\cdot x_0"), texte(", ramenée dans ]−π ; π] en ajoutant ou en retirant des tours de 2π.")]),
     calcul("g", lignes),
     resultat("g", [latex(formatChampParametreGraphiqueLatex(e, "dephasage"))]),
     verification("g", [texte("En x₀, l'argument doit être un multiple de 2π :")], [ligne(`\\omega\\cdot x_0+\\varphi=${rpLatex(omega)}\\cdot ${rpPar(x0)}+${rpPar(retenu)}`), ligne(`=${rpLatex(somme)}`, "multiple de 2π : sin s'annule et la courbe monte")]),

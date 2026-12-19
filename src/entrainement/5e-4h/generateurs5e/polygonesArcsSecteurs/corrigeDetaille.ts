@@ -11,7 +11,7 @@ import {
   formatSecteurMultiPasAttendueLatex,
   latexAideNiveau2,
 } from "../../ui5e/formatPolygonesArcsSecteurs";
-import { COURS_POLYGONES, approche, finaliserCorrige, jf, lignesArrondi, ligneSimplifierPi, piBrut, piQ, q, sansDoublons } from "../../ui5e/corrigeTrigonometrie1";
+import { approche, finaliserCorrige, jf, lignesArrondi, ligneSimplifierPi, piBrut, piQ, q, sansDoublons, COURS_FIGURES_COMPOSEES } from "../../ui5e/corrigeTrigonometrie1";
 import { aireCercle, aireSecteur, circonference, longueurArc } from "./index";
 
 /**
@@ -90,8 +90,8 @@ function etapesArc(e: ExercicePolygonesArcsSecteurs, phase: "arcElementaire" | "
   const lignesK: LigneCalcul[] = phase === "arcMultiPas" ? [ligne(`k=${k}`, "nombre de côtés du polygone couverts par l'arc")] : [];
   const utilisation: FragmentConsigne[] =
     phase === "arcElementaire"
-      ? [t(`Les ${n} sommets partagent le cercle en ${n} arcs égaux, d'angle au centre `), f(`\\dfrac{2\\pi}{${n}}`), t(" : l'arc entre deux sommets consécutifs vaut "), f(`\\dfrac{1}{${n}}`), t(` de la circonférence ${COURS_POLYGONES}.`)]
-      : [t(`L'arc couvre k côtés du polygone sur ${n} : son angle au centre vaut `), f(`k\\times\\dfrac{2\\pi}{${n}}`), t(", il représente "), f(`\\dfrac{k}{${n}}`), t(` de la circonférence ${COURS_POLYGONES}.`)];
+      ? [t(`Les ${n} sommets partagent le cercle en ${n} arcs égaux, d'angle au centre `), f(`\\dfrac{2\\pi}{${n}}`), t(" : l'arc entre deux sommets consécutifs vaut "), f(`\\dfrac{1}{${n}}`), t(` de la circonférence ${COURS_FIGURES_COMPOSEES}.`)]
+      : [t(`L'arc couvre k côtés du polygone sur ${n} : son angle au centre vaut `), f(`k\\times\\dfrac{2\\pi}{${n}}`), t(", il représente "), f(`\\dfrac{k}{${n}}`), t(` de la circonférence ${COURS_FIGURES_COMPOSEES}.`)];
   const etapes: EtapeCorrection[] = [
     utilise(sq, utilisation),
     calcul(sq, [
@@ -113,8 +113,8 @@ function etapesSecteur(e: ExercicePolygonesArcsSecteurs, phase: "secteurElementa
   const lignesK: LigneCalcul[] = phase === "secteurMultiPas" ? [ligne(`k=${k}`, "nombre de côtés du polygone couverts par le secteur")] : [];
   const utilisation: FragmentConsigne[] =
     phase === "secteurElementaire"
-      ? [t(`Les ${n} rayons menés aux sommets partagent le disque en ${n} secteurs égaux : le secteur entre deux sommets consécutifs vaut `), f(`\\dfrac{1}{${n}}`), t(` de l'aire du disque ${COURS_POLYGONES}.`)]
-      : [t(`Le secteur couvre k côtés du polygone sur ${n} : il vaut `), f(`\\dfrac{k}{${n}}`), t(` de l'aire du disque ${COURS_POLYGONES}.`)];
+      ? [t(`Les ${n} rayons menés aux sommets partagent le disque en ${n} secteurs égaux : le secteur entre deux sommets consécutifs vaut `), f(`\\dfrac{1}{${n}}`), t(` de l'aire du disque ${COURS_FIGURES_COMPOSEES}.`)]
+      : [t(`Le secteur couvre k côtés du polygone sur ${n} : il vaut `), f(`\\dfrac{k}{${n}}`), t(` de l'aire du disque ${COURS_FIGURES_COMPOSEES}.`)];
   const etapes: EtapeCorrection[] = [
     utilise(sq, utilisation),
     calcul(sq, [

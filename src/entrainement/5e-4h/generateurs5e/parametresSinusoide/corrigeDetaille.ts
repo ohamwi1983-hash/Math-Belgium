@@ -3,7 +3,7 @@ import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } f
 import type { ExerciceParametresSinusoide } from "../../core5e/parametresSinusoide.types";
 import { ORDRE_PHASES_SINUSOIDE, type PhaseParametresSinusoide } from "../../moteur5e/typesParametresSinusoide";
 import { formatAmplitudeAbsolueLatex, formatChampParametreLatex, formatFrequenceLatex, formatRationnelPiLatex } from "../../ui5e/formatParametresSinusoide";
-import { COURS_PARAMETRES, finaliserCorrige, jf, lignesFinRP, par, rpBrut, rpLatex, rpReduit, sansDoublons, type RP } from "../../ui5e/corrigeTrigonometrie1";
+import { finaliserCorrige, jf, lignesFinRP, par, rpBrut, rpLatex, rpReduit, sansDoublons, type RP, COURS_PARAMETRES_SINUSOIDE } from "../../ui5e/corrigeTrigonometrie1";
 
 /**
  * Corrigé détaillé « comme au tableau » de 5gen8 (paramètres d'une fonction sinusoïdale) — règle
@@ -59,7 +59,7 @@ function etapesAmplitude(e: E): EtapeCorrection[] {
   if (e.A.signe < 0) lignes.push(ligne(`|A|=\\left|${signe}\\right|`, "valeur absolue"), ligne(`=${abs}`, "on retire le signe"));
   else lignes.push(ligne(`|A|=${abs}`, "A est positif"));
   const etapes: EtapeCorrection[] = [
-    utilise(sq, [t("Dans "), f("f(x)=A\\sin(\\omega x+\\varphi)+b"), t(", l'amplitude est la valeur absolue du coefficient A placé devant le sinus : "), f("\\text{amplitude}=|A|"), t(` ${COURS_PARAMETRES}.`)]),
+    utilise(sq, [t("Dans "), f("f(x)=A\\sin(\\omega x+\\varphi)+b"), t(", l'amplitude est la valeur absolue du coefficient A placé devant le sinus : "), f("\\text{amplitude}=|A|"), t(` ${COURS_PARAMETRES_SINUSOIDE}.`)]),
     calcul(sq, lignes),
     etapeResultat(e, "amplitude"),
   ];
@@ -82,8 +82,8 @@ function etapesPulsation(e: E): EtapeCorrection[] {
     utilise(
       sq,
       avecParenthese
-        ? [t("Dans l'argument écrit "), f("\\omega(x-\\Phi)"), t(", la pulsation ω est le facteur placé devant la parenthèse "), t(`${COURS_PARAMETRES}.`)]
-        : [t("Dans l'argument écrit "), f("\\omega x+\\varphi"), t(", la pulsation ω est le coefficient de x "), t(`${COURS_PARAMETRES}.`)],
+        ? [t("Dans l'argument écrit "), f("\\omega(x-\\Phi)"), t(", la pulsation ω est le facteur placé devant la parenthèse "), t(`${COURS_PARAMETRES_SINUSOIDE}.`)]
+        : [t("Dans l'argument écrit "), f("\\omega x+\\varphi"), t(", la pulsation ω est le coefficient de x "), t(`${COURS_PARAMETRES_SINUSOIDE}.`)],
     ),
     calcul(sq, [ligne(`\\omega=${rpLatex(omega)}`, justif)]),
     etapeResultat(e, "pulsation"),
@@ -110,7 +110,7 @@ function etapesPeriode(e: E): EtapeCorrection[] {
   const omega = rp(e.B);
   const T = formatRationnelPiLatex(e.T);
   return [
-    utilise(sq, [t("Période d'une sinusoïde : "), f("T=\\dfrac{2\\pi}{\\omega}"), t(` ${COURS_PARAMETRES}.`)]),
+    utilise(sq, [t("Période d'une sinusoïde : "), f("T=\\dfrac{2\\pi}{\\omega}"), t(` ${COURS_PARAMETRES_SINUSOIDE}.`)]),
     calcul(sq, lignesPeriode(omega)),
     etapeResultat(e, "periode"),
     verification(sq, [t("Sur une période, l'argument augmente d'un tour complet :")], [ligne(`\\omega T=${par(rpLatex(omega))}\\times ${T}`), ligne("=2\\pi", "un tour ✓")]),
@@ -120,7 +120,7 @@ function etapesPeriode(e: E): EtapeCorrection[] {
 function etapesFrequence(e: E): EtapeCorrection[] {
   const sq = "d";
   return [
-    utilise(sq, [t("La fréquence est l'inverse de la période : "), f("f_{req}=\\dfrac{1}{T}"), t(` ${COURS_PARAMETRES}.`)]),
+    utilise(sq, [t("La fréquence est l'inverse de la période : "), f("f_{req}=\\dfrac{1}{T}"), t(` ${COURS_PARAMETRES_SINUSOIDE}.`)]),
     calcul(sq, sansDoublons([ligne("f_{req}=\\dfrac{1}{T}", "inverse de la période"), ligne(`=\\dfrac{1}{${formatRationnelPiLatex(e.T)}}`, "on remplace T"), ligne(`=${formatFrequenceLatex(e)}`)])),
     etapeResultat(e, "frequence"),
   ];
@@ -141,7 +141,7 @@ function etapesDephasage(e: E): EtapeCorrection[] {
   const C = rp(e.C);
   if (e.forme === "developpee") {
     return [
-      utilise(sq, [t("Dans l'argument écrit "), f("\\omega x+\\varphi"), t(", le déphasage φ est la constante ajoutée "), t(`${COURS_PARAMETRES}.`)]),
+      utilise(sq, [t("Dans l'argument écrit "), f("\\omega x+\\varphi"), t(", le déphasage φ est la constante ajoutée "), t(`${COURS_PARAMETRES_SINUSOIDE}.`)]),
       calcul(sq, [ligne(`\\varphi=${rpLatex(C)}`, estNul(C) ? "aucune constante dans l'argument" : "constante ajoutée dans l'argument")]),
       etapeResultat(e, "dephasage"),
     ];
@@ -155,7 +155,7 @@ function etapesDephasage(e: E): EtapeCorrection[] {
     lignes.push(...lignesFinRP(-omega.numerateur * phi.numerateur, omega.denominateur * phi.denominateur, 1, "on multiplie"));
   }
   return [
-    utilise(sq, [t("On développe l'argument : "), f("\\omega(x-\\Phi)=\\omega x-\\omega\\Phi"), t(", donc "), f("\\varphi=-\\omega\\Phi"), t(` ${COURS_PARAMETRES}.`)]),
+    utilise(sq, [t("On développe l'argument : "), f("\\omega(x-\\Phi)=\\omega x-\\omega\\Phi"), t(", donc "), f("\\varphi=-\\omega\\Phi"), t(` ${COURS_PARAMETRES_SINUSOIDE}.`)]),
     calcul(sq, sansDoublons(lignes)),
     etapeResultat(e, "dephasage"),
   ];
@@ -168,7 +168,7 @@ function etapesPhi(e: E): EtapeCorrection[] {
   const phi = rp(e.phi);
   if (e.forme === "prefactorisee") {
     return [
-      utilise(sq, [t("Dans l'argument écrit "), f("\\omega(x-\\Phi)"), t(", le décalage horizontal Φ est le nombre soustrait à x "), t(`${COURS_PARAMETRES}.`)]),
+      utilise(sq, [t("Dans l'argument écrit "), f("\\omega(x-\\Phi)"), t(", le décalage horizontal Φ est le nombre soustrait à x "), t(`${COURS_PARAMETRES_SINUSOIDE}.`)]),
       calcul(sq, lignesLectureParenthese(phi)),
       etapeResultat(e, "phi"),
       piege(sq, [t("Le signe se lit dans l'écriture "), f("x-\\Phi"), t(" : une parenthèse « x + k » correspond à "), f("\\Phi=-k"), t(".")]),
@@ -188,7 +188,7 @@ function etapesPhi(e: E): EtapeCorrection[] {
     } else lignes.push(...lignesFinRP(N, D, 1, "on multiplie"));
   }
   const etapes: EtapeCorrection[] = [
-    utilise(sq, [t("On met ω en évidence : "), f("\\omega x+\\varphi=\\omega\\left(x+\\dfrac{\\varphi}{\\omega}\\right)"), t(", donc "), f("\\Phi=-\\dfrac{\\varphi}{\\omega}"), t(` ${COURS_PARAMETRES}.`)]),
+    utilise(sq, [t("On met ω en évidence : "), f("\\omega x+\\varphi=\\omega\\left(x+\\dfrac{\\varphi}{\\omega}\\right)"), t(", donc "), f("\\Phi=-\\dfrac{\\varphi}{\\omega}"), t(` ${COURS_PARAMETRES_SINUSOIDE}.`)]),
     calcul(sq, sansDoublons(lignes)),
     etapeResultat(e, "phi"),
   ];
@@ -200,7 +200,7 @@ function etapesPhi(e: E): EtapeCorrection[] {
 function etapesDecalage(e: E): EtapeCorrection[] {
   const sq = "g";
   const etapes: EtapeCorrection[] = [
-    utilise(sq, [t("Le décalage vertical b est le terme constant ajouté après le sinus, avec son signe "), t(`${COURS_PARAMETRES}.`)]),
+    utilise(sq, [t("Le décalage vertical b est le terme constant ajouté après le sinus, avec son signe "), t(`${COURS_PARAMETRES_SINUSOIDE}.`)]),
     calcul(sq, [ligne(`b=${e.b}`, e.b === 0 ? "aucun terme constant après le sinus" : "terme constant ajouté après le sinus")]),
     etapeResultat(e, "decalage"),
   ];
