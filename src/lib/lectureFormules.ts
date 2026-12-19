@@ -860,6 +860,16 @@ class Lecteur {
     return [nom, ',', ...mots, ',', `fin de ${nom}`]
   }
 
+  /** `f + g`, `f - g`, `f\cdot g`, `\dfrac{f}{g}` : des lettres de fonctions (f, g, h, u, v) reliées par une opération. */
+  operationDeFonctions(corps: Noeud[]): boolean {
+    const utiles = corps.filter((x) => x.k !== 'esp')
+    const lettre = (x: Noeud | undefined) => !!x && x.k === 'id' && /^[fghuv]$/.test(x.v)
+    if (utiles.length === 1 && utiles[0].k === 'frac' && !utiles[0].binom)
+      return utiles[0].num.length === 1 && lettre(utiles[0].num[0]) && utiles[0].den.length === 1 && lettre(utiles[0].den[0])
+    return utiles.length === 3 && lettre(utiles[0]) && lettre(utiles[2]) &&
+      utiles[1].k === 'sym' && ['+', '-', 'cdot'].includes(utiles[1].v)
+  }
+
   unites(noeuds: Noeud[], ctx: Contexte): Unite[] {
     const u: Unite[] = []
     let i = 0
@@ -912,6 +922,14 @@ class Lecteur {
         n.corps.some((x) => x.k === 'sym' && x.v === 'circ')) {
         const arg = this.lire(suivant.corps, ctx)
         ajouter({ type: 'atome', mots: [...this.lire(n.corps, ctx), 'de', ...(this.unitesSimples(this.unites(suivant.corps, ctx)) ? arg : this.entreParentheses(arg))], appel: true })
+        i += 1 + saut
+        continue
+      }
+      // --- (f + g)(x), (f·g)(x), (f/g)(x) : opération sur des fonctions NOMMÉES (f, g, h, u, v), puis une variable
+      //     simple → « parenthèse, f plus g, fin de parenthèse, de x » (et non « fois x »).
+      if (n.k === 'cloture' && n.g === '(' && suivant && suivant.k === 'cloture' && suivant.g === '(' &&
+        this.operationDeFonctions(n.corps) && this.unitesSimples(this.unites(suivant.corps, ctx))) {
+        ajouter({ type: 'atome', mots: [...this.entreParentheses(this.lire(n.corps, ctx)), ',', 'de', ...this.lire(suivant.corps, ctx)], appel: true })
         i += 1 + saut
         continue
       }

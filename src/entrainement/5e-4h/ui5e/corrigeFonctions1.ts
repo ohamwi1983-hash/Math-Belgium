@@ -12,7 +12,8 @@ import { q, qVal, sansDoublons, type Q } from "./corrigeTrigonometrie1";
  * `.claude/rules/feuilles-evaluations.md`, section « Corrigé détaillé — comme au tableau ». SANS
  * `docx` : importé par les générateurs interactifs ET par les adaptateurs.
  *
- * - Renvois au cours (`COURS_*`, numéros `number` des sections de `content/chapters/5e-4h/fonctions-composees.ts`).
+ * - Renvois au cours (`COURS_*`, numéros `number` des sections de `content/chapters/5e-4h/fonctions-composees.ts`,
+ *   redécoupé le 19/12/2026 en 10 points).
  * - Nombres et ensembles écrits avec les MÊMES fonctions que l'écran (`formatValeurLatex`,
  *   `formatEnsembleReelLatex`, `formatPolynomeLatex`).
  * - Conditions résolues en chaîne d'équivalences « ⟺ », une transformation par ligne (on retire,
@@ -20,11 +21,22 @@ import { q, qVal, sansDoublons, type Q } from "./corrigeTrigonometrie1";
  *   l'extérieur des racines ».
  */
 
+/* Renvois vers les points du cours 5e (4h) « Fonctions : rappels et compléments » (redécoupage du 19/12/2026 : 10 points,
+ * un renvoi par point, choisi PAR SENS dans chaque corrigé). */
+export const COURS_VOCABULAIRE_FONCTION = "(cours, point 1)";
+export const COURS_DOMAINE_DEFINITION = "(cours, point 2)";
+export const COURS_COMPOSER_DEUX = "(cours, point 3)";
+export const COURS_ORDRE_COMPOSITION = "(cours, point 4)";
+export const COURS_DECOMPOSER_FONCTION = "(cours, point 5)";
+export const COURS_DOMAINE_COMPOSEE = "(cours, point 6)";
+export const COURS_LECTURE_COMPOSEE = "(cours, point 7)";
+export const COURS_ISOLER_REINJECTER = "(cours, point 8)";
+export const COURS_OPERATIONS_FONCTIONS = "(cours, point 9)";
+export const COURS_COUT_RECETTE = "(cours, point 10)";
+/* Anciennes constantes gardées pour les SEULES copies 5e (6h) qui les importent (56gen1 domaine de définition,
+ * 56gen2 décomposition) : leurs numéros visent leur propre chapitre. Ne plus les employer en 5e (4h). */
 export const COURS_DOMAINE = "(cours, point 1)";
 export const COURS_DECOMPOSER = "(cours, point 2)";
-export const COURS_COMPOSER = "(cours, point 3)";
-export const COURS_GRAPHIQUE = "(cours, point 4)";
-export const COURS_CONTEXTE = "(cours, point 5)";
 
 export type Fragments = FragmentConsigne[];
 export const t = texte;

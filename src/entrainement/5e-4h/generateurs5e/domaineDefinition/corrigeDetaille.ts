@@ -6,7 +6,7 @@ import type { ExerciceDomaineDefinition, ExerciceFractionSousRacine, SlotCE } fr
 import { phaseApresCE } from "../../moteur5e/typesDomaineDefinition";
 import { formatConditionsLatex, formatConditionsToujoursVraiesLatex, formatDomfLatex, formatEnsembleReelLatex, formatResolutionAttendueLatex, formatSlotConditionLatex, formatValeurLatex } from "../../ui5e/formatDomaineDefinition";
 import { finaliserCorrige } from "../../ui5e/corrigeTrigonometrie1";
-import { COURS_DOMAINE, accoladesLatex, degre, ensFacteur, ensLatex, etListe, jf, lignesCondition, nb, substituer, t, f, valeurPoly, type Fragments, type Rel } from "../../ui5e/corrigeFonctions1";
+import { COURS_DOMAINE_DEFINITION, accoladesLatex, degre, ensFacteur, ensLatex, etListe, jf, lignesCondition, nb, substituer, t, f, valeurPoly, type Fragments, type Rel } from "../../ui5e/corrigeFonctions1";
 import { normaliserLimites } from "../../../../lib/notationLog";
 
 /**
@@ -72,7 +72,7 @@ function etapeConditions(e: ExerciceDomaineDefinition, l: string): EtapeCorrecti
   if (e.famille === "pasDeCE") {
     const racine = e.raison === "racineImpaire";
     return [
-      utilise(l, [t(`Les deux opérations à surveiller sont la division (dénominateur non nul) et la racine d'indice pair (radicande positif ou nul) ; ${racine ? "une racine d'indice impair" : "une valeur absolue"} existe pour tout réel ${COURS_DOMAINE}.`)]),
+      utilise(l, [t(`Les deux opérations à surveiller sont la division (dénominateur non nul) et la racine d'indice pair (radicande positif ou nul) ; ${racine ? "une racine d'indice impair" : "une valeur absolue"} existe pour tout réel ${COURS_DOMAINE_DEFINITION}.`)]),
       calcul(l, [ligne(`${e.argumentLatex}\\in\\mathbb{R}`, racine ? "une racine d'indice impair accepte tout réel, même négatif" : "la valeur absolue de tout réel existe")], [t("Aucune division par une expression en x, aucune racine d'indice pair :")]),
       resultat(l, [t("Aucune condition d'existence.")]),
       piege(l, [t(racine ? "Ne pas écrire de condition « ≥ 0 » : la racine cubique (ou cinquième) d'un nombre négatif existe." : "Ne pas inventer de condition : une valeur absolue est définie pour tout réel.")]),
@@ -91,7 +91,7 @@ function etapeConditions(e: ExerciceDomaineDefinition, l: string): EtapeCorrecti
             : "radicande d'une racine paire : positif ou nul";
     return ligne(formatSlotConditionLatex(slot), j);
   });
-  const utiliseFr: Fragments = [t(`Un dénominateur ne vaut jamais 0 ; le radicande d'une racine d'indice pair est positif ou nul — strictement positif si la racine est au dénominateur. Une condition par opération à surveiller ${COURS_DOMAINE}.`)];
+  const utiliseFr: Fragments = [t(`Un dénominateur ne vaut jamais 0 ; le radicande d'une racine d'indice pair est positif ou nul — strictement positif si la racine est au dénominateur. Une condition par opération à surveiller ${COURS_DOMAINE_DEFINITION}.`)];
   const intro: Fragments =
     e.famille === "fractionSousRacine"
       ? [t("Le quotient sous la racine doit être positif ou nul, ET son dénominateur non nul (deux conditions) :")]
@@ -158,7 +158,7 @@ function etapeResolution(e: ExerciceDomaineDefinition, l: string): EtapeCorrecti
     const pieges: EtapeCorrection[] = [];
     if (degre(radicande.coeffs) === 1 && (radicande.coeffs[1] ?? 0) < 0) pieges.push(piege(l, [t("En divisant par le coefficient négatif de x, le sens de l'inégalité change.")]));
     return [
-      utilise(l, [t(`On résout chaque condition séparément : une inéquation pour le radicande, une équation à exclure pour le dénominateur ${COURS_DOMAINE}.`)]),
+      utilise(l, [t(`On résout chaque condition séparément : une inéquation pour le radicande, une équation à exclure pour le dénominateur ${COURS_DOMAINE_DEFINITION}.`)]),
       calcul(l, n.lignes, [], "Radicande"),
       calcul(l, d.lignes, [], "Dénominateur"),
       resultat(l, etListe(formatResolutionAttendueLatex(e) ?? [])),
@@ -169,7 +169,7 @@ function etapeResolution(e: ExerciceDomaineDefinition, l: string): EtapeCorrecti
     const lignesN = lignesRacines(e.numerateur, e.numerateurLatex);
     const lignesD = lignesRacines(e.denominateur, e.denominateurLatex);
     return [
-      utilise(l, [t(`Signe d'un quotient : tableau de signes du numérateur et du dénominateur ; le quotient n'existe pas là où le dénominateur s'annule ${COURS_DOMAINE}.`)]),
+      utilise(l, [t(`Signe d'un quotient : tableau de signes du numérateur et du dénominateur ; le quotient n'existe pas là où le dénominateur s'annule ${COURS_DOMAINE_DEFINITION}.`)]),
       calcul(l, lignesN, [], "Numérateur"),
       calcul(l, lignesD, e.denominateurSansRacineReelle ? [t("Le dénominateur ne s'annule jamais : il garde le signe de son coefficient de "), f("x^2"), t(".")] : [], "Dénominateur"),
       { ...resultat(l, [t("Tableau de signes du quotient (valeurs remarquables "), ...etListe(e.racines.map((r) => `x=${nb(r)}`)), t(") :")]), figureHtml: tableauSignesHtml(e) },
@@ -187,7 +187,7 @@ function etapeDomaine(e: ExerciceDomaineDefinition, l: string, avecResolution: b
   const res = resultat(l, [f(formatDomfLatex(e.domf))]);
   if (e.famille === "pasDeCE") {
     return [
-      utilise(l, [t("Sans condition d'existence, "), f("f(x)"), t(` se calcule pour tout réel ${COURS_DOMAINE}.`)]),
+      utilise(l, [t("Sans condition d'existence, "), f("f(x)"), t(` se calcule pour tout réel ${COURS_DOMAINE_DEFINITION}.`)]),
       calcul(l, [ligne(`\\operatorname{dom}f=\\mathbb{R}`, "aucune valeur à exclure")]),
       res,
     ];
@@ -200,7 +200,7 @@ function etapeDomaine(e: ExerciceDomaineDefinition, l: string, avecResolution: b
       ligne(`=${formatEnsembleReelLatex(e.domf)}`, dedans ? jf("on retire ", { l: nb(d) }, ", qui est dans l'intervalle") : jf({ l: nb(d) }, " n'est pas dans l'intervalle : rien à retirer")),
     ];
     return [
-      utilise(l, [t(`Le domaine est l'intersection des solutions des deux conditions ${COURS_DOMAINE}.`)]),
+      utilise(l, [t(`Le domaine est l'intersection des solutions des deux conditions ${COURS_DOMAINE_DEFINITION}.`)]),
       calcul(l, lignes),
       res,
       verification(l, [t("Au dénominateur : "), f(`${substituer(e.slots[1]!.latex, d)}=0`), t(" : la valeur "), f(nb(d)), t(" est bien exclue.")]),
@@ -221,7 +221,7 @@ function etapeDomaine(e: ExerciceDomaineDefinition, l: string, avecResolution: b
         : [ligne(`\\operatorname{dom}f=${ensLatex(e.domf)}`, "la seconde condition est toujours vraie")]),
     ];
     return [
-      utilise(l, [t(`On garde les zones où le quotient est positif ou nul, sans les valeurs qui annulent le dénominateur ${COURS_DOMAINE}.`)]),
+      utilise(l, [t(`On garde les zones où le quotient est positif ou nul, sans les valeurs qui annulent le dénominateur ${COURS_DOMAINE_DEFINITION}.`)]),
       calcul(l, lignes),
       res,
       piege(l, [t("Les valeurs qui annulent le dénominateur sont exclues (crochet ouvert), celles qui annulent seulement le numérateur sont incluses.")]),
@@ -232,7 +232,7 @@ function etapeDomaine(e: ExerciceDomaineDefinition, l: string, avecResolution: b
     const n = lignesCondition(e.numerateur, e.numerateurLatex, ">");
     const d = lignesCondition(e.denominateur, e.denominateurLatex, ">");
     return [
-      utilise(l, [t("Un trinôme sans racine ("), f("\\Delta<0"), t(") garde le signe de son coefficient de "), f("x^2"), t(` ; un quotient de deux nombres positifs est positif ${COURS_DOMAINE}.`)]),
+      utilise(l, [t("Un trinôme sans racine ("), f("\\Delta<0"), t(") garde le signe de son coefficient de "), f("x^2"), t(` ; un quotient de deux nombres positifs est positif ${COURS_DOMAINE_DEFINITION}.`)]),
       calcul(l, n.lignes, [], "Numérateur"),
       calcul(l, d.lignes, [], "Dénominateur"),
       calcul(l, [ligne(`\\dfrac{${e.numerateurLatex}}{${e.denominateurLatex}}>0`, "quotient de deux nombres positifs, pour tout réel"), ligne(`\\operatorname{dom}f=\\mathbb{R}`, "les deux conditions sont toujours vraies")], [], "Conclusion"),
@@ -247,10 +247,10 @@ function etapeDomaine(e: ExerciceDomaineDefinition, l: string, avecResolution: b
     utilise(l, [
       t(
         relSlot(slot) === "≠"
-          ? `On cherche les valeurs qui annulent le dénominateur, puis on les exclut ${COURS_DOMAINE}.`
+          ? `On cherche les valeurs qui annulent le dénominateur, puis on les exclut ${COURS_DOMAINE_DEFINITION}.`
           : degre(slot.coeffs) <= 1
-            ? `On résout l'inéquation du premier degré : on isole x, le sens change si on divise par un nombre négatif ${COURS_DOMAINE}.`
-            : `Signe d'un trinôme : racines par Δ, puis signe de a à l'extérieur des racines ${COURS_DOMAINE}.`,
+            ? `On résout l'inéquation du premier degré : on isole x, le sens change si on divise par un nombre négatif ${COURS_DOMAINE_DEFINITION}.`
+            : `Signe d'un trinôme : racines par Δ, puis signe de a à l'extérieur des racines ${COURS_DOMAINE_DEFINITION}.`,
       ),
     ]),
     calcul(l, lignes),

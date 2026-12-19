@@ -45,6 +45,10 @@ const GARDES = {
 const POINTS_APRES = ['taux-moyen', 'derivee-en-un-point', 'tangente-equation', 'approximation-affine', 'derivabilite', 'interpreter-derivee', 'derivees-de-reference', 'somme-produit-quotient', 'regle-chaine', 'sens-variation', 'concavite', ...Object.keys(GARDES)]
 const PARTIES = ['Le nombre dérivé et la tangente', 'La fonction dérivée et ses règles', P3, P4]
 const CHAMPS_CHANGES = new Set()
+// « Fonctions : rappels et compléments » redécoupé après ce chapitre (19/12/2026) : ses nouveaux ids, cités par les `utilise`
+// des points gardés, sont ramenés à l'ancien point (`contexte`) avant de comparer.
+const VERS_AVANT_COMP = { 'isoler-reinjecter': 'contexte', 'cout-recette-profit': 'contexte' }
+const versAvantComp = (u) => u?.map((e) => ({ ...e, cible: e.cible.replace(/(5e-4h\/fonctions-composees#)([a-z-]+)/, (m, d, id) => d + (VERS_AVANT_COMP[id] ?? id)) }))
 
 // Textes retouchés à dessein (formules identiques) : renvois `[[#…]]` vers les nouveaux points, règle exacte du point vide.
 const RETOUCHES = new Map([
@@ -179,7 +183,8 @@ try {
           verifier(JSON.stringify(sectionBrute(s.id)[champ]) !== JSON.stringify(s[champ]), `${s.id} : « ${champ} » changé à dessein`)
           continue
         }
-        egal(sectionBrute(s.id)[champ] ?? null, s[champ] ?? null, `${s.id} : « ${champ} » inchangé`)
+        const apresChamp = champ === 'utilise' ? versAvantComp(sectionBrute(s.id)[champ]) : sectionBrute(s.id)[champ]
+        egal(apresChamp ?? null, s[champ] ?? null, `${s.id} : « ${champ} » inchangé`)
       }
       egal(sectionBrute(s.id).cartes.slice(0, s.cartes.length), s.cartes, `${s.id} : cartes d'avant inchangées, à leur rang`)
       egal(sectionBrute(s.id).cartes.length, s.cartes.length + nCartes, `${s.id} : +${nCartes} carte(s) à la fin`)

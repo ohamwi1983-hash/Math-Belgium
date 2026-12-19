@@ -1218,7 +1218,8 @@ export const deriveesApplications: ChapterContent = {
         { question: R`Que vaut $\left(\sin(x^2+3)\right)'$ ?`, reponse: R`$2x\cos(x^2+3)$.` },
       ],
       utilise: [
-        { cible: '5e-4h/fonctions-composees#decomposer', poids: 'indispensable', rappel: '$(f\\circ g)(x) = f(g(x))$ se lit « f rond g » et se calcule de droite à gauche : d\'abord g, ensuite f. En général, $f\\circ g \\ne g\\circ f$. Décomposer : repère la toute dernière opération effectuée (la fonction la plus extérieure), enlève-la, recommence. Recompose ta chaîne à la fin : tu dois retrouver h(x) exactement.' },
+        { cible: '5e-4h/fonctions-composees#composer-deux-fonctions', poids: 'indispensable', rappel: '$(f\\circ g)(x) = f(g(x))$ se lit « f rond g » et se calcule de droite à gauche : d\'abord g, ensuite f. En général, $f\\circ g \\ne g\\circ f$.' },
+        { cible: '5e-4h/fonctions-composees#decomposer-fonction', poids: 'indispensable', rappel: 'Décomposer : repère la toute dernière opération effectuée (la fonction la plus extérieure), enlève-la, recommence. Recompose ta chaîne à la fin : tu dois retrouver h(x) exactement.' },
       ],
       blocks: [
         {
@@ -2501,7 +2502,7 @@ export const deriveesApplications: ChapterContent = {
         { question: 'Pourquoi minimiser $AM^2$ plutôt que AM ?', reponse: 'Le point optimal est le même, et il n\'y a plus de racine à dériver.' },
       ],
       utilise: [
-        { cible: '5e-4h/fonctions-composees#contexte', poids: 'utile', rappel: 'Écris d\'abord la relation de l\'énoncé, isole ensuite la grandeur demandée, puis réinjecte-la : avec $V = \\pi r^2 h$, on obtient $h(r) = \\dfrac{V}{\\pi r^2}$. Le domaine du modèle est souvent plus restrictif que le domaine mathématique : un rayon vérifie $r > 0$.' },
+        { cible: '5e-4h/fonctions-composees#isoler-reinjecter', poids: 'utile', rappel: 'Écris d\'abord la relation de l\'énoncé, isole ensuite la grandeur demandée, puis réinjecte-la : avec $V = \\pi r^2 h$, on obtient $h(r) = \\dfrac{V}{\\pi r^2}$. Le domaine du modèle est souvent plus restrictif que le domaine mathématique : un rayon vérifie $r > 0$.' },
       ],
       blocks: [
         { kind: 'video', title: 'Optimisation géométrique : maximiser une aire sous contrainte avec la dérivée', youtubeId: 'rFeq-NezwlM' },
@@ -2741,7 +2742,7 @@ export const deriveesApplications: ChapterContent = {
         { question: 'Dichotomie partie d\'un intervalle de largeur 1 : largeur après 4 étapes ?', reponse: '$\\dfrac{1}{16} = 0{,}0625$ : le milieu est à moins de $0{,}04$ de la racine.' },
       ],
       utilise: [
-        { cible: '5e-4h/fonctions-composees#contexte', poids: 'utile', rappel: 'Le coût unitaire $c(x) = \\dfrac{C(x)}{x}$ est un quotient, pas une composition. L\'entreprise est rentable quand le bénéfice $B(x) = CA(x) - C(x)$ est positif.' },
+        { cible: '5e-4h/fonctions-composees#cout-recette-profit', poids: 'utile', rappel: 'Le coût unitaire $c(x) = \\dfrac{C(x)}{x}$ est un quotient, pas une composition. L\'entreprise est rentable quand le bénéfice $B(x) = CA(x) - C(x)$ est positif.' },
       ],
       blocks: [
         { kind: 'video', title: 'Contexte économique : coût marginal, recette marginale et bénéfice maximal', youtubeId: 'viSlSAGAl10' },

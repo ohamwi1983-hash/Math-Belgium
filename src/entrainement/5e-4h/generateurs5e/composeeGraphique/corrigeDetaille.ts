@@ -4,7 +4,7 @@ import type { ExerciceComposeeGraphique, QuestionComposeeGraphique } from "../..
 import { imageChercheeLatex, nomInterne, resultatLatex } from "../../ui5e/formatComposeeGraphique";
 import { formatEnsembleReelLatex } from "../../ui5e/formatDomaineDefinition";
 import { finaliserCorrige } from "../../ui5e/corrigeTrigonometrie1";
-import { COURS_GRAPHIQUE, jf, t, f } from "../../ui5e/corrigeFonctions1";
+import { COURS_LECTURE_COMPOSEE, jf, t, f } from "../../ui5e/corrigeFonctions1";
 import { domaineCourbe } from "./courbes";
 
 /**
@@ -50,7 +50,7 @@ function etapeQuestion(e: ExerciceComposeeGraphique, q: QuestionComposeeGraphiqu
   return [
     utilise(l, [
       f(`(${ext}\\circ ${int})(${q.a})=${imageChercheeLatex(q)}`),
-      t(" : on lit d'abord l'image par "), f(int), t(" (la fonction intérieure, écrite à droite), puis l'image de ce nombre par "), f(ext), t(" — s'il appartient au domaine de "), f(ext), t(` ${COURS_GRAPHIQUE}.`),
+      t(" : on lit d'abord l'image par "), f(int), t(" (la fonction intérieure, écrite à droite), puis l'image de ce nombre par "), f(ext), t(" — s'il appartient au domaine de "), f(ext), t(` ${COURS_LECTURE_COMPOSEE}.`),
     ]),
     calcul(l, lignes),
     resultat(l, fragmentsResultat(q)),

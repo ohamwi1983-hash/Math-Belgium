@@ -1,6 +1,9 @@
 import type { ChapterContent } from '../../types'
 import { lexiqueFonctionsComposees } from '../../lexiques/5e-4h/fonctions-composees'
 
+/** Blocs nouveaux du redécoupage (19/12/2026) : gabarits bruts, sans double échappement. */
+const R = String.raw
+
 export const fonctionsComposees: ChapterContent = {
   level: '5e (4h)',
   levelSlug: '5e-4h',
@@ -12,10 +15,37 @@ export const fonctionsComposees: ChapterContent = {
     'Où existent-elles ? Comment en enchaîner deux ? Comment découper une écriture compliquée en ' +
     'étages simples ? Et comment lire tout ça sur un graphique ou dans une situation concrète ?',
 
-  intro: {
-    title: "Avant de commencer : une fonction, c'est une machine",
-    blocks: [
-      {
+  // Redécoupage du 19/12/2026 (synthèses du manuel) : l'ancienne introduction « Avant de commencer : une fonction,
+  // c'est une machine » est devenue le point 1 (origine « intro:n », `anciensIds: ['intro']`) ; `decomposer`,
+  // `composer` et `contexte` sont éclatés (`anciensIds` sur leur héritier principal, `origineBlocs`, `origineCartes`).
+  sections: [
+    {
+      id: 'vocabulaire-fonction',
+      number: 1,
+      title: 'Le vocabulaire des fonctions',
+      kicker: 'image, domaine, graphique, zéros, ordonnée à l\'origine',
+      titreCourt: 'Vocabulaire',
+      partie: 'Décrire une fonction et son domaine',
+      anciensIds: ['intro'],
+      origineBlocs: ['intro:0', 'intro:1', 'intro:2', 'intro:3', 'intro:4', 'intro:5', 'intro:6', 'intro:7', 'intro:8', 'intro:9', null, null, null],
+      origineCartes: [null, null, null],
+      essentiel: [
+        R`Une fonction associe à chaque réel x **au plus un** réel : son image $f(x)$. Le domaine $\operatorname{dom} f$ rassemble les x qui ont une image.`,
+        R`Le graphique de f est l'ensemble des points $(x\,;\,f(x))$ : son équation est $y = f(x)$.`,
+        R`Les zéros de f sont les solutions de $f(x) = 0$. L'ordonnée à l'origine vaut $f(0)$.`,
+      ],
+      enTroisPhrases: [
+        R`Une fonction donne à chaque nombre x au plus une image, notée $f(x)$.`,
+        R`Le domaine rassemble les x qui ont une image ; la courbe a pour équation $y = f(x)$.`,
+        R`Un zéro vérifie $f(x) = 0$ ; l'ordonnée à l'origine vaut $f(0)$.`,
+      ],
+      cartes: [
+        { question: R`Que vaut l'ordonnée à l'origine d'une fonction f ?`, reponse: R`$f(0)$ : la hauteur du point où la courbe coupe l'axe des y.` },
+        { question: R`Comment trouve-t-on les zéros de f ?`, reponse: R`On résout $f(x) = 0$. Sur le graphique, ce sont les abscisses des points où la courbe coupe l'axe des x.` },
+        { question: R`Un réel peut-il avoir deux images par une même fonction ?`, reponse: R`Non : au plus une. Il n'en a aucune s'il n'est pas dans le domaine.` },
+      ],
+      blocks: [
+        {
         kind: 'intuition',
         label: 'Pour visualiser',
         text:
@@ -24,15 +54,15 @@ export const fonctionsComposees: ChapterContent = {
           "différentes pour le même bouton, au même moment. Une **fonction**, c'est exactement " +
           'ce principe, mais avec des nombres.',
       },
-      {
+        {
         kind: 'para',
         text:
           'Une fonction f prend un nombre x et renvoie **un seul** nombre, noté f(x). On peut se la ' +
           'représenter comme une machine. Tu entres x, des calculs se font à l\'intérieur, et f(x) en ' +
           'ressort.',
       },
-      { kind: 'illustration', illustration: { kind: 'machine' } },
-      {
+        { kind: 'illustration', illustration: { kind: 'machine' } },
+        {
         kind: 'intuition',
         label: 'Tu connais déjà ça',
         text:
@@ -40,7 +70,7 @@ export const fonctionsComposees: ChapterContent = {
           'peu plus loin. Où f(x) existe-t-il vraiment ? Comment enchaîner deux fonctions ? Comment ' +
           'lire tout ça sur un graphique ?',
       },
-      {
+        {
         kind: 'historique',
         titre: "Pourquoi écrit-on f(x) ?",
         text:
@@ -59,7 +89,7 @@ export const fonctionsComposees: ChapterContent = {
           caption: 'Leonhard Euler (1707–1783), portrait attribué à Jakob Emanuel Handmann, vers 1753.',
         },
       },
-      {
+        {
         kind: 'para',
         text:
           'Trois mots à garder sous la main pour tout le chapitre. Le **domaine de définition** (noté ' +
@@ -71,7 +101,7 @@ export const fonctionsComposees: ChapterContent = {
           'point tout droit jusqu\'à lui. On lit $\\operatorname{Im} f$ en projetant la courbe sur ' +
           'l\'axe des y.',
       },
-      {
+        {
         kind: 'illustration',
         illustration: {
           kind: 'curvePlot',
@@ -93,7 +123,7 @@ export const fonctionsComposees: ChapterContent = {
             'n\'est plus petite que $-1$.',
         },
       },
-      {
+        {
         kind: 'atelier',
         tag: 'projections-domaine-image-widget',
         label: 'Manipule toi-même — projections : domaine et image',
@@ -103,14 +133,14 @@ export const fonctionsComposees: ChapterContent = {
           'Im f. Observe quand un crochet s\'ouvre. Une borne de l\'image n\'est exclue que si elle est ' +
           'atteinte seulement en un point creux.',
       },
-      {
+        {
         kind: 'para',
         text:
           '« Faire tourner la machine », en pratique, c\'est remplacer chaque x de la formule par la ' +
           'valeur choisie. On dit aussi qu\'on **évalue** f en cette valeur. Avec $f(x) = x^2 - 2x$ : ' +
           '$f(3) = 9-6=3$, $f(0)=0$, $f(-2)=4+4=8$.',
       },
-      {
+        {
         kind: 'astuce',
         text:
           'Pour évaluer f en une valeur, mets toujours cette valeur entre **parenthèses** avant de ' +
@@ -118,17 +148,80 @@ export const fonctionsComposees: ChapterContent = {
           'expression. $f(-2) = (-2)^2 - 2(-2)$ ne laisse aucune place au doute. $f(-2) = -2^2 - 2-2$ ' +
           '(sans parenthèses) ouvre la porte à l\'erreur de signe.',
       },
-    ],
-  },
-
-  sections: [
+        {
+          kind: 'definition',
+          label: 'Les mots pour décrire une fonction',
+          items: [
+            R`Une **fonction** d'une variable réelle associe à chaque réel x **au plus un** réel. Ce réel est l'**image** de x, notée $f(x)$. On écrit $f : x \mapsto f(x)$. La lettre x s'appelle la **variable**.`,
+            R`Le **domaine de définition** $\operatorname{dom} f$ est l'ensemble des réels qui ont une image par f.`,
+            R`Le **graphique** de f (son graphe $C_f$) est l'ensemble des points $(x\,;\,f(x))$. Son équation est $y = f(x)$.`,
+            R`Un **zéro** de f est un réel dont l'image vaut 0. On dit aussi une racine de f : rien à voir avec une racine carrée ! On trouve les zéros en résolvant $f(x) = 0$. Sur le graphique, ce sont les abscisses des points où la courbe coupe l'axe des x.`,
+            R`L'**ordonnée à l'origine** est l'image de 0, donc $f(0)$. C'est la hauteur du point où la courbe coupe l'axe des y.`,
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'zéros et ordonnée à l\'origine sur une courbe',
+          formula: R`Voici la courbe de $f(x) = \dfrac{(x+2)(x-1)(x-3)}{3}$. Trouve ses zéros, son ordonnée à l'origine et l'image de 2.`,
+          steps: [
+            {
+              tag: 'zéros : on résout f(x) = 0',
+              text: R`Un produit est nul quand un de ses facteurs est nul : $x = -2$, $x = 1$ ou $x = 3$. La courbe coupe l'axe des x en ces trois abscisses.`,
+            },
+            {
+              tag: 'ordonnée à l\'origine : on calcule f(0)',
+              text: R`$f(0) = \dfrac{2\cdot(-1)\cdot(-3)}{3} = 2$ : la courbe coupe l'axe des y au point $(0\,;\,2)$.`,
+            },
+            {
+              tag: 'image de 2 : on remplace x par 2',
+              text: R`$f(2) = \dfrac{4\cdot 1\cdot(-1)}{3} = -\dfrac{4}{3}$ : le point $\left(2\,;\,-\tfrac{4}{3}\right)$ est sur la courbe.`,
+            },
+          ],
+          result: {
+            tag: 'ce qu\'on lit sur la courbe',
+            text: R`zéros : $-2$, $1$ et $3$ ; ordonnée à l'origine : $2$ ; $f(2) = -\tfrac{4}{3}$`,
+          },
+          illustration: {
+            kind: 'curvePlot',
+            curves: [{ fn: (x: number) => ((x + 2) * (x - 1) * (x - 3)) / 3, tone: 'accent', xMin: -2.6, xMax: 3.6 }],
+            xMin: -3,
+            xMax: 4,
+            xTicks: [-2, -1, 0, 1, 2, 3],
+            yTicks: [-1, 1, 2],
+            fixedYRange: { min: -4.2, max: 3.4 },
+            points: [
+              { x: -2, y: 0, label: '', tone: 'good' },
+              { x: 1, y: 0, label: '', tone: 'good' },
+              { x: 3, y: 0, label: '', tone: 'good' },
+              { x: 0, y: 2, label: '', tone: 'bad' },
+              { x: 2, y: -4 / 3, label: '', tone: 'accent' },
+            ],
+            textLabels: [
+              { x: 0.2, y: 2.6, text: 'f(0) = 2', tone: 'bad', anchor: 'start' },
+              { x: 2, y: -2.2, text: '(2 ; −4/3)', tone: 'accent', anchor: 'middle' },
+              { x: -2.5, y: -3.6, text: 'zéros : −2, 1 et 3', tone: 'good', anchor: 'start' },
+            ],
+            xAxisLabel: 'x',
+            yAxisLabel: 'y',
+            caption:
+              R`Les trois zéros (en vert) sont les abscisses des points sur l'axe des x. L'ordonnée à l'origine (en rouge) est la hauteur du point sur l'axe des y.`,
+          },
+        },
+        {
+          kind: 'attention',
+          label: 'Attention — zéro ou ordonnée à l\'origine ?',
+          text:
+            R`Ne confonds pas les deux. Un zéro est une valeur de x : on résout $f(x) = 0$. L'ordonnée à l'origine est une valeur de y : on calcule $f(0)$. Dans l'exemple, 1 est un zéro et 2 est l'ordonnée à l'origine.`,
+        },
+      ],
+    },
     {
       id: 'domaine',
-      number: 1,
+      number: 2,
       title: 'Le domaine de définition',
       kicker: 'dom f — ce que la machine accepte',
       titreCourt: 'Domaine de définition',
-      partie: 'Le domaine, puis composer',
+      partie: 'Décrire une fonction et son domaine',
       essentiel: [
         'dom f est l\'ensemble des x pour lesquels on peut calculer f(x). Un dénominateur doit être ' +
           '$\\ne 0$. Sous une racine d\'indice pair, le radicande doit être $\\ge 0$. Une racine ' +
@@ -141,12 +234,10 @@ export const fonctionsComposees: ChapterContent = {
         'Un dénominateur doit être $\\ne 0$ ; sous une racine d\'indice pair, il faut $\\ge 0$.',
         'On pose une condition par opération à risque, puis on garde l\'**intersection** des solutions.',
       ],
-      cartes: [
-        { question: 'Quelle condition d\'existence impose $\\sqrt[3]{x-5}$ ?', reponse: 'Aucune : une racine d\'indice impair est toujours définie.' },
+      cartes: [{ question: 'Quelle condition d\'existence impose $\\sqrt[3]{x-5}$ ?', reponse: 'Aucune : une racine d\'indice impair est toujours définie.' },
         { question: 'Domaine de $f(x) = \\dfrac{x+4}{\\sqrt{6-2x}}$ ?', reponse: '$6-2x > 0$, donc $\\operatorname{dom} f = \\mathopen{]}-\\infty\\,;\\,3\\mathclose{[}$.' },
         { question: 'Domaine de $f(x) = \\dfrac{2x+1}{x^2-5x+6}$ ?', reponse: '$\\mathbb{R}\\setminus\\{2\\,;\\,3\\}$ : on retire les zéros du dénominateur.' },
-        { question: 'Pour $\\sqrt{\\dfrac{x-1}{x+2}}$, garde-t-on 1 ? Et −2 ?', reponse: '1 oui : le quotient y vaut 0 et $\\sqrt{0}$ existe. −2 non : le dénominateur s\'annule.' },
-      ],
+        { question: 'Pour $\\sqrt{\\dfrac{x-1}{x+2}}$, garde-t-on 1 ? Et −2 ?', reponse: '1 oui : le quotient y vaut 0 et $\\sqrt{0}$ existe. −2 non : le dénominateur s\'annule.' }],
       blocks: [
         { kind: 'video', title: 'Le domaine de définition', youtubeId: 'hqFK11mLsYE' },
         {
@@ -488,31 +579,59 @@ export const fonctionsComposees: ChapterContent = {
           ],
           whereLabel: '5e (4h) → « 59. Lire domaine et image sur un graphique »',
         },
+        {
+          kind: 'exempleLibre',
+          label: 'Exemple résolu — six fonctions, six domaines',
+          blocks: [
+            {
+              kind: 'para',
+              text:
+                R`Pour chaque fonction, repère d'abord les opérations à risque. Puis écris la condition et le domaine. Un polynôme, une racine d'indice impair ou une valeur absolue n'imposent aucune condition.`,
+            },
+            {
+              kind: 'featureTable',
+              headers: ['f(x)', 'condition d\'existence', 'domaine'],
+              rows: [
+                [R`$x^3 - 5x + 1$`, 'aucune : c\'est un polynôme', R`$\mathbb{R}$`],
+                [R`$\sqrt[3]{2x-6}$`, 'aucune : racine d\'indice impair', R`$\mathbb{R}$`],
+                [R`$\dfrac{5}{x^2-4x}$`, R`$x^2 - 4x \ne 0$, donc $x \ne 0$ et $x \ne 4$`, R`$\mathbb{R}\setminus\{0\,;\,4\}$`],
+                [R`$\sqrt{9-3x}$`, R`$9 - 3x \ge 0 \iff x \le 3$`, R`$\mathopen{]}-\infty\,;\,3]$`],
+                [R`$\sqrt{\dfrac{x-4}{x+1}}$`, R`$\dfrac{x-4}{x+1} \ge 0$ et $x \ne -1$`, R`$\mathopen{]}-\infty\,;\,-1\mathclose{[}\ \cup\ [4\,;+\infty[$`],
+                [R`$\dfrac{\sqrt{x-4}}{x+1}$`, R`$x - 4 \ge 0$ et $x + 1 \ne 0$`, R`$[4\,;+\infty[$`],
+              ],
+            },
+            {
+              kind: 'para',
+              text:
+                R`Les deux dernières fonctions se ressemblent, mais leurs domaines sont différents. Dans la cinquième, tout le quotient est sous la racine. Il peut être positif quand $x - 4$ et $x + 1$ sont tous les deux négatifs, par exemple en $x = -2$. Dans la sixième, seul $x - 4$ est sous la racine. Et $-1$ n'est même pas à retirer : il n'est pas dans $[4\,;+\infty[$.`,
+            },
+          ],
+        },
       ],
     },
-
     {
-      id: 'decomposer',
-      number: 2,
-      title: 'Composer deux fonctions — et décomposer une écriture',
-      kicker: '(f ∘ g)(x) = f(g(x))',
-      titreCourt: 'Composer, décomposer',
-      partie: 'Le domaine, puis composer',
+      id: 'composer-deux-fonctions',
+      number: 3,
+      title: 'Composer deux fonctions',
+      kicker: '(g∘f)(x) = g(f(x)) : g après f',
+      titreCourt: 'Composer deux fonctions',
+      partie: 'Composer et décomposer',
+      anciensIds: ['decomposer'],
+      origineBlocs: ['decomposer:0', 'decomposer:1', 'decomposer:2', 'decomposer:3', 'decomposer:4', 'decomposer:5', 'decomposer:6', null, null, 'decomposer:22'],
+      origineCartes: ['decomposer:0', null, null],
       essentiel: [
         '$(f\\circ g)(x) = f(g(x))$ se lit « f rond g » et se calcule de droite à gauche : d\'abord g, ensuite f. En général, $f\\circ g \\ne g\\circ f$.',
-        'Décomposer : repère la toute dernière opération effectuée (la fonction la plus extérieure), enlève-la, recommence. Recompose ta chaîne à la fin : tu dois retrouver h(x) exactement.',
-        'La composée de deux fonctions affines est affine : sa pente est le produit des pentes.',
+        R`L'image $(g\circ f)(a)$ n'existe que si a est dans $\operatorname{dom} f$ et si $f(a)$ est dans $\operatorname{dom} g$.`,
       ],
       enTroisPhrases: [
-        'Composer deux fonctions, c\'est les appliquer l\'une après l\'autre.',
-        '$(f\\circ g)(x) = f(g(x))$ se calcule de droite à gauche : d\'abord $g$, ensuite $f$.',
-        'Pour décomposer, repère la toute dernière opération, enlève-la et recommence.',
+        R`Composer deux fonctions, c'est les appliquer l'une après l'autre.`,
+        R`$(g\circ f)(x) = g(f(x))$ se lit « g après f » : d'abord f, ensuite g.`,
+        R`Si la valeur du milieu sort du domaine de la seconde fonction, la composée n'existe pas.`,
       ],
       cartes: [
         { question: '$f(x) = x+1$ et $g(x) = x^2$ : que valent $(f\\circ g)(2)$ et $(g\\circ f)(2)$ ?', reponse: '$(f\\circ g)(2) = f(4) = 5$ et $(g\\circ f)(2) = g(3) = 9$.' },
-        { question: 'Décompose $h(x) = 5 - \\sqrt[3]{|x|}$.', reponse: '$g(x) = |x|$, puis $u(t) = \\sqrt[3]{t}$, puis $f(t) = 5 - t$ : $h = f\\circ u\\circ g$.' },
-        { question: 'Quelle question te poser à chaque étage d\'une décomposition ?', reponse: '« Quelle est la toute dernière opération effectuée ? » : c\'est la fonction la plus extérieure.' },
-        { question: '$f(x) = 2x+3$ et $g(x) = x-1$ : que vaut $(f\\circ g)(x)$ ?', reponse: '$2(x-1)+3 = 2x+1$.' },
+        { question: R`Comment lit-on $g\circ f$ ? Quelle fonction agit en premier ?`, reponse: R`« g rond f » ou « g après f » : f agit en premier, puis g.` },
+        { question: R`$f(x) = 4 - 2x$ et $g(x) = \sqrt{x}$ : $(g\circ f)(3)$ existe-t-il ?`, reponse: R`Non : $f(3) = -2$, et $\sqrt{-2}$ n'existe pas.` },
       ],
       blocks: [
         { kind: 'video', title: 'Composer deux fonctions et décomposer une écriture', youtubeId: '1jMYd8KobY8' },
@@ -557,6 +676,74 @@ export const fonctionsComposees: ChapterContent = {
             'Choisis un couple de fonctions, l\'ordre et la valeur de a. La première machine affiche sa ' +
             'sortie. Décide si la composée existe avant de voir le résultat. Chaque essai est reporté sur ' +
             'la droite du bas. À force d\'essais, le domaine de la composée se dessine.',
+        },
+        {
+          kind: 'para',
+          text:
+            R`On écrit aussi la composée avec les lettres dans l'autre ordre : $(g\circ f)(x) = g(f(x))$. On lit « g rond f », ou « g **après** f » : on applique f d'abord, puis g. Pour que $(g\circ f)(a)$ existe, il faut deux choses. Le nombre a doit être dans $\operatorname{dom} f$. Puis $f(a)$ doit être dans $\operatorname{dom} g$.`,
+        },
+        {
+          kind: 'exemple',
+          badge: 'des images en chaîne, quand c\'est possible',
+          formula: R`On donne $f(x) = 4 - 2x$ et $g(x) = \sqrt{x}$. On pose $h = g\circ f$. Calcule $h(0)$, $h(1{,}5)$, $h(-6)$ et $h(3)$, quand c'est possible.`,
+          steps: [
+            { tag: 'h(0) : f d\'abord, puis g', text: R`$f(0) = 4$, puis $g(4) = \sqrt{4} = 2$. Donc $h(0) = 2$.` },
+            { tag: 'h(1,5)', text: R`$f(1{,}5) = 4 - 3 = 1$, puis $g(1) = 1$. Donc $h(1{,}5) = 1$.` },
+            { tag: 'h(−6)', text: R`$f(-6) = 4 + 12 = 16$, puis $g(16) = 4$. Donc $h(-6) = 4$.` },
+            {
+              tag: 'h(3) : la chaîne s\'arrête',
+              text: R`$f(3) = 4 - 6 = -2$. Or $\sqrt{-2}$ n'existe pas : $-2$ n'est pas dans $\operatorname{dom} g$. Donc $h(3)$ n'existe pas.`,
+            },
+          ],
+          result: {
+            tag: 'en une seule formule',
+            text: R`$h(x) = g(f(x)) = \sqrt{4 - 2x}$, qui existe seulement si $4 - 2x \ge 0$, donc pour $x \le 2$`,
+          },
+        },
+        {
+          kind: 'entrainement',
+          title: 'Composée en un point',
+          generatorId: '5gen60',
+          chantier: '5e-4h',
+          description: [
+            'Deux fonctions f et g sont données ; calcule (f∘g)(a) ou (g∘f)(a). Choisis la fonction qui ' +
+              's’applique en premier et calcule la valeur intermédiaire. Décide si la seconde fonction peut ' +
+              'la recevoir (racine, dénominateur). Puis donne la valeur exacte, ou conclus que la composée ' +
+              'n’existe pas : c\'est exactement le piège ci-dessus.',
+          ],
+          whereLabel: '5e (4h) → « 60. Composée en un point »',
+        },
+      ],
+    },
+    {
+      id: 'ordre-composition',
+      number: 4,
+      title: 'f∘g ou g∘f : l\'ordre compte',
+      kicker: 'deux expressions, en général différentes',
+      titreCourt: 'L\'ordre compte',
+      partie: 'Composer et décomposer',
+      origineBlocs: [null, 'decomposer:7', 'decomposer:8', 'decomposer:9', 'decomposer:10', 'decomposer:23', 'composer:17', 'composer:18', 'composer:19', 'composer:21'],
+      origineCartes: ['decomposer:3', 'composer:3', null],
+      essentiel: [
+        R`En général, $f\circ g \ne g\circ f$ : on calcule les deux expressions, et elles sont le plus souvent différentes.`,
+        'La composée de deux fonctions affines est affine : sa pente est le produit des pentes.',
+        R`La composition est associative : $(f\circ g)\circ h = f\circ(g\circ h)$. Mais l'ordre des fonctions compte toujours.`,
+      ],
+      enTroisPhrases: [
+        R`Dans une composée, changer l'ordre des deux fonctions change en général le résultat.`,
+        R`On écrit $f(g(x))$ et $g(f(x))$, puis on compare les deux expressions.`,
+        R`Deux fonctions affines composées donnent une fonction affine : sa pente est le produit des pentes.`,
+      ],
+      cartes: [
+        { question: '$f(x) = 2x+3$ et $g(x) = x-1$ : que vaut $(f\\circ g)(x)$ ?', reponse: '$2(x-1)+3 = 2x+1$.' },
+        { question: 'La composition est associative : est-elle aussi commutative ?', reponse: 'Non : seule la place des parenthèses est sans importance, l\'ordre des fonctions compte toujours.' },
+        { question: R`$f(x) = x + 3$ et $g(x) = 2x$ : a-t-on $f\circ g = g\circ f$ ?`, reponse: R`Non : $(f\circ g)(x) = 2x + 3$ et $(g\circ f)(x) = 2x + 6$.` },
+      ],
+      blocks: [
+        {
+          kind: 'para',
+          text:
+            R`Sur des nombres, tu as vu que $f\circ g$ et $g\circ f$ donnent souvent des résultats différents (point [[#composer-deux-fonctions]]). Avec des expressions, c'est la même chose. On calcule $f(g(x))$, puis $g(f(x))$, et on compare les deux formules.`,
         },
         {
           kind: 'exemple',
@@ -616,6 +803,112 @@ export const fonctionsComposees: ChapterContent = {
             'l\'ancienne courbe reste en pointillé, et l\'on voit que $f\\circ g \\neq g\\circ f$. En mode ' +
             'Défi, reconstitue la chaîne qui donne l\'écriture proposée.',
         },
+        {
+          kind: 'application',
+          titre: 'Un bon de réduction avant ou après la TVA ?',
+          domaines: ['Commerce', 'Économie'],
+          text:
+            'En Belgique, la TVA sur beaucoup d\'achats vaut 21 %. ' +
+            'Ajouter la TVA, c\'est appliquer $f(x) = 1{,}21x$. ' +
+            'Un bon de réduction de 10 €, c\'est appliquer $g(x) = x - 10$. ' +
+            'Le magasin doit choisir l\'ordre des deux machines. Prends un article à 100 € hors TVA. ' +
+            'Réduction d\'abord, TVA ensuite : $(f \\circ g)(100) = 1{,}21 \\times 90 = 108{,}90$ €. ' +
+            'TVA d\'abord, réduction ensuite : $(g \\circ f)(100) = 121 - 10 = 111$ €. ' +
+            'Le client ne paie pas le même prix ! C\'est exactement $f \\circ g \\ne g \\circ f$. ' +
+            'Avec une réduction de 20 %, l\'ordre ne compterait pas. Les deux machines multiplient alors le prix : ' +
+            '$1{,}21 \\times 0{,}8 = 0{,}8 \\times 1{,}21$. ' +
+            'Les logiciels de caisse sont programmés avec un ordre précis, pour que le ticket soit toujours juste.',
+        },
+        { kind: 'subheading', text: 'Pour aller plus loin : l’associativité' },
+        {
+          kind: 'exempleLibre',
+          label: 'Démonstration — la composition est associative : (f∘g)∘h = f∘(g∘h)',
+          blocks: [
+            { kind: 'para', text: '**Ce qu\'il faut montrer.** Deux fonctions sont égales si elles ont le même domaine et la même image en chaque point. On compare donc $((f\\circ g)\\circ h)(x)$ et $(f\\circ(g\\circ h))(x)$.' },
+            { kind: 'para', text: '**Étape 1 — l\'expression de gauche.** On applique la définition $(u\\circ v)(x) = u(v(x))$ ' +
+              'avec $u = f\\circ g$ et $v = h$ : $((f\\circ g)\\circ h)(x) = (f\\circ g)(h(x))$. On ' +
+              'l\'applique une seconde fois au nombre $h(x)$, avec $u = f$ et $v = g$ : $(f\\circ g)(h(x)) ' +
+              '= f(g(h(x)))$.' },
+            { kind: 'para', text: '**Étape 2 — l\'expression de droite.** Avec $u = f$ et $v = g\\circ h$ : $(f\\circ(g\\circ ' +
+              'h))(x) = f((g\\circ h)(x)) = f(g(h(x)))$.' },
+            { kind: 'para', text: '**Étape 3 — même chaîne, même domaine.** Les deux expressions donnent la même chaîne de ' +
+              'calcul : h d\'abord, puis g, puis f. Elles existent pour les mêmes x : ceux pour lesquels ' +
+              '$h(x)$, puis $g(h(x))$, puis $f(g(h(x)))$ existent. Les deux fonctions sont donc égales : ' +
+              '$(f\\circ g)\\circ h = f\\circ(g\\circ h)$. On dit que la composition est **associative** : ' +
+              'la place des parenthèses ne change rien. On peut donc écrire $f\\circ g\\circ h$ sans ' +
+              'parenthèses. C\'est exactement ce qu\'on fait en décomposant une écriture en plusieurs ' +
+              'étages.' },
+            { kind: 'para', text: '**Attention — associative ne veut pas dire commutative.** Commutative voudrait dire que ' +
+              'l\'ordre ne compte pas. Or l\'**ordre** des fonctions compte toujours ($f\\circ g \\ne ' +
+              'g\\circ f$ en général). Seule la place des parenthèses est sans importance.' },
+          ],
+        },
+        {
+          kind: 'application',
+          titre: 'Enchaîner des commandes informatiques comme des fonctions composées',
+          illustrations: [
+            {
+              kind: 'chain',
+              stages: ['grep', 'wc -l'],
+              highlightIndex: 1,
+              outputLabel: 'nombre de lignes',
+              caption:
+                '« grep "erreur" fichier.txt | wc -l » : grep (la fonction $v$) reçoit le fichier (le $x$ de ' +
+                'la chaîne). Il ne garde que les lignes qui contiennent « erreur ». La commande wc -l (la ' +
+                'fonction $u$) compte les lignes qu\'elle reçoit. Deux étages : $h = u\\circ v$, lue de ' +
+                'l\'intérieur vers l\'extérieur.',
+            },
+          ],
+          text:
+            'Sur un ordinateur, une commande Unix/Linux peut envoyer son résultat directement à la ' +
+            'commande suivante. On utilise pour cela le symbole **|**, appelé « pipe » (tuyau en ' +
+            'anglais). Écrire « commande1 | commande2 » revient exactement à calculer $(g\\circ f)$. La ' +
+            'sortie de la première commande (f) devient l\'entrée de la seconde (g), sans étape ' +
+            'intermédiaire visible. Les langages de programmation modernes reprennent cette idée. On ' +
+            'parle de « function chaining » ou de « function composition ». Au lieu d\'écrire plusieurs ' +
+            'lignes avec des variables temporaires, un développeur enchaîne directement les traitements. ' +
+            'C\'est exactement le même principe que composer f et g par leurs formules.',
+          domaines: ['Informatique', 'Programmation'],
+        },
+        {
+          kind: 'entrainement',
+          title: 'Composer des polynômes',
+          generatorId: '5gen61',
+          chantier: '5e-4h',
+          description: [
+            'On te donne deux fonctions affines, ou une affine et une du second degré (comme x² + 1 et 2x ' +
+              '− 3 dans le cours). Écris f(g(x)), développe et réduis (f∘g)(x) puis (g∘f)(x). Vérifie ton ' +
+              'développement pour une valeur de x, étage par étage.',
+            'Pour deux affines, décide enfin si f∘g et g∘f sont égales : parfois oui, souvent non.',
+          ],
+          whereLabel: '5e (4h) → « 61. Composer des polynômes »',
+        },
+      ],
+    },
+    {
+      id: 'decomposer-fonction',
+      number: 5,
+      title: 'Décomposer une fonction en étages',
+      kicker: 'retrouver les fonctions simples cachées dans une écriture',
+      titreCourt: 'Décomposer',
+      partie: 'Composer et décomposer',
+      origineBlocs: ['decomposer:11', 'decomposer:12', null, 'decomposer:13', 'decomposer:14', 'decomposer:15', 'decomposer:16', 'decomposer:17', 'decomposer:18', 'decomposer:19', null, 'decomposer:20', 'decomposer:21'],
+      origineCartes: ['decomposer:1', 'decomposer:2', null],
+      essentiel: [
+        'Décomposer : repère la toute dernière opération effectuée (la fonction la plus extérieure), enlève-la, recommence. Recompose ta chaîne à la fin : tu dois retrouver h(x) exactement.',
+        R`Pour trouver les étages, imagine le calcul de $h(a)$ à la main : chaque opération, dans l'ordre, est un étage.`,
+      ],
+      enTroisPhrases: [
+        R`Décomposer, c'est retrouver les fonctions simples qui forment une écriture composée.`,
+        R`Repère la toute dernière opération effectuée, enlève-la, puis recommence.`,
+        R`Recompose ta chaîne à la fin : tu dois retrouver l'écriture de départ.`,
+      ],
+      cartes: [
+        { question: 'Décompose $h(x) = 5 - \\sqrt[3]{|x|}$.', reponse: '$g(x) = |x|$, puis $u(t) = \\sqrt[3]{t}$, puis $f(t) = 5 - t$ : $h = f\\circ u\\circ g$.' },
+        { question: 'Quelle question te poser à chaque étage d\'une décomposition ?', reponse: '« Quelle est la toute dernière opération effectuée ? » : c\'est la fonction la plus extérieure.' },
+        { question: R`Décompose $h(x) = \dfrac{1}{(2x+1)^2}$.`, reponse: R`$g(x) = 2x+1$, puis $u(t) = t^2$, puis $v(t) = \dfrac{1}{t}$ : $h = v\circ u\circ g$.` },
+      ],
+      blocks: [
         { kind: 'subheading', text: 'Décomposer : remonter d’une écriture composée vers ses étages' },
         {
           kind: 'para',
@@ -625,6 +918,12 @@ export const fonctionsComposees: ChapterContent = {
             'Chaque fonction de la chaîne est un **étage**. À chaque étage, pose-toi la question : **« ' +
             'quelle est la toute dernière opération effectuée ? »** C’est elle, la fonction la plus ' +
             'extérieure.',
+        },
+        {
+          kind: 'intuition',
+          label: 'Pour visualiser — une calculatrice très simple',
+          text:
+            R`Imagine une calculatrice sans parenthèses ni touche pour écrire $\sqrt{3x+4}$ d'un coup. Pour $x = 7$, tu fais les calculs l'un après l'autre. D'abord $3 \times 7 + 4 = 25$, puis $\sqrt{25} = 5$. La première suite de touches est une fonction simple : $g(x) = 3x + 4$. La dernière touche en est une autre : $u(t) = \sqrt{t}$. L'ordre des touches donne l'ordre des étages, de l'intérieur vers l'extérieur.`,
         },
         {
           kind: 'methode',
@@ -704,6 +1003,21 @@ export const fonctionsComposees: ChapterContent = {
           },
         },
         {
+          kind: 'exemple',
+          badge: 'un calcul à la main révèle les étages',
+          formula: R`Décompose $h(x) = \dfrac{1}{(2x+1)^2}$ en fonctions simples. Aide-toi du calcul de $h(1{,}5)$ à la main.`,
+          steps: [
+            { tag: 'calcul à la main, pour x = 1,5', text: R`$2 \times 1{,}5 + 1 = 4$, puis $4^2 = 16$, puis $\dfrac{1}{16} = 0{,}0625$` },
+            { tag: 'première opération : 2x + 1', text: R`étage intérieur : $g(x) = 2x + 1$` },
+            { tag: 'deuxième opération : le carré', text: R`étage du milieu : $u(t) = t^2$` },
+            { tag: 'dernière opération : l\'inverse', text: R`étage extérieur : $v(t) = \dfrac{1}{t}$` },
+          ],
+          result: {
+            tag: 'décomposition, de l\'intérieur vers l\'extérieur',
+            text: R`$h = v\circ u\circ g$ ; contrôle : $v(u(g(1{,}5))) = v(u(4)) = v(16) = 0{,}0625$`,
+          },
+        },
+        {
           kind: 'historique',
           titre: 'Le jour où le mot « fonction » est né',
           text:
@@ -735,45 +1049,18 @@ export const fonctionsComposees: ChapterContent = {
           ],
           whereLabel: '5e (4h) → « 2. Décomposer une fonction composée »',
         },
-        {
-          kind: 'entrainement',
-          title: 'Composée en un point',
-          generatorId: '5gen60',
-          chantier: '5e-4h',
-          description: [
-            'Deux fonctions f et g sont données ; calcule (f∘g)(a) ou (g∘f)(a). Choisis la fonction qui ' +
-              's’applique en premier et calcule la valeur intermédiaire. Décide si la seconde fonction peut ' +
-              'la recevoir (racine, dénominateur). Puis donne la valeur exacte, ou conclus que la composée ' +
-              'n’existe pas : c\'est exactement le piège ci-dessus.',
-          ],
-          whereLabel: '5e (4h) → « 60. Composée en un point »',
-        },
-        {
-          kind: 'application',
-          titre: 'Un bon de réduction avant ou après la TVA ?',
-          domaines: ['Commerce', 'Économie'],
-          text:
-            'En Belgique, la TVA sur beaucoup d\'achats vaut 21 %. ' +
-            'Ajouter la TVA, c\'est appliquer $f(x) = 1{,}21x$. ' +
-            'Un bon de réduction de 10 €, c\'est appliquer $g(x) = x - 10$. ' +
-            'Le magasin doit choisir l\'ordre des deux machines. Prends un article à 100 € hors TVA. ' +
-            'Réduction d\'abord, TVA ensuite : $(f \\circ g)(100) = 1{,}21 \\times 90 = 108{,}90$ €. ' +
-            'TVA d\'abord, réduction ensuite : $(g \\circ f)(100) = 121 - 10 = 111$ €. ' +
-            'Le client ne paie pas le même prix ! C\'est exactement $f \\circ g \\ne g \\circ f$. ' +
-            'Avec une réduction de 20 %, l\'ordre ne compterait pas. Les deux machines multiplient alors le prix : ' +
-            '$1{,}21 \\times 0{,}8 = 0{,}8 \\times 1{,}21$. ' +
-            'Les logiciels de caisse sont programmés avec un ordre précis, pour que le ticket soit toujours juste.',
-        },
       ],
     },
-
     {
-      id: 'composer',
-      number: 3,
-      title: 'Composer f et g à partir de leurs expressions',
+      id: 'domaine-composee',
+      number: 6,
+      title: 'Le domaine d\'une composée',
       kicker: 'écrire (f∘g)(x), puis en trouver le domaine',
       titreCourt: 'Domaine d\'une composée',
-      partie: 'Le domaine, puis composer',
+      partie: 'Composer et décomposer',
+      anciensIds: ['composer'],
+      origineBlocs: ['composer:0', 'composer:1', 'composer:2', 'composer:3', 'composer:4', 'composer:5', 'composer:6', 'composer:7', null, null, 'composer:8', 'composer:9', 'composer:10', 'composer:11', 'composer:12', 'composer:13', 'composer:14', 'composer:15', 'composer:16', 'composer:20', 'composer:22'],
+      origineCartes: ['composer:0', 'composer:1', 'composer:2', null],
       essentiel: [
         'Composer, c\'est substituer : on remplace le t de f(t) par l\'expression complète de g(x).',
         '$\\operatorname{dom}(f\\circ g)$ : x doit appartenir à $\\operatorname{dom} g$, et g(x) doit ' +
@@ -790,7 +1077,7 @@ export const fonctionsComposees: ChapterContent = {
         { question: 'Quelles sont les deux conditions de $\\operatorname{dom}(f\\circ g)$ ?', reponse: '$x \\in \\operatorname{dom} g$ et $g(x) \\in \\operatorname{dom} f$.' },
         { question: '$f(t) = t^2$ et $g(x) = \\sqrt{x}$ donnent $f(g(x)) = x$ : le domaine est-il $\\mathbb{R}$ ?', reponse: 'Non : g(x) n\'existe que pour $x \\ge 0$, donc $\\operatorname{dom}(f\\circ g) = [0\\,;+\\infty[$.' },
         { question: '$f(x) = \\sqrt{x-10}$ et $g(x) = -x^2$ : que vaut $\\operatorname{dom}(f\\circ g)$ ?', reponse: '$\\varnothing$ : $\\operatorname{Im} g = \\mathopen{]}-\\infty\\,;\\,0]$ ne rencontre jamais $\\operatorname{dom} f = [10\\,;\\,+\\infty[$.' },
-        { question: 'La composition est associative : est-elle aussi commutative ?', reponse: 'Non : seule la place des parenthèses est sans importance, l\'ordre des fonctions compte toujours.' },
+        { question: R`$\sqrt{x^2}$ est-il toujours égal à x ?`, reponse: R`Non : $\sqrt{x^2} = |x|$. Par exemple, $\sqrt{(-3)^2} = 3$.` },
       ],
       blocks: [
         { kind: 'video', title: 'Composer f et g à partir de leurs expressions', youtubeId: 'j4BmqIT-L3k' },
@@ -872,6 +1159,32 @@ export const fonctionsComposees: ChapterContent = {
               '$\\operatorname{dom}(f\\circ g) = [0\\,;+\\infty[$. Le domaine se lit sur les **deux** ' +
               'conditions, jamais sur la seule formule finale.' },
           ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'x² et √x dans les deux ordres',
+          formula: R`On donne $f(x) = x^2$ et $g(x) = \sqrt{x}$. Écris $g\circ f$ et $f\circ g$, puis donne leur domaine.`,
+          steps: [
+            {
+              tag: 'g∘f : f d\'abord, puis g',
+              text: R`$g(f(x)) = \sqrt{x^2}$. Un carré n'est jamais négatif : la racine existe pour tout réel. Et $\sqrt{x^2} = |x|$ : en $x = -3$, on trouve $\sqrt{9} = 3$.`,
+            },
+            {
+              tag: 'f∘g : g d\'abord, puis f',
+              text: R`$f(g(x)) = \left(\sqrt{x}\right)^2 = x$. Mais $\sqrt{x}$ n'existe que pour $x \ge 0$.`,
+            },
+          ],
+          result: {
+            tag: 'deux fonctions différentes',
+            text: R`$(g\circ f)(x) = |x|$ sur $\mathbb{R}$, et $(f\circ g)(x) = x$ sur $[0\,;+\infty[$`,
+          },
+        },
+        {
+          kind: 'wrongRight',
+          wrongTag: '✗ « la racine efface le carré »',
+          wrong: R`$\sqrt{x^2} = x$ pour tout réel x. C'est faux dès que x est négatif : $\sqrt{(-3)^2} = 3$, et pas $-3$.`,
+          rightTag: '✓ la valeur absolue',
+          right: R`$\sqrt{x^2} = |x|$ pour tout réel x. Et $\left(\sqrt{x}\right)^2 = x$ seulement pour $x \ge 0$.`,
         },
         {
           kind: 'attention',
@@ -995,57 +1308,6 @@ export const fonctionsComposees: ChapterContent = {
             'Im g et dom f. La règle des x en déduit dom(f∘g). Essaie g(x) = −x² avec f(x) = √(x − 1) ' +
             '(domaine vide), puis avec f(x) = √x (un seul point).',
         },
-        { kind: 'subheading', text: 'Pour aller plus loin : l’associativité' },
-        {
-          kind: 'exempleLibre',
-          label: 'Démonstration — la composition est associative : (f∘g)∘h = f∘(g∘h)',
-          blocks: [
-            { kind: 'para', text: '**Ce qu\'il faut montrer.** Deux fonctions sont égales si elles ont le même domaine et la même image en chaque point. On compare donc $((f\\circ g)\\circ h)(x)$ et $(f\\circ(g\\circ h))(x)$.' },
-            { kind: 'para', text: '**Étape 1 — l\'expression de gauche.** On applique la définition $(u\\circ v)(x) = u(v(x))$ ' +
-              'avec $u = f\\circ g$ et $v = h$ : $((f\\circ g)\\circ h)(x) = (f\\circ g)(h(x))$. On ' +
-              'l\'applique une seconde fois au nombre $h(x)$, avec $u = f$ et $v = g$ : $(f\\circ g)(h(x)) ' +
-              '= f(g(h(x)))$.' },
-            { kind: 'para', text: '**Étape 2 — l\'expression de droite.** Avec $u = f$ et $v = g\\circ h$ : $(f\\circ(g\\circ ' +
-              'h))(x) = f((g\\circ h)(x)) = f(g(h(x)))$.' },
-            { kind: 'para', text: '**Étape 3 — même chaîne, même domaine.** Les deux expressions donnent la même chaîne de ' +
-              'calcul : h d\'abord, puis g, puis f. Elles existent pour les mêmes x : ceux pour lesquels ' +
-              '$h(x)$, puis $g(h(x))$, puis $f(g(h(x)))$ existent. Les deux fonctions sont donc égales : ' +
-              '$(f\\circ g)\\circ h = f\\circ(g\\circ h)$. On dit que la composition est **associative** : ' +
-              'la place des parenthèses ne change rien. On peut donc écrire $f\\circ g\\circ h$ sans ' +
-              'parenthèses. C\'est exactement ce qu\'on fait en décomposant une écriture en plusieurs ' +
-              'étages.' },
-            { kind: 'para', text: '**Attention — associative ne veut pas dire commutative.** Commutative voudrait dire que ' +
-              'l\'ordre ne compte pas. Or l\'**ordre** des fonctions compte toujours ($f\\circ g \\ne ' +
-              'g\\circ f$ en général). Seule la place des parenthèses est sans importance.' },
-          ],
-        },
-        {
-          kind: 'application',
-          titre: 'Enchaîner des commandes informatiques comme des fonctions composées',
-          illustrations: [
-            {
-              kind: 'chain',
-              stages: ['grep', 'wc -l'],
-              highlightIndex: 1,
-              outputLabel: 'nombre de lignes',
-              caption:
-                '« grep "erreur" fichier.txt | wc -l » : grep (la fonction $v$) reçoit le fichier (le $x$ de ' +
-                'la chaîne). Il ne garde que les lignes qui contiennent « erreur ». La commande wc -l (la ' +
-                'fonction $u$) compte les lignes qu\'elle reçoit. Deux étages : $h = u\\circ v$, lue de ' +
-                'l\'intérieur vers l\'extérieur.',
-            },
-          ],
-          text:
-            'Sur un ordinateur, une commande Unix/Linux peut envoyer son résultat directement à la ' +
-            'commande suivante. On utilise pour cela le symbole **|**, appelé « pipe » (tuyau en ' +
-            'anglais). Écrire « commande1 | commande2 » revient exactement à calculer $(g\\circ f)$. La ' +
-            'sortie de la première commande (f) devient l\'entrée de la seconde (g), sans étape ' +
-            'intermédiaire visible. Les langages de programmation modernes reprennent cette idée. On ' +
-            'parle de « function chaining » ou de « function composition ». Au lieu d\'écrire plusieurs ' +
-            'lignes avec des variables temporaires, un développeur enchaîne directement les traitements. ' +
-            'C\'est exactement le même principe que composer f et g par leurs formules.',
-          domaines: ['Informatique', 'Programmation'],
-        },
         {
           kind: 'entrainement',
           title: 'Composer f et g',
@@ -1062,19 +1324,6 @@ export const fonctionsComposees: ChapterContent = {
         },
         {
           kind: 'entrainement',
-          title: 'Composer des polynômes',
-          generatorId: '5gen61',
-          chantier: '5e-4h',
-          description: [
-            'On te donne deux fonctions affines, ou une affine et une du second degré (comme x² + 1 et 2x ' +
-              '− 3 dans le cours). Écris f(g(x)), développe et réduis (f∘g)(x) puis (g∘f)(x). Vérifie ton ' +
-              'développement pour une valeur de x, étage par étage.',
-            'Pour deux affines, décide enfin si f∘g et g∘f sont égales : parfois oui, souvent non.',
-          ],
-          whereLabel: '5e (4h) → « 61. Composer des polynômes »',
-        },
-        {
-          kind: 'entrainement',
           title: 'Domaine d’une composée par l’image',
           generatorId: '5gen62',
           chantier: '5e-4h',
@@ -1088,10 +1337,9 @@ export const fonctionsComposees: ChapterContent = {
         },
       ],
     },
-
     {
       id: 'graphique',
-      number: 4,
+      number: 7,
       title: 'Lire une composée sur un graphique',
       kicker: '(g∘f)(a) sans aucune formule',
       titreCourt: 'Lecture graphique',
@@ -1106,11 +1354,9 @@ export const fonctionsComposees: ChapterContent = {
         'Pour $(g\\circ f)(a)$, lis d\'abord $f(a)$ sur $C_f$, puis son image sur $C_g$.',
         'Si la valeur reportée sort du domaine de $g$, $g(f(a))$ n\'existe pas : ne devine jamais.',
       ],
-      cartes: [
-        { question: 'On lit f(2) = 4 sur $C_f$ et g(4) = 1 sur $C_g$ : que vaut $(g\\circ f)(2)$ ?', reponse: '$g(f(2)) = g(4) = 1$.' },
+      cartes: [{ question: 'On lit f(2) = 4 sur $C_f$ et g(4) = 1 sur $C_g$ : que vaut $(g\\circ f)(2)$ ?', reponse: '$g(f(2)) = g(4) = 1$.' },
         { question: 'Pour $(g\\circ f)(a)$, quel graphe lis-tu en premier ?', reponse: 'Celui de f : le rond se lit de droite à gauche.' },
-        { question: 'f(a) tombe hors de la portion tracée de $C_g$, mais g y est définie : que conclure ?', reponse: 'g(f(a)) existe, mais n\'est pas lisible sur ce graphique.' },
-      ],
+        { question: 'f(a) tombe hors de la portion tracée de $C_g$, mais g y est définie : que conclure ?', reponse: 'g(f(a)) existe, mais n\'est pas lisible sur ce graphique.' }],
       blocks: [
         { kind: 'video', title: 'Lire une composée sur un graphique', youtubeId: 'OyXADsT7-Oc' },
         {
@@ -1242,22 +1488,29 @@ export const fonctionsComposees: ChapterContent = {
           ],
           whereLabel: '5e (4h) → « 58. Détective d’erreurs : fonctions et composées »',
         },
+        {
+          kind: 'attention',
+          label: 'Attention — la première lecture peut déjà échouer',
+          text:
+            R`Pour $(g\circ f)(a)$, vérifie d'abord que a est dans le domaine de f. Si la courbe de f n'a aucun point d'abscisse a, alors $f(a)$ n'existe pas. Il n'y a rien à reporter : $(g\circ f)(a)$ n'existe pas non plus. Par exemple, si g n'est pas définie en 0, $(f\circ g)(0)$ n'existe pas.`,
+        },
       ],
     },
-
     {
-      id: 'contexte',
-      number: 5,
-      title: 'Fonctions en contexte',
+      id: 'isoler-reinjecter',
+      number: 8,
+      title: 'Fonctions en contexte : isoler, puis réinjecter',
       kicker: 'une grandeur physique devient une fonction d’une autre',
       titreCourt: 'Fonctions en contexte',
       partie: 'Sur un graphique, en contexte',
+      anciensIds: ['contexte'],
+      origineBlocs: ['contexte:0', 'contexte:1', 'contexte:2', 'contexte:3', 'contexte:4', 'contexte:5', 'contexte:6', null, 'contexte:8'],
+      origineCartes: ['contexte:0', null],
       essentiel: [
         'Écris d\'abord la relation de l\'énoncé. Isole ensuite la grandeur demandée, puis ' +
           'réinjecte-la : avec $V = \\pi r^2 h$, on obtient $h(r) = \\dfrac{V}{\\pi r^2}$.',
         'Le domaine du modèle est souvent plus petit que le domaine mathématique : un rayon vérifie ' +
           '$r > 0$.',
-        'Le coût unitaire $c(x) = \\dfrac{C(x)}{x}$ est un quotient, pas une composition. L\'entreprise est rentable quand le bénéfice $B(x) = CA(x) - C(x)$ est positif.',
       ],
       enTroisPhrases: [
         'On écrit une fonction qui décrit une situation réelle.',
@@ -1266,9 +1519,7 @@ export const fonctionsComposees: ChapterContent = {
       ],
       cartes: [
         { question: 'Bidon cylindrique de 1 000 cm³ : exprime h en fonction de r.', reponse: '$h(r) = \\dfrac{1\\,000}{\\pi r^2}$, pour $r > 0$.' },
-        { question: 'Le coût unitaire $c(x) = \\dfrac{C(x)}{x}$ est-il une composée ?', reponse: 'Non : c\'est un quotient, on divise une sortie par une entrée.' },
-        { question: '$q(b) = 50 + 2b$ et $R(q) = 12q$ : quelle recette en fonction du budget b ?', reponse: '$(R\\circ q)(b) = R(50+2b) = 600 + 24b$.' },
-        { question: '$B(x) = -0{,}1x^2 + 10x - 160$ : pour quelles quantités est-on rentable ?', reponse: 'B s\'annule en 20 et en 80 : rentable pour $20 < x < 80$, seuil de rentabilité à 20 objets.' },
+        { question: R`Pourquoi le modèle $h(r) = \dfrac{1\,000}{\pi r^2}$ demande-t-il $r > 0$, et pas seulement $r \ne 0$ ?`, reponse: R`Un rayon est une longueur : il ne peut être ni nul ni négatif.` },
       ],
       blocks: [
         { kind: 'video', title: 'Fonctions en contexte : bidon cylindrique, coût unitaire', youtubeId: 'makuh8EtGt0' },
@@ -1350,35 +1601,18 @@ export const fonctionsComposees: ChapterContent = {
             'domaine mathématique n’est qu’un point de départ.',
         },
         {
-          kind: 'exempleLibre',
-          label: 'Démonstration — le bidon le moins coûteux en métal a une hauteur égale à son diamètre',
-          blocks: [
-            { kind: 'para', text: '**La situation.** On fabrique un bidon cylindrique **fermé** (un fond et un couvercle) de ' +
-              'volume fixé $V$. Plus son aire totale est grande, plus il faut de métal. On cherche le rayon ' +
-              '$r > 0$ qui rend cette aire **minimale**.' },
-            { kind: 'para', text: "**Étape 1 — l'aire en fonction de r seul : une composition.** Deux disques et la surface latérale : $A = 2\\pi r^2 + 2\\pi r h$. On réinjecte $h(r) = \\dfrac{V}{\\pi r^2}$ : $A(r) = 2\\pi r^2 + 2\\pi r\\cdot\\dfrac{V}{\\pi r^2} = 2\\pi r^2 + \\dfrac{2V}{r}$." },
-            { kind: 'para', text: '**Étape 2 — le candidat.** Appelons $r_0$ le rayon tel que $V = 2\\pi r_0^3$, autrement dit ' +
-              '$r_0 = \\sqrt[3]{\\dfrac{V}{2\\pi}}$. On va montrer que $A(r) \\ge A(r_0)$ pour tout $r > ' +
-              '0$, sans dérivée. (La méthode par la dérivée est dans ' +
-              '[[5e-4h/derivees-applications#optimisation-geometrique]].) Il suffit d\'étudier le signe de ' +
-              'la différence $A(r) - A(r_0)$.' },
-            { kind: 'para', text: "**Étape 3 — écrire la différence.** $A(r) - A(r_0) = 2\\pi\\left(r^2 - r_0^2\\right) + 2V\\left(\\dfrac{1}{r} - \\dfrac{1}{r_0}\\right) = 2\\pi(r - r_0)(r + r_0) - \\dfrac{2V\\,(r - r_0)}{r\\,r_0}$." },
-            { kind: 'para', text: '**Étape 4 — remplacer V et mettre en évidence.** Avec $V = 2\\pi r_0^3$, on a ' +
-              '$\\dfrac{2V}{r\\,r_0} = \\dfrac{4\\pi r_0^2}{r}$. On met $2\\pi(r - r_0)$ en évidence (on le ' +
-              'sort comme facteur commun) : $A(r) - A(r_0) = 2\\pi(r - r_0)\\left(r + r_0 - ' +
-              '\\dfrac{2r_0^2}{r}\\right) = \\dfrac{2\\pi(r - r_0)}{r}\\left(r^2 + r_0 r - 2r_0^2\\right)$.' },
-            { kind: 'para', text: '**Étape 5 — factoriser le trinôme.** Un trinôme est une expression à trois termes. Celui-ci, ' +
-              '$r^2 + r_0 r - 2r_0^2$, s\'annule en $r = r_0$, car $r_0^2 + r_0^2 - 2r_0^2 = 0$. En ' +
-              'distribuant, on vérifie que $r^2 + r_0 r - 2r_0^2 = (r - r_0)(r + 2r_0)$. D\'où $A(r) - ' +
-              'A(r_0) = \\dfrac{2\\pi\\,(r - r_0)^2\\,(r + 2r_0)}{r}$.' },
-            { kind: 'para', text: '**Étape 6 — le signe.** Pour $r > 0$ : $(r - r_0)^2 \\ge 0$, $r + 2r_0 > 0$ et $r > 0$. La ' +
-              'différence est donc positive ou nulle. Elle ne vaut $0$ que pour $r = r_0$ : l\'aire est ' +
-              '**minimale** en $r_0$, et seulement là.' },
-            { kind: 'para', text: '**Conclusion — la hauteur du meilleur bidon.** $h(r_0) = \\dfrac{V}{\\pi r_0^2} = ' +
-              '\\dfrac{2\\pi r_0^3}{\\pi r_0^2} = 2r_0$ : la hauteur est égale au **diamètre**. Pour $V = ' +
-              '1\\,000$ cm³ : $r_0 = \\sqrt[3]{\\dfrac{500}{\\pi}} \\approx 5{,}42$ cm et $h = 2r_0 ' +
-              '\\approx 10{,}84$ cm.' },
+          kind: 'exemple',
+          badge: 'un prix de vente qui dépend d\'un prix d\'achat',
+          formula: R`Une céramiste vend ses vases à un magasin. Pour un vase qui lui demande x heures de travail, le magasin l'achète $C(x) = 15x + 40$ euros. Le magasin le revend $P(c) = 1{,}8c$ euros, si c est son prix d'achat. Exprime le prix de vente en fonction de x.`,
+          steps: [
+            { tag: 'deux machines en chaîne', text: R`x heures $\to$ prix d'achat $C(x)$ $\to$ prix de vente $P(C(x))$` },
+            { tag: 'on réinjecte C(x) dans P', text: R`$(P\circ C)(x) = 1{,}8\,(15x + 40) = 27x + 72$` },
+            { tag: 'contrôle pour un vase de 6 heures', text: R`$C(6) = 90 + 40 = 130$, puis $P(130) = 234$ ; et $27 \cdot 6 + 72 = 234$ ✓` },
           ],
+          result: {
+            tag: 'le prix en magasin, en fonction des heures',
+            text: R`$(P\circ C)(x) = 27x + 72$ euros, pour $x > 0$`,
+          },
         },
         {
           kind: 'application',
@@ -1409,6 +1643,216 @@ export const fonctionsComposees: ChapterContent = {
             'l\'**ordre** dans lequel les opérations sont faites. Changer cet ordre peut rendre une ' +
             'opération suivante impossible, exactement comme $f\\circ g \\ne g\\circ f$ en général.',
           domaines: ['Industrie', 'Production'],
+        },
+      ],
+    },
+    {
+      id: 'operations-fonctions',
+      number: 9,
+      title: 'Somme, produit et quotient de deux fonctions',
+      kicker: '(f + g)(x) = f(x) + g(x), image par image',
+      titreCourt: 'Somme, produit, quotient',
+      partie: 'Sur un graphique, en contexte',
+      origineBlocs: [null, null, null, null, null, null, null, null, null, 'contexte:7'],
+      origineCartes: [null, null, null],
+      essentiel: [
+        R`$(f+g)(x) = f(x) + g(x)$, $(f\cdot g)(x) = f(x)\cdot g(x)$ et $\left(\dfrac{f}{g}\right)(x) = \dfrac{f(x)}{g(x)}$.`,
+        R`$f + g$ et $f\cdot g$ existent là où f et g existent toutes les deux : l'**intersection** des domaines. Pour $\dfrac{f}{g}$, il faut en plus $g(x) \ne 0$.`,
+        R`La courbe de $f + g$ s'obtient en additionnant les ordonnées des points de même abscisse.`,
+      ],
+      enTroisPhrases: [
+        R`On peut additionner, multiplier ou diviser deux fonctions, image par image.`,
+        R`Le domaine d'une somme ou d'un produit est l'intersection des deux domaines.`,
+        R`Pour un quotient, on retire en plus les zéros du dénominateur.`,
+      ],
+      cartes: [
+        { question: R`Le domaine de $f + g$ est-il la réunion ou l'intersection des deux domaines ?`, reponse: R`L'intersection : $f(x) + g(x)$ n'existe que si $f(x)$ et $g(x)$ existent toutes les deux.` },
+        { question: R`$f(x) = \sqrt{x+1}$ et $g(x) = x - 2$ : quel est le domaine de $\dfrac{f}{g}$ ?`, reponse: R`$[-1\,;\,2\mathclose{[}\ \cup\ \mathopen{]}2\,;+\infty[$ : on retire le zéro de g.` },
+        { question: R`Comment tracer la courbe de $f + g$ à partir de celles de f et de g ?`, reponse: R`Pour chaque x, on additionne les ordonnées des deux points de même abscisse.` },
+      ],
+      blocks: [
+        {
+          kind: 'para',
+          text:
+            R`On sait enchaîner deux fonctions. On peut aussi les additionner, les multiplier ou les diviser. Ces opérations se font **image par image** : pour chaque x, on calcule $f(x)$ et $g(x)$. Puis on fait l'opération sur ces deux nombres.`,
+        },
+        {
+          kind: 'definition',
+          label: 'Somme, produit, quotient',
+          items: [
+            R`La **somme** de f et g est la fonction $f + g$ définie par $(f+g)(x) = f(x) + g(x)$.`,
+            R`Le **produit** de f et g est la fonction $f\cdot g$ définie par $(f\cdot g)(x) = f(x)\cdot g(x)$.`,
+            R`Le **quotient** de f par g est la fonction $\dfrac{f}{g}$ définie par $\left(\dfrac{f}{g}\right)(x) = \dfrac{f(x)}{g(x)}$.`,
+            R`$f + g$ et $f\cdot g$ sont définies là où f et g sont **toutes les deux** définies. Pour $\dfrac{f}{g}$, c'est pareil, et il faut en plus $g(x) \ne 0$.`,
+          ],
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'curvePlot',
+            curves: [
+              { fn: (x: number) => Math.sqrt(Math.max(0, x + 1)), tone: 'good', xMin: -1, xMax: 6 },
+              { fn: (x: number) => x - 2, tone: 'bad', xMin: -2, xMax: 6 },
+              { fn: (x: number) => Math.sqrt(Math.max(0, x + 1)) + x - 2, tone: 'accent', xMin: -1, xMax: 6 },
+              // Empilement en x = 3 : f(3) = 2 (de 0 à 2), puis g(3) = 1 (de 2 à 3).
+              { fn: (x: number) => 2000 * (x - 2.999), tone: 'good', xMin: 2.999, xMax: 3 },
+              { fn: (x: number) => 2 + 1000 * (x - 3.119), tone: 'bad', xMin: 3.119, xMax: 3.12 },
+            ],
+            xMin: -2,
+            xMax: 6,
+            xTicks: [-2, -1, 0, 1, 2, 3, 4, 5, 6],
+            yTicks: [-3, -1, 1, 2, 3, 5],
+            fixedYRange: { min: -4.5, max: 7 },
+            points: [
+              { x: 3, y: 2, label: '', tone: 'good' },
+              { x: 3, y: 3, label: '', tone: 'accent' },
+              { x: -1, y: -3, label: '', tone: 'accent' },
+            ],
+            textLabels: [
+              { x: 5.9, y: 2.0, text: 'f', tone: 'good', anchor: 'end' },
+              { x: 5.9, y: 4.4, text: 'g', tone: 'bad', anchor: 'end' },
+              { x: 5.6, y: 6.6, text: 'f + g', tone: 'accent', anchor: 'end' },
+              { x: 3.3, y: 2.5, text: '+ 1', tone: 'bad', anchor: 'start' },
+              { x: 2.8, y: 1.0, text: '2', tone: 'good', anchor: 'end' },
+            ],
+            xAxisLabel: 'x',
+            yAxisLabel: 'y',
+            caption:
+              R`$f(x) = \sqrt{x+1}$ (en vert), $g(x) = x - 2$ (en rouge) et leur somme (en orange). En $x = 3$, on empile les hauteurs : $2 + 1 = 3$. La somme commence en $x = -1$, comme f : avant, $f(x)$ n'existe pas.`,
+          },
+        },
+        {
+          kind: 'exemple',
+          badge: 'les domaines d\'une somme, d\'un produit et d\'un quotient',
+          formula: R`On donne $f(x) = \sqrt{x+1}$ et $g(x) = x - 2$. Donne le domaine de $f + g$, de $f\cdot g$, de $\dfrac{f}{g}$ et de $\dfrac{g}{f}$.`,
+          steps: [
+            { tag: 'les deux domaines', text: R`$\operatorname{dom} f = [-1\,;+\infty[$ (radicande $\ge 0$) et $\operatorname{dom} g = \mathbb{R}$` },
+            { tag: 'somme et produit : l\'intersection', text: R`$\operatorname{dom}(f+g) = \operatorname{dom}(f\cdot g) = [-1\,;+\infty[$` },
+            {
+              tag: 'f/g : on retire en plus les zéros de g',
+              text: R`$g(x) = 0 \iff x = 2$, donc $\operatorname{dom}\dfrac{f}{g} = [-1\,;\,2\mathclose{[}\ \cup\ \mathopen{]}2\,;+\infty[$`,
+            },
+            {
+              tag: 'g/f : on retire en plus les zéros de f',
+              text: R`$f(x) = 0 \iff x = -1$, donc $\operatorname{dom}\dfrac{g}{f} = \mathopen{]}-1\,;+\infty[$`,
+            },
+          ],
+          result: {
+            tag: 'contrôle en x = 8 : f(8) = 3 et g(8) = 6',
+            text: R`$(f+g)(8) = 9$, $(f\cdot g)(8) = 18$ et $\left(\dfrac{f}{g}\right)(8) = \dfrac{3}{6} = 0{,}5$`,
+          },
+        },
+        {
+          kind: 'attention',
+          label: 'Attention — l\'intersection, jamais la réunion',
+          text:
+            R`Une somme $f(x) + g(x)$ n'existe que si ses **deux** termes existent. Le domaine de $f + g$ est donc l'intersection des domaines, jamais leur réunion. Ici, $-5$ est dans $\operatorname{dom} g$, mais pas dans $\operatorname{dom} f$ : $(f+g)(-5)$ n'existe pas.`,
+        },
+        { kind: 'subheading', text: 'Une somme dans un problème : l\'aire d\'un bidon' },
+        {
+          kind: 'para',
+          text:
+            R`Reprends le bidon fermé de $1\,000\text{ cm}^3$ (point [[#isoler-reinjecter]]). Son aire totale est une somme de deux fonctions du rayon r. L'aire des deux disques vaut $B(r) = 2\pi r^2$. L'aire latérale vaut $L(r) = \dfrac{2\,000}{r}$. L'aire totale est donc $A = B + L$.`,
+        },
+        {
+          kind: 'illustration',
+          illustration: {
+            kind: 'curvePlot',
+            curves: [
+              { fn: (r: number) => 2 * Math.PI * r * r, tone: 'good', xMin: 0, xMax: 12 },
+              { fn: (r: number) => 2000 / r, tone: 'bad', xMin: 1.7, xMax: 12 },
+              { fn: (r: number) => 2 * Math.PI * r * r + 2000 / r, tone: 'accent', xMin: 1.9, xMax: 11.2 },
+            ],
+            xMin: 0,
+            xMax: 12,
+            xTicks: [0, 2, 4, 6, 8, 10, 12],
+            yTicks: [200, 400, 600, 800, 1000],
+            fixedYRange: { min: 0, max: 1200 },
+            points: [
+              { x: 5.419, y: 553.6, label: '', tone: 'accent' },
+              { x: 6.828, y: 292.9, label: '', tone: 'bad' },
+            ],
+            textLabels: [
+              { x: 5.42, y: 470, text: 'minimum de A', tone: 'accent', anchor: 'middle' },
+              { x: 7.1, y: 230, text: 'B = L', tone: 'bad', anchor: 'start' },
+              { x: 11.9, y: 1000, text: 'B', tone: 'good', anchor: 'end' },
+              { x: 11.9, y: 230, text: 'L', tone: 'bad', anchor: 'end' },
+              { x: 10.6, y: 1130, text: 'A = B + L', tone: 'accent', anchor: 'end' },
+            ],
+            xAxisLabel: 'r (cm)',
+            yAxisLabel: 'aire (cm²)',
+            caption:
+              R`L'aire des disques B (en vert) augmente avec r, l'aire latérale L (en rouge) diminue. Leur somme A (en orange) est la plus petite vers $r \approx 5{,}4\text{ cm}$. Les deux courbes B et L, elles, se croisent plus loin, vers $r \approx 6{,}8\text{ cm}$.`,
+          },
+        },
+        {
+          kind: 'piege',
+          text:
+            R`Le minimum d'une somme n'est pas forcément là où les deux courbes se croisent. Au croisement, $r \approx 6{,}83\text{ cm}$ et $B = L \approx 293\text{ cm}^2$ : l'aire totale vaut environ $586\text{ cm}^2$. Or en $r \approx 5{,}42\text{ cm}$, elle ne vaut qu'environ $554\text{ cm}^2$. Pour trouver le minimum, regarde la courbe de la somme elle-même.`,
+        },
+        {
+          kind: 'exempleLibre',
+          label: 'Démonstration — le bidon le moins coûteux en métal a une hauteur égale à son diamètre',
+          blocks: [
+            { kind: 'para', text: '**La situation.** On fabrique un bidon cylindrique **fermé** (un fond et un couvercle) de ' +
+              'volume fixé $V$. Plus son aire totale est grande, plus il faut de métal. On cherche le rayon ' +
+              '$r > 0$ qui rend cette aire **minimale**.' },
+            { kind: 'para', text: "**Étape 1 — l'aire en fonction de r seul : une composition.** Deux disques et la surface latérale : $A = 2\\pi r^2 + 2\\pi r h$. On réinjecte $h(r) = \\dfrac{V}{\\pi r^2}$ : $A(r) = 2\\pi r^2 + 2\\pi r\\cdot\\dfrac{V}{\\pi r^2} = 2\\pi r^2 + \\dfrac{2V}{r}$." },
+            { kind: 'para', text: '**Étape 2 — le candidat.** Appelons $r_0$ le rayon tel que $V = 2\\pi r_0^3$, autrement dit ' +
+              '$r_0 = \\sqrt[3]{\\dfrac{V}{2\\pi}}$. On va montrer que $A(r) \\ge A(r_0)$ pour tout $r > ' +
+              '0$, sans dérivée. (La méthode par la dérivée est dans ' +
+              '[[5e-4h/derivees-applications#optimisation-geometrique]].) Il suffit d\'étudier le signe de ' +
+              'la différence $A(r) - A(r_0)$.' },
+            { kind: 'para', text: "**Étape 3 — écrire la différence.** $A(r) - A(r_0) = 2\\pi\\left(r^2 - r_0^2\\right) + 2V\\left(\\dfrac{1}{r} - \\dfrac{1}{r_0}\\right) = 2\\pi(r - r_0)(r + r_0) - \\dfrac{2V\\,(r - r_0)}{r\\,r_0}$." },
+            { kind: 'para', text: '**Étape 4 — remplacer V et mettre en évidence.** Avec $V = 2\\pi r_0^3$, on a ' +
+              '$\\dfrac{2V}{r\\,r_0} = \\dfrac{4\\pi r_0^2}{r}$. On met $2\\pi(r - r_0)$ en évidence (on le ' +
+              'sort comme facteur commun) : $A(r) - A(r_0) = 2\\pi(r - r_0)\\left(r + r_0 - ' +
+              '\\dfrac{2r_0^2}{r}\\right) = \\dfrac{2\\pi(r - r_0)}{r}\\left(r^2 + r_0 r - 2r_0^2\\right)$.' },
+            { kind: 'para', text: '**Étape 5 — factoriser le trinôme.** Un trinôme est une expression à trois termes. Celui-ci, ' +
+              '$r^2 + r_0 r - 2r_0^2$, s\'annule en $r = r_0$, car $r_0^2 + r_0^2 - 2r_0^2 = 0$. En ' +
+              'distribuant, on vérifie que $r^2 + r_0 r - 2r_0^2 = (r - r_0)(r + 2r_0)$. D\'où $A(r) - ' +
+              'A(r_0) = \\dfrac{2\\pi\\,(r - r_0)^2\\,(r + 2r_0)}{r}$.' },
+            { kind: 'para', text: '**Étape 6 — le signe.** Pour $r > 0$ : $(r - r_0)^2 \\ge 0$, $r + 2r_0 > 0$ et $r > 0$. La ' +
+              'différence est donc positive ou nulle. Elle ne vaut $0$ que pour $r = r_0$ : l\'aire est ' +
+              '**minimale** en $r_0$, et seulement là.' },
+            { kind: 'para', text: '**Conclusion — la hauteur du meilleur bidon.** $h(r_0) = \\dfrac{V}{\\pi r_0^2} = ' +
+              '\\dfrac{2\\pi r_0^3}{\\pi r_0^2} = 2r_0$ : la hauteur est égale au **diamètre**. Pour $V = ' +
+              '1\\,000$ cm³ : $r_0 = \\sqrt[3]{\\dfrac{500}{\\pi}} \\approx 5{,}42$ cm et $h = 2r_0 ' +
+              '\\approx 10{,}84$ cm.' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'cout-recette-profit',
+      number: 10,
+      title: 'Coût, recette et bénéfice d\'une entreprise',
+      kicker: 'seuil de rentabilité, profit marginal, coût unitaire',
+      titreCourt: 'Coût, recette, bénéfice',
+      partie: 'Sur un graphique, en contexte',
+      origineBlocs: [null, 'contexte:9', 'contexte:10', 'contexte:11', 'contexte:12', null, null, 'contexte:13', 'contexte:14', 'contexte:15'],
+      origineCartes: ['contexte:1', 'contexte:2', 'contexte:3', null],
+      essentiel: [
+        'Le coût unitaire $c(x) = \\dfrac{C(x)}{x}$ est un quotient, pas une composition. L\'entreprise est rentable quand le bénéfice $B(x) = CA(x) - C(x)$ est positif.',
+        R`Le seuil de rentabilité est la quantité pour laquelle la recette égale le coût total : ni perte, ni bénéfice.`,
+        R`Le profit marginal $B(x+1) - B(x)$ est ce que rapporte un objet de plus.`,
+      ],
+      enTroisPhrases: [
+        R`Une entreprise compare ce que lui coûte sa production et ce que lui rapportent ses ventes.`,
+        R`Le bénéfice est une différence : $B(x) = R(x) - C(x)$.`,
+        R`Le coût unitaire $\dfrac{C(x)}{x}$ est un quotient, pas une composition.`,
+      ],
+      cartes: [
+        { question: 'Le coût unitaire $c(x) = \\dfrac{C(x)}{x}$ est-il une composée ?', reponse: 'Non : c\'est un quotient, on divise une sortie par une entrée.' },
+        { question: '$q(b) = 50 + 2b$ et $R(q) = 12q$ : quelle recette en fonction du budget b ?', reponse: '$(R\\circ q)(b) = R(50+2b) = 600 + 24b$.' },
+        { question: '$B(x) = -0{,}1x^2 + 10x - 160$ : pour quelles quantités est-on rentable ?', reponse: 'B s\'annule en 20 et en 80 : rentable pour $20 < x < 80$, seuil de rentabilité à 20 objets.' },
+        { question: R`Tasses : $C(x) = 2{,}4x + 540$ et $R(x) = 6x$. Quel est le seuil de rentabilité ?`, reponse: R`$B(x) = 3{,}6x - 540 = 0$ pour $x = 150$ tasses.` },
+      ],
+      blocks: [
+        {
+          kind: 'para',
+          text:
+            R`Les fonctions servent aussi en économie. Une entreprise calcule ce que lui coûte sa production et ce que lui rapportent ses ventes. Les opérations du point [[#operations-fonctions]] y sont partout : une somme de coûts, une différence pour le bénéfice, un quotient pour le coût par objet.`,
         },
         { kind: 'subheading', text: 'Un autre contexte classique : le coût unitaire' },
         {
@@ -1472,6 +1916,68 @@ export const fonctionsComposees: ChapterContent = {
               '$c(x) = 6 + \\dfrac{200}{x}$ passe par les deux relevés et décroît vers $6$ €. Plus on ' +
               'fabrique d’objets, plus le coût fixe de $200$ € se partage. Mais le coût ne descend jamais ' +
               'sous le coût de $6$ € par objet.',
+          },
+        },
+        {
+          kind: 'definition',
+          label: 'Les mots de l\'entreprise',
+          items: [
+            R`Le **coût total** $C(x)$ est ce que coûte la fabrication de x objets : un coût fixe, plus ce qui dépend de x.`,
+            R`La **recette** $R(x)$ est l'argent rapporté par la vente de x objets. On dit aussi le chiffre d'affaires, noté $CA(x)$.`,
+            R`Le **bénéfice** (ou **profit**) vaut $B(x) = R(x) - C(x)$. S'il est négatif, c'est une perte.`,
+            R`Le **seuil de rentabilité** est la quantité pour laquelle $R(x) = C(x)$, donc $B(x) = 0$. En dessous, l'entreprise perd de l'argent. Au-dessus, elle en gagne.`,
+            R`Le **profit marginal** au rang x vaut $B(x+1) - B(x)$ : c'est ce que rapporte la vente d'un objet de plus.`,
+            R`Le **coût unitaire** (ou coût moyen) vaut $c(x) = \dfrac{C(x)}{x}$ : c'est le coût par objet.`,
+          ],
+        },
+        {
+          kind: 'exemple',
+          badge: 'des tasses : seuil, profit marginal, coût par tasse',
+          formula: R`Un atelier fabrique des tasses. La matière coûte $2{,}40$ € par tasse. Les coûts fixes valent $540$ € par mois. Chaque tasse est vendue $6$ €. Étudie la production d'un mois.`,
+          steps: [
+            { tag: 'coût total et recette, pour x tasses', text: R`$C(x) = 2{,}4x + 540$ et $R(x) = 6x$` },
+            { tag: 'bénéfice : une différence de deux fonctions', text: R`$B(x) = R(x) - C(x) = 6x - (2{,}4x + 540) = 3{,}6x - 540$` },
+            { tag: 'seuil de rentabilité : B(x) = 0', text: R`$3{,}6x = 540 \iff x = 150$ : il faut vendre $150$ tasses pour ne rien perdre.` },
+            { tag: 'profit marginal', text: R`$B(x+1) - B(x) = 3{,}6$ : chaque tasse de plus rapporte $3{,}60$ €.` },
+            {
+              tag: 'coût unitaire',
+              text: R`$c(x) = \dfrac{C(x)}{x} = 2{,}4 + \dfrac{540}{x}$. Au seuil, $c(150) = 2{,}4 + 3{,}6 = 6$ € : c'est le prix de vente.`,
+            },
+            {
+              tag: 'coût par tasse sous 4 € ?',
+              text: R`$2{,}4 + \dfrac{540}{x} < 4 \iff \dfrac{540}{x} < 1{,}6 \iff x > 337{,}5$ : il faut au moins $338$ tasses.`,
+            },
+          ],
+          result: {
+            tag: 'à retenir',
+            text: R`seuil : $150$ tasses ; une tasse de plus rapporte $3{,}60$ € ; coût par tasse sous $4$ € dès $338$ tasses`,
+          },
+          illustration: {
+            kind: 'curvePlot',
+            curves: [
+              { fn: (x: number) => 6 * x, tone: 'good' },
+              { fn: (x: number) => 2.4 * x + 540, tone: 'bad' },
+              { fn: (x: number) => 3.6 * x - 540, tone: 'accent' },
+            ],
+            xMin: 0,
+            xMax: 300,
+            xTicks: [0, 50, 100, 150, 200, 250, 300],
+            yTicks: [-540, 0, 540, 900, 1260, 1800],
+            fixedYRange: { min: -700, max: 1900 },
+            points: [
+              { x: 150, y: 900, label: '', tone: 'bad' },
+              { x: 150, y: 0, label: '', tone: 'accent' },
+            ],
+            textLabels: [
+              { x: 295, y: 1660, text: 'R', tone: 'good', anchor: 'end' },
+              { x: 295, y: 1110, text: 'C', tone: 'bad', anchor: 'end' },
+              { x: 295, y: 380, text: 'B = R − C', tone: 'accent', anchor: 'end' },
+              { x: 158, y: -170, text: 'seuil : 150 tasses', tone: 'accent', anchor: 'start' },
+            ],
+            xAxisLabel: 'x (tasses)',
+            yAxisLabel: 'euros',
+            caption:
+              R`Pour chaque x, la hauteur de B (en orange) est celle de R (en vert) moins celle de C (en rouge). B s'annule au seuil, en $x = 150$ : c'est là que R et C se croisent.`,
           },
         },
         {
@@ -1624,6 +2130,15 @@ export const fonctionsComposees: ChapterContent = {
           { text: '$c(x) = a + \\dfrac{b}{x}$, $a + bx$, $a + \\dfrac{b}{x^2}$ ou $ax + \\dfrac{b}{x}$', condition: 'deux relevés → deux équations en a et b ; on soustrait pour éliminer une inconnue' },
           { text: 'coût total = coût fixe + coûts qui dépendent de la quantité x', condition: 'le coût fixe ne dépend pas de x' },
           { text: '$B(x) = CA(x) - C(x)$', condition: 'bénéfice ; seuil de rentabilité : la plus petite solution de B(x) = 0' },
+          { text: R`profit marginal : $B(x+1) - B(x)$`, condition: 'ce que rapporte un objet de plus' },
+        ],
+      },
+      {
+        title: 'Vocabulaire et opérations sur les fonctions',
+        formulas: [
+          { text: R`zéros de f : les solutions de $f(x) = 0$`, condition: "abscisses des points où la courbe coupe l'axe des x" },
+          { text: R`ordonnée à l'origine : $f(0)$`, condition: "hauteur du point où la courbe coupe l'axe des y" },
+          { text: R`$(f+g)(x) = f(x) + g(x)$, $(f\cdot g)(x) = f(x)\cdot g(x)$, $\left(\dfrac{f}{g}\right)(x) = \dfrac{f(x)}{g(x)}$`, condition: R`intersection des domaines ; pour $\dfrac{f}{g}$, en plus $g(x) \neq 0$` },
         ],
       },
     ],
@@ -1631,6 +2146,7 @@ export const fonctionsComposees: ChapterContent = {
 
   recap: {
     items: [
+      R`**Vocabulaire** — une fonction associe à chaque réel au plus une image $f(x)$. Ses zéros sont les solutions de $f(x) = 0$ ; son ordonnée à l'origine vaut $f(0)$.`,
       '**Domaine de définition** — repérer les dénominateurs et les racines paires. Poser une ' +
         'condition par risque (racine au dénominateur : stricte ; diviser par un négatif : le sens ' +
         'change). Combiner par intersection.',
@@ -1643,6 +2159,7 @@ export const fonctionsComposees: ChapterContent = {
         'sur la formule simplifiée. L’intersection peut être bornée, voire vide.',
       '**Lecture graphique** — deux lectures l’une après l’autre : la sortie de la première devient ' +
         'l’entrée de la seconde. Hors du domaine : n’existe pas ; hors du dessin : pas lisible.',
+      R`**Somme, produit, quotient** — $(f+g)(x) = f(x) + g(x)$, définie sur l'intersection des domaines ; pour $\dfrac{f}{g}$, en plus $g(x) \neq 0$. Le minimum d'une somme n'est pas forcément là où les deux courbes se croisent.`,
       '**En contexte** — isoler une grandeur en fonction d’une autre, avant de la réinjecter ' +
         'ailleurs. Un coût unitaire $\\dfrac{C(x)}{x}$ est un quotient, pas une composition. Le ' +
         'domaine physique est souvent plus petit que le domaine mathématique.',
@@ -1676,3 +2193,4 @@ export const fonctionsComposees: ChapterContent = {
     },
   },
 }
+

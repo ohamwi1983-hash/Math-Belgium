@@ -403,11 +403,11 @@ export const QUIZ_THEMES_EVALUATION_PILOTE: QuizThemeConfig[] = [
   { chapitreSlug: 'fonctions-composees', sectionId: 'domaine', quizTheme: 'vocabulaire', label: 'Vocabulaire', quizChapitre: 1 },
   { chapitreSlug: 'fonctions-composees', sectionId: 'domaine', quizTheme: 'domaineRationnel', label: 'Domaine — fonctions rationnelles', quizChapitre: 1 },
   { chapitreSlug: 'fonctions-composees', sectionId: 'domaine', quizTheme: 'domaineRacines', label: 'Domaine — racines', quizChapitre: 1 },
-  { chapitreSlug: 'fonctions-composees', sectionId: 'decomposer', quizTheme: 'decomposition', label: '', quizChapitre: 1 },
-  { chapitreSlug: 'fonctions-composees', sectionId: 'composer', quizTheme: 'composition', label: 'Expressions', quizChapitre: 1 },
-  { chapitreSlug: 'fonctions-composees', sectionId: 'composer', quizTheme: 'domaineComposee', label: 'Domaine d’une composée', quizChapitre: 1 },
+  { chapitreSlug: 'fonctions-composees', sectionId: 'decomposer-fonction', quizTheme: 'decomposition', label: 'Décomposition', quizChapitre: 1 },
+  { chapitreSlug: 'fonctions-composees', sectionId: 'domaine-composee', quizTheme: 'composition', label: 'Expressions', quizChapitre: 1 },
+  { chapitreSlug: 'fonctions-composees', sectionId: 'domaine-composee', quizTheme: 'domaineComposee', label: 'Domaine d’une composée', quizChapitre: 1 },
   { chapitreSlug: 'fonctions-composees', sectionId: 'graphique', quizTheme: 'lectureGraphique', label: '', quizChapitre: 1 },
-  { chapitreSlug: 'fonctions-composees', sectionId: 'contexte', quizTheme: 'problemesContexte', label: '', quizChapitre: 1 },
+  { chapitreSlug: 'fonctions-composees', sectionId: 'cout-recette-profit', quizTheme: 'problemesContexte', label: 'Problèmes en contexte', quizChapitre: 1 },
   { chapitreSlug: 'trigonometrie', sectionId: 'arcs-secteurs', quizTheme: 'arcsEtSecteurs', label: '', quizChapitre: 2 },
   // Le thème « Radians, arcs, secteurs et polygones » couvre aussi le § 2 (polygones, arcs sur k côtés).
   { chapitreSlug: 'trigonometrie', sectionId: 'polygones', quizTheme: 'arcsEtSecteurs', label: '', quizChapitre: 2 },
@@ -2788,6 +2788,11 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
   'fonctions-composees': {
   // Appariement PAR CLÉ (build strict : `CHAPITRES_ENONCES_VERIFIES`) — la clé est le badge du bloc
   // `exemple` (ou le label de l'`exempleLibre`).
+  // Redécoupage du 19/12/2026 : l'ancienne introduction et les anciens « decomposer », « composer » et « contexte »
+  // répartis entre les points 1, 3 à 6 et 8 à 10 (clés gardées, sous l'id actuel du point).
+    'vocabulaire-fonction': [
+      { cle: 'zéros et ordonnée à l\'origine sur une courbe', enonce: "Pour $f(x) = \\dfrac{(x+2)(x-1)(x-3)}{3}$, détermine les zéros de $f$, son ordonnée à l'origine et l'image de $2$. Explique ce que chacun de ces nombres représente sur la courbe de $f$." },
+    ],
     domaine: [
       { cle: 'domaine non borné', enonce: "Détermine le domaine de définition de $f(x) = \\dfrac{\\sqrt{2x+6}}{x-1}$." },
       { cle: 'exclusion interne', enonce: "Détermine le domaine de définition de $f(x) = \\dfrac{\\sqrt{9-x^2}}{x+1}$." },
@@ -2795,27 +2800,42 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
       { cle: 'racine au dénominateur — condition stricte', enonce: "Détermine le domaine de définition de $f(x) = \\dfrac{x+4}{\\sqrt{6-2x}}$." },
       { cle: 'impose radicande > 0', enonce: "Pour $f(x) = \\dfrac{N(x)}{\\sqrt{u(x)}}$, où le numérateur $N$ est défini pour tout réel, démontre que les conditions « $u(x) \\ge 0$ » et « $\\sqrt{u(x)} \\ne 0$ » reviennent à la seule condition $u(x) > 0$." },
       { cle: 'dénominateur du second degré', enonce: "Détermine le domaine de définition de $f(x) = \\dfrac{2x+1}{x^2-5x+6}$." },
+      { cle: 'six fonctions, six domaines', enonce: "Détermine le domaine de définition de chacune des fonctions $x^3 - 5x + 1$, $\\sqrt[3]{2x-6}$, $\\dfrac{5}{x^2-4x}$, $\\sqrt{9-3x}$, $\\sqrt{\\dfrac{x-4}{x+1}}$ et $\\dfrac{\\sqrt{x-4}}{x+1}$. Explique pourquoi les deux dernières n'ont pas le même domaine." },
     ],
-    decomposer: [
+    'composer-deux-fonctions': [
+      { cle: 'des images en chaîne, quand c\'est possible', enonce: "On donne $f(x) = 4 - 2x$ et $g(x) = \\sqrt{x}$, et $h = g\\circ f$. Calcule $h(0)$, $h(1{,}5)$, $h(-6)$ et $h(3)$ quand c'est possible, puis écris $h(x)$ et dis pour quels $x$ elle existe." },
+    ],
+    'ordre-composition': [
+      { cle: 'f∘g et g∘f en expressions', enonce: "Pour $f(x) = x^2+1$ et $g(x) = 2x-3$, écris $(f\\circ g)(x)$ et $(g\\circ f)(x)$, puis vérifie tes deux formules en $x = 1$." },
+      { cle: 'deux fonctions affines est affine', enonce: "Démontre que la composée de deux fonctions affines $f(x) = mx + p$ et $g(x) = m'x + p'$ est une fonction affine ; donne sa pente et son ordonnée à l'origine." },
+      { cle: 'la composition est associative', enonce: "Démontre que la composition de fonctions est associative : $(f\\circ g)\\circ h = f\\circ(g\\circ h)$." },
+    ],
+    'decomposer-fonction': [
       { cle: '3 étages', enonce: "Décompose $h(x) = 5 - \\sqrt[3]{|x|}$ en une suite de fonctions de référence, de l'intérieur vers l'extérieur." },
       { cle: '4 étages', enonce: "Décompose $h(x) = \\sqrt{|3x-5|+2}$ en une suite de fonctions de référence, de l'intérieur vers l'extérieur." },
-      { cle: 'deux fonctions affines est affine', enonce: "Démontre que la composée de deux fonctions affines $f(x) = mx + p$ et $g(x) = m'x + p'$ est une fonction affine ; donne sa pente et son ordonnée à l'origine." },
-      { cle: 'f∘g et g∘f en expressions', enonce: "Pour $f(x) = x^2+1$ et $g(x) = 2x-3$, écris $(f\\circ g)(x)$ et $(g\\circ f)(x)$, puis vérifie tes deux formules en $x = 1$." },
+      { cle: 'un calcul à la main révèle les étages', enonce: "Décompose $h(x) = \\dfrac{1}{(2x+1)^2}$ en fonctions simples, de l'intérieur vers l'extérieur, en t'aidant du calcul de $h(1{,}5)$ à la main." },
     ],
-    composer: [
-      { cle: 'la composition est associative', enonce: "Démontre que la composition de fonctions est associative : $(f\\circ g)\\circ h = f\\circ(g\\circ h)$." },
-      { cle: 'pourquoi dom(f∘g) exige', enonce: "Démontre que $\\operatorname{dom}(f\\circ g) = \\{x \\in \\operatorname{dom} g : g(x) \\in \\operatorname{dom} f\\}$." },
+    'domaine-composee': [
       { cle: 'substituer, puis simplifier', enonce: "Pour $f(x) = \\dfrac{3}{x}$ et $g(x) = \\dfrac{7}{4x+6}$, écris $(f\\circ g)(x)$ sous forme simplifiée et détermine $\\operatorname{dom}(f\\circ g)$." },
+      { cle: 'pourquoi dom(f∘g) exige', enonce: "Démontre que $\\operatorname{dom}(f\\circ g) = \\{x \\in \\operatorname{dom} g : g(x) \\in \\operatorname{dom} f\\}$." },
+      { cle: 'x² et √x dans les deux ordres', enonce: "Pour $f(x) = x^2$ et $g(x) = \\sqrt{x}$, écris $(g\\circ f)(x)$ et $(f\\circ g)(x)$ sous forme simplifiée, puis donne le domaine de chacune. Ces deux fonctions sont-elles égales ?" },
       { cle: 'domaine non vide', enonce: "Pour $f(x) = \\sqrt{-3x+6}$ et $g(x) = \\sqrt{-2x+4}$, écris $(g\\circ f)(x)$ et détermine $\\operatorname{dom}(g\\circ f)$." },
       { cle: 'domaine vide', enonce: "Pour $f(x) = \\sqrt{x-10}$ et $g(x) = -x^2$, écris $(f\\circ g)(x)$ et détermine $\\operatorname{dom}(f\\circ g)$." },
     ],
     graphique: [
       { cle: 'lecture pas à pas', enonce: "À partir des graphes de f et de g, calcule $(g\\circ f)(2)$ en détaillant les deux lectures successives." },
     ],
-    contexte: [
+    'isoler-reinjecter': [
       { cle: 'un bidon cylindrique', enonce: "Un bidon cylindrique de rayon r et de hauteur h contient $V = 1000$ cm³, avec $V = \\pi r^2 h$. Exprime h en fonction de r, calcule $h(3)$, puis exprime l'aire latérale du bidon en fonction de r seulement." },
+      { cle: 'un prix de vente qui dépend d\'un prix d\'achat', enonce: "Un magasin achète un vase $C(x) = 15x + 40$ euros quand il demande $x$ heures de travail, et le revend $P(c) = 1{,}8c$ euros s'il l'a acheté $c$ euros. Exprime le prix de vente en fonction de $x$, puis calcule-le pour un vase de 6 heures." },
+    ],
+    'operations-fonctions': [
+      { cle: 'les domaines d\'une somme, d\'un produit et d\'un quotient', enonce: "On donne $f(x) = \\sqrt{x+1}$ et $g(x) = x - 2$. Détermine le domaine de $f + g$, de $f\\cdot g$, de $\\dfrac{f}{g}$ et de $\\dfrac{g}{f}$, puis contrôle en calculant les trois premières en $x = 8$." },
       { cle: 'le bidon le moins coûteux', enonce: "Un bidon cylindrique fermé a un volume fixé $V$. Démontre que son aire totale $A(r) = 2\\pi r^2 + \\dfrac{2V}{r}$ est minimale lorsque sa hauteur est égale à son diamètre (sans dérivée)." },
+    ],
+    'cout-recette-profit': [
       { cle: 'coût unitaire à partir de deux relevés', enonce: "Le coût unitaire d'un objet est modélisé par $c(x) = a + \\dfrac{b}{x}$ (en euros), où $x$ est le nombre d'objets fabriqués. Sachant que $c(10) = 26$ et $c(40) = 11$, détermine $a$ et $b$, puis exprime le coût total $C(x)$." },
+      { cle: 'des tasses : seuil, profit marginal, coût par tasse', enonce: "Un atelier fabrique des tasses : $2{,}40$ € de matière par tasse, $540$ € de coûts fixes par mois, prix de vente $6$ €. Écris $C(x)$, $R(x)$ et $B(x)$, puis détermine le seuil de rentabilité, le profit marginal, le coût unitaire au seuil et la quantité à partir de laquelle le coût par tasse passe sous $4$ €." },
       { cle: 'bénéfice et seuil de rentabilité', enonce: "Une entreprise vend chaque objet 16 € ; son coût total vaut $C(x) = 0{,}1x^2 + 6x + 160$ (en euros, pour $x$ objets). Détermine les quantités pour lesquelles elle est rentable et son seuil de rentabilité." },
     ],
   },
@@ -5325,13 +5345,15 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
           "Chaque condition d'existence (dénominateur, racine paire...) doit être vérifiée en même temps que les autres pour que f(x) ait un sens : x doit satisfaire toutes les contraintes à la fois, pas seulement une d'entre elles. L'intersection garde exactement les valeurs communes à toutes les conditions ; une union, elle, accepterait une valeur qui ne vérifie qu'une seule condition sur plusieurs — ce qui ne garantit pas que f(x) soit calculable.",
       },
     ],
-    decomposer: [
+    'composer-deux-fonctions': [
       {
         enonce:
           "Pourquoi calcule-t-on (f∘g)(x) en appliquant g d'abord, puis f, alors que f est écrite en premier dans la notation ?",
         corrige:
           "La notation $(f\\circ g)(x) = f(g(x))$ se lit de l'intérieur vers l'extérieur : g(x) doit être calculé avant qu'on puisse en prendre l'image par f, exactement comme on ne peut pas mettre ses chaussures avant ses chaussettes. L'ordre d'écriture (f avant g) reflète l'ordre des parenthèses, pas l'ordre de calcul.",
       },
+    ],
+    'decomposer-fonction': [
       {
         enonce:
           "Pour décomposer une écriture composée, pourquoi part-on de la dernière opération effectuée plutôt que de la première qu'on lit en regardant x ?",
@@ -5339,7 +5361,7 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
           "La toute dernière opération appliquée est, par définition, celle qui agit sur tout ce qui précède — c'est donc la fonction la plus extérieure de la composée. Partir de l'intérieur (la première opération lue) ne dit rien sur l'ordre des étages tant qu'on n'a pas identifié ce qui enveloppe le reste ; éplucher depuis l'extérieur permet au contraire de retirer un étage à la fois, sans ambiguïté.",
       },
     ],
-    composer: [
+    'domaine-composee': [
       {
         enonce:
           "Pourquoi le domaine de (f∘g) dépend-il à la fois de dom g ET de dom f, et pas seulement de dom f puisque c'est f qui est appliquée en dernier ?",
@@ -5367,7 +5389,7 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
           "La valeur intermédiaire f(a), reportée comme nouvelle entrée sur le second graphe, peut tomber hors du domaine de g (l'énoncé le dit, ou le graphe complet de g s'arrête avant) : g ne peut pas recevoir cette entrée, et g(f(a)) n'existe pas. Ce n'est pas la même chose qu'une valeur qui tombe seulement hors de la portion tracée alors que g y est définie : g(f(a)) existe bien, mais n'est pas lisible sur ce graphique. Dans les deux cas, prolonger la courbe à l'œil pour deviner une valeur serait inventer un résultat.",
       },
     ],
-    contexte: [
+    'isoler-reinjecter': [
       {
         enonce:
           "Pourquoi le domaine « physique » d'un modèle (comme un rayon qui doit être positif) est-il souvent plus restrictif que le domaine purement mathématique de la formule ?",
@@ -5381,8 +5403,29 @@ const QUESTIONS_COMPREHENSION: Record<string, Record<string, QuestionOuverteBrut
           "L'aire latérale dépend de r ET de h, mais h lui-même ne dépend que de r — en substituant l'expression de h(r) dans la formule de l'aire, on injecte une fonction à l'intérieur d'une autre, exactement le mécanisme d'une composée, simplement sans le nom technique. Le contexte cache souvent une composition derrière une suite d'étapes qui paraissent juste « naturelles ».",
       },
     ],
+    'operations-fonctions': [
+      {
+        enonce:
+          "Pourquoi le domaine de f + g est-il l'intersection des domaines de f et de g, et jamais leur réunion ?",
+        corrige:
+          "Pour calculer $(f+g)(x) = f(x) + g(x)$, il faut connaître les deux nombres $f(x)$ et $g(x)$. Si l'un des deux n'existe pas, la somme n'existe pas non plus. Un x qui est seulement dans dom g (comme $-5$ pour $f(x) = \\sqrt{x+1}$ et $g(x) = x - 2$) ne convient donc pas : il faut être dans les deux domaines à la fois.",
+      },
+      {
+        enonce:
+          "Pourquoi le minimum d'une somme f + g n'est-il pas forcément au point où les courbes de f et de g se croisent ?",
+        corrige:
+          "Au croisement, f et g ont la même valeur, mais rien n'oblige leur somme à y être la plus petite. Pour le bidon de $1\\,000\\text{ cm}^3$, les deux aires sont égales vers $r \\approx 6{,}8\\text{ cm}$, alors que l'aire totale est la plus petite vers $r \\approx 5{,}4\\text{ cm}$. On lit le minimum sur la courbe de la somme elle-même.",
+      },
+    ],
+    'cout-recette-profit': [
+      {
+        enonce:
+          "Pourquoi, au seuil de rentabilité, le coût unitaire est-il égal au prix de vente d'un objet ?",
+        corrige:
+          "Au seuil, la recette égale le coût total : $R(x) = C(x)$. Si chaque objet est vendu au prix p, alors $R(x) = p\\,x$, donc $C(x) = p\\,x$. En divisant par x, on obtient $\\dfrac{C(x)}{x} = p$ : le coût par objet vaut exactement le prix de vente. Pour les tasses, $c(150) = 6$ €.",
+      },
+    ],
   },
-
   'limites-asymptotes': {
     'gauche-droite': [
       {
