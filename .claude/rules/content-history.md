@@ -6674,6 +6674,21 @@ en 3 ; `parametres`, 34 blocs, en 6 ; `equations`, 41 blocs, en 3 ; `modeliser`,
   sorte de bloc, formules identiques une fois recollées). Restent, non demandés : formules qui défilent à 390 px dans les points
   4, 5, 12, 13, 15, 16 ; flèches d'axe absentes des `curvePlot` des points 9 et suivants (id fixe `cp-arrow` : 12 marqueurs
   dans la page, `url(#cp-arrow)` vise le premier, dans le point 8 caché ; composant partagé, tout le site) ; `radiusLabel` du `circleDiagram` de la grande roue jamais dessiné (il faut un secteur).
+- **Plus aucune formule qui défile (finitions, 19/12/2026)** : mesure dans TOUT le chapitre (18 points, repliés ouverts, exemples
+  « Tout montrer », onglet Réviser — fiche, synthèse, formulaire, mots du cours — et les 56 cartes « Teste-toi », réponse montrée),
+  build de test, 390 et 1 280 px : 30 formules défilaient de plus de 2 px (390 px : 29 ; 1 280 px : 4, dont 3 aussi à 390), jusqu'à
+  213 px — bien plus que la liste du matin (polices de lecture chargées). Coupées en plusieurs `$…$` aux signes =, ≈, ⟺, ⟹ (le
+  signe ouvre le morceau suivant), jamais dans une parenthèse ni un crochet, aucun mot ajouté : points 3, 4, 5 (sept exemples ⁄
+  encadrés : segment, corde, essuie-glace, cos θ, lentille), 12, 13, 15, 16 (cinq étapes et une cellule du tableau « quelle
+  méthode ? »), 17 (condition initiale, hauteur(4⁄3), légende de l'atelier de la durée du jour : 3 px à 1 280 px dans la colonne de
+  droite), 18 (« + 2kπ » à part), formulaire (deux inéquations, 65 à 118 px même à 1 280 px), carte « Teste-toi » du point 18
+  (`sin(u) ≤ m`), exemple du mot « mettre en évidence » au lexique. Seule formule RÉÉCRITE : l'ensemble des six solutions
+  $S = \left\{\frac{7\pi}{36}\,;…\right\}$ du point 15 (16 px, impossible à couper sans casser l'accolade) passe de `\dfrac` à
+  `\frac` (même lecture en mots). Après : 0 formule qui défile de plus de 2 px à 390 et 1 280 px ; restent les débords de 2 px des
+  indices (x₀, θ₁…), cause commune dans le CSS du site, traités à part. `purs-trigo.mjs` : `RETOUCHES_VISUELLES` complétée (14
+  blocs), `RETOUCHES_COUPEES` (bloc retouché à dessein ET coupé : formules comparées recollées), `FORMULES_REECRITES` (l'ensemble S,
+  appliquée au bloc d'avant avant de comparer), `CARTES_COUPEES` (même question, mêmes champs, formules recollées) ; libellés de
+  `modeliser:6` ⁄ `modeliser:12` remis à l'endroit (« deux candidats » ⁄ « deux points »).
 - **Point 9 « Somme, produit et quotient » : générateur 5gen83 et atelier « Additionner les ordonnées » (19/12/2026, décision du
   professeur « générateur + atelier »)** : deux blocs NOUVEAUX à la FIN du point (après la démonstration du bidon, rang
   d'origine `contexte:7` ; `origineBlocs` … `null, null` — un point redécoupé ne gagne des blocs qu'à la fin), dans cet ordre :

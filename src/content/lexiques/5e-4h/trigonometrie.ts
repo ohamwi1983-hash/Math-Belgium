@@ -282,7 +282,7 @@ export const lexiqueTrigonometrie: MotDuCours[] = [
     mot: 'mettre en évidence',
     formes: ['met en évidence', 'mets en évidence'],
     definition: 'Sortir un facteur commun devant des parenthèses.',
-    exemple: '$\\cos^2(x) - \\dfrac{1}{2}\\cos(x) = \\cos(x)\\cdot\\left(\\cos(x) - \\dfrac{1}{2}\\right)$.',
+    exemple: '$\\cos^2(x) - \\dfrac{1}{2}\\cos(x)$ $= \\cos(x)\\cdot\\left(\\cos(x) - \\dfrac{1}{2}\\right)$.',
     etape: 'parametres-sinusoide',
   },
   // Point 12 : lecture graphique
