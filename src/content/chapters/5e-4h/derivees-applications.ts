@@ -68,9 +68,10 @@ export const deriveesApplications: ChapterContent = {
           illustration: {
             kind: 'curvePlot',
             curves: [
-              { fn: (x) => (x * x) / 2 - x + 1, tone: 'accent' },
+              { fn: (x) => (x * x) / 2 - x + 1, tone: 'accent', xMax: 3.6 },
               { fn: (x) => x - 0.5, tone: 'good', xMin: 0.2, xMax: 3.7 },
               { fn: () => 0.5, tone: 'faint', xMin: 1, xMax: 3 },
+              { fn: (x) => 0.5 + (x - 2.999) * 2000, tone: 'faint', xMin: 2.999, xMax: 3 },
             ],
             xMin: -0.6,
             xMax: 4,
@@ -78,7 +79,7 @@ export const deriveesApplications: ChapterContent = {
             fixedYRange: { min: -0.6, max: 4 },
             points: [
               { x: 1, y: 0.5, label: 'A', tone: 'accent', labelPos: 'left' },
-              { x: 3, y: 2.5, label: 'B', tone: 'accent', labelPos: 'left' },
+              { x: 3, y: 2.5, label: 'B', tone: 'accent', labelPos: 'right' },
             ],
             textLabels: [
               { x: 2, y: 0.15, text: 'Δx = 2', tone: 'ink', anchor: 'middle' },
@@ -428,17 +429,18 @@ export const deriveesApplications: ChapterContent = {
           illustration: {
             kind: 'curvePlot',
             curves: [
-              { fn: (x) => x * x * x - 2 * x * x + 1, tone: 'accent' },
-              { fn: (x) => 4 * x - 7, tone: 'good', xMin: 0.9, xMax: 3.3 },
+              { fn: (x) => x * x * x - 2 * x * x + 1, tone: 'accent', xMin: -1.05, xMax: 2.75 },
+              { fn: (x) => 4 * x - 7, tone: 'good', xMin: 1.05, xMax: 3.3 },
               { fn: () => 1, tone: 'faint', xMin: 2, xMax: 3 },
+              { fn: (x) => 1 + (x - 2.999) * 4000, tone: 'faint', xMin: 2.999, xMax: 3 },
             ],
             xMin: -1.2,
             xMax: 3.6,
             xTicks: [2, 3],
             fixedYRange: { min: -3, max: 7 },
             points: [
-              { x: 2, y: 1, label: 'A(2;1)', tone: 'accent', labelPos: 'left' },
-              { x: 3, y: 5, label: 'B(3;5)', tone: 'good', labelPos: 'left' },
+              { x: 2, y: 1, label: 'A', tone: 'accent', labelPos: 'above' },
+              { x: 3, y: 5, label: 'B(3;5)', tone: 'good', labelPos: 'right' },
             ],
             textLabels: [
               { x: 2.5, y: 0.45, text: '+1', tone: 'ink', anchor: 'middle' },
@@ -1004,14 +1006,14 @@ export const deriveesApplications: ChapterContent = {
             {
               kind: 'curvePlot',
               curves: [
-                { fn: (x) => Math.sin(x), tone: 'accent' },
+                { fn: (x) => Math.sin(x), tone: 'accent', xMax: 6.3 },
                 { fn: (x) => x, tone: 'good', xMin: -0.7, xMax: 0.9 },
                 { fn: () => 1, tone: 'good', xMin: 0.9, xMax: 2.25 },
               ],
               xMin: -0.8,
               xMax: 6.6,
-              xTicks: [Math.PI / 2, Math.PI, 2 * Math.PI],
-              xTickLabels: { [Math.PI / 2]: 'π/2', [Math.PI]: 'π', [2 * Math.PI]: '2π' },
+              xTicks: [Math.PI / 2, (3 * Math.PI) / 2],
+              xTickLabels: { [Math.PI / 2]: 'π/2', [(3 * Math.PI) / 2]: '3π/2' },
               fixedYRange: { min: -1.5, max: 1.5 },
               points: [
                 { x: 0, y: 0, label: 'pente 1', tone: 'good', labelPos: 'right' },
@@ -1026,13 +1028,11 @@ export const deriveesApplications: ChapterContent = {
               curves: [{ fn: (x) => Math.cos(x), tone: 'good' }],
               xMin: -0.8,
               xMax: 6.6,
-              xTicks: [Math.PI / 2, Math.PI, 2 * Math.PI],
-              xTickLabels: { [Math.PI / 2]: 'π/2', [Math.PI]: 'π', [2 * Math.PI]: '2π' },
+              xTicks: [Math.PI, 2 * Math.PI],
+              xTickLabels: { [Math.PI]: 'π', [2 * Math.PI]: '2π' },
               fixedYRange: { min: -1.5, max: 1.5 },
-              points: [
-                { x: 0, y: 1, label: 'cos 0 = 1', tone: 'good', labelPos: 'right' },
-                { x: Math.PI / 2, y: 0, label: '', tone: 'good' },
-              ],
+              points: [{ x: 0, y: 1, label: '', tone: 'good' }],
+              textLabels: [{ x: 0.35, y: 1.3, text: 'cos 0 = 1', tone: 'good', anchor: 'start' }],
               xAxisLabel: 'x',
               yAxisLabel: 'y',
               caption: R`$y = \cos x$ : sa hauteur en chaque x est la pente de la courbe de $\sin x$.`,
@@ -1569,6 +1569,7 @@ export const deriveesApplications: ChapterContent = {
               xMin: 0,
               xMax: 2.2,
               xTicks: [],
+              compact: true,
               fixedYRange: { min: -0.3, max: 4.4 },
               xAxisLabel: 'x',
               yAxisLabel: 'y',
@@ -1580,6 +1581,7 @@ export const deriveesApplications: ChapterContent = {
               xMin: 0,
               xMax: 2.2,
               xTicks: [],
+              compact: true,
               fixedYRange: { min: -0.3, max: 4.4 },
               xAxisLabel: 'x',
               yAxisLabel: 'y',
@@ -1591,6 +1593,7 @@ export const deriveesApplications: ChapterContent = {
               xMin: 0,
               xMax: 2.2,
               xTicks: [],
+              compact: true,
               fixedYRange: { min: -0.3, max: 4.4 },
               xAxisLabel: 'x',
               yAxisLabel: 'y',
@@ -1602,6 +1605,7 @@ export const deriveesApplications: ChapterContent = {
               xMin: 0,
               xMax: 2.2,
               xTicks: [],
+              compact: true,
               fixedYRange: { min: -0.3, max: 4.4 },
               xAxisLabel: 'x',
               yAxisLabel: 'y',
@@ -2042,9 +2046,14 @@ export const deriveesApplications: ChapterContent = {
             yTicks: [1.5, 3],
             fixedYRange: { min: -0.5, max: 3.8 },
             points: [
-              { x: 0, y: 3, label: 'départ (0;3)', tone: 'good', labelPos: 'right' },
-              { x: 3, y: 1.5, label: 'inflexion (3;1,5)', tone: 'accent', labelPos: 'right' },
-              { x: 6, y: 0, label: 'arrivée (6;0)', tone: 'good', labelPos: 'above' },
+              { x: 0, y: 3, label: '', tone: 'good' },
+              { x: 3, y: 1.5, label: '', tone: 'accent' },
+              { x: 6, y: 0, label: '', tone: 'good' },
+            ],
+            textLabels: [
+              { x: 0.3, y: 3.18, text: 'départ (0;3)', tone: 'good', anchor: 'start' },
+              { x: 2.85, y: 0.95, text: 'inflexion (3;1,5)', tone: 'accent', anchor: 'end' },
+              { x: 5.85, y: 0.75, text: 'arrivée (6;0)', tone: 'good', anchor: 'end' },
             ],
             xAxisLabel: 'x (m)',
             yAxisLabel: 'hauteur (m)',
@@ -2263,7 +2272,7 @@ export const deriveesApplications: ChapterContent = {
           illustration: {
             kind: 'curvePlot',
             curves: [
-              { fn: (x) => (x * x * x) / 3 - x, tone: 'accent', xMin: -2.4, xMax: 2.4 },
+              { fn: (x) => (x * x * x) / 3 - x, tone: 'accent', xMin: -2.3, xMax: 2.3 },
               { fn: (x) => x * x - 1, tone: 'good', xMin: -2.15, xMax: 2.15 },
             ],
             xMin: -2.6,
@@ -2271,7 +2280,7 @@ export const deriveesApplications: ChapterContent = {
             xTicks: [-1, 1],
             fixedYRange: { min: -2.2, max: 3.8 },
             textLabels: [
-              { x: -2.45, y: -1.9, text: 'C₁', tone: 'accent', anchor: 'start' },
+              { x: 2.36, y: 1.25, text: 'C₁', tone: 'accent', anchor: 'start' },
               { x: -1.55, y: 3.1, text: 'C₂', tone: 'good', anchor: 'end' },
             ],
             xAxisLabel: 'x',

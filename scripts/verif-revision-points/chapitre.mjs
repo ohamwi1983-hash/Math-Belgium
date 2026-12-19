@@ -25,6 +25,8 @@
  *     introduction comprise (17/12/2026) ; blocs repliés ouverts (`ouvrir`).
  *   CHAPITRE_VERIF=limites … : même contrôle pour le 5e (4h) « Limites et asymptotes » redécoupé en 14 points (18/12/2026) ;
  *     blocs repliés ouverts (`ouvrir`).
+ *   CHAPITRE_VERIF=derivees … : même contrôle pour le 5e (4h) « Dérivées et applications » redécoupé en 18 points (19/12/2026) ;
+ *     blocs repliés ouverts (`ouvrir`).
  * Carte, les 11 points, Réviser, S'entraîner — 390 × 844 et 1 280 × 800, clair et sombre : aucun « $ » visible, aucune
  * formule KaTeX en erreur, aucun débordement horizontal, 0 erreur console. Captures (panneaux fermés) : carte après (et avant
  * si le build d'avant est donné), points 6 à 9 sur téléphone et ordinateur (complexes : points 1 à 10, et 2, 3, 9 sur téléphone).
@@ -221,6 +223,18 @@ const CONFIGS = {
     // (parking en escalier, limite en l'infini, asymptotes d'une rationnelle), blocs repliés ouverts.
     captures: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13],
     telephone: [2, 3, 9],
+    ouvrir: true,
+  },
+  derivees: {
+    annee: '5e-4h',
+    ch: '/5e-4h/derivees-applications',
+    points: ['taux-moyen', 'derivee-en-un-point', 'tangente-equation', 'approximation-affine', 'derivabilite', 'interpreter-derivee', 'derivees-de-reference', 'somme-produit-quotient', 'regle-chaine', 'sens-variation', 'concavite', 'etude-locale', 'lecture-graphique-derivees', 'etudier-fonction', 'optimisation-geometrique', 'contexte-economique', 'extrema-bornes', 'vitesse-position'],
+    partie: /le nombre dérivé et la tangente/i,
+    // Captures : les 11 points nés du redécoupage et les points gardés qui gagnent un bloc ou une retouche (étude locale,
+    // lecture graphique, étude complète, optimisation) sur ordinateur ; trois sur téléphone (taux de variation, règle de
+    // la chaîne, concavité), blocs repliés ouverts.
+    captures: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+    telephone: [0, 8, 10],
     ouvrir: true,
   },
 }

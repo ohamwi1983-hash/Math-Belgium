@@ -518,6 +518,10 @@ paths:
   pente donnée, tangente par un point extérieur. Cours inchangé. Détail : `.claude/rules/feuilles-evaluations.md`,
   « 5e ch. 5 (lots B, C, D, 5gen25–35) ».
   - **Encarts, second lot (14/12/2026)** : +1 « À quoi ça sert ? » au point 1 (`definition-derivee`, radar fixe ⁄ radar-tronçon : nombre dérivé contre taux d'accroissement), en fin de point.
+  - **Redécoupage en 18 points (19/12/2026)** : les points `definition-derivee`, `tangentes`, `fonction-derivee` et `signe-derivees`
+    n'existent plus (héritiers principaux `derivee-en-un-point`, `tangente-equation`, `derivabilite`, `sens-variation`) — voir la section
+    « 5e (4h), Chapitre 5 — Dérivées et applications : redécoupage en 18 points » ; les « § n » et « section n » de cette entrée parlent
+    des anciens points.
 
 - **5e (4h), Chapitre 4 — Limites et asymptotes** (`limites-asymptotes`) : enrichi depuis une
   version plus ancienne du même artifact `plateforme-maths` (5e/4h) ; aucune section n'a dû être
@@ -6265,6 +6269,111 @@ explorations 1–8, synthèses p. 144–155, exercices 1–22). Deux anciens poi
   `ajouts-calcul-vectoriel.mjs` (471) l'un après l'autre (0 échec). Relu sur les captures : étiquette « f(10) » qui couvrait la
   courbe retirée (point 4), étiquette « x=2 » posée en bas (point 7), formule trop longue du « juste » coupée en deux (point 10).
   Non relancé : `verif-eleve/verif-parcours-b.mjs` (sa fixture ne cite pas ce chapitre).
+
+## 5e (4h), Chapitre 5 — Dérivées et applications : redécoupage en 18 points sur les synthèses du manuel (19/12/2026)
+
+Seizième chapitre redécoupé (même mécanisme, `content-authoring.md`, « Redécouper un chapitre ») et deuxième de la 5e (4h).
+11 points → 18, sur les synthèses S1–S11 du manuel 5e (4h) (chapitre « Dérivées et applications », p. 171–214 : introduction,
+explorations 1–9, synthèses p. 180–188, exercices 1–48). Quatre anciens points éclatés (`definition-derivee`, 17 blocs, en 2 ;
+`tangentes`, 23 blocs, en 2 ; `fonction-derivee`, 37 blocs, en 6 ; `signe-derivees`, 17 blocs, en 3) ; les 7 autres gardent leur
+id et leurs blocs aux mêmes rangs.
+- **Plan** : « Le nombre dérivé et la tangente » : 1 `taux-moyen` (S1 : variation Δx, Δy, taux moyen, pente de la sécante ;
+  l'intuition « Tu connais déjà ça » de l'ancienne fonction dérivée et l'application « radar fixe ⁄ radar-tronçon » de l'ancienne
+  définition), 2 `derivee-en-un-point` (`anciensIds: ['definition-derivee']`, S2 : tout le reste de l'ancien point 1, titre,
+  « L'essentiel » et cartes gardés), 3 `tangente-equation` (`anciensIds: ['tangentes']`, S3 : titre « Tangentes », équation, tangente
+  horizontale, lecture sur un graphique, double tangence, cartes 5gen28 et 5gen73), 4 `approximation-affine` (le sous-titre « La
+  tangente, meilleure approximation de la courbe » et ses blocs, carte 5gen68) ; « La fonction dérivée et ses règles » :
+  5 `derivabilite` (`anciensIds: ['fonction-derivee']`, S4 : domaine de dérivabilité, fonction dérivée par la définition, puis les
+  points où f′(a) n'existe pas, « dérivable ⟹ continue », dérivées à gauche et à droite, carte 5gen75 — venus de l'ancien signe des
+  dérivées), 6 `interpreter-derivee` (S5 : les deux définitions « taux de variation ⁄ nombre dérivé » × lecture graphique ⁄
+  physique, unité et signe, serre, carte 5gen70), 7 `derivees-de-reference` (S6 : tableau, démonstration de 1⁄x et √x),
+  8 `somme-produit-quotient` (S7 : vidéo des règles, méthode des 5 règles, démonstrations de k·u, u + v, du produit, de xⁿ, du
+  quotient et de tan, exemples, rectangle qui grandit), 9 `regle-chaine` (S8 : tableau uⁿ, 1⁄u, √u, sin u, cos u, tan u, Leibniz,
+  exemple (2x − 1)³, engrenages, astuce « repérer la structure », Agnesi, carte 5gen27) ; « Signe de f′ et de f″ : étudier une
+  fonction » : 10 `sens-variation` (`anciensIds: ['signe-derivees']`, S9), 11 `concavite` (S10 : rappel f″, cubique x³ − 3x,
+  atelier f, f′, f″, épidémie, carte 5gen25), 12–14 `etude-locale`, `lecture-graphique-derivees`, `etudier-fonction` (GARDÉS) ;
+  « Optimiser et modéliser » : 15–18 `optimisation-geometrique`, `contexte-economique`, `extrema-bornes`, `vitesse-position`
+  (GARDÉS ; S11 : le tableau « fonction ⁄ variable ⁄ dérivée » était déjà dans « vitesse et position »). 189 anciens blocs répartis
+  sans perte (ordre relatif gardé dans chaque héritier), 171 identiques, 18 retouchés, 25 nouveaux.
+- **Choix** : l'ancien point 1 perd son DERNIER bloc (l'application « radar ») au profit du point 1 nouveau : il change donc d'id
+  (`derivee-en-un-point`), mais le point « taux de variation » devient héritier de l'ancien point 1 — un « Mon ordre des points »
+  d'avant redonne ainsi exactement l'ordre du site d'après (sinon, héritier de la seule fonction dérivée, il serait rangé après les
+  tangentes). Héritier principal de `fonction-derivee` : le point 5 (titre « Fonction dérivée », vidéo et phrase 1 de « L'essentiel »
+  à son rang, début de l'ancien point) ; la carte 5gen27 (produit, quotient ET composée) va au point de la DERNIÈRE notion (9) ;
+  5gen70 au point 6. Les démonstrations de xⁿ et de tan s'appuient sur le produit et le quotient : elles restent au point 8 (pas
+  au tableau du point 7). La démonstration « dérivable ⟹ continue » (utilisée par celle du produit) est au point 5, AVANT le
+  produit. L'ordre S9 ⁄ S10 du manuel est suivi (le point « concavité » garde la cubique x³ − 3x, citée par l'étude locale :
+  retouche « point [[#concavite]] »). Ids distincts de la 5e (6h) `derivees-et-applications` (`nombre-derive`,
+  `equation-tangente`, `regles-derivation`, `derivee-composee`, `concavite-inflexion`…). Les quatre sous-titres d'avant ouvrent leur point
+  (approximation affine) ou suivent une vidéo (règles de calcul) ou un paragraphe nouveau (dérivées de référence, règle de la
+  chaîne) ; aucun n'est renommé (clés du carnet : chaque sous-partie cochée retrouve son point).
+- **Ajouts depuis le manuel** (25 blocs, 18 cartes, 1 question « Formule », français facile, aucune phrase ni figure du manuel,
+  52 contrôles sympy dans `calculs.py` du dossier de travail) : point 1 — paragraphe, définition « variation et taux moyen » (Δx, Δy,
+  « taux d'accroissement », sécante), figure (sécante, Δx = 2, Δy = 2), exemple « des malades : même durée, taux moyens différents »
+  (à nous : N(t) = 18t² − t³ + 100 ; 45, 99 et −63 malades par jour sur trois périodes de 3 jours ; exploration 1), astuce
+  « variation ou taux ? » ; point 3 — méthode « tracer une tangente avec un point et sa pente » et exemple (x³ − 2x² + 1 en 2 :
+  y = 4x − 7, B(3 ; 5) ; S3), « Le sais-tu ? » Leibniz 1684 (« maximums, minimums et tangentes », règles de la somme, du produit et du
+  quotient ; Newton vers 1665 ; latin tangere) ; point 6 — exemple « caillou dans un puits » (à nous : 44,1 m, t = 3 s, vitesse
+  moyenne 14,7 m⁄s, taux sur [2 ; 3], [2,9 ; 3], [2,99 ; 3], vitesse au choc 29,4 m⁄s, le double ; exploration 4) ; point 7 —
+  paragraphe, figure sin ⁄ cos (pente 1 en 0, 0 en π⁄2 ; exploration 6), astuce « le signe de (cos x)′ sur le dessin » ; point 8 —
+  exemple x² cos x et (3x + 2)⁄x² (S7) ; point 9 — paragraphe de la règle (h ∘ g)′ admise, exemple « en deux étapes » (x² − 4x)³ (S8,
+  avec le BON facteur : voir les erreurs), faux ⁄ juste « dérivée de l'intérieur oubliée », exemple sin(x² + 3) ; point 10 —
+  exemple « variations et extremums d'une cubique » 2x³ − 3x² − 12x + 5 (tableau de signes, max 12, min −15 ; S9) ; point 11 —
+  attention x⁴ (f″(0) = 0 sans inflexion), paragraphe, tableau des quatre couples de signes f′ ⁄ f″ et quatre petites figures
+  (« monte ⁄ descend de plus en plus ⁄ de moins en moins vite » ; ex. 9) ; étude locale — exemple « un toboggan sans à-coup »
+  (à nous : 3 m sur 6 m, x³⁄36 − x²⁄4 + 3, inflexion (3 ; 1,5), pente −0,75 ; ex. 32 et introduction) ; lecture graphique — exemple
+  « qui est f, qui est f′ ? » (x³⁄3 − x et x² − 1 ; ex. 17–19) ; optimisation — exemple « le chemin le plus rapide » (à nous : barque
+  à 3 km, village à 6 km, 3 et 5 km⁄h, accoster à 2,25 km, 2 h ; ex. 44). Cartes nouvelles (« (f·g)′ ≠ f′·g′ » existait déjà) :
+  (x² − 4x)³ sans dérivée intérieure, x⁴ et f″(0) = 0, variation ≠ taux, √4,1, h négatif… Synthèse (+ 1 item « taux de
+  variation »), formulaire (+ taux moyen), lexique (+ « fonction de référence »). Déjà au site, donc pas repris : démonstrations S6
+  et S7, tableau S5, tableau S11, double tangence (ex. 16), coût marginal discret ⁄ dérivée (ex. 30), égalités Rm = Cm et coût
+  moyen (ex. 33, 34), Newton et les fluxions, « une tangente ne coupe jamais la courbe » (attention « tangente ≠ sécante »),
+  « f′(a) = 0 ⇒ extremum » (x³). Ex. 48 « Pour aller plus loin » (approximation affine) : DÉJÀ au site (5gen68) ; il devient son
+  propre point 4 (sous-titre d'avant), sans rien ajouter.
+- **Retouches** (18, formules identiques) : renvois `[[#…]]` vers les nouveaux points (definition-derivee:13, tangentes:3, :4, :9,
+  fonction-derivee:3, :12, :16, :18 — « plus bas » devenu « point [[#regle-chaine]] » —, signe-derivees:1, :3 — « vus plus bas »
+  devenu « vus au point [[#derivabilite]] » —, étude locale:2, lecture graphique:1, :2, contexte économique:9, vitesse:1, :9) ;
+  **étudier une fonction:5** (défaut signalé par le redécoupage des limites) : « On le décide par le test du numérateur » → « On
+  simplifie la fraction, puis on calcule la limite : finie, c'est un point vide ; infinie, c'est une asymptote verticale » ;
+  **vitesse et position:6** : la cellule « coût marginal (section 9) » (renvoi numéroté écrit en clair, que le contrôle « point n »
+  ne voyait pas) → « (point [[#contexte-economique]]) ».
+- **Erreurs ⁄ imprécisions du manuel** (non reprises) : p. 186, S8 exemple a, « 3(x² − 7x)²·(6x − 7) » (le 3 de 3x² est tombé ;
+  sympy : 3(3x² − 7x)²(6x − 7)) — le site écrit un exemple à lui, juste ; p. 187, « change de signe → maximum ou minimum » (extremum
+  LOCAL, ce que dit le site) ; « point de cordonnées » (p. 182) ; point d'inflexion « en a » sans dire que f doit y être définie
+  (le site le dit au point « étudier une fonction ») ; ex. 7 c (colonnes du tableau dans le désordre) ; p. 206 « la plupart des
+  fonctions rencontrées en économie sont discontinues » (hors programme : rien repris) ; numérotation « 7.1 … 7.8 », renvois « fig. »,
+  « tab. », « exploration n ». Vérifiés exacts : S3 (y = 4,75x − 5,75), S4 (4x − 3), ex. 16 (x²(x + 2)²), ex. 30 (0,49 € ⁄ 0,50 €),
+  ex. 35 (−9t(t − 3)(t − 7), 5 617,25 et 6 097,25 MW), exploration 4 (≈ 5,35 s).
+- **Suivi** : lexique (38 `etape` reportées) ; `generateursPilote.ts` (5gen25 → 11, 5gen75 → 5, 5gen26 → 2, 5gen27 → 9, 5gen70 → 6,
+  5gen28 et 5gen73 → 3, 5gen68 → 4) ; thèmes vrai ⁄ faux (`reconnaissanceGraphique` → 11, libellé « Signe de f′ et de f″ : variations
+  et concavité » ; `fonctionDerivee` → 9, libellé « Fonction dérivée » ; `calculParDefinition` → 2 ; `tangentes` → 3) ;
+  `ENONCES_DEMONSTRATION` par point (+ 10 énoncés) ; compréhension (définition → 2, tangentes → 3, dérivabilité → 5, produit → 8,
+  f′(a) = 0 → 10, inflexion ⁄ extremum → 11) ; « Formule » (ids gardés : définition → 2, tangente → 3, approximation → 4, unité → 6,
+  usuelles et sin ⁄ cos ⁄ tan → 7, produit ⁄ quotient → 8, uⁿ et chaîne → 9, signes → 10 ; + 1 nouvelle au point 1) ; liens des
+  autres chapitres PAR SENS (limites `forward` et 6e (4h) intégrales → `#derivee-en-un-point` ; 6e (4h) exponentielles et
+  primitives, règle de la chaîne ×2 → `#regle-chaine` ; tableau des primitives → `#derivees-de-reference`) ; renvois des corrigés
+  PAR SENS : anciennes constantes `COURS_DEFINITION` … `COURS_VITESSE` de `ui5e/corrigeDerivees1.ts` ⁄ `corrigeDerivees2.ts` retirées
+  (aucune copie 5e (6h) ne les importait : elles ont `renvoisCoursEtudeApplications.ts`), un jeu de 23 constantes dans
+  `corrigeDerivees1.ts` (une par point, plus des listes « points 7 et 8 », « 8 et 9 », « 7, 8 et 9 », « 10 et 11 », « 5 et 10 »),
+  réexporté par `corrigeDerivees2.ts` ; 160 usages dans 14 corrigés (dériver terme à terme → 7 et 8, produit ⁄ quotient → 8,
+  composée → 9, f″ et concavité → 11, conditions sur ax³ + bx² + cx + d de 5gen32 → 12…) ; constante locale de 5gen29 (→ 7 et 8) ;
+  renvois écrits en clair : 5gen68 (corrigé, format, vérification), 5gen69, 5gen70, 5gen71, détective 5gen72.
+- **Non traduisible** : le label « Démonstration — 1⁄x et √x, retrouvées à partir de la définition (point 1) » est la clé de la
+  question de démonstration (id = label) : il garde « (point 1) » (exception de `renvois-points-exceptions.json`), alors que la
+  définition est maintenant au point 2 — à trancher par le professeur (changer le label ferait perdre ce choix dans les plans
+  enregistrés).
+- **Preuves** : `scripts/verif-revision-points/purs-derivees.mjs` (1 013 contrôles), `navigateur-derivees.mjs` (33 contrôles :
+  ancienne progression, anciennes adresses, page de classe et plan d'avant, carnet, ordre des points 0023, annotations de projection ;
+  classe 5e A) et `chapitre.mjs` avec `CHAPITRE_VERIF=derivees` (398 contrôles : 390 ⁄ 1 280, clair ⁄ sombre, 0 « $ », 0 erreur KaTeX,
+  0 débordement, 0 erreur console). Aussi : build complet (144 pages),
+  `verifier-correspondance-points` (19 chapitres, 51 anciens points), `verifier-liens-chapitres`, `controle:lisibilite`,
+  `controle:lecture` (67 069 formules), `test:lecture` (231 ⁄ 231), `verifier-enonces-evaluation`, guide (`verif-guide` 1 417,
+  `verif-contenu` 539, `verif-galeries` 225), `tester-page-classe-eleve` (82), `verif-enonce-complet/lancer.mjs` (41 ; 1 830
+  instances), `verif-espace/verif.mjs` (382) et `verif-pas-compris.mjs` (863) sur un build de test, les 20 `purs*.mjs` et
+  `ajouts-calcul-vectoriel.mjs` (471) l'un après l'autre (0 échec). Relu sur les captures : courbes qui sortaient du cadre
+  (`fixedYRange` ne coupe pas : `xMin` ⁄ `xMax` par courbe), segment vertical Δy ⁄ « +4 » tracé, étiquettes qui couvraient une
+  courbe déplacées en `textLabels` (toboggan, C₁, cos 0 = 1), graduations π et 2π du sinus remplacées par π⁄2 et 3π⁄2, quatre
+  petites figures du point 11 en `compact`. Non relancé : `verif-eleve/verif-parcours-b.mjs` (sa fixture ne cite pas ce chapitre).
 
 ## 5e (4h), Chapitre 2 — lots B, C et D de l'audit (générateurs 5gen6–5gen13)
 

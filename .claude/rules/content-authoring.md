@@ -334,7 +334,7 @@ Leçons du deuxième redécoupage (6e (6h) « Nombres complexes », 9 → 15 poi
 - renvois des générateurs : réattribuer PAR SENS (une addition vers le point « addition », un quotient vers « inverse et
   quotient »), pas par simple décalage de numéro — y compris les renvois groupés (`cours(n)` de 6gen42) ;
 - tests par chapitre : copier `purs.mjs` / `navigateur.mjs` en `purs-<chapitre>.mjs` / `navigateur-<chapitre>.mjs` (ceux
-  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`, `integrales`, `combinatoire`, `variables-aleatoires`, `lieux`, `coniques`, `logarithmes`, `reciproques`, `exponentielles`, `geometrie-analytique`, `geometrie-espace`, `second-degre`, `equations-second-degre`, `fonctions-reference`, `statistique`, `limites`) et découpe
+  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`, `integrales`, `combinatoire`, `variables-aleatoires`, `lieux`, `coniques`, `logarithmes`, `reciproques`, `exponentielles`, `geometrie-analytique`, `geometrie-espace`, `second-degre`, `equations-second-degre`, `fonctions-reference`, `statistique`, `limites`, `derivees`) et découpe
   les captures en tranches de 7 500 px.
 
 Leçons du troisième redécoupage (6e (6h) « Les probabilités », 4 → 12 points, 3 anciens points éclatés sur 4) :
@@ -642,6 +642,33 @@ Leçons du redécoupage du 5e (4h) « Limites et asymptotes » (5 → 14 points,
   la modifier (`Object.assign`) au lieu d'en ajouter une seconde ; ses séances sur les « Suites » sont plus anciennes que celle du
   scénario (25/11), donc le carnet montre bien le chapitre redécoupé ;
 - `chapitre.mjs` : `CHAPITRE_VERIF=limites` (option `ouvrir`).
+
+Leçons du redécoupage du 5e (4h) « Dérivées et applications » (11 → 18 points, 4 anciens points éclatés, 19/12/2026) :
+- un point NOUVEAU placé en tête (le taux de variation, S1) doit hériter de l'ancien point de tête pour qu'un « Mon ordre des points »
+  d'avant redonne l'ordre du site : lui donner un bloc de ce point (l'application « radar »), quitte à faire changer d'id un point
+  qui ne perdait que son dernier bloc (`definition-derivee` → `derivee-en-un-point`) ; un point né de DEUX anciens points
+  (`taux-moyen`, `derivabilite`) prend le rang du premier cité — choisir ses blocs pour que l'ordre traduit tombe juste
+  (`purs-*.mjs` le vérifie) ;
+- un renvoi numéroté écrit EN CLAIR sous une autre forme que « point n » (« coût marginal (section 9) » dans une cellule de
+  `featureTable`) échappe au contrôle de `verifier-liens-chapitres.mjs` : chercher aussi `section [0-9]` dans les cellules et le
+  remplacer par `(point [[#…]])` (retouche annoncée) ;
+- un `label` de démonstration qui cite « (point 1) » est la clé de sa question (id = label, `normaliserCle`) : le changer ferait
+  perdre ce choix dans les plans enregistrés ; il reste tel quel (exception écrite) et le numéro faux est signalé au professeur ;
+- renvois des corrigés : un seul jeu de constantes dans `corrigeDerivees1.ts`, RÉEXPORTÉ par `corrigeDerivees2.ts`
+  (`export { … } from`), anciennes retirées ; le script de réécriture (table « dossier + ancienne constante → nouvelle », exceptions
+  par ligne, assertion que chaque exception sert) FUSIONNE le nouvel import avec l'import existant du même module, et accepte les
+  imports sur plusieurs lignes ;
+- dans `evaluationPayload.ts`, `ENONCES_DEMONSTRATION` indente ses points de 2 espaces et `QUESTIONS_COMPREHENSION` de 4 : un script
+  qui réécrit les deux doit lire l'indentation ; un énoncé nouveau écrit dans une chaîne « "…" » double ses barres obliques
+  (`\\dfrac`) ;
+- un mot du cours écrit pour la première fois dans un bloc nouveau (« fonction de référence ») : l'expliquer sur place et l'ajouter
+  au lexique (le contrôle de lisibilité échoue sinon) ;
+- figures `curvePlot` nouvelles : `fixedYRange` NE coupe PAS ce qui dépasse (le `<svg>` est en `overflow: visible`, malgré le
+  commentaire de `types.ts`) ; borner chaque courbe par son `xMin` ⁄ `xMax` pour qu'elle reste dans la fenêtre. Un petit segment
+  vertical (Δy, « +4 ») se trace comme une courbe presque verticale sur `[a − 0,001 ; a]` ; une étiquette de point posée par
+  `labelPos` tombe souvent sur la courbe : la remplacer par un `textLabels` placé à la main (seul `chapitre.mjs` + la relecture
+  des captures le montrent) ;
+- `chapitre.mjs` : `CHAPITRE_VERIF=derivees` (option `ouvrir`).
 
 ## Chapitres autonomes : jamais de numéro de chapitre, liens nommés, champ `utilise`
 
