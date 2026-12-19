@@ -1,6 +1,5 @@
-import { useContext, useId } from 'react'
-import { useMediaQuery } from '../../lib/useMediaQuery'
-import { DansGroupeIllustrations } from './groupeIllustrations'
+import { useContext, useId, useRef } from 'react'
+import { DansGroupeIllustrations, useFiguresDeReference, useLargeurRendue } from './groupeIllustrations'
 import type { IllustrationSpec } from '../../content/types'
 import { mathLabelTspans } from './mathLabel'
 
@@ -12,6 +11,9 @@ type Props = Omit<Extract<IllustrationSpec, { kind: 'curvePlot' }>, 'caption'>
 // graphes-là disproportionnellement bas une fois contraints à une largeur d'écran mobile.
 const WIDE = { viewBox: '0 0 640 290', xLeft: 70, xRight: 610, yTop: 20, yBottom: 250 }
 const COMPACT = { viewBox: '0 0 320 260', xLeft: 45, xRight: 300, yTop: 20, yBottom: 220 }
+/** Graphe d'un groupe à l'écran : au-dessous de cette largeur rendue (px), le format large écrirait ses graduations
+ * (12,5 sur 640) sous 9,5 px — il passe au format compact. */
+const LARGEUR_MIN_FORMAT_LARGE = 486
 const SAMPLES = 100
 
 /** Graduation écrite à la française : « − » typographique et virgule décimale (« −1 », « 0,5 »),
@@ -75,14 +77,19 @@ export function CurvePlot({
   // Id unique par figure : une page de chapitre garde toutes ses étapes (une seule visible) ;
   // un id fixe viserait le marqueur d'une étape cachée (display:none) et la flèche disparaîtrait.
   const markerId = `cp-arrow-${useId()}`
-  // Graphe d'un `illustrationGroup` sur téléphone : dans la grille `.diag-multi` (deux ou trois par rangée), un graphe
-  // large (640 de large) tombait à ≈ 25 % et ses étiquettes à ≈ 3 px. Il passe au format compact (320 de large) et le
-  // groupe en une colonne (`index.css`, `.diag-multi:has(.cp-groupe-telephone)`) : étiquettes ≈ 13 px à 390 px. Hors
-  // groupe, sur ordinateur, à l'impression et au pré-rendu (largeur d'ordinateur) : rendu inchangé.
+  // Graphe d'un `illustrationGroup`, À L'ÉCRAN : dans la grille `.diag-multi` (deux à cinq par rangée), un graphe large
+  // (640 de large) tombait à 100–250 px et ses étiquettes à 2–5 px (≈ 1 px pour un graphe compact bridé à 50 %), sur
+  // ordinateur comme sur téléphone. D'après sa LARGEUR RÉELLE (mesurée), il passe au format compact (320 de large) dès que
+  // le format large écrirait ses graduations (12,5) sous 9,5 px ; le groupe, lui, se range en colonnes d'au moins 290 px
+  // (`index.css`, `.diag-multi:has(.cp-groupe-adapte)`) : étiquettes ≥ 10 px à 1 280 comme à 390 px. Hors groupe, à
+  // l'impression, au pré-rendu, dans un fichier exporté et dans le panneau « Imprimer le chapitre » : rendu inchangé.
   const dansGroupe = useContext(DansGroupeIllustrations)
-  const telephone = useMediaQuery('(max-width: 480px)')
-  const groupeTelephone = dansGroupe && telephone
-  const { viewBox, xLeft: X_LEFT, xRight: X_RIGHT, yTop: Y_TOP, yBottom: Y_BOTTOM } = compact || groupeTelephone ? COMPACT : WIDE
+  const reference = useFiguresDeReference()
+  const adapte = dansGroupe && !reference
+  const svgRef = useRef<SVGSVGElement>(null)
+  const largeur = useLargeurRendue(svgRef, adapte && !compact)
+  const compactAuto = largeur !== null && largeur < LARGEUR_MIN_FORMAT_LARGE
+  const { viewBox, xLeft: X_LEFT, xRight: X_RIGHT, yTop: Y_TOP, yBottom: Y_BOTTOM } = compact || compactAuto ? COMPACT : WIDE
 
   let yTop: number, yBottom: number
   if (fixedYRange) {
@@ -142,7 +149,7 @@ export function CurvePlot({
   }
 
   return (
-    <svg viewBox={viewBox} role="img" aria-label="Graphe de fonction(s)" className={groupeTelephone ? 'cp-groupe-telephone' : undefined}>
+    <svg ref={svgRef} viewBox={viewBox} role="img" aria-label="Graphe de fonction(s)" className={adapte ? 'cp-groupe-adapte' : undefined}>
       {shadedRegions?.map((r, i) => {
         const lower = r.lower ?? (() => 0)
         const steps = 40

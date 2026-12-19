@@ -106,10 +106,24 @@ let affiche: ExerciceAffiche | null = null;
 /** Tour affiché par la page (« générateur|tour »), posé par `marquerTour`. */
 let tourActif = "";
 
+/** Build de DÉVELOPPEMENT seulement (`<StrictMode>` de `main.tsx`) : une instance a déjà été notée pendant ce tour de
+ * code synchrone. React appelle alors DEUX fois l'initialiseur de `useState` (et rend deux fois le composant) et garde le
+ * PREMIER résultat : le second tirage, jeté, notait une autre graine — « Énoncé complet » reprenait cet exercice jeté et le
+ * retour à « Pas à pas » en montrait un autre (constaté sur 5gen83 ⁄ 56gen66, en fait sur TOUS les générateurs du build de
+ * test). La première note du tour est donc gardée. En production (pas de double appel) : rien ne change. */
+let noteDuTour = false;
+
 /** Note l'instance que la page va montrer (appelé par les tirages sous graine). Hors de la page d'un générateur : rien. */
 export function noterExerciceAffiche(graine: number, varianteId: string | null, instance: unknown, varianteIndex?: number | null): void {
   const generateur = generateurDeLaPage();
   if (!generateur) return;
+  if (import.meta.env?.DEV) {
+    if (noteDuTour && affiche && affiche.generateur === generateur && affiche.tour === tourActif) return;
+    noteDuTour = true;
+    queueMicrotask(() => {
+      noteDuTour = false;
+    });
+  }
   affiche = { generateur, tour: tourActif, graine, varianteId, varianteIndex, signature: signatureInstance(instance), instance };
   if (import.meta.env?.DEV && typeof window !== "undefined") (window as unknown as { __MB_EXERCICE_AFFICHE__?: unknown }).__MB_EXERCICE_AFFICHE__ = { ...affiche, signature: affiche.signature?.slice(0, 200) };
 }
@@ -129,6 +143,7 @@ export function preciserVarianteIndex(varianteIndex: number | null): void {
  * oubliés. Le tirage qui suit, s'il passe par une graine, notera le nouveau. */
 export function oublierExerciceAffiche(): void {
   affiche = null;
+  noteDuTour = false;
   if (reprise) reprise = { ...reprise, oubliee: true };
 }
 

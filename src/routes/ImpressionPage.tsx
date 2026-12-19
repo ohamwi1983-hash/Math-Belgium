@@ -5,6 +5,7 @@ import '../components/impression/impression.css'
 import { PageReservee } from '../components/compte/PageReservee'
 import { SiteHeader } from '../components/SiteHeader'
 import { AidePage } from '../components/eleve/AidePage'
+import { FiguresDeReference } from '../components/illustrations/groupeIllustrations'
 import { ChapterPage } from '../components/chapter/ChapterPage'
 import { ImpressionPanneau } from '../components/chapter/impressionContexte'
 import { RichText } from '../components/Math'
@@ -339,7 +340,10 @@ function PanneauImpression({ chapter: brut }: { chapter: ChapterContent }) {
       <div className="imp-source" ref={sourceRef} aria-hidden="true" inert>
         <SiteHeader breadcrumb={[{ label: niveau?.label ?? chapter.level, to: '/' }, { label: chapter.title }]} />
         <ImpressionPanneau.Provider value>
-          <ChapterPage chapter={chapter} impression />
+          {/* Figures de référence (format écrit dans le contenu) : le document imprimé en est un clone. */}
+          <FiguresDeReference.Provider value>
+            <ChapterPage chapter={chapter} impression />
+          </FiguresDeReference.Provider>
         </ImpressionPanneau.Provider>
       </div>
       <div className="imp-source" ref={extrasRef} aria-hidden="true" inert>

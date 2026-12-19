@@ -378,7 +378,10 @@ export const sectionsModeliser: ChapterSection[] = [
                 startAngle: 0,
                 sectorAngle: PI / 6,
                 highlight: 'arc',
-                radiusLabel: 'r = 15',
+                // « r=15 » au bout du rayon horizontal, hors du cercle (sans espaces : « r = 15 » sortait du cadre à droite) ;
+                // posé le long d'un secteur à `startAngle: 0`, il était barré par le rayon. P reste à 30° à droite : la roue
+                // tourne dans le sens trigonométrique.
+                pointALabel: 'r=15',
                 markedPoint: { angle: PI / 6, label: 'P : 30° (t = 0)' },
                 caption: 'au départ, le rayon vers P fait 30° au-dessus de l\'horizontale ; le centre est à 17,5 m du sol',
               },

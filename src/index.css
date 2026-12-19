@@ -1192,10 +1192,17 @@ table.feature-table--synthese { font-family: inherit; font-size: 0.94em; }
 /* ---------- groupe d'illustrations compactes côte à côte ---------- */
 .diag-multi { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 16px; margin: 26px 0; }
 .diag-multi figure { margin: 0; }
-/* Téléphone : un groupe qui contient un graphe (`CurvePlot`, passé au format compact) se range en une colonne — deux
-   graphes côte à côte avaient des étiquettes de 3 à 6 px. */
-@media (max-width: 480px) {
-  .diag-multi:has(.cp-groupe-telephone) { grid-template-columns: 1fr; }
+/* Groupe qui contient un graphe de fonction (`CurvePlot`, classe posée à l'écran seulement — jamais à l'impression, au
+   pré-rendu ni dans un fichier exporté) : colonnes d'au moins 290 px (deux colonnes sur ordinateur, une dans un encadré
+   ou sur téléphone) au lieu de 130 px — à quatre ou cinq par rangée, les étiquettes tombaient à 1–5 px. Un graphe compact
+   n'y est plus bridé à la moitié de sa colonne, et le cadre perd un peu de marge intérieure (plus de place au dessin).
+   Le graphe choisit lui-même son format d'après sa largeur réelle (`CurvePlot.tsx`). */
+@media screen {
+  .diag-multi:has(.cp-groupe-adapte) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
+  .diag-multi:has(.cp-groupe-adapte) .diagram-frame--compact { max-width: 100%; }
+}
+@media screen and (min-width: 481px) {
+  .diag-multi:has(.cp-groupe-adapte) .diagram-frame { padding: 10px; }
 }
 
 /* ---------- vidéo à venir ---------- */

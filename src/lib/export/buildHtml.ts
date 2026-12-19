@@ -1,4 +1,5 @@
 import type { ChapterContent } from '../../content/types'
+import { avecFiguresDeReference } from '../../components/illustrations/groupeIllustrations'
 
 /**
  * Export HTML (A4) — seul format d'export du site. Le fichier téléchargé reste du vrai DOM/CSS,
@@ -181,7 +182,9 @@ export async function buildHtmlBlob(chapter: ChapterContent, amenage = false): P
 /** Même fichier à partir d'une `.page` donnée (panneau « Imprimer le chapitre » du professeur : document déjà
  * choisi et transformé) et des classes de `body` voulues (`print-amenage`, taille du texte du panneau). */
 export async function buildHtmlBlobDepuis(page: Element, titreDocument: string, classesCorps: string[]): Promise<Blob> {
-  const clone = page.cloneNode(true) as HTMLElement
+  // Figures remises à leur rendu de référence le temps du clone : un graphe d'un groupe adapté à la largeur de l'écran
+  // (`groupeIllustrations.ts`) sort dans le fichier exactement comme avant.
+  const clone = avecFiguresDeReference(() => page.cloneNode(true) as HTMLElement)
   clone.querySelectorAll('.no-export, iframe').forEach((el) => el.remove())
   // Numéro du site (repère d'écran) retiré ; le texte prévu pour l'impression s'affiche aussi à l'écran.
   clone.querySelectorAll('.ecran-seul').forEach((el) => el.remove())
