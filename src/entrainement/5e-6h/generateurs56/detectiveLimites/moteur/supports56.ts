@@ -87,7 +87,7 @@ export function description56(id: string, e: E): Frag[] | null {
     case "polynomePole":
       return [t("« La limite vaut "), l("f(p)"), t(" » ne vaut que pour un polynôme. Ici "), l(`f(${d.p})`), t(" n'existe pas, mais la limite existe : c'est un infini.")];
     case "ppNumZero":
-      return [t("Le numérateur s'annule aussi en "), l(`x=${d.p}`), t(" : c'est un point vide.")];
+      return [t("Le numérateur s'annule aussi en "), l(`x=${d.p}`), t(" : après simplification, la limite est finie (point vide).")];
     case "ppDomaine":
       return [t("Le domaine est faux : le dénominateur ne s'annule jamais.")];
     case "ppJamaisAV":

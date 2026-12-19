@@ -31,7 +31,7 @@ function etapeA(e: E): EtapeCorrection[] {
     L.push(ligne(`d=${-d.p}`, d.p > 0 ? `on retranche ${d.p}` : `on ajoute ${-d.p}`));
   }
   return [
-    utilise("a", [t("Une fonction rationnelle a une asymptote verticale "), f("x=p"), t(" là où son dénominateur s'annule et pas son numérateur (cours, points 8 et 12).")]),
+    utilise("a", [t("Une fonction rationnelle a une asymptote verticale "), f("x=p"), t(" là où son dénominateur s'annule et pas son numérateur, une fois la fraction simplifiée (cours, points 8 et 12).")]),
     calcul("a", L),
     resultat("a", reponse(e, "av")),
     piege("a", ob ? [t("Se tromper de signe : "), f("x-r"), t(" s'annule en "), f("x=r"), t(", pas en "), f("x=-r"), t(".")] : [t("Prendre "), f(`d=${d.p}`), t(" : "), f("x+d"), t(" s'annule en "), f("x=-d"), t(".")]),
@@ -135,7 +135,7 @@ function etapeE(e: E): EtapeCorrection[] {
     utilise("e", [t("Asymptote verticale : la limite en p est infinie ; nombre non nul divisé par "), f("0^{+}"), t(" donne un infini du signe de ce nombre (cours, point 8).")]),
     calcul("e", L),
     resultat("e", reponse(e, "verifier")),
-    piege("e", [t("Conclure sans tester le numérateur : s'il s'annulait aussi en p, ce serait un point vide, pas une asymptote.")]),
+    piege("e", [t("Conclure sans tester le numérateur : s'il s'annulait aussi en p, il faudrait simplifier, puis recalculer la limite ; ce pourrait être un point vide.")]),
   ];
 }
 
@@ -154,7 +154,7 @@ function corrigeDeuxAV(e: E): EtapeCorrection[] {
     ligne(`n=${d.n}`),
   ];
   return [
-    utilise("a", [t("Une fonction rationnelle a une asymptote verticale "), f("x=r"), t(" là où son dénominateur s'annule et pas son numérateur ; un produit est nul quand l'un de ses facteurs l'est (cours, points 8 et 12).")]),
+    utilise("a", [t("Une fonction rationnelle a une asymptote verticale "), f("x=r"), t(" là où son dénominateur s'annule et pas son numérateur, une fois la fraction simplifiée ; un produit est nul quand l'un de ses facteurs l'est (cours, points 8 et 12).")]),
     calcul("a", [ligne(`(x-r)(x-s)=0\\iff x=r\\ \\text{ou}\\ x=s`, "produit nul"), ligne(`r=${d.p}\\ \\text{et}\\ s=${d.s}`, [t("asymptotes "), f(`x=${d.p}`), t(" et "), f(`x=${d.s}`), t(", avec "), f("r<s")])]),
     resultat("a", reponse(e, "av")),
     piege("a", [t("Changer le signe : le facteur "), f("x-r"), t(" s'annule en "), f("x=r"), t(", pas en "), f("x=-r"), t(".")]),

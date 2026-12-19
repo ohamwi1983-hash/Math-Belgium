@@ -1566,7 +1566,7 @@ export const sectionsEtudier: ChapterSection[] = [
       { question: R`$f(x) = ax^4 + bx^2 + x + 3$ : quand les tangentes en $1$ et en $-1$ sont-elles confondues ?`, reponse: R`Quand $b = -2a$, pour tout réel a. La tangente commune est alors $y = x + 3 - a$.` },
     ],
     utilise: [
-      { cible: '5e-6h/limites-et-asymptotes#etude-fonction', poids: 'indispensable', rappel: 'Dans l\'ordre : domaine ; pour chaque valeur exclue, teste le numérateur ; degrés ; limites à chaque borne ; recoupement ; synthèse. Un point vide n\'est **pas** une asymptote verticale : si le numérateur s\'annule aussi, on simplifie et la limite est finie.' },
+      { cible: '5e-6h/limites-et-asymptotes#etude-fonction', poids: 'indispensable', rappel: 'Dans l\'ordre : domaine ; pour chaque valeur exclue, teste le numérateur ; degrés ; limites à chaque borne ; recoupement ; synthèse. Un point vide n\'est **pas** une asymptote verticale. Si le numérateur s\'annule aussi, simplifie, puis calcule la limite : finie, c\'est un point vide ; infinie, c\'est une asymptote verticale.' },
       { cible: '5e-6h/limites-et-asymptotes#asymptotes-cauchy', poids: 'indispensable', rappel: 'Asymptote oblique $y = mx + p$ : $m = \\lim\\limits_{x \\to \\pm\\infty} \\dfrac{f(x)}{x}$, puis $p = \\lim\\limits_{x \\to \\pm\\infty} [f(x) - mx]$ ; ou la division euclidienne : l\'asymptote est le quotient, jamais le reste.' },
     ],
     blocks: [
@@ -1651,7 +1651,7 @@ export const sectionsEtudier: ChapterSection[] = [
         kind: 'astuce',
         label: 'Réutilise l\'étude des limites sans la refaire',
         text:
-          'Le domaine et la nature de l\'asymptote verticale suivent **exactement** les techniques de [[5e-6h/limites-et-asymptotes#etude-fonction]]. Vraie asymptote ou point vide ? On le décide par le test du numérateur. L\'asymptote oblique $y = mx + p$ se trouve par division euclidienne ou par la méthode des limites ([[5e-6h/limites-et-asymptotes#asymptotes-cauchy]]). L\'étude complète ajoute seulement f′, f″ et leurs tableaux de signes à ce que tu sais déjà.',
+          'Le domaine et la nature de l\'asymptote verticale suivent **exactement** les techniques de [[5e-6h/limites-et-asymptotes#etude-fonction]]. Vraie asymptote ou point vide ? On le décide par la limite en la valeur exclue, après simplification. L\'asymptote oblique $y = mx + p$ se trouve par division euclidienne ou par la méthode des limites ([[5e-6h/limites-et-asymptotes#asymptotes-cauchy]]). L\'étude complète ajoute seulement f′, f″ et leurs tableaux de signes à ce que tu sais déjà.',
       },
       {
         kind: 'exemple',
