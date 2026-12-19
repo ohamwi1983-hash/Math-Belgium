@@ -58,7 +58,7 @@ export function aidesEtude(e: ExerciceEtudeComplete, phase: PhaseEtudeComplete):
       break;
     }
     case "av":
-      n2 = { texte: [t("Ici, reprends l'étape 2 : seules les valeurs exclues de forme "), l("\\frac{k}{0}"), t(" donnent une asymptote verticale ; un point vide n'en donne pas.")] };
+      n2 = { texte: [t("Ici, reprends l'étape 2 : une valeur exclue de forme "), l("\\frac{k}{0}"), t(" donne une asymptote verticale ; un point vide (limite finie) n'en donne pas.")] };
       break;
     case "infini":
       n2 = { texte: [t("Ici, en "), l("\\pm\\infty"), t(", garde les termes de plus haut degré du numérateur et du dénominateur :")], formules: [`\\dfrac{${dominant(e.coeffsN)}}{${dominant(e.coeffsD)}}`] };
@@ -149,5 +149,5 @@ export function cibleEtude(e: ExerciceEtudeComplete, phase: PhaseEtudeComplete, 
 /** Message sous la réponse révélée de l'écran « typeLimite » (choix fermé, une tentative). */
 export function cibleTypeLimite(e: ExerciceEtudeComplete): FragmentConsigne[] | null {
   if (e.mode !== "etude") return null;
-  return [t("En une valeur exclue r : si N(r) = 0 aussi, forme "), l("\\frac{0}{0}"), t(" (point vide) ; si N(r) ≠ 0, forme "), l("\\frac{k}{0}"), t(" (asymptote verticale).")];
+  return [t("En une valeur exclue r : si N(r) = 0 aussi, forme "), l("\\frac{0}{0}"), t(" : simplifie, puis calcule la limite (finie : point vide) ; si N(r) ≠ 0, forme "), l("\\frac{k}{0}"), t(" (asymptote verticale).")];
 }

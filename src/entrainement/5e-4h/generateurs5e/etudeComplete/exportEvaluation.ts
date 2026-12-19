@@ -223,12 +223,12 @@ function baremeConstructionInverse(exercice: ExerciceEtudeCompleteBonus): Bareme
   return {
     reponseFinale: [texte("Par exemple "), latex(exempleConstructionInverseLatex(exercice))],
     criteres: [
-      { sousQuestion: "a", critere: [texte("Dénominateur qui s'annule en "), latex(`x=${r}`), texte(" (numérateur non nul en ce point)")], points: 1.5 },
+      { sousQuestion: "a", critere: [texte("Dénominateur qui s'annule en "), latex(`x=${r}`), texte(" (limite infinie en ce point)")], points: 1.5 },
       { sousQuestion: "a", critere: [texte(exercice.proprietes.asymptote.type === "horizontale" ? "Asymptote horizontale demandée (degrés et coefficients dominants)" : "Asymptote oblique demandée (degré du numérateur = degré du dénominateur + 1, a et b justes)")], points: 2 },
       { sousQuestion: "a", critere: [texte("Vérification des deux propriétés")], points: 0.5 },
     ],
     erreursFrequentes: [
-      { description: [texte("Numérateur qui s'annule aussi en "), latex(`x=${r}`), texte(" (point vide au lieu d'une asymptote verticale)")], cout: "0 pt sur la première propriété" },
+      { description: [texte("Numérateur qui s'annule aussi en "), latex(`x=${r}`), texte(", avec une limite finie (point vide au lieu d'une asymptote verticale)")], cout: "0 pt sur la première propriété" },
       { description: [texte("Asymptote décalée : terme ajouté qui ne tend pas vers 0")], cout: "0 pt sur la seconde propriété" },
     ],
     reponsesAcceptees: [[texte("Toute fonction rationnelle qui vérifie les deux propriétés, sous forme développée ou non")]],

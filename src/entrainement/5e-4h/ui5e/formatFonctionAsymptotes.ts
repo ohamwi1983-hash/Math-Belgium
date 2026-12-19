@@ -119,7 +119,7 @@ export function champs(e: E, p: PhaseFonctionAsymptotes): ChampEcran[] {
 
 export function aide1(e: E, p: PhaseFonctionAsymptotes): AideEcran {
   const ob = estOblique(e);
-  if (p === "av") return { texte: [tx("Une fonction rationnelle a une asymptote verticale là où son dénominateur s'annule (et pas son numérateur).")] };
+  if (p === "av") return { texte: [tx("Une fonction rationnelle a une asymptote verticale là où son dénominateur s'annule et pas son numérateur, une fois la fraction simplifiée.")] };
   if (p === "horiz") {
     if (ob) return { texte: [tx("La droite "), lx("y=ax+b"), tx(" est asymptote oblique quand l'écart tend vers 0 en l'infini :")], latex: "f(x)-(ax+b)=\\dfrac{c}{x-p}\\ \\xrightarrow[x\\to\\pm\\infty]{}\\ 0" };
     return { texte: [tx("En l'infini, un quotient de deux polynômes de même degré tend vers le quotient des coefficients des termes de plus haut degré :")], latex: "\\lim\\limits_{x\\to\\pm\\infty}\\dfrac{ax+b}{x+d}=\\dfrac{a}{1}" };
