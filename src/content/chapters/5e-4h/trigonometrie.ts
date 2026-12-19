@@ -4,18 +4,24 @@ const R = String.raw
 
 const PI = Math.PI
 
-// Fonction tan sur plusieurs périodes : segments entre asymptotes consécutives, avec une petite
-// marge (0,05) pour ne jamais échantillonner exactement sur une asymptote.
+// Fonction tan sur plusieurs périodes : segments entre asymptotes consécutives. La figure montre
+// y ∈ [−10 ; 10] (`fixedYRange`), qui NE coupe PAS le tracé : chaque branche s'arrête donc là où
+// |tan x| = 10, à arctan(1/10) ≈ 0,0997 de l'asymptote (avec 0,05, elle sortait du cadre).
 const TAN_ASYMPTOTES = [-7 * (PI / 2), -5 * (PI / 2), -3 * (PI / 2), -PI / 2, PI / 2, 3 * (PI / 2), 5 * (PI / 2), 7 * (PI / 2)]
 const TAN_BOUNDS = [-4 * PI, ...TAN_ASYMPTOTES, 4 * PI]
+const TAN_MARGE = Math.atan(1 / 10)
 const TAN_CURVES = TAN_BOUNDS.slice(0, -1).map((lo, i) => ({
   fn: Math.tan,
   tone: 'accent' as const,
-  xMin: lo + 0.05,
-  xMax: TAN_BOUNDS[i + 1] - 0.05,
+  xMin: i === 0 ? lo : lo + TAN_MARGE,
+  xMax: i === TAN_BOUNDS.length - 2 ? TAN_BOUNDS[i + 1] : TAN_BOUNDS[i + 1] - TAN_MARGE,
 }))
 const TAN_TICKS = [-3 * PI, -2 * PI, -PI, PI, 2 * PI, 3 * PI]
 const TAN_TICK_LABELS = { [-3 * PI]: '−3π', [-2 * PI]: '−2π', [-PI]: '−π', [PI]: 'π', [2 * PI]: '2π', [3 * PI]: '3π' }
+// Chaque graduation kπ est un zéro de tan : la courbe y passe sous l'axe juste à GAUCHE et touchait l'étiquette
+// centrée. Étiquette vide sur la graduation, texte posé sous l'axe juste à droite (la courbe y est au-dessus).
+const TAN_TICK_LABELS_VIDES = Object.fromEntries(TAN_TICKS.map((t) => [t, '']))
+const TAN_TICK_TEXTES = TAN_TICKS.map((t) => ({ x: t + 0.1, y: -1.4, text: TAN_TICK_LABELS[t], tone: 'ink' as const, anchor: 'start' as const }))
 
 export const trigonometrie: ChapterContent = {
   level: '5e (4h)',
@@ -73,7 +79,9 @@ export const trigonometrie: ChapterContent = {
           kind: 'illustration',
           illustration: {
             kind: 'vectorPlane',
-            xMin: -2.6, xMax: 3.3, yMin: -2.6, yMax: 2.9,
+            // Cadre élargi à droite pour que « AB=2r sinα » et « DE=2r tanα » tiennent à droite du côté DE sans
+            // le traverser ; rapport 16⁄15 gardé (6,2 × 5,8125) : le cercle reste rond.
+            xMin: -2.3, xMax: 3.9, yMin: -2.6, yMax: 3.2125,
             showAxes: false,
             circle: { cx: 0, cy: 0, r: 2, tone: 'faint' },
             vectors: [
@@ -104,15 +112,24 @@ export const trigonometrie: ChapterContent = {
             ],
             points: [
               { x: 0, y: 0, label: 'C', tone: 'ink', labelPos: 'below' },
-              { x: 1.732, y: 1, label: 'B', tone: 'ink', labelPos: 'above' },
-              { x: 1.732, y: -1, label: 'A', tone: 'ink', labelPos: 'below' },
-              { x: 1.732, y: 0, label: 'H', tone: 'ink', labelPos: 'above' },
-              { x: 2, y: 0, label: 'F', tone: 'ink', labelPos: 'above' },
+              // B et A dans l'angle, côté centre : au-dessus de B et sous A, le côté pointillé de l'hexagone circonscrit
+              // traversait la lettre.
+              { x: 1.732, y: 1, label: '', tone: 'ink' },
+              { x: 1.732, y: -1, label: '', tone: 'ink' },
+              { x: 1.585, y: 0.978, label: 'B', tone: 'ink', node: false, labelPos: 'left' },
+              { x: 1.585, y: -1.032, label: 'A', tone: 'ink', node: false, labelPos: 'left' },
+              // H et F sous [CF] (H à gauche du côté AB, F à droite du côté DE) : au-dessus, les deux lettres se
+              // touchaient entre les deux marques d'angle droit.
+              { x: 1.732, y: 0, label: '', tone: 'ink' },
+              { x: 2, y: 0, label: '', tone: 'ink' },
+              { x: 1.732, y: -0.25, label: 'H', tone: 'ink', node: false, labelPos: 'left' },
+              { x: 2, y: -0.25, label: 'F', tone: 'ink', node: false, labelPos: 'right' },
               { x: 2, y: 1.1547, label: 'D', tone: 'accent', labelPos: 'above' },
               { x: 2, y: -1.1547, label: 'E', tone: 'accent', labelPos: 'below' },
               { x: 0.85, y: 0.6, label: 'r', tone: 'ink', node: false, labelPos: 'above' },
-              { x: 3.2, y: 0.85, label: 'AB=2r sinα', tone: 'good', node: false, labelPos: 'left' },
-              { x: 3.2, y: 1.85, label: 'DE=2r tanα', tone: 'accent', node: false, labelPos: 'left' },
+              // Les deux longueurs à droite du côté DE (ancrées à gauche) : « AB=2r sinα » était barrée par [AB] et [DE].
+              { x: 2.1, y: 0.55, label: 'AB=2r sinα', tone: 'good', node: false, labelPos: 'right' },
+              { x: 2.1, y: 1.75, label: 'DE=2r tanα', tone: 'accent', node: false, labelPos: 'right' },
             ],
             caption:
               'hexagone inscrit (côté AB, en vert) et hexagone circonscrit (côté DE, tangent en F, ' +
@@ -703,7 +720,9 @@ export const trigonometrie: ChapterContent = {
           },
           illustration: {
             kind: 'circleDiagram',
-            startAngle: 2 * (PI / 3),
+            // Secteur tourné vers le haut (A à 30°, B à 150°) : avec A à 120° et B à 240°, le rayon [OB] passait sur
+            // l'étiquette « O », posée en bas à gauche du centre.
+            startAngle: PI / 6,
             sectorAngle: 2 * (PI / 3),
             highlight: 'segment',
             showChord: true,
@@ -1284,16 +1303,25 @@ export const trigonometrie: ChapterContent = {
             xMin: -5 * (PI / 2),
             xMax: 5 * (PI / 2),
             xTicks: [-2 * PI, -3 * (PI / 2), -PI, -PI / 2, PI / 2, PI, 3 * (PI / 2), 2 * PI],
+            // Les graduations kπ sont des zéros de sin : la courbe traversait l'étiquette centrée sous l'axe. Étiquette
+            // vide, texte posé AU-DESSUS de l'axe, du côté où la courbe est en dessous (à gauche si sin monte, à droite
+            // sinon) : sous l'axe, il n'y avait pas la place à côté de « −3π⁄2 » et « 3π⁄2 ».
             xTickLabels: {
-              [-2 * PI]: '−2π',
+              [-2 * PI]: '',
               [-3 * (PI / 2)]: '−3π⁄2',
-              [-PI]: '−π',
+              [-PI]: '',
               [-PI / 2]: '−π⁄2',
               [PI / 2]: 'π⁄2',
-              [PI]: 'π',
+              [PI]: '',
               [3 * (PI / 2)]: '3π⁄2',
-              [2 * PI]: '2π',
+              [2 * PI]: '',
             },
+            textLabels: [
+              { x: -2 * PI - 0.12, y: 0.1, text: '−2π', tone: 'ink', anchor: 'end' },
+              { x: -PI + 0.12, y: 0.1, text: '−π', tone: 'ink', anchor: 'start' },
+              { x: PI + 0.12, y: 0.1, text: 'π', tone: 'ink', anchor: 'start' },
+              { x: 2 * PI - 0.12, y: 0.1, text: '2π', tone: 'ink', anchor: 'end' },
+            ],
             fixedYRange: { min: -1.5, max: 1.5 },
             horizontalAsymptotes: [
               { y: 1, label: 'y = 1' },
@@ -1392,22 +1420,33 @@ export const trigonometrie: ChapterContent = {
             xMin: -5 * (PI / 2),
             xMax: 5 * (PI / 2),
             xTicks: [-2 * PI, -3 * (PI / 2), -PI, -PI / 2, PI / 2, PI, 3 * (PI / 2), 2 * PI],
+            // Les graduations π⁄2 + kπ sont des zéros de cos : la courbe traversait l'étiquette centrée sous l'axe.
+            // Étiquette vide, texte posé AU-DESSUS de l'axe, du côté où la courbe est en dessous (sous l'axe, il n'y
+            // avait pas la place à côté de « −2π » et « 2π »). Le nom « x » de l'axe, que la courbe barrait au bout de
+            // l'axe (cos(5π⁄2) = 0), passe sous l'axe.
             xTickLabels: {
               [-2 * PI]: '−2π',
-              [-3 * (PI / 2)]: '−3π⁄2',
+              [-3 * (PI / 2)]: '',
               [-PI]: '−π',
-              [-PI / 2]: '−π⁄2',
-              [PI / 2]: 'π⁄2',
+              [-PI / 2]: '',
+              [PI / 2]: '',
               [PI]: 'π',
-              [3 * (PI / 2)]: '3π⁄2',
+              [3 * (PI / 2)]: '',
               [2 * PI]: '2π',
             },
+            textLabels: [
+              { x: -3 * (PI / 2) + 0.12, y: 0.1, text: '−3π⁄2', tone: 'ink', anchor: 'start' },
+              { x: -PI / 2 - 0.12, y: 0.1, text: '−π⁄2', tone: 'ink', anchor: 'end' },
+              { x: PI / 2 + 0.12, y: 0.1, text: 'π⁄2', tone: 'ink', anchor: 'start' },
+              { x: 3 * (PI / 2) - 0.12, y: 0.1, text: '3π⁄2', tone: 'ink', anchor: 'end' },
+              { x: 5 * (PI / 2), y: -0.3, text: 'x', tone: 'ink', anchor: 'end' },
+            ],
             fixedYRange: { min: -1.5, max: 1.5 },
             horizontalAsymptotes: [
               { y: 1, label: 'y = 1' },
               { y: -1, label: 'y = −1' },
             ],
-            xAxisLabel: 'x',
+            xAxisLabel: '',
             yAxisLabel: 'y',
             caption: 'y = cos x — paire, symétrique par rapport à l\'axe des ordonnées ; image [−1;1], période 2π',
           },
@@ -1502,7 +1541,8 @@ export const trigonometrie: ChapterContent = {
             xMin: -4 * PI,
             xMax: 4 * PI,
             xTicks: TAN_TICKS,
-            xTickLabels: TAN_TICK_LABELS,
+            xTickLabels: TAN_TICK_LABELS_VIDES,
+            textLabels: TAN_TICK_TEXTES,
             verticalAsymptotes: TAN_ASYMPTOTES.map((x) => ({ x })),
             fixedYRange: { min: -10, max: 10 },
             xAxisLabel: 'x',
@@ -1703,7 +1743,7 @@ export const trigonometrie: ChapterContent = {
           badge: 'construction complète',
           formula: '$f(x) = 3\\sin(2x + \\dfrac{\\pi}{4}) + 1$',
           steps: [
-            { tag: 'A, b, T, Φ', text: '$A=3,\\ b=1,\\ \\omega=2 \\implies T=\\pi,\\ \\varphi=\\pi/4 \\implies \\Phi=-\\pi/8$' },
+            { tag: 'A, b, T, Φ', text: '$A=3,\\ b=1,\\ \\omega=2$ $\\implies T=\\pi,\\ \\varphi=\\pi/4$ $\\implies \\Phi=-\\pi/8$' },
             {
               tag: 'une période, en 4 parties égales à partir de Φ = −π⁄8',
               text: '$[-\\pi/8\\,;\\,7\\pi/8]$ divisé en 4 : $-\\pi/8,\\ \\pi/8,\\ 3\\pi/8,\\ 5\\pi/8,\\ 7\\pi/8$',
@@ -1711,7 +1751,7 @@ export const trigonometrie: ChapterContent = {
           ],
           result: {
             tag: 'les 5 points obtenus',
-            text: '$(-\\pi/8\\,;\\,1) \\to (\\pi/8\\,;\\,4)_{max} \\to (3\\pi/8\\,;\\,1) \\to (5\\pi/8\\,;\\,-2)_{min} \\to (7\\pi/8\\,;\\,1)$',
+            text: '$(-\\pi/8\\,;\\,1)$ $\\to (\\pi/8\\,;\\,4)_{max}$ $\\to (3\\pi/8\\,;\\,1)$ $\\to (5\\pi/8\\,;\\,-2)_{min}$ $\\to (7\\pi/8\\,;\\,1)$',
           },
           illustration: {
             kind: 'curvePlot',
@@ -1719,14 +1759,27 @@ export const trigonometrie: ChapterContent = {
             xMin: -PI,
             xMax: PI,
             xTicks: [-PI / 8, PI / 8, 3 * (PI / 8), 5 * (PI / 8), 7 * (PI / 8)],
-            xTickLabels: { [-PI / 8]: '−π⁄8', [PI / 8]: 'π⁄8', [3 * (PI / 8)]: '3π⁄8', [5 * (PI / 8)]: '5π⁄8', [7 * (PI / 8)]: '7π⁄8' },
-            horizontalAsymptotes: [{ y: 1, label: 'y = 1 (ligne moyenne)' }],
+            // −π⁄8, 3π⁄8 et 7π⁄8 : la courbe coupe l'axe tout près ; texte décalé du côté libre (sous l'axe, la courbe
+            // est au-dessus). « y = 1 (ligne moyenne) », posé au bord gauche, était barré par la courbe : il passe, sur
+            // deux lignes, au-dessus de la droite entre 3π⁄8 et 7π⁄8 (la courbe y est sous la droite). « max », collé
+            // au nom de l'axe « y », passe en haut à droite du point ; « min » reste sous le sien.
+            xTickLabels: { [-PI / 8]: '', [PI / 8]: 'π⁄8', [3 * (PI / 8)]: '', [5 * (PI / 8)]: '5π⁄8', [7 * (PI / 8)]: '' },
+            horizontalAsymptotes: [{ y: 1, label: '' }],
             points: [
               { x: -PI / 8, y: 1, label: '', tone: 'good' },
-              { x: PI / 8, y: 4, label: 'max', tone: 'accent' },
+              { x: PI / 8, y: 4, label: '', tone: 'accent' },
               { x: 3 * (PI / 8), y: 1, label: '', tone: 'good' },
-              { x: 5 * (PI / 8), y: -2, label: 'min', tone: 'bad' },
+              { x: 5 * (PI / 8), y: -2, label: '', tone: 'bad' },
               { x: 7 * (PI / 8), y: 1, label: '', tone: 'good' },
+            ],
+            textLabels: [
+              { x: -PI / 8 - 0.06, y: -0.52, text: '−π⁄8', tone: 'ink', anchor: 'start' },
+              { x: 3 * (PI / 8) + 0.06, y: -0.52, text: '3π⁄8', tone: 'ink', anchor: 'end' },
+              { x: 7 * (PI / 8) - 0.06, y: -0.52, text: '7π⁄8', tone: 'ink', anchor: 'start' },
+              { x: 5 * (PI / 8), y: 1.95, text: 'y = 1', tone: 'ink', anchor: 'middle' },
+              { x: 5 * (PI / 8), y: 1.5, text: '(ligne moyenne)', tone: 'ink', anchor: 'middle' },
+              { x: PI / 8 + 0.1, y: 4.25, text: 'max', tone: 'accent', anchor: 'start' },
+              { x: 5 * (PI / 8), y: -2.65, text: 'min', tone: 'bad', anchor: 'middle' },
             ],
             xAxisLabel: 'x',
             yAxisLabel: 'y',
@@ -1843,15 +1896,17 @@ export const trigonometrie: ChapterContent = {
           illustration: {
             kind: 'curvePlot',
             curves: [{ fn: (x) => 3 * Math.sin((PI / 2) * x - PI / 4) + 2, tone: 'accent' }],
+            // xMax 7,5 (au lieu de 7) : la courbe finit sous l'axe, au minimum, et ne barre plus le nom « x » de l'axe.
             xMin: -1,
-            xMax: 7,
+            xMax: 7.5,
             xTicks: [0.5, 1.5, 3.5, 5.5],
             xTickLabels: { [0.5]: '0,5', [1.5]: '1,5', [3.5]: '3,5', [5.5]: '5,5' },
             horizontalAsymptotes: [{ y: 2, label: 'b = 2' }],
             points: [
               { x: 1.5, y: 5, label: 'max', tone: 'accent' },
               { x: 3.5, y: -1, label: 'min', tone: 'bad' },
-              { x: 0.5, y: 2, label: 'x₀', tone: 'good' },
+              // « x₀ » en bas à droite : au-dessus du point, la courbe qui monte le traversait.
+              { x: 0.5, y: 2, label: 'x₀', tone: 'good', labelPos: 'right' },
             ],
             xAxisLabel: 'x',
             yAxisLabel: 'y',
@@ -2035,7 +2090,10 @@ export const trigonometrie: ChapterContent = {
             xTicks: [PI / 9, (4 * PI) / 9, (7 * PI) / 9],
             xTickLabels: { [PI / 9]: 'π⁄9', [(4 * PI) / 9]: '4π⁄9', [(7 * PI) / 9]: '7π⁄9' },
             yTicks: [-3, -1, 1],
-            yTickLabels: { [-3]: '−3', [-1]: '−1', [1]: '1' },
+            // « −1 » à droite de l'axe, au-dessus de la droite y = −1 : à gauche, la droite le barrait et la courbe
+            // passait dessus (elle croise y = −1 en x = −π⁄18).
+            yTickLabels: { [-3]: '−3', [-1]: '', [1]: '1' },
+            textLabels: [{ x: 0.06, y: -0.9, text: '−1', tone: 'ink', anchor: 'start' }],
             fixedYRange: { min: -3.6, max: 1.8 },
             horizontalAsymptotes: [{ y: -1 }],
             points: [
@@ -2737,8 +2795,8 @@ export const trigonometrie: ChapterContent = {
             {
               kind: 'para',
               text:
-                'Phase, condition initiale hauteur(0)=2 : $15\\sin(\\varphi)+17=2 \\implies ' +
-                '\\sin(\\varphi)=-1 \\implies \\varphi = -\\dfrac{\\pi}{2}$ (solution la plus simple).',
+                'Phase, condition initiale hauteur(0)=2 : $15\\sin(\\varphi)+17=2$ $\\implies ' +
+                '\\sin(\\varphi)=-1$ $\\implies \\varphi = -\\dfrac{\\pi}{2}$ (solution la plus simple).',
             },
             {
               kind: 'para',
@@ -2755,11 +2813,14 @@ export const trigonometrie: ChapterContent = {
                 // Pas d'étiquette sur la droite y=2 : coïncide avec le point "t=0" juste en
                 // dessous, qui affiche déjà cette valeur (hauteur=2) — chevauchement constaté.
                 horizontalAsymptotes: [{ y: 2 }, { y: 32, label: 'max = 32' }],
+                // « t=0 » en bas à gauche du point (au-dessus, l'axe vertical et la droite y = 2 le barraient) ; « t (min) »
+                // au-dessus de la droite y = 2, au bout de l'axe (à sa place habituelle, la droite y = 2 le barrait).
                 points: [
-                  { x: 0, y: 2, label: 't=0', tone: 'accent' },
+                  { x: 0, y: 2, label: 't=0', tone: 'accent', labelPos: 'left' },
                   { x: 4, y: 32, label: '', tone: 'accent' },
                 ],
-                xAxisLabel: 't (min)',
+                textLabels: [{ x: 12, y: 2.86, text: 't (min)', tone: 'ink', anchor: 'end' }],
+                xAxisLabel: '',
                 yAxisLabel: 'hauteur (m)',
                 caption:
                   'la nacelle part du point bas (t=0, hauteur=2) et atteint le point haut ' +
@@ -2769,7 +2830,7 @@ export const trigonometrie: ChapterContent = {
             {
               kind: 'para',
               text:
-                "Vérification : $hauteur(4) = 15\\sin(\\pi - \\pi/2) + 17 = 15\\sin(\\pi/2)+17 = 32$ m. " +
+                "Vérification : $hauteur(4) = 15\\sin(\\pi - \\pi/2) + 17$ $= 15\\sin(\\pi/2)+17$ $= 32$ m. " +
                 "C'est exactement le point le plus haut, atteint après un demi-tour (4 minutes) : c'est cohérent !",
             },
           ],
@@ -2786,11 +2847,11 @@ export const trigonometrie: ChapterContent = {
             { tag: 'pulsation, avec T = 12', text: '$\\omega = \\dfrac{2\\pi}{12} = \\dfrac{\\pi}{6}$' },
             {
               tag: 'maximum en t₀ = 7 : l\'argument vaut π⁄2 (−π⁄2 pour un minimum)',
-              text: '$\\dfrac{\\pi}{6} \\cdot 7 + \\varphi = \\dfrac{\\pi}{2} \\iff \\varphi = \\dfrac{\\pi}{2} - \\dfrac{7\\pi}{6} = -\\dfrac{2\\pi}{3}$, déjà dans $]-\\pi\\,;\\pi]$',
+              text: '$\\dfrac{\\pi}{6} \\cdot 7 + \\varphi = \\dfrac{\\pi}{2}$ $\\iff \\varphi = \\dfrac{\\pi}{2} - \\dfrac{7\\pi}{6} = -\\dfrac{2\\pi}{3}$, déjà dans $]-\\pi\\,;\\pi]$',
             },
             {
               tag: 'vérification — le minimum six mois plus tôt, en t = 1',
-              text: '$f(1) = 8\\sin\\left(\\dfrac{\\pi}{6} - \\dfrac{2\\pi}{3}\\right) + 6 = 8\\sin\\left(-\\dfrac{\\pi}{2}\\right) + 6 = -2$ °C',
+              text: '$f(1) = 8\\sin\\left(\\dfrac{\\pi}{6} - \\dfrac{2\\pi}{3}\\right) + 6$ $= 8\\sin\\left(-\\dfrac{\\pi}{2}\\right) + 6$ $= -2$ °C',
             },
           ],
           result: { tag: 'modèle', text: '$f(t) = 8\\sin\\left(\\dfrac{\\pi}{6}t - \\dfrac{2\\pi}{3}\\right) + 6$' },
@@ -2809,7 +2870,7 @@ export const trigonometrie: ChapterContent = {
               tag: 'le sens de variation tranche',
               text: 'au départ, $u = \\varphi$. La nacelle monte si le point du cercle monte, donc si $\\cos\\varphi > 0$. Or $\\cos\\dfrac{\\pi}{6} > 0$ et $\\cos\\dfrac{5\\pi}{6} < 0$ : on garde $\\varphi = \\dfrac{\\pi}{6}$',
             },
-            { tag: 'vérification — le maximum doit arriver bientôt', text: '$hauteur\\left(\\dfrac{4}{3}\\right) = 15\\sin\\left(\\dfrac{\\pi}{3} + \\dfrac{\\pi}{6}\\right) + 17 = 15 + 17 = 32$ m : le point haut, atteint après 1 min 20 s' },
+            { tag: 'vérification — le maximum doit arriver bientôt', text: '$hauteur\\left(\\dfrac{4}{3}\\right) = 15\\sin\\left(\\dfrac{\\pi}{3} + \\dfrac{\\pi}{6}\\right) + 17$ $= 15 + 17 = 32$ m : le point haut, atteint après 1 min 20 s' },
           ],
           result: { tag: 'modèle', text: '$hauteur(t) = 15\\sin\\left(\\dfrac{\\pi}{4}t + \\dfrac{\\pi}{6}\\right) + 17$ (avec $\\varphi = \\dfrac{5\\pi}{6}$, la nacelle descendrait)' },
           illustration: {
@@ -2928,20 +2989,20 @@ export const trigonometrie: ChapterContent = {
           steps: [
             {
               tag: 'premier point — isoler le sinus, puis arcsin',
-              text: '$4\\sin(\\omega + \\varphi) + 10 = 10 \\iff \\sin(\\omega + \\varphi) = 0 \\implies \\omega + \\varphi = \\arcsin(0) = 0$',
+              text: '$4\\sin(\\omega + \\varphi) + 10 = 10$ $\\iff \\sin(\\omega + \\varphi) = 0$ $\\implies \\omega + \\varphi = \\arcsin(0) = 0$',
             },
             {
               tag: 'second point',
-              text: '$4\\sin(3\\omega + \\varphi) + 10 = 12 \\iff \\sin(3\\omega + \\varphi) = \\dfrac{1}{2} \\implies 3\\omega + \\varphi = \\arcsin\\left(\\dfrac{1}{2}\\right) = \\dfrac{\\pi}{6}$',
+              text: '$4\\sin(3\\omega + \\varphi) + 10 = 12$ $\\iff \\sin(3\\omega + \\varphi) = \\dfrac{1}{2}$ $\\implies 3\\omega + \\varphi = \\arcsin\\left(\\dfrac{1}{2}\\right)$ $= \\dfrac{\\pi}{6}$',
             },
             {
               tag: 'soustraire les deux équations : φ disparaît',
-              text: '$(3\\omega + \\varphi) - (\\omega + \\varphi) = \\dfrac{\\pi}{6} - 0 \\iff 2\\omega = \\dfrac{\\pi}{6} \\iff \\omega = \\dfrac{\\pi}{12}$',
+              text: '$(3\\omega + \\varphi) - (\\omega + \\varphi) = \\dfrac{\\pi}{6} - 0$ $\\iff 2\\omega = \\dfrac{\\pi}{6}$ $\\iff \\omega = \\dfrac{\\pi}{12}$',
             },
             { tag: 'remplacer ω dans la première équation', text: '$\\dfrac{\\pi}{12} + \\varphi = 0 \\iff \\varphi = -\\dfrac{\\pi}{12}$' },
             {
               tag: 'vérification au second point',
-              text: '$f(3) = 4\\sin\\left(\\dfrac{3\\pi}{12} - \\dfrac{\\pi}{12}\\right) + 10 = 4\\sin\\left(\\dfrac{\\pi}{6}\\right) + 10 = 12$ °C',
+              text: '$f(3) = 4\\sin\\left(\\dfrac{3\\pi}{12} - \\dfrac{\\pi}{12}\\right) + 10$ $= 4\\sin\\left(\\dfrac{\\pi}{6}\\right) + 10$ $= 12$ °C',
             },
           ],
           result: {
@@ -2960,7 +3021,8 @@ export const trigonometrie: ChapterContent = {
             fixedYRange: { min: 4, max: 16 },
             horizontalAsymptotes: [{ y: 10 }],
             points: [
-              { x: 1, y: 10, label: 'P₁', tone: 'good', labelPos: 'below' },
+              // « P₁ » en bas à droite : sous le point, la courbe qui monte le frôlait.
+              { x: 1, y: 10, label: 'P₁', tone: 'good', labelPos: 'right' },
               { x: 3, y: 12, label: 'P₂', tone: 'good', labelPos: 'right' },
               { x: 7, y: 14, label: 'max', tone: 'accent', labelPos: 'above' },
             ],
@@ -3189,8 +3251,8 @@ export const trigonometrie: ChapterContent = {
             "Si $A < 0$, le sens de l'inégalité s'inverse.",
             'Si $m > 1$ ou $m < -1$, l\'inéquation est toujours vraie ou toujours fausse : ' +
               'conclus directement.',
-            "Sinon, lis l'arc solution sur le cercle : $\\sin(u) \\geq m \\iff u \\in [\\arcsin(m)\\,;\\pi - \\arcsin(m)] + 2k\\pi$ (l'arc du haut). " +
-            "Pour $\\sin(u) \\leq m$, c'est l'autre partie du cercle, l'arc du bas : $u \\in [\\pi - \\arcsin(m)\\,;2\\pi + \\arcsin(m)] + 2k\\pi$.",
+            "Sinon, lis l'arc solution sur le cercle : $\\sin(u) \\geq m$ $\\iff u \\in [\\arcsin(m)\\,;\\pi - \\arcsin(m)] + 2k\\pi$ (l'arc du haut). " +
+            "Pour $\\sin(u) \\leq m$, c'est l'autre partie du cercle, l'arc du bas : $u \\in [\\pi - \\arcsin(m)\\,;2\\pi + \\arcsin(m)]$ $+ 2k\\pi$.",
             "Reviens à $t$ sur chaque borne : $t = \\dfrac{u - \\varphi}{\\omega}$. " +
             "Avec $\\omega > 0$, l'ordre des bornes ne change pas.",
             "Liste les intervalles qui tombent dans la fenêtre demandée, en ajoutant ou en enlevant des périodes $T$.",
@@ -3237,7 +3299,9 @@ export const trigonometrie: ChapterContent = {
             xMin: 0,
             xMax: 8,
             xTicks: [8 / 3, 4, 16 / 3, 8],
-            xTickLabels: { [8 / 3]: '8⁄3', [4]: '4', [16 / 3]: '16⁄3', [8]: '8' },
+            // « 8/3 » et « 16/3 » avec une barre ordinaire : avec la barre de fraction « ⁄ », la police mono dessinait
+            // des chiffres minuscules, illisibles.
+            xTickLabels: { [8 / 3]: '8/3', [4]: '4', [16 / 3]: '16/3', [8]: '8' },
             yTicks: [2, 17, 24.5, 32],
             yTickLabels: { [2]: '2', [17]: '17', [24.5]: '24,5', [32]: '32' },
             fixedYRange: { min: 0, max: 36 },
@@ -3247,7 +3311,9 @@ export const trigonometrie: ChapterContent = {
               { x: 8 / 3, y: 24.5, label: '', tone: 'good' },
               { x: 16 / 3, y: 24.5, label: '', tone: 'good' },
             ],
-            xAxisLabel: 't (min)',
+            // « t (min) » au-dessus de la fin de la courbe : au bout de l'axe, la courbe (minimum 2 en t = 8) le barrait.
+            textLabels: [{ x: 8, y: 7.5, text: 't (min)', tone: 'ink', anchor: 'end' }],
+            xAxisLabel: '',
             yAxisLabel: 'hauteur (m)',
             caption:
               "la même inéquation lue sur la courbe. " +

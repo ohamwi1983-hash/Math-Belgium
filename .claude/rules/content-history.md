@@ -6615,6 +6615,23 @@ en 3 ; `parametres`, 34 blocs, en 6 ; `equations`, 41 blocs, en 3 ; `modeliser`,
   branches de tan qui sortent du cadre (`fixedYRange` ne coupe pas), étiquettes H ⁄ F et « AB = 2r sin α » de la figure d'Archimède,
   graduations des anciennes courbes sin ⁄ cos touchées par la courbe, étiquette « y = 1 (ligne moyenne) » barrée, formule résultat de la
   « construction complète » qui défile dans son cadre à 1280 px, formules de l'ancien `modeliser` qui défilent à 390 px.
+- **Défauts visuels corrigés (19/12/2026, même jour)** : aucun bloc ajouté, retiré ni déplacé ; seules les propriétés des figures et la
+  coupure des formules changent. Tangente : chaque branche s'arrête à arctan(1⁄10) de son asymptote (`TAN_MARGE`, |tan x| ≤ 10 =
+  `fixedYRange`, qui ne coupe pas), graduations kπ posées à droite (`textLabels`). Archimède : cadre élargi à droite (rapport 16⁄15
+  gardé), « AB=2r sinα » et « DE=2r tanα » à droite de [DE], H et F sous [CF], A et B dans l'angle côté centre (le côté pointillé
+  les barrait). Courbes de sin et de cos : graduations qui sont des zéros posées AU-DESSUS de l'axe, du côté où la courbe est en
+  dessous (sous l'axe, pas la place à côté de « ±3π⁄2 » ⁄ « ±2π ») ; « x » du cos sous l'axe. « Construction complète » :
+  « y = 1 (ligne moyenne) » sur deux lignes au-dessus de la droite entre 3π⁄8 et 7π⁄8, « max » à droite du nom de l'axe,
+  −π⁄8 ⁄ 3π⁄8 ⁄ 7π⁄8 décalées du côté libre. Autres trouvés à la relecture : segment circulaire tourné vers le haut (le rayon
+  [OB] barrait « O », position fixe de `CircleDiagram`), lecture graphique (`xMax` 7,5, « x₀ » à droite), extremums (« −1 » à
+  droite de l'axe : la droite y = −1 et la courbe le barraient), grande roue (« t=0 » à gauche du point, « t (min) » au-dessus de
+  y = 2), P₁ à droite, inéquation (« 8/3 », « 16/3 » en barre ordinaire : « ⁄ » donnait des chiffres minuscules en Plex Mono ;
+  « t (min) » au-dessus de la fin de la courbe). Formules coupées en plusieurs `$…$` aux signes =, ⟺, ⟹, → (relation gardée en
+  tête du morceau suivant, aucun mot ajouté) : résultat et étape 1 de la construction complète, grande roue, deux points, inéquation
+  ($\sin(u) \geq m$) — plus aucune ne défile à 390 ⁄ 1280 px dans ces points. `purs-trigo.mjs` : `RETOUCHES_VISUELLES` (même
+  sorte de bloc, formules identiques une fois recollées). Restent, non demandés : formules qui défilent à 390 px dans les points
+  4, 5, 12, 13, 15, 16 ; flèches d'axe absentes des `curvePlot` des points 9 et suivants (id fixe `cp-arrow` : 12 marqueurs
+  dans la page, `url(#cp-arrow)` vise le premier, dans le point 8 caché ; composant partagé, tout le site) ; `radiusLabel` du `circleDiagram` de la grande roue jamais dessiné (il faut un secteur).
 
 ## 5e (4h), Chapitre 2 — lots B, C et D de l'audit (générateurs 5gen6–5gen13)
 

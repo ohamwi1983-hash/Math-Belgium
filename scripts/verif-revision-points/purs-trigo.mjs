@@ -54,6 +54,26 @@ const RETOUCHES = new Map([
   [`${MO}:18`, 'inéquation : « (points [[#equations-de-base,#equation-argument]]) » au lieu de « (point précédent) »'],
   [`${MO}:20`, 'exemple « un arc » : la grande roue de l\'exemple résolu du point [[#modeliser-sinusoide]]'],
 ])
+// Défauts visuels corrigés après coup (19/12/2026), sur des blocs d'avant : propriétés des figures (étiquettes déplacées,
+// cadre, branches de tan bornées) et formules longues coupées en plusieurs `$…$` (même texte, mêmes formules mises bout à
+// bout). Comparés sans exiger l'identité : même sorte de bloc, formules identiques une fois recollées.
+const RETOUCHES_VISUELLES = new Map([
+  [`${AS}:4`, 'figure d\'Archimède : cadre élargi à droite, étiquettes A, B, H, F, AB=2r sinα, DE=2r tanα déplacées'],
+  ['geometrie-cercle:3', 'segment circulaire : secteur tourné vers le haut (le rayon [OB] barrait « O »)'],
+  [`${PA}:15`, 'courbe de sin : graduations kπ posées au-dessus de l\'axe'],
+  [`${PA}:16`, 'courbe de cos : graduations π⁄2 + kπ au-dessus de l\'axe, « x » sous l\'axe'],
+  [`${PA}:17`, 'courbe de tan : branches bornées à |tan x| ≤ 10, graduations kπ à droite'],
+  [`${PA}:31`, 'construction complète : étiquettes de la figure, résultat et étape 1 coupés en plusieurs formules'],
+  ['lecture-graphique:3', 'lecture complète : xMax 7,5, « x₀ » à droite du point'],
+  ['extremums:6', 'extremums réunis : « −1 » à droite de l\'axe'],
+  [`${MO}:4`, 'grande roue : formule de la phase coupée'],
+  [`${MO}:5`, 'grande roue : figure (« t=0 », « t (min) ») déplacées'],
+  [`${MO}:6`, 'grande roue : vérification hauteur(4) coupée'],
+  [`${MO}:12`, 'deux candidats pour φ : vérification hauteur(4⁄3) coupée'],
+  [`${MO}:19`, 'méthode de l\'inéquation : sin(u) ≥ m ⟺ … et « + 2kπ » coupés'],
+  [`${MO}:21`, 'figure de l\'inéquation : « 8/3 », « 16/3 », « t (min) »'],
+])
+const formulesRecollees = (x) => [...JSON.stringify(x).matchAll(/\$([^$]+)\$/g)].map((m) => m[1]).join('').replace(/\s+/g, '')
 // Blocs nouveaux attendus (place après le redécoupage).
 const NOUVEAUX = [
   'encadrer-nombre-pi:10', 'encadrer-nombre-pi:11', 'radian:4', 'radian:5', 'arc-secteur:0', 'arc-secteur:1', 'geometrie-cercle:16',
@@ -131,6 +151,7 @@ try {
   let blocsCompares = 0
   let identiques = 0
   const retouches = []
+  const retouchesVisuelles = []
   for (const s of anciensPoints) {
     s.blocks.forEach((b, i) => {
       const place = cp.blocActuel(apres, s.id, i)
@@ -142,6 +163,11 @@ try {
       if (JSON.stringify(nouveau) === JSON.stringify(b)) {
         identiques++
         verifier(!RETOUCHES.has(cle), `${cle} : retouche annoncée mais bloc identique`)
+        verifier(!RETOUCHES_VISUELLES.has(cle), `${cle} : retouche visuelle annoncée mais bloc identique`)
+      } else if (RETOUCHES_VISUELLES.has(cle)) {
+        egal(formulesRecollees(nouveau), formulesRecollees(b), `${cle} : mêmes formules, une fois recollées`)
+        egal(nouveau.kind, b.kind, `${cle} : même sorte de bloc`)
+        retouchesVisuelles.push(cle)
       } else {
         verifier(RETOUCHES.has(cle), `${cle} → ${place.section}:${place.rang} : bloc changé sans raison annoncée\n    avant ${JSON.stringify(b).slice(0, 400)}\n    après ${JSON.stringify(nouveau).slice(0, 400)}`)
         egal(formules(nouveau), formules(b), `${cle} : mêmes formules`)
@@ -173,6 +199,7 @@ try {
     }
   }
   egal(RETOUCHES.size, retouches.length, 'toutes les retouches annoncées sont faites')
+  egal(RETOUCHES_VISUELLES.size, retouchesVisuelles.length, 'toutes les retouches visuelles annoncées sont faites')
   {
     const tout = JSON.stringify(apresBrut.sections)
     verifier(!/\[\[#(arcs-secteurs|parametres|equations|modeliser)\]\]/.test(tout), 'plus aucun renvoi interne vers un ancien id')
@@ -470,7 +497,7 @@ try {
   const compte = (id) => (textes.match(new RegExp(`${NIVEAU}/${SLUG}#${id}[\\]"|]`, 'g')) ?? []).length
   egal(compte('radian'), 2, 'dérivées : 2 liens vers le radian (rappel « 1 radian … »)')
 
-  console.log(`Contenu : ${blocsCompares} blocs d'avant retrouvés (${identiques} identiques, ${retouches.length} retouchés à dessein), ${ajoutes.length} blocs nouveaux.`)
+  console.log(`Contenu : ${blocsCompares} blocs d'avant retrouvés (${identiques} identiques, ${retouches.length} retouchés à dessein, ${retouchesVisuelles.length} retouches visuelles), ${ajoutes.length} blocs nouveaux.`)
   for (const x of retouches) console.log(`  retouché : ${x}`)
   for (const x of ajoutes) console.log(`  nouveau  : ${x} (${sectionApres(x.split(':')[0]).blocks[Number(x.split(':')[1])].kind})`)
 } finally {
