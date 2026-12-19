@@ -55,6 +55,9 @@ const NOUVEAUX = [
   'isoler-reinjecter:7',
   'operations-fonctions:0', 'operations-fonctions:1', 'operations-fonctions:2', 'operations-fonctions:3', 'operations-fonctions:4',
   'operations-fonctions:5', 'operations-fonctions:6', 'operations-fonctions:7', 'operations-fonctions:8',
+  // Ajoutés le 19/12/2026 À LA FIN du point (après le bloc d'origine 'contexte:7') : atelier « Additionner les ordonnées »
+  // et carte du générateur 5gen83 (copie de 56gen66).
+  'operations-fonctions:10', 'operations-fonctions:11',
   'cout-recette-profit:0', 'cout-recette-profit:5', 'cout-recette-profit:6',
 ]
 // Exemples nouveaux (badge ou label) : leur énoncé soigné doit exister.

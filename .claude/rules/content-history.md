@@ -6378,6 +6378,26 @@ id et leurs blocs aux mêmes rangs.
   (`fixedYRange` ne coupe pas : `xMin` ⁄ `xMax` par courbe), segment vertical Δy ⁄ « +4 » tracé, étiquettes qui couvraient une
   courbe déplacées en `textLabels` (toboggan, C₁, cos 0 = 1), graduations π et 2π du sinus remplacées par π⁄2 et 3π⁄2, quatre
   petites figures du point 11 en `compact`. Non relancé : `verif-eleve/verif-parcours-b.mjs` (sa fixture ne cite pas ce chapitre).
+- **Figures relues après le redécoupage (19/12/2026, même jour)** : étiquettes qui touchaient une courbe, un axe ou une autre
+  étiquette, relevées sur TOUTES les figures du chapitre par un détecteur Playwright (boîte de chaque texte `textLabels` ⁄ étiquette
+  de point contre les tracés, les axes, les traits pointillés et les autres étiquettes ; tracé qui sort du `viewBox`), à 390 et
+  1 280 px, puis sur les captures. SEULS les champs de l'illustration changent (aucun rang de bloc, aucun texte du cours) :
+  étiquette de point vidée (`label: ''`) et reposée par `textLabels` à la main, courbe bornée par `xMin` ⁄ `xMax` (`fixedYRange` ne
+  coupe pas), fenêtre élargie pour dégager le nom d'un axe. Point 1 « A » (sécante) ; point 2 « A(2;1) » (axe des x) et parabole
+  bornée ; point 3 « a=3 : (3;4) » sous la tangente, « a=1 : tangente horizontale » sous l'axe (tangente commencée en x = 2),
+  parabole bornée, « (1;2) » de la double tangence et quartique bornée ; point 11 « inflexion (0;0) » et cubique bornée, figure
+  « nouveaux cas N′(t) » (fenêtre 0–14 et 4,3 : noms des axes dégagés, « pic des nouveaux cas » à droite du pic) ; point 12
+  « point critique (0;2) », cubique bornée, « pic — concentration max » (fenêtre 3,6) ; point 13 « C : tangente horizontale »,
+  « −1 », « 2 », « minimum de f′ » (qui barrait l'axe des y), courbes bornées ; point 14 « x=1 », « y=x−1 », « max local » et
+  « min local » de l'étude complète, branches bornées à la fenêtre, « max (0;4) », « min (2;0) » (sur la graduation 2),
+  « PI (1;2) », cubique bornée ; point 15 axe prolongé jusqu'à 28 (nom « x (largeur, m) » dégagé) et sommet étiqueté à droite,
+  « minimum — r ≈ 3,75 cm » sous la courbe ; point 16 « R(10)=400 € », « C(10)=220 € — B(10)=180 € (max) » ; point 17
+  « f(0)=2 », « min local (3;2) », « f(5)=22 (MAXIMUM ABSOLU) » ; point 18 axe prolongé jusqu'à 10 (nom « t (s) »), « v(4)=0 ».
+  Détecteur : 37 défauts avant aux deux largeurs (courbes, pointillés, étiquettes), puis une quinzaine de plus par largeur une fois
+  les axes et les sorties de cadre comptés ; 0 après, aux deux largeurs. `purs-derivees.mjs` : nouvelle
+  liste `FIGURES_RETOUCHEES` (18 blocs d'avant dont SEULE l'illustration change — contrôlé : le bloc sans `illustration` est
+  identique), en plus de `RETOUCHES`. Défaut déjà là, laissé (texte de l'étiquette) : « MAXIMUM ABSOLU » en majuscules
+  d'insistance dans la figure du point 17.
 
 ## 5e (6h) — règle « point vide ou asymptote verticale » corrigée (19/12/2026)
 
@@ -6504,6 +6524,27 @@ leur id et leurs blocs aux mêmes rangs.
   pas ce chapitre). Défaut déjà là, laissé (blocs gardés à l'identique) : « 108,90 € » et « 111 € » de l'encart TVA peuvent passer à la
   ligne avant « € » (espace ordinaire) ; à 390 px, la formule « $B(x) = 16x - (0{,}1x^2 + 6x + 160) = …$ » de l'exemple « bénéfice et
   seuil de rentabilité » défile.
+
+- **Point 9 « Somme, produit et quotient » : générateur 5gen83 et atelier « Additionner les ordonnées » (19/12/2026, décision du
+  professeur « générateur + atelier »)** : deux blocs NOUVEAUX à la FIN du point (après la démonstration du bidon, rang
+  d'origine `contexte:7` ; `origineBlocs` … `null, null` — un point redécoupé ne gagne des blocs qu'à la fin), dans cet ordre :
+  l'atelier (`additionner-ordonnees-widget`, rang 10) puis la carte « S'entraîner » de 5gen83 (rang 11 ; titre et description en
+  texte brut Unicode, « f ⁄ g »). `purs-composees.mjs` : `operations-fonctions:10` et `:11` ajoutés aux blocs nouveaux annoncés.
+  - **Atelier** (`src/interactive/additionner-ordonnees-widget.js`, Web Component Shadow DOM, style et jetons des ateliers récents —
+    `katex-shadow.js`, curseur − ⁄ + de `variables-aleatoires-commun.js`, CSS_LIEUX ⁄ CSS_STAT, `insecables`) : deux préréglages
+    TIRÉS DU COURS du point — la paire de la figure f(x) = √(x + 1), g(x) = x − 2, puis les mêmes rôles échangés (le g ⁄ f de
+    l'exemple résolu : la somme et le produit ne changent pas, le quotient si) ; le domaine de la racine limite la somme dans les
+    deux. Sélecteur f + g ⁄ f · g ⁄ f ⁄ g, curseur x au dixième (entier k = 10x : g(2) et g(−1) valent EXACTEMENT 0), glisser sur la
+    figure. Somme : hauteur f(x) en vert depuis l'axe, hauteur g(x) en rouge posée à son bout (couleurs de la figure du cours),
+    point orange de f + g en haut de la pile ; la courbe du résultat se trace de la gauche jusqu'à x (« Toute la courbe » la montre
+    entière). Quotient : droite x = 2 (ou x = −1) en pointillé, tracé coupé là. Hors du domaine commun : « f(x) n'existe pas » ⁄
+    « g(x) n'existe pas », et « g(x) = 0 : le quotient n'existe pas » — aucun point, aucune hauteur. Valeurs en KaTeX « (f + g)(3) =
+    f(3) + g(3) = 2 + 1 = 3 », « ≈ » dès qu'une valeur n'est pas exacte au centième. Fenêtre FIXE par préréglage et par opération
+    (somme −5 à 7, produit −5 à 11, quotient −6 à 6 ; x de −2 à 6), jamais recadrée sur le curseur. Panneau « Ce qu'il faut voir »
+    (domaines en KaTeX, `\operatorname{dom}`). Figure seule dans sa `<svg>`, aucun contrôle dans son conteneur (épinglage). Légende
+    au format du français facile. Piège évité : `.legende span{display:inline-flex}` atteignait aussi les `span` de KaTeX (formules
+    étirées) — sélecteur `.legende > span` (le même défaut reste dans `operations-courbes-widget` de la 5e (6h)).
+  - **Générateur** : voir `.claude/rules/feuilles-evaluations.md`, « 5e (4h) ch. 1 — 5gen83 ».
 
 ## 5e (4h), Chapitre 2 — lots B, C et D de l'audit (générateurs 5gen6–5gen13)
 

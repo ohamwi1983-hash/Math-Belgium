@@ -2660,8 +2660,22 @@ export const DETAIL_CONTENU: Record<string, DetailChapitreContenu> = {
     "n": 9,
     "id": "operations-fonctions",
     "titre": "Somme, produit, quotient",
-    "exercices": [],
-    "ateliers": []
+    "exercices": [
+     {
+      "titre": "Somme, produit et quotient : domaine et zéros",
+      "code": "5gen83",
+      "competences": [
+       "Appliquer"
+      ],
+      "href": "/entrainement/5e-4h/5gen83"
+     }
+    ],
+    "ateliers": [
+     {
+      "nom": "Additionner les ordonnées",
+      "tag": "additionner-ordonnees-widget"
+     }
+    ]
    },
    {
     "n": 10,

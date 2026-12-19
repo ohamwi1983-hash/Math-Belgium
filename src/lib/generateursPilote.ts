@@ -320,6 +320,7 @@ export const GENERATEURS_EVALUATION_PILOTE: GeneratorConfig[] = [
   { chapitreSlug: 'fonctions-composees', sectionId: 'graphique', generatorId: '5gen4', label: '' },
   { chapitreSlug: 'fonctions-composees', sectionId: 'graphique', generatorId: '5gen63', label: 'Composée sur un seul repère, droite y = x (5gen63)', processus: 2 },
   { chapitreSlug: 'fonctions-composees', sectionId: 'graphique', generatorId: '5gen58', label: "Détective d'erreurs : fonctions et composées (5gen58)", processus: 3 },
+  { chapitreSlug: 'fonctions-composees', sectionId: 'operations-fonctions', generatorId: '5gen83', label: 'Somme, produit et quotient : domaine et zéros (5gen83)', processus: 2 },
   { chapitreSlug: 'fonctions-composees', sectionId: 'cout-recette-profit', generatorId: '5gen5', label: '', processus: 3 },
   { chapitreSlug: 'trigonometrie', sectionId: 'arcs-secteurs', generatorId: '5gen6', label: 'Arcs et secteurs (5gen6)' },
   { chapitreSlug: 'trigonometrie', sectionId: 'arcs-secteurs', generatorId: '5gen56', label: 'Encadrer π comme Archimède (5gen56)' },

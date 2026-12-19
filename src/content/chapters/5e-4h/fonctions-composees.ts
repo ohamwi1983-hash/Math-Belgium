@@ -1653,7 +1653,7 @@ export const fonctionsComposees: ChapterContent = {
       kicker: '(f + g)(x) = f(x) + g(x), image par image',
       titreCourt: 'Somme, produit, quotient',
       partie: 'Sur un graphique, en contexte',
-      origineBlocs: [null, null, null, null, null, null, null, null, null, 'contexte:7'],
+      origineBlocs: [null, null, null, null, null, null, null, null, null, 'contexte:7', null, null],
       origineCartes: [null, null, null],
       essentiel: [
         R`$(f+g)(x) = f(x) + g(x)$, $(f\cdot g)(x) = f(x)\cdot g(x)$ et $\left(\dfrac{f}{g}\right)(x) = \dfrac{f(x)}{g(x)}$.`,
@@ -1820,6 +1820,25 @@ export const fonctionsComposees: ChapterContent = {
               '1\\,000$ cm³ : $r_0 = \\sqrt[3]{\\dfrac{500}{\\pi}} \\approx 5{,}42$ cm et $h = 2r_0 ' +
               '\\approx 10{,}84$ cm.' },
           ],
+        },
+        {
+          kind: 'atelier',
+          tag: 'additionner-ordonnees-widget',
+          label: 'Manipule toi-même — additionner les ordonnées',
+          caption:
+            R`Choisis f et g, puis la somme, le produit ou le quotient. Déplace x : pour la somme, la hauteur de g (en rouge) se pose au bout de celle de f (en vert). La courbe orange se trace au fur et à mesure. Avant $x = -1$, la racine n'existe pas : le résultat non plus. Pour le quotient, regarde ce qui se passe là où $g(x) = 0$.`,
+        },
+        {
+          kind: 'entrainement',
+          title: 'Somme, produit et quotient : domaine et zéros',
+          generatorId: '5gen83',
+          chantier: '5e-4h',
+          description: [
+            'Sans connaître les expressions, trouve le domaine et les zéros de f + g, f · g ou f ⁄ g. Puis fais-le avec des ' +
+              'expressions données, ou en lisant deux courbes.',
+            'Piège : un zéro de g n’est jamais dans le domaine de f ⁄ g.',
+          ],
+          whereLabel: '5e (4h) → « 83. Somme, produit et quotient : domaine et zéros »',
         },
       ],
     },
