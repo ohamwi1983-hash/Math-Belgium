@@ -329,6 +329,12 @@ img, svg { max-width: 100%; }
    seulement (impression inchangée), jamais en projection. */
 @media screen {
   .math-inline:not(.projection *) { box-sizing: content-box; padding-inline-end: 2px; margin-inline-end: -2px; }
+  /* Formule en ligne HAUTE (une fraction `\dfrac`, repérée par son numérateur en taille normale : `.pstrut + .mord` ; un
+     `\frac` en ligne est en petite taille, `.sizing`, et tient dans l'interligne) : sa ligne gagne 0,25 em d'air en haut
+     et en bas — la ligne d'au-dessus touchait presque le numérateur, celle d'en dessous le dénominateur (5e (4h)
+     « Trigonométrie », points 13 et 15). Lignes sans fraction : interligne inchangé (hauteurs mesurées identiques).
+     Écran seulement, jamais en projection. */
+  .math-inline:not(.projection *):has(.mfrac .pstrut + .mord) { margin-block: -0.25em; }
 }
 
 .page {
@@ -1186,6 +1192,11 @@ table.feature-table--synthese { font-family: inherit; font-size: 0.94em; }
 /* ---------- groupe d'illustrations compactes côte à côte ---------- */
 .diag-multi { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 16px; margin: 26px 0; }
 .diag-multi figure { margin: 0; }
+/* Téléphone : un groupe qui contient un graphe (`CurvePlot`, passé au format compact) se range en une colonne — deux
+   graphes côte à côte avaient des étiquettes de 3 à 6 px. */
+@media (max-width: 480px) {
+  .diag-multi:has(.cp-groupe-telephone) { grid-template-columns: 1fr; }
+}
 
 /* ---------- vidéo à venir ---------- */
 .video-frame-wrap {

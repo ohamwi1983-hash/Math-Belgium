@@ -1,6 +1,7 @@
 import type { Block } from '../../content/types'
 import { RichText } from '../Math'
 import { Illustration } from '../illustrations/Illustration'
+import { DansGroupeIllustrations } from '../illustrations/groupeIllustrations'
 import { Rappel, Methode, Attention, Astuce, PiegeClassique, Definition, Intuition, Historique, Application } from './Callouts'
 import { ExempleResolu } from './ExempleResolu'
 import { WrongRight } from './WrongRight'
@@ -96,9 +97,11 @@ function BlocContenu({ block, enTiroir }: { block: Block; enTiroir?: boolean }) 
     case 'illustrationGroup':
       return (
         <div className="diag-multi">
-          {block.items.map((spec, i) => (
-            <Illustration key={i} spec={spec} />
-          ))}
+          <DansGroupeIllustrations.Provider value={true}>
+            {block.items.map((spec, i) => (
+              <Illustration key={i} spec={spec} />
+            ))}
+          </DansGroupeIllustrations.Provider>
         </div>
       )
     case 'entrainement':

@@ -69,7 +69,7 @@ const RETOUCHES = new Map([
 // particuliers et leurs coordonnées exactes, nom de chaque courbe, asymptotes nommées, repère orthonormé pour y = x,
 // étiquettes déplacées pour ne rien chevaucher. Même sorte de bloc, mêmes formules (légendes inchangées).
 const RETOUCHES_VISUELLES = new Map([
-  [`${RE}:8`, 'test de la droite horizontale (deux mini-graphes) : axes x ⁄ y, droite « y = 0,5 » nommée'],
+  [`${RE}:8`, 'test de la droite horizontale (deux mini-graphes) : axes x ⁄ y, droite « y = 0,5 » nommée ; sur la parabole, « y = 0,5 » près de l\'axe (la courbe le barrait au format téléphone)'],
   [`${RE}:19`, 'x² et sa relation réciproque : repère orthonormé, points (1 ; 1) et (1 ; −1), courbes et y = x nommées'],
   [`${RE}:26`, 'f(x) = 2x + 1 et f⁻¹ : repère orthonormé, points (1 ; 3) et (3 ; 1), f, f⁻¹ et y = x nommées'],
   [`${RE}:40`, 'trinôme restreint : « (2 ; −3) » sous le sommet, f, f⁻¹ et y = x nommées'],
@@ -79,6 +79,7 @@ const RETOUCHES_VISUELLES = new Map([
   [`${CY}:5`, 'cos restreint : axes, points (0 ; 1) et (π ; −1), cos nommé, « 0 » retiré (sur l\'axe)'],
   [`${CY}:6`, 'tan restreint : trois branches seulement, asymptotes x = ±π⁄2 nommées, tan nommée'],
   [`${CY}:11`, 'sin et arcsin : repère orthonormé, quatre points nommés, sin, arcsin et y = x nommées'],
+  [`${CY}:15`, 'arcsin ⁄ arccos ⁄ arctan sur le cercle : axes « cos » ⁄ « sin » (et « tan ») nommés et fléchés, « x » dans le cadre, « x » de arctan sur la tangente'],
   [`${CY}:21`, 'arcsin : points (−1 ; −π⁄2) et (1 ; π⁄2)'],
   [`${CY}:22`, 'arccos : points (−1 ; π) et (1 ; 0)'],
   [`${CY}:23`, 'arctan : noms des asymptotes dégagés de la courbe et des pointillés'],

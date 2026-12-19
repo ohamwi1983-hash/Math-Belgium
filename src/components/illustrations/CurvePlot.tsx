@@ -1,4 +1,6 @@
-import { useId } from 'react'
+import { useContext, useId } from 'react'
+import { useMediaQuery } from '../../lib/useMediaQuery'
+import { DansGroupeIllustrations } from './groupeIllustrations'
 import type { IllustrationSpec } from '../../content/types'
 import { mathLabelTspans } from './mathLabel'
 
@@ -73,7 +75,14 @@ export function CurvePlot({
   // Id unique par figure : une page de chapitre garde toutes ses étapes (une seule visible) ;
   // un id fixe viserait le marqueur d'une étape cachée (display:none) et la flèche disparaîtrait.
   const markerId = `cp-arrow-${useId()}`
-  const { viewBox, xLeft: X_LEFT, xRight: X_RIGHT, yTop: Y_TOP, yBottom: Y_BOTTOM } = compact ? COMPACT : WIDE
+  // Graphe d'un `illustrationGroup` sur téléphone : dans la grille `.diag-multi` (deux ou trois par rangée), un graphe
+  // large (640 de large) tombait à ≈ 25 % et ses étiquettes à ≈ 3 px. Il passe au format compact (320 de large) et le
+  // groupe en une colonne (`index.css`, `.diag-multi:has(.cp-groupe-telephone)`) : étiquettes ≈ 13 px à 390 px. Hors
+  // groupe, sur ordinateur, à l'impression et au pré-rendu (largeur d'ordinateur) : rendu inchangé.
+  const dansGroupe = useContext(DansGroupeIllustrations)
+  const telephone = useMediaQuery('(max-width: 480px)')
+  const groupeTelephone = dansGroupe && telephone
+  const { viewBox, xLeft: X_LEFT, xRight: X_RIGHT, yTop: Y_TOP, yBottom: Y_BOTTOM } = compact || groupeTelephone ? COMPACT : WIDE
 
   let yTop: number, yBottom: number
   if (fixedYRange) {
@@ -133,7 +142,7 @@ export function CurvePlot({
   }
 
   return (
-    <svg viewBox={viewBox} role="img" aria-label="Graphe de fonction(s)">
+    <svg viewBox={viewBox} role="img" aria-label="Graphe de fonction(s)" className={groupeTelephone ? 'cp-groupe-telephone' : undefined}>
       {shadedRegions?.map((r, i) => {
         const lower = r.lower ?? (() => 0)
         const steps = 40
