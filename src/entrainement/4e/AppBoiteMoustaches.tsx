@@ -96,6 +96,10 @@ export function AppBoiteMoustaches() {
    * variante à plusieurs écrans), remise à vide à chaque exercice. */
   const [historique, setHistorique] = useState<EntreeHistoriqueEtape[]>([]);
   const [ficheOuverteIndex, setFicheOuverteIndex] = useState<number | null>(null);
+  /** Numéro de l'exercice affiché : clé des écrans, pour qu'un nouvel exercice reparte d'un écran neuf
+   * (sans elle, deux exercices « construction » de suite gardaient les marqueurs du précédent, parfois
+   * hors du graphe — vu par `verif-meme-exercice`, « Nouvel exercice de ce type »). */
+  const [numeroExercice, setNumeroExercice] = useState(0);
 
   function terminerEtape(nouvelEtat: EtatSessionBoiteMoustaches, votreReponse?: ReactNode) {
     const transitionDEcran = nouvelEtat.phase !== etat.phase || nouvelEtat.terminee !== etat.terminee;
@@ -120,6 +124,7 @@ export function AppBoiteMoustaches() {
     if (!enAttente) return;
     if (enAttente.etatSuivant.terminee) {
       setEtat(nouvelleSession());
+      setNumeroExercice((n) => n + 1);
       setHistorique([]);
       setFicheOuverteIndex(null);
     } else {
@@ -132,6 +137,7 @@ export function AppBoiteMoustaches() {
     setEnAttente(null);
     setHistorique([]);
     setFicheOuverteIndex(null);
+    setNumeroExercice((n) => n + 1);
     setEtat(demarrerSessionBoiteMoustaches(REGLAGES_DEMO, sansCasParticulier(undefined, () => construireAvecVarianteId(id as VarianteBoiteMoustaches), id)));
   }
 
@@ -202,6 +208,7 @@ export function AppBoiteMoustaches() {
           />
           {exercice.variante === "construction" ? (
             <EtapeConstruction
+              key={numeroExercice}
               exercice={exercice}
               tentativesUtilisees={etat.etapeCourante.tentativesUtilisees}
               tentativesMax={etat.reglages.tentativesMax}
@@ -213,6 +220,7 @@ export function AppBoiteMoustaches() {
             />
           ) : exercice.variante === "lecture" ? (
             <EtapeLecture
+              key={numeroExercice}
               exercice={exercice}
               tentativesUtilisees={etat.etapeCourante.tentativesUtilisees}
               tentativesMax={etat.reglages.tentativesMax}
@@ -223,6 +231,7 @@ export function AppBoiteMoustaches() {
             />
           ) : etat.phase === "comparaisonMedianes" ? (
             <EtapeComparaisonMedianes
+              key={numeroExercice}
               exercice={exercice}
               tentativesUtilisees={etat.etapeCourante.tentativesUtilisees}
               tentativesMax={etat.reglages.tentativesMax}
@@ -233,6 +242,7 @@ export function AppBoiteMoustaches() {
             />
           ) : (
             <EtapeComparaisonDispersions
+              key={numeroExercice}
               exercice={exercice}
               tentativesUtilisees={etat.etapeCourante.tentativesUtilisees}
               tentativesMax={etat.reglages.tentativesMax}

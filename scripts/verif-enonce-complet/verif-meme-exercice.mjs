@@ -164,6 +164,7 @@ async function verifierUn(page, id, erreurs) {
       r.pvRepris = e5.repris
       const pv2 = await versP(page)
       r.pvRetour = pv2 === pv
+      if (!r.pvRetour) r.diffPv = [pv?.slice(0, 600), pv2?.slice(0, 600)]
       // Le type reste gardé : « Revenir au hasard » (mémoire de l'appareil propre à ce générateur, remise à zéro).
       await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('generateur:type:')).forEach((k) => localStorage.removeItem(k)))
     }
