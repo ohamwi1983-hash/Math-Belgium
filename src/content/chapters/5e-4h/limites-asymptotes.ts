@@ -3002,7 +3002,7 @@ export const limitesAsymptotes: ChapterContent = {
     },
     forward:
       'Ces mêmes techniques de limite (factorisation, terme dominant, comparaison de degrés) ' +
-      'sont la base des dérivées ([[5e-4h/derivees-applications#definition-derivee]]). Tu y étudieras le taux de ' +
+      'sont la base des dérivées ([[5e-4h/derivees-applications#derivee-en-un-point]]). Tu y étudieras le taux de ' +
       'variation instantané d\'une fonction : la vitesse à laquelle elle change, à un instant précis. C\'est la dérivée.',
     entrainement: {
       kind: 'entrainement',

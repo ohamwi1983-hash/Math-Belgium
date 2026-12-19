@@ -84,7 +84,7 @@ export const sectionsDerivees: ChapterSection[] = [
         kind: 'definition',
         label: 'Dérivées des fonctions exponentielles',
         items: [
-          R`$(e^x)' = e^x$ et, avec la **règle de la chaîne** ([[5e-4h/derivees-applications#fonction-derivee]]), $\left(e^{f(x)}\right)' = f'(x) \cdot e^{f(x)}$.`,
+          R`$(e^x)' = e^x$ et, avec la **règle de la chaîne** ([[5e-4h/derivees-applications#regle-chaine]]), $\left(e^{f(x)}\right)' = f'(x) \cdot e^{f(x)}$.`,
           R`Pour une base $a \in \mathbb{R}_0^+ \setminus \{1\}$ : $(a^x)' = a^x \cdot \ln a$ et $\left(a^{f(x)}\right)' = f'(x) \cdot a^{f(x)} \cdot \ln a$.`,
         ],
       },

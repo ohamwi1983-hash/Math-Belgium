@@ -3,8 +3,8 @@ import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } f
 import type { ExerciceGraphiqueDerivee } from "../../core5e/graphiqueDerivee";
 import { ensembleConcave, ensembleConvexe, extremums, fp, fpp, morceaux } from "../../core5e/graphiqueDerivee";
 import { intervalleL } from "../../moteur5e/ensemblesReels";
-import { COURS_LECTURE, COURS_SIGNE } from "../../ui5e/corrigeDerivees1";
 import { figureExtremumsFp, figureZeros, reponse, tableauSignesL } from "../../ui5e/formatGraphiqueDerivee";
+import { COURS_CONCAVITE, COURS_LECTURE_DER, COURS_VARIATIONS } from "../../ui5e/corrigeDerivees1";
 
 /**
  * Corrigé détaillé « comme au tableau » de `5gen74`, une lettre par écran : a) zéros lus puis signe
@@ -30,7 +30,7 @@ function etapeA(e: E): EtapeCorrection[] {
   }
   L.push(ligne(tableauSignesL(e)));
   return [
-    utilise("a", [t("Le signe de f′ se lit sur la position de sa courbe : au-dessus de l'axe des abscisses, "), f("f'(x)>0"), t(" ; en dessous, "), f("f'(x)<0"), t(` ${COURS_LECTURE}.`)]),
+    utilise("a", [t("Le signe de f′ se lit sur la position de sa courbe : au-dessus de l'axe des abscisses, "), f("f'(x)>0"), t(" ; en dessous, "), f("f'(x)<0"), t(` ${COURS_LECTURE_DER}.`)]),
     { ...calcul("a", L), figureHtml: figureZeros(e) },
     resultat("a", reponse(e, "signe")),
     piege("a", [t("Lire ce graphique comme celui de f (« la courbe monte ») : ici on regarde seulement de quel côté de l'axe elle se trouve.")]),
@@ -52,7 +52,7 @@ function etapeB(e: E): EtapeCorrection[] {
   }
   const { maxima, minima } = extremums(e);
   return [
-    utilise("b", [t("f a un extremum local en a quand f′ s'annule en a EN CHANGEANT DE SIGNE : de + à −, maximum ; de − à +, minimum. Sans changement de signe : palier "), t(`${COURS_SIGNE}.`)]),
+    utilise("b", [t("f a un extremum local en a quand f′ s'annule en a EN CHANGEANT DE SIGNE : de + à −, maximum ; de − à +, minimum. Sans changement de signe : palier "), t(`${COURS_VARIATIONS}.`)]),
     calcul("b", L),
     resultat("b", reponse(e, "extremums")),
     ...(e.zeros.some((z) => z.double) ? [verification("b", [t("Un zéro de f′ ne suffit pas : en "), f(`x=${e.zeros.find((z) => z.double)!.x}`), t(", la tangente à la courbe de f est horizontale, mais f garde le même sens de variation.")])] : []),
@@ -67,7 +67,7 @@ function etapeC(e: E): EtapeCorrection[] {
     L.push(ligne(`f'\\text{ ${croit ? "croissante" : "décroissante"} sur }${ouvert(m.g, m.d)}`, croit ? "f″ > 0 : f convexe" : "f″ < 0 : f concave"));
   }
   return [
-    utilise("c", [t("f″ est la dérivée de f′ : là où f′ croît, "), f("f''>0"), t(" et f est convexe ; là où f′ décroît, "), f("f''<0"), t(` et f est concave ${COURS_SIGNE}.`)]),
+    utilise("c", [t("f″ est la dérivée de f′ : là où f′ croît, "), f("f''>0"), t(" et f est convexe ; là où f′ décroît, "), f("f''<0"), t(` et f est concave ${COURS_CONCAVITE}.`)]),
     { ...calcul("c", L), figureHtml: figureExtremumsFp(e) },
     resultat("c", [t("f convexe sur "), f(ensembleConvexeL(e)), t(" ; f concave sur "), f(ensembleConcaveL(e))]),
     piege("c", [t("Lire la concavité sur le signe de f′ : le signe de f′ donne les variations de f, ses variations donnent la concavité de f.")]),
@@ -83,7 +83,7 @@ function reponseLatex(ens: { g: number; d: number; gF: boolean; dF: boolean }[])
 function etapeD(e: E): EtapeCorrection[] {
   const L = e.inflexions.map((x) => ligne(`x=${x}`, `sommet de la courbe de f′ (y = ${fp(e, x)}) : f″ change de signe`.replace(/-/g, "−")));
   return [
-    utilise("d", [t("Un point d'inflexion de f est un point où f″ change de signe, donc où f′ passe de croissante à décroissante (ou l'inverse) : un extremum de f′ "), t(`${COURS_LECTURE}.`)]),
+    utilise("d", [t("Un point d'inflexion de f est un point où f″ change de signe, donc où f′ passe de croissante à décroissante (ou l'inverse) : un extremum de f′ "), t(`${COURS_LECTURE_DER}.`)]),
     calcul("d", L),
     resultat("d", reponse(e, "inflexion")),
     verification("d", [t("Ce sont les bornes des intervalles de concavité trouvés à l'étape précédente.")]),

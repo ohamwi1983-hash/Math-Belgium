@@ -22,14 +22,7 @@ import { approche, dec, decimalExact, pgcd, q, qAdd, qMul, qVal, sansDoublons, t
  *   intervalle délimité par les racines et les valeurs exclues.
  */
 
-export const COURS_REGLES = "(cours, point 3)";
-export const COURS_SIGNE = "(cours, point 4)";
-export const COURS_LOCALE = "(cours, point 5)";
-export const COURS_ETUDIER = "(cours, point 7)";
-export const COURS_OPTIMISATION = "(cours, point 8)";
-export const COURS_ECONOMIQUE = "(cours, point 9)";
-export const COURS_BORNE = "(cours, point 10)";
-export const COURS_VITESSE = "(cours, point 11)";
+export { COURS_TAUX_MOYEN, COURS_NOMBRE_DERIVE, COURS_TANGENTE, COURS_APPROXIMATION, COURS_DERIVABILITE, COURS_INTERPRETER, COURS_REFERENCE, COURS_SOMME_PRODUIT, COURS_CHAINE, COURS_REFERENCE_SOMME, COURS_PRODUIT_CHAINE, COURS_REGLES_DER, COURS_VARIATIONS, COURS_CONCAVITE, COURS_VARIATIONS_CONCAVITE, COURS_DERIVABILITE_VARIATIONS, COURS_ETUDE_LOCALE, COURS_LECTURE_DER, COURS_ETUDIER_DER, COURS_OPTIMISATION_DER, COURS_ECONOMIQUE_DER, COURS_BORNES_DER, COURS_VITESSE_DER } from "./corrigeDerivees1";
 
 export type Fragments = FragmentConsigne[];
 export const t = texte;

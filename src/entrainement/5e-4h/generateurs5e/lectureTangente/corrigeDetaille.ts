@@ -2,9 +2,9 @@ import type { EtapeCorrection } from "../../../export/genererFeuilleExercices";
 import { calcul, latex, ligne, piege, resultat, texte, utilise, verification } from "../../../export/corrigeTableau";
 import type { ExerciceLectureTangente } from "../../core5e/lectureTangente";
 import { aDe, echellesDifferentes, faDe, fpaQ, NOMS_POINTS, pointB, positionBonGraphique, pQ, yPoint } from "../../core5e/lectureTangente";
-import { COURS_LECTURE, COURS_TANGENTES } from "../../ui5e/corrigeDerivees1";
 import { q, qL, qMul, qSub } from "../../ui5e/nombresTrigo";
 import { affineL, droiteCandidat, equationL, figureBonCandidat, figureComparer, figurePente, parN, reponse } from "../../ui5e/formatLectureTangente";
+import { COURS_LECTURE_DER, COURS_TANGENTE } from "../../ui5e/corrigeDerivees1";
 
 /**
  * Corrigé détaillé « comme au tableau » de `5gen73`, une lettre par écran : a) f(a) lu (ou calculé
@@ -25,7 +25,7 @@ function etapeA(e: E): EtapeCorrection[] {
     const m = fpaQ(e);
     const p = pQ(e);
     return [
-      utilise("a", [t("A appartient à la courbe ET à la tangente : son ordonnée f(a) se calcule avec l'équation de t "), t(COURS_TANGENTES), t(".")]),
+      utilise("a", [t("A appartient à la courbe ET à la tangente : son ordonnée f(a) se calcule avec l'équation de t "), t(COURS_TANGENTE), t(".")]),
       calcul("a", [ligne(`f(${a})=${qL(m)}\\cdot ${parN(a)}${p.n === 0 ? "" : p.n > 0 ? `+${qL(p)}` : qL(p)}`, "on remplace x par a dans l'équation de t"), ligne(`=${fa}`)]),
       resultat("a", reponse(e, "valeur")),
     ];
@@ -34,7 +34,7 @@ function etapeA(e: E): EtapeCorrection[] {
     ? [ligne(`A(${a}\\,;\\,f(${a}))`, `A est à ${Math.abs(e.courbe.ja)} carreau${Math.abs(e.courbe.ja) > 1 ? "x" : ""} ${e.courbe.ja >= 0 ? "au-dessus" : "en dessous"} de l'axe des abscisses`), ligne(`f(${a})=${e.courbe.ja}\\cdot ${e.sy}`, `un carreau vaut ${e.sy} en ordonnée`), ligne(`=${fa}`)]
     : [ligne(`A(${a}\\,;\\,f(${a}))`, "point de la courbe d'abscisse a"), ligne(`f(${a})=${fa}`, "ordonnée lue sur l'axe vertical")];
   return [
-    utilise("a", [t("f(a) est l'ordonnée du point de la courbe d'abscisse a "), t(COURS_LECTURE), t(".")]),
+    utilise("a", [t("f(a) est l'ordonnée du point de la courbe d'abscisse a "), t(COURS_TANGENTE), t(".")]),
     calcul("a", lignes),
     resultat("a", reponse(e, "valeur")),
     piege("a", [t("Lire l'abscisse au lieu de l'ordonnée"), t(echellesDifferentes(e) ? ", ou compter les carreaux sans tenir compte de l'échelle." : ".")]),
@@ -45,7 +45,7 @@ function etapeB(e: E): EtapeCorrection[] {
   const a = aDe(e);
   if (e.variante === "inverse") {
     return [
-      utilise("b", [t("f′(a) est la pente de la tangente en A : dans "), f("y=mx+p"), t(", c'est le coefficient m de x "), t(COURS_TANGENTES), t(".")]),
+      utilise("b", [t("f′(a) est la pente de la tangente en A : dans "), f("y=mx+p"), t(", c'est le coefficient m de x "), t(COURS_TANGENTE), t(".")]),
       calcul("b", [ligne(equationL(e), "équation de t"), ligne(`f'(${a})=${qL(fpaQ(e))}`, "coefficient de x")]),
       resultat("b", reponse(e, "pente")),
       piege("b", [t("Confondre la pente f′(a) avec l'ordonnée à l'origine de t ou avec f(a).")]),
@@ -56,7 +56,7 @@ function etapeB(e: E): EtapeCorrection[] {
   const dx = B.x - A.x;
   const dy = B.y - A.y;
   return [
-    utilise("b", [t("f′(a) est la pente de la tangente en A ; avec deux points A et B de t : "), f("f'(a)=\\dfrac{y_B-y_A}{x_B-x_A}"), t(` ${COURS_TANGENTES}.`)]),
+    utilise("b", [t("f′(a) est la pente de la tangente en A ; avec deux points A et B de t : "), f("f'(a)=\\dfrac{y_B-y_A}{x_B-x_A}"), t(` ${COURS_TANGENTE}.`)]),
     {
       ...calcul("b", [
         ligne(`A(${A.x}\\,;${A.y})\\text{ et }B(${B.x}\\,;${B.y})`, echellesDifferentes(e) ? `nœuds de t, coordonnées en unités (1 carreau = ${e.sx} en x, ${e.sy} en y)` : "deux nœuds du quadrillage sur t"),
@@ -87,7 +87,7 @@ function etapeC(e: E): EtapeCorrection[] {
     lignes.push(ligne(`y=${affineL(m, pQ(e))}`, fa !== 0 ? "on réduit" : "on distribue"));
   }
   return [
-    utilise("c", [t("La tangente en A a pour équation "), f("y=f'(a)\\,(x-a)+f(a)"), t(` ${COURS_TANGENTES}.`)]),
+    utilise("c", [t("La tangente en A a pour équation "), f("y=f'(a)\\,(x-a)+f(a)"), t(` ${COURS_TANGENTE}.`)]),
     calcul("c", lignes),
     resultat("c", reponse(e, "equation")),
     verification("c", [t("En "), f(`x=${a}`), t(", on retrouve "), f(`y=${fa}`), t(" : la droite passe bien par A.")]),
@@ -107,7 +107,7 @@ function etapeD(e: E): EtapeCorrection[] {
   lignes.push(ligne(`f'(x_${NOMS_POINTS[neg]})<f'(x_${NOMS_POINTS[autre]})<f'(x_${NOMS_POINTS[max]})`, "pentes des tangentes comparées"));
   const hauts = e.points.map((_, k) => yPoint(e, k));
   return [
-    utilise("d", [t("Le signe de f′ dit si la courbe monte ("), f("f'>0"), t(") ou descend ("), f("f'<0"), t(") ; plus la tangente est raide en montant, plus f′ est grand "), t(COURS_LECTURE), t(".")]),
+    utilise("d", [t("Le signe de f′ dit si la courbe monte ("), f("f'>0"), t(") ou descend ("), f("f'<0"), t(") ; plus la tangente est raide en montant, plus f′ est grand "), t(COURS_LECTURE_DER), t(".")]),
     { ...calcul("d", lignes), figureHtml: figureComparer(e) },
     resultat("d", reponse(e, "comparer")),
     piege("d", [t(`Comparer les hauteurs des points : le plus haut est ${NOMS_POINTS[hauts.indexOf(Math.max(...hauts))]}, le plus bas ${NOMS_POINTS[hauts.indexOf(Math.min(...hauts))]}, mais f′ se lit sur la pente, pas sur la hauteur.`)]),
@@ -130,7 +130,7 @@ function etapeGraphique(e: E): EtapeCorrection[] {
     return ligne(`\\text{graphique }${i + 1}`, "f(a) et f′(a) échangés : exclu");
   });
   return [
-    utilise("c", [t("Sur le graphique de f, la tangente en A passe par "), f(`(${a}\\,;${fa})`), t(" et a pour pente "), f(`f'(${a})=${qL(fpaQ(e))}`), t(` ${COURS_TANGENTES}.`)]),
+    utilise("c", [t("Sur le graphique de f, la tangente en A passe par "), f(`(${a}\\,;${fa})`), t(" et a pour pente "), f(`f'(${a})=${qL(fpaQ(e))}`), t(` ${COURS_TANGENTE}.`)]),
     { ...calcul("c", lignes), figureHtml: figureBonCandidat(e) },
     resultat("c", reponse(e, "graphique")),
     verification("c", [t(`Sur le graphique ${n}, la droite tracée a bien pour équation `), f(equationL(e)), t(".")]),

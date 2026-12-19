@@ -3,7 +3,7 @@ import { calcul, ligne, piege, resultat, utilise, verification } from "../../../
 import type { AtomeDerivable, ExerciceFonctionDerivee, TypeDerivee } from "../../core5e/fonctionDerivee.types";
 import type { EcranFonctionDerivee } from "../../moteur5e/typesFonctionDerivee";
 import { formatReponseAttendueCalculerLatex, formatTermesReponseAttendueDecomposerLatex } from "../../ui5e/formatFonctionDerivee";
-import { COURS_DERIVEE, coefFacteur, dernierMembre, droiteTropLongue, f, finaliser, jf, liste, par, sansDoublons, t, type Fragments } from "../../ui5e/corrigeDerivees1";
+import { COURS_CHAINE, COURS_REFERENCE_SOMME, COURS_REGLES_DER, COURS_SOMME_PRODUIT, coefFacteur, dernierMembre, droiteTropLongue, f, finaliser, jf, liste, par, sansDoublons, t, type Fragments } from "../../ui5e/corrigeDerivees1";
 import { formatPolynomeLatex } from "../domaineDefinition/polynome";
 import { formatAtomeLatex, formatDeriveeAtomeLatex, formatDeriveeBruteFDeXLatex, formatDeriveeFDeXLatex, formatExterieurEnULatex, formatFDeXLatex, formatInterieurLatex } from "./index";
 
@@ -130,7 +130,7 @@ function etapeReconnaissance(e: ExerciceFonctionDerivee): EtapeCorrection[] {
       f("(uv)'"),
       t(" ; un quotient → "),
       f("\\left(\\frac{u}{v}\\right)'"),
-      t(` ; une seule expression appliquée à autre chose que x → règle de la chaîne ${COURS_DERIVEE}.`),
+      t(` ; une seule expression appliquée à autre chose que x → règle de la chaîne ${COURS_CHAINE}.`),
     ]),
     calcul("a", lignes),
     resultat("a", [...e.typesAcceptes.flatMap((ty, i) => [...(i > 0 ? [t(" ou ")] : []), ...libelleType(ty)]), t("."), ...(ambigu ? [t(" Les deux lectures sont correctes.")] : [])]),
@@ -147,7 +147,7 @@ function etapeDecomposition(e: ExerciceFonctionDerivee): EtapeCorrection[] {
     quotient: "Quotient : u est le numérateur, v le dénominateur — l'ordre compte.",
     composee: "Composée : u(x) est ce qui est à l'intérieur, g(u) l'opération appliquée à u — remplacer u par u(x) doit redonner f(x).",
   };
-  etapes.push(utilise("b", [t(`${types.map((ty) => phrases[ty]).join(" ").replace(/\.$/, "")} ${COURS_DERIVEE}.`)]));
+  etapes.push(utilise("b", [t(`${types.map((ty) => phrases[ty]).join(" ").replace(/\.$/, "")} ${COURS_REGLES_DER}.`)]));
   for (const type of types) {
     const termes = formatTermesReponseAttendueDecomposerLatex(e, type);
     if (termes.length === 0) continue;
@@ -261,13 +261,13 @@ function lignesCalcul(e: ExerciceFonctionDerivee): LigneCalcul[] {
 function texteRegle(e: ExerciceFonctionDerivee): Fragments {
   switch (e.famille) {
     case "reglebase":
-      return [t("Dérivées de référence "), f("(x^n)'=n\\,x^{n-1}"), t(", "), f("(\\sqrt{x})'=\\frac{1}{2\\sqrt{x}}"), t(", "), f("(\\sin x)'=\\cos x"), t(", "), f("(\\cos x)'=-\\sin x"), t(` ; la dérivée d'une somme est la somme des dérivées ${COURS_DERIVEE}.`)];
+      return [t("Dérivées de référence "), f("(x^n)'=n\\,x^{n-1}"), t(", "), f("(\\sqrt{x})'=\\frac{1}{2\\sqrt{x}}"), t(", "), f("(\\sin x)'=\\cos x"), t(", "), f("(\\cos x)'=-\\sin x"), t(` ; la dérivée d'une somme est la somme des dérivées ${COURS_REFERENCE_SOMME}.`)];
     case "produit":
-      return [t("Dérivée d'un produit "), f("(uv)'=u'v+uv'"), t(` : on dérive d'abord u et v ${COURS_DERIVEE}.`)];
+      return [t("Dérivée d'un produit "), f("(uv)'=u'v+uv'"), t(` : on dérive d'abord u et v ${COURS_SOMME_PRODUIT}.`)];
     case "quotient":
-      return [t("Dérivée d'un quotient "), f("\\left(\\frac{u}{v}\\right)'=\\frac{u'v-uv'}{v^2}"), t(` : on dérive d'abord u et v ${COURS_DERIVEE}.`)];
+      return [t("Dérivée d'un quotient "), f("\\left(\\frac{u}{v}\\right)'=\\frac{u'v-uv'}{v^2}"), t(` : on dérive d'abord u et v ${COURS_SOMME_PRODUIT}.`)];
     case "composee":
-      return [t("Règle de la chaîne "), f("(g(u))'=g'(u)\\cdot u'"), t(` : on dérive l'extérieure en gardant l'intérieure, puis on multiplie par la dérivée de l'intérieure ${COURS_DERIVEE}.`)];
+      return [t("Règle de la chaîne "), f("(g(u))'=g'(u)\\cdot u'"), t(` : on dérive l'extérieure en gardant l'intérieure, puis on multiplie par la dérivée de l'intérieure ${COURS_CHAINE}.`)];
   }
 }
 

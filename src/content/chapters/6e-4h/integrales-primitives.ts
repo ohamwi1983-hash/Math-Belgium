@@ -36,7 +36,7 @@ export const integralesPrimitives: ChapterContent = {
     blocks: [
       {
         kind: 'para',
-        text: R`En 5e, le nombre dérivé est né de quotients dont le numérateur et le dénominateur deviennent de plus en plus petits ([[5e-4h/derivees-applications#definition-derivee]]). Il donne une vitesse à un instant, la pente d'une tangente.`,
+        text: R`En 5e, le nombre dérivé est né de quotients dont le numérateur et le dénominateur deviennent de plus en plus petits ([[5e-4h/derivees-applications#derivee-en-un-point]]). Il donne une vitesse à un instant, la pente d'une tangente.`,
       },
       {
         kind: 'para',

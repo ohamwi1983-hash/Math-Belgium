@@ -5,8 +5,6 @@ import { ORDRE_ECRANS_EXTREMA_BORNES, type EcranExtremaBornes } from "../../mote
 import { formatReponseAttenduePhaseLatex } from "../../ui5e/formatExtremaBornes";
 import { construireSvgTableauVariations } from "../../export5e/svgTableauVariations";
 import {
-  COURS_BORNE,
-  COURS_SIGNE,
   f,
   finaliserDerivees,
   lignesDeriveePoly,
@@ -28,6 +26,7 @@ import {
   type Q,
 } from "../../ui5e/corrigeDerivees2";
 import { derivativeCoeffs, evalPoly } from "./index";
+import { COURS_BORNES_DER, COURS_VARIATIONS } from "../../ui5e/corrigeDerivees1";
 
 /**
  * Corrigé détaillé « comme au tableau » de 5gen34 (extrema en contexte borné) — règle
@@ -109,7 +108,7 @@ export function figureTableauExtremaBornes(e: ExerciceExtremaBornes): string {
 
 function etapeDeriver(e: ExerciceExtremaBornes, l: string): EtapeCorrection[] {
   return [
-    utilise(l, [t("On dérive le polynôme terme à terme : "), f("(a\\,t^{n})'=n\\,a\\,t^{n-1}"), t(", la constante a pour dérivée 0 "), t(COURS_BORNE), t(".")]),
+    utilise(l, [t("On dérive le polynôme terme à terme : "), f("(a\\,t^{n})'=n\\,a\\,t^{n-1}"), t(", la constante a pour dérivée 0 "), t(COURS_BORNES_DER), t(".")]),
     calcul(l, [ligne(`f(t)=${polyV(e.coeffs, "t")}`, "énoncé"), ...lignesDeriveePoly("f'(t)", e.coeffs, "t", [t("terme à terme : "), f("(a\\,t^{n})'=n\\,a\\,t^{n-1}")])]),
     resultat(l, [f(reponse(e, "deriver")[0]), t(".")]),
   ];
@@ -162,8 +161,8 @@ function etapeRacines(e: ExerciceExtremaBornes, l: string): EtapeCorrection[] {
     utilise(
       l,
       d.length === 3
-        ? [t("f′(t) est du second degré : on le rend unitaire, puis on calcule son discriminant et ses racines "), t(COURS_BORNE), t(".")]
-        : [t("f′(t) est du troisième degré : on met le coefficient de "), f("t^{3}"), t(" en évidence, on cherche une racine entière parmi les diviseurs du terme constant, on factorise par Horner, puis on résout le second degré "), t(COURS_BORNE), t(".")],
+        ? [t("f′(t) est du second degré : on le rend unitaire, puis on calcule son discriminant et ses racines "), t(COURS_BORNES_DER), t(".")]
+        : [t("f′(t) est du troisième degré : on met le coefficient de "), f("t^{3}"), t(" en évidence, on cherche une racine entière parmi les diviseurs du terme constant, on factorise par Horner, puis on résout le second degré "), t(COURS_BORNES_DER), t(".")],
     ),
     ...blocs,
     resultat(l, [f(reponse(e, "racines")[0]), t(` : ${racinesTrouvees.length === 2 ? "les deux solutions sont" : "les trois solutions sont"} dans `), f(intervalle(e)), t(", donc "), f(`f'(t)=${fact.latex}`), t(".")]),
@@ -190,7 +189,7 @@ function etapeTableau(e: ExerciceExtremaBornes, l: string): EtapeCorrection[] {
   }
   const natures = e.racinesFPrime.map((r, i) => [f(`t=${r}`), t(e.classificationFPrime[i] === "max" ? " : maximum local (f′ passe de + à −)" : " : minimum local (f′ passe de − à +)")]);
   return [
-    utilise(l, [t("Le signe de f′ donne les variations de f (f′ > 0 : f croissante ; f′ < 0 : f décroissante) ; f′ ne change de signe qu'en ses racines : une valeur test par intervalle suffit "), t(COURS_SIGNE), t(".")]),
+    utilise(l, [t("Le signe de f′ donne les variations de f (f′ > 0 : f croissante ; f′ < 0 : f décroissante) ; f′ ne change de signe qu'en ses racines : une valeur test par intervalle suffit "), t(COURS_VARIATIONS), t(".")]),
     calcul(l, lignes, [t("Avec "), f(`f'(t)=${fact.latex}`), t(" (étape 2) :")]),
     { ...resultat(l, [...listeEt(natures), t(".")]), figureHtml: figureTableauExtremaBornes(e) },
   ];
@@ -199,7 +198,7 @@ function etapeTableau(e: ExerciceExtremaBornes, l: string): EtapeCorrection[] {
 function etapeValeursExtremums(e: ExerciceExtremaBornes, l: string): EtapeCorrection[] {
   const blocs = e.racinesFPrime.map((r) => calcul(l, lignesValeurPoly(`f(${r})`, e.coeffs, r, [t("on remplace "), f("t"), t(" par "), f(`${r}`), t(" dans "), f("f(t)")], "t").lignes, [], `En t = ${r}`));
   return [
-    utilise(l, [t("On remplace t par l'abscisse de chaque extremum local dans f(t) (et non dans f′(t)) "), t(COURS_BORNE), t(".")]),
+    utilise(l, [t("On remplace t par l'abscisse de chaque extremum local dans f(t) (et non dans f′(t)) "), t(COURS_BORNES_DER), t(".")]),
     ...blocs,
     resultat(l, [...listeEt(reponse(e, "valeursExtremums").map((x) => [f(x)])), t(".")]),
     piege(l, [t("La dérivée donne la pente, pas la valeur de la grandeur : on calcule f(t), pas f′(t).")]),
@@ -209,7 +208,7 @@ function etapeValeursExtremums(e: ExerciceExtremaBornes, l: string): EtapeCorrec
 function etapeValeursBornes(e: ExerciceExtremaBornes, l: string): EtapeCorrection[] {
   const vT = lignesValeurPoly(`f(${e.T})`, e.coeffs, e.T, [t("on remplace "), f("t"), t(" par "), f(`${e.T}`), t(" dans "), f("f(t)")], "t");
   return [
-    utilise(l, [t("Les bornes 0 et "), f(`${e.T}`), t(" de l'intervalle sont aussi candidates au maximum et au minimum absolus : on y calcule f "), t(COURS_BORNE), t(".")]),
+    utilise(l, [t("Les bornes 0 et "), f(`${e.T}`), t(" de l'intervalle sont aussi candidates au maximum et au minimum absolus : on y calcule f "), t(COURS_BORNES_DER), t(".")]),
     calcul(l, [ligne(`f(0)=${e.coeffs[0]}`, "tous les termes en t s'annulent : il reste le terme constant")], [], "En t = 0"),
     calcul(l, vT.lignes, [], `En t = ${e.T}`),
     resultat(l, reponse(e, "valeursBornes").flatMap((x, i) => [...(i ? [t(" et ")] : []), f(x)]).concat([t(".")])),
@@ -226,7 +225,7 @@ function etapeComparaison(e: ExerciceExtremaBornes, l: string): EtapeCorrection[
   lignes.push(ligne(tries.map((c) => `${c.valeur}`).join(">"), "on range toutes les valeurs"));
   const borne = [max, min].filter((c) => c.origine === "borne");
   return [
-    utilise(l, [t("Sur un intervalle fermé "), f(intervalle(e)), t(", le maximum et le minimum absolus sont parmi les extremums locaux ET les valeurs aux bornes : on compare toutes ces valeurs "), t(COURS_BORNE), t(".")]),
+    utilise(l, [t("Sur un intervalle fermé "), f(intervalle(e)), t(", le maximum et le minimum absolus sont parmi les extremums locaux ET les valeurs aux bornes : on compare toutes ces valeurs "), t(COURS_BORNES_DER), t(".")]),
     calcul(l, lignes),
     resultat(l, [f(reponse(e, "comparaison")[0]), t(" et "), f(reponse(e, "comparaison")[1]), t(".")]),
     piege(
