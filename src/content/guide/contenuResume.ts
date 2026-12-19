@@ -6,15 +6,15 @@ export const CONTENU: ResumeContenu = {
  "chiffres": {
   "annees": 5,
   "chapitres": 41,
-  "points": 498,
+  "points": 503,
   "exercices": 650,
   "quiz": 35,
   "ateliers": 293,
-  "exemples": 1557,
+  "exemples": 1565,
   "demonstrations": 403,
-  "cartes": 1726,
-  "mots": 2147,
-  "figures": 805
+  "cartes": 1739,
+  "mots": 2148,
+  "figures": 807
  },
  "annees": [
   {
@@ -110,12 +110,12 @@ export const CONTENU: ResumeContenu = {
     {
      "slug": "fonctions-composees",
      "titre": "Fonctions : rappels et compléments",
-     "points": 5,
+     "points": 10,
      "exercices": 12,
      "ateliers": 12,
-     "exemples": 15,
-     "cartes": 19,
-     "mots": 54
+     "exemples": 23,
+     "cartes": 32,
+     "mots": 55
     },
     {
      "slug": "trigonometrie",

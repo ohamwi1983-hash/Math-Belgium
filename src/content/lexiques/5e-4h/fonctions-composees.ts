@@ -389,7 +389,7 @@ export const lexiqueFonctionsComposees: MotDuCours[] = [
     mot: 'profit marginal',
     formes: ['profits marginaux'],
     definition: 'Ce que rapporte en plus la vente d\'un objet de plus : $B(x+1) - B(x)$.',
-    exemple: 'Pour les tasses, $B(x) = 3{,}6x - 540$ : le profit marginal vaut $3{,}60$ €.',
+    exemple: 'Pour les tasses, $B(x) = 3{,}6x - 540$ : le profit marginal vaut $3{,}60$ €.',
     etape: 'cout-recette-profit',
   },
 ]

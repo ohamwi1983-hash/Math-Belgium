@@ -199,7 +199,7 @@ export const fonctionsComposees: ChapterContent = {
             textLabels: [
               { x: 0.2, y: 2.6, text: 'f(0) = 2', tone: 'bad', anchor: 'start' },
               { x: 2, y: -2.2, text: '(2 ; −4/3)', tone: 'accent', anchor: 'middle' },
-              { x: -2.5, y: -3.6, text: 'zéros : −2, 1 et 3', tone: 'good', anchor: 'start' },
+              { x: 0.3, y: -3.4, text: 'zéros : −2, 1 et 3', tone: 'good', anchor: 'start' },
             ],
             xAxisLabel: 'x',
             yAxisLabel: 'y',
@@ -1014,7 +1014,7 @@ export const fonctionsComposees: ChapterContent = {
           ],
           result: {
             tag: 'décomposition, de l\'intérieur vers l\'extérieur',
-            text: R`$h = v\circ u\circ g$ ; contrôle : $v(u(g(1{,}5))) = v(u(4)) = v(16) = 0{,}0625$`,
+            text: R`$h = v\circ u\circ g$ ; contrôle : $v(u(g(1{,}5))) = v(u(4))$, puis $v(16) = 0{,}0625$`,
           },
         },
         {
@@ -1701,7 +1701,7 @@ export const fonctionsComposees: ChapterContent = {
             xMin: -2,
             xMax: 6,
             xTicks: [-2, -1, 0, 1, 2, 3, 4, 5, 6],
-            yTicks: [-3, -1, 1, 2, 3, 5],
+            yTicks: [-3, 2, 3, 5],
             fixedYRange: { min: -4.5, max: 7 },
             points: [
               { x: 3, y: 2, label: '', tone: 'good' },
@@ -1727,7 +1727,7 @@ export const fonctionsComposees: ChapterContent = {
           formula: R`On donne $f(x) = \sqrt{x+1}$ et $g(x) = x - 2$. Donne le domaine de $f + g$, de $f\cdot g$, de $\dfrac{f}{g}$ et de $\dfrac{g}{f}$.`,
           steps: [
             { tag: 'les deux domaines', text: R`$\operatorname{dom} f = [-1\,;+\infty[$ (radicande $\ge 0$) et $\operatorname{dom} g = \mathbb{R}$` },
-            { tag: 'somme et produit : l\'intersection', text: R`$\operatorname{dom}(f+g) = \operatorname{dom}(f\cdot g) = [-1\,;+\infty[$` },
+            { tag: 'somme et produit : l\'intersection', text: R`$\operatorname{dom}(f+g) = [-1\,;+\infty[$ et $\operatorname{dom}(f\cdot g) = [-1\,;+\infty[$` },
             {
               tag: 'f/g : on retire en plus les zéros de g',
               text: R`$g(x) = 0 \iff x = 2$, donc $\operatorname{dom}\dfrac{f}{g} = [-1\,;\,2\mathclose{[}\ \cup\ \mathopen{]}2\,;+\infty[$`,
@@ -1760,8 +1760,8 @@ export const fonctionsComposees: ChapterContent = {
             kind: 'curvePlot',
             curves: [
               { fn: (r: number) => 2 * Math.PI * r * r, tone: 'good', xMin: 0, xMax: 12 },
-              { fn: (r: number) => 2000 / r, tone: 'bad', xMin: 1.7, xMax: 12 },
-              { fn: (r: number) => 2 * Math.PI * r * r + 2000 / r, tone: 'accent', xMin: 1.9, xMax: 11.2 },
+              { fn: (r: number) => 2000 / r, tone: 'bad', xMin: 2.2, xMax: 12 },
+              { fn: (r: number) => 2 * Math.PI * r * r + 2000 / r, tone: 'accent', xMin: 2.25, xMax: 11.2 },
             ],
             xMin: 0,
             xMax: 12,
@@ -1773,8 +1773,8 @@ export const fonctionsComposees: ChapterContent = {
               { x: 6.828, y: 292.9, label: '', tone: 'bad' },
             ],
             textLabels: [
-              { x: 5.42, y: 470, text: 'minimum de A', tone: 'accent', anchor: 'middle' },
-              { x: 7.1, y: 230, text: 'B = L', tone: 'bad', anchor: 'start' },
+              { x: 5.42, y: 680, text: 'minimum de A', tone: 'accent', anchor: 'middle' },
+              { x: 7.0, y: 150, text: 'B = L', tone: 'bad', anchor: 'start' },
               { x: 11.9, y: 1000, text: 'B', tone: 'good', anchor: 'end' },
               { x: 11.9, y: 230, text: 'L', tone: 'bad', anchor: 'end' },
               { x: 10.6, y: 1130, text: 'A = B + L', tone: 'accent', anchor: 'end' },
@@ -1933,24 +1933,24 @@ export const fonctionsComposees: ChapterContent = {
         {
           kind: 'exemple',
           badge: 'des tasses : seuil, profit marginal, coût par tasse',
-          formula: R`Un atelier fabrique des tasses. La matière coûte $2{,}40$ € par tasse. Les coûts fixes valent $540$ € par mois. Chaque tasse est vendue $6$ €. Étudie la production d'un mois.`,
+          formula: R`Un atelier fabrique des tasses. La matière coûte $2{,}40$ € par tasse. Les coûts fixes valent $540$ € par mois. Chaque tasse est vendue $6$ €. Étudie la production d'un mois.`,
           steps: [
             { tag: 'coût total et recette, pour x tasses', text: R`$C(x) = 2{,}4x + 540$ et $R(x) = 6x$` },
-            { tag: 'bénéfice : une différence de deux fonctions', text: R`$B(x) = R(x) - C(x) = 6x - (2{,}4x + 540) = 3{,}6x - 540$` },
+            { tag: 'bénéfice : une différence de deux fonctions', text: R`$B(x) = R(x) - C(x)$, soit $6x - (2{,}4x + 540) = 3{,}6x - 540$` },
             { tag: 'seuil de rentabilité : B(x) = 0', text: R`$3{,}6x = 540 \iff x = 150$ : il faut vendre $150$ tasses pour ne rien perdre.` },
-            { tag: 'profit marginal', text: R`$B(x+1) - B(x) = 3{,}6$ : chaque tasse de plus rapporte $3{,}60$ €.` },
+            { tag: 'profit marginal', text: R`$B(x+1) - B(x) = 3{,}6$ : chaque tasse de plus rapporte $3{,}60$ €.` },
             {
               tag: 'coût unitaire',
-              text: R`$c(x) = \dfrac{C(x)}{x} = 2{,}4 + \dfrac{540}{x}$. Au seuil, $c(150) = 2{,}4 + 3{,}6 = 6$ € : c'est le prix de vente.`,
+              text: R`$c(x) = \dfrac{C(x)}{x} = 2{,}4 + \dfrac{540}{x}$. Au seuil, $c(150) = 2{,}4 + 3{,}6 = 6$ € : c'est le prix de vente.`,
             },
             {
               tag: 'coût par tasse sous 4 € ?',
-              text: R`$2{,}4 + \dfrac{540}{x} < 4 \iff \dfrac{540}{x} < 1{,}6 \iff x > 337{,}5$ : il faut au moins $338$ tasses.`,
+              text: R`$2{,}4 + \dfrac{540}{x} < 4 \iff \dfrac{540}{x} < 1{,}6$, donc $x > 337{,}5$ : il faut au moins $338$ tasses.`,
             },
           ],
           result: {
             tag: 'à retenir',
-            text: R`seuil : $150$ tasses ; une tasse de plus rapporte $3{,}60$ € ; coût par tasse sous $4$ € dès $338$ tasses`,
+            text: R`seuil : $150$ tasses ; une tasse de plus rapporte $3{,}60$ € ; coût par tasse sous $4$ € dès $338$ tasses`,
           },
           illustration: {
             kind: 'curvePlot',
@@ -1969,10 +1969,10 @@ export const fonctionsComposees: ChapterContent = {
               { x: 150, y: 0, label: '', tone: 'accent' },
             ],
             textLabels: [
-              { x: 295, y: 1660, text: 'R', tone: 'good', anchor: 'end' },
+              { x: 295, y: 1560, text: 'R', tone: 'good', anchor: 'end' },
               { x: 295, y: 1110, text: 'C', tone: 'bad', anchor: 'end' },
-              { x: 295, y: 380, text: 'B = R − C', tone: 'accent', anchor: 'end' },
-              { x: 158, y: -170, text: 'seuil : 150 tasses', tone: 'accent', anchor: 'start' },
+              { x: 290, y: 720, text: 'B = R − C', tone: 'accent', anchor: 'end' },
+              { x: 158, y: -380, text: 'seuil : 150 tasses', tone: 'accent', anchor: 'start' },
             ],
             xAxisLabel: 'x (tasses)',
             yAxisLabel: 'euros',

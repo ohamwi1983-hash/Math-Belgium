@@ -334,7 +334,7 @@ Leçons du deuxième redécoupage (6e (6h) « Nombres complexes », 9 → 15 poi
 - renvois des générateurs : réattribuer PAR SENS (une addition vers le point « addition », un quotient vers « inverse et
   quotient »), pas par simple décalage de numéro — y compris les renvois groupés (`cours(n)` de 6gen42) ;
 - tests par chapitre : copier `purs.mjs` / `navigateur.mjs` en `purs-<chapitre>.mjs` / `navigateur-<chapitre>.mjs` (ceux
-  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`, `integrales`, `combinatoire`, `variables-aleatoires`, `lieux`, `coniques`, `logarithmes`, `reciproques`, `exponentielles`, `geometrie-analytique`, `geometrie-espace`, `second-degre`, `equations-second-degre`, `fonctions-reference`, `statistique`, `limites`, `derivees`) et découpe
+  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`, `integrales`, `combinatoire`, `variables-aleatoires`, `lieux`, `coniques`, `logarithmes`, `reciproques`, `exponentielles`, `geometrie-analytique`, `geometrie-espace`, `second-degre`, `equations-second-degre`, `fonctions-reference`, `statistique`, `limites`, `derivees`, `composees`) et découpe
   les captures en tranches de 7 500 px.
 
 Leçons du troisième redécoupage (6e (6h) « Les probabilités », 4 → 12 points, 3 anciens points éclatés sur 4) :
@@ -669,6 +669,29 @@ Leçons du redécoupage du 5e (4h) « Dérivées et applications » (11 → 18 p
   `labelPos` tombe souvent sur la courbe : la remplacer par un `textLabels` placé à la main (seul `chapitre.mjs` + la relecture
   des captures le montrent) ;
 - `chapitre.mjs` : `CHAPITRE_VERIF=derivees` (option `ouvrir`).
+
+Leçons du redécoupage du 5e (4h) « Fonctions : rappels et compléments » (introduction + 5 → 10 points, 3 anciens points éclatés, 19/12/2026) :
+- une introduction qui couvre EXACTEMENT une synthèse (le vocabulaire S1) devient le point 1 tout entière, blocs aux mêmes rangs, plus
+  des définitions à la fin (option A) ; placée en tête, elle est rangée en tête d'un « Mon ordre des points » d'avant
+  (`placerHeritiersIntroduction`), sans rien hériter (progression, séances : « non vu ») ;
+- un point né de DEUX anciens points (`ordre-composition` ← `decomposer` et `composer`) prend le rang du premier cité : placer les
+  points pour que l'ordre d'avant traduit redonne l'ordre du site (la décomposition AVANT le domaine d'une composée, sinon 3, 5, 6, 4)
+  — `purs-*.mjs` le vérifie ;
+- une synthèse du manuel sans aucun bloc d'avant (S3, somme ⁄ produit ⁄ quotient) peut quand même devenir un point : lui donner un
+  ancien bloc qui lui revient par le SENS (la démonstration du bidon le moins coûteux, minimum d'une SOMME de deux aires) ; il hérite
+  alors de ce point (`contexte`) et se range à sa place, entre ses autres héritiers, au lieu de la fin du chapitre ;
+- aucun texte d'avant à retoucher quand chaque « ci-dessus » garde son voisin (piège « 5 et 9 » et atelier qui le cite dans le même
+  point) : `purs-*.mjs` déclare alors `RETOUCHES` vide et vérifie 100 % de blocs identiques ;
+- constantes de renvoi dont la VALEUR porte une espace insécable (`"(cours, point\u00a01)"`) : le script de réécriture accepte les deux
+  espaces ; deux anciennes constantes importées par des copies 5e (6h) (`COURS_DOMAINE`, `COURS_DECOMPOSER`) restent, commentées, et
+  le jeu de la 5e (4h) prend des noms nouveaux (`COURS_DOMAINE_DEFINITION`…) ; un renvoi peut garder son numéro en changeant de sens
+  (5gen59 « (cours, point 1) » : la projection sur les axes est au nouveau point 1) ;
+- écrire du LaTeX par un script Python : jamais dans une chaîne Python ordinaire (`"\right"` devient un retour chariot, `"\neq"` un
+  saut de ligne) et `open()` cache le `\r` (lecture « universal newlines ») : chaînes brutes `r'…'` ou gabarit `` R`…` `` du chapitre,
+  puis chercher les caractères de contrôle (`open(…, newline='')`) dans chaque fichier touché ;
+- lecture en mots : `(f + g)(x)` se lisait « …, fin de parenthèse, fois x » ; une notation nouvelle d'un chapitre se relit avec
+  `lireFormule` (règle `operationDeFonctions` ajoutée, cas figés dans `lecture-formules-cas.json`) ;
+- `chapitre.mjs` : `CHAPITRE_VERIF=composees` (option `ouvrir`).
 
 ## Chapitres autonomes : jamais de numéro de chapitre, liens nommés, champ `utilise`
 
