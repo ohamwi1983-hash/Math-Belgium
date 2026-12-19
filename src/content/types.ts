@@ -506,6 +506,16 @@ export type IllustrationSpec =
       mode: 'sin' | 'cos' | 'tan'
       /** Angle représenté, en radians. */
       angle: number
+      /** Noms des axes (FACULTATIF ; absents : axes sans nom ni flèche, rendu d'avant). Donnés : flèche au bout de
+       * l'axe, nom écrit près d'elle, dans le cadre. `tangente` : nom de la droite des tangentes (mode `tan`). */
+      axisNames?: { horizontal?: string; vertical?: string; tangente?: string }
+      /** Étiquette de la valeur (FACULTATIF) : défaut « x » en `sin` ⁄ `cos` (au bout de la projection), rien en
+       * `tan` ; en `tan`, une étiquette donnée est posée sur la tangente, à droite du point. */
+      valueLabel?: string
+      /** Décalage de l'étiquette de la valeur, en unités du dessin (le cadre fait 190 × 190). */
+      valueLabelOffset?: { dx?: number; dy?: number }
+      /** Décalage de l'étiquette « y » de l'arc, en unités du dessin. */
+      arcLabelOffset?: { dx?: number; dy?: number }
       caption: string
     }
   | {
@@ -534,6 +544,8 @@ export type IllustrationSpec =
       /** Point marqué sur le cercle à un angle donné, hors de tout secteur (ex. la nacelle). */
       markedPoint?: { angle: number; label?: string }
       centerLabel?: string
+      /** Étiquette du rayon. Avec un secteur : posée le long de son premier côté. Sans secteur : le rayon est
+       * tracé vers `startAngle` (0 par défaut, horizontal vers la droite) et l'étiquette posée au-dessus. */
       radiusLabel?: string
       pointALabel?: string
       pointBLabel?: string

@@ -18,8 +18,34 @@ function rendu(math: string, displayMode: boolean): string {
   }
 }
 
+/**
+ * Ponctuation jamais seule en début de ligne (« f(x) = x + 1, g(x) = … » : à 390 px, Chrome coupait ENTRE la formule
+ * et la virgule du texte qui suit). Mesuré : Chrome autorise une coupure après une boîte `inline-block` (chaque
+ * `.katex-base` de KaTeX) selon le `white-space` de son PARENT (`.katex-html`, qui doit rester `normal` pour que les
+ * longues formules se coupent entre leurs blocs). Le DERNIER bloc est donc enveloppé dans un `<span>` en `nowrap` :
+ * aucune coupure entre la fin de la formule et ce qui la touche (« , . ; : ) ! ? »), les coupures internes restent
+ * (après « = », « + »…), une espace qui suit la formule reste une coupure possible. Aucun texte ajouté : lecture en
+ * mots (`aria-label`), lecture à voix haute et papier (`katex.renderToString` direct) inchangés.
+ */
+export function collerFinFormule(html: string): string {
+  const debut = html.lastIndexOf('<span class="katex-base">');
+  if (debut < 0) return html;
+  const balise = /<span\b|<\/span>/g;
+  balise.lastIndex = debut;
+  let profondeur = 0;
+  let m: RegExpExecArray | null;
+  while ((m = balise.exec(html)) !== null) {
+    profondeur += m[0] === "</span>" ? -1 : 1;
+    if (profondeur === 0) {
+      const fin = m.index + m[0].length;
+      return `${html.slice(0, debut)}<span class="katex-fin" style="white-space:nowrap">${html.slice(debut, fin)}</span>${html.slice(fin)}`;
+    }
+  }
+  return html;
+}
+
 export function InlineMath({ math }: { math: string }) {
-  const html = useMemo(() => rendu(math, false), [math]);
+  const html = useMemo(() => collerFinFormule(rendu(math, false)), [math]);
   const lu = lireFormule(math);
   return <span data-testid="react-katex" role={lu ? "img" : undefined} aria-label={lu || undefined} dangerouslySetInnerHTML={{ __html: html }} />;
 }

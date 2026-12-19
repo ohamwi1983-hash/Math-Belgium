@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import type { IllustrationSpec } from '../../content/types'
 
 type Props = Omit<Extract<IllustrationSpec, { kind: 'vennDiagram' }>, 'caption'>
@@ -14,14 +15,16 @@ const R = 80
 export function VennDiagram({ labelA, labelB, mode, counts }: Props) {
   const showUnion = mode === 'highlightUnion'
   const showInter = mode === 'highlightIntersection' || mode === 'counts'
+  // Id unique par figure (une page de chapitre garde toutes ses étapes, une seule visible).
+  const clipId = `venn-clip-${useId()}`
 
   return (
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Diagramme de Venn">
       <defs>
-        <clipPath id="venn-clip-a">
+        <clipPath id={`${clipId}-a`}>
           <circle cx={CX_A} cy={CY} r={R} />
         </clipPath>
-        <clipPath id="venn-clip-b">
+        <clipPath id={`${clipId}-b`}>
           <circle cx={CX_B} cy={CY} r={R} />
         </clipPath>
       </defs>
@@ -33,7 +36,7 @@ export function VennDiagram({ labelA, labelB, mode, counts }: Props) {
         </>
       )}
       {showInter && (
-        <circle cx={CX_B} cy={CY} r={R} clipPath="url(#venn-clip-a)" className="svg-band" stroke="none" />
+        <circle cx={CX_B} cy={CY} r={R} clipPath={`url(#${clipId}-a)`} className="svg-band" stroke="none" />
       )}
 
       <circle cx={CX_A} cy={CY} r={R} className="svg-accent-outline" strokeWidth="1.8" />

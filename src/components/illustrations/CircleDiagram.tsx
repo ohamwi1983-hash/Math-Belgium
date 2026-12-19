@@ -113,6 +113,39 @@ export function CircleDiagram({
         </>
       )}
 
+      {/* Rayon étiqueté SANS secteur (ex. la grande roue « r = 15 ») : le rayon est tracé vers `startAngle`
+          (0 par défaut : horizontal vers la droite) et son étiquette posée au-dessus de son milieu.
+          Avec un secteur, l'étiquette reste posée le long du premier côté du secteur (plus haut). */}
+      {radiusLabel && sectorAngle === undefined &&
+        (() => {
+          const ex = CX + R * Math.cos(startAngle)
+          const ey = CY - R * Math.sin(startAngle)
+          // Normale « au-dessus » du rayon (vers le haut de la figure ; à gauche pour un rayon vertical).
+          let nx = -Math.sin(startAngle)
+          let ny = -Math.cos(startAngle)
+          if (ny > 0 || (ny === 0 && nx > 0)) {
+            nx = -nx
+            ny = -ny
+          }
+          return (
+            <>
+              <line x1={CX} y1={CY} x2={ex} y2={ey} className="svg-line" strokeWidth="1.5" />
+              <circle cx={ex} cy={ey} r="2.5" className="svg-ink" />
+              <text
+                x={CX + (R / 2) * Math.cos(startAngle) + 9 * nx}
+                y={CY - (R / 2) * Math.sin(startAngle) + 9 * ny}
+                textAnchor="middle"
+                className="svg-ink"
+                fontFamily="Fraunces, serif"
+                fontStyle="italic"
+                fontSize="15.5"
+              >
+                {radiusLabel}
+              </text>
+            </>
+          )
+        })()}
+
       {markedPoint &&
         (() => {
           const mx = CX + R * Math.cos(markedPoint.angle)

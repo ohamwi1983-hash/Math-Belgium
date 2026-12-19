@@ -65,7 +65,11 @@ figure/diagram-frame/figcaption pour toute illustration ; bascule sur `Illustrat
 - `unitCircleArc` — cercle trigonométrique + rayon + arc + projection, pour arcsin/arccos/arctan.
   `mode` distingue une géométrie de projection réellement différente (horizontale sur l'axe y
   pour sin, verticale sur l'axe x pour cos, sur la tangente géométrique verticale pour tan) —
-  pas juste une couleur qui change.
+  pas juste une couleur qui change. Props FACULTATIVES (19/12/2026 ; absentes : rendu d'avant) : `axisNames`
+  (`horizontal`, `vertical`, `tangente` — axes fléchés et nommés dans le cadre ; en sin ⁄ cos le nom horizontal est
+  posé juste après le cercle, l'axe ne le dépassant que de 12 unités), `valueLabel` (défaut « x » en sin ⁄ cos, rien
+  en tan ; donné en tan : sur la tangente, à droite du point), `valueLabelOffset` ⁄ `arcLabelOffset` (`dx`, `dy` en
+  unités du dessin 190 × 190 ; le « x » par défaut sortait du cadre, à gauche en sin, en bas en cos).
 - `polygonDiagonals` — polygone régulier avec TOUTES ses diagonales tracées (les diagonales sont
   énumérées par le composant, jamais saisies). Distinct de `circleDiagram.inscribedPolygon`, qui
   ne dessine que les côtés.
@@ -138,7 +142,16 @@ qu'il y en a plusieurs (y = x comprise), ses asymptotes tracées ET nommées. Sa
 - le nom d'axe « x » est collé au bout de l'axe : borner la courbe (`xMax`) pour qu'elle n'y arrive pas ;
 - figure avec y = x : repère ORTHONORMÉ, soit en `curvePlot` large une étendue en x égale à 2,35 × l'étendue en y
   (540 × 230 px), soit un `vectorPlane` au rapport 16⁄15 ;
-- `unitCircleArc` et `setMapping` n'ont aucun champ d'étiquette libre : tout ajout demande une extension du composant.
+- `setMapping` n'a aucun champ d'étiquette libre : tout ajout demande une extension du composant (`unitCircleArc` a reçu
+  `axisNames` ⁄ `valueLabel` ⁄ décalages le même jour, voir son entrée).
+- `circleDiagram` : `radiusLabel` SANS secteur trace le rayon (vers `startAngle`, 0 par défaut) et l'étiquette au-dessus
+  (avant : rien n'était dessiné — « r = 15 » de la grande roue) ; avec un secteur, rendu inchangé (l'étiquette d'un secteur à
+  `startAngle: 0` reste barrée par le rayon : à déplacer en contenu si besoin).
+- `curvePlot` dans un `illustrationGroup` : sur téléphone (≤ 480 px), format compact et groupe en UNE colonne
+  (`DansGroupeIllustrations`, `groupeIllustrations.ts`, `.diag-multi:has(.cp-groupe-telephone)`) — mesuré : plus petit texte
+  2,5 → 11,4 px à 390 px sur 49 graphes de groupe de 6 chapitres ; pleine largeur, ordinateur, impression et pré-rendu
+  inchangés (empreintes SVG identiques). Une étiquette posée pour le format large peut toucher la courbe au format compact
+  (texte deux fois plus grand par rapport au dessin) : relire la capture à 390 px.
 
 ## Indices dans les étiquettes (`mathLabel.tsx`)
 
@@ -174,3 +187,11 @@ propre `viewBox`) doivent être multipliés par le `strokeWidth` de la ligne qui
 besoin de cette compensation — `refX`/`refY`/le path interne restent dans le repère du `viewBox`,
 indépendants de `markerUnits`. Tout nouveau marker d'axe doit suivre cette même convention dès sa
 création, jamais la valeur par défaut.
+
+**Id UNIQUE par figure (`useId`), jamais un id fixe** (19/12/2026) : une page de chapitre garde TOUTES ses étapes dans le
+DOM (une seule visible) ; `url(#cp-arrow)` visait le PREMIER marqueur du document, souvent dans une étape cachée
+(`display: none`) → aucune flèche dessinée dans les figures suivantes (5e (4h) « Trigonométrie », points 9 et suivants).
+Mesuré sur 8 chapitres × 4 affichages : 148 vues de points sur 436 avaient des flèches cassées, 0 après. Corrigés :
+`CurvePlot`, `FunctionGraph`, `DomainNumberLine`, `ChainDiagram`, `CompositionIntroDiagram`, `CompositionNumericDiagram`,
+`MachineDiagram` (marqueurs) et `VennDiagram` (découpes `clipPath`), comme `ScatterPlot` ⁄ `SequencePlot` ⁄ `SetMapping`.
+Les ids de React 19 (`_r_1_`) passent tels quels dans `url(#…)`. Même règle pour tout `<clipPath>`, `<pattern>`, dégradé.

@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import type { IllustrationSpec } from '../../content/types'
 
 type Props = Omit<Extract<IllustrationSpec, { kind: 'functionGraph' }>, 'caption'>
@@ -14,6 +15,9 @@ const SAMPLES = 80
  * ne démarre son tracé que plus loin, pour ne pas s'approcher d'une asymptote près de l'axe.
  */
 export function FunctionGraph({ fn, xMin, xMax, xAxisMin = 0, xTicks, markX, markLabel, xAxisLabel, yAxisLabel }: Props) {
+  // Id unique par figure : une page de chapitre garde toutes ses étapes (une seule visible) ;
+  // un id fixe viserait le marqueur d'une étape cachée (display:none) et la flèche disparaîtrait.
+  const markerId = `fg-arrow-${useId()}`
   const xs = Array.from({ length: SAMPLES + 1 }, (_, i) => xMin + ((xMax - xMin) * i) / SAMPLES)
   const ys = xs.map(fn)
   const yMax = Math.max(...ys, fn(markX))
@@ -28,8 +32,8 @@ export function FunctionGraph({ fn, xMin, xMax, xAxisMin = 0, xTicks, markX, mar
 
   return (
     <svg viewBox="0 0 640 290" role="img" aria-label={`Graphe de la fonction, courbe avec le point marqué ${markLabel}`}>
-      <line x1={X_LEFT} y1={Y_BOTTOM} x2={X_LEFT} y2={Y_TOP} className="svg-line" strokeWidth="1.5" markerEnd="url(#fg-arrow)" />
-      <line x1={X_LEFT} y1={Y_BOTTOM} x2={X_RIGHT} y2={Y_BOTTOM} className="svg-line" strokeWidth="1.5" markerEnd="url(#fg-arrow)" />
+      <line x1={X_LEFT} y1={Y_BOTTOM} x2={X_LEFT} y2={Y_TOP} className="svg-line" strokeWidth="1.5" markerEnd={`url(#${markerId})`} />
+      <line x1={X_LEFT} y1={Y_BOTTOM} x2={X_RIGHT} y2={Y_BOTTOM} className="svg-line" strokeWidth="1.5" markerEnd={`url(#${markerId})`} />
       <g className="svg-ink" fontFamily="IBM Plex Mono, monospace" fontSize="12.5">
         {xTicks.map((t) => (
           <text key={t} x={xScale(t)} y={Y_BOTTOM + 15} textAnchor="middle">{t}</text>
@@ -54,7 +58,7 @@ export function FunctionGraph({ fn, xMin, xMax, xAxisMin = 0, xTicks, markX, mar
       <defs>
         {/* markerUnits="userSpaceOnUse" + dimensions compensées par le strokeWidth=1.5 des lignes qui
             la référencent — voir le commentaire détaillé dans ChainDiagram.tsx. */}
-        <marker id="fg-arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" markerUnits="userSpaceOnUse" orient="auto">
+        <marker id={markerId} markerWidth="12" markerHeight="12" refX="9" refY="6" markerUnits="userSpaceOnUse" orient="auto">
           <path d="M0,0 L12,6 L0,12 Z" className="svg-line" fill="currentColor" />
         </marker>
       </defs>
