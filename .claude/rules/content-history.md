@@ -922,6 +922,10 @@ paths:
   Vérifié par rendu navigateur réel (clair et sombre) des 6 illustrations et des 4 tableaux ; sitewide
   `regress_all.mjs` : `0` erreur, `0` `NaN`, `0` signe `$` isolé, sur les 23 chapitres. `npm run
   build`/`npm run lint` propres.
+  - **Redécoupage en 14 points (19/12/2026)** : les points `suites-arithmetiques`, `suites-geometriques` et `convergence`
+    n'existent plus (héritiers principaux `arithmetique-formule`, `geometrique-formule`, `limite-convergence`) — voir la section
+    « 5e (4h), Chapitre 3 — Suites : redécoupage en 14 points » ; les « section n » et « § n » des entrées de ce chapitre parlent
+    des anciens points.
 
 - **6e (6h), Chapitre 9 — Lieux géométriques** (`lieux-geometriques`) : à la différence des
   chapitres 2/3 de 5e ci-dessus (réécritures complètes), le contenu existant (prose, exemples,
@@ -6504,6 +6508,114 @@ leur id et leurs blocs aux mêmes rangs.
   pas ce chapitre). Défaut déjà là, laissé (blocs gardés à l'identique) : « 108,90 € » et « 111 € » de l'encart TVA peuvent passer à la
   ligne avant « € » (espace ordinaire) ; à 390 px, la formule « $B(x) = 16x - (0{,}1x^2 + 6x + 160) = …$ » de l'exemple « bénéfice et
   seuil de rentabilité » défile.
+
+## 5e (4h), Chapitre 3 — Suites : redécoupage en 14 points sur les synthèses du manuel (19/12/2026)
+
+Dix-huitième chapitre redécoupé (même mécanisme, `content-authoring.md`, « Redécouper un chapitre »), quatrième de la 5e (4h).
+6 points → 14 points, sur les synthèses S1–S11 du manuel 5e (4h) (chapitre « Suites », p. 29–41 : introduction, explorations
+1–11, synthèses p. 36–41 ; exercices 1–39 p. 44–58). Trois anciens points éclatés (`suites-arithmetiques`, 33 blocs, en 4 ;
+`suites-geometriques`, 38 blocs, en 5 ; `convergence`, 27 blocs, en 3) ; `problemes-classiques`, `comparaison-suites` et
+`recurrente-affine` gardent leur id et leurs blocs aux mêmes rangs (les deux premiers gagnent un « Le sais-tu ? » à la fin).
+- **Plan** : « Suites numériques et suites arithmétiques » : 1 `suite-numerique` (S1 : vidéo, boîtes aux lettres, définition,
+  formule explicite ⁄ récurrence, f(n) ; sous-titre « Définir et reconnaître une suite » et l'attention « uₙ₊₁ n'est pas uₙ + 1 »
+  de l'ancien point 2), 2 `arithmetique-formule` (`anciensIds: ['suites-arithmetiques']`, S2 + S3 + S4 : raison, sens de
+  variation, formule générale et vérification, « retrouver la raison », (n − 1), graphique discret et linéaire, moyenne), 3
+  `somme-arithmetique` (S5 : sous-titre « Moyenne arithmétique et somme des termes », double échelle, atelier, Gauss, sommes),
+  4 `inconnue-arithmetique` (inconnue x, rang n, carte 5gen14) ; « Suites géométriques » : 5 `geometrique-formule`
+  (`anciensIds: ['suites-geometriques']`, S6 + S7 + S8 : raison, tableau des variations, formule et vérification, atelier
+  « arithmétique ou géométrique ? », racine paire, graphique exponentiel discret, moyenne, méthode « reconnaître » et carte
+  5gen44), 6 `pourcentages-raison` (sous-titre « Pourcentages », intérêts simples ⁄ composés, +10 % −10 %), 7
+  `somme-geometrique` (S9 : sous-titre « Moyenne géométrique et somme des termes », démonstration Sₙ − qSₙ, sommes, astuce
+  |q| < 1, Zénon, carte 5gen45), 8 `inconnue-geometrique` (inconnue x, trois termes consécutifs, rang n, balayage, cartes 5gen15
+  et 5gen46) ; « Limites et problèmes classiques » : 9 `limite-convergence` (`anciensIds: ['convergence']`, S10 + S11 : quatre
+  comportements, converger ⁄ diverger, tableaux arithmétique ⁄ géométrique, q = −1, atelier, population), 10
+  `somme-infinie-geometrique` (somme infinie, 0,999…, atelier Zénon, méthode en situation, carte 5gen48), 11 `comparer-degres`
+  (P(n)⁄Q(n), carte 5gen16, `utilise` des formes indéterminées), 12 `problemes-classiques` (GARDÉ) ; « Comparer et prévoir le
+  long terme » : 13 `comparaison-suites` (GARDÉ), 14 `recurrente-affine` (GARDÉ). 141 anciens blocs répartis sans perte (ordre
+  relatif gardé dans chaque héritier), 135 identiques, 6 retouchés à dessein, 25 nouveaux.
+- **Choix** : S2 ⁄ S4 et S6 ⁄ S8 ne font qu'UN point par famille — le rappel « Formule générale » du site dit à la fois la
+  formule et la façon de VÉRIFIER qu'une suite est arithmétique (géométrique) ; un bloc ne se coupe pas. Le graphique (S3, S7)
+  rejoint ce point (un seul bloc de graphique chacun, plus une figure nouvelle « premier terme négatif » pour S7). S5 et S9
+  (sommes) ont leur point ; « Retrouver une inconnue » (propre au site) aussi, après la somme (l'exemple « isoler x dans une
+  somme » s'en sert). Les pourcentages (explorations 5–6, propres au site) forment un point. S10 et S11 restent ensemble : les
+  tableaux de limites du site disent déjà « diverge » (définition de S11) ; la somme infinie et les quotients de polynômes ont
+  chacun leur point. Sous-titres « Moyenne … et somme des termes » : ils partent avec la SOMME (la plus grosse part de leur
+  sous-partie du carnet) ; la moyenne reçoit un sous-titre nouveau « Moyenne arithmétique ⁄ géométrique » dans le point de la
+  suite, et le point de la somme commence par un paragraphe qui y renvoie. Le sous-titre « Définir et reconnaître une suite »
+  (ancien point 2) passe au point 1 avec l'attention sur la notation ; la méthode « reconnaître la nature » et la carte 5gen44
+  vont au point 5, où les deux familles sont connues (sous-titre nouveau « Reconnaître la nature d'une suite », paragraphe de
+  renvoi au point 1). Le point 1 hérite des deux anciens points 1 et 2 : un « Mon ordre des points » d'avant le range au rang de
+  l'ancien point 1, une seule fois (vérifié). Héritiers principaux : les points 2, 5 et 9 (titre, vidéo de la famille, phrase 1
+  de « L'essentiel » mot pour mot) ; « L'essentiel » 2 de l'ancien point 2 repris au point 7, 3 de l'ancien point 3 au point 11.
+- **Retouches** (formules gardées, sauf la première) : moyenne géométrique « à termes positifs » + $u_n^2 = u_{n-1}\times u_{n+1}$
+  pour des signes quelconques (le site recopiait l'imprécision du manuel ; aussi le formulaire et le corrigé de la question de
+  compréhension) ; « juste après, au point [[#convergence]] » et « au point suivant » (astuce |q| < 1, Zénon) → « au point
+  [[#somme-infinie-geometrique]] » ; « le tableau ci-dessus » (somme infinie) → « le tableau du point [[#limite-convergence]] »,
+  Achille « (point [[#somme-geometrique]]) » ; point gardé `recurrente-affine` : deux renvois `[[#convergence]]` →
+  `[[#limite-convergence]]`. Aucun sous-titre renommé.
+- **Ajouts depuis le manuel** (25 blocs, 16 cartes, 4 questions de compréhension, 11 énoncés, français facile, aucune phrase ni
+  figure du manuel, nombres refaits et vérifiés : `calculs.py` du dossier de travail, 53 contrôles sympy) : point 1 — exemple
+  « premiers termes d'une suite définie par récurrence » (u₁ = 3, uₙ₊₁ = 2uₙ − 4 : 3, 2, 0, −4, −12 ; écarts −1, −2, −4, −8),
+  astuce « compter les termes entre deux rangs » (ex. 1 : de u₈ à u₂₀ 13 termes, entre eux 11), paragraphe de renvoi ; point 2 —
+  exemples « vérifier qu'une suite est arithmétique » (5 − 3n, r = −3) et « 12 ; m ; 108 » (m = 60, ex. 8), sous-titre ; point 3 —
+  paragraphe, « À quoi ça sert ? » l'échelle de cueillette (exploration 2 : 62 → 34 cm, 8 échelons, r = −4, 384 cm) ; point 4 —
+  exemple « partager une prime » (ex. 24 : 2 100 € pour 6, le dernier 100 € → 600 €, r = −100) ; point 5 — exemple « vérifier
+  qu'une suite est géométrique » (4 × 3ⁿ : q = 3, u₁ = 12, et non 4), paragraphe et figure « premier terme négatif » (S7 :
+  u₁ = −1, q = 1,4 ; v₁ = −3,5, q = 0,6), sous-titres, exemple « 12 ; m ; 108 » géométrique (m = ±36, DEUX suites : erreur du
+  manuel évitée) ; point 6 — exemples « deux hausses successives » (+6 % puis +10 % = +16,6 %) et « le même pourcentage chaque
+  année » (50 € → 80 € en 5 ans : q = 1,6^(1⁄5) ≈ 1,0986, ≈ +9,9 %, pas 12 % ; exploration 6, sans touches propres à une
+  calculatrice), attention « trois baisses de 10 % ≠ −30 % » (0,9³ = 0,729, −27,1 % ; ex. 18 et 28) ; point 7 — paragraphe ;
+  point 8 — exemple « le coût d'un forage » (exploration 7 : 80 €, +5 % par mètre, budget 5 000 € → S₂₉ ≈ 4 985,82 €,
+  S₃₀ ≈ 5 315,11 € : 29 mètres) ; point 9 — exemple « converge ou diverge ? » (ex. 9 : 17 − 4n, 5 × 0,2ⁿ, (−3)ⁿ, 2 × 1,5ⁿ),
+  « Le sais-tu ? » la vague de demi-cercles (S11 et ex. 38 : sur [AB] de 4 cm, longueur toujours 2π, aires π, π⁄2… → 0 : la suite
+  des longueurs converge vers 2π et non vers 4) ; point 10 — exemple « un carré colorié moitié par moitié » (S10 : 16 cm², 8 + 4
+  + … = 16) ; point 12 — « Le sais-tu ? » le papyrus de Rhind, problème 40 (5⁄3 ; 65⁄6 ; 20 ; 175⁄6 ; 115⁄3, raison 55⁄6, fausse
+  position d'Ahmès) ; point 13 — « Le sais-tu ? » Malthus (1798, 1 ; 2 ; 4 ; 8 contre 1 ; 2 ; 3 ; 4, bascule au 3e rang). Cartes :
+  vrai ⁄ faux du manuel (u₁₂ double de u₆, raison négative décroissante, q⁶ = 64, +∞ converge) et une par point nouveau.
+  Synthèse (+ 1 item : suite numérique), formulaire (moyenne géométrique juste). Déjà au site, donc pas repris : échiquier
+  (2⁶⁴ − 1, ex. 31), carrés emboîtés, Fibonacci et nombre d'or (ex. 36), Zénon, balle qui rebondit (ex. 35), dilution
+  (ex. 33), deux villes (rang de bascule), intérêts simples ⁄ composés (ex. 26), 0,999… = 1.
+- **Erreurs ⁄ imprécisions du manuel** (non reprises) : p. 39 « q est la racine 6e positive de 64 » et ex. 19 C ⁄ D (q⁶ = 64,
+  q⁸ = 1⁄256, q⁶ = 15 625 : deux raisons opposées) ; p. 39 uₙ = √(uₙ₋₁·uₙ₊₁) sans « termes positifs » (déjà au site : corrigé) ;
+  p. 36 « de terme général uₙ₊₁ = … » (une récurrence n'est pas un terme général) ; p. 38 q = 1 exclu de la définition, p. 40
+  r = 0 oublié et S10 2.5 pour u₁ > 0 seulement (le site garde q = 1 constante et ses tableaux complets) ; séquence de touches
+  « 64 yˣ (1 ÷ 6) = » d'une autre calculatrice (le site écrit « 1,6 puissance (1 ÷ 5) ») ; ex. 13 g impossible (produit 1 155,
+  somme 15) ; ex. 13 f = ex. 23 b ; ex. 23 g « 6, 6, 6 » de raison 1 exclue ; ex. 36 e « vₙ₊₁ = vₙ à l'infini » ; ex. 32 b
+  « vitesse en bas » (vitesse moyenne) ; ex. 38 c ambigu ; numérotation « 2.1 … 2.6 », « fig. », « exploration n », liens.
+- **Suivi** : lexique (39 `etape` reportées) ; `generateursPilote.ts` (5gen14 → 4, 5gen44 → 5, 5gen45 → 7, 5gen15 et 5gen46 → 8,
+  5gen48 → 10, 5gen16 → 11 ; lignes rangées dans l'ordre des points) ; thèmes vrai ⁄ faux (`suitesArithmetiques` → 2,
+  `suitesGeometriques` → 5, `convergenceDivergence` → 9, libellés explicites) ; `ENONCES_DEMONSTRATION` par point (+ 11 énoncés) ;
+  compréhension (récurrence → 1, moyenne arithmétique → 2, les trois de l'ancien point 2 → 5, les trois de l'ancien point 3 → 9 ;
+  + 1 aux points 3, 6, 10 et 11 ; corrigé « moyenne géométrique » juste pour tous les signes) ; « Formule » (ids gardés : uₙ et
+  moyenne arithmétiques → 2, Sₙ → 3, uₙ et moyenne géométriques → 5, q = 1 + t⁄100 → 6, Sₙ → 7, limites → 9, S∞ → 10, degrés →
+  11) ; liens entrants des 6e (4h) exponentielles (`#suites-geometriques` → `#geometrique-formule`) ; renvois des corrigés PAR
+  SENS : jeu de 16 constantes dans `ui5e/corrigeSuites1.ts` (`COURS_SUITE_NUMERIQUE` … `COURS_RECURRENTE_AFFINE`,
+  `COURS_RECONNAITRE_NATURE` = point 5, `COURS_ARITH_ET_GEO` = « points 2 et 5 »), réexporté par `corrigeSuites2.ts` ; anciennes
+  constantes GARDÉES pour les seules copies 5e (6h) qui les importent (56gen1–19 ⁄ 44–49 : leurs numéros visent leur propre
+  chapitre) ; 89 usages réattribués ligne par ligne (5gen14, 15, 16, 17, 18, 19, 44, 45, 46, 47, 48, 49 : terme ⁄ raison → point
+  de la suite, somme → point de la somme, relation entre deux termes ⁄ rang ⁄ x → point de l'inconnue, somme infinie → 10, limite
+  → 9, P(n)⁄Q(n) → 11, raison d'une évolution en % → 6), `cours(e, quoi)` de 5gen47, `renvoi(e)` du détective 5gen49 (somme
+  infinie → 10, P(n)⁄Q(n) → 11, pourcentage → 6), étape de 5gen45 selon la phase. Guide : `contenuDetail.ts` ⁄
+  `contenuResume.ts` régénérés.
+- **Preuves** : `scripts/verif-revision-points/purs-suites.mjs` (773 contrôles : 141 anciens blocs retrouvés, 135 identiques,
+  6 retouchés à dessein, 25 nouveaux ; cartes ; « Formule », démonstrations, compréhension ; progression, cartes, « Reprendre »,
+  « pas encore compris », plan, projection et annotations — les 9 ateliers suivis —, impression, carnet et ses 14 sous-parties,
+  « Mon ordre des points », plans d'évaluation, corrections du cours, liens entrants), `navigateur-suites.mjs` (37 contrôles :
+  ancienne progression, anciennes adresses, page de classe et plan d'avant, carnet de la 5e A — séances sur les anciens points
+  1, 2 et 3 → onze héritiers vus —, ordre des points 0023, annotations de projection) et `chapitre.mjs` avec
+  `CHAPITRE_VERIF=suites` (328 contrôles : 390 ⁄ 1 280, clair ⁄ sombre, 0 « $ », 0 erreur KaTeX, 0 débordement, 0 erreur
+  console). Aussi : build complet (144 pages), `verifier-correspondance-points` (21 chapitres, 58 anciens points),
+  `verifier-liens-chapitres`, `controle:lisibilite`, `controle:lecture` (67 240 formules), `test:lecture` (234 ⁄ 234),
+  `verifier-enonces-evaluation`, guide (`verif-guide` 1 417, `verif-contenu` 539, `verif-galeries` 225), `verif-espace/verif.mjs`
+  (382), `verif-compteur.mjs` (181) et `verif-pas-compris.mjs` (863) sur un build de test, `tester-page-classe-eleve` (82),
+  `verif-ordre-points` (81), `nouvelle-annee.test.ts` (43), `verif-migration/transfert-purs.mjs` (14),
+  `verif-enonce-complet/lancer.mjs` (41), `verif-renumerotation/verif-generateurs.mjs --ids` des 13 générateurs du chapitre (26),
+  les 22 `purs*.mjs` et `ajouts-calcul-vectoriel.mjs` l'un après l'autre (0 échec). Non relancé : `verif-eleve/verif-parcours-b.mjs`
+  (sa fixture ne cite pas ce chapitre). Relu sur les captures : graduations des rangs de la figure « premier terme négatif » qui
+  tombaient sur les points de (vₙ), proches de 0 (écrites au-dessus de l'axe, graduations −2, −4, −6 ajoutées) ; trois formules
+  nouvelles qui défilaient à 390 px coupées en deux (vérification de 5 − 3n, prime partagée, coût du forage) ; listes de termes
+  « (3 ; 2 ; 0…) » écrites terme par terme (lues « le couple … »). Défaut déjà là, laissé (blocs gardés à l'identique) : à 390 px,
+  une vingtaine de formules d'avant défilent (démonstrations des sommes, exemples « isoler x », emprunt).
 
 ## 5e (4h), Chapitre 2 — lots B, C et D de l'audit (générateurs 5gen6–5gen13)
 

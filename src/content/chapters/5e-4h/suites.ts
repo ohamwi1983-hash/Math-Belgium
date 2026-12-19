@@ -187,7 +187,7 @@ export const suites: ChapterContent = {
           formula: R`La suite $(u_n)$ est définie par $u_n = 5 - 3n$. Montre qu'elle est arithmétique. Donne sa raison et son sens de variation.`,
           steps: [
             { tag: 'écrire le terme précédent', text: R`$u_{n-1} = 5 - 3(n-1) = 8 - 3n$` },
-            { tag: 'calculer la différence', text: R`$u_n - u_{n-1} = (5 - 3n) - (8 - 3n) = -3$ : le résultat ne dépend pas de $n$` },
+            { tag: 'calculer la différence', text: R`$u_n - u_{n-1} = (5 - 3n) - (8 - 3n)$, donc $u_n - u_{n-1} = -3$ : le résultat ne dépend pas de $n$` },
           ],
           result: {
             tag: 'résultat',
@@ -534,9 +534,9 @@ export const suites: ChapterContent = {
           badge: 'partager une prime en parts qui diminuent',
           formula: R`Une entreprise partage une prime de $2\,100\text{ €}$ entre 6 vendeurs. Les parts forment une suite arithmétique. Le dernier vendeur reçoit $100\text{ €}$. Combien reçoit le premier ? Quelle est la raison ?`,
           steps: [
-            { tag: 'écrire la somme des 6 parts', text: R`$S_6 = \dfrac{6\,(u_1 + u_6)}{2} = 3\,(u_1 + 100) = 2\,100$` },
+            { tag: 'écrire la somme des 6 parts', text: R`$S_6 = \dfrac{6\,(u_1 + u_6)}{2} = 3\,(u_1 + 100)$, donc $3\,(u_1 + 100) = 2\,100$` },
             { tag: 'isoler u₁', text: R`$u_1 + 100 = 700 \implies u_1 = 600$` },
-            { tag: 'relier u₁ et u₆', text: R`$u_6 = u_1 + 5r \implies 100 = 600 + 5r \implies r = -100$` },
+            { tag: 'relier u₁ et u₆', text: R`$u_6 = u_1 + 5r$, donc $100 = 600 + 5r$ et $r = -100$` },
           ],
           result: {
             tag: 'résultat',
@@ -720,8 +720,10 @@ export const suites: ChapterContent = {
             kind: 'curvePlot',
             curves: [],
             xMin: 0.5, xMax: 7.5,
-            xTicks: [1, 2, 3, 4, 5, 6, 7],
-            fixedYRange: { min: -8, max: 0.6 },
+            // Graduations des rangs écrites AU-DESSUS de l'axe : en dessous, elles tombaient sur les points de (v_n), proches de 0.
+            xTicks: [],
+            yTicks: [-6, -4, -2],
+            fixedYRange: { min: -8, max: 1.1 },
             points: [
               { x: 1, y: -1, label: '', tone: 'accent' },
               { x: 2, y: -1.4, label: '', tone: 'accent' },
@@ -738,7 +740,10 @@ export const suites: ChapterContent = {
               { x: 6, y: -0.27216, label: '', tone: 'bad' },
               { x: 7, y: -0.163296, label: '', tone: 'bad' },
             ],
-            textLabels: [{ x: 1.25, y: -4.1, text: '(v_n) q=0,6', tone: 'bad', anchor: 'start' }],
+            textLabels: [
+              ...[1, 2, 3, 4, 5, 6, 7].map((n) => ({ x: n, y: 0.45, text: String(n), tone: 'ink' as const, anchor: 'middle' as const })),
+              { x: 1.25, y: -4.1, text: '(v_n) q=0,6', tone: 'bad', anchor: 'start' },
+            ],
             xAxisLabel: 'n',
             yAxisLabel: 'u_n',
             caption: R`$(u_n)$ : $u_1=-1$, $q=1{,}4$, elle décroît de plus en plus vite — $(v_n)$ : $v_1=-3{,}5$, $q=0{,}6$, elle croît et se rapproche de 0`,
@@ -1188,7 +1193,7 @@ export const suites: ChapterContent = {
           formula: R`Pour creuser un puits, une entreprise fait payer $80\text{ €}$ le premier mètre. Chaque mètre suivant coûte 5 % de plus que le précédent. Avec un budget de $5\,000\text{ €}$, combien de mètres peut-on creuser ?`,
           steps: [
             { tag: 'coût d’un mètre : suite géométrique', text: R`Le n-ième mètre coûte $u_n = 80\times1{,}05^{n-1}$, avec $u_1 = 80$ et $q = 1{,}05$.` },
-            { tag: 'coût total : somme des n premiers termes', text: R`$S_n = 80\times\dfrac{1-1{,}05^n}{1-1{,}05} = 1\,600\times(1{,}05^n - 1)$` },
+            { tag: 'coût total : somme des n premiers termes', text: R`$S_n = 80\times\dfrac{1-1{,}05^n}{1-1{,}05}$, autrement dit $S_n = 1\,600\times(1{,}05^n - 1)$` },
             { tag: 'pas de même base : calculer les sommes une à une', text: R`$S_{29} \approx 4\,985{,}82\text{ €}$ et $S_{30} \approx 5\,315{,}11\text{ €}$` },
           ],
           result: { tag: 'résultat', text: R`Avec $5\,000\text{ €}$, on creuse 29 mètres : le 30e mètre ferait dépasser le budget.` },

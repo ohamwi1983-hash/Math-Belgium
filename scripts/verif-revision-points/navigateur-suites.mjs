@@ -238,7 +238,7 @@ try {
     const texte = await page.locator('.lanceur-projection').innerText().catch(() => '')
     verifier(/3 diapos annotées dans ces points/.test(texte), `lanceur ?etape=${P} : 3 diapos annotées d'avant dans « Suite géométrique » (« ${(texte.match(/[^\n]*annotée[^\n]*/) ?? [''])[0]} »)`)
     const coche = await page.locator('input[type="checkbox"]:checked').evaluateAll((l) => l.map((x) => x.closest('label')?.textContent?.trim().slice(0, 50)))
-    verifier(coche.length === 1 && /suite géométrique/i.test(coche[0] ?? ''), `lanceur : l'héritier principal « Suite géométrique » est coché, seul (${coche.slice(0, 5).join(' | ')})`)
+    verifier(coche.length >= 1 && /suite géométrique/i.test(coche[0] ?? '') && !coche.some((t) => /suite numérique|pourcentages|somme géométrique|inconnue/i.test(t ?? '')), `lanceur : l'héritier principal « Suite géométrique » est coché, seul de ses héritiers (${coche.slice(0, 5).join(' | ')})`)
     await page.locator('label.lanceur-etape').filter({ hasText: /Somme géométrique/ }).first().click()
     await page.waitForFunction(() => /4 diapos annotées dans ces points/.test(document.body.innerText), null, { timeout: 10000 }).catch(() => {})
     const texte4 = await page.locator('.lanceur-projection').innerText().catch(() => '')
