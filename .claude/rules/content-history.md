@@ -5680,6 +5680,7 @@ exponentielles » (autre worktree) : dans les fichiers partagés, seuls les lien
   Non corrigé (composant requis) : `unitCircleArc` n'a aucun champ d'étiquette (« x » sort du cadre à gauche, pas de nom
   d'axes) ; `setMapping` n'a que les noms A ⁄ B ; dans un `illustrationGroup`, un `curvePlot` large est réduit à ~25 % sur
   téléphone (étiquettes de 3 px). Captures avant ⁄ après : `finitions2/graphes-6e6h/{avant,apres,montages}`.
+- 19/12/2026 (chantier « composants ») : trois cercles d'arcfonctions (point « définir les arcfonctions ») avec axes « cos » ⁄ « sin » (⁄ « tan ») fléchés et nommés, « x » dans le cadre et, pour arctan, sur la tangente (props `axisNames`, `valueLabelOffset`, `valueLabel` de `unitCircleArc`) ; mini-graphes du test de la droite horizontale lisibles sur téléphone (groupe en une colonne, format compact) et « y = 0,5 » de la parabole posé près de l'axe (la courbe le barrait). `purs-reciproques.mjs` : retouches visuelles `cyclometriques:15` et `reciproque:8` déclarées (1 066 vérifications, 0 échec).
 
 ## 6e (6h), Chapitre 2 — Fonctions exponentielles : redécoupage en 12 points sur les synthèses du manuel (17/12/2026)
 
@@ -6700,6 +6701,7 @@ en 3 ; `parametres`, 34 blocs, en 6 ; `equations`, 41 blocs, en 3 ; `modeliser`,
     tous les x des six réglages, 0 `NaN` ⁄ `Infinity` ⁄ `$` dans le Shadow DOM, 0 erreur console ; `purs-composees.mjs` (610),
     `navigateur-composees.mjs` (33), `chapitre.mjs` `CHAPITRE_VERIF=composees` (255), build complet (144 pages), guide
     (`verif-guide` 1 417, `verif-contenu` 539, `verif-galeries` 225).
+- 19/12/2026 (chantier « composants ») : flèches d'axes revenues dans les figures des points 9 et suivants (id de marqueur unique par figure, `illustration-components.md`) ; « r = 15 » de la grande roue (point 17) enfin dessiné (rayon + étiquette sans secteur, `CircleDiagram`) ; 2 px de défilement des formules à indice final supprimés et air autour des `\dfrac` en ligne (points 13, 15 ; `cote-eleve.md`). Aucun texte du chapitre changé.
 ## 5e (4h), Chapitre 3 — Suites : redécoupage en 14 points sur les synthèses du manuel (19/12/2026)
 
 Dix-huitième chapitre redécoupé (même mécanisme, `content-authoring.md`, « Redécouper un chapitre »), quatrième de la 5e (4h).

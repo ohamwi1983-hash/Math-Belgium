@@ -85,6 +85,20 @@ En place dans `index.css` (valeurs changées sur place, rien de réordonné) et 
   droite / à gauche (`lecture.css` § 4, `mask-image`, écran seulement). Mesure regroupée (≤ 1 fois par
   150 ms) après changement du DOM, redimensionnement, réglage, polices. **Jamais au pré-rendu** :
   `scripts/prerender.mjs` pose `window.__prerendu` (`addInitScript`).
+- Indice ⁄ exposant EN FIN de formule (19/12/2026) : la cellule de 2 px de KaTeX (`vlist-s`, compensée par −2 px) dépassait
+  de `.math-inline` → 226 formules sur 2 640 (5 chapitres) défilaient de 2 px et devenaient chacune un ARRÊT DE TABULATION
+  (zone qui défile atteignable au clavier dans Chrome). `index.css` (écran, hors projection) : `content-box` + 2 px de marge
+  intérieure à droite compensés par −2 px → mêmes positions de toutes les formules (68 points × 390 ⁄ 1 280 px), 2 débords
+  restants (vraies formules trop larges).
+- Formule en ligne HAUTE (`\dfrac`, repérée par `.mfrac .pstrut + .mord` ; un `\frac` en ligne est en petite taille) : 0,25 em
+  d'air en haut et en bas (`margin-block: -0.25em` au lieu de −0,5 em), écran seulement, hors projection ; hauteurs des
+  blocs SANS fraction identiques (mesuré, 4 points × 390 ⁄ 1 280 px) ; une page avec beaucoup de fractions s'allonge
+  (≈ +3 %, 5e (4h) « Trigonométrie » point 13).
+- Générateurs : la ponctuation qui suit une formule (« f(x) = x + 1, g(x) = … ») ne commence plus une ligne —
+  `KatexAccessible.tsx::collerFinFormule` enveloppe le DERNIER bloc KaTeX (`.katex-base`) dans un `<span>` en `nowrap`
+  (Chrome coupe après une boîte `inline-block` selon le `white-space` de son parent ; envelopper formule + virgule ne suffit
+  pas, tout mettre en `nowrap` empêche les coupures internes et fait déborder). Aucun texte ajouté : lecture en mots, voix et
+  papier inchangés ; vaut pour tous les rendus de fragments (ils passent tous par `InlineMath`).
 - Outils du chapitre (« Lecture · Feuilles · Imprimer ») en 12,5 px, passent sous « Ce chapitre » si
   besoin (`.lecture-entete { flex-wrap: wrap }`).
 
