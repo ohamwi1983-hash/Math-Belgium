@@ -2984,10 +2984,9 @@ export const limitesAsymptotes: ChapterContent = {
         'une limite en $+\\infty$. Une asymptote horizontale, c\'est un plafond ou un plancher ' +
         'théorique. Écris $f(x)=b+\\dfrac{a}{x+p}$ (avec $p>0$) par division euclidienne. Tu obtiens à la ' +
         'fois la valeur à long terme $b$ et le sens : croissance si $a<0$, régression si $a>0$.',
-      '**Étude complète** — domaine, puis point vide ou vraie asymptote verticale (test du ' +
-        'numérateur). Ensuite les degrés (horizontale ou oblique), les limites à chaque borne, et la ' +
-        'synthèse. Vérifie toujours le numérateur avant de conclure à une vraie ' +
-        'asymptote verticale. Une courbe peut croiser son asymptote horizontale ou oblique, là ' +
+      '**Étude complète** — domaine, puis point vide ou vraie asymptote verticale (limite en chaque ' +
+        'valeur exclue, après simplification). Ensuite les degrés (horizontale ou oblique), les limites à chaque borne, et la ' +
+        'synthèse. Une courbe peut croiser son asymptote horizontale ou oblique, là ' +
         'où le reste de la division euclidienne s\'annule. À l\'inverse, tu sais construire ' +
         'une fonction à partir de ses asymptotes : $f(x)=ax+b+\\dfrac{1}{x-r}$.',
     ],
