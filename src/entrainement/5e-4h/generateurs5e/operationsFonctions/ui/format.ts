@@ -172,7 +172,7 @@ export function mode(e: E, p: P): ModeEcran {
     return { type: "ensemble", prefixApercu: `${domL(nomL(e))}=` };
   }
   if (p === "zeros") return { type: "champs", champs: [{ label: "Zéro", labelLatex: "x=", placeholder: "ex : −7/2", saisie: { type: "liste", ajouter: "+ Ajouter un zéro", aucune: { libelle: "Aucun zéro", auMoinsUne: "Au moins un zéro", valeur: "aucun" } } }] };
-  if (p === "expression" && e.variante === "expressions") return { type: "champs", champs: [{ label: "Expression", labelLatex: `${appelL(COMB_L[e.combinaison])}=`, placeholder: "ex : 3x^2 − √x ou 3x^2 − sqrt(x)", apercu: true, aideSaisie: aideSaisie({ racine: true, puissance: true }) }] };
+  if (p === "expression" && e.variante === "expressions") return { type: "champs", champs: [{ label: "Expression", labelLatex: `${appelL(COMB_L[e.combinaison])}=`, placeholder: "ex : 3x^2 − √x", apercu: true, aideSaisie: aideSaisie({ racine: true, puissance: true }) }] };
   if (e.variante === "graphes") {
     const x = p === "somme" ? e.xSomme : p === "produit" ? e.xProduit : e.xQuotient;
     const nom = p === "somme" ? "f+g" : p === "produit" ? "f\\cdot g" : "\\dfrac{f}{g}";
@@ -198,7 +198,9 @@ export function aide1(e: E, p: P): AideEcran {
       if (e.variante === "domaines") return { texte: [tx("Un quotient est nul exactement quand son numérateur est nul et son dénominateur ne l'est pas.")] };
       return { texte: [tx("Résous l'équation « expression = 0 », puis garde seulement les solutions qui sont dans le domaine.")] };
     case "expression":
-      return { texte: [tx(`On remplace chaque fonction par son expression ${COURS} :`)], latex: "(f+g)(x)=f(x)+g(x)\\qquad (f\\cdot g)(x)=f(x)\\cdot g(x)\\qquad \\left(\\dfrac{f}{g}\\right)(x)=\\dfrac{f(x)}{g(x)}" };
+      // Trois définitions en fragments EN LIGNE (une formule par fragment) : la ligne se coupe entre elles à 390 px ; en un seul
+      // bloc `latex` (56gen66), la troisième sortait de l'écran.
+      return { texte: [tx(`On remplace chaque fonction par son expression ${COURS} : `), lx("(f+g)(x)=f(x)+g(x)"), tx(", "), lx("(f\\cdot g)(x)=f(x)\\cdot g(x)"), tx(" et "), lx("\\left(\\dfrac{f}{g}\\right)(x)=\\dfrac{f(x)}{g(x)}"), tx(".")] };
     case "somme":
     case "produit":
     case "quotient":
