@@ -5663,6 +5663,23 @@ exponentielles » (autre worktree) : dans les fichiers partagés, seuls les lien
   nouveaux ids ; tous à 0 échec), `verif-espace/verif.mjs` (382) et `verif-pas-compris.mjs` (867)
   sur un build de test, `verif-guide` (1 417), `verif-contenu` (539), `verif-galeries` (225), `npm run build` complet (144 pages).
   Carte « avant » : le `dist-avant` du redécoupage des exponentielles (même commit de base `0924571e`), recopié.
+- **Figures complétées (19/12/2026)** — demande du professeur : « les graphes manquent énormément de données de base ». 41 figures
+  inventoriées (point, rang, ce qui manque), 31 retouchées, sans changer aucun texte ni aucune légende, aucun composant (un autre
+  agent corrigeait les flèches d'axes) : noms d'axes partout (« x », « y » ou la grandeur) ; points particuliers MARQUÉS avec
+  leurs coordonnées EXACTES (extrémités de arcsin (−1 ; −π⁄2), (1 ; π⁄2), de arccos (−1 ; π), (1 ; 0), restrictions de sin et
+  cos, couples symétriques (a ; b) ⁄ (b ; a), points cités par le texte voisin, max ⁄ min (1 ; π⁄4 − 1⁄2)) ; chaque courbe
+  nommée dans sa couleur quand il y en a plusieurs (f, f⁻¹, sin, arcsin, y = √x…), la droite y = x toujours nommée ; asymptotes
+  nommées (x = 1, y = 1, x = ±π⁄2, y = ±π⁄2, obliques) ; graduations qui ne touchent plus une courbe ni un pointillé (une
+  graduation posée SUR une asymptote ou sur un zéro de la courbe est retirée ou remplacée par un `textLabels` à côté). Les
+  figures où y = x est tracée sont en REPÈRE ORTHONORMÉ dans le cadre large (540 × 230 : étendue en x = 2,35 × étendue en y) :
+  la diagonale fait 45° et le reflet se voit. Schéma de l'angle de vue : sans axes (une scène, pas un graphe), distance « x »
+  nommée. `purs-reciproques.mjs` : `RETOUCHES_VISUELLES` (21 blocs ; 2 autres déjà dans `RETOUCHES`, description complétée).
+  Méthode : un banc hors du site (rendu `renderToStaticMarkup` des composants, Playwright) mesure chaque étiquette (boîte
+  `getBBox`) contre les traits échantillonnés et les autres étiquettes, et cherche le plus petit déplacement libre — à
+  reprendre pour tout chapitre à figures chargées (outils dans le dossier de travail `finitions2/graphes-6e6h/outils/`).
+  Non corrigé (composant requis) : `unitCircleArc` n'a aucun champ d'étiquette (« x » sort du cadre à gauche, pas de nom
+  d'axes) ; `setMapping` n'a que les noms A ⁄ B ; dans un `illustrationGroup`, un `curvePlot` large est réduit à ~25 % sur
+  téléphone (étiquettes de 3 px). Captures avant ⁄ après : `finitions2/graphes-6e6h/{avant,apres,montages}`.
 
 ## 6e (6h), Chapitre 2 — Fonctions exponentielles : redécoupage en 12 points sur les synthèses du manuel (17/12/2026)
 

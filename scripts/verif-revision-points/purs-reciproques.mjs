@@ -8,7 +8,7 @@
 //   node scripts/verif-revision-points/purs-reciproques.mjs [commit-de-reference]   (défaut : 0924571e, chapitre d'avant)
 //
 // (a) CONTENU : chaque bloc et chaque carte d'avant est retrouvé à sa place, IDENTIQUE (JSON), sauf les textes retouchés à
-//     dessein (`RETOUCHES`, formules `$…$` gardées) ; questions « Formule », démonstrations et compréhension retrouvées.
+//     dessein (`RETOUCHES`, formules `$…$` gardées) ou les figures complétées (`RETOUCHES_VISUELLES`, 19/12/2026) ; questions « Formule », démonstrations et compréhension retrouvées.
 // (b) DONNÉES GARDÉES : progression, cartes, dernière étape, « pas encore compris », plan de révision, projection,
 //     annotations, impression, carnet, ordre des points, plans d'évaluation, corrections du cours, signalements.
 import { execFileSync } from 'node:child_process'
@@ -47,9 +47,9 @@ const ORDRE_CHANGE = new Set(['trouver-reciproque'])
 // JAMAIS renommés : leur texte est la clé des sous-parties cochées dans le carnet (`ancien/slug-du-titre`).
 const RETOUCHES = new Map([
   [`${RE}:24`, 'graphe de la réciproque : « L\'échange du domaine et de l\'image (point [[#definir-reciproque]]) » (au lieu de « Cet échange »)'],
-  [`${RE}:38`, 'retour sur y = x² : « vu au point [[#definir-reciproque]] » (au lieu de « plus haut ») et x³ « (sa réciproque est dérivée au point [[#deriver-reciproque]]) » (au lieu de « vue plus bas »)'],
+  [`${RE}:38`, 'retour sur y = x² : « vu au point [[#definir-reciproque]] » (au lieu de « plus haut ») et x³ « (sa réciproque est dérivée au point [[#deriver-reciproque]]) » (au lieu de « vue plus bas ») ; figures (19/12/2026) : repères orthonormés, courbes et y = x nommées, graduations en y'],
   [`${RE}:43`, 'pente qui s\'inverse : « Tu as vu au point [[#trouver-reciproque]] » (au lieu de « Tu viens de voir »)'],
-  [`${RE}:51`, 'bras robotisé : « (tu les verras à partir du point [[#definir-arcfonctions]]) » (au lieu de « au point suivant »)'],
+  [`${RE}:51`, 'bras robotisé : « (tu les verras à partir du point [[#definir-arcfonctions]]) » (au lieu de « au point suivant ») ; figure (19/12/2026) : graduations ±1, étiquette « direct » dégagée de la courbe'],
   [`${CY}:3`, 'pourquoi restreindre : injectivité « point [[#definir-reciproque]] », restriction « point [[#restreindre-domaine]] »'],
   [`${CY}:9`, 'Herschel : notation f⁻¹ « point [[#definir-reciproque]] »'],
   [`${CY}:10`, 'miroir : « point [[#trouver-reciproque]] »'],
@@ -65,6 +65,33 @@ const RETOUCHES = new Map([
   [`${DE}:12`, 'dérivée de arctan : théorème « point [[#deriver-reciproque]] »'],
   [`${DE}:14`, 'ordre du raisonnement : théorème « point [[#deriver-reciproque]] »'],
 ])
+// Figures complétées à dessein (19/12/2026, « les graphes manquent de données de base ») : noms des axes, points
+// particuliers et leurs coordonnées exactes, nom de chaque courbe, asymptotes nommées, repère orthonormé pour y = x,
+// étiquettes déplacées pour ne rien chevaucher. Même sorte de bloc, mêmes formules (légendes inchangées).
+const RETOUCHES_VISUELLES = new Map([
+  [`${RE}:8`, 'test de la droite horizontale (deux mini-graphes) : axes x ⁄ y, droite « y = 0,5 » nommée'],
+  [`${RE}:19`, 'x² et sa relation réciproque : repère orthonormé, points (1 ; 1) et (1 ; −1), courbes et y = x nommées'],
+  [`${RE}:26`, 'f(x) = 2x + 1 et f⁻¹ : repère orthonormé, points (1 ; 3) et (3 ; 1), f, f⁻¹ et y = x nommées'],
+  [`${RE}:40`, 'trinôme restreint : « (2 ; −3) » sous le sommet, f, f⁻¹ et y = x nommées'],
+  [`${RE}:48`, 'vérification croisée : repère orthonormé, asymptotes x = 1 et y = 1, courbes et points nommés sans chevauchement'],
+  [`${RE}:49`, 'x³ + x : f, f⁻¹, y = x et les deux pentes (4 et 1⁄4) nommées'],
+  [`${CY}:4`, 'sin restreint : axes, graduations ±1, points (−π⁄2 ; −1) et (π⁄2 ; 1), sin nommé'],
+  [`${CY}:5`, 'cos restreint : axes, points (0 ; 1) et (π ; −1), cos nommé, « 0 » retiré (sur l\'axe)'],
+  [`${CY}:6`, 'tan restreint : trois branches seulement, asymptotes x = ±π⁄2 nommées, tan nommée'],
+  [`${CY}:11`, 'sin et arcsin : repère orthonormé, quatre points nommés, sin, arcsin et y = x nommées'],
+  [`${CY}:21`, 'arcsin : points (−1 ; −π⁄2) et (1 ; π⁄2)'],
+  [`${CY}:22`, 'arccos : points (−1 ; π) et (1 ; 0)'],
+  [`${CY}:23`, 'arctan : noms des asymptotes dégagés de la courbe et des pointillés'],
+  [`${CY}:43`, 'arcsin(sin 5π⁄6) : arc vert rapproché du cercle (il touchait « π⁄6 »)'],
+  [`${CY}:50`, 'réfraction : arc de θ₂ agrandi (l\'étiquette touchait le rayon)'],
+  [`${DE}:21`, 'angle de vue : schéma sans axes, distance x nommée, étiquettes dans le cadre ; graphe : graduations en θ'],
+  [`${GR}:5`, 'trois arcfonctions : asymptotes y = ±π⁄2 tracées et nommées, graduations ±π⁄2 dégagées'],
+  [`${GR}:9`, 'π⁄2 + 2·arcsin(x − 1) : centre (1 ; π⁄2) nommé, « (2 ; 3π⁄2) » dégagé de la courbe'],
+  [`${GR}:10`, 'π⁄2 − 2·arctan(x + 1) : asymptotes nommées, centre (−1 ; π⁄2) nommé, graduations dégagées'],
+  [`${ET}:5`, 'arctan(x) − x⁄2 : max et min avec leurs coordonnées exactes, asymptotes obliques nommées'],
+  [`${ET}:8`, 'x·arctan(x) : origine (0 ; 0) et asymptotes obliques nommées'],
+])
+const formulesRecollees = (x) => [...JSON.stringify(x).matchAll(/\$([^$]+)\$/g)].map((m) => m[1]).join('').replace(/\s+/g, '')
 // Blocs nouveaux attendus (place après le redécoupage).
 const NOUVEAUX = [
   'definir-reciproque:8',
@@ -133,6 +160,7 @@ try {
   let blocsCompares = 0
   let identiques = 0
   const retouches = []
+  const retouchesVisuelles = []
   for (const s of avant.sections) {
     s.blocks.forEach((b, i) => {
       const place = cp.blocActuel(apres, s.id, i)
@@ -144,6 +172,11 @@ try {
       if (JSON.stringify(nouveau) === JSON.stringify(b)) {
         identiques++
         verifier(!RETOUCHES.has(cle), `${cle} : retouche annoncée mais bloc identique`)
+        verifier(!RETOUCHES_VISUELLES.has(cle), `${cle} : retouche visuelle annoncée mais bloc identique`)
+      } else if (RETOUCHES_VISUELLES.has(cle) && !RETOUCHES.has(cle)) {
+        egal(formulesRecollees(nouveau), formulesRecollees(b), `${cle} : mêmes formules, une fois recollées`)
+        egal(nouveau.kind, b.kind, `${cle} : même sorte de bloc`)
+        retouchesVisuelles.push(cle)
       } else {
         verifier(RETOUCHES.has(cle), `${cle} → ${place.section}:${place.rang} : bloc changé sans raison annoncée\n    avant ${JSON.stringify(b).slice(0, 400)}\n    après ${JSON.stringify(nouveau).slice(0, 400)}`)
         egal(formules(nouveau), formules(b), `${cle} : mêmes formules`)
@@ -169,6 +202,7 @@ try {
     }
   }
   egal(RETOUCHES.size, retouches.length, 'toutes les retouches annoncées sont faites')
+  egal(RETOUCHES_VISUELLES.size, retouchesVisuelles.length, 'toutes les retouches visuelles annoncées sont faites')
   const places = new Set()
   for (const s of avant.sections)
     s.blocks.forEach((_, i) => {
@@ -393,7 +427,7 @@ try {
   egal(cc.traduireCibleCorrection(apres, `s:${RE}/cartes/3/question`), 's:trouver-reciproque/cartes/1/question', 'correction : carte')
   egal(cc.traduireCibleCorrection(apres, `s:${EQ}/blocks/3/text`), `s:${EQ}/blocks/3/text`, 'correction : point gardé')
 
-  console.log(`Contenu : ${blocsCompares} blocs d'avant retrouvés (${identiques} identiques, ${retouches.length} retouchés à dessein), ${ajoutes.length} blocs nouveaux.`)
+  console.log(`Contenu : ${blocsCompares} blocs d'avant retrouvés (${identiques} identiques, ${retouches.length} retouchés à dessein, ${retouchesVisuelles.length} figures complétées), ${ajoutes.length} blocs nouveaux.`)
   for (const x of retouches) console.log(`  retouché : ${x}`)
   for (const x of ajoutes) console.log(`  nouveau  : ${x} (${sectionApres(x.split(':')[0]).blocks[Number(x.split(':')[1])].kind})`)
 } finally {
