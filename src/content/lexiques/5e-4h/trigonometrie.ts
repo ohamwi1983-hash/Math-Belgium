@@ -402,7 +402,7 @@ export const lexiqueTrigonometrie: MotDuCours[] = [
   {
     mot: 'mesure principale',
     formes: ['mesures principales'],
-    definition: "La seule mesure d'un angle orienté qui est dans l'intervalle $]-\\pi\\,;\\pi]$.",
+    definition: "La seule mesure d'un angle orienté qui est dans l'intervalle $]{-\\pi}\\,;\\pi]$.",
     exemple: 'La mesure principale de $\\dfrac{23\\pi}{6}$ est $-\\dfrac{\\pi}{6}$.',
     etape: 'cercle-trigonometrique',
   },

@@ -13,7 +13,7 @@
  *  B. élève avec le code d'une page de classe publiée AVANT (interro sur l'ancien point 4, séance sur les anciens points 4
  *     et 1, ordre des points « parametres » en tête, « polygones » masqué) : lien d'étape → bon point, ordre, plan ;
  *  C. professeur : séance du carnet sur les anciens points 4 et 1, ordre des points (0023), annotations de projection (0020)
- *     sur l'ancien point 4 (titre, « L'essentiel », la courbe de sin) → progression de la classe, ordre de la page, lanceur
+ *     sur l'ancien point 4 (titre, « L'essentiel », l'atelier du cercle relié au graphique) → progression de la classe, ordre de la page, lanceur
  *     `?etape=parametres` (héritier principal coché ; 2 puis 3 diapos annotées).
  * 0 erreur console partout.
  */
@@ -86,9 +86,9 @@ function tables() {
       chapitre: CLE,
       classe_cle: C5A,
       format: 'json',
-      // Titre et « L'essentiel » de l'ancien point (→ parametres-sinusoide) ; courbe de sin (bloc 15 → fonction-sinus:5 ;
-      // une figure est une diapo).
-      donnees: JSON.stringify({ v: 1, pages: [[`d:${P}:titre`, [trait('t1')]], [`d:${P}:essentiel`, [trait('t2')]], [`d:${P}:15`, [trait('t3')]]], blanches: {}, vues: {}, fond: 'uni', maj: Date.parse('2026-11-25T09:00:00+01:00') }),
+      // Titre et « L'essentiel » de l'ancien point (→ parametres-sinusoide) ; atelier « cercle relié au graphique » (bloc 18 →
+      // fonction-sinus:8 ; un atelier est une diapo, alors que la première figure d'un point passe dans la diapo « L'essentiel »).
+      donnees: JSON.stringify({ v: 1, pages: [[`d:${P}:titre`, [trait('t1')]], [`d:${P}:essentiel`, [trait('t2')]], [`d:${P}:18`, [trait('t3')]]], blanches: {}, vues: {}, fond: 'uni', maj: Date.parse('2026-11-25T09:00:00+01:00') }),
       version: 1,
       maj: '2026-11-25T09:00:00+01:00',
     },

@@ -6,15 +6,15 @@ export const CONTENU: ResumeContenu = {
  "chiffres": {
   "annees": 5,
   "chapitres": 41,
-  "points": 503,
+  "points": 513,
   "exercices": 650,
   "quiz": 35,
   "ateliers": 293,
-  "exemples": 1565,
+  "exemples": 1572,
   "demonstrations": 403,
-  "cartes": 1739,
-  "mots": 2148,
-  "figures": 807
+  "cartes": 1765,
+  "mots": 2153,
+  "figures": 808
  },
  "annees": [
   {
@@ -120,12 +120,12 @@ export const CONTENU: ResumeContenu = {
     {
      "slug": "trigonometrie",
      "titre": "Trigonométrie",
-     "points": 8,
+     "points": 18,
      "exercices": 17,
      "ateliers": 14,
-     "exemples": 24,
-     "cartes": 30,
-     "mots": 56
+     "exemples": 31,
+     "cartes": 56,
+     "mots": 61
     },
     {
      "slug": "suites",

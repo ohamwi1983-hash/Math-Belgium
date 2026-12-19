@@ -2244,7 +2244,7 @@ const ENONCES_DEMONSTRATION: Record<string, Record<string, EntreeEnonceDemonstra
     { cle: "le rayon d'un plat cassé", enonce: "Un archéologue trouve un morceau d'un plat rond. Une corde du plat mesure $24\\text{ cm}$ et sa flèche (la distance entre le milieu de la corde et le bord) vaut $4\\text{ cm}$. Calcule le rayon du plat." },
   ],
   'cercle-trigonometrique': [
-    { cle: 'mesures principales', enonce: "Donne la mesure principale de $\\dfrac{23\\pi}{6}$, de $\\dfrac{11\\pi}{4}$ et de $-\\dfrac{7\\pi}{3}$ (leur mesure dans $]-\\pi\\,;\\pi]$)." },
+    { cle: 'mesures principales', enonce: "Donne la mesure principale de $\\dfrac{23\\pi}{6}$, de $\\dfrac{11\\pi}{4}$ et de $-\\dfrac{7\\pi}{3}$ (leur mesure dans $]{-\\pi}\\,;\\pi]$)." },
   ],
   'valeurs-exactes': [
     { cle: 'valeurs exactes par symétrie', enonce: "Utilise les angles associés pour donner la valeur exacte de $\\cos\\dfrac{5\\pi}{6}$, de $\\sin\\left(-\\dfrac{2\\pi}{3}\\right)$ et de $\\cos\\dfrac{4\\pi}{3}$. Vérifie les signes sur le cercle trigonométrique." },

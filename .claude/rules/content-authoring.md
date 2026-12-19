@@ -334,7 +334,7 @@ Leçons du deuxième redécoupage (6e (6h) « Nombres complexes », 9 → 15 poi
 - renvois des générateurs : réattribuer PAR SENS (une addition vers le point « addition », un quotient vers « inverse et
   quotient »), pas par simple décalage de numéro — y compris les renvois groupés (`cours(n)` de 6gen42) ;
 - tests par chapitre : copier `purs.mjs` / `navigateur.mjs` en `purs-<chapitre>.mjs` / `navigateur-<chapitre>.mjs` (ceux
-  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`, `integrales`, `combinatoire`, `variables-aleatoires`, `lieux`, `coniques`, `logarithmes`, `reciproques`, `exponentielles`, `geometrie-analytique`, `geometrie-espace`, `second-degre`, `equations-second-degre`, `fonctions-reference`, `statistique`, `limites`, `derivees`, `composees`) et découpe
+  du 4e restent valables) ; `chapitre.mjs` lit `CHAPITRE_VERIF` (`4e` par défaut, `complexes`, `probabilites`, `integrales`, `combinatoire`, `variables-aleatoires`, `lieux`, `coniques`, `logarithmes`, `reciproques`, `exponentielles`, `geometrie-analytique`, `geometrie-espace`, `second-degre`, `equations-second-degre`, `fonctions-reference`, `statistique`, `limites`, `derivees`, `composees`, `trigo`) et découpe
   les captures en tranches de 7 500 px.
 
 Leçons du troisième redécoupage (6e (6h) « Les probabilités », 4 → 12 points, 3 anciens points éclatés sur 4) :
@@ -692,6 +692,33 @@ Leçons du redécoupage du 5e (4h) « Fonctions : rappels et compléments » (in
 - lecture en mots : `(f + g)(x)` se lisait « …, fin de parenthèse, fois x » ; une notation nouvelle d'un chapitre se relit avec
   `lireFormule` (règle `operationDeFonctions` ajoutée, cas figés dans `lecture-formules-cas.json`) ;
 - `chapitre.mjs` : `CHAPITRE_VERIF=composees` (option `ouvrir`).
+
+Leçons du redécoupage du 5e (4h) « Trigonométrie » (8 → 18 points, 4 anciens points éclatés, 19/12/2026) :
+- les ids « naturels » peuvent déjà appartenir à une COPIE d'une autre année (5e (6h) « Fonctions trigonométriques » : `encadrer-pi` ;
+  « Équations et inéquations trigonométriques » : `equations-elementaires`) : comparer la liste des sections des copies avant d'écrire
+  (`encadrer-nombre-pi`, `equations-de-base`). Un script qui renomme ou déplace des clés dans `evaluationPayload.ts` se limite au BLOC
+  du chapitre (les copies 5e (6h) ont les mêmes clés de points dans leurs propres blocs) ;
+- des blocs qui présentent plusieurs objets du manuel ENSEMBLE (tableau sin ⁄ cos ⁄ tan, une vidéo) mais en gardant un bloc par objet
+  (une courbe par fonction) permettent un point par objet (S5, S6, S7) : le bloc commun reste au PREMIER (la fonction sinus) et les
+  autres points commencent par un paragraphe nouveau qui dit leur objet ; un point très court est permis s'il correspond à une synthèse ;
+- l'ordre du site prime quand ses blocs l'exigent : les équations restent AVANT la modélisation (l'inéquation et le choix de φ s'en
+  servent), même si le manuel met S10 avant S11 ;
+- une clé d'`ENONCES_DEMONSTRATION` qui contient une apostrophe s'écrit entre guillemets doubles (`cle: "le rayon d'un plat cassé"`) :
+  un script Python qui écrit `'…'` casse le fichier (seul `tsc` le voit) ;
+- une fonction de renvoi qui CALCULE le numéro par variante (`sectionCours(e)` du détective 5gen50) se suit comme une constante : une
+  branche par notion désormais séparée (équation → 15, produit nul → 16) ;
+- un tableau-aiguillage (« Quelle méthode ? », colonne « exemple de référence ») qui part dans un autre point que ses exemples reçoit
+  « (point [[#…]]) » dans ses cellules (retouche annoncée) ;
+- un même thème vrai ⁄ faux sur un point GARDÉ et sur un ancien point (`geometrieEtModelisation` : `geometrie-cercle` et `modeliser`) :
+  seule la ligne de l'ancien point suit son héritier (libellé explicite), celle du point gardé ne bouge pas ;
+- vocabulaire du manuel qui contredit celui du site (S10 : « phase à l'origine » pour φ, « déphasage » pour −φ⁄ω en secondes) : garder
+  les mots du site et ajouter une mise en garde qui dit ce que l'élève lira ailleurs ;
+- figures : sur une courbe de sin ET de cos, chaque graduation multiple de $\dfrac{\pi}{2}$ est un zéro de l'une des deux, et l'étiquette
+  posée sous l'axe touche une courbe ; étiquettes vides (`xTickLabels: { [x]: '' }`) et `textLabels` posés à la main dans le quart
+  vide, à gauche de la graduation. Sur un `circleAngles` avec `horizontalLine`, les étiquettes des points sont barrées par la droite :
+  les mettre en `freeLabels`, sous la droite et hors du cercle. L'intervalle $]-\pi\,;\pi]$ s'écrit `]{-\pi}\,;\pi]` (sinon KaTeX
+  lit « − » comme une soustraction et l'espace : « ] − π ; π] ») ;
+- `chapitre.mjs` : `CHAPITRE_VERIF=trigo` (option `ouvrir`).
 
 ## Chapitres autonomes : jamais de numéro de chapitre, liens nommés, champ `utilise`
 

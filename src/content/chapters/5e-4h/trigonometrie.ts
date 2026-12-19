@@ -1002,7 +1002,7 @@ export const trigonometrie: ChapterContent = {
             R`La **flèche** est la distance entre le milieu de cette corde et le bord du plat : elle vaut $4\text{ cm}$. Quel était le rayon du plat ?`,
           steps: [
             { tag: 'M milieu de la corde [AB] : le triangle OMA est rectangle en M', text: R`$|MA| = \dfrac{24}{2} = 12\text{ cm}$ et $|OM| = r - 4$` },
-            { tag: 'Pythagore dans le triangle OMA', text: R`$(r-4)^2 + 12^2 = r^2 \iff r^2 - 8r + 16 + 144 = r^2 \iff 8r = 160$` },
+            { tag: 'Pythagore dans le triangle OMA', text: R`$(r-4)^2 + 12^2 = r^2$, donc $r^2 - 8r + 16 + 144 = r^2$ et $8r = 160$` },
           ],
           result: { tag: 'rayon du plat', text: R`$r = 20\text{ cm}$ : le plat mesurait $40\text{ cm}$ de diamètre.` },
         },
@@ -1017,18 +1017,18 @@ export const trigonometrie: ChapterContent = {
       partie: 'Le cercle trigonométrique',
       essentiel: [
         R`Le cercle trigonométrique a un rayon 1 et un sens positif. Le point image de $x$ a pour coordonnées $(\cos x\,;\sin x)$.`,
-        R`Les réels $x + 2k\pi$ ($k \in \mathbb{Z}$) ont tous le même point image : ce sont les mesures d'un même angle orienté. Sa mesure principale est celle qui est dans $]-\pi\,;\pi]$.`,
+        R`Les réels $x + 2k\pi$ ($k \in \mathbb{Z}$) ont tous le même point image : ce sont les mesures d'un même angle orienté. Sa mesure principale est celle qui est dans $]{-\pi}\,;\pi]$.`,
       ],
       enTroisPhrases: [
         R`On enroule la droite des réels autour d'un cercle de rayon 1.`,
         R`Le point image de $x$ a pour coordonnées $(\cos x\,;\sin x)$.`,
-        R`Un angle orienté a une infinité de mesures, mais une seule mesure principale, dans $]-\pi\,;\pi]$.`,
+        R`Un angle orienté a une infinité de mesures, mais une seule mesure principale, dans $]{-\pi}\,;\pi]$.`,
       ],
       origineBlocs: ['parametres:0', 'parametres:3', 'parametres:4', 'parametres:5', 'parametres:6', null, null, null],
       origineCartes: [null, null, null],
       cartes: [
-        { question: R`Quelle est la mesure principale de $\dfrac{23\pi}{6}$ ?`, reponse: R`$\dfrac{23\pi}{6} - 4\pi = -\dfrac{\pi}{6}$, qui est bien dans $]-\pi\,;\pi]$.` },
-        { question: R`Vrai ou faux : la mesure principale est toujours dans $[0\,;2\pi[$.`, reponse: R`Faux : elle est dans $]-\pi\,;\pi]$. Par exemple, celle de $\dfrac{3\pi}{2}$ est $-\dfrac{\pi}{2}$.` },
+        { question: R`Quelle est la mesure principale de $\dfrac{23\pi}{6}$ ?`, reponse: R`$\dfrac{23\pi}{6} - 4\pi = -\dfrac{\pi}{6}$, qui est bien dans $]{-\pi}\,;\pi]$.` },
+        { question: R`Vrai ou faux : la mesure principale est toujours dans $[0\,;2\pi[$.`, reponse: R`Faux : elle est dans $]{-\pi}\,;\pi]$. Par exemple, celle de $\dfrac{3\pi}{2}$ est $-\dfrac{\pi}{2}$.` },
         { question: R`Pourquoi $x$ et $x + 2\pi$ ont-ils le même point image ?`, reponse: R`Le cercle a pour périmètre $2\pi$ : ajouter $2\pi$, c'est faire un tour de plus.` },
       ],
       blocks: [
@@ -1078,7 +1078,7 @@ export const trigonometrie: ChapterContent = {
           items: [
             R`Prends le point $A(1\,;0)$ et un point M du cercle trigonométrique. Les rayons [OA] et [OM] forment un **angle orienté** : on va de A vers M, en tournant dans le sens positif.`,
             R`Si l'arc parcouru de A à M mesure $x$, alors $x$ est une mesure de cet angle, en radians. Chaque tour en plus ajoute $2\pi$. Les nombres $x + 2k\pi$, avec $k$ entier ($k \in \mathbb{Z}$), sont toutes les mesures du même angle.`,
-            R`Parmi toutes ces mesures, une seule est dans l'intervalle $]-\pi\,;\pi]$. C'est la **mesure principale** de l'angle.`,
+            R`Parmi toutes ces mesures, une seule est dans l'intervalle $]{-\pi}\,;\pi]$. C'est la **mesure principale** de l'angle.`,
           ],
         },
         {
@@ -1086,7 +1086,7 @@ export const trigonometrie: ChapterContent = {
           badge: 'mesures principales — enlever ou ajouter des tours',
           formula: R`Donne la mesure principale de $\dfrac{23\pi}{6}$, de $\dfrac{11\pi}{4}$ et de $-\dfrac{7\pi}{3}$.`,
           steps: [
-            { tag: '23π⁄6 : enlever deux tours (4π)', text: R`$\dfrac{23\pi}{6} - 4\pi = \dfrac{23\pi - 24\pi}{6} = -\dfrac{\pi}{6}$` },
+            { tag: '23π⁄6 : enlever deux tours (4π)', text: R`$\dfrac{23\pi}{6} - 4\pi = \dfrac{23\pi - 24\pi}{6}$, soit $-\dfrac{\pi}{6}$` },
             { tag: '11π⁄4 : enlever un tour (2π)', text: R`$\dfrac{11\pi}{4} - 2\pi = \dfrac{11\pi - 8\pi}{4} = \dfrac{3\pi}{4}$` },
             { tag: '−7π⁄3 : ajouter un tour (2π)', text: R`$-\dfrac{7\pi}{3} + 2\pi = \dfrac{-7\pi + 6\pi}{3} = -\dfrac{\pi}{3}$` },
           ],
@@ -1097,7 +1097,7 @@ export const trigonometrie: ChapterContent = {
           label: 'Attention — ]−π ; π], et pas [0 ; 2π[',
           text:
             R`Ramener un angle dans $[0\,;2\pi[$ aide à placer son point image : beaucoup d'exercices le demandent. ` +
-            R`Mais la mesure principale, elle, est dans $]-\pi\,;\pi]$. ` +
+            R`Mais la mesure principale, elle, est dans $]{-\pi}\,;\pi]$. ` +
             R`Par exemple, la mesure principale de $\dfrac{3\pi}{2}$ est $-\dfrac{\pi}{2}$. ` +
             R`Celle de $\pi$ est $\pi$ lui-même : le crochet est fermé à droite.`,
         },
@@ -1190,7 +1190,7 @@ export const trigonometrie: ChapterContent = {
           formula: R`Utilise les angles associés pour donner la valeur exacte de $\cos\dfrac{5\pi}{6}$, de $\sin\left(-\dfrac{2\pi}{3}\right)$ et de $\cos\dfrac{4\pi}{3}$.`,
           steps: [
             { tag: '5π⁄6 = π − π⁄6', text: R`$\cos\dfrac{5\pi}{6} = -\cos\dfrac{\pi}{6} = -\dfrac{\sqrt{3}}{2}$` },
-            { tag: '−2π⁄3 est l’opposé de 2π⁄3, et 2π⁄3 = π − π⁄3', text: R`$\sin\left(-\dfrac{2\pi}{3}\right) = -\sin\dfrac{2\pi}{3} = -\sin\dfrac{\pi}{3} = -\dfrac{\sqrt{3}}{2}$` },
+            { tag: '−2π⁄3 est l’opposé de 2π⁄3, et 2π⁄3 = π − π⁄3', text: R`$\sin\left(-\dfrac{2\pi}{3}\right) = -\sin\dfrac{2\pi}{3}$ et $-\sin\dfrac{2\pi}{3} = -\sin\dfrac{\pi}{3} = -\dfrac{\sqrt{3}}{2}$` },
             { tag: '4π⁄3 = π + π⁄3', text: R`$\cos\dfrac{4\pi}{3} = -\cos\dfrac{\pi}{3} = -\dfrac{1}{2}$` },
           ],
           result: {
@@ -1432,7 +1432,16 @@ export const trigonometrie: ChapterContent = {
             xMin: -PI,
             xMax: 2 * PI,
             xTicks: [-PI / 2, PI / 2, PI, 3 * (PI / 2), 2 * PI],
-            xTickLabels: { [-PI / 2]: '−π⁄2', [PI / 2]: 'π⁄2', [PI]: 'π', [3 * (PI / 2)]: '3π⁄2', [2 * PI]: '2π' },
+            // Chaque graduation est un zéro de sin ou de cos : l'étiquette sous l'axe touchait une courbe. Elle est posée à
+            // la main dans le quart vide (à gauche de la graduation, au-dessus ou au-dessous de l'axe).
+            xTickLabels: { [-PI / 2]: '', [PI / 2]: '', [PI]: '', [3 * (PI / 2)]: '', [2 * PI]: '' },
+            textLabels: [
+              { x: -PI / 2 - 0.12, y: 0.3, text: '−π⁄2', tone: 'ink', anchor: 'end' },
+              { x: PI / 2 - 0.12, y: -0.38, text: 'π⁄2', tone: 'ink', anchor: 'end' },
+              { x: PI - 0.12, y: -0.38, text: 'π', tone: 'ink', anchor: 'end' },
+              { x: 3 * (PI / 2) - 0.12, y: 0.3, text: '3π⁄2', tone: 'ink', anchor: 'end' },
+              { x: 2 * PI - 0.12, y: 0.3, text: '2π', tone: 'ink', anchor: 'end' },
+            ],
             fixedYRange: { min: -1.5, max: 1.5 },
             xAxisLabel: 'x',
             yAxisLabel: 'y',
@@ -2225,20 +2234,25 @@ export const trigonometrie: ChapterContent = {
           formula: R`Résous $\sin x = -0{,}4$ dans $[0°\,;360°[$. Représente les solutions sur le cercle trigonométrique.`,
           steps: [
             { tag: 'condition — −1 ≤ −0,4 ≤ 1 : il y a des solutions', text: R`calculatrice en mode degré : $\alpha = \sin^{-1}(-0{,}4) \approx -23{,}58°$` },
-            { tag: 'les deux familles, en degrés', text: R`$x \approx -23{,}58° + k \cdot 360°$ ou $x \approx 180° + 23{,}58° + k \cdot 360° = 203{,}58° + k \cdot 360°$` },
+            { tag: 'les deux familles, en degrés', text: R`$x \approx -23{,}58° + k \cdot 360°$ ou $x \approx 180° + 23{,}58° + k \cdot 360°$, soit $x \approx 203{,}58° + k \cdot 360°$` },
             { tag: 'garder celles de [0° ; 360°[', text: R`première famille, avec $k = 1$ : $336{,}42°$ ; seconde famille, avec $k = 0$ : $203{,}58°$` },
           ],
           result: { tag: 'résultat — 2 solutions', text: R`$S \approx \{203{,}58°\,;336{,}42°\}$` },
           // asin(0,4) ≈ 0,41152 rad : les deux points d'ordonnée −0,4, en −0,41152 (336,42°) et en π + 0,41152 (203,58°).
           illustration: {
             kind: 'circleAngles',
+            // Étiquettes en `freeLabels`, sous la droite y = −0,4 et hors du cercle : posées sur les points, elles étaient
+            // barrées par la droite.
             points: [
-              { angle: -0.41152, label: '336,42°', tone: 'accent' },
-              { angle: PI + 0.41152, label: '203,58°', tone: 'accent' },
+              { angle: -0.41152, label: '', tone: 'accent' },
+              { angle: PI + 0.41152, label: '', tone: 'accent' },
             ],
-            connectPoints: true,
             horizontalLine: { y: -0.4, label: '' },
-            freeLabels: [{ x: -0.13, y: -0.3, text: '−0,4', tone: 'accent' }],
+            freeLabels: [
+              { x: -0.2, y: -0.3, text: '−0,4', tone: 'accent' },
+              { x: 1.25, y: -0.8, text: '336,42°', tone: 'accent' },
+              { x: -1.25, y: -0.8, text: '203,58°', tone: 'accent' },
+            ],
             caption: "les deux points du cercle d'ordonnée −0,4, symétriques par rapport à l'axe vertical",
           },
         },
@@ -2581,7 +2595,7 @@ export const trigonometrie: ChapterContent = {
           steps: [
             { tag: 'écrire −sin(x) avec un cosinus', text: R`$-\sin(x) = \sin(-x) = \cos\left(\dfrac{\pi}{2} + x\right)$, donc $\cos(2x) = \cos\left(x + \dfrac{\pi}{2}\right)$` },
             { tag: 'première famille', text: R`$2x = x + \dfrac{\pi}{2} + 2k\pi \iff x = \dfrac{\pi}{2} + 2k\pi$` },
-            { tag: 'seconde famille', text: R`$2x = -x - \dfrac{\pi}{2} + 2k\pi \iff 3x = -\dfrac{\pi}{2} + 2k\pi \iff x = -\dfrac{\pi}{6} + \dfrac{2k\pi}{3}$` },
+            { tag: 'seconde famille', text: R`$2x = -x - \dfrac{\pi}{2} + 2k\pi$, donc $3x = -\dfrac{\pi}{2} + 2k\pi$ et $x = -\dfrac{\pi}{6} + \dfrac{2k\pi}{3}$` },
             { tag: 'garder les valeurs de [0 ; 2π[', text: R`première famille : $\dfrac{\pi}{2}$ ; seconde famille ($k = 1, 2, 3$) : $\dfrac{\pi}{2}$, $\dfrac{7\pi}{6}$, $\dfrac{11\pi}{6}$` },
           ],
           result: { tag: 'résultat (π⁄2 n’est compté qu’une fois)', text: R`$S = \left\{\dfrac{\pi}{2}\,;\dfrac{7\pi}{6}\,;\dfrac{11\pi}{6}\right\}$` },
@@ -2863,7 +2877,7 @@ export const trigonometrie: ChapterContent = {
             { tag: 'fréquence', text: R`$\dfrac{1}{T} = \dfrac{1}{120} \approx 0{,}0083\text{ Hz}$` },
             {
               tag: 'φ — condition initiale h(0) = 14, la nacelle monte',
-              text: R`$20\sin\varphi + 24 = 14 \iff \sin\varphi = -\dfrac{1}{2}$. Les candidats sont $-\dfrac{\pi}{6}$ et $-\dfrac{5\pi}{6}$. Elle monte si $\cos\varphi > 0$ : $\varphi = -\dfrac{\pi}{6}$`,
+              text: R`$20\sin\varphi + 24 = 14$, donc $\sin\varphi = -\dfrac{1}{2}$. Les candidats sont $-\dfrac{\pi}{6}$ et $-\dfrac{5\pi}{6}$. Elle monte si $\cos\varphi > 0$ : $\varphi = -\dfrac{\pi}{6}$`,
             },
             { tag: 'décalage horizontal Φ = −φ⁄ω', text: R`$\Phi = \dfrac{\pi/6}{\pi/60} = 10\text{ s}$ : la nacelle passe à la hauteur du centre, en montant, à $t = 10\text{ s}$` },
           ],
@@ -3050,8 +3064,8 @@ export const trigonometrie: ChapterContent = {
           text:
             R`Les marins prévoient la hauteur de l'eau avec une règle simple. ` +
             R`Le marnage est l'écart de hauteur entre la basse mer et la pleine mer. ` +
-            R`Pendant les 6 heures de la marée montante, l'eau monte de $\dfrac{1}{12}$ du marnage la première heure. ` +
-            R`Ensuite, elle monte de $\dfrac{2}{12}$, $\dfrac{3}{12}$, $\dfrac{3}{12}$, $\dfrac{2}{12}$ et enfin $\dfrac{1}{12}$. ` +
+            R`Pendant les 6 heures de la marée montante, l'eau monte de $\frac{1}{12}$ du marnage la première heure. ` +
+            R`Ensuite, elle monte de $\frac{2}{12}$, $\frac{3}{12}$, $\frac{3}{12}$, $\frac{2}{12}$ et enfin $\frac{1}{12}$. ` +
             R`Prenons un marnage de $6\text{ m}$ et une basse mer à 8 h. ` +
             R`L'eau a monté de $0{,}5\text{ m}$ à 9 h, de $1{,}5\text{ m}$ à 10 h et de $3\text{ m}$ à 11 h. ` +
             R`Cette règle imite une sinusoïde : l'eau monte lentement près de la basse mer et de la pleine mer, et vite à mi-marée. ` +
@@ -3074,7 +3088,7 @@ export const trigonometrie: ChapterContent = {
           text:
             R`Un son pur fait vibrer l'air de façon sinusoïdale. ` +
             R`Sa fréquence, en hertz, dit combien de vibrations ont lieu chaque seconde. ` +
-            R`Plus la fréquence est grande, plus le son est aigu. ` +
+            R`Plus la fréquence est grande, plus le son est haut. ` +
             R`Le la du diapason vibre à $440\text{ Hz}$ : sa période vaut $T = \dfrac{1}{440} \approx 0{,}00227\text{ s}$. ` +
             R`Le son avance dans l'air à environ $344\text{ m/s}$. ` +
             R`Pendant une période, il parcourt une **longueur d'onde** : $344 \times \dfrac{1}{440} \approx 0{,}78\text{ m}$. ` +
@@ -3328,7 +3342,7 @@ export const trigonometrie: ChapterContent = {
       {
         title: 'Cercle trigonométrique et fonctions de référence',
         formulas: [
-          { text: R`$x$ et $x + 2k\pi$ ont le même point image`, condition: R`mesure principale : celle de $]-\pi\,;\pi]$` },
+          { text: R`$x$ et $x + 2k\pi$ ont le même point image`, condition: R`mesure principale : celle de $]{-\pi}\,;\pi]$` },
           { text: R`$\cos(-x) = \cos x$, $\ \sin(\pi - x) = \sin x$, $\ \cos(\pi - x) = -\cos x$`, condition: 'angles associés, lus sur le cercle' },
           { text: R`$\sin x = 0 \iff x = k\pi$ ; $\ \cos x = 0 \iff x = \dfrac{\pi}{2} + k\pi$`, condition: R`$\sin$ et $\cos$ : période $2\pi$, image $[-1\,;1]$, amplitude 1` },
           { text: R`$\tan x = \dfrac{\sin x}{\cos x}$`, condition: R`période $\pi$ ; asymptotes verticales $x = \dfrac{\pi}{2} + k\pi$` },
@@ -3406,7 +3420,7 @@ export const trigonometrie: ChapterContent = {
         '($\\dfrac{1}{2}r^2\\sin\\theta$). Loi des cosinus pour une corde : $c^2 = 2r^2(1-\\cos\\theta)$, ' +
         'et « à l\'envers » pour retrouver l\'angle. Essuie-glace : différence de deux secteurs ; ' +
         'lentille : somme de deux segments.',
-      R`**Cercle trigonométrique** — le point image de $x$ a pour coordonnées $(\cos x\,;\sin x)$ ; $x$ et $x + 2k\pi$ ont le même point image. La mesure principale est dans $]-\pi\,;\pi]$. Les symétries du cercle donnent les angles associés : $\cos(\pi - x) = -\cos x$, $\sin(\pi - x) = \sin x$…`,
+      R`**Cercle trigonométrique** — le point image de $x$ a pour coordonnées $(\cos x\,;\sin x)$ ; $x$ et $x + 2k\pi$ ont le même point image. La mesure principale est dans $]{-\pi}\,;\pi]$. Les symétries du cercle donnent les angles associés : $\cos(\pi - x) = -\cos x$, $\sin(\pi - x) = \sin x$…`,
       R`**Fonctions de référence** — $\sin$ et $\cos$ : domaine $\mathbb{R}$, période $2\pi$, image $[-1\,;1]$, amplitude $1$ ; $\sin x = 0$ en $x = k\pi$, $\cos x = 0$ en $x = \dfrac{\pi}{2} + k\pi$. $\tan$ : période $\pi$, image $\mathbb{R}$, asymptotes verticales $x = \dfrac{\pi}{2} + k\pi$.`,
       '**Paramètres d\'une sinusoïde** — $A=\\dfrac{\\max-\\min}{2}$, $b=\\dfrac{\\max+\\min}{2}$, ' +
         '$T=\\dfrac{2\\pi}{\\omega}$ (jamais l\'inverse), fréquence $= \\dfrac{1}{T}$. Le déphasage ' +

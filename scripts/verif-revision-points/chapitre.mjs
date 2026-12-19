@@ -29,6 +29,8 @@
  *     blocs repliés ouverts (`ouvrir`).
  *   CHAPITRE_VERIF=composees … : même contrôle pour le 5e (4h) « Fonctions : rappels et compléments » redécoupé en 10 points,
  *     introduction comprise (19/12/2026) ; blocs repliés ouverts (`ouvrir`).
+ *   CHAPITRE_VERIF=trigo … : même contrôle pour le 5e (4h) « Trigonométrie » redécoupé en 18 points (19/12/2026) ; blocs
+ *     repliés ouverts (`ouvrir`).
  * Carte, les 11 points, Réviser, S'entraîner — 390 × 844 et 1 280 × 800, clair et sombre : aucun « $ » visible, aucune
  * formule KaTeX en erreur, aucun débordement horizontal, 0 erreur console. Captures (panneaux fermés) : carte après (et avant
  * si le build d'avant est donné), points 6 à 9 sur téléphone et ordinateur (complexes : points 1 à 10, et 2, 3, 9 sur téléphone).
@@ -248,6 +250,17 @@ const CONFIGS = {
     // (vocabulaire, somme de fonctions, entreprise : figures et exemples longs), blocs repliés ouverts.
     captures: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
     telephone: [0, 8, 9],
+    ouvrir: true,
+  },
+  trigo: {
+    annee: '5e-4h',
+    ch: '/5e-4h/trigonometrie',
+    points: ['encadrer-nombre-pi', 'radian', 'arc-secteur', 'polygones', 'geometrie-cercle', 'cercle-trigonometrique', 'valeurs-exactes', 'fonction-sinus', 'fonction-cosinus', 'fonction-tangente', 'parametres-sinusoide', 'lecture-graphique', 'extremums', 'equations-de-base', 'equation-argument', 'equations-a-transformer', 'modeliser-sinusoide', 'inequations-sinusoidales'],
+    partie: /le cercle trigonométrique/i,
+    // Captures : les 14 points nés du redécoupage et le point gardé qui gagne un exemple (géométrie du cercle) sur
+    // ordinateur ; trois sur téléphone (le radian, la fonction cosinus, modéliser), blocs repliés ouverts.
+    captures: [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 13, 14, 15, 16, 17],
+    telephone: [1, 8, 16],
     ouvrir: true,
   },
 }
