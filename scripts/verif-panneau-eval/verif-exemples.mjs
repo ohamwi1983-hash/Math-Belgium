@@ -295,15 +295,22 @@ async function eleve(browser, { mobile, sombre }) {
   await toutTirer(page)
   await controlerPanneau(page, `élève feuille ${suf}`, mobile)
   verifier(/Un exemple de chaque type, comme sur ta feuille/.test(await page.locator('.exv-fond .carnet-panneau-resume').innerText()), 'élève feuille : sous-titre')
-  const carte = page.locator('.exv-carte').first()
+  // « Choisir exercice par exercice » part de la composition en cours : certains types ont déjà 1 exercice
+  // (« ✓ Dans ma feuille ×1 », sans « Ajouter »). On prend le premier type qui en a un.
+  const k = await page.evaluate(() => [...document.querySelectorAll('.exv-carte')].findIndex((c) => [...c.querySelectorAll('button')].some((b) => /Ajouter à ma feuille/.test(b.textContent))))
+  verifier(k >= 0, 'élève feuille : un type à ajouter')
+  const carte = page.locator('.exv-carte').nth(Math.max(0, k))
+  const nomType = (await carte.locator('.exv-nom').innerText()).split(' — ').pop().trim()
+  const ligneType = notion.locator('.eleve-type', { hasText: nomType }).first()
+  const avant = Number(await ligneType.locator('.eleve-compteur-valeur').innerText())
   await carte.getByRole('button', { name: /Ajouter à ma feuille/ }).click()
   await page.waitForTimeout(300)
-  verifier(/Dans ma feuille ×1/.test(await carte.innerText()), 'élève feuille : « ✓ Dans ma feuille ×1 »')
+  verifier(new RegExp(`Dans ma feuille ×${avant + 1}`).test(await carte.innerText()), `élève feuille : « ✓ Dans ma feuille ×${avant + 1} »`)
   await capture(page, `eleve-feuille-${suf}`)
   await page.keyboard.press('Escape')
   await page.waitForTimeout(300)
-  const valeur = await notion.locator('.eleve-compteur-valeur').first().innerText()
-  verifier(valeur.trim() === '1', `élève feuille : compteur du type = 1 (${valeur})`)
+  const valeur = await ligneType.locator('.eleve-compteur-valeur').innerText()
+  verifier(Number(valeur) === avant + 1, `élève feuille : compteur du type ${avant} → ${valeur} (« Un de plus »)`)
   verifier(erreurs.length === 0, `élève ${suf} : 0 erreur console (${erreurs.slice(0, 3).join(' | ')})`)
   await ctx.close()
 }
@@ -314,8 +321,9 @@ const browser = await chromium.launch()
 try {
   for (const mobile of [false, true])
     for (const sombre of [false, true]) {
-      await professeur(browser, { mobile, sombre })
-      await eleve(browser, { mobile, sombre })
+      const seul = process.env.SEUL
+      if (!seul || seul === 'professeur') await professeur(browser, { mobile, sombre })
+      if (!seul || seul === 'eleve') await eleve(browser, { mobile, sombre })
     }
 } finally {
   await browser.close()

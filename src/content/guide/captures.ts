@@ -406,6 +406,12 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
   "hauteur": 1092,
   "reperes": {}
  },
+ "ee-exemples": {
+  "fichier": "ee-exemples.webp",
+  "largeur": 780,
+  "hauteur": 1092,
+  "reperes": {}
+ },
  "ee-feuille": {
   "fichier": "ee-feuille.webp",
   "largeur": 780,
@@ -2459,6 +2465,12 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
   "fichier": "pa-examen.webp",
   "largeur": 1160,
   "hauteur": 652,
+  "reperes": {}
+ },
+ "pa-exemples": {
+  "fichier": "pa-exemples.webp",
+  "largeur": 1280,
+  "hauteur": 720,
   "reperes": {}
  },
  "pa-exercice": {

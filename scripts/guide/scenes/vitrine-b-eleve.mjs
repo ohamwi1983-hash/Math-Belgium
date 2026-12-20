@@ -270,7 +270,7 @@ export function scenes(o) {
     // « Voir un exemple de chaque type » (20/12/2026) : feuille du bas ouverte sur la boîte à moustaches.
     scene('ee-exemples', async (p, base, sc) => {
       await aller(p, base, '/4e/statistique-descriptive/exercices', '.eleve-carte')
-      await p.getByRole('radio', { name: /Feuille/ }).first().click()
+      await p.getByRole('radio', { name: /feuille d.exercices/i }).first().click()
       await p.getByRole('button', { name: 'Choisir exercice par exercice' }).click()
       const lien = p.locator('.eleve-types-notion', { hasText: 'boîte à moustaches' }).locator('.eleve-lien-exemples')
       await lien.waitFor({ timeout: 60000 })
