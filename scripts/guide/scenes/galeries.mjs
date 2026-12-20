@@ -987,7 +987,7 @@ export function scenes(o) {
     }),
     lecture('guides', {}, async (p) => exemple(p)),
     lecture('loupe', { loupe: 'oui' }, async (p) => {
-      await p.locator('.parcours .section-body .math-inline').nth(1).click()
+      await p.locator('.parcours .section-body .math-inline:visible').nth(1).click()
       await pause(p, 800)
     }),
     lecture('signes', { signes: 'oui' }, async (p) => exemple(p, true)),

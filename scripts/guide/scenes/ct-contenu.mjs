@@ -27,8 +27,8 @@ export function scenes({ pause }) {
       id: 'ct-atelier',
       qui: 'eleve',
       vue: [1100, 688],
-      url: '/4e/fonction-second-degre#etudier',
-      attendre: '.carte-manipuler',
+      url: '/4e/fonction-second-degre#sommet-axe',
+      attendre: '.carte-manipuler:visible',
       preparer: async (p) => {
         await p.locator('.carte-manipuler', { hasText: 'Fais varier a, b et c' }).getByRole('button', { name: 'Ouvrir l’atelier' }).first().click()
         await p.waitForSelector('dialog.panneau-modal[open] .panneau-corps', { timeout: 30000 })

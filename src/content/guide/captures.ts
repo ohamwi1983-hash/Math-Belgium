@@ -110,11 +110,11 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
     "x": 1.9,
     "y": 10.3,
     "l": 18.1,
-    "h": 71.2
+    "h": 76.4
    },
    "noter": {
     "x": 63.1,
-    "y": 34.3,
+    "y": 35.8,
     "l": 11,
     "h": 4.9
    },
@@ -141,17 +141,17 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
     "x": 1.9,
     "y": 2.2,
     "l": 18.1,
-    "h": 61
+    "h": 66.1
    },
    "fiche": {
     "x": 59.5,
-    "y": -123.8,
+    "y": -128.2,
     "l": 38.6,
-    "h": 226.7
+    "h": 231.1
    },
    "ouvrir": {
     "x": 61,
-    "y": 90.4,
+    "y": 90.3,
     "l": 15.1,
     "h": 4.9
    },
@@ -197,11 +197,11 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
     "x": 0,
     "y": 0,
     "l": 100,
-    "h": 109.6
+    "h": 109.9
    },
    "aide": {
     "x": 46.9,
-    "y": 95,
+    "y": 95.3,
     "l": 20,
     "h": 7
    }
@@ -219,79 +219,79 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
     "h": 7.8
    },
    "copier": {
-    "x": 29.5,
+    "x": 25.7,
     "y": 93.1,
     "l": 3.4,
     "h": 6.1
    },
    "stylo": {
-    "x": 33.2,
+    "x": 29.5,
     "y": 93.1,
     "l": 3.4,
     "h": 6.1
    },
    "texte": {
-    "x": 37,
+    "x": 33.2,
     "y": 93.1,
     "l": 3.4,
     "h": 6.1
    },
    "equerre": {
-    "x": 40.7,
+    "x": 37,
     "y": 93.1,
     "l": 3.4,
     "h": 6.1
    },
    "compas": {
-    "x": 44.5,
+    "x": 40.7,
     "y": 93.1,
     "l": 3.4,
     "h": 6.1
    },
    "calculatrice": {
-    "x": 48.2,
+    "x": 44.5,
     "y": 93.1,
     "l": 3.4,
     "h": 6.1
    },
    "minuteur": {
-    "x": 53.3,
+    "x": 49.5,
     "y": 93.1,
     "l": 3.4,
     "h": 6.1
    },
    "blanc": {
-    "x": 57,
+    "x": 53.3,
     "y": 93.1,
     "l": 3.4,
     "h": 6.1
    },
    "ensemble": {
-    "x": 60.8,
+    "x": 57,
     "y": 93.1,
     "l": 3.4,
     "h": 6.1
    },
    "telecharger": {
-    "x": 64.5,
+    "x": 60.8,
     "y": 93.1,
     "l": 3.4,
     "h": 6.1
    },
    "plein": {
-    "x": 68.3,
+    "x": 64.5,
     "y": 93.1,
     "l": 3.4,
     "h": 6.1
    },
    "video": {
-    "x": 72,
+    "x": 68.3,
     "y": 93.1,
     "l": 3.4,
     "h": 6.1
    },
    "participation": {
-    "x": 75.8,
+    "x": 72,
     "y": 93.1,
     "l": 4.1,
     "h": 6.1
@@ -634,11 +634,11 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
     "x": 8.5,
     "y": 70,
     "l": 83.1,
-    "h": 10.1
+    "h": 7.8
    },
    "onglets": {
     "x": 4.1,
-    "y": 85,
+    "y": 82.8,
     "l": 91.8,
     "h": 9
    }
@@ -653,7 +653,7 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
     "x": 4.1,
     "y": 55,
     "l": 91.8,
-    "h": 121.9
+    "h": 182.1
    }
   }
  },
@@ -696,13 +696,13 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
   "reperes": {
    "essentiel": {
     "x": 4.1,
-    "y": 58.2,
+    "y": 66.4,
     "l": 91.8,
-    "h": 67.6
+    "h": 48.3
    },
    "ecouter": {
     "x": 4.1,
-    "y": 44,
+    "y": 48.8,
     "l": 43.6,
     "h": 6.6
    },
@@ -731,12 +731,6 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
   "largeur": 780,
   "hauteur": 1328,
   "reperes": {
-   "champ": {
-    "x": 13.6,
-    "y": 80.7,
-    "l": 23.1,
-    "h": 7
-   },
    "aide": {
     "x": 4.1,
     "y": 90.4,
@@ -828,7 +822,7 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
     "x": 8.5,
     "y": 78.2,
     "l": 83.1,
-    "h": 13.6
+    "h": 10.9
    }
   }
  },
@@ -999,13 +993,13 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
   "reperes": {
    "options": {
     "x": 70.1,
-    "y": 43.3,
+    "y": 43.4,
     "l": 26.4,
     "h": 45.3
    },
    "amenagee": {
     "x": 71.3,
-    "y": 50.7,
+    "y": 50.8,
     "l": 24.1,
     "h": 3.6
    },
@@ -1030,21 +1024,15 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
   "reperes": {
    "examen": {
     "x": 16.9,
-    "y": 34.9,
+    "y": 45.9,
     "l": 6.2,
     "h": 4.3
    },
    "parties": {
     "x": 8,
-    "y": 49.2,
+    "y": 60.2,
     "l": 58.4,
     "h": 8.1
-   },
-   "generer": {
-    "x": 70.1,
-    "y": 99.1,
-    "l": 26.4,
-    "h": 5.6
    }
   }
  },
@@ -1057,25 +1045,25 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
     "x": 1.9,
     "y": 9.9,
     "l": 4.7,
-    "h": 43.2
+    "h": 49
    },
    "entete": {
     "x": 8,
-    "y": 52,
+    "y": 63,
     "l": 90.2,
     "h": 28.6
    },
    "catalogue": {
     "x": 8,
-    "y": 88.9,
+    "y": 99.9,
     "l": 58.6,
-    "h": 126.6
+    "h": 169.3
    },
    "feuille": {
     "x": 8,
     "y": 22,
     "l": 90.2,
-    "h": 19
+    "h": 30.1
    }
   }
  },
@@ -1754,7 +1742,7 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
  "ga-op-word": {
   "fichier": "ga-op-word.webp",
   "largeur": 1178,
-  "hauteur": 308,
+  "hauteur": 309,
   "reperes": {}
  },
  "gabarit-menu": {
@@ -1763,7 +1751,7 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
   "hauteur": 720,
   "reperes": {
    "blanc": {
-    "x": 57,
+    "x": 53.3,
     "y": 93.1,
     "l": 3.4,
     "h": 6.1
@@ -1912,13 +1900,13 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
    },
    "imprimer": {
     "x": 70.4,
-    "y": 52.2,
+    "y": 81.3,
     "l": 25.5,
     "h": 5.3
    },
    "telecharger": {
     "x": 70.4,
-    "y": 58.4,
+    "y": 87.5,
     "l": 25.5,
     "h": 5.3
    }
@@ -1937,13 +1925,13 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
    },
    "imprimer": {
     "x": 70.4,
-    "y": 32.4,
+    "y": 61.5,
     "l": 25.5,
     "h": 5.3
    },
    "telecharger": {
     "x": 70.4,
-    "y": 44.8,
+    "y": 73.9,
     "l": 25.5,
     "h": 5.3
    }
@@ -1961,79 +1949,79 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
     "h": 7.8
    },
    "copier": {
-    "x": 29.5,
+    "x": 25.7,
     "y": 93.1,
     "l": 3.4,
     "h": 6.1
    },
    "stylo": {
-    "x": 33.2,
+    "x": 29.5,
     "y": 93.1,
     "l": 3.4,
     "h": 6.1
    },
    "texte": {
-    "x": 37,
+    "x": 33.2,
     "y": 93.1,
     "l": 3.4,
     "h": 6.1
    },
    "equerre": {
-    "x": 40.7,
+    "x": 37,
     "y": 93.1,
     "l": 3.4,
     "h": 6.1
    },
    "compas": {
-    "x": 44.5,
+    "x": 40.7,
     "y": 93.1,
     "l": 3.4,
     "h": 6.1
    },
    "calculatrice": {
-    "x": 48.2,
+    "x": 44.5,
     "y": 93.1,
     "l": 3.4,
     "h": 6.1
    },
    "minuteur": {
-    "x": 53.3,
+    "x": 49.5,
     "y": 93.1,
     "l": 3.4,
     "h": 6.1
    },
    "blanc": {
-    "x": 57,
+    "x": 53.3,
     "y": 93.1,
     "l": 3.4,
     "h": 6.1
    },
    "ensemble": {
-    "x": 60.8,
+    "x": 57,
     "y": 93.1,
     "l": 3.4,
     "h": 6.1
    },
    "telecharger": {
-    "x": 64.5,
+    "x": 60.8,
     "y": 93.1,
     "l": 3.4,
     "h": 6.1
    },
    "plein": {
-    "x": 68.3,
+    "x": 64.5,
     "y": 93.1,
     "l": 3.4,
     "h": 6.1
    },
    "video": {
-    "x": 72,
+    "x": 68.3,
     "y": 93.1,
     "l": 3.4,
     "h": 6.1
    },
    "participation": {
-    "x": 75.8,
+    "x": 72,
     "y": 93.1,
     "l": 4.1,
     "h": 6.1
@@ -2067,49 +2055,49 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
  "lanceur": {
   "fichier": "lanceur.webp",
   "largeur": 686,
-  "hauteur": 1168,
+  "hauteur": 1638,
   "reperes": {
    "points": {
     "x": 9.2,
-    "y": 10.3,
+    "y": 7.4,
     "l": 81.6,
-    "h": 20.1
+    "h": 41.8
    },
    "inclure": {
     "x": 9.2,
-    "y": 31.4,
+    "y": 49.9,
     "l": 81.6,
-    "h": 29.2
+    "h": 20.8
    },
    "ecran": {
     "x": 9.2,
-    "y": 61.6,
+    "y": 71.5,
     "l": 81.6,
-    "h": 5.6
+    "h": 4
    },
    "deux": {
     "x": 23.4,
-    "y": 63.4,
+    "y": 72.8,
     "l": 56.7,
-    "h": 3.8
+    "h": 2.7
    },
    "classe": {
     "x": 9.2,
-    "y": 70,
-    "l": 81.6,
-    "h": 6.1
-   },
-   "lancer": {
-    "x": 9.2,
-    "y": 79.9,
+    "y": 77.5,
     "l": 81.6,
     "h": 4.4
    },
+   "lancer": {
+    "x": 9.2,
+    "y": 84.5,
+    "l": 81.6,
+    "h": 3.2
+   },
    "telecharger": {
     "x": 9.2,
-    "y": 85.4,
+    "y": 88.4,
     "l": 40.2,
-    "h": 4.1
+    "h": 2.9
    }
   }
  },
@@ -2358,9 +2346,9 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
     "h": 6.1
    },
    "point": {
-    "x": 75.2,
+    "x": 76.5,
     "y": 28,
-    "l": 16.6,
+    "l": 15.4,
     "h": 6.1
    },
    "valider": {
@@ -2573,7 +2561,7 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
     "x": 14.1,
     "y": 6.3,
     "l": 71.8,
-    "h": 53.6
+    "h": 156.1
    }
   }
  },
@@ -2869,7 +2857,7 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
     "x": 1.9,
     "y": 11.6,
     "l": 18.1,
-    "h": 74.4
+    "h": 80.1
    },
    "projeter": {
     "x": 22.8,
@@ -2953,21 +2941,21 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
   "reperes": {
    "onglets": {
     "x": 24.5,
-    "y": 34.6,
+    "y": 54,
     "l": 7.2,
     "h": 5.8
    },
    "fleches": {
     "x": 52.6,
-    "y": 48.2,
+    "y": 70.3,
     "l": 7.2,
     "h": 4.9
    },
    "liste": {
     "x": 24.5,
-    "y": 46,
+    "y": 65.4,
     "l": 45.6,
-    "h": 60.6
+    "h": 94.9
    }
   }
  },
@@ -2978,25 +2966,25 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
   "reperes": {
    "liste": {
     "x": 9.5,
-    "y": 25.6,
+    "y": 25.7,
     "l": 87.2,
     "h": 3.1
    },
    "bouton": {
     "x": 76.2,
-    "y": 29.5,
+    "y": 29.6,
     "l": 13,
     "h": 3.7
    },
    "questions": {
     "x": 10.6,
-    "y": 45.9,
+    "y": 46,
     "l": 84.8,
-    "h": 36.2
+    "h": 44.4
    },
    "creer": {
     "x": 10.6,
-    "y": 87.9,
+    "y": 96.1,
     "l": 10.8,
     "h": 4.9
    }
@@ -3111,7 +3099,7 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
    },
    "tourner": {
     "x": 14.2,
-    "y": 72.3,
+    "y": 89.1,
     "l": 25.8,
     "h": 6.1
    }
@@ -3753,7 +3741,7 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
     "h": 6.1
    },
    "oeil": {
-    "x": 32,
+    "x": 32.1,
     "y": 39.2,
     "l": 3.4,
     "h": 6.1
@@ -4130,7 +4118,7 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
    },
    "rectangles": {
     "x": 14.2,
-    "y": 52.6,
+    "y": 23.7,
     "l": 25.8,
     "h": 47.7
    }
@@ -4142,7 +4130,7 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
   "hauteur": 720,
   "reperes": {
    "tache": {
-    "x": 74.9,
+    "x": 71.1,
     "y": 93.1,
     "l": 4.7,
     "h": 6.1
@@ -4865,7 +4853,7 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
    },
    "axes": {
     "x": 14.2,
-    "y": 70.5,
+    "y": 71,
     "l": 25.8,
     "h": 6.1
    }
