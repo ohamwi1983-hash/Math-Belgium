@@ -166,7 +166,7 @@ export default function PanneauExemples({ cartes, textes, onFermer }: { cartes: 
           const choisie = c.nombre > 0 && !c.exclue
           return (
             <div key={c.cle} className="exv-bloc">
-              {c.intertitre && <h3 className="exv-intertitre">{c.intertitre}</h3>}
+              {c.intertitre && <h3 className="exv-intertitre">{c.intertitre.replace(/ ([:;?!»])/g, '\u00a0$1')}</h3>}
               <section className={`exv-carte${choisie ? ' choisie' : ''}${c.exclue ? ' exclue' : ''}`} data-cle={c.cle} aria-label={c.nom.replace(/\$/g, '')}>
                 <div className="exv-carte-tete">
                   <h3 className="exv-nom">
