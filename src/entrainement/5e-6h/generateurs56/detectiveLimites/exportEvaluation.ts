@@ -99,5 +99,5 @@ export const adaptateurEvaluationDetectiveLimites: AdaptateurFeuilleExercices<E>
   bareme,
   enoncePapier,
   profilInstance: profilDetectiveLimites,
-  groupesVerdict: [{ id: "groupe_erreur", label: "Copie d'élève (erreur tirée au hasard)", variantes: CATALOGUE_VARIANTES.map((v) => v.id) }],
+  groupesVerdict: [{ id: "groupe_erreur", label: "Copie d'élève (erreur au hasard)", variantes: CATALOGUE_VARIANTES.map((v) => v.id) }],
 };

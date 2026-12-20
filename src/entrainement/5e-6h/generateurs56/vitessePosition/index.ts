@@ -190,8 +190,8 @@ export function genererExerciceVitessePosition(): ExerciceVitessePosition {
 }
 
 export const CATALOGUE_VARIANTES: { id: string; label: string }[] = [
-  { id: "A", label: "A. Course simple" },
-  { id: "B", label: "B. Course en segments" },
+  { id: "A", label: "Course simple" },
+  { id: "B", label: "Course en segments" },
 ];
 
 export function construireAvecVarianteId(id: string): ExerciceVitessePosition {

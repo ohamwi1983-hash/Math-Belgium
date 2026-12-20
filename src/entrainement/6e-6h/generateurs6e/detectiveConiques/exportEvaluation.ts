@@ -95,5 +95,5 @@ export const adaptateurEvaluationDC: AdaptateurFeuilleExercices<E> = {
   bareme,
   enoncePapier,
   profilInstance: profilDC,
-  groupesVerdict: [{ id: "groupe_erreur", label: "Copie d'élève, erreur au hasard", variantes: [...VARIANTES_DC] }],
+  groupesVerdict: [{ id: "groupe_erreur", label: "Copie d'élève (erreur au hasard)", variantes: [...VARIANTES_DC] }],
 };

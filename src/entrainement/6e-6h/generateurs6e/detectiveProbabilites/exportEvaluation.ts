@@ -97,5 +97,5 @@ export const adaptateurEvaluationDetectiveProba: AdaptateurFeuilleExercices<E> =
   bareme,
   enoncePapier,
   profilInstance: profilDetectiveProba,
-  groupesVerdict: [{ id: "groupe_erreur", label: "Copie d'élève, erreur au hasard", variantes: [...VARIANTES_DETECTIVE_PROBA] }],
+  groupesVerdict: [{ id: "groupe_erreur", label: "Copie d'élève (erreur au hasard)", variantes: [...VARIANTES_DETECTIVE_PROBA] }],
 };

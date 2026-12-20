@@ -595,6 +595,19 @@ des 324 appels touché, classe racine `.selecteur-variante-bloc` gardée (exclue
   hasard » en tête de rangée (« Les deux » pour deux valeurs) ; combinaison sans variante = pastille désactivée (tirets, barrée).
   Tests : `node --experimental-strip-types scripts/verif-variantes/tester-facettes.mts [relevé.json]` (cas écrits + TOUS les
   libellés réels relevés par `scripts/verif-variantes/extraire-libelles.mjs` sur un build, attribut `data-variantes`).
+- **Noms des variantes (20/12/2026, demande du professeur « Réécris les noms des variantes »)** : ≈ 1 540 libellés réécrits
+  (4e 252, 5e (4h) + 6e (4h) 450, 5e (6h) 314, 6e (6h) 524) + ≈ 105 noms de groupes « à verdict », d'après le relevé du
+  17/12 (`scratchpad/generateurs-variantes/noms-variantes.md`, tableaux avant ⁄ après `scratchpad/noms-variantes/*.md`).
+  Règles pour tout NOUVEAU libellé : mots du cours, jamais de jargon d'outil (« seuil ponctuel », « construction », « famille »,
+  « mode », « cas », « dev », « variante », abréviations non vues dans le chapitre, `^`, `/` pour « ou ») ; ≤ 45 signes visé,
+  60 au plus, facette ≤ 35 ; groupe nominal ou infinitif, sans tutoiement, sans point final ; parenthèse de précision seulement
+  si elle distingue deux variantes ; une même facette = EXACTEMENT le même texte partout (sinon les pastilles se dédoublent) ;
+  la réponse attendue n'est jamais dans le nom. Les **id** et l'ORDRE des catalogues ne changent jamais (le `?code=` contient
+  l'index) ; énoncés, corrigés et papier identiques (≈ 66 000 sorties comparées avant ⁄ après, 0 différence ; gen40 garde
+  « Prisme droit ABCDEF (bases ABC et DEF) » dans l'énoncé, seul son nom de catalogue change). Harmonisé : « Copie d'élève
+  (erreur au hasard) » pour tous les détectives ; gen57 « Équation » ⁄ « Inéquation » ; `sansLettre` retire aussi « A. » et
+  « C(a). » en tête (56gen96, 56gen98, 6gen graphiques ⁄ études…). Découpage après : aucun générateur dégradé, ≈ 45 sortis
+  du repli.
 - **Ouvert** : ordinateur, panneau sous la pastille (Échap referme, focus rendu) ; téléphone (< 760 px), feuille du bas
   `<dialog>` modal (pastilles 48 px, « Fermer »). Boutons `aria-pressed`, groupes nommés (`role="group"`), focus visible 3 px,
   `prefers-reduced-motion` et « Réduire les animations », jetons du site (tous les thèmes « Aa »), tailles `--g-ui`.

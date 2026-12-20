@@ -463,7 +463,7 @@ export function outilsDetective<E extends ExerciceDetective56>(spec: SpecDetecti
       bareme,
       enoncePapier,
       profilInstance,
-      groupesVerdict: [{ id: "groupe_erreur", label: "Copie d'élève (erreur tirée au hasard)", variantes: meta.catalogue.map((c) => c.id) }],
+      groupesVerdict: [{ id: "groupe_erreur", label: "Copie d'élève (erreur au hasard)", variantes: meta.catalogue.map((c) => c.id) }],
     };
   }
 

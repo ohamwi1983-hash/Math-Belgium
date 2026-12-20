@@ -41,8 +41,8 @@ export const CATALOGUE_FAMILLES: { id: FamilleEquationInequationSecondDegre; lab
 ];
 
 export const CATALOGUE_VARIANTES: { id: VarianteEquationInequationSecondDegre; label: string }[] = [
-  { id: "equation", label: "Une valeur précise" },
-  { id: "inequation", label: "Un intervalle" },
+  { id: "equation", label: "Équation" },
+  { id: "inequation", label: "Inéquation" },
 ];
 
 type Constructeur = {

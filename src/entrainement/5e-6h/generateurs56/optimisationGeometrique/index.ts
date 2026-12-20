@@ -377,13 +377,13 @@ export function genererExerciceOptimisationLibre(): ExerciceOptimisation {
 }
 
 export const CATALOGUE_VARIANTES: CatalogueVarianteEntree[] = [
-  { id: "trapeze", label: "A. Trapèze isocèle" },
-  { id: "cylindre", label: "B. Cylindre à volume fixé" },
-  { id: "cylindre-application", label: "B. Cylindre : application numérique" },
-  { id: "margesA", label: "C(a). Marges, aire totale fixée : aire imprimée maximale" },
-  { id: "margesB", label: "C(b). Marges, aire imprimée fixée : aire totale minimale" },
-  { id: "fenetreA", label: "D(a). Fenêtre, périmètre fixé : aire maximale" },
-  { id: "fenetreB", label: "D(b). Fenêtre, aire fixée : périmètre minimal" },
+  { id: "trapeze", label: "Trapèze isocèle" },
+  { id: "cylindre", label: "Cylindre à volume fixé" },
+  { id: "cylindre-application", label: "Cylindre : application numérique" },
+  { id: "margesA", label: "Marges, aire totale fixée : aire imprimée maximale" },
+  { id: "margesB", label: "Marges, aire imprimée fixée : aire totale minimale" },
+  { id: "fenetreA", label: "Fenêtre, périmètre fixé : aire maximale" },
+  { id: "fenetreB", label: "Fenêtre, aire fixée : périmètre minimal" },
   // Retirée (lot C) : elle recoupe 5gen69 (déterminer une fonction par des conditions) ; entrée
   // gardée pour que les indices et les codes imprimés restent valables.
   { id: "cubique", label: "Retrouver un polynôme du troisième degré", retiree: true },
