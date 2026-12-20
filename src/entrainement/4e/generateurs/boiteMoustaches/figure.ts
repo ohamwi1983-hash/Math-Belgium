@@ -1,7 +1,8 @@
 /**
  * Figure SVG statique d'une boîte à moustaches (1 ou 2 séries) — sortie de `exportEvaluation.ts`
  * (qui importe `docx`) pour que le corrigé détaillé (`corrigeDetaille.ts`), importé aussi par les
- * générateurs interactifs gen36 et gen35, n'embarque jamais `docx`. Code inchangé.
+ * générateurs interactifs gen36 et gen35, n'embarque jamais `docx`. Axe refait le 20/12/2026 (voir
+ * `construireSvgBoiteMoustaches`).
  */
 import type { CinqNombres, PlageAxe } from "../../core/boiteMoustaches.types";
 import { formatNombreGraphique } from "../../../export/svgGraph";
@@ -113,34 +114,121 @@ function construireUneBoiteSvg(
   return morceaux.join("");
 }
 
+/** Taille (px du SVG, rendu 1:1 sur la feuille) des nombres de l'axe — 20/12/2026 : 8 px coupés par le bas
+ * du cadre (ils étaient écrits SOUS la dernière ligne du dessin), désormais 10 px dans une bande réservée. */
+const TAILLE_NOMBRES_AXE = 10;
+/** Bande réservée sous la grille pour les nombres de l'axe (px). */
+const BANDE_NOMBRES_AXE = 16;
+/** Écart minimal (px) entre deux nombres voisins de l'axe. */
+const ECART_NOMBRES_AXE = 6;
+/** Au-delà de ce nombre de lignes, la grille « une ligne par valeur » serait trop serrée : ancien pas. */
+const LIGNES_MAX = 30;
+
+/** Nombre de l'axe : virgule décimale, « − » typographique, espace fine des milliers dès 10 000. */
+function nombreAxe(v: number): string {
+  const brut = formatNombreGraphique(v);
+  const [entier, decimales] = brut.replace("-", "").split(",");
+  const groupe = entier.length > 4 ? entier.replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f") : entier;
+  return `${v < 0 && Math.abs(v) > 1e-9 ? "−" : ""}${groupe}${decimales ? `,${decimales}` : ""}`;
+}
+
+/** Largeur approchée (px) d'un nombre de l'axe (chiffres Archivo ≈ 0,58 em, espace fine 0,2 em). */
+function largeurNombre(texte: string): number {
+  let l = 0;
+  for (const c of texte) l += c === "\u202f" ? 0.22 : c === "," ? 0.3 : 0.6;
+  return l * TAILLE_NOMBRES_AXE;
+}
+
+/** Pas de la grille qui passe par TOUTES les valeurs à lire (règle « Tout graphique papier à LIRE »,
+ * feuilles-evaluations.md) : plus grand diviseur commun des écarts entre les valeurs (à 10⁻⁶ près) ;
+ * `null` si aucune valeur, ou si ce pas donnerait une grille trop serrée. */
+function pasPassantParLesValeurs(valeurs: number[], largeurPlage: number): number | null {
+  if (valeurs.length < 2) return null;
+  const echelle = 1e6;
+  const entiers = valeurs.map((v) => Math.round(v * echelle));
+  const pgcd = (a: number, b: number): number => (b === 0 ? Math.abs(a) : pgcd(b, a % b));
+  let g = 0;
+  for (const v of entiers) g = pgcd(g, v - entiers[0]);
+  if (g === 0) return null;
+  const pas = g / echelle;
+  return largeurPlage / pas > LIGNES_MAX ? null : pas;
+}
+
 /**
  * `<svg>` autonome d'une boîte à moustaches (1 ou 2 lignes selon `lignes.length`) — `lignes: []`
  * (variante `construction`, énoncé) rend un axe gradué VIERGE avec une simple ligne de base à `y=0`
  * comme repère horizontal, sans aucune boîte tracée (voir commentaire de tête de fichier).
+ *
+ * Axe (20/12/2026) : la grille passe par les cinq nombres de CHAQUE série (pas = PGCD des écarts : les
+ * valeurs à lire tombent toujours sur une ligne) ; les nombres sont écrits dans une bande réservée sous la
+ * grille (plus jamais coupés par le cadre), en 10 px, « − » et virgule décimale, un sur deux (ou un sur
+ * cinq…) quand ils se toucheraient — les lignes numérotées sont un peu plus épaisses. Sans valeur
+ * (axe vierge) ou grille trop serrée : l'ancien pas adaptatif.
  */
 export function construireSvgBoiteMoustaches(bornePlage: PlageAxe, lignes: LigneBoiteEvaluation[], avecEtiquettes = false): string {
   const nombreLignes: 1 | 2 = lignes.length === 2 ? 2 : 1;
   const ratio = ratioGraphe(nombreLignes);
   const largeur = LARGEUR_SVG;
-  const hauteur = Math.round(largeur / ratio);
+  const hauteurGrille = Math.round(largeur / ratio);
+  const hauteur = hauteurGrille + BANDE_NOMBRES_AXE;
 
   const viewBox = calculerViewBoxBoiteMoustaches(bornePlage, nombreLignes);
-  const cibleNombreLignesX = cibleNombreLignesXAdaptative(bornePlage);
-  const viewBoxEtendu = { x: etendreLargeurXPourEtiquettes(viewBox, cibleNombreLignesX, ratio, MANTISSES_GRILLE_BOITE).x, y: viewBox.y };
-  const [xMin, xMax] = viewBoxEtendu.x;
-  const [yMin, yMax] = viewBoxEtendu.y;
+  const valeurs = lignes.flatMap((l) => CLES_ORDRE.map((c) => l.valeurs[c]));
+  const pasValeurs = pasPassantParLesValeurs(valeurs, bornePlage.max - bornePlage.min);
+  let xMin: number;
+  let xMax: number;
+  let pasX: number;
+  /** Indice de grille d'une valeur (entier : la valeur est sur une ligne). */
+  let indice: (v: number) => number;
+  if (pasValeurs !== null) {
+    pasX = pasValeurs;
+    const origine = valeurs[0];
+    indice = (v) => Math.round((v - origine) / pasX);
+    const premier = Math.floor((Math.min(bornePlage.min, ...valeurs) - origine) / pasX + 1e-9);
+    const dernier = Math.ceil((Math.max(bornePlage.max, ...valeurs) - origine) / pasX - 1e-9);
+    // Une demi-maille de chaque côté : aucune ligne collée au cadre.
+    xMin = origine + (premier - 0.5) * pasX;
+    xMax = origine + (dernier + 0.5) * pasX;
+  } else {
+    const cibleNombreLignesX = cibleNombreLignesXAdaptative(bornePlage);
+    const viewBoxEtendu = etendreLargeurXPourEtiquettes(viewBox, cibleNombreLignesX, ratio, MANTISSES_GRILLE_BOITE);
+    [xMin, xMax] = viewBoxEtendu.x;
+    pasX = calculerPasGrille(xMax - xMin, cibleNombreLignesX, MANTISSES_GRILLE_BOITE);
+    indice = (v) => Math.round(v / pasX);
+  }
+  const [yMin, yMax] = viewBox.y;
 
   const zoneX = largeur - 2 * MARGE_SVG;
-  const zoneY = hauteur - 2 * MARGE_SVG;
+  const zoneY = hauteurGrille - 2 * MARGE_SVG;
   const sx = (x: number) => MARGE_SVG + ((x - xMin) / (xMax - xMin)) * zoneX;
   const sy = (y: number) => MARGE_SVG + ((yMax - y) / (yMax - yMin)) * zoneY;
 
-  const pasX = calculerPasGrille(xMax - xMin, cibleNombreLignesX, MANTISSES_GRILLE_BOITE);
+  // Lignes de la grille (toutes les valeurs du pas dans la fenêtre), puis un nombre sur 1, 2, 5, 10…
+  // lignes : le plus petit saut où deux nombres voisins ne se touchent pas.
+  const lignesGrille: number[] = [];
+  for (let k = Math.ceil(indice(xMin) - 1); ; k++) {
+    const v = pasValeurs !== null ? valeurs[0] + k * pasX : k * pasX;
+    const vPropre = Number(v.toFixed(6));
+    if (vPropre < xMin - 1e-9) continue;
+    if (vPropre > xMax + 1e-9) break;
+    lignesGrille.push(vPropre);
+  }
+  const ecartPx = zoneX * (pasX / (xMax - xMin));
+  const largeurMax = Math.max(0, ...lignesGrille.map((v) => largeurNombre(nombreAxe(v))));
+  const saut = [1, 2, 5, 10, 20, 50].find((s) => s * ecartPx >= largeurMax + ECART_NOMBRES_AXE) ?? 100;
+  const numerotee = (v: number) => ((indice(v) % saut) + saut) % saut === 0;
+  const yBasGrille = hauteurGrille - MARGE_SVG;
   const grille: string[] = [];
-  for (let v = Math.ceil(xMin / pasX) * pasX; v <= xMax + 1e-9; v += pasX) {
+  for (const v of lignesGrille) {
     const px = sx(v);
-    grille.push(`<line x1="${px.toFixed(1)}" y1="${MARGE_SVG}" x2="${px.toFixed(1)}" y2="${hauteur - MARGE_SVG}" stroke="${COULEUR_GRILLE}" stroke-width="1"/>`);
-    grille.push(texteSvg(px, hauteur - MARGE_SVG + 11, COULEUR_AXE, formatNombreGraphique(v), "middle", 8));
+    const avecNombre = numerotee(v);
+    grille.push(`<line x1="${px.toFixed(1)}" y1="${MARGE_SVG}" x2="${px.toFixed(1)}" y2="${yBasGrille}" stroke="${COULEUR_GRILLE}" stroke-width="${avecNombre && saut > 1 ? 1.4 : 1}"/>`);
+    if (!avecNombre) continue;
+    const texte = nombreAxe(v);
+    // Jamais hors du cadre : un nombre au bord est retenu à l'intérieur.
+    const demi = largeurNombre(texte) / 2;
+    const xTexte = Math.min(largeur - 3 - demi, Math.max(3 + demi, px));
+    grille.push(`<text x="${xTexte.toFixed(1)}" y="${(yBasGrille + 12).toFixed(1)}" font-size="${TAILLE_NOMBRES_AXE}" font-family="Archivo, Arial, Helvetica, sans-serif" text-anchor="middle" fill="${COULEUR_AXE}">${echapperTexteSvg(texte)}</text>`);
   }
 
   const cadre = `<rect x="0.5" y="0.5" width="${largeur - 1}" height="${hauteur - 1}" fill="none" stroke="#adb5bd" stroke-width="1"/>`;
