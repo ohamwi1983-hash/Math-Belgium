@@ -1306,3 +1306,10 @@ résolution détaillée. Rien ne change pour qui reste en « Pas à pas » (déf
     610 ⁄ 611 après (le 611ᵉ, 56gen89, repassé seul 16 ⁄ 16) ; détail : `content-history.md`, puce « suite 3 » du 19/12/2026.
     Un générateur qui échoue seul sur une machine chargée (exercice montré « tel quel » : échantillonnage borné à 400 ms) se
     repasse seul avant de conclure.
+
+## Voir un exemple de chaque type (20/12/2026)
+
+Assistant « Me préparer » (`AssistantEleve`) : lien « Voir un exemple de chaque type » sous chaque point de « Exercice par
+exercice » (feuille) et sous les notions (interro blanche, sans « Ajouter ») ; feuille du bas sur téléphone, panneau à droite sur
+ordinateur, au tutoiement (« Un exemple de chaque type, comme sur ta feuille. Les nombres changeront. »). Énoncé tel qu'imprimé,
+jamais de réponse ; rien n'est gardé. Détail : `.claude/rules/feuilles-evaluations.md`, « Voir des exemples (20/12/2026) ».

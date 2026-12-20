@@ -311,7 +311,7 @@ export function dureeEstimeeMinutes(items: ItemEvaluation[]): number {
 const POLICES_STANDARD = `<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Archivo:wght@500;600;700&display=swap" rel="stylesheet">`;
 const POLICE_AMENAGEE = `<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">`;
 
-const STYLE_COMMUN = `
+export const STYLE_COMMUN = `
 @page { size: A4; margin: 1.3cm 1.5cm; }
 * { box-sizing: border-box; }
 :root { --encre: #1b1d22; --gris: #4a4f58; --filet: #b9bec7; --accent: #1d5b8f; --fond-doux: #eef3f8; --alerte: #9a3b12; --bon: #2f6b3a; ${CSS_VARIABLES_PROCESSUS} }
@@ -727,6 +727,14 @@ function corpsQuestionHtml(item: ItemEvaluation, pointsSousQ?: Map<string, numbe
     });
   }
   return html;
+}
+
+/** Énoncé SEUL d'un exercice, tel que la feuille et la copie l'impriment (« Voir des exemples » de la page de
+ * conception, 20/12/2026) : le corps de la question (`corpsQuestionHtml` : en-tête, figures, questions), avec
+ * les gris de grille de l'impression — sans titre « Exercice n », points, niveau ni QR code. Une seule source :
+ * l'aperçu ne recalcule rien. */
+export function enonceSeulHtml(section: SectionExercice): string {
+  return grillesLisiblesAImpression(corpsQuestionHtml({ processus: 2, titreSection: "", points: 0, section, correction: [] }));
 }
 
 /** Options des lignes d'une question regroupée : `numero` (libellé du QR code), QR code par ligne,

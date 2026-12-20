@@ -13,6 +13,7 @@ const CARTES: CarteDepliee[] = [
   { rang: 4, capture: 'pa-feuille-niveaux', texte: 'Chaque variante annonce son niveau et sa durée (« niv. 2 · facile · ≈ 8 min ») ; **Ma feuille** fait le total : exercices, minutes, niveaux de 1 à 5.' },
   { rang: 5, capture: 'pa-feuille-amenagee', texte: 'Option **Version aménagée en plus** : les mêmes exercices, police plus lisible, grand interligne, une question par page.' },
   { rang: 6, capture: 'pa-remediation', texte: 'Sur une évaluation enregistrée, **Feuille de remédiation** : cochez les questions ratées, puis **Créer la feuille** — chaque exercice revient avec d’autres nombres, corrigé et QR code compris.' },
+  { rang: 7, capture: 'pa-exemples', texte: 'À droite du nom d’un générateur, **Voir des exemples** : un énoncé tiré au hasard pour chaque variante, tel qu’il sera imprimé, avec son niveau et sa durée. **Autre exemple** en tire un autre ; **+ Ajouter à la feuille** fait comme la pastille. Rien n’est ajouté sans votre clic.' },
 ]
 
 const depliage: Depliage = {

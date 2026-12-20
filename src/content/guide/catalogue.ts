@@ -118,6 +118,7 @@ export const DOMAINES_PROFESSEUR: Domaine[] = [
       { titre: 'Niveau et durée', texte: 'Niveau 1 à 7 et minutes estimées pour chaque exercice.', ou: 'Choix des exercices' },
       { titre: 'Version aménagée', texte: 'Même énoncé, police lisible, une question par page.', ou: 'Panneau' },
       { titre: 'Remédiation en un clic', texte: 'Depuis une évaluation : 1 à 6 exercices par question ratée.', ou: 'Préparer › Remédiation', fiche: 'remediation' },
+      { titre: 'Voir des exemples', texte: 'Avant d’ajouter une variante : un énoncé tiré au hasard, tel qu’il sera imprimé. « Autre exemple », « Ajouter ».', ou: 'Feuille, évaluation, examen › Voir des exemples', nouveau: true, aussiEleves: true, motsCles: 'aperçu exemple énoncé variante type voir avant' },
     ],
   },
   {
@@ -302,6 +303,7 @@ export const DOMAINES_ELEVE: Domaine[] = [
         motsCles: 'type variante situation cherche choisir hasard',
       },
       { titre: 'Pas à pas ou énoncé complet', texte: 'Tout l’énoncé d’un coup, sur papier. Puis la résolution détaillée, comme au tableau. Changer de mode garde le même exercice.', ou: 'Dans un exercice', fiche: 'faire-exercice', nouveau: true, motsCles: 'énoncé complet pas à pas résolution détaillée papier' },
+      { titre: 'Voir un exemple de chaque type', texte: 'Avant de faire ta feuille : un énoncé de chaque type, comme sur ta feuille. Les nombres changeront.', ou: 'Feuille à imprimer › Exercice par exercice', nouveau: true, motsCles: 'exemple aperçu type énoncé feuille interro voir' },
     ],
   },
   {

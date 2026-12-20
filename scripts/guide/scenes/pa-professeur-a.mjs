@@ -659,6 +659,23 @@ export function scenes(o) {
       reperes: {},
     },
     {
+      // « Voir des exemples » (20/12/2026) : panneau latéral ouvert sur la boîte à moustaches (gen36).
+      id: 'pa-exemples',
+      qualite: 0.6,
+      qui: 'prof',
+      vue: [1280, 720],
+      url: '/4e/statistique-descriptive/exercices',
+      attendre: '.conc-section-tete',
+      preparer: async (p) => {
+        await pause(p, 1500)
+        await deplierPoint(p, /La boîte à moustaches/)
+        await p.locator('.conc-gen', { hasText: 'gen36' }).first().locator('.conc-exemples-bouton').click()
+        await p.waitForFunction(() => [...document.querySelectorAll('.exv-papier')].filter((h) => h.shadowRoot?.textContent?.trim()).length >= 2, null, { timeout: 30000 })
+        await pause(p, 1500)
+      },
+      reperes: {},
+    },
+    {
       id: 'pa-feuille-amenagee',
       qui: 'prof',
       vue: [1280, 900],

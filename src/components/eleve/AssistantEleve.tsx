@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { LEVELS, findChapter } from '../../content/chaptersIndex'
 import { chapitresDuSite, ordreDuSite } from '../../lib/ordreChapitres'
@@ -34,6 +34,7 @@ import {
   LIBELLE_COMPETENCE,
   composer,
   construirePlanEleve,
+  contrainteExempleEleve,
   disponibilite,
   notionsDuChapitre,
   preparerCandidats,
@@ -46,6 +47,11 @@ import {
   type ReglagesEleve,
   type TypeEleve,
 } from '../../lib/compositionEleve'
+import type { CarteExemple } from '../exemples/PanneauExemples'
+import '../exemples/declencheurs.css'
+
+/** « Voir un exemple de chaque type » (20/12/2026) : chargé à la demande. */
+const PanneauExemples = lazy(() => import('../exemples/PanneauExemples'))
 
 /**
  * Assistant « Me préparer à l'évaluation » — parcours ÉLÈVE des pages publiques `/exercice` et
@@ -240,6 +246,9 @@ export function AssistantEleve({ verrouille }: { verrouille?: { levelSlug: strin
   const [nombreExercices, setNombreExercices] = useState(prereglage.nombre ?? NOMBRE_FEUILLE_DEFAUT)
   const [modeNombre, setModeNombre] = useState<'global' | 'carte'>('global')
   const [parType, setParType] = useState<Record<string, number>>({})
+  /** « Voir un exemple de chaque type » ouvert : un point du chapitre (feuille, « Exercice par exercice »), ou
+   * tous les points retenus (`null` : interro blanche). Rien n'est mémorisé. */
+  const [exemples, setExemples] = useState<{ sectionId: string | null } | null>(null)
 
   const [candidatsTous, setCandidats] = useState<Candidat[] | null>(null)
   /** Générateurs annoncés par le professeur (`?exos=`) qui existent dans ce chapitre. */
@@ -291,6 +300,12 @@ export function AssistantEleve({ verrouille }: { verrouille?: { levelSlug: strin
    * restent, grisés (« demande une calculatrice » / « se fait sans calculatrice »), sans compteur réglable. */
   const typesAffiches = useMemo(
     () => (!blancheChoisie && candidats && chapitre ? typesFeuille(candidats, { sections, competences, niveaux, demonstrations: demosRetenues }, chapitre) : []),
+    [blancheChoisie, candidats, chapitre, sections, competences, niveaux, demosRetenues],
+  )
+  /** Interro blanche : types d'exercices (variantes de générateurs) que l'interro peut tirer avec ces choix —
+   * « Voir un exemple de chaque type ». */
+  const typesBlanche = useMemo(
+    () => (blancheChoisie && candidats && chapitre ? typesFeuille(candidats, { sections, competences, niveaux, demonstrations: demosRetenues }, chapitre).filter((c) => c.sorte === 'exercice') : []),
     [blancheChoisie, candidats, chapitre, sections, competences, niveaux, demosRetenues],
   )
   /** Compteurs des seuls types encore proposés (un type qui disparaît avec les choix ne compte plus) ;
@@ -598,6 +613,66 @@ export function AssistantEleve({ verrouille }: { verrouille?: { levelSlug: strin
   const montrerDemos = connaitreCochee && demonstrations.length > 0
   const montrerParts = blanche && competencesUtiles.length > 1
 
+
+  /** « Voir un exemple de chaque type » (décision du professeur, 20/12/2026, maquette A élève) : une carte par
+   * type d'exercice venant d'un générateur (pas le vrai/faux, les formules, la compréhension ni les
+   * démonstrations), tiré avec les règles de la feuille de l'élève (contrainte de l'assistant — exercice
+   * complet, calculatrice cochée ou non, jamais de cas particulier — et niveaux cochés) ; « + Ajouter à ma
+   * feuille » = « Un de plus ». Interro blanche : composée au temps, sans choix type par type — les exemples
+   * des types qu'elle peut tirer, sans « Ajouter ». */
+  function panneauExemples(sectionId: string | null) {
+    if (!chapitre) return null
+    const liste = (sectionId === null ? typesBlanche : typesAffiches.filter((c) => c.sectionId === sectionId)).filter((c): c is Extract<Candidat, { sorte: 'exercice' }> => c.sorte === 'exercice')
+    if (liste.length === 0) return null
+    const section = sectionId ? chapitre.sections.find((s) => s.id === sectionId) : undefined
+    const plusieursPoints = sectionId === null && new Set(liste.map((c) => c.sectionId)).size > 1
+    const tous = niveaux.length === CATEGORIES_NIVEAU.length
+    let pointPrecedent = ''
+    const cartes: CarteExemple[] = liste.map((c) => {
+      const demandeCalc = !permisParCalculatrice(c, calculatrice)
+      const niv = niveauxDuType(c, niveaux)
+      const contrainte = contrainteExempleEleve(c.generatorId, c.varianteId, blanche ? 'blanche' : 'feuille', demandeCalc ? undefined : calculatrice)
+      const titrePoint = plusieursPoints && c.sectionId !== pointPrecedent ? chapitre.sections.find((s) => s.id === c.sectionId)?.title : undefined
+      pointPrecedent = c.sectionId
+      const nombre = blanche ? 0 : (parTypeRetenu[c.cle] ?? 0)
+      return {
+        cle: c.cle,
+        generatorId: c.generatorId,
+        varianteId: c.varianteId,
+        nom: [c.titre, c.variante].filter(Boolean).join(' — ') || 'Exercice',
+        repere: niv ? <span className="eleve-exemple-niv">niv. {niv} · ≈ {Math.max(1, Math.round(c.duree))} min</span> : undefined,
+        ...(demandeCalc
+          ? { exclue: calculatrice === 'interdite' ? 'Demande une calculatrice : coche « Avec calculatrice » pour l’avoir.' : 'Se fait sans calculatrice : décoche « Avec calculatrice » pour l’avoir.' }
+          : {}),
+        nombre,
+        onAjouter: blanche || demandeCalc ? undefined : () => setParType((avant) => ({ ...avant, [c.cle]: Math.min(maxType(c), (parTypeRetenu[c.cle] ?? 0) + 1) })),
+        contrainte,
+        categories: tous ? undefined : niveaux,
+        ...(titrePoint ? { intertitre: titrePoint } : {}),
+      }
+    })
+    const titre = section ? section.title : sectionId === null && !plusieursPoints ? (chapitre.sections.find((s) => s.id === liste[0].sectionId)?.title ?? chapitre.title) : chapitre.title
+    return (
+      <Suspense fallback={null}>
+        <PanneauExemples
+          cartes={cartes}
+          onFermer={() => setExemples(null)}
+          textes={{
+            titre: `Exemples — ${titre}`,
+            sousTitre: blanche
+              ? 'Un exemple de chaque type que ton interro peut tirer, comme sur ta feuille. Les nombres changeront.'
+              : 'Un exemple de chaque type, comme sur ta feuille. Les nombres changeront.',
+            ajouter: blanche ? 'Ajouter à mon interro' : 'Ajouter à ma feuille',
+            dans: blanche ? 'Dans mon interro' : 'Dans ma feuille',
+            groupe: 'Exemple d’une des variantes ; la réponse change d’un exercice à l’autre.',
+            preparation: 'Préparation de l’exemple…',
+            impossible: 'Pas d’exemple pour ce type avec ces choix.',
+          }}
+        />
+      </Suspense>
+    )
+  }
+
   return (
     <div className="eleve">
       <div className="eleve-tete">
@@ -692,6 +767,11 @@ export function AssistantEleve({ verrouille }: { verrouille?: { levelSlug: strin
             </button>
           )}
         </div>
+        {blanche && typesBlanche.length > 0 && (
+          <button type="button" className="eleve-lien-exemples" aria-haspopup="dialog" aria-expanded={!!exemples && exemples.sectionId === null} onClick={() => setExemples({ sectionId: null })}>
+            Voir un exemple de chaque type
+          </button>
+        )}
         {exosAnnonces.length > 0 && (
           <div className="eleve-reglage eleve-annonce-exos">
             <div className="eleve-coches">
@@ -968,6 +1048,18 @@ export function AssistantEleve({ verrouille }: { verrouille?: { levelSlug: strin
                             {notion.titre}
                             {choisis > 0 && <span className="eleve-types-choisis"> · {choisis} choisi{choisis > 1 ? 's' : ''}</span>}
                           </p>
+                          {types.some((c) => c.sorte === 'exercice') && (
+                            <button
+                              type="button"
+                              className="eleve-lien-exemples"
+                              aria-haspopup="dialog"
+                              aria-expanded={exemples?.sectionId === notion.sectionId}
+                              aria-label={`Voir un exemple de chaque type — ${notion.titre}`}
+                              onClick={() => setExemples({ sectionId: notion.sectionId })}
+                            >
+                              Voir un exemple de chaque type
+                            </button>
+                          )}
                           <ul>
                             {types.map((c) => {
                               const niv = niveauxDuType(c, niveaux)
@@ -1102,6 +1194,8 @@ export function AssistantEleve({ verrouille }: { verrouille?: { levelSlug: strin
           <p className="eleve-aide">Un nouveau clic sur « Générer » tire de nouveaux exercices.</p>
         </section>
       )}
+
+      {exemples && panneauExemples(exemples.sectionId)}
 
       <aside className="eleve-conseil">
         <p className="eleve-conseil-titre">Comment bien l'utiliser</p>

@@ -675,6 +675,12 @@ carreaux de 11 à 18 px (`cadreCaracteristiques`) — le pas automatique de 5 ou
 valeurs entre deux lignes. Tout graphique papier à LIRE doit vérifier que les valeurs demandées
 tombent sur les lignes de sa grille. Valeurs irrationnelles (gen122, cercle trigonométrique) : un quadrillage NON
 régulier dont les lignes passent par les valeurs remarquables elles-mêmes.
+Boîtes à moustaches imprimées (gen36 énoncé / aménagée / corrigé, gen35 synthèse, `boiteMoustaches/figure.ts`, 20/12/2026) :
+pas de grille = PGCD des écarts entre les cinq nombres de chaque série (toutes les valeurs sur une ligne ; > 30 lignes ou axe
+vierge : ancien pas adaptatif), nombres de l'axe en 10 px Archivo dans une bande réservée SOUS la grille (avant : 8 px écrits sous
+le cadre, coupés), « − », virgule, espace fine des milliers dès 10 000, un nombre sur 1, 2, 5, 10… lignes (le plus petit saut sans
+contact ; lignes numérotées plus épaisses). Mesuré : 600 tirages lecture / comparaison, 0 valeur hors ligne, 0 nombre coupé ni
+chevauché, 7 à 21 lignes. `?code=` inchangés.
 
 ## Registre et code d'exercice
 
@@ -4973,6 +4979,41 @@ mesurée avec l'ancienne répartition ; 25 / 50 / 25 : de 42 à 59 min, médiane
   dossier de travail `conception-prof/` (`nonreg.cjs`, `uifeuille.cjs`, `facons.cjs`,
   `captures.cjs`, `connecte.cjs`).
 
+
+## Voir des exemples (20/12/2026)
+
+Décision du professeur (maquettes A « lien par générateur », énoncé SEUL) : avant de choisir une variante, voir un vrai énoncé.
+- **Professeur** (`EvaluationGeneratorPanel::renduGenerateur`, feuille, évaluation, examen) : bouton « Voir des exemples » dans
+  `.conc-gen-tete` (style « Voir et choisir », `aria-haspopup="dialog"`, `aria-expanded`, 44 px sous 960 px) → `panneauExemples` :
+  une carte par entrée de `catalogueVariantesExercice` (même mode, groupes à verdict compris, même ordre que les pastilles), repère
+  `RepereNiveauDuree` de la pastille, énoncé, « ↻ Autre exemple », « + Ajouter à la feuille / à l’évaluation / à l’examen » =
+  `mettreAJourVariante(…, 1)` (le clic de la pastille) ; variante choisie : carte encadrée + « ✓ Dans l’évaluation ×n » (état,
+  `aria-disabled`, garde le focus) ; exclue (calculatrice) : grisée, raison de la pastille, sans « Ajouter », exemple tiré SANS la
+  contrainte de calculatrice ; groupe à verdict : « Exemple d’une des variantes du groupe ; le verdict change d’une question à
+  l’autre. ». Contrainte de tirage = `contrainteRangee(ligne, cle)` (sortie d'`optionsEstimation`, partagée avec le repère).
+- **Élève** (`AssistantEleve`) : « Voir un exemple de chaque type » sous le titre de chaque point de « Exercice par exercice »
+  (types venant d'un générateur seulement : ni vrai/faux, ni formule, ni compréhension, ni démonstration) ; « + Ajouter à ma
+  feuille » = « Un de plus » (borné à `maxType`). Interro blanche (type par défaut) : composée au TEMPS, sans choix type par type —
+  UN lien sous les puces des notions, cartes de tous les types qu'elle peut tirer (intertitre par point), SANS « Ajouter » (choix
+  tranché : il n'y a rien à quoi ajouter). Contrainte = `compositionEleve.ts::contrainteExempleEleve` (= `contrainteEleve` du
+  moteur : complet, calculatrice cochée ou non) + niveaux cochés (`categories`, comme `retoucher`).
+- **Une seule source** (`lib/exempleVariante.ts`, chargé par `import()` avec `components/exemples/PanneauExemples.tsx`, lui-même
+  `lazy`) : graine `tirerGraine`, variante réelle (`varianteReelle` : membre `graine % n` d'un groupe, en « autorisée » sans les
+  membres toujours exacts), `tirerInstance`, `respecteContrainte`, recherche bornée 150 ms / 4 000 essais (repli : contrainte sans
+  niveaux, puis tirage libre), « Autre exemple » évite l'empreinte montrée ; énoncé = `enoncePapier(instance).section` sinon
+  `construireEnonce`, rendu par `assemblerEvaluationHtml.ts::enonceSeulHtml` (= `corpsQuestionHtml` + `grillesLisiblesAImpression`,
+  sans titre, points, niveau ni QR). Aucun enregistrement (ni plan, ni historique anti-doublon, ni stockage du navigateur).
+- **Rendu** (`components/exemples/EnoncePapier.tsx`) : shadow DOM ; UNE feuille de style partagée (`adoptedStyleSheets`) = règles
+  `.katex` du site (jamais les polices en base64 des documents : les `@font-face` KaTeX du document valent dans le shadow DOM) +
+  `STYLE_COMMUN` (`:root` → `:host`) + reflux (`svg[viewBox] { height: auto }`, `max-width: 100%`, tableau large défilant) ; papier
+  blanc même en thème sombre ; polices Source Serif 4 / Archivo posées une fois (lien Google Fonts des documents).
+- **Panneau** : `PanneauLateral` (prop `classe` ajoutée : `exv-fond`) + `components/exemples/exemples.css` (mise en page du
+  panneau reprise sans `carnet.css`, feuille du bas < 760 px). Paresseux : rien n'est tiré avant l'ouverture ; IntersectionObserver
+  (marge 300 px) puis une carte à la fois dans `requestIdleCallback` (« Autre exemple » d'abord) ; « Préparation de l’exemple… ».
+- **Vérifié** : même instance → même énoncé que la feuille générée (`exempleDepuisGraine`, 348 variantes de 82 générateurs : 347
+  identiques au texte et aux figures près ; la seule différence est gen41 « direction inconnue », qui ne rejoue pas toujours la même
+  instance pour une graine — défaut antérieur, 6 graines sur 40, à corriger dans gen41) ; tirage ≤ 35 ms ; Playwright
+  `scripts/verif-panneau-eval/verif-exemples.mjs` (voir son en-tête).
 
 ## Panneau de conception : document en cours, « Tout effacer », total par compétence (09/12/2026)
 

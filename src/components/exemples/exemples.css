@@ -1,0 +1,66 @@
+/* « Voir des exemples » (20/12/2026, maquettes A) : panneau latéral à droite (ordinateur), feuille du bas
+ * (téléphone, < 760 px). Mise en page du panneau du carnet (`PanneauLateral`) reprise ici sous `.exv-fond` :
+ * la page de l'élève ne charge pas `carnet.css`. Jetons du site (clair / sombre) ; l'énoncé garde son papier
+ * blanc, comme imprimé. */
+.exv-fond { position: fixed; inset: 0; z-index: 70; display: flex; justify-content: flex-end; }
+.exv-fond .carnet-panneau-voile { position: absolute; inset: 0; background: rgba(16, 22, 29, 0.45); }
+.exv-fond .carnet-panneau {
+  position: relative; width: 100%; max-width: 560px; height: 100%; display: flex; flex-direction: column; min-height: 0;
+  background: var(--surface); color: var(--ink); box-shadow: -12px 0 32px rgba(16, 22, 29, 0.22); outline: none;
+}
+.exv-fond .carnet-panneau-tete { flex: none; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 18px 24px 14px; border-bottom: 1px solid var(--line-soft); }
+.exv-fond .carnet-panneau-titres { min-width: 0; }
+.exv-fond .carnet-panneau-tete h2 { margin: 0; font: 700 1.45rem/1.2 var(--serif); overflow-wrap: anywhere; }
+.exv-fond .carnet-panneau-resume { margin: 6px 0 0; font-size: 0.92rem; line-height: 1.45; color: var(--ink-soft); }
+.exv-fond .carnet-panneau-corps { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 18px 24px 24px; display: flex; flex-direction: column; gap: 16px; }
+.exv-fond .fi-poignee { display: none; }
+.exv-fermer {
+  flex: none; width: 44px; min-width: 44px; height: 44px; padding: 0; font-size: 1.5rem; line-height: 1; cursor: pointer;
+  color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+}
+.exv-fermer:hover { border-color: var(--accent); color: var(--accent-ink); }
+
+.exv-bloc { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.exv-intertitre { margin: 4px 0 0; font: 600 0.8rem var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+.exv-carte { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px 16px; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.exv-carte.choisie { border: 2px solid var(--accent); padding: 13px 15px 15px; }
+.exv-carte.exclue { background: var(--paper); }
+.exv-carte.exclue .exv-nom, .exv-carte.exclue .exv-repere { opacity: 0.7; }
+.exv-carte-tete { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; }
+.exv-nom { margin: 0; font: 700 1.02rem/1.3 var(--sans); min-width: 0; overflow-wrap: anywhere; }
+.exv-repere { display: inline-flex; min-width: 0; }
+.exv-raison, .exv-note { margin: 0; font-size: 0.9rem; line-height: 1.4; color: var(--ink-soft); }
+.exv-raison { color: var(--bad); }
+.exv-enonce { min-width: 0; }
+/* Le papier : blanc, comme la feuille imprimée (même en thème sombre), bordé. */
+.exv-papier { display: block; min-width: 0; padding: 12px 14px; background: #fff; color: #1b1d22; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.exv-attente { margin: 0; min-height: 96px; display: flex; align-items: center; justify-content: center; padding: 12px; font-size: 0.92rem; color: var(--ink-soft); background: var(--paper); border: 1px dashed var(--line); border-radius: 8px; }
+.exv-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.exv-bouton {
+  min-height: 44px; padding: 8px 16px; font: 600 0.95rem var(--sans); cursor: pointer; text-align: center;
+  color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+}
+.exv-bouton:hover:not(:disabled):not([aria-disabled='true']) { border-color: var(--accent); }
+.exv-bouton:disabled { opacity: 0.55; cursor: default; }
+.exv-bouton.principal { color: #fff; background: var(--accent); border-color: var(--accent); }
+.exv-bouton.principal:hover { filter: brightness(1.06); }
+.exv-bouton.dans { color: var(--good); background: var(--good-soft); border-color: var(--good); cursor: default; }
+.exv-annonce { margin: 0; min-height: 1px; font-size: 0.85rem; color: var(--ink-soft); }
+.exv-annonce:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .exv-bouton.principal { color: #1b1209; }
+}
+:root[data-theme='dark'] .exv-bouton.principal { color: #1b1209; }
+
+/* Téléphone : la feuille monte depuis le bas, refermée par ×. */
+@media (max-width: 759px) {
+  .exv-fond { align-items: flex-end; }
+  .exv-fond .carnet-panneau { max-width: none; align-self: flex-end; height: auto; max-height: 92dvh; border-radius: 16px 16px 0 0; box-shadow: 0 -12px 32px rgba(16, 22, 29, 0.24); }
+  .exv-fond .fi-poignee { display: block; position: absolute; top: 6px; left: 50%; width: 44px; height: 5px; margin-left: -22px; border-radius: 3px; background: var(--line); }
+  .exv-fond .carnet-panneau-tete { padding: 18px 16px 12px; }
+  .exv-fond .carnet-panneau-corps { padding: 14px 16px calc(20px + env(safe-area-inset-bottom, 0px)); }
+  .exv-carte { padding: 12px; }
+  .exv-carte.choisie { padding: 11px; }
+  .exv-papier { padding: 10px 12px; }
+  .exv-bouton { flex: 1 1 auto; }
+}

@@ -267,6 +267,18 @@ export function scenes(o) {
       await aller(p, base, '/entrainer?niveau=4e&chapitre=statistique-descriptive', 'main h1')
       await cadrer(p, sc, '[role="radiogroup"]', { haut: 120, marge: 80 })
     }),
+    // « Voir un exemple de chaque type » (20/12/2026) : feuille du bas ouverte sur la boîte à moustaches.
+    scene('ee-exemples', async (p, base, sc) => {
+      await aller(p, base, '/4e/statistique-descriptive/exercices', '.eleve-carte')
+      await p.getByRole('radio', { name: /Feuille/ }).first().click()
+      await p.getByRole('button', { name: 'Choisir exercice par exercice' }).click()
+      const lien = p.locator('.eleve-types-notion', { hasText: 'boîte à moustaches' }).locator('.eleve-lien-exemples')
+      await lien.waitFor({ timeout: 60000 })
+      await lien.click()
+      await p.waitForFunction(() => [...document.querySelectorAll('.exv-papier')].some((h) => h.shadowRoot?.textContent?.trim()), null, { timeout: 30000 })
+      await pause(p, 1500)
+      await cadrer(p, sc, null, { bas: true })
+    }),
     // « Type d'exercice » (17/12/2026) : feuille du bas ouverte, une situation et « ce qu'on cherche » choisis.
     scene('ee-type', async (p, base, sc) => {
       await aller(p, base, '/entrainement/4e/gen79?depuis=point', '.choix-type .ct-declencheur')

@@ -14,8 +14,10 @@ function focusables(racine: HTMLElement): HTMLElement[] {
  * focus revient à l'élément qui l'a ouvert ; défilement de la page bloqué pendant l'ouverture. Un
  * clic sur le voile ne ferme PAS (une saisie en cours ne doit pas se perdre sur un geste de travers).
  * `feuille` : sur téléphone, monte depuis le bas (fiche d'une évaluation ou d'un devoir), refermée par ×.
+ * `classe` : classe de plus sur le fond (« Voir des exemples », hors des pages du carnet : `exemples.css`
+ * reprend la mise en page du panneau sans charger `carnet.css`).
  */
-export function PanneauLateral({ titreId, onFermer, children, large = false, feuille = false }: { titreId: string; onFermer: () => void; children: ReactNode; large?: boolean; feuille?: boolean }) {
+export function PanneauLateral({ titreId, onFermer, children, large = false, feuille = false, classe }: { titreId: string; onFermer: () => void; children: ReactNode; large?: boolean; feuille?: boolean; classe?: string }) {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const precedent = document.activeElement instanceof HTMLElement ? document.activeElement : null
@@ -55,7 +57,7 @@ export function PanneauLateral({ titreId, onFermer, children, large = false, feu
   }
 
   return createPortal(
-    <div className="carnet-panneau-fond" onKeyDown={clavier}>
+    <div className={`carnet-panneau-fond${classe ? ` ${classe}` : ''}`} onKeyDown={clavier}>
       <div className="carnet-panneau-voile" aria-hidden="true" />
       <div className={`carnet-panneau${large ? ' large' : ''}${feuille ? ' feuille' : ''}`} role="dialog" aria-modal="true" aria-labelledby={titreId} ref={ref} tabIndex={-1}>
         {children}

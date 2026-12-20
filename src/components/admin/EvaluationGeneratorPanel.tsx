@@ -1,5 +1,5 @@
 import { ADRESSE_SITE } from '../../lib/adresseSite'
-import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
+import { Fragment, lazy, Suspense, useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import type { CartoucheEcole } from '../../entrainement/export/cartouche'
 import { estConnecteActif, useCompte } from '../../lib/compteContexte'
@@ -31,6 +31,8 @@ import { dureeEstimeeVariante, estimationEnCache, type OptionsEstimation } from 
 import { RepereNiveauDuree } from './RepereNiveauDuree'
 import { ChampPoints } from './ChampPoints'
 import { ApercuDocument } from './conception/ApercuDocument'
+import '../exemples/declencheurs.css'
+import type { CarteExemple } from '../exemples/PanneauExemples'
 import { cleGenerateurComposer, cleSectionComposer, composer, processusComposables, processusDeLignes, type ContexteComposition, type FaconComposer } from './conception/composer'
 import { ordreImpression, type EntreeImpression, type LigneActive } from './conception/ordreImpression'
 import { pointsDemonstration, pointsDemonstrationMoyens, pointsDepuisDuree } from '../../lib/pointsAutomatiques'
@@ -305,6 +307,9 @@ function ConfirmationRemise({ titre, texte, oui, onOui, onNon }: { titre: string
  * `onResume` (facultatif, pages « Mon espace » du professeur connecté) : reçoit l'école choisie, le
  * niveau et le nombre de questions imprimées, pour les pastilles du bandeau — lecture seule, le
  * panneau ne change pas. */
+/** « Voir des exemples » (20/12/2026) : chargé à la demande (rien n'est tiré avant l'ouverture). */
+const PanneauExemples = lazy(() => import('../exemples/PanneauExemples'))
+
 export function EvaluationGeneratorPanel({
   mode = 'evaluation',
   verrouille,
@@ -369,6 +374,8 @@ export function EvaluationGeneratorPanel({
    * processus (`entrainement/export/examen.ts`). Réglages d'examen : saisies LIBRES (texte), lues
    * sans jamais bloquer la frappe ; une saisie illisible est signalée sous son champ, jamais effacée. */
   const [typeDocument, setTypeDocument] = useState<'evaluation' | 'examen'>('evaluation')
+  /** « Voir des exemples » ouvert pour CE générateur (une rangée à la fois) ; rien n'est mémorisé. */
+  const [exemplesOuverts, setExemplesOuverts] = useState<{ chapitreSlug: string; sectionId: string; generatorId: string } | null>(null)
   const estExamen = !estExercice && typeDocument === 'examen'
   const [organisationExamen, setOrganisationExamen] = useState<OrganisationExamen>('chapitre')
   const [modeTotalExamen, setModeTotalExamen] = useState<'libre' | 'fixe'>('libre')
@@ -694,16 +701,10 @@ export function EvaluationGeneratorPanel({
    * cochée (une variante entièrement particulière : tirages libres, comme le moteur). Le cas particulier
    * coché (une seule question de la variante) n'est pas compté à part. */
   function optionsEstimation(ligne: LigneSelection, cle: string): OptionsEstimation<never> | undefined {
-    const adaptateur = EVALUATION_ADAPTER_REGISTRY[ligne.cle ?? ''] as Adaptateur | undefined
-    const profilDe = adaptateur?.profilInstance
-    if (!adaptateur || !profilDe) return undefined
-    const idsParametres = (adaptateur.parametresAuChoix ?? []).map((p) => p.id)
-    const parametresExclus = adaptateur.parametresAuChoix ? reglagesVariante(ligne, cle).parametresExclus.filter((id) => idsParametres.includes(id)) : null
-    if (estExercice && !(parametresExclus ?? []).length && varianteToujoursParticuliere(ligne.cle ?? '', varianteDeCle(cle))) return undefined
-    const parametresLibres = estExercice ? (adaptateur.parametresAuChoix ?? []).filter((p) => p.variete && !(parametresExclus ?? []).includes(p.id)).map((p) => p.id) : []
-    const contrainte: ContrainteTirage = estExercice
-      ? { cas: 'complet', idsParametres, parametresExclus, parametresLibres }
-      : { cas: 'complet', idsParametres, parametresExclus, calculatrice }
+    const profilDe = (EVALUATION_ADAPTER_REGISTRY[ligne.cle ?? ''] as Adaptateur | undefined)?.profilInstance
+    const contrainte = contrainteRangee(ligne, cle)
+    if (!profilDe || !contrainte) return undefined
+    const parametresExclus = contrainte.parametresExclus
     return {
       filtre: (instance) => {
         try {
@@ -714,6 +715,21 @@ export function EvaluationGeneratorPanel({
       },
       cleFiltre: `${estExercice ? 'feuille' : `evaluation|${calculatrice}`}|${parametresExclus ? [...parametresExclus].sort().join(',') : '-'}`,
     }
+  }
+
+  /** Contrainte de TIRAGE d'une rangée de variante, celle du moteur (`construirePlan`) : en évaluation,
+   * exercice complet, paramètres décochés absents, calculatrice ; en feuille d'exercices, sans cas
+   * particulier, paramètres `variete` libres tant que leur case est cochée (variante entièrement
+   * particulière : aucune). Partagée par le repère niveau / durée et « Voir des exemples ». `null` :
+   * générateur sans profil (tirage libre). */
+  function contrainteRangee(ligne: LigneSelection, cle: string): ContrainteTirage | null {
+    const adaptateur = EVALUATION_ADAPTER_REGISTRY[ligne.cle ?? ''] as Adaptateur | undefined
+    if (!adaptateur?.profilInstance) return null
+    const idsParametres = (adaptateur.parametresAuChoix ?? []).map((p) => p.id)
+    const parametresExclus = adaptateur.parametresAuChoix ? reglagesVariante(ligne, cle).parametresExclus.filter((id) => idsParametres.includes(id)) : null
+    if (estExercice && !(parametresExclus ?? []).length && varianteToujoursParticuliere(ligne.cle ?? '', varianteDeCle(cle))) return null
+    const parametresLibres = estExercice ? (adaptateur.parametresAuChoix ?? []).filter((p) => p.variete && !(parametresExclus ?? []).includes(p.id)).map((p) => p.id) : []
+    return estExercice ? { cas: 'complet', idsParametres, parametresExclus, parametresLibres } : { cas: 'complet', idsParametres, parametresExclus, calculatrice }
   }
 
   /** Phrase de l'infobulle du repère : quels réglages de la rangée l'estimation respecte. */
@@ -2192,6 +2208,18 @@ export function EvaluationGeneratorPanel({
         <div className="conc-gen-tete">
           {pastille(ligne.processus)}
           <span className="conc-gen-nom">{nom}</span>
+          {adaptateurLigne && catalogue.length > 0 && (
+            <button
+              type="button"
+              className="admin-eval-choix-bouton conc-exemples-bouton"
+              aria-haspopup="dialog"
+              aria-expanded={!!exemplesOuverts && exemplesOuverts.generatorId === ligne.cle && exemplesOuverts.sectionId === section.id && exemplesOuverts.chapitreSlug === chapitreCourant.slug}
+              aria-label={`Voir des exemples — ${nom}`}
+              onClick={() => setExemplesOuverts({ chapitreSlug: chapitreCourant.slug, sectionId: section.id, generatorId: ligne.cle ?? '' })}
+            >
+              Voir des exemples
+            </button>
+          )}
         </div>
         {toutesExclues && (
           <div className="admin-eval-calculatrice-note" role="note">
@@ -2346,6 +2374,72 @@ export function EvaluationGeneratorPanel({
           </p>
         )}
       </div>
+    )
+  }
+
+  /** « Voir des exemples » d'un générateur (décision du professeur, 20/12/2026, maquette A) : une carte par
+   * variante, dans l'ordre et avec les variantes des pastilles (mêmes groupes « à verdict » en évaluation),
+   * le même repère niveau / durée, un énoncé tiré avec la contrainte de la rangée ; « + Ajouter » = le clic
+   * sur la pastille. Variante exclue (calculatrice) : grisée avec la raison de la pastille, sans « Ajouter ». */
+  function panneauExemples(o: { chapitreSlug: string; sectionId: string; generatorId: string }) {
+    const ligne = lignes.find((l) => l.type === 'exercice' && l.chapitreSlug === o.chapitreSlug && l.sectionId === o.sectionId && l.cle === o.generatorId)
+    const chapitreCourant = chapitres.find((c) => c.slug === o.chapitreSlug)
+    const section = chapitreCourant?.sections.find((s) => s.id === o.sectionId)
+    const adaptateurLigne = EVALUATION_ADAPTER_REGISTRY[o.generatorId] as Adaptateur | undefined
+    if (!ligne || !section || !adaptateurLigne) return null
+    const catalogue = catalogueVariantesExercice(
+      o.generatorId as IdGenerateurPilote,
+      estExercice ? 'exercice' : 'evaluation',
+      Object.entries(ligne.parVariante ?? {}).filter(([, n]) => n > 0).map(([c]) => varianteDeCle(c)),
+    )
+    const nom = libelleGenerateurPanneau(section, o.generatorId)
+    const toutesExclues = catalogue.length > 0 && catalogue.every((v) => varianteExclue(o.generatorId, v.id))
+    const quoi = estExercice ? 'à la feuille' : estExamen ? 'à l’examen' : 'à l’évaluation'
+    const ou = estExercice ? 'Dans la feuille' : estExamen ? 'Dans l’examen' : 'Dans l’évaluation'
+    const cartes: CarteExemple[] = catalogue.map((variante) => {
+      const exclue = varianteExclue(o.generatorId, variante.id)
+      const n = exclue ? 0 : (ligne.parVariante?.[variante.id] ?? 0)
+      const contrainte = contrainteRangee(ligne, variante.id)
+      const raison = toutesExclues ? raisonExclusion : calculatrice === 'interdite' ? 'demande une calculatrice' : 'se fait sans calculatrice'
+      return {
+        cle: variante.id || '-',
+        generatorId: o.generatorId,
+        varianteId: varianteEstimation(adaptateurLigne, variante.id) ?? '',
+        nom: variante.label,
+        repere: exclue ? undefined : (
+          <RepereNiveauDuree
+            adaptateur={adaptateurLigne}
+            varianteId={varianteEstimation(adaptateurLigne, variante.id) ?? ''}
+            options={optionsEstimation(ligne, variante.id)}
+            reglages={texteReglagesEstimation(ligne, variante.id)}
+          />
+        ),
+        ...(exclue
+          ? { exclue: `${raison.charAt(0).toUpperCase()}${raison.slice(1)} : passez la calculatrice à «\u00a0${reglageSolution}\u00a0» (en haut) pour l’utiliser. L’exemple est tiré sans tenir compte de ce réglage.` }
+          : {}),
+        groupe: !!adaptateurLigne.groupesVerdict?.some((g) => g.id === variante.id),
+        nombre: n,
+        onAjouter: exclue ? undefined : () => mettreAJourVariante(o.chapitreSlug, o.sectionId, o.generatorId, variante.id, 1),
+        // Une variante exclue garde sa contrainte de tirage, sans la calculatrice (sinon : rien à montrer).
+        contrainte: contrainte && exclue ? { ...contrainte, calculatrice: undefined } : contrainte,
+      }
+    })
+    return (
+      <Suspense fallback={null}>
+        <PanneauExemples
+          cartes={cartes}
+          onFermer={() => setExemplesOuverts(null)}
+          textes={{
+            titre: `Exemples — ${nom}`,
+            sousTitre: `Un exemple tiré au hasard pour chaque variante, tel qu’il sera imprimé. Les nombres changent à chaque tirage ; rien n’est ajouté tant que vous ne cliquez pas «\u00a0Ajouter\u00a0».`,
+            ajouter: `Ajouter ${quoi}`,
+            dans: ou,
+            groupe: 'Exemple d’une des variantes du groupe ; le verdict change d’une question à l’autre.',
+            preparation: 'Préparation de l’exemple…',
+            impossible: 'Aucun exemple n’a pu être tiré pour cette variante.',
+          }}
+        />
+      </Suspense>
     )
   }
 
@@ -3871,6 +3965,8 @@ export function EvaluationGeneratorPanel({
           )}
         </p>
       </details>
+
+      {exemplesOuverts && panneauExemples(exemplesOuverts)}
 
       {apercu && (
         <ApercuDocument

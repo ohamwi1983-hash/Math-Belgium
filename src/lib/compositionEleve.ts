@@ -302,6 +302,13 @@ function contrainteEleve(adaptateur: Adaptateur, type: TypeEleve, calculatrice?:
   return { cas: 'complet', idsParametres, parametresExclus: adaptateur.parametresAuChoix ? [] : null, ...(parametresLibres.length ? { parametresLibres } : {}), ...(calculatrice ? { calculatrice } : {}) }
 }
 
+/** Contrainte de tirage d'un type de l'assistant, celle du moteur de l'élève (`contrainteEleve`) — « Voir un
+ * exemple de chaque type » (20/12/2026) tire ses exemples avec elle. `null` : générateur sans profil. */
+export function contrainteExempleEleve(generatorId: string, varianteId: string, type: TypeEleve, calculatrice?: CalculatriceEleve): ContrainteTirage | null {
+  const adaptateur = EVALUATION_ADAPTER_REGISTRY[generatorId] as Adaptateur | undefined
+  return adaptateur ? contrainteEleve(adaptateur, type, calculatrice, generatorId, varianteId) : null
+}
+
 function respecte(adaptateur: Adaptateur, contrainte: ContrainteTirage | null, instance: never): boolean {
   if (!contrainte || !adaptateur.profilInstance) return true
   try {
