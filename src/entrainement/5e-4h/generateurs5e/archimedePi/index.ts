@@ -48,8 +48,8 @@ function construire(variante: VarianteArchimede): ExerciceArchimedePi {
 }
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteArchimede; label: string }[] = [
-  { id: "hexagone", label: "Départ d'Archimède : hexagone (6 côtés)" },
-  { id: "carre", label: "Départ : carré (4 côtés)" },
+  { id: "hexagone", label: "Départ d'Archimède : l'hexagone" },
+  { id: "carre", label: "Départ : le carré" },
   { id: "autre", label: "Départ : pentagone, octogone, décagone ou dodécagone" },
 ];
 

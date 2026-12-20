@@ -23,16 +23,16 @@ export const THEMES_QUIZ_64: { id: ThemeQuiz64; label: string }[] = [
   { id: "proprietesLogarithme", label: "Propriétés des logarithmes" },
   { id: "equationsExponentielles", label: "Équations exponentielles" },
   { id: "equationsExpLog", label: "Équations exponentielles et logarithmiques" },
-  { id: "domaineDeriveeExponentielles", label: "Domaine et dérivée (exponentielles)" },
-  { id: "domaineDeriveeLogarithme", label: "Domaine et dérivée (logarithmes)" },
-  { id: "graphiquesDeriveeExponentielles", label: "Graphique de la dérivée (exponentielles)" },
-  { id: "graphiqueDeriveeLogarithme", label: "Graphique de la dérivée (logarithmes)" },
+  { id: "domaineDeriveeExponentielles", label: "Domaine et dérivée des exponentielles" },
+  { id: "domaineDeriveeLogarithme", label: "Domaine et dérivée des logarithmes" },
+  { id: "graphiquesDeriveeExponentielles", label: "Graphique de la dérivée d'une exponentielle" },
+  { id: "graphiqueDeriveeLogarithme", label: "Graphique de la dérivée d'un logarithme" },
   { id: "parametresGraphiques", label: "Lire les paramètres sur un graphique" },
   { id: "limitesHospital", label: "Limites et règle de l'Hospital" },
   { id: "exponentiellesProblemes", label: "Problèmes : croissance exponentielle" },
   { id: "logarithmesProblemes", label: "Problèmes avec des logarithmes" },
-  { id: "inequationsExponentielles", label: "Inéquations exponentielles (pour aller plus loin)" },
-  { id: "inequationsLogarithme", label: "Inéquations logarithmiques (pour aller plus loin)" },
+  { id: "inequationsExponentielles", label: "Inéquations exponentielles" },
+  { id: "inequationsLogarithme", label: "Inéquations logarithmiques" },
 ];
 
 export const BANQUE_QUIZ_EXP_LOG_64: Record<ThemeQuiz64, QuestionVraiFaux[]> = {

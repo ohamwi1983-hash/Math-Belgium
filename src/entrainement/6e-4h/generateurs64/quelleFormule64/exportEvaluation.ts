@@ -88,5 +88,5 @@ export const adaptateurEvaluation100: AdaptateurFeuilleExercices<E> = {
   bareme,
   enoncePapier,
   profilInstance: profil100,
-  groupesVerdict: [{ id: "groupe_type", label: "Type de groupement tiré au hasard", variantes: [...TYPES_100] }],
+  groupesVerdict: [{ id: "groupe_type", label: "Groupement au hasard", variantes: [...TYPES_100] }],
 };

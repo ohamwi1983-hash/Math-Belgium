@@ -73,7 +73,7 @@ export function construire(variante: VarianteDroiteMayer): ExerciceDroiteMayer {
 
 export const CATALOGUE_VARIANTES: { id: VarianteDroiteMayer; label: string }[] = [
   { id: "pair", label: "Données rangées, n pair" },
-  { id: "impair", label: "Données rangées, n impair (groupes k et k + 1)" },
+  { id: "impair", label: "Données rangées, n impair" },
   { id: "desordre", label: "Données dans le désordre" },
 ];
 

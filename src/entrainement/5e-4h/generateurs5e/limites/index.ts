@@ -12,13 +12,13 @@ import { genererExerciceLimiteReelle } from "./limiteReelle";
 export type FamilleLimiteId = "limiteReelle" | "formeIndeterminee" | "limiteInfiniePoint" | "limiteInfini";
 
 export const CATALOGUE_FAMILLES: { id: string; label: string }[] = [
-  { id: "limiteReelle", label: "Nombre réel" },
-  { id: "formeIndeterminee", label: "Forme 0/0" },
-  { id: "limiteInfiniePoint-racineSimple", label: "Limite infinie en un point — racine simple" },
-  { id: "limiteInfiniePoint-racineDouble", label: "Limite infinie en un point — racine double" },
-  { id: "limiteInfini-degresEgaux", label: "Limite à l'infini — degrés égaux" },
-  { id: "limiteInfini-numerateurPlusGrand", label: "Limite à l'infini — numérateur plus grand" },
-  { id: "limiteInfini-numerateurPlusPetit", label: "Limite à l'infini — numérateur plus petit" },
+  { id: "limiteReelle", label: "En un point — Limite réelle" },
+  { id: "formeIndeterminee", label: "En un point — Forme 0/0" },
+  { id: "limiteInfiniePoint-racineSimple", label: "En un point — Limite infinie, signes opposés" },
+  { id: "limiteInfiniePoint-racineDouble", label: "En un point — Limite infinie, même signe" },
+  { id: "limiteInfini-degresEgaux", label: "À l'infini — Degrés égaux" },
+  { id: "limiteInfini-numerateurPlusGrand", label: "À l'infini — Numérateur de plus haut degré" },
+  { id: "limiteInfini-numerateurPlusPetit", label: "À l'infini — Dénominateur de plus haut degré" },
 ];
 
 export function construireAvecFamilleId(id: string): ExerciceLimite {

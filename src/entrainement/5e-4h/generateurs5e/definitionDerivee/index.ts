@@ -219,12 +219,12 @@ export function genererExerciceDefinitionDeriveeLibre(): ExerciceDefinitionDeriv
 }
 
 export const CATALOGUE_FAMILLES: { id: string; label: string }[] = [
-  { id: "affine", label: "1. Affine — f(x) = mx + p" },
-  { id: "quadratique", label: "2. Quadratique — f(x) = mx² + p" },
-  { id: "rationnelleSimple", label: "3. Rationnelle simple — f(x) = k/x ou k/x²" },
-  { id: "rationnelleLineaire", label: "4. Rationnelle linéaire — f(x) = (mx + p)/(x − q)" },
-  { id: "quadratiqueComplete", label: "5. Quadratique complète — f(x) = mx² + nx + p" },
-  { id: "racine", label: "6. Racine — f(x) = k√(x + c)" },
+  { id: "affine", label: "1. Affine : f(x) = mx + p" },
+  { id: "quadratique", label: "2. Second degré : f(x) = mx² + p" },
+  { id: "rationnelleSimple", label: "3. Inverse : f(x) = k/x ou k/x²" },
+  { id: "rationnelleLineaire", label: "4. Fraction : f(x) = (mx + p)/(x − q)" },
+  { id: "quadratiqueComplete", label: "5. Second degré complet : f(x) = mx² + nx + p" },
+  { id: "racine", label: "6. Racine : f(x) = k√(x + c)" },
 ];
 
 export function construireAvecFamilleId(id: string): ExerciceDefinitionDerivee {

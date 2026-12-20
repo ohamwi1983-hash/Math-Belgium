@@ -96,7 +96,7 @@ export const LIBELLE_CAS_EQUATIONS = "Inclure un cas particulier (équation sans
 /** 5gen10 : la variante EST la réponse de l'écran « Reconnais la technique » — groupe à verdict
  * (panneau d'évaluation seulement ; décision de l'utilisateur, audit 5e ch. 2, V4). */
 export const GROUPES_VERDICT_EQUATIONS = [
-  { id: "groupe_technique", label: "Technique à reconnaître (application directe, produit, substitution pythagoricienne ou égalité, au hasard)", variantes: ["directe", "produit", "pythagoricienne", "egalite"] },
+  { id: "groupe_technique", label: "Méthode à reconnaître (au hasard)", variantes: ["directe", "produit", "pythagoricienne", "egalite"] },
 ];
 
 interface ResolutionLike {

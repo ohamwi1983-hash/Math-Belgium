@@ -224,12 +224,12 @@ export function genererExerciceFrequenceProbabilite(): ExerciceFrequenceProbabil
 export type IdVarianteFrequenceProbabilite = "A-equilibre" | "A-truque" | "B-grille" | "B-truque" | "C-compatible" | "C-incompatible";
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteFrequenceProbabilite; label: string }[] = [
-  { id: "A-equilibre", label: "A — dé, résultats compatibles avec un dé équilibré" },
-  { id: "A-truque", label: "A — dé truqué (écart au-delà du seuil)" },
-  { id: "B-grille", label: "B — somme de deux dés, modèle de la grille confirmé" },
-  { id: "B-truque", label: "B — somme de deux dés truqués (aucun modèle)" },
-  { id: "C-compatible", label: "C — objet sans modèle, affirmation compatible" },
-  { id: "C-incompatible", label: "C — objet sans modèle, affirmation contredite" },
+  { id: "A-equilibre", label: "A — Dé équilibré" },
+  { id: "A-truque", label: "A — Dé truqué" },
+  { id: "B-grille", label: "B — Somme de deux dés, modèle confirmé" },
+  { id: "B-truque", label: "B — Somme de deux dés truqués" },
+  { id: "C-compatible", label: "C — Objet sans modèle, affirmation compatible" },
+  { id: "C-incompatible", label: "C — Objet sans modèle, affirmation contredite" },
 ];
 
 export function construireAvecVarianteId(id: IdVarianteFrequenceProbabilite): ExerciceFrequenceProbabilite {

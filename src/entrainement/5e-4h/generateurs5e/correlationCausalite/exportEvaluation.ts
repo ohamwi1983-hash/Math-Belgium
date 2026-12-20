@@ -70,5 +70,5 @@ export const adaptateurEvaluationCorrelationCausalite: AdaptateurFeuilleExercice
   bareme,
   enoncePapier,
   profilInstance: profilCorrelationCausalite,
-  groupesVerdict: [{ id: "groupe_explication", label: "Situation (type d'explication tiré au hasard)", variantes: CATALOGUE_VARIANTES.map((c) => c.id) }],
+  groupesVerdict: [{ id: "groupe_explication", label: "Situation à expliquer (au hasard)", variantes: CATALOGUE_VARIANTES.map((c) => c.id) }],
 };

@@ -10,9 +10,9 @@ import { genererExerciceSecteurBalaye } from "./secteurBalaye";
 import { genererExerciceSegmentCirculaire } from "./segmentCirculaire";
 
 export const CATALOGUE_SCENARIOS: { id: ScenarioGeometrieCercle; label: string }[] = [
-  { id: "secteurBalaye", label: "Secteur balayé (essuie-glace)" },
+  { id: "secteurBalaye", label: "Essuie-glace : secteur balayé" },
   { id: "segmentCirculaire", label: "Segment circulaire" },
-  { id: "lentille", label: "Lentille (deux cercles sécants)" },
+  { id: "lentille", label: "Lentille entre deux cercles sécants" },
 ];
 
 const CONSTRUCTEURS: Record<ScenarioGeometrieCercle, () => ExerciceGeometrieCercle> = {

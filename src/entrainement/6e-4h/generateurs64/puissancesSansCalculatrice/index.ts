@@ -27,7 +27,7 @@ export type IdVariantePuissances = VariantePuissances;
  * ex. 4 b) et « inverse » (bases 1/a, 0,5, a², utilisées pour résoudre les équations de l'ex. 16) sont gardées. Le code de
  * « comparer » reste (branche morte, id hors catalogue). */
 export const CATALOGUE_VARIANTES: { id: IdVariantePuissances; label: string }[] = [
-  { id: "simplifier", label: "Simplifier un produit, un quotient, une puissance de puissance (exposants irrationnels)" },
+  { id: "simplifier", label: "Simplifier des puissances à exposant irrationnel" },
   { id: "inverse", label: "Bases 1/a, 0,5, a² : écrire comme une puissance de a" },
 ];
 

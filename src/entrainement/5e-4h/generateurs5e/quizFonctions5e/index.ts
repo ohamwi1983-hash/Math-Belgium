@@ -12,11 +12,11 @@ import { BANQUE_QUIZ_FONCTIONS_5E } from "./banque";
  * désignés par leur id, jamais par leur rang (`QUIZ_THEMES_EVALUATION_PILOTE`, panneau dev). */
 export const CATALOGUE_VARIANTES: { id: VarianteQuizFonctions5e; label: string }[] = [
   { id: "vocabulaire", label: "Vocabulaire, image et généralités" },
-  { id: "domaineRationnel", label: "Domaine de définition — fractions rationnelles" },
-  { id: "domaineRacines", label: "Domaine de définition — racines" },
+  { id: "domaineRationnel", label: "Domaine de définition des fractions" },
+  { id: "domaineRacines", label: "Domaine de définition des racines" },
   { id: "decomposition", label: "Décomposer une fonction composée" },
-  { id: "composition", label: "Composer f et g — expressions et domaines" },
-  { id: "domaineComposee", label: "Domaine d'une composée — double condition et image" },
+  { id: "composition", label: "Composer f et g : expressions et domaines" },
+  { id: "domaineComposee", label: "Domaine d'une composée : double condition et image" },
   { id: "lectureGraphique", label: "Lecture graphique de fonctions composées" },
   { id: "problemesContexte", label: "Problèmes en contexte" },
 ];

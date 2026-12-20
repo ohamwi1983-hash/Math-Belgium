@@ -53,17 +53,17 @@ export type IdVarianteTiragesArbres =
   | "D-sansRemise";
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteTiragesArbres; label: string }[] = [
-  { id: "A-avecRemise-k2", label: "A — 2 tirages avec remise" },
-  { id: "A-avecRemise-k3", label: "A — 3 tirages avec remise" },
-  { id: "A-sansRemise-k2", label: "A — 2 tirages sans remise" },
-  { id: "A-sansRemise-k3", label: "A — 3 tirages sans remise" },
-  { id: "B-n3-une", label: "B — 3 objets à placer (lettres ou chansons)" },
-  { id: "C-special", label: "C — dé truqué, une face connue" },
-  { id: "C-parite-pair", label: "C — dé truqué pair/impair, P(pair)" },
-  { id: "C-parite-impair", label: "C — dé truqué pair/impair, P(impair)" },
-  { id: "C-parite-sousEnsemble", label: "C — dé truqué pair/impair, quelques faces" },
-  { id: "D-avecRemise", label: "D — arbre pondéré, avec remise" },
-  { id: "D-sansRemise", label: "D — arbre pondéré, sans remise" },
+  { id: "A-avecRemise-k2", label: "A — Deux tirages avec remise" },
+  { id: "A-avecRemise-k3", label: "A — Trois tirages avec remise" },
+  { id: "A-sansRemise-k2", label: "A — Deux tirages sans remise" },
+  { id: "A-sansRemise-k3", label: "A — Trois tirages sans remise" },
+  { id: "B-n3-une", label: "B — Trois objets à placer" },
+  { id: "C-special", label: "C — Dé truqué, une face connue" },
+  { id: "C-parite-pair", label: "C — Dé truqué pair ou impair, P(pair)" },
+  { id: "C-parite-impair", label: "C — Dé truqué pair ou impair, P(impair)" },
+  { id: "C-parite-sousEnsemble", label: "C — Dé truqué pair ou impair, quelques faces" },
+  { id: "D-avecRemise", label: "D — Arbre pondéré, avec remise" },
+  { id: "D-sansRemise", label: "D — Arbre pondéré, sans remise" },
 ];
 
 export function construireAvecVarianteId(id: IdVarianteTiragesArbres): ExerciceTiragesArbres {

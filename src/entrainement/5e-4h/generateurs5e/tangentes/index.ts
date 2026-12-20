@@ -321,12 +321,12 @@ export function genererExerciceTangenteLibre(): ExerciceTangente {
 }
 
 export const CATALOGUE_VARIANTES: { id: string; label: string }[] = [
-  { id: "pointDonne-polynomiale", label: "A. Point donné — polynomiale" },
-  { id: "pointDonne-radicale", label: "A. Point donné — radicale" },
-  { id: "horizontale-double", label: "B. Horizontale — racine double" },
-  { id: "horizontale-distinct", label: "B. Horizontale — 2 racines distinctes" },
-  { id: "doubleTangence", label: "C. Double tangence (bonus)" },
-  { id: "horizontale-aucune", label: "B. Horizontale — aucune (Δ < 0)" },
+  { id: "pointDonne-polynomiale", label: "A. Point donné, fonction polynôme" },
+  { id: "pointDonne-radicale", label: "A. Point donné, fonction avec racine" },
+  { id: "horizontale-double", label: "B. Tangente horizontale en un seul point" },
+  { id: "horizontale-distinct", label: "B. Tangente horizontale en deux points" },
+  { id: "doubleTangence", label: "C. Double tangence" },
+  { id: "horizontale-aucune", label: "B. Tangente horizontale nulle part" },
   { id: "pente", label: "D. Tangente de pente donnée" },
   { id: "pointExterieur", label: "E. Tangentes issues d'un point extérieur" },
 ];

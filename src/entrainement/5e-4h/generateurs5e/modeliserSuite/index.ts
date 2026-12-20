@@ -239,9 +239,9 @@ function construire(variante: QuestionModelisation, nature: NatureSuite, mode: M
 // ============================================================================
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteModeliserSuite; label: string }[] = [
-  { id: "terme", label: "Valeur une année donnée (terme)" },
-  { id: "somme", label: "Total sur plusieurs années (somme)" },
-  { id: "seuil", label: "Première année où l'on franchit un seuil (tableau)" },
+  { id: "terme", label: "Valeur une année donnée" },
+  { id: "somme", label: "Total sur plusieurs années" },
+  { id: "seuil", label: "Première année où un seuil est franchi" },
 ];
 
 /** Exercice d'une variante (question) donnée ; nature, mode et départ tirés AVANT les nombres. */

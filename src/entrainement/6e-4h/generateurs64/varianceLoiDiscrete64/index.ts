@@ -11,7 +11,7 @@ import { tirer110 } from "./core/varianceLoiDiscrete";
  * rang 0 : à graine égale, même instance que 6gen110.
  */
 
-export const CATALOGUE_110: { id: Variante110; label: string }[] = [{ id: "calcul", label: "Calcul : E(X), E(X²), V(X) = E(X²) − [E(X)]², σ(X)" }];
+export const CATALOGUE_110: { id: Variante110; label: string }[] = [{ id: "calcul", label: "Calculer E(X), V(X) et σ(X)" }];
 
 export function construireAvecVariante110(_id: string): Exercice110 {
   return tirer110("calcul");

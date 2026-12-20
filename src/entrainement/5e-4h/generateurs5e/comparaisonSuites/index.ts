@@ -4,9 +4,9 @@ import { construireStockDemande } from "./stockDemande";
 import { construireVillesCroissance } from "./villesCroissance";
 
 export const CATALOGUE_FAMILLES: { id: FamilleComparaisonSuites; label: string }[] = [
-  { id: "villesCroissance", label: "Suite arithmétique vs suite géométrique" },
-  { id: "stockDemande", label: "Suite arithmétique vs arithmétique" },
-  { id: "epargneCroissance", label: "Suite géométrique vs géométrique" },
+  { id: "villesCroissance", label: "Suite arithmétique et suite géométrique" },
+  { id: "stockDemande", label: "Deux suites arithmétiques" },
+  { id: "epargneCroissance", label: "Deux suites géométriques" },
 ];
 
 export function construireAvecFamilleId(familleId: FamilleComparaisonSuites): ExerciceComparaisonSuites {

@@ -18,8 +18,8 @@ export type IdVarianteVariablesDiscretesEsperance = "A_contraires" | "B_contexte
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteVariablesDiscretesEsperance; label: string }[] = [
   { id: "A_contraires", label: "A — Loi donnée : probabilités et événements contraires" },
-  { id: "B_contexteDirect", label: "B — Construire la loi (dé, roue, enquête) et E(X)" },
-  { id: "B_hypergeometrique", label: "B — Construire la loi (tirage sans remise) et E(X)" },
+  { id: "B_contexteDirect", label: "B — Loi d'un dé, d'une roue ou d'une enquête" },
+  { id: "B_hypergeometrique", label: "B — Loi d'un tirage sans remise" },
   { id: "C_verifier", label: "C — Jeu : E(X) du gain net, puis conclure" },
   { id: "C_imposer", label: "C — Jeu : mise équitable, puis juger une mise" },
 ];

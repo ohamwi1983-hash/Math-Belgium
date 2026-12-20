@@ -19,8 +19,8 @@ import { construireC } from "./familles/C";
 export type IdFamilleDeriveeExp64 = "exp-A" | "exp-C";
 
 export const CATALOGUE_FAMILLES: { id: IdFamilleDeriveeExp64; label: string }[] = [
-  { id: "exp-A", label: "Exponentielle — dérivée de a·x·eˣ" },
-  { id: "exp-C", label: "Exponentielle — dérivée de (e^(kx) + e^(−kx))/2" },
+  { id: "exp-A", label: "Exponentielle — Dérivée de a·x·eˣ" },
+  { id: "exp-C", label: "Exponentielle — Dérivée de (eᵏˣ + e⁻ᵏˣ)/2" },
 ];
 
 const CONSTRUCTEURS: Record<IdFamilleDeriveeExp64, () => ExerciceGraphiqueDeriveeExponentielle> = {

@@ -700,8 +700,8 @@ export interface ComboFamilles {
 }
 
 const LABEL_FAMILLE: Record<Formule, string> = {
-  rationnelle: "rationnelle",
-  irrationnelleSimple: "racine simple",
+  rationnelle: "fraction",
+  irrationnelleSimple: "racine",
   racineSurFraction: "racine sur fraction",
   fractionSousRacine: "fraction sous racine",
 };
@@ -735,7 +735,7 @@ export interface OptionSens {
 export const CATALOGUE_SENS: OptionSens[] = [
   { id: "fRondG", label: "f∘g seul" },
   { id: "gRondF", label: "g∘f seul" },
-  { id: "lesDeux", label: "les deux" },
+  { id: "lesDeux", label: "f∘g et g∘f" },
 ];
 
 /** Panneau dev-only (`SelecteurVarianteDev`) — force la combinaison de familles ET le sens à la

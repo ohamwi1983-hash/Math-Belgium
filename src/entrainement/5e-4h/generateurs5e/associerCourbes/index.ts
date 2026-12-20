@@ -14,9 +14,9 @@ import { choisir, entier, melanger, rat } from "../../moteur5e/trigExact";
  */
 
 export const CATALOGUE_VARIANTES: { id: VarianteAssocierCourbes; label: string }[] = [
-  { id: "dephasage", label: "Seul φ change (φ ou Φ ?)" },
-  { id: "amplitude", label: "Seul A change (signe de A)" },
-  { id: "pulsation", label: "Seul ω change (ω ou T ?)" },
+  { id: "dephasage", label: "Seul φ change : φ ou Φ ?" },
+  { id: "amplitude", label: "Seul A change : signe de A" },
+  { id: "pulsation", label: "Seul ω change : ω ou T ?" },
   { id: "melange", label: "Un paramètre différent par expression" },
 ];
 

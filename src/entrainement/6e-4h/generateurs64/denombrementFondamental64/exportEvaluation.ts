@@ -127,6 +127,6 @@ export const adaptateurEvaluationDenombrementFondamental: AdaptateurFeuilleExerc
   criteres,
   profil: profilDenombrementFondamental,
   groupesVerdict: [
-    { id: "groupe_groupement", label: "C — Reconnaître le groupement (permutation, arrangement, avec répétition, combinaison)", variantes: ["C_cartesContraintes", "C_motsLettresDistinctes", "C_motsRepetition", "C_motsPositionFixee", "C_arrangement"] },
+    { id: "groupe_groupement", label: "C — Reconnaître le groupement (au hasard)", variantes: ["C_cartesContraintes", "C_motsLettresDistinctes", "C_motsRepetition", "C_motsPositionFixee", "C_arrangement"] },
   ],
 });

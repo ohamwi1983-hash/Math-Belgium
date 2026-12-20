@@ -101,12 +101,12 @@ export function genererExercicePositionAsymptote(asymptote: "oblique" | "horizon
  * `?code=` déjà imprimés (indice de variante 0–3) rouvrent toujours le même exercice.
  */
 export const CATALOGUE_FAMILLES: { id: string; label: string }[] = [
-  { id: "divisionEuclidienne-degre1", label: "Via division euclidienne — P2/P1" },
-  { id: "divisionEuclidienne-degre2", label: "Via division euclidienne — P3/P2" },
-  { id: "viaLimites-degre1", label: "Via les limites — P2/P1" },
-  { id: "viaLimites-degre2", label: "Via les limites — P3/P2" },
-  { id: "position-ao", label: "Position de la courbe par rapport à son asymptote oblique" },
-  { id: "position-ah", label: "Position de la courbe par rapport à son asymptote horizontale" },
+  { id: "divisionEuclidienne-degre1", label: "Division euclidienne — Degré 2 sur degré 1" },
+  { id: "divisionEuclidienne-degre2", label: "Division euclidienne — Degré 3 sur degré 2" },
+  { id: "viaLimites-degre1", label: "Par les limites — Degré 2 sur degré 1" },
+  { id: "viaLimites-degre2", label: "Par les limites — Degré 3 sur degré 2" },
+  { id: "position-ao", label: "Position de la courbe — Asymptote oblique" },
+  { id: "position-ah", label: "Position de la courbe — Asymptote horizontale" },
 ];
 
 /**

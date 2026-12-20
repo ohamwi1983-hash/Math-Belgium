@@ -520,22 +520,22 @@ export function genererExerciceAssociationLibre(): ExerciceAssociation {
 }
 
 export const CATALOGUE_FAMILLES: { id: string; label: string }[] = [
-  { id: "grapheDerivee-3", label: "A — Graphe f ↔ graphe f' (3 éléments)" },
-  { id: "grapheDerivee-5", label: "A — Graphe f ↔ graphe f' (5 éléments)" },
-  { id: "grapheVerbal-3", label: "B — Graphe f ↔ énoncé verbal (3 éléments)" },
-  { id: "grapheVerbal-5", label: "B — Graphe f ↔ énoncé verbal (5 éléments)" },
-  { id: "symbolique-3", label: "C — f ↔ f' symbolique (3 éléments)" },
-  { id: "symbolique-5", label: "C — f ↔ f' symbolique (5 éléments)" },
-  { id: "grapheDeriveeAvancee-mixte", label: "A avancé — mixte (aléatoire)" },
-  { id: "grapheDeriveeAvancee-angulaire", label: "A avancé — point anguleux (catégorie 1)" },
-  { id: "grapheDeriveeAvancee-cuspide", label: "A avancé — point de rebroussement (catégorie 1)" },
-  { id: "grapheDeriveeAvancee-tangenteVerticale", label: "A avancé — tangente verticale (catégorie 1)" },
-  { id: "grapheDeriveeAvancee-asymptoteVerticale", label: "A avancé — asymptote verticale (catégorie 2)" },
-  { id: "grapheDeriveeAvancee-discontinuite", label: "A avancé — discontinuité (catégorie 2)" },
-  { id: "grapheDeriveeAvancee-pointVide", label: "A avancé — point vide (catégorie 2)" },
+  { id: "grapheDerivee-3", label: "A — Graphe f ↔ graphe f′ — 3 paires" },
+  { id: "grapheDerivee-5", label: "A — Graphe f ↔ graphe f′ — 5 paires" },
+  { id: "grapheVerbal-3", label: "B — Graphe f ↔ phrases — 3 paires" },
+  { id: "grapheVerbal-5", label: "B — Graphe f ↔ phrases — 5 paires" },
+  { id: "symbolique-3", label: "C — Formules f ↔ f′ — 3 paires" },
+  { id: "symbolique-5", label: "C — Formules f ↔ f′ — 5 paires" },
+  { id: "grapheDeriveeAvancee-mixte", label: "A — Graphe f ↔ graphe f′ — Points spéciaux mélangés" },
+  { id: "grapheDeriveeAvancee-angulaire", label: "A — Graphe f ↔ graphe f′ — Point anguleux" },
+  { id: "grapheDeriveeAvancee-cuspide", label: "A — Graphe f ↔ graphe f′ — Point de rebroussement" },
+  { id: "grapheDeriveeAvancee-tangenteVerticale", label: "A — Graphe f ↔ graphe f′ — Tangente verticale" },
+  { id: "grapheDeriveeAvancee-asymptoteVerticale", label: "A — Graphe f ↔ graphe f′ — Asymptote verticale" },
+  { id: "grapheDeriveeAvancee-discontinuite", label: "A — Graphe f ↔ graphe f′ — Discontinuité" },
+  { id: "grapheDeriveeAvancee-pointVide", label: "A — Graphe f ↔ graphe f′ — Point vide" },
   // Lot C (G18) : AJOUTÉES EN FIN (codes imprimés des variantes précédentes inchangés).
-  { id: "grapheDeriveeVariee-4", label: "A — Graphe f ↔ graphe f′, rationnelles, racines, sinus (4 éléments)" },
-  { id: "grapheVerbalVarie-4", label: "B — Graphe f ↔ énoncé verbal, rationnelles, racines, sinus (4 éléments)" },
+  { id: "grapheDeriveeVariee-4", label: "A — Graphe f ↔ graphe f′ — 4 paires, fonctions variées" },
+  { id: "grapheVerbalVarie-4", label: "B — Graphe f ↔ phrases — 4 paires, fonctions variées" },
 ];
 
 export function construireAvecFamilleId(id: string): ExerciceAssociation {

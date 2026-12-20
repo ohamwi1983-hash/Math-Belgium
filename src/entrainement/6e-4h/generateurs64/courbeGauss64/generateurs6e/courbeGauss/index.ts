@@ -14,7 +14,7 @@ import { entier, melanger, parmi } from "../../../../../6e-6h/ui6e/nombresCombin
 export const CATALOGUE_VARIANTES: { id: VarianteCG; label: string }[] = [
   { id: "aire", label: "Aire colorée → probabilité et Φ" },
   { id: "figure", label: "Probabilité → figure (A, B, C ou D) et Φ" },
-  { id: "regleEntre", label: "Règle empirique : dans ou hors de [μ − kσ ; μ + kσ]" },
+  { id: "regleEntre", label: "Règle empirique : à k écarts-types de μ" },
   { id: "regleUnCote", label: "Règle empirique : un seul côté" },
 ];
 

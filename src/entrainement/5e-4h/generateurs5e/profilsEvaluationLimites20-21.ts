@@ -42,7 +42,7 @@ const estMonome = (coeffs: number[]) => coeffs.slice(0, -1).every((c) => c === 0
 
 /** Groupe à verdict de 5gen20 : le nom « racine simple / double » dit si la limite existe. */
 export const GROUPES_VERDICT_LIMITES = [
-  { id: "groupe_infinie_point", label: "Limite infinie en un point (racine simple ou double tirée au hasard)", variantes: ["limiteInfiniePoint-racineSimple", "limiteInfiniePoint-racineDouble"] },
+  { id: "groupe_infinie_point", label: "En un point — Limite infinie (signes au hasard)", variantes: ["limiteInfiniePoint-racineSimple", "limiteInfiniePoint-racineDouble"] },
 ];
 
 export const LIBELLE_CAS_LIMITES = "Inclure un cas particulier (limite en x = 0, fonction constante, ou polynôme réduit à un seul terme)";

@@ -148,7 +148,7 @@ export function construire(variante: VarianteLireDomaine, existeForce?: boolean)
 
 export const CATALOGUE_VARIANTES: { id: VarianteLireDomaine; label: string }[] = [
   { id: "complet", label: "Une courbe d'un seul tenant, graphique complet" },
-  { id: "deuxMorceaux", label: "Deux morceaux (écart ou saut)" },
+  { id: "deuxMorceaux", label: "Deux morceaux séparés par un écart ou un saut" },
   { id: "prolongee", label: "Courbe prolongée par des flèches" },
   { id: "pointExclu", label: "Un point creux à l'intérieur de la courbe" },
 ];

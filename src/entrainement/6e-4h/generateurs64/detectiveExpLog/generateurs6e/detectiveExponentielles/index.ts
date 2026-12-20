@@ -27,7 +27,7 @@ export type IdVarianteDetectiveExp = VarianteDetectiveExp;
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteDetectiveExp; label: string }[] = [
   { id: "lnA", label: "Facteur ln a oublié dans la dérivée de aᵘ" },
-  { id: "signe", label: "Signe de e^(−kx) perdu en dérivant" },
+  { id: "signe", label: "Signe de e⁻ᵏˣ perdu en dérivant" },
   { id: "sens", label: "Base entre 0 et 1 : sens de l'inégalité conservé" },
   { id: "racine", label: "Racine t < 0 gardée après t = aˣ" },
   { id: "regles", label: "Règles des puissances mal appliquées" },

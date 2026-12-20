@@ -93,7 +93,7 @@ function avecOptions(d: DonneesDetectiveTrig): ExerciceDetectiveTrig {
 }
 
 export const CATALOGUE_VARIANTES: { id: VarianteDetectiveTrig; label: string }[] = [
-  { id: "secteur", label: "Aire d'un secteur (conversion en radians)" },
+  { id: "secteur", label: "Aire d'un secteur : conversion en radians" },
   { id: "parametres", label: "Abscisse d'un maximum d'une sinusoïde" },
   { id: "equation", label: "Équation sin(2x) = c ou cos(2x) = c" },
   { id: "produit", label: "Produit nul avec une tangente" },

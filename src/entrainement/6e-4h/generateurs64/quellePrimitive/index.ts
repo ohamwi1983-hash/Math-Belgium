@@ -23,9 +23,9 @@ import { choisirPointSur, intervalleDeValidite } from "./point";
 export type IdVarianteQuellePrimitive = "A_direct" | "A_diviserFraction" | "A_diviserProduit" | "B";
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteQuellePrimitive; label: string }[] = [
-  { id: "A_direct", label: "A — Primitive directe (somme de termes)" },
-  { id: "A_diviserFraction", label: "A — Diviser d'abord (fraction)" },
-  { id: "A_diviserProduit", label: "A — Diviser d'abord (x·√x)" },
+  { id: "A_direct", label: "A — Primitive directe, somme de termes" },
+  { id: "A_diviserFraction", label: "A — Diviser d'abord une fraction" },
+  { id: "A_diviserProduit", label: "A — Diviser d'abord, avec x·√x" },
   { id: "B", label: "B — Fonction composée, ajustement numérique" },
 ];
 

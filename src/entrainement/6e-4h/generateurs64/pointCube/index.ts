@@ -26,7 +26,7 @@ import type { V3 } from "../../../5e-6h/generateurs56/communVectorielle";
 import { add, cross, egauxV, mul, v3 } from "../../../5e-6h/generateurs56/communVectorielle";
 
 export const CATALOGUE_VARIANTES: { id: string; label: string }[] = [
-  { id: "demi", label: "Avec un coefficient ½ (milieu, centre)" },
+  { id: "demi", label: "Avec un coefficient ½ : milieu ou centre" },
   { id: "entiers", label: "Coefficients ±1 et un coefficient négatif" },
 ];
 

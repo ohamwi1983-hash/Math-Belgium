@@ -63,10 +63,10 @@ export function genererExercicePolygonesArcsSecteurs(): ExercicePolygonesArcsSec
  * (« 00 » … « 11 » : présence de l'arc puis du secteur couvrant plusieurs côtés). Le code d'un
  * exercice imprimé encode l'indice dans CE tableau. */
 export const CATALOGUE_VARIANTES_POLYGONES = [
-  { id: "00", label: "Arc et secteur entre sommets consécutifs seulement" },
-  { id: "10", label: "+ arc couvrant plusieurs côtés" },
-  { id: "01", label: "+ secteur couvrant plusieurs côtés" },
-  { id: "11", label: "+ arc et secteur couvrant plusieurs côtés" },
+  { id: "00", label: "Arc et secteur sur un seul côté" },
+  { id: "10", label: "Arc sur plusieurs côtés" },
+  { id: "01", label: "Secteur sur plusieurs côtés" },
+  { id: "11", label: "Arc et secteur sur plusieurs côtés" },
 ];
 
 export function genererPolygonesAvecVariante(id: string): ExercicePolygonesArcsSecteurs {

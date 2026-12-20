@@ -170,7 +170,7 @@ function construire(variante: VariantePhi, mode: ModePhi, sens: SensDepart): Exe
 
 export const CATALOGUE_VARIANTES: { id: IdVariantePhi; label: string }[] = [
   { id: "roue", label: "Roue : rayon, hauteur de l'axe, durée d'un tour" },
-  { id: "extremes", label: "Valeurs extrêmes et période données (marée, ressort, lac)" },
+  { id: "extremes", label: "Marée, ressort ou lac : extrêmes et période" },
 ];
 
 export function construireAvecVarianteId(id: IdVariantePhi): ExercicePhiHorsExtremum {

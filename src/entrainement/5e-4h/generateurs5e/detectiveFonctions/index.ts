@@ -90,9 +90,9 @@ function donnees(s: ScenarioDetectiveFonctions, vide?: boolean): Record<string, 
 }
 
 export const CATALOGUE_VARIANTES: { id: VarianteDetectiveFonctions; label: string }[] = [
-  { id: "sens", label: "Sens de l'inégalité non inversé (√(c − kx))" },
-  { id: "strict", label: "« ≥ » au lieu de « > » (racine au dénominateur)" },
-  { id: "union", label: "Réunion au lieu d'intersection (deux racines)" },
+  { id: "sens", label: "√(c − kx) : sens de l'inégalité non inversé" },
+  { id: "strict", label: "Racine au dénominateur : « ≥ » au lieu de « > »" },
+  { id: "union", label: "Deux racines : réunion au lieu d'intersection" },
   { id: "condition2", label: "Condition 2 oubliée ou domaine lu après simplification" },
   { id: "ordre", label: "f∘g et g∘f inversés" },
   { id: "portion", label: "« N'existe pas » au lieu de « hors de la portion tracée »" },

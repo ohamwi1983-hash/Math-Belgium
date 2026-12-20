@@ -9,10 +9,10 @@ import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { SelecteurVarianteDev } from "./components5e/SelecteurVarianteDev";
 
 const OPTIONS_PRESENCE = [
-  { id: "00", label: "Aucun écran optionnel" },
-  { id: "10", label: "Arc multi-pas seul" },
-  { id: "01", label: "Secteur multi-pas seul" },
-  { id: "11", label: "Arc ET secteur multi-pas" },
+  { id: "00", label: "Arc et secteur sur un seul côté" },
+  { id: "10", label: "Arc sur plusieurs côtés" },
+  { id: "01", label: "Secteur sur plusieurs côtés" },
+  { id: "11", label: "Arc et secteur sur plusieurs côtés" },
 ];
 import {
   activerAideSuivante,

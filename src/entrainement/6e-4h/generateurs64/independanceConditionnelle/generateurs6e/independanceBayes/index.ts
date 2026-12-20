@@ -37,15 +37,15 @@ export function genererExerciceIndependanceBayes(): ExerciceIndependanceBayes {
 export type IdVarianteIndependanceBayes = "A-pannes-lesDeux" | "A-pannes-aucun" | "A-pannes-auMoinsUn" | "A-pannes-exactementUn" | "A-union" | "B-independance-produit" | "B-independance-conditionnelle" | "B-tableauDonne" | "B-reconstruire" | "C-causeSachantEffet" | "C-causeSachantPasEffet";
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteIndependanceBayes; label: string }[] = [
-  { id: "A-pannes-lesDeux", label: "A — pannes, écran 2 : les deux se produisent" },
-  { id: "A-pannes-aucun", label: "A — pannes, écran 2 : aucun ne se produit" },
-  { id: "A-pannes-auMoinsUn", label: "A — pannes, écran 2 : au moins un se produit" },
-  { id: "A-pannes-exactementUn", label: "A — pannes, écran 2 : exactement un (double indépendance)" },
+  { id: "A-pannes-lesDeux", label: "A — Pannes : les deux se produisent" },
+  { id: "A-pannes-aucun", label: "A — Pannes : aucune ne se produit" },
+  { id: "A-pannes-auMoinsUn", label: "A — Pannes : au moins une se produit" },
+  { id: "A-pannes-exactementUn", label: "A — Pannes : exactement une se produit" },
   { id: "A-union", label: "A — P(A) et P(A ∪ B) donnés, indépendance" },
-  { id: "B-independance-produit", label: "B — tableau : indépendance, P(A ∩ B) comparé à P(A)·P(B)" },
-  { id: "B-independance-conditionnelle", label: "B — tableau : indépendance, P(A | B) comparé à P(A)" },
-  { id: "B-tableauDonne", label: "B — grand tableau donné (lecture)" },
-  { id: "B-reconstruire", label: "B — reconstruire un tableau depuis des %" },
+  { id: "B-independance-produit", label: "B — Tableau : P(A ∩ B) et P(A)·P(B)" },
+  { id: "B-independance-conditionnelle", label: "B — Tableau : P(A | B) et P(A)" },
+  { id: "B-tableauDonne", label: "B — Lecture d'un grand tableau" },
+  { id: "B-reconstruire", label: "B — Reconstruire un tableau" },
   { id: "C-causeSachantEffet", label: "C — Arbre conditionnel, P(c₁ | E)" },
   { id: "C-causeSachantPasEffet", label: "C — Arbre conditionnel, P(c₁ | Ē)" },
 ];

@@ -36,11 +36,11 @@ export interface ExerciceDV extends ExerciceDetective56 {
 }
 
 export const CATALOGUE_VARIANTES: { id: VarianteDV; label: string }[] = [
-  { id: "ordreAB", label: "Composantes — « origine − extrémité »" },
-  { id: "coteOubliee", label: "Distance — la cote oubliée" },
-  { id: "colineariteDeux", label: "Alignement — deux composantes seulement" },
-  { id: "coplanariteTroisieme", label: "Coplanarité — troisième équation non vérifiée" },
-  { id: "orthoParColinearite", label: "Orthogonalité — testée comme une colinéarité" },
+  { id: "ordreAB", label: "Composantes : « origine − extrémité »" },
+  { id: "coteOubliee", label: "Distance : la cote oubliée" },
+  { id: "colineariteDeux", label: "Alignement : deux composantes seulement" },
+  { id: "coplanariteTroisieme", label: "Coplanarité : troisième équation non vérifiée" },
+  { id: "orthoParColinearite", label: "Orthogonalité : testée comme une colinéarité" },
 ];
 
 const nonNul = (a: number, b: number) => {

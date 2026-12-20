@@ -5,8 +5,8 @@ import type { RegimeSuiteRecurrenteAffine } from "./core5e/suiteRecurrenteAffine
 import { SelecteurVarianteDev } from "./components5e/SelecteurVarianteDev";
 
 const OPTIONS_REGIME = [
-  { id: "convergent", label: "Convergente (|a| < 1)" },
-  { id: "divergent", label: "Divergente (|a| ≥ 1)" },
+  { id: "convergent", label: "Convergente : |a| < 1" },
+  { id: "divergent", label: "Divergente : |a| ≥ 1" },
 ];
 import {
   niveauAideMaxSuiteRecurrenteAffine,

@@ -16,7 +16,7 @@ export const CATALOGUE_VARIANTES: { id: VarianteQuizLimites5e; label: string }[]
   { id: "operationsEtFormes", label: "Opérations sur les limites et formes indéterminées" },
   { id: "gaucheDroiteExistence", label: "Gauche, droite et existence d'une limite" },
   { id: "asymptoteOblique", label: "Asymptote oblique" },
-  { id: "lectureGraphique", label: "Limites et asymptotes — lecture graphique" },
+  { id: "lectureGraphique", label: "Lecture graphique des limites et asymptotes" },
   { id: "limitesEnContexte", label: "Limites et asymptotes en contexte" },
   { id: "etudeComplete", label: "Étude complète d'une fonction" },
   { id: "piegesClassiques", label: "Pièges classiques" },

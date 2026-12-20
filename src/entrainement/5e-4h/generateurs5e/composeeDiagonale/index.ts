@@ -108,9 +108,9 @@ function construire(variante: VarianteComposeeDiagonale): ExerciceComposeeDiagon
 }
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteComposeeDiagonale; label: string }[] = [
-  { id: "fog", label: "(f∘g)(a)" },
-  { id: "gof", label: "(g∘f)(a)" },
-  { id: "ff", label: "(f∘f)(a)" },
+  { id: "fog", label: "Calculer (f∘g)(a)" },
+  { id: "gof", label: "Calculer (g∘f)(a)" },
+  { id: "ff", label: "Calculer (f∘f)(a)" },
 ];
 
 export function construireAvecVarianteId(id: IdVarianteComposeeDiagonale): ExerciceComposeeDiagonale {

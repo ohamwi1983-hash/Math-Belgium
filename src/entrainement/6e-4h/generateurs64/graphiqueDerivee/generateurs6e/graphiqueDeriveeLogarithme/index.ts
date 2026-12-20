@@ -17,8 +17,8 @@ import { marquerB } from "../../../../commun64/cote";
 export type IdFamilleDeriveeLog64 = "log-A" | "log-C";
 
 export const CATALOGUE_FAMILLES: { id: IdFamilleDeriveeLog64; label: string }[] = [
-  { id: "log-A", label: "Logarithme — dérivée de k·log_a(x)/x" },
-  { id: "log-C", label: "Logarithme — dérivée de k·x·ln(x)" },
+  { id: "log-A", label: "Logarithme — Dérivée de k·logₐ(x)/x" },
+  { id: "log-C", label: "Logarithme — Dérivée de k·x·ln(x)" },
 ];
 
 const CONSTRUCTEURS: Record<IdFamilleDeriveeLog64, () => ExerciceGraphiqueDeriveeLogarithme> = {

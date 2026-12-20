@@ -45,8 +45,8 @@ function melanger<T>(liste: T[]): T[] {
 export type IdVarianteContenanceObjets = ObjetContenance;
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteContenanceObjets; label: string }[] = [
-  { id: "verre", label: "Verre à vin (profil racine)" },
-  { id: "pot", label: "Pot de fleurs (tronc de cône)" },
+  { id: "verre", label: "Verre à vin" },
+  { id: "pot", label: "Pot de fleurs" },
 ];
 
 /** 6e (4h) : seulement les transferts du manuel (hauteur du liquide, comparaison) ; vase, tonneau et flacon ne sont

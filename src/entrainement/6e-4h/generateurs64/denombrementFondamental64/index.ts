@@ -47,19 +47,19 @@ export type IdVarianteDenombrementFondamental =
 export const CATALOGUE_VARIANTES: { id: IdVarianteDenombrementFondamental; label: string }[] = [
   { id: "A_total", label: "A — Nombres à n chiffres distincts : total" },
   { id: "A_positionFixeeDernier", label: "A — Dernier chiffre imposé" },
-  { id: "A_positionFixeePremiers", label: "A — Premier(s) chiffre(s) imposé(s)" },
-  { id: "A_contientUnChiffre", label: "A — Contient un chiffre donné (complément)" },
+  { id: "A_positionFixeePremiers", label: "A — Premiers chiffres imposés" },
+  { id: "A_contientUnChiffre", label: "A — Contient un chiffre donné" },
   { id: "A_borneSuperieure", label: "A — Premier chiffre borné" },
-  { id: "A_parite", label: "A — Pair ou multiple de 5 (deux cas selon le 0)" },
+  { id: "A_parite", label: "A — Pair ou multiple de 5" },
   { id: "B_direct", label: "B — Diagonales d'un polygone convexe" },
-  { id: "C_cartesContraintes", label: "C — Mains de cartes (combinaison)" },
-  { id: "C_motsLettresDistinctes", label: "C — Mots avec toutes les lettres (permutation)" },
-  { id: "C_motsRepetition", label: "C — Codes avec répétition (arrangement avec répétition)" },
-  { id: "C_motsPositionFixee", label: "C — Mots, lettres imposées (permutation)" },
-  { id: "D_grouper", label: "D — Grouper par catégorie" },
+  { id: "C_cartesContraintes", label: "C — Mains de cartes" },
+  { id: "C_motsLettresDistinctes", label: "C — Mots avec toutes les lettres" },
+  { id: "C_motsRepetition", label: "C — Codes avec répétition" },
+  { id: "C_motsPositionFixee", label: "C — Mots, lettres imposées" },
+  { id: "D_grouper", label: "D — Ranger par groupes" },
   { id: "D_consecutivesOrdreFixe", label: "D — Lettres côte à côte, ordre imposé" },
   { id: "D_consecutivesOrdreLibre", label: "D — Lettres côte à côte, ordre libre" },
-  { id: "C_arrangement", label: "C — Podium, bureau, tiercé (arrangement simple)" },
+  { id: "C_arrangement", label: "C — Podium, bureau, tiercé" },
 ];
 
 const CONSTRUCTEURS: Record<IdVarianteDenombrementFondamental, () => ExerciceDenombrementFondamental> = {

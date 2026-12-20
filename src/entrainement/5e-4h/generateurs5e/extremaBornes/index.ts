@@ -342,10 +342,10 @@ export function genererExerciceExtremaBornes(
 // ============================================================================
 
 export const CATALOGUE_VARIANTES: { id: string; label: string }[] = [
-  { id: "max-local-min-local", label: "Max local — min local (2 racines)" },
-  { id: "max-local-min-borne", label: "Max local — min à une borne (3 racines)" },
-  { id: "max-borne-min-local", label: "Max à une borne — min local (3 racines)" },
-  { id: "max-borne-min-borne", label: "Max à une borne — min à une borne (2 racines)" },
+  { id: "max-local-min-local", label: "Maximum local — Minimum local" },
+  { id: "max-local-min-borne", label: "Maximum local — Minimum à une borne" },
+  { id: "max-borne-min-local", label: "Maximum à une borne — Minimum local" },
+  { id: "max-borne-min-borne", label: "Maximum à une borne — Minimum à une borne" },
 ];
 
 /** Contexte tiré au hasard (compatible avec l'ordre de grandeur des valeurs, `tirerContexte`) —

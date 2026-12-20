@@ -43,14 +43,14 @@ export type IdVarianteInequationLogarithmique =
  * D (quadratique en log x), E (domaine vide par construction), F (base paramétrique a) — rien de tel au manuel 4h. Leur
  * code reste, hors catalogue. */
 export const CATALOGUE_FAMILLES: { id: IdVarianteInequationLogarithmique; label: string }[] = [
-  { id: "A-sup1", label: "A — log_base(u) R k (base > 1)" },
-  { id: "A-inf1", label: "A — log_base(u) R k (base < 1)" },
-  { id: "B-direct-sup1", label: "B — comparaison directe, affine (base > 1)" },
-  { id: "B-direct-inf1", label: "B — comparaison directe, affine (base < 1)" },
-  { id: "C-produit-sup1", label: "C — combiner en produit (base > 1)" },
-  { id: "C-produit-inf1", label: "C — combiner en produit (base < 1)" },
-  { id: "C-quotient-sup1", label: "C — combiner en quotient (base > 1)" },
-  { id: "C-quotient-inf1", label: "C — combiner en quotient (base < 1)" },
+  { id: "A-sup1", label: "A — logₐ(u) comparé à k, base > 1" },
+  { id: "A-inf1", label: "A — logₐ(u) comparé à k, base < 1" },
+  { id: "B-direct-sup1", label: "B — logₐ(u) comparé à logₐ(v), base > 1" },
+  { id: "B-direct-inf1", label: "B — logₐ(u) comparé à logₐ(v), base < 1" },
+  { id: "C-produit-sup1", label: "C — Combiner en un produit, base > 1" },
+  { id: "C-produit-inf1", label: "C — Combiner en un produit, base < 1" },
+  { id: "C-quotient-sup1", label: "C — Combiner en un quotient, base > 1" },
+  { id: "C-quotient-inf1", label: "C — Combiner en un quotient, base < 1" },
 ];
 
 const MAX_TENTATIVES_SIGNE = 200;

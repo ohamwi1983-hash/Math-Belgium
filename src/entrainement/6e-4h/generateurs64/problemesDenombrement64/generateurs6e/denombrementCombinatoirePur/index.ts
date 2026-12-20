@@ -152,7 +152,7 @@ export const CATALOGUE_VARIANTES: { id: IdVarianteDenombrementCombinatoirePur; l
   { id: "A_brelan", label: "A — Poker : brelan" },
   { id: "A_paire", label: "A — Poker : une seule paire" },
   { id: "A_deuxPaires", label: "A — Poker : deux paires" },
-  { id: "C_affichages", label: "C — Réglages indépendants (Bₙᵖ = nᵖ)" },
+  { id: "C_affichages", label: "C — Réglages indépendants" },
   { id: "D_sommeTriplets", label: "D — Trois dés : quelle somme est la plus fréquente ?" },
 ];
 

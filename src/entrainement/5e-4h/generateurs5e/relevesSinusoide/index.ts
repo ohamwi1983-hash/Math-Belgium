@@ -203,7 +203,7 @@ function construire(variante: VarianteReleves): ExerciceRelevesSinusoide {
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteReleves; label: string }[] = [
   { id: "maree", label: "Marée : heures et hauteurs des pleines et basses mers" },
-  { id: "jour", label: "Durée du jour au fil de l'année (selon la ville)" },
+  { id: "jour", label: "Durée du jour au fil de l'année" },
   { id: "temperature", label: "Températures moyennes mensuelles" },
 ];
 

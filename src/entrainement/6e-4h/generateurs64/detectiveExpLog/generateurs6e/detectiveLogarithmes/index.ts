@@ -121,7 +121,7 @@ export function genererDetectiveLogarithmes(scenario: IdScenarioLogarithmes): Ex
 export const CATALOGUE_VARIANTES: { id: TypeErreurLogarithmes; label: string }[] = [
   { id: "somme", label: "ln(a + b) ou ln(a·b) mal développé" },
   { id: "carre", label: "ln(x²) = 2 ln(x) sans valeur absolue" },
-  { id: "domaine", label: "CE oubliée : solution parasite gardée" },
+  { id: "domaine", label: "Conditions oubliées : solution en trop gardée" },
   { id: "base", label: "Inéquation de base < 1 : sens non inversé" },
   { id: "puissance", label: "(ln x)² confondu avec ln(x²)" },
   { id: "quotient", label: "Quotient de logarithmes écrit log(x − y)" },

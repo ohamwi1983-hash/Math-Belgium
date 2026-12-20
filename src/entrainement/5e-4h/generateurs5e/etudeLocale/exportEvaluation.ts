@@ -213,7 +213,7 @@ export const adaptateurEvaluationEtudeLocale: AdaptateurFeuilleExercices<Exercic
   // Lot C (question 4) : plus de calculatrice indispensable — valeurs exactes en e ± √r.
   parametresAuChoix: PARAMETRES_ETUDE_LOCALE,
   groupesVerdict: [
-    { id: "groupe_racines_base", label: "Polynomiale — racines simples ou double, tiré au hasard (base)", variantes: ["polynomiale-simple-base", "polynomiale-double-base"], formeCommune: true },
-    { id: "groupe_racines_avance", label: "Polynomiale — racines simples ou double, tiré au hasard (avancé)", variantes: ["polynomiale-simple-avance", "polynomiale-double-avance"], formeCommune: true },
+    { id: "groupe_racines_base", label: "Polynomiale, racines simples ou double au hasard — Extremums", variantes: ["polynomiale-simple-base", "polynomiale-double-base"], formeCommune: true },
+    { id: "groupe_racines_avance", label: "Polynomiale, racines simples ou double au hasard — Extremums et concavité", variantes: ["polynomiale-simple-avance", "polynomiale-double-avance"], formeCommune: true },
   ],
 };

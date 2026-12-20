@@ -295,15 +295,15 @@ export function genererExerciceEtudeLocaleLibre(): ExerciceEtudeLocale {
 }
 
 export const CATALOGUE_VARIANTES: { id: string; label: string }[] = [
-  { id: "polynomiale-simple-base", label: "Polynomiale — racines simples (base)" },
-  { id: "polynomiale-simple-avance", label: "Polynomiale — racines simples (avancé)" },
-  { id: "polynomiale-double-base", label: "Polynomiale — racine double (base)" },
-  { id: "polynomiale-double-avance", label: "Polynomiale — racine double (avancé)" },
-  { id: "polynomiale-irrationnelle-base", label: "Polynomiale — racines irrationnelles (base)" },
-  { id: "polynomiale-irrationnelle-avance", label: "Polynomiale — racines irrationnelles (avancé)" },
-  { id: "rationnelleSansCE-base", label: "Rationnelle sans CE (base)" },
-  { id: "rationnelleSansCE-avance", label: "Rationnelle sans CE (avancé)" },
-  { id: "rationnelleAvecCE-base", label: "Rationnelle avec CE (base)" },
+  { id: "polynomiale-simple-base", label: "Polynomiale, racines simples — Extremums" },
+  { id: "polynomiale-simple-avance", label: "Polynomiale, racines simples — Extremums et concavité" },
+  { id: "polynomiale-double-base", label: "Polynomiale, racine double — Extremums" },
+  { id: "polynomiale-double-avance", label: "Polynomiale, racine double — Extremums et concavité" },
+  { id: "polynomiale-irrationnelle-base", label: "Polynomiale, racines irrationnelles — Extremums" },
+  { id: "polynomiale-irrationnelle-avance", label: "Polynomiale, racines irrationnelles — Extremums et concavité" },
+  { id: "rationnelleSansCE-base", label: "Rationnelle sans CE — Extremums" },
+  { id: "rationnelleSansCE-avance", label: "Rationnelle sans CE — Extremums et concavité" },
+  { id: "rationnelleAvecCE-base", label: "Rationnelle avec CE — Extremums" },
 ];
 
 export function construireAvecVarianteId(id: string): ExerciceEtudeLocale {

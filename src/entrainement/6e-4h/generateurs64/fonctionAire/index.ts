@@ -220,7 +220,7 @@ export type IdVarianteFonctionAire = VarianteFonctionAire;
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteFonctionAire; label: string }[] = [
   { id: "valeurs", label: "Valeurs de A par des aires signées" },
-  { id: "variations", label: "Sens de variation de A (tableau de variations)" },
+  { id: "variations", label: "Sens de variation de A" },
   { id: "extremums", label: "Extremums de A aux zéros de f" },
   { id: "pente", label: "A′ = f : pente et tangente" },
   { id: "graphique", label: "Reconnaître le graphique de A" },

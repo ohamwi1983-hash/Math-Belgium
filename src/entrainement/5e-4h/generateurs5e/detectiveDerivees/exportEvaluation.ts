@@ -101,7 +101,7 @@ export const adaptateurEvaluationDetectiveDerivees: AdaptateurFeuilleExercices<E
   enoncePapier,
   profilInstance: profilDetectiveDerivees,
   groupesVerdict: [
-    { id: "groupe_erreur_tangente", label: "Copie : tangente (type d'erreur tiré au hasard)", variantes: [...VARIANTES_TANGENTE] },
-    { id: "groupe_erreur_signe", label: "Copie : extremums (type d'erreur tiré au hasard)", variantes: [...VARIANTES_SIGNE] },
+    { id: "groupe_erreur_tangente", label: "Tangente — Copie d'élève (erreur au hasard)", variantes: [...VARIANTES_TANGENTE] },
+    { id: "groupe_erreur_signe", label: "Extremums — Copie d'élève (erreur au hasard)", variantes: [...VARIANTES_SIGNE] },
   ],
 };

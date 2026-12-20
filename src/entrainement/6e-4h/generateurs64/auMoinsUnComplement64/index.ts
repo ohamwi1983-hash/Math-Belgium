@@ -12,10 +12,10 @@ import { entier, melanger, parmi } from "../../../6e-6h/ui6e/nombresCombinatoire
  */
 
 export const CATALOGUE_VARIANTES: { id: ContexteAMU; label: string }[] = [
-  { id: "comite", label: "Comité dans un club (femmes et hommes)" },
-  { id: "cartes", label: "Main de cartes (jeu de 32 cartes, as)" },
-  { id: "defectueuses", label: "Échantillon d'ampoules (défectueuses)" },
-  { id: "delegation", label: "Délégation d'élèves (6e et 5e)" },
+  { id: "comite", label: "Comité de femmes et d'hommes" },
+  { id: "cartes", label: "Main de cartes avec des as" },
+  { id: "defectueuses", label: "Ampoules défectueuses" },
+  { id: "delegation", label: "Délégation d'élèves de 6e et de 5e" },
 ];
 
 function nombres(v: ContexteAMU): { a: number; b: number } {

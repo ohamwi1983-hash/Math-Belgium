@@ -36,7 +36,7 @@ import { add, colineaires, cross, ent, maxAbs, melanger, mul, nbZeros, orthogona
 
 export type FamilleDP64 = "systeme" | "planRepere" | "orthogonale" | "pointsConnus";
 export const CATALOGUE_VARIANTES: { id: FamilleDP64; label: string }[] = [
-  { id: "systeme", label: "Des équations cartésiennes aux équations paramétriques (z = r)" },
+  { id: "systeme", label: "Des équations cartésiennes aux paramétriques" },
   { id: "planRepere", label: "Intersection d'un plan et d'un plan du repère" },
   { id: "orthogonale", label: "Droite perpendiculaire à un plan, par un point" },
   { id: "pointsConnus", label: "Points de la droite dont on connaît une coordonnée" },

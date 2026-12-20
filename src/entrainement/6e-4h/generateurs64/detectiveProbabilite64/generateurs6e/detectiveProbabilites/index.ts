@@ -81,7 +81,7 @@ export const CATALOGUE_VARIANTES: { id: VarianteDetectiveProba; label: string }[
   { id: "conditionnelleInversee", label: "Probabilité conditionnelle inversée" },
   { id: "produitSansRemise", label: "Produit comme si le tirage était avec remise" },
   { id: "arbreMalPondere", label: "Arbre : chemin non multiplié" },
-  { id: "ordreOublie", label: "Un seul ordre compté (couples ordonnés)" },
+  { id: "ordreOublie", label: "Couples ordonnés : un seul ordre compté" },
 ];
 
 export function construire(variante: VarianteDetectiveProba): ExerciceDetectiveProba {

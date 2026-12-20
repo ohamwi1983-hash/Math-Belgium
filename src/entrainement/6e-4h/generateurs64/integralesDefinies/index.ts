@@ -55,11 +55,11 @@ const CONSTRUCTEURS_SOUS_TYPE: Record<IdSousTypeSimple, () => ExerciceCalculPrim
 
 const LABELS_SOUS_TYPE: Record<IdSousTypeSimple, string> = {
   A_direct: "A — Primitive directe",
-  A_diviserFraction: "A — Diviser d'abord (fraction)",
-  A_diviserProduit: "A — Diviser d'abord (x·√x)",
+  A_diviserFraction: "A — Diviser d'abord une fraction",
+  A_diviserProduit: "A — Diviser d'abord, avec x·√x",
   B: "B — Fonction composée",
-  C1: "C — Changement de variable x·√(ax+b)",
-  C4: "C — Substitution eˣ+1",
+  C1: "C — Changement de variable x·√(ax + b)",
+  C4: "C — Substitution u = eˣ + 1",
 };
 
 export type IdVarianteIntegralesDefinies = `simple_${IdSousTypeSimple}` | `moyenne_${IdSousTypeMoyenne}`;
@@ -68,7 +68,7 @@ const SOUS_TYPES_SIMPLE: IdSousTypeSimple[] = ["A_direct", "A_diviserFraction", 
 const SOUS_TYPES_MOYENNE: IdSousTypeMoyenne[] = ["A_direct", "A_diviserFraction", "A_diviserProduit", "B"];
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteIntegralesDefinies; label: string }[] = [
-  ...SOUS_TYPES_SIMPLE.map((id) => ({ id: `simple_${id}` as IdVarianteIntegralesDefinies, label: `Simple — ${LABELS_SOUS_TYPE[id]}` })),
+  ...SOUS_TYPES_SIMPLE.map((id) => ({ id: `simple_${id}` as IdVarianteIntegralesDefinies, label: `Intégrale — ${LABELS_SOUS_TYPE[id]}` })),
   ...SOUS_TYPES_MOYENNE.map((id) => ({ id: `moyenne_${id}` as IdVarianteIntegralesDefinies, label: `Valeur moyenne — ${LABELS_SOUS_TYPE[id]}` })),
 ];
 

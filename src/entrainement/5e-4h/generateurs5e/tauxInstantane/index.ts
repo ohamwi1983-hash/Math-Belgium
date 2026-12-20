@@ -72,10 +72,10 @@ export function construire(variante: VarianteTauxInstantane): ExerciceTauxInstan
 }
 
 export const CATALOGUE_VARIANTES: { id: VarianteTauxInstantane; label: string }[] = [
-  { id: "temperature", label: "Température (°C/h)" },
-  { id: "altitude", label: "Altitude d'un drone (m/s)" },
-  { id: "benefice", label: "Bénéfice (€/pièce)" },
-  { id: "population", label: "Population (milliers d'habitants par an)" },
+  { id: "temperature", label: "Température" },
+  { id: "altitude", label: "Altitude d'un drone" },
+  { id: "benefice", label: "Bénéfice" },
+  { id: "population", label: "Population d'une ville" },
 ];
 
 export function construireAvecVarianteId(id: string): ExerciceTauxInstantane {

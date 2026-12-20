@@ -14,8 +14,8 @@ import { entier, parmi } from "../../../../../6e-6h/ui6e/nombresCombinatoireLotH
  */
 
 export const CATALOGUE_VARIANTES: { id: VarianteNP; label: string }[] = [
-  { id: "sigma", label: "Retrouver σ (μ connu, une proportion)" },
-  { id: "mu", label: "Retrouver μ (σ connu, une proportion)" },
+  { id: "sigma", label: "Retrouver σ, μ connu" },
+  { id: "mu", label: "Retrouver μ, σ connu" },
 ];
 
 const MU_SIGMA: (() => { mu: number; sigma: number })[] = [

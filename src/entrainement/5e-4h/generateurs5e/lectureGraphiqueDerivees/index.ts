@@ -264,17 +264,17 @@ const SPECS_VARIANTES: Record<string, SpecVariante> = {
 };
 
 export const CATALOGUE_VARIANTES: { id: string; label: string }[] = [
-  { id: "0va-horizontale-0ext-0pi", label: "0 AV — horizontale distincte, monotone (aucun extremum)" },
-  { id: "0va-horizontale-1ext-0pi", label: "0 AV — horizontale, 1 extremum" },
-  { id: "0va-horizontale-2ext-1pi", label: "0 AV — horizontale, 2 extremums" },
-  { id: "0va-horizontale-3ext-2pi", label: "0 AV — horizontale distincte, 1 palier, aucun extremum" },
-  { id: "0va-oblique-2ext-0pi", label: "0 AV — oblique, 2 extremums" },
-  { id: "1va-horizontale-1ext-1pi", label: "1 AV — horizontale, 1 extremum" },
-  { id: "1va-oblique-2ext-1pi", label: "1 AV — oblique, 2 extremums" },
-  { id: "1va-aucune-0ext-0pi", label: "1 AV — sans asymptote à l'infini, 1 palier, aucun extremum" },
-  { id: "2va-opposes-horizontale-2ext-2pi", label: "2 AV — horizontale, 2 extremums" },
-  { id: "2va-mixte-oblique-3ext-2pi", label: "2 AV — oblique, 1 extremum" },
-  { id: "2va-pointIsole-1ext-1pi", label: "2 AV (point isolé) — 1 extremum" },
+  { id: "0va-horizontale-0ext-0pi", label: "Sans AV — Deux AH différentes, aucun extremum" },
+  { id: "0va-horizontale-1ext-0pi", label: "Sans AV — AH, 1 extremum" },
+  { id: "0va-horizontale-2ext-1pi", label: "Sans AV — AH, 2 extremums" },
+  { id: "0va-horizontale-3ext-2pi", label: "Sans AV — Deux AH différentes, un palier" },
+  { id: "0va-oblique-2ext-0pi", label: "Sans AV — AO, 2 extremums" },
+  { id: "1va-horizontale-1ext-1pi", label: "1 AV — AH, 1 extremum" },
+  { id: "1va-oblique-2ext-1pi", label: "1 AV — AO, 2 extremums" },
+  { id: "1va-aucune-0ext-0pi", label: "1 AV — Ni AH ni AO, un palier" },
+  { id: "2va-opposes-horizontale-2ext-2pi", label: "2 AV — AH, 2 extremums" },
+  { id: "2va-mixte-oblique-3ext-2pi", label: "2 AV — AO, 1 extremum" },
+  { id: "2va-pointIsole-1ext-1pi", label: "2 AV et un point isolé — 1 extremum" },
 ];
 
 function conforme(exo: ExerciceLectureGraphiqueDerivees, spec: SpecVariante): boolean {

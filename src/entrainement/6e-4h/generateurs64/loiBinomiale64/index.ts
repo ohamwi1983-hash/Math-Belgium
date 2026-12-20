@@ -17,13 +17,13 @@ export { construireFamilleA, construireFamilleB, construireFamilleC, calculerNMi
 export type IdVarianteLoiBinomiale = "A_justifier" | "B_exactement" | "B_auMoins" | "B_auPlus" | "B_aucun" | "B_tous" | "C_trouverN" | "B_loi";
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteLoiBinomiale; label: string; retiree?: boolean }[] = [
-  { id: "A_justifier", label: "A — Reconnaître une loi binomiale (ou la condition qui échoue)" },
+  { id: "A_justifier", label: "A — Reconnaître une loi binomiale" },
   { id: "B_exactement", label: "B — (retirée : exactement k, voir 6gen48)", retiree: true },
   { id: "B_auMoins", label: "B — (retirée : au moins k, voir 6gen48)", retiree: true },
   { id: "B_auPlus", label: "B — (retirée : au plus k, voir 6gen48)", retiree: true },
   { id: "B_aucun", label: "B — (retirée : aucun succès, voir 6gen48)", retiree: true },
   { id: "B_tous", label: "B — (retirée : tous des succès, voir 6gen48)", retiree: true },
-  { id: "C_trouverN", label: "C — Trouver n (au moins un succès, logarithme)" },
+  { id: "C_trouverN", label: "C — Trouver n pour au moins un succès" },
   { id: "B_loi", label: "B — Loi complète, diagramme, E(X), V(X) et σ(X)" },
 ];
 

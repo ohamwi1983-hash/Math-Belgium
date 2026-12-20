@@ -48,13 +48,13 @@ export type IdVarianteCalculAires = "A_exponentielle" | "A_rationnelle" | "A_tri
  * "parametre" tire équiprobablement entre ses 2 motifs — pas assez d'enjeu pédagogique distinct pour
  * justifier 2 entrées séparées au panneau dev). */
 export const CATALOGUE_VARIANTES: { id: IdVarianteCalculAires; label: string }[] = [
-  { id: "A_exponentielle", label: "A — Aire courbe/axe, exponentielle" },
-  { id: "A_rationnelle", label: "A — Aire courbe/axe, rationnelle (1/x)" },
-  { id: "A_trigonometrique", label: "A — Aire courbe/axe, trigonométrique (cos)" },
+  { id: "A_exponentielle", label: "A — Entre courbe et axe, exponentielle" },
+  { id: "A_rationnelle", label: "A — Entre courbe et axe, fonction 1/x" },
+  { id: "A_trigonometrique", label: "A — Entre courbe et axe, cosinus" },
   { id: "B_parabole", label: "B — Bornes à trouver, parabole" },
   { id: "C", label: "C — Signe changeant, découper et sommer" },
-  { id: "D_bornesDonnees", label: "D — Entre 2 courbes, bornes données" },
-  { id: "D_bornesATrouver", label: "D — Entre 2 courbes, bornes à trouver" },
+  { id: "D_bornesDonnees", label: "D — Entre deux courbes, bornes données" },
+  { id: "D_bornesATrouver", label: "D — Entre deux courbes, bornes à trouver" },
 ];
 
 export function construireAvecVarianteId(id: IdVarianteCalculAires): ExerciceCalculAires {

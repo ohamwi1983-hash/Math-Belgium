@@ -65,8 +65,8 @@ function donnees(v: VarianteOptimisationDistance): Record<string, number> {
 export const CATALOGUE_VARIANTES: { id: VarianteOptimisationDistance; label: string }[] = [
   { id: "pointRacine", label: "Point de y = √(kx) le plus proche d'un point de l'axe" },
   { id: "pointHyperbole", label: "Point de y = k/x le plus proche de l'origine" },
-  { id: "sauveteur", label: "Sauveteur : course puis nage (temps minimal)" },
-  { id: "cable", label: "Câble passant par la rive (longueur minimale)" },
+  { id: "sauveteur", label: "Sauveteur : course puis nage" },
+  { id: "cable", label: "Câble passant par la rive" },
 ];
 
 export function construire(variante: VarianteOptimisationDistance): ExerciceOptimisationDistance {

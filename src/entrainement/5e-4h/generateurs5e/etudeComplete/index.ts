@@ -271,28 +271,28 @@ export function genererExerciceEtudeCompleteBonus(): ExerciceEtudeCompleteBonus 
 // ============================================================================
 
 export const CATALOGUE_FAMILLES: { id: string; label: string }[] = [
-  { id: "1-vaSimple-ahZero", label: "1 exclusion, AV simple — AH = 0" },
-  { id: "1-vaSimple-ahNonNul", label: "1 exclusion, AV simple — AH≠0" },
-  { id: "1-vaSimple-ao", label: "1 exclusion, AV simple — AO" },
-  { id: "1-vaSimple-aucune", label: "1 exclusion, AV simple — aucune asymptote" },
-  { id: "1-vaDouble-ahNonNul", label: "1 exclusion, AV double — AH≠0" },
-  { id: "1-vaDouble-ao-special", label: "1 exclusion — AO + recoupement" },
-  { id: "2-vaSimple-vaSimple-ah", label: "2 exclusions, simple+simple — AH" },
-  { id: "2-vaSimple-vaSimple-ao", label: "2 exclusions, simple+simple — AO" },
-  { id: "2-vaSimple-vaDouble-ahNonNul-special", label: "2 exclusions, simple+double — AH + recoupement" },
-  { id: "2-vaDouble-vaDouble-ao", label: "2 exclusions, double+double — AO (D degré 4, affichage P2·P2)" },
-  { id: "2-pointVide-vaSimple-ahNonNul", label: "2 exclusions, point vide + simple — AH≠0" },
-  { id: "2-pointVide-vaDouble-ao", label: "2 exclusions, point vide + double — AO" },
-  { id: "2-pointVide-vaSimple-aucune", label: "2 exclusions, point vide + simple — aucune" },
-  { id: "bonus", label: "Bonus — construction inverse" },
+  { id: "1-vaSimple-ahZero", label: "1 AV, signes opposés — AH y = 0" },
+  { id: "1-vaSimple-ahNonNul", label: "1 AV, signes opposés — AH autre que y = 0" },
+  { id: "1-vaSimple-ao", label: "1 AV, signes opposés — AO" },
+  { id: "1-vaSimple-aucune", label: "1 AV, signes opposés — Ni AH ni AO" },
+  { id: "1-vaDouble-ahNonNul", label: "1 AV, même signe — AH autre que y = 0" },
+  { id: "1-vaDouble-ao-special", label: "1 AV — AO coupée par la courbe" },
+  { id: "2-vaSimple-vaSimple-ah", label: "2 AV, signes opposés — AH" },
+  { id: "2-vaSimple-vaSimple-ao", label: "2 AV, signes opposés — AO" },
+  { id: "2-vaSimple-vaDouble-ahNonNul-special", label: "2 AV, signes mélangés — AH coupée par la courbe" },
+  { id: "2-vaDouble-vaDouble-ao", label: "2 AV, même signe — AO" },
+  { id: "2-pointVide-vaSimple-ahNonNul", label: "AV et point vide, signes opposés — AH autre que y = 0" },
+  { id: "2-pointVide-vaDouble-ao", label: "AV et point vide, même signe — AO" },
+  { id: "2-pointVide-vaSimple-aucune", label: "AV et point vide, signes opposés — Ni AH ni AO" },
+  { id: "bonus", label: "Asymptotes données — Retrouver la fonction" },
   // Lots B–D : variantes AJOUTÉES EN FIN (les codes `?code=` imprimés gardent leur indice) pour que
   // chaque structure visible (nombre d'exclusions, comportement à l'infini, recoupement annoncé) ait
   // au moins deux natures d'exclusion possibles — groupes à verdict de l'évaluation.
-  { id: "1-vaDouble-ahZero", label: "1 exclusion, AV double — AH = 0" },
-  { id: "1-vaDouble-ao", label: "1 exclusion, AV double — AO" },
-  { id: "1-vaDouble-aucune", label: "1 exclusion, AV double — aucune asymptote" },
-  { id: "2-vaSimple-vaSimple-aucune", label: "2 exclusions, simple+simple — aucune" },
-  { id: "2-vaSimple-vaSimple-ahNonNul-special", label: "2 exclusions, simple+simple — AH + recoupement" },
+  { id: "1-vaDouble-ahZero", label: "1 AV, même signe — AH y = 0" },
+  { id: "1-vaDouble-ao", label: "1 AV, même signe — AO" },
+  { id: "1-vaDouble-aucune", label: "1 AV, même signe — Ni AH ni AO" },
+  { id: "2-vaSimple-vaSimple-aucune", label: "2 AV, signes opposés — Ni AH ni AO" },
+  { id: "2-vaSimple-vaSimple-ahNonNul-special", label: "2 AV, signes opposés — AH coupée par la courbe" },
 ];
 
 export function construireAvecFamilleId(id: string): ExerciceEtudeComplete {

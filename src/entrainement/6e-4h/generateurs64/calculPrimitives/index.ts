@@ -44,18 +44,18 @@ export { construireFamilleA, construireFamilleADirecte, construireFamilleADivise
 export type IdVarianteCalculPrimitives64 = "A_direct" | "A_diviserFraction" | "A_diviserProduit" | "B" | "C1" | "C4" | "D1" | "D2" | "D3" | "D4" | "D5" | "F_tan";
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteCalculPrimitives64; label: string }[] = [
-  { id: "A_direct", label: "A — Primitive directe (somme de termes)" },
-  { id: "A_diviserFraction", label: "A — Diviser d'abord (fraction)" },
-  { id: "A_diviserProduit", label: "A — Diviser d'abord (x·√x)" },
+  { id: "A_direct", label: "A — Primitive directe, somme de termes" },
+  { id: "A_diviserFraction", label: "A — Diviser d'abord une fraction" },
+  { id: "A_diviserProduit", label: "A — Diviser d'abord, avec x·√x" },
   { id: "B", label: "B — Fonction composée, ajustement numérique" },
-  { id: "C1", label: "C — Changement de variable : x·√(ax+b)" },
+  { id: "C1", label: "C — Changement de variable : x·√(ax + b)" },
   { id: "C4", label: "C — Substitution : u = eˣ + 1" },
   { id: "D1", label: "D — Par parties : polynôme × sin ou cos" },
   { id: "D2", label: "D — Par parties deux fois : polynôme × exponentielle" },
   { id: "D3", label: "D — Par parties : ln(x) seul" },
   { id: "D4", label: "D — Par parties « cyclique » : eᵏˣ × sin ou cos" },
   { id: "D5", label: "D — Piège : aucune intégration par parties" },
-  { id: "F_tan", label: "F — tan(x)" },
+  { id: "F_tan", label: "F — Primitive de tan(x)" },
 ];
 
 const CONSTRUCTEURS: Record<IdVarianteCalculPrimitives64, () => ExerciceCalculPrimitives> = {

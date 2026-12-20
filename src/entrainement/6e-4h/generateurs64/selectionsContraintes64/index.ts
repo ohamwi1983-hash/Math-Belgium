@@ -34,14 +34,14 @@ export type IdVarianteDenombrementCombine =
   | "D_contrainteRiche";
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteDenombrementCombine; label: string }[] = [
-  { id: "A_multinomial", label: "A — Répartition en groupes nommés (permutation avec répétition)" },
-  { id: "B_roleDistingue", label: "B — Rôle distingué + reste en combinaison" },
-  { id: "B_poolsSepares", label: "B — Deux choix indépendants (et)" },
-  { id: "B_memeContrainte", label: "B — L'un ou l'autre groupe (ou)" },
+  { id: "A_multinomial", label: "A — Répartition en groupes nommés" },
+  { id: "B_roleDistingue", label: "B — Un rôle à part, puis le reste" },
+  { id: "B_poolsSepares", label: "B — Deux choix indépendants" },
+  { id: "B_memeContrainte", label: "B — L'un ou l'autre groupe" },
   { id: "B_partitionComplementaire", label: "B — Partage en deux groupes complémentaires" },
-  { id: "D_exclusionPaire", label: "D — Deux personnes jamais ensemble (soustraction)" },
-  { id: "D_coupleIndissociable", label: "D — Ensemble ou pas du tout (addition)" },
-  { id: "D_contrainteRiche", label: "D — Jamais ensemble, deux catégories" },
+  { id: "D_exclusionPaire", label: "D — Deux personnes jamais ensemble" },
+  { id: "D_coupleIndissociable", label: "D — Ensemble ou pas du tout" },
+  { id: "D_contrainteRiche", label: "D — Jamais ensemble, deux groupes" },
 ];
 
 const CONSTRUCTEURS: Record<IdVarianteDenombrementCombine, () => ExerciceDenombrementCombine> = {

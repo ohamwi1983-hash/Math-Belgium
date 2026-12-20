@@ -95,7 +95,7 @@ function construireFigures(): ExerciceFigures {
 export const CATALOGUE_VARIANTES: { id: IdVarianteSommeInfinie; label: string }[] = [
   { id: "periodique", label: "Nombre décimal périodique → fraction irréductible" },
   { id: "rebonds", label: "Balle qui rebondit : distance totale parcourue" },
-  { id: "zenon", label: "Zénon : Achille et la tortue (poursuite par étapes)" },
+  { id: "zenon", label: "Zénon : Achille et la tortue" },
   { id: "figures", label: "Figures emboîtées : triangles ou hexagones des milieux" },
 ];
 

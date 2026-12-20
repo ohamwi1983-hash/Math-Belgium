@@ -14,7 +14,7 @@ import { construireG } from "./familles/G";
  * ni cyclométrique ni dérivation logarithmique). Leur code reste, hors catalogue. */
 export const CATALOGUE_FAMILLES: { id: FamilleDomaineDeriveeLogarithme; label: string }[] = [
   { id: "A", label: "A — Application directe" },
-  { id: "B", label: "B — Domaine via racine/quadratique" },
+  { id: "B", label: "B — Domaine avec une racine ou un second degré" },
   { id: "C", label: "C — Produit avec terme logarithmique" },
   { id: "D", label: "D — Quotient avec terme logarithmique" },
   { id: "E", label: "E — Simplifier avant de dériver" },

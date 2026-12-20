@@ -152,7 +152,7 @@ function aberrant(): ExerciceMeilleurAjustement {
 
 export const CATALOGUE_VARIANTES: { id: VarianteMeilleurAjustement; label: string }[] = [
   { id: "deuxDroites", label: "Deux droites proposées : somme des carrés des écarts" },
-  { id: "mayerMoindres", label: "Mayer ou moindres carrés ? (droites données sans leur nom)" },
+  { id: "mayerMoindres", label: "Mayer ou moindres carrés : droites sans nom" },
   { id: "aberrant", label: "Retirer un point aberrant et recalculer" },
 ];
 

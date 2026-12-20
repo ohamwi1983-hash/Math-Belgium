@@ -30,7 +30,7 @@ export type FamilleLimites64 = Extract<FamilleLimiteExponentielle, "A" | "C" | "
 /** `retiree` gardé dans le type (l'appli copiée filtre encore les entrées retirées) ; aucune ici. */
 export const CATALOGUE_FAMILLES: { id: FamilleLimites64; label: string; retiree?: boolean }[] = [
   { id: "A", label: "A — Limite directe" },
-  { id: "C", label: "C — Puissance de x et exponentielle (produit ou quotient)" },
+  { id: "C", label: "C — xⁿ et exponentielle, produit ou quotient" },
   { id: "H", label: "H — Règle de l'Hospital, exponentielle et affine" },
 ];
 

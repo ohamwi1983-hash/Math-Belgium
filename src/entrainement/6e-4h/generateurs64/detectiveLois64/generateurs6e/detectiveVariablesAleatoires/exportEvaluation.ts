@@ -96,6 +96,6 @@ export const adaptateurEvaluationDVA: AdaptateurFeuilleExercices<E> = {
   bareme,
   enoncePapier,
   profilInstance: profilDVA,
-  groupesVerdict: [{ id: "groupe_erreur", label: "Copie d'élève (type d'erreur tiré au hasard)", variantes: [...VARIANTES_DVA] }],
+  groupesVerdict: [{ id: "groupe_erreur", label: "Copie d'élève (erreur au hasard)", variantes: [...VARIANTES_DVA] }],
   besoinTablePhi: (e) => e.variante === "symetriePhi",
 };

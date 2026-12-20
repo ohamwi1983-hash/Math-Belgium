@@ -84,12 +84,12 @@ function donnees(v: VarianteDetectiveLimites): Record<string, number> {
 export const CATALOGUE_VARIANTES: { id: VarianteDetectiveLimites; label: string }[] = [
   { id: "infSurInf", label: "« ∞/∞ = 1 »" },
   { id: "infMoinsInf", label: "« ∞ − ∞ = 0 »" },
-  { id: "signeZero", label: "Signe de 0⁺ / 0⁻ faux" },
-  { id: "simplification", label: "Simplification illicite (x² « barré »)" },
+  { id: "signeZero", label: "Signe de 0⁺ ou 0⁻ faux" },
+  { id: "simplification", label: "Simplification interdite : x² « barré »" },
   { id: "racineMoinsInfini", label: "√(x²) = x en −∞" },
-  { id: "degres", label: "Degrés mal comparés (x²/x³ = x)" },
+  { id: "degres", label: "Degrés mal comparés : x²/x³ = x" },
   { id: "aoAh", label: "Asymptote oblique confondue avec une horizontale" },
-  { id: "lateral", label: "Une seule limite latérale (la limite n'existe pas)" },
+  { id: "lateral", label: "Limite d'un seul côté : la limite n'existe pas" },
 ];
 
 export function construire(variante: VarianteDetectiveLimites): ExerciceDetectiveLimites {

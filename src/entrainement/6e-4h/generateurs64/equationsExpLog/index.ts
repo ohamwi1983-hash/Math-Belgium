@@ -13,11 +13,11 @@ import { tirerParmi } from "./aleatoire";
  * à rejeter) ; G « toujours vrai / toujours faux » RETIRÉE du catalogue (aucun exercice de ce type au manuel 4h ; son
  * code reste, hors catalogue). */
 export const CATALOGUE_FAMILLES: { id: FamilleEquationsExpLog; label: string }[] = [
-  { id: "A", label: "A — base^(mx + n) = C, log direct ou superflu" },
-  { id: "B", label: "B — bases différentes, ln des deux membres" },
-  { id: "C", label: "C — t-substitution, second degré" },
+  { id: "A", label: "A — Une puissance égale à un nombre" },
+  { id: "B", label: "B — Bases différentes, ln des deux membres" },
+  { id: "C", label: "C — Poser t = aˣ, second degré" },
   { id: "D", label: "D — logₐ(x) = k" },
-  { id: "E", label: "E — combiner des logs, rejet CE" },
+  { id: "E", label: "E — Combiner des logarithmes, solution à rejeter" },
 ];
 
 const CONSTRUCTEURS: Record<FamilleEquationsExpLog, () => ExerciceEquationsExpLog> = {

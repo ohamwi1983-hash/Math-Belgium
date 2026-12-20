@@ -98,7 +98,7 @@ function rendezVous(): ExerciceProbaGeo {
 }
 
 export const CATALOGUE_VARIANTES: { id: VarianteProbaGeo; label: string }[] = [
-  { id: "cible", label: "Cible : couronne (ou disque central)" },
+  { id: "cible", label: "Cible : couronne ou disque central" },
 ];
 
 export function construire(v: VarianteProbaGeo): ExerciceProbaGeo {

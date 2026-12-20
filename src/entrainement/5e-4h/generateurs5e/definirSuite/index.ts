@@ -324,11 +324,11 @@ function construireNatureTermes(): ExerciceNatureTermes {
 // ============================================================================
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteDefinirSuite; label: string }[] = [
-  { id: "notations", label: "Notations : uₙ₊₁, u₂ₙ ou uₙ₋₁, et un terme précis (formule explicite)" },
-  { id: "recurrence", label: "Récurrence non affine : calculer u₂, u₃, u₄ (valeurs exactes)" },
-  { id: "nature-formule", label: "Nature d'une suite donnée par une formule explicite" },
-  { id: "nature-recurrence", label: "Nature d'une suite donnée par une relation de récurrence" },
-  { id: "nature-termes", label: "Premiers termes : compatibles avec une suite arithmétique, géométrique ou aucune ?" },
+  { id: "notations", label: "Notations uₙ₊₁, u₂ₙ, uₙ₋₁ et un terme" },
+  { id: "recurrence", label: "Récurrence : calculer u₂, u₃ et u₄" },
+  { id: "nature-formule", label: "Nature d'une suite : formule explicite" },
+  { id: "nature-recurrence", label: "Nature d'une suite : relation de récurrence" },
+  { id: "nature-termes", label: "Premiers termes : arithmétique ou géométrique ?" },
 ];
 
 export function construireAvecVarianteId(id: IdVarianteDefinirSuite): ExerciceDefinirSuite {

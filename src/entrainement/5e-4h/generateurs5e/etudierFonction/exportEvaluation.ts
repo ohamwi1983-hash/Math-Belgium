@@ -187,8 +187,8 @@ function referenceVerdict(e: ExerciceEtudierFonction): ExerciceEtudierFonction {
 /** Groupes à verdict (lot D, audit : `groupe_extremums`) : le nom d'une variante « racine double » ou
  * « aucun extremum » dit le verdict de l'étude ; dans le panneau d'évaluation, une rangée par groupe. */
 const GROUPES_VERDICT_ETUDIER_FONCTION = [
-  { id: "groupe_extremums_poly", label: "Polynomiale — racines simples ou double (aucune asymptote)", variantes: ["polynomiale-simple", "polynomiale-double"] },
-  { id: "groupe_extremums_ao", label: "Rationnelle — asymptote oblique (extremums ou non, racines exactes)", variantes: ["rationnelleAO-exacte", "rationnelleAO-sansExtremum"] },
+  { id: "groupe_extremums_poly", label: "Polynomiale, racines simples ou double (au hasard)", variantes: ["polynomiale-simple", "polynomiale-double"] },
+  { id: "groupe_extremums_ao", label: "Asymptote oblique, extremums ou non (au hasard)", variantes: ["rationnelleAO-exacte", "rationnelleAO-sansExtremum"] },
 ];
 
 

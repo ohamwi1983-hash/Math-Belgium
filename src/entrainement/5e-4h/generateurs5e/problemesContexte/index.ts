@@ -24,27 +24,27 @@ export function genererExerciceProblemeContexte(): ExerciceProblemeContexte {
 // d'une feuille rouvrirait une autre variante.
 // ============================================================================
 
-const LABEL_FORME_CV: Record<FormeCoutVariableC, string> = { racineCarree: "CV=k√x", racineCubique: "CV=k∛x", carre: "CV=kx²", cube: "CV=kx³" };
-const LABEL_FORME_CA: Record<FormeChiffreAffairesC, string> = { affine: "CA=px", racineCarree: "CA=p√x", racineCubique: "CA=p∛x" };
+const LABEL_FORME_CV: Record<FormeCoutVariableC, string> = { racineCarree: "k√x", racineCubique: "k∛x", carre: "kx²", cube: "kx³" };
+const LABEL_FORME_CA: Record<FormeChiffreAffairesC, string> = { affine: "px", racineCarree: "p√x", racineCubique: "p∛x" };
 export const FORMES_CV_C: FormeCoutVariableC[] = ["racineCarree", "racineCubique", "carre", "cube"];
 export const FORMES_CA_C: FormeChiffreAffairesC[] = ["affine", "racineCarree", "racineCubique"];
 const MODELES_B: ModeleCoutUnitaire[] = ["B1", "B2", "B3", "B4", "B5"];
 const LABEL_MODELE_B: Record<ModeleCoutUnitaire, string> = {
-  B1: "B1 — coût unitaire cu(x)=a+b/x",
-  B2: "B2 — coût unitaire cu(x)=a+bx",
-  B3: "B3 — coût unitaire cu(x)=a+b/x²",
-  B4: "B4 — coût unitaire cu(x)=a/x+b/x²",
-  B5: "B5 — coût unitaire cu(x)=ax+b/x",
+  B1: "B1 — Coût unitaire a + b/x",
+  B2: "B2 — Coût unitaire a + bx",
+  B3: "B3 — Coût unitaire a + b/x²",
+  B4: "B4 — Coût unitaire a/x + b/x²",
+  B5: "B5 — Coût unitaire ax + b/x",
 };
 
 /** `retiree` : B4 (coût total décroissant, audit 5e ch. 1, G3) — jamais proposé (sélecteur,
  * panneau), gardé à sa place pour les indices des `?code=` déjà imprimés (un code B4 rouvre encore
  * l'ancien tirage B4). */
 export const CATALOGUE_PROBLEMES_CONTEXTE: { id: string; label: string; retiree?: boolean }[] = [
-  { id: "A1", label: "A1 — récipients cylindriques (k/x vs ax²)" },
-  { id: "A2", label: "A2 — stock/commande (ax+b vs k/x)" },
+  { id: "A1", label: "A1 — Récipients cylindriques" },
+  { id: "A2", label: "A2 — Stock et commandes" },
   ...MODELES_B.map((m) => ({ id: m, label: m === "B4" ? `${LABEL_MODELE_B[m]} (retiré)` : LABEL_MODELE_B[m], ...(m === "B4" ? { retiree: true } : {}) })),
-  ...FORMES_CV_C.flatMap((cv) => FORMES_CA_C.map((ca) => ({ id: `C-${cv}-${ca}`, label: `C — ${LABEL_FORME_CV[cv]} / ${LABEL_FORME_CA[ca]}` }))),
+  ...FORMES_CV_C.flatMap((cv) => FORMES_CA_C.map((ca) => ({ id: `C-${cv}-${ca}`, label: `C — Coût ${LABEL_FORME_CV[cv]}, chiffre d'affaires ${LABEL_FORME_CA[ca]}` }))),
 ];
 
 export function construireProblemeContexteAvecVariante(id: string): ExerciceProblemeContexte {

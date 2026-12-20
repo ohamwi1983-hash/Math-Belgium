@@ -46,14 +46,14 @@ export { construireFamilleG_Archimede, construireFamilleG_Calotte, construireFam
 export type IdVarianteIntegralesProblemes = "A" | "B_evaluer" | "B_resoudre" | "C" | "C_variante" | "D" | "E" | "F" | "G_soustraction" | "G_archimede" | "G_calotte";
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteIntegralesProblemes; label: string }[] = [
-  { id: "A", label: "A — Méthode des trapèzes (profil discret)" },
-  { id: "B_evaluer", label: "B — Cinématique : évaluer x(t1)" },
-  { id: "C", label: "C — Travail, loi de Hooke" },
-  { id: "C_variante", label: "C — Travail, loi de Hooke (2 intervalles à comparer)" },
+  { id: "A", label: "A — Méthode des trapèzes" },
+  { id: "B_evaluer", label: "B — Position à partir de la vitesse" },
+  { id: "C", label: "C — Loi de Hooke : travail" },
+  { id: "C_variante", label: "C — Loi de Hooke : comparer deux travaux" },
   { id: "D", label: "D — Coût marginal, total et moyen" },
-  { id: "E", label: "E — Valeur moyenne en contexte (stock/action)" },
-  { id: "F", label: "F — Surplus consommateur" },
-  { id: "G_soustraction", label: "G — Volume : soustraction (cylindre creux)" },
+  { id: "E", label: "E — Valeur moyenne d'un stock ou d'une action" },
+  { id: "F", label: "F — Surplus du consommateur" },
+  { id: "G_soustraction", label: "G — Volume d'un cylindre creux" },
   { id: "G_archimede", label: "G — Volume : principe d'Archimède" },
   { id: "G_calotte", label: "G — Volume : calotte sphérique" },
 ];

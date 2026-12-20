@@ -90,5 +90,5 @@ export const adaptateurEvaluationGraphiqueDerivee: AdaptateurFeuilleExercices<E>
   bareme,
   enoncePapier,
   profilInstance: profilGraphiqueDerivee,
-  groupesVerdict: [{ id: "groupe_zeros_parabole", label: "Parabole : f′ s'annule 2 fois, 1 fois (palier) ou jamais (tiré au hasard)", variantes: ["deuxZeros", "zeroDouble", "sansZero"] }],
+  groupesVerdict: [{ id: "groupe_zeros_parabole", label: "Parabole : f′ s'annule 2 fois, 1 fois ou jamais (au hasard)", variantes: ["deuxZeros", "zeroDouble", "sansZero"] }],
 };

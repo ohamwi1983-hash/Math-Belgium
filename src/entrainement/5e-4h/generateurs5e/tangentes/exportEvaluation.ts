@@ -222,6 +222,6 @@ export const adaptateurEvaluationTangentes: AdaptateurFeuilleExercices<ExerciceT
   profilInstance: profilTangente,
   libelleCasParticulier: LIBELLE_CAS_TANGENTES,
   parametresAuChoix: PARAMETRES_TANGENTES,
-  groupesVerdict: [{ id: "groupe_horizontale", label: "B. Horizontale — 0, 1 ou 2 points (tiré au hasard)", variantes: ["horizontale-double", "horizontale-distinct", "horizontale-aucune"], formeCommune: true }],
+  groupesVerdict: [{ id: "groupe_horizontale", label: "B. Tangente horizontale en 0, 1 ou 2 points (au hasard)", variantes: ["horizontale-double", "horizontale-distinct", "horizontale-aucune"], formeCommune: true }],
   // Regroupement a), b), c) : l'abscisse va dans la ligne (`export/regroupementsPapier.ts`, 5gen28).
 };

@@ -44,9 +44,9 @@ function tirer(variante: Variante103): Exercice103 {
 }
 
 export const CATALOGUE_103: { id: Variante103; label: string }[] = [
-  { id: "anagrammes", label: "Nombre d'anagrammes (le mot lui-même retiré)" },
+  { id: "anagrammes", label: "Nombre d'anagrammes" },
   { id: "commencePar", label: "Mots qui commencent par une lettre donnée" },
-  { id: "bloc", label: "Voyelles groupées (un bloc)" },
+  { id: "bloc", label: "Voyelles groupées" },
 ];
 // Retirée en 6e (4h) : « jamaisCote » (deux lettres identiques jamais côte à côte, par le complément) — pas au manuel 4h.
 // Son tirage (`tirer("jamaisCote")`) reste pour ne pas toucher aux types ; il n'est plus jamais appelé.

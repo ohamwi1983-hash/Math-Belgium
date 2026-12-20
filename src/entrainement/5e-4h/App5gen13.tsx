@@ -7,29 +7,29 @@ import type { ExerciceModelisationSinusoide, TechniquePhase1 } from "./core5e/mo
 import { SelecteurVarianteDev } from "./components5e/SelecteurVarianteDev";
 
 const LABEL_TECHNIQUE: Record<TechniquePhase1, string> = {
-  b1: "B1 — grande roue",
-  b2: "B2 — max/min/extremum connu",
-  b3: "B3 — 2 points connus",
-  donnee: "f(t) donnée directement",
+  b1: "B1 — Grande roue",
+  b2: "B2 — Maximum et minimum connus",
+  b3: "B3 — Deux points connus",
+  donnee: "Fonction donnée",
 };
 const LABEL_PHASE2: Record<Phase2ChoixDev, string> = {
-  resoudre: "Résoudre",
-  extremum: "Extremum",
-  inequation: "Inéquation",
-  aucune: "Aucune Phase 2",
+  resoudre: "Résoudre f(t) = k",
+  extremum: "Trouver un extremum",
+  inequation: "Résoudre une inéquation",
+  aucune: "Trouver f(t) seulement",
 };
 const PHASE2_CHOIX: Phase2ChoixDev[] = ["resoudre", "extremum", "inequation", "aucune"];
 
 const OPTIONS_TECHNIQUE_PHASE2 = [
-  { id: "b1|aucune", label: `${LABEL_TECHNIQUE.b1} (jamais de Phase 2)` },
+  { id: "b1|aucune", label: `${LABEL_TECHNIQUE.b1} — ${LABEL_PHASE2.aucune}` },
   // b2 force TOUJOURS Phase 2 = "resoudre" (c'est la définition de cette technique,
   // `generateurs5e/modelisationSinusoide/index.ts`) — une seule entrée, jamais un choix silencieusement
   // ignoré comme pour b3.
-  { id: "b2|resoudre", label: `${LABEL_TECHNIQUE.b2} (+ résolution f(t)=k systématique)` },
-  ...PHASE2_CHOIX.map((p2) => ({ id: `b3|${p2}`, label: `${LABEL_TECHNIQUE.b3} + ${LABEL_PHASE2[p2]}` })),
+  { id: "b2|resoudre", label: `${LABEL_TECHNIQUE.b2} — ${LABEL_PHASE2.resoudre}` },
+  ...PHASE2_CHOIX.map((p2) => ({ id: `b3|${p2}`, label: `${LABEL_TECHNIQUE.b3} — ${LABEL_PHASE2[p2]}` })),
   ...(["resoudre", "extremum", "inequation"] as Phase2ChoixDev[]).map((p2) => ({
     id: `donnee|${p2}`,
-    label: `${LABEL_TECHNIQUE.donnee} + ${LABEL_PHASE2[p2]}`,
+    label: `${LABEL_TECHNIQUE.donnee} — ${LABEL_PHASE2[p2]}`,
   })),
 ];
 import {

@@ -94,5 +94,5 @@ export const adaptateurEvaluationDetectiveFonctions: AdaptateurFeuilleExercices<
   enoncePapier,
   profilInstance: profilDetectiveFonctions,
   libelleCasParticulier: "Inclure un cas particulier (domaine vide)",
-  groupesVerdict: [{ id: "groupe_erreur", label: "Copie d'élève (type d'erreur tiré au hasard)", variantes: CATALOGUE_VARIANTES.map((v) => v.id) }],
+  groupesVerdict: [{ id: "groupe_erreur", label: "Copie d'élève (erreur au hasard)", variantes: CATALOGUE_VARIANTES.map((v) => v.id) }],
 };

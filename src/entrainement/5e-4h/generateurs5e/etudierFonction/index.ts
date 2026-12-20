@@ -150,14 +150,14 @@ export function genererExerciceEtudierFonction(): ExerciceEtudierFonction {
 }
 
 export const CATALOGUE_VARIANTES: { id: string; label: string }[] = [
-  { id: "polynomiale-simple", label: "Polynomiale — racines simples (aucune asymptote)" },
-  { id: "polynomiale-double", label: "Polynomiale — racine double (aucune asymptote)" },
-  { id: "polynomiale-irrationnelle", label: "Polynomiale — racines irrationnelles (aucune asymptote)" },
-  { id: "rationnelleSansCE", label: "Rationnelle sans CE (asymptote horizontale)" },
-  { id: "rationnelleAvecCE", label: "Rationnelle avec CE (asymptote horizontale + 2 AV)" },
-  { id: "rationnelleAO-exacte", label: "Rationnelle — asymptote oblique (racines exactes)" },
-  { id: "rationnelleAO-irrationnelle", label: "Rationnelle — asymptote oblique (racines irrationnelles)" },
-  { id: "rationnelleAO-sansExtremum", label: "Rationnelle — asymptote oblique (aucun extremum)" },
+  { id: "polynomiale-simple", label: "Polynomiale, racines simples" },
+  { id: "polynomiale-double", label: "Polynomiale, racine double" },
+  { id: "polynomiale-irrationnelle", label: "Polynomiale, racines irrationnelles" },
+  { id: "rationnelleSansCE", label: "Rationnelle sans CE" },
+  { id: "rationnelleAvecCE", label: "Rationnelle avec CE" },
+  { id: "rationnelleAO-exacte", label: "Asymptote oblique, racines exactes" },
+  { id: "rationnelleAO-irrationnelle", label: "Asymptote oblique, racines irrationnelles" },
+  { id: "rationnelleAO-sansExtremum", label: "Asymptote oblique, aucun extremum" },
 ];
 
 function genererRationnelleAOAvecVariante(variante: "exacte" | "irrationnelle" | "sansExtremum"): ExerciceRationnelleAO {

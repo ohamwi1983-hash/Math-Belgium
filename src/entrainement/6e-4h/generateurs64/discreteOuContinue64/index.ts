@@ -9,8 +9,8 @@ import { tirer114 } from "./core/discreteOuContinue";
  */
 
 export const CATALOGUE_114: { id: Nature114; label: string }[] = [
-  { id: "discrete", label: "Variable discrète (comptage, mesure arrondie, comptage sans maximum)" },
-  { id: "continue", label: "Variable continue (temps, masse, distance, angle exacts)" },
+  { id: "discrete", label: "Variable discrète" },
+  { id: "continue", label: "Variable continue" },
 ];
 
 export function construireAvecVariante114(id: string): Exercice114 {

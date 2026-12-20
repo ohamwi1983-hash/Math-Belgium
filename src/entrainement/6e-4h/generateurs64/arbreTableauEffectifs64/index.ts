@@ -136,7 +136,7 @@ export const CATALOGUE_VARIANTES: { id: IdVarianteArbreTableauEffectifs; label: 
   { id: "pourcentages", label: "Pourcentages → arbre → tableau" },
   { id: "arbrePartiel", label: "Arbre partiel → arbre complet → tableau" },
   { id: "tableauPartiel", label: "Tableau partiel → tableau complet → arbre" },
-  { id: "independance", label: "Cas particulier : événements indépendants" },
+  { id: "independance", label: "Événements indépendants" },
 ];
 
 export function construireAvecVarianteId(id: IdVarianteArbreTableauEffectifs): ExerciceArbreTableauEffectifs {

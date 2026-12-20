@@ -156,18 +156,18 @@ export function genererExerciceLectureGraphiqueLimites(nombreVAForce?: number): 
 // ============================================================================
 
 export const CATALOGUE_FAMILLES: { id: string; label: string }[] = [
-  { id: "0va-horizontale", label: "0 AV — horizontale (identique)" },
-  { id: "0va-horizontale-distincte", label: "0 AV — horizontale (différente en ±∞)" },
-  { id: "0va-oblique", label: "0 AV — oblique" },
-  { id: "0va-aucune", label: "0 AV — aucune (diverge)" },
-  { id: "1va-opposes-horizontale", label: "1 AV, signes opposés — horizontale" },
-  { id: "1va-identiques-horizontale", label: "1 AV, signes identiques — horizontale" },
-  { id: "1va-opposes-oblique", label: "1 AV, signes opposés — oblique" },
-  { id: "1va-aucune", label: "1 AV — aucune (diverge)" },
-  { id: "1va-pointIsole", label: "1 AV — point isolé (continuité)" },
-  { id: "2va-opposes-horizontale", label: "2 AV, opposés/opposés — horizontale" },
-  { id: "2va-mixte-oblique", label: "2 AV, opposés/identiques — oblique" },
-  { id: "2va-pointIsole", label: "2 AV — point isolé sur une AV" },
+  { id: "0va-horizontale", label: "Sans AV — Même AH en −∞ et en +∞" },
+  { id: "0va-horizontale-distincte", label: "Sans AV — Deux AH différentes" },
+  { id: "0va-oblique", label: "Sans AV — AO" },
+  { id: "0va-aucune", label: "Sans AV — Ni AH ni AO" },
+  { id: "1va-opposes-horizontale", label: "1 AV, signes opposés — AH" },
+  { id: "1va-identiques-horizontale", label: "1 AV, même signe — AH" },
+  { id: "1va-opposes-oblique", label: "1 AV, signes opposés — AO" },
+  { id: "1va-aucune", label: "1 AV — Ni AH ni AO" },
+  { id: "1va-pointIsole", label: "1 AV — Point isolé" },
+  { id: "2va-opposes-horizontale", label: "2 AV, signes opposés — AH" },
+  { id: "2va-mixte-oblique", label: "2 AV, signes mélangés — AO" },
+  { id: "2va-pointIsole", label: "2 AV — Point isolé sur une AV" },
 ];
 
 function positionUnique(): number {

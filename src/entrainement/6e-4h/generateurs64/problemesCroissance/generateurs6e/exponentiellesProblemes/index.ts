@@ -27,10 +27,10 @@ export type FamilleProblemes64 = Exclude<FamilleExponentiellesProblemes, "D">;
 
 export const CATALOGUE_FAMILLES: { id: FamilleProblemes64; label: string }[] = [
   { id: "A", label: "A — Évaluer ou dater, Q(t) = Q₀·rᵗ" },
-  { id: "B", label: "B — Modèle complémentaire (asymptote-objectif)" },
-  { id: "C", label: "C — 2 points, taux inconnu" },
-  { id: "E", label: "E — Optimisation puissance×exponentielle" },
-  { id: "F", label: "F — Saturation donnée, coûts/revenus" },
+  { id: "B", label: "B — Modèle qui tend vers un objectif" },
+  { id: "C", label: "C — Deux points, taux inconnu" },
+  { id: "E", label: "E — Optimiser puissance × exponentielle" },
+  { id: "F", label: "F — Saturation, coûts et revenus" },
   { id: "G", label: "G — Seuil critique, décision" },
 ];
 

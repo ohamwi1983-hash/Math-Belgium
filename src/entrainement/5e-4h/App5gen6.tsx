@@ -9,7 +9,7 @@ import { SelecteurVarianteDev } from "./components5e/SelecteurVarianteDev";
 
 const OPTIONS_MODE = [
   { id: "deuxVersTrois", label: "2 données → 3 inconnues" },
-  { id: "conversion", label: "Conversion pure (deg ↔ rad)" },
+  { id: "conversion", label: "Conversion degrés ↔ radians" },
 ];
 import {
   NIVEAU_AIDE_MAX_ARC_SECTEUR,

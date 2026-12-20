@@ -31,7 +31,7 @@ export const CATALOGUE_VARIANTES: { id: VarianteQuizVariablesAleatoires; label: 
   { id: "calculerLoiNormale", label: "Calculer une probabilité avec la loi normale" },
   { id: "suitLoiNormale", label: "Une série suit-elle une loi normale ?" },
   { id: "approximationNormale", label: "Approcher une loi binomiale par une loi normale" },
-  { id: "loiPoisson", label: "Loi de Poisson (complément)" },
+  { id: "loiPoisson", label: "Loi de Poisson" },
 ];
 
 /** Taille RÉELLE de la banque d'un thème (jamais une constante : `.claude/rules/quiz-generators.md`). */

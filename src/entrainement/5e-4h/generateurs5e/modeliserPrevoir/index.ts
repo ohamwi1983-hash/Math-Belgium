@@ -159,7 +159,7 @@ function construire(variante: ContexteModeliser, fiable: boolean, interpolation:
 export const CATALOGUE_VARIANTES: { id: ContexteModeliser; label: string }[] = [
   { id: "dilatation", label: "Dilatation d'une barre métallique" },
   { id: "grue", label: "Charge maximale d'une grue" },
-  { id: "defectueuses", label: "Pièces défectueuses (seuil de 5 %)" },
+  { id: "defectueuses", label: "Pièces défectueuses" },
   { id: "ventes", label: "Prix et nombre d'acheteurs" },
   { id: "population", label: "Population d'une commune" },
   { id: "consommation", label: "Consommation selon la puissance" },

@@ -22,10 +22,10 @@ export type IdVarianteInequationExponentielle = "A" | "B" | "C-f" | "C-k" | "D-c
  * même exposant) — aucun exercice de ce type au manuel 4h. Leur code reste, hors catalogue. */
 export const CATALOGUE_FAMILLES: { id: IdVarianteInequationExponentielle; label: string }[] = [
   { id: "A", label: "A — Même base" },
-  { id: "B", label: "B — Multiple d'une puissance comparé à un nombre" },
+  { id: "B", label: "B — k·aˣ comparé à un nombre" },
   { id: "C-f", label: "C — Produit x·(aˣ − 1)" },
-  { id: "D-constant", label: "D — Produit, 1 facteur à signe constant" },
-  { id: "D-variable", label: "D — Produit, 2 facteurs variables (tableau de signes)" },
+  { id: "D-constant", label: "D — Produit, un seul facteur variable" },
+  { id: "D-variable", label: "D — Produit, deux facteurs variables" },
 ];
 
 export function construireAvecFamilleId(id: IdVarianteInequationExponentielle): ExerciceInequationExponentielle {

@@ -56,10 +56,10 @@ function donnees(v: VarianteDetectiveCombi): Record<string, number> {
 }
 
 export const CATALOGUE_VARIANTES: { id: VarianteDetectiveCombi; label: string }[] = [
-  { id: "ordre", label: "Ordre compté ou oublié (arrangement / combinaison)" },
+  { id: "ordre", label: "Ordre compté ou oublié" },
   { id: "denominateur", label: "Probabilité : mauvais nombre de cas possibles" },
-  { id: "exposants", label: "Base et exposant inversés (Bₙᵖ = nᵖ)" },
-  { id: "moinsUn", label: "« − 1 » oublié (anagrammes : le mot lui-même)" },
+  { id: "exposants", label: "Base et exposant inversés dans nᵖ" },
+  { id: "moinsUn", label: "Anagrammes : « − 1 » oublié" },
   { id: "repetitions", label: "Lettres répétées : division oubliée" },
 ];
 
