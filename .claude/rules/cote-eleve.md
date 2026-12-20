@@ -608,6 +608,10 @@ des 324 appels touché, classe racine `.selecteur-variante-bloc` gardée (exclue
   (erreur au hasard) » pour tous les détectives ; gen57 « Équation » ⁄ « Inéquation » ; `sansLettre` retire aussi « A. » et
   « C(a). » en tête (56gen96, 56gen98, 6gen graphiques ⁄ études…). Découpage après : aucun générateur dégradé, ≈ 45 sortis
   du repli.
+  **Majuscule initiale des pastilles** (20/12/2026, « Oui » du professeur) : `majusculeInitiale` (`facettesVariantes.ts`) met
+  une majuscule au TEXTE affiché d'une valeur (la clé reste le libellé) quand il commence par un mot français (≥ 3 lettres,
+  ou « à », « au », « de », « la », « un »…), jamais par une notation (`NOTATIONS` : sin, cos, ln, log, arcsin…, ou une lettre
+  seule : « k constant », « x² + p », « f∘g seul », « ch donné… » restent tels quels) : 71 pastilles concernées.
 - **Ouvert** : ordinateur, panneau sous la pastille (Échap referme, focus rendu) ; téléphone (< 760 px), feuille du bas
   `<dialog>` modal (pastilles 48 px, « Fermer »). Boutons `aria-pressed`, groupes nommés (`role="group"`), focus visible 3 px,
   `prefers-reduced-motion` et « Réduire les animations », jetons du site (tous les thèmes « Aa »), tailles `--g-ui`.

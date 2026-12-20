@@ -89,9 +89,28 @@ export function separerPrecision(texte: string): { texte: string; precision: str
   return { texte: t, precision: null };
 }
 
+/** Mots en minuscules qui sont des NOTATIONS (fonctions, opérateurs) : jamais de majuscule. */
+const NOTATIONS = new Set(["sin", "cos", "tan", "cot", "ln", "log", "exp", "arcsin", "arccos", "arctan", "arc", "lim", "max", "min", "mod", "det", "pgcd", "ppcm", "sinh", "cosh", "tanh", "arg", "card"]);
+/** Mots français de une ou deux lettres qui peuvent ouvrir une pastille. */
+const MOTS_COURTS = new Set(["à", "au", "de", "du", "en", "la", "le", "un", "ni", "ou", "on", "si", "sa", "se"]);
+
+/**
+ * Majuscule au début du texte d'une pastille (20/12/2026, demande du professeur) — seulement quand il commence par un MOT
+ * français : « asymptote oblique » → « Asymptote oblique », « à la calculatrice » → « À la calculatrice » ; jamais une
+ * notation (« k constant », « ln(x) », « x² », « ax + b », « f(x) » restent tels quels).
+ */
+export function majusculeInitiale(texte: string): string {
+  const m = /^([a-zà-ÿœæ]+)(?=$|[\s,;:'’\-]|\u00a0)/.exec(texte);
+  if (!m) return texte;
+  const mot = m[1];
+  if (NOTATIONS.has(mot)) return texte;
+  if (mot.length < 3 && !MOTS_COURTS.has(mot)) return texte;
+  return mot.charAt(0).toLocaleUpperCase("fr") + texte.slice(1);
+}
+
 function valeur(cle: string): ValeurFacette {
   const { texte, precision } = separerPrecision(cle);
-  return { cle, texte, precision };
+  return { cle, texte: majusculeInitiale(texte), precision };
 }
 
 function unAxe(options: OptionVariante[], nom: AxeFacettes["nom"], repli: boolean, raison: string | null): Facettes {

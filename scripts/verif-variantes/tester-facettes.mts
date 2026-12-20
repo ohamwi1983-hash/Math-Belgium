@@ -22,6 +22,7 @@ import {
   valeurPossible,
   type Facettes,
   type OptionVariante,
+  majusculeInitiale,
 } from '../../src/entrainement/components/facettesVariantes.ts'
 
 let ok = 0
@@ -45,6 +46,8 @@ verifier(sansLettre('1a. Règle de base — sans trig') === 'Règle de base — 
 verifier(sansLettre('A. Dérivée d\'un produit simple') === 'Dérivée d\'un produit simple', 'lettre « A. » retirée')
 verifier(sansLettre('C(a). Marges, aire totale fixée') === 'Marges, aire totale fixée', 'lettre « C(a). » retirée')
 verifier(sansLettre('P(A ∩ B) donnée — Cartes') === 'P(A ∩ B) donnée — Cartes', '« P(A ∩ B) » gardé')
+for (const [a, b] of [['asymptote oblique', 'Asymptote oblique'], ['à la calculatrice', 'À la calculatrice'], ['exercice « À la limite ? »', 'Exercice « À la limite ? »'], ['k constant', 'k constant'], ['ln(x)/x : bénéfice moyen', 'ln(x)/x : bénéfice moyen'], ['sin α = k', 'sin α = k'], ['ax + b + c/(x − p)', 'ax + b + c/(x − p)'], ['f∘g seul', 'f∘g seul'], ['ch donné, trouver sh', 'ch donné, trouver sh'], ['x² + p', 'x² + p'], ['pH', 'pH'], ['Équation', 'Équation']] as const)
+  verifier(majusculeInitiale(a) === b, `majuscule : « ${a} » → « ${b} »`)
 verifier(sansLettre('1 exclusion, AV simple') === '1 exclusion, AV simple', '« 1 exclusion » gardé')
 verifier(sansLettre('A avancé — point anguleux') === 'A avancé — point anguleux', '« A avancé » gardé (pas une lettre seule)')
 verifier(sansLettre('Aire du triangle') === 'Aire du triangle', 'mot commençant par une majuscule gardé')
