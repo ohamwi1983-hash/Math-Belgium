@@ -12,7 +12,7 @@ import { entier, parmi } from "../../ui6e/outilsConiquesLotH2";
 export const CATALOGUE_VARIANTES: { id: VarianteMC; label: string }[] = [
   { id: "antenne", label: "Antenne satellite : diamètre et profondeur" },
   { id: "phare", label: "Phare : lampe au foyer, profondeur du réflecteur" },
-  { id: "ftfp", label: "Réflecteur : tangente, point T et rayon réfléchi (FT = FP)" },
+  { id: "ftfp", label: "Réflecteur : tangente et rayon réfléchi" },
   { id: "lithotriteur", label: "Lithotriteur : générateur et calcul rénal" },
   { id: "cassegrain", label: "Télescope Cassegrain : miroir secondaire" },
 ];

@@ -180,9 +180,9 @@ function construire(variante: ExerciceLinearisation["variante"], modele: ModeleD
 export type IdVarianteLinearisation = "semilog" | "loglog" | "choisir";
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteLinearisation; label: string }[] = [
-  { id: "semilog", label: "Exponentielle — semi-log (ln y en fonction de t)" },
-  { id: "loglog", label: "Puissance — log-log (ln y en fonction de ln x)" },
-  { id: "choisir", label: "Choisir la représentation (aucune, semi-log ou log-log)" },
+  { id: "semilog", label: "Exponentielle : ln y en fonction de t" },
+  { id: "loglog", label: "Puissance : ln y en fonction de ln x" },
+  { id: "choisir", label: "Choisir la représentation qui convient" },
 ];
 
 export function construireAvecVarianteId(id: IdVarianteLinearisation): ExerciceLinearisation {

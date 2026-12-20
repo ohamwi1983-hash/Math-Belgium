@@ -51,11 +51,11 @@ function donnees(v: VarianteDetectiveCombi): Record<string, number> {
 }
 
 export const CATALOGUE_VARIANTES: { id: VarianteDetectiveCombi; label: string }[] = [
-  { id: "ordre", label: "Ordre compté ou oublié (arrangement / combinaison)" },
+  { id: "ordre", label: "Ordre compté ou oublié" },
   { id: "collier", label: "Collier : division par 2 oubliée" },
   { id: "denominateur", label: "Hypergéométrique : mauvais dénominateur" },
   { id: "exposants", label: "Exposants inversés" },
-  { id: "moinsUn", label: "« − 1 » oublié (le mot lui-même, la partie vide)" },
+  { id: "moinsUn", label: "« − 1 » oublié : mot lui-même ou partie vide" },
   { id: "repetitions", label: "Lettres répétées : division oubliée" },
 ];
 

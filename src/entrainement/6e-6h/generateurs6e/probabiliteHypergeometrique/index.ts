@@ -14,11 +14,11 @@ export { construireAucun, construireExactement, construireTous, construireFamill
 export type IdVarianteProbabiliteHypergeometrique = "A_aucun" | "A_tous" | "A_exactement" | "B_ordreComposition" | "C_lotoBonus";
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteProbabiliteHypergeometrique; label: string }[] = [
-  { id: "A_aucun", label: "A — Hypergéométrique : aucun succès (k = 0)" },
-  { id: "A_tous", label: "A — Hypergéométrique : que des succès (k = n)" },
-  { id: "A_exactement", label: "A — Hypergéométrique : exactement k succès" },
-  { id: "B_ordreComposition", label: "B — Ordre ou composition (urne à deux couleurs)" },
-  { id: "C_lotoBonus", label: "C — Deux tirages indépendants (loterie et bonus)" },
+  { id: "A_aucun", label: "A — Aucun succès" },
+  { id: "A_tous", label: "A — Que des succès" },
+  { id: "A_exactement", label: "A — Exactement k succès" },
+  { id: "B_ordreComposition", label: "B — Urne à deux couleurs : ordre ou composition" },
+  { id: "C_lotoBonus", label: "C — Loterie et bonus : deux tirages" },
 ];
 
 const CONSTRUCTEURS: Record<IdVarianteProbabiliteHypergeometrique, () => ExerciceProbabiliteHypergeometrique> = {

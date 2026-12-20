@@ -220,22 +220,22 @@ export function construireB(): ExerciceIntersectionB {
 }
 
 export const CATALOGUE_VARIANTES: { id: string; label: string }[] = [
-  { id: "A_ellipse_deuxPoints", label: "A — ellipse, droite par deux points" },
-  { id: "A_ellipse_mediatrice", label: "A — ellipse, droite = médiatrice" },
-  { id: "A_ellipse_hauteur", label: "A — ellipse, droite = hauteur" },
-  { id: "A_hyperbole_deuxPoints", label: "A — hyperbole, droite par deux points" },
-  { id: "A_hyperbole_mediatrice", label: "A — hyperbole, droite = médiatrice" },
-  { id: "A_hyperbole_hauteur", label: "A — hyperbole, droite = hauteur" },
-  { id: "A_cercle_deuxPoints", label: "A — cercle, droite par deux points" },
-  { id: "A_cercle_mediatrice", label: "A — cercle, droite = médiatrice" },
-  { id: "A_cercle_hauteur", label: "A — cercle, droite = hauteur" },
-  { id: "A_ellipse_0solution", label: "A — ellipse : aucun point commun" },
-  { id: "A_ellipse_1solution", label: "A — ellipse : un point commun" },
-  { id: "A_ellipse_2solutions", label: "A — ellipse : deux points communs" },
-  { id: "A_hyperbole_1solution", label: "A — hyperbole : un point commun" },
-  { id: "A_hyperbole_2solutions", label: "A — hyperbole : deux points communs" },
-  { id: "B_combinaison", label: "B — parabole et ellipse : le cercle λC₁ + μC₂" },
-  { id: "A_hyperbole_0solution", label: "A — hyperbole : aucun point commun" },
+  { id: "A_ellipse_deuxPoints", label: "A — Ellipse, droite par deux points" },
+  { id: "A_ellipse_mediatrice", label: "A — Ellipse, droite = médiatrice" },
+  { id: "A_ellipse_hauteur", label: "A — Ellipse, droite = hauteur" },
+  { id: "A_hyperbole_deuxPoints", label: "A — Hyperbole, droite par deux points" },
+  { id: "A_hyperbole_mediatrice", label: "A — Hyperbole, droite = médiatrice" },
+  { id: "A_hyperbole_hauteur", label: "A — Hyperbole, droite = hauteur" },
+  { id: "A_cercle_deuxPoints", label: "A — Cercle, droite par deux points" },
+  { id: "A_cercle_mediatrice", label: "A — Cercle, droite = médiatrice" },
+  { id: "A_cercle_hauteur", label: "A — Cercle, droite = hauteur" },
+  { id: "A_ellipse_0solution", label: "A — Ellipse : aucun point commun" },
+  { id: "A_ellipse_1solution", label: "A — Ellipse : un point commun" },
+  { id: "A_ellipse_2solutions", label: "A — Ellipse : deux points communs" },
+  { id: "A_hyperbole_1solution", label: "A — Hyperbole : un point commun" },
+  { id: "A_hyperbole_2solutions", label: "A — Hyperbole : deux points communs" },
+  { id: "B_combinaison", label: "B — Parabole et ellipse : le cercle λC₁ + μC₂" },
+  { id: "A_hyperbole_0solution", label: "A — Hyperbole : aucun point commun" },
 ];
 
 export function construireAvecVarianteId(id: string): ExerciceIntersectionsConiques {
@@ -252,8 +252,8 @@ export function genererExerciceIntersectionsConiques(): ExerciceIntersectionsCon
 
 /** Groupes à verdict (décision 3) : le nombre de points communs tiré au hasard. */
 export const GROUPES_VERDICT_6GEN61 = [
-  { id: "groupe_ellipse_nombre", label: "A — ellipse (nombre de points communs tiré au hasard)", variantes: ["A_ellipse_0solution", "A_ellipse_1solution", "A_ellipse_2solutions"] },
-  { id: "groupe_hyperbole_nombre", label: "A — hyperbole (nombre de points communs tiré au hasard)", variantes: ["A_hyperbole_0solution", "A_hyperbole_1solution", "A_hyperbole_2solutions"] },
+  { id: "groupe_ellipse_nombre", label: "A — Ellipse, nombre de points communs au hasard", variantes: ["A_ellipse_0solution", "A_ellipse_1solution", "A_ellipse_2solutions"] },
+  { id: "groupe_hyperbole_nombre", label: "A — Hyperbole, nombre de points communs au hasard", variantes: ["A_hyperbole_0solution", "A_hyperbole_1solution", "A_hyperbole_2solutions"] },
 ];
 
 export type { ExerciceIntersectionA, ExerciceIntersectionB };

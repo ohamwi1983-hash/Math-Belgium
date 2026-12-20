@@ -20,7 +20,7 @@ export const CATALOGUE_VARIANTES: { id: IdVarianteLimitesRef; label: string }[] 
   { id: "expo0", label: "En 0 : (eᵘ − 1)/u → 1" },
   { id: "base0", label: "En 0 : (aˣ − 1)/x → ln a" },
   { id: "plusInfini", label: "En +∞ : l'exponentielle l'emporte sur xⁿ" },
-  { id: "moinsInfini", label: "En −∞ : xⁿ·aˣ → 0 (a > 1)" },
+  { id: "moinsInfini", label: "En −∞ : xⁿ·aˣ → 0, avec a > 1" },
   { id: "pasFI", label: "Pas une forme indéterminée" },
 ];
 

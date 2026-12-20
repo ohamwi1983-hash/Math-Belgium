@@ -21,9 +21,9 @@ export const CATALOGUE_FAMILLES: { id: IdVarianteEquationExponentielle; label: s
   { id: "A2", label: "A2 — Même base, avec racine" },
   { id: "A3", label: "A3 — Même base, second degré en x" },
   { id: "B", label: "B — Racine d'une puissance : √(aᵘ) = aᵛ" },
-  { id: "C-direct", label: "C — Changement de variable (présentation directe)" },
-  { id: "C-carreDeguise", label: "C — Changement de variable (carré déguisé)" },
-  { id: "C-regroupement", label: "C — Changement de variable (regroupement de coefficient)" },
+  { id: "C-direct", label: "C — Changement de variable : a²ˣ et aˣ" },
+  { id: "C-carreDeguise", label: "C — Changement de variable : (a²)ˣ et aˣ" },
+  { id: "C-regroupement", label: "C — Changement de variable : termes à regrouper" },
   { id: "D1", label: "D1 — Multiple d'une puissance égal à 0" },
   { id: "D2", label: "D2 — Somme de puissances égale à 0" },
 ];

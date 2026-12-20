@@ -54,12 +54,12 @@ export const CATALOGUE_VARIANTES: { id: IdVarianteTiragesArbres; label: string }
   { id: "B-n4-deux", label: "B — 4 objets, deux positions données" },
   { id: "B-n5-une", label: "B — 5 objets, une position donnée" },
   { id: "B-n5-deux", label: "B — 5 objets, deux positions données" },
-  { id: "C-special", label: "C — dé truqué, une face connue" },
-  { id: "C-parite-pair", label: "C — dé truqué pair/impair, P(pair)" },
-  { id: "C-parite-impair", label: "C — dé truqué pair/impair, P(impair)" },
-  { id: "C-parite-sousEnsemble", label: "C — dé truqué pair/impair, quelques faces" },
-  { id: "D-avecRemise", label: "D — arbre pondéré, avec remise" },
-  { id: "D-sansRemise", label: "D — arbre pondéré, sans remise" },
+  { id: "C-special", label: "C — Dé truqué, une face connue" },
+  { id: "C-parite-pair", label: "C — Dé truqué selon la parité, P(pair)" },
+  { id: "C-parite-impair", label: "C — Dé truqué selon la parité, P(impair)" },
+  { id: "C-parite-sousEnsemble", label: "C — Dé truqué selon la parité, quelques faces" },
+  { id: "D-avecRemise", label: "D — Arbre pondéré, avec remise" },
+  { id: "D-sansRemise", label: "D — Arbre pondéré, sans remise" },
 ];
 
 export function construireAvecVarianteId(id: IdVarianteTiragesArbres): ExerciceTiragesArbres {

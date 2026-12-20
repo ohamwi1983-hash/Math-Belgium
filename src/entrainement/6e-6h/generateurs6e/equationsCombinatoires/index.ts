@@ -49,7 +49,7 @@ export const CATALOGUE_101: { id: Variante101; label: string }[] = [
   { id: "arrangement", label: "Arrangement Aₙ² = nombre" },
   { id: "combinaison", label: "Combinaison Cₙ² = nombre" },
   { id: "mixte", label: "Cₙ² + n = nombre" },
-  { id: "symetrie", label: "Symétrie : Cₙᵖ = Cₙ^q (inconnue en haut ou en bas)" },
+  { id: "symetrie", label: "Symétrie : Cₙᵖ = Cₙᵏ" },
 ];
 
 export function construireAvecVariante101(id: string): Exercice101 {

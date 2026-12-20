@@ -14,7 +14,7 @@ import { randomInt } from "./aleatoire";
 import { BANQUE_QUIZ_CONIQUES } from "./banque";
 
 export const CATALOGUE_VARIANTES: { id: VarianteQuizConiques; label: string }[] = [
-  { id: "identificationConiques", label: "Identification d'une conique et de ses éléments caractéristiques" },
+  { id: "identificationConiques", label: "Identifier une conique et ses éléments" },
   { id: "equationDepuisCaracteristiques", label: "Équation d'une conique depuis ses caractéristiques" },
   { id: "aireExcentriciteConique", label: "Rayons focaux, aire du triangle focal et excentricité" },
   { id: "intersectionsConiques", label: "Intersections droite-conique et conique-conique" },

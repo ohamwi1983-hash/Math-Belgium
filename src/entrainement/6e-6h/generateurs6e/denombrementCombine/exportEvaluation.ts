@@ -158,7 +158,7 @@ export const adaptateurEvaluationDenombrementCombine: AdaptateurFeuilleExercices
   libelleCasParticulier: LIBELLE_CAS_PARTICULIER_6GEN44,
   calculatriceIndispensable: ["A_multinomial"],
   groupesVerdict: [
-    { id: "groupe_structure", label: "B — Structure d'une sélection (rôle à part, et, ou, un seul choix)", variantes: ["B_roleDistingue", "B_poolsSepares", "B_memeContrainte", "B_partitionComplementaire"] },
-    { id: "groupe_contrainte", label: "D — Deux personnes : jamais ensemble, ou ensemble ou pas du tout", variantes: ["D_exclusionPaire", "D_coupleIndissociable", "D_contrainteRiche"] },
+    { id: "groupe_structure", label: "B — Rôle à part, « et », « ou » ou partage, au hasard", variantes: ["B_roleDistingue", "B_poolsSepares", "B_memeContrainte", "B_partitionComplementaire"] },
+    { id: "groupe_contrainte", label: "D — Ensemble ou jamais ensemble, au hasard", variantes: ["D_exclusionPaire", "D_coupleIndissociable", "D_contrainteRiche"] },
   ],
 });

@@ -8,8 +8,8 @@ import { tirer132 } from "../../core6e/lireConique";
  */
 
 export const CATALOGUE_132: { id: Variante132; label: string }[] = [
-  { id: "equation", label: "Lire nature, axe, sommets, foyers… sur l'équation réduite" },
-  { id: "figure", label: "Lire une conique sur sa figure et écrire son équation réduite" },
+  { id: "equation", label: "Lire les éléments sur l'équation réduite" },
+  { id: "figure", label: "Lire la figure et écrire l'équation réduite" },
   { id: "optique", label: "Quelle conique, quelle propriété optique ?" },
 ];
 

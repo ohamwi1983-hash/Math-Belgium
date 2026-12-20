@@ -15,10 +15,10 @@ export const CATALOGUE_VARIANTES: { id: VarianteDetectiveCyclo; label: string }[
   { id: "inverse", label: "f⁻¹ confondue avec 1/f" },
   { id: "arcsinSin", label: "arcsin(sin θ) = θ hors de l'image" },
   { id: "signeArccos", label: "Signe oublié devant la dérivée de arccos" },
-  { id: "uprime", label: "Facteur u′ oublié (arctan u)" },
-  { id: "carre", label: "(kx)² écrit kx² (arcsin)" },
+  { id: "uprime", label: "Dérivée de arctan u : facteur u′ oublié" },
+  { id: "carre", label: "Dérivée de arcsin(kx) : (kx)² écrit kx²" },
   { id: "ce", label: "Candidat hors condition d'existence gardé" },
-  { id: "sens", label: "Sens de l'inégalité non inversé (domaine)" },
+  { id: "sens", label: "Domaine : sens de l'inégalité non inversé" },
   { id: "arctan", label: "±π/2 « atteints » par arctan" },
   { id: "injectivite", label: "Injectivité affirmée sur une réunion d'intervalles" },
 ];

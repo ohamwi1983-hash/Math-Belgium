@@ -12,7 +12,7 @@ export const CATALOGUE_FAMILLES: { id: FamilleDomaineDeriveeExponentielle; label
   { id: "C", label: "C — Produit avec terme exponentiel" },
   { id: "D", label: "D — Quotient avec terme exponentiel" },
   { id: "E", label: "E — Simplifier avant de dériver" },
-  { id: "F", label: "F — Composition triple (trig/cyclométrique)" },
+  { id: "F", label: "F — Composée de trois fonctions" },
 ];
 
 const CONSTRUCTEURS: Record<FamilleDomaineDeriveeExponentielle, () => ExerciceDomaineDeriveeExponentielle> = {

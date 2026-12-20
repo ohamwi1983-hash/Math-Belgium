@@ -17,9 +17,9 @@ export type { IdVarianteLirePlacer } from "../../core6e/lirePlacerPlanComplexe.t
  */
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteLirePlacer; label: string }[] = [
-  { id: "symetries", label: "Symétries : deux opérations parmi z̄, −z et −z̄ (un point à lire)" },
-  { id: "rotation-homothetie", label: "Rotation et homothétie : iz ou 2z, avec une autre opération sur z (un point à lire)" },
-  { id: "translations", label: "Translations : z + w ou z − w, avec une autre opération (deux points à lire)" },
+  { id: "symetries", label: "Symétries : z̄, −z ou −z̄" },
+  { id: "rotation-homothetie", label: "Rotation et homothétie : iz ou 2z" },
+  { id: "translations", label: "Translations : z + w ou z − w" },
 ];
 
 const SYMETRIES: IdOperationPlan[] = ["conjugue", "oppose", "opposeConjugue"];

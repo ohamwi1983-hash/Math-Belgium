@@ -894,8 +894,8 @@ export type IdVarianteLieuxGeometriquesParametres =
 /** Catalogue : mêmes identifiants, même ordre qu'avant (les `?code=` imprimés gardent leur variante). */
 export const CATALOGUE_VARIANTES: { id: IdVarianteLieuxGeometriquesParametres; label: string }[] = [
   { id: "A_paralleles", label: "A — |ax + by + c| = k" },
-  { id: "A_nonBorne", label: "A — |x − p| − |y − q| = k (différence)" },
-  { id: "A_losange", label: "A — |x − p| + |y − q| = k (somme)" },
+  { id: "A_nonBorne", label: "A — |x − p| − |y − q| = k" },
+  { id: "A_losange", label: "A — |x − p| + |y − q| = k" },
   { id: "B_bissectrices", label: "B — Équidistance à deux droites" },
   { id: "B_droite", label: "B — PA² − PB² = k" },
   { id: "B_cerclePerp", label: "B — Carrés des distances à deux perpendiculaires" },
@@ -997,9 +997,9 @@ export function genererExerciceLieuxGeometriquesParametres(): Ex {
 
 /** Groupes à verdict : le nom de ces variantes dit le régime (panneau d'évaluation). */
 export const GROUPES_VERDICT_6GEN56 = [
-  { id: "groupe_seuil_2points", label: "B — PA² + PB² = k (cercle, point ou vide)", variantes: ["B_seuil2Points_cercle", "B_seuil2Points_point", "B_seuil2Points_vide"] },
-  { id: "groupe_apollonius", label: "B — PA² = k·PB² (droite ou cercle)", variantes: ["B_apollonius_k1", "B_apollonius_kAutre"] },
-  { id: "groupe_seuil_carre", label: "B — Carrés des distances aux côtés d'un carré (cercle, point ou vide)", variantes: ["B_seuilCarre_cercle", "B_seuilCarre_point", "B_seuilCarre_vide"] },
-  { id: "groupe_paralleles", label: "E — Deux parallèles (vide, bande ou deux droites)", variantes: ["E_paralleles_vide", "E_paralleles_bandePleine", "E_paralleles_pairDeDroites"] },
-  { id: "groupe_carre", label: "E — Côtés d'un carré (vide, carré plein ou octogone)", variantes: ["E_carre_vide", "E_carre_bandePleine", "E_carre_formeEtendue"] },
+  { id: "groupe_seuil_2points", label: "B — PA² + PB² = k : cercle, point ou vide, au hasard", variantes: ["B_seuil2Points_cercle", "B_seuil2Points_point", "B_seuil2Points_vide"] },
+  { id: "groupe_apollonius", label: "B — PA² = k·PB² : droite ou cercle, au hasard", variantes: ["B_apollonius_k1", "B_apollonius_kAutre"] },
+  { id: "groupe_seuil_carre", label: "B — Carrés des distances aux côtés d'un carré, au hasard", variantes: ["B_seuilCarre_cercle", "B_seuilCarre_point", "B_seuilCarre_vide"] },
+  { id: "groupe_paralleles", label: "E — Deux parallèles : vide, bande ou deux droites, au hasard", variantes: ["E_paralleles_vide", "E_paralleles_bandePleine", "E_paralleles_pairDeDroites"] },
+  { id: "groupe_carre", label: "E — Côtés d'un carré : vide, carré plein ou octogone, au hasard", variantes: ["E_carre_vide", "E_carre_bandePleine", "E_carre_formeEtendue"] },
 ];

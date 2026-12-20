@@ -15,7 +15,7 @@ import { BANQUE_QUIZ_INTEGRALES_PRIMITIVES } from "./banque";
 
 export const CATALOGUE_VARIANTES: { id: VarianteQuizIntegralesPrimitives; label: string }[] = [
   { id: "calculPrimitives", label: "Calcul de primitives" },
-  { id: "quellePrimitive", label: "Quelle primitive ? (condition initiale)" },
+  { id: "quellePrimitive", label: "Primitive avec condition initiale" },
   { id: "integralesDefinies", label: "Intégrales définies, paramètre et valeur moyenne" },
   { id: "calculAires", label: "Calcul d'aires par intégrale" },
   { id: "volumesRevolution", label: "Volumes de révolution" },

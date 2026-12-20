@@ -8,9 +8,9 @@ import { tirer123 } from "../../core6e/demontrerAnalytique";
  */
 
 export const CATALOGUE_123: { id: Support123; label: string }[] = [
-  { id: "parallelogramme", label: "Diagonales d'un parallélogramme (même milieu)" },
+  { id: "parallelogramme", label: "Diagonales d'un parallélogramme" },
   { id: "medianes", label: "Médianes d'un triangle concourantes" },
-  { id: "varignon", label: "Théorème de Varignon (milieux d'un quadrilatère)" },
+  { id: "varignon", label: "Milieux des côtés d'un quadrilatère" },
   { id: "rectangleMediane", label: "Médiane relative à l'hypoténuse" },
   { id: "losange", label: "Diagonales d'un losange perpendiculaires" },
 ];

@@ -248,12 +248,12 @@ function construireTrigArcCausePiSur2(): ExerciceCycloTrigArc {
 export type IdVarianteFonctionsCyclometriques = "directe" | "arcTrig_existe" | "arcTrig_inexistant" | "trigArc_existe" | "trigArc_causeDomaine" | "trigArc_causePiSur2";
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteFonctionsCyclometriques; label: string }[] = [
-  { id: "directe", label: "1. Lecture directe" },
-  { id: "arcTrig_existe", label: "2. arcfonction(trig(θ)) — existe" },
-  { id: "arcTrig_inexistant", label: "2. arcfonction(trig(θ)) — n'existe pas" },
-  { id: "trigArc_existe", label: "3. trig(arcfonction(n)) — existe" },
-  { id: "trigArc_causeDomaine", label: "3. trig(arcfonction(n)) — cause hors domaine" },
-  { id: "trigArc_causePiSur2", label: "3. trig(arcfonction(n)) — cause angle π/2" },
+  { id: "directe", label: "1. Lecture directe — Existe" },
+  { id: "arcTrig_existe", label: "2. arcfonction(trig(θ)) — Existe" },
+  { id: "arcTrig_inexistant", label: "2. arcfonction(trig(θ)) — N'existe pas" },
+  { id: "trigArc_existe", label: "3. trig(arcfonction(n)) — Existe" },
+  { id: "trigArc_causeDomaine", label: "3. trig(arcfonction(n)) — N'existe pas (hors domaine)" },
+  { id: "trigArc_causePiSur2", label: "3. trig(arcfonction(n)) — N'existe pas (angle π/2)" },
 ];
 
 export function construireAvecVarianteId(id: IdVarianteFonctionsCyclometriques): ExerciceFonctionsCyclometriques {

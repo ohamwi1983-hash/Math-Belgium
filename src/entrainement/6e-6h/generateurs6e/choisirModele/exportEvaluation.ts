@@ -76,6 +76,6 @@ export const adaptateurEvaluationCM: AdaptateurFeuilleExercices<E> = {
   bareme,
   enoncePapier,
   profilInstance: profilCM,
-  groupesVerdict: [{ id: "groupe_modele", label: "Situation (modèle tiré au hasard)", variantes: [...MODELES_CM] }],
+  groupesVerdict: [{ id: "groupe_modele", label: "Situation, loi au hasard", variantes: [...MODELES_CM] }],
   besoinTablePhi: true,
 };

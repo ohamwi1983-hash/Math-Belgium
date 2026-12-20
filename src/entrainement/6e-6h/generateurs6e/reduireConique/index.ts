@@ -9,9 +9,9 @@ import { tirer134 } from "../../core6e/reduireConique";
  */
 
 export const CATALOGUE_134: { id: Variante134; label: string }[] = [
-  { id: "ellipse", label: "Ellipse à réduire (centre, sommets, foyers, directrices)" },
-  { id: "hyperbole", label: "Hyperbole à réduire (centre, sommets, foyers, asymptotes)" },
-  { id: "parabole", label: "Parabole à réduire (sommet, paramètre, foyer, directrice)" },
+  { id: "ellipse", label: "Ellipse à réduire" },
+  { id: "hyperbole", label: "Hyperbole à réduire" },
+  { id: "parabole", label: "Parabole à réduire" },
 ];
 
 const auHasard = (): Variante134 => CATALOGUE_134[Math.floor(Math.random() * CATALOGUE_134.length)]!.id;

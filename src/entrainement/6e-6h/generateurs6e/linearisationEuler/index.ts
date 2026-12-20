@@ -47,10 +47,10 @@ function construireApplication(): ExerciceLinearisation {
 }
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteLinearisation; label: string }[] = [
-  { id: "degre2", label: "Degré 2 : cos²x ou sin²x, aussi de 2x ou 3x (Euler, binôme, regroupement, forme linéarisée)" },
-  { id: "degre3", label: "Degré 3 : cos³x, sin³x, cos²x·sin x ou cos x·sin²x (de x, 2x ou 3x)" },
-  { id: "degre4", label: "Degré 4 : cos⁴x, sin⁴x ou cos²x·sin²x (de x, 2x ou 3x)" },
-  { id: "application", label: "Linéariser pour intégrer : primitive et intégrale sur un intervalle remarquable" },
+  { id: "degre2", label: "Degré 2 : cos²x ou sin²x" },
+  { id: "degre3", label: "Degré 3 : cos³x, sin³x ou un produit" },
+  { id: "degre4", label: "Degré 4 : cos⁴x, sin⁴x ou cos²x·sin²x" },
+  { id: "application", label: "Linéariser pour calculer une intégrale" },
 ];
 
 export function construireAvecVarianteId(id: IdVarianteLinearisation): ExerciceLinearisation {

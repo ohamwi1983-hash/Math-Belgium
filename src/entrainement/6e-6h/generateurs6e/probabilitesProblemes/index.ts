@@ -57,21 +57,21 @@ export type IdVarianteProbabilitesProblemes =
   | "G-melangeObjets";
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteProbabilitesProblemes; label: string }[] = [
-  { id: "A-n4", label: "A — anniversaires, n = 4" },
-  { id: "A-n8", label: "A — anniversaires, n = 8" },
-  { id: "B-auMoinsK", label: "B — épreuves répétées, P(au moins k succès)" },
-  { id: "B-unDeChaqueResultat", label: "B — épreuves répétées, au moins un succès et au moins un échec" },
-  { id: "C-k1", label: "C — probabilités différentes, exactement 1 élément concerné" },
-  { id: "C-k2", label: "C — probabilités différentes, exactement 2 éléments concernés" },
+  { id: "A-n4", label: "A — Anniversaires, n = 4" },
+  { id: "A-n8", label: "A — Anniversaires, n = 8" },
+  { id: "B-auMoinsK", label: "B — Épreuves répétées : au moins k succès" },
+  { id: "B-unDeChaqueResultat", label: "B — Épreuves répétées : un succès et un échec" },
+  { id: "C-k1", label: "C — Probabilités différentes, exactement un" },
+  { id: "C-k2", label: "C — Probabilités différentes, exactement deux" },
   { id: "E-mixte-effet", label: "E — Bayes en problème, P(c₁ | E)" },
   { id: "E-mixte-pasEffet", label: "E — Bayes en problème, P(c₁ | non E)" },
-  { id: "F-serie-comparer", label: "F — série, fiabilité d'un autre montage" },
-  { id: "F-serie-verifier", label: "F — série, vrai ou faux sur un autre montage" },
-  { id: "F-parallele-comparer", label: "F — parallèle, fiabilité d'un autre montage" },
-  { id: "F-parallele-verifier", label: "F — parallèle, vrai ou faux sur un autre montage" },
-  { id: "F-mixte-comparer", label: "F — mixte, fiabilité d'un autre montage" },
-  { id: "F-mixte-verifier", label: "F — mixte, vrai ou faux sur un autre montage" },
-  { id: "G-melangeObjets", label: "G — mélange de deux urnes, probabilités totales" },
+  { id: "F-serie-comparer", label: "F — Série : fiabilité d'un autre montage" },
+  { id: "F-serie-verifier", label: "F — Série : vrai ou faux sur un autre montage" },
+  { id: "F-parallele-comparer", label: "F — Parallèle : fiabilité d'un autre montage" },
+  { id: "F-parallele-verifier", label: "F — Parallèle : vrai ou faux sur un autre montage" },
+  { id: "F-mixte-comparer", label: "F — Mixte : fiabilité d'un autre montage" },
+  { id: "F-mixte-verifier", label: "F — Mixte : vrai ou faux sur un autre montage" },
+  { id: "G-melangeObjets", label: "G — Mélange de deux urnes, probabilités totales" },
 ];
 
 export function construireAvecVarianteId(id: IdVarianteProbabilitesProblemes): ExerciceProbabilitesProblemes {

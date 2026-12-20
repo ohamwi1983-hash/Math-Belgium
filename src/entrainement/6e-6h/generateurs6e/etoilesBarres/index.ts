@@ -51,10 +51,10 @@ function tirer(variante: Variante104): Exercice104 {
 }
 
 export const CATALOGUE_104: { id: Variante104; label: string }[] = [
-  { id: "glaces", label: "Choisir avec répétition (glaces, viennoiseries, dés identiques)" },
-  { id: "bonbons", label: "Objets identiques dans des boîtes (bonbons, votes, billes)" },
+  { id: "glaces", label: "Choisir avec répétition" },
+  { id: "bonbons", label: "Objets identiques dans des boîtes" },
   { id: "equation", label: "Solutions entières de x₁ + … + xₙ = p" },
-  { id: "auMoinsUn", label: "Au moins un par boîte (ou xᵢ ≥ 1)" },
+  { id: "auMoinsUn", label: "Au moins un par boîte" },
 ];
 
 export function construireAvecVariante104(id: string): Exercice104 {

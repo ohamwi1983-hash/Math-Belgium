@@ -8,12 +8,12 @@ import { construireG } from "./familles/G";
 import { tirerParmi } from "./aleatoire";
 
 export const CATALOGUE_FAMILLES: { id: FamilleEquationsExpLog; label: string }[] = [
-  { id: "A", label: "A — base^(mx + n) = C, log direct ou superflu" },
-  { id: "B", label: "B — bases différentes, ln des deux membres" },
-  { id: "C", label: "C — t-substitution, second degré" },
+  { id: "A", label: "A — aᵐˣ⁺ⁿ = C : log direct ou inutile" },
+  { id: "B", label: "B — Bases différentes, ln des deux membres" },
+  { id: "C", label: "C — Changement de variable t, second degré" },
   { id: "D", label: "D — logₐ(x) = k" },
-  { id: "E", label: "E — combiner des logs, rejet CE" },
-  { id: "G", label: "G — toujours vrai / toujours faux" },
+  { id: "E", label: "E — Combiner des log, solution à rejeter" },
+  { id: "G", label: "G — Toujours vraie ou toujours fausse" },
 ];
 
 const CONSTRUCTEURS: Record<FamilleEquationsExpLog, () => ExerciceEquationsExpLog> = {

@@ -84,13 +84,13 @@ function tirer(type: Type100): Exercice100 {
 }
 
 export const CATALOGUE_100: { id: Type100; label: string }[] = [
-  { id: "arrangement", label: "Arrangement simple (podium, bureau, code à chiffres distincts)" },
-  { id: "combinaison", label: "Combinaison simple (comité, cartes, garnitures, poignées de main)" },
-  { id: "permutation", label: "Permutation simple (ranger, ordre de passage, photo)" },
-  { id: "arrRep", label: "Arrangement avec répétition (code, mots, tirage avec remise)" },
-  { id: "combRep", label: "Combinaison avec répétition (glaces, dominos, dés identiques)" },
-  { id: "permRep", label: "Permutation avec répétition (mot, boules, groupes nommés)" },
-  { id: "circulaire", label: "Permutation circulaire (table, ronde, bracelet)" },
+  { id: "arrangement", label: "Arrangement simple" },
+  { id: "combinaison", label: "Combinaison simple" },
+  { id: "permutation", label: "Permutation simple" },
+  { id: "arrRep", label: "Arrangement avec répétition" },
+  { id: "combRep", label: "Combinaison avec répétition" },
+  { id: "permRep", label: "Permutation avec répétition" },
+  { id: "circulaire", label: "Permutation circulaire" },
 ];
 
 export function construireAvecVariante100(id: string): Exercice100 {

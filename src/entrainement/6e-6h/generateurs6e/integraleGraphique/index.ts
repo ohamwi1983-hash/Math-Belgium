@@ -180,12 +180,12 @@ export function construireProprietes(n?: 2 | 3, disque?: TypeDisque): ExercicePr
 export type IdVarianteIntegraleGraphique = "calcul" | "calcul-disque" | "aireIntegrale" | "aireIntegrale-disque" | "proprietes" | "proprietes-disque";
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteIntegraleGraphique; label: string }[] = [
-  { id: "calcul", label: "Calculer ∫ par des aires — segments seuls" },
-  { id: "calcul-disque", label: "Calculer ∫ par des aires — avec un demi-disque ou un quart de disque" },
-  { id: "aireIntegrale", label: "Aire ou intégrale ? — segments seuls" },
-  { id: "aireIntegrale-disque", label: "Aire ou intégrale ? — avec une portion de disque" },
-  { id: "proprietes", label: "Additivité et bornes inversées — segments seuls" },
-  { id: "proprietes-disque", label: "Additivité et bornes inversées — avec une portion de disque" },
+  { id: "calcul", label: "Intégrale par des aires — Segments seuls" },
+  { id: "calcul-disque", label: "Intégrale par des aires — Avec une portion de disque" },
+  { id: "aireIntegrale", label: "Aire ou intégrale ? — Segments seuls" },
+  { id: "aireIntegrale-disque", label: "Aire ou intégrale ? — Avec une portion de disque" },
+  { id: "proprietes", label: "Additivité et bornes inversées — Segments seuls" },
+  { id: "proprietes-disque", label: "Additivité et bornes inversées — Avec une portion de disque" },
 ];
 
 const AVEC_DISQUE: TypeDisque[] = ["demi", "quart"];

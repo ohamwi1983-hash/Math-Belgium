@@ -122,17 +122,17 @@ export type IdVarianteEquationConiqueCaracteristiques =
 
 /** Catalogue : identifiants et ordre d'avant gardés (indices des `?code=`). */
 export const CATALOGUE_VARIANTES: { id: IdVarianteEquationConiqueCaracteristiques; label: string }[] = [
-  { id: "A_memeAxe_ellipse_horizontal", label: "A — sommet et foyer sur le même axe : ellipse (axe horizontal)" },
-  { id: "A_memeAxe_ellipse_vertical", label: "A — sommet et foyer sur le même axe : ellipse (axe vertical)" },
-  { id: "A_memeAxe_hyperbole_horizontal", label: "A — sommet et foyer sur le même axe : hyperbole (axe horizontal)" },
-  { id: "A_memeAxe_hyperbole_vertical", label: "A — sommet et foyer sur le même axe : hyperbole (axe vertical)" },
-  { id: "A_axesPerp_horizontal", label: "A — sommet non focal et foyer : axe focal horizontal" },
-  { id: "A_axesPerp_vertical", label: "A — sommet non focal et foyer : axe focal vertical" },
-  { id: "A_deuxSommets", label: "A — deux sommets sur des axes perpendiculaires" },
-  { id: "B_foyer_horizontal", label: "B — parabole : sommet et foyer (axe horizontal)" },
-  { id: "B_foyer_vertical", label: "B — parabole : sommet et foyer (axe vertical)" },
-  { id: "B_point_horizontal", label: "B — parabole : sommet, axe et un point (axe horizontal)" },
-  { id: "B_point_vertical", label: "B — parabole : sommet, axe et un point (axe vertical)" },
+  { id: "A_memeAxe_ellipse_horizontal", label: "A — Sommet et foyer : ellipse (axe focal horizontal)" },
+  { id: "A_memeAxe_ellipse_vertical", label: "A — Sommet et foyer : ellipse (axe focal vertical)" },
+  { id: "A_memeAxe_hyperbole_horizontal", label: "A — Sommet et foyer : hyperbole (axe focal horizontal)" },
+  { id: "A_memeAxe_hyperbole_vertical", label: "A — Sommet et foyer : hyperbole (axe focal vertical)" },
+  { id: "A_axesPerp_horizontal", label: "A — Sommet non focal et foyer (axe focal horizontal)" },
+  { id: "A_axesPerp_vertical", label: "A — Sommet non focal et foyer (axe focal vertical)" },
+  { id: "A_deuxSommets", label: "A — Deux sommets sur des axes perpendiculaires" },
+  { id: "B_foyer_horizontal", label: "B — Parabole : sommet et foyer (axe horizontal)" },
+  { id: "B_foyer_vertical", label: "B — Parabole : sommet et foyer (axe vertical)" },
+  { id: "B_point_horizontal", label: "B — Parabole : sommet, axe et un point (axe horizontal)" },
+  { id: "B_point_vertical", label: "B — Parabole : sommet, axe et un point (axe vertical)" },
   { id: "C_deuxC_excentricite_ellipse", label: "C — 2c et e : ellipse" },
   { id: "C_deuxC_excentricite_hyperbole", label: "C — 2c et e : hyperbole" },
   { id: "C_deuxC_distanceDirectrices_ellipse", label: "C — 2c et distance des directrices : ellipse" },
@@ -143,12 +143,12 @@ export const CATALOGUE_VARIANTES: { id: IdVarianteEquationConiqueCaracteristique
   { id: "C_deuxA_distanceDirectrices_hyperbole", label: "C — 2a et distance des directrices : hyperbole" },
   { id: "C_excentricite_distanceDirectrices_ellipse", label: "C — e et distance des directrices : ellipse" },
   { id: "C_excentricite_distanceDirectrices_hyperbole", label: "C — e et distance des directrices : hyperbole" },
-  { id: "D_sommet_horizontal", label: "D — asymptotes et sommet (axe focal horizontal)" },
-  { id: "D_sommet_vertical", label: "D — asymptotes et sommet (axe focal vertical)" },
-  { id: "D_foyer_horizontal", label: "D — asymptotes et foyer (axe focal horizontal)" },
-  { id: "D_foyer_vertical", label: "D — asymptotes et foyer (axe focal vertical)" },
-  { id: "D_distanceFocale_horizontal", label: "D — asymptotes et distance focale (axe focal horizontal)" },
-  { id: "D_distanceFocale_vertical", label: "D — asymptotes et distance focale (axe focal vertical)" },
+  { id: "D_sommet_horizontal", label: "D — Asymptotes et sommet (axe focal horizontal)" },
+  { id: "D_sommet_vertical", label: "D — Asymptotes et sommet (axe focal vertical)" },
+  { id: "D_foyer_horizontal", label: "D — Asymptotes et foyer (axe focal horizontal)" },
+  { id: "D_foyer_vertical", label: "D — Asymptotes et foyer (axe focal vertical)" },
+  { id: "D_distanceFocale_horizontal", label: "D — Asymptotes et distance focale (axe focal horizontal)" },
+  { id: "D_distanceFocale_vertical", label: "D — Asymptotes et distance focale (axe focal vertical)" },
 ];
 
 export function construireAvecVarianteId(id: string): ExerciceEquationConiqueCaracteristiques {
@@ -180,6 +180,6 @@ const LIBELLE_PAIRE: Record<string, string> = {
 
 /** Groupes à verdict (décision 3) : la nature (ellipse ou hyperbole) tirée au hasard. */
 export const GROUPES_VERDICT_6GEN59 = [
-  { id: "groupe_memeAxe", label: "A — sommet et foyer sur le même axe (nature tirée au hasard)", variantes: ["A_memeAxe_ellipse_horizontal", "A_memeAxe_ellipse_vertical", "A_memeAxe_hyperbole_horizontal", "A_memeAxe_hyperbole_vertical"] },
-  ...PAIRES_C.map(([d1, d2]) => ({ id: `groupe_C_${d1}_${d2}`, label: `C — ${LIBELLE_PAIRE[`${d1}_${d2}`]} (nature tirée au hasard)`, variantes: [`C_${d1}_${d2}_ellipse`, `C_${d1}_${d2}_hyperbole`] })),
+  { id: "groupe_memeAxe", label: "A — Sommet et foyer, nature au hasard", variantes: ["A_memeAxe_ellipse_horizontal", "A_memeAxe_ellipse_vertical", "A_memeAxe_hyperbole_horizontal", "A_memeAxe_hyperbole_vertical"] },
+  ...PAIRES_C.map(([d1, d2]) => ({ id: `groupe_C_${d1}_${d2}`, label: `C — ${LIBELLE_PAIRE[`${d1}_${d2}`]}, nature au hasard`, variantes: [`C_${d1}_${d2}_ellipse`, `C_${d1}_${d2}_hyperbole`] })),
 ];

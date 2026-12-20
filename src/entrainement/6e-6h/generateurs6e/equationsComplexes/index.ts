@@ -18,14 +18,14 @@ export { construireAvecBarre, construireFamilleA, construireFamilleB, construire
 export type IdVarianteEquationsComplexes = "A_sansBarre" | "A_avecBarre" | "B" | "C" | "D" | "E" | "E_complexe" | "F";
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteEquationsComplexes; label: string }[] = [
-  { id: "A_sansBarre", label: "A — Linéaire en z (sans z̄) — approfondissement" },
-  { id: "A_avecBarre", label: "A — Linéaire en z et z̄, en 2 écrans — approfondissement" },
-  { id: "B", label: "B — Équation rationnelle en z — approfondissement" },
+  { id: "A_sansBarre", label: "A — Linéaire en z (approfondissement)" },
+  { id: "A_avecBarre", label: "A — Linéaire en z et z̄ (approfondissement)" },
+  { id: "B", label: "B — Équation rationnelle en z (approfondissement)" },
   { id: "C", label: "C — Second degré, discriminant réel négatif" },
-  { id: "D", label: "D — Second degré, discriminant complexe — approfondissement" },
+  { id: "D", label: "D — Second degré, discriminant complexe (approfondissement)" },
   { id: "E", label: "E — Bicarrée u = z², coefficients réels" },
-  { id: "E_complexe", label: "E — Bicarrée u = z², coefficients complexes — approfondissement" },
-  { id: "F", label: "F — Quatrième degré, racines rationnelles et division — approfondissement" },
+  { id: "E_complexe", label: "E — Bicarrée u = z², coefficients complexes (approfondissement)" },
+  { id: "F", label: "F — Degré 4, racines rationnelles (approfondissement)" },
 ];
 
 export function construireAvecVarianteId(id: IdVarianteEquationsComplexes): ExerciceEquationsComplexes {

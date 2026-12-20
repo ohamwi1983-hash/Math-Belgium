@@ -93,12 +93,12 @@ export function construireParabole(mode: "depuisFoyer" | "parallele" = tirerParm
 
 /** Catalogue : identifiants d'avant gardés en place, famille parabole AJOUTÉE EN FIN. */
 export const CATALOGUE_VARIANTES: { id: string; label: string }[] = [
-  { id: "ellipse_pentePositive", label: "Ellipse — rayon issu d'un foyer, pente positive" },
-  { id: "ellipse_penteNegative", label: "Ellipse — rayon issu d'un foyer, pente négative" },
-  { id: "hyperbole_pentePositive", label: "Hyperbole — rayon issu d'un foyer, pente positive" },
-  { id: "hyperbole_penteNegative", label: "Hyperbole — rayon issu d'un foyer, pente négative" },
-  { id: "parabole_depuisFoyer", label: "Parabole — rayon issu du foyer" },
-  { id: "parabole_parallele", label: "Parabole — rayon parallèle à l'axe" },
+  { id: "ellipse_pentePositive", label: "Ellipse — Rayon issu d'un foyer, pente positive" },
+  { id: "ellipse_penteNegative", label: "Ellipse — Rayon issu d'un foyer, pente négative" },
+  { id: "hyperbole_pentePositive", label: "Hyperbole — Rayon issu d'un foyer, pente positive" },
+  { id: "hyperbole_penteNegative", label: "Hyperbole — Rayon issu d'un foyer, pente négative" },
+  { id: "parabole_depuisFoyer", label: "Parabole — Rayon issu du foyer" },
+  { id: "parabole_parallele", label: "Parabole — Rayon parallèle à l'axe" },
 ];
 
 export function construireAvecVarianteId(id: string): ExerciceProprietesOptiquesConiques {

@@ -174,7 +174,7 @@ export const CATALOGUE_VARIANTES: { id: VarianteDetectiveComplexes; label: strin
   { id: "moivre", label: "Formule de Moivre : zⁿ" },
   { id: "racines", label: "Racines n-ièmes" },
   { id: "moduleSomme", label: "Module d'une somme |z + w|" },
-  { id: "racineProduit", label: "√(ab) = √a·√b avec des négatifs (1 = −1)" },
+  { id: "racineProduit", label: "√(ab) = √a·√b avec des nombres négatifs" },
 ];
 
 export function genererDetectiveComplexes(variante: VarianteDetectiveComplexes): ExerciceDetectiveComplexes {

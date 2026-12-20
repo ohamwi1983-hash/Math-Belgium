@@ -37,20 +37,20 @@ export function genererExerciceProbabilitesEnsemblesLibre(): ExerciceProbabilite
 export type IdVarianteProbabilitesEnsembles = "A-PAetB-incompatibilite" | "A-PAetB-comparaison" | "A-PAouB-incompatibilite" | "A-PAouB-comparaison" | "A-PniAniB-incompatibilite" | "A-PniAniB-comparaison" | "B-cartes-intersection" | "B-cartes-union" | "B-des-intersection" | "B-des-union" | "C-union" | "C-exactementUn" | "C-auMoinsDeux";
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteProbabilitesEnsembles; label: string }[] = [
-  { id: "A-PAetB-incompatibilite", label: "A — donnée P(A∩B), écran 3 incompatibles / indépendants / ni l'un ni l'autre" },
-  { id: "A-PAetB-comparaison", label: "A — donnée P(A∩B), écran 3 comparaison conditionnelle" },
-  { id: "A-PAouB-incompatibilite", label: "A — donnée P(A∪B), écran 3 incompatibles / indépendants / ni l'un ni l'autre" },
-  { id: "A-PAouB-comparaison", label: "A — donnée P(A∪B), écran 3 comparaison conditionnelle" },
-  { id: "A-PniAniB-incompatibilite", label: "A — donnée P(ni A ni B), écran 3 incompatibles / indépendants / ni l'un ni l'autre" },
-  { id: "A-PniAniB-comparaison", label: "A — donnée P(ni A ni B), écran 3 comparaison conditionnelle" },
-  { id: "B-cartes-intersection", label: "B — cartes, écran 2 intersection" },
-  { id: "B-cartes-union", label: "B — cartes, écran 2 union" },
-  { id: "B-des-intersection", label: "B — dés, écran 2 intersection" },
-  { id: "B-des-union", label: "B — dés, écran 2 union" },
+  { id: "A-PAetB-incompatibilite", label: "A — P(A ∩ B) donnée — Incompatibles ou indépendants ?" },
+  { id: "A-PAetB-comparaison", label: "A — P(A ∩ B) donnée — Comparer P(A | B) et P(A | B̄)" },
+  { id: "A-PAouB-incompatibilite", label: "A — P(A ∪ B) donnée — Incompatibles ou indépendants ?" },
+  { id: "A-PAouB-comparaison", label: "A — P(A ∪ B) donnée — Comparer P(A | B) et P(A | B̄)" },
+  { id: "A-PniAniB-incompatibilite", label: "A — P(ni A ni B) donnée — Incompatibles ou indépendants ?" },
+  { id: "A-PniAniB-comparaison", label: "A — P(ni A ni B) donnée — Comparer P(A | B) et P(A | B̄)" },
+  { id: "B-cartes-intersection", label: "B — Cartes — Intersection" },
+  { id: "B-cartes-union", label: "B — Cartes — Union" },
+  { id: "B-des-intersection", label: "B — Dés — Intersection" },
+  { id: "B-des-union", label: "B — Dés — Union" },
   // Famille C AJOUTÉE EN FIN de catalogue (les codes encodent l'indice de la variante).
-  { id: "C-union", label: "C — Venn à trois ensembles, P(A∪B∪C)" },
-  { id: "C-exactementUn", label: "C — Venn à trois ensembles, « exactement un »" },
-  { id: "C-auMoinsDeux", label: "C — Venn à trois ensembles, « au moins deux »" },
+  { id: "C-union", label: "C — Venn à trois ensembles — Union" },
+  { id: "C-exactementUn", label: "C — Venn à trois ensembles — « Exactement un »" },
+  { id: "C-auMoinsDeux", label: "C — Venn à trois ensembles — « Au moins deux »" },
 ];
 
 export function construireAvecVarianteId(id: IdVarianteProbabilitesEnsembles): ExerciceProbabilitesEnsembles {

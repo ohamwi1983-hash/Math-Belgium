@@ -35,15 +35,15 @@ export const CATALOGUE_VARIANTES: { id: IdVarianteLoiNormale; label: string }[] 
   { id: "B_inferieur", label: "B — X ∼ 𝒩(μ ; σ) : P(X ≤ x)" },
   { id: "B_superieur", label: "B — X ∼ 𝒩(μ ; σ) : P(X ≥ x)" },
   { id: "B_intervalle", label: "B — X ∼ 𝒩(μ ; σ) : P(x₁ ≤ X ≤ x₂)" },
-  { id: "C_cumulee", label: "C — Sens inverse : P(Z ≤ t) = p (avec symétrie si p < 0,5)" },
+  { id: "C_cumulee", label: "C — Sens inverse : P(Z ≤ t) = p" },
   { id: "C_symetrique", label: "C — Sens inverse : P(0 ≤ Z ≤ t) = p" },
   { id: "C_encadree", label: "C — Sens inverse : P(−t ≤ Z ≤ t) = p" },
   { id: "D_cumulee", label: "D — Sens inverse en contexte : P(X ≤ a) = p" },
   { id: "D_symetrique", label: "D — Sens inverse en contexte : P(μ ≤ X ≤ a) = p" },
   { id: "D_encadree", label: "D — Sens inverse en contexte : intervalle centré sur μ" },
-  { id: "E_deuxCotes", label: "E — Règle empirique : hors de l'intervalle (deux côtés)" },
+  { id: "E_deuxCotes", label: "E — Règle empirique : hors de l'intervalle" },
   { id: "E_unCote", label: "E — Règle empirique : d'un seul côté" },
-  { id: "C_superieure", label: "C — Sens inverse : P(Z ≥ t) = p (avec symétrie si p > 0,5)" },
+  { id: "C_superieure", label: "C — Sens inverse : P(Z ≥ t) = p" },
   { id: "D_superieure", label: "D — Sens inverse en contexte : P(X ≥ a) = p" },
 ];
 

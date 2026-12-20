@@ -9,10 +9,10 @@ import { tirer127 } from "../../core6e/natureLieu";
  */
 
 export const CATALOGUE_127: { id: Famille127; label: string }[] = [
-  { id: "deuxPoints", label: "Distances à deux points (PA² + PB², PA² − PB², PA/PB)" },
-  { id: "valeursAbsolues", label: "Valeurs absolues (somme, différence, une seule)" },
-  { id: "distancesDroites", label: "Distances à des droites (parallèles, sécantes, somme)" },
-  { id: "carre", label: "Distances aux côtés d'un carré (somme, somme des carrés)" },
+  { id: "deuxPoints", label: "Distances à deux points" },
+  { id: "valeursAbsolues", label: "Valeurs absolues" },
+  { id: "distancesDroites", label: "Distances à des droites" },
+  { id: "carre", label: "Distances aux côtés d'un carré" },
 ];
 
 export function construireAvecVariante127(id: string): Exercice127 {

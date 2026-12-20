@@ -27,8 +27,8 @@ const COEFFICIENTS: [number, number][] = [
 ];
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteDeuxEcritures; label: string }[] = [
-  { id: "produit", label: "Produit : z = (1 + i)(√3 + i)… — forme algébrique, forme trigonométrique, puis cos et sin exacts" },
-  { id: "quotient", label: "Quotient : z = (1 + i)/(√3 + i)… — conjugué, modules et arguments, puis cos et sin exacts" },
+  { id: "produit", label: "Produit : cos et sin exacts" },
+  { id: "quotient", label: "Quotient : cos et sin exacts" },
 ];
 
 export function construireAvecVarianteId(id: IdVarianteDeuxEcritures): ExerciceDeuxEcritures {

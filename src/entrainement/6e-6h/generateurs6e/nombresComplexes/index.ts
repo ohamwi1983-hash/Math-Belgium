@@ -26,7 +26,7 @@ export const CATALOGUE_VARIANTES: { id: IdVarianteNombresComplexes; label: strin
   { id: "B_carre", label: "B — Carré (a+bi)²" },
   { id: "B_cube", label: "B — Cube (a+bi)³, en 2 écrans" },
   { id: "C", label: "C — Division par conjugué" },
-  { id: "D", label: "D — Division par i (cas particulier)" },
+  { id: "D", label: "D — Division par i" },
   { id: "E", label: "E — Combiner 2 fractions" },
   { id: "F", label: "F — Simplifier le quotient avant de mettre au carré" },
   { id: "G", label: "G — Puissances de i" },

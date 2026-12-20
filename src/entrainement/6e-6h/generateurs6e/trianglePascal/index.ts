@@ -49,7 +49,7 @@ function tirer(variante: Variante102): Exercice102 {
 export const CATALOGUE_102: { id: Variante102; label: string }[] = [
   { id: "ligne", label: "Compléter une ligne du triangle" },
   { id: "symetrie", label: "Symétrie et relation de Pascal sur des valeurs données" },
-  { id: "parties", label: "Nombre de parties d'un ensemble (2ⁿ, 2ⁿ − 1…)" },
+  { id: "parties", label: "Nombre de parties d'un ensemble" },
   { id: "identite", label: "Identité vraie ou fausse ?" },
 ];
 

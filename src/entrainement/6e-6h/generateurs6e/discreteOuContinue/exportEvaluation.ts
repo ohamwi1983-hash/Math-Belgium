@@ -81,5 +81,5 @@ export const adaptateurEvaluation114: AdaptateurFeuilleExercices<E> = {
   bareme,
   enoncePapier,
   profilInstance: profil114,
-  groupesVerdict: [{ id: "groupe_nature", label: "Nature tirée au hasard (discrète ou continue)", variantes: ["discrete", "continue"] }],
+  groupesVerdict: [{ id: "groupe_nature", label: "Discrète ou continue, au hasard", variantes: ["discrete", "continue"] }],
 };

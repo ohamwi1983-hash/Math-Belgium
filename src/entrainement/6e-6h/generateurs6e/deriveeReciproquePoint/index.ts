@@ -11,10 +11,10 @@ import { entier, parmi } from "../../ui6e/nombresExp";
 
 export const CATALOGUE_VARIANTES: { id: FamilleReciproque; label: string }[] = [
   { id: "poly", label: "Polynôme du troisième degré" },
-  { id: "exp", label: "Exponentielle eˣ + kx + c" },
-  { id: "ln", label: "Logarithme (ln x + kx, x − ln x)" },
-  { id: "trig", label: "Trigonométrique (kx ± sin x, kx ± cos x)" },
-  { id: "arctan", label: "Arctangente (kx ± arctan x)" },
+  { id: "exp", label: "Exponentielle : eˣ + kx + c" },
+  { id: "ln", label: "Logarithme : ln x + kx ou x − ln x" },
+  { id: "trig", label: "Trigonométrique : kx ± sin x ou kx ± cos x" },
+  { id: "arctan", label: "Arctangente : kx ± arctan x" },
 ];
 
 function tirage(variante: FamilleReciproque, oui: boolean): ExerciceDeriveeReciproque {

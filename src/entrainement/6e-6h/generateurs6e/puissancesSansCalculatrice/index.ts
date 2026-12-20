@@ -22,7 +22,7 @@ import { decL, entier, parmi } from "../../ui6e/nombresExp";
 export type IdVariantePuissances = VariantePuissances;
 
 export const CATALOGUE_VARIANTES: { id: IdVariantePuissances; label: string }[] = [
-  { id: "simplifier", label: "Simplifier un produit, un quotient, une puissance de puissance (exposants irrationnels)" },
+  { id: "simplifier", label: "Simplifier avec des exposants irrationnels" },
   { id: "comparer", label: "Comparer deux puissances de même base sans calculatrice" },
   { id: "inverse", label: "Bases 1/a, 0,5, a² : écrire comme une puissance de a" },
 ];

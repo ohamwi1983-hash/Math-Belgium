@@ -18,11 +18,11 @@ export const CATALOGUE_VARIANTES: { id: VarianteQuizFonctionsLogarithmes; label:
   { id: "equationsExpLog", label: "Résoudre une équation exponentielle ou logarithmique" },
   { id: "inequationsLogarithme", label: "Résoudre une inéquation logarithmique" },
   { id: "domaineDeriveeLogarithme", label: "Domaine, dérivée et dérivation logarithmique" },
-  { id: "limitesLogarithme", label: "Calculer des limites (fonctions logarithmes)" },
-  { id: "parametresGraphiques", label: "Déterminer des paramètres depuis des conditions graphiques" },
-  { id: "sinusCosinusHyperboliques", label: "Sinus et cosinus hyperboliques (sh, ch)" },
-  { id: "graphiqueDeriveeLogarithme", label: "Graphique de la fonction dérivée (fonctions logarithmes)" },
-  { id: "etudeFonctionLogarithme", label: "Étudier une fonction (synthèse, logarithmes)" },
+  { id: "limitesLogarithme", label: "Calculer des limites" },
+  { id: "parametresGraphiques", label: "Paramètres depuis des conditions graphiques" },
+  { id: "sinusCosinusHyperboliques", label: "Sinus et cosinus hyperboliques" },
+  { id: "graphiqueDeriveeLogarithme", label: "Graphique de la fonction dérivée" },
+  { id: "etudeFonctionLogarithme", label: "Étudier une fonction logarithme" },
   { id: "logarithmesProblemes", label: "Logarithmes : problèmes" },
 ];
 

@@ -10,9 +10,9 @@ import { parmi } from "../../ui6e/outilsConiquesLotH2";
  */
 
 export const CATALOGUE_VARIANTES: { id: VarianteKE; label: string }[] = [
-  { id: "planete", label: "Planète ou astéroïde (périhélie et aphélie)" },
-  { id: "comete", label: "Comète très excentrique (UA)" },
-  { id: "satellite", label: "Satellite de la Terre (altitudes)" },
+  { id: "planete", label: "Planète ou astéroïde" },
+  { id: "comete", label: "Comète très excentrique" },
+  { id: "satellite", label: "Satellite de la Terre" },
 ];
 
 const PLANETES: [number, number, number][] = [

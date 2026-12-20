@@ -17,11 +17,11 @@ export { construireAvecTypeQuestion, genererFamilleA, probabiliteExactement, det
 export type IdVarianteBinomialeSequenceOrdonnee = "A_exactement" | "A_auMoins" | "A_auPlus" | "A_aucun" | "A_tous" | "B_sequence";
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteBinomialeSequenceOrdonnee; label: string }[] = [
-  { id: "A_exactement", label: "A — Exactement k succès (terme unique)" },
-  { id: "A_auMoins", label: "A — Au moins k succès (somme ou complément)" },
-  { id: "A_auPlus", label: "A — Au plus k succès (somme ou complément)" },
-  { id: "A_aucun", label: "A — Aucun succès (terme unique)" },
-  { id: "A_tous", label: "A — Tous des succès (terme unique)" },
+  { id: "A_exactement", label: "A — Exactement k succès" },
+  { id: "A_auMoins", label: "A — Au moins k succès" },
+  { id: "A_auPlus", label: "A — Au plus k succès" },
+  { id: "A_aucun", label: "A — Aucun succès" },
+  { id: "A_tous", label: "A — Que des succès" },
   { id: "B_sequence", label: "B — Séquence exacte, sans remise" },
 ];
 

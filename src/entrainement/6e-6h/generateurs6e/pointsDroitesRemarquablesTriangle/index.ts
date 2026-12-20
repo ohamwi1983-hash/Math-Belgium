@@ -253,7 +253,7 @@ export const CATALOGUE_VARIANTES: { id: IdVariantePointsDroitesRemarquablesTrian
   { id: "F", label: "F — Symétrique d'un point par rapport à une droite" },
   { id: "G_sommetDiagonale", label: "G — Carré : un sommet et une diagonale" },
   { id: "G_centreCote", label: "G — Carré : le centre et un côté" },
-  { id: "H", label: "H — Rayon réfléchi (miroir, billard)" },
+  { id: "H", label: "H — Rayon réfléchi : miroir ou billard" },
 ];
 
 export function construireAvecVarianteId(id: string): ExercicePointsDroitesRemarquablesTriangle {

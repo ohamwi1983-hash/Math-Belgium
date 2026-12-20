@@ -115,11 +115,11 @@ function construireParametre(): ExerciceLorenzParametre {
 export type IdVarianteLorenzGini = "lecture-puissance" | "lecture-mixte" | "lecture-expo" | "comparer-pays" | "comparer-reforme" | "parametre";
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteLorenzGini; label: string }[] = [
-  { id: "lecture-puissance", label: "Lecture, aire et Gini — L(x) = xⁿ (n entier ou fractionnaire)" },
-  { id: "lecture-mixte", label: "Lecture, aire et Gini — L(x) = a·x² + (1 − a)·x ou a·x³ + (1 − a)·x" },
-  { id: "lecture-expo", label: "Lecture, aire et Gini — exponentielle (calculatrice)" },
-  { id: "comparer-pays", label: "Comparer deux pays (deux Gini, verdict)" },
-  { id: "comparer-reforme", label: "Avant/après une réforme fiscale (deux Gini, verdict)" },
+  { id: "lecture-puissance", label: "Aire et Gini : L(x) = xⁿ" },
+  { id: "lecture-mixte", label: "Aire et Gini : L(x) = a·xᵏ + (1 − a)·x" },
+  { id: "lecture-expo", label: "Aire et Gini : L exponentielle" },
+  { id: "comparer-pays", label: "Comparer deux pays" },
+  { id: "comparer-reforme", label: "Avant ou après une réforme fiscale" },
   { id: "parametre", label: "Retrouver a pour un Gini visé" },
 ];
 

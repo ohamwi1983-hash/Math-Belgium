@@ -287,13 +287,13 @@ function construireParcelle(modele: ModeleFormesReelles, calcul: CalculFormesRee
 export type IdVarianteAiresFormesReelles = "mur-retrouver" | "mur-donnee" | "vitrail" | "section-retrouver" | "section-donnee" | "parcelle-retrouver" | "parcelle-donnee";
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteAiresFormesReelles; label: string }[] = [
-  { id: "mur-retrouver", label: "Mur à fronton arrondi — parabole à retrouver" },
-  { id: "mur-donnee", label: "Mur à fronton arrondi — fonction donnée" },
-  { id: "vitrail", label: "Vitrail entre deux arcs — intersections à trouver" },
-  { id: "section-retrouver", label: "Canal, tunnel, gouttière — parabole à retrouver" },
-  { id: "section-donnee", label: "Canal, tunnel, gouttière — fonction donnée" },
-  { id: "parcelle-retrouver", label: "Parcelle bordée par une rivière — parabole à retrouver" },
-  { id: "parcelle-donnee", label: "Parcelle bordée par une rivière — fonction donnée" },
+  { id: "mur-retrouver", label: "Mur à fronton arrondi — Parabole à retrouver" },
+  { id: "mur-donnee", label: "Mur à fronton arrondi — Fonction donnée" },
+  { id: "vitrail", label: "Vitrail entre deux arcs — Intersections à trouver" },
+  { id: "section-retrouver", label: "Canal, tunnel, gouttière — Parabole à retrouver" },
+  { id: "section-donnee", label: "Canal, tunnel, gouttière — Fonction donnée" },
+  { id: "parcelle-retrouver", label: "Parcelle bordée par une rivière — Parabole à retrouver" },
+  { id: "parcelle-donnee", label: "Parcelle bordée par une rivière — Fonction donnée" },
 ];
 
 export function construireAvecVarianteId(id: IdVarianteAiresFormesReelles): ExerciceAiresFormesReelles {

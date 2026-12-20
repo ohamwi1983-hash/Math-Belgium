@@ -192,18 +192,18 @@ export function construireE(type: "ellipse" | "hyperbole" = tirerParmi(["ellipse
 
 /** Catalogue : identifiants et ordre d'avant gardés (indices des `?code=`). */
 export const CATALOGUE_VARIANTES: { id: string; label: string }[] = [
-  { id: "A_centree_ellipse", label: "A — tangente en un point : ellipse" },
-  { id: "A_centree_hyperbole", label: "A — tangente en un point : hyperbole" },
-  { id: "A_parabole_horizontal", label: "A — tangente en un point : parabole (axe horizontal)" },
-  { id: "A_parabole_vertical", label: "A — tangente en un point : parabole (axe vertical)" },
-  { id: "B_aSolution", label: "B — tangentes parallèles à une droite : deux tangentes" },
-  { id: "B_aucuneSolution", label: "B — tangentes parallèles à une droite : aucune tangente" },
-  { id: "C_exterieur", label: "C — tangentes issues d'un point : point extérieur" },
-  { id: "C_interieur", label: "C — tangentes issues d'un point : point intérieur" },
-  { id: "D_ellipse", label: "D — conique tangente à une droite : ellipse" },
-  { id: "D_hyperbole_horizontal", label: "D — conique tangente à une droite : hyperbole (axe focal horizontal)" },
-  { id: "D_hyperbole_vertical", label: "D — conique tangente à une droite : hyperbole (axe focal vertical)" },
-  { id: "E_pointLePlusProche", label: "E — point d'une conique le plus proche d'une droite" },
+  { id: "A_centree_ellipse", label: "A — Tangente en un point : ellipse" },
+  { id: "A_centree_hyperbole", label: "A — Tangente en un point : hyperbole" },
+  { id: "A_parabole_horizontal", label: "A — Tangente en un point : parabole (axe horizontal)" },
+  { id: "A_parabole_vertical", label: "A — Tangente en un point : parabole (axe vertical)" },
+  { id: "B_aSolution", label: "B — Tangentes parallèles à une droite : deux" },
+  { id: "B_aucuneSolution", label: "B — Tangentes parallèles à une droite : aucune" },
+  { id: "C_exterieur", label: "C — Tangentes issues d'un point extérieur" },
+  { id: "C_interieur", label: "C — Tangentes issues d'un point intérieur" },
+  { id: "D_ellipse", label: "D — Tangente donnée : ellipse" },
+  { id: "D_hyperbole_horizontal", label: "D — Tangente donnée : hyperbole (axe focal horizontal)" },
+  { id: "D_hyperbole_vertical", label: "D — Tangente donnée : hyperbole (axe focal vertical)" },
+  { id: "E_pointLePlusProche", label: "E — Point d'une conique le plus proche d'une droite" },
 ];
 
 export function construireAvecVarianteId(id: string): ExerciceTangentesConique {
@@ -246,8 +246,8 @@ export function genererExerciceTangentesConique(): ExerciceTangentesConique {
 
 /** Groupes à verdict (décision 3) : existence des tangentes (B), position du point (C). */
 export const GROUPES_VERDICT_6GEN62 = [
-  { id: "groupe_B_existence", label: "B — tangentes parallèles à une droite (deux ou aucune, tiré au hasard)", variantes: ["B_aSolution", "B_aucuneSolution"] },
-  { id: "groupe_C_position", label: "C — tangentes issues d'un point (position tirée au hasard)", variantes: ["C_exterieur", "C_interieur"] },
+  { id: "groupe_B_existence", label: "B — Tangentes parallèles à une droite : deux ou aucune, au hasard", variantes: ["B_aSolution", "B_aucuneSolution"] },
+  { id: "groupe_C_position", label: "C — Tangentes issues d'un point, position au hasard", variantes: ["C_exterieur", "C_interieur"] },
 ];
 
 export type { ExerciceTangenteA, ExerciceTangenteB, ExerciceTangenteC, ExerciceTangenteD, ExerciceTangenteE };

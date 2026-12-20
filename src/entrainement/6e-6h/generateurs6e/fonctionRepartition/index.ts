@@ -9,7 +9,7 @@ import { tirer112 } from "../../core6e/fonctionRepartition";
 
 export const CATALOGUE_112: { id: Variante112; label: string }[] = [
   { id: "escalier", label: "Escalier : F d'une loi discrète, intervalle et complément" },
-  { id: "continue", label: "Continue : laquelle est une fonction de répartition ? P, puis f = F′" },
+  { id: "continue", label: "Continue : reconnaître F, puis P et f = F′" },
 ];
 
 export function construireAvecVariante112(id: string): Exercice112 {

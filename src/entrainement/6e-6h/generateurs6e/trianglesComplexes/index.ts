@@ -20,7 +20,7 @@ export const CATALOGUE_VARIANTES: { id: IdVarianteTrianglesComplexes; label: str
   { id: "A", label: "A — Isocèle, rectangle, les deux ou aucun" },
   { id: "B", label: "B — Triangle isocèle, loi des cosinus" },
   { id: "C", label: "C — Triangle équilatéral : A est-il le centre ?" },
-  { id: "D", label: "D — Similitude entre deux triangles (cohérente ou non)" },
+  { id: "D", label: "D — Similitude entre deux triangles" },
   { id: "E", label: "E — Alignés, perpendiculaires ou ni l'un ni l'autre" },
 ];
 

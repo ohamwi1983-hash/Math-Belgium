@@ -18,12 +18,12 @@ import { BANQUE_QUIZ_FONCTIONS_EXPONENTIELLES } from "./banque";
  * nombre e en tête, section 1 ; modèle exponentiel en fin, section 7). */
 export const CATALOGUE_VARIANTES: { id: VarianteQuizFonctionsExponentielles; label: string }[] = [
   { id: "puissancesNombreE", label: "Puissances à exposant réel et nombre e" },
-  { id: "limitesExponentielles", label: "Calcul de limites (fonctions exponentielles)" },
+  { id: "limitesExponentielles", label: "Calcul de limites" },
   { id: "domaineDeriveeExponentielles", label: "Domaine et dérivée de fonctions exponentielles" },
-  { id: "graphiquesDeriveeExponentielles", label: "Graphique de la dérivée (fonctions exponentielles)" },
+  { id: "graphiquesDeriveeExponentielles", label: "Graphique de la dérivée" },
   { id: "equationsExponentielles", label: "Résoudre une équation exponentielle" },
   { id: "inequationsExponentielles", label: "Résoudre une inéquation exponentielle" },
-  { id: "etudeFonctionExponentielle", label: "Étudier une fonction exponentielle (synthèse)" },
+  { id: "etudeFonctionExponentielle", label: "Étudier une fonction exponentielle" },
   { id: "exponentiellesProblemes", label: "Exponentielles : problèmes" },
   { id: "modeleExponentiel", label: "Reconnaître et construire un modèle exponentiel" },
 ];

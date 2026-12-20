@@ -13,7 +13,7 @@ export type IdVarianteModeleTableau = VarianteModeleTableau;
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteModeleTableau; label: string }[] = [
   { id: "pas1", label: "Mesures à intervalles d'une unité" },
-  { id: "pas2", label: "Mesures toutes les deux unités (le rapport vaut a²)" },
+  { id: "pas2", label: "Mesures toutes les deux unités" },
 ];
 
 export const CONTEXTES: ContexteModele[] = [

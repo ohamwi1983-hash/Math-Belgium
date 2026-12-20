@@ -39,9 +39,9 @@ function auCentieme(v: number): boolean {
 }
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteImpedances; label: string }[] = [
-  { id: "serie2", label: "Série RL ou RC : Z = R + jLω ou R + 1/(jCω), module, déphasage, intensité, nature" },
-  { id: "rlc", label: "Série RLC : Z = R + j(Lω − 1/(Cω)) — inductif, capacitif ou résonance" },
-  { id: "parallele", label: "Deux branches en parallèle (R ∥ L ou R ∥ C) : 1/Z = 1/Z₁ + 1/Z₂" },
+  { id: "serie2", label: "Circuit RL ou RC en série" },
+  { id: "rlc", label: "Circuit RLC en série" },
+  { id: "parallele", label: "Deux branches en parallèle" },
 ];
 
 function naturesPossibles(variante: IdVarianteImpedances): NatureCircuit[] {

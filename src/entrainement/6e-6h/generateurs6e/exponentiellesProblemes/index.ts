@@ -10,11 +10,11 @@ import { tirerParmi } from "./aleatoire";
 
 export const CATALOGUE_FAMILLES: { id: FamilleExponentiellesProblemes; label: string }[] = [
   { id: "A", label: "A — Évaluer ou dater, Q(t) = Q₀·rᵗ" },
-  { id: "B", label: "B — Modèle complémentaire (asymptote-objectif)" },
+  { id: "B", label: "B — Modèle qui tend vers une valeur limite" },
   { id: "C", label: "C — 2 points, taux inconnu" },
   { id: "D", label: "D — Asymptote non nulle, 3 points" },
-  { id: "E", label: "E — Optimisation puissance×exponentielle" },
-  { id: "F", label: "F — Saturation donnée, coûts/revenus" },
+  { id: "E", label: "E — Optimisation : puissance et exponentielle" },
+  { id: "F", label: "F — Saturation donnée, coûts ou revenus" },
   { id: "G", label: "G — Seuil critique, décision" },
 ];
 
