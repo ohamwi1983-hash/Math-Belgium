@@ -24,14 +24,14 @@ import { randomInt } from "./aleatoire";
 export const CATALOGUE_FAMILLES: { id: FamilleEquationInequationSecondDegre; label: string }[] = [
   // A — fonction donnée
   { id: "jetEau", label: "A · Jet d'eau (fonction donnée)" },
-  { id: "consommationCarburant", label: "A · Consommation de carburant (fonction donnée)" },
+  { id: "consommationCarburant", label: "A · Carburant consommé (fonction donnée)" },
   { id: "populationPoissons", label: "A · Poissons d'un étang (fonction donnée)" },
   // B — construction géométrique
-  { id: "rectanglePerimetre", label: "B · Rectangle de périmètre fixé (fonction à écrire)" },
-  { id: "enclosAdosseMur", label: "B · Enclos contre un mur (fonction à écrire)" },
-  { id: "triangleRectangleCathetes", label: "B · Triangle rectangle (fonction à écrire)" },
-  { id: "cerfVolantDiagonales", label: "B · Cerf-volant (fonction à écrire)" },
-  { id: "facadeMaisonToit", label: "B · Façade de maison (fonction à écrire)" },
+  { id: "rectanglePerimetre", label: "B · Rectangle de périmètre fixé" },
+  { id: "enclosAdosseMur", label: "B · Enclos contre un mur" },
+  { id: "triangleRectangleCathetes", label: "B · Triangle rectangle" },
+  { id: "cerfVolantDiagonales", label: "B · Cerf-volant" },
+  { id: "facadeMaisonToit", label: "B · Façade de maison" },
   // C — problèmes de nombres classiques
   { id: "produitEntiersConsecutifs", label: "C · Produit de deux entiers consécutifs" },
   { id: "carreMoinsNombre", label: "C · Carré d'un nombre moins ce nombre" },

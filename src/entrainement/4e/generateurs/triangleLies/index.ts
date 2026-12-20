@@ -32,7 +32,7 @@ export const CATALOGUE_FAMILLES: EntreeCatalogueTriangleLies[] = [
   { id: "distanceInaccessible", label: "Distance entre deux points inaccessibles" },
   { id: "terrainSportif", label: "Aire d'un terrain sportif" },
   { id: "inclinaisonCable", label: "Longueur du câble d'une grue" },
-  { id: "hauteurArbre", label: "Hauteur d'un arbre (avec un repère)" },
+  { id: "hauteurArbre", label: "Hauteur d'un arbre, avec un repère" },
   { id: "sectionFalaise", label: "Aire d'une paroi rocheuse" },
   { id: "naviresConvergents", label: "Distance entre deux navires" },
   { id: "randonneursSommet", label: "Distance entre deux randonneurs" },

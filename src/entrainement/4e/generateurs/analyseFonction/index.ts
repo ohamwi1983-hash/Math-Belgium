@@ -81,7 +81,7 @@ export const CATALOGUE_VARIANTES: VarianteAnalyseFonction[] = [
   { id: "mise_en_evidence", label: "Mise en évidence de x" },
   { id: "binome_conjugue", label: "Différence de deux carrés" },
   { id: "produit_remarquable", label: "Carré parfait" },
-  { id: "irreductible", label: "Non factorisable (aucun zéro)" },
+  { id: "irreductible", label: "Non factorisable, sans zéro" },
 ];
 
 const CONSTRUCTEURS_PAR_ID: Record<VarianteAnalyseFonctionId, () => Omit<Exercice, "formeAffichage">> = {
