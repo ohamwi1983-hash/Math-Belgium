@@ -107,7 +107,7 @@ export const CATALOGUE_VARIANTES: { id: VarianteDetectiveDerivees; label: string
   { id: "racineOubliee", label: "Extremums — « x² = k² ⇒ x = k »" },
   { id: "sansChangement", label: "Extremums — zéro de f′ sans changement de signe" },
   // Copie 5e (6h) : support AJOUTÉ EN FIN (indice 8), codes 0–7 et tirage libre de l'adaptateur inchangés.
-  { id: "puissanceRationnelle", label: "Tangente — « (x^r)′ = x^(r−1) », facteur r oublié" },
+  { id: "puissanceRationnelle", label: "Tangente — « (xʳ)′ = xʳ⁻¹ », facteur r oublié" },
 ];
 
 /** Les huit variantes de 5gen72 (tirage libre de l'adaptateur et des codes, inchangé). */

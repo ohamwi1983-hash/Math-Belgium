@@ -110,5 +110,5 @@ export const adaptateurEvaluationDerivabilite: AdaptateurFeuilleExercices<E> = {
   enoncePapier,
   profilInstance: profilDerivabilite,
   libelleCasParticulier: LIBELLE_CAS_DERIVABILITE,
-  groupesVerdict: [{ id: "groupe_derivabilite", label: "Dérivable, point anguleux, tangente verticale ou pas continue (tiré au hasard)", variantes: ["morceauxDerivable", "morceauxAnguleux", "morceauxDiscontinu", "absolue", "racine"] }],
+  groupesVerdict: [{ id: "groupe_derivabilite", label: "Dérivable ou non en a (au hasard)", variantes: ["morceauxDerivable", "morceauxAnguleux", "morceauxDiscontinu", "absolue", "racine"] }],
 };

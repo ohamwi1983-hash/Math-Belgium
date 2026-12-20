@@ -271,7 +271,7 @@ function construireGeometrique(): ExerciceTroisTermes {
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteTroisTermes; label: string }[] = [
   { id: "arithmetique", label: "Suite arithmétique : 2b = a + c" },
-  { id: "geometrique", label: "Suite géométrique : b² = a·c (0, 1 ou 2 valeurs de x)" },
+  { id: "geometrique", label: "Suite géométrique : b² = a·c" },
 ];
 
 export function construireAvecVarianteId(id: IdVarianteTroisTermes): ExerciceTroisTermes {

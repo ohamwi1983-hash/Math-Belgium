@@ -15,16 +15,16 @@ const FAMILLES: FamilleDomaineDefinition[] = ["rationnelle", "irrationnelleSimpl
  * pas le tirage libre, qui reste pondéré par famille. */
 export const CATALOGUE_FAMILLES: { id: string; label: string }[] = [
   { id: "rationnelle", label: "Rationnelle" },
-  { id: "irrationnelleSimple", label: "Irrationnelle simple" },
-  { id: "racineSurFraction", label: "Racine sur fraction" },
-  { id: "fractionSousRacine", label: "Fraction sous racine (bonus)" },
-  { id: "pasDeCE", label: "Pas de CE" },
+  { id: "irrationnelleSimple", label: "Racine carrée" },
+  { id: "racineSurFraction", label: "Quotient avec une racine" },
+  { id: "fractionSousRacine", label: "Fraction sous une racine" },
+  { id: "pasDeCE", label: "Aucune condition d'existence" },
   { id: "racineImpaireDenominateur", label: "Racine impaire au dénominateur" },
-  { id: "rationnelle-jamaisNul", label: "Rationnelle — dénominateur jamais nul" },
-  { id: "irrationnelle-coefNegatif", label: "Irrationnelle — coefficient négatif (sens inversé)" },
-  { id: "racineSurFraction-strict", label: "Racine sur fraction — N/√D (condition stricte)" },
-  { id: "racineSurFraction-exclusionDedans", label: "Racine sur fraction — √N/D, exclusion dans l'intervalle" },
-  { id: "racineImpaire-deltaNegatif", label: "Racine impaire — Δ < 0 (dénominateur jamais nul)" },
+  { id: "rationnelle-jamaisNul", label: "Rationnelle, dénominateur jamais nul" },
+  { id: "irrationnelle-coefNegatif", label: "Racine carrée, coefficient négatif" },
+  { id: "racineSurFraction-strict", label: "Quotient N/√D : condition stricte" },
+  { id: "racineSurFraction-exclusionDedans", label: "Quotient √N/D, valeur exclue dans l'intervalle" },
+  { id: "racineImpaire-deltaNegatif", label: "Racine impaire au dénominateur, Δ < 0" },
 ];
 
 const SOUS_CAS: Record<string, () => ExerciceDomaineDefinition> = {

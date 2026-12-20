@@ -21,9 +21,9 @@ export type VarianteEF = "duplication" | "simpson" | "secondDegre" | "homogene";
 
 export const CATALOGUE_VARIANTES: { id: VarianteEF; label: string }[] = [
   { id: "duplication", label: "Angle double : sin 2x et mise en évidence" },
-  { id: "simpson", label: "Formules de Simpson (somme en produit)" },
+  { id: "simpson", label: "Formules de Simpson" },
   { id: "secondDegre", label: "Second degré en sin x ou cos x" },
-  { id: "homogene", label: "Équation homogène (t = tan x)" },
+  { id: "homogene", label: "Équation homogène en sin x et cos x" },
 ];
 
 export interface ExerciceEF {

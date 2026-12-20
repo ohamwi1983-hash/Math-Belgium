@@ -13,9 +13,9 @@ import { choisir, entier, rat } from "../../../5e-4h/moteur5e/trigExact";
  */
 
 export const CATALOGUE_VARIANTES: { id: VarianteSinusoidePoints; label: string }[] = [
-  { id: "positif", label: "A > 0 (abscisses en π)" },
+  { id: "positif", label: "A > 0, abscisses en π" },
   { id: "negatif", label: "A < 0 : courbe retournée" },
-  { id: "sansPi", label: "Période sans π (ω multiple de π)" },
+  { id: "sansPi", label: "ω multiple de π : période sans π" },
 ];
 
 const PHIS = [-3, -2, -1, 1, 2, 3, 4].map((k) => rat(k, 4));

@@ -21,7 +21,7 @@ export type CasIC = "arc" | "point" | "tout" | "aucun";
 
 export const CATALOGUE_VARIANTES: { id: VarianteIC; label: string }[] = [
   { id: "remarquable", label: "sin ou cos, valeur remarquable" },
-  { id: "approche", label: "sin ou cos, valeur décimale (arrondis)" },
+  { id: "approche", label: "sin ou cos, valeur décimale" },
   { id: "tangente", label: "tan" },
   { id: "special", label: "Toujours vraie, impossible ou un seul point" },
 ];

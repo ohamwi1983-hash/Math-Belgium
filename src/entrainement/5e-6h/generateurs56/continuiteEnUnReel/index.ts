@@ -48,7 +48,7 @@ export interface ExerciceContinuite {
 }
 
 export const CATALOGUE_VARIANTES: { id: VarianteContinuite; label: string }[] = [
-  { id: "morceaux", label: "Fonction définie par morceaux : les deux expressions se rejoignent-elles ?" },
+  { id: "morceaux", label: "Fonction par morceaux : raccord en a ?" },
   { id: "pointIsole", label: "Valeur isolée en a : la limite est-elle égale à f(a) ?" },
   { id: "horsDomaine", label: "Le réel a n'est pas dans le domaine" },
 ];

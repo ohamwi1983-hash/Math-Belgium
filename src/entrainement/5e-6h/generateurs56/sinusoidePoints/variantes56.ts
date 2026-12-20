@@ -23,7 +23,7 @@ export type ExerciceSinusoidePoints56 = ExerciceSinusoidePoints & {
 export const CATALOGUE_VARIANTES_56 = [
   ...CATALOGUE_VARIANTES,
   { id: "cosinus", label: "Cosinus : A cos(ωx + φ) + b" },
-  { id: "unites", label: "Période en unités (T = 4, 12 ou 24)" },
+  { id: "unites", label: "Période en unités : T = 4, 12 ou 24" },
 ];
 
 export const estCos56 = (e: ExerciceSinusoidePoints): boolean => !!(e as ExerciceSinusoidePoints56).cos56;

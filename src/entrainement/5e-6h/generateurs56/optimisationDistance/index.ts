@@ -87,10 +87,10 @@ function donneesStation(): Record<string, number> {
 export const CATALOGUE_VARIANTES: { id: IdCatalogueOptimisationDistance; label: string }[] = [
   { id: "pointRacine", label: "Point de y = √(kx) le plus proche d'un point de l'axe" },
   { id: "pointHyperbole", label: "Point de y = k/x le plus proche de l'origine" },
-  { id: "sauveteur", label: "Sauveteur : course puis nage (temps minimal)" },
-  { id: "cable", label: "Câble passant par la rive (longueur minimale)" },
+  { id: "sauveteur", label: "Sauveteur : course puis nage" },
+  { id: "cable", label: "Câble le plus court passant par la rive" },
   // Copie 5e (6h) : variante AJOUTÉE EN FIN (indice 4), codes 0–3 et tirage libre de l'adaptateur inchangés.
-  { id: "station", label: "Station d'épuration au bord d'une route (manuel)" },
+  { id: "station", label: "Station d'épuration au bord d'une route" },
 ];
 
 /** Les quatre variantes de 5gen71 (tirage libre de l'adaptateur et des codes, inchangé). */

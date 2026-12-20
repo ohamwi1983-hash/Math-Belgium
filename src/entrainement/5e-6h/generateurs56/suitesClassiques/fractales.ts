@@ -33,8 +33,8 @@ export interface ExerciceSierpinski {
 export type ExerciceFractale = ExerciceKoch | ExerciceSierpinski;
 
 export const CATALOGUE_FRACTALES = [
-  { id: "koch", label: "Fractales : flocon de von Koch (côtés, périmètre, aire limite)" },
-  { id: "sierpinski", label: "Fractales : triangle de Sierpinski (triangles, aire, périmètre, limites)" },
+  { id: "koch", label: "Fractale : flocon de von Koch" },
+  { id: "sierpinski", label: "Fractale : triangle de Sierpinski" },
 ];
 
 export function estFractale(x: unknown): x is ExerciceFractale {

@@ -82,8 +82,8 @@ function construireDepuisContexte(contexte: ContexteSuiteRecurrenteAffine): Exer
  * (`?code=`) ; mêmes ids/libellés que le sélecteur de l'appli. Jamais les 60 contextes (catalogue
  * trop gros pour l'URL du payload `/admin`). */
 export const CATALOGUE_REGIMES_SUITE_RECURRENTE_AFFINE: { id: RegimeSuiteRecurrenteAffine; label: string }[] = [
-  { id: "convergent", label: "Convergente (|a| < 1)" },
-  { id: "divergent", label: "Divergente (|a| ≥ 1)" },
+  { id: "convergent", label: "|a| < 1 : suite convergente" },
+  { id: "divergent", label: "|a| ≥ 1 : suite divergente" },
 ];
 
 /** Force le régime (convergent/divergent) — tire un contexte au hasard parmi ceux de ce régime,

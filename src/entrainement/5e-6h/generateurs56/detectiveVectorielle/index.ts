@@ -36,14 +36,14 @@ export interface ExerciceDV extends ExerciceDetective56 {
 }
 
 export const CATALOGUE_VARIANTES: { id: VarianteDV; label: string }[] = [
-  { id: "ordreAB", label: "Composantes — « origine − extrémité »" },
-  { id: "coteOubliee", label: "Distance — la cote oubliée" },
-  { id: "colineariteDeux", label: "Alignement — deux composantes seulement" },
-  { id: "coplanariteTroisieme", label: "Coplanarité — troisième équation non vérifiée" },
-  { id: "travailSinus", label: "Travail d'une force — sinus au lieu du cosinus" },
-  { id: "angleSupplementaire", label: "Angle en B — vecteurs AB et BC (180° − B)" },
-  { id: "orthoParColinearite", label: "Orthogonalité — testée comme une colinéarité" },
-  { id: "alKashiSigne", label: "Al Kashi — « + 2bc cos A »" },
+  { id: "ordreAB", label: "Composantes : « origine − extrémité »" },
+  { id: "coteOubliee", label: "Distance : la cote oubliée" },
+  { id: "colineariteDeux", label: "Alignement : deux composantes seulement" },
+  { id: "coplanariteTroisieme", label: "Coplanarité : troisième équation non vérifiée" },
+  { id: "travailSinus", label: "Travail d'une force : sinus au lieu du cosinus" },
+  { id: "angleSupplementaire", label: "Angle en B : vecteurs AB et BC" },
+  { id: "orthoParColinearite", label: "Orthogonalité : testée comme une colinéarité" },
+  { id: "alKashiSigne", label: "Al Kashi : « + 2bc cos A »" },
 ];
 
 const nonNul = (a: number, b: number) => {

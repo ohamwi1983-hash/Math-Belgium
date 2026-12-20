@@ -121,7 +121,7 @@ export const CATALOGUE_VARIANTES: { id: VarianteCredit; label: string }[] = [
   { id: "mensualite", label: "Mensualité et coût du crédit" },
   { id: "montantEmprunte", label: "Montant empruntable" },
   { id: "tableau", label: "Deux lignes du tableau d'amortissement" },
-  { id: "amortissementConstant", label: "Amortissement constant (suites arithmétiques)" },
+  { id: "amortissementConstant", label: "Amortissement constant" },
 ];
 
 export function construireAvecVarianteId(id: string): ExerciceCredit {

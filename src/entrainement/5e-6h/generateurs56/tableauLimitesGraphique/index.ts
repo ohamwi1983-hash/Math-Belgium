@@ -137,7 +137,7 @@ function intrus(s: Situation, type: TypeIntrus): Intrus | null {
 
 export const CATALOGUE_VARIANTES: { id: VarianteTableauLimites; label: string }[] = [
   { id: "ahAv", label: "Une asymptote verticale et une horizontale" },
-  { id: "deuxAh", label: "Deux asymptotes horizontales (en −∞ et en +∞)" },
+  { id: "deuxAh", label: "Deux asymptotes horizontales différentes" },
   { id: "aoAv", label: "Une asymptote verticale et une oblique" },
   { id: "deuxAv", label: "Deux asymptotes verticales et une horizontale" },
   // Copie 5e (6h) : variante AJOUTÉE EN FIN (indice 4), codes 0–3 inchangés.

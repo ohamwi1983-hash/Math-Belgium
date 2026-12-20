@@ -23,7 +23,7 @@ import type { V3 } from "../communVectorielle";
 import { add, cross, egauxV, mul, v3 } from "../communVectorielle";
 
 export const CATALOGUE_VARIANTES: { id: string; label: string }[] = [
-  { id: "demi", label: "Avec un coefficient ½ (milieu, centre)" },
+  { id: "demi", label: "Avec un coefficient ½" },
   { id: "entiers", label: "Coefficients ±1 et un coefficient négatif" },
 ];
 

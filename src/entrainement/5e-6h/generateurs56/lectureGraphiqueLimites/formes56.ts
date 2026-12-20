@@ -33,7 +33,7 @@ export interface ExerciceFormes {
 }
 
 export const CATALOGUE_FORMES = [
-  { id: "formes-coteFini", label: "Formes du manuel : limite finie d'un côté (point vide), AV de l'autre" },
+  { id: "formes-coteFini", label: "Formes du manuel : point vide et asymptote verticale" },
   { id: "formes-tangente", label: "Formes du manuel : fonction tangente près de ±π/2" },
   { id: "formes-trou", label: "Formes du manuel : point vide et point plein en a" },
 ];

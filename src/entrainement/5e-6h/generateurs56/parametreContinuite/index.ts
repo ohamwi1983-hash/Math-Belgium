@@ -50,9 +50,9 @@ export interface ExerciceParametre {
 }
 
 export const CATALOGUE_VARIANTES: { id: VarianteParametre; label: string }[] = [
-  { id: "lineaire", label: "Équation du premier degré en a (aucune ou une valeur)" },
-  { id: "quadratique", label: "(ax)² d'un côté : équation du second degré en a (0, 1 ou 2 valeurs)" },
-  { id: "sinus", label: "Limite avec sin(nx) ⁄ x : équation en a (0, 1 ou 2 valeurs)" },
+  { id: "lineaire", label: "Équation du premier degré en a" },
+  { id: "quadratique", label: "(ax)² d'un côté : équation du second degré en a" },
+  { id: "sinus", label: "Limite avec sin(nx) ⁄ x : équation en a" },
 ];
 
 const nonNul = (a: number, b: number) => {

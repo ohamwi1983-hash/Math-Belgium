@@ -22,7 +22,7 @@ import { det, ent, entNonNul, melanger, parmi, selonPoids } from "../communSyste
 export type FamilleCF = "cofacteur" | "developpement" | "ordre4";
 export const CATALOGUE_VARIANTES: { id: FamilleCF; label: string }[] = [
   { id: "cofacteur", label: "Mineur et cofacteur d'un terme" },
-  { id: "developpement", label: "Développer un déterminant d'ordre 3 selon la rangée la plus pratique" },
+  { id: "developpement", label: "Développer un déterminant d'ordre 3" },
   { id: "ordre4", label: "Déterminant d'ordre 4 par les cofacteurs" },
 ];
 

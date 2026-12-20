@@ -45,8 +45,8 @@ export interface ExerciceRacine {
 export type ExerciceDiscussion = ExerciceRationnelle | ExerciceRacine;
 
 export const CATALOGUE_VARIANTES: { id: VarianteDiscussion; label: string }[] = [
-  { id: "rationnelle", label: "Fonction rationnelle : valeur critique de r (0 ⁄ 0 ou ±∞)" },
-  { id: "racine", label: "Racines carrées : √(r²) = |r|, forme 0 ⁄ 0 selon le signe de r" },
+  { id: "rationnelle", label: "Fonction rationnelle : valeur critique de r" },
+  { id: "racine", label: "Racines carrées : √(r²) = |r| selon le signe de r" },
 ];
 
 const nonNul = (a: number, b: number) => {

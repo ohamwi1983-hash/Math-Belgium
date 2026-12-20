@@ -45,8 +45,8 @@ export interface ExerciceFormeSinus {
 export const CATALOGUE_VARIANTES: { id: VarianteFormeSinus; label: string }[] = [
   { id: "cosinus", label: "A cos(ωx + ψ) + b → forme sinus" },
   { id: "moinsCosinus", label: "b − A cos(ωx + ψ) → forme sinus" },
-  { id: "moinsSinus", label: "−A sin(ωx + ψ) + b → forme sinus (A > 0)" },
-  { id: "factorisee", label: "A sin(ω(x − h)) + b (écriture du manuel) → forme développée" },
+  { id: "moinsSinus", label: "−A sin(ωx + ψ) + b → forme sinus" },
+  { id: "factorisee", label: "A sin(ω(x − h)) + b → forme développée" },
   { id: "grandeRoue", label: "Grande roue h(t) = b − A cos(πt/D) → forme sinus" },
 ];
 

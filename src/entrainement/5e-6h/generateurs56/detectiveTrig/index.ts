@@ -99,7 +99,7 @@ function avecOptions(d: DonneesDetectiveTrig): ExerciceDetectiveTrig {
  * (`retiree: true`, jamais montrées ni tirées) pour les indices des `?code=` ; un code d'une variante retirée rouvre
  * un tirage libre. Quatre supports AJOUTÉS EN FIN. */
 export const CATALOGUE_VARIANTES: { id: VarianteDetectiveTrig; label: string; retiree?: boolean }[] = [
-  { id: "secteur", label: "Aire d'un secteur (conversion en radians)" },
+  { id: "secteur", label: "Aire d'un secteur, conversion en radians" },
   { id: "parametres", label: "Abscisse d'un maximum d'une sinusoïde" },
   { id: "equation", label: "(retirée : équation sin(2x) = c ou cos(2x) = c)", retiree: true },
   { id: "produit", label: "(retirée : produit nul avec une tangente)", retiree: true },

@@ -10,11 +10,11 @@ import type { ExerciceModelisation56, Famille56 } from "./variantes56";
  * d'écrans (`variantes56.ts`), comme la roue foraine. Tirage libre (appli ET papier) : les cinq à parts égales.
  */
 export const CATALOGUE_56GEN39: { id: TechniquePhase1 | Famille56; label: string }[] = [
-  { id: "b1", label: "Grande roue (A, b, ω ; φ littéral)" },
-  { id: "b2", label: "Maximum, minimum et un extremum connu, puis une valeur du modèle" },
+  { id: "b1", label: "Grande roue" },
+  { id: "b2", label: "Maximum, minimum et instant d'un extremum" },
   { id: "b3", label: "Deux points de la courbe" },
-  { id: "donnee", label: "Fonction donnée en cosinus : la réécrire en A sin(ωt + φ) + b" },
-  { id: "roueForaine", label: "Roue foraine : tours par heure, départ en bas, tableau de valeurs" },
+  { id: "donnee", label: "Modèle en cosinus à réécrire en sinus" },
+  { id: "roueForaine", label: "Roue foraine : tours par heure, départ en bas" },
 ];
 
 export type Exercice56gen39 = ExerciceModelisationSinusoide | ExerciceModelisation56;

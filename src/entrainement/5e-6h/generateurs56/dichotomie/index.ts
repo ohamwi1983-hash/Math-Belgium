@@ -48,8 +48,8 @@ export interface ExerciceDicho {
 }
 
 export const CATALOGUE_VARIANTES: { id: VarianteDicho; label: string }[] = [
-  { id: "polynome", label: "Polynôme (comme l'exploration 3)" },
-  { id: "trigo", label: "Fonction trigonométrique (angles en radians)" },
+  { id: "polynome", label: "Polynôme" },
+  { id: "trigo", label: "Fonction trigonométrique" },
 ];
 
 const cbrt = (x: number) => Math.sign(x) * Math.abs(x) ** (1 / 3);

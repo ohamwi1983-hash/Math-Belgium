@@ -134,9 +134,9 @@ export function genererRoueForaine(): ExerciceModelisation56 {
 }
 
 export const CATALOGUE_56: { id: Famille56; label: string }[] = [
-  { id: "b2", label: "Maximum, minimum et un extremum connu, puis une valeur du modèle" },
-  { id: "donnee", label: "Fonction donnée en cosinus : la réécrire en A sin(ωt + φ) + b" },
-  { id: "roueForaine", label: "Roue foraine : tours par heure, départ en bas, tableau de valeurs" },
+  { id: "b2", label: "Maximum, minimum et instant d'un extremum" },
+  { id: "donnee", label: "Modèle en cosinus à réécrire en sinus" },
+  { id: "roueForaine", label: "Roue foraine : tours par heure, départ en bas" },
 ];
 
 export function genererFamille56(id: Famille56): ExerciceModelisation56 {

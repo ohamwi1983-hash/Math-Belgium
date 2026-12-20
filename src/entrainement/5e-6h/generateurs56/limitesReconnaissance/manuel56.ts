@@ -45,7 +45,7 @@ export interface ExerciceLimiteManuel {
   source?: string;
 }
 
-export const CATALOGUE_MANUEL = [{ id: "manuel", label: "Fonctions du manuel 5e (6h) : polynôme, k/0, 0/0 (double simplification)" }];
+export const CATALOGUE_MANUEL = [{ id: "manuel", label: "Fonctions du manuel : polynôme, k/0, 0/0" }];
 
 export function estLimiteManuel(x: unknown): x is ExerciceLimiteManuel {
   return !!x && (x as ExerciceLimiteManuel).famille56 === "limitesManuel";

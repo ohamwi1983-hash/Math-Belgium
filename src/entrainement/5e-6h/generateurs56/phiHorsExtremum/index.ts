@@ -189,13 +189,13 @@ function construire(variante: VariantePhi, mode: ModePhi, sens: SensDepart): Exe
 /** Variantes d'origine (5gen54) : tirage libre de l'adaptateur et des `?code=` libres, inchangé. */
 const CATALOGUE_ORIGINE: { id: IdVariantePhi; label: string }[] = [
   { id: "roue", label: "Roue : rayon, hauteur de l'axe, durée d'un tour" },
-  { id: "extremes", label: "Valeurs extrêmes et période données (marée, ressort, lac)" },
+  { id: "extremes", label: "Valeurs extrêmes et période données" },
 ];
 
 /** 5e (6h) : « roueForaine » AJOUTÉE EN FIN (indices 0–1 et `?code=` d'origine inchangés). */
 export const CATALOGUE_VARIANTES: { id: IdVariantePhi; label: string }[] = [
   ...CATALOGUE_ORIGINE,
-  { id: "roueForaine", label: "Roue foraine : diamètre, sommet, tours par heure, angle de départ en degrés" },
+  { id: "roueForaine", label: "Roue foraine : angle de départ en degrés" },
 ];
 
 export function construireAvecVarianteId(id: IdVariantePhi): ExercicePhiHorsExtremum {

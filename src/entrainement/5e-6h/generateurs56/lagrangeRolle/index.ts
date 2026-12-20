@@ -27,8 +27,8 @@ import { casesL } from "../communContinuite";
 export type VarianteLagrange = "hypotheses" | "trouverC" | "rolle" | "contexte";
 
 export const CATALOGUE_VARIANTES: { id: VarianteLagrange; label: string }[] = [
-  { id: "hypotheses", label: "Le théorème s'applique-t-il ? (continue sur [a ; b], dérivable sur ]a ; b[)" },
-  { id: "trouverC", label: "Trouver c : tangente parallèle à la sécante (Lagrange)" },
+  { id: "hypotheses", label: "Le théorème s'applique-t-il ?" },
+  { id: "trouverC", label: "Lagrange : tangente parallèle à la sécante" },
   { id: "rolle", label: "Rolle : f(a) = f(b), tangente horizontale" },
   { id: "contexte", label: "En contexte : toboggan, TGV, voiture" },
 ];

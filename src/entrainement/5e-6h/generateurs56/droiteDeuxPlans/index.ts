@@ -25,7 +25,7 @@ import { colineaires, cross, ent, maxAbs, nbZeros, orthogonalA, parmi, planPar, 
 
 export type FamilleDP = "systeme" | "planRepere" | "orthogonale";
 export const CATALOGUE_VARIANTES: { id: FamilleDP; label: string }[] = [
-  { id: "systeme", label: "Des équations cartésiennes aux équations paramétriques (z = λ)" },
+  { id: "systeme", label: "Des équations cartésiennes aux paramétriques" },
   { id: "planRepere", label: "Intersection d'un plan et d'un plan du repère" },
   { id: "orthogonale", label: "Droite perpendiculaire à un plan, par un point" },
 ];

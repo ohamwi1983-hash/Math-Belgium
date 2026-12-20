@@ -61,7 +61,7 @@ export function construire(variante: VarianteGraphiqueDerivee): ExerciceGraphiqu
 
 export const CATALOGUE_VARIANTES: { id: VarianteGraphiqueDerivee; label: string }[] = [
   { id: "deuxZeros", label: "Parabole : f′ s'annule deux fois en changeant de signe" },
-  { id: "zeroDouble", label: "Parabole : f′ s'annule sans changer de signe (palier)" },
+  { id: "zeroDouble", label: "Parabole : f′ s'annule sans changer de signe" },
   { id: "sansZero", label: "Parabole : f′ ne s'annule pas" },
   { id: "cubique", label: "Cubique : un zéro double et un zéro simple" },
   // 5e (6h) : ajoutée en fin de catalogue (chantier D1).

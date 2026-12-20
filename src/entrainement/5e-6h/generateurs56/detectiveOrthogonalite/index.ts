@@ -40,13 +40,13 @@ export interface ExerciceDO extends ExerciceDetective56 {
 }
 
 export const CATALOGUE_VARIANTES: { id: VarianteDO; label: string }[] = [
-  { id: "uneSeuleDroite", label: "Droite ⟂ plan — une seule droite du plan" },
+  { id: "uneSeuleDroite", label: "Droite ⟂ plan : une seule droite du plan" },
   { id: "parallelesEspace", label: "Deux perpendiculaires à une même droite dites parallèles" },
   { id: "gauchesOrthogonales", label: "« Gauches, donc orthogonales »" },
-  { id: "plansSansDroite", label: "Plans ⟂ — deux droites perpendiculaires, une par plan" },
+  { id: "plansSansDroite", label: "Plans ⟂ : deux droites perpendiculaires, une par plan" },
   { id: "distanceOblique", label: "Distance point–plan mesurée sur une oblique" },
   { id: "perpendiculaireCommune", label: "Perpendiculaire commune mal choisie" },
-  { id: "planMediateur", label: "Plan médiateur — un point pas à égale distance" },
+  { id: "planMediateur", label: "Plan médiateur : un point pas à égale distance" },
 ];
 
 export function construire(variante: VarianteDO): ExerciceDO {

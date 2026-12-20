@@ -29,7 +29,7 @@ export type FamilleTF = "angle" | "poids" | "pente" | "composantes";
 
 export const CATALOGUE_VARIANTES: { id: FamilleTF; label: string }[] = [
   { id: "angle", label: "Force et déplacement font un angle" },
-  { id: "poids", label: "Travail du poids (montée, descente)" },
+  { id: "poids", label: "Travail du poids en montée ou en descente" },
   { id: "pente", label: "Sur une pente" },
   { id: "composantes", label: "Force et déplacement en composantes" },
 ];

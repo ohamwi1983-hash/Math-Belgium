@@ -293,11 +293,11 @@ export function genererExerciceContexteEconomique(): ExerciceContexteEconomique 
 // ============================================================================
 
 export const CATALOGUE_VARIANTES: { id: string; label: string }[] = [
-  { id: "A-degre2", label: "Famille A — coût degré 2 (coût moyen minimal)" },
-  { id: "A-degre3-extremum", label: "Famille A — coût degré 3 (coût marginal minimal, valeurs exactes)" },
-  { id: "A-degre3-sans-extremum", label: "Famille A — coût degré 3 (coût marginal minimal, calculatrice)" },
-  { id: "B", label: "Famille B — bénéfice maximum" },
-  { id: "bonus", label: "Bonus — dichotomie (coût moyen)" },
+  { id: "A-degre2", label: "Famille A — coût de degré 2" },
+  { id: "A-degre3-extremum", label: "Famille A — coût de degré 3, valeurs exactes" },
+  { id: "A-degre3-sans-extremum", label: "Famille A — coût de degré 3, à la calculatrice" },
+  { id: "B", label: "Famille B — bénéfice maximal" },
+  { id: "bonus", label: "Coût moyen par dichotomie" },
 ];
 
 export function construireAvecVarianteId(id: string): ExerciceContexteEconomique {

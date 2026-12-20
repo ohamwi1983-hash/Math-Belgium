@@ -123,7 +123,7 @@ export const CATALOGUE_VARIANTES: { id: VarianteDerivabilite; label: string }[] 
   { id: "racine", label: "Racine c√(x − a) + b : tangente verticale" },
   // 5e (6h) : ajoutées en fin de catalogue (chantier D1).
   { id: "absolueCarre", label: "Valeur absolue c|x² − r²| + b : point anguleux" },
-  { id: "rebroussement", label: "Racine d'une valeur absolue c√|x − a| + b : point de rebroussement" },
+  { id: "rebroussement", label: "Racine c√|x − a| + b : point de rebroussement" },
   { id: "produitAbsolue", label: "Produit c(x − a)|x − a| + mx + p : dérivable" },
 ];
 

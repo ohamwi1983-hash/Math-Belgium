@@ -521,22 +521,22 @@ export function genererExerciceAssociationLibre(): ExerciceAssociation {
 }
 
 export const CATALOGUE_FAMILLES: { id: string; label: string }[] = [
-  { id: "grapheDerivee-3", label: "A — Graphe f ↔ graphe f' (3 éléments)" },
-  { id: "grapheDerivee-5", label: "A — Graphe f ↔ graphe f' (5 éléments)" },
-  { id: "grapheVerbal-3", label: "B — Graphe f ↔ énoncé verbal (3 éléments)" },
-  { id: "grapheVerbal-5", label: "B — Graphe f ↔ énoncé verbal (5 éléments)" },
-  { id: "symbolique-3", label: "C — f ↔ f' symbolique (3 éléments)" },
-  { id: "symbolique-5", label: "C — f ↔ f' symbolique (5 éléments)" },
-  { id: "grapheDeriveeAvancee-mixte", label: "A avancé — mixte (aléatoire)" },
-  { id: "grapheDeriveeAvancee-angulaire", label: "A avancé — point anguleux (catégorie 1)" },
-  { id: "grapheDeriveeAvancee-cuspide", label: "A avancé — point de rebroussement (catégorie 1)" },
-  { id: "grapheDeriveeAvancee-tangenteVerticale", label: "A avancé — tangente verticale (catégorie 1)" },
-  { id: "grapheDeriveeAvancee-asymptoteVerticale", label: "A avancé — asymptote verticale (catégorie 2)" },
-  { id: "grapheDeriveeAvancee-discontinuite", label: "A avancé — discontinuité (catégorie 2)" },
-  { id: "grapheDeriveeAvancee-pointVide", label: "A avancé — point vide (catégorie 2)" },
+  { id: "grapheDerivee-3", label: "A — Courbes de f et f′, 3 à associer" },
+  { id: "grapheDerivee-5", label: "A — Courbes de f et f′, 5 à associer" },
+  { id: "grapheVerbal-3", label: "B — Courbe de f et description, 3 à associer" },
+  { id: "grapheVerbal-5", label: "B — Courbe de f et description, 5 à associer" },
+  { id: "symbolique-3", label: "C — Formules de f et f′, 3 à associer" },
+  { id: "symbolique-5", label: "C — Formules de f et f′, 5 à associer" },
+  { id: "grapheDeriveeAvancee-mixte", label: "Courbes de f et f′ : point délicat au hasard" },
+  { id: "grapheDeriveeAvancee-angulaire", label: "Courbes de f et f′ : point anguleux" },
+  { id: "grapheDeriveeAvancee-cuspide", label: "Courbes de f et f′ : point de rebroussement" },
+  { id: "grapheDeriveeAvancee-tangenteVerticale", label: "Courbes de f et f′ : tangente verticale" },
+  { id: "grapheDeriveeAvancee-asymptoteVerticale", label: "Courbes de f et f′ : asymptote verticale" },
+  { id: "grapheDeriveeAvancee-discontinuite", label: "Courbes de f et f′ : discontinuité" },
+  { id: "grapheDeriveeAvancee-pointVide", label: "Courbes de f et f′ : point vide" },
   // Lot C (G18) : AJOUTÉES EN FIN (codes imprimés des variantes précédentes inchangés).
-  { id: "grapheDeriveeVariee-4", label: "A — Graphe f ↔ graphe f′, rationnelles, racines, sinus (4 éléments)" },
-  { id: "grapheVerbalVarie-4", label: "B — Graphe f ↔ énoncé verbal, rationnelles, racines, sinus (4 éléments)" },
+  { id: "grapheDeriveeVariee-4", label: "A — Courbes de f et f′, fonctions variées" },
+  { id: "grapheVerbalVarie-4", label: "B — Courbe de f et description, fonctions variées" },
 ];
 
 export function construireAvecFamilleId(id: string): ExerciceAssociation {

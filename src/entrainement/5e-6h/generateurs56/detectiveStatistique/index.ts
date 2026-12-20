@@ -100,8 +100,8 @@ export const CATALOGUE_VARIANTES: { id: VarianteDetectiveStat; label: string }[]
   { id: "penteArrondie", label: "Mayer — pente arrondie avant de calculer b" },
   { id: "medianeMoyenne", label: "Point moyen — médianes au lieu des moyennes" },
   { id: "xyEchanges", label: "Moindres carrés — x̄ et ȳ échangés dans b" },
-  { id: "sxAuLieuSigma", label: "Corrélation — écarts-types divisés par n − 1 (Sx)" },
-  { id: "covSansN", label: "Corrélation — covariance sans diviser par n (r > 1)" },
+  { id: "sxAuLieuSigma", label: "Corrélation — écarts-types divisés par n − 1" },
+  { id: "covSansN", label: "Corrélation — covariance non divisée par n" },
   { id: "extrapolation", label: "Interprétation — extrapolation abusive" },
   { id: "causalite", label: "Interprétation — « donc x cause y »" },
 ];

@@ -16,7 +16,7 @@ import { BANQUE_QUIZ_LIMITES_ET_ASYMPTOTES } from "./banque";
 export const CATALOGUE_VARIANTES: { id: VarianteQuizLimites5e; label: string }[] = [
   { id: "operationsComposition", label: "Opérations sur les fonctions et composition" },
   { id: "gaucheDroiteExistence", label: "Gauche, droite et existence d'une limite" },
-  { id: "definitionsFormelles", label: "Définir une limite avec précision (ε et δ)" },
+  { id: "definitionsFormelles", label: "Définir une limite avec ε et δ" },
   { id: "sandwichComparaison", label: "Théorème du sandwich et comparaison" },
   { id: "operationsEtFormes", label: "Opérations sur les limites et formes indéterminées" },
   { id: "droiteAcheveeComposee", label: "Calculs dans la droite achevée et limite d'une composée" },
@@ -24,7 +24,7 @@ export const CATALOGUE_VARIANTES: { id: VarianteQuizLimites5e; label: string }[]
   { id: "limitesTrigonometriques", label: "Limites des fonctions trigonométriques" },
   { id: "asymptoteOblique", label: "Asymptote oblique" },
   { id: "fonctionsIrrationnelles", label: "Asymptotes des fonctions irrationnelles" },
-  { id: "lectureGraphique", label: "Limites et asymptotes — lecture graphique" },
+  { id: "lectureGraphique", label: "Limites et asymptotes : lecture graphique" },
   { id: "limitesEnContexte", label: "Limites et asymptotes en contexte" },
   { id: "etudeComplete", label: "Étude complète d'une fonction" },
   { id: "piegesClassiques", label: "Pièges classiques" },

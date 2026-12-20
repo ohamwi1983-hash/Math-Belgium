@@ -224,7 +224,7 @@ function avecOptions(d: DonneesDetectiveSuites): ExerciceDetectiveSuites {
 export const CATALOGUE_VARIANTES: { id: VarianteDetectiveSuites; label: string }[] = [
   { id: "arithmetique", label: "Suite arithmétique : somme de termes" },
   { id: "geometrique", label: "Suite géométrique : raison, terme, somme" },
-  { id: "pourcentage", label: "Évolution en pourcentage (contexte)" },
+  { id: "pourcentage", label: "Évolution en pourcentage" },
   { id: "convergence", label: "Somme infinie ou limite de P(n)/Q(n)" },
 ];
 

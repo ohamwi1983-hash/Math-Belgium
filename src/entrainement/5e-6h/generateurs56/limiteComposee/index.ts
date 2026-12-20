@@ -102,8 +102,8 @@ export type ExerciceComposee = ExerciceRacine | ExerciceTrigo | ExerciceUnCote |
 export const CATALOGUE_VARIANTES: { id: VarianteComposee; label: string }[] = [
   { id: "racine", label: "Racine d'une fonction rationnelle en +∞ ou −∞" },
   { id: "trigo", label: "Sinus ou cosinus d'une fonction qui tend vers un angle" },
-  { id: "unCote", label: "Racine définie d'un seul côté (limite à gauche ou à droite)" },
-  { id: "theoreme", label: "Peut-on appliquer le théorème ? (fonction définie par morceaux)" },
+  { id: "unCote", label: "Racine définie d'un seul côté" },
+  { id: "theoreme", label: "Fonction par morceaux : théorème applicable ?" },
 ];
 
 /* ------------------------------------------------------------------------------------------------

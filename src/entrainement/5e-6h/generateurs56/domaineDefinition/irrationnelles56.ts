@@ -37,10 +37,10 @@ export interface ExerciceIrr {
 }
 
 export const CATALOGUE_IRR = [
-  { id: "irr-deuxRacines", label: "Irrationnelles du manuel : deux racines (un radicande toujours positif)" },
+  { id: "irr-deuxRacines", label: "Irrationnelles du manuel : deux racines" },
   { id: "irr-affineRacine", label: "Irrationnelles du manuel : affine + racine d'un trinôme" },
-  { id: "irr-racineQuotient", label: "Irrationnelles du manuel : racine d'un quotient (tableau de signes)" },
-  { id: "irr-racineDenominateur", label: "Irrationnelles du manuel : racine au dénominateur (condition stricte)" },
+  { id: "irr-racineQuotient", label: "Irrationnelles du manuel : racine d'un quotient" },
+  { id: "irr-racineDenominateur", label: "Irrationnelles du manuel : racine au dénominateur" },
 ];
 
 export function estIrr(x: unknown): x is ExerciceIrr {

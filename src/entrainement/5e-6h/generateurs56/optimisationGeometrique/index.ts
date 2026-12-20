@@ -377,17 +377,17 @@ export function genererExerciceOptimisationLibre(): ExerciceOptimisation {
 }
 
 export const CATALOGUE_VARIANTES: CatalogueVarianteEntree[] = [
-  { id: "trapeze", label: "A. Trapèze isocèle (angle α, signe de A')" },
+  { id: "trapeze", label: "A. Trapèze isocèle" },
   { id: "cylindre", label: "B. Cylindre à volume fixé" },
-  { id: "cylindre-application", label: "B. Cylindre — bonus application numérique" },
-  { id: "margesA", label: "C(a). Marges — aire totale fixée, maximiser l'aire imprimée" },
-  { id: "margesB", label: "C(b). Marges — aire imprimée fixée, minimiser l'aire totale" },
-  { id: "fenetreA", label: "D(a). Fenêtre — périmètre fixé, maximiser l'aire" },
-  { id: "fenetreB", label: "D(b). Fenêtre — aire fixée, minimiser le périmètre" },
+  { id: "cylindre-application", label: "B. Cylindre : application numérique" },
+  { id: "margesA", label: "C(a). Marges, aire totale fixée : aire imprimée maximale" },
+  { id: "margesB", label: "C(b). Marges, aire imprimée fixée : aire totale minimale" },
+  { id: "fenetreA", label: "D(a). Fenêtre, périmètre fixé : aire maximale" },
+  { id: "fenetreB", label: "D(b). Fenêtre, aire fixée : périmètre minimal" },
   // Retirée (lot C) : elle recoupe 5gen69 (déterminer une fonction par des conditions) ; entrée
   // gardée pour que les indices et les codes imprimés restent valables.
-  { id: "cubique", label: "Hors tirage. Reconstruction d'un polynôme cubique", retiree: true },
-  { id: "boite", label: "E. Boîte sans couvercle — volume maximal" },
+  { id: "cubique", label: "Retrouver un polynôme du troisième degré", retiree: true },
+  { id: "boite", label: "E. Boîte sans couvercle : volume maximal" },
 ];
 
 export function construireAvecVarianteId(id: string): ExerciceOptimisation {

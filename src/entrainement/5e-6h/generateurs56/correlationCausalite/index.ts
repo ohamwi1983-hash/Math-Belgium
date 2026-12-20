@@ -18,7 +18,7 @@ export interface ExerciceCorrelationCausalite {
 }
 
 export const CATALOGUE_VARIANTES: { id: TypeExplication; label: string }[] = [
-  { id: "causeCommune", label: "Cause commune (troisième variable)" },
+  { id: "causeCommune", label: "Cause commune" },
   { id: "coincidence", label: "Coïncidence" },
   { id: "causaliteInverse", label: "Causalité inverse" },
   { id: "effetDecale", label: "Effet décalé dans le temps" },

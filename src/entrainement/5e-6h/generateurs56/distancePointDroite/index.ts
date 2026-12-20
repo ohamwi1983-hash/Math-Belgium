@@ -19,7 +19,7 @@ import { add, dot, maxAbs, mul, norme2, orthogonalA, parmi, pointAleatoire, selo
 
 export type FamilleDPD = "plan" | "symetrique";
 export const CATALOGUE_VARIANTES: { id: FamilleDPD; label: string }[] = [
-  { id: "plan", label: "Distance par le plan perpendiculaire (point de percée)" },
+  { id: "plan", label: "Distance par le plan perpendiculaire" },
   { id: "symetrique", label: "Projection et symétrique d'un point par rapport à une droite" },
 ];
 

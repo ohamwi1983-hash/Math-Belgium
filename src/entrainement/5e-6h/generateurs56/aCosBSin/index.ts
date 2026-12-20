@@ -16,9 +16,9 @@ import type { Serie } from "../communEquationsTrigo/series";
 export type VarianteACB = "remarquable" | "approche" | "aucune";
 
 export const CATALOGUE_VARIANTES: { id: VarianteACB; label: string }[] = [
-  { id: "remarquable", label: "Angles remarquables (valeurs exactes)" },
-  { id: "approche", label: "Coefficients entiers (valeurs arrondies)" },
-  { id: "aucune", label: "Aucune solution (c² > a² + b²)" },
+  { id: "remarquable", label: "Valeurs exactes : angles remarquables" },
+  { id: "approche", label: "Valeurs arrondies : coefficients entiers" },
+  { id: "aucune", label: "Aucune solution : c² > a² + b²" },
 ];
 
 export interface SerieACB extends Serie {

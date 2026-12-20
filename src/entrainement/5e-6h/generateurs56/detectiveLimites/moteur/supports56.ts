@@ -33,8 +33,8 @@ export const VARIANTES_56 = ["zeroFoisInfini", "polynomePole", "sinxSurX", "sign
 export const CATALOGUE_SUPPORTS_56 = [
   { id: "zeroFoisInfini" as const, label: "« 0 · ∞ = 0 »" },
   { id: "polynomePole" as const, label: "« Limite = f(p) » appliquée en un pôle" },
-  { id: "sinxSurX" as const, label: "sin u / u → 0 en 0 (confondu avec +∞)" },
-  { id: "signeMonome" as const, label: "Signe de xⁿ en −∞ (puissance paire ou impaire)" },
+  { id: "sinxSurX" as const, label: "« sin u / u → 0 » en 0, comme en +∞" },
+  { id: "signeMonome" as const, label: "Signe de xⁿ en −∞" },
 ];
 
 export function donnees56(v: string, entier: (a: number, b: number) => number, parmi: <T>(t: readonly T[]) => T, nonNul: (a: number, b: number) => number): Record<string, number> {

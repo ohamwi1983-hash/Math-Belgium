@@ -23,7 +23,7 @@ export const CATALOGUE_VARIANTES: { id: IdVarianteRationnel; label: string }[] =
   { id: "ecritures", label: "Fractions, puissances et écritures décimales" },
   { id: "expressions", label: "Expressions avec des racines" },
   { id: "constantes", label: "Trigonométrie, π et Φ" },
-  { id: "melange", label: "Mélange des quatre familles" },
+  { id: "melange", label: "Tout mélangé" },
 ];
 
 function construire(variante: VarianteRationnel): ExerciceRationnel {

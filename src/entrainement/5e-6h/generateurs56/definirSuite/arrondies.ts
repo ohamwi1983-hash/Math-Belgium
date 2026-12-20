@@ -54,7 +54,7 @@ export interface ExerciceArrondies {
   rang: number;
 }
 
-export const CATALOGUE_ARRONDIES = [{ id: "arrondies", label: "Données arrondies : raison environ (tableau de mesures)" }];
+export const CATALOGUE_ARRONDIES = [{ id: "arrondies", label: "Mesures arrondies : trouver la raison approchée" }];
 
 export function estArrondies(x: unknown): x is ExerciceArrondies {
   return !!x && (x as ExerciceArrondies).famille56 === "arrondies";

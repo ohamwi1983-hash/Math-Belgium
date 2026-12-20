@@ -46,7 +46,7 @@ export type VariantePP = "verifier" | "construire";
 
 export const CATALOGUE_VARIANTES: { id: VariantePP; label: string }[] = [
   { id: "verifier", label: "Ces deux plans sont-ils perpendiculaires ?" },
-  { id: "construire", label: "Le plan qui contient une droite et est perpendiculaire à un plan" },
+  { id: "construire", label: "Plan par une droite, perpendiculaire à un plan" },
 ];
 
 export interface ExercicePP {
