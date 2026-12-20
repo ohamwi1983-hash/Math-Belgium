@@ -651,9 +651,9 @@ export function scenes(o) {
       attendre: '.conc-generer',
       preparer: async (p) => {
         await pause(p, 1500)
-        await deplierPoint(p, /Propriétés du logarithme/)
+        await deplierPoint(p, /Calculer avec les logarithmes/)
         await pause(p, 2500)
-        await cadrer(p, '#section-fonctions-logarithmes--proprietes', { largeur: 1110, haut: 70, gauche: 96 })
+        await cadrer(p, '#section-fonctions-logarithmes--calculer-logarithmes', { largeur: 1110, haut: 70, gauche: 96 })
       },
       cadre: '#pa-cadre',
       reperes: {},
@@ -720,7 +720,7 @@ export function scenes(o) {
         await pause(p, 1500)
         await p.locator('button[aria-label="Augmenter — séries"]').first().click()
         await pause(p, 400)
-        await deplierPoint(p, /Propriétés du logarithme/)
+        await deplierPoint(p, /Calculer avec les logarithmes/)
         await p.locator('.conc-different').first().scrollIntoViewIfNeeded()
         await p.evaluate(() => window.scrollBy(0, -300))
         await pause(p, 600)
@@ -740,7 +740,7 @@ export function scenes(o) {
         await pause(p, 1500)
         await p.locator('button[aria-label="Augmenter — séries"]').first().click()
         await pause(p, 400)
-        await deplierPoint(p, /Propriétés du logarithme/)
+        await deplierPoint(p, /Calculer avec les logarithmes/)
         await p.getByRole('button', { name: /^Produit \+ Quotient \+ Racine\b/ }).first().click().catch(() => {})
         await pause(p, 600)
         await p.getByText('Différent pour chaque série').first().click()
@@ -827,8 +827,8 @@ export function scenes(o) {
       attendre: '.conc-generer',
       preparer: async (p) => {
         await pause(p, 1500)
-        await deplierPoint(p, /Propriétés du logarithme/)
-        await cadrer(p, '#section-fonctions-logarithmes--proprietes', { largeur: 900, haut: 70, gauche: 96 })
+        await deplierPoint(p, /Calculer avec les logarithmes/)
+        await cadrer(p, '#section-fonctions-logarithmes--calculer-logarithmes', { largeur: 900, haut: 70, gauche: 96 })
       },
       cadre: '#pa-cadre',
       reperes: {},

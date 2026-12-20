@@ -5011,8 +5011,8 @@ Décision du professeur (maquettes A « lien par générateur », énoncé SEUL)
   panneau reprise sans `carnet.css`, feuille du bas < 760 px). Paresseux : rien n'est tiré avant l'ouverture ; IntersectionObserver
   (marge 300 px) puis une carte à la fois dans `requestIdleCallback` (« Autre exemple » d'abord) ; « Préparation de l’exemple… ».
 - **Vérifié** : même instance → même énoncé que la feuille générée (`exempleDepuisGraine`, 348 variantes de 82 générateurs : 347
-  identiques au texte et aux figures près ; la seule différence est gen41 « direction inconnue », qui ne rejoue pas toujours la même
-  instance pour une graine — défaut antérieur, 6 graines sur 40, à corriger dans gen41) ; tirage ≤ 35 ms ; Playwright
+  identiques au texte et aux figures près ; la seule différence était gen41 « direction inconnue », qui ne rejouait pas toujours la même
+  instance pour une graine dans Chromium — corrigé le 20/12/2026, voir « gen41 : tri au hasard reproductible ») ; tirage ≤ 35 ms ; Playwright
   `scripts/verif-panneau-eval/verif-exemples.mjs` (build de test + faux client ; `SEUL=professeur|eleve`) : 340 vérifications,
   1 280 px et iPhone 13, clair et sombre — feuille, évaluation, variante exclue (gen75), groupe à verdict (gen1), élève feuille et
   interro blanche : dialog modal, une carte par pastille, énoncé dans chaque carte, aucun débordement, 0 `.katex-error`, signes
@@ -7996,3 +7996,14 @@ la 5e (6h) sans copie (comme les copies 4h qui importent `scissionEcrans56`) : t
   0 « $ », mêmes variantes dans les deux séries, `?code=` distincts. `verif-enonce-complet/lancer.mjs` 41 ⁄ 41 (1 833 instances)
   et `verif-meme-exercice.mjs --ids 5gen83` (P→E, P→E→P, E→P→E, type choisi : tous ✓). iPhone 13 (390 px, clair ⁄ sombre) : un
   `?code=` par variante, aides ouvertes, scrollWidth 390, 0 erreur console.
+
+- **gen41 : tri au hasard reproductible (20/12/2026)** — « direction inconnue » rangeait les sommets à projeter par
+  `Array.prototype.sort` avec un comparateur qui TIRE AU HASARD (`Math.random() - 0.5`, l'apex S d'abord). Dans Chromium (pas
+  dans Node), ce tri n'appelait pas toujours le comparateur le même nombre de fois : ≈ 1 % des graines (4 / 200) décalaient la
+  suite des tirages, et un `?code=` imprimé rouvrait un autre exercice. Remplacé par `trierCommeV8` (`ombreSoleil/index.ts`) :
+  copie exacte du TimSort de V8 pour un petit tableau (première série retournée si strictement décroissante, puis insertion
+  binaire), dont le nombre d'appels ne dépend que des réponses du comparateur. Vérifié : 3 000 graines (variante forcée et tirage
+  libre) identiques à avant dans Node (les codes déjà imprimés rejouent le même exercice) ; Chromium, même graine deux fois :
+  0 / 2 000 écarts. C'était le seul tri au hasard de `src/` (`grep "\.sort(.*Math\.random"`) : n'en jamais réintroduire dans un
+  générateur — mélanger par Fisher-Yates.
+

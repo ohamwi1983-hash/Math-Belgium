@@ -611,6 +611,47 @@ function enveloppeConvexe(points: Point3D[]): Point3D[] {
   return [...bas.slice(0, -1), ...haut.slice(0, -1)];
 }
 
+/**
+ * Tri d'un PETIT tableau (moins de 64 éléments) qui reproduit exactement `Array.prototype.sort` de V8
+ * (TimSort : première série croissante ou strictement décroissante retournée, puis insertion binaire),
+ * appel par appel. Le comparateur de l'ordre des sommets tire au hasard : `Array.prototype.sort` de
+ * Chromium ne l'appelait pas toujours le même nombre de fois (≈ 1 % des graines), la suite des tirages
+ * se décalait et un `?code=` imprimé rouvrait un autre exercice. Ici le nombre d'appels ne dépend que
+ * des réponses du comparateur : même graine → même exercice partout, et le même que le tri d'avant
+ * dans tous les autres cas (3 000 graines comparées).
+ */
+function trierCommeV8<T>(t: T[], comparer: (a: T, b: T) => number): T[] {
+  const n = t.length;
+  if (n < 2) return t;
+  // Série initiale (CountAndMakeRun).
+  let longueur = 2;
+  const decroissante = comparer(t[1], t[0]) < 0;
+  let precedent = t[1];
+  for (let i = 2; i < n; i++) {
+    const ordre = comparer(t[i], precedent);
+    if (decroissante ? ordre >= 0 : ordre < 0) break;
+    precedent = t[i];
+    longueur++;
+  }
+  if (decroissante) {
+    for (let g = 0, d = longueur - 1; g < d; g++, d--) [t[g], t[d]] = [t[d], t[g]];
+  }
+  // Insertion binaire du reste (BinaryInsertionSort).
+  for (let debut = longueur; debut < n; debut++) {
+    const pivot = t[debut];
+    let gauche = 0;
+    let droite = debut;
+    while (gauche < droite) {
+      const milieu = gauche + ((droite - gauche) >> 1);
+      if (comparer(pivot, t[milieu]) < 0) droite = milieu;
+      else gauche = milieu + 1;
+    }
+    for (let p = debut; p > gauche; p--) t[p] = t[p - 1];
+    t[gauche] = pivot;
+  }
+  return t;
+}
+
 function construireDirectionInconnue(): ExerciceOmbreSoleilDirectionInconnue {
   for (let tentative = 0; tentative < MAX_TENTATIVES_INSTANCE; tentative++) {
     const direction = construireDirection(2, 3);
@@ -640,7 +681,7 @@ function construireDirectionInconnue(): ExerciceOmbreSoleilDirectionInconnue {
     const eligibles = visibles.filter((s) => s.id !== connu.id);
     const nombreAProjeter = randomInt(2, Math.min(NOMBRE_SOMMETS_A_PROJETER_MAX, eligibles.length));
     // L'apex S en priorité quand il est projetable : c'est lui qui donne la pointe de l'ombre.
-    const ordonnes = [...eligibles].sort((a, b) => (a.id === "S" ? -1 : b.id === "S" ? 1 : Math.random() - 0.5));
+    const ordonnes = trierCommeV8([...eligibles], (a, b) => (a.id === "S" ? -1 : b.id === "S" ? 1 : Math.random() - 0.5));
     const aProjeter = ordonnes.slice(0, nombreAProjeter);
     const ombresAutres: OmbreSommet[] = sommetsHorsSol.filter((s) => s.id !== connu.id && !aProjeter.includes(s));
 
