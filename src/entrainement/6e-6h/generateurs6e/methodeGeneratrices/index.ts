@@ -188,8 +188,8 @@ export const CATALOGUE_VARIANTES: { id: IdVarianteMethodeGeneratrices; label: st
   { id: "C", label: "C — Angles α et 2α" },
   { id: "D_sousCas1", label: "D — Centre de gravité, A sur une parallèle à (BC)" },
   { id: "D_sousCas2", label: "D — Centre de gravité, A sur l'axe des ordonnées" },
-  { id: "E", label: "E — Perpendiculaires variables (soustraction)" },
-  { id: "E_produitCroise", label: "E — Perpendiculaires variables (produit en croix)" },
+  { id: "E", label: "E — Perpendiculaires variables, par soustraction" },
+  { id: "E_produitCroise", label: "E — Perpendiculaires variables, par produit en croix" },
 ];
 
 export function construireAvecVarianteId(id: string): ExerciceMethodeGeneratrices {

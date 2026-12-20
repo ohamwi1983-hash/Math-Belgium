@@ -9,9 +9,9 @@ import { tirer125 } from "../../core6e/reconnaitreRemarquables";
  */
 
 export const CATALOGUE_125: { id: Famille125; label: string }[] = [
-  { id: "droite", label: "Une droite remarquable (médiane, hauteur, médiatrice, bissectrice)" },
-  { id: "point", label: "Un point remarquable (G, H, O, I)" },
-  { id: "cercle", label: "Un cercle remarquable (circonscrit, inscrit, exinscrit, neuf points)" },
+  { id: "droite", label: "Une droite remarquable" },
+  { id: "point", label: "Un point remarquable" },
+  { id: "cercle", label: "Un cercle remarquable" },
 ];
 
 const familleAuHasard = (): Famille125 => CATALOGUE_125[Math.floor(Math.random() * 3)]!.id;

@@ -210,23 +210,23 @@ export const CATALOGUE_VARIANTES: { id: IdVarianteIdentificationConiques; label:
   { id: "A1_hyperboleHorizontal", label: "A1 — Ax² + By² + C = 0 : hyperbole (axe focal horizontal)" },
   { id: "A1_hyperboleVertical", label: "A1 — Ax² + By² + C = 0 : hyperbole (axe focal vertical)" },
   { id: "A1_droitesSecantes", label: "A1 — Ax² + By² + C = 0 : deux droites sécantes" },
-  { id: "A2_droitesParalleles", label: "A2 — un seul carré : deux droites parallèles" },
-  { id: "A2_paraboleDroite", label: "A2 — un seul carré : parabole ouverte vers la droite" },
-  { id: "A2_paraboleGauche", label: "A2 — un seul carré : parabole ouverte vers la gauche" },
-  { id: "A2_paraboleHaut", label: "A2 — un seul carré : parabole ouverte vers le haut" },
-  { id: "A2_paraboleBas", label: "A2 — un seul carré : parabole ouverte vers le bas" },
-  { id: "B_ellipseHorizontal", label: "B — décentrée : ellipse (axe focal horizontal)" },
-  { id: "B_ellipseVertical", label: "B — décentrée : ellipse (axe focal vertical)" },
-  { id: "B_cercle", label: "B — décentrée : cercle" },
-  { id: "B_vide", label: "B — décentrée : ensemble vide" },
-  { id: "B_point", label: "B — décentrée : un point" },
-  { id: "B_hyperboleHorizontal", label: "B — décentrée : hyperbole (axe focal horizontal)" },
-  { id: "B_hyperboleVertical", label: "B — décentrée : hyperbole (axe focal vertical)" },
-  { id: "B_droitesSecantes", label: "B — décentrée : deux droites sécantes" },
-  { id: "C_ellipseHorizontal", label: "C — racine isolée : moitié d'ellipse (axe focal horizontal)" },
-  { id: "C_ellipseVertical", label: "C — racine isolée : moitié d'ellipse (axe focal vertical)" },
-  { id: "C_hyperboleHorizontal", label: "C — racine isolée : partie d'hyperbole (axe focal horizontal)" },
-  { id: "C_hyperboleVertical", label: "C — racine isolée : partie d'hyperbole (axe focal vertical)" },
+  { id: "A2_droitesParalleles", label: "A2 — Un seul carré : deux droites parallèles" },
+  { id: "A2_paraboleDroite", label: "A2 — Un seul carré : parabole ouverte vers la droite" },
+  { id: "A2_paraboleGauche", label: "A2 — Un seul carré : parabole ouverte vers la gauche" },
+  { id: "A2_paraboleHaut", label: "A2 — Un seul carré : parabole ouverte vers le haut" },
+  { id: "A2_paraboleBas", label: "A2 — Un seul carré : parabole ouverte vers le bas" },
+  { id: "B_ellipseHorizontal", label: "B — Décentrée : ellipse (axe focal horizontal)" },
+  { id: "B_ellipseVertical", label: "B — Décentrée : ellipse (axe focal vertical)" },
+  { id: "B_cercle", label: "B — Décentrée : cercle" },
+  { id: "B_vide", label: "B — Décentrée : ensemble vide" },
+  { id: "B_point", label: "B — Décentrée : un point" },
+  { id: "B_hyperboleHorizontal", label: "B — Décentrée : hyperbole (axe focal horizontal)" },
+  { id: "B_hyperboleVertical", label: "B — Décentrée : hyperbole (axe focal vertical)" },
+  { id: "B_droitesSecantes", label: "B — Décentrée : deux droites sécantes" },
+  { id: "C_ellipseHorizontal", label: "C — Racine isolée : demi-ellipse (axe focal horizontal)" },
+  { id: "C_ellipseVertical", label: "C — Racine isolée : demi-ellipse (axe focal vertical)" },
+  { id: "C_hyperboleHorizontal", label: "C — Racine isolée : bout d'hyperbole (axe focal horizontal)" },
+  { id: "C_hyperboleVertical", label: "C — Racine isolée : bout d'hyperbole (axe focal vertical)" },
 ];
 
 export function construireAvecVarianteId(id: string): ExerciceIdentificationConiques {
@@ -251,10 +251,10 @@ export function genererExerciceIdentificationConiques(): ExerciceIdentificationC
 
 /** Groupes à verdict (décision 3) : dans le panneau d'évaluation, la nature est tirée au hasard. */
 export const GROUPES_VERDICT_6GEN58 = [
-  { id: "groupe_A1", label: "A1 — Ax² + By² + C = 0 (nature tirée au hasard)", variantes: CATALOGUE_VARIANTES.filter((v) => v.id.startsWith("A1_")).map((v) => v.id) },
-  { id: "groupe_A2", label: "A2 — un seul carré (nature tirée au hasard)", variantes: CATALOGUE_VARIANTES.filter((v) => v.id.startsWith("A2_")).map((v) => v.id) },
-  { id: "groupe_B", label: "B — équation décentrée (nature tirée au hasard)", variantes: CATALOGUE_VARIANTES.filter((v) => v.id.startsWith("B_")).map((v) => v.id) },
-  { id: "groupe_C", label: "C — racine isolée (nature tirée au hasard)", variantes: CATALOGUE_VARIANTES.filter((v) => v.id.startsWith("C_")).map((v) => v.id) },
+  { id: "groupe_A1", label: "A1 — Ax² + By² + C = 0, nature au hasard", variantes: CATALOGUE_VARIANTES.filter((v) => v.id.startsWith("A1_")).map((v) => v.id) },
+  { id: "groupe_A2", label: "A2 — Un seul carré, nature au hasard", variantes: CATALOGUE_VARIANTES.filter((v) => v.id.startsWith("A2_")).map((v) => v.id) },
+  { id: "groupe_B", label: "B — Équation décentrée, nature au hasard", variantes: CATALOGUE_VARIANTES.filter((v) => v.id.startsWith("B_")).map((v) => v.id) },
+  { id: "groupe_C", label: "C — Racine isolée, nature au hasard", variantes: CATALOGUE_VARIANTES.filter((v) => v.id.startsWith("C_")).map((v) => v.id) },
 ];
 
 export type { ExerciceIdA1, ExerciceIdA2, ExerciceIdB, ExerciceIdC };

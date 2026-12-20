@@ -9,7 +9,7 @@ import { tirer126 } from "../../core6e/tangentesPositionCercle";
  */
 
 export const CATALOGUE_126: { id: Variante126; label: string }[] = [
-  { id: "position", label: "Position relative d'une droite et d'un cercle (distance au centre)" },
+  { id: "position", label: "Position d'une droite et d'un cercle" },
   { id: "tangentePoint", label: "Tangente en un point du cercle" },
   { id: "tangentesExterieur", label: "Tangentes issues d'un point extérieur, longueur PT" },
 ];

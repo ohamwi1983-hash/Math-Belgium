@@ -4,7 +4,7 @@ import { construireB } from "./familles/B";
 import { construireC } from "./familles/C";
 
 export const CATALOGUE_FAMILLES: { id: FamilleGraphiqueDeriveeLogarithme; label: string }[] = [
-  { id: "A", label: "A. Dérivée de k·log_base(x)/x" },
+  { id: "A", label: "A. Dérivée de k·logₐ(x)/x" },
   { id: "B", label: "B. Dérivée de k·eˣ·ln(x)" },
   { id: "C", label: "C. Dérivée de k·x·ln(x)" },
 ];

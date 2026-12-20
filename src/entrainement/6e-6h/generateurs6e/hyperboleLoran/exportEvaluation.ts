@@ -83,5 +83,5 @@ export const adaptateurEvaluationLO: AdaptateurFeuilleExercices<E> = {
   bareme,
   enoncePapier,
   profilInstance: profilLO,
-  groupesVerdict: [{ id: "groupe_route", label: "Route quelconque (une ou deux positions, tirée au hasard)", variantes: ["parallele", "perpendiculaire"] }],
+  groupesVerdict: [{ id: "groupe_route", label: "Route parallèle ou perpendiculaire, au hasard", variantes: ["parallele", "perpendiculaire"] }],
 };

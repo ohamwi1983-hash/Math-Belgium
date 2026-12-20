@@ -119,7 +119,7 @@ export function profilInequationsExponentielles(e: ExerciceInequationExponentiel
 /** Groupe à verdict de 6gen10 : B (toujours impossible) et C-f (toujours vraie) — choisir l'une,
  * c'est donner le verdict. C-k reste à part : son nom ne dit pas la réponse, et avec lui la série B
  * retombait sur le même verdict que la série A une fois sur trois (C-f et C-k donnent toutes deux ℝ). */
-export const GROUPES_VERDICT_INEQUATIONS_EXPONENTIELLES = [{ id: "groupe_triviale", label: "Impossible ou vraie pour tout réel, au hasard (B, C — produit)", variantes: ["B", "C-f"] }];
+export const GROUPES_VERDICT_INEQUATIONS_EXPONENTIELLES = [{ id: "groupe_triviale", label: "Aucune solution ou tout ℝ, au hasard", variantes: ["B", "C-f"] }];
 
 /** 6gen11 — étude de fonction (sens de variation, concavité et graphique : verdicts). */
 export function profilEtudeFonctionExponentielle(e: ExerciceEtudeFonctionExponentielle): ProfilInstance {

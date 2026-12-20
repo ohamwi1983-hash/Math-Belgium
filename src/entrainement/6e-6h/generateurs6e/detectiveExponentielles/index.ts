@@ -17,7 +17,7 @@ export const CATALOGUE_VARIANTES: { id: IdVarianteDetectiveExp; label: string }[
   { id: "sens", label: "Base entre 0 et 1 : sens de l'inégalité conservé" },
   { id: "racine", label: "Racine t < 0 gardée après t = aˣ" },
   { id: "regles", label: "Règles des puissances mal appliquées" },
-  { id: "dominance", label: "Dominance renversée (xⁿ « l'emporte »)" },
+  { id: "dominance", label: "Croissances comparées : xⁿ « l'emporte »" },
   { id: "croissance", label: "Baisse de p % modélisée par r = 1 + p" },
   { id: "rapport", label: "Facteur a pris comme une différence" },
 ];

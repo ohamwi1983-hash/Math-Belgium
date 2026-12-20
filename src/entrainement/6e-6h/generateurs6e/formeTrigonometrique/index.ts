@@ -17,10 +17,10 @@ export { construireFamilleA, construireFamilleB, construireFamilleBProduitQuotie
 export type IdVarianteFormeTrigonometrique = "A" | "B_produit" | "B_quotient" | "B_puissance" | "C" | "D" | "E";
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteFormeTrigonometrique; label: string }[] = [
-  { id: "A", label: "A — Forme trigonométrique/exponentielle depuis a+bi" },
-  { id: "B_produit", label: "B — Module/argument d'un produit" },
-  { id: "B_quotient", label: "B — Module/argument d'un quotient" },
-  { id: "B_puissance", label: "B — Module/argument d'une puissance" },
+  { id: "A", label: "A — Forme trigonométrique ou exponentielle de a + bi" },
+  { id: "B_produit", label: "B — Module et argument d'un produit" },
+  { id: "B_quotient", label: "B — Module et argument d'un quotient" },
+  { id: "B_puissance", label: "B — Module et argument d'une puissance" },
   { id: "C", label: "C — Puissance via De Moivre" },
   { id: "D", label: "D — Trouver n selon une condition sur l'argument" },
   { id: "E", label: "E — Déduire des valeurs trigonométriques exactes" },

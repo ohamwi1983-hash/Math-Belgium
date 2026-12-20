@@ -145,7 +145,7 @@ export const adaptateurEvaluationDenombrementFondamental: AdaptateurFeuilleExerc
   criteres,
   profil: profilDenombrementFondamental,
   groupesVerdict: [
-    { id: "groupe_groupement", label: "C — Reconnaître le groupement (permutation, arrangement, avec répétition, combinaison)", variantes: ["C_cartesContraintes", "C_motsLettresDistinctes", "C_motsRepetition", "C_motsPositionFixee", "C_arrangement"] },
-    { id: "groupe_cercle", label: "E — Permutation circulaire (table ronde ou bracelet)", variantes: ["E_table", "E_collier"] },
+    { id: "groupe_groupement", label: "C — Reconnaître le groupement, au hasard", variantes: ["C_cartesContraintes", "C_motsLettresDistinctes", "C_motsRepetition", "C_motsPositionFixee", "C_arrangement"] },
+    { id: "groupe_cercle", label: "E — Permutation circulaire : table ou bracelet", variantes: ["E_table", "E_collier"] },
   ],
 });

@@ -9,7 +9,7 @@ import { construireG } from "./familles/G";
 
 export const CATALOGUE_FAMILLES: { id: FamilleDomaineDeriveeLogarithme; label: string }[] = [
   { id: "A", label: "A — Application directe" },
-  { id: "B", label: "B — Domaine via racine/quadratique" },
+  { id: "B", label: "B — Domaine avec racine ou second degré" },
   { id: "C", label: "C — Produit avec terme logarithmique" },
   { id: "D", label: "D — Quotient avec terme logarithmique" },
   { id: "E", label: "E — Simplifier avant de dériver" },

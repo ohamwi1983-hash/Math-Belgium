@@ -11,12 +11,12 @@ import { entier, estCarreRationnel, melanger, parmi } from "../../ui6e/outilsCon
  */
 
 export const CATALOGUE_VARIANTES: { id: VarianteDC; label: string }[] = [
-  { id: "hyperboleC", label: "Hyperbole : c² = a² − b² (relation de l'ellipse)" },
+  { id: "hyperboleC", label: "Hyperbole : c² = a² − b² comme pour l'ellipse" },
   { id: "secondMembre", label: "Division par un second membre négatif" },
   { id: "p2p", label: "Parabole : foyer à p au lieu de p/2" },
   { id: "deltaNul", label: "Δ = 0 lu « aucun point »" },
   { id: "demiConique", label: "Demi-ellipse prise pour l'ellipse entière" },
-  { id: "brancheSigne", label: "Tangente : mauvaise branche (signe de la pente)" },
+  { id: "brancheSigne", label: "Tangente sur la mauvaise branche" },
   { id: "ellipseParallele", label: "Miroir elliptique traité comme une parabole" },
   { id: "excentricite", label: "Excentricité e = a/c > 1 pour une ellipse" },
 ];

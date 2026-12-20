@@ -8,8 +8,8 @@ import { tirer124 } from "../../core6e/pointsRemarquablesEuler";
  */
 
 export const CATALOGUE_124: { id: Variante124; label: string }[] = [
-  { id: "aigu", label: "Triangle acutangle (H à l'intérieur)" },
-  { id: "obtus", label: "Triangle obtusangle (H à l'extérieur)" },
+  { id: "aigu", label: "Triangle acutangle" },
+  { id: "obtus", label: "Triangle obtusangle" },
   { id: "rectangle", label: "Triangle rectangle" },
 ];
 

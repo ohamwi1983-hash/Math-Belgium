@@ -47,14 +47,14 @@ export function construireB(sousType: SousTypeB = tirerParmi(["abscisseFoyerPara
 
 /** Catalogue : identifiants et ordre d'avant gardés ; libellés de ce que fait la variante maintenant. */
 export const CATALOGUE_VARIANTES: { id: string; label: string }[] = [
-  { id: "A_k_3_2", label: "A — aire du triangle focal, PF = 3/2·PF′" },
-  { id: "A_k_2", label: "A — aire du triangle focal, PF = 2·PF′" },
-  { id: "A_k_5_2", label: "A — aire du triangle focal, PF = 5/2·PF′" },
-  { id: "A_k_3", label: "A — aire du triangle focal, PF = 3·PF′" },
-  { id: "B_abscisseFoyerParallele", label: "B — point d'abscisse c et droite parallèle" },
-  { id: "B_angleDroitSommetSecondaire", label: "B — angle FBF′ donné (B sommet de l'axe non focal)" },
-  { id: "B_distanceDirectrices_carreParfait", label: "B — distance des directrices (e rationnelle)" },
-  { id: "B_distanceDirectrices_irrationnel", label: "B — distance des directrices (e irrationnelle)" },
+  { id: "A_k_3_2", label: "A — Aire du triangle focal, PF = 3/2·PF′" },
+  { id: "A_k_2", label: "A — Aire du triangle focal, PF = 2·PF′" },
+  { id: "A_k_5_2", label: "A — Aire du triangle focal, PF = 5/2·PF′" },
+  { id: "A_k_3", label: "A — Aire du triangle focal, PF = 3·PF′" },
+  { id: "B_abscisseFoyerParallele", label: "B — Point d'abscisse c et droite parallèle" },
+  { id: "B_angleDroitSommetSecondaire", label: "B — Angle FBF′ donné, B sur l'axe non focal" },
+  { id: "B_distanceDirectrices_carreParfait", label: "B — Distance des directrices, e rationnelle" },
+  { id: "B_distanceDirectrices_irrationnel", label: "B — Distance des directrices, e irrationnelle" },
 ];
 
 export function construireAvecVarianteId(id: string): ExerciceAireExcentriciteConique {

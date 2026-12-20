@@ -225,8 +225,8 @@ function construireTemps(sousCas: "duree" | "taille"): ExerciceTemps {
 // ============================================================================
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteGrandsNombres; label: string }[] = [
-  { id: "chiffres", label: "Nombre de chiffres de aⁿ (partie entière de n·log a, plus 1)" },
-  { id: "comparer", label: "Comparer deux grands nombres (logarithmes, ou même exposant sans calculatrice)" },
+  { id: "chiffres", label: "Nombre de chiffres de aⁿ" },
+  { id: "comparer", label: "Comparer deux grands nombres" },
   { id: "premier-chiffre", label: "Écriture scientifique et premier chiffre de aⁿ" },
   { id: "temps", label: "Temps de calcul d'un algorithme en 2ⁿ opérations" },
 ];

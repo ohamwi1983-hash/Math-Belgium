@@ -81,5 +81,5 @@ export const adaptateurEvaluationLimitesReference: AdaptateurFeuilleExercices<E>
   bareme,
   enoncePapier,
   profilInstance: profilLimitesRef,
-  groupesVerdict: [{ id: "groupe_reference", label: "Limite à calculer (forme et référence tirées au hasard)", variantes: CATALOGUE_VARIANTES.map((v) => v.id) }],
+  groupesVerdict: [{ id: "groupe_reference", label: "Limite à calculer, au hasard", variantes: CATALOGUE_VARIANTES.map((v) => v.id) }],
 };

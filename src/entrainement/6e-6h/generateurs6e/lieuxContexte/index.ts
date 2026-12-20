@@ -11,8 +11,8 @@ import { entier, parmi } from "../../ui6e/outilsLieuxLotH2";
  */
 
 export const CATALOGUE_VARIANTES: { id: VarianteLC; label: string }[] = [
-  { id: "echelle", label: "Échelle qui glisse (milieu)" },
-  { id: "radars", label: "Deux radars au même rythme (arc capable)" },
+  { id: "echelle", label: "Milieu d'une échelle qui glisse" },
+  { id: "radars", label: "Deux radars au même rythme" },
   { id: "gravite", label: "Centre de gravité, un sommet sur un rail ou une droite" },
   { id: "pied", label: "Pied d'une perpendiculaire sur une barre qui pivote" },
 ];

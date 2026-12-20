@@ -38,10 +38,10 @@ function tirer(variante: Variante103): Exercice103 {
 }
 
 export const CATALOGUE_103: { id: Variante103; label: string }[] = [
-  { id: "anagrammes", label: "Nombre d'anagrammes (le mot lui-même retiré)" },
+  { id: "anagrammes", label: "Nombre d'anagrammes autres que le mot" },
   { id: "commencePar", label: "Mots qui commencent par une lettre donnée" },
-  { id: "bloc", label: "Voyelles groupées (un bloc)" },
-  { id: "jamaisCote", label: "Deux lettres identiques jamais côte à côte (complément)" },
+  { id: "bloc", label: "Voyelles groupées" },
+  { id: "jamaisCote", label: "Deux lettres identiques jamais côte à côte" },
 ];
 
 export function construireAvecVariante103(id: string): Exercice103 {

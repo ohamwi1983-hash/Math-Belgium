@@ -10,10 +10,10 @@ import { entier, melanger, parmi } from "../../ui6e/nombresCombinatoireLotH2";
  */
 
 export const CATALOGUE_VARIANTES: { id: ContexteASR; label: string }[] = [
-  { id: "urne", label: "Urne (boules rouges)" },
-  { id: "cartes", label: "Jeu de 32 cartes (as ou cœurs)" },
-  { id: "lot", label: "Contrôle d'un lot (pièces défectueuses)" },
-  { id: "classe", label: "Élèves interrogés (devoir non fait)" },
+  { id: "urne", label: "Boules rouges dans une urne" },
+  { id: "cartes", label: "As ou cœurs dans un jeu de 32 cartes" },
+  { id: "lot", label: "Pièces défectueuses dans un lot" },
+  { id: "classe", label: "Élèves qui n'ont pas fait leur devoir" },
 ];
 
 function nombres(v: ContexteASR): { N: number; K: number; sorte: number } {

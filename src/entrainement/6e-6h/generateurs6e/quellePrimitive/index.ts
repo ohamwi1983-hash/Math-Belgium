@@ -30,18 +30,18 @@ import { choisirPointSur, intervalleDeValidite } from "./point";
 export type IdVarianteQuellePrimitive = "A_direct" | "A_diviserFraction" | "A_diviserProduit" | "B" | "C1" | "C2" | "C3" | "C4" | "G1" | "G2" | "G3" | "G4";
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteQuellePrimitive; label: string }[] = [
-  { id: "A_direct", label: "A — Primitive directe (somme de termes)" },
-  { id: "A_diviserFraction", label: "A — Diviser d'abord (fraction)" },
-  { id: "A_diviserProduit", label: "A — Diviser d'abord (x·√x)" },
+  { id: "A_direct", label: "A — Primitive directe d'une somme" },
+  { id: "A_diviserFraction", label: "A — Diviser d'abord par xʳ" },
+  { id: "A_diviserProduit", label: "A — Écrire xᵏ·√x comme une puissance" },
   { id: "B", label: "B — Fonction composée, ajustement de coefficient" },
-  { id: "C1", label: "Pour aller plus loin — C — Substitution : x·√(ax+b)" },
-  { id: "C2", label: "C — Substitution : u = arctan/arcsin(x)" },
-  { id: "C3", label: "Pour aller plus loin — C — Substitution : u = √x" },
-  { id: "C4", label: "C — Substitution : u = eˣ + 1" },
-  { id: "G1", label: "Pour aller plus loin — G — Décomposition : racines réelles distinctes" },
-  { id: "G2", label: "Pour aller plus loin — G — Décomposition : fraction impropre" },
-  { id: "G3", label: "Pour aller plus loin — G — Décomposition : dénominateur mixte x·(x²+1)" },
-  { id: "G4", label: "Pour aller plus loin — G — Décomposition : quadratique irréductible (arctan)" },
+  { id: "C1", label: "C — Substitution u = ax + b (approfondissement)" },
+  { id: "C2", label: "C — Substitution u = arctan x ou arcsin x" },
+  { id: "C3", label: "C — Substitution u = √x (approfondissement)" },
+  { id: "C4", label: "C — Substitution u = eˣ + 1" },
+  { id: "G1", label: "G — Deux racines distinctes (approfondissement)" },
+  { id: "G2", label: "G — Fraction impropre (approfondissement)" },
+  { id: "G3", label: "G — Dénominateur x·(x² + 1) (approfondissement)" },
+  { id: "G4", label: "G — Trinôme sans racine (approfondissement)" },
 ];
 
 const CONSTRUCTEURS_PAR_VARIANTE: Record<IdVarianteQuellePrimitive, () => ExerciceBaseQuellePrimitive> = {

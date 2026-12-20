@@ -35,7 +35,7 @@ export function profilInjectiviteFonctions(e: ExerciceInjectiviteFonctions): Pro
 }
 
 export const GROUPES_VERDICT_INJECTIVITE: GroupeVerdict[] = [
-  { id: "groupe_injectivite", label: "e) ou f) : injective ou non (verdict tiré)", variantes: ["homographique", "quadratique"] },
+  { id: "groupe_injectivite", label: "e) ou f) : injective ou non, au hasard", variantes: ["homographique", "quadratique"] },
 ];
 
 /** 6gen2 — la mécanique de calcul (lecture directe, arc∘trig, trig∘arc), jamais l'existence.
@@ -50,10 +50,10 @@ export function profilFonctionsCyclometriques(e: ExerciceFonctionsCyclometriques
 export const LIBELLE_CAS_FONCTIONS_CYCLOMETRIQUES = "Inclure un cas particulier (valeur égale à 0, lisible sans calcul)";
 
 export const GROUPES_VERDICT_FONCTIONS_CYCLOMETRIQUES: GroupeVerdict[] = [
-  { id: "groupe_existence_arc_trig", label: "2. arcfonction(trig(θ)) — existe ou non (verdict tiré)", variantes: ["arcTrig_existe", "arcTrig_inexistant"] },
+  { id: "groupe_existence_arc_trig", label: "2. arcfonction(trig(θ)) — Existe ou non, au hasard", variantes: ["arcTrig_existe", "arcTrig_inexistant"] },
   {
     id: "groupe_existence_trig_arc",
-    label: "3. trig(arcfonction(n)) — existe ou non (verdict tiré)",
+    label: "3. trig(arcfonction(n)) — Existe ou non, au hasard",
     variantes: ["trigArc_existe", "trigArc_causeDomaine", "trigArc_existe", "trigArc_causePiSur2"],
   },
 ];

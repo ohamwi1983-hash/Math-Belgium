@@ -11,11 +11,11 @@ import { entier, melanger, parmi } from "../../ui6e/nombresCombinatoireLotH2";
  */
 
 export const CATALOGUE_VARIANTES: { id: ModeleCM; label: string }[] = [
-  { id: "binomiale", label: "Loi binomiale (QCM, dé, tirs)" },
-  { id: "hypergeometrique", label: "Loi hypergéométrique (urne, comité, lot)" },
-  { id: "poisson", label: "Loi de Poisson (appels, fautes, pannes)" },
-  { id: "normale", label: "Loi normale (masses, tailles, trajets)" },
-  { id: "uniforme", label: "Loi uniforme continue (bus, train, roue)" },
+  { id: "binomiale", label: "Loi binomiale" },
+  { id: "hypergeometrique", label: "Loi hypergéométrique" },
+  { id: "poisson", label: "Loi de Poisson" },
+  { id: "normale", label: "Loi normale" },
+  { id: "uniforme", label: "Loi uniforme continue" },
   { id: "aucune", label: "Aucune de ces lois" },
 ];
 

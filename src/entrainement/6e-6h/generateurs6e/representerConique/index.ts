@@ -8,9 +8,9 @@ import { tirer133 } from "../../core6e/representerConique";
  */
 
 export const CATALOGUE_133: { id: Variante133; label: string }[] = [
-  { id: "ellipse", label: "Représenter une ellipse (centre, sommets, foyers)" },
-  { id: "hyperbole", label: "Représenter une hyperbole (centre, sommets, foyers, asymptotes)" },
-  { id: "parabole", label: "Représenter une parabole (sommet, foyer, directrice)" },
+  { id: "ellipse", label: "Représenter une ellipse" },
+  { id: "hyperbole", label: "Représenter une hyperbole" },
+  { id: "parabole", label: "Représenter une parabole" },
 ];
 
 const auHasard = (): Variante133 => CATALOGUE_133[Math.floor(Math.random() * CATALOGUE_133.length)]!.id;

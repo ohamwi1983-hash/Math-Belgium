@@ -30,11 +30,11 @@ function melanger<T>(liste: T[]): T[] {
 export type IdVarianteContenanceObjets = ObjetContenance;
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteContenanceObjets; label: string }[] = [
-  { id: "verre", label: "Verre à vin (profil racine)" },
-  { id: "vase", label: "Vase évasé (profil parabolique)" },
-  { id: "tonneau", label: "Tonneau (profil parabolique bombé)" },
-  { id: "flacon", label: "Flacon de parfum (profil en demi-ellipse)" },
-  { id: "pot", label: "Pot de fleurs (tronc de cône)" },
+  { id: "verre", label: "Verre à vin : profil en racine carrée" },
+  { id: "vase", label: "Vase évasé : profil parabolique" },
+  { id: "tonneau", label: "Tonneau : profil parabolique bombé" },
+  { id: "flacon", label: "Flacon de parfum : profil en demi-ellipse" },
+  { id: "pot", label: "Pot de fleurs : tronc de cône" },
 ];
 
 export const TRANSFERTS_PAR_OBJET: Record<ObjetContenance, TransfertContenance[]> = {

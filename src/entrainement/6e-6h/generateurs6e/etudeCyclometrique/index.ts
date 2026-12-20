@@ -49,10 +49,10 @@ export function construire(variante: VarianteEtudeCyclo): ExerciceEtudeCyclo {
 }
 
 export const CATALOGUE_VARIANTES: { id: VarianteEtudeCyclo; label: string }[] = [
-  { id: "arctan-droite", label: "k·arctan x − x (deux extremums locaux)" },
-  { id: "x-arctan", label: "x·arctan(x/k) (fonction paire)" },
-  { id: "arc-racine", label: "arcsin x ou arccos x + k√(1 − x²) (domaine fermé)" },
-  { id: "arctan-inverse", label: "arctan(k/x) (domaine en deux intervalles)" },
+  { id: "arctan-droite", label: "k·arctan x − x : deux extremums" },
+  { id: "x-arctan", label: "x·arctan(x/k) : fonction paire" },
+  { id: "arc-racine", label: "arcsin x ou arccos x + k√(1 − x²)" },
+  { id: "arctan-inverse", label: "arctan(k/x) : domaine en deux intervalles" },
 ];
 
 export function construireAvecVarianteId(id: VarianteEtudeCyclo): ExerciceEtudeCyclo {

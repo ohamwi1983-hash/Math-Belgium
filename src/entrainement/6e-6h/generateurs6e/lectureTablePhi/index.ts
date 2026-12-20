@@ -16,7 +16,7 @@ export const CATALOGUE_VARIANTES: { id: VarianteLTP; label: string }[] = [
   { id: "symetrie", label: "Symétrie : P(Z ≤ −a)" },
   { id: "intervalle", label: "Intervalle : P(a ≤ Z ≤ b)" },
   { id: "inverse", label: "Sens inverse : z tel que P(Z ≤ z) = p" },
-  { id: "inverseSymetrie", label: "Sens inverse avec symétrie (P(Z ≥ z) = q, ou p < 0,5)" },
+  { id: "inverseSymetrie", label: "Sens inverse avec symétrie" },
 ];
 
 const zAu = (min: number, max: number) => entier(Math.round(min * 100), Math.round(max * 100)) / 100;

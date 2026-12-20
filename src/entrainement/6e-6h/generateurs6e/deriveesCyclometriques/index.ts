@@ -14,8 +14,8 @@ export const CATALOGUE_FAMILLES: { id: FamilleDeriveesCyclometriques; label: str
   { id: "C", label: "Règle du quotient, sans identité" },
   { id: "D", label: "Quotient avec identité arcsin + arccos = π⁄2" },
   { id: "E", label: "Composition imbriquée, sans identité" },
-  { id: "F", label: "Composition imbriquée + identité trigonométrique" },
-  { id: "G", label: "Réciproque vs argument-fraction" },
+  { id: "F", label: "Composition imbriquée, avec identité" },
+  { id: "G", label: "k/arc(u) ou arc(k/u)" },
 ];
 
 const CONSTRUCTEURS: Record<FamilleDeriveesCyclometriques, () => ExerciceDeriveesCyclometriques> = {

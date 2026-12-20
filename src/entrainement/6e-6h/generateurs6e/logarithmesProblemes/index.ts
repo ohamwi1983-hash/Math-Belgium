@@ -43,19 +43,19 @@ export function genererExerciceLogarithmesProblemes(): ExerciceLogarithmesProble
  * ci-dessus, qui reste un tirage à 7 branches équiprobables).
  */
 export const CATALOGUE_VARIANTES: { id: string; label: string }[] = [
-  { id: "A-resoudreT-simple", label: "A1 — Résoudre pour t (seuil simple)" },
-  { id: "A-resoudreT-fenetre", label: "A1 — Résoudre pour t (fenêtre, 2 seuils)" },
-  { id: "A-resoudreTaux", label: "A2 — Résoudre pour le taux (racine n-ième)" },
+  { id: "A-resoudreT-simple", label: "A1 — Trouver t pour un seuil" },
+  { id: "A-resoudreT-fenetre", label: "A1 — Trouver t entre deux seuils" },
+  { id: "A-resoudreTaux", label: "A2 — Trouver le taux" },
   { id: "A-tauxDecroissance", label: "A3 — Taux depuis un point de décroissance" },
   { id: "B", label: "B — Modèle à 2 points, extrapolation" },
-  { id: "C-versT", label: "C — Demi-vie (λ donné, trouver T)" },
-  { id: "C-versLambda", label: "C — Demi-vie (T donné, trouver λ)" },
-  { id: "E-pH-deduire", label: "E — pH (avec déduction de a, b)" },
-  { id: "E-pH-direct", label: "E — pH (a, b donnés)" },
-  { id: "E-decibels-deduire", label: "E — Décibels (avec déduction de a, b)" },
-  { id: "E-decibels-direct", label: "E — Décibels (a, b donnés)" },
-  { id: "E-magnitude-deduire", label: "E — Magnitude sismique (avec déduction de a, b)" },
-  { id: "E-magnitude-direct", label: "E — Magnitude sismique (a, b donnés)" },
+  { id: "C-versT", label: "C — Demi-vie : trouver T à partir de λ" },
+  { id: "C-versLambda", label: "C — Demi-vie : trouver λ à partir de T" },
+  { id: "E-pH-deduire", label: "E — pH, a et b à trouver" },
+  { id: "E-pH-direct", label: "E — pH, a et b donnés" },
+  { id: "E-decibels-deduire", label: "E — Décibels, a et b à trouver" },
+  { id: "E-decibels-direct", label: "E — Décibels, a et b donnés" },
+  { id: "E-magnitude-deduire", label: "E — Magnitude sismique, a et b à trouver" },
+  { id: "E-magnitude-direct", label: "E — Magnitude sismique, a et b donnés" },
   { id: "F", label: "F — Courbe logistique généralisée" },
 ];
 

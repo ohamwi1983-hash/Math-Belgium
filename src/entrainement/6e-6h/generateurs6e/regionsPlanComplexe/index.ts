@@ -19,7 +19,7 @@ export const CATALOGUE_VARIANTES: { id: IdVarianteRegions; label: string }[] = [
   { id: "demi-plan", label: "Demi-plan : Re(z − w) ≥ m ou Im(z − w) < m…" },
   { id: "mediatrice", label: "Demi-plan limité par une médiatrice : |z − a| < |z − b|…" },
   { id: "secteur", label: "Secteur angulaire : θ₁ ≤ arg(z − a) ≤ θ₂" },
-  { id: "intersection", label: "Intersection de deux conditions (disque et demi-plan, ou Re et Im)" },
+  { id: "intersection", label: "Intersection de deux conditions" },
 ];
 
 const PROBA_CAS_PARTICULIER = 1 / 6;

@@ -8,11 +8,11 @@ import { construireE } from "./familles/E";
 import { construireF } from "./familles/F";
 
 export const CATALOGUE_FAMILLES: { id: FamilleGraphiquesCyclometriques; label: string }[] = [
-  { id: "A", label: "A. arcsin/arccos, argument linéaire" },
+  { id: "A", label: "A. arcsin ou arccos, argument linéaire" },
   { id: "B", label: "B. arctan, argument linéaire" },
   { id: "C", label: "C. Argument en x²" },
   { id: "D", label: "D. arctan(k/(x-p)), point exclu isolé" },
-  { id: "E", label: "E. Racine d'une expression affine en arcfonction(x)" },
+  { id: "E", label: "E. Racine d'une arcfonction affine" },
   { id: "F", label: "F. Carré d'une arcfonction affine, décalé" },
 ];
 

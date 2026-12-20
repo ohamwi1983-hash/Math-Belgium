@@ -5,7 +5,7 @@ import { tirer137 } from "../../core6e/hyperboleEquilatere";
  * `?code=` rejoue le tirage). */
 
 export const CATALOGUE_137: { id: Variante137; label: string }[] = [
-  { id: "versXY", label: "De x² − y² = a² à XY = k (repère des asymptotes)" },
+  { id: "versXY", label: "De x² − y² = a² à XY = k" },
   { id: "versX2Y2", label: "De xy = k à X² − Y² = a² : sommets et foyers" },
 ];
 

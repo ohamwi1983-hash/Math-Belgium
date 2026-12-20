@@ -16,17 +16,17 @@ export type { IdVarianteEchelles } from "../../core6e/echellesLogarithmiques.typ
  */
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteEchelles; label: string }[] = [
-  { id: "db-sources", label: "Décibels — n sources identiques (niveau total)" },
-  { id: "db-reduire", label: "Décibels — intensité divisée par k (nouveau niveau)" },
-  { id: "db-combien", label: "Décibels — combien de sources pour atteindre un niveau" },
-  { id: "db-comparer", label: "Décibels — comparer deux niveaux (rapport d'intensités)" },
-  { id: "seisme-amplitude", label: "Séismes — rapport des amplitudes" },
-  { id: "seisme-energie", label: "Séismes — rapport des énergies" },
-  { id: "seisme-magnitude", label: "Séismes — magnitude d'un séisme k fois plus énergétique" },
-  { id: "ph-comparer", label: "pH — rapport des concentrations en ions H₃O⁺" },
-  { id: "ph-diluer", label: "pH — pH après une dilution" },
-  { id: "etoiles-eclat", label: "Étoiles — rapport d'éclat" },
-  { id: "etoiles-magnitude", label: "Étoiles — magnitude d'une étoile k fois plus/moins lumineuse" },
+  { id: "db-sources", label: "Décibels — Niveau de n sources identiques" },
+  { id: "db-reduire", label: "Décibels — Intensité divisée par k" },
+  { id: "db-combien", label: "Décibels — Nombre de sources pour un niveau" },
+  { id: "db-comparer", label: "Décibels — Rapport des intensités" },
+  { id: "seisme-amplitude", label: "Séismes — Rapport des amplitudes" },
+  { id: "seisme-energie", label: "Séismes — Rapport des énergies" },
+  { id: "seisme-magnitude", label: "Séismes — Magnitude pour k fois plus d'énergie" },
+  { id: "ph-comparer", label: "pH — Rapport des concentrations en H₃O⁺" },
+  { id: "ph-diluer", label: "pH — Après une dilution" },
+  { id: "etoiles-eclat", label: "Étoiles — Rapport d'éclat" },
+  { id: "etoiles-magnitude", label: "Étoiles — Magnitude pour un rapport d'éclat k" },
 ];
 
 function choisir<T>(liste: readonly T[]): T {

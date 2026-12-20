@@ -93,5 +93,5 @@ export const adaptateurEvaluation134: AdaptateurFeuilleExercices<E> = {
   bareme,
   enoncePapier,
   profilInstance: profil134,
-  groupesVerdict: [{ id: "groupe_nature", label: "Conique à réduire (nature tirée au hasard)", variantes: ["ellipse", "hyperbole", "parabole"] }],
+  groupesVerdict: [{ id: "groupe_nature", label: "Conique à réduire, nature au hasard", variantes: ["ellipse", "hyperbole", "parabole"] }],
 };

@@ -15,7 +15,7 @@ import { construireN } from "./familles/N";
 export const CATALOGUE_FAMILLES: { id: FamilleLimiteExponentielle | "G"; label: string; retiree?: boolean }[] = [
   { id: "A", label: "A — Limite directe" },
   { id: "B", label: "B — Somme d'une exponentielle et d'un polynôme" },
-  { id: "C", label: "C — Puissance de x et exponentielle (produit ou quotient)" },
+  { id: "C", label: "C — xⁿ et exponentielle : produit ou quotient" },
   { id: "G", label: "G — (retirée : développement limité)", retiree: true },
   { id: "H", label: "H — Règle de L'Hôpital, exponentielle et affine" },
   { id: "I", label: "I — Règle de L'Hôpital, exponentielle et sinus" },

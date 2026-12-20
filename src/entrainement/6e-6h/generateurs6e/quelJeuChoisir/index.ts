@@ -15,7 +15,7 @@ import { q, qVal } from "../../ui6e/nombresExp";
 export const CATALOGUE_VARIANTES: { id: Variante161; label: string }[] = [
   { id: "des", label: "Dés et pièces" },
   { id: "urnes", label: "Urnes : avec ou sans remise" },
-  { id: "melange", label: "Deux jeux de natures différentes (dé, pièces, urne, roue)" },
+  { id: "melange", label: "Deux jeux de natures différentes" },
 ];
 
 const parmi = <T,>(t: readonly T[]): T => t[Math.floor(Math.random() * t.length)];

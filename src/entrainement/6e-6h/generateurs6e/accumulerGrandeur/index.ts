@@ -26,14 +26,14 @@ export type { IdVarianteAccumulerGrandeur } from "../../core6e/accumulerGrandeur
  */
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteAccumulerGrandeur; label: string }[] = [
-  { id: "cuve-max", label: "Cuve (entrée et sortie) — volume maximal" },
-  { id: "cuve-vide", label: "Cuve (entrée et sortie) — instant où elle est vide" },
-  { id: "salle-pleine", label: "Salle qui se remplit — instant où elle est pleine" },
-  { id: "solaire-seuil", label: "Panneaux solaires (sinus) — batterie pleine" },
-  { id: "solaire-comparer", label: "Panneaux solaires (polynôme) — comparer deux installations" },
-  { id: "pluie-seuil", label: "Averse (exponentielle) — instant où une hauteur est atteinte" },
-  { id: "pluie-comparer", label: "Orage (polynôme) — comparer avec une pluie fine" },
-  { id: "co2-seuil", label: "Émissions de CO₂ (exponentielle) — budget carbone épuisé" },
+  { id: "cuve-max", label: "Cuve (entrée et sortie) — Volume maximal" },
+  { id: "cuve-vide", label: "Cuve (entrée et sortie) — Instant où elle est vide" },
+  { id: "salle-pleine", label: "Salle qui se remplit — Instant où elle est pleine" },
+  { id: "solaire-seuil", label: "Panneaux solaires (sinus) — Batterie pleine" },
+  { id: "solaire-comparer", label: "Panneaux solaires (polynôme) — Comparer deux installations" },
+  { id: "pluie-seuil", label: "Averse (exponentielle) — Instant où une hauteur est atteinte" },
+  { id: "pluie-comparer", label: "Orage (polynôme) — Comparer avec une pluie fine" },
+  { id: "co2-seuil", label: "Émissions de CO₂ (exponentielle) — Budget carbone épuisé" },
 ];
 
 function choisir<T>(liste: readonly T[]): T {

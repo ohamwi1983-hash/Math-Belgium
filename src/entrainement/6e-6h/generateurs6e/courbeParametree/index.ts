@@ -9,10 +9,10 @@ import { entier, melanger, nonNul, parmi } from "../../ui6e/outilsLieuxLotH2";
  */
 
 export const CATALOGUE_VARIANTES: { id: VarianteCP; label: string }[] = [
-  { id: "cercle", label: "Cercle (a + r cos t ; b + r sin t)" },
-  { id: "astroide", label: "Astroïde (A cos³ t ; A sin³ t)" },
-  { id: "parabole", label: "Parabole (t ; t², t² ; t⁴, cos t ; cos 2t)" },
-  { id: "droite", label: "Droite (t, t², cos² t ; sin² t)" },
+  { id: "cercle", label: "Cercle" },
+  { id: "astroide", label: "Astroïde" },
+  { id: "parabole", label: "Parabole" },
+  { id: "droite", label: "Droite" },
 ];
 
 export function construire(variante: VarianteCP): ExerciceCP {

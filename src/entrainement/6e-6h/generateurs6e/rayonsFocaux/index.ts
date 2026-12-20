@@ -8,7 +8,7 @@ import { tirer136 } from "../../core6e/rayonsFocaux";
  */
 
 export const CATALOGUE_136: { id: Variante136; label: string }[] = [
-  { id: "rayons", label: "Rayons focaux d'un point : |PF| = a − ex, |PF′| = a + ex" },
+  { id: "rayons", label: "Rayons focaux : |PF| = a − ex et |PF′| = a + ex" },
   { id: "aire", label: "Triangle focal : existence du point, aire b²·tan(θ/2)" },
 ];
 

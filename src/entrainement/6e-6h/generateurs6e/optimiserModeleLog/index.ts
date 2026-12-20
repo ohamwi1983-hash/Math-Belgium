@@ -27,9 +27,9 @@ export type { IdFamilleOptimiserLog, IdVarianteOptimiserLog } from "../../core6e
  * famille, AVANT la construction : dans « x ln x », coût moyen (minimum) et débit (maximum) sortent
  * une fois sur deux, donc la nature de l'optimum n'est pas figée d'une série à l'autre. */
 export const CATALOGUE_VARIANTES: { id: IdFamilleOptimiserLog; label: string }[] = [
-  { id: "ln-lineaire", label: "a ln(…) − bx : engrais (c + a ln(1 + x) − bx) ou bénéfice (a ln(q) − bq − c)" },
-  { id: "x-ln-x", label: "x ln x : coût moyen (minimum) ou débit d'une route (maximum)" },
-  { id: "ln-sur-x", label: "ln(x)/x : bénéfice moyen (a ln(x) + d)/x" },
+  { id: "ln-lineaire", label: "a ln(…) − bx : engrais ou bénéfice" },
+  { id: "x-ln-x", label: "x ln x : coût moyen ou débit d'une route" },
+  { id: "ln-sur-x", label: "ln(x)/x : bénéfice moyen" },
 ];
 
 export const SITUATIONS_PAR_FAMILLE: Record<IdFamilleOptimiserLog, IdVarianteOptimiserLog[]> = {

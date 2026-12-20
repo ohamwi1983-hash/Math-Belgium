@@ -19,7 +19,7 @@ export type IdVarianteVolumesRevolution = "A_polynomiale" | "A_exponentielle" | 
 export const CATALOGUE_VARIANTES: { id: IdVarianteVolumesRevolution; label: string }[] = [
   { id: "A_polynomiale", label: "A — Volume par rotation, polynomiale" },
   { id: "A_exponentielle", label: "A — Volume par rotation, exponentielle" },
-  { id: "A_trigonometrique", label: "A — Volume par rotation, trigonométrique (cos)" },
+  { id: "A_trigonometrique", label: "A — Volume par rotation, cosinus" },
   { id: "B", label: "B — Volume par rotation, bornes à trouver" },
   { id: "C", label: "C — Volume entre une courbe et une droite" },
   { id: "D", label: "D — Comparaison à un cylindre englobant" },

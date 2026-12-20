@@ -145,7 +145,7 @@ export const CATALOGUE_VARIANTES: { id: IdVarianteDenombrementCombinatoirePur; l
   { id: "A_paire", label: "A — Poker : une seule paire" },
   { id: "A_deuxPaires", label: "A — Poker : deux paires" },
   { id: "B_repartition", label: "B — Groupes non nommés de même taille" },
-  { id: "C_affichages", label: "C — Réglages indépendants (nᵏ)" },
+  { id: "C_affichages", label: "C — Réglages indépendants" },
   { id: "D_sommeTriplets", label: "D — Trois dés : quelle somme est la plus fréquente ?" },
 ];
 

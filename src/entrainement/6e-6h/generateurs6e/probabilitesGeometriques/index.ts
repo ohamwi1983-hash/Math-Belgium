@@ -92,12 +92,12 @@ function rendezVous(): ExerciceProbaGeo {
 }
 
 export const CATALOGUE_VARIANTES: { id: VarianteProbaGeo; label: string }[] = [
-  { id: "cible", label: "Cible : couronne (ou disque central)" },
+  { id: "cible", label: "Cible : couronne ou disque central" },
   { id: "cibleInverse", label: "Cible : rayon du disque central à trouver" },
   { id: "carreDisque", label: "Carré et disque inscrit" },
   { id: "rectangleQuart", label: "Rectangle et quart de disque" },
   { id: "segment", label: "Point au hasard sur un segment" },
-  { id: "rendezVous", label: "Rendez-vous (carré et bande)" },
+  { id: "rendezVous", label: "Rendez-vous : carré et bande" },
 ];
 
 export function construire(v: VarianteProbaGeo): ExerciceProbaGeo {

@@ -25,9 +25,9 @@ export type { IdVariantePolygones } from "../../core6e/polygonesReguliers.types"
  */
 
 export const CATALOGUE_VARIANTES: { id: IdVariantePolygones; label: string }[] = [
-  { id: "sommets", label: "Sommets : affixes exactes des sommets d'un polygone régulier de centre C (n = 3, 4, 6 ou 8)" },
-  { id: "mesures", label: "Mesures : rayon, côté 2r·sin(π/n), périmètre et aire (n = 3, 4 ou 6)" },
-  { id: "somme-nulle", label: "Somme nulle : somme des racines n-ièmes de l'unité, puis somme des sommets = n·c" },
+  { id: "sommets", label: "Sommets : affixes exactes des sommets" },
+  { id: "mesures", label: "Mesures : rayon, côté, périmètre et aire" },
+  { id: "somme-nulle", label: "Somme nulle des racines n-ièmes de l'unité" },
 ];
 
 const BORNE_SOMMETS = 4.5;

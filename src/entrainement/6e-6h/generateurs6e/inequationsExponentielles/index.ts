@@ -19,8 +19,8 @@ export const CATALOGUE_FAMILLES: { id: IdVarianteInequationExponentielle; label:
   { id: "B", label: "B — Multiple d'une puissance comparé à un nombre" },
   { id: "C-f", label: "C — Produit x·(aˣ − 1)" },
   { id: "C-k", label: "C — Deux bases, trinôme en exposant" },
-  { id: "D-constant", label: "D — Produit, 1 facteur à signe constant" },
-  { id: "D-variable", label: "D — Produit, 2 facteurs variables (tableau de signes)" },
+  { id: "D-constant", label: "D — Produit, un facteur de signe constant" },
+  { id: "D-variable", label: "D — Produit, deux facteurs de signe variable" },
   { id: "E", label: "E — Bases différentes, même exposant" },
 ];
 
