@@ -120,7 +120,7 @@ function criteresDifficulte(e: ExerciceDetectiveErreurs): CriteresDifficulte {
 /** Groupe à verdict (décision 2 de l'utilisateur, audit 4e ch. 5, V4) : le type d'erreur est la
  * réponse de l'écran 2 — panneau d'évaluation seulement, feuille et sélecteurs intacts. */
 const GROUPES_VERDICT = [
-  { id: "groupe_erreur", label: "Type d'erreur à reconnaître (au hasard parmi les six)", variantes: ["obtus", "radians", "arrondi", "coteOppose", "alKashi", "ambigu"] },
+  { id: "groupe_erreur", label: "Erreur à reconnaître (au hasard parmi les six)", variantes: ["obtus", "radians", "arrondi", "coteOppose", "alKashi", "ambigu"] },
 ];
 
 export const adaptateurEvaluationDetectiveErreurs: AdaptateurFeuilleExercices<ExerciceDetectiveErreurs> = {

@@ -220,9 +220,9 @@ function construireQuestion(
 }
 
 export const CATALOGUE_VARIANTES: { id: VarianteComparaisonSeries; label: string }[] = [
-  { id: "tableaux", label: "Tableaux x_i / n_i" },
+  { id: "tableaux", label: "Tableaux de valeurs et d'effectifs" },
   { id: "recapitulatif", label: "Tableau récapitulatif déjà calculé" },
-  { id: "graphique", label: "Courbes cumulées (graphique)" },
+  { id: "graphique", label: "Courbes cumulées" },
 ];
 
 /** Construit un exercice pour une variante forcée (convention CLAUDE.md, "Catalogue de

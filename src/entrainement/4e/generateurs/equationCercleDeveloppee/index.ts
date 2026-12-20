@@ -89,7 +89,7 @@ export const CATALOGUE_VARIANTES: { id: VarianteEquationCercleDeveloppee; label:
   { id: "rationnel", label: "Rayon rationnel" },
   { id: "irrationnel", label: "Rayon irrationnel" },
   // Ajoutée EN FIN (audit 4e ch. 7, G12) : les `?code=` des deux premières variantes ne bougent pas.
-  { id: "est_ce_un_cercle", label: "Est-ce un cercle ? (second membre positif, nul ou négatif)" },
+  { id: "est_ce_un_cercle", label: "Est-ce un cercle ?" },
 ];
 
 const NATURES: NatureEquationCercle[] = ["cercle", "point", "vide"];

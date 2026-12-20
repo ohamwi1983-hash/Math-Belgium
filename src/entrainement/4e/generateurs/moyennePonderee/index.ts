@@ -59,7 +59,7 @@ function tirerAmplitudes(nombreClasses: number): number[] {
 }
 
 export const CATALOGUE_VARIANTES: { id: VarianteMoyennePonderee; label: string }[] = [
-  { id: "discrete", label: "Données discrètes (x_i / n_i)" },
+  { id: "discrete", label: "Données discrètes" },
   { id: "classes", label: "Données groupées en classes" },
 ];
 

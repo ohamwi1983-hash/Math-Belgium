@@ -111,9 +111,9 @@ function construireAlKashiCote(): ExerciceTriangleQuelconque {
 }
 
 export const CATALOGUE_VARIANTES: { id: ConfigurationTriangleQuelconque; label: string }[] = [
-  { id: "loiSinus", label: "Côté manquant (loi des sinus)" },
-  { id: "alKashi", label: "Angle manquant (Al-Kashi)" },
-  { id: "alKashiCote", label: "Côté manquant, 2 côtés + angle compris (Al-Kashi)" },
+  { id: "loiSinus", label: "Côté par la loi des sinus" },
+  { id: "alKashi", label: "Angle par Al-Kashi" },
+  { id: "alKashiCote", label: "Côté par Al-Kashi" },
 ];
 
 /** Convention CLAUDE.md ("Catalogue de variantes") — force la configuration demandée. */

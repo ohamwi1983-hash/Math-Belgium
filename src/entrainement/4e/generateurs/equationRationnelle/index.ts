@@ -51,11 +51,11 @@ export interface VarianteEquationRationnelle {
 
 /** Proposition à valider par l'utilisateur (voir RETROFIT-variantes-generateurs.md). */
 export const CATALOGUE_VARIANTES: VarianteEquationRationnelle[] = [
-  { id: "un_denominateur", label: "Un seul dénominateur (A/(x-p) = x-q)" },
+  { id: "un_denominateur", label: "Un seul dénominateur" },
   { id: "deux_denominateurs", label: "Deux dénominateurs avec un facteur commun" },
-  { id: "deux_fractions_lineaires", label: "Deux fractions du 1er degré (P1/P1 = P1/P1)" },
-  { id: "p2_sur_p1", label: "P2/P1 = P0/P1 (numérateur gauche du 2nd degré)" },
-  { id: "p1_sur_p2", label: "P1/P2 = P1/P0 (dénominateur gauche du 2nd degré)" },
+  { id: "deux_fractions_lineaires", label: "Deux fractions du 1er degré" },
+  { id: "p2_sur_p1", label: "Numérateur du 2nd degré à gauche" },
+  { id: "p1_sur_p2", label: "Dénominateur du 2nd degré à gauche" },
 ];
 
 const CONSTRUCTEURS_PAR_ID: Record<VarianteEquationRationnelleId, () => ExerciceEquationRationnelle> = {

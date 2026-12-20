@@ -119,8 +119,8 @@ export function genererIntersectionCercles(variante: VarianteIntersectionCercles
 }
 
 export const CATALOGUE_VARIANTES: { id: VarianteIntersectionCercles; label: string }[] = [
-  { id: "cercle-cercle", label: "Deux cercles (soustraction, puis substitution)" },
-  { id: "cercle-parabole", label: "Un cercle et une parabole (substitution du carré)" },
+  { id: "cercle-cercle", label: "Deux cercles" },
+  { id: "cercle-parabole", label: "Un cercle et une parabole" },
 ];
 
 export function construireAvecVariante(id: string): ExerciceIntersectionCercles {

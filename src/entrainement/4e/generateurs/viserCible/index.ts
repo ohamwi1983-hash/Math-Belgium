@@ -137,8 +137,8 @@ export function genererViserCible(sens: SensViserCible, situation?: SituationVis
 // ---------------------------------------------------------------------------------------------
 
 export const CATALOGUE_VARIANTES: { id: string; label: string }[] = [
-  { id: "directe", label: "La trajectoire touche-t-elle la cible ? (u donné)" },
-  { id: "inverse", label: "Quelle direction pour toucher la cible ? (u à compléter)" },
+  { id: "directe", label: "La trajectoire touche-t-elle la cible ?" },
+  { id: "inverse", label: "Quelle direction pour toucher la cible ?" },
 ];
 
 export function construireAvecVariante(id: string): ExerciceViserCible {

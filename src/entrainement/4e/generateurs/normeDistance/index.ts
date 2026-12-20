@@ -467,7 +467,7 @@ function construireNatureTriangle(): ExerciceNatureTriangle {
 export const CATALOGUE_VARIANTES: { id: VarianteNormeDistance; label: string }[] = [
   { id: "vecteur", label: "Norme d'un vecteur donné" },
   { id: "distance", label: "Distance entre deux points" },
-  { id: "isocele", label: "Triangle isocèle/scalène" },
+  { id: "isocele", label: "Triangle isocèle ou scalène" },
   { id: "parametre", label: "Déterminer x pour une norme cible" },
   { id: "pythagore", label: "Pythagore, méthode alternative" },
   // Ajoutée EN FIN de catalogue (lot C, audit 4e ch. 6) : indices — donc `?code=` imprimés — inchangés.

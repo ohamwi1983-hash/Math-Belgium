@@ -161,7 +161,7 @@ export const CATALOGUE_VARIANTES: { id: ConfigurationResolution; label: string }
   { id: "AAS", label: "2 angles et 1 côté" },
   { id: "SAS", label: "2 côtés et l'angle compris" },
   { id: "SSS", label: "3 côtés" },
-  { id: "SSA", label: "2 côtés et un angle non compris (un seul triangle)" },
+  { id: "SSA", label: "2 côtés et 1 angle non compris" },
 ];
 
 export function construireAvecVariante(id: string): ExerciceResoudreTriangle {

@@ -32,9 +32,9 @@ export interface VarianteInequation {
 
 /** Proposition à valider par l'utilisateur (voir RETROFIT-variantes-generateurs.md). */
 export const CATALOGUE_VARIANTES: VarianteInequation[] = [
-  { id: "deltaNegatif", label: "Δ < 0 (aucune racine réelle)" },
-  { id: "deltaNul", label: "Δ = 0 (racine double)" },
-  { id: "deltaPositif", label: "Δ > 0 (deux racines distinctes)" },
+  { id: "deltaNegatif", label: "Δ < 0 : aucune racine" },
+  { id: "deltaNul", label: "Δ = 0 : une racine double" },
+  { id: "deltaPositif", label: "Δ > 0 : deux racines" },
 ];
 
 const CONSTRUCTEURS_PAR_ID: Record<VarianteInequationId, () => ReturnType<typeof construireDeltaNegatif>> = {

@@ -380,11 +380,11 @@ export function genererCourbe(): ExerciceCourbe {
 // ---------------------------------------------------------------------------------------------
 
 export const CATALOGUE_VARIANTES: { id: string; label: string }[] = [
-  { id: "expression-asymptotes", label: "Retrouver l'expression — asymptotes (inverse)" },
-  { id: "expression-racine", label: "Retrouver l'expression — point de départ (racine carrée)" },
-  { id: "expression-extremum", label: "Retrouver l'expression — extremum (carré ou valeur absolue)" },
-  { id: "expression-symetrie", label: "Retrouver l'expression — centre de symétrie (cube ou racine cubique)" },
-  { id: "deduction", label: "Raisonner sans expression (parité et variations)" },
+  { id: "expression-asymptotes", label: "Expression par les asymptotes" },
+  { id: "expression-racine", label: "Expression par le point de départ" },
+  { id: "expression-extremum", label: "Expression par l'extremum" },
+  { id: "expression-symetrie", label: "Expression par le centre de symétrie" },
+  { id: "deduction", label: "Raisonner sans expression" },
   { id: "courbe", label: "Choisir la courbe" },
 ];
 

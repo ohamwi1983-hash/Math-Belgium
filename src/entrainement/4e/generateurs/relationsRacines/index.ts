@@ -15,10 +15,10 @@ import { randomInt, randomNonZeroInt } from "./aleatoire";
 export type VarianteRelationsRacinesId = "racines_distinctes" | "racine_double" | "racine_nulle" | "a_different_1";
 
 export const CATALOGUE_VARIANTES: { id: VarianteRelationsRacinesId; label: string }[] = [
-  { id: "racines_distinctes", label: "Racines distinctes (a = ±1)" },
+  { id: "racines_distinctes", label: "Racines distinctes, a = ±1" },
   { id: "racine_double", label: "Racine double" },
-  { id: "racine_nulle", label: "Une racine nulle (c = 0)" },
-  { id: "a_different_1", label: "a ≠ ±1, racines distinctes" },
+  { id: "racine_nulle", label: "Une racine nulle" },
+  { id: "a_different_1", label: "Racines distinctes, a ≠ ±1" },
 ];
 
 function racinesDistinctesNonNulles(): [number, number] {

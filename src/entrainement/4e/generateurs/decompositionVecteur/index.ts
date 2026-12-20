@@ -469,7 +469,7 @@ export const CATALOGUE_VARIANTES: { id: FamilleDecomposition; label: string }[] 
   { id: "reseau", label: "Réseau de parallélogrammes" },
   { id: "parallelogramme", label: "Parallélogramme découpé" },
   { id: "hexagone", label: "Hexagone régulier" },
-  { id: "quadrillage", label: "Quadrillage (directions obliques)" },
+  { id: "quadrillage", label: "Quadrillage à directions obliques" },
   { id: "composantes", label: "En composantes : poser et résoudre le système" },
   { id: "possible", label: "En composantes : la décomposition est-elle possible ?" },
 ];

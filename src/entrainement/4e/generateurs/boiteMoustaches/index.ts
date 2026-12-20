@@ -160,9 +160,9 @@ function construireComparaison(contexte: ContexteBienaymeTchebychev): ExerciceBo
 }
 
 export const CATALOGUE_VARIANTES: { id: VarianteBoiteMoustaches; label: string }[] = [
-  { id: "construction", label: "Construction (glisser les 5 marqueurs)" },
-  { id: "lecture", label: "Lecture (relever les 5 valeurs)" },
-  { id: "comparaison", label: "Comparaison de deux séries" },
+  { id: "construction", label: "Construire la boîte" },
+  { id: "lecture", label: "Lire la boîte" },
+  { id: "comparaison", label: "Comparer deux séries" },
 ];
 
 /** Construit un exercice pour une variante forcée (convention CLAUDE.md, "Catalogue de

@@ -366,7 +366,7 @@ function baremeEquationRationnelle(instance: ExerciceEquationRationnelle): Barem
  * donner le verdict « racine étrangère ». Une seule rangée ; variante tirée par `construirePlan`. Les
  * variantes P2/P1 et P1/P2 (forme de l'énoncé visible) restent à part. */
 const GROUPES_VERDICT: { id: string; label: string; variantes: VarianteEquationRationnelleId[] }[] = [
-  { id: "groupe_racine_etrangere", label: "Racine à rejeter ou non, au hasard (un dénominateur, deux dénominateurs, deux fractions du 1er degré)", variantes: ["un_denominateur", "deux_denominateurs", "deux_fractions_lineaires"] },
+  { id: "groupe_racine_etrangere", label: "Racine à rejeter ou non (au hasard)", variantes: ["un_denominateur", "deux_denominateurs", "deux_fractions_lineaires"] },
 ];
 
 export const adaptateurEvaluationEquationRationnelle: AdaptateurFeuilleExercices<ExerciceEquationRationnelle> = {

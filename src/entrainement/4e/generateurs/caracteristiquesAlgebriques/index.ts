@@ -208,8 +208,8 @@ export interface VarianteFamilleNiveauCaracteristiquesAlgebriques {
 }
 
 const LIBELLE_NIVEAU_COURT: Record<NiveauCaracteristiquesAlgebriques, string> = {
-  niveau1: "niveau 1 (k constant)",
-  niveau2: "niveau 2 (k(x) = cx + d)",
+  niveau1: "k constant",
+  niveau2: "k(x) = cx + d",
 };
 
 export const CATALOGUE_VARIANTES_FAMILLE_NIVEAU: VarianteFamilleNiveauCaracteristiquesAlgebriques[] = [

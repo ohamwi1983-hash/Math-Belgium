@@ -203,8 +203,9 @@ export type VarianteSectionPlaneSolide = NomSolide3D | "triangle" | VarianteManu
  * puis les trois variantes du manuel (25/11/2026, `variantesManuel.ts`), elles aussi EN FIN : les
  * indices des variantes précédentes, donc les `?code=` déjà imprimés, ne changent pas. */
 export const CATALOGUE_VARIANTES: { id: VarianteSectionPlaneSolide; label: string }[] = [
-  ...GABARITS_TOUS.map((id) => ({ id, label: GABARITS_SOLIDE3D[id].label })),
-  { id: "triangle", label: "Section triangulaire (P, Q, R autour d'un sommet visible)" },
+  // Nom du choix du type : celui du solide, sauf le prisme (le libellé du gabarit, « … (bases ABC et DEF) », sert aussi à l'énoncé).
+  ...GABARITS_TOUS.map((id) => ({ id, label: id === "prisme" ? "Prisme droit ABCDEF" : GABARITS_SOLIDE3D[id].label })),
+  { id: "triangle", label: "Section triangulaire autour d'un sommet" },
   { id: "faceInterieure", label: "Un point donné dans une face" },
   { id: "prolongement", label: "Points donnés sur le prolongement d'une arête" },
   { id: "parallele", label: "Plan parallèle à un plan donné passant par un point" },

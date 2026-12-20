@@ -330,10 +330,10 @@ export function solutionsEquationsGroupes(e: ExerciceGroupes): (number | null)[]
 // ---------------------------------------------------------------------------------------------
 
 export const CATALOGUE_VARIANTES: { id: VarianteValeurManquante; label: string }[] = [
-  { id: "note-a-obtenir", label: "Note à obtenir pour atteindre une moyenne (avec ou sans coefficients)" },
+  { id: "note-a-obtenir", label: "Note à obtenir pour une moyenne visée" },
   { id: "effectif-manquant", label: "Effectif manquant dans un tableau, moyenne connue" },
-  { id: "valeur-pour-mediane", label: "Combien de valeurs ajouter pour obtenir une médiane donnée" },
-  { id: "moyenne-groupes", label: "Moyenne de deux groupes réunis (et sens inverse)" },
+  { id: "valeur-pour-mediane", label: "Valeurs à ajouter pour une médiane visée" },
+  { id: "moyenne-groupes", label: "Moyenne de deux groupes réunis" },
 ];
 
 export function genererVariante(variante: VarianteValeurManquante): ExerciceValeurManquante {

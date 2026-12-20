@@ -61,7 +61,7 @@ function bareme(e: E): BaremeExercice {
   };
 }
 
-const GROUPES_VERDICT: GroupeVerdict[] = [{ id: "groupe_zeros", label: "Nombre de zéros (au hasard : deux, un ou aucun)", variantes: ["deuxZeros", "unZero", "aucunZero"] }];
+const GROUPES_VERDICT: GroupeVerdict[] = [{ id: "groupe_zeros", label: "Nombre de zéros à reconnaître (au hasard)", variantes: ["deuxZeros", "unZero", "aucunZero"] }];
 
 export const adaptateurEvaluationLectureParabole: AdaptateurFeuilleExercices<E> = {
   profilInstance: profilLectureParabole,

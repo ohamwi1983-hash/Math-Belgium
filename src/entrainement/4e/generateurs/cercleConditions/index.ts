@@ -15,7 +15,7 @@ import { choisir, droiteDirectrice, droiteNormale, entier, intersection, milieu,
 
 export const CATALOGUE_VARIANTES: CatalogueVarianteEntree[] = [
   { id: "diametre", label: "Cercle de diamètre [AB]" },
-  { id: "trois-points", label: "Cercle passant par trois points (médiatrices)" },
+  { id: "trois-points", label: "Cercle passant par trois points" },
   { id: "centre-sur-droite", label: "Cercle passant par A et B, centre sur une droite" },
 ];
 

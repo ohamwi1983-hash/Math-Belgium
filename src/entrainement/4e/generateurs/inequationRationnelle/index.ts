@@ -47,15 +47,15 @@ export interface VarianteInequationRationnelle {
 }
 
 export const CATALOGUE_VARIANTES: VarianteInequationRationnelle[] = [
-  { id: "niveau1", label: "Niveau 1 — quotient de deux polynômes du 1er degré" },
-  { id: "niveau2", label: "Niveau 2 — quotient égal à une constante" },
-  { id: "niveau3", label: "Niveau 3 — quotient égal à un polynôme du 1er degré" },
-  { id: "niveau3RacineDouble", label: "Niveau 3 — numérateur combiné avec une racine double" },
-  { id: "niveau4", label: "Niveau 4 — quotient de deux fractions du 1er degré" },
+  { id: "niveau1", label: "Quotient comparé à 0" },
+  { id: "niveau2", label: "Quotient comparé à une constante" },
+  { id: "niveau3", label: "Quotient comparé à un polynôme du 1er degré" },
+  { id: "niveau3RacineDouble", label: "Quotient comparé à un polynôme, racine double" },
+  { id: "niveau4", label: "Deux quotients comparés" },
   { id: "denominateurCarre", label: "Dénominateur au carré" },
   { id: "facteurCommun", label: "Facteur commun à simplifier" },
-  { id: "sansFacteurCommun", label: "Numérateur et dénominateur du 2nd degré, sans facteur commun" },
-  { id: "cubique", label: "Numérateur du 3e degré (mise en évidence de x)" },
+  { id: "sansFacteurCommun", label: "Deux trinômes sans facteur commun" },
+  { id: "cubique", label: "Numérateur du 3e degré" },
 ];
 
 /**

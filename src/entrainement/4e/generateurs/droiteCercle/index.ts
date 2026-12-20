@@ -30,7 +30,7 @@ function melangerFY<T>(t: readonly T[]): T[] {
 
 export const CATALOGUE_VARIANTES: CatalogueVarianteEntree[] = [
   { id: "tangente-point", label: "Tangente au cercle en un point P" },
-  { id: "position-relative", label: "Position relative d'une droite et d'un cercle (distance et rayon)" },
+  { id: "position-relative", label: "Position d'une droite et d'un cercle" },
   { id: "cercle-tangent", label: "Cercle de centre donné tangent à une droite" },
 ];
 

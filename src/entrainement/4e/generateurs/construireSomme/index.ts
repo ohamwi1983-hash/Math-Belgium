@@ -306,7 +306,7 @@ export function genererConstruireSomme(variante: VarianteConstruireSomme, coline
 // ---------------------------------------------------------------------------------------------
 
 export const CATALOGUE_VARIANTES: { id: VarianteConstruireSomme; label: string }[] = [
-  { id: "somme", label: "Construire u + v (triangle ou parallélogramme)" },
+  { id: "somme", label: "Construire u + v" },
   { id: "difference", label: "Construire u − v" },
   { id: "combinaison", label: "Construire k·u + l·v" },
   { id: "point", label: "Placer un point défini par une relation" },

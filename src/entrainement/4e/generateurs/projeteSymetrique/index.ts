@@ -72,8 +72,8 @@ export function genererProjeteSymetrique(variante: VarianteProjeteSymetrique, co
 }
 
 export const CATALOGUE_VARIANTES: { id: VarianteProjeteSymetrique; label: string }[] = [
-  { id: "symetrique", label: "Projeté orthogonal et symétrique d'un point par rapport à une droite" },
-  { id: "reflexion", label: "Réflexion : où viser ? (billard, miroir, mur)" },
+  { id: "symetrique", label: "Projeté orthogonal et symétrique d'un point" },
+  { id: "reflexion", label: "Réflexion : où viser ?" },
 ];
 
 export function construireAvecVariante(id: string): ExerciceProjeteSymetrique {

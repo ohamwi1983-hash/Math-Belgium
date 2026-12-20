@@ -171,9 +171,9 @@ export function genererNatureQuadrilatere(
 
 export const CATALOGUE_VARIANTES: { id: string; label: string }[] = [
   { id: "nature", label: "Quelle est la nature de ABCD ?" },
-  { id: "quatrieme", label: "Trouver D pour que ABCD soit un parallélogramme, puis sa nature" },
-  { id: "montrer-rectangle", label: "Montrer que ABCD est un rectangle (est-ce un carré ?)" },
-  { id: "montrer-losange", label: "Montrer que ABCD est un losange (est-ce un carré ?)" },
+  { id: "quatrieme", label: "Quatrième sommet d'un parallélogramme" },
+  { id: "montrer-rectangle", label: "Montrer que ABCD est un rectangle" },
+  { id: "montrer-losange", label: "Montrer que ABCD est un losange" },
 ];
 
 const NATURES: NatureQuadrilatere[] = ["quelconque", "parallelogramme", "losange", "rectangle", "carre"];

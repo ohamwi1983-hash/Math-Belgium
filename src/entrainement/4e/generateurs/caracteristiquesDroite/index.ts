@@ -143,10 +143,10 @@ export function construireExercice(variante: VarianteCaracteristiquesDroite): Ex
 }
 
 export const CATALOGUE_VARIANTES: { id: VarianteCaracteristiquesDroite; label: string }[] = [
-  { id: "implicite", label: "Implicite (ax + by + c = 0)" },
-  { id: "explicite_y", label: "Explicite (y = mx + p)" },
-  { id: "explicite_x", label: "Explicite (x = ny + q)" },
-  { id: "parametrique", label: "Paramétrique" },
+  { id: "implicite", label: "Équation implicite" },
+  { id: "explicite_y", label: "Équation explicite y = mx + p" },
+  { id: "explicite_x", label: "Équation explicite x = ny + q" },
+  { id: "parametrique", label: "Équations paramétriques" },
 ];
 
 export function construireAvecVarianteId(varianteId: VarianteCaracteristiquesDroite): ExerciceCaracteristiquesDroite {

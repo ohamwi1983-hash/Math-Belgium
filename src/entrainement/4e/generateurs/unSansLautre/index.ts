@@ -133,9 +133,9 @@ export function construireAvecVarianteId(
 
 /** « tan θ donné » en DERNIER : l'indice de variante d'un code `?code=` déjà imprimé reste valable. */
 export const CATALOGUE_VARIANTES: { id: FonctionDonnee; label: string }[] = [
-  { id: "cos", label: "cos θ donné (retrouver sin θ)" },
-  { id: "sin", label: "sin θ donné (retrouver cos θ)" },
-  { id: "tan", label: "tan θ donné (retrouver cos θ et sin θ)" },
+  { id: "cos", label: "Trouver sin θ à partir de cos θ" },
+  { id: "sin", label: "Trouver cos θ à partir de sin θ" },
+  { id: "tan", label: "Trouver cos θ et sin θ à partir de tan θ" },
 ];
 
 export const genererExerciceUnSansLautre: GenerateurExerciceUnSansLautre = () => {

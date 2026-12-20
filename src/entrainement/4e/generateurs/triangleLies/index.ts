@@ -26,17 +26,17 @@ export interface EntreeCatalogueTriangleLies {
 }
 
 export const CATALOGUE_FAMILLES: EntreeCatalogueTriangleLies[] = [
-  { id: "terrainRectangle", label: "Terrain quadrilatère (triangle pont rectangle, aire demandée)" },
-  { id: "terrainQuelconque", label: "Terrain quadrilatère (triangle pont quelconque, côté demandé)" },
+  { id: "terrainRectangle", label: "Aire d'un terrain en quadrilatère" },
+  { id: "terrainQuelconque", label: "Côté d'un terrain en quadrilatère" },
   { id: "hauteurInaccessible", label: "Hauteur d'un objet inaccessible" },
   { id: "distanceInaccessible", label: "Distance entre deux points inaccessibles" },
-  { id: "terrainSportif", label: "Terrain sportif (triangle pont quelconque, aire demandée)" },
-  { id: "inclinaisonCable", label: "Longueur du câble d'une grue (triangulation verticale)" },
-  { id: "hauteurArbre", label: "Hauteur d'un arbre inaccessible (triangulation via un repère)" },
-  { id: "sectionFalaise", label: "Aire d'une section de paroi rocheuse (triangulation via un repère)" },
-  { id: "naviresConvergents", label: "Distance entre 2 navires (sommet partagé)" },
-  { id: "randonneursSommet", label: "Distance entre 2 randonneurs vers un sommet commun (sommet partagé)" },
-  { id: "avionsConvergents", label: "Aire entre 2 avions convergeant vers un aéroport (sommet partagé)" },
+  { id: "terrainSportif", label: "Aire d'un terrain sportif" },
+  { id: "inclinaisonCable", label: "Longueur du câble d'une grue" },
+  { id: "hauteurArbre", label: "Hauteur d'un arbre (avec un repère)" },
+  { id: "sectionFalaise", label: "Aire d'une paroi rocheuse" },
+  { id: "naviresConvergents", label: "Distance entre deux navires" },
+  { id: "randonneursSommet", label: "Distance entre deux randonneurs" },
+  { id: "avionsConvergents", label: "Aire entre deux avions et un aéroport" },
 ];
 
 const CONSTRUCTEURS: Record<FamilleTriangleLies, () => ExerciceTriangleLies> = {

@@ -16,9 +16,9 @@ import { choisir, entierAlea, type Poly2 } from "../../moteur/algebreTransfertSe
  */
 
 export const CATALOGUE_VARIANTES: CatalogueVarianteEntree[] = [
-  { id: "depuisCanonique", label: "Depuis la forme canonique (développée, zéros, factorisée)" },
-  { id: "depuisDeveloppee", label: "Depuis la forme développée (a ≠ 1 : forme canonique, sommet)" },
-  { id: "depuisFactorisee", label: "Depuis la forme factorisée (développée, sommet, canonique)" },
+  { id: "depuisCanonique", label: "Depuis la forme canonique" },
+  { id: "depuisDeveloppee", label: "Depuis la forme développée" },
+  { id: "depuisFactorisee", label: "Depuis la forme factorisée" },
 ];
 
 function nonNul(min: number, max: number): number {

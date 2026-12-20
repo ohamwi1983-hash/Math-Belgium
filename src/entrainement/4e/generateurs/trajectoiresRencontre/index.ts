@@ -56,9 +56,9 @@ export function genererTrajectoires(verdict?: VerdictTrajectoires, contexte?: Co
 }
 
 export const CATALOGUE_VARIANTES: { id: ContexteTrajectoires; label: string }[] = [
-  { id: "bateaux", label: "Deux bateaux (km, heures)" },
-  { id: "drones", label: "Deux drones (m, secondes)" },
-  { id: "joueurs", label: "Deux joueurs sur un terrain (m, secondes)" },
+  { id: "bateaux", label: "Deux bateaux" },
+  { id: "drones", label: "Deux drones" },
+  { id: "joueurs", label: "Deux joueurs sur un terrain" },
 ];
 
 export function construireAvecVariante(id: string): ExerciceTrajectoires {

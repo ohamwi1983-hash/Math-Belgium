@@ -94,8 +94,8 @@ function construireRelationGenerale(): ExerciceRelationVectorielle {
 }
 
 export const CATALOGUE_VARIANTES: { id: VarianteRelationVectorielle; label: string }[] = [
-  { id: "translation", label: "Translation par un vecteur (a,b)" },
-  { id: "relationGenerale", label: "Relation vectorielle générale (avec milieu)" },
+  { id: "translation", label: "Translation par un vecteur" },
+  { id: "relationGenerale", label: "Relation vectorielle avec un milieu" },
 ];
 
 /** Convention CLAUDE.md ("Catalogue de variantes") — force la variante demandée ; la sous-forme

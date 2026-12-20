@@ -252,7 +252,7 @@ function avecOptions(d: DonneesDetectiveStatistique): ExerciceDetectiveStatistiq
 
 export const CATALOGUE_VARIANTES: { id: VarianteDetectiveStatistique; label: string }[] = [
   { id: "moyenne", label: "Moyenne pondérée et pourcentage au-dessus de la moyenne" },
-  { id: "position", label: "Médiane, quartiles et écart interquartile (série brute)" },
+  { id: "position", label: "Médiane, quartiles et écart interquartile" },
   { id: "dispersion", label: "Variance et écart-type" },
   { id: "cumules", label: "Effectifs cumulés : Q1, Q3 et pourcentage entre les deux" },
   { id: "groupes", label: "Moyenne de deux groupes réunis" },

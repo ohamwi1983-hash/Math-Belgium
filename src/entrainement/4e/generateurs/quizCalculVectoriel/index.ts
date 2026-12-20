@@ -10,7 +10,7 @@ import { BANQUE_QUIZ_CALCUL_VECTORIEL } from "./banque";
 
 /** Thèmes dans l'ordre des sections du cours. */
 export const CATALOGUE_VARIANTES: { id: VarianteQuizCalculVectoriel; label: string }[] = [
-  { id: "constructionGraphique", label: "Multiplier un vecteur par un réel — construction graphique" },
+  { id: "constructionGraphique", label: "Multiplier un vecteur par un réel" },
   { id: "chasles", label: "Réduire une somme de vecteurs — relation de Chasles" },
   { id: "decomposerDemontrer", label: "Décomposer un vecteur et démontrer sans repère" },
   { id: "combinaisonLineaire", label: "Composantes d'une combinaison de vecteurs" },
@@ -21,7 +21,7 @@ export const CATALOGUE_VARIANTES: { id: VarianteQuizCalculVectoriel; label: stri
   { id: "quadrilateresConstructions", label: "Quadrilatères et constructions" },
   { id: "comparaisonVisuelle", label: "Comparer des vecteurs — longueur, direction et sens" },
   { id: "applicationsPhysiques", label: "Résultante de deux vecteurs" },
-  { id: "vecteursContexte", label: "Vecteurs en contexte — déplacements, rivière, équilibre, chantier" },
+  { id: "vecteursContexte", label: "Vecteurs en contexte" },
 ];
 
 /** Taille réelle de la banque d'un thème (35 aujourd'hui pour chacun des 12 thèmes) — jamais une

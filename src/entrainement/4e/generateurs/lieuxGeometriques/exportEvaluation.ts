@@ -159,8 +159,8 @@ function baremeLieuxGeometriques(instance: ExerciceLieuxGeometriques): BaremeExe
  * liste (`generateurs/lieuxGeometriques/index.ts`) : elle ne le trahit plus. La variante « droite
  * parallèle à l'axe » reste à part (son équation y = k se voit dans l'énoncé). */
 const GROUPES_VERDICT: { id: string; label: string; variantes: string[] }[] = [
-  { id: "groupe_points_cercle", label: "Cercle-droite — 0, 1 ou 2 points communs, au hasard", variantes: ["cercleDroite_0", "cercleDroite_1", "cercleDroite_2"] },
-  { id: "groupe_points_parabole", label: "Droite-parabole — 0, 1 ou 2 points communs, au hasard", variantes: ["droiteParabole_0", "droiteParabole_1", "droiteParabole_2"] },
+  { id: "groupe_points_cercle", label: "Cercle et droite — 0, 1 ou 2 points (au hasard)", variantes: ["cercleDroite_0", "cercleDroite_1", "cercleDroite_2"] },
+  { id: "groupe_points_parabole", label: "Droite et parabole — 0, 1 ou 2 points (au hasard)", variantes: ["droiteParabole_0", "droiteParabole_1", "droiteParabole_2"] },
 ];
 
 export const adaptateurEvaluationLieuxGeometriques: AdaptateurFeuilleExercices<ExerciceLieuxGeometriques> = {

@@ -148,7 +148,7 @@ export const adaptateurExportWordAnalyseFonction: AdaptateurFeuilleExercices<E> 
   groupesVerdict: [
     {
       id: "groupe_methode",
-      label: "Méthode à reconnaître (mise en évidence, binôme conjugué, produit remarquable ou non factorisable, au hasard)",
+      label: "Méthode à reconnaître (au hasard parmi les quatre)",
       variantes: ["mise_en_evidence", "binome_conjugue", "produit_remarquable", "irreductible"],
     },
   ],

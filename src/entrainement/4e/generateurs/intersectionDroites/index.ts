@@ -43,9 +43,9 @@ function randomSigne(): 1 | -1 {
 }
 
 export const CATALOGUE_VARIANTES: { id: VarianteIntersectionDroites; label: string }[] = [
-  { id: "cart_cart", label: "Cartésienne × cartésienne" },
-  { id: "param_cart", label: "Paramétrique × cartésienne" },
-  { id: "param_param", label: "Paramétrique × paramétrique" },
+  { id: "cart_cart", label: "Deux cartésiennes" },
+  { id: "param_cart", label: "Paramétrique et cartésienne" },
+  { id: "param_param", label: "Deux paramétriques" },
 ];
 
 /** Poids égal — la spec exige que les 3 cas apparaissent "avec une fréquence raisonnable". */

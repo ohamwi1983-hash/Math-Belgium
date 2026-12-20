@@ -19,10 +19,10 @@ import { moinsH, plusQ } from "../../ui/corrigeChapitre3";
  */
 
 export const CATALOGUE_VARIANTES: CatalogueVarianteEntree[] = [
-  { id: "sommet", label: "Sommet et un point (forme canonique)" },
-  { id: "zeros", label: "Deux zéros et un point (forme factorisée)" },
+  { id: "sommet", label: "Sommet et un point" },
+  { id: "zeros", label: "Deux zéros et un point" },
   { id: "graphique", label: "Parabole lue sur un graphique" },
-  { id: "troisPoints", label: "Trois points dont l'ordonnée à l'origine (système)" },
+  { id: "troisPoints", label: "Trois points dont l'ordonnée à l'origine" },
 ];
 
 const A_POSSIBLES = [-1, 2, -2, 3, -3, 0.5, -0.5];

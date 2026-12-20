@@ -66,18 +66,18 @@ export interface VarianteSignesProduit {
 }
 
 export const CATALOGUE_VARIANTES: VarianteSignesProduit[] = [
-  { id: "deux_lineaires", label: "2 facteurs linéaires (2L)" },
-  { id: "lineaire_irreductible", label: "1 facteur linéaire + 1 facteur irréductible (1L-1QI)" },
-  { id: "lineaire_factorisable", label: "1 facteur linéaire + 1 facteur factorisable (1L-1QF)" },
-  { id: "irreductible_factorisable", label: "1 facteur irréductible + 1 facteur factorisable (1QI-1QF)" },
-  { id: "trois_lineaires", label: "3 facteurs linéaires (3L)" },
-  { id: "deux_lineaires_irreductible", label: "2 facteurs linéaires + 1 facteur irréductible (2L-1QI)" },
-  { id: "lineaire_deux_irreductibles", label: "1 facteur linéaire + 2 facteurs irréductibles (1L-2QI)" },
-  { id: "lineaire_irreductible_factorisable", label: "1 facteur linéaire + 1 facteur irréductible + 1 facteur factorisable (1L-1QI-1QF)" },
-  { id: "deux_irreductibles_factorisable", label: "2 facteurs irréductibles + 1 facteur factorisable (2QI-1QF)" },
-  { id: "irreductible_carre", label: "1 facteur irréductible + 1 carré (racine double) (1QI-1C)" },
-  { id: "lineaire_carre", label: "1 facteur linéaire + 1 carré (racine double) (1L-1C)" },
-  { id: "deux_lineaires_carre", label: "2 facteurs linéaires + 1 carré (racine double) (2L-1C)" },
+  { id: "deux_lineaires", label: "2 facteurs linéaires" },
+  { id: "lineaire_irreductible", label: "1 linéaire et 1 irréductible" },
+  { id: "lineaire_factorisable", label: "1 linéaire et 1 factorisable" },
+  { id: "irreductible_factorisable", label: "1 irréductible et 1 factorisable" },
+  { id: "trois_lineaires", label: "3 facteurs linéaires" },
+  { id: "deux_lineaires_irreductible", label: "2 linéaires et 1 irréductible" },
+  { id: "lineaire_deux_irreductibles", label: "1 linéaire et 2 irréductibles" },
+  { id: "lineaire_irreductible_factorisable", label: "1 linéaire, 1 irréductible et 1 factorisable" },
+  { id: "deux_irreductibles_factorisable", label: "2 irréductibles et 1 factorisable" },
+  { id: "irreductible_carre", label: "1 irréductible et 1 carré" },
+  { id: "lineaire_carre", label: "1 linéaire et 1 carré" },
+  { id: "deux_lineaires_carre", label: "2 linéaires et 1 carré" },
 ];
 
 const PATTERN_PAR_ID: Record<VarianteSignesProduitId, TypeFacteur[]> = {

@@ -20,7 +20,7 @@ import { choisir, entier, melanger, nonNul, pgcd } from "../../ui/outilsAnalytiq
 export const CATALOGUE_VARIANTES: { id: VarianteTraduireLieu; label: string }[] = [
   { id: "mediatrice", label: "Équidistant de deux points : la médiatrice" },
   { id: "distance-droite", label: "À une distance donnée d'une droite : deux parallèles" },
-  { id: "deux-paralleles", label: "Équidistant de deux droites parallèles : la parallèle médiane" },
+  { id: "deux-paralleles", label: "Équidistant de deux parallèles : la parallèle médiane" },
   { id: "parabole", label: "Équidistant d'un point et d'une droite : la parabole" },
   { id: "cercle", label: "À une distance donnée d'un point : le cercle" },
 ];

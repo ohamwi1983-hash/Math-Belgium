@@ -19,7 +19,7 @@ export const CATALOGUE_VARIANTES: CatalogueVarianteEntree[] = [
   { id: "mediatrices", label: "Médiatrices et centre du cercle circonscrit" },
   { id: "hauteurs", label: "Hauteurs et orthocentre" },
   { id: "medianes", label: "Médianes et centre de gravité" },
-  { id: "aire", label: "Aire d'un triangle (base et distance à une droite)" },
+  { id: "aire", label: "Aire d'un triangle" },
 ];
 
 const R2 = [5, 10, 13, 17, 25, 26, 29, 34, 37, 41, 50];

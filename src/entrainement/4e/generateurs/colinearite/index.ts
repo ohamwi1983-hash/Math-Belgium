@@ -194,7 +194,7 @@ export const CATALOGUE_VARIANTES: { id: VarianteColinearite; label: string }[] =
   { id: "points", label: "Alignement de trois points" },
   { id: "pointsParametre", label: "Alignement avec x" },
   // Ajoutée EN FIN de catalogue (lot C, audit 4e ch. 6) : indices — donc `?code=` imprimés — inchangés.
-  { id: "parametreCarre", label: "Déterminer x : paramètre au carré" },
+  { id: "parametreCarre", label: "Déterminer x quand x est au carré" },
 ];
 
 export function construireAvecVarianteId(varianteId: VarianteColinearite): ExerciceColinearite {

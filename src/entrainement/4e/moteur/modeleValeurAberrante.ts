@@ -51,7 +51,7 @@ export interface ContexteDef {
 export const CONTEXTES: ContexteDef[] = [
   {
     id: "salaires",
-    label: "Salaires d'une petite entreprise (gérante comprise)",
+    label: "Salaires d'une petite entreprise",
     sens: "haut",
     n: [7, 9],
     normal: { min: 1850, max: 2750, pas: 50 },

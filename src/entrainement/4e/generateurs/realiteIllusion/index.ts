@@ -36,8 +36,8 @@ import { choisir, melanger } from "../../ui/outilsAnalytiqueLotG";
  */
 
 export const CATALOGUE_VARIANTES: { id: VarianteRealiteIllusion; label: string }[] = [
-  { id: "tronc", label: "Solide à arêtes latérales convergentes (tronc de pyramide ?)" },
-  { id: "prisme", label: "Solide à arêtes latérales verticales (prisme coupé ?)" },
+  { id: "tronc", label: "Arêtes latérales convergentes" },
+  { id: "prisme", label: "Arêtes latérales verticales" },
 ];
 
 /** Arêtes latérales : base → dessus. */

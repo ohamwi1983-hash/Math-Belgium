@@ -10,9 +10,9 @@ import { choisir, entierAlea, type Poly2 } from "../../moteur/algebreTransfertSe
  */
 
 export const CATALOGUE_VARIANTES: CatalogueVarianteEntree[] = [
-  { id: "b-egal-m", label: "b = m (comme l'exemple du cours)" },
+  { id: "b-egal-m", label: "b = m" },
   { id: "affine", label: "b et c dépendent de m" },
-  { id: "a-egal-m", label: "a = m (cas m = 0 du premier degré)" },
+  { id: "a-egal-m", label: "a = m" },
 ];
 
 type Affine = [number, number];

@@ -17,7 +17,7 @@ import { construireMultiple90 } from "./construireMultiple90";
 export const CATALOGUE_VARIANTES: { id: VarianteCercleTrigId; label: string }[] = [
   { id: "angle_negatif", label: "Angle négatif à réduire" },
   { id: "angle_superieur_360", label: "Angle ≥ 360° à réduire" },
-  { id: "multiple_90", label: "Angle multiple de 90° (sur un axe)" },
+  { id: "multiple_90", label: "Angle multiple de 90°" },
 ];
 
 const CONSTRUCTEURS_PAR_ID: Record<VarianteCercleTrigId, (overrides?: { angleReduit?: number }) => ExerciceCercleTrigonometrique> = {

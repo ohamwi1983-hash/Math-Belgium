@@ -262,10 +262,10 @@ function genererHeron(exacte: boolean = Math.random() < 0.4): ExerciceAireTriang
 
 export const CATALOGUE_VARIANTES: { id: FamilleAireTriangle; label: string }[] = [
   { id: "aire", label: "Aire : deux côtés et l'angle compris" },
-  { id: "angle", label: "Angle à partir de l'aire (deux amplitudes)" },
+  { id: "angle", label: "Angle à partir de l'aire" },
   { id: "cote", label: "Côté à partir de l'aire" },
   { id: "quadrilatere", label: "Quadrilatère découpé par une diagonale" },
-  { id: "heron", label: "Formule de Héron (pour aller plus loin)" },
+  { id: "heron", label: "Formule de Héron" },
 ];
 
 export function construireAvecVariante(id: string): ExerciceAireTriangleSinus {

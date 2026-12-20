@@ -352,14 +352,14 @@ export { construireCercleDroite, construireDroiteParabole };
 export type VarianteLieuxGeometriquesId = `${PaireLieux}_${NombrePointsIntersection}` | "droiteParabole_axe";
 
 const LIBELLE_PAIRE: Record<PaireLieux, string> = {
-  cercleDroite: "Cercle-droite",
-  droiteParabole: "Droite-parabole",
+  cercleDroite: "Cercle et droite",
+  droiteParabole: "Droite et parabole",
 };
 
 const LIBELLE_SOUS_CAS: Record<NombrePointsIntersection, string> = {
-  0: "aucune intersection",
-  1: "1 point (tangente)",
-  2: "2 points",
+  0: "Aucun point commun",
+  1: "Tangente en un point",
+  2: "Deux points communs",
 };
 
 export const CATALOGUE_VARIANTES: { id: VarianteLieuxGeometriquesId; label: string }[] = [
@@ -370,7 +370,7 @@ export const CATALOGUE_VARIANTES: { id: VarianteLieuxGeometriquesId; label: stri
     })),
   ),
   // Ajoutée EN FIN (audit 4e ch. 7, G13) : les indices 0–5 des `?code=` déjà imprimés ne bougent pas.
-  { id: "droiteParabole_axe", label: "Droite-parabole — droite parallèle à l'axe (1 point, sans tangence)" },
+  { id: "droiteParabole_axe", label: "Droite et parabole — Droite parallèle à l'axe" },
 ];
 
 const CONSTRUCTEURS: Record<VarianteLieuxGeometriquesId, () => ExerciceLieuxGeometriques> = {
