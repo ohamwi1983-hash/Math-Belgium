@@ -19,7 +19,7 @@ const depliage: Depliage = {
     { rang: 4, capture: 'ee-feuille', rapport: 1.4, texte: 'Une feuille à imprimer : rapide, tout le chapitre ou sur mesure. Ou une **interro blanche** de 20 minutes.' },
     { rang: 5, capture: 'ee-type', rapport: 1.4, texte: '**Type d’exercice** : choisis la situation et ce qu’on cherche. **Revenir au hasard** remet le tirage au hasard.' },
     { rang: 6, capture: 'ec-eleve', rapport: 1.4, texte: '**Énoncé complet** : tout l’énoncé d’un coup. Tu résous sur papier, puis **Voir la résolution détaillée**.' },
-    { rang: 7, capture: 'ee-exemples', rapport: 1.4, texte: '**Voir un exemple de chaque type** : un énoncé de chaque type, comme sur ta feuille. **+ Ajouter à ma feuille** en met un.' },
+    { rang: 7, capture: 'ee-exemples', rapport: 1.4, texte: '**Voir un exemple de chaque type** montre un énoncé, comme sur ta feuille. **+ Ajouter à ma feuille** en met un.' },
   ],
   voirAussi: [
     { lien: '/guide/eleve/faire-exercice', libelle: 'Comment faire un exercice', icone: 'fiche', ton: 'plan' },

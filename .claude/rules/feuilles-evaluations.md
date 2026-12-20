@@ -5013,7 +5013,14 @@ Décision du professeur (maquettes A « lien par générateur », énoncé SEUL)
 - **Vérifié** : même instance → même énoncé que la feuille générée (`exempleDepuisGraine`, 348 variantes de 82 générateurs : 347
   identiques au texte et aux figures près ; la seule différence est gen41 « direction inconnue », qui ne rejoue pas toujours la même
   instance pour une graine — défaut antérieur, 6 graines sur 40, à corriger dans gen41) ; tirage ≤ 35 ms ; Playwright
-  `scripts/verif-panneau-eval/verif-exemples.mjs` (voir son en-tête).
+  `scripts/verif-panneau-eval/verif-exemples.mjs` (build de test + faux client ; `SEUL=professeur|eleve`) : 340 vérifications,
+  1 280 px et iPhone 13, clair et sombre — feuille, évaluation, variante exclue (gen75), groupe à verdict (gen1), élève feuille et
+  interro blanche : dialog modal, une carte par pastille, énoncé dans chaque carte, aucun débordement, 0 `.katex-error`, signes
+  KaTeX dessinés (√), ni réponse ni corrigé, « Autre exemple » change l'énoncé, « Ajouter » = pastille / « Un de plus » (sous-total,
+  compteur), focus piégé, Échap / × / focus rendu, cibles ≥ 44 px, feuille du bas sur téléphone, `scrollWidth` = largeur, 0 erreur
+  console. Ouverture : ≈ 0,9 s la première fois (morceau chargé, build de test), 0,1–0,2 s ensuite. JS et CSS principaux
+  identiques au octet près (7 722 478 / 346 280 octets) ; morceaux à la demande `PanneauExemples` 83 Ko (26 Ko gzip),
+  `exempleVariante` 38 Ko (11 Ko gzip), CSS 4 Ko.
 
 ## Panneau de conception : document en cours, « Tout effacer », total par compétence (09/12/2026)
 
