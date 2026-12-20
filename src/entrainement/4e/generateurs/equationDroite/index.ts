@@ -178,11 +178,11 @@ export function construireExercice(typeDonnee: TypeDonneeEntree, formeCible: For
 }
 
 export const CATALOGUE_VARIANTES: { id: TypeDonneeEntree; label: string }[] = [
-  { id: "deux_points", label: "2 points" },
-  { id: "point_vecteur", label: "Point + vecteur directeur" },
-  { id: "angle_ox", label: "Angle avec Ox + point" },
-  { id: "angle_oy", label: "Angle avec Oy + point" },
-  { id: "pente", label: "Pente + point" },
+  { id: "deux_points", label: "Deux points" },
+  { id: "point_vecteur", label: "Point et vecteur directeur" },
+  { id: "angle_ox", label: "Angle avec Ox et un point" },
+  { id: "angle_oy", label: "Angle avec Oy et un point" },
+  { id: "pente", label: "Pente et un point" },
 ];
 
 export function construireAvecVarianteId(

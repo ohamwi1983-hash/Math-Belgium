@@ -261,9 +261,9 @@ export const CATALOGUE_VARIANTES: { id: TypeErreur; label: string }[] = [
   { id: "obtus", label: "Angle obtus cherché par la loi des sinus" },
   { id: "radians", label: "Calculatrice en radians" },
   { id: "arrondi", label: "Arrondi intermédiaire" },
-  { id: "coteOppose", label: "Côté non opposé à l'angle (loi des sinus)" },
+  { id: "coteOppose", label: "Côté non opposé dans la loi des sinus" },
   { id: "alKashi", label: "Signe ou facteur oublié dans Al-Kashi" },
-  { id: "ambigu", label: "Second triangle oublié (cas ambigu)" },
+  { id: "ambigu", label: "Cas ambigu : second triangle oublié" },
 ];
 
 export function construireAvecVariante(id: string): ExerciceDetectiveErreurs {

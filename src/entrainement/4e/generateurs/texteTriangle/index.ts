@@ -19,13 +19,13 @@ import { choisir } from "./outils";
  */
 
 export const CATALOGUE_VARIANTES: { id: string; label: string }[] = [
-  { id: "trajets", label: "Navigation — deux trajets successifs (caps)" },
-  { id: "deuxBateaux", label: "Navigation — deux mobiles partis du même point (caps)" },
+  { id: "trajets", label: "Navigation en deux trajets successifs" },
+  { id: "deuxBateaux", label: "Deux mobiles partis du même point" },
   { id: "elevation", label: "Angles d'élévation vus de deux points" },
   { id: "depression", label: "Angles de dépression vers deux points" },
-  { id: "distanceInaccessible", label: "Distance inaccessible (base mesurée)" },
-  { id: "parcelle", label: "Topographie — parcelle relevée depuis un coin" },
-  { id: "deuxPositions", label: "Deux positions possibles (radar, cas ambigu)" },
+  { id: "distanceInaccessible", label: "Distance inaccessible" },
+  { id: "parcelle", label: "Parcelle relevée depuis un coin" },
+  { id: "deuxPositions", label: "Radar : deux positions possibles" },
 ];
 
 const CONSTRUCTEURS: Record<string, () => ExerciceTexteTriangle> = {

@@ -284,7 +284,7 @@ function tirerTotalFaux(): ExerciceTrompeurCirculaire {
 
 export const CATALOGUE_VARIANTES: { id: VarianteDiagrammes; label: string }[] = [
   { id: "circulaire-construire", label: "Diagramme circulaire : fréquences et angles" },
-  { id: "lire-diagramme", label: "Lire un diagramme (bâtons ou circulaire)" },
+  { id: "lire-diagramme", label: "Lire un diagramme en bâtons ou circulaire" },
   { id: "trompeur", label: "Graphique trompeur : repérer et corriger" },
 ];
 

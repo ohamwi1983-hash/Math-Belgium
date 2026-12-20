@@ -103,12 +103,12 @@ const PARAMETRES: Record<FamilleProbleme, () => Record<string, number>> = {
 export const FAMILLES: FamilleProbleme[] = ["trajet", "potager", "aquarium", "thermostat", "location", "plaque"];
 
 export const CATALOGUE_VARIANTES: { id: FamilleProbleme; label: string }[] = [
-  { id: "trajet", label: "Durée d'un trajet (inverse)" },
-  { id: "potager", label: "Côté d'un potager carré (racine carrée)" },
-  { id: "aquarium", label: "Arête d'un aquarium cubique (racine cubique)" },
-  { id: "thermostat", label: "Écart à une température (valeur absolue)" },
-  { id: "location", label: "Coût horaire moyen (inverse translatée)" },
-  { id: "plaque", label: "Aire d'un carré découpé (carré)" },
+  { id: "trajet", label: "Durée d'un trajet" },
+  { id: "potager", label: "Côté d'un potager carré" },
+  { id: "aquarium", label: "Arête d'un aquarium cubique" },
+  { id: "thermostat", label: "Écart à une température" },
+  { id: "location", label: "Coût horaire moyen" },
+  { id: "plaque", label: "Aire d'un carré découpé" },
 ];
 
 export function construireAvecVarianteId(id: string): ExerciceProblemesFonctionsReference {

@@ -10,8 +10,8 @@ import { choisir, ensemblePoints, ensembleRelation, entierAlea, type Ensemble, t
  */
 
 export const CATALOGUE_VARIANTES: CatalogueVarianteEntree[] = [
-  { id: "inequation", label: "Inéquation (solution en intervalles)" },
-  { id: "equation", label: "Équation (deux solutions données)" },
+  { id: "inequation", label: "Inéquation" },
+  { id: "equation", label: "Équation" },
 ];
 
 function racinesEntieres(): [number, number] {

@@ -54,8 +54,8 @@ export const LEURRES: Record<TypeErreurFonction, IdDescriptionFonction[]> = {
 };
 
 export const CATALOGUE_VARIANTES: { id: VarianteDetectiveFonction; label: string }[] = [
-  { id: "sommet", label: "Sommet par la formule (coefficients lus, abscisse du sommet)" },
-  { id: "canonique", label: "Forme canonique (compléter le carré, a ≠ 1)" },
+  { id: "sommet", label: "Sommet par la formule" },
+  { id: "canonique", label: "Forme canonique en complétant le carré" },
   { id: "image", label: "Image d'une fonction du second degré" },
   { id: "optimum", label: "Maximum ou minimum sur un intervalle" },
 ];

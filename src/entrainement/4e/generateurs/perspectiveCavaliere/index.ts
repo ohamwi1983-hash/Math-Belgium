@@ -302,7 +302,7 @@ const GENERATEURS: Record<VariantePerspectiveCavaliere, () => ExercicePerspectiv
 };
 
 export const CATALOGUE_VARIANTES: { id: VariantePerspectiveCavaliere; label: string }[] = [
-  { id: "pave", label: "Pavé droit (ou cube)" },
+  { id: "pave", label: "Pavé droit ou cube" },
   { id: "prisme", label: "Prisme droit à base triangulaire" },
   { id: "pyramide", label: "Pyramide à base rectangulaire" },
 ];

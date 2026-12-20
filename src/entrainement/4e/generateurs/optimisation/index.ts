@@ -58,12 +58,12 @@ export const CATALOGUE_VARIANTES: { id: VarianteOptimisation; label: string }[] 
 
 export const CATALOGUE_FAMILLES: { id: FamilleOptimisationGen55; label: string }[] = [
   { id: "aireEnclos", label: "Aire d'un enclos rectangulaire" },
-  { id: "revenuPrix", label: "Revenu/bénéfice en fonction du prix" },
-  { id: "formeParabolique", label: "Forme/trajectoire parabolique" },
+  { id: "revenuPrix", label: "Revenu ou bénéfice selon le prix" },
+  { id: "formeParabolique", label: "Forme ou trajectoire parabolique" },
   { id: "coutProduction", label: "Coût de production" },
-  { id: "sommeDeuxCarres", label: "Somme fixe répartie en deux (valeur/coût minimal)" },
+  { id: "sommeDeuxCarres", label: "Somme fixe partagée en deux parts" },
   { id: "rectangleInscrit", label: "Rectangle inscrit dans un triangle isocèle" },
-  { id: "grandeurTemps", label: "Grandeur en fonction du temps (température ou bénéfice)" },
+  { id: "grandeurTemps", label: "Température ou bénéfice selon le temps" },
 ];
 
 const FAMILLES_PAR_VARIANTE: Record<VarianteOptimisation, FamilleOptimisationGen55[]> = {

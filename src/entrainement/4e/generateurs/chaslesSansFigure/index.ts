@@ -117,7 +117,7 @@ export function genererChasles(variante: VarianteChasles): ExerciceChaslesSansFi
 export const CATALOGUE_VARIANTES: { id: VarianteChasles; label: string }[] = [
   { id: "reduire", label: "Réduire : retourner et réordonner" },
   { id: "demontrer", label: "Démontrer une égalité vectorielle" },
-  { id: "inserer", label: "Insérer un point (milieu, point défini par une égalité)" },
+  { id: "inserer", label: "Insérer un point" },
   { id: "coefficients", label: "Simplifier avec des coefficients" },
 ];
 

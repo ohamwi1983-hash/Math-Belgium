@@ -9,21 +9,21 @@ import { randomInt } from "./aleatoire";
 import { BANQUE_QUIZ_GEOMETRIE_ANALYTIQUE } from "./banque";
 
 export const CATALOGUE_VARIANTES: { id: VarianteQuizGeometrieAnalytique; label: string }[] = [
-  { id: "equationDroite", label: "Équation d'une droite — à partir de 5 types de données d'entrée" },
+  { id: "equationDroite", label: "Équation d'une droite" },
   { id: "lectureGraphiqueDroite", label: "Lecture graphique — équation d'une droite" },
-  { id: "constructionDroite", label: "Construction graphique — tracer une droite depuis son équation" },
-  { id: "caracteristiquesDroite", label: "Caractéristiques d'une droite — pente, angle, ordonnée à l'origine" },
+  { id: "constructionDroite", label: "Tracer une droite depuis son équation" },
+  { id: "caracteristiquesDroite", label: "Caractéristiques d'une droite" },
   { id: "relationsDroites", label: "Relations entre droites — parallèle et perpendiculaire" },
-  { id: "parametresMobiles", label: "Paramètres et mobiles — droites à paramètre, trajectoires et rencontre" },
+  { id: "parametresMobiles", label: "Droites à paramètre et trajectoires" },
   { id: "intersectionDroites", label: "Intersection entre deux droites" },
   { id: "distancePointDroite", label: "Distance point-droite et droite-droite" },
-  { id: "triangleProjete", label: "Triangle, projeté, symétrique — droites remarquables et réflexion" },
+  { id: "triangleProjete", label: "Droites remarquables, projeté et réflexion" },
   { id: "equationCercleGraphe", label: "Équation d'un cercle (non développée) à partir d'un graphe" },
   { id: "centreRayonCercle", label: "Centre et rayon d'un cercle depuis l'équation développée" },
   { id: "cercleConditions", label: "Cercle : tangente, position, conditions" },
   { id: "equationParaboleGraphe", label: "Équation d'une parabole depuis un graphe" },
-  { id: "sommetFoyerParabole", label: "Sommet, foyer, p et directrice d'une parabole depuis l'équation développée" },
-  { id: "constructionParabole", label: "Construction graphique de la parabole — méthode cercle-droite" },
+  { id: "sommetFoyerParabole", label: "Foyer et directrice d'une parabole" },
+  { id: "constructionParabole", label: "Tracer une parabole au compas" },
   { id: "lieuxGeometriques", label: "Lieux géométriques — intersection de deux lieux" },
   { id: "lieuxDeuxCercles", label: "Lieux et deux cercles — médiatrice, parallèles, soustraction" },
 ];

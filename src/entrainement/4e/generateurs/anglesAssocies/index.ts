@@ -287,16 +287,16 @@ export function construireAvecVarianteId(
 }
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteAnglesAssocies; label: string }[] = [
-  { id: "sinCos-complementaireDirecte", label: "Sin/Cos — Complémentaire directe (Q1)" },
-  { id: "sinCos-supplementaire", label: "Sin/Cos — Supplémentaire (Q2)" },
-  { id: "sinCos-antiSupplementaire", label: "Sin/Cos — Anti-supplémentaire (Q3)" },
-  { id: "sinCos-oppose", label: "Sin/Cos — Opposé (Q4)" },
-  { id: "tangente-supplementaire", label: "Tangente — Supplémentaire (Q2)" },
-  { id: "tangente-antiSupplementaire", label: "Tangente — Anti-supplémentaire (Q3)" },
-  { id: "tangente-oppose", label: "Tangente — Opposé (Q4)" },
+  { id: "sinCos-complementaireDirecte", label: "Sinus et cosinus — Complémentaire (90° − α)" },
+  { id: "sinCos-supplementaire", label: "Sinus et cosinus — Supplémentaire (180° − α)" },
+  { id: "sinCos-antiSupplementaire", label: "Sinus et cosinus — Anti-supplémentaire (180° + α)" },
+  { id: "sinCos-oppose", label: "Sinus et cosinus — Opposé (−α)" },
+  { id: "tangente-supplementaire", label: "Tangente — Supplémentaire (180° − α)" },
+  { id: "tangente-antiSupplementaire", label: "Tangente — Anti-supplémentaire (180° + α)" },
+  { id: "tangente-oppose", label: "Tangente — Opposé (−α)" },
   // Fin de catalogue : les `?code=` déjà imprimés gardent leur indice de variante. Hors du tirage
   // libre (`genererExerciceAnglesAssocies` inchangé : les codes « libres » imprimés restent valides).
-  { id: "sinCos-plus90", label: "Sin/Cos — 90° + α (Q2)" },
+  { id: "sinCos-plus90", label: "Sinus et cosinus — 90° + α" },
 ];
 
 const QUADRANTS_SIN_COS: QuadrantAnglesAssocies[] = ["I", "II", "III", "IV"];

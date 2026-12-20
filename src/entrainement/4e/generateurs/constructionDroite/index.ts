@@ -77,10 +77,10 @@ export function construireExercice(variante: VarianteConstructionDroite): Exerci
 }
 
 export const CATALOGUE_VARIANTES: { id: VarianteConstructionDroite; label: string }[] = [
-  { id: "parametrique", label: "Représentation paramétrique" },
-  { id: "implicite", label: "Équation cartésienne (implicite)" },
-  { id: "explicite_y", label: "Équation réduite y = mx + p" },
-  { id: "explicite_x", label: "Équation réduite x = ny + q" },
+  { id: "parametrique", label: "Équations paramétriques" },
+  { id: "implicite", label: "Équation implicite" },
+  { id: "explicite_y", label: "Équation explicite y = mx + p" },
+  { id: "explicite_x", label: "Équation explicite x = ny + q" },
 ];
 
 export function construireAvecVarianteId(varianteId: VarianteConstructionDroite): ExerciceConstructionDroite {

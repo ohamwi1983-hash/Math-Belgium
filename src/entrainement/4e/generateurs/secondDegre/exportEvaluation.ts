@@ -213,7 +213,7 @@ function criteresDifficulteSecondDegre(instance: Exercice): CriteresDifficulte {
  * `construirePlan`, équilibrée d'une série à l'autre. La mise en évidence généralisée (forme de
  * l'énoncé visible, pas un verdict) reste une rangée à part. Générateur et feuille : intacts. */
 const GROUPES_VERDICT: { id: string; label: string; variantes: VarianteSecondDegreId[] }[] = [
-  { id: "groupe_methode", label: "Méthode à reconnaître (mise en évidence, binôme conjugué, produit remarquable, cas général ou aucune solution, au hasard)", variantes: ["mise_en_evidence", "binome_conjugue", "produit_remarquable", "cas_general", "aucune_solution"] },
+  { id: "groupe_methode", label: "Méthode à reconnaître (au hasard parmi les cinq)", variantes: ["mise_en_evidence", "binome_conjugue", "produit_remarquable", "cas_general", "aucune_solution"] },
 ];
 
 export const adaptateurEvaluationSecondDegre: AdaptateurFeuilleExercices<Exercice> = {

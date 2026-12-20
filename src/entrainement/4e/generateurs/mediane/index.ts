@@ -57,8 +57,8 @@ const MARGE_MODE_MIN = 1;
 const MARGE_MODE_MAX = 3;
 
 export const CATALOGUE_VARIANTES: { id: VarianteMediane; label: string }[] = [
-  { id: "discrete", label: "Données discrètes (x_i / n_i)" },
-  { id: "classes", label: "Données groupées en classes (interpolation)" },
+  { id: "discrete", label: "Données discrètes" },
+  { id: "classes", label: "Données groupées en classes" },
 ];
 
 /** Palier de précision de lecture selon l'amplitude du caractère — dupliqué depuis

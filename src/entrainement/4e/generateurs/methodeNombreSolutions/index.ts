@@ -136,8 +136,8 @@ function tirer(variante: VarianteMethodeNombreSolutions, methode: MethodeRapide)
 }
 
 export const CATALOGUE_VARIANTES: { id: VarianteMethodeNombreSolutions; label: string }[] = [
-  { id: "incompletes", label: "Équations incomplètes (c = 0 ou b = 0)" },
-  { id: "completes", label: "Équations complètes (carré parfait, racine évidente, discriminant)" },
+  { id: "incompletes", label: "Équations incomplètes" },
+  { id: "completes", label: "Équations complètes" },
 ];
 
 export function genererMethodeNombreSolutions(variante: VarianteMethodeNombreSolutions): ExerciceMethodeNombreSolutions {

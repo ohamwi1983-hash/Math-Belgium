@@ -262,8 +262,8 @@ export const CATALOGUE_VARIANTES: { id: VarianteCombinaisonVecteurs; label: stri
   { id: "plate", label: "Sans parenthèses" },
   { id: "parentheses", label: "Parenthèses avec coefficient distribué" },
   { id: "vecteur-repete", label: "Vecteur répété entre plusieurs termes" },
-  { id: "paire-opposee", label: "Paire de points en sens opposé (AB/BA)" },
-  { id: "complete", label: "Complexité maximale" },
+  { id: "paire-opposee", label: "Vecteurs opposés AB et BA" },
+  { id: "complete", label: "Toutes les difficultés réunies" },
 ];
 
 /** Convention CLAUDE.md ("Catalogue de variantes") — force la variante demandée. */

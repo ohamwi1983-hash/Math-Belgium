@@ -119,9 +119,9 @@ export function genererComposerForces(question: QuestionComposerForces, options:
 // ---------------------------------------------------------------------------------------------
 
 export const CATALOGUE_VARIANTES: { id: QuestionComposerForces; label: string }[] = [
-  { id: "intensite", label: "Intensité de la résultante (Al-Kashi)" },
+  { id: "intensite", label: "Intensité de la résultante" },
   { id: "direction", label: "Intensité et direction de la résultante" },
-  { id: "cap", label: "Cap à prendre malgré le courant ou le vent (loi des sinus)" },
+  { id: "cap", label: "Cap à prendre malgré le courant ou le vent" },
 ];
 
 export function construireAvecVariante(id: string): ExerciceComposerForces {

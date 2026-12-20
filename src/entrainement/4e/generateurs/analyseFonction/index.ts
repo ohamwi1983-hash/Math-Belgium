@@ -78,10 +78,10 @@ export interface VarianteAnalyseFonction {
 
 /** Proposition à valider par l'utilisateur (voir RETROFIT-variantes-generateurs.md). */
 export const CATALOGUE_VARIANTES: VarianteAnalyseFonction[] = [
-  { id: "mise_en_evidence", label: "Mise en évidence (c = 0)" },
-  { id: "binome_conjugue", label: "Binôme conjugué (b = 0, différence de deux carrés)" },
-  { id: "produit_remarquable", label: "Produit remarquable (carré parfait)" },
-  { id: "irreductible", label: "Non factorisable (sommet du côté de l'ouverture)" },
+  { id: "mise_en_evidence", label: "Mise en évidence de x" },
+  { id: "binome_conjugue", label: "Différence de deux carrés" },
+  { id: "produit_remarquable", label: "Carré parfait" },
+  { id: "irreductible", label: "Non factorisable, sans zéro" },
 ];
 
 const CONSTRUCTEURS_PAR_ID: Record<VarianteAnalyseFonctionId, () => Omit<Exercice, "formeAffichage">> = {

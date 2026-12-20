@@ -68,7 +68,7 @@ export function construireExercice(variante: VarianteEquationCercle): ExerciceEq
 
 export const CATALOGUE_VARIANTES: { id: VarianteEquationCercle; label: string }[] = [
   { id: "rayon_direct", label: "Rayon lu directement sur la grille" },
-  { id: "rayon_indirect", label: "Rayon retrouvé par la distance (Pythagore)" },
+  { id: "rayon_indirect", label: "Rayon calculé par Pythagore" },
 ];
 
 export function construireAvecVarianteId(varianteId: VarianteEquationCercle): ExerciceEquationCercle {

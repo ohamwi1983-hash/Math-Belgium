@@ -25,7 +25,7 @@ export const CATALOGUE_VARIANTES: { id: SupportDetective; label: string }[] = [
   { id: "droite", label: "Équation d'une droite par un point et un vecteur directeur" },
   { id: "perpendiculaire", label: "Droite perpendiculaire passant par un point" },
   { id: "pente", label: "Pente et équation explicite par deux points" },
-  { id: "cercle", label: "Centre et rayon d'un cercle (équation développée)" },
+  { id: "cercle", label: "Centre et rayon d'un cercle" },
   { id: "parabole", label: "Foyer et directrice d'une parabole" },
   { id: "distance", label: "Distance d'un point à une droite" },
 ];

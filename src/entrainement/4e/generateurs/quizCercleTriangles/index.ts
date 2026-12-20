@@ -13,10 +13,10 @@ import { BANQUE_QUIZ_CERCLE_TRIANGLES } from "./banque";
  * évaluation enregistrée. */
 export const CATALOGUE_VARIANTES: { id: VarianteQuizCercleTriangles; label: string }[] = [
   { id: "placementCercle", label: "Cercle trigonométrique — placement, quadrants et signes" },
-  { id: "identiteFondamentale", label: "Identité fondamentale — retrouver sin ou cos à partir de l'autre" },
+  { id: "identiteFondamentale", label: "Identité fondamentale — retrouver sin ou cos" },
   { id: "valeursRemarquables", label: "Valeurs trigonométriques remarquables" },
   { id: "anglesAssocies", label: "Angles associés" },
-  { id: "resoudreAngle", label: "Résoudre une équation trigonométrique simple" },
+  { id: "resoudreAngle", label: "Résoudre une équation trigonométrique" },
   { id: "equationsContexte", label: "Équations à transformer et rotations en contexte" },
   { id: "triangleQuelconque", label: "Triangle quelconque — lois des sinus et des cosinus" },
   { id: "aireCasAmbigu", label: "Aire d'un triangle et cas ambigu" },

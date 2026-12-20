@@ -15,7 +15,7 @@ export const CATALOGUE_VARIANTES: { id: VarianteQuizFonctionSecondDegre; label: 
   { id: "differencesSecondes", label: "Tableau de valeurs et différences secondes" },
   { id: "racinesFactorisation", label: "Zéros par factorisation" },
   { id: "domaineImageTableaux", label: "Domaine, image et tableaux" },
-  { id: "transformationsGraphiques", label: "Transformations graphiques (TH, TV, EV, CV, SOX)" },
+  { id: "transformationsGraphiques", label: "Transformations graphiques" },
   { id: "formeCanoniqueSommet", label: "Forme canonique, sommet et axe de symétrie" },
   { id: "completerCarre", label: "Compléter le carré" },
   { id: "troisEcritures", label: "Trois écritures et retrouver l'équation" },

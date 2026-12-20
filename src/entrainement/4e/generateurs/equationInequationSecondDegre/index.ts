@@ -23,26 +23,26 @@ import { randomInt } from "./aleatoire";
 
 export const CATALOGUE_FAMILLES: { id: FamilleEquationInequationSecondDegre; label: string }[] = [
   // A — fonction donnée
-  { id: "jetEau", label: "A · Hauteur d'un jet d'eau (fonction donnée)" },
-  { id: "consommationCarburant", label: "A · Consommation de carburant (fonction donnée)" },
-  { id: "populationPoissons", label: "A · Population piscicole (fonction donnée)" },
+  { id: "jetEau", label: "A · Jet d'eau (fonction donnée)" },
+  { id: "consommationCarburant", label: "A · Carburant consommé (fonction donnée)" },
+  { id: "populationPoissons", label: "A · Poissons d'un étang (fonction donnée)" },
   // B — construction géométrique
-  { id: "rectanglePerimetre", label: "B · Rectangle à périmètre fixé (construction)" },
-  { id: "enclosAdosseMur", label: "B · Enclos adossé à un mur (construction)" },
-  { id: "triangleRectangleCathetes", label: "B · Triangle rectangle, somme des cathètes (construction)" },
-  { id: "cerfVolantDiagonales", label: "B · Cerf-volant, somme des diagonales (construction)" },
-  { id: "facadeMaisonToit", label: "B · Façade de maison, mur et toit (construction)" },
+  { id: "rectanglePerimetre", label: "B · Rectangle de périmètre fixé" },
+  { id: "enclosAdosseMur", label: "B · Enclos contre un mur" },
+  { id: "triangleRectangleCathetes", label: "B · Triangle rectangle" },
+  { id: "cerfVolantDiagonales", label: "B · Cerf-volant" },
+  { id: "facadeMaisonToit", label: "B · Façade de maison" },
   // C — problèmes de nombres classiques
-  { id: "produitEntiersConsecutifs", label: "C · Produit de 2 entiers consécutifs (nombres)" },
-  { id: "carreMoinsNombre", label: "C · Carré diminué du nombre (nombres)" },
+  { id: "produitEntiersConsecutifs", label: "C · Produit de deux entiers consécutifs" },
+  { id: "carreMoinsNombre", label: "C · Carré d'un nombre moins ce nombre" },
   // D — système à 2 inconnues
-  { id: "sommeProduit", label: "D · Somme et produit de 2 nombres (système)" },
-  { id: "perimetreAire", label: "D · Périmètre et aire d'un rectangle (système)" },
+  { id: "sommeProduit", label: "D · Somme et produit de deux nombres" },
+  { id: "perimetreAire", label: "D · Périmètre et aire d'un rectangle" },
 ];
 
 export const CATALOGUE_VARIANTES: { id: VarianteEquationInequationSecondDegre; label: string }[] = [
-  { id: "equation", label: "Équation (seuil ponctuel)" },
-  { id: "inequation", label: "Inéquation (intervalle)" },
+  { id: "equation", label: "Une valeur précise" },
+  { id: "inequation", label: "Un intervalle" },
 ];
 
 type Constructeur = {

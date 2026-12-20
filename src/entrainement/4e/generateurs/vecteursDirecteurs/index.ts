@@ -149,7 +149,7 @@ export function genererVecteursDirecteurs(variante: VarianteVecteursDirecteurs, 
 export const CATALOGUE_VARIANTES: { id: VarianteVecteursDirecteurs; label: string }[] = [
   { id: "deux-points", label: "Droite par deux points du quadrillage" },
   { id: "horizontale-verticale", label: "Droite horizontale ou verticale" },
-  { id: "parallele", label: "Droite parallèle à une droite (EF)" },
+  { id: "parallele", label: "Droite parallèle à une autre droite" },
 ];
 
 export function construireAvecVariante(id: string): ExerciceVecteursDirecteurs {

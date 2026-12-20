@@ -114,7 +114,7 @@ export function genererCasAmbigu(issue: IssueCasAmbigu): ExerciceCasAmbigu {
  * variante de la série A dans toutes les séries) imposer l'issue — et la réponse circulerait entre
  * élèves.
  */
-export const CATALOGUE_VARIANTES: { id: string; label: string }[] = [{ id: "ssa", label: "Cas ambigu SSA — issue tirée au hasard (0, 1 ou 2 triangles)" }];
+export const CATALOGUE_VARIANTES: { id: string; label: string }[] = [{ id: "ssa", label: "Cas ambigu : 0, 1 ou 2 triangles" }];
 
 export function genererExerciceCasAmbigu(): ExerciceCasAmbigu {
   return genererCasAmbigu(choisir([0, 1, 2] as const));

@@ -166,12 +166,12 @@ const LIBELLES_SITUATION: Record<SituationEquilibre, string> = {
   lustre: "Lustre suspendu à deux câbles",
   corde: "Tir à la corde à trois",
   barque: "Barque retenue par deux amarres",
-  anneau: "Anneau tiré par trois cordes (quadrillage)",
+  anneau: "Anneau tiré par trois cordes",
 };
 
 export const CATALOGUE_VARIANTES: { id: string; label: string }[] = SITUATIONS.flatMap((s) => [
-  { id: s, label: LIBELLES_SITUATION[s] },
-  { id: `${s}-direction`, label: `${LIBELLES_SITUATION[s]} — avec la direction` },
+  { id: s, label: `${LIBELLES_SITUATION[s]} — Sans la direction` },
+  { id: `${s}-direction`, label: `${LIBELLES_SITUATION[s]} — Avec la direction` },
 ]);
 
 export function construireAvecVariante(id: string): ExerciceEquilibreForces {

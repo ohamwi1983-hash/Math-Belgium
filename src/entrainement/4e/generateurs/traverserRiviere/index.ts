@@ -168,8 +168,8 @@ export function genererEnFace(situation: SituationRiviere, exacte?: boolean): Ex
 // ---------------------------------------------------------------------------------------------
 
 export const CATALOGUE_VARIANTES: { id: string; label: string }[] = [
-  { id: "accostage-perpendiculaire", label: "Où accoste-t-il ? — vitesse propre perpendiculaire aux rives" },
-  { id: "accostage-oblique", label: "Où accoste-t-il ? — vitesse propre donnée par ses composantes" },
+  { id: "accostage-perpendiculaire", label: "Où accoste-t-il ? — vitesse perpendiculaire aux rives" },
+  { id: "accostage-oblique", label: "Où accoste-t-il ? — vitesse donnée en composantes" },
   { id: "en-face", label: "Quelle direction pour arriver juste en face ?" },
 ];
 

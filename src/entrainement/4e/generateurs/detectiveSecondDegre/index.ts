@@ -156,10 +156,10 @@ function avecOptions(d: DonneesDetectiveSecondDegre): ExerciceDetectiveSecondDeg
 export const CATALOGUE_VARIANTES: { id: VarianteDetectiveSecondDegre; label: string }[] = [
   { id: "discriminant", label: "Équation : discriminant et formule des racines" },
   { id: "miseEnEvidence", label: "Équation : facteur commun et produit nul" },
-  { id: "sansSolution", label: "Équation sans solution (Δ < 0)" },
+  { id: "sansSolution", label: "Équation sans solution" },
   { id: "inequation", label: "Inéquation du second degré" },
-  { id: "rationnelle", label: "Équation rationnelle (condition d'existence)" },
-  { id: "inequationRationnelle", label: "Inéquation rationnelle (signe d'un quotient)" },
+  { id: "rationnelle", label: "Équation rationnelle" },
+  { id: "inequationRationnelle", label: "Inéquation rationnelle" },
 ];
 
 export function genererDetectiveSecondDegre(variante: VarianteDetectiveSecondDegre): ExerciceDetectiveSecondDegre {

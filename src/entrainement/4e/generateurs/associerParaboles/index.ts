@@ -12,7 +12,7 @@ export const CATALOGUE_VARIANTES: { id: VarianteAssocierParaboles; label: string
   { id: "signesSommet", label: "Forme canonique : seuls les signes du sommet changent" },
   { id: "coefficientA", label: "Forme canonique : même sommet, a, −a, 1/a, −1/a" },
   { id: "factorisee", label: "Forme factorisée : zéros opposés, a opposé" },
-  { id: "troisEcritures", label: "Trois écritures mêlées (factorisée, canonique, développée)" },
+  { id: "troisEcritures", label: "Trois écritures mélangées" },
 ];
 
 function entier(min: number, max: number): number {

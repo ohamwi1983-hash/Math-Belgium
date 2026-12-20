@@ -14,7 +14,7 @@ import { choisir, entierAlea, pgcd, type Poly2 } from "../../moteur/algebreTrans
 export const CATALOGUE_VARIANTES: CatalogueVarianteEntree[] = [
   { id: "prix", label: "Prix unitaire et quantité" },
   { id: "trajet", label: "Aller-retour à deux vitesses" },
-  { id: "robinets", label: "Deux robinets (deux machines)" },
+  { id: "robinets", label: "Deux robinets ou deux machines" },
 ];
 
 export const CONTEXTES_PRIX = [

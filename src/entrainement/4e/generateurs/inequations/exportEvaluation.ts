@@ -126,7 +126,7 @@ function criteresDifficulteInequations(instance: ExerciceInequation): CriteresDi
  * la forme de l'ensemble-solution — le choisir dans le panneau d'évaluation, c'est donner le verdict.
  * Une seule rangée ; variante tirée par `construirePlan`, équilibrée d'une série à l'autre. */
 const GROUPES_VERDICT: { id: string; label: string; variantes: VarianteInequationId[] }[] = [
-  { id: "groupe_signe_delta", label: "Signe de Δ au hasard (Δ < 0, Δ = 0 ou Δ > 0)", variantes: ["deltaNegatif", "deltaNul", "deltaPositif"] },
+  { id: "groupe_signe_delta", label: "Signe de Δ à reconnaître (au hasard)", variantes: ["deltaNegatif", "deltaNul", "deltaPositif"] },
 ];
 
 export const adaptateurEvaluationInequations: AdaptateurFeuilleExercices<ExerciceInequation> = {

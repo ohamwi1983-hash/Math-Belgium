@@ -17,7 +17,7 @@ import { coefC, signe, signesJustes } from "../../moteur/modeleLectureParabole";
 
 export const CATALOGUE_VARIANTES: CatalogueVarianteEntree[] = [
   { id: "deuxZeros", label: "Parabole qui coupe l'axe des x en deux points" },
-  { id: "unZero", label: "Sommet sur l'axe des x (un zéro)" },
+  { id: "unZero", label: "Sommet sur l'axe des x" },
   { id: "aucunZero", label: "Parabole qui ne coupe pas l'axe des x" },
 ];
 

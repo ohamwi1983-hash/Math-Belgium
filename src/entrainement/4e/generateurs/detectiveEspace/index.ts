@@ -28,7 +28,7 @@ export const TYPES_PAR_THEME: Record<ThemeDetectiveEspace, TypeErreurEspace[]> =
 };
 
 export const CATALOGUE_VARIANTES: { id: ThemeDetectiveEspace; label: string }[] = [
-  { id: "droites", label: "Position de deux droites (sécantes, parallèles, gauches)" },
+  { id: "droites", label: "Position de deux droites" },
   { id: "plan", label: "Données qui déterminent un plan" },
   { id: "section", label: "Section plane d'un cube ou d'un pavé" },
   { id: "parallelisme", label: "Démonstration : deux plans parallèles" },

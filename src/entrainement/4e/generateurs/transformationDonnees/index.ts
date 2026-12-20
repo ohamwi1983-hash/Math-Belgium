@@ -148,9 +148,9 @@ export function genererType(type: TypeTransformation): ExerciceTransformationDon
 // ---------------------------------------------------------------------------------------------
 
 export const CATALOGUE_VARIANTES: { id: TypeTransformation; label: string }[] = [
-  { id: "constante", label: "Ajouter ou retirer une constante (prime, bonus, correction)" },
-  { id: "multiplication", label: "Multiplier par un nombre (pourcentage, changement d'unité)" },
-  { id: "affine", label: "Transformation affine (°C → °F, conversion et frais, points manquants)" },
+  { id: "constante", label: "Ajouter ou retirer une constante" },
+  { id: "multiplication", label: "Multiplier par un nombre" },
+  { id: "affine", label: "Multiplier puis ajouter un nombre" },
 ];
 
 export function construireAvecVariante(id: string): ExerciceTransformationDonnees {

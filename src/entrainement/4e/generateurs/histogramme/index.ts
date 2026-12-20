@@ -30,7 +30,7 @@ const MAX_TENTATIVES = 500;
 
 export const CATALOGUE_VARIANTES: { id: VarianteHistogramme; label: string }[] = [
   { id: "effectif", label: "Hauteur = effectif" },
-  { id: "frequence", label: "Hauteur = fréquence (%)" },
+  { id: "frequence", label: "Hauteur = fréquence en %" },
 ];
 
 function construireBornesClasses(nombreClasses: number, amplitude: number, borneDepart: number): { borneInf: number; borneSup: number }[] {

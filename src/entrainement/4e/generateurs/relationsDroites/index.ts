@@ -224,8 +224,8 @@ export const CATALOGUE_VARIANTES: { id: VarianteRelationsDroites; label: string 
   { id: "cart_vers_param_perpendiculaire", label: "Cartésienne → paramétrique, perpendiculaire" },
   { id: "param_vers_cart_parallele", label: "Paramétrique → cartésienne, parallèle" },
   { id: "param_vers_cart_perpendiculaire", label: "Paramétrique → cartésienne, perpendiculaire" },
-  { id: "reconnaissance_cartesiennes", label: "Reconnaître la relation (deux cartésiennes)" },
-  { id: "reconnaissance_mixte", label: "Reconnaître la relation (cartésienne et paramétrique)" },
+  { id: "reconnaissance_cartesiennes", label: "Relation entre deux cartésiennes" },
+  { id: "reconnaissance_mixte", label: "Relation entre cartésienne et paramétrique" },
 ];
 
 export function construireAvecVarianteId(varianteId: VarianteRelationsDroites): ExerciceRelationsDroites {

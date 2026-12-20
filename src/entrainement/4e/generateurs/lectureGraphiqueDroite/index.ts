@@ -55,7 +55,7 @@ export function construireExercice(variante: VarianteLectureGraphiqueDroite): Ex
 }
 
 export const CATALOGUE_VARIANTES: { id: VarianteLectureGraphiqueDroite; label: string }[] = [
-  { id: "cartesienne", label: "Équation cartésienne (forme libre)" },
+  { id: "cartesienne", label: "Équation cartésienne" },
   { id: "parametrique", label: "Équations paramétriques" },
 ];
 

@@ -17,8 +17,8 @@ import { choisir, entierAlea, melanger, tirerPondere } from "../../moteur/algebr
  */
 
 export const CATALOGUE_VARIANTES: CatalogueVarianteEntree[] = [
-  { id: "second", label: "Second degré (a entier ou demi-entier)" },
-  { id: "premier", label: "Premier degré (différences premières constantes)" },
+  { id: "second", label: "Second degré" },
+  { id: "premier", label: "Premier degré" },
   { id: "aucun", label: "Ni du premier ni du second degré" },
 ];
 

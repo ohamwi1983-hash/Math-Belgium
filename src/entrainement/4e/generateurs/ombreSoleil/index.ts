@@ -1064,7 +1064,7 @@ function calculerAretesSolide(solide: Solide3D): [string, string][] {
 /** Nouvelles variantes TOUJOURS en fin de catalogue : les indices, donc les `?code=` déjà imprimés,
  * ne changent pas. */
 export const CATALOGUE_VARIANTES: { id: VarianteOmbreSoleil; label: string }[] = [
-  { id: "simple", label: "Ombre simple sur sol plat" },
+  { id: "simple", label: "Ombre sur un sol plat" },
   { id: "obstacle", label: "Ombre avec obstacle" },
   { id: "directionInconnue", label: "Direction inconnue à déduire" },
   { id: "solidePose", label: "Ombre d'un solide posé au sol" },

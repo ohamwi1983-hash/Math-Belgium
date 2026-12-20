@@ -42,7 +42,7 @@ export const PARAMETRES_POSITION_DROITE_PLAN = [{ id: SANS_MILIEU_GEN39, label: 
  * position cherchée — dans le panneau d'ÉVALUATION seulement, une rangée tire la variante réelle de
  * chaque question au hasard, équilibrée et différente d'une série à l'autre. Codes inchangés. */
 export const GROUPES_VERDICT_POSITION_DROITE_PLAN = [
-  { id: "groupe_position", label: "Position d'une droite et d'un plan (incluse, parallèle ou sécante, tirée au hasard)", variantes: ["incluse", "parallele", "secante"] },
+  { id: "groupe_position", label: "Position de la droite et du plan (au hasard)", variantes: ["incluse", "parallele", "secante"] },
 ];
 
 export const LIBELLE_CAS_POSITION_DROITE_PLAN = "Inclure un cas direct : droite sécante qui perce le plan en l'un de ses deux points nommés";

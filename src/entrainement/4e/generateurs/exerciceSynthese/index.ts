@@ -437,7 +437,7 @@ function construireClasses(contexteImpose?: ContexteBienaymeTchebychev): Exercic
 // ============================================================================
 
 export const CATALOGUE_VARIANTES: { id: VarianteExerciceSynthese; label: string }[] = [
-  { id: "discrete", label: "Données discrètes (x_i / n_i)" },
+  { id: "discrete", label: "Données discrètes" },
   { id: "classes", label: "Données groupées en classes" },
 ];
 
