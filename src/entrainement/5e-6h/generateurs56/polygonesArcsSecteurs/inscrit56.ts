@@ -27,7 +27,7 @@ export interface ExerciceInscrit {
   k: number;
 }
 
-export const CATALOGUE_INSCRIT = [{ id: "inscrit", label: "Polygone inscrit (8, 10, 12 côtés) et figure composée" }];
+export const CATALOGUE_INSCRIT = [{ id: "inscrit", label: "Polygone inscrit et figure composée" }];
 
 export function estInscrit(x: unknown): x is ExerciceInscrit {
   return !!x && (x as ExerciceInscrit).famille56 === "inscrit";

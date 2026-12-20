@@ -90,12 +90,12 @@ function donnees(v: VarianteDetectiveLimites): Record<string, number> {
 const CATALOGUE_ORIGINE: { id: VarianteDetectiveLimites; label: string }[] = [
   { id: "infSurInf", label: "« ∞/∞ = 1 »" },
   { id: "infMoinsInf", label: "« ∞ − ∞ = 0 »" },
-  { id: "signeZero", label: "Signe de 0⁺ / 0⁻ faux" },
-  { id: "simplification", label: "Simplification illicite (x² « barré »)" },
+  { id: "signeZero", label: "Signe de 0⁺ ou 0⁻ faux" },
+  { id: "simplification", label: "Simplification interdite : x² « barré »" },
   { id: "racineMoinsInfini", label: "√(x²) = x en −∞" },
-  { id: "degres", label: "Degrés mal comparés (x²/x³ = x)" },
+  { id: "degres", label: "Degrés mal comparés : « x²/x³ = x »" },
   { id: "aoAh", label: "Asymptote oblique confondue avec une horizontale" },
-  { id: "lateral", label: "Une seule limite latérale (la limite n'existe pas)" },
+  { id: "lateral", label: "Une seule limite latérale regardée" },
 ];
 
 /** Catalogue complet : supports d'origine (mêmes indices, mêmes `?code=`) puis supports 5e (6h) EN FIN. */

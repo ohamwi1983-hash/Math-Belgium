@@ -32,14 +32,14 @@ export type FamilleSuiteArithmetiqueId =
   | "algebriqueRangN";
 
 export const CATALOGUE_FAMILLES: { id: FamilleSuiteArithmetiqueId; label: string }[] = [
-  { id: "principal", label: "Pipeline u1/r (2 données → le reste)" },
-  { id: "coherence", label: "Vérification de cohérence (r, up, uq sur-spécifiés)" },
-  { id: "algebriqueTermeGeneral", label: "Isoler x — via up et un (relation générale)" },
-  { id: "algebriqueSommeSn-A", label: "Isoler x — Sn, sous-cas A (u1(x) algébrique)" },
-  { id: "algebriqueSommeSn-B", label: "Isoler x — Sn, sous-cas B (r(x) algébrique)" },
-  { id: "algebriqueSommeSn-C", label: "Isoler x — Sn, sous-cas C (u1(x) et r(x) algébriques)" },
-  { id: "algebriqueSommeSn-D", label: "Isoler x — Sn, sous-cas D (Sn(x) algébrique)" },
-  { id: "algebriqueRangN", label: "Isoler le rang n" },
+  { id: "principal", label: "Deux données : trouver u₁, r et la formule" },
+  { id: "coherence", label: "Trois données : sont-elles compatibles ?" },
+  { id: "algebriqueTermeGeneral", label: "Trouver x : deux termes en fonction de x" },
+  { id: "algebriqueSommeSn-A", label: "Trouver x : somme, u₁ en fonction de x" },
+  { id: "algebriqueSommeSn-B", label: "Trouver x : somme, r en fonction de x" },
+  { id: "algebriqueSommeSn-C", label: "Trouver x : somme, u₁ et r en fonction de x" },
+  { id: "algebriqueSommeSn-D", label: "Trouver x : somme Sₙ en fonction de x" },
+  { id: "algebriqueRangN", label: "Trouver le rang n" },
 ];
 
 export function construireAvecFamilleId(famille: FamilleSuiteArithmetiqueId): ExerciceSuiteArithmetique {

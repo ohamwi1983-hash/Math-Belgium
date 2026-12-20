@@ -27,7 +27,7 @@ export function estDpi(x: unknown): x is ExerciceDomaineParImage {
 }
 export const estNouveau54 = (x: unknown): x is ExerciceNouveau54 => estPaires(x) || estDpi(x);
 
-export const CATALOGUE_DPI_56 = CATALOGUE_DPI.map((v) => ({ id: `image-${v.id}`, label: `Domaine par l'image (repris de 5gen62) : ${v.label.charAt(0).toLowerCase()}${v.label.slice(1)}` }));
+export const CATALOGUE_DPI_56 = CATALOGUE_DPI.map((v) => ({ id: `image-${v.id}`, label: `Domaine par l'image : ${v.label.charAt(0).toLowerCase()}${v.label.slice(1)}` }));
 export const CATALOGUE_NOUVEAU_54 = [...CATALOGUE_PAIRES, ...CATALOGUE_DPI_56];
 
 /** Tirage des variantes ajoutées : paires du manuel deux fois sur trois, domaine par l'image une fois sur trois. */

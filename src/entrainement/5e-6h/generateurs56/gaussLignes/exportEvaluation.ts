@@ -35,5 +35,5 @@ const base = adaptateurEcrans56<ExerciceGL, string>({
 
 export const adaptateurEvaluationGauss = {
   ...base,
-  groupesVerdict: [{ id: "groupe_systeme_3x3", label: "Trois équations, trois inconnues (issue tirée au hasard)", variantes: ["unique", "simple", "double", "impossible"] }],
+  groupesVerdict: [{ id: "groupe_systeme_3x3", label: "Trois équations, trois inconnues (issue au hasard)", variantes: ["unique", "simple", "double", "impossible"] }],
 };

@@ -42,7 +42,7 @@ export interface ExerciceManuel {
   b: number;
 }
 
-export const CATALOGUE_MANUEL = [{ id: "manuel", label: "Expressions du manuel : a sin(b(x + c/b)) + d, ω en π, A = −√2…" }];
+export const CATALOGUE_MANUEL = [{ id: "manuel", label: "Expressions variées du manuel" }];
 
 export function estManuel(x: unknown): x is ExerciceManuel {
   return !!x && (x as ExerciceManuel).famille56 === "manuel";

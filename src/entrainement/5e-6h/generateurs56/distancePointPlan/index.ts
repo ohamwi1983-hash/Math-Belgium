@@ -22,7 +22,7 @@ import { add, dot, entNonNul, maxAbs, mul, norme2, parmi, planPar, pointAleatoir
 
 export type FamilleDPP = "projection" | "formule" | "paralleles" | "symetrique";
 export const CATALOGUE_VARIANTES: { id: FamilleDPP; label: string }[] = [
-  { id: "projection", label: "Distance par la projection orthogonale (point de percée)" },
+  { id: "projection", label: "Distance par la projection orthogonale" },
   { id: "formule", label: "Distance par la formule" },
   { id: "paralleles", label: "Distance entre deux plans parallèles" },
   { id: "symetrique", label: "Projection et symétrique d'un point par rapport à un plan" },

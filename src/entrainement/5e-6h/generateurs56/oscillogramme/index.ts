@@ -37,7 +37,7 @@ export interface ExerciceOscillogramme {
 
 export const CATALOGUE_VARIANTES: { id: VarianteOscillogramme; label: string }[] = [
   { id: "oscillogramme", label: "Oscillogramme d'une tension : a, T, f, ω et φ" },
-  { id: "courant", label: "Courant alternatif i(t) = I_max sin(100πt + φ) : T, f, I_max, φ et i(0)" },
+  { id: "courant", label: "Courant alternatif : intensité i(t)" },
 ];
 
 /** (ms par division, divisions par période) : périodes dont 1000/T est entier. */

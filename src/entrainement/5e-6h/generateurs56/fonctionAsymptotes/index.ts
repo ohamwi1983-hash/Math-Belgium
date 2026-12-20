@@ -75,12 +75,12 @@ function deuxAV(): Record<string, number> {
 }
 
 export const CATALOGUE_VARIANTES: { id: VarianteFonctionAsymptotes; label: string }[] = [
-  { id: "homographique", label: "(ax + b)/(x + d) : AV, AH et un point" },
-  { id: "oblique", label: "mx + p + c/(x − r) : AV, AO et un point" },
+  { id: "homographique", label: "(ax + b)/(x + d) : asymptotes et un point" },
+  { id: "oblique", label: "mx + p + c/(x − r) : asymptotes et un point" },
   { id: "graphiqueHomographique", label: "(ax + b)/(x + d) lue sur un graphique" },
   { id: "graphiqueOblique", label: "mx + p + c/(x − r) lue sur un graphique" },
   // Copie 5e (6h) : variante AJOUTÉE EN FIN (indice 4), codes 0–3 inchangés.
-  { id: "deuxAV", label: "k + n/((x − r)(x − s)) : deux AV, une AH et un point" },
+  { id: "deuxAV", label: "k + n/((x − r)(x − s)) : asymptotes et un point" },
 ];
 
 /** Les quatre variantes de 5gen65 (tirage libre de l'adaptateur et des codes, inchangé). */

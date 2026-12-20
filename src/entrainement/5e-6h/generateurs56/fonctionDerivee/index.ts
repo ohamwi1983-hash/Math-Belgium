@@ -745,15 +745,15 @@ export function genererExerciceFonctionDerivee(): ExerciceFonctionDerivee {
 }
 
 export const CATALOGUE_FAMILLES: { id: string; label: string }[] = [
-  { id: "reglebase-sans-trig", label: "1a. Règle de base — sans trig" },
-  { id: "reglebase-avec-trig", label: "1b. Règle de base — avec trig" },
-  { id: "produit-sans-trig", label: "2a. Produit u·v — sans trig" },
-  { id: "produit-avec-trig", label: "2b. Produit u·v — avec trig" },
-  { id: "quotient-sans-trig", label: "3a. Quotient u/v — sans trig" },
-  { id: "quotient-avec-trig", label: "3b. Quotient u/v — avec trig" },
-  { id: "quotient-ambigu", label: "3c. Quotient ambigu — 1/trig(ax+b)²" },
-  { id: "composee-sans-trig", label: "4a. Composée (chaîne) — sans trig" },
-  { id: "composee-avec-trig", label: "4b. Composée (chaîne) — avec trig" },
+  { id: "reglebase-sans-trig", label: "1a. Règles de base — sans trigonométrie" },
+  { id: "reglebase-avec-trig", label: "1b. Règles de base — avec trigonométrie" },
+  { id: "produit-sans-trig", label: "2a. Produit u·v — sans trigonométrie" },
+  { id: "produit-avec-trig", label: "2b. Produit u·v — avec trigonométrie" },
+  { id: "quotient-sans-trig", label: "3a. Quotient u/v — sans trigonométrie" },
+  { id: "quotient-avec-trig", label: "3b. Quotient u/v — avec trigonométrie" },
+  { id: "quotient-ambigu", label: "3c. Quotient ou composée — avec trigonométrie" },
+  { id: "composee-sans-trig", label: "4a. Fonction composée — sans trigonométrie" },
+  { id: "composee-avec-trig", label: "4b. Fonction composée — avec trigonométrie" },
 ];
 
 export function construireAvecFamilleId(id: string): ExerciceFonctionDerivee {

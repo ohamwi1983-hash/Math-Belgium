@@ -21,11 +21,11 @@ import { genererExercicePrincipal } from "./principal";
 export type FamilleSuiteGeometriqueId = "principal" | "algebriqueTermeGeneral" | "algebriqueSommeSn-A" | "algebriqueSommeSn-B" | "algebriqueRangN";
 
 export const CATALOGUE_FAMILLES: { id: FamilleSuiteGeometriqueId; label: string }[] = [
-  { id: "principal", label: "Pipeline u1/q (2 données → le reste)" },
-  { id: "algebriqueTermeGeneral", label: "Isoler x — via up et un (relation générale)" },
-  { id: "algebriqueSommeSn-A", label: "Isoler x — Sn, sous-cas A (u1(x) algébrique)" },
-  { id: "algebriqueSommeSn-B", label: "Isoler x — Sn, sous-cas B (Sn(x) algébrique)" },
-  { id: "algebriqueRangN", label: "Isoler le rang n (réduction à la même base)" },
+  { id: "principal", label: "Deux données : trouver u₁, q et la formule" },
+  { id: "algebriqueTermeGeneral", label: "Trouver x : deux termes en fonction de x" },
+  { id: "algebriqueSommeSn-A", label: "Trouver x : somme, u₁ en fonction de x" },
+  { id: "algebriqueSommeSn-B", label: "Trouver x : somme Sₙ en fonction de x" },
+  { id: "algebriqueRangN", label: "Trouver le rang n (puissances de même base)" },
 ];
 
 export function construireAvecFamilleId(famille: FamilleSuiteGeometriqueId): ExerciceSuiteGeometrique {

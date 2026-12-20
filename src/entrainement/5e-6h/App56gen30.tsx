@@ -13,7 +13,7 @@ import { sansCasParticulier } from "../export/casParticulierFacultatif";
 import { SelecteurVarianteDev } from "../5e-4h/components5e/SelecteurVarianteDev";
 
 const OPTIONS_MODE = [
-  { id: "deuxVersTrois", label: "2 données → 3 inconnues" },
+  { id: "deuxVersTrois", label: "Deux données, trois inconnues" },
   { id: "conversion", label: "Conversion pure (deg ↔ rad)" },
 ];
 import {

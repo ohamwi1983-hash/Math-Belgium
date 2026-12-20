@@ -109,11 +109,11 @@ function construire(v: VarianteInteretsComposes): ExerciceInteretsComposes {
 
 export const CATALOGUE_VARIANTES: { id: VarianteInteretsComposes; label: string }[] = [
   { id: "valeurAcquise", label: "Valeur acquise et intérêts" },
-  { id: "valeurActuelle", label: "Valeur actuelle (capital à placer)" },
-  { id: "taux", label: "Retrouver le taux (racine n-ième)" },
+  { id: "valeurActuelle", label: "Valeur actuelle : capital à placer" },
+  { id: "taux", label: "Retrouver le taux" },
   { id: "duree", label: "Durée entière par la table" },
   { id: "doublement", label: "Temps de doublement" },
-  { id: "dureeMixte", label: "Durée non entière (convention mixte)" },
+  { id: "dureeMixte", label: "Durée non entière : convention mixte" },
 ];
 
 export function construireAvecVarianteId(id: string): ExerciceInteretsComposes {

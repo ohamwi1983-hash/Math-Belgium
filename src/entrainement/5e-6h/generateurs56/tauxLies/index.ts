@@ -55,9 +55,9 @@ export interface ExerciceTL {
 }
 
 export const CATALOGUE_VARIANTES: { id: ContexteTL; label: string }[] = [
-  { id: "echelle", label: "Une échelle qui glisse (comme l'exercice 36)" },
-  { id: "entonnoir", label: "Un entonnoir conique (comme l'exercice 28)" },
-  { id: "hyperbole", label: "Un point sur une hyperbole (comme l'exercice 35)" },
+  { id: "echelle", label: "Une échelle qui glisse" },
+  { id: "entonnoir", label: "Un entonnoir conique" },
+  { id: "hyperbole", label: "Un point sur une hyperbole" },
   { id: "ballon", label: "Un ballon sphérique qu'on gonfle" },
 ];
 

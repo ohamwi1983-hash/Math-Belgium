@@ -29,7 +29,7 @@ export interface ExerciceTrigoDecomp {
   source?: string;
 }
 
-export const CATALOGUE_TRIGO_DECOMP = [{ id: "etagesTrigo", label: "Étages du manuel : tan, cos², sin², 1/(ax + b)², 1/√x (x en radians)" }];
+export const CATALOGUE_TRIGO_DECOMP = [{ id: "etagesTrigo", label: "Exemples du manuel : tan, cos², sin², 1/√x" }];
 
 export function estTrigoDecomp(x: unknown): x is ExerciceTrigoDecomp {
   return !!x && (x as ExerciceTrigoDecomp).famille56 === "etagesTrigo";

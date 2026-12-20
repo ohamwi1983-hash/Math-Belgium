@@ -32,10 +32,10 @@ export interface ExercicePaires {
 }
 
 export const CATALOGUE_PAIRES = [
-  { id: "paires-inverseCarre", label: "Paires du manuel : ax² + b et k/x (f∘g, g∘f, f∘f, g∘g)" },
-  { id: "paires-racineCarre", label: "Paires du manuel : x² et √x (f∘g = x sur [0 ; +∞[)" },
+  { id: "paires-inverseCarre", label: "Paires du manuel : ax² + b et k/x" },
+  { id: "paires-racineCarre", label: "Paires du manuel : x² et √x" },
   { id: "paires-racineAffine", label: "Paires du manuel : ax + b et √x" },
-  { id: "paires-troisEtages", label: "Trois étages : h∘g∘f avec x + c, k/x, √x (exercice 15)" },
+  { id: "paires-troisEtages", label: "Trois fonctions : h∘g∘f avec x + c, k/x et √x" },
 ];
 
 export function estPaires(x: unknown): x is ExercicePaires {

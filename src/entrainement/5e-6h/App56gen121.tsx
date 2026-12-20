@@ -7,8 +7,8 @@ import type { FonctionExtremum } from "../5e-4h/core5e/extremumsSinusoide.types"
 import { SelecteurVarianteDev } from "../5e-4h/components5e/SelecteurVarianteDev";
 
 const OPTIONS_FONCTION = [
-  { id: "sin", label: "sin" },
-  { id: "cos", label: "cos" },
+  { id: "sin", label: "Forme en sinus" },
+  { id: "cos", label: "Forme en cosinus" },
 ];
 import {
   activerAideSuivante,

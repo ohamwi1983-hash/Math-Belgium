@@ -63,8 +63,8 @@ export interface ExerciceQuotientRacine {
 export type ExerciceIrrationnelle = ExerciceAffineRacine | ExerciceQuotientRacine;
 
 export const CATALOGUE_VARIANTES: { id: VarianteIrrationnelle; label: string }[] = [
-  { id: "affineRacine", label: "αx + β + √(c²x² + dx + e) : AH ou AO, différentes en +∞ et −∞" },
-  { id: "quotientRacine", label: "Quotient avec √(x² − k²) au dénominateur : AV d'un seul côté, deux AH" },
+  { id: "affineRacine", label: "αx + β + √(c²x² + dx + e) : asymptotes en ±∞" },
+  { id: "quotientRacine", label: "Quotient avec √(x² − k²) au dénominateur" },
 ];
 
 function cote(m: number, p: Fr56, sens: 1 | -1): CoteAsymptote {

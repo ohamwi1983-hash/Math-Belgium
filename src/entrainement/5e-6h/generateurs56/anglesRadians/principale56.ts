@@ -29,7 +29,7 @@ export interface ExercicePrincipale {
   enDegres: boolean;
 }
 
-export const CATALOGUE_PRINCIPALE = [{ id: "principale", label: "Mesure principale dans ]−π ; π] (radians ou degrés), tangente sur le cercle" }];
+export const CATALOGUE_PRINCIPALE = [{ id: "principale", label: "Mesure principale et tangente sur le cercle" }];
 
 export function estPrincipale(x: unknown): x is ExercicePrincipale {
   return !!x && (x as ExercicePrincipale).famille56 === "principale";

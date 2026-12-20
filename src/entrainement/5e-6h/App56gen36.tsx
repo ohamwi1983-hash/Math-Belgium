@@ -213,7 +213,7 @@ export function App56gen36Ancienne({ premier, controle }: PropsAncienne<Exercice
 // --- 5e (6h) : variantes « périodes courtes » (mêmes écrans) et « oscillogramme » (socle d'écrans) ajoutées (chantier D1) ---
 /** Catalogue de l'appli : celui de l'adaptateur (« périodes courtes », « oscillogramme » — mêmes indices pour
  * les `?code=`), puis « tirage d'origine », réservé au sélecteur (jamais dans un code). */
-const CATALOGUE_56GEN36 = [...CATALOGUE_COURTES, ...CATALOGUE_OSCILLO, { id: "origine", label: "Tirage d'origine (courbe en π ou en unités)" }];
+const CATALOGUE_56GEN36 = [...CATALOGUE_COURTES, ...CATALOGUE_OSCILLO, { id: "origine", label: "Courbe graduée en π ou en unités" }];
 
 /** Tirage de l'appli : une variante ajoutée une fois sur trois, sinon le tirage d'origine (celui de
  * l'adaptateur et des `?code=` libres, inchangé). */

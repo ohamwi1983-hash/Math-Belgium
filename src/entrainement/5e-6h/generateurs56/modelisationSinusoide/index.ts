@@ -114,7 +114,7 @@ export function construireAvecTechniqueEtPhase2(technique: TechniquePhase1, _pha
  * feuille/évaluation, `exportEvaluation.ts`) et l'appli (`?code=` du QR code) : l'indice de variante
  * encodé dans le code d'exercice désigne une entrée de CE tableau, dans cet ordre. */
 export const CATALOGUE_TECHNIQUES: { id: TechniquePhase1; label: string }[] = [
-  { id: "b1", label: "Grande roue (A, b, ω ; φ littéral)" },
+  { id: "b1", label: "Grande roue" },
   { id: "b3", label: "Deux points de la courbe" },
 ];
 

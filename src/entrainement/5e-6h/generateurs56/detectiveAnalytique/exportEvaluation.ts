@@ -84,5 +84,5 @@ export const adaptateurEvaluationDetectiveAnalytique: AdaptateurFeuilleExercices
   bareme,
   enoncePapier,
   profilInstance: profilDetectiveAnalytique,
-  groupesVerdict: [{ id: "groupe_erreur", label: "Copie d'élève (type d'erreur tiré au hasard)", variantes: CATALOGUE_VARIANTES.map((c) => c.id) }],
+  groupesVerdict: [{ id: "groupe_erreur", label: "Copie d'élève (erreur tirée au hasard)", variantes: CATALOGUE_VARIANTES.map((c) => c.id) }],
 };

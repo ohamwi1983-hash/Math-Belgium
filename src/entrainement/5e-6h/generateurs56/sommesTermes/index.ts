@@ -187,9 +187,9 @@ function construireGeomExtension(): ExerciceGeomExtension {
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteSommesTermes; label: string }[] = [
   { id: "arith-indices", label: "Suite arithmétique : somme de uₚ à uₙ" },
-  { id: "arith-extension", label: "Somme arithmétique en extension (liste, impairs/pairs, multiples)" },
+  { id: "arith-extension", label: "Somme arithmétique écrite terme à terme" },
   { id: "geom-indices", label: "Suite géométrique : somme de uₚ à uₙ" },
-  { id: "geom-extension", label: "Somme géométrique en extension (3 + 6 + 12 + … + 3072)" },
+  { id: "geom-extension", label: "Somme géométrique écrite terme à terme" },
 ];
 
 export function construireAvecVarianteId(id: IdVarianteSommesTermes): ExerciceSommesTermes {

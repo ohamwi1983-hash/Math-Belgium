@@ -56,8 +56,8 @@ export interface ExercicePoints {
 export const CATALOGUE_VARIANTES: { id: VariantePoints; label: string }[] = [
   { id: "polynome", label: "Polynômes : extremums et inflexion à tangente horizontale" },
   { id: "rationnelle", label: "Fonctions rationnelles : extremums, réels hors du domaine" },
-  { id: "nonDerivable", label: "Points non dérivables : anguleux, rebroussement, tangente verticale" },
-  { id: "concavite", label: "Concavité : f″ et points d'inflexion (0, 1, 2 ou 3)" },
+  { id: "nonDerivable", label: "Points où f n'est pas dérivable" },
+  { id: "concavite", label: "Concavité : f″ et points d'inflexion" },
 ];
 
 const coef = (k: number) => (k === 1 ? "" : k === -1 ? "-" : `${k}`);

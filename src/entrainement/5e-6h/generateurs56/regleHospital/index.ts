@@ -72,7 +72,7 @@ export interface ExerciceHospital {
 
 export const CATALOGUE_VARIANTES: { id: VarianteHospital; label: string }[] = [
   { id: "zeroSurZero", label: "Forme 0 ⁄ 0 en un réel" },
-  { id: "infiniSurInfini", label: "Forme ∞ ⁄ ∞ (en π ⁄ 2, π ⁄ 4 ou en +∞)" },
+  { id: "infiniSurInfini", label: "Forme ∞ ⁄ ∞" },
   { id: "lateral", label: "À gauche et à droite : f′ ⁄ g′ tend vers k ⁄ 0" },
   { id: "deuxFois", label: "La règle appliquée deux fois" },
 ];

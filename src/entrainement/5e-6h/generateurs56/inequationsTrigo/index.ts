@@ -86,7 +86,7 @@ function construire(variante: VarianteInequation, cas: CasInequation | null | "a
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteInequation; label: string }[] = [
   { id: "directe", label: "sin(ax + b) ou cos(ax + b) comparé à une valeur" },
-  { id: "isoler", label: "Avec un coefficient à isoler (k·sin(ax + b) + d ◇ e)" },
+  { id: "isoler", label: "Avec un coefficient à isoler" },
 ];
 
 export function construireAvecVarianteId(id: IdVarianteInequation): ExerciceInequationTrigo {

@@ -103,12 +103,12 @@ function construire(v: VarianteInteretSimple): ExerciceInteretSimple {
 }
 
 export const CATALOGUE_VARIANTES: { id: VarianteInteretSimple; label: string }[] = [
-  { id: "jours", label: "Valeur acquise (jours exacts entre deux dates)" },
-  { id: "mois", label: "Valeur acquise (durée en mois)" },
-  { id: "quinzaines", label: "Valeur acquise (durée en quinzaines)" },
+  { id: "jours", label: "Valeur acquise, durée entre deux dates" },
+  { id: "mois", label: "Valeur acquise, durée en mois" },
+  { id: "quinzaines", label: "Valeur acquise, durée en quinzaines" },
   { id: "capital", label: "Retrouver le capital placé" },
-  { id: "taux", label: "Retrouver le taux (dates)" },
-  { id: "duree", label: "Retrouver la durée (en mois)" },
+  { id: "taux", label: "Retrouver le taux, durée entre deux dates" },
+  { id: "duree", label: "Retrouver la durée en mois" },
 ];
 
 export function construireAvecVarianteId(id: string): ExerciceInteretSimple {

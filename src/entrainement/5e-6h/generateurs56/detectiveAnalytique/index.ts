@@ -42,7 +42,7 @@ export const CATALOGUE_VARIANTES: { id: VarianteDA; label: string }[] = [
   { id: "distanceAbsolue", label: "Distance point–plan sans valeur absolue" },
   { id: "distanceRacine", label: "Distance point–plan sans la racine carrée" },
   { id: "sarrusSigne", label: "Sarrus : produits montants ajoutés" },
-  { id: "cofacteurSigne", label: "Cofacteurs sans le signe (−1)^(i+j)" },
+  { id: "cofacteurSigne", label: "Cofacteurs sans le signe (−1)ⁱ⁺ʲ" },
   { id: "gaussIndependant", label: "Gauss : terme indépendant oublié" },
   { id: "zeroImpossible", label: "« 0z = 0 » conclu impossible" },
   { id: "cramerNul", label: "Règle de Cramer appliquée avec |A| = 0" },

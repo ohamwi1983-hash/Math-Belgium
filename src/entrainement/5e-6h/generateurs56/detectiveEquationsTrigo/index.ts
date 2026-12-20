@@ -37,14 +37,14 @@ export interface ExerciceDT extends ExerciceDetective56 {
 }
 
 export const CATALOGUE_VARIANTES: { id: VarianteDT; label: string }[] = [
-  { id: "secondeFamille", label: "sin x = c ou cos x = c — seconde famille de l'autre fonction" },
-  { id: "periodeNonDivisee", label: "trig(nx) = c — « + 2kπ » non divisé par n" },
-  { id: "tangentePeriode", label: "tan — période 2kπ au lieu de kπ" },
-  { id: "tanMoins", label: "tan A = −tan B — le signe « − » oublié" },
-  { id: "divisionCos", label: "sin 2x = c cos x — division par cos x" },
-  { id: "duplicationFausse", label: "cos 2x — formule de duplication fausse" },
-  { id: "inequationArc", label: "Inéquation — l'autre arc du cercle" },
-  { id: "extremumNegatif", label: "Extremums — A < 0, maximum mal placé" },
+  { id: "secondeFamille", label: "sin x = c ou cos x = c : formules échangées" },
+  { id: "periodeNonDivisee", label: "Équation en nx : « + 2kπ » non divisé par n" },
+  { id: "tangentePeriode", label: "tan x = c : 2kπ au lieu de kπ" },
+  { id: "tanMoins", label: "tan A = −tan B : le signe « − » oublié" },
+  { id: "divisionCos", label: "sin 2x = c cos x : division par cos x" },
+  { id: "duplicationFausse", label: "cos 2x : formule de duplication fausse" },
+  { id: "inequationArc", label: "Inéquation : l'autre arc du cercle" },
+  { id: "extremumNegatif", label: "Extremums : A < 0, maximum mal placé" },
 ];
 
 /** Indices dans `VALEURS_REMARQUABLES` (modele.ts) : ±1/2, ±√2/2, ±√3/2. */

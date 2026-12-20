@@ -183,7 +183,7 @@ function construireMemeAngle(): ExerciceMemeAngle {
 }
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteDR; label: string }[] = [
-  { id: "versRadians", label: "Degrés → radians (fraction de π ou décimal)" },
+  { id: "versRadians", label: "Degrés → radians" },
   { id: "versDegres", label: "Radians → degrés" },
   { id: "principale", label: "Mesure principale dans ]−π ; π]" },
   { id: "memeAngle", label: "Deux mesures du même angle orienté ?" },

@@ -22,8 +22,8 @@ import { radL, supT } from "../communDerivees56";
 export type VariantePuissances = "calculer" | "ecrire" | "deriver" | "vraiFaux";
 
 export const CATALOGUE_VARIANTES: { id: VariantePuissances; label: string }[] = [
-  { id: "calculer", label: "Calculer de tête : puissances à exposant rationnel et radicaux" },
-  { id: "ecrire", label: "Radical ↔ puissance de x (x > 0)" },
+  { id: "calculer", label: "Calcul mental : puissances et radicaux" },
+  { id: "ecrire", label: "Radical ↔ puissance de x" },
   { id: "deriver", label: "Dériver c·ⁿ√(xᵐ) ou c ⁄ ⁿ√(xᵐ) en passant par xʳ" },
   { id: "vraiFaux", label: "Vrai ou faux : propriétés des puissances et des radicaux" },
 ];

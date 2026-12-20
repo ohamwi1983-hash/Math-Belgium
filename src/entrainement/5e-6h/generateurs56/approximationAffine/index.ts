@@ -89,7 +89,7 @@ export const CATALOGUE_VARIANTES: { id: VarianteApproximationAffine; label: stri
   { id: "racine", label: "√N près d'un carré parfait" },
   { id: "puissance", label: "Puissance Nⁿ près de 1, 2 ou 10" },
   { id: "inverse", label: "Inverse 1/N" },
-  { id: "trigo", label: "sin, cos, tan près de 0, π/2 ou π (radians)" },
+  { id: "trigo", label: "sin, cos, tan près de 0, π/2 ou π" },
   { id: "contexte", label: "En contexte : cube ou plaque qui se dilate" },
   // Copie 5e (6h) : variante AJOUTÉE EN FIN (indice 5), codes 0–4 et tirage libre de l'adaptateur inchangés.
   { id: "manuel", label: "Fonctions du manuel : √(x + c), 1 ⁄ (x² + 1), polynôme" },

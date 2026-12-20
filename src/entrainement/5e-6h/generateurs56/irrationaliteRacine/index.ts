@@ -12,8 +12,8 @@ import type { ExerciceIrrationalite, VarianteIrrationalite, VerdictIrrationalite
 export type IdVarianteIrrationalite = VarianteIrrationalite;
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteIrrationalite; label: string }[] = [
-  { id: "carree", label: "Racine carrée (N ≤ 200)" },
-  { id: "grande", label: "Racine carrée d'un grand nombre (200 à 1 000)" },
+  { id: "carree", label: "Racine carrée d'un nombre jusqu'à 200" },
+  { id: "grande", label: "Racine carrée d'un nombre de 200 à 1 000" },
   { id: "cubique", label: "Racine cubique" },
 ];
 

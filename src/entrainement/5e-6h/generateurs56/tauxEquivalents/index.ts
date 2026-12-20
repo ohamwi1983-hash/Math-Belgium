@@ -128,7 +128,7 @@ function construire(v: VarianteTauxEquivalents): ExerciceTauxEquivalents {
 }
 
 export const CATALOGUE_VARIANTES: { id: VarianteTauxEquivalents; label: string }[] = [
-  { id: "versAnnuel", label: "Taux périodique → taux annuel (taux réel)" },
+  { id: "versAnnuel", label: "Taux périodique → taux annuel réel" },
   { id: "depuisAnnuel", label: "Taux annuel → taux périodique" },
   { id: "comparer", label: "Comparer deux offres" },
   { id: "precompte", label: "Taux net d'un précompte" },

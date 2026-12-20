@@ -13,13 +13,13 @@ import { genererExerciceLimiteReelle } from "./limiteReelle";
 export type FamilleLimiteId = "limiteReelle" | "formeIndeterminee" | "limiteInfiniePoint" | "limiteInfini";
 
 export const CATALOGUE_FAMILLES: { id: string; label: string }[] = [
-  { id: "limiteReelle", label: "Nombre réel" },
+  { id: "limiteReelle", label: "Limite égale à f(a)" },
   { id: "formeIndeterminee", label: "Forme 0/0" },
-  { id: "limiteInfiniePoint-racineSimple", label: "Limite infinie en un point — racine simple" },
-  { id: "limiteInfiniePoint-racineDouble", label: "Limite infinie en un point — racine double" },
-  { id: "limiteInfini-degresEgaux", label: "Limite à l'infini — degrés égaux" },
-  { id: "limiteInfini-numerateurPlusGrand", label: "Limite à l'infini — numérateur plus grand" },
-  { id: "limiteInfini-numerateurPlusPetit", label: "Limite à l'infini — numérateur plus petit" },
+  { id: "limiteInfiniePoint-racineSimple", label: "Limite infinie en un réel, racine simple" },
+  { id: "limiteInfiniePoint-racineDouble", label: "Limite infinie en un réel, racine double" },
+  { id: "limiteInfini-degresEgaux", label: "Limite à l'infini, degrés égaux" },
+  { id: "limiteInfini-numerateurPlusGrand", label: "Limite à l'infini, numérateur de plus haut degré" },
+  { id: "limiteInfini-numerateurPlusPetit", label: "Limite à l'infini, dénominateur de plus haut degré" },
 ];
 
 export function construireAvecFamilleId(id: string): ExerciceLimite {

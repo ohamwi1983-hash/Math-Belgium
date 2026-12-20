@@ -272,30 +272,30 @@ export function genererExerciceEtudeCompleteBonus(): ExerciceEtudeCompleteBonus 
 // ============================================================================
 
 export const CATALOGUE_FAMILLES: { id: string; label: string }[] = [
-  { id: "1-vaSimple-ahZero", label: "1 exclusion, AV simple — AH = 0" },
-  { id: "1-vaSimple-ahNonNul", label: "1 exclusion, AV simple — AH≠0" },
-  { id: "1-vaSimple-ao", label: "1 exclusion, AV simple — AO" },
-  { id: "1-vaSimple-aucune", label: "1 exclusion, AV simple — aucune asymptote" },
-  { id: "1-vaDouble-ahNonNul", label: "1 exclusion, AV double — AH≠0" },
-  { id: "1-vaDouble-ao-special", label: "1 exclusion — AO + recoupement" },
-  { id: "2-vaSimple-vaSimple-ah", label: "2 exclusions, simple+simple — AH" },
-  { id: "2-vaSimple-vaSimple-ao", label: "2 exclusions, simple+simple — AO" },
-  { id: "2-vaSimple-vaDouble-ahNonNul-special", label: "2 exclusions, simple+double — AH + recoupement" },
-  { id: "2-vaDouble-vaDouble-ao", label: "2 exclusions, double+double — AO (D degré 4, affichage P2·P2)" },
-  { id: "2-pointVide-vaSimple-ahNonNul", label: "2 exclusions, point vide + simple — AH≠0" },
-  { id: "2-pointVide-vaDouble-ao", label: "2 exclusions, point vide + double — AO" },
-  { id: "2-pointVide-vaSimple-aucune", label: "2 exclusions, point vide + simple — aucune" },
-  { id: "bonus", label: "Bonus — construction inverse" },
+  { id: "1-vaSimple-ahZero", label: "Une racine simple — asymptote y = 0" },
+  { id: "1-vaSimple-ahNonNul", label: "Une racine simple — asymptote y = k, k ≠ 0" },
+  { id: "1-vaSimple-ao", label: "Une racine simple — asymptote oblique" },
+  { id: "1-vaSimple-aucune", label: "Une racine simple — pas d'asymptote en ±∞" },
+  { id: "1-vaDouble-ahNonNul", label: "Une racine double — asymptote y = k, k ≠ 0" },
+  { id: "1-vaDouble-ao-special", label: "Une racine double — asymptote oblique coupée" },
+  { id: "2-vaSimple-vaSimple-ah", label: "Deux racines simples — asymptote horizontale" },
+  { id: "2-vaSimple-vaSimple-ao", label: "Deux racines simples — asymptote oblique" },
+  { id: "2-vaSimple-vaDouble-ahNonNul-special", label: "Racines simple et double — asymptote horizontale coupée" },
+  { id: "2-vaDouble-vaDouble-ao", label: "Deux racines doubles — asymptote oblique" },
+  { id: "2-pointVide-vaSimple-ahNonNul", label: "Point vide et racine simple — asymptote y = k, k ≠ 0" },
+  { id: "2-pointVide-vaDouble-ao", label: "Point vide et racine double — asymptote oblique" },
+  { id: "2-pointVide-vaSimple-aucune", label: "Point vide et racine simple — pas d'asymptote en ±∞" },
+  { id: "bonus", label: "Propriétés données — trouver une fonction" },
   // Lots B–D : variantes AJOUTÉES EN FIN (les codes `?code=` imprimés gardent leur indice) pour que
   // chaque structure visible (nombre d'exclusions, comportement à l'infini, recoupement annoncé) ait
   // au moins deux natures d'exclusion possibles — groupes à verdict de l'évaluation.
-  { id: "1-vaDouble-ahZero", label: "1 exclusion, AV double — AH = 0" },
-  { id: "1-vaDouble-ao", label: "1 exclusion, AV double — AO" },
-  { id: "1-vaDouble-aucune", label: "1 exclusion, AV double — aucune asymptote" },
-  { id: "2-vaSimple-vaSimple-aucune", label: "2 exclusions, simple+simple — aucune" },
-  { id: "2-vaSimple-vaSimple-ahNonNul-special", label: "2 exclusions, simple+simple — AH + recoupement" },
+  { id: "1-vaDouble-ahZero", label: "Une racine double — asymptote y = 0" },
+  { id: "1-vaDouble-ao", label: "Une racine double — asymptote oblique" },
+  { id: "1-vaDouble-aucune", label: "Une racine double — pas d'asymptote en ±∞" },
+  { id: "2-vaSimple-vaSimple-aucune", label: "Deux racines simples — pas d'asymptote en ±∞" },
+  { id: "2-vaSimple-vaSimple-ahNonNul-special", label: "Deux racines simples — asymptote horizontale coupée" },
   // Copie 5e (6h) (chantier D2, 04/12/2026) : variante AJOUTÉE EN FIN (indice 19), codes 0–18 inchangés.
-  { id: "manuel", label: "Fonctions du manuel (exercice « À la limite ? »)" },
+  { id: "manuel", label: "Fonctions du manuel — exercice « À la limite ? »" },
 ];
 
 // ============================================================================

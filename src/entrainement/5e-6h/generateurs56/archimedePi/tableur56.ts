@@ -28,7 +28,7 @@ export interface ExerciceTableur {
   ordre: number[];
 }
 
-export const CATALOGUE_TABLEUR = [{ id: "tableur", label: "Démarche du tableur : doublements de 6 à 96 côtés (radians)" }];
+export const CATALOGUE_TABLEUR = [{ id: "tableur", label: "Démarche du tableur : de 6 à 96 côtés" }];
 
 export function estTableur(x: unknown): x is ExerciceTableur {
   return !!x && (x as ExerciceTableur).famille56 === "tableur";

@@ -87,9 +87,9 @@ function construire(v: VarianteAnnuites): ExerciceAnnuites {
 export const CATALOGUE_VARIANTES: { id: VarianteAnnuites; label: string }[] = [
   { id: "placementDernier", label: "Valeur acquise au dernier versement" },
   { id: "placementApres", label: "Valeur une période après le dernier versement" },
-  { id: "valeurActuelle", label: "Valeur actuelle (remboursement)" },
+  { id: "valeurActuelle", label: "Valeur actuelle d'un remboursement" },
   { id: "versement", label: "Retrouver le versement" },
-  { id: "mensuel", label: "Versements mensuels (taux mensuel équivalent)" },
+  { id: "mensuel", label: "Versements mensuels, taux équivalent" },
 ];
 
 export function construireAvecVarianteId(id: string): ExerciceAnnuites {

@@ -43,8 +43,8 @@ export type FamilleOP = "test" | "parametre1" | "parametre2" | "triangle";
 
 export const CATALOGUE_VARIANTES: { id: FamilleOP; label: string }[] = [
   { id: "test", label: "Orthogonaux ou non ?" },
-  { id: "parametre1", label: "Paramètre (premier degré)" },
-  { id: "parametre2", label: "Paramètre (second degré)" },
+  { id: "parametre1", label: "Paramètre : équation du premier degré" },
+  { id: "parametre2", label: "Paramètre : équation du second degré" },
   { id: "triangle", label: "Triangle rectangle dans l'espace ?" },
 ];
 

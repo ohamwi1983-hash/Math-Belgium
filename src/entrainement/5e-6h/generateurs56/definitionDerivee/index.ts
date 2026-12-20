@@ -241,14 +241,14 @@ export function genererExercice56gen82Libre(): ExerciceDefinitionDerivee {
 }
 
 export const CATALOGUE_FAMILLES: { id: string; label: string }[] = [
-  { id: "affine", label: "1. Affine — f(x) = mx + p" },
-  { id: "quadratique", label: "2. Quadratique — f(x) = mx² + p" },
-  { id: "rationnelleSimple", label: "3. Rationnelle simple — f(x) = k/x ou k/x²" },
-  { id: "rationnelleLineaire", label: "4. Rationnelle linéaire — f(x) = (mx + p)/(x − q)" },
-  { id: "quadratiqueComplete", label: "5. Quadratique complète — f(x) = mx² + nx + p" },
-  { id: "racine", label: "6. Racine — f(x) = k√(x + c)" },
+  { id: "affine", label: "1. Affine : f(x) = mx + p" },
+  { id: "quadratique", label: "2. Second degré : f(x) = mx² + p" },
+  { id: "rationnelleSimple", label: "3. Fraction : f(x) = k/x ou k/x²" },
+  { id: "rationnelleLineaire", label: "4. Quotient : f(x) = (mx + p)/(x − q)" },
+  { id: "quadratiqueComplete", label: "5. Second degré complet : f(x) = mx² + nx + p" },
+  { id: "racine", label: "6. Racine : f(x) = k√(x + c)" },
   // 5e (6h) : ajoutée en fin de catalogue (chantier D1).
-  { id: "racineLineaire", label: "7. Racine d'un binôme — f(x) = k√(px + c)" },
+  { id: "racineLineaire", label: "7. Racine d'un binôme : f(x) = k√(px + c)" },
 ];
 
 export function construireAvecFamilleId(id: string): ExerciceDefinitionDerivee {

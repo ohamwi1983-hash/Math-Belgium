@@ -41,7 +41,7 @@ export interface ExerciceSon {
 }
 
 export const CATALOGUE_VARIANTES: { id: VarianteSon; label: string }[] = [
-  { id: "lireCourbe", label: "Lire la période sur la courbe de pression, puis f, λ et p(t)" },
+  { id: "lireCourbe", label: "Courbe de pression : période, f, λ et p(t)" },
   { id: "deuxSons", label: "Deux sons sur le même graphique : lequel est le plus aigu ?" },
   { id: "frequence", label: "Fréquence donnée : T, λ, ω et comparaison" },
   { id: "longueurOnde", label: "Longueur d'onde donnée : T, f, ω et comparaison" },

@@ -122,7 +122,7 @@ function construire(variante: VarianteED): ExerciceED {
 
 export const CATALOGUE_VARIANTES: { id: IdVarianteED; label: string }[] = [
   { id: "affine", label: "Fonction affine en un réel : δ = ε ⁄ |m|" },
-  { id: "oscillante", label: "Fonction qui oscille (comme l'exploration 11)" },
+  { id: "oscillante", label: "Fonction qui oscille" },
   { id: "infinie", label: "Limite infinie en a⁻ ou a⁺ : δ en fonction de B" },
   { id: "infini", label: "Limite en +∞ ou −∞ : r en fonction de ε" },
 ];

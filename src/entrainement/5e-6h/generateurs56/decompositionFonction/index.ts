@@ -332,7 +332,7 @@ export const CATALOGUE_VARIANTES_DECOMPOSITION: { id: string; label: string }[] 
   { id: "2", label: "2 couches" },
   { id: "3", label: "3 couches" },
   { id: "4", label: "4 couches" },
-  { id: "brute", label: "Couche intérieure polynomiale (a·xⁿ + b·xᵐ)" },
+  { id: "brute", label: "Couche intérieure : un polynôme" },
   { id: "affineFinale", label: "Dernière couche affine" },
 ];
 

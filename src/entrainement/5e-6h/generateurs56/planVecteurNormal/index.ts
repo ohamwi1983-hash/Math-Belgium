@@ -27,7 +27,7 @@ export const CATALOGUE_VARIANTES: { id: FamilleVN; label: string }[] = [
   { id: "perpendiculaireDroite", label: "Plan perpendiculaire à une droite" },
   { id: "parallelePlan", label: "Plan parallèle à un plan donné" },
   { id: "mediateur", label: "Plan médiateur d'un segment" },
-  { id: "normalParam", label: "Vecteur normal d'un plan donné par des équations paramétriques" },
+  { id: "normalParam", label: "Vecteur normal à partir des équations paramétriques" },
 ];
 
 export interface ExerciceVN {

@@ -101,14 +101,14 @@ export function construire(variante: VarianteTauxInstantane): ExerciceTauxInstan
 }
 
 export const CATALOGUE_VARIANTES: { id: VarianteTauxInstantane; label: string }[] = [
-  { id: "temperature", label: "Température (°C/h)" },
-  { id: "altitude", label: "Altitude d'un drone (m/s)" },
-  { id: "benefice", label: "Bénéfice (€/pièce)" },
-  { id: "population", label: "Population (milliers d'habitants par an)" },
+  { id: "temperature", label: "Température en °C/h" },
+  { id: "altitude", label: "Altitude d'un drone en m/s" },
+  { id: "benefice", label: "Bénéfice en € par pièce" },
+  { id: "population", label: "Population en milliers d'habitants par an" },
   // Copie 5e (6h) : variantes AJOUTÉES EN FIN (indices 4 à 6), codes 0–3 et tirage libre de l'adaptateur inchangés.
-  { id: "debit", label: "Débit d'un bassin (L/min)" },
-  { id: "reaction", label: "Vitesse d'une réaction chimique (mmol/L par seconde)" },
-  { id: "dilatation", label: "Coefficient de dilatation de l'eau (cm³/°C)" },
+  { id: "debit", label: "Débit d'un bassin en L/min" },
+  { id: "reaction", label: "Vitesse d'une réaction chimique" },
+  { id: "dilatation", label: "Dilatation de l'eau en cm³/°C" },
 ];
 
 /** Les quatre variantes de 5gen70 (tirage libre de l'adaptateur et des codes, inchangé). */

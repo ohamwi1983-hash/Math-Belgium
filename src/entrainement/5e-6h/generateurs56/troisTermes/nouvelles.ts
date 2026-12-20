@@ -46,9 +46,9 @@ export interface ExerciceTriangle {
 export type ExerciceTermes56 = ExerciceQuatreSomme | ExerciceQuatreProduit | ExerciceTriangle;
 
 export const CATALOGUE_TERMES56 = [
-  { id: "quatre-somme", label: "Quatre termes consécutifs (arithmétique) : somme et rapport des extrêmes" },
-  { id: "quatre-produit", label: "Quatre termes consécutifs (géométrique) : produit et rapport des extrêmes" },
-  { id: "triangle", label: "Triangle rectangle à côtés en suite géométrique (q² = Φ)" },
+  { id: "quatre-somme", label: "Quatre termes en suite arithmétique" },
+  { id: "quatre-produit", label: "Quatre termes en suite géométrique" },
+  { id: "triangle", label: "Triangle rectangle, côtés en suite géométrique" },
 ];
 
 export function estTermes56(x: unknown): x is ExerciceTermes56 {

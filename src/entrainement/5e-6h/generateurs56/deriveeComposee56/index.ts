@@ -43,10 +43,10 @@ export interface ExerciceComposee {
 }
 
 export const CATALOGUE_VARIANTES: { id: FamilleComposee; label: string }[] = [
-  { id: "puissance", label: "Puissance d'une fonction : (ax + b)ⁿ, (ax² + bx + c)ⁿ, k ⁄ (ax + b)ⁿ" },
-  { id: "racine", label: "Racines : √(u), k√(ax + b), ∛(u), 1 ⁄ √(ax + b)" },
-  { id: "trigo", label: "Trigonométrie (radians) : tan kx, cos(ax + b), sin(u), sin² et cos³" },
-  { id: "melange", label: "Mélanges : ∛(m + sin u), k tan √x, √(m + cos x), (m + sin x)ⁿ" },
+  { id: "puissance", label: "Puissance d'une fonction, comme (ax + b)ⁿ" },
+  { id: "racine", label: "Racines carrées et cubiques d'une fonction" },
+  { id: "trigo", label: "Fonctions trigonométriques composées" },
+  { id: "melange", label: "Mélanges : racines, puissances et trigonométrie" },
 ];
 
 /* ------------------------------------------------------------------------------------------------

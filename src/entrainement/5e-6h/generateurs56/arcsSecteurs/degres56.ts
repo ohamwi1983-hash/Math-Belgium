@@ -37,7 +37,7 @@ export interface ExerciceDegres {
 }
 
 export const CATALOGUE_DEGRES = [
-  { id: "degres", label: "Arc et secteur en degrés, sans convertir (et en radians)" },
+  { id: "degres", label: "Arc et secteur en degrés, sans convertir" },
   { id: "partage", label: "Cercle partagé en n arcs égaux" },
 ];
 

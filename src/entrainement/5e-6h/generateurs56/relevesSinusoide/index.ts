@@ -316,17 +316,17 @@ function construire(variante: VarianteReleves): ExerciceRelevesSinusoide {
 /** Contextes d'origine (5gen57) : tirage libre de l'adaptateur et des `?code=` libres. */
 const CATALOGUE_ORIGINE: { id: IdVarianteReleves; label: string }[] = [
   { id: "maree", label: "Marée : heures et hauteurs des pleines et basses mers" },
-  { id: "jour", label: "Durée du jour au fil de l'année (selon la ville)" },
+  { id: "jour", label: "Durée du jour au fil de l'année" },
   { id: "temperature", label: "Températures moyennes mensuelles" },
 ];
 
 /** 5e (6h) : quatre relevés du manuel AJOUTÉS EN FIN (indices 0–2 et `?code=` d'origine inchangés). */
 export const CATALOGUE_VARIANTES: { id: IdVarianteReleves; label: string }[] = [
   ...CATALOGUE_ORIGINE,
-  { id: "juneau", label: "Juneau : jour le plus long et le plus court (h min s)" },
-  { id: "uccle", label: "Uccle : températures minimales mensuelles, modèle comparé aux relevés" },
-  { id: "maree12", label: "Marée de la règle des douzièmes, règle comparée au modèle" },
-  { id: "temp24h", label: "Températures d'une journée : instant du maximum à déduire" },
+  { id: "juneau", label: "Juneau : jour le plus long, le plus court" },
+  { id: "uccle", label: "Uccle : températures minimales mensuelles" },
+  { id: "maree12", label: "Marée : règle des douzièmes et modèle" },
+  { id: "temp24h", label: "Températures d'une journée : heure du maximum" },
 ];
 
 export function construireAvecVarianteId(id: IdVarianteReleves): ExerciceRelevesSinusoide {

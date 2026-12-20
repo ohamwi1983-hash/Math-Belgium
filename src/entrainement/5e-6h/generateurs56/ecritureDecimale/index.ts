@@ -19,7 +19,7 @@ export type IdVarianteDecimale = VarianteDecimale;
 export const CATALOGUE_VARIANTES: { id: IdVarianteDecimale; label: string }[] = [
   { id: "diviser", label: "Fraction → écriture décimale et période" },
   { id: "versFraction", label: "Écriture périodique → fraction irréductible" },
-  { id: "critere", label: "Limitée ou périodique ? (dénominateur)" },
+  { id: "critere", label: "Limitée ou périodique ? Lire le dénominateur" },
 ];
 
 const VIDE = { numDonne: 0, denDonne: 0, g: 1, verdict: null, k: 0, p: 0, paires: [] as [number, number][], neuf: false, lignesDivision: [], resteRepete: null };

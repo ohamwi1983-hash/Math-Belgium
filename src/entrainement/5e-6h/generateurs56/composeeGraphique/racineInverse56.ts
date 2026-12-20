@@ -41,7 +41,7 @@ export interface ExerciceRacineInverse {
   questions: QuestionCompo[];
 }
 
-export const CATALOGUE_RACINE_INVERSE = [{ id: "racineInverse", label: "Racine et inverse (exercice 16 du manuel) : quatre compositions" }];
+export const CATALOGUE_RACINE_INVERSE = [{ id: "racineInverse", label: "Racine et inverse : quatre compositions" }];
 
 export function estRacineInverse(x: unknown): x is ExerciceRacineInverse {
   return !!x && (x as ExerciceRacineInverse).famille56 === "racineInverse";

@@ -32,8 +32,8 @@ export interface ExerciceContexte {
 }
 
 export const CATALOGUE_CONTEXTE = [
-  { id: "ctx-ceramiste", label: "Contexte : la céramiste (prix d'achat puis prix de vente)" },
-  { id: "ctx-gaz", label: "Contexte : le gaz comprimé (volume puis pression)" },
+  { id: "ctx-ceramiste", label: "Contexte : la céramiste" },
+  { id: "ctx-gaz", label: "Contexte : le gaz comprimé" },
   { id: "ctx-imagesH", label: "h = √(ax + b) : images, dont une qui n'existe pas" },
 ];
 

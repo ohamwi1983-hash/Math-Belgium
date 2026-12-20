@@ -25,7 +25,7 @@ import { ent, entNonNul, melanger, parmi, selonPoids } from "../communSystemes";
 
 export type FamilleLM = "genre" | "termeGeneral" | "systeme";
 export const CATALOGUE_VARIANTES: { id: FamilleLM; label: string }[] = [
-  { id: "genre", label: "Genre d'une matrice, terme a_ij, place d'un terme" },
+  { id: "genre", label: "Genre d'une matrice, terme aᵢⱼ, place d'un terme" },
   { id: "termeGeneral", label: "Écrire une matrice à partir de son terme général" },
   { id: "systeme", label: "Matrice d'un système d'équations" },
 ];

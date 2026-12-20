@@ -66,7 +66,7 @@ export type ExerciceTrigoLim = ExerciceQuotient | ExerciceUnMoinsCos | ExerciceC
 
 export const CATALOGUE_VARIANTES: { id: VarianteTrigo; label: string }[] = [
   { id: "quotient", label: "En 0 : sin(ax)/(bx), tan(ax)/(bx), sin(ax)/sin(bx)" },
-  { id: "unMoinsCos", label: "En 0 : (1 − cos(ax)) au numérateur (expression conjuguée)" },
+  { id: "unMoinsCos", label: "En 0 : 1 − cos(ax) au numérateur" },
   { id: "cotes", label: "1/sin x, 1/cos x, tan x : limites à gauche et à droite" },
   { id: "infini", label: "En +∞ ou −∞ : sandwich, composée ou comparaison" },
 ];

@@ -34,14 +34,14 @@ export function formeEtudeComplete(e: ExerciceEtudeComplete): string {
 
 /** Groupes à verdict : une rangée par structure visible, la nature des valeurs exclues tirée au hasard. */
 export const GROUPES_VERDICT_ETUDE_COMPLETE = [
-  { id: "groupe_1_ah_nulle", label: "1 exclusion — AH y = 0 (nature de l'asymptote verticale tirée au hasard)", formeCommune: true, variantes: ["1-vaSimple-ahZero", "1-vaDouble-ahZero"] },
-  { id: "groupe_1_ah", label: "1 exclusion — AH non nulle (nature de l'asymptote verticale tirée au hasard)", formeCommune: true, variantes: ["1-vaSimple-ahNonNul", "1-vaDouble-ahNonNul"] },
-  { id: "groupe_1_ao", label: "1 exclusion — AO (nature de l'asymptote verticale tirée au hasard)", formeCommune: true, variantes: ["1-vaSimple-ao", "1-vaDouble-ao"] },
-  { id: "groupe_1_aucune", label: "1 exclusion — aucune asymptote à l'infini (nature de l'asymptote verticale tirée au hasard)", formeCommune: true, variantes: ["1-vaSimple-aucune", "1-vaDouble-aucune"] },
-  { id: "groupe_2_ah", label: "2 exclusions — AH (nature des valeurs exclues tirée au hasard)", formeCommune: true, variantes: ["2-vaSimple-vaSimple-ah", "2-pointVide-vaSimple-ahNonNul"] },
-  { id: "groupe_2_ao", label: "2 exclusions — AO (nature des valeurs exclues tirée au hasard)", formeCommune: true, variantes: ["2-vaSimple-vaSimple-ao", "2-vaDouble-vaDouble-ao", "2-pointVide-vaDouble-ao"] },
-  { id: "groupe_2_aucune", label: "2 exclusions — aucune asymptote à l'infini (nature des valeurs exclues tirée au hasard)", formeCommune: true, variantes: ["2-pointVide-vaSimple-aucune", "2-vaSimple-vaSimple-aucune"] },
-  { id: "groupe_2_ah_recoupement", label: "2 exclusions — AH + recoupement (nature des valeurs exclues tirée au hasard)", formeCommune: true, variantes: ["2-vaSimple-vaDouble-ahNonNul-special", "2-vaSimple-vaSimple-ahNonNul-special"] },
+  { id: "groupe_1_ah_nulle", label: "Racine simple ou double, asymptote y = 0 (au hasard)", formeCommune: true, variantes: ["1-vaSimple-ahZero", "1-vaDouble-ahZero"] },
+  { id: "groupe_1_ah", label: "Racine simple ou double, asymptote y = k ≠ 0 (au hasard)", formeCommune: true, variantes: ["1-vaSimple-ahNonNul", "1-vaDouble-ahNonNul"] },
+  { id: "groupe_1_ao", label: "Racine simple ou double, asymptote oblique (au hasard)", formeCommune: true, variantes: ["1-vaSimple-ao", "1-vaDouble-ao"] },
+  { id: "groupe_1_aucune", label: "Racine simple ou double, pas d'asymptote en ±∞ (au hasard)", formeCommune: true, variantes: ["1-vaSimple-aucune", "1-vaDouble-aucune"] },
+  { id: "groupe_2_ah", label: "Deux valeurs exclues, asymptote horizontale (au hasard)", formeCommune: true, variantes: ["2-vaSimple-vaSimple-ah", "2-pointVide-vaSimple-ahNonNul"] },
+  { id: "groupe_2_ao", label: "Deux valeurs exclues, asymptote oblique (au hasard)", formeCommune: true, variantes: ["2-vaSimple-vaSimple-ao", "2-vaDouble-vaDouble-ao", "2-pointVide-vaDouble-ao"] },
+  { id: "groupe_2_aucune", label: "Deux valeurs exclues, pas d'asymptote en ±∞ (au hasard)", formeCommune: true, variantes: ["2-pointVide-vaSimple-aucune", "2-vaSimple-vaSimple-aucune"] },
+  { id: "groupe_2_ah_recoupement", label: "Deux valeurs exclues, asymptote coupée (au hasard)", formeCommune: true, variantes: ["2-vaSimple-vaDouble-ahNonNul-special", "2-vaSimple-vaSimple-ahNonNul-special"] },
 ];
 
 export const LIBELLE_CAS_ETUDE_COMPLETE = "Inclure un cas particulier (valeur exclue 0 : dénominateur x, x² ou x² + bx)";

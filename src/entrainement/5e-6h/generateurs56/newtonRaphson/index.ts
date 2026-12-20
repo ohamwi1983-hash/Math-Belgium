@@ -38,8 +38,8 @@ export interface ExerciceNewton {
 }
 
 export const CATALOGUE_VARIANTES: { id: VarianteNewton; label: string }[] = [
-  { id: "polynome", label: "Polynôme du troisième degré (comme l'exercice 20)" },
-  { id: "trigo", label: "Fonction trigonométrique (radians)" },
+  { id: "polynome", label: "Polynôme du troisième degré" },
+  { id: "trigo", label: "Fonction trigonométrique" },
   { id: "cycle", label: "Quand la méthode tourne en rond" },
 ];
 

@@ -12,10 +12,10 @@ const FAMILLES_ORIGINE: FamilleComparaisonSuites[] = ["villesCroissance", "stock
 export type IdVarianteComparaison56 = FamilleComparaisonSuites | "malthus";
 
 export const CATALOGUE_FAMILLES: { id: IdVarianteComparaison56; label: string }[] = [
-  { id: "villesCroissance", label: "Suite arithmétique vs suite géométrique" },
-  { id: "stockDemande", label: "Suite arithmétique vs arithmétique" },
-  { id: "epargneCroissance", label: "Suite géométrique vs géométrique" },
-  { id: "malthus", label: "Malthus : population géométrique contre nourriture arithmétique" },
+  { id: "villesCroissance", label: "Suite arithmétique contre suite géométrique" },
+  { id: "stockDemande", label: "Deux suites arithmétiques" },
+  { id: "epargneCroissance", label: "Deux suites géométriques" },
+  { id: "malthus", label: "Malthus : population contre nourriture" },
 ];
 
 export function construireAvecFamilleId(familleId: IdVarianteComparaison56): ExerciceComparaisonSuites {

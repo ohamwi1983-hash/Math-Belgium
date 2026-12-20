@@ -72,5 +72,5 @@ export const adaptateurEvaluationQuelleFormule56: AdaptateurFeuilleExercices<E> 
   bareme,
   enoncePapier,
   profilInstance: profilQuelleFormule,
-  groupesVerdict: [{ id: "groupe_type", label: "Situation (type de problème tiré au hasard)", variantes: CATALOGUE_VARIANTES.map((c) => c.id) }],
+  groupesVerdict: [{ id: "groupe_type", label: "Problème financier tiré au hasard", variantes: CATALOGUE_VARIANTES.map((c) => c.id) }],
 };
