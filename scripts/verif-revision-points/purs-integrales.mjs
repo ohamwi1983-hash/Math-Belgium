@@ -27,7 +27,8 @@ const POINTS_APRES = ['integrale-definie', 'approximation-numerique', 'propriete
 const GARDES = {
   conditioninitiale: { partie: 'Primitives et théorème fondamental', ajout: 0 },
   aires: { partie: 'Applications : aires, volumes, longueurs', ajout: 1 },
-  volumes: { partie: 'Applications : aires, volumes, longueurs', ajout: 2 },
+  // volumes : +2 encarts à la fin (16/12), −1 vidéo (la 2e, retirée le 25/12 : une vidéo par point).
+  volumes: { partie: 'Applications : aires, volumes, longueurs', ajout: 1 },
   longueurarc: { partie: 'Applications : aires, volumes, longueurs', ajout: 1 },
   problemes: { partie: 'Applications : aires, volumes, longueurs', ajout: 1 },
 }
@@ -63,8 +64,13 @@ const NOUVEAUX = [
   'fonctions-trigonometriques:0', 'fonctions-trigonometriques:2', 'fonctions-trigonometriques:3',
   'fractions-rationnelles:0', 'fractions-rationnelles:1', 'fractions-rationnelles:2', 'fractions-rationnelles:4', 'fractions-rationnelles:5',
   'calcul-integrale-definie:0', 'calcul-integrale-definie:3', 'calcul-integrale-definie:4',
-  'aires:26', 'volumes:26', 'volumes:27', 'longueurarc:15', 'problemes:26',
+  'aires:26', 'volumes:25', 'volumes:26', 'longueurarc:15', 'problemes:26',
 ]
+// Vidéos du professeur (playlist du 25/12/2026, une par point) : les vidéos d'avant sont remplacées À LEUR PLACE ; un point
+// qui n'en avait pas reçoit la sienne À LA FIN de ses blocs (aucun rang ne bouge) ; la 2e vidéo de `volumes` (ancien
+// rang 1) est retirée, les blocs suivants du point remontent d'un rang (décidé par le professeur).
+const VIDEOS_AJOUTEES = ['approximation-numerique', 'theoreme-fondamental', 'primitives-usuelles', 'changement-variable', 'integration-parties', 'fonctions-trigonometriques', 'fractions-rationnelles', 'calcul-integrale-definie']
+const VIDEO_RETIREE = 'volumes:1'
 
 const copies = []
 const copier = (chemin, contenu) => {
@@ -123,19 +129,25 @@ try {
   egal(idsAvant, ['primitives', 'conditioninitiale', 'integralesdefinies', 'aires', 'volumes', 'longueurarc', 'problemes'], 'points d\'avant (7)')
   egal(apres.sections.map((s) => s.id), POINTS_APRES, 'points d\'après (17)')
   egal(apres.sections.map((s) => s.number), POINTS_APRES.map((_, i) => i + 1), 'numéros 1 à 17')
+  const placeDe = (sid, i) => {
+    if (`${sid}:${i}` === VIDEO_RETIREE) return null
+    const p = cp.blocActuel(apres, sid, i)
+    return p && sid === 'volumes' && p.section === 'volumes' && i > 1 ? { section: 'volumes', rang: p.rang - 1 } : p
+  }
   let blocsCompares = 0
   let identiques = 0
   const retouches = []
   for (const s of avant.sections) {
     s.blocks.forEach((b, i) => {
-      const place = cp.blocActuel(apres, s.id, i)
+      if (`${s.id}:${i}` === VIDEO_RETIREE) return verifier(b.kind === 'video', `${VIDEO_RETIREE} : la vidéo retirée`)
+      const place = placeDe(s.id, i)
       verifier(place !== null, `bloc ${s.id}:${i} introuvable`)
       if (!place) return
       const nouveau = sectionBrute(place.section).blocks[place.rang]
       blocsCompares++
       const cle = `${s.id}:${i}`
       // Liens vers « Fonctions logarithmes », redécoupé depuis (16/12/2026) : cible suivie vers son héritier.
-      if (JSON.stringify(nouveau) === suiviLog(JSON.stringify(b))) {
+      if (JSON.stringify(nouveau) === suiviLog(JSON.stringify(b)) || (b.kind === 'video' && nouveau.kind === 'video' && /^[\w-]{11}$/.test(nouveau.youtubeId ?? ''))) {
         identiques++
         verifier(!RETOUCHES.has(cle), `${cle} : retouche annoncée mais bloc identique`)
       } else {
@@ -164,7 +176,7 @@ try {
   const places = new Set()
   for (const s of avant.sections)
     s.blocks.forEach((_, i) => {
-      const p = cp.blocActuel(apres, s.id, i)
+      const p = placeDe(s.id, i)
       if (p) {
         verifier(!places.has(`${p.section}:${p.rang}`), `deux anciens blocs à la même place ${p.section}:${p.rang}`)
         places.add(`${p.section}:${p.rang}`)
@@ -172,7 +184,11 @@ try {
     })
   const ajoutes = []
   for (const s of apres.sections) s.blocks.forEach((b, i) => !places.has(`${s.id}:${i}`) && ajoutes.push(`${s.id}:${i}`))
-  egal(ajoutes, NOUVEAUX, 'blocs nouveaux : exactement ceux annoncés')
+  const rangSection = (c) => POINTS_APRES.indexOf(c.slice(0, c.lastIndexOf(':')))
+  const attendus = [...NOUVEAUX, ...VIDEOS_AJOUTEES.map((id) => `${id}:${sectionApres(id).blocks.length - 1}`)].sort((x, y) => rangSection(x) - rangSection(y) || Number(x.slice(x.lastIndexOf(':') + 1)) - Number(y.slice(y.lastIndexOf(':') + 1)))
+  egal(ajoutes, attendus, 'blocs nouveaux : exactement ceux annoncés')
+  for (const id of VIDEOS_AJOUTEES) egal(sectionApres(id).blocks.at(-1)?.kind, 'video', `${id} : vidéo du point ajoutée à la fin`)
+  egal(apres.sections.map((x) => x.blocks.filter((b) => b.kind === 'video').length), POINTS_APRES.map(() => 1), 'une vidéo par point (17)')
   for (const [a, { heritiers }] of Object.entries(ANCIENS)) {
     egal(cp.ancienPoint(apres, a)?.length, sectionAvant(a).blocks.length, `ancien point « ${a} » reconstitué (${sectionAvant(a).blocks.length} blocs)`)
     egal(cp.pointsActuels(apres, a), heritiers, `« ${a} » → ses héritiers`)

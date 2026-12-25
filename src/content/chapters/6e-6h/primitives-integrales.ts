@@ -40,7 +40,7 @@ export const primitivesIntegrales: ChapterContent = {
       origineCartes: [null, null, null],
       origineBlocs: ['integralesdefinies:0', 'integralesdefinies:2', 'integralesdefinies:3', 'integralesdefinies:4', 'integralesdefinies:5', 'integralesdefinies:6', null, 'integralesdefinies:7', null],
       blocks: [
-        { kind: 'video', title: 'Intégrales définies (1/2) : de l\'aire à l\'intégrale, théorème fondamental', youtubeId: 'VcBrwzQ86wc' },
+        { kind: 'video', title: 'Qu\'est-ce qu\'une intégrale définie ?', youtubeId: 'ntRTUhtqNPg' },
         {
           kind: 'intuition',
           label: 'Instantané ou accumulé ?',
@@ -167,7 +167,7 @@ export const primitivesIntegrales: ChapterContent = {
         { question: R`Approche $\int_0^2 x^2 dx$ par le point milieu, avec 2 sous-intervalles.`, reponse: R`$1 \cdot [f(0{,}5) + f(1{,}5)] = 0{,}25 + 2{,}25 = 2{,}5$, pour une valeur exacte de $\dfrac{8}{3}$.` },
       ],
       origineCartes: ['integralesdefinies:3', null, null],
-      origineBlocs: [null, null, null, null, 'integralesdefinies:23', 'integralesdefinies:24', 'integralesdefinies:25', 'integralesdefinies:26', null, 'integralesdefinies:27', null],
+      origineBlocs: [null, null, null, null, 'integralesdefinies:23', 'integralesdefinies:24', 'integralesdefinies:25', 'integralesdefinies:26', null, 'integralesdefinies:27', null, null],
       blocks: [
         {
           kind: 'para',
@@ -258,6 +258,7 @@ export const primitivesIntegrales: ChapterContent = {
           titre: R`Fermat et les rectangles de largeurs inégales`,
           text: R`Au milieu du 17e siècle, le Français **Pierre de Fermat** calcule l'aire sous les courbes $y = x^n$. Son idée : des rectangles de largeurs **inégales**. Chaque largeur est la précédente multipliée par un même nombre, comme dans une suite géométrique. Les aires des rectangles forment alors aussi une suite géométrique, facile à additionner. Les rectangles n'ont donc pas besoin d'avoir tous la même largeur.`,
         },
+        { kind: 'video', title: 'Approcher une intégrale : point milieu et trapèzes', youtubeId: 'eN4HB93pO8s' },
       ],
     },
     {
@@ -286,7 +287,7 @@ export const primitivesIntegrales: ChapterContent = {
       origineCartes: ['integralesdefinies:2', null, null, null],
       origineBlocs: ['integralesdefinies:1', 'integralesdefinies:10', null, 'integralesdefinies:11', 'integralesdefinies:12', 'integralesdefinies:38', 'integralesdefinies:40', 'integralesdefinies:41', 'integralesdefinies:42', 'integralesdefinies:43', 'integralesdefinies:44'],
       blocks: [
-        { kind: 'video', title: 'Intégrales définies (2/2) : propriétés, trapèzes, valeur moyenne', youtubeId: 'PTTczZuLjOw' },
+        { kind: 'video', title: 'Les propriétés de l\'intégrale définie', youtubeId: 'ILSEK3JDPjQ' },
         {
           kind: 'methode',
           label: 'Propriétés',
@@ -404,7 +405,7 @@ export const primitivesIntegrales: ChapterContent = {
       origineCartes: [null, null, null],
       origineBlocs: ['primitives:0', 'primitives:2', 'primitives:3', null, null, 'primitives:4', 'primitives:5', null, 'primitives:6', 'primitives:7', 'primitives:8', 'primitives:9'],
       blocks: [
-        { kind: 'video', title: 'Calcul de primitives (1/2) : famille et tableau', youtubeId: '_g-hpY4PFSk' },
+        { kind: 'video', title: 'Qu\'est-ce qu\'une primitive ?', youtubeId: 'Cx4ow3x57ok' },
         {
           kind: 'intuition',
           label: 'Rembobiner la vidéo',
@@ -538,7 +539,7 @@ export const primitivesIntegrales: ChapterContent = {
         { question: R`$A(x) = \int_0^x \cos(t)dt$. Que vaut $A'(x)$ ?`, reponse: R`$A'(x) = \cos(x)$ : la fonction aire est une primitive de $f$.` },
       ],
       origineCartes: ['integralesdefinies:0', null, null],
-      origineBlocs: ['integralesdefinies:8', 'integralesdefinies:9', 'integralesdefinies:13', 'integralesdefinies:14', 'integralesdefinies:15', 'integralesdefinies:16', 'integralesdefinies:17', 'integralesdefinies:18', 'integralesdefinies:28', 'integralesdefinies:29', 'integralesdefinies:30', 'integralesdefinies:31', 'integralesdefinies:32', 'integralesdefinies:33', 'integralesdefinies:34', 'integralesdefinies:35', null],
+      origineBlocs: ['integralesdefinies:8', 'integralesdefinies:9', 'integralesdefinies:13', 'integralesdefinies:14', 'integralesdefinies:15', 'integralesdefinies:16', 'integralesdefinies:17', 'integralesdefinies:18', 'integralesdefinies:28', 'integralesdefinies:29', 'integralesdefinies:30', 'integralesdefinies:31', 'integralesdefinies:32', 'integralesdefinies:33', 'integralesdefinies:34', 'integralesdefinies:35', null, null],
       blocks: [
         {
           kind: 'definition',
@@ -706,6 +707,7 @@ export const primitivesIntegrales: ChapterContent = {
           titre: R`Barrow : tangentes et aires, deux problèmes inverses`,
           text: R`Le lien entre tangentes et aires apparaît chez l'Anglais **Isaac Barrow** (1630–1677). Dans ses leçons de géométrie, publiées en 1670, il montre que les deux problèmes sont inverses l'un de l'autre. Trouver une tangente, c'est dériver ; trouver une aire, c'est intégrer. Barrow enseigne à Cambridge, où **Isaac Newton** est son élève. En 1669, il lui laisse son poste de professeur. Newton et Leibniz font ensuite de cette idée une vraie méthode de calcul : le théorème fondamental de ce point.`,
         },
+        { kind: 'video', title: 'Théorème fondamental et valeur moyenne', youtubeId: 'wkJOHhlKlZ4' },
       ],
     },
     {
@@ -736,7 +738,7 @@ export const primitivesIntegrales: ChapterContent = {
         { cible: '6e-6h/fonctions-logarithmes#deriver-logarithmes', poids: 'indispensable', rappel: '$(\\ln(x))\' = \\dfrac{1}{x}$ et $(\\log_a(x))\' = \\dfrac{1}{x \\cdot \\ln(a)}$, pour $x > 0$. $(\\ln(u(x)))\' = \\dfrac{u\'(x)}{u(x)}$ là où $u(x) > 0$ ; $(\\ln|u(x)|)\' = \\dfrac{u\'(x)}{u(x)}$ là où $u(x) \\neq 0$.' },
         { cible: '6e-6h/fonctions-reciproques-cyclometriques#derivees', poids: 'indispensable', rappel: '$(\\arcsin u)\' = \\dfrac{u\'}{\\sqrt{1-u^2}}$, $(\\arccos u)\' = -\\dfrac{u\'}{\\sqrt{1-u^2}}$ et $(\\arctan u)\' = \\dfrac{u\'}{1+u^2}$.' },
       ],
-      origineBlocs: ['primitives:10', 'primitives:11', 'primitives:12', 'primitives:13', 'primitives:14', 'primitives:15', 'primitives:16', 'primitives:17', 'primitives:18', 'primitives:19', 'primitives:20', 'primitives:21', null, null, 'primitives:22', 'primitives:31', 'primitives:32', 'primitives:37'],
+      origineBlocs: ['primitives:10', 'primitives:11', 'primitives:12', 'primitives:13', 'primitives:14', 'primitives:15', 'primitives:16', 'primitives:17', 'primitives:18', 'primitives:19', 'primitives:20', 'primitives:21', null, null, 'primitives:22', 'primitives:31', 'primitives:32', 'primitives:37', null],
       blocks: [
         {
           kind: 'featureTable',
@@ -890,6 +892,7 @@ export const primitivesIntegrales: ChapterContent = {
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 23. Calcul de primitives »',
         },
+        { kind: 'video', title: 'Primitives usuelles et composées', youtubeId: 'fpI09ZjHVjE' },
       ],
     },
     {
@@ -918,7 +921,7 @@ export const primitivesIntegrales: ChapterContent = {
         { cible: '6e-6h/fonctions-logarithmes#calculer-logarithmes', poids: 'utile', rappel: 'Pour $a>0$, $a\\neq1$ : $\\log_a(1) = 0$ et $\\log_a(a) = 1$ ; en particulier $\\ln 1 = 0$ et $\\ln e = 1$.' },
       ],
       blocks: [
-        { kind: 'video', title: 'Quelle primitive ? Condition initiale', youtubeId: '8XP9SUOn69c' },
+        { kind: 'video', title: 'Quelle primitive ? Condition initiale', youtubeId: '8FuTUFG6Oic' },
         {
           kind: 'para',
           text:
@@ -1116,7 +1119,7 @@ export const primitivesIntegrales: ChapterContent = {
       origineCartes: [null, null],
       origineBlocs: ['primitives:1', null, null, null, null],
       blocks: [
-        { kind: 'video', title: 'Calcul de primitives (2/2) : substitution et intégration par parties', youtubeId: 'L2k06qFYtc8' },
+        { kind: 'video', title: 'Primitive par substitution', youtubeId: 'dG_EI0_Qn7Q' },
         {
           kind: 'para',
           text: R`Au point [[#primitives-usuelles]], tu as reconnu des formes $u' \cdot f(u)$. La substitution fait le même calcul, mais elle donne un nom à $u$ : une nouvelle variable $t$. Écrire en $t$ rend les longs calculs plus faciles à suivre. Elle sert aussi quand la primitive cherchée n'est dans aucun tableau.`,
@@ -1171,7 +1174,7 @@ export const primitivesIntegrales: ChapterContent = {
         { question: R`Pourquoi choisir $\alpha$ entre $-\dfrac{\pi}{2}$ et $\dfrac{\pi}{2}$ ?`, reponse: R`Pour que $\cos(\alpha) \ge 0$ : alors $\sqrt{\cos^2(\alpha)} = \cos(\alpha)$.` },
       ],
       origineCartes: [null, null, null, null],
-      origineBlocs: [null, null, 'primitives:33', null, null, null],
+      origineBlocs: [null, null, 'primitives:33', null, null, null, null],
       blocks: [
         {
           kind: 'para',
@@ -1223,6 +1226,7 @@ export const primitivesIntegrales: ChapterContent = {
           kind: 'piege',
           text: R`Choisis $\alpha$ dans un intervalle où $\cos(\alpha) \ge 0$, comme $\left[-\dfrac{\pi}{2};\dfrac{\pi}{2}\right]$. Là où $\cos(\alpha) < 0$, $\sqrt{\cos^2(\alpha)}$ vaut $-\cos(\alpha)$ : le signe serait faux. Et n'oublie pas $dx$ : avec $x = 2\sin(\alpha)$, $dx = 2\cos(\alpha)\,d\alpha$.`,
         },
+        { kind: 'video', title: 'Changement de variable', youtubeId: 'NHsaIdUJQs8' },
       ],
     },
     {
@@ -1248,7 +1252,7 @@ export const primitivesIntegrales: ChapterContent = {
         { question: R`Calcule $\int \ln(x)\,dx$.`, reponse: R`$x\ln(x) - x + C$, par parties avec le produit $\ln(x) \cdot 1$.` },
       ],
       origineCartes: ['primitives:3', null, null],
-      origineBlocs: ['primitives:23', 'primitives:24', 'primitives:25', 'primitives:26', 'primitives:27', 'primitives:28', 'primitives:29', 'primitives:30', null, 'primitives:36'],
+      origineBlocs: ['primitives:23', 'primitives:24', 'primitives:25', 'primitives:26', 'primitives:27', 'primitives:28', 'primitives:29', 'primitives:30', null, 'primitives:36', null],
       blocks: [
         { kind: 'subheading', text: 'Pour aller plus loin — intégration par parties' },
         {
@@ -1367,6 +1371,7 @@ export const primitivesIntegrales: ChapterContent = {
           ],
           result: { tag: 'résultat', text: '$\\int e^x\\cos(x)\\,dx = \\dfrac{e^x\\big(\\sin(x)+\\cos(x)\\big)}{2} + C$' },
         },
+        { kind: 'video', title: 'Intégration par parties', youtubeId: 'Nbt84PSbWl4' },
       ],
     },
     {
@@ -1392,7 +1397,7 @@ export const primitivesIntegrales: ChapterContent = {
         { question: R`Pour $\int \cos^3(x)\,dx$, quel facteur isoler ?`, reponse: R`Un facteur $\cos(x)$ : $\cos^3(x) = \left(1-\sin^2(x)\right)\cos(x)$. On trouve $\sin(x) - \dfrac{\sin^3(x)}{3} + C$.` },
       ],
       origineCartes: [null, null, null],
-      origineBlocs: [null, 'primitives:34', null, null],
+      origineBlocs: [null, 'primitives:34', null, null, null],
       blocks: [
         {
           kind: 'methode',
@@ -1429,6 +1434,7 @@ export const primitivesIntegrales: ChapterContent = {
           kind: 'piege',
           text: R`Ne confonds pas $\sin^2(x)$, le carré de $\sin(x)$, avec $\sin\left(x^2\right)$. Et n'oublie pas le facteur $\dfrac{1}{2}$ : une primitive de $\cos(2x)$ est $\dfrac{\sin(2x)}{2}$, pas $\sin(2x)$.`,
         },
+        { kind: 'video', title: 'Fonctions trigonométriques', youtubeId: 'RGtN_D9oVfY' },
       ],
     },
     {
@@ -1454,7 +1460,7 @@ export const primitivesIntegrales: ChapterContent = {
         { question: R`Décompose $\dfrac{1}{x^2-1}$ en fractions simples.`, reponse: R`$\dfrac{1}{x^2-1} = \dfrac{1/2}{x-1} - \dfrac{1/2}{x+1}$.` },
       ],
       origineCartes: [null, null, null],
-      origineBlocs: [null, null, null, 'primitives:35', null, null],
+      origineBlocs: [null, null, null, 'primitives:35', null, null, null],
       blocks: [
         {
           kind: 'definition',
@@ -1508,6 +1514,7 @@ export const primitivesIntegrales: ChapterContent = {
           kind: 'piege',
           text: R`Compare toujours les degrés avant de décomposer en fractions simples. Si le numérateur a un degré au moins égal à celui du dénominateur, l'écriture $\dfrac{A}{x-r_1} + \dfrac{B}{x-r_2}$ est fausse : il manque la partie polynôme.`,
         },
+        { kind: 'video', title: 'Fractions rationnelles', youtubeId: 'c4YUMCmftp0' },
       ],
     },
     {
@@ -1536,7 +1543,7 @@ export const primitivesIntegrales: ChapterContent = {
       utilise: [
         { cible: '6e-6h/fonctions-logarithmes#calculer-logarithmes', poids: 'utile', rappel: '$\\log_a(xy) = \\log_a(x) + \\log_a(y)$, $\\log_a(x/y) = \\log_a(x) - \\log_a(y)$ et $\\log_a(x^r) = r \\cdot \\log_a(x)$ ; mais $\\log_a(x+y)$ ne se sépare jamais.' },
       ],
-      origineBlocs: [null, 'integralesdefinies:19', 'integralesdefinies:20', null, null, 'integralesdefinies:21', 'integralesdefinies:22', 'integralesdefinies:36', 'integralesdefinies:37', 'integralesdefinies:39'],
+      origineBlocs: [null, 'integralesdefinies:19', 'integralesdefinies:20', null, null, 'integralesdefinies:21', 'integralesdefinies:22', 'integralesdefinies:36', 'integralesdefinies:37', 'integralesdefinies:39', null],
       blocks: [
         {
           kind: 'para',
@@ -1618,6 +1625,7 @@ export const primitivesIntegrales: ChapterContent = {
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 25. Intégrales définies, paramètre et valeur moyenne »',
         },
+        { kind: 'video', title: 'Calculer une intégrale définie', youtubeId: 'v0h9UIE8LgU' },
       ],
     },
     {
@@ -1647,7 +1655,7 @@ export const primitivesIntegrales: ChapterContent = {
         { cible: '6e-6h/fonctions-logarithmes#deriver-logarithmes', poids: 'utile', rappel: 'Une primitive de $\\ln x$ est $x\\ln x - x$ (dérive-la : tu retrouves $\\ln x$).' },
       ],
       blocks: [
-        { kind: 'video', title: 'Calcul d\'aires par intégrale', youtubeId: '0LDrwlZLcoY' },
+        { kind: 'video', title: 'Calcul d\'aires par intégrale', youtubeId: 'Fq2tTUBS7As' },
         {
           kind: 'para',
           text:
@@ -1999,8 +2007,7 @@ export const primitivesIntegrales: ChapterContent = {
         { question: 'Rotation de $f(x) = \\sqrt{x}$ sur [0;4] : quel volume ?', reponse: '$\\pi\\int_0^4 x\\,dx = 8\\pi$.' },
       ],
       blocks: [
-        { kind: 'video', title: 'Volumes de révolution (1/2) : disques et cône', youtubeId: '-zG5OaZNCXQ' },
-        { kind: 'video', title: 'Volumes de révolution (2/2) : rondelles et tronc de cône', youtubeId: '6KvZkBicCXQ' },
+        { kind: 'video', title: 'Volumes de révolution', youtubeId: '_jKEHymsjlA' },
         {
           kind: 'para',
           text:
@@ -2301,7 +2308,7 @@ export const primitivesIntegrales: ChapterContent = {
         { cible: '6e-6h/fonctions-reciproques-cyclometriques#derivees', poids: 'utile', rappel: '$(\\arcsin u)\' = \\dfrac{u\'}{\\sqrt{1-u^2}}$, $(\\arccos u)\' = -\\dfrac{u\'}{\\sqrt{1-u^2}}$ et $(\\arctan u)\' = \\dfrac{u\'}{1+u^2}$.' },
       ],
       blocks: [
-        { kind: 'video', title: 'Longueur d\'un arc de courbe', youtubeId: 'xFPokTBlOU8' },
+        { kind: 'video', title: 'Longueur d\'un arc de courbe', youtubeId: 'KZlJil9a4eI' },
         {
           kind: 'definition',
           label: 'Formule',
@@ -2515,7 +2522,7 @@ export const primitivesIntegrales: ChapterContent = {
         { question: 'Courbe de Lorenz $L(x) = x^2$ : coefficient de Gini ?', reponse: '$G = 2\\int_0^1 (x - x^2)\\,dx = \\dfrac{1}{3}$.' },
       ],
       blocks: [
-        { kind: 'video', title: 'Intégrales et primitives : problèmes', youtubeId: 'piBkKOuDwWs' },
+        { kind: 'video', title: 'Intégrales et problèmes', youtubeId: 'kdXw_dPi-CA' },
         {
           kind: 'para',
           text:

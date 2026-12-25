@@ -11115,3 +11115,13 @@ KaTeX dans le panneau, rotation au glisser), 0 échec. Captures : `scratchpad/an
     binomiale » → chapitre) ; `scripts/verif-6e4h/ch7-cours-verif-ateliers.mjs` (9 ateliers × 4 vues : 36 ouvertures, 0 NaN ⁄
     « $ » ⁄ mot interdit dans le texte VISIBLE, `sans-tchebychev` et `sans-correction` vérifiés, 0 erreur) ; calculs :
     `scratchpad/6e4h/ch7/cours/calculs.py` (203 vérifications, toutes justes).
+
+- **6e (6h), « Intégrales et primitives » (`primitives-integrales`) — vidéos du professeur, une par point (25/12/2026)** :
+  playlist « 6e—math6h—Primitives et intégrales » (17 vidéos, titres = points, même ordre). Les anciennes vidéos (10) sont
+  remplacées À LEUR PLACE (même rang de bloc) ; les 8 points sans vidéo reçoivent la leur À LA FIN de `blocks` (+ `null` en
+  fin d'`origineBlocs`) : aucun rang ne bouge (diapos de projection `<id>:<rang>`, corrections, carnet). La 2e vidéo de
+  `volumes` (ancien rang 1) est retirée sur décision du professeur : les blocs suivants de ce point remontent d'un rang
+  (annotations de projection déjà dessinées sur ce point décalées d'un bloc, accepté). Titre de la vidéo = titre YouTube sans
+  « | 6e (6h) ». `purs-integrales.mjs` adapté (`VIDEOS_AJOUTEES`, `VIDEO_RETIREE`, « une vidéo par point »). Méthode à
+  reprendre pour les autres chapitres : une vidéo existante → remplacée sur place ; point sans vidéo → vidéo en fin de point
+  (l'étape affiche les vidéos à part, quelle que soit leur place dans `blocks`).
