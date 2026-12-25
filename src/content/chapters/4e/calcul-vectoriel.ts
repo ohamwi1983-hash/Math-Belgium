@@ -304,6 +304,7 @@ export const calculVectoriel: ChapterContent = {
             'l\'est. Les pilotes et les marins additionnent ce vecteur à leur propre vitesse pour corriger ' +
             'leur route (point [[#applications]]).',
         },
+        { kind: 'video', title: 'Qu\'est-ce qu\'un vecteur ?', youtubeId: 'CiG8GuKfSRQ' },
       ],
     },
 
@@ -361,6 +362,7 @@ export const calculVectoriel: ChapterContent = {
             'Un vecteur suivi de son opposé ramène au point de départ : ' +
             '$\\vec{AB} + \\vec{BA} = \\vec{AA} = \\vec{0}$. De même, $\\vec{u} + (-\\vec{u}) = \\vec{0}$.',
         },
+        { kind: 'video', title: 'Vecteurs opposés', youtubeId: 'DJ7PoQJVF14' },
       ],
     },
 
@@ -388,7 +390,7 @@ export const calculVectoriel: ChapterContent = {
         { question: 'Comment savoir si A, B et C sont alignés ?', reponse: '$\\vec{AB}$ et $\\vec{AC}$ sont colinéaires : $\\vec{AC} = k \\cdot \\vec{AB}$.' },
       ],
       blocks: [
-        { kind: 'video', title: 'Multiplier un vecteur par un réel, colinéarité, additionner deux vecteurs', youtubeId: '0Z_OAR2MA1E' },
+        { kind: 'video', title: 'Multiplier un vecteur par un réel : colinéarité et alignement', youtubeId: 'o-5n4FTETrc' },
         {
           kind: 'para',
           text:
@@ -675,6 +677,7 @@ export const calculVectoriel: ChapterContent = {
           chantier: '4e',
           whereLabel: '4e → « 83. Construire une somme, une différence, un point »',
         },
+        { kind: 'video', title: 'Additionner deux vecteurs', youtubeId: 'iP9GY270Y3w' },
       ],
     },
 
@@ -702,7 +705,7 @@ export const calculVectoriel: ChapterContent = {
         { question: 'Comment vérifier que $\\vec{w} = \\vec{u} - \\vec{v}$ ?', reponse: '$\\vec{w} + \\vec{v} = \\vec{u}$.' },
       ],
       blocks: [
-        { kind: 'video', title: 'Soustraire un vecteur, relation de Chasles, décomposer un vecteur', youtubeId: '5Bb0aZwuzK4' },
+        { kind: 'video', title: 'Soustraire un vecteur', youtubeId: 'y144TAbWi94' },
         {
           kind: 'para',
           text:
@@ -1059,6 +1062,7 @@ export const calculVectoriel: ChapterContent = {
             text: '$\\vec{OA} + \\vec{OC} = \\vec{OB}$ ; $\\vec{AB} + \\vec{CD} = \\vec{OD}$ ; $\\vec{AB} + \\vec{DE} = \\vec{0}$',
           },
         },
+        { kind: 'video', title: 'Réduire une somme de vecteurs : la relation de Chasles', youtubeId: 'HVNIh0WE3BU' },
       ],
     },
 
@@ -1229,6 +1233,7 @@ export const calculVectoriel: ChapterContent = {
           chantier: '4e',
           whereLabel: '4e → « 82. Décomposer un vecteur selon deux directions »',
         },
+        { kind: 'video', title: 'Décomposer un vecteur selon deux directions', youtubeId: '7PVXpIxOacA' },
       ],
     },
 
@@ -1257,7 +1262,7 @@ export const calculVectoriel: ChapterContent = {
         { question: 'Le représentant de $\\vec{u}$ qui part de O(0 ; 0) arrive en (−3 ; 5). Composantes de $\\vec{u}$ ?', reponse: '$\\begin{pmatrix} -3 \\\\ 5 \\end{pmatrix}$ : les coordonnées de son extrémité.' },
       ],
       blocks: [
-        { kind: 'video', title: 'Composantes, addition, multiplication par un réel, norme et distance', youtubeId: '7edwkWKGw0Y' },
+        { kind: 'video', title: 'Caractériser un vecteur dans un repère : les composantes', youtubeId: 'y4WPl7lkYVE' },
         {
           kind: 'para',
           text:
@@ -1409,6 +1414,7 @@ export const calculVectoriel: ChapterContent = {
           steps: [{ tag: 'composante par composante', text: '$\\begin{pmatrix} 2+(-1) \\\\ 3+4 \\end{pmatrix}$' }],
           result: { tag: 'résultat', text: '$\\vec{u} + \\vec{v} = \\begin{pmatrix} 1 \\\\ 7 \\end{pmatrix}$' },
         },
+        { kind: 'video', title: 'Additionner deux vecteurs dans un repère', youtubeId: 'xCyjPKqTGTg' },
       ],
     },
 
@@ -1503,6 +1509,7 @@ export const calculVectoriel: ChapterContent = {
             'Si tu rapproches les doigts, $k$ est plus petit que 1 : la photo rétrécit. ' +
             'Le téléphone refait ce calcul des dizaines de fois par seconde, pour des millions de points.',
         },
+        { kind: 'video', title: 'Multiplier un vecteur par un réel dans un repère', youtubeId: 'cqDs0AypcTQ' },
       ],
     },
 
@@ -1774,6 +1781,7 @@ export const calculVectoriel: ChapterContent = {
             'À chaque pas, ton pied frappe le sol et la norme fait un pic. ' +
             'L\'appli compte les pics qui dépassent un seuil : ce sont tes pas.',
         },
+        { kind: 'video', title: 'Norme d\'un vecteur et distance entre deux points', youtubeId: 'D5KSoD9RBko' },
       ],
     },
 
@@ -1800,7 +1808,7 @@ export const calculVectoriel: ChapterContent = {
         { question: 'ABCD est un parallélogramme : que dire de ses diagonales [AC] et [BD] ?', reponse: 'Elles ont le même milieu.' },
       ],
       blocks: [
-        { kind: 'video', title: 'Translation, milieu, colinéarité et alignement par le calcul', youtubeId: '8N9j50tNawQ' },
+        { kind: 'video', title: 'Vecteurs, translation et milieu', youtubeId: 'bl8GoRd0Na4' },
         {
           kind: 'para',
           text:
@@ -2238,6 +2246,7 @@ export const calculVectoriel: ChapterContent = {
               'commune ! $\\vec{w}$ : colinéaire à $\\vec{u}$ pour toutes les valeurs de $a$.',
           },
         },
+        { kind: 'video', title: 'Colinéarité de vecteurs et alignement de points', youtubeId: '3vXNjLWzsic' },
       ],
     },
 
@@ -2269,7 +2278,7 @@ export const calculVectoriel: ChapterContent = {
         { cible: '4e/equations-inequations-second-degre#formule-discriminant', poids: 'utile', jeBloque: ['gen25'], rappel: 'Pour $ax^2+bx+c=0$ : $\\Delta = b^2-4ac$ ; deux solutions si $\\Delta>0$, une si $\\Delta=0$, aucune si $\\Delta<0$.' },
       ],
       blocks: [
-        { kind: 'video', title: 'Orthogonalité, Pythagore généralisé et vecteur directeur d\'une droite', youtubeId: 'ihkFhTzx3zI' },
+        { kind: 'video', title: 'Orthogonalité et Pythagore généralisé', youtubeId: 'UPTYOyByzug' },
         {
           kind: 'para',
           text:
@@ -2797,6 +2806,7 @@ export const calculVectoriel: ChapterContent = {
               'cartésiennes). Tu le retrouveras au centre de [[4e/geometrie-analytique-plane#vectorielle-parametriques]].',
           ],
         },
+        { kind: 'video', title: 'Vecteurs directeurs d\'une droite', youtubeId: 'Jj5SA6kh7Fo' },
       ],
     },
 
@@ -2823,7 +2833,7 @@ export const calculVectoriel: ChapterContent = {
         { question: 'Deux vecteurs de même norme sont-ils forcément colinéaires ?', reponse: 'Non : ils peuvent pointer dans des directions complètement différentes.' },
       ],
       blocks: [
-        { kind: 'video', title: 'Comparer des vecteurs et résultante de deux forces', youtubeId: 'x1WjMH6shXc' },
+        { kind: 'video', title: 'Comparer des vecteurs : longueur, direction, sens', youtubeId: 'Da4MqpStkd0' },
         {
           kind: 'para',
           text:
@@ -3414,6 +3424,7 @@ export const calculVectoriel: ChapterContent = {
               'L\'angle α entre la direction visée et le sud vaut environ 22,6°.',
           },
         },
+        { kind: 'video', title: 'Applications physiques : la résultante', youtubeId: 'wvNF_ciAJ_0' },
       ],
     },
 

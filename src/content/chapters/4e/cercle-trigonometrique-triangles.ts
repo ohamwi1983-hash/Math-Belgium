@@ -89,7 +89,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
         { question: 'Pourquoi tan 90° n\'existe-t-elle pas ?', reponse: '$\\cos 90^{\\circ} = 0$ : le quotient $\\dfrac{\\sin\\theta}{\\cos\\theta}$ n\'est pas défini.' },
       ],
       blocks: [
-        { kind: 'video', title: 'Placer et lire un angle : quadrants, signes, angle du premier quadrant, tangente', youtubeId: '15kSJpPlfhs' },
+        { kind: 'video', title: 'Le cercle trigonométrique : placer et lire un angle', youtubeId: 'kEjqXGgJdBs' },
         {
           kind: 'para',
           text:
@@ -304,7 +304,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
         { question: 'Quelle relation permet de partir de tan θ ?', reponse: '$1 + \\tan^2\\theta = \\dfrac{1}{\\cos^2\\theta}$.' },
       ],
       blocks: [
-        { kind: 'video', title: 'Identité fondamentale cos²θ + sin²θ = 1 — retrouver sin ou cos', youtubeId: 'OvQSK4L46dE' },
+        { kind: 'video', title: 'L\'identité fondamentale : retrouver sin ou cos', youtubeId: '6mJ8krGUydY' },
         {
           kind: 'para',
           text:
@@ -483,7 +483,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
         { question: 'Donne la valeur exacte de $\\sin 315^{\\circ}$.', reponse: '$-\\dfrac{\\sqrt{2}}{2}$ : quadrant IV, angle du premier quadrant 45°, sin négatif.' },
       ],
       blocks: [
-        { kind: 'video', title: 'Valeurs remarquables de sin, cos, tan — 0°, 30°, 45°, 60°, 90° et leur extension', youtubeId: 'dQbD98E-ooQ' },
+        { kind: 'video', title: 'Les valeurs remarquables : sin, cos, tan de 30°, 45°, 60°', youtubeId: 'RWYfWgj8rtE' },
         {
           kind: 'para',
           text:
@@ -690,7 +690,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
         { question: 'Quelle symétrie du cercle donne l\'angle $180^{\\circ}+\\theta$ ?', reponse: 'La symétrie de centre O : $(x\\,;\\,y)$ devient $(-x\\,;\\,-y)$.' },
       ],
       blocks: [
-        { kind: 'video', title: 'Angles associés — 90°−θ, 180°−θ, 180°+θ, −θ', youtubeId: '0UBfwtqxi6k' },
+        { kind: 'video', title: 'Les angles associés : 180°−θ, 180°+θ, −θ, 90°−θ', youtubeId: 'mDUmOVDKPss' },
         {
           kind: 'para',
           text:
@@ -922,7 +922,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
         { question: 'Pourquoi ne jamais diviser les deux côtés de l\'égalité par $\\sin\\alpha$ ?', reponse: 'On perdrait les solutions de $\\sin\\alpha = 0$.' },
       ],
       blocks: [
-        { kind: 'video', title: 'Équations trigonométriques sin α = k, cos α = k, tan α = k sur [0° ; 360°[', youtubeId: 'B5XVyZQS2i8' },
+        { kind: 'video', title: 'Résoudre une équation trigonométrique sur [0° ; 360°[', youtubeId: 'rkJ1YS9hO9I' },
         {
           kind: 'para',
           text:
@@ -1305,7 +1305,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
       origineCartes: [null, null, 'triangle:1'],
       origineBlocs: ['triangle:0', 'triangle:2', 'triangle:3', 'triangle:4', 'triangle:5', 'triangle:6', 'triangle:7', 'triangle:8', 'triangle:9', 'triangle:10', 'triangle:11', 'triangle:12', 'triangle:13', 'triangle:14', 'triangle:15', 'triangle:16', 'triangle:17', 'triangle:18', 'triangle:19', 'triangle:20', 'triangle:21', 'triangle:22', 'triangle:58'],
       blocks: [
-        { kind: 'video', title: 'Triangle quelconque — lois des sinus et des cosinus (1/2) : énoncés, cas ambigu, démonstration des sinus', youtubeId: 'G66-HKd81Zs' },
+        { kind: 'video', title: 'La loi des sinus et le cas ambigu (triangle quelconque)', youtubeId: 'cQQLP_7WWt0' },
         {
           kind: 'para',
           text:
@@ -1671,7 +1671,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
       origineCartes: ['triangle:0', null, null],
       origineBlocs: ['triangle:1', 'triangle:23', 'triangle:24', 'triangle:25', 'triangle:26', null, 'triangle:27', 'triangle:28', 'triangle:29', 'triangle:30', 'triangle:31', 'triangle:32', 'triangle:33', 'triangle:34', 'triangle:35', 'triangle:36', 'triangle:37'],
       blocks: [
-        { kind: 'video', title: 'Triangle quelconque — lois des sinus et des cosinus (2/2) : démonstrations, piège d\'Al-Kashi, exemple SAS', youtubeId: '8pkdfnzQPD4' },
+        { kind: 'video', title: 'La loi des cosinus (Al-Kashi) : SAS et SSS', youtubeId: 'AabB84SuDGQ' },
         { kind: 'subheading', text: 'La loi des cosinus (Al-Kashi)' },
         {
           kind: 'historique',
@@ -1867,7 +1867,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
         { question: 'Pourquoi chercher le plus grand angle par Al-Kashi, pas par la loi des sinus ?', reponse: 'C\'est le seul angle qui peut être obtus, et $\\sin^{-1}$ ne renvoie jamais un angle obtus.' },
       ],
       origineCartes: [null, null, 'triangle:2'],
-      origineBlocs: [null, 'triangle:51', 'triangle:52', 'triangle:53', 'triangle:54', 'triangle:55', 'triangle:56', 'triangle:57', 'triangle:60'],
+      origineBlocs: [null, 'triangle:51', 'triangle:52', 'triangle:53', 'triangle:54', 'triangle:55', 'triangle:56', 'triangle:57', 'triangle:60', null],
       blocks: [
         {
           kind: 'para',
@@ -1992,6 +1992,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           chantier: '4e',
           whereLabel: '4e → « 81. Le détective d\'erreurs »',
         },
+        { kind: 'video', title: 'Résoudre un triangle : quelle formule utiliser ?', youtubeId: 'qyu5DPjURhk' },
       ],
     },
     {
@@ -2015,7 +2016,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
         { question: 'Pourquoi l\'aire et deux côtés peuvent-ils donner deux triangles ?', reponse: '$\\hat{C}$ et $180^{\\circ} - \\hat{C}$ ont le même sinus : deux angles conviennent.' },
       ],
       origineCartes: [null, 'triangle:3', null],
-      origineBlocs: ['triangle:38', 'triangle:39', 'triangle:40', 'triangle:41', 'triangle:42', null, 'triangle:43', 'triangle:44', 'triangle:45', 'triangle:46', 'triangle:47', 'triangle:48', 'triangle:49', 'triangle:50', 'triangle:59'],
+      origineBlocs: ['triangle:38', 'triangle:39', 'triangle:40', 'triangle:41', 'triangle:42', null, 'triangle:43', 'triangle:44', 'triangle:45', 'triangle:46', 'triangle:47', 'triangle:48', 'triangle:49', 'triangle:50', 'triangle:59', null],
       blocks: [
         { kind: 'subheading', text: 'L\'aire' },
         {
@@ -2203,6 +2204,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
           chantier: '4e',
           whereLabel: '4e → « 75. Aire d\'un triangle quelconque »',
         },
+        { kind: 'video', title: 'L\'aire d\'un triangle quelconque : ½·ab·sin C', youtubeId: 'ERHlpgm4t1w' },
       ],
     },
     {
@@ -2232,7 +2234,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
         { cible: '4e/calcul-vectoriel#additionGeometrique', poids: 'utile', rappel: '**Même origine** (méthode du parallélogramme) : $\\vec{u} + \\vec{v}$ est la diagonale du parallélogramme construit sur $\\vec{u}$ et $\\vec{v}$.' },
       ],
       blocks: [
-        { kind: 'video', title: 'Triangulation — mesurer une hauteur inaccessible avec deux triangles liés', youtubeId: 'fGwjUxVHL5s' },
+        { kind: 'video', title: 'Triangles liés : la triangulation (pont et cible)', youtubeId: '8MDW1CP7K-s' },
         {
           kind: 'para',
           text:
@@ -2672,7 +2674,7 @@ export const cercleTrigonometriqueTriangles: ChapterContent = {
         'Lis la justification de chaque réponse, même quand tu as juste.',
       ],
       blocks: [
-        { kind: 'video', title: 'Cercle trigonométrique et triangles quelconques — synthèse et points à vérifier', youtubeId: 'YjmwkQmAxsc' },
+        { kind: 'video', title: 'Révision du chapitre : quiz vrai ou faux et check-list', youtubeId: '-N_gw9KwOY4' },
         {
           kind: 'para',
           text:

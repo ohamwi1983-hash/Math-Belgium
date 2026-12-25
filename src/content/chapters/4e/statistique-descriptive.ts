@@ -60,7 +60,7 @@ export const statistiqueDescriptive: ChapterContent = {
         { question: R`La taille d'un élève : caractère discret ou continu ?`, reponse: R`Continu : elle peut prendre n'importe quelle valeur d'un intervalle.` },
       ],
       blocks: [
-        { kind: 'video', title: 'Le vocabulaire de base', youtubeId: '-zwX56lSXnA' },
+        { kind: 'video', title: 'Le vocabulaire de la statistique', youtubeId: 'WiCi0ShiBJA' },
         {
         kind: 'para',
         text:
@@ -170,7 +170,7 @@ export const statistiqueDescriptive: ChapterContent = {
         { question: 'Un pictogramme 2 fois plus haut et 2 fois plus large : quel est le piège ?', reponse: 'Son aire est 4 fois plus grande. L\'œil voit « ×4 » alors que la valeur est seulement doublée.' },
       ],
       blocks: [
-        { kind: 'video', title: 'Organiser des données brutes : le tableau de fréquences', youtubeId: 'LnLwqGZ1POU' },
+        { kind: 'video', title: 'Le tableau de fréquences', youtubeId: 'ka_uy6NjAjA' },
         {
           kind: 'para',
           text:
@@ -406,7 +406,7 @@ export const statistiqueDescriptive: ChapterContent = {
         { question: R`Classe $[80\,;120[$ d'effectif 56, avec une unité de largeur de 20 m² : quelle hauteur de barre ?`, reponse: R`$56 \div 2 = 28$ : la classe est 2 fois plus large, sa barre est 2 fois moins haute.` },
       ],
       blocks: [
-        { kind: 'video', title: 'Regrouper en classes : l\'histogramme', youtubeId: 'oftzQYXj6tA' },
+        { kind: 'video', title: 'Regrouper en classes : l\'histogramme', youtubeId: '_y-6W_CbwGk' },
         {
           kind: 'para',
           text:
@@ -629,7 +629,7 @@ export const statistiqueDescriptive: ChapterContent = {
         { question: R`Aller à 30 km/h, retour à 20 km/h sur la même distance : vitesse moyenne de 25 km/h ?`, reponse: R`Non : le retour dure plus longtemps. Pour 60 km dans chaque sens, $\dfrac{120}{5} = 24\text{ km/h}$.` },
       ],
       blocks: [
-        { kind: 'video', title: 'La moyenne pondérée', youtubeId: 'LxeW4gzXW-w' },
+        { kind: 'video', title: 'La moyenne pondérée', youtubeId: 'n5HS5UsAsjY' },
         {
           kind: 'para',
           text:
@@ -845,7 +845,7 @@ export const statistiqueDescriptive: ChapterContent = {
         { question: R`Liste rangée de 9 valeurs : quel est le rang de la médiane ?`, reponse: R`$\dfrac{9}{2} = 4{,}5$ : le premier rang qui dépasse 4,5 est le rang 5.` },
       ],
       blocks: [
-        { kind: 'video', title: 'Médiane, quartiles et mode (1/2) : la règle du seuil', youtubeId: 'OTT30Ux-Z8k' },
+        { kind: 'video', title: 'Médiane et quartiles : la règle du seuil', youtubeId: 'su9wbVHEyRk' },
         {
           kind: 'intuition',
           label: 'Pourquoi une médiane, en plus de la moyenne ?',
@@ -949,7 +949,7 @@ export const statistiqueDescriptive: ChapterContent = {
         { question: R`Cumulé 80 à 60 m² et cumulé 182 à 120 m² : combien de données entre 60 et 120 m² ?`, reponse: R`$182 - 80 = 102$ données.` },
       ],
       blocks: [
-        { kind: 'video', title: 'Médiane, quartiles et mode (2/2) : classes, mode, quelle valeur centrale ?', youtubeId: 'SOaot7PbsMo' },
+        { kind: 'video', title: 'Le polygone des effectifs cumulés', youtubeId: 'M-emaP_GTs0' },
         { kind: 'subheading', text: 'Données en classes : le polygone des effectifs cumulés' },
         {
           kind: 'para',
@@ -1132,7 +1132,7 @@ export const statistiqueDescriptive: ChapterContent = {
         R`Avec des classes, on donne la classe modale, ou son centre.`,
       ],
       origineCartes: [null, null],
-      origineBlocs: ['position:13', 'position:14', 'position:15', 'position:16', 'position:17', null, null, 'position:21'],
+      origineBlocs: ['position:13', 'position:14', 'position:15', 'position:16', 'position:17', null, null, 'position:21', null],
       cartes: [
         { question: R`Classes $[0\,;4[$, $[4\,;8[$, $[8\,;12[$ et $[12\,;16[$ d'effectifs 5, 8, 4, 3 : quelle est la classe modale ?`, reponse: R`$[4\,;8[$, la classe de plus grand effectif. Son centre, 6, sert parfois de mode.` },
         { question: R`Valeurs 3, 5, 7 d'effectifs 4, 9, 2 : le mode vaut-il 9 ?`, reponse: R`Non : 9 est un effectif. Le mode est la valeur 5.` },
@@ -1190,6 +1190,7 @@ export const statistiqueDescriptive: ChapterContent = {
           chantier: '4e',
           whereLabel: '4e → « 33. Paramètres de position »',
         },
+        { kind: 'video', title: 'Le mode et la classe modale', youtubeId: 'iaxJIDvmr8M' },
       ],
     },
     {
@@ -1210,7 +1211,7 @@ export const statistiqueDescriptive: ChapterContent = {
         R`Pour décider, retire la valeur extrême et regarde ce qui bouge.`,
       ],
       origineCartes: ['position:3', null],
-      origineBlocs: ['position:18', null, 'position:19', 'position:20', null, 'position:22', 'position:23'],
+      origineBlocs: ['position:18', null, 'position:19', 'position:20', null, 'position:22', 'position:23', null],
       cartes: [
         { question: 'Une valeur énorme s\'ajoute à la série : quel indicateur bouge à peine ?', reponse: 'La médiane. Une valeur extrême ne la fait presque pas bouger, contrairement à la moyenne.' },
         { question: R`9 employés gagnent 2 000 € par mois et le directeur 12 000 € : moyenne ou médiane ?`, reponse: R`La moyenne vaut 3 000 € et la médiane 2 000 €. La médiane décrit mieux le salaire habituel.` },
@@ -1354,6 +1355,7 @@ export const statistiqueDescriptive: ChapterContent = {
           chantier: '4e',
           whereLabel: '4e → « 110. Moyenne ou médiane ? La valeur aberrante »',
         },
+        { kind: 'video', title: 'Moyenne, médiane ou mode : quelle valeur centrale choisir ?', youtubeId: 'A0mlFS8HrjI' },
       ],
     },
     {
@@ -1380,7 +1382,7 @@ export const statistiqueDescriptive: ChapterContent = {
         { question: R`Sur un polygone des fréquences cumulées, où lit-on $Q_1$, la médiane et $Q_3$ ?`, reponse: R`À 25 %, à 50 % et à 75 %.` },
       ],
       blocks: [
-        { kind: 'video', title: 'La boîte à moustaches', youtubeId: 'CMzCmWA9YTg' },
+        { kind: 'video', title: 'La boîte à moustaches', youtubeId: 'gPHdNOKTa9E' },
         {
           kind: 'intuition',
           label: 'Pour visualiser les quartiles',
@@ -1582,7 +1584,7 @@ export const statistiqueDescriptive: ChapterContent = {
         { question: R`Pourquoi l'étendue ne suffit-elle pas pour décrire la dispersion ?`, reponse: R`Elle ne regarde que le minimum et le maximum. Elle ne voit rien de ce qui se passe entre les deux.` },
       ],
       blocks: [
-        { kind: 'video', title: 'Étendue, variance et écart-type', youtubeId: 'C7z8U5OC_QI' },
+        { kind: 'video', title: 'L\'étendue : un premier nombre pour la dispersion', youtubeId: '8NjyzJ-vbXU' },
         {
           kind: 'intuition',
           label: 'Pourquoi un nombre pour la dispersion ?',
@@ -1645,7 +1647,7 @@ export const statistiqueDescriptive: ChapterContent = {
         R`On divise toujours par $n$, et on prend la racine de la variance arrondie.`,
       ],
       origineCartes: ['dispersion:0', 'dispersion:1', null],
-      origineBlocs: ['dispersion:5', 'dispersion:6', null, 'dispersion:7', 'dispersion:8', 'dispersion:9', 'dispersion:10', 'dispersion:11', 'dispersion:12', 'dispersion:13', 'dispersion:14', 'dispersion:15', null],
+      origineBlocs: ['dispersion:5', 'dispersion:6', null, 'dispersion:7', 'dispersion:8', 'dispersion:9', 'dispersion:10', 'dispersion:11', 'dispersion:12', 'dispersion:13', 'dispersion:14', 'dispersion:15', null, null],
       cartes: [
         { question: 'Pourquoi interpréter l\'écart-type plutôt que la variance ?', reponse: 'L\'écart-type est dans la même unité que les données. La variance, elle, est en unité au carré.' },
         { question: 'La variance vaut 10,95 : que vaut l\'écart-type ?', reponse: '$\\sqrt{10{,}95} \\approx 3{,}31$.' },
@@ -1855,6 +1857,7 @@ export const statistiqueDescriptive: ChapterContent = {
             },
           ],
         },
+        { kind: 'video', title: 'La variance et l\'écart-type', youtubeId: 'aNk7-W8gS7k' },
       ],
     },
     {
@@ -1873,7 +1876,7 @@ export const statistiqueDescriptive: ChapterContent = {
         R`Ajouter $b$ ne change ni l'étendue, ni la variance, ni l'écart-type.`,
       ],
       origineCartes: ['dispersion:2', 'dispersion:3'],
-      origineBlocs: ['dispersion:16', 'dispersion:17', 'dispersion:18', 'dispersion:19', 'dispersion:20', 'dispersion:21', 'dispersion:22'],
+      origineBlocs: ['dispersion:16', 'dispersion:17', 'dispersion:18', 'dispersion:19', 'dispersion:20', 'dispersion:21', 'dispersion:22', null],
       cartes: [
         { question: 'Une prime de 50 € pour chaque employé : que devient l\'écart-type des salaires ?', reponse: 'Il ne change pas : un nombre ajouté à toutes les valeurs ne change jamais la dispersion.' },
         { question: '$y = 1{,}8\\,x + 32$ et $V_x = 16$ : que vaut $V_y$ ?', reponse: '$1{,}8^2 \\times 16 = 51{,}84$ ; le $+32$ n\'intervient pas.' },
@@ -1951,6 +1954,7 @@ export const statistiqueDescriptive: ChapterContent = {
           chantier: '4e',
           whereLabel: '4e → « 108. Effet d\'une transformation des données »',
         },
+        { kind: 'video', title: 'Transformer les données : l\'effet de y = ax + b', youtubeId: 'm4E4TsMgKj8' },
       ],
     },
     {
@@ -1977,7 +1981,7 @@ export const statistiqueDescriptive: ChapterContent = {
         { question: R`Pour $k = 1$, que garantit l'inégalité de Bienaymé-Tchebychev ?`, reponse: R`Au moins 0 % des valeurs : rien d'utile. On la prend pour $k > 1$.` },
       ],
       blocks: [
-        { kind: 'video', title: 'L\'inégalité de Bienaymé-Tchebychev', youtubeId: '7aV5FgCHztI' },
+        { kind: 'video', title: 'L\'inégalité de Bienaymé-Tchebychev', youtubeId: 'G8J0DXKSCKs' },
         {
           kind: 'para',
           text:
@@ -2183,7 +2187,7 @@ export const statistiqueDescriptive: ChapterContent = {
         { question: R`Même moyenne, écarts-types 0,5 et 1,8 : quelle série est la plus régulière ?`, reponse: R`Celle dont l'écart-type vaut 0,5 : ses valeurs restent plus proches de la moyenne.` },
       ],
       blocks: [
-        { kind: 'video', title: 'Comparer deux séries statistiques', youtubeId: 'ojdBYg8_mbY' },
+        { kind: 'video', title: 'Comparer deux séries statistiques', youtubeId: 'Ggp_T9P0L6M' },
         {
           kind: 'para',
           text:

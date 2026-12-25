@@ -11131,3 +11131,13 @@ KaTeX dans le panneau, rotation au glisser), 0 échec. Captures : `scratchpad/an
   10 vidéos remplacées à leur place, 5 ajoutées en fin de point (`addition`, `multiplication`, `racines-carrees`,
   `forme-exponentielle`, `proprietes-trigo`, + `null` en fin d'`origineBlocs`), aucun bloc retiré, aucun rang déplacé.
   `purs-complexes.mjs` adapté (`VIDEOS_AJOUTEES`, « une vidéo par point »).
+
+- **4e, « Statistique descriptive », « Cercle trigonométrique et triangles », « Calcul vectoriel » — vidéos du professeur,
+  une par point (25/12/2026)** : playlists « 4e—math5h—… ». Même méthode (vidéo existante remplacée à sa place, point sans
+  vidéo → vidéo en fin de point, + `null` en fin d'`origineBlocs` s'il existe ; aucun bloc retiré, aucun rang déplacé).
+  Statistique : playlist rangée par ordre alphabétique, vidéos placées d'après leur TITRE (= titre du point) ; le point
+  `revision` garde sa vidéo de synthèse (pas dans la playlist, décision du professeur). Cercle trigonométrique : 11 vidéos
+  pour les 11 points (révision comprise). Calcul vectoriel : 17 vidéos pour les 17 points, `revision` garde sa vidéo. La
+  vidéo de l'INTRODUCTION (« Avant de commencer… », hors point) est gardée dans les deux derniers. Tests adaptés :
+  `purs-statistique.mjs`, `purs.mjs` (cercle trigonométrique), `ajouts-calcul-vectoriel.mjs` (vidéo remplacée sur place
+  acceptée, « une vidéo par point »).

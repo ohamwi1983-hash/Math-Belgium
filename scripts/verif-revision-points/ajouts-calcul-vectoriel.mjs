@@ -54,7 +54,11 @@ try {
     }
     verifier(!sn.anciensIds && !sn.origineBlocs && !sn.origineCartes, `${sa.id} : ni anciensIds ni origineBlocs ni origineCartes`)
     verifier(sn.blocks.length >= sa.blocks.length, `${sa.id} : aucun bloc retiré`)
-    sa.blocks.forEach((b, r) => verifier(j(b) === j(sn.blocks[r]), `${sa.id}:${r} (${b.kind}) identique au même rang`))
+    // Vidéos du professeur (playlist du 25/12/2026, une par point) : une vidéo d'avant remplacée À SA PLACE ; un point sans
+    // vidéo reçoit la sienne À LA FIN (ajout, compté ci-dessous). L'introduction garde sa vidéo.
+    const videoRemplacee = (b, n) => b.kind === 'video' && n?.kind === 'video' && /^[\w-]{11}$/.test(n.youtubeId ?? '')
+    sa.blocks.forEach((b, r) => verifier(j(b) === j(sn.blocks[r]) || videoRemplacee(b, sn.blocks[r]), `${sa.id}:${r} (${b.kind}) identique au même rang`))
+    if (sa.id !== 'revision') verifier(sn.blocks.filter((b) => b.kind === 'video').length === 1, `${sa.id} : une vidéo du professeur`)
     const ca = sa.cartes ?? []
     const cn = sn.cartes ?? []
     verifier(cn.length >= ca.length && cn.length <= 4, `${sa.id} : cartes gardées, 4 au plus (${ca.length} → ${cn.length})`)
