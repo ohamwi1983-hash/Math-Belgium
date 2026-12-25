@@ -40,7 +40,7 @@ export const nombresComplexes: ChapterContent = {
       origineCartes: ['operationsbase:3', null, null],
       origineBlocs: ['operationsbase:0', 'operationsbase:2', 'operationsbase:3', null, 'operationsbase:4', 'operationsbase:5', 'operationsbase:6', 'operationsbase:9', 'operationsbase:10', 'operationsbase:11', 'operationsbase:15', 'operationsbase:16'],
       blocks: [
-        { kind: 'video', title: 'Le nombre i, la forme a+bi, égalité, addition et multiplication', youtubeId: 'wx8rh7lg4Ek' },
+        { kind: 'video', title: 'Le nombre i et la forme a + bi', youtubeId: 'b530A5BjgJQ' },
         {
           kind: 'intuition',
           label: 'Une histoire déjà vécue',
@@ -180,7 +180,7 @@ export const nombresComplexes: ChapterContent = {
       origineCartes: ['affixesracines:3', null, null],
       origineBlocs: ['affixesracines:0', 'affixesracines:1', 'affixesracines:2', null, null, 'affixesracines:4', 'affixesracines:5', null],
       blocks: [
-        { kind: 'video', title: 'Affixes, plan d\'Argand et racine carrée d\'un complexe', youtubeId: '44TNtPom7L0' },
+        { kind: 'video', title: 'Le plan de Gauss : l\'affixe d\'un point', youtubeId: 'cPOo2sB5iHA' },
         {
           kind: 'intuition',
           label: 'Le plan complexe, comme une carte',
@@ -289,7 +289,7 @@ export const nombresComplexes: ChapterContent = {
         { question: 'Affixe du milieu de [AB] pour $z_A = 2+i$ et $z_B = 4-3i$ ?', reponse: '$\\dfrac{6-2i}{2} = 3-i$.' },
       ],
       origineCartes: [null, 'affixesracines:0', null],
-      origineBlocs: [null, null, null, null, 'operationsbase:17', 'affixesracines:3', 'affixesracines:6', 'affixesracines:7', 'affixesracines:8'],
+      origineBlocs: [null, null, null, null, 'operationsbase:17', 'affixesracines:3', 'affixesracines:6', 'affixesracines:7', 'affixesracines:8', null],
       blocks: [
         {
           kind: 'definition',
@@ -388,6 +388,7 @@ export const nombresComplexes: ChapterContent = {
           text:
             'La distance $AB$ utilise la **différence** des affixes ($|z_B-z_A|$), jamais leur somme ! $|z_A+z_B|$ n\'est la distance entre aucune paire de points simplement reliés à $A$ et $B$.',
         },
+        { kind: 'video', title: 'Addition et soustraction : comme des vecteurs', youtubeId: 'xO7tbyuhY8c' },
       ],
     },
     {
@@ -412,7 +413,7 @@ export const nombresComplexes: ChapterContent = {
         { question: 'Développe $(1+i)^2$.', reponse: '$1+2i+i^2 = 2i$.' },
       ],
       origineCartes: ['operationsbase:0', 'operationsbase:2', null],
-      origineBlocs: ['operationsbase:7', 'operationsbase:8', 'operationsbase:12', 'operationsbase:22', 'operationsbase:23', 'operationsbase:24', 'operationsbase:25', 'operationsbase:26'],
+      origineBlocs: ['operationsbase:7', 'operationsbase:8', 'operationsbase:12', 'operationsbase:22', 'operationsbase:23', 'operationsbase:24', 'operationsbase:25', 'operationsbase:26', null],
       blocks: [
         {
           kind: 'methode',
@@ -495,6 +496,7 @@ export const nombresComplexes: ChapterContent = {
           ],
           result: { tag: 'résultat', text: '$i^{2021} = i^1 = i$' },
         },
+        { kind: 'video', title: 'Multiplication et puissances de i', youtubeId: 'mD7HigOA4ug' },
       ],
     },
     {
@@ -521,7 +523,7 @@ export const nombresComplexes: ChapterContent = {
       origineCartes: ['operationsbase:1', null, null],
       origineBlocs: ['operationsbase:1', 'operationsbase:18', 'operationsbase:19', 'operationsbase:20', 'operationsbase:21', 'operationsbase:13', 'operationsbase:14', 'operationsbase:27', 'operationsbase:28'],
       blocks: [
-        { kind: 'video', title: 'Conjugué, division et puissances de i', youtubeId: '3wItJZm7MW0' },
+        { kind: 'video', title: 'Inverse et quotient : diviser avec le conjugué', youtubeId: 'ThLNuqgWPNU' },
         { kind: 'subheading', text: 'Division de deux complexes' },
         {
           kind: 'definition',
@@ -600,7 +602,7 @@ export const nombresComplexes: ChapterContent = {
         { question: 'Racines carrées de $5-12i$ ?', reponse: '$3-2i$ et $-3+2i$ : $2xy < 0$, x et y de signes opposés.' },
       ],
       origineCartes: [null, 'affixesracines:1', 'affixesracines:2'],
-      origineBlocs: [null, 'affixesracines:9', 'affixesracines:10', 'affixesracines:11', 'affixesracines:12', 'affixesracines:13', 'affixesracines:14', 'affixesracines:15', 'affixesracines:16', 'affixesracines:17', 'affixesracines:18'],
+      origineBlocs: [null, 'affixesracines:9', 'affixesracines:10', 'affixesracines:11', 'affixesracines:12', 'affixesracines:13', 'affixesracines:14', 'affixesracines:15', 'affixesracines:16', 'affixesracines:17', 'affixesracines:18', null],
       blocks: [
         {
           kind: 'methode',
@@ -696,6 +698,7 @@ export const nombresComplexes: ChapterContent = {
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 35. Affixes et racines carrées »',
         },
+        { kind: 'video', title: 'Racines carrées d\'un nombre complexe', youtubeId: 'F-XE0rsY3Vg' },
       ],
     },
     {
@@ -722,7 +725,7 @@ export const nombresComplexes: ChapterContent = {
         { question: 'Résous $z^2-3z+(3+i)=0$ dans ℂ.', reponse: '$\\Delta = -3-4i$ et $\\delta = \\pm(1-2i)$ : $z_1 = 2-i$ et $z_2 = 1+i$.' },
       ],
       blocks: [
-        { kind: 'video', title: 'Équations dans ℂ : Δ < 0, bicarrées, racines conjuguées', youtubeId: 'o3zky-zKVCo' },
+        { kind: 'video', title: 'Équations dans ℂ : Δ négatif et bicarrées', youtubeId: 'C5WqNbDseRc' },
         {
           kind: 'definition',
           label: 'Second degré à discriminant négatif',
@@ -922,7 +925,7 @@ export const nombresComplexes: ChapterContent = {
       ],
       origineBlocs: ['formetrigonometrique:0', 'formetrigonometrique:1', 'formetrigonometrique:2', 'formetrigonometrique:3', null, 'formetrigonometrique:7', 'formetrigonometrique:8', 'formetrigonometrique:9', 'formetrigonometrique:10', 'formetrigonometrique:11', null],
       blocks: [
-        { kind: 'video', title: 'Forme trigonométrique, module, argument, produit et quotient', youtubeId: 'vu9w4a5RF20' },
+        { kind: 'video', title: 'Module, argument et forme trigonométrique', youtubeId: 'CpcLgTMM05E' },
         {
           kind: 'intuition',
           label: 'Le module, c\'est juste une distance',
@@ -1038,7 +1041,7 @@ export const nombresComplexes: ChapterContent = {
       utilise: [
         { cible: '6e-6h/fonctions-exponentielles#puissances-reelles', poids: 'utile', rappel: 'Pour $a>0$ : $a^p \\cdot a^q = a^{p+q}$ et $(a^p)^r = a^{pr}$ — la forme $re^{i\\theta}$ suit les mêmes règles.' },
       ],
-      origineBlocs: ['formetrigonometrique:4', 'formetrigonometrique:5', 'formetrigonometrique:6', null, 'formetrigonometrique:12'],
+      origineBlocs: ['formetrigonometrique:4', 'formetrigonometrique:5', 'formetrigonometrique:6', null, 'formetrigonometrique:12', null],
       blocks: [
         {
           kind: 'definition',
@@ -1103,6 +1106,7 @@ export const nombresComplexes: ChapterContent = {
             text: '$z_1=2e^{i\\pi/3} \\qquad z_2=\\sqrt{2}\\,e^{-3i\\pi/4} \\qquad z_3=2e^{-i\\pi/6}$',
           },
         },
+        { kind: 'video', title: 'La forme exponentielle et la formule d\'Euler', youtubeId: 'uJh62kJtGtU' },
       ],
     },
     {
@@ -1127,7 +1131,7 @@ export const nombresComplexes: ChapterContent = {
         { question: 'Module et argument de $(1+i)^4$ ?', reponse: 'Module $(\\sqrt{2})^4 = 4$, argument $4\\cdot\\dfrac{\\pi}{4} = \\pi$ : $(1+i)^4 = -4$.' },
       ],
       origineCartes: ['formetrigonometrique:2', 'formetrigonometrique:3', null],
-      origineBlocs: [null, 'formetrigonometrique:13', 'formetrigonometrique:14', 'formetrigonometrique:15', 'formetrigonometrique:16', 'formetrigonometrique:17', 'formetrigonometrique:18', null, null, null, null, 'formetrigonometrique:19', 'formetrigonometrique:20', 'formetrigonometrique:21', 'formetrigonometrique:22', 'formetrigonometrique:23', 'formetrigonometrique:24', 'formetrigonometrique:25', 'formetrigonometrique:26'],
+      origineBlocs: [null, 'formetrigonometrique:13', 'formetrigonometrique:14', 'formetrigonometrique:15', 'formetrigonometrique:16', 'formetrigonometrique:17', 'formetrigonometrique:18', null, null, null, null, 'formetrigonometrique:19', 'formetrigonometrique:20', 'formetrigonometrique:21', 'formetrigonometrique:22', 'formetrigonometrique:23', 'formetrigonometrique:24', 'formetrigonometrique:25', 'formetrigonometrique:26', null],
       blocks: [
         {
           kind: 'definition',
@@ -1381,6 +1385,7 @@ export const nombresComplexes: ChapterContent = {
           chantier: '6e-6h',
           whereLabel: '6e (6h) → « 94. Valeurs exactes par deux écritures d\'un même complexe »',
         },
+        { kind: 'video', title: 'Produit, quotient, conjugué, inverse et puissance', youtubeId: 'M0letJyFb1U' },
       ],
     },
     {
@@ -1411,7 +1416,7 @@ export const nombresComplexes: ChapterContent = {
         { cible: '6e-6h/primitives-integrales#primitives-usuelles', poids: 'utile', rappel: 'Une primitive de $f(ax+b)$ est $\\dfrac{1}{a}F(ax+b)$ : $\\int \\cos(2x)\\,dx = \\dfrac{\\sin(2x)}{2} + C$.' },
       ],
       blocks: [
-        { kind: 'video', title: 'Formule de Moivre', youtubeId: 'u4Zek-B6nnk' },
+        { kind: 'video', title: 'La formule de Moivre : puissances, cos(nx) et linéarisation', youtubeId: 'uckUKH50eF8' },
         {
           kind: 'definition',
           label: 'Formule de Moivre',
@@ -1699,7 +1704,7 @@ export const nombresComplexes: ChapterContent = {
         { question: 'i est-elle une racine cubique de l\'unité ?', reponse: 'Non : $i^3 = -i$ ; i est une racine quatrième.' },
       ],
       blocks: [
-        { kind: 'video', title: 'Racines n-ièmes d\'un nombre complexe', youtubeId: 'nMCp_ZjrrjQ' },
+        { kind: 'video', title: 'Racines n-ièmes d\'un nombre complexe et polygones réguliers', youtubeId: 'E4QAguhqmgY' },
         {
           kind: 'definition',
           label: 'Formule générale',
@@ -1857,7 +1862,7 @@ export const nombresComplexes: ChapterContent = {
         { question: 'À quelle condition $z\' = az+b$ est-elle une rotation ?', reponse: '$|a| = 1$ et $a \\neq 1$.' },
       ],
       blocks: [
-        { kind: 'video', title: 'Transformations du plan : translation, rotation, homothétie, similitude', youtubeId: 'C9EqFs1JjSA' },
+        { kind: 'video', title: 'Transformations du plan : translation, rotation, homothétie, similitude', youtubeId: 'Pcz9qxhw4ns' },
         {
           kind: 'intuition',
           label: 'Une idée déjà familière : tourner, agrandir, glisser',
@@ -2153,7 +2158,7 @@ export const nombresComplexes: ChapterContent = {
         { question: 'Comment construire F pour que OBF soit équilatéral ?', reponse: '$F = B\\cdot e^{i\\pi/3}$ : la rotation de centre O et d\'angle $\\dfrac{\\pi}{3}$.' },
       ],
       blocks: [
-        { kind: 'video', title: 'Propriétés géométriques de triangles', youtubeId: 'ajlCdHMn4No' },
+        { kind: 'video', title: 'Triangles et nombres complexes : alignement, angle droit, équilatéral', youtubeId: 'aTD1HXCHfAU' },
         {
           kind: 'definition',
           label: 'Critères par un rapport d\'affixes',
@@ -2301,7 +2306,7 @@ export const nombresComplexes: ChapterContent = {
         { cible: '6e-6h/fonctions-reciproques-cyclometriques#definir-arcfonctions', poids: 'utile', rappel: 'arcsin : $[-1 ; 1] \\to [-\\pi/2 ; \\pi/2]$ ; arccos : $[-1 ; 1] \\to [0 ; \\pi]$ ; arctan : $\\mathbb{R} \\to \\; ]-\\pi/2 ; \\pi/2[$. arcsin(x) est l\'**unique** angle de son image dont le sinus vaut x.' },
       ],
       blocks: [
-        { kind: 'video', title: 'Problèmes avancés et synthèse du chapitre', youtubeId: 'QEzQJzT83TQ' },
+        { kind: 'video', title: 'Problèmes avancés : lieux, régions du plan et impédances', youtubeId: 'nQ7CTSIEu40' },
         {
           kind: 'definition',
           label: 'Quand zⁿ est-il réel ? réel positif ?',

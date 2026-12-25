@@ -11125,3 +11125,9 @@ KaTeX dans le panneau, rotation au glisser), 0 échec. Captures : `scratchpad/an
   « | 6e (6h) ». `purs-integrales.mjs` adapté (`VIDEOS_AJOUTEES`, `VIDEO_RETIREE`, « une vidéo par point »). Méthode à
   reprendre pour les autres chapitres : une vidéo existante → remplacée sur place ; point sans vidéo → vidéo en fin de point
   (l'étape affiche les vidéos à part, quelle que soit leur place dans `blocks`).
+
+- **6e (6h), « Nombres complexes » (`nombres-complexes`) — vidéos du professeur, une par point (25/12/2026)** : playlist
+  « 6e—math6h—Nombres complexes » (15 vidéos, même ordre que les points). Même méthode que « Intégrales et primitives » :
+  10 vidéos remplacées à leur place, 5 ajoutées en fin de point (`addition`, `multiplication`, `racines-carrees`,
+  `forme-exponentielle`, `proprietes-trigo`, + `null` en fin d'`origineBlocs`), aucun bloc retiré, aucun rang déplacé.
+  `purs-complexes.mjs` adapté (`VIDEOS_AJOUTEES`, « une vidéo par point »).

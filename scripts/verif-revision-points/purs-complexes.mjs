@@ -46,6 +46,9 @@ const RETOUCHES = new Map([
 ])
 // Blocs nouveaux attendus (place après le redécoupage).
 const NOUVEAUX = ['ensemble-c:3', 'plan-gauss:3', 'plan-gauss:4', 'plan-gauss:7', 'addition:0', 'addition:1', 'addition:2', 'addition:3', 'racines-carrees:0', 'equationscomplexes:19', 'module-argument:4', 'module-argument:10', 'forme-exponentielle:3', 'proprietes-trigo:0', 'proprietes-trigo:7', 'proprietes-trigo:8', 'proprietes-trigo:9', 'proprietes-trigo:10']
+// Vidéos du professeur (playlist du 25/12/2026, une par point) : les vidéos d'avant sont remplacées À LEUR PLACE ; un point
+// qui n'en avait pas reçoit la sienne À LA FIN de ses blocs (aucun rang ne bouge).
+const VIDEOS_AJOUTEES = ['addition', 'multiplication', 'racines-carrees', 'forme-exponentielle', 'proprietes-trigo']
 
 const copies = []
 const copier = (chemin, contenu) => {
@@ -114,7 +117,7 @@ try {
       const nouveau = sectionBrute(place.section).blocks[place.rang]
       blocsCompares++
       const cle = `${s.id}:${i}`
-      if (JSON.stringify(nouveau) === JSON.stringify(b)) {
+      if (JSON.stringify(nouveau) === JSON.stringify(b) || (b.kind === 'video' && nouveau.kind === 'video' && /^[\w-]{11}$/.test(nouveau.youtubeId ?? ''))) {
         identiques++
         verifier(!RETOUCHES.has(cle), `${cle} : retouche annoncée mais bloc identique`)
       } else {
@@ -151,7 +154,11 @@ try {
     })
   const ajoutes = []
   for (const s of apres.sections) s.blocks.forEach((b, i) => !places.has(`${s.id}:${i}`) && ajoutes.push(`${s.id}:${i}`))
-  egal(ajoutes, NOUVEAUX, 'blocs nouveaux : exactement ceux annoncés')
+  const rangSection = (c) => POINTS_APRES.indexOf(c.slice(0, c.lastIndexOf(':')))
+  const attendus = [...NOUVEAUX, ...VIDEOS_AJOUTEES.map((id) => `${id}:${sectionApres(id).blocks.length - 1}`)].sort((x, y) => rangSection(x) - rangSection(y) || Number(x.slice(x.lastIndexOf(':') + 1)) - Number(y.slice(y.lastIndexOf(':') + 1)))
+  egal(ajoutes, attendus, 'blocs nouveaux : exactement ceux annoncés')
+  for (const id of VIDEOS_AJOUTEES) egal(sectionApres(id).blocks.at(-1)?.kind, 'video', `${id} : vidéo du point ajoutée à la fin`)
+  egal(apres.sections.map((x) => x.blocks.filter((b) => b.kind === 'video').length), POINTS_APRES.map(() => 1), 'une vidéo par point (15)')
   for (const [a, { heritiers }] of Object.entries(ANCIENS)) {
     egal(cp.ancienPoint(apres, a)?.length, sectionAvant(a).blocks.length, `ancien point « ${a} » reconstitué (${sectionAvant(a).blocks.length} blocs)`)
     egal(cp.pointsActuels(apres, a), heritiers, `« ${a} » → ses héritiers`)
