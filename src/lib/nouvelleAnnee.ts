@@ -9,6 +9,7 @@
  * classes de l'année finie sont cochées d'office pour l'archivage, la liste des nouvelles classes part VIDE, l'horaire
  * de la semaine repart vide (la grille de l'école est gardée).
  */
+import { estChapitrePreparation } from './projection/preparation'
 import { anneeScolaireDe } from './calendrierFwb'
 
 /** Ce qu'il faut d'une classe (`carnet.ts::Classe` + colonnes de 0024, facultatives : absentes sans 0024). */
@@ -156,10 +157,11 @@ export function compterAnnotations(lignes: { classe_cle: string; chapitre: strin
     s.add(chapitre)
     parClasse.set(classe, s)
   }
-  for (const l of lignes) ajouter(l.classe_cle, l.chapitre)
+  // « Ma préparation » (26/12/2026, `…--preparation`, classe NULL) : jamais un chapitre ni une classe.
+  for (const l of lignes) if (!estChapitrePreparation(l.chapitre)) ajouter(l.classe_cle, l.chapitre)
   for (const k of clesLocales) {
     const r = /^([a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9-]*)@([0-9a-f-]{36})$/i.exec(k)
-    if (r) ajouter(r[2], r[1])
+    if (r && !estChapitrePreparation(r[1])) ajouter(r[2], r[1])
   }
   return new Map([...parClasse.entries()].map(([k, v]) => [k, v.size]))
 }

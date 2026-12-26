@@ -14,6 +14,7 @@
  * gardées et réapparaissent quand elle revient.
  */
 import { cleDiapoActuelleDe } from '../correspondancePointsSite'
+import { chapitreDeCle, chapitrePreparation, estChapitrePreparation, estClassePreparation } from './preparation'
 import type { ModeAngle } from './calculatrice'
 import { ecransAGarder, pagesAnnoteesExercice, validerEcrans, validerExercices } from './exerciceTableau'
 import type { EcranGenerateur, PageExercice } from './exerciceTableau'
@@ -323,7 +324,8 @@ export function valider(brut: unknown): DonneesAnnotations | null {
  */
 export function traduireAnnotations(d: DonneesAnnotations | null, chapitre: string): DonneesAnnotations | null {
   if (!d) return d
-  const [niveau, slug] = chapitre.split('@')[0].split('/')
+  // Clé de classe (`…@id`) ou de « Ma préparation » (`…--preparation`, 26/12/2026) : le chapitre seul.
+  const [niveau, slug] = chapitreDeCle(chapitre).split('/')
   if (!niveau || !slug) return d
   const diapo = (cle: string) => cleDiapoActuelleDe(niveau, slug, cle)
   const page = (cle: string) => (cle.startsWith('d:') ? `d:${diapo(cle.slice(2))}` : cle)
@@ -379,9 +381,12 @@ function nouvellePageBlancheDepuis(p: Partial<PageBlanche>): PageBlanche {
 /**
  * Clé de conservation (IndexedDB et repli `localStorage` `projection-annotations:<clé>`) : `<niveau>/<slug>` pour
  * « Sans classe » — la clé d'avant le 09/12/2026, relue à l'identique — et `<niveau>/<slug>@<id de la classe>` pour
- * une classe du carnet (`synchroAnnotations.ts::cleConservation`, même règle).
+ * une classe du carnet (`synchroAnnotations.ts::cleConservation`, même règle) ; `<niveau>/<slug>--preparation` pour « Ma
+ * préparation » (26/12/2026, `preparation.ts`).
  */
-const cleDe = (chapitre: { levelSlug: string; slug: string }, classeId?: string | null) => (classeId ? `${cleChapitre(chapitre)}@${classeId}` : cleChapitre(chapitre))
+const cleDe = (chapitre: { levelSlug: string; slug: string }, classeId?: string | null) =>
+  // « Ma préparation » (26/12/2026, mode préparation) : `<niveau>/<slug>--preparation`, jamais une clé de classe.
+  estClassePreparation(classeId) ? chapitrePreparation(chapitre) : classeId ? `${cleChapitre(chapitre)}@${classeId}` : cleChapitre(chapitre)
 
 export async function lireAnnotationsCle(cle: string): Promise<DonneesAnnotations | null> {
   try {
@@ -504,7 +509,7 @@ export async function copierAnnotationsLocales(ancienne: string, nouvelle: strin
   let n = 0
   for (const cle of await clesAnnotationsLocales()) {
     const r = /^(.+)@([0-9a-f-]{36})$/i.exec(cle)
-    if (!r || r[2] !== ancienne || sauf.has(r[1])) continue
+    if (!r || r[2] !== ancienne || sauf.has(r[1]) || estChapitrePreparation(r[1])) continue
     const d = await lireAnnotationsCle(cle)
     if (!d || !aDesAnnotations(d)) continue
     const cible = `${r[1]}@${nouvelle}`

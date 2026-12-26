@@ -70,3 +70,31 @@ input:focus-visible + .lanceur-case { outline: 2px solid var(--accent); outline-
 .lanceur-montrer-masques { display: block; min-height: 44px; margin-top: 4px; padding: 0 4px; }
 .lanceur-etape-masquee .lanceur-nom { color: var(--ink-soft); }
 .lanceur-masque { font: 500 12px var(--sans); color: var(--ink-soft); }
+
+/* « Ma préparation » (26/12/2026, maquette 1) : sous « Classe ». Bleu de la maquette = repère du bloc (jamais une couleur
+   d'encre). */
+.lanceur-prep-groupe { --prep: #1f5fbf; --prep-soft: #f1f5fd; --prep-ink: #1b4f9c; }
+@media (prefers-color-scheme: dark) { .lanceur-prep-groupe { --prep: #7fa8e8; --prep-soft: #1a2533; --prep-ink: #a9c6f2; } }
+.lanceur-prep-titre { margin: 0; font: inherit; color: inherit; }
+.lanceur-prep-nouveau { padding: 2px 8px; border-radius: 6px; background: var(--prep); color: #fff; font: 700 12px var(--sans); letter-spacing: 0.06em; text-transform: uppercase; }
+@media (prefers-color-scheme: dark) { .lanceur-prep-nouveau { color: #0f1a26; } }
+.lanceur-prep { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
+.lanceur-prep.prete { border-color: var(--prep); background: var(--prep-soft); }
+.lanceur-prep-etat { display: flex; gap: 12px; align-items: flex-start; }
+.lanceur-prep-coche { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--prep); color: #fff; display: inline-flex; align-items: center; justify-content: center; font: 700 15px var(--sans); }
+@media (prefers-color-scheme: dark) { .lanceur-prep-coche { color: #0f1a26; } }
+.lanceur-prep-statut { margin: 0; font: 700 16px/1.3 var(--sans); }
+.lanceur-prep-resume { margin: 4px 0 0; font: 400 14px/1.45 var(--sans); color: var(--ink-soft); }
+.lanceur-prep-afficher { align-items: flex-start; padding-top: 4px; }
+.lanceur-prep-afficher > span:last-child { display: flex; flex-direction: column; gap: 2px; font: 500 15px/1.35 var(--sans); }
+.lanceur-prep-afficher small { font: 400 13px/1.45 var(--sans); color: var(--ink-soft); }
+.lanceur-prep-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.lanceur-prep-bouton {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; border: 1px solid var(--prep); border-radius: 8px;
+  background: var(--surface); color: var(--prep-ink); font: 600 16px var(--sans); cursor: pointer;
+}
+.lanceur-prep-bouton:hover { background: var(--prep-soft); }
+.lanceur-prep-bouton:focus-visible, .lanceur-prep-copier:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lanceur-prep-copier { min-height: 44px; text-align: left; }
+.lanceur-prep-fait { margin: 0; font: 500 14px/1.4 var(--sans); color: var(--ink); }
+@media (max-width: 420px) { .lanceur-prep-bouton { width: 100%; justify-content: center; } }

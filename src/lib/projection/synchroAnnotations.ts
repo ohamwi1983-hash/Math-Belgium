@@ -16,12 +16,15 @@
  */
 import { lireChoixPages, type ChoixPagesPublie } from './choixPages'
 import type { DonneesAnnotations } from './annotations'
+import { chapitrePreparation, estClassePreparation } from './preparation'
 import { compressionDisponible, decompressionDisponible, gunzipBase64, gzipBase64 } from '../questionsFigees'
 
 export type ChapitreCle = { levelSlug: string; slug: string }
 
 /** Clé de conservation : `<niveau>/<slug>` (« Sans classe », comme avant) ou `<niveau>/<slug>@<id classe>`. */
 export function cleConservation(chapitre: ChapitreCle, classeId: string | null | undefined): string {
+  // « Ma préparation » (26/12/2026) : sentinelle du mode préparation → `<niveau>/<slug>--preparation`.
+  if (estClassePreparation(classeId)) return chapitrePreparation(chapitre)
   const base = `${chapitre.levelSlug}/${chapitre.slug}`
   return classeId ? `${base}@${classeId}` : base
 }

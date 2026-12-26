@@ -55,8 +55,15 @@ export class SynchroCompte {
   statut: StatutCompte = { etat: 'ok' }
   /** Versions mises de côté (conflit non tranché), par clé. */
   conflits = new Map<string, VersionMiseDeCote>()
-  /** Le compte a gagné pendant une séance (envoi refusé, version plus récente ailleurs) : la page remplace sur place. */
-  surRemplacement: ((cle: string, d: DonneesAnnotations | null) => void) | null = null
+  /** Le compte a gagné pendant une séance (envoi refusé, version plus récente ailleurs) : la page remplace sur place.
+   * Plusieurs écouteurs (26/12/2026) : la couche du jour et « Ma préparation » ont chacune le leur (par clé). */
+  remplacements = new Set<(cle: string, d: DonneesAnnotations | null) => void>()
+  ecouterRemplacement = (f: (cle: string, d: DonneesAnnotations | null) => void) => {
+    this.remplacements.add(f)
+    return () => {
+      this.remplacements.delete(f)
+    }
+  }
   private abonnes = new Set<() => void>()
   private version = 0
   private attentes = new Map<string, Attente>()
@@ -252,7 +259,7 @@ export class SynchroCompte {
     if (r.etat === 'conflit') {
       if (this.attentes.get(cle) === a) this.attentes.delete(cle)
       const res = await this.reconcilier(a.cible, a.donnees)
-      if (res.remplace) this.surRemplacement?.(cle, res.donnees)
+      if (res.remplace) for (const f of this.remplacements) f(cle, res.donnees)
       return
     }
     if (r.etat === 'absente') {

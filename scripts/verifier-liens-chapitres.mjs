@@ -40,6 +40,21 @@ try {
   const { resoudreReference, referencesDe, LIEN_CHAPITRE_RE } = await vite.ssrLoadModule('/src/lib/lienChapitre.ts')
   const { lireRenvoi, renvoisDe } = await vite.ssrLoadModule('/src/lib/renvoisPoints.ts')
 
+  // « Ma préparation » de la projection (26/12/2026) : gardée dans `projection_annotations` (0020) sous le chapitre
+  // `<niveau>/<slug>--preparation`, classe NULL — sans migration. Il faut donc qu'aucun slug ne contienne « -- » (la clé ne
+  // doit jamais être celle d'un vrai chapitre) et que la clé de préparation respecte la contrainte de 0020.
+  {
+    const { chapitrePreparation } = await vite.ssrLoadModule('/src/lib/projection/preparation.ts')
+    const CONTRAINTE_0020 = /^[a-z0-9][a-z0-9-]{0,19}\/[a-z0-9][a-z0-9-]{0,79}$/
+    for (const l of LEVELS) {
+      for (const c of l.chapters) {
+        if (c.slug.includes('--') || c.levelSlug.includes('--')) erreur(`${c.levelSlug}/${c.slug} — un slug ne doit jamais contenir « -- » (réservé à la clé « Ma préparation » de la projection)`)
+        const cle = chapitrePreparation(c)
+        if (!CONTRAINTE_0020.test(cle)) erreur(`${c.levelSlug}/${c.slug} — la clé « Ma préparation » « ${cle} » ne respecte pas la contrainte de projection_annotations.chapitre (0020) : slug trop long ?`)
+      }
+    }
+  }
+
   /** Parcourt toutes les chaînes d'une valeur (objet de contenu), avec le nom du champ qui les porte. */
   function* chaines(valeur, champ = '', chemin = '') {
     if (typeof valeur === 'string') yield { texte: valeur, champ, chemin }

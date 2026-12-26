@@ -8,10 +8,12 @@ import { chapitreDansMonOrdre, masquesEffectifs, reglagePointsDe, sectionsDansMo
 import type { ChoixProjection, Inclusion } from '../../lib/projection/diapos'
 import { INCLUSIONS, INCLUSIONS_DEFAUT, construireDiapos, diaposEtape, enregistrerChoix, lireChoix, urlProjection } from '../../lib/projection/diapos'
 import { ouvrirFenetreDiapos } from '../../lib/projection/fenetre'
-import { aDesAnnotations, lireAnnotations, resumeAnnotations, resumeDansSelection } from '../../lib/projection/annotations'
+import { aDesAnnotations, enregistrerAnnotationsCle, lireAnnotations, lireAnnotationsCle, resumeAnnotations, resumeDansSelection } from '../../lib/projection/annotations'
+import { fusionner, preparationNonVide } from '../../lib/projection/preparation'
+import { BlocPreparationLanceur, lireAfficherPreparation, memoriserAfficherPreparation } from './Preparation'
 import type { DonneesAnnotations } from '../../lib/projection/annotations'
 import { GardeProfesseur } from './GardeProfesseur'
-import { ChoixClasseLanceur, EtatCompteAnnotations, cibleDe, memoriserClasse, noterLecture, reprendreAutreLanceur, useClasseLanceur } from './AnnotationsClasse'
+import { ChoixClasseLanceur, EtatCompteAnnotations, cibleDe, ciblePreparation, memoriserClasse, noterLecture, reprendreAutreLanceur, useClasseLanceur } from './AnnotationsClasse'
 
 const dateConflit = (ms: number) => {
   if (!ms) return 'à une date inconnue'
@@ -101,9 +103,24 @@ function Lanceur({ chapter, aller }: { chapter: ChapterContent; aller: Aller }) 
     }
   }, [chapter, cible, synchro])
   const conflit = synchro?.conflit(cible.cle) ?? null
+  // « Ma préparation » (26/12/2026) : lue (et réconciliée avec le compte) au lanceur ; « Afficher pendant le cours » mémorisé.
+  const ciblePrep = useMemo(() => ciblePreparation(chapter), [chapter])
+  const [prep, setPrep] = useState<DonneesAnnotations | null>(null)
+  const [afficherPrep, setAfficherPrep] = useState(() => lireAfficherPreparation(chapter))
+  useEffect(() => {
+    let vivant = true
+    const lire = synchro ? synchro.reconcilier(ciblePrep).then((r) => (noterLecture(ciblePrep.cle), r.donnees)) : lireAnnotationsCle(ciblePrep.cle)
+    void lire.then((d) => vivant && setPrep(d && preparationNonVide(d) ? d : null))
+    return () => {
+      vivant = false
+    }
+  }, [ciblePrep, synchro])
+  const conflitPrep = synchro?.conflit(ciblePrep.cle) ?? null
+  // Export « avec mes annotations » : la préparation dessous quand elle est affichée pendant le cours (comme en classe).
+  const avecPrep = useMemo(() => (afficherPrep && prep ? fusionner(prep, gardees).donnees : gardees), [afficherPrep, prep, gardees])
   // Annotations des étapes choisies (l'export ne prend que celles-là) ; les autres restent gardées.
-  const resume = useMemo(() => (gardees ? resumeDansSelection(gardees, construireDiapos(chapter, choixProjete).map((d) => d.cle)) : null), [gardees, chapter, choixProjete])
-  const resumeTotal = gardees ? resumeAnnotations(gardees) : null
+  const resume = useMemo(() => (avecPrep && aDesAnnotations(avecPrep) ? resumeDansSelection(avecPrep, construireDiapos(chapter, choixProjete).map((d) => d.cle)) : null), [avecPrep, chapter, choixProjete])
+  const resumeTotal = avecPrep && aDesAnnotations(avecPrep) ? resumeAnnotations(avecPrep) : null
   const titre = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
@@ -152,6 +169,13 @@ function Lanceur({ chapter, aller }: { chapter: ChapterContent; aller: Aller }) 
     navigate(urlProjection(chapter, choixProjete, 'seul', extra))
   }
 
+  /** « ✎ Préparer ou modifier à l'avance » : la projection en MODE PRÉPARATION (un écran, sans classe, sans plein écran). */
+  function preparer() {
+    if (etapesProjetees.length === 0) return
+    enregistrerChoix(chapter, choix)
+    navigate(urlProjection(chapter, choixProjete, 'seul', { preparation: '1' }))
+  }
+
   async function telecharger(format: 'pptx' | 'pdf') {
     if (etapesProjetees.length === 0 || export_.etat === 'encours') return
     const nom = format === 'pptx' ? 'PowerPoint' : 'PDF'
@@ -160,7 +184,7 @@ function Lanceur({ chapter, aller }: { chapter: ChapterContent; aller: Aller }) 
       const { telechargerProjection } = await import('../../lib/projection/exportPptx')
       await telechargerProjection(chapter, choixProjete, {
         format,
-        annotations: avecAnnotations ? gardees : null,
+        annotations: avecAnnotations ? avecPrep : null,
         progression: (fait, n) => setExport({ etat: 'encours', texte: `Diapo ${fait} sur ${n}…` }),
       })
       setExport({ etat: 'fait', texte: `${nom} téléchargé.` })
@@ -254,6 +278,41 @@ function Lanceur({ chapter, aller }: { chapter: ChapterContent; aller: Aller }) 
       </fieldset>
 
       <ChoixClasseLanceur classes={cl.classes} classe={cl.classe} choisir={cl.choisir} />
+      <BlocPreparationLanceur
+        prep={prep}
+        annee={chapter.level}
+        classes={cl.classes.map((c) => c.nom)}
+        nomClasse={cl.classe ? (cl.classes.find((c) => c.id === cl.classe)?.nom ?? null) : null}
+        annotationsClasse={!!gardees && aDesAnnotations(gardees)}
+        afficher={afficherPrep}
+        setAfficher={(v) => {
+          setAfficherPrep(v)
+          memoriserAfficherPreparation(chapter, v)
+        }}
+        preparer={preparer}
+        copier={async () => {
+          if (!gardees) return
+          // Copie (mêmes ids : la classe garde les siennes, jamais montrées deux fois — « jumeaux » de `preparation.ts`).
+          const d = { ...gardees, maj: Date.now() }
+          await enregistrerAnnotationsCle(ciblePrep.cle, d)
+          if (synchro) {
+            synchro.signaler(ciblePrep, d)
+            void synchro.vider()
+          }
+          setPrep(d)
+        }}
+        conflit={conflitPrep}
+        garder={async () => {
+          await synchro?.garderCelleCi(ciblePrep.cle)
+          setVersion((v) => v + 1)
+        }}
+        reprendre={async () => {
+          if (!synchro) return
+          const d = await reprendreAutreLanceur(synchro, ciblePrep)
+          setPrep(d && preparationNonVide(d) ? d : null)
+          setVersion((v) => v + 1)
+        }}
+      />
       {conflit && synchro && (
         <div className="lanceur-conflit" role="alert">
           <p>

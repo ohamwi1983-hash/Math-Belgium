@@ -20,6 +20,23 @@ import type { Transfo } from './vue'
 import { boiteForme, pointeFleche } from './posees'
 import type { Forme } from './posees'
 import { motifTrait, opaciteDe } from './stylesTrait'
+import { estPrep } from './preparation'
+
+/** Deux toiles de travail (fluo, stylo) pour peindre la couche du jour à part (réutilisées). */
+let toiles: [CanvasRenderingContext2D | null, CanvasRenderingContext2D | null] | null = null
+function toilesCouche(w: number, h: number): [CanvasRenderingContext2D | null, CanvasRenderingContext2D | null] {
+  try {
+    if (!toiles) toiles = [document.createElement('canvas').getContext('2d'), document.createElement('canvas').getContext('2d')]
+    for (const x of toiles) {
+      if (!x) continue
+      if (x.canvas.width !== w) x.canvas.width = w
+      if (x.canvas.height !== h) x.canvas.height = h
+    }
+    return toiles
+  } catch {
+    return [null, null]
+  }
+}
 
 /** Droite (p, q) coupée aux bords de l'écran (1 280 × 720). */
 function droiteEcran(p: [number, number], q: [number, number]): [number, number][] {
@@ -49,6 +66,27 @@ function droiteEcran(p: [number, number], q: [number, number]): [number, number]
  * épaisseurs suivent le zoom (`t.s`), une droite tracée à l'équerre reste prolongée jusqu'aux bords.
  */
 export function peindreTraits(xf: CanvasRenderingContext2D, xs: CanvasRenderingContext2D, elements: ElementAnnotation[], k: number, t: Transfo = IDENTITE) {
+  // « Ma préparation » (26/12/2026) : la gomme du jour n'efface que la couche du jour. Les éléments de la préparation
+  // (marqués, déjà en tête de liste) sont peints d'abord ; s'il y a une gomme dans la couche du jour, cette couche est peinte
+  // à part puis posée par-dessus (fluo en `multiply`, comme s'il était tracé directement). Sans gomme du jour : un seul
+  // passage dans l'ordre, rendu identique à avant.
+  if (elements.some((e) => estPrep(e)) && elements.some((e) => !estPrep(e) && (e.genre === undefined || e.genre === 'trait') && e.gomme)) {
+    peindreTraits(xf, xs, elements.filter((e) => estPrep(e)), k, t)
+    const [tf, ts] = toilesCouche(xs.canvas.width, xs.canvas.height)
+    if (!tf || !ts) return
+    peindreTraits(tf, ts, elements.filter((e) => !estPrep(e)), k, t)
+    for (const [x, src, op] of [
+      [xf, tf, 'multiply'],
+      [xs, ts, 'source-over'],
+    ] as const) {
+      x.save()
+      x.setTransform(1, 0, 0, 1, 0, 0)
+      x.globalCompositeOperation = op
+      x.drawImage(src.canvas, 0, 0)
+      x.restore()
+    }
+    return
+  }
   for (const x of [xf, xs]) {
     x.setTransform(1, 0, 0, 1, 0, 0)
     x.clearRect(0, 0, x.canvas.width, x.canvas.height)

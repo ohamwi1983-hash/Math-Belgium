@@ -160,6 +160,7 @@ export function DialogueFinProjection({
   publication,
   compte = false,
   choixPages,
+  preparation,
 }: {
   proposition: PropositionMatiere
   matiere: MatiereProjection
@@ -174,6 +175,8 @@ export function DialogueFinProjection({
   compte?: boolean
   /** « Choisir les pages… · 14 pages sur 14 » (13/12/2026) : pour les téléchargements ET la publication, dans cette boîte. */
   choixPages?: ReactNode
+  /** « Ma préparation » (26/12/2026) : « Les annotations d'aujourd'hui sont gardées pour la 4Ge seulement. Votre préparation… ». */
+  preparation?: ReactNode
 }) {
   const titreId = useId()
   const [fait, setFait] = useState<string | null>(null)
@@ -222,6 +225,7 @@ export function DialogueFinProjection({
               ✓ {fait} Vous la retrouvez dans Mes classes.
             </p>
             {texteAnnotations && <p className="mv-annotations">{texteAnnotations}</p>}
+            {preparation}
             {annotations && choixPages}
             {publication}
             <div className="mv-actions">
@@ -255,6 +259,7 @@ export function DialogueFinProjection({
               }}
             />
             {texteAnnotations && <p className="mv-annotations">{texteAnnotations}</p>}
+            {preparation}
             {annotations && choixPages}
             {publication}
             <button type="button" className="mv-lien mv-rester" disabled={occupe} onClick={fermer}>

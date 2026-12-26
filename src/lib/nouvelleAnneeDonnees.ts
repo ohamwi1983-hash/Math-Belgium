@@ -15,6 +15,7 @@ import type { Classe } from './carnet'
 import { messageErreur } from './compteValidation'
 import { clesAnnotationsLocales, copierAnnotationsLocales } from './projection/annotations'
 import { compterAnnotations } from './nouvelleAnnee'
+import { estChapitrePreparation } from './projection/preparation'
 
 type ErreurBrute = { code?: string; message?: string } | null | undefined
 const absente0020 = (e: ErreurBrute) => !!e && (['PGRST205', 'PGRST202', '42P01'].includes(String(e.code ?? '')) || /schema cache|does not exist/i.test(String(e.message ?? '')))
@@ -37,7 +38,7 @@ export async function chapitresAnnotes(c: SupabaseClient, uid: string, classeId:
   const chapitres = new Set<string>()
   try {
     const r = await c.from('projection_annotations').select('chapitre').eq('prof_id', uid).eq('classe_cle', classeId)
-    if (!r.error) for (const l of (r.data ?? []) as { chapitre: string }[]) chapitres.add(l.chapitre)
+    if (!r.error) for (const l of (r.data ?? []) as { chapitre: string }[]) if (!estChapitrePreparation(l.chapitre)) chapitres.add(l.chapitre)
   } catch {
     // panne : ce navigateur seulement
   }
@@ -56,6 +57,8 @@ export async function reprendreAnnotations(c: SupabaseClient, uid: string, ancie
     const liste = await c.from('projection_annotations').select('chapitre').eq('prof_id', uid).eq('classe_cle', ancienne)
     if (liste.error && !absente0020(liste.error)) throw new ErreurCarnet(liste.error)
     for (const { chapitre } of (liste.data ?? []) as { chapitre: string }[]) {
+      // « Ma préparation » (classe NULL) n'appartient à aucune classe : jamais reprise comme un chapitre de classe.
+      if (estChapitrePreparation(chapitre)) continue
       // Une ligne à la fois (jusqu'à 2 Mo chacune).
       const l = await c.from('projection_annotations').select('chapitre, format, donnees, taille').eq('prof_id', uid).eq('classe_cle', ancienne).eq('chapitre', chapitre).maybeSingle()
       if (l.error || !l.data) continue

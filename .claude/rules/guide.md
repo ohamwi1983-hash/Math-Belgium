@@ -124,6 +124,14 @@ correction, `/admin`).
   reste « en cours »). Poids : 66 images, ≈ 2 Mo (12–47 Ko chacune ; qualité 0,66 côté élève, plus basse pour les plus chargées).
 - Vérification : `scripts/verif-guide/verif-vitrine-b.mjs --dist <dist> [--captures <dossier>]` (`PORT_VERIF`, défaut 5637).
 
+## « Ma préparation » (26/12/2026)
+
+Domaine « projeter » : deux possibilités ajoutées EN FIN de liste (ancres d'avant inchangées) — « Ma préparation : préparer à
+l'avance » (carte `pp-mode`) et « J'écris dans : la classe ou ma préparation » (carte `pp-ecrire-dans`), `nouveau: true` ; fiche
+`preparer-projeter` : étape 4 complétée et capture `pp-lanceur` (pastille 4 sur « Préparer ou modifier à l'avance »). Scènes :
+`scripts/guide/scenes/pp-preparation.mjs` (préfixe `pp-` ; la préparation est faite par l'interface, stylo bleu, puis la 4e C des
+données d'essai écrit en rouge). Pas de fiche de plus (le nombre de pages pré-rendues ne change pas).
+
 ## Maintenance
 
 Toute nouvelle fonction VISIBLE met à jour le catalogue (une carte dans le bon domaine, `nouveau: true` quelques semaines) et,

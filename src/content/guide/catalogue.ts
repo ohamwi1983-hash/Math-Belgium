@@ -40,6 +40,22 @@ export const DOMAINES_PROFESSEUR: Domaine[] = [
         nouveau: true,
         motsCles: 'partager pages diapos feuilles vignettes publier choisir retirer seulement annoté',
       },
+      {
+        titre: 'Ma préparation : préparer à l’avance',
+        texte: 'Annotez les diapos, ajoutez des pages, des graphiques, des exemples résolus chez vous : la préparation s’affiche pendant le cours, pour toutes vos classes de l’année, sans la refaire.',
+        ou: 'Lanceur › Ma préparation › Préparer ou modifier à l’avance',
+        fiche: 'preparer-projeter',
+        nouveau: true,
+        motsCles: 'préparation préparer avance diapos annotées deux classes toutes classes réutiliser',
+      },
+      {
+        titre: 'J’écris dans : la classe ou ma préparation',
+        texte: 'Pendant le cours, la préparation est dessous et vos annotations du jour par-dessus. Écrivez pour la classe seulement, ou complétez la préparation ; elle se cache d’un geste.',
+        ou: 'Palette du stylo › J’écris dans',
+        fiche: 'preparer-projeter',
+        nouveau: true,
+        motsCles: 'préparation couche classe aujourdhui écrire afficher cacher',
+      },
     ],
   },
   {

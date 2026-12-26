@@ -16,6 +16,7 @@ import { publierCours } from '../../lib/projection/publicationsCours'
 import { donneesAnnotations, type MagasinAnnotations } from './magasinAnnotations'
 import { AUCUNE_RETIREE, choixAPublier, donneesPartagees, elementsAnnotes, pageGardee, type PagesRetirees } from '../../lib/projection/choixPages'
 import type { Projection } from './useProjection'
+import { CLASSE_PREPARATION, chapitrePreparation, estClassePreparation } from '../../lib/projection/preparation'
 
 /**
  * Annotations de projection PAR CLASSE et gardées dans le compte (09/12/2026, migration 0020) — côté React :
@@ -30,11 +31,14 @@ import type { Projection } from './useProjection'
 const vide = () => () => undefined
 const zero = () => 0
 
-export const cibleDe = (chapter: Pick<ChapterContent, 'levelSlug' | 'slug'>, classe: string | null): CibleSynchro => ({
-  chapitre: `${chapter.levelSlug}/${chapter.slug}`,
-  classeId: classe,
-  cle: cleConservation(chapter, classe),
-})
+export const cibleDe = (chapter: Pick<ChapterContent, 'levelSlug' | 'slug'>, classe: string | null): CibleSynchro =>
+  // « Ma préparation » (26/12/2026) : chapitre `<niveau>/<slug>--preparation`, « classe » NULL (aucune migration).
+  estClassePreparation(classe)
+    ? { chapitre: chapitrePreparation(chapter), classeId: null, cle: chapitrePreparation(chapter) }
+    : { chapitre: `${chapter.levelSlug}/${chapter.slug}`, classeId: classe, cle: cleConservation(chapter, classe) }
+
+/** Cible de synchronisation de « Ma préparation » d'un chapitre. */
+export const ciblePreparation = (chapter: Pick<ChapterContent, 'levelSlug' | 'slug'>): CibleSynchro => cibleDe(chapter, CLASSE_PREPARATION)
 
 // ---------- classe choisie en dernier pour un chapitre (ce navigateur) ----------
 
@@ -98,6 +102,12 @@ export function useSortieCompte(synchro: SynchroCompte | null) {
 /** Lecture du compte faite il y a peu par le lanceur (même onglet) : pas relue au lancement. */
 const luesRecemment = new Map<string, number>()
 export const noterLecture = (cle: string) => luesRecemment.set(cle, Date.now())
+/** Lu par le lanceur il y a moins d'une minute (et oublié : la prochaine fois, on relit). */
+export function luRecemment(cle: string): boolean {
+  const t = luesRecemment.get(cle)
+  luesRecemment.delete(cle)
+  return !!t && Date.now() - t < 60_000
+}
 
 export function useClasseProjection(p: {
   chapter: ChapterContent
@@ -106,8 +116,12 @@ export function useClasseProjection(p: {
   sauver: () => void
   synchro: SynchroCompte | null
   role: Role
+  /** « Ma préparation » (26/12/2026) : données du jour → données affichées (préparation remise dessous). */
+  fusion?: (jour: DonneesAnnotations | null) => DonneesAnnotations | null
 }) {
   const { chapter, projection, annotations, sauver, synchro, role } = p
+  const fusionRef = useRef(p.fusion)
+  fusionRef.current = p.fusion
   const classe = projection.etat.classe
   const cible = useMemo(() => cibleDe(chapter, classe), [chapter, classe])
   const compte = useCompte()
@@ -130,7 +144,9 @@ export function useClasseProjection(p: {
 
   const { remplacerDonnees } = projection
   const poser = useCallback(
-    (d: DonneesAnnotations | null, c: string | null) => {
+    (jour: DonneesAnnotations | null, c: string | null) => {
+      // Préparation affichée : remise dessous (calculée AVANT de remplacer, depuis ce qui est affiché).
+      const d = fusionRef.current ? fusionRef.current(jour) : jour
       // État d'abord (classe → clé de conservation de l'autre fenêtre), puis les annotations.
       remplacerDonnees({ classe: c, blanches: d?.blanches ?? {}, vues: d?.vues ?? {}, fond: d?.fond ?? 'uni', exercices: d?.exercices })
       annotations.remplacerTout(d?.pages ?? [], d?.ecrans)
@@ -140,6 +156,8 @@ export function useClasseProjection(p: {
 
   // Adresse tenue à jour (rechargement, fenêtre des diapos rouverte) — dans les deux fenêtres.
   useEffect(() => {
+    // Mode préparation (26/12/2026) : pas de classe dans l'adresse (`&preparation=1` suffit).
+    if (estClassePreparation(classe)) return
     try {
       const url = new URL(window.location.href)
       if ((url.searchParams.get('classe') ?? null) === classe) return
@@ -154,11 +172,7 @@ export function useClasseProjection(p: {
   // Lecture du compte pour la classe affichée (au lancement, puis à chaque changement de classe).
   useEffect(() => {
     if (!synchro) return
-    const recente = luesRecemment.get(cible.cle)
-    if (recente && Date.now() - recente < 60_000) {
-      luesRecemment.delete(cible.cle)
-      return
-    }
+    if (luRecemment(cible.cle)) return
     let vivant = true
     const avant = empreinte(donneesAnnotations(annotations, etatRef.current))
     void synchro.reconcilier(cible).then((r) => {
@@ -178,12 +192,9 @@ export function useClasseProjection(p: {
   // Envoi refusé (version plus récente ailleurs) et version du compte gagnante : posée sur place.
   useEffect(() => {
     if (!synchro) return
-    synchro.surRemplacement = (cle, d) => {
+    return synchro.ecouterRemplacement((cle, d) => {
       if (cle === cibleDe(chapter, etatRef.current.classe).cle) poser(d, etatRef.current.classe)
-    }
-    return () => {
-      synchro.surRemplacement = null
-    }
+    })
   }, [synchro, chapter, poser])
 
   const changerClasse = useCallback(
@@ -207,7 +218,7 @@ export function useClasseProjection(p: {
   }, [synchro, cible, poser])
 
   const annee = useMemo(() => classesDeLAnnee(classes, chapter.levelSlug), [classes, chapter.levelSlug])
-  const nomClasse = classe ? (classes.find((c) => c.id === classe)?.nom ?? null) : null
+  const nomClasse = classe && !estClassePreparation(classe) ? (classes.find((c) => c.id === classe)?.nom ?? null) : null
   return { classe, nomClasse, classes: annee, toutes: classes, changerClasse, conflit, garder, reprendre, synchro }
 }
 
@@ -320,13 +331,15 @@ export function usePublication(p: {
   cp: ClasseProjection
   /** « Choisir les pages à partager » (13/12/2026) : pages retirées (vide = tout, le comportement d'avant). */
   retirees?: PagesRetirees
+  /** « Ma préparation » affichée et non vide (26/12/2026) : publiée avec les annotations du jour, en un seul PDF. */
+  avecPreparation?: boolean
 }) {
   const compte = useCompte()
   const { chapter, choix, diapos, annotations, projection, cp } = p
   const retirees = p.retirees ?? AUCUNE_RETIREE
   const [etat, setEtat] = useState<{ phase: 'question' | 'encours' | 'fait' | 'refuse' | 'erreur'; texte: string }>({ phase: 'question', texte: '' })
   const disponible =
-    !!cp.classe && !!cp.synchro && cp.synchro.statut.etat !== 'absente' && !!compte.client && !!compte.utilisateur && aDesAnnotations({ pages: annotations.instantane(), blanches: projection.etat.blanches, exercices: projection.etat.exercices })
+    !!cp.classe && !estClassePreparation(cp.classe) && !!cp.synchro && cp.synchro.statut.etat !== 'absente' && !!compte.client && !!compte.utilisateur && aDesAnnotations({ pages: annotations.instantane(), blanches: projection.etat.blanches, exercices: projection.etat.exercices })
   const publier = useCallback(async () => {
     if (!cp.classe || !compte.client || !compte.utilisateur) return
     const toutes = donneesAnnotations(annotations, projection.etat)
@@ -359,7 +372,7 @@ export function usePublication(p: {
     else if (r.etat === 'absente') setEtat({ phase: 'erreur', texte: 'Publication pas encore activée : collez la migration 0020 dans l’éditeur SQL de Supabase.' })
     else setEtat({ phase: 'erreur', texte: r.message })
   }, [cp.classe, cp.nomClasse, compte.client, compte.utilisateur, annotations, projection.etat, chapter, choix, diapos, retirees])
-  return { disponible, etat, publier, refuser: () => setEtat({ phase: 'refuse', texte: '' }), nomClasse: cp.nomClasse }
+  return { disponible, etat, publier, refuser: () => setEtat({ phase: 'refuse', texte: '' }), nomClasse: cp.nomClasse, avecPreparation: !!p.avecPreparation }
 }
 
 export type Publication = ReturnType<typeof usePublication>
@@ -370,7 +383,23 @@ export function BlocPublier({ pub }: { pub: Publication }): ReactNode {
   const classe = pub.nomClasse ? `la ${pub.nomClasse}` : 'la classe'
   return (
     <div className="projection-publier" role="group" aria-label="Publier sur la page de la classe">
-      {pub.etat.phase === 'question' && (
+      {pub.etat.phase === 'question' && pub.avecPreparation && (
+        <>
+          <p className="projection-publier-q">
+            <strong>Publier sur la page de {classe} ?</strong> Les élèves verront votre préparation et les annotations du jour, en un seul PDF (lecture seule et
+            téléchargement). Une copie figée : une retouche ultérieure de votre préparation ne la change pas. Vous pourrez la retirer depuis la page des élèves.
+          </p>
+          <div className="projection-publier-actions">
+            <button type="button" className="mv-bouton" onClick={pub.refuser}>
+              Pas cette fois
+            </button>
+            <button type="button" className="mv-bouton principal" onClick={() => void pub.publier()}>
+              Oui, publier
+            </button>
+          </div>
+        </>
+      )}
+      {pub.etat.phase === 'question' && !pub.avecPreparation && (
         <>
           <p className="projection-publier-q">
             <strong>Publier ces annotations sur la page de {classe} ?</strong> Vos élèves pourront revoir les diapos annotées (lecture seule) et télécharger le PDF. Une copie figée : vos

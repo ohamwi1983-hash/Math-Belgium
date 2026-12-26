@@ -539,6 +539,94 @@ blanches multiples, traceur de fonctions ; dossier de travail `projection-annote
     blanche, annotations peintes par-dessus : `CalquesPeints` = courbes, surligneur en `multiply`, stylo ; étiquettes
     `CalqueEtiquettes`) ; ‹ › / flèches / glisser, aucun outil d'écriture, rien d'enregistré ; « Télécharger en PDF »
     (fabriqué sur l'appareil de l'élève) et « PDF du professeur » (URL signée).
+- **« Ma préparation » : préparer à l'avance, pour toutes ses classes** (demande d'un collègue du 26/12/2026 : préparer ses
+  diapos chez lui — annotations, graphiques, pages d'exemples résolus — et que la MÊME préparation serve à ses deux 4e ;
+  maquettes 1 à 4 validées « Ça me convient, go » ; dossier de travail `maq-prep/`). Logique PURE `lib/projection/preparation.ts`,
+  React `components/projection/Preparation.tsx` + `preparation.css` ; côté serveur, AUCUNE migration (`comptes.md`, section 0020) :
+  - **Une préparation par chapitre et par professeur**, valable pour toutes ses classes de l'année du chapitre (la clé contient le
+    niveau) et reprise l'année suivante sans rien faire. Clé `<niveau>/<slug>--preparation` dans le navigateur (IndexedDB, repli
+    `projection-annotations:<clé>`) ET comme `chapitre` du compte (classe NULL) ; aucun slug ne contient « -- » et la clé respecte la
+    contrainte de 0020 (contrôle au build dans `verifier-liens-chapitres.mjs`). « Sans classe » (`<niveau>/<slug>`) et les classes
+    (`…@<id>`) gardent leur clé d'avant, relues à l'identique.
+  - **Mode préparation** (`&preparation=1`, bouton « ✎ Préparer ou modifier à l'avance » du lanceur, un écran, sans plein écran) : la
+    « classe » de la projection vaut la SENTINELLE `CLASSE_PREPARATION` (`'preparation'`, jamais un uuid : `classeDepuisUrl` ne peut
+    pas la fabriquer) — `cleConservation`, `cibleDe`, `lireAnnotations` / `enregistrerAnnotations` la traduisent en clé de
+    préparation : tout le moteur d'avant (conservation, synchronisation, conflit, borne 2 Mo, 0020 absente → navigateur) sert tel
+    quel. Une seule couche ; bandeau « ✎ Préparation à l'avance · vaut pour toutes vos classes de 4e : 4Gb, 4Ge » + « Terminer la
+    préparation » (retour au lanceur, sans boîte de fin), fil de la barre « Préparation · point n · … ». Ni « Matière vue proposée »
+    (`useMatiereProjection` en rôle `diapos`), ni publication (`usePublication.disponible` faux), ni choix de classe, ni « Nouvelle
+    séance » ; `&classe=` n'est jamais écrit dans l'adresse.
+  - **En classe : DEUX COUCHES dans le même magasin** (professeur connecté — la projection l'exige déjà ; visiteur : rien ne change).
+    Au lancement, `Projection` lit le jour (classe ou « Sans classe ») ET la préparation, puis `fusionner(prep, jour)` : chaque
+    élément, page ajoutée (`PageBlanche`) et exercice projeté (`PageExercice`) de la préparation porte la marque `prep: true`
+    TANT QU'IL VIT DANS LA PROJECTION (jamais dans ce qui est gardé : `separer` la retire) ; dans chaque page, les éléments de la
+    préparation passent AVANT ceux du jour (dessinés dessous) ; ses pages ajoutées et ses exercices passent avant ceux de la classe
+    dans le fil de la diapo. Sans préparation (absente, vide, cachée) : les données du jour TELLES QUELLES (même objet), rendu
+    d'avant. Pourquoi un seul magasin marqué plutôt que deux magasins : ≈ 280 lecteurs (traceurs, gabarits, textes, cadres, export,
+    choix des pages, lecture seule) lisent `annotations.liste(page)` — tous montrent ainsi les deux couches sans changer.
+  - **Pages ajoutées et graphiques** : une page ajoutée de la préparation apparaît dans le fil en classe ; la classe peut écrire
+    dessus (ses éléments, non marqués, sont gardés dans SA couche sous la clé `b:<id>` de la page) et ajouter ses propres pages
+    (après celles de la préparation au rechargement). Sur une page ou un exercice de la CLASSE, « Ma préparation » ne peut pas
+    écrire (`coucheEcriture` → jour ; la page n'existe pas pour les autres classes) : choix grisé + « Page ajoutée pour cette classe :
+    on y écrit pour aujourd'hui. ». Une page de la préparation ne se supprime qu'en écrivant dans la préparation (menu « fond ▾ » :
+    « Page de « Ma préparation » »). Réglages d'une page de la préparation (fond, zoom, angles) et objets modifiés en classe
+    (curseur, déplacement) : modifiés dans la préparation (ils restent dans leur couche). Graphiques (courbes, gabarits, 3D…) =
+    éléments comme les autres. Écrans du générateur figés : gardés avec la couche qui a écrit sur cette page (les deux si besoin).
+  - **« J'écris dans »** (`EtatProjection.couches` PARTAGÉ : `{ afficher, ecriture }`, `null` en mode préparation ;
+    `MagasinAnnotations.couche` posé à chaque rendu = `coucheEcriture(etat, diapos)`) : tout élément ajouté (stylo, fluo, gomme,
+    texte, formes, compas, courbes, gabarits, collage) prend la marque de la couche ; un élément remplacé garde SA couche même
+    reconstruit sans la marque. Gomme (trait `gomme`), × d'un élément et « Annuler » / « Rétablir » / « Tout effacer sur cette
+    page » n'agissent QUE sur la couche choisie : piles d'annulation par couche (`<page>\u0001prep`), `retirer` d'un élément de
+    l'autre couche refusé avec un message (« Cet élément fait partie de « Ma préparation » : choisissez … »), message `effacer` avec
+    `couche` pour l'autre fenêtre. Peinture (`peinture.ts::peindreTraits`) : s'il y a une gomme dans la couche du jour, cette couche
+    est peinte sur deux toiles à part puis posée par-dessus (fluo en `multiply`) — la gomme du jour n'efface jamais la préparation ;
+    sinon un seul passage, rendu identique à avant (export, PDF publié et lecture seule des élèves passent par la même peinture).
+  - **« Afficher ma préparation »** (interrupteur) : départ = case du lanceur, mémorisée par chapitre (`localStorage`
+    `projection-preparation-afficher:<niveau>/<slug>`, try/catch, cochée d'office). Cacher : la préparation est gardée d'abord, puis
+    les données affichées deviennent la couche du jour seule (`poserFusion` : écran blanc et générateur gardés si leur page existe
+    encore) ; diffusé (l'écran de la classe la cache aussi) ; « Ma préparation » indisponible dans « J'écris dans ». Montrer :
+    fusion de nouveau.
+  - **Interface** (vue qui pilote seulement) : `ChoixCouche` — rangée à droite de la pastille du stylo quand sa palette est ouverte
+    (« J'écris dans » `role="radiogroup"`, deux boutons `role="radio"` « 4Ge · aujourd'hui » / « Ma préparation », flèches du clavier,
+    focus visible, 44 px ; interrupteur `role="switch"`) ; `LegendeCouches` en haut à droite (carré = préparation, rond = aujourd'hui,
+    formes neutres : aucune couleur imposée, la préparation garde les couleurs choisies ; la couche où l'on écrit en gras ; suit la
+    barre du bas en un écran, descend sous le minuteur ; affichée si la préparation a du contenu ou qu'on y écrit) ; jamais à l'écran
+    de la classe en deux écrans.
+  - **Conservation** (`useConservation(…, couches)`) : la fenêtre qui pilote SÉPARE (`separer` avec les jumeaux) et garde la couche du
+    jour sous la clé de la classe, la préparation sous la sienne SEULEMENT si son contenu a changé (empreinte ; sa date avec : naviguer
+    en classe ne la « modifie » pas — vues et fond de la préparation repris de la version lue) ; avec des couches, la fenêtre de la
+    classe ne garde plus rien (elle seule ne connaît pas les jumeaux d'une autre classe). Compte : même `SynchroCompte` (une attente
+    par clé), lecture du compte au lancement (`useCouchePreparation`, sauf si le lanceur l'a lue il y a moins d'une minute :
+    `luRecemment`), version reçue posée dessous sans toucher au jour, conflit propre (« Deux versions de vos annotations (Ma
+    préparation) »), `SynchroCompte.ecouterRemplacement` (plusieurs écouteurs : jour et préparation).
+  - **Changer de classe** (`useClasseProjection(…, fusion)`) : la préparation affichée (séparée de ce qui est à l'écran) est remise
+    sous les données de la nouvelle classe ; idem pour une version du compte ou « Reprendre l'autre ».
+  - **Fin du cours ⁄ « Nouvelle séance »** : n'efface que la couche du jour (« Les annotations d'aujourd'hui et les pages ajoutées
+    pour la 4Ge … seront effacées. Votre préparation reste. ») ; boîte de fin EXISTANTE (« Télécharger vos annotations ? » ou
+    « Matière vue ») + « Les annotations d'aujourd'hui sont gardées pour la 4Ge seulement. **Votre préparation n'a pas changé** : la
+    4Gb la retrouvera telle quelle. » (écrite pendant ce cours : « … a été modifiée pendant ce cours : la 4Gb la retrouvera ainsi. » ;
+    autres classes de l'année, `phrasePreparationFin`) ; « Publier sur la page de la 4Ge ? Les élèves verront votre préparation et
+    les annotations du jour, en un seul PDF. »
+  - **Export, résumé, choix des pages, publication** : ce qui est affiché — les DEUX couches quand la préparation est affichée
+    (préparation dessous), seulement le jour quand elle est cachée. La copie publiée est FIGÉE (elle garde les marques : la lecture
+    seule peint la gomme du jour comme en classe) ; une retouche ultérieure de la préparation ne la change pas. Lanceur : « Avec mes
+    annotations » télécharge la préparation dessous si la case « Afficher » est cochée.
+  - **Lanceur** (`BlocPreparationLanceur`, sous « Classe », pastille « Nouveau ») : « Préparation prête pour ce chapitre » + « 9
+    diapos annotées · 2 pages ajoutées · 1 graphique · modifiée le 26/12/2026 » (`texteResumePreparation` : graphique = page avec une
+    courbe ou une scène 3D), ou « Pas encore de préparation pour ce chapitre » ; case « Afficher ma préparation pendant le cours »
+    (« Elle vaut pour toutes vos classes de 4e (4Gb, 4Ge). Ce que vous écrivez en classe reste propre à la classe choisie. ») ;
+    « ✎ Préparer ou modifier à l'avance » ; « Faire des annotations de la 4Ge ma préparation » quand la classe choisie a des
+    annotations — copie avec les MÊMES ids, confirmation dans la page si une préparation existe (« Remplacer votre préparation
+    actuelle ? »). **Jumeaux** : un élément / une page / un exercice du jour qui porte l'id d'un objet de la préparation n'est pas
+    montré tant qu'elle est affichée (la classe source ne voit rien deux fois) ; il reste gardé tel quel (`separer` le rend).
+  - **Limites** : une page ajoutée par la classe sur une diapo revient APRÈS les pages de la préparation au rechargement ; zoom ⁄ fond
+    d'une page de la préparation changés en classe = changés pour toutes les classes ; en deux écrans, si la vue du professeur est
+    fermée, la fenêtre de la classe ne garde plus rien ; « Mes documents › Projections annotées » ne liste pas les préparations.
+  - Vérifications : `node scripts/verif-projection/tester-preparation.mjs` (202 tests purs : clés sans collision sur les 41 chapitres,
+    contrainte 0020, fusion ⁄ séparation à l'identique, jumeaux, exercices, magasin par couche — ordre, annuler, rétablir, refus,
+    modifier, tout effacer, deux fenêtres —, export à deux couches, textes, nouvelle année) ;
+    `scripts/verif-projection/verif-preparation.mjs <build de test> <captures> [captures du professeur]` (87 vérifications Playwright,
+    faux Supabase, 4Gb ⁄ 4Ge).
 - **Choisir les pages à partager** (demande du professeur du 13/12/2026 : « qu'on puisse décider de choisir les diapos et
   feuilles ajoutées lorsqu'on partage la projection » ; toutes les recommandations acceptées) — logique PURE
   `lib/projection/choixPages.ts` (`Element` et `elementsAnnotes` y vivent, réexportés par `exportPptx.tsx`), côté React

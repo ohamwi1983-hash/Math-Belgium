@@ -3146,6 +3146,20 @@ fichier (l'URL meurt avec lui). Limite : une URL recopiée reste valable jusqu'a
   en PDF » (fabriqué sur l'appareil de l'élève) et « PDF du professeur ». Mauvais code : « Le code de ta classe ne marche plus » ;
   publication retirée : « Ce cours n'est plus publié ».
 
+**« Ma préparation » (26/12/2026) — AUCUNE migration** (le professeur colle le SQL lui-même : une voie sûre existait). La
+préparation d'un chapitre (projection préparée à l'avance, valable pour toutes les classes de l'année — `chapter-components.md`,
+« Ma préparation ») est une ligne ordinaire de `projection_annotations` : `chapitre = '<niveau>/<slug>--preparation'`,
+`classe_id` NULL (`classe_cle = ''`). La contrainte `^[a-z0-9][a-z0-9-]{0,19}/[a-z0-9][a-z0-9-]{0,79}$` l'accepte ; aucun slug du
+site ne contient « -- » et chaque clé de préparation respecte la contrainte (contrôle bloquant de `verifier-liens-chapitres.mjs`).
+Unicité `(prof_id, chapitre, classe_cle)`, version, borne de 2 Mo, plafond de 300 lignes (une de plus par chapitre préparé), RLS,
+droits de colonne : inchangés. **Lecteurs vérifiés** : `nouvelleAnneeDonnees.ts` (`annotationsParClasse`, `chapitresAnnotes`,
+`reprendreAnnotations` filtrent sur `classe_cle` = id de classe ET écartent tout chapitre `--preparation`), `nouvelleAnnee.ts::
+compterAnnotations` (idem, lignes et clés locales), `annotations.ts::copierAnnotationsLocales` (idem) — une préparation n'apparaît
+jamais comme un chapitre ni comme une classe, et n'est jamais copiée vers une nouvelle classe : elle reste au professeur et vaut
+l'année suivante sans rien faire. `ProjectionsAnnotees` (Mes documents) ne lit que « Sans classe » ; l'administrateur ne lit pas
+cette table. Lecture du compte : `annotationsCompte.ts` traduit les clés de diapo par le chapitre SANS le suffixe
+(`preparation.ts::chapitreDeCle`). 0020 absente : préparation gardée dans ce navigateur (« Gardées dans ce navigateur »).
+
 **Pages choisies à la publication** (13/12/2026, « Choisir les pages à partager » de la projection annotée — détail :
 `chapter-components.md`, « Projection annotée ») — **AUCUNE migration** : `projection_publications.choix` est un objet jsonb
 libre (≤ 8 000 octets, aucune liste de clés imposée par 0020) ; il gagne la clé FACULTATIVE `pages` = `{ "sauf": [clés] }` ou

@@ -673,9 +673,17 @@ export function OutilsBlanc({
               )}
               <span className="menu-separateur" role="separator" />
 
-              <button type="button" role="menuitem" className="menu-fond-choix menu-supprimer" onClick={() => setConfirmer(true)}>
+              {/* « Ma préparation » (26/12/2026) : une page de la préparation ne se supprime qu'en écrivant dans la préparation. */}
+              <button
+                type="button"
+                role="menuitem"
+                className="menu-fond-choix menu-supprimer"
+                aria-disabled={!projection.peutSupprimerPage() || undefined}
+                title={projection.peutSupprimerPage() ? undefined : 'Page de « Ma préparation » : choisissez « J’écris dans : Ma préparation » pour la supprimer'}
+                onClick={() => projection.peutSupprimerPage() && setConfirmer(true)}
+              >
                 <Pictogramme nom="effacer" />
-                Supprimer cette page…
+                {projection.peutSupprimerPage() ? 'Supprimer cette page…' : 'Page de « Ma préparation »'}
               </button>
             </>
           )}

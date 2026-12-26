@@ -2848,6 +2848,69 @@ export const CAPTURES: Record<string, CaptureGuide> = /* DEBUT */ {
   "hauteur": 698,
   "reperes": {}
  },
+ "pp-ecrire-dans": {
+  "fichier": "pp-ecrire-dans.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {
+   "ecrire": {
+    "x": 8.4,
+    "y": 82.2,
+    "l": 53,
+    "h": 8.3
+   },
+   "legende": {
+    "x": 72.5,
+    "y": 1.9,
+    "l": 26.3,
+    "h": 4.7
+   }
+  }
+ },
+ "pp-lanceur": {
+  "fichier": "pp-lanceur.webp",
+  "largeur": 760,
+  "hauteur": 427,
+  "reperes": {
+   "bloc": {
+    "x": 13.2,
+    "y": 35.1,
+    "l": 73.7,
+    "h": 49.4
+   },
+   "afficher": {
+    "x": 15.4,
+    "y": 52,
+    "l": 69.2,
+    "h": 15
+   },
+   "preparer": {
+    "x": 15.4,
+    "y": 69.7,
+    "l": 40.1,
+    "h": 11.2
+   }
+  }
+ },
+ "pp-mode": {
+  "fichier": "pp-mode.webp",
+  "largeur": 1280,
+  "hauteur": 720,
+  "reperes": {
+   "bandeau": {
+    "x": 0,
+    "y": 0,
+    "l": 100,
+    "h": 7.2
+   },
+   "terminer": {
+    "x": 82.9,
+    "y": 0.8,
+    "l": 16.2,
+    "h": 5.6
+   }
+  }
+ },
  "preparer": {
   "fichier": "preparer.webp",
   "largeur": 1280,

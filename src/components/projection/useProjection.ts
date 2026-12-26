@@ -9,6 +9,7 @@ import type { VueRevolution } from '../../lib/projection/vueRevolution'
 import { vueDe } from '../../lib/projection/vue'
 import { clePageDe } from '../../lib/projection/exerciceTableau'
 import type { PageExercice } from '../../lib/projection/exerciceTableau'
+import { estPrep, marquer, type Couche, type Couches } from '../../lib/projection/preparation'
 
 /** État PARTAGÉ entre la fenêtre des diapos et celle du professeur (mode deux écrans). */
 export interface EtatProjection {
@@ -35,6 +36,9 @@ export interface EtatProjection {
   /** Classe de la projection (09/12/2026 : annotations PAR CLASSE ; id d'une classe du carnet, null = « Sans classe »).
    * Partagée : en deux écrans, la fenêtre de la classe suit la classe choisie dans la vue du professeur. */
   classe: string | null
+  /** « Ma préparation » en classe (26/12/2026) : préparation affichée ou cachée, couche où l'on écrit. PARTAGÉ (cacher la
+   * préparation la cache aussi sur l'écran de la classe). `null` : pas de couches (mode préparation). */
+  couches: Couches | null
 }
 
 export type { Arc, Courbe, ElementAnnotation, Epingle, FondBlanc, PageBlanche, Trait } from '../../lib/projection/annotations'
@@ -45,7 +49,8 @@ export type MessageProjection =
   // `page` : clé STABLE de la page (`d:<clé de diapo>` ou `b:<id de page blanche>`, voir `lib/projection/annotations.ts`).
   | { type: 'trait'; de: string; page: string; trait: Trait }
   | { type: 'point'; de: string; page: string; id: string; x: number; y: number }
-  | { type: 'effacer'; de: string; page: string }
+  /** `couche` (26/12/2026, « Ma préparation ») : seulement les éléments de cette couche ; absente = toute la page. */
+  | { type: 'effacer'; de: string; page: string; couche?: 'jour' | 'prep' }
   /** Ajout OU remplacement (même id) d'un élément : trait aimanté, arc en cours, étiquette déplacée. */
   | { type: 'element'; de: string; page: string; element: ElementAnnotation }
   | { type: 'retirer'; de: string; page: string; id: string }
@@ -67,6 +72,30 @@ export function pageBlancheCourante(e: EtatProjection, diapos: Diapo[]): PageBla
   if (!cle) return null
   const liste = e.blanches[cle] ?? []
   return liste.find((p) => p.id === e.vues[cle]) ?? liste[liste.length - 1] ?? null
+}
+
+/**
+ * Couche où l'on écrit vraiment (« Ma préparation », 26/12/2026) : `null` sans couches ; la couche du jour quand la
+ * préparation est cachée ou sur une page ajoutée / un exercice de la classe (une page de la classe n'existe pas pour les
+ * autres classes : la préparation n'y écrit pas) ; sinon le choix « J'écris dans ».
+ */
+export function coucheEcriture(e: EtatProjection, diapos: Diapo[]): Couche | null {
+  if (!e.couches) return null
+  if (!e.couches.afficher) return 'jour'
+  const x = pageExerciceCourante(e, diapos)
+  if (x) return estPrep(x) ? e.couches.ecriture : 'jour'
+  const p = pageBlancheCourante(e, diapos)
+  if (p && !estPrep(p)) return 'jour'
+  return e.couches.ecriture
+}
+
+/** Page affichée de la classe (page ajoutée ou exercice du jour) : « Ma préparation » ne peut pas y écrire. */
+export function pageDuJour(e: EtatProjection, diapos: Diapo[]): boolean {
+  if (!e.couches) return false
+  const x = pageExerciceCourante(e, diapos)
+  if (x) return !estPrep(x)
+  const p = pageBlancheCourante(e, diapos)
+  return !!p && !estPrep(p)
 }
 
 /** Exercice du générateur ouvert sur la diapo courante, même caché par l'écran blanc (null : aucun). */
@@ -97,7 +126,7 @@ export function clePageCourante(e: EtatProjection, diapos: Diapo[]): string {
  * l'état ; seule une fenêtre « active » (le professeur, ou une fenêtre qui a déjà agi / reçu un état)
  * répond. Rien n'est envoyé hors du navigateur.
  */
-export function useProjection(chapter: ChapterContent, diapos: Diapo[], role: Role, initial?: Pick<EtatProjection, 'fond' | 'blanches' | 'vues'> & { exercices?: Record<string, PageExercice[]> }, classe: string | null = null) {
+export function useProjection(chapter: ChapterContent, diapos: Diapo[], role: Role, initial?: Pick<EtatProjection, 'fond' | 'blanches' | 'vues'> & { exercices?: Record<string, PageExercice[]> }, classe: string | null = null, couches: Couches | null = null) {
   const [etat, setEtat] = useState<EtatProjection>(() => ({
     index: 0,
     pas: 0,
@@ -111,9 +140,16 @@ export function useProjection(chapter: ChapterContent, diapos: Diapo[], role: Ro
     exercices: initial?.exercices ?? {},
     exercice: null,
     classe,
+    couches,
   }))
   const etatRef = useRef(etat)
   etatRef.current = etat
+  /** Page ou exercice NOUVEAU : marqué « préparation » quand on écrit dans la préparation (26/12/2026). */
+  const dansCouche = <T extends object>(e: EtatProjection, p: T): T => (coucheEcriture(e, diapos) === 'prep' ? marquer(p) : p)
+  const peutSupprimerPage = (e: EtatProjection): boolean => {
+    const p = pageBlancheCourante(e, diapos)
+    return !e.couches || !p || !estPrep(p) || coucheEcriture(e, diapos) === 'prep'
+  }
   const id = useMemo(() => Math.random().toString(36).slice(2), [])
   const actif = useRef(role === 'prof')
   const ecouteurs = useRef(new Set<Ecouteur>())
@@ -161,7 +197,7 @@ export function useProjection(chapter: ChapterContent, diapos: Diapo[], role: Ro
       if (m.type === 'etat') {
         actif.current = true
         const n = Math.max(0, Math.min(diapos.length - 1, m.etat.index))
-        const etatRecu = { ...m.etat, index: n, fond: m.etat.fond ?? 'uni', blanches: m.etat.blanches ?? {}, vues: m.etat.vues ?? {}, atelierPlein: !!m.etat.atelierPlein, exercices: m.etat.exercices ?? {}, exercice: m.etat.exercice ?? null, classe: m.etat.classe ?? null }
+        const etatRecu = { ...m.etat, index: n, fond: m.etat.fond ?? 'uni', blanches: m.etat.blanches ?? {}, vues: m.etat.vues ?? {}, atelierPlein: !!m.etat.atelierPlein, exercices: m.etat.exercices ?? {}, exercice: m.etat.exercice ?? null, classe: m.etat.classe ?? null, couches: m.etat.couches ?? null }
         prevenirRef.current(etatRef.current, etatRecu)
         etatRef.current = etatRecu
         setEtat(etatRecu)
@@ -243,7 +279,7 @@ export function useProjection(chapter: ChapterContent, diapos: Diapo[], role: Ro
         const liste = e.blanches[cle] ?? []
         if (liste.length && liste.some((p) => p.id === e.vues[cle])) return { ...e, blanc: true }
         if (liste.length) return { ...e, blanc: true, vues: { ...e.vues, [cle]: liste[liste.length - 1].id } }
-        const p = nouvellePageBlanche({ fond: e.fond })
+        const p = dansCouche(e, nouvellePageBlanche({ fond: e.fond }))
         return { ...e, blanc: true, blanches: { ...e.blanches, [cle]: [p] }, vues: { ...e.vues, [cle]: p.id } }
       }),
     [appliquer, diapos],
@@ -311,7 +347,7 @@ export function useProjection(chapter: ChapterContent, diapos: Diapo[], role: Ro
         if (!cle || !courante) return e
         // Même échelle que la page affichée (celle de sa vue), origine au centre.
         const v = vueDe(courante)
-        const p = nouvellePageBlanche({ fond: courante.fond, ex: v.ex, ey: v.ey, angle: courante.angle, marques: courante.marques })
+        const p = dansCouche(e, nouvellePageBlanche({ fond: courante.fond, ex: v.ex, ey: v.ey, angle: courante.angle, marques: courante.marques }))
         const liste = [...(e.blanches[cle] ?? [])]
         liste.splice(liste.findIndex((x) => x.id === courante.id) + 1, 0, p)
         return { ...e, blanches: { ...e.blanches, [cle]: liste }, vues: { ...e.vues, [cle]: p.id } }
@@ -324,7 +360,7 @@ export function useProjection(chapter: ChapterContent, diapos: Diapo[], role: Ro
     const e = etatRef.current
     const cle = diapos[e.index]?.cle
     if (!cle) return null
-    const p = nouvellePageBlanche({ fond: e.fond })
+    const p = dansCouche(e, nouvellePageBlanche({ fond: e.fond }))
     appliquer((x) => ({ ...x, blanc: true, blanches: { ...x.blanches, [cle]: [...(x.blanches[cle] ?? []), p] }, vues: { ...x.vues, [cle]: p.id } }))
     return p.id
   }, [appliquer, diapos])
@@ -350,11 +386,13 @@ export function useProjection(chapter: ChapterContent, diapos: Diapo[], role: Ro
       const cle = diapos[e.index]?.cle
       const courante = pageBlanche(e)
       if (!cle || !courante) return null
+      // « Ma préparation » (26/12/2026) : une page de la préparation ne se supprime qu'en écrivant dans la préparation.
+      if (!peutSupprimerPage(e)) return null
       appliquer((x) => {
         const liste = (x.blanches[cle] ?? []).filter((p) => p.id !== courante.id)
         const i = Math.max(0, (x.blanches[cle] ?? []).findIndex((p) => p.id === courante.id) - 1)
         if (liste.length === 0) {
-          const p = nouvellePageBlanche({ fond: courante.fond, ex: courante.ex, ey: courante.ey, angle: courante.angle })
+          const p = estPrep(courante) ? marquer(nouvellePageBlanche({ fond: courante.fond, ex: courante.ex, ey: courante.ey, angle: courante.angle })) : nouvellePageBlanche({ fond: courante.fond, ex: courante.ex, ey: courante.ey, angle: courante.angle })
           return { ...x, blanches: { ...x.blanches, [cle]: [p] }, vues: { ...x.vues, [cle]: p.id } }
         }
         return { ...x, blanches: { ...x.blanches, [cle]: liste }, vues: { ...x.vues, [cle]: liste[Math.min(i, liste.length - 1)].id } }
@@ -374,7 +412,7 @@ export function useProjection(chapter: ChapterContent, diapos: Diapo[], role: Ro
       appliquer((e) => {
         const cle = diapos[e.index]?.cle
         if (!cle) return e
-        return { ...e, blanc: false, exercices: { ...e.exercices, [cle]: [...(e.exercices[cle] ?? []), p] }, exercice: p.id }
+        return { ...e, blanc: false, exercices: { ...e.exercices, [cle]: [...(e.exercices[cle] ?? []), dansCouche(e, p)] }, exercice: p.id }
       }),
     [appliquer, diapos],
   )
@@ -402,6 +440,27 @@ export function useProjection(chapter: ChapterContent, diapos: Diapo[], role: Ro
       appliquer((e) => ({ ...e, classe: d.classe, blanches: d.blanches, vues: d.vues, fond: d.fond, exercices: d.exercices ?? {}, blanc: false, exercice: null })),
     [appliquer],
   )
+
+  /** « Ma préparation » (26/12/2026) : autres données affichées (préparation montrée / cachée, reçue du compte, couches
+   * changées) SANS refermer l'écran blanc ni le générateur si leur page existe encore. */
+  const poserFusion = useCallback(
+    (d: { blanches: Record<string, PageBlanche[]>; vues: Record<string, string>; exercices?: Record<string, PageExercice[]> }, couchesNouvelles?: Couches | null) =>
+      appliquer((e) => {
+        const n: EtatProjection = { ...e, blanches: d.blanches, vues: { ...d.vues }, exercices: d.exercices ?? {}, ...(couchesNouvelles !== undefined ? { couches: couchesNouvelles } : {}) }
+        const cle = diapos[e.index]?.cle
+        if (e.blanc && cle) {
+          const avant = pageBlancheCourante(e, diapos)
+          const garde = avant && (n.blanches[cle] ?? []).some((p) => p.id === avant.id)
+          if (garde) n.vues[cle] = avant!.id
+          else n.blanc = false
+        }
+        if (e.exercice && cle && !(n.exercices[cle] ?? []).some((p) => p.id === e.exercice)) n.exercice = null
+        return n
+      }),
+    [appliquer, diapos],
+  )
+  /** « J'écris dans » : couche du jour ou « Ma préparation » (partagé avec l'autre fenêtre). */
+  const choisirEcriture = useCallback((c: Couche) => appliquer((e) => (!e.couches || e.couches.ecriture === c ? e : { ...e, couches: { ...e.couches, ecriture: c } })), [appliquer])
 
   const ecouter = useCallback((f: Ecouteur) => {
     ecouteurs.current.add(f)
@@ -447,6 +506,12 @@ export function useProjection(chapter: ChapterContent, diapos: Diapo[], role: Ro
     majExercice,
     oublierExercices,
     remplacerDonnees,
+    poserFusion,
+    choisirEcriture,
+    /** Couche où l'on écrit vraiment (page affichée comprise). */
+    coucheEcriture: () => coucheEcriture(etat, diapos),
+    /** La page blanche affichée peut-elle être supprimée (couche) ? */
+    peutSupprimerPage: () => peutSupprimerPage(etat),
     pageExercice: () => pageExerciceCourante(etat, diapos),
     /** Exercice ouvert, même caché par l'écran blanc (le générateur reste monté). */
     pageExerciceOuverte: () => pageExerciceOuverte(etat, diapos),

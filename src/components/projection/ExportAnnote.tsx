@@ -86,10 +86,14 @@ export function PaletteExport({
   nomClasse = null,
   enTete,
   choixPages,
+  preparation = false,
 }: {
   exp: ExportAnnote
   resume: { diapos: number; blanches: number }
-  nouvelleSeance: () => void
+  /** Absent : pas de « Nouvelle séance » (mode préparation, 26/12/2026). */
+  nouvelleSeance?: () => void
+  /** « Ma préparation » affichée en classe (26/12/2026) : « Nouvelle séance » la garde. */
+  preparation?: boolean
   compacte?: boolean
   /** « Choisir les pages… · 14 pages sur 14 » (13/12/2026) : vaut pour le PowerPoint, le PDF et la publication. */
   choixPages?: ReactNode
@@ -109,7 +113,9 @@ export function PaletteExport({
             Nouvelle séance ?
           </p>
           <p id="export-seance-texte" className="export-texte">
-            Toutes les annotations et les pages blanches de ce chapitre{nomClasse ? ` pour la ${nomClasse} (les autres classes ne changent pas)` : ''} seront effacées. Téléchargez-les d’abord si vous voulez les garder.
+            {preparation
+              ? `Les annotations d’aujourd’hui et les pages ajoutées${nomClasse ? ` pour la ${nomClasse} (les autres classes ne changent pas)` : ''} seront effacées. Votre préparation reste. Téléchargez-les d’abord si vous voulez les garder.`
+              : `Toutes les annotations et les pages blanches de ce chapitre${nomClasse ? ` pour la ${nomClasse} (les autres classes ne changent pas)` : ''} seront effacées. Téléchargez-les d’abord si vous voulez les garder.`}
           </p>
           <button
             type="button"
@@ -117,7 +123,7 @@ export function PaletteExport({
             autoFocus
             onClick={() => {
               setConfirmer(false)
-              nouvelleSeance()
+              nouvelleSeance?.()
             }}
           >
             Tout effacer
@@ -139,10 +145,14 @@ export function PaletteExport({
           </button>
           {choixPages}
           <span className="export-resume">{exp.etat.texte || texteResume(resume)}</span>
-          <span className="projection-separateur" aria-hidden="true" />
-          <button type="button" className="projection-duree" disabled={occupe} title="Effacer toutes les annotations de ce chapitre (après confirmation)" onClick={() => setConfirmer(true)}>
-            Nouvelle séance
-          </button>
+          {nouvelleSeance && (
+            <>
+              <span className="projection-separateur" aria-hidden="true" />
+              <button type="button" className="projection-duree" disabled={occupe} title={preparation ? 'Effacer les annotations d’aujourd’hui (votre préparation reste ; après confirmation)' : 'Effacer toutes les annotations de ce chapitre (après confirmation)'} onClick={() => setConfirmer(true)}>
+                Nouvelle séance
+              </button>
+            </>
+          )}
         </>
       )}
       <span className="sr-only" role="status" aria-live="polite">
@@ -164,11 +174,14 @@ export function DialogueQuitter({
   publication,
   compte = false,
   choixPages,
+  preparation,
 }: {
   exp: ExportAnnote
   resume: { diapos: number; blanches: number }
   quitter: () => void
   fermer: () => void
+  /** « Ma préparation » (26/12/2026) : « Les annotations d'aujourd'hui sont gardées pour la 4Ge seulement. Votre préparation… ». */
+  preparation?: ReactNode
   /** « Publier ces annotations sur la page de la 4Gb ? » (0020 ; rien si la projection n'est pas faite pour une classe). */
   publication?: ReactNode
   /** Gardées aussi dans le compte du professeur. */
@@ -200,6 +213,7 @@ export function DialogueQuitter({
         <p id="quitter-texte">
           {texteResume(resume)}. Elles restent gardées dans ce navigateur{compte ? ' et dans votre compte' : ''} : vous les retrouverez en relançant la projection de ce chapitre.
         </p>
+        {preparation}
         {choixPages}
         {publication}
         <div className="projection-accueil-actions">

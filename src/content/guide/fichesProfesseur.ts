@@ -54,7 +54,7 @@ export const FICHES_PROFESSEUR: Fiche[] = [
       '**Préparer un cours** › **Projeter un chapitre** : choisissez l’année et le chapitre, puis **Choisir les points ›**. (Le bouton « Projeter » est aussi sur chaque page de chapitre.)',
       '**Points à projeter** : cochez un ou plusieurs points (« Tous » les coche tous). Le nombre de diapos s’affiche.',
       '**Inclure** : L’essentiel, figures, exemples résolus (une étape par clic), cartes « Teste-toi » avec minuteur, ateliers, cartes « S’entraîner », vidéos, démonstrations.',
-      '**Classe** : vos annotations sont gardées séparément pour chaque classe, dans votre compte.',
+      '**Classe** : vos annotations sont gardées séparément pour chaque classe, dans votre compte. Juste en dessous, **Ma préparation** vaut pour toutes vos classes de l’année : **Préparer ou modifier à l’avance**, puis **Terminer la préparation** ; en classe, elle s’affiche sous vos annotations du jour.',
       '**Lancer (plein écran)**. Flèches, télécommande ou Espace pour avancer ; [[B]] écran blanc, [[G]] vue d’ensemble, [[S]] stylo, [[F]] plein écran.',
       'Pas de projecteur ? **Télécharger en PowerPoint** ou **en PDF**, avec vos annotations s’il y en a.',
     ],
@@ -71,6 +71,11 @@ export const FICHES_PROFESSEUR: Fiche[] = [
         ],
       },
       {
+        capture: 'pp-lanceur',
+        legende: 'Ma préparation, dans le lanceur : prête pour toutes vos classes.',
+        pastilles: [{ n: 4, repere: 'preparer' }],
+      },
+      {
         capture: 'preparer',
         legende: 'La porte « Préparer un cours ».',
         pastilles: [{ n: 1, repere: 'choisir' }],
@@ -82,7 +87,7 @@ export const FICHES_PROFESSEUR: Fiche[] = [
       { lien: P + 'instruments', libelle: 'Écrire et utiliser les instruments', icone: 'crayon', ton: 'accent' },
       { lien: P + 'traceur', libelle: 'Utiliser le traceur', icone: 'courbe', ton: 'sky' },
     ],
-    motsCles: 'diapos diaporama projection lanceur powerpoint pdf télécommande partager pages publier',
+    motsCles: 'diapos diaporama projection lanceur powerpoint pdf télécommande partager pages publier préparation avance',
   },
   {
     slug: 'deux-ecrans',
