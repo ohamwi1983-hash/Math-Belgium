@@ -38,7 +38,7 @@ const CODE = 'H7P2QR'
 /** Mercredi 9/12/2026 8 h 40 : cours de la 4e C (boîte « Matière vue ») ; 18 h : aucune heure de cours (boîte « Télécharger… »). */
 const EN_COURS = new Date('2026-12-09T08:40:00+01:00')
 const APRES = new Date('2026-12-09T18:00:00+01:00')
-const URL_P = `/4e/fonction-second-degre/projeter?etapes=etudier,utiliser&inclure=essentiel,entrainement&classe=${C4C}`
+const URL_P = `/4e/fonction-second-degre/projeter?etapes=lire-coefficients,modeliser&inclure=essentiel,entrainement&classe=${C4C}`
 const CLE = `4e/fonction-second-degre@${C4C}`
 const attendre = (p, ms = 400) => p.waitForTimeout(ms)
 const toutesErreurs = []
@@ -99,8 +99,8 @@ async function lireDiapos(page) {
 }
 
 function seance(diapos) {
-  const p1 = diapos.filter((d) => d.cle.startsWith('etudier:'))
-  const p2 = diapos.filter((d) => d.cle.startsWith('utiliser:'))
+  const p1 = diapos.filter((d) => d.cle.startsWith('lire-coefficients:'))
+  const p2 = diapos.filter((d) => d.cle.startsWith('modeliser:'))
   const A1 = p1[1].cle
   const A2 = p2[1].cle
   const E = p1.find((d) => d.type === 'entrainement').cle
@@ -221,7 +221,7 @@ async function parDefaut() {
     const tables = await page.evaluate(() => window.__MB_FAUX_DB__())
     const pub = tables.projection_publications.at(-1)
     eg(Object.keys(pub.choix).sort(), ['etapes', 'inclure'], 'publication par défaut : `choix` sans clé `pages` (comme avant)')
-    eg(pub.choix.etapes, ['etudier', 'utiliser'], 'publication par défaut : les deux points')
+    eg(pub.choix.etapes, ['lire-coefficients', 'modeliser'], 'publication par défaut : les deux points')
     const d = decoder(pub)
     verifier(d.pages.length === 6 && Object.keys(d.ecrans ?? {}).length === 2 && (d.blanches[s.A1] ?? []).length === 2, 'publication par défaut : copie complète (6 pages annotées, 2 feuilles, 2 écrans)')
     const pdf = await pdfPublie(page, 'publie-defaut.pdf')
@@ -454,7 +454,7 @@ async function avecChoix(base) {
     const taille = Buffer.byteLength(JSON.stringify(pub.choix))
     eg(pub.choix.pages, { sauf: [`d:${s.A2}`, 'b:pseeddeux', 'x:xseed1:e0-2'].sort((a, b) => ordreExport(a, s) - ordreExport(b, s)) }, 'publication : `choix.pages` = les 3 pages décochées (clés stables)')
     verifier(taille < 8000, `taille de \`choix\` publiée : ${taille} octets (< 8 000)`)
-    eg(pub.choix.etapes, ['etudier', 'utiliser'], 'publication : les deux points restent')
+    eg(pub.choix.etapes, ['lire-coefficients', 'modeliser'], 'publication : les deux points restent')
     const d = decoder(pub)
     const cles = d.pages.map(([k]) => k)
     verifier(!cles.includes(`d:${s.A2}`) && !cles.includes('b:pseeddeux') && !cles.includes('x:xseed1:e0-2') && cles.includes(`d:${s.A1}`) && cles.includes('x:xseed1'), `copie publiée sans les annotations décochées (${cles.join(', ')})`)
