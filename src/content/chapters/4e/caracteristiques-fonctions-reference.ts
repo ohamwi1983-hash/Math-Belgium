@@ -40,7 +40,7 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
         { question: R`La courbe de $y^2 = x$ est-elle la courbe d'une fonction ?`, reponse: R`Non : la droite $x = 4$ la coupe en $(4\,;2)$ et en $(4\,;-2)$.` },
       ],
       origineCartes: [null, null],
-      origineBlocs: [null, 'intro:4', null, 'intro:5'],
+      origineBlocs: [null, 'intro:4', null, 'intro:5', null],
       blocks: [
         {
           kind: 'intuition',
@@ -127,6 +127,7 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
             caption: 'René Descartes (1596–1650), portrait attribué à Frans Hals, v. 1649.',
           },
         },
+        { kind: 'video', title: 'Qu\'est-ce qu\'une fonction ?', youtubeId: 'jqWzK3OjXv8' },
       ],
     },
 
@@ -157,7 +158,7 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
       origineCartes: ['lire:2', null],
       origineBlocs: ['lire:0', 'lire:1', null, 'lire:2', 'lire:7', 'lire:8', 'lire:9', null],
       blocks: [
-        { kind: 'video', title: 'Lire les caractéristiques sur un graphique', youtubeId: 'Xrng-oSlUAo' },
+        { kind: 'video', title: 'Le domaine, lu sur un graphique', youtubeId: 'KoniCS025b0' },
         {
           kind: 'para',
           text:
@@ -307,7 +308,7 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
         { question: R`Combien une fonction peut-elle avoir d'ordonnées à l'origine ?`, reponse: R`Au plus une : 0 a au plus une image, $f(0)$.` },
       ],
       origineCartes: ['lire:0', 'lire:1', null],
-      origineBlocs: ['lire:5', null, null],
+      origineBlocs: ['lire:5', null, null, null],
       blocks: [
         {
           kind: 'rappel',
@@ -373,6 +374,7 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
           label: 'Zéro ou ordonnée à l\'origine ?',
           text: R`Un **zéro** est une abscisse : on résout $f(x) = 0$, et le point est sur l'axe Ox. L'**ordonnée à l'origine** est une ordonnée : on calcule $f(0)$, et le point est sur l'axe Oy. Une fonction peut avoir plusieurs zéros. Mais elle a au plus une ordonnée à l'origine, car 0 a au plus une image.`,
         },
+        { kind: 'video', title: 'Image, antécédents, zéros et ordonnée à l\'origine', youtubeId: 'qR25Ji-OhKo' },
       ],
     },
 
@@ -400,7 +402,7 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
         { question: R`Pourquoi $\sqrt{x}$ n'est-elle ni paire ni impaire ?`, reponse: R`Son domaine $[0\,;+\infty[$ contient 1, mais pas $-1$.` },
       ],
       origineCartes: [null, null, null],
-      origineBlocs: ['intro:7', null, null, null, null],
+      origineBlocs: ['intro:7', null, null, null, null, null],
       blocks: [
         {
           kind: 'intuition',
@@ -474,6 +476,7 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
           label: 'Astuce — une fonction impaire passe-t-elle par l\'origine ?',
           text: R`Si f est impaire et définie en 0, alors $f(0) = -f(0)$, donc $f(0) = 0$ : sa courbe passe par l'origine. Mais $\dfrac{1}{x}$ est impaire et ne passe pas par l'origine, car 0 n'est pas dans son domaine. Et $\sqrt{x}$ n'est ni paire ni impaire : son domaine $[0\,;+\infty[$ contient 1, mais pas $-1$.`,
         },
+        { kind: 'video', title: 'Fonction paire, fonction impaire', youtubeId: 'r5Ju5I9-o_Q' },
       ],
     },
 
@@ -500,7 +503,7 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
         { question: R`Pour $f(x) = 0{,}1x^3 - 1{,}2x$, quel est le maximum sur $[-3\,;3]$ ? Et sur $[-5\,;5]$ ?`, reponse: R`$1{,}6$ (en $-2$) sur $[-3\,;3]$, mais $6{,}5$ (en 5) sur $[-5\,;5]$.` },
       ],
       origineCartes: [null, null],
-      origineBlocs: ['lire:3', null, 'lire:4', 'lire:6', null, 'lire:18', 'lire:19'],
+      origineBlocs: ['lire:3', null, 'lire:4', 'lire:6', null, 'lire:18', 'lire:19', null],
       blocks: [
         {
           kind: 'intuition',
@@ -624,6 +627,7 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
           chantier: '4e',
           whereLabel: '4e → « 12. Caractéristiques d\'une fonction (lecture graphique) »',
         },
+        { kind: 'video', title: 'Croissance, décroissance, maximum et minimum', youtubeId: 'MdKgq-m1xWs' },
       ],
     },
 
@@ -651,7 +655,7 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
         { question: R`Comment lire les solutions de $f(x) = 2$ sur un graphique ?`, reponse: R`On trace la droite $y = 2$ : les solutions sont les abscisses des points où elle coupe la courbe.` },
       ],
       origineCartes: ['lire:3', null],
-      origineBlocs: ['lire:10', 'lire:11', 'lire:12', 'lire:13', 'lire:14', 'lire:15', 'lire:16', 'lire:17', null, 'lire:20'],
+      origineBlocs: ['lire:10', 'lire:11', 'lire:12', 'lire:13', 'lire:14', 'lire:15', 'lire:16', 'lire:17', null, 'lire:20', null],
       blocks: [
         { kind: 'subheading', text: 'Résoudre graphiquement une équation ou une inéquation' },
         {
@@ -843,6 +847,7 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
           chantier: '4e',
           whereLabel: '4e → « 70. Lire un graphique en contexte »',
         },
+        { kind: 'video', title: 'Résoudre graphiquement une équation ou une inéquation', youtubeId: '0wNMBiCP-Ls' },
       ],
     },
 
@@ -871,8 +876,8 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
       origineCartes: [null],
       origineBlocs: ['intro:0', 'intro:1', 'intro:2', 'intro:3', 'intro:6', 'intro:15'],
       blocks: [
-        { kind: 'video', title: 'Les 6 fonctions de référence (1/2)', youtubeId: 'FvsiKv9MylQ' },
-        { kind: 'video', title: 'Les 6 courbes de référence (2/2)', youtubeId: '716Y13kFk2c' },
+        { kind: 'video', title: 'Les six fonctions de référence', youtubeId: 'UWqNhPh1lUA' },
+        { kind: 'video', title: 'Les 6 courbes de référence', youtubeId: '716Y13kFk2c' },
         {
           kind: 'para',
           text:
@@ -939,7 +944,7 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
         { question: R`Quand a-t-on $x^3 < x^2$ ?`, reponse: R`Quand $x < 1$ et $x \neq 0$ : par exemple, $0{,}5^3 = 0{,}125 < 0{,}25$.` },
       ],
       origineCartes: [null, null],
-      origineBlocs: ['intro:8', 'intro:9', 'intro:17', 'intro:18', null, null, null],
+      origineBlocs: ['intro:8', 'intro:9', 'intro:17', 'intro:18', null, null, null, null],
       blocks: [
         {
           kind: 'illustration',
@@ -1044,6 +1049,7 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
           text: R`Quand un cycliste roule, l'air le freine. Cette force R grandit comme le carré de la vitesse v : $R = k \cdot v^2$. Le nombre k dépend de la taille et de la position du cycliste. Avec $k = 0{,}3$, on trouve 7,5 N à 5 m/s et 30 N à 10 m/s. Doubler la vitesse multiplie donc la force par 4, pas par 2. C'est pour ça que les coureurs se baissent sur leur vélo.`,
           domaines: ['Physique', 'Sport'],
         },
+        { kind: 'video', title: 'Les fonctions x² et x³', youtubeId: 'yCRCVWVH2mw' },
       ],
     },
 
@@ -1071,7 +1077,7 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
         { question: R`Sur $]0\,;1[$, qui est le plus grand : $\sqrt{x}$ ou $\sqrt[3]{x}$ ?`, reponse: R`$\sqrt[3]{x}$ : par exemple, $\sqrt{0{,}064} \approx 0{,}25$ et $\sqrt[3]{0{,}064} = 0{,}4$.` },
       ],
       origineCartes: [null, null, null],
-      origineBlocs: ['intro:10', 'intro:11', null, 'intro:16', null, null],
+      origineBlocs: ['intro:10', 'intro:11', null, 'intro:16', null, null, null],
       blocks: [
         {
           kind: 'illustration',
@@ -1228,6 +1234,7 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
             { kind: 'para', text: R`**Pour h** : le signe moins devant la racine retourne la courbe sous l'axe Ox. Le domaine et le zéro restent ceux de f.` },
           ],
         },
+        { kind: 'video', title: 'Les fonctions racine carrée et racine cubique', youtubeId: '-2MIzftrwr4' },
       ],
     },
 
@@ -1254,7 +1261,7 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
         { question: R`Un rectangle a une aire de 12 cm². Comment sa hauteur h dépend-elle de sa base b ?`, reponse: R`$h = \dfrac{12}{b}$, avec $b > 0$ : une branche d'hyperbole.` },
       ],
       origineCartes: [null, null],
-      origineBlocs: ['intro:12', 'intro:13', null, 'intro:19', 'intro:20', null, null],
+      origineBlocs: ['intro:12', 'intro:13', null, 'intro:19', 'intro:20', null, null, null],
       blocks: [
         {
           kind: 'intuition',
@@ -1361,6 +1368,7 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
           text: R`Un club fait imprimer des t-shirts. Il paie 60 € pour préparer l'impression, puis 4 € par t-shirt. Pour x t-shirts, un t-shirt revient à $c(x) = 4 + \dfrac{60}{x}$ euros. C'est la courbe de $\dfrac{1}{x}$, étirée verticalement puis déplacée de 4 vers le haut. Avec 10 t-shirts, chacun coûte 10 €. Avec 60 t-shirts, il ne coûte plus que 5 €. Le prix baisse sans jamais descendre sous 4 € : la droite $y = 4$ est une asymptote horizontale. Ici, x est un nombre entier positif.`,
           domaines: ['Économie'],
         },
+        { kind: 'video', title: 'La fonction inverse 1/x', youtubeId: 'JvOnY59NhEI' },
       ],
     },
 
@@ -1387,7 +1395,7 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
         { question: R`Comment obtient-on la courbe de $|x^2 - 2x - 3|$ à partir de celle de $x^2 - 2x - 3$ ?`, reponse: R`On garde ce qui est au-dessus de l'axe Ox, et on retourne au-dessus la partie située entre $-1$ et 3.` },
       ],
       origineCartes: [null, null],
-      origineBlocs: [null, 'intro:14', null, null, null],
+      origineBlocs: [null, 'intro:14', null, null, null, null],
       blocks: [
         {
           kind: 'definition',
@@ -1497,6 +1505,7 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
           label: 'Attention — la racine carrée d\'un carré',
           text: R`On a toujours $\sqrt{x^2} = |x|$, et pas $\sqrt{x^2} = x$. Pour $x = -3$ : $\sqrt{(-3)^2} = \sqrt{9} = 3$, et non $-3$. Une racine carrée n'est jamais négative, comme une valeur absolue.`,
         },
+        { kind: 'video', title: 'La fonction valeur absolue', youtubeId: 'Tci6FMNZIVM' },
       ],
     },
 
@@ -1529,7 +1538,7 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
         { cible: '4e/equations-inequations-second-degre#formule-discriminant', poids: 'indispensable', rappel: 'Pour $ax^2+bx+c=0$ : $\\Delta = b^2-4ac$. Si $\\Delta>0$, deux solutions $x = \\dfrac{-b\\pm\\sqrt{\\Delta}}{2a}$ ; si $\\Delta=0$, une racine double ; si $\\Delta<0$, aucune solution réelle.' },
       ],
       blocks: [
-        { kind: 'video', title: 'Étudier algébriquement une fonction de référence', youtubeId: '0CERKsS8qiA' },
+        { kind: 'video', title: 'Étudier algébriquement une fonction de référence', youtubeId: 'N4IDiA_BpsE' },
         {
           kind: 'para',
           text:
@@ -1744,8 +1753,8 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
       ],
       origineBlocs: ['transformer:0', 'transformer:1', 'transformer:2', 'transformer:3', 'transformer:4', 'transformer:5', null, null, null, 'transformer:6', 'transformer:7', 'transformer:8', 'transformer:9', 'transformer:10', 'transformer:11', 'transformer:12', 'transformer:13', 'transformer:14', 'transformer:15'],
       blocks: [
-        { kind: 'video', title: 'Transformer une fonction de référence (1/2) : la formule unifiée et les 8 paramètres', youtubeId: 'jTuYvEEo8I8' },
-        { kind: 'video', title: 'Transformer une fonction de référence (2/2) : exemples, pièges et forme canonique', youtubeId: 'OuKRjDttAXs' },
+        { kind: 'video', title: 'Transformer une fonction de référence', youtubeId: '-dp3F76UdTI' },
+        { kind: 'video', title: 'Transformer une fonction de référence : exemples, pièges et forme canonique', youtubeId: 'OuKRjDttAXs' },
         {
           kind: 'para',
           text:
@@ -2090,7 +2099,7 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
         { question: R`Pourquoi $\sqrt{4(x-2)}$ peut-il se lire $2\sqrt{x-2}$ ?`, reponse: R`Car $\sqrt{4} = 2$ : la même courbe se lit CH = 4 ou EV = 2.` },
       ],
       origineCartes: [null, null],
-      origineBlocs: ['transformer:16', 'transformer:17', 'transformer:18', 'transformer:19', 'transformer:20', 'transformer:21', 'transformer:22', 'transformer:23', 'transformer:24', 'transformer:25'],
+      origineBlocs: ['transformer:16', 'transformer:17', 'transformer:18', 'transformer:19', 'transformer:20', 'transformer:21', 'transformer:22', 'transformer:23', 'transformer:24', 'transformer:25', null],
       blocks: [
         { kind: 'subheading', text: 'De la forme de départ à la forme canonique' },
         {
@@ -2212,6 +2221,7 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
           chantier: '4e',
           whereLabel: '4e → « 11. Forme canonique et transformations — fonctions de référence »',
         },
+        { kind: 'video', title: 'De la forme de départ à la forme canonique', youtubeId: 'Uq6vtUmafdA' },
       ],
     },
 
@@ -2237,7 +2247,7 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
         { question: R`Une translation verticale change-t-elle le domaine ?`, reponse: R`Non : elle ne change que les ordonnées, donc seulement l'ensemble image.` },
       ],
       origineCartes: ['transformer:3', null],
-      origineBlocs: ['transformer:26', 'transformer:27', 'transformer:28', 'transformer:29', 'transformer:30', 'transformer:31', 'transformer:32', 'transformer:33'],
+      origineBlocs: ['transformer:26', 'transformer:27', 'transformer:28', 'transformer:29', 'transformer:30', 'transformer:31', 'transformer:32', 'transformer:33', null],
       blocks: [
         { kind: 'subheading', text: 'Domaine et ensemble image d\'une fonction transformée' },
         {
@@ -2329,6 +2339,7 @@ export const caracteristiquesFonctionsReference: ChapterContent = {
           chantier: '4e',
           whereLabel: '4e → « 72. Domaine et ensemble image après transformations »',
         },
+        { kind: 'video', title: 'Domaine et ensemble image d\'une fonction transformée', youtubeId: 'Zr67c4wfGa0' },
       ],
     },
 

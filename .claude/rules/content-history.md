@@ -11141,3 +11141,12 @@ KaTeX dans le panneau, rotation au glisser), 0 échec. Captures : `scratchpad/an
   vidéo de l'INTRODUCTION (« Avant de commencer… », hors point) est gardée dans les deux derniers. Tests adaptés :
   `purs-statistique.mjs`, `purs.mjs` (cercle trigonométrique), `ajouts-calcul-vectoriel.mjs` (vidéo remplacée sur place
   acceptée, « une vidéo par point »).
+
+- **4e, « Caractéristiques des fonctions de référence », « Géométrie analytique plane », « Géométrie dans l'espace » — vidéos du
+  professeur, une par point (29/12/2026)** : playlists « 4e—math5h—… » (15, 14 et 13 vidéos ; « Caractéristiques » rangée
+  autrement que les points → placée d'après les TITRES). Même méthode (remplacée à sa place ⁄ ajoutée en fin de point, + `null`
+  en fin d'`origineBlocs`). Cas nouveau : un point à DEUX vidéos dont la 2e vient d'un ANCIEN point (`origineBlocs` « ancien:1 » :
+  `foyer-directrice` ← `parabole:1`, `six-fonctions` ← `intro:1`, `transformations` ← `transformer:1`) — la 2e est GARDÉE en
+  complément (la retirer casserait `verifier-correspondance-points` : chaque ancien rang doit garder une place), seule la 1re
+  devient la vidéo de la playlist ; « (2/2) » retiré du titre des vidéos gardées. `revision` garde sa vidéo de synthèse. Tests
+  adaptés : `purs-fonctions-reference.mjs`, `purs-geometrie-analytique.mjs`, `purs-geometrie-espace.mjs` (`VIDEOS_AJOUTEES`).

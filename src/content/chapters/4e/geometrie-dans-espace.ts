@@ -44,7 +44,7 @@ export const geometrieDansEspace: ChapterContent = {
         { question: 'Trois points sont alignés sur un dessin en cavalière. Le sont-ils dans la réalité ?', reponse: 'Pas forcément : ce que garde la perspective parallèle se lit de la réalité vers le dessin, pas l\'inverse.' },
       ],
       blocks: [
-        { kind: 'video', title: 'Perspective cavalière — dessiner un solide en 3D', youtubeId: 'hMaTBZeqAiA' },
+        { kind: 'video', title: 'Perspective cavalière : dessiner un solide en 3D', youtubeId: 'mMPfyBxK9pg' },
         {
           kind: 'para',
           text:
@@ -298,7 +298,7 @@ export const geometrieDansEspace: ChapterContent = {
         { question: 'Comment désigne-t-on le plus souvent un plan ?', reponse: 'Par trois de ses points : « le plan (ABC) ».' },
       ],
       blocks: [
-        { kind: 'video', title: 'Déterminer un plan et positions de deux droites', youtubeId: 'azPMOAl2FD4' },
+        { kind: 'video', title: 'Déterminer un plan', youtubeId: 'FIkfKl9pX_U' },
         {
           kind: 'para',
           text:
@@ -710,6 +710,7 @@ export const geometrieDansEspace: ChapterContent = {
             'Sinon, un bâton passe au-dessus de l\'autre : leurs droites sont gauches.',
           ],
         },
+        { kind: 'video', title: 'Positions de deux droites : sécantes, parallèles ou gauches', youtubeId: 'CmN1yRMyjXM' },
       ],
     },
 
@@ -736,7 +737,7 @@ export const geometrieDansEspace: ChapterContent = {
         { question: 'Le point d\'intersection doit-il tomber sur le solide dessiné ?', reponse: 'Non : le plan est infini, le point peut tomber en dehors du solide.' },
       ],
       blocks: [
-        { kind: 'video', title: 'Position d\'une droite par rapport à un plan et positions de deux plans', youtubeId: 'FFn-DPGPEZE' },
+        { kind: 'video', title: 'Position d\'une droite par rapport à un plan', youtubeId: 'tEyREDftHPU' },
         {
           kind: 'para',
           text:
@@ -1118,6 +1119,7 @@ export const geometrieDansEspace: ChapterContent = {
             },
           ],
         },
+        { kind: 'video', title: 'Positions de deux plans', youtubeId: 'iYSiJ0VrCyQ' },
       ],
     },
 
@@ -1143,7 +1145,7 @@ export const geometrieDansEspace: ChapterContent = {
         { question: 'Les plans (ABC), (ABF) et (DCF) du cube ont-ils un point commun ?', reponse: 'Non : (AB) est parallèle à (DCF) sans y être incluse.' },
       ],
       blocks: [
-        { kind: 'video', title: 'Trois plans, critères de parallélisme et point de percée', youtubeId: 'k6hI1gqH1Eo' },
+        { kind: 'video', title: 'Positions de trois plans', youtubeId: 'hPHrAbau6jk' },
         {
           kind: 'intuition',
           label: 'Pour visualiser',
@@ -1468,6 +1470,7 @@ export const geometrieDansEspace: ChapterContent = {
               'confondus.',
           ],
         },
+        { kind: 'video', title: 'Critères de parallélisme dans l\'espace', youtubeId: 'xhw2N494BuQ' },
       ],
     },
 
@@ -1496,7 +1499,7 @@ export const geometrieDansEspace: ChapterContent = {
         { question: 'On connaît les pieds $M_1$ et $N_1$ de deux points $M$ et $N$. Où la droite $(MN)$ perce-t-elle le sol ?', reponse: 'Au point où $(MN)$ coupe $(M_1N_1)$ : les deux droites sont dans le même plan vertical.' },
       ],
       origineCartes: ['percee:0', 'percee:1', null],
-      origineBlocs: ['percee:0', 'percee:1', 'percee:2', 'percee:3', 'percee:4', 'percee:5', null, null, 'percee:13'],
+      origineBlocs: ['percee:0', 'percee:1', 'percee:2', 'percee:3', 'percee:4', 'percee:5', null, null, 'percee:13', null],
       blocks: [
         {
           kind: 'para',
@@ -1650,6 +1653,7 @@ export const geometrieDansEspace: ChapterContent = {
           chantier: '4e',
           whereLabel: '4e → « 102. Point de percée par plan auxiliaire »',
         },
+        { kind: 'video', title: 'Point de percée d\'une droite dans un plan', youtubeId: '0Q6klZkRfcQ' },
       ],
     },
 
@@ -1677,7 +1681,7 @@ export const geometrieDansEspace: ChapterContent = {
         { question: 'Trois points sont chacun dans deux plans sécants. Pourquoi sont-ils alignés ?', reponse: 'Ils sont tous sur la droite d\'intersection des deux plans.' },
       ],
       origineCartes: ['percee:2', 'percee:3', null, null],
-      origineBlocs: ['percee:6', 'percee:7', 'percee:8', 'percee:9', 'percee:10', 'percee:11', 'percee:12', null, null, 'percee:14'],
+      origineBlocs: ['percee:6', 'percee:7', 'percee:8', 'percee:9', 'percee:10', 'percee:11', 'percee:12', null, null, 'percee:14', null],
       blocks: [
         { kind: 'subheading', text: 'Intersection de deux plans' },
         {
@@ -1838,6 +1842,7 @@ export const geometrieDansEspace: ChapterContent = {
           chantier: '4e',
           whereLabel: '4e → « 134. Intersection de deux plans par parallélisme »',
         },
+        { kind: 'video', title: 'Intersection de deux plans', youtubeId: 'YxPl5ik_J5A' },
       ],
     },
 
@@ -1865,7 +1870,7 @@ export const geometrieDansEspace: ChapterContent = {
         { question: 'Sur un parallélépipède, que dire des côtés de section sur deux faces opposées ?', reponse: 'Ils sont parallèles : un plan coupe deux plans parallèles suivant deux droites parallèles.' },
       ],
       blocks: [
-        { kind: 'video', title: 'Section plane d\'un solide', youtubeId: 'Px1zuBUYsw0' },
+        { kind: 'video', title: 'Section plane d\'un solide', youtubeId: '8gGPj3qd72I' },
         {
           kind: 'para',
           text:
@@ -2226,7 +2231,7 @@ export const geometrieDansEspace: ChapterContent = {
         { question: 'Que veut dire le mot « perspective » ?', reponse: 'Il vient du latin **perspectiva** : « voir au travers ».' },
       ],
       blocks: [
-        { kind: 'video', title: 'Perspective centrale (fenêtre de Dürer, point de fuite) et ombre au soleil', youtubeId: '-hIwnCIyjFU' },
+        { kind: 'video', title: 'La fenêtre de Dürer : le dispositif de la perspective centrale', youtubeId: 'JKYlaotG-8w' },
         {
           kind: 'para',
           text:
@@ -2729,6 +2734,7 @@ export const geometrieDansEspace: ChapterContent = {
               'd\'horizon. Les bords du sol, juste en dessous, filent vers $F$, à la verticale de $F\'$',
           },
         },
+        { kind: 'video', title: 'Point de fuite et construction en perspective centrale', youtubeId: '1ymYU_cBjVA' },
       ],
     },
 
@@ -3062,6 +3068,7 @@ export const geometrieDansEspace: ChapterContent = {
             'Son résultat est proche des $40\\,000$ km réels. ' +
             'Ce récit nous vient de Cléomède, un auteur grec qui écrit bien plus tard.',
         },
+        { kind: 'video', title: 'Ombre au soleil : la projection parallèle', youtubeId: 'RCsxtZ_k8OQ' },
       ],
     },
 

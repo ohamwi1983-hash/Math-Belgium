@@ -44,7 +44,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
       ],
       origineBlocs: ['reperer:0', 'reperer:1', 'reperer:2', 'reperer:3', null, 'reperer:10', null, 'reperer:18', null],
       blocks: [
-        { kind: 'video', title: 'Décrire une droite : point, vecteur directeur et 4 formes d\'équation', youtubeId: 'OkLInSNqf-Q' },
+        { kind: 'video', title: 'Équation vectorielle et équations paramétriques d\'une droite', youtubeId: '4if5-w7pXTw' },
         {
           kind: 'para',
           text:
@@ -188,7 +188,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
       utilise: [
         { cible: '4e/calcul-vectoriel#colinearite', poids: 'indispensable', rappel: 'Critère de colinéarité : $\\vec{u}$ et $\\vec{v}$ sont colinéaires ⟺ $x_u \\cdot y_v - y_u \\cdot x_v = 0$ : les produits en croix sont égaux.' },
       ],
-      origineBlocs: [null, 'reperer:8', 'reperer:9', 'reperer:11', 'reperer:12', 'reperer:13', 'reperer:14', 'reperer:15', 'reperer:16', 'reperer:17', null, null, null],
+      origineBlocs: [null, 'reperer:8', 'reperer:9', 'reperer:11', 'reperer:12', 'reperer:13', 'reperer:14', 'reperer:15', 'reperer:16', 'reperer:17', null, null, null, null],
       blocks: [
         {
           kind: 'para',
@@ -316,6 +316,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
             [R`$a$, $b$ et $c$ non nuls`, R`ni horizontale, ni verticale, ne passe pas par l'origine`, R`$x + 2y - 7 = 0$`],
           ],
         },
+        { kind: 'video', title: 'Équation cartésienne d\'une droite', youtubeId: 'QK6iue8hk-8' },
       ],
     },
 
@@ -541,6 +542,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
             },
           ],
         },
+        { kind: 'video', title: 'Pente, angle avec les axes, ordonnée à l\'origine', youtubeId: 'DynRBiFZ1bs' },
       ],
     },
 
@@ -572,7 +574,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
         { cible: '4e/calcul-vectoriel#directeur', poids: 'indispensable', rappel: 'Un **vecteur directeur** de d est un vecteur défini par deux points distincts de d : une droite en a une infinité, tous colinéaires entre eux. La droite $y = mx + p$ a pour vecteur directeur $\\begin{pmatrix} 1 \\\\ m \\end{pmatrix}$ ; une droite horizontale $\\begin{pmatrix} k \\\\ 0 \\end{pmatrix}$, une droite verticale $\\begin{pmatrix} 0 \\\\ k \\end{pmatrix}$, avec $k \\neq 0$.' },
         { cible: '4e/cercle-trigonometrique-triangles#cercle', poids: 'utile', rappel: 'Sur le cercle trigonométrique, le point associé à θ a pour coordonnées $(\\cos\\theta\\,;\\sin\\theta)$ ; dans le quadrant II, seul le sinus est positif.' },
       ],
-      origineBlocs: [null, 'reperer:4', 'reperer:5', 'reperer:6', null, null, 'reperer:7', 'reperer:19'],
+      origineBlocs: [null, 'reperer:4', 'reperer:5', 'reperer:6', null, null, 'reperer:7', 'reperer:19', null],
       blocks: [
         {
           kind: 'para',
@@ -690,6 +692,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
           chantier: '4e',
           whereLabel: "4e → « 42. Équation d'une droite »",
         },
+        { kind: 'video', title: 'Écrire directement l\'équation d\'une droite', youtubeId: 'ibYzq7isLiE' },
       ],
     },
 
@@ -719,7 +722,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
         { cible: '4e/calcul-vectoriel#composantes', poids: 'indispensable', rappel: 'Dans un repère, deux nombres suffisent à décrire un vecteur : ses **composantes**, « arrivée moins départ » : $\\vec{AB}\\begin{pmatrix} x_B-x_A \\\\ y_B-y_A \\end{pmatrix}$.' },
       ],
       blocks: [
-        { kind: 'video', title: 'Lire, tracer une droite ; pente, angle et ordonnée à l\'origine', youtubeId: 'XhlMFkJ5XG4' },
+        { kind: 'video', title: 'Lire une droite sur un graphe, la tracer depuis son équation', youtubeId: 'szvsSxeuazA' },
         {
           kind: 'para',
           text:
@@ -877,7 +880,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
       ],
       origineBlocs: ['relations:0', 'relations:1', 'relations:3', 'relations:4', null, 'relations:7', 'relations:8', null, 'relations:19'],
       blocks: [
-        { kind: 'video', title: 'Droites parallèles, perpendiculaires et intersection de deux droites', youtubeId: 'E0Uvj1gvBi0' },
+        { kind: 'video', title: 'Droites parallèles', youtubeId: 'dycI7L_9Hbg' },
         {
           kind: 'para',
           text:
@@ -1049,7 +1052,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
         { cible: '4e/calcul-vectoriel#orthogonalite', poids: 'indispensable', rappel: 'Les vecteurs $\\vec{u}$ et $\\vec{v}$ sont **orthogonaux** si et seulement si $x_u x_v + y_u y_v = 0$.' },
         { cible: '4e/equations-inequations-second-degre#formule-discriminant', poids: 'utile', rappel: 'Pour $ax^2+bx+c=0$ : $\\Delta = b^2-4ac$ ; deux solutions $\\dfrac{-b\\pm\\sqrt{\\Delta}}{2a}$ si $\\Delta>0$, une si $\\Delta=0$, aucune si $\\Delta<0$.' },
       ],
-      origineBlocs: [null, 'relations:2', 'relations:5', 'relations:6', 'relations:9', 'relations:10', 'relations:11', 'relations:12', 'relations:13', 'relations:14', 'relations:15', 'relations:16', 'relations:17', 'relations:18'],
+      origineBlocs: [null, 'relations:2', 'relations:5', 'relations:6', 'relations:9', 'relations:10', 'relations:11', 'relations:12', 'relations:13', 'relations:14', 'relations:15', 'relations:16', 'relations:17', 'relations:18', null],
       blocks: [
         {
           kind: 'para',
@@ -1191,6 +1194,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
           chantier: '4e',
           whereLabel: "4e → « 95. Droites dépendant d'un paramètre »",
         },
+        { kind: 'video', title: 'Droites perpendiculaires', youtubeId: '7rECO9YA6Xw' },
       ],
     },
 
@@ -1386,6 +1390,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
           chantier: '4e',
           whereLabel: '4e → « 97. Trajectoires et rencontre »',
         },
+        { kind: 'video', title: 'Intersection de deux droites', youtubeId: 'fkXJkw8xByo' },
       ],
     },
 
@@ -1418,7 +1423,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
         { cible: '4e/calcul-vectoriel#orthogonalite', poids: 'indispensable', rappel: 'Les vecteurs $\\vec{u}$ et $\\vec{v}$ sont **orthogonaux** si et seulement si $x_u x_v + y_u y_v = 0$.' },
       ],
       blocks: [
-        { kind: 'video', title: 'Distance point-droite, droite-droite et notion de lieu géométrique', youtubeId: 'mkdqsJBJKNU' },
+        { kind: 'video', title: 'Distance point-droite et droite-droite', youtubeId: 'gNf8vcLcnjE' },
         {
           kind: 'para',
           text:
@@ -1945,6 +1950,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
           caption:
             "Choisis une règle, puis déplace le point M. Chaque position laisse une trace verte si la règle est vérifiée, rouge sinon. Les traces vertes dessinent peu à peu le lieu. « Révéler le lieu » trace la médiatrice, les deux parallèles, la parallèle médiane, la parabole ou le cercle, avec son équation.",
         },
+        { kind: 'video', title: 'Qu\'est-ce qu\'un lieu géométrique ?', youtubeId: '8Sg_e19s9hQ' },
       ],
     },
 
@@ -1977,7 +1983,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
         { cible: '4e/calcul-vectoriel#orthogonalite', poids: 'utile', rappel: 'Les vecteurs $\\vec{u}$ et $\\vec{v}$ sont **orthogonaux** si et seulement si $x_u x_v + y_u y_v = 0$.' },
       ],
       blocks: [
-        { kind: 'video', title: 'Le cercle : équation, centre et rayon', youtubeId: 'tSgRL4q19Go' },
+        { kind: 'video', title: 'Le cercle : équation, centre et rayon', youtubeId: 'cg0Ng9lKjNU' },
         {
           kind: 'para',
           text:
@@ -2331,7 +2337,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
       origineCartes: ['parabole:0', null, null],
       origineBlocs: ['parabole:0', 'parabole:1', 'parabole:2', 'parabole:3', 'parabole:4', 'parabole:5', 'parabole:17', 'parabole:18', 'parabole:19', 'parabole:20', 'parabole:21', 'parabole:22', 'parabole:23', 'parabole:24', 'parabole:25', 'parabole:26', 'parabole:29'],
       blocks: [
-        { kind: 'video', title: 'La parabole : foyer, directrice, équation et construction au compas', youtubeId: 'C8pnTijgKro' },
+        { kind: 'video', title: 'La parabole : foyer, directrice et construction', youtubeId: 'iXDjw7AgRpc' },
         { kind: 'video', title: 'Construction d\'une parabole au compas et à l\'équerre', youtubeId: 'mmRHcf1ttrY' },
         {
           kind: 'para',
@@ -2498,7 +2504,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
       utilise: [
         { cible: '4e/fonction-second-degre#allure-parabole', poids: 'utile', rappel: 'Le signe de a donne l\'allure : si $a > 0$, la parabole est ouverte vers le haut et a un **minimum** ; si $a < 0$, elle est ouverte vers le bas et a un **maximum**. Le terme c est l\'ordonnée à l\'origine : $f(0) = c$.' },
       ],
-      origineBlocs: [null, 'parabole:6', 'parabole:7', 'parabole:8', 'parabole:9', 'parabole:10', 'parabole:11', 'parabole:12', 'parabole:13', 'parabole:14', 'parabole:15', 'parabole:16', null, 'parabole:27', 'parabole:28'],
+      origineBlocs: [null, 'parabole:6', 'parabole:7', 'parabole:8', 'parabole:9', 'parabole:10', 'parabole:11', 'parabole:12', 'parabole:13', 'parabole:14', 'parabole:15', 'parabole:16', null, 'parabole:27', 'parabole:28', null],
       blocks: [
         {
           kind: 'para',
@@ -2664,6 +2670,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
           chantier: '4e',
           whereLabel: '4e → « 52. Sommet, foyer, p et directrice »',
         },
+        { kind: 'video', title: 'L\'équation de la parabole', youtubeId: 'AVVBVFhW5pA' },
       ],
     },
 
@@ -2694,7 +2701,7 @@ export const geometrieAnalytiquePlane: ChapterContent = {
         { cible: '4e/equations-inequations-second-degre#formule-discriminant', poids: 'indispensable', rappel: 'Pour $ax^2+bx+c=0$ : $\\Delta = b^2-4ac$. Si $\\Delta>0$, deux solutions $\\dfrac{-b\\pm\\sqrt{\\Delta}}{2a}$ ; si $\\Delta=0$, une racine double ; si $\\Delta<0$, aucune solution réelle.' },
       ],
       blocks: [
-        { kind: 'video', title: 'Lieux géométriques, intersection de deux courbes, révision du chapitre', youtubeId: 'WZbxEM82VOo' },
+        { kind: 'video', title: 'Lieux géométriques : intersection de deux courbes', youtubeId: 'eVs4FIHMO-4' },
         {
           kind: 'para',
           text:
